@@ -73,6 +73,8 @@ class RowsScope {
     }
 
     fun fact(title: String, value: String) = free { Fact(title, value) }
+    /** like [fact], for a whole sentence: beside it the [title] would have no room left */
+    fun about(title: String, text: String) = free { Column { Text(title, style = MaterialTheme.typography.titleMedium); Text(text, style = MaterialTheme.typography.bodyMedium) } }
 
     fun switch(title: String, on: Boolean, sub: String = "", set: (Boolean) -> Unit) {
         rows += { s -> SegmentedListItem(checked = on, onCheckedChange = set, shapes = s.copy(selectedShape = s.shape), colors = plain(), supportingContent = words(sub), trailingContent = { Switch(on, null) }) { Text(title) } }
@@ -118,6 +120,9 @@ class RowsScope {
 }
 
 /** A few words of explanation. */
+@Composable
+fun Words(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)
+
 @Composable
 fun Note(text: String, warn: Boolean = false, modifier: Modifier = Modifier) =
     Text(text, modifier, color = if (warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)

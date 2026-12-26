@@ -8,6 +8,24 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 
 Nessuna modifica propria. Questa versione cambia solo l'app desktop.
 
+## [5.2.6] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.2.5] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native/app/src/test`)
+
+## [5.2.4] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.2.3] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

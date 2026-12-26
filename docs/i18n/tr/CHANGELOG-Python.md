@@ -11,6 +11,18 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **“Yalnızca evde” veya “Evde ve dışarıda”:** Cloudflare artık Wi-Fi ağınızın yanında ikinci bir dünya değil, onun üzerine eklenir. Evde her şey Wi-Fi üzerinden çalışmaya devam eder.
 - **İki yerine tek QR kodu:** sayfa her zaman seçiminize uyan kodu gösterir. “Evde ve dışarıda” seçiliyken bir kez tararsınız, sonra telefon Wi-Fi ile posta kutusu arasında kendisi geçiş yapar.
 
+## [5.2.6] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

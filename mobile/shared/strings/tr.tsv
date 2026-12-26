@@ -531,27 +531,6 @@ live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
-fleet_role_read	Yalnızca bakma
-fleet_role_control	Kumanda
-fleet_role_admin	Yönetici
-fleet_roles	Yalnızca bakma: her şeyi görür, hiçbir şeyi değiştirmez. Kumanda: bu bilgisayarda işleri başlatır ve durdurur. Yönetici: diğer telefonları da yönetebilir.
-fleet_shared	Tarayıcı veya eski uygulama (ortak kod)
-fleet_seen	Son görülme %1$s · %2$s
-fleet_never	Henüz görülmedi
-fleet_rename	Yeniden adlandır
-fleet_name	Bu telefonun adı
-fleet_remove	Oturumunu kapat
-fleet_remove_ask	%1$s çıkarılsın mı? Dışarıdayken de hemen erişimi biter. Diğer telefonlar kalır. Eşleştirme kodu değişir; tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar.
-fleet_shared_ask	Ortak kod yenilensin mi? Tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar. Kendi anahtarı olan telefonlar kalır.
-fleet_removed	%1$s çıkarıldı.
-fleet_admin_ask	%1$s yönetici yapılsın mı? Diğer telefonları çıkarabilir ve haklarını değiştirebilir.
-fleet_way_home	Wi-Fi (evde)
-fleet_way_other	başka bir ağ
-fleet_out_title	Bu telefonun oturumu kapatıldı
-fleet_out_text	%1$s bu telefonu artık içeri almıyor. Bozulan bir şey yok: istediğiniz zaman yeniden eşleştirin ya da bilgisayarı buradan kaldırın.
-fleet_title	Telefonları yönet
-fleet_mine	Bu telefonun hakları
-fleet_me	bu telefon
 ch_title	Mesajlaşma
 ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
 ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
@@ -623,61 +602,6 @@ ch_day_1	1 gün
 ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
 chat_shots	Sohbetlerin ekran görüntüsü alınamaz
 chat_shade	Uygulama değiştiricide sohbetleri gizle
-net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
-net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
-net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
-net_good_sub	Oyunlar fark etmedi bile.
-net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
-net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
-net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
-net_unsure_sub	Her şey denetlenemedi.
-net_off_for	%s çevrimdışı
-net_li_games	Çalışmayı sürdüren oyun: %s
-net_li_time_ok	Oyun süresi Steam'e ulaştı
-net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
-net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
-net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
-net_li_time_short	Oyun süresini ölçmek için çok kısa
-net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
-net_li_ach_ok	Ulaşan başarım: %s
-net_li_ach_wait	Yoldaki başarım: %s
-net_li_ach_missing	Ulaşmayan başarım: %s
-net_li_ach_unsure	Denetlenemeyen başarım: %s
-net_li_catch_up	Uygulama eksikleri telafi ediyor
-net_li_free	Free Packages bekledi, devam ediyor
-net_close	Tamam
-net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
-net_title	İnternet kesintisi
-net_group	İnternet ve IP adresleri
-net_read	Okundu olarak işaretle
-net_hist	Geçmiş kesintiler
-net_hist_none	Henüz kayıtlı kesinti yok.
-net_hist_count	Kesintiler
-net_hist_total	Toplam çevrimdışı
-net_hist_long	En uzunu
-net_hist_off	PC şu anda hiçbir şey kaydetmiyor. Anahtar, PC programının ayarlarında Önbellek bölümündedir.
-net_hist_all	Tümünü göster
-net_res_good	her şey ulaştı
-net_res_partly	bir şeyler eksikti
-net_res_unsure	denetlenemedi
-net_res_checking	hâlâ karşılaştırılıyor
-net_ip_title	IP adresleri
-net_ip_pc	PC
-net_ip_phone	Bu telefon
-net_ip_wifi	Wi-Fi
-net_ip_lan	Ağ kablosu
-net_ip_home	Ev ağı
-net_ip_mobile	Mobil veri
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Diğer bağdaştırıcı
-net_ip_public	İnternette
-net_ip_hint	"İnternette", web sitelerinin gördüğü adrestir. VPN ile bu adres kendi bağlantınıza değil VPN sunucusuna aittir. Diğer adresler yalnızca kendi ağınızda geçerlidir. Dokununca adres kopyalanır.
-net_ip_none	bulunamadı
-net_ip_copied	Adres kopyalandı
-net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
-net_ip_share	Bu telefonun adreslerini PC'de göster
-net_old_pc	Bunun için PC programı v5.2.3 veya daha yeni olmalı.
 boom_name	Kendini imha modu
 boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
 boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
@@ -700,6 +624,7 @@ name_title	Bu cihazın adı
 name_auto	Otomatik: Ayarlar'daki ad, yoksa model
 name_model	Her zaman model
 name_own	Kendi adım
+name_maker	Modelden önce üreticiyi göster
 name_hint	Bilgisayar bu cihazı böyle listeler. Bilgisayarda verilen ad önceliklidir.
 name_sys	Ayarlar'daki ad
 name_none	henüz bilinmiyor
@@ -779,6 +704,122 @@ rv_rp_none	Steam bu yıl için Replay vermiyor. Ya yok ya da Steam onu uygulamay
 rv_rp_network	Steam’e şu anda ulaşılamıyor. Lütfen daha sonra yeniden dene.
 rv_rp_changed	Steam, uygulamanın anlamadığı bir yanıt verdi. Aşağıdaki düğme Steam’in sayfasını açar.
 rv_rp_open	Steam Replay’i aç
+tw_missing	Steam'de %s eksik
+tw_count_app	Uygulamada
+tw_count_steam	Steam'de
+tw_offset	Fark
+tw_since	Steam şu andan beri saymıyor
+tw_why	Olası neden
+tw_why_outage	İnternet %1$s ile %2$s arasında yoktu. Oyun çalışmaya devam etti ama o zamandan beri büyük olasılıkla Steam'e ulaşamıyor.
+tw_why_one	Steam diğer oyunları sayıyor ama bunu saymıyor. Büyük olasılıkla Steam bağlantısını kaybetti.
+tw_why_all	Steam çalışan oyunların hiçbirini saymıyor. Ya Steam çok gecikti ya da PC'deki Steam'in bağlantısı yok.
+tw_why_ahead	Steam'de uygulamanın gösterdiğinden fazlası var. Kayıp yok, kitaplığın yeniden yüklenmesi yeterli.
+tw_what	Ne işe yarar
+tw_help_auto	Uygulama oyunu kapatır, yeniden başlatır ve eksik süreyi telafi eder. Bunu kendiliğinden yapar.
+tw_help_you	Oyunu kapatıp bir kez yeniden başlatmak. Düğme bunu yapar ve eksik süreyi telafi eder.
+tw_help_ended	Oyun zaten bitti. Uygulama onu tam eksik süre kadar yeniden çalıştırabilir.
+tw_help_tried	%1$s× onarıldı. Şimdi Steam'in sonraki bildirimi bekleniyor, bu %2$s kadar sürebilir.
+tw_help_gave_up	%s deneme işe yaramadı. PC'de Steam'i tamamen kapatıp yeniden açın, sonra burada tekrar deneyin.
+tw_fix	Oyunu yeniden başlat
+tw_fix_ended	Süreyi telafi et
+tw_fix_all	Tümünü onar
+tw_never	Bu oyunu hiç kontrol etme
+tw_auto	Kendiliğinden onar
+tw_fixed	Son onarılanlar
+tw_fixed_restart	yeniden başlatıldı
+tw_fixed_time	%s telafi ediliyor
+tw_fixed_ok	Steam yeniden sayıyor
+tw_fixed_wait	Steam bekleniyor
+tw_unknown	Kontrol edilemiyor, Steam sayı vermiyor: %s
+tw_wait_hint	Steam geç ve sıçramalı bildirir. Bu yüzden alarm ancak %s boyunca yeni dakika gelmezse çalar.
+tw_check	Şimdi kontrol et
+fleet_role_read	Yalnızca bakma
+fleet_role_control	Kumanda
+fleet_role_admin	Yönetici
+fleet_roles	Yalnızca bakma: her şeyi görür, hiçbir şeyi değiştirmez. Kumanda: bu bilgisayarda işleri başlatır ve durdurur. Yönetici: diğer telefonları da yönetebilir.
+fleet_shared	Tarayıcı veya eski uygulama (ortak kod)
+fleet_seen	Son görülme %1$s · %2$s
+fleet_never	Henüz görülmedi
+fleet_rename	Yeniden adlandır
+fleet_name	Bu telefonun adı
+fleet_remove	Oturumunu kapat
+fleet_remove_ask	%1$s çıkarılsın mı? Dışarıdayken de hemen erişimi biter. Diğer telefonlar kalır. Eşleştirme kodu değişir; tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar.
+fleet_shared_ask	Ortak kod yenilensin mi? Tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar. Kendi anahtarı olan telefonlar kalır.
+fleet_removed	%1$s çıkarıldı.
+fleet_admin_ask	%1$s yönetici yapılsın mı? Diğer telefonları çıkarabilir ve haklarını değiştirebilir.
+fleet_way_home	Wi-Fi (evde)
+fleet_way_other	başka bir ağ
+fleet_add_left	%1$s saatine kadar geçerli. İçeri alacağı telefon sayısı: %2$s.
+fleet_add_used	Telefon eşleştirildi. Bu QR kodu artık kimseyi içeri almaz.
+fleet_add_end	QR kodunu geçersiz kıl
+fleet_out_title	Bu telefonun oturumu kapatıldı
+fleet_out_text	%1$s bu telefonu artık içeri almıyor. Bozulan bir şey yok: istediğiniz zaman yeniden eşleştirin ya da bilgisayarı buradan kaldırın.
+fleet_title	Telefonları yönet
+fleet_mine	Bu telefonun hakları
+fleet_me	bu telefon
+fleet_add	Başka bir telefon eşleştir
+fleet_add_hint	Bu telefon, Cloudflare posta kutunuz üzerinden her yerden başka bir telefonu içeri alan bir QR kodu oluşturur. Bilgisayarın başında kimsenin olması gerekmez. Yeni telefonu sonradan aşağıdaki listeden yönetici yapabilirsiniz.
+fleet_add_scan	Diğer telefonda: bu uygulamayı açın, “Bilgisayar ekle”ye dokunun ve bu QR kodunu tarayın. Yanınızda değilse bağlantıyı gönderin; oraya yapıştırılır. Yalnızca güvendiğiniz kişilere verin, çünkü bir telefonu içeri alır.
+fleet_add_role	Yeni telefonun hakları
+fleet_add_minutes	Geçerlilik (dakika)
+fleet_add_count	İçeri aldığı telefon sayısı
+fleet_add_go	QR kodu oluştur
+fleet_add_send	Bağlantıyı gönder
+net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
+net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
+net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
+net_good_sub	Oyunlar fark etmedi bile.
+net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
+net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
+net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
+net_unsure_sub	Her şey denetlenemedi.
+net_off_for	%s çevrimdışı
+net_li_games	Çalışmayı sürdüren oyun: %s
+net_li_time_ok	Oyun süresi Steam'e ulaştı
+net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
+net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
+net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
+net_li_time_short	Oyun süresini ölçmek için çok kısa
+net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
+net_li_ach_ok	Ulaşan başarım: %s
+net_li_ach_wait	Yoldaki başarım: %s
+net_li_ach_missing	Ulaşmayan başarım: %s
+net_li_ach_unsure	Denetlenemeyen başarım: %s
+net_li_catch_up	Uygulama eksikleri telafi ediyor
+net_li_free	Free Packages bekledi, devam ediyor
+net_close	Tamam
+net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
+net_title	İnternet kesintisi
+net_group	İnternet ve IP adresleri
+net_read	Okundu olarak işaretle
+net_hist	Geçmiş kesintiler
+net_hist_none	Henüz kayıtlı kesinti yok.
+net_hist_count	Kesintiler
+net_hist_total	Toplam çevrimdışı
+net_hist_long	En uzunu
+net_hist_off	PC şu anda hiçbir şey kaydetmiyor. Anahtar, PC programının ayarlarında Önbellek bölümündedir.
+net_hist_all	Tümünü göster
+net_res_good	her şey ulaştı
+net_res_partly	bir şeyler eksikti
+net_res_unsure	denetlenemedi
+net_res_checking	hâlâ karşılaştırılıyor
+net_ip_title	IP adresleri
+net_ip_pc	PC
+net_ip_phone	Bu telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Ağ kablosu
+net_ip_home	Ev ağı
+net_ip_mobile	Mobil veri
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Diğer bağdaştırıcı
+net_ip_public	İnternette
+net_ip_hint	"İnternette", web sitelerinin gördüğü adrestir. VPN ile bu adres kendi bağlantınıza değil VPN sunucusuna aittir. Diğer adresler yalnızca kendi ağınızda geçerlidir. Dokununca adres kopyalanır.
+net_ip_none	bulunamadı
+net_ip_copied	Adres kopyalandı
+net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
+net_ip_share	Bu telefonun adreslerini PC'de göster
+net_old_pc	Bunun için PC programı v5.2.3 veya daha yeni olmalı.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

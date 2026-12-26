@@ -11,6 +11,18 @@ A version that is missing here contains no changes to this program.
 - **“Only at home” or “At home and on the road”:** Cloudflare is no longer a second world next to your Wi-Fi, it comes on top of it. At home everything keeps running over the Wi-Fi.
 - **One QR code instead of two:** the page always shows the one that fits your choice. With “At home and on the road” you scan it once, then the phone switches between Wi-Fi and mailbox by itself.
 
+## [5.2.6] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

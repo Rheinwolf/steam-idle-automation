@@ -11,6 +11,18 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **„Tylko w domu” albo „W domu i poza domem”:** Cloudflare nie jest już drugim światem obok Twojego Wi-Fi, tylko do niego dochodzi. W domu wszystko nadal działa przez Wi-Fi.
 - **Jeden kod QR zamiast dwóch:** strona zawsze pokazuje ten, który pasuje do Twojego wyboru. Przy „W domu i poza domem” skanujesz go raz, potem telefon sam przełącza się między Wi-Fi a skrzynką.
 
+## [5.2.6] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

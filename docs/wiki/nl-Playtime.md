@@ -115,7 +115,13 @@ De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in 
 
 - **Merkt het zelf:** elke 10 minuten vraagt de app Steam naar de eigen uren. De app meldt zich als er twee uur lang niets bijkomt terwijl er spellen draaien, als losse spellen niets krijgen of als app en Steam meer dan 3 uur verschillen. De melding komt in het logboek, op de pc en op de telefoon, daarna volgt het sein veilig.
 - **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
-- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+
+### Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt (5.2.4)
+
+- **Geen “er klopt iets niet” meer:** de struikeldraad noemt elk getroffen spel, met de uren in de app, de uren bij Steam, het verschil ertussen en het moment sinds wanneer Steam niet meer telt. Daaronder staat de waarschijnlijke oorzaak, bijvoorbeeld een internetstoring met tijden, op de pc en op de telefoon.
+- **Repareren met één tik:** “Spel herstarten” sluit het spel af, start het opnieuw en haalt de ontbrekende tijd in. Met “Vanzelf repareren” doet de app dat alleen, hooguit twee keer per spel; daarna zegt ze wat er nog meer helpt. Beide kun je uitzetten, en de pagina toont wat er gerepareerd is en of Steam weer telt.
+- **Eerder alarm:** een update van de app laat het wachten niet meer opnieuw beginnen. Bij een al beëindigd spel zijn 30 ontbrekende minuten genoeg voor een melding in plaats van drie uur. Beide grenzen staan in de instellingen.
 
 ## Internetstoring: doordraaien, daarna vergelijken (4.8.9)
 

@@ -123,7 +123,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `tripwire_confirm` | 3 | Czujka – Kontrole z rzędu do alarmu (1–20, zalecane 3) |
 | `tripwire_repeat_hours` | 24 | Czujka – Przypomnij o tym samym problemie po … godzinach (0 = nigdy, zalecane 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | wł. / wł. / wł. / wł. | Czujka – Ucz się, jak późno zwykle zgłasza Steam, i w razie potrzeby czekaj dłużej (zalecane) / Powiadom też, gdy znów jest dobrze / Wiadomość na tym komputerze / Wiadomość na telefonie |
-| `tripwire_action` | `notify` (`restart`) | Czujka – Gdy pojedyncze gry nie dostają czasu: `notify` = Tylko powiadom (zalecane), `restart` = Powiadom i raz uruchom te gry ponownie |
+| `tripwire_restart` | wł. | Czujka – Zamknij i uruchom ponownie grę, której Steam już nie liczy (5.2.4) |
+| `tripwire_catch_up` | wł. | Czujka – Nadrabiaj czas, którego brakuje w Steam (5.2.4) |
+| `tripwire_tries` | 2 | Czujka – Próby na grę, zanim aplikacja się podda (5.2.4) |
+| `tripwire_done_minutes` | 30 | Czujka – Zakończone gry: dozwolona różnica w minutach (5.2.4) |
 | `tripwire_ignore` | puste | Czujka – Nigdy nie sprawdzaj tych gier (AppID po przecinku) |
 | `dice_state` | `any` | W co dziś zagram? – Które gry (5.1.8): `any` = wszystkie, `new` = nigdy naprawdę niegrane, `started` = zaczęte, `forgotten` = zapomniane |
 | `dice_players` | `any` | W co dziś zagram? – Kto gra: `any` = obojętnie, `solo` = samemu, `coop` = razem (kooperacja), `couch` = na jednej kanapie, `multi` = wieloosobowe |

@@ -211,7 +211,9 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
            "known": {"left_out": 412 /* 5.1.1: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
            "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 4.8.7: what Steam Ladder knows; null = off
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
-  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
+  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
+               /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
+               "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
@@ -224,6 +226,17 @@ once a minute and stop counting after ten minutes without an answer. A page that
 <https://steamladder.com/> (a condition of their API).
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
+
+Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing minutes, `wait_minutes` how long the PC waits for Steam before an alarm. One entry of `cases` for every game that is wrong, all numbers in minutes, times in Unix seconds:
+
+```jsonc
+{"appid": 1492610, "name": "…", "kind": "diff", "running": false, "app": 1566, "steam": 1355, "missing": 211,   // missing < 0: Steam has more
+ "stopped": 1798273965,                              // since when Steam does not count, 0 = unknown
+ "why": "outage", "outage": [1798273860, 1798274000], // or "one" (only this game), "all" (no game at all), "ahead"; outage may be null
+ "tries": 0, "can_fix": true, "next": "auto"}         // what comes next: "auto" the PC repairs it, "you" a person has to, "gave_up", "" nothing
+```
+
+`unknown` names running games Steam gives no number for. `fixed` lists the last repairs: `{"appid", "name", "minutes", "at", "restart", "ok"}`, with `ok` as soon as Steam counts again. `auto` says what the PC does by itself. Offer only what `actions` names.
 
 `GET /api/v1/game?appid=N`
 
@@ -367,6 +380,10 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
+| `tripwire_fix` (5.2.4) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
+| `tripwire_check` (5.2.4) | – | asks Steam right now |
+| `tripwire_auto` (5.2.4) | `"value": true` | the PC repairs by itself, or no longer |
+| `tripwire_ignore` (5.2.4) | `"appid": 440` | never check this game again |
 | `boom_arm`, `boom_start`, `boom_cancel`, `boom_stop`, `boom_seen` | see "Self-destruct mode" | the whole library at once (5.0.4) |
 | `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
 
@@ -404,7 +421,7 @@ POST /api/v1/phones
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
 A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
-app does so since 5.1.1). A name given on the PC (`alias`) stays in front.
+app does so since 5.1.1, the Android app since 5.2.5). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. A name given on the PC (`alias`) stays in front.
 Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 
@@ -413,14 +430,29 @@ working with the shared code and has the rights of `remote_new_role`.
 
 | Request to `/api/v1/phones` | Who | What it does |
 | --- | --- | --- |
-| `GET` | admin | `{"phones": […], "shared": {…}, "me": "<id>", "max": 32}` |
+| `GET` | admin | `{"phones": […], "shared": {…}, "me": "<id>", "max": 32, "invite": {…}}` |
 | `{"do": "leave"}` | every phone with its own key | signs this phone off |
 | `{"do": "rename", "id", "name"}` | admin | another name; an empty one brings the phone's own back |
 | `{"do": "role", "id", "role"}` | admin | other rights |
 | `{"do": "remove", "id"}` | admin | signs that phone off; the ID `shared` renews the shared code |
+| `{"do": "invite", "role", "minutes", "count"}` (5.2.6) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
+| `{"do": "invite_end"}` (5.2.6) | admin | makes the invitation invalid |
 
 A phone in the list: `{"id", "name", "own_name", "model", "os", "app", "role", "paired", "seen", "way"}`. `seen` and `paired`
 are Unix times, `way` is how it came last. `shared` stands for browsers and older apps that use the shared code.
+
+**Letting another phone in** (5.2.6): `invite` lets an admin phone pair another one while nobody is at the PC. `role` is `read` or `control`,
+never `admin` (`400`, `invalid`), so a photo of the QR code makes nobody an admin; `minutes` is 1 to 1440 and `count` 1 to 32. What is left out
+comes from the settings of the PC. The answer is `{"ok": true, "invite": {…}}`, the same object that `GET` has:
+
+```jsonc
+{"why": "", "link": "https://<mailbox>/#a=<access>&i=<key>", "role": "read", "until": 1766760000, "left": 1, "minutes": 10, "count": 1}
+```
+
+`link` goes into the QR code and is empty while there is no invitation; `left` is how many phones it still lets in, `minutes` and `count` are
+what the PC would take by itself. `why` is the reason why there can be none, for example no mailbox; `invite` then answers `409` with
+`"code": "road"`. There is one invitation at a time, no matter who made it. It is void as soon as the phone that made it is signed off or no
+admin any more. An older PC sends no `invite` at all, so hide the button there.
 
 Signing a phone off, or taking rights away from it, also renews the shared code where the phone could use it to get back in.
 Phones with a key of their own do not notice.
@@ -583,7 +615,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### Pairing from anywhere (5.1.0)
 
-*Settings → Phone remote → At home and on the road*, or `steam-idle relay pair`, makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 5.2.6, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
 
 ```
 https://<mailbox>/#a=<access>&i=<key>

@@ -8,6 +8,24 @@ L'app mobile partage le numéro de version des programmes PC et est reconstruite
 
 Aucun changement propre. Cette version ne modifie que l'application de bureau.
 
+## [5.2.6] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.2.5] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`mobile/android-native/app/src/test`)
+
+## [5.2.4] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.2.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

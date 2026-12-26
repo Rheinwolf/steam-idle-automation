@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 /// All phones of this PC (v4.9.5). Only an admin phone gets here, and only an admin phone gets an answer.
@@ -21,6 +22,7 @@ struct FleetView: View {
                     Label(model.fleetError, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Sia.warn).listRowBackground(RowBackground())
                 }
                 if let fleet = model.fleet {
+                    if let invite = fleet.invite { InviteSection(invite: invite) }
                     ForEach(fleet.phones) { phone($0) }
                     if let shared = fleet.shared {
                         Section(t("fleet_shared")) {
@@ -54,7 +56,7 @@ struct FleetView: View {
             }
         }
         .presentationBackground(.ultraThinMaterial)
-        .task { while !Task.isCancelled { await model.loadFleet(); try? await Task.sleep(for: .seconds(10)) } }
+        .task { while !Task.isCancelled { await model.loadFleet(); try? await Task.sleep(for: .seconds(model.fleet?.invite?.waiting == true ? 3 : 10)) } }
         .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
     }
 
@@ -84,6 +86,78 @@ struct FleetView: View {
         if p.seen <= 0 { return t("fleet_never") }
         let way = ["home": t("fleet_way_home"), "tailscale": "Tailscale", "cloudflare": "Cloudflare"][p.way] ?? t("fleet_way_other")
         return t("fleet_seen", Date(timeIntervalSince1970: TimeInterval(p.seen)).formatted(date: .abbreviated, time: .shortened), way)
+    }
+}
+
+/// Lets another phone in, from anywhere (v5.2.6): first how, then the QR code for it.
+private struct InviteSection: View {
+    @Environment(AppModel.self) private var model
+    let invite: Invitation
+    @State private var role: String?
+    @State private var minutes: Int?
+    @State private var count: Int?
+    @State private var busy = false
+
+    var body: some View {
+        Section(t("fleet_add")) {
+            if invite.waiting {
+                QRCodeView(text: invite.link).frame(maxWidth: 300).frame(maxWidth: .infinity)
+                Text(t("fleet_add_left", Date(timeIntervalSince1970: TimeInterval(invite.until)).formatted(date: .omitted, time: .shortened), "\(invite.left)"))
+                Text(t("fleet_add_scan")).font(.footnote).foregroundStyle(.secondary)
+                LabeledContent(t("fleet_add_role"), value: t("fleet_role_\(invite.role)"))
+                ShareLink(item: invite.link) { Label(t("fleet_add_send"), systemImage: "square.and.arrow.up") }
+                Button(t("fleet_add_end"), role: .destructive) { run { await model.endInvite() } }.disabled(busy)
+            } else {
+                Text(t(invite.link.isEmpty ? "fleet_add_hint" : "fleet_add_used")).font(.footnote).foregroundStyle(.secondary)
+                if invite.why.isEmpty {
+                    Picker(t("fleet_add_role"), selection: Binding(get: { role ?? invite.role }, set: { role = $0 })) {
+                        ForEach(["read", "control"], id: \.self) { Text(t("fleet_role_\($0)")).tag($0) }
+                    }
+                    numbers("fleet_add_minutes", [5, 10, 30, 60, 240, 1440], $minutes, invite.minutes)
+                    numbers("fleet_add_count", [1, 2, 3, 5, 10], $count, invite.count)
+                    Button { run { await model.invite(role: role ?? invite.role, minutes: minutes ?? invite.minutes, count: count ?? invite.count) } } label: {
+                        Label(t("fleet_add_go"), systemImage: "qrcode")
+                    }
+                    .disabled(busy)
+                } else {
+                    Label(invite.why, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Sia.warn)
+                }
+            }
+        }
+        .listRowBackground(RowBackground())
+    }
+
+    private func numbers(_ title: String, _ all: [Int], _ chosen: Binding<Int?>, _ normal: Int) -> some View {
+        let now = chosen.wrappedValue ?? normal
+        return Picker(t(title), selection: Binding(get: { now }, set: { chosen.wrappedValue = $0 })) {
+            ForEach(Set(all + [now]).sorted(), id: \.self) { Text($0.formatted()).tag($0) }
+        }
+    }
+
+    private func run(_ work: @escaping () async -> Void) {
+        busy = true
+        Task { await work(); busy = false }
+    }
+}
+
+/// Dark on white in every theme, with the white border that cameras want.
+struct QRCodeView: View {
+    let text: String
+
+    static func picture(_ text: String) -> CGImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(text.utf8)
+        filter.correctionLevel = "M"
+        guard let image = filter.outputImage else { return nil }
+        return CIContext().createCGImage(image, from: image.extent)
+    }
+
+    var body: some View {
+        if let picture = Self.picture(text) {
+            Image(decorative: picture, scale: 1).interpolation(.none).resizable().scaledToFit()
+                .padding(16).background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .accessibilityElement().accessibilityLabel(t("fleet_add"))
+        }
     }
 }
 

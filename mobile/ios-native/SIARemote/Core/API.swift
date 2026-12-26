@@ -227,9 +227,11 @@ final class API: @unchecked Sendable {
     // MARK: - the phones of the PC (v4.9.5)
 
     /// Only an admin phone gets them.
-    func phones() async throws -> Fleet {
-        let j = try await call("GET", "phones"), shared = Paired(J.m(j["shared"]))
-        return Fleet(phones: J.ml(j["phones"]).map(Paired.init), shared: shared.seen > 0 ? shared : nil)
+    func phones() async throws -> Fleet { Fleet(try await call("GET", "phones")) }
+
+    /// A QR code that lets another phone in, only for an admin phone (PC v5.2.6+). The one before is void.
+    func invite(role: String, minutes: Int, count: Int) async throws -> Invitation {
+        Invitation(J.m(try await call("POST", "phones", body: ["do": "invite", "role": role, "minutes": minutes, "count": count])["invite"]))
     }
 
     /// `rename`, `role` or `remove` another phone, `leave` with this one.
@@ -245,7 +247,7 @@ final class API: @unchecked Sendable {
 
     private static func facts() async -> JSON {
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        let (name, kind, system) = await MainActor.run { (PhoneName.now(), PhoneName.model, UIDevice.current.systemName) }
+        let (name, kind, system) = await MainActor.run { (PhoneName.now(), PhoneName.shown(Store.shared.loadPrefs(), PhoneName.model), UIDevice.current.systemName) }
         return ["name": name, "model": kind, "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version]
     }
 

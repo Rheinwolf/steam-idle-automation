@@ -460,6 +460,9 @@ steam-idle serve playtime
 | 5.2.1 | Telefoon-app: Het logboek breekt niet meer af tijdens het laden | ✅ |
 | 5.2.2 | Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen | ✅ |
 | 5.2.3 | Internetstoringen afvinken, later terugkijken en alle IP-adressen zien | ✅ |
+| 5.2.4 | Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt | ✅ |
+| 5.2.5 | Telefoon-app: Android-telefoons tonen hun model | ✅ |
+| 5.2.6 | Een telefoon kan een andere telefoon koppelen | ✅ |
 | 5.2.7 | Telefoonbediening: alles op één overzichtelijke pagina, met één QR-code | ✅ |
 
 ## Community

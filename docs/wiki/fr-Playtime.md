@@ -115,7 +115,13 @@ Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seul
 
 - **Elle le remarque seule :** toutes les 10 minutes, l'application demande à Steam ses propres heures. Elle prévient si rien ne s'ajoute pendant deux heures alors que des jeux tournent, si certains jeux sont oubliés ou si l'écart avec Steam dépasse 3 heures. Le message arrive dans le journal, sur le PC et sur le téléphone, puis la fin d'alerte.
 - **Presque pas de fausses alertes :** Steam répond souvent en retard. Seul le vrai temps de marche compte, il faut plusieurs contrôles suspects d'affilée, une pause, un PC en veille ou des réponses manquantes de Steam relancent l'attente, et l'application apprend le retard habituel de Steam.
-- **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». Si vous le souhaitez, l'application relance une fois un jeu muet. La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
+- **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
+
+### Fil d'alerte : combien il manque, pourquoi, et comment réparer (5.2.4)
+
+- **Fini le « quelque chose ne va pas » :** le fil d'alerte nomme chaque jeu concerné, avec les heures dans l'application, les heures chez Steam, l'écart entre les deux et le moment depuis lequel Steam ne compte plus. En dessous figure la cause probable, par exemple une coupure d'internet avec ses horaires, sur le PC et sur le téléphone.
+- **Réparer d'un seul geste :** « Relancer le jeu » ferme le jeu, le relance et rattrape le temps manquant. Avec « Réparer automatiquement », l'application le fait seule, au plus deux fois par jeu ; ensuite, elle dit ce qui peut encore aider. Les deux peuvent être désactivés, et la page montre ce qui a été réparé et si Steam compte à nouveau.
+- **Alerte plus tôt :** une mise à jour de l'application ne relance plus l'attente depuis le début. Pour un jeu déjà terminé, 30 minutes manquantes suffisent pour une alerte au lieu de trois heures. Les deux limites se trouvent dans les réglages.
 
 ## Panne d'internet : continuer, puis comparer (4.8.9)
 

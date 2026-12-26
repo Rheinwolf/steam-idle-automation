@@ -531,27 +531,6 @@ live_update	Progreso en directo
 live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
 wallpaper	Colores del fondo de pantalla
 scheme_system	Como el móvil
-fleet_role_read	Solo ver
-fleet_role_control	Controlar
-fleet_role_admin	Admin
-fleet_roles	Solo ver: lo ve todo, no cambia nada. Controlar: inicia y detiene cosas en este PC. Admin: además puede gestionar los otros móviles.
-fleet_shared	Navegador o app antigua (código común)
-fleet_seen	Visto por última vez %1$s · %2$s
-fleet_never	Aún no visto
-fleet_rename	Cambiar nombre
-fleet_name	Nombre de este móvil
-fleet_remove	Desvincular
-fleet_remove_ask	¿Desvincular %1$s? Queda fuera al instante, también fuera de casa. Los demás móviles siguen. El código de vinculación cambia, así que los navegadores y las apps antiguas necesitan el nuevo.
-fleet_shared_ask	¿Renovar el código común? Los navegadores y las apps antiguas necesitarán el nuevo. Los móviles con llave propia siguen.
-fleet_removed	%1$s está desvinculado.
-fleet_admin_ask	¿Hacer admin a %1$s? Podrá desvincular otros móviles y cambiar sus permisos.
-fleet_way_home	Wi-Fi (en casa)
-fleet_way_other	otra red
-fleet_out_title	Este móvil fue desvinculado
-fleet_out_text	%1$s ya no deja entrar a este móvil. No se ha roto nada: vincúlalo de nuevo cuando quieras o quita el PC aquí.
-fleet_title	Gestionar móviles
-fleet_mine	Permisos de este móvil
-fleet_me	este móvil
 ch_title	Mensajería
 ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
 ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.
@@ -623,61 +602,6 @@ ch_day_1	1 día
 ch_shut	El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se ha perdido nada.
 chat_shots	Sin capturas de pantalla de los chats
 chat_shade	Ocultar los chats en el selector de apps
-net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
-net_state_offline	Sin internet desde hace %s. Los juegos siguen.
-net_good	El PC estuvo sin conexión, pero todo bien
-net_good_sub	Los juegos ni se enteraron.
-net_partly	El PC estuvo sin conexión y Steam se perdió algo
-net_partly_sub	Steam parpadeó. La aplicación no.
-net_unsure	El PC estuvo sin conexión y Steam no dice nada
-net_unsure_sub	No se pudo comprobar todo.
-net_off_for	Sin conexión durante %s
-net_li_games	Juegos que siguieron: %s
-net_li_time_ok	El tiempo de juego llegó a Steam
-net_li_time_wait	Tiempo que Steam aún no ha confirmado, juegos: %s
-net_li_time_missing	Tiempo de juego que no llegó, minutos: %s
-net_li_time_unsure	Tiempo de juego sin poder comprobar, juegos: %s
-net_li_time_short	Demasiado corto para medir el tiempo de juego
-net_li_time_nokey	Tiempo de juego sin comprobar: falta la clave de Steam Web API
-net_li_ach_ok	Logros que llegaron: %s
-net_li_ach_wait	Logros aún en camino: %s
-net_li_ach_missing	Logros que no llegaron: %s
-net_li_ach_unsure	Logros sin poder comprobar: %s
-net_li_catch_up	La aplicación recupera lo que falta
-net_li_free	Free Packages esperó y continúa
-net_close	Entendido
-net_checking	El PC estuvo sin conexión. Comparando con Steam…
-net_title	Corte de internet
-net_group	Internet y direcciones IP
-net_read	Marcar como leído
-net_hist	Cortes anteriores
-net_hist_none	Todavía no hay cortes anotados.
-net_hist_count	Cortes
-net_hist_total	Sin conexión en total
-net_hist_long	El más largo
-net_hist_off	El PC no anota nada ahora mismo. El interruptor está en los ajustes del programa del PC, en Caché.
-net_hist_all	Mostrar todo
-net_res_good	llegó todo
-net_res_partly	faltó algo
-net_res_unsure	no se pudo comprobar
-net_res_checking	aún se está comparando
-net_ip_title	Direcciones IP
-net_ip_pc	PC
-net_ip_phone	Este móvil
-net_ip_wifi	Wi-Fi
-net_ip_lan	Cable de red
-net_ip_home	Red doméstica
-net_ip_mobile	Datos móviles
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Otro adaptador
-net_ip_public	En internet
-net_ip_hint	«En internet» es la dirección que ven las páginas web. Con una VPN pertenece al servidor VPN y no a la conexión propia. Las demás direcciones solo valen en la red propia. Al tocar una dirección se copia.
-net_ip_none	no encontrada
-net_ip_copied	Dirección copiada
-net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
-net_ip_share	Mostrar las direcciones de este móvil en el PC
-net_old_pc	Para esto el programa del PC necesita la v5.2.3 o posterior.
 boom_name	Modo autodestrucción
 boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
 boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.
@@ -700,6 +624,7 @@ name_title	Nombre de este dispositivo
 name_auto	Automático: nombre de Ajustes o, si no, el modelo
 name_model	Siempre el modelo
 name_own	Un nombre propio
+name_maker	Mostrar el fabricante antes del modelo
 name_hint	Así aparece este dispositivo en el PC. Un nombre puesto en el PC tiene prioridad.
 name_sys	Nombre de Ajustes
 name_none	aún desconocido
@@ -779,6 +704,122 @@ rv_rp_none	Steam no da ningún Replay de este año. O no existe, o Steam no se l
 rv_rp_network	Ahora no se puede contactar con Steam. Inténtalo más tarde.
 rv_rp_changed	Steam ha respondido de una forma que la app no entiende. El botón de abajo abre la página de Steam.
 rv_rp_open	Abrir Steam Replay
+tw_missing	A Steam le faltan %s
+tw_count_app	En la aplicación
+tw_count_steam	En Steam
+tw_offset	Diferencia
+tw_since	Steam dejó de contar
+tw_why	Causa probable
+tw_why_outage	No hubo internet de %1$s a %2$s. El juego siguió en marcha, pero desde entonces probablemente ya no llega a Steam.
+tw_why_one	Steam cuenta los demás juegos, pero no este. Probablemente perdió la conexión con Steam.
+tw_why_all	Steam no cuenta ninguno de los juegos en marcha. O Steam va muy retrasado, o Steam en el PC no tiene conexión.
+tw_why_ahead	Steam tiene más de lo que muestra la aplicación. No se ha perdido nada, solo hay que recargar la biblioteca.
+tw_what	Qué ayuda
+tw_help_auto	La aplicación cierra el juego, lo inicia de nuevo y recupera el tiempo que falta. Lo hace sola.
+tw_help_you	Cerrar el juego e iniciarlo de nuevo una vez. El botón lo hace y recupera el tiempo que falta.
+tw_help_ended	El juego ya ha terminado. La aplicación puede volver a ejecutarlo justo el tiempo que falta.
+tw_help_tried	Reparado %1$s×. Ahora espera el próximo dato de Steam, que puede tardar hasta %2$s.
+tw_help_gave_up	%s intentos no han servido. Cierra Steam por completo en el PC, ábrelo de nuevo e inténtalo otra vez aquí.
+tw_fix	Reiniciar el juego
+tw_fix_ended	Recuperar el tiempo
+tw_fix_all	Reparar todo
+tw_never	No comprobar nunca este juego
+tw_auto	Reparar automáticamente
+tw_fixed	Reparado hace poco
+tw_fixed_restart	reiniciado
+tw_fixed_time	recupera %s
+tw_fixed_ok	Steam vuelve a contar
+tw_fixed_wait	esperando a Steam
+tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
+tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
+tw_check	Comprobar ahora
+fleet_role_read	Solo ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Solo ver: lo ve todo, no cambia nada. Controlar: inicia y detiene cosas en este PC. Admin: además puede gestionar los otros móviles.
+fleet_shared	Navegador o app antigua (código común)
+fleet_seen	Visto por última vez %1$s · %2$s
+fleet_never	Aún no visto
+fleet_rename	Cambiar nombre
+fleet_name	Nombre de este móvil
+fleet_remove	Desvincular
+fleet_remove_ask	¿Desvincular %1$s? Queda fuera al instante, también fuera de casa. Los demás móviles siguen. El código de vinculación cambia, así que los navegadores y las apps antiguas necesitan el nuevo.
+fleet_shared_ask	¿Renovar el código común? Los navegadores y las apps antiguas necesitarán el nuevo. Los móviles con llave propia siguen.
+fleet_removed	%1$s está desvinculado.
+fleet_admin_ask	¿Hacer admin a %1$s? Podrá desvincular otros móviles y cambiar sus permisos.
+fleet_way_home	Wi-Fi (en casa)
+fleet_way_other	otra red
+fleet_add_left	Válido hasta las %1$s. Móviles que aún deja entrar: %2$s.
+fleet_add_used	El móvil está vinculado. Este código QR ya no deja entrar a nadie más.
+fleet_add_end	Anular este código QR
+fleet_out_title	Este móvil fue desvinculado
+fleet_out_text	%1$s ya no deja entrar a este móvil. No se ha roto nada: vincúlalo de nuevo cuando quieras o quita el PC aquí.
+fleet_title	Gestionar móviles
+fleet_mine	Permisos de este móvil
+fleet_me	este móvil
+fleet_add	Vincular otro móvil
+fleet_add_hint	Este móvil crea un código QR que deja entrar a otro, desde cualquier lugar por tu buzón de Cloudflare. No hace falta nadie delante del PC. Después puedes hacer admin al móvil nuevo en la lista de abajo.
+fleet_add_scan	En el otro móvil: abre esta app, toca «Añadir PC» y escanea este código QR. Si no está a tu lado, envíale el enlace, que se pega allí. Dáselo solo a gente de confianza, porque deja entrar a un móvil.
+fleet_add_role	Permisos del móvil nuevo
+fleet_add_minutes	Validez (minutos)
+fleet_add_count	Móviles que deja entrar
+fleet_add_go	Crear código QR
+fleet_add_send	Enviar enlace
+net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
+net_state_offline	Sin internet desde hace %s. Los juegos siguen.
+net_good	El PC estuvo sin conexión, pero todo bien
+net_good_sub	Los juegos ni se enteraron.
+net_partly	El PC estuvo sin conexión y Steam se perdió algo
+net_partly_sub	Steam parpadeó. La aplicación no.
+net_unsure	El PC estuvo sin conexión y Steam no dice nada
+net_unsure_sub	No se pudo comprobar todo.
+net_off_for	Sin conexión durante %s
+net_li_games	Juegos que siguieron: %s
+net_li_time_ok	El tiempo de juego llegó a Steam
+net_li_time_wait	Tiempo que Steam aún no ha confirmado, juegos: %s
+net_li_time_missing	Tiempo de juego que no llegó, minutos: %s
+net_li_time_unsure	Tiempo de juego sin poder comprobar, juegos: %s
+net_li_time_short	Demasiado corto para medir el tiempo de juego
+net_li_time_nokey	Tiempo de juego sin comprobar: falta la clave de Steam Web API
+net_li_ach_ok	Logros que llegaron: %s
+net_li_ach_wait	Logros aún en camino: %s
+net_li_ach_missing	Logros que no llegaron: %s
+net_li_ach_unsure	Logros sin poder comprobar: %s
+net_li_catch_up	La aplicación recupera lo que falta
+net_li_free	Free Packages esperó y continúa
+net_close	Entendido
+net_checking	El PC estuvo sin conexión. Comparando con Steam…
+net_title	Corte de internet
+net_group	Internet y direcciones IP
+net_read	Marcar como leído
+net_hist	Cortes anteriores
+net_hist_none	Todavía no hay cortes anotados.
+net_hist_count	Cortes
+net_hist_total	Sin conexión en total
+net_hist_long	El más largo
+net_hist_off	El PC no anota nada ahora mismo. El interruptor está en los ajustes del programa del PC, en Caché.
+net_hist_all	Mostrar todo
+net_res_good	llegó todo
+net_res_partly	faltó algo
+net_res_unsure	no se pudo comprobar
+net_res_checking	aún se está comparando
+net_ip_title	Direcciones IP
+net_ip_pc	PC
+net_ip_phone	Este móvil
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cable de red
+net_ip_home	Red doméstica
+net_ip_mobile	Datos móviles
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Otro adaptador
+net_ip_public	En internet
+net_ip_hint	«En internet» es la dirección que ven las páginas web. Con una VPN pertenece al servidor VPN y no a la conexión propia. Las demás direcciones solo valen en la red propia. Al tocar una dirección se copia.
+net_ip_none	no encontrada
+net_ip_copied	Dirección copiada
+net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
+net_ip_share	Mostrar las direcciones de este móvil en el PC
+net_old_pc	Para esto el programa del PC necesita la v5.2.3 o posterior.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

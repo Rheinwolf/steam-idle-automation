@@ -8,6 +8,29 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Dodano – Telefon może sparować kolejny telefon
+- **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
+- **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
+- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 5.1.0 lub nowszej.
+
+## [5.2.5] – 2026-12-26
+
+### Dodano – Aplikacja na telefon: Telefony z Androidem pokazują swój model
+- **„Galaxy S24 Ultra” zamiast „SM-S928B”:** na liście telefonów telefon z Androidem sam pojawia się teraz pod nazwą modelu, pod którą jest sprzedawany. Aplikacja zawiera w tym celu ponad 12 000 telefonów i tabletów z publicznej listy Google, niczego nie szuka w internecie.
+- **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
+- **Z producentem, jeśli chcesz:** nowy przełącznik zmienia „Pixel 8” w „Google Pixel 8”, a „iPhone 17 Pro” w „Apple iPhone 17 Pro”. Jest na Androidzie i na iPhonie, na początku wyłączony.
+- **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
+- **Dwa teksty znów mają miejsce:** na iPhonie tytuł „Internet i adresy IP” nie jest już ucinany, a w ustawieniach na Androidzie nazwa komputera nie stoi już litera pod literą.
+
+## [5.2.4] – 2026-12-26
+
+### Dodano – Czujka: ile brakuje, dlaczego i jak to naprawić
+- **Koniec z „coś się nie zgadza”:** czujka wymienia każdą dotkniętą grę, z godzinami w aplikacji, godzinami w Steam, różnicą między nimi i chwilą, od której Steam już nie liczy. Poniżej jest prawdopodobna przyczyna, na przykład przerwa w internecie z godzinami, na komputerze i na telefonie.
+- **Naprawa jednym dotknięciem:** „Uruchom grę ponownie” zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Z opcją „Naprawiaj automatycznie” aplikacja robi to sama, najwyżej dwa razy na grę; potem mówi, co jeszcze pomaga. Jedno i drugie można wyłączyć, a strona pokazuje, co naprawiono i czy Steam znów liczy.
+- **Wcześniejszy alarm:** aktualizacja aplikacji nie rozpoczyna już czekania od nowa. Przy zakończonej grze wystarczy 30 brakujących minut zamiast trzech godzin. Obie granice są w ustawieniach.
+
 ## [5.2.3] – 2026-12-26
 
 ### Dodano – Odhaczanie awarii internetu, ich historia i wszystkie adresy IP

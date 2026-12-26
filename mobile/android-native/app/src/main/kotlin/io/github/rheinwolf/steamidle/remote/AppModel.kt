@@ -21,6 +21,7 @@ import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
+import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
@@ -39,6 +40,7 @@ import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.TooNew
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
@@ -151,7 +153,7 @@ class AppModel(
     fun set(p: Prefs, sync: Boolean = true) {
         if (p == prefs) return
         if (p.road != prefs.road) Api.forgetWays()
-        Api.roadMode = p.road
+        Api.use(p)
         prefs = p
         viewModelScope.launch(disk) { store.save(p); if (sync) phone.sync() }
     }
@@ -223,7 +225,7 @@ class AppModel(
             val fresh = ping?.version != s.version // first contact, or the PC program was updated
             if (fresh) loadPing(pc)
             val p = ping
-            if (p != null && (fresh || pc.own && s.me?.road != pc.road)) current?.let { settle(it, p, s) }
+            if (p != null && (fresh || pc.own && (s.me?.road != pc.road || pc.told != Api.line()))) current?.let { settle(it, p, s) }
             tellAddresses()
         } catch (e: ApiError) {
             if (openId == pc.id) failed(e)
@@ -254,7 +256,7 @@ class AppModel(
     private suspend fun settle(pc: Pc, p: Ping, s: Status) { try { api(pc).settle(p, s) } catch (e: ApiError) { if (e is SignedOut) failed(e) } }
 
     // ---- the other phones, for an admin phone ----
-    var fleet by mutableStateOf<Pair<List<Paired>, Paired?>?>(null); private set
+    var fleet by mutableStateOf<Fleet?>(null); private set
     var fleetError by mutableStateOf(""); private set
 
     suspend fun loadFleet() {
@@ -274,6 +276,19 @@ class AppModel(
             if (what == "remove" && phone.id != "shared") message = t("fleet_removed", phone.name)
         } catch (e: ApiError) {
             message = reason(e)
+        }
+        loadFleet()
+    }
+
+    suspend fun invite(role: String, minutes: Int, count: Int) = inviting { val i = it.invite(role, minutes, count); fleet = fleet?.copy(invite = i) }
+    suspend fun endInvite() = inviting { it.manage("invite_end") }
+
+    private suspend fun inviting(work: suspend (Api) -> Unit) {
+        val pc = current ?: return
+        try {
+            work(api(pc))
+        } catch (e: ApiError) {
+            if (openId == pc.id) message = reason(e)
         }
         loadFleet()
     }
@@ -466,7 +481,7 @@ class AppModel(
     private suspend fun share(pc: Pc, way: Reach?) {
         if (prefs.pingId.isEmpty()) set(prefs.copy(pingId = (1..8).map { ('a'..'z').random() }.joinToString("")), sync = false)
         while (unsent.size > 20) unsent.removeFirst()
-        fun me() = JSONObject().put("phone", prefs.pingId).put("name", "Android").put("way", way?.api.orEmpty())
+        fun me() = JSONObject().put("phone", prefs.pingId).put("name", ThisPhone.name).put("way", way?.api.orEmpty())
         val rounds = if (prefs.pingBoth) prefs.pingCount else 0
         val times = ArrayList<Double>()
         try {
@@ -694,7 +709,7 @@ class AppModel(
     init {
         viewModelScope.launch {
             withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
-            Api.roadMode = prefs.road
+            Api.use(prefs)
             loaded = true
             startPc?.let { open(it) }
             if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }

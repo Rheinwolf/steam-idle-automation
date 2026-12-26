@@ -133,6 +133,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Welk apparaat heeft welk IP:** dezelfde pagina noemt de adressen van de pc en van je telefoons: thuisnetwerk, mobiel netwerk, VPN en het adres dat het internet ziet, met het land. Tikken kopieert. Het adres op het internet komt van Cloudflare; dat kan uit.
 - **Cloudflare blijft Cloudflare:** de telefoon-app zei soms “thuisnetwerk” terwijl ze via Cloudflare verbonden was. Ze hield “nog niet bekend” voor “thuis”. Nu toont ze de weg die het laatste antwoord echt nam, en niets zolang er geen was.
 
+### Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt (5.2.4)
+
+- **Geen “er klopt iets niet” meer:** de struikeldraad noemt elk getroffen spel, met de uren in de app, de uren bij Steam, het verschil ertussen en het moment sinds wanneer Steam niet meer telt. Daaronder staat de waarschijnlijke oorzaak, bijvoorbeeld een internetstoring met tijden, op de pc en op de telefoon.
+- **Repareren met één tik:** “Spel herstarten” sluit het spel af, start het opnieuw en haalt de ontbrekende tijd in. Met “Vanzelf repareren” doet de app dat alleen, hooguit twee keer per spel; daarna zegt ze wat er nog meer helpt. Beide kun je uitzetten, en de pagina toont wat er gerepareerd is en of Steam weer telt.
+- **Eerder alarm:** een update van de app laat het wachten niet meer opnieuw beginnen. Bij een al beëindigd spel zijn 30 ontbrekende minuten genoeg voor een melding in plaats van drie uur. Beide grenzen staan in de instellingen.
+
 ## De Android-app werkt zichzelf bij (4.9.0)
 
 - **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.
@@ -161,6 +167,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.
 - **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
 - **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
+
+### Android-telefoons tonen hun model (5.2.5)
+
+- **“Galaxy S24 Ultra” in plaats van “SM-S928B”:** in de lijst met telefoons staat een Android-telefoon nu vanzelf onder de modelnaam waaronder hij wordt verkocht. De app brengt daarvoor meer dan 12.000 telefoons en tablets uit de openbare lijst van Google mee, er wordt niets online opgezocht.
+- **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
+- **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
+- **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
 
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
 
@@ -275,6 +288,12 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **Een uitnodiging, geen loper:** de QR-code laat één telefoon binnen, 10 minuten lang, en kan verder niets. Beide getallen zijn in te stellen. De gedeelde koppelcode staat er niet in. De telefoon krijgt meteen een eigen sleutel, dus u kunt hem rechten geven en afmelden zoals elke andere.
 - **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
 - **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.
+
+### Een telefoon kan een andere telefoon koppelen (5.2.6)
+
+- **Niemand hoeft bij de pc te zitten:** een telefoon met beheerdersrechten toont een QR-code onder *Telefoons beheren → Nog een telefoon koppelen*. De andere telefoon scant hem, of je stuurt hem als link. Dat werkt overal vandaan, via je eigen Cloudflare-postbus.
+- **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
+- **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
 
 ### De andere weg: Tailscale (VPN)
 

@@ -123,7 +123,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `tripwire_confirm` | 3 | Struikeldraad – Controles op rij tot de melding (1–20, aanbevolen 3) |
 | `tripwire_repeat_hours` | 24 | Struikeldraad – Na … uur opnieuw aan hetzelfde probleem herinneren (0 = nooit, aanbevolen 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
-| `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
+| `tripwire_restart` | aan | Struikeldraad – Een spel dat Steam niet meer telt sluiten en herstarten (5.2.4) |
+| `tripwire_catch_up` | aan | Struikeldraad – Tijd inhalen die bij Steam ontbreekt (5.2.4) |
+| `tripwire_tries` | 2 | Struikeldraad – Pogingen per spel voordat de app opgeeft (5.2.4) |
+| `tripwire_done_minutes` | 30 | Struikeldraad – Afgesloten spellen: toegestaan verschil in minuten (5.2.4) |
 | `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
 | `dice_state` | `any` | Wat speel ik vandaag? – Welke games (5.1.8): `any` = alle, `new` = nooit echt gespeeld, `started` = begonnen, `forgotten` = vergeten |
 | `dice_players` | `any` | Wat speel ik vandaag? – Wie speelt: `any` = maakt niet uit, `solo` = alleen, `coop` = samen (co-op), `couch` = op één bank, `multi` = multiplayer |

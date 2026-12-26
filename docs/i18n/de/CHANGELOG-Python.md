@@ -11,6 +11,18 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **„Nur zu Hause“ oder „Zu Hause und unterwegs“:** Cloudflare ist keine zweite Welt neben deinem WLAN mehr, sondern kommt obendrauf. Zu Hause läuft alles weiter über das WLAN.
 - **Ein QR-Code statt zwei:** Die Seite zeigt immer den, der zu deiner Wahl passt. Bei „Zu Hause und unterwegs“ scannst du ihn einmal, danach wechselt das Handy von selbst zwischen WLAN und Postfach.
 
+## [5.2.6] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

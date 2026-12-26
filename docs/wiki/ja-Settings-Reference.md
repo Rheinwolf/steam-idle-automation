@@ -123,7 +123,10 @@
 | `tripwire_confirm` | 3 | 見張り番 – 知らせるまでの連続確認回数（1〜20、推奨 3） |
 | `tripwire_repeat_hours` | 24 | 見張り番 – 同じ問題を再度知らせるまでの時間（0 = しない、推奨 24） |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
-| `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
+| `tripwire_restart` | オン | 見張り番 – Steam が計測しなくなったゲームを終了して再起動する (5.2.4) |
+| `tripwire_catch_up` | オン | 見張り番 – Steam に足りない時間を取り戻す (5.2.4) |
+| `tripwire_tries` | 2 | 見張り番 – あきらめるまでの試行回数（ゲームごと） (5.2.4) |
+| `tripwire_done_minutes` | 30 | 見張り番 – 終了したゲーム：許容するずれ（分） (5.2.4) |
 | `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
 | `dice_state` | `any` | 今日は何を遊ぶ？ – 対象のゲーム (5.1.8): `any` = すべて, `new` = まともに遊んでいない, `started` = 遊び始めたもの, `forgotten` = 忘れていたもの |
 | `dice_players` | `any` | 今日は何を遊ぶ？ – 誰と遊ぶ: `any` = どちらでも, `solo` = 一人で, `coop` = 協力プレイ, `couch` = 同じ画面で, `multi` = マルチプレイ |

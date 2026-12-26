@@ -123,7 +123,10 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `tripwire_confirm` | 3 | Alarma – Comprobaciones seguidas antes de avisar (1–20, recomendado 3) |
 | `tripwire_repeat_hours` | 24 | Alarma – Recordar el mismo problema tras … horas (0 = nunca, recomendado 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sí / sí / sí / sí | Alarma – Aprender cuánto suele tardar Steam y esperar más si hace falta (recomendado) / Avisar también cuando vuelva a estar bien / Mensaje en este PC / Mensaje en el teléfono |
-| `tripwire_action` | `notify` (`restart`) | Alarma – Cuando algunos juegos no suman tiempo: `notify` = Solo avisar (recomendado), `restart` = Avisar y reiniciar esos juegos una vez |
+| `tripwire_restart` | sí | Alarma – Cerrar y reiniciar un juego que Steam ya no cuenta (5.2.4) |
+| `tripwire_catch_up` | sí | Alarma – Recuperar el tiempo que falta en Steam (5.2.4) |
+| `tripwire_tries` | 2 | Alarma – Intentos por juego antes de rendirse (5.2.4) |
+| `tripwire_done_minutes` | 30 | Alarma – Juegos terminados: diferencia permitida en minutos (5.2.4) |
 | `tripwire_ignore` | vacío | Alarma – No comprobar nunca estos juegos (AppID separados por comas) |
 | `dice_state` | `any` | ¿A qué juego hoy? – Qué juegos (5.1.8): `any` = todos, `new` = nunca jugados de verdad, `started` = empezados, `forgotten` = olvidados |
 | `dice_players` | `any` | ¿A qué juego hoy? – Quién juega: `any` = da igual, `solo` = en solitario, `coop` = juntos (cooperativo), `couch` = en el mismo sofá, `multi` = multijugador |

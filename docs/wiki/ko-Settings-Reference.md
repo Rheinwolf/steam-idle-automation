@@ -123,7 +123,10 @@
 | `tripwire_confirm` | 3 | 감시선 – 알리기 전 연속 확인 횟수 (1–20, 권장 3) |
 | `tripwire_repeat_hours` | 24 | 감시선 – 같은 문제를 …시간 뒤 다시 알림 (0 = 안 함, 권장 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
-| `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
+| `tripwire_restart` | 켜짐 | 감시선 – Steam이 더 이상 집계하지 않는 게임을 종료하고 다시 시작 (5.2.4) |
+| `tripwire_catch_up` | 켜짐 | 감시선 – Steam에 부족한 시간 채우기 (5.2.4) |
+| `tripwire_tries` | 2 | 감시선 – 포기하기 전 게임당 시도 횟수 (5.2.4) |
+| `tripwire_done_minutes` | 30 | 감시선 – 끝난 게임: 허용 차이(분) (5.2.4) |
 | `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
 | `dice_state` | `any` | 오늘 뭐 하지? – 어떤 게임 (5.1.8): `any` = 모두, `new` = 제대로 안 해 본 게임, `started` = 시작한 게임, `forgotten` = 잊힌 게임 |
 | `dice_players` | `any` | 오늘 뭐 하지? – 누가 플레이하나: `any` = 상관없음, `solo` = 혼자, `coop` = 함께 (협동), `couch` = 한 화면에서, `multi` = 멀티플레이 |

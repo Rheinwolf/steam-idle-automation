@@ -460,6 +460,9 @@ steam-idle serve playtime
 | 5.2.1 | App del móvil: El registro ya no se corta al cargar | ✅ |
 | 5.2.2 | Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días | ✅ |
 | 5.2.3 | Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP | ✅ |
+| 5.2.4 | Alarma: cuánto falta, por qué y cómo arreglarlo | ✅ |
+| 5.2.5 | App del móvil: Los teléfonos Android muestran su modelo | ✅ |
+| 5.2.6 | Un móvil puede vincular otro móvil | ✅ |
 | 5.2.7 | Control desde el móvil: todo en una página clara, con un solo código QR | ✅ |
 
 ## Comunidad

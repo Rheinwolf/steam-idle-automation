@@ -133,6 +133,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Quel appareil a quelle IP :** la même page donne les adresses du PC et de vos téléphones : réseau domestique, réseau mobile, VPN et l'adresse vue par internet avec son pays. Un appui la copie. L'adresse sur internet vient de Cloudflare ; cela peut être désactivé.
 - **Cloudflare reste Cloudflare :** l'app du téléphone affichait parfois « réseau domestique » alors qu'elle passait par Cloudflare. Elle prenait « pas encore connu » pour « à la maison ». Elle montre maintenant la voie réellement prise par la dernière réponse, et rien tant qu'il n'y en a pas.
 
+### Fil d'alerte : combien il manque, pourquoi, et comment réparer (5.2.4)
+
+- **Fini le « quelque chose ne va pas » :** le fil d'alerte nomme chaque jeu concerné, avec les heures dans l'application, les heures chez Steam, l'écart entre les deux et le moment depuis lequel Steam ne compte plus. En dessous figure la cause probable, par exemple une coupure d'internet avec ses horaires, sur le PC et sur le téléphone.
+- **Réparer d'un seul geste :** « Relancer le jeu » ferme le jeu, le relance et rattrape le temps manquant. Avec « Réparer automatiquement », l'application le fait seule, au plus deux fois par jeu ; ensuite, elle dit ce qui peut encore aider. Les deux peuvent être désactivés, et la page montre ce qui a été réparé et si Steam compte à nouveau.
+- **Alerte plus tôt :** une mise à jour de l'application ne relance plus l'attente depuis le début. Pour un jeu déjà terminé, 30 minutes manquantes suffisent pour une alerte au lieu de trois heures. Les deux limites se trouvent dans les réglages.
+
 ## L'app Android se met à jour elle-même (4.9.0)
 
 - **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
@@ -161,6 +167,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.
 - **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
 - **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
+
+### Les téléphones Android affichent leur modèle (5.2.5)
+
+- **« Galaxy S24 Ultra » au lieu de « SM-S928B » :** dans la liste des téléphones, un téléphone Android apparaît maintenant de lui-même sous le nom de modèle sous lequel il est vendu. L'application contient pour cela plus de 12 000 téléphones et tablettes de la liste publique de Google, rien n'est cherché en ligne.
+- **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
+- **Avec le fabricant, si vous voulez :** un nouvel interrupteur transforme « Pixel 8 » en « Google Pixel 8 » et « iPhone 17 Pro » en « Apple iPhone 17 Pro ». Il existe sur Android et sur l'iPhone, et il est désactivé au départ.
+- **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
 
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
 
@@ -275,6 +288,12 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 - **Une invitation, pas un passe-partout :** le QR code laisse entrer un téléphone, pendant 10 minutes, et ne permet rien d'autre. Les deux nombres sont réglables. Le code d'association commun n'y figure pas. Le téléphone reçoit aussitôt sa propre clé : vous pouvez lui donner des droits et le déconnecter comme tout autre.
 - **Le VPN est nommé :** si le PC ne répond pas et qu'un VPN est actif, l'application le dit et explique quoi faire, au lieu d'un simple « injoignable ».
 - **Ce qu'il faut :** la boîte aux lettres dans votre propre compte Cloudflare. Si la vôtre est trop ancienne et doit être réinstallée une fois, le PC vous le dit.
+
+### Un téléphone peut en associer un autre (5.2.6)
+
+- **Personne n'a besoin d'être au PC :** un téléphone administrateur affiche un QR code sous *Gérer les téléphones → Associer un autre téléphone*. L'autre téléphone le scanne, ou vous l'envoyez sous forme de lien. Cela marche de partout, par votre propre boîte Cloudflare.
+- **Vous décidez de ce que le nouveau peut faire :** seulement regarder ou piloter, la durée de validité du QR code et le nombre de téléphones qu'il laisse entrer. Il ne crée jamais d'administrateur ; cela se fait ensuite dans la liste. Si le téléphone qui invite perd ses droits d'administrateur, son QR code n'est plus valable aussitôt.
+- **Ce qu'il faut :** cette version sur le PC et sur le téléphone administrateur, ainsi que la boîte. Le nouveau téléphone a besoin de la version 5.1.0 ou plus récente.
 
 ### L'autre chemin : Tailscale (VPN)
 

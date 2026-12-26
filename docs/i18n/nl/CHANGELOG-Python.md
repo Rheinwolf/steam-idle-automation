@@ -11,6 +11,18 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 - **“Alleen thuis” of “Thuis en onderweg”:** Cloudflare is geen tweede wereld meer naast je wifi, maar komt erbovenop. Thuis blijft alles via de wifi lopen.
 - **Eén QR-code in plaats van twee:** de pagina toont altijd de code die bij je keuze past. Bij “Thuis en onderweg” scan je hem één keer, daarna wisselt de telefoon vanzelf tussen wifi en postbus.
 
+## [5.2.6] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

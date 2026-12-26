@@ -8,6 +8,29 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Aggiunto – Un telefono può abbinarne un altro
+- **Nessuno deve essere al PC:** un telefono amministratore mostra un codice QR in *Gestisci telefoni → Associa un altro telefono*. L'altro telefono lo scansiona, oppure glielo mandi come link. Funziona da ovunque, tramite la tua casella Cloudflare.
+- **Decidi tu cosa può fare quello nuovo:** solo guardare o controllare, per quanto vale il codice QR e quanti telefoni fa entrare. Non crea mai un amministratore; lo fai dopo nell'elenco. Se il telefono che invita perde i diritti di amministratore, il suo codice QR non vale più da subito.
+- **Cosa serve:** questa versione sul PC e sul telefono amministratore, più la casella. Il nuovo telefono richiede la versione 5.1.0 o successiva.
+
+## [5.2.5] – 2026-12-26
+
+### Aggiunto – App per telefono: I telefoni Android mostrano il loro modello
+- **«Galaxy S24 Ultra» invece di «SM-S928B»:** nell'elenco dei telefoni, un telefono Android compare ora da solo con il nome del modello con cui è venduto. L'app contiene oltre 12.000 telefoni e tablet dell'elenco pubblico di Google, non cerca nulla online.
+- **Decidi tu:** *Impostazioni dell'app → Nome di questo dispositivo* offre il modello (consigliato), il nome dalle impostazioni di Android o uno tuo. Un nome dato sul PC ha la precedenza.
+- **Con il produttore, se vuoi:** un nuovo interruttore trasforma «Pixel 8» in «Google Pixel 8» e «iPhone 17 Pro» in «Apple iPhone 17 Pro». C'è su Android e su iPhone, all'inizio è disattivato.
+- **Nessun nuovo abbinamento:** i telefoni già abbinati lo comunicano la prossima volta che raggiungono il PC. D'ora in poi comunicano anche un nuovo nome o una nuova versione di Android.
+- **Due testi hanno di nuovo spazio:** sull'iPhone il titolo «Internet e indirizzi IP» non viene più tagliato, e nelle impostazioni Android il nome del PC non è più scritto una lettera per riga.
+
+## [5.2.4] – 2026-12-26
+
+### Aggiunto – Allarme: quanto manca, perché e come rimediare
+- **Basta con «qualcosa non va»:** l'allarme nomina ogni gioco interessato, con le ore nell'app, le ore su Steam, lo scarto tra le due e il momento da cui Steam non conta più. Sotto c'è la causa probabile, per esempio un'interruzione di internet con gli orari, sul PC e sul telefono.
+- **Riparare con un tocco:** «Riavvia il gioco» chiude il gioco, lo riavvia e recupera il tempo mancante. Con «Ripara da sola» l'app lo fa da sola, al massimo due volte per gioco; poi dice cos'altro può aiutare. Entrambe le cose si possono disattivare, e la pagina mostra che cosa è stato riparato e se Steam conta di nuovo.
+- **Allarme anticipato:** un aggiornamento dell'app non fa più ripartire l'attesa da capo. Per un gioco già terminato bastano 30 minuti mancanti per un avviso invece di tre ore. Entrambi i limiti sono nelle impostazioni.
+
 ## [5.2.3] – 2026-12-26
 
 ### Aggiunto – Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP

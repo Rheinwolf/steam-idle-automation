@@ -11,6 +11,18 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **« Seulement à la maison » ou « À la maison et en déplacement » :** Cloudflare n'est plus un second monde à côté de votre Wi-Fi, il s'y ajoute. À la maison, tout continue de passer par le Wi-Fi.
 - **Un QR code au lieu de deux :** la page montre toujours celui qui correspond à votre choix. Avec « À la maison et en déplacement », vous le scannez une fois, puis le téléphone passe tout seul du Wi-Fi à la boîte aux lettres.
 
+## [5.2.6] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
+## [5.2.4] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

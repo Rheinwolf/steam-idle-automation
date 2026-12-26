@@ -123,7 +123,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `tripwire_confirm` | 3 | Allarme – Controlli di fila prima dell'avviso (1–20, consigliato 3) |
 | `tripwire_repeat_hours` | 24 | Allarme – Ricorda lo stesso problema dopo … ore (0 = mai, consigliato 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sì / sì / sì / sì | Allarme – Impara quanto tarda di solito Steam e aspetta di più se serve (consigliato) / Avvisa anche quando torna tutto a posto / Messaggio su questo PC / Messaggio sul telefono |
-| `tripwire_action` | `notify` (`restart`) | Allarme – Se singoli giochi non ricevono tempo: `notify` = Avvisa soltanto (consigliato), `restart` = Avvisa e riavvia questi giochi una volta |
+| `tripwire_restart` | sì | Allarme – Chiudi e riavvia un gioco che Steam non conta più (5.2.4) |
+| `tripwire_catch_up` | sì | Allarme – Recupera il tempo che manca su Steam (5.2.4) |
+| `tripwire_tries` | 2 | Allarme – Tentativi per gioco prima di rinunciare (5.2.4) |
+| `tripwire_done_minutes` | 30 | Allarme – Giochi finiti: scarto ammesso in minuti (5.2.4) |
 | `tripwire_ignore` | vuoto | Allarme – Non controllare mai questi giochi (AppID separati da virgole) |
 | `dice_state` | `any` | A cosa gioco oggi? – Quali giochi (5.1.8): `any` = tutti, `new` = mai giocati davvero, `started` = iniziati, `forgotten` = dimenticati |
 | `dice_players` | `any` | A cosa gioco oggi? – Chi gioca: `any` = indifferente, `solo` = da solo, `coop` = insieme (co-op), `couch` = sullo stesso divano, `multi` = multigiocatore |

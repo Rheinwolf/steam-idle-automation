@@ -115,7 +115,13 @@ El dado elige algo de tu propia biblioteca, para que por una vez juegues en luga
 
 - **Se da cuenta sola:** cada 10 minutos la aplicación pregunta a Steam por sus propias horas. Avisa si durante dos horas no se suma nada aunque haya juegos en marcha, si algunos juegos se quedan sin tiempo o si la diferencia con Steam supera las 3 horas. El aviso llega al registro, al PC y al móvil, y después el fin de la alarma.
 - **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
-- **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
+- **Tú decides:** todos los límites están en los ajustes, en «Alarma». Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
+
+### Alarma: cuánto falta, por qué y cómo arreglarlo (5.2.4)
+
+- **Se acabó el «algo va mal»:** la alarma nombra cada juego afectado, con las horas en la aplicación, las horas en Steam, la diferencia entre ambas y el momento desde el que Steam ya no cuenta. Debajo aparece la causa probable, por ejemplo un corte de internet con sus horas, en el PC y en el móvil.
+- **Reparar con un toque:** «Reiniciar el juego» cierra el juego, lo vuelve a iniciar y recupera el tiempo que falta. Con «Reparar automáticamente», la aplicación lo hace sola, como mucho dos veces por juego; después dice qué más puede ayudar. Ambas cosas se pueden desactivar, y la página muestra qué se reparó y si Steam vuelve a contar.
+- **Alarma más temprana:** una actualización de la aplicación ya no hace empezar la espera desde cero. En un juego ya terminado bastan 30 minutos de menos para un aviso, en lugar de tres horas. Ambos límites están en los ajustes.
 
 ## Corte de internet: seguir y comparar después (4.8.9)
 

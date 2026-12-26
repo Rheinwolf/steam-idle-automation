@@ -531,27 +531,6 @@ live_update	Progression en direct
 live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
-fleet_role_read	Lecture seule
-fleet_role_control	Commande
-fleet_role_admin	Admin
-fleet_roles	Lecture seule : voit tout, ne change rien. Commande : lance et arrête des choses sur ce PC. Admin : peut aussi gérer les autres téléphones.
-fleet_shared	Navigateur ou ancienne application (code commun)
-fleet_seen	Vu pour la dernière fois %1$s · %2$s
-fleet_never	Pas encore vu
-fleet_rename	Renommer
-fleet_name	Nom de ce téléphone
-fleet_remove	Déconnecter
-fleet_remove_ask	Déconnecter %1$s ? Il est exclu immédiatement, en déplacement aussi. Les autres téléphones restent. Le code d'association change : navigateurs et anciennes applications ont besoin du nouveau.
-fleet_shared_ask	Renouveler le code commun ? Les navigateurs et les anciennes applications auront besoin du nouveau. Les téléphones avec leur propre clé restent.
-fleet_removed	%1$s est déconnecté.
-fleet_admin_ask	Faire de %1$s un admin ? Il pourra alors déconnecter d'autres téléphones et modifier leurs droits.
-fleet_way_home	Wi-Fi (à la maison)
-fleet_way_other	un autre réseau
-fleet_out_title	Ce téléphone a été déconnecté
-fleet_out_text	%1$s ne laisse plus entrer ce téléphone. Rien n'est cassé : associez-le de nouveau quand vous voulez, ou retirez le PC ici.
-fleet_title	Gérer les téléphones
-fleet_mine	Droits de ce téléphone
-fleet_me	ce téléphone
 ch_title	Messagerie
 ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
 ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
@@ -623,61 +602,6 @@ ch_day_1	1 jour
 ch_shut	Le trousseau ne donne pas la clé de vos discussions pour le moment. Déverrouillez l'iPhone et rouvrez l'app. Rien n'est perdu.
 chat_shots	Pas de captures d'écran des discussions
 chat_shade	Masquer les discussions dans le sélecteur d'apps
-net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
-net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
-net_good	Le PC était hors ligne, mais tout va bien
-net_good_sub	Les jeux n'ont rien remarqué.
-net_partly	Le PC était hors ligne et Steam a raté quelque chose
-net_partly_sub	Steam a cligné des yeux. Pas l'application.
-net_unsure	Le PC était hors ligne et Steam reste muet
-net_unsure_sub	Tout n'a pas pu être vérifié.
-net_off_for	Hors ligne pendant %s
-net_li_games	Jeux restés actifs : %s
-net_li_time_ok	Temps de jeu arrivé chez Steam
-net_li_time_wait	Temps de jeu pas encore confirmé par Steam, jeux : %s
-net_li_time_missing	Temps de jeu non arrivé, minutes : %s
-net_li_time_unsure	Temps de jeu non vérifiable, jeux : %s
-net_li_time_short	Trop court pour mesurer le temps de jeu
-net_li_time_nokey	Temps de jeu non vérifié : pas de clé Steam Web API
-net_li_ach_ok	Succès arrivés : %s
-net_li_ach_wait	Succès encore en route : %s
-net_li_ach_missing	Succès non arrivés : %s
-net_li_ach_unsure	Succès non vérifiables : %s
-net_li_catch_up	L'application rattrape ce qui manque
-net_li_free	Free Packages a attendu et continue
-net_close	D'accord
-net_checking	Le PC était hors ligne. Comparaison avec Steam…
-net_title	Panne d'internet
-net_group	Internet et adresses IP
-net_read	Marquer comme lu
-net_hist	Coupures passées
-net_hist_none	Aucune coupure notée pour l'instant.
-net_hist_count	Coupures
-net_hist_total	Hors ligne au total
-net_hist_long	La plus longue
-net_hist_off	Le PC ne note rien pour l'instant. L'interrupteur se trouve dans les réglages du programme PC, sous Cache.
-net_hist_all	Tout afficher
-net_res_good	tout est arrivé
-net_res_partly	il manquait quelque chose
-net_res_unsure	invérifiable
-net_res_checking	comparaison en cours
-net_ip_title	Adresses IP
-net_ip_pc	PC
-net_ip_phone	Ce téléphone
-net_ip_wifi	Wi-Fi
-net_ip_lan	Câble réseau
-net_ip_home	Réseau domestique
-net_ip_mobile	Réseau mobile
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Autre adaptateur
-net_ip_public	Sur internet
-net_ip_hint	« Sur internet » est l'adresse que voient les sites web. Avec un VPN, elle appartient au serveur VPN et non à la connexion personnelle. Les autres adresses n'existent que dans le réseau local. Toucher une adresse la copie.
-net_ip_none	introuvable
-net_ip_copied	Adresse copiée
-net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
-net_ip_share	Afficher les adresses de ce téléphone sur le PC
-net_old_pc	Le programme PC doit être en v5.2.3 ou plus récent.
 boom_name	Mode autodestruction
 boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
 boom_text	Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer.
@@ -700,6 +624,7 @@ name_title	Nom de cet appareil
 name_auto	Automatique : nom des Réglages, sinon le modèle
 name_model	Toujours le modèle
 name_own	Mon propre nom
+name_maker	Afficher le fabricant avant le modèle
 name_hint	C'est ainsi que le PC affiche cet appareil. Un nom donné sur le PC est prioritaire.
 name_sys	Nom des Réglages
 name_none	pas encore connu
@@ -779,6 +704,122 @@ rv_rp_none	Steam ne fournit pas de Replay pour cette année. Soit il n’y en a 
 rv_rp_network	Steam est injoignable pour le moment. Réessayer plus tard.
 rv_rp_changed	Steam a répondu d’une façon que l’app ne comprend pas. Le bouton ci-dessous ouvre la page de Steam.
 rv_rp_open	Ouvrir Steam Replay
+tw_missing	Il manque %s chez Steam
+tw_count_app	Dans l'application
+tw_count_steam	Chez Steam
+tw_offset	Écart
+tw_since	Steam ne compte plus depuis
+tw_why	Cause probable
+tw_why_outage	Internet était coupé de %1$s à %2$s. Le jeu a continué, mais il ne joint sans doute plus Steam depuis.
+tw_why_one	Steam compte les autres jeux, mais pas celui-ci. Il a sans doute perdu la connexion à Steam.
+tw_why_all	Steam ne compte aucun des jeux en marche. Soit Steam a beaucoup de retard, soit Steam sur le PC n'a pas de connexion.
+tw_why_ahead	Steam a plus que ce que montre l'application. Rien n'est perdu, il suffit de recharger la bibliothèque.
+tw_what	Que faire
+tw_help_auto	L'application ferme le jeu, le relance et rattrape le temps manquant. Elle le fait toute seule.
+tw_help_you	Fermer le jeu et le relancer une fois. Le bouton s'en charge et rattrape le temps manquant.
+tw_help_ended	Le jeu est déjà terminé. L'application peut le relancer juste pour le temps manquant.
+tw_help_tried	Réparé %1$s×. L'application attend maintenant la prochaine réponse de Steam, jusqu'à %2$s.
+tw_help_gave_up	%s essais n'ont rien donné. Quittez complètement Steam sur le PC, relancez-le, puis réessayez ici.
+tw_fix	Relancer le jeu
+tw_fix_ended	Rattraper le temps
+tw_fix_all	Tout réparer
+tw_never	Ne jamais vérifier ce jeu
+tw_auto	Réparer automatiquement
+tw_fixed	Réparé récemment
+tw_fixed_restart	relancé
+tw_fixed_time	rattrape %s
+tw_fixed_ok	Steam compte à nouveau
+tw_fixed_wait	en attente de Steam
+tw_unknown	Non vérifiable, Steam ne donne aucun chiffre : %s
+tw_wait_hint	Steam répond en retard et par à-coups. L'alerte ne vient donc qu'après %s sans nouvelle minute.
+tw_check	Vérifier maintenant
+fleet_role_read	Lecture seule
+fleet_role_control	Commande
+fleet_role_admin	Admin
+fleet_roles	Lecture seule : voit tout, ne change rien. Commande : lance et arrête des choses sur ce PC. Admin : peut aussi gérer les autres téléphones.
+fleet_shared	Navigateur ou ancienne application (code commun)
+fleet_seen	Vu pour la dernière fois %1$s · %2$s
+fleet_never	Pas encore vu
+fleet_rename	Renommer
+fleet_name	Nom de ce téléphone
+fleet_remove	Déconnecter
+fleet_remove_ask	Déconnecter %1$s ? Il est exclu immédiatement, en déplacement aussi. Les autres téléphones restent. Le code d'association change : navigateurs et anciennes applications ont besoin du nouveau.
+fleet_shared_ask	Renouveler le code commun ? Les navigateurs et les anciennes applications auront besoin du nouveau. Les téléphones avec leur propre clé restent.
+fleet_removed	%1$s est déconnecté.
+fleet_admin_ask	Faire de %1$s un admin ? Il pourra alors déconnecter d'autres téléphones et modifier leurs droits.
+fleet_way_home	Wi-Fi (à la maison)
+fleet_way_other	un autre réseau
+fleet_add_left	Valable jusqu'à %1$s. Téléphones encore admis : %2$s.
+fleet_add_used	Le téléphone est associé. Ce QR code ne laisse plus entrer personne.
+fleet_add_end	Annuler ce QR code
+fleet_out_title	Ce téléphone a été déconnecté
+fleet_out_text	%1$s ne laisse plus entrer ce téléphone. Rien n'est cassé : associez-le de nouveau quand vous voulez, ou retirez le PC ici.
+fleet_title	Gérer les téléphones
+fleet_mine	Droits de ce téléphone
+fleet_me	ce téléphone
+fleet_add	Associer un autre téléphone
+fleet_add_hint	Ce téléphone crée un QR code qui en laisse entrer un autre, de n'importe où, par votre boîte aux lettres Cloudflare. Personne n'a besoin d'être devant le PC. Vous pourrez ensuite nommer le nouveau téléphone admin dans la liste ci-dessous.
+fleet_add_scan	Sur l'autre téléphone : ouvrez cette application, touchez « Ajouter un PC » et scannez ce QR code. S'il n'est pas près de vous, envoyez-lui le lien, à coller au même endroit. Ne le donnez qu'à des personnes de confiance, car il laisse entrer un téléphone.
+fleet_add_role	Droits du nouveau téléphone
+fleet_add_minutes	Validité (minutes)
+fleet_add_count	Téléphones admis
+fleet_add_go	Créer un QR code
+fleet_add_send	Envoyer le lien
+net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
+net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
+net_good	Le PC était hors ligne, mais tout va bien
+net_good_sub	Les jeux n'ont rien remarqué.
+net_partly	Le PC était hors ligne et Steam a raté quelque chose
+net_partly_sub	Steam a cligné des yeux. Pas l'application.
+net_unsure	Le PC était hors ligne et Steam reste muet
+net_unsure_sub	Tout n'a pas pu être vérifié.
+net_off_for	Hors ligne pendant %s
+net_li_games	Jeux restés actifs : %s
+net_li_time_ok	Temps de jeu arrivé chez Steam
+net_li_time_wait	Temps de jeu pas encore confirmé par Steam, jeux : %s
+net_li_time_missing	Temps de jeu non arrivé, minutes : %s
+net_li_time_unsure	Temps de jeu non vérifiable, jeux : %s
+net_li_time_short	Trop court pour mesurer le temps de jeu
+net_li_time_nokey	Temps de jeu non vérifié : pas de clé Steam Web API
+net_li_ach_ok	Succès arrivés : %s
+net_li_ach_wait	Succès encore en route : %s
+net_li_ach_missing	Succès non arrivés : %s
+net_li_ach_unsure	Succès non vérifiables : %s
+net_li_catch_up	L'application rattrape ce qui manque
+net_li_free	Free Packages a attendu et continue
+net_close	D'accord
+net_checking	Le PC était hors ligne. Comparaison avec Steam…
+net_title	Panne d'internet
+net_group	Internet et adresses IP
+net_read	Marquer comme lu
+net_hist	Coupures passées
+net_hist_none	Aucune coupure notée pour l'instant.
+net_hist_count	Coupures
+net_hist_total	Hors ligne au total
+net_hist_long	La plus longue
+net_hist_off	Le PC ne note rien pour l'instant. L'interrupteur se trouve dans les réglages du programme PC, sous Cache.
+net_hist_all	Tout afficher
+net_res_good	tout est arrivé
+net_res_partly	il manquait quelque chose
+net_res_unsure	invérifiable
+net_res_checking	comparaison en cours
+net_ip_title	Adresses IP
+net_ip_pc	PC
+net_ip_phone	Ce téléphone
+net_ip_wifi	Wi-Fi
+net_ip_lan	Câble réseau
+net_ip_home	Réseau domestique
+net_ip_mobile	Réseau mobile
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Autre adaptateur
+net_ip_public	Sur internet
+net_ip_hint	« Sur internet » est l'adresse que voient les sites web. Avec un VPN, elle appartient au serveur VPN et non à la connexion personnelle. Les autres adresses n'existent que dans le réseau local. Toucher une adresse la copie.
+net_ip_none	introuvable
+net_ip_copied	Adresse copiée
+net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
+net_ip_share	Afficher les adresses de ce téléphone sur le PC
+net_old_pc	Le programme PC doit être en v5.2.3 ou plus récent.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -8,6 +8,29 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Adicionado – Um celular pode conectar outro celular
+- **Ninguém precisa estar no PC:** um celular administrador mostra um código QR em *Gerenciar celulares → Parear outro celular*. O outro celular o escaneia, ou você o envia como link. Funciona de qualquer lugar, pela sua própria caixa postal da Cloudflare.
+- **Você decide o que o novo pode fazer:** só olhar ou controlar, por quanto tempo o código QR vale e quantos celulares ele deixa entrar. Ele nunca cria um administrador; isso se faz depois na lista. Se o celular que convida perder os direitos de administrador, o código QR dele deixa de valer na hora.
+- **O que é preciso:** esta versão no PC e no celular administrador, além da caixa postal. O celular novo precisa da versão 5.1.0 ou mais recente.
+
+## [5.2.5] – 2026-12-26
+
+### Adicionado – App de celular: Celulares Android mostram o modelo
+- **“Galaxy S24 Ultra” em vez de “SM-S928B”:** na lista de celulares, um aparelho Android agora aparece sozinho com o nome do modelo com que é vendido. O app traz mais de 12.000 celulares e tablets da lista pública do Google, nada é consultado online.
+- **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
+- **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
+- **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+- **Dois textos voltaram a ter espaço:** no iPhone, o título “Internet e endereços IP” não é mais cortado, e nas configurações do Android o nome do PC não aparece mais letra por letra.
+
+## [5.2.4] – 2026-12-26
+
+### Adicionado – Alarme: quanto falta, por quê e como resolver
+- **Chega de “algo está errado”:** o alarme informa cada jogo afetado, com as horas no aplicativo, as horas na Steam, a diferença entre elas e o momento desde o qual a Steam não conta mais. Abaixo está a causa provável, por exemplo uma queda de internet com os horários, no PC e no celular.
+- **Reparar com um toque:** “Reiniciar o jogo” encerra o jogo, inicia de novo e recupera o tempo que falta. Com “Reparar automaticamente”, o aplicativo faz isso sozinho, no máximo duas vezes por jogo; depois diz o que mais ajuda. As duas coisas podem ser desativadas, e a página mostra o que foi reparado e se a Steam voltou a contar.
+- **Alarme mais cedo:** uma atualização do aplicativo não faz mais a espera começar do zero. Em um jogo já encerrado, 30 minutos faltando bastam para um aviso, em vez de três horas. Os dois limites estão nas configurações.
+
 ## [5.2.3] – 2026-12-26
 
 ### Adicionado – Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP

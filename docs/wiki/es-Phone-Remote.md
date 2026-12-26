@@ -133,6 +133,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Qué dispositivo tiene qué IP:** la misma página muestra las direcciones del PC y de tus móviles: red doméstica, red móvil, VPN y la dirección que ve internet, con su país. Un toque la copia. La dirección en internet viene de Cloudflare; se puede desactivar.
 - **Cloudflare sigue siendo Cloudflare:** la app del móvil decía a veces «red doméstica» aunque estaba conectada por Cloudflare. Tomaba «aún no se sabe» por «en casa». Ahora muestra la vía que tomó de verdad la última respuesta, y nada mientras no haya ninguna.
 
+### Alarma: cuánto falta, por qué y cómo arreglarlo (5.2.4)
+
+- **Se acabó el «algo va mal»:** la alarma nombra cada juego afectado, con las horas en la aplicación, las horas en Steam, la diferencia entre ambas y el momento desde el que Steam ya no cuenta. Debajo aparece la causa probable, por ejemplo un corte de internet con sus horas, en el PC y en el móvil.
+- **Reparar con un toque:** «Reiniciar el juego» cierra el juego, lo vuelve a iniciar y recupera el tiempo que falta. Con «Reparar automáticamente», la aplicación lo hace sola, como mucho dos veces por juego; después dice qué más puede ayudar. Ambas cosas se pueden desactivar, y la página muestra qué se reparó y si Steam vuelve a contar.
+- **Alarma más temprana:** una actualización de la aplicación ya no hace empezar la espera desde cero. En un juego ya terminado bastan 30 minutos de menos para un aviso, en lugar de tres horas. Ambos límites están en los ajustes.
+
 ## La app de Android se actualiza sola (4.9.0)
 
 - **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
@@ -161,6 +167,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
 - **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
 - **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
+
+### Los teléfonos Android muestran su modelo (5.2.5)
+
+- **«Galaxy S24 Ultra» en lugar de «SM-S928B»:** en la lista de teléfonos, un teléfono Android aparece ahora por sí solo con el nombre de modelo con el que se vende. La aplicación incluye más de 12 000 teléfonos y tabletas de la lista pública de Google; no se consulta nada en línea.
+- **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
+- **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
+- **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
 
 ## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (4.9.6)
 
@@ -275,6 +288,12 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 - **Una invitación, no una llave maestra:** el código QR deja entrar a un móvil, durante 10 minutos, y no sirve para nada más. Ambos números se pueden ajustar. El código de vinculación común no está en él. El móvil recibe enseguida su propia clave, así que puedes darle permisos y desconectarlo como a cualquier otro.
 - **La VPN se llama por su nombre:** si el PC no responde y hay una VPN activa, la app lo dice y explica qué ayuda, en lugar de solo «no accesible».
 - **Qué necesita:** el buzón en tu propia cuenta de Cloudflare. Si el tuyo es demasiado antiguo y hay que configurarlo otra vez, el PC te lo dice.
+
+### Un móvil puede vincular otro móvil (5.2.6)
+
+- **Nadie tiene que estar en el PC:** un móvil administrador muestra un código QR en *Gestionar móviles → Vincular otro móvil*. El otro móvil lo escanea, o se lo envías como enlace. Funciona desde cualquier lugar, por tu propio buzón de Cloudflare.
+- **Tú decides qué puede hacer el nuevo:** solo mirar o controlar, cuánto vale el código QR y a cuántos móviles deja entrar. Nunca convierte a nadie en administrador; eso se hace después en la lista. Si el móvil que invita pierde sus derechos de administrador, su código QR deja de valer al instante.
+- **Qué hace falta:** esta versión en el PC y en el móvil administrador, además del buzón. El móvil nuevo necesita la versión 5.1.0 o posterior.
 
 ### El otro camino: Tailscale (VPN)
 

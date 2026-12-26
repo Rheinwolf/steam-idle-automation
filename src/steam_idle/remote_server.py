@@ -728,11 +728,15 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
         def _phones(self, method: str, who: ph.Who, phones: ph.Phones) -> None:
             """v4.9.5: a phone brings its own key ("join") or goes ("leave"); an admin phone manages the others."""
             admin = ph.may(who.role, ph.ADMIN)
+            inviting = server.encrypted and bool(who.id) and hasattr(server.bridge, "remote_invitation")   # v5.2.6
             if method == "GET":
                 if not admin:
                     self._denied(who, "ph_only_admin", "only an admin phone may do that")
                     return
-                self._json(200, {"phones": phones.rows(), "shared": phones.shared_row(), "me": who.id, "max": ph.MAX_PHONES})
+                out = {"phones": phones.rows(), "shared": phones.shared_row(), "me": who.id, "max": ph.MAX_PHONES}
+                if inviting:
+                    out["invite"] = server.bridge.remote_invitation()
+                self._json(200, out)
                 return
             length = _int(self.headers.get("Content-Length", "0"), 0)
             if method != "POST" or length > 4096:
@@ -748,11 +752,16 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 if do == "leave" and who.id:
                     phones.sign_off([who.id], renew=False)
-                elif do not in ("leave", "rename", "role", "remove"):
+                elif do not in ("leave", "rename", "role", "remove", *(("invite", "invite_end") if inviting else ())):
                     raise ph.PhoneError("invalid")
                 elif not admin:
                     self._denied(who, "ph_only_admin", "only an admin phone may do that")
                     return
+                elif do == "invite":
+                    self._json(*server.bridge.remote_invite(who.id, body))
+                    return
+                elif do == "invite_end":
+                    phones.end_invite()
                 else:
                     phones.manage(do, ident, body)
                 self._json(200, {"ok": True})
@@ -977,6 +986,12 @@ class UiThreadBridge:
 
     def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
         return self._call(lambda: self.inner.remote_relay(encrypted, phone))  # type: ignore[attr-defined]
+
+    def remote_invitation(self) -> dict:
+        return self.inner.remote_invitation()  # type: ignore[attr-defined]    # it has its own lock
+
+    def remote_invite(self, phone: str, body: dict) -> tuple[int, dict]:
+        return self.inner.remote_invite(phone, body)  # type: ignore[attr-defined]
 
     def remote_road(self, phone: str) -> str:
         return self.inner.remote_road(phone)  # type: ignore[attr-defined]    # only reads
