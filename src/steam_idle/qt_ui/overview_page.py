@@ -114,13 +114,7 @@ class OverviewPage(QWidget):
 
         self.names = {PLAYTIME: plain(t("view_playtime")), ACHIEVEMENTS: plain(t("view_achievements"))}
         self.title = TitleLabel(self.names[self.mode], self)
-        # the dice sits beside the title: one more button below would take a line from the list
-        self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
-        self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
-        head = QHBoxLayout()
-        head.addWidget(self.title, 1)
-        head.addWidget(self.dice_btn)
-        root.addLayout(head)
+        root.addWidget(self.title)
 
         # start / stop
         line = QHBoxLayout()
@@ -233,6 +227,10 @@ class OverviewPage(QWidget):
         self.ach_table_btn.setToolTip(t("ach_table_on"))
         self.ach_table_btn.clicked.connect(self._fold_ach_table)
         bar.addWidget(self.ach_table_btn)
+        # beside the tabs there is always room; one more button further up can take a whole line from the list
+        self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
+        self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
+        bar.addWidget(self.dice_btn)
         root.addLayout(bar)
 
         # the table
