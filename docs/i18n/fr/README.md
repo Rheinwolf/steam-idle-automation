@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 2.7.4 | Le journal sur le téléphone est en direct et aussi long que vous voulez | ✅ |
 | 2.7.5 | App Android : retour à une ancienne version, et un nouveau nom | ✅ |
 | 2.7.6 | Temps de jeu total avec jusqu'à 20 décimales, réparti jusqu'à l'attoseconde | ✅ |
+| 2.7.7 | Le bilan de l’année est maintenant aussi sur le téléphone | ✅ |
 
 ## Communauté
 

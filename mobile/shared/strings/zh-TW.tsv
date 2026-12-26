@@ -681,6 +681,71 @@ in_name	設定此裝置的名稱
 in_name_text	從前一個動作取得此裝置的名稱，讓電腦不再只顯示「iPhone」。
 in_name_is	名稱
 in_name_sum	將此裝置命名為%1$s
+rv_button	年度回顧
+rv_title	人事檔案 %s
+rv_year	年份：
+rv_file	人事檔案
+rv_name	姓名
+rv_name_value	你的電腦
+rv_dept	部門
+rv_dept_value	夜班組
+rv_since	建檔日期
+rv_hours_big	%s 小時
+rv_hours_sub	所有遊戲累積的遊戲時間
+rv_clock_sub	實際只過了 %s 小時
+rv_note_none	這一年沒有執行紀錄。
+rv_note_since	時間從 %s 開始計算。在此之前應用程式沒有紀錄，因此不會補加任何內容。
+rv_note_log	最早的執行紀錄來自記錄檔。
+rv_tab_card	打卡單
+rv_tab_shift	班次
+rv_tab_duty	任務
+rv_tab_medal	表揚
+rv_tab_letter	推薦信
+rv_card_less	少
+rv_card_more	多
+rv_card_none	無紀錄
+rv_best_day	最忙的一天
+rv_day_hours	%2$s，%1$s 小時
+rv_days_worked	出勤天數
+rv_shift_hint	依一天中的時刻累積的時間
+rv_most	同時執行最多的遊戲
+rv_factor	每個實際小時的累積小時
+rv_longest	最長不間斷班次
+rv_games	出勤的遊戲
+rv_game_n	遊戲 %s
+rv_unlocked	已解鎖成就
+rv_unlock_games	涉及遊戲
+rv_unlock_day	最佳單日
+rv_unlock_value	%2$s，%1$s 個
+rv_unlock_read	日期來自 Steam，已讀取 %2$s 款遊戲中的 %1$s 款。
+rv_free	領取的免費套件
+rv_letter_title	推薦信
+rv_l_start	你的電腦於 %1$s 至 %2$s 在我們夜班組任職。
+rv_l_hours	在此期間它工作了 %1$s 小時，而實際只過了 %2$s 小時。怎麼做到的，我們決定不問。
+rv_l_most	它最多同時照顧 %s 款遊戲，卻一款都沒玩過。
+rv_l_long	它最長的不間斷班次持續了 %s 小時。工會已獲通知。
+rv_l_unlocked	檔案中有 %s 個成就。至於是誰掙來的，不歸本部門管。
+rv_l_free	它還順手帶回家 %s 個免費套件。從沒付過錢，也沒人投訴。
+rv_l_end	它的工作始終令我們十分滿意，而且非常安靜，風扇除外。
+rv_sign	管理層（當時正在睡覺）
+rv_stamp	續聘
+rv_tab_replay	Steam Replay
+rv_rp_from	統計起始
+rv_rp_hours	所有遊戲的小時數
+rv_rp_games	遊戲
+rv_rp_ach	成就
+rv_rp_streak	連續天數
+rv_rp_sessions	啟動次數
+rv_rp_new	新遊戲
+rv_rp_months	每月小時數（Steam 統計）
+rv_rp_top	玩得最多的遊戲（Steam 統計）
+rv_rp_note	Steam 統計 1 月 1 日至 12 月 14 日您所有裝置上的資料，不含離線遊玩和私人遊戲。本應用程式只統計它在這台電腦上啟動的內容，因此兩邊的數字不同。
+rv_rp_loading	正在詢問 Steam …
+rv_rp_signin	Steam 只向您本人顯示 Replay。請在「Free Packages」頁面登入 Steam，然後重新開啟此檔案。下方按鈕可在 Steam 的頁面上開啟 Replay。
+rv_rp_none	Steam 沒有提供這一年的 Replay。可能並不存在，也可能 Steam 不向本應用程式顯示。下方按鈕可開啟 Steam 的頁面。
+rv_rp_network	目前無法連線到 Steam，請稍後再試。
+rv_rp_changed	本應用程式無法理解 Steam 的回應。下方按鈕可開啟 Steam 的頁面。
+rv_rp_open	開啟 Steam Replay
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

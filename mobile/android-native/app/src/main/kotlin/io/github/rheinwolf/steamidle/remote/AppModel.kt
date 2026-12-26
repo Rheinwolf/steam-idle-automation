@@ -272,6 +272,7 @@ class AppModel(
         rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank); knownRank = all?.optJSONObject("known")?.let(::Rank)
         details = got
     }
+    suspend fun review(year: Int) = ask { it.review(year) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 

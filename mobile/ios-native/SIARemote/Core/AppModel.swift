@@ -377,6 +377,11 @@ final class AppModel {
         }
     }
 
+    func review(_ year: Int) async -> YearReview? {
+        guard let pc = current, ping?.canReview == true, let r = try? await api(pc).review(year), openId == pc.id else { return nil }
+        return r
+    }
+
     func gameDetails(_ appid: Int) async -> GameDetails? {
         guard let pc = current, ping?.canDetails == true else { return nil }
         return try? await api(pc).game(appid)

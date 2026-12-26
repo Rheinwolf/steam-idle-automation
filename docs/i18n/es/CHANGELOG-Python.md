@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.7.7] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_remote_review.py`)
+
 ## [2.7.6] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

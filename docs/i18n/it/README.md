@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 2.7.4 | Il log sul telefono è dal vivo e lungo quanto vuoi | ✅ |
 | 2.7.5 | App Android: ritorno a una versione precedente, e un nuovo nome | ✅ |
 | 2.7.6 | Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo | ✅ |
+| 2.7.7 | Il riepilogo dell'anno ora c'è anche sul telefono | ✅ |
 
 ## Comunità
 

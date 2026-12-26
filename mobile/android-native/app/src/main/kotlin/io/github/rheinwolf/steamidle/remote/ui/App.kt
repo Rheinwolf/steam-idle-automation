@@ -69,6 +69,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.Conn
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.mayUseHome
 import kotlinx.coroutines.delay
@@ -88,6 +89,7 @@ sealed interface Page {
     data object Free : Page
     data object Library : Page
     data object Rank : Page
+    data class Review(val first: Sheet = Sheet.Cover) : Page
     data object Tripwire : Page
     data object Events : Page
     data object Pings : Page
@@ -197,6 +199,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Free -> FreePage(m, pad)
                             Page.Library -> LibraryPage(m, pad, open)
                             Page.Rank -> RankPage(m, pad)
+                            is Page.Review -> ReviewPage(m, pad, page.first)
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
                             Page.Pings -> PingPage(m, pad)
@@ -260,7 +263,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Fleet -> t("fleet_title")
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe")
-                is Page.GameInfo -> page.name; is Page.Talk -> ""
+                is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
@@ -277,7 +280,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
         if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { UpdateDot(m) { Sym(R.drawable.ic_settings, label = t("settings_title")) } }
         if (page == Page.ChangeLog) ChangeLogMenu(m)
     }
-    if (page == Page.Log || page == Page.Scan) TopAppBar(title, navigationIcon = arrow) // these pages need the height
+    if (page == Page.Log || page == Page.Scan || page is Page.Review) TopAppBar(title, navigationIcon = arrow) // these pages need the height
     else MediumFlexibleTopAppBar(
         title, navigationIcon = arrow, actions = { actions() }, scrollBehavior = scroll,
         subtitle = if (!home || st == null) null else ({

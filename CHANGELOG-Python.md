@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.7.7] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_remote_review.py`)
+
 ## [2.7.6] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

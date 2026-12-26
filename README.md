@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 2.7.4 | The log on the phone is live and as long as you like | ✅ |
 | 2.7.5 | Android app: back to an older version, and a new name | ✅ |
 | 2.7.6 | Total playtime with up to 20 decimals, split down to attoseconds | ✅ |
+| 2.7.7 | The year in review is now on the phone too | ✅ |
 
 ## For developers
 

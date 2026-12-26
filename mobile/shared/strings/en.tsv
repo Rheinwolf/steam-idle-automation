@@ -681,6 +681,71 @@ in_name	Set the name of this device
 in_name_text	Takes the name of this device from the action before it, so that the PC does not only show "iPhone".
 in_name_is	Name
 in_name_sum	Name this device %1$s
+rv_button	Year in review
+rv_title	Personnel file %s
+rv_year	Year:
+rv_file	PERSONNEL FILE
+rv_name	Name
+rv_name_value	Your PC
+rv_dept	Department
+rv_dept_value	Night shift
+rv_since	On file since
+rv_hours_big	%s hours
+rv_hours_sub	of playtime idled, all games together
+rv_clock_sub	in %s hours that really went by
+rv_note_none	No runs recorded for this year.
+rv_note_since	Hours count from %s. The app kept no records before that, so nothing is added.
+rv_note_log	The oldest runs come from the log.
+rv_tab_card	Time card
+rv_tab_shift	Shifts
+rv_tab_duty	Duties
+rv_tab_medal	Awards
+rv_tab_letter	Reference
+rv_card_less	few hours
+rv_card_more	many
+rv_card_none	no records
+rv_best_day	Busiest day
+rv_day_hours	%1$s hours on %2$s
+rv_days_worked	Days on duty
+rv_shift_hint	Hours collected by time of day
+rv_most	Most games at once
+rv_factor	Hours per real hour
+rv_longest	Longest shift without a break
+rv_games	Games on duty
+rv_game_n	Game %s
+rv_unlocked	achievements unlocked
+rv_unlock_games	In games
+rv_unlock_day	Best day
+rv_unlock_value	%1$s on %2$s
+rv_unlock_read	Dates from Steam, read for %1$s of %2$s games.
+rv_free	Free packages added
+rv_letter_title	Letter of reference
+rv_l_start	Your PC worked in our night shift department from %1$s to %2$s.
+rv_l_hours	In that time it put in %1$s hours, although only %2$s hours went by. We chose not to ask how.
+rv_l_most	It looked after up to %s games at once and played none of them.
+rv_l_long	Its longest shift without a break lasted %s hours. The works council has been informed.
+rv_l_unlocked	The file lists %s achievements. Who earned them is not our department.
+rv_l_free	Along the way it took home %s free packages. It never paid, and nobody complained.
+rv_l_end	It always worked to our complete satisfaction and was very quiet, apart from the fan.
+rv_sign	The management (asleep at the time)
+rv_stamp	EXTENDED
+rv_tab_replay	Steam Replay
+rv_rp_from	Counted from
+rv_rp_hours	Hours of all games
+rv_rp_games	Games
+rv_rp_ach	Achievements
+rv_rp_streak	Days in a row
+rv_rp_sessions	Times started
+rv_rp_new	New games
+rv_rp_months	Hours per month, counted by Steam
+rv_rp_top	Most played games, counted by Steam
+rv_rp_note	Steam counts from 1 January to 14 December on all your devices, without offline play and private games. The app counts only what it started on this PC. That is why the numbers differ.
+rv_rp_loading	Asking Steam …
+rv_rp_signin	Steam only shows your Replay to you. Sign in to Steam on the “Free Packages” page, then open this file again. The button below opens the Replay on Steam's own page.
+rv_rp_none	Steam gives no Replay for this year. Either there is none, or Steam does not show it to the app. The button below opens Steam's own page.
+rv_rp_network	Steam cannot be reached right now. Please try again later.
+rv_rp_changed	Steam answered in a way the app does not understand. The button below opens Steam's own page.
+rv_rp_open	Open Steam Replay
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

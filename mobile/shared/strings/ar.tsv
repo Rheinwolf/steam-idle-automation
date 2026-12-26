@@ -681,6 +681,71 @@ in_name	تعيين اسم هذا الجهاز
 in_name_text	يأخذ اسم هذا الجهاز من الإجراء السابق، كي لا يعرض الحاسوب "iPhone" فقط.
 in_name_is	الاسم
 in_name_sum	تسمية هذا الجهاز %1$s
+rv_button	حصاد العام
+rv_title	ملف الموظف %s
+rv_year	السنة:
+rv_file	ملف الموظف
+rv_name	الاسم
+rv_name_value	حاسوبك
+rv_dept	القسم
+rv_dept_value	الوردية الليلية
+rv_since	مسجَّل منذ
+rv_hours_big	%s ساعة
+rv_hours_sub	من وقت اللعب المتراكم في جميع الألعاب معًا
+rv_clock_sub	خلال %s ساعة مرّت فعلًا
+rv_note_none	لا توجد جلسات مسجَّلة لهذا العام.
+rv_note_since	تُحسب الساعات ابتداءً من %s. لم يكن التطبيق يسجّل شيئًا قبل ذلك، لذا لا يُضاف شيء.
+rv_note_log	أقدم الجلسات مأخوذة من السجل.
+rv_tab_card	بطاقة الدوام
+rv_tab_shift	الورديات
+rv_tab_duty	المهام
+rv_tab_medal	التكريم
+rv_tab_letter	التوصية
+rv_card_less	قليل
+rv_card_more	كثير
+rv_card_none	لا تسجيل
+rv_best_day	أكثر الأيام عملًا
+rv_day_hours	%1$s ساعة في %2$s
+rv_days_worked	أيام الخدمة
+rv_shift_hint	الساعات المتراكمة حسب وقت اليوم
+rv_most	أكثر الألعاب في آن واحد
+rv_factor	الساعات لكل ساعة فعلية
+rv_longest	أطول وردية دون توقف
+rv_games	الألعاب في الخدمة
+rv_game_n	لعبة %s
+rv_unlocked	الإنجازات المفتوحة
+rv_unlock_games	عدد الألعاب
+rv_unlock_day	أفضل يوم
+rv_unlock_value	%1$s في %2$s
+rv_unlock_read	التواريخ من Steam، وقُرئت %1$s من أصل %2$s لعبة.
+rv_free	الحزم المجانية المستلَمة
+rv_letter_title	رسالة توصية
+rv_l_start	عمل حاسوبك في قسم الوردية الليلية لدينا من %1$s إلى %2$s.
+rv_l_hours	أنجز في هذه المدة %1$s ساعة، مع أن ما مرّ فعلًا هو %2$s ساعة فقط. فضّلنا ألا نسأل كيف.
+rv_l_most	اعتنى بما يصل إلى %s لعبة في آن واحد ولم يلعب أيًّا منها.
+rv_l_long	استمرت أطول وردية له دون توقف %s ساعة. وقد أُبلغت النقابة.
+rv_l_unlocked	عدد الإنجازات في الملف: %s. أما من استحقها فليس من شأن قسمنا.
+rv_l_free	وأخذ معه إلى البيت حزمًا مجانية عددها %s. لم يدفع قط ولم يشتكِ أحد.
+rv_l_end	كان عمله دائمًا محل رضانا التام، وكان هادئًا جدًا باستثناء المروحة.
+rv_sign	الإدارة (كانت نائمة حينها)
+rv_stamp	تم التمديد
+rv_tab_replay	Steam Replay
+rv_rp_from	العدّ منذ
+rv_rp_hours	ساعات كل الألعاب
+rv_rp_games	الألعاب
+rv_rp_ach	الإنجازات
+rv_rp_streak	أيام متتالية
+rv_rp_sessions	مرات التشغيل
+rv_rp_new	ألعاب جديدة
+rv_rp_months	الساعات شهريًا حسب Steam
+rv_rp_top	الأكثر لعبًا حسب Steam
+rv_rp_note	يحسب Steam من 1 يناير إلى 14 ديسمبر على كل أجهزتك، من دون اللعب بلا اتصال والألعاب الخاصة. ويحسب التطبيق فقط ما شغّله هو على هذا الحاسوب. لذلك تختلف الأرقام.
+rv_rp_loading	جارٍ سؤال Steam …
+rv_rp_signin	لا يعرض Steam ملف Replay إلا لصاحبه. سجّل الدخول إلى Steam في صفحة «Free Packages» ثم افتح هذا الملف من جديد. الزر أدناه يفتح Replay في صفحة Steam.
+rv_rp_none	لا يقدّم Steam ملف Replay لهذا العام. إما أنه غير موجود أو أن Steam لا يعرضه للتطبيق. الزر أدناه يفتح صفحة Steam.
+rv_rp_network	لا يمكن الوصول إلى Steam الآن. حاول مرة أخرى لاحقًا.
+rv_rp_changed	أجاب Steam بطريقة لا يفهمها التطبيق. الزر أدناه يفتح صفحة Steam.
+rv_rp_open	فتح Steam Replay
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)
