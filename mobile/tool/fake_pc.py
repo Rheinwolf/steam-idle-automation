@@ -265,6 +265,12 @@ class FakeBridge:
         return self.road.answer(encrypted, phone) if self.road else {"enabled": False, "encrypted": encrypted,
                                                               "url": "", "access": "", "key": ""}
 
+    def remote_invitation(self) -> dict:
+        return self.road.invitation() if self.road else {"why": "The mailbox is not set up yet.", "link": "", "role": "control", "minutes": 10, "count": 1}
+
+    def remote_invite(self, phone: str, body: dict) -> tuple[int, dict]:
+        return self.road.invite_for(phone, body) if self.road else (409, {"ok": False, "error": "no mailbox", "code": "road"})
+
     def remote_road(self, phone: str = "") -> str:
         return self.road.road(phone) if self.road else ""
 
@@ -312,6 +318,8 @@ class FakeBridge:
                 threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test")).start()
             else:
                 srv.feed.emit("notice", text="Test")
+        elif action == "test_admin":  # tests: this phone becomes an admin
+            self.server.phones.set_role(body.get("value"), "admin")
         elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show
             return {"ok": True, "message": self.road.invite()}
         elif action not in ("library_reload", "game_toggle", "push_test"):

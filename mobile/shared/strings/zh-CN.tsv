@@ -531,27 +531,6 @@ live_update	实时进度
 live_update_hint	游戏运行时，在状态栏和锁屏上显示电脑的进度。
 wallpaper	使用壁纸颜色
 scheme_system	跟随手机
-fleet_role_read	仅查看
-fleet_role_control	控制
-fleet_role_admin	管理员
-fleet_roles	仅查看：什么都能看，什么都不能改。控制：可以在这台电脑上启动和停止。管理员：还可以管理其他手机。
-fleet_shared	浏览器或旧版应用（共用配对码）
-fleet_seen	上次在线 %1$s · %2$s
-fleet_never	尚未出现
-fleet_rename	重命名
-fleet_name	这部手机的名称
-fleet_remove	注销
-fleet_remove_ask	要注销 %1$s 吗？它会立即失去访问权限，外出时也一样。其他手机不受影响。配对码会更换，因此浏览器和旧版应用需要新的配对码。
-fleet_shared_ask	要更换共用配对码吗？浏览器和旧版应用将需要新的配对码。拥有自己钥匙的手机不受影响。
-fleet_removed	%1$s 已注销。
-fleet_admin_ask	要将 %1$s 设为管理员吗？它将可以注销其他手机并更改其权限。
-fleet_way_home	Wi-Fi（在家）
-fleet_way_other	其他网络
-fleet_out_title	这部手机已被注销
-fleet_out_text	%1$s 不再允许这部手机访问。并没有出故障：您可以随时重新配对，或在此移除这台电脑。
-fleet_title	管理手机
-fleet_mine	这部手机的权限
-fleet_me	这部手机
 ch_title	消息
 ch_hint	在电脑和手机之间互发消息，可单聊也可群聊。没人需要它，但它就在这里。
 ch_empty	还没有可以聊天的对象。请配对一部手机，并在上面打开一次消息功能。
@@ -623,61 +602,6 @@ ch_day_1	1 天
 ch_shut	钥匙串暂时没有交出你聊天的密钥。请解锁 iPhone 并重新打开应用。没有丢失任何内容。
 chat_shots	禁止对聊天截屏
 chat_shade	在应用切换器中遮住聊天
-net_ask	应用要访问家庭网络中的设备时，Android 会先征求你的同意。没有此权限，应用就找不到家里的电脑。
-net_state_offline	已断网 %s，游戏继续运行。
-net_good	电脑断过网，但一切正常
-net_good_sub	游戏甚至都没察觉。
-net_partly	电脑断过网，Steam 漏掉了一些
-net_partly_sub	Steam 眨了下眼，应用没有。
-net_unsure	电脑断过网，Steam 没有给出答复
-net_unsure_sub	有些内容无法核对。
-net_off_for	离线 %s
-net_li_games	继续运行的游戏：%s
-net_li_time_ok	游戏时间已送达 Steam
-net_li_time_wait	Steam 尚未更新时间的游戏：%s
-net_li_time_missing	未送达的游戏时间（分钟）：%s
-net_li_time_unsure	无法核对时间的游戏：%s
-net_li_time_short	时间太短，无法测量游戏时间
-net_li_time_nokey	未核对游戏时间：没有 Steam Web API 密钥
-net_li_ach_ok	已送达的成就：%s
-net_li_ach_wait	仍在途中的成就：%s
-net_li_ach_missing	未送达的成就：%s
-net_li_ach_unsure	无法核对的成就：%s
-net_li_catch_up	应用会补上缺少的部分
-net_li_free	Free Packages 已等待并继续
-net_close	知道了
-net_checking	电脑断过网，正在与 Steam 核对…
-net_title	网络中断
-net_group	网络和 IP 地址
-net_read	标为已读
-net_hist	以往的中断
-net_hist_none	还没有中断记录。
-net_hist_count	中断次数
-net_hist_total	离线总时长
-net_hist_long	最长一次
-net_hist_off	电脑目前不做记录。开关在电脑程序设置的“缓存”中。
-net_hist_all	全部显示
-net_res_good	全部送达
-net_res_partly	有部分缺失
-net_res_unsure	无法核对
-net_res_checking	仍在核对
-net_ip_title	IP 地址
-net_ip_pc	电脑
-net_ip_phone	这部手机
-net_ip_wifi	Wi-Fi
-net_ip_lan	网线
-net_ip_home	家庭网络
-net_ip_mobile	移动网络
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	其他适配器
-net_ip_public	在互联网上
-net_ip_hint	“在互联网上”是网站看到的地址。使用 VPN 时，它属于 VPN 服务器，而不是自己的线路。其他地址只在自己的网络内有效。点按即可复制地址。
-net_ip_none	未找到
-net_ip_copied	地址已复制
-net_ip_ask	查询互联网上的地址（询问 Cloudflare）
-net_ip_share	在电脑上显示这部手机的地址
-net_old_pc	此功能需要电脑程序 v5.2.3 或更新版本。
 boom_name	自毁模式
 boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
 boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
@@ -779,6 +703,93 @@ rv_rp_none	Steam 没有提供这一年的 Replay。可能并不存在，也可�
 rv_rp_network	目前无法连接 Steam，请稍后再试。
 rv_rp_changed	本应用无法理解 Steam 的回应。下方按钮可打开 Steam 的页面。
 rv_rp_open	打开 Steam Replay
+fleet_role_read	仅查看
+fleet_role_control	控制
+fleet_role_admin	管理员
+fleet_roles	仅查看：什么都能看，什么都不能改。控制：可以在这台电脑上启动和停止。管理员：还可以管理其他手机。
+fleet_shared	浏览器或旧版应用（共用配对码）
+fleet_seen	上次在线 %1$s · %2$s
+fleet_never	尚未出现
+fleet_rename	重命名
+fleet_name	这部手机的名称
+fleet_remove	注销
+fleet_remove_ask	要注销 %1$s 吗？它会立即失去访问权限，外出时也一样。其他手机不受影响。配对码会更换，因此浏览器和旧版应用需要新的配对码。
+fleet_shared_ask	要更换共用配对码吗？浏览器和旧版应用将需要新的配对码。拥有自己钥匙的手机不受影响。
+fleet_removed	%1$s 已注销。
+fleet_admin_ask	要将 %1$s 设为管理员吗？它将可以注销其他手机并更改其权限。
+fleet_way_home	Wi-Fi（在家）
+fleet_way_other	其他网络
+fleet_add_left	有效至 %1$s。还可配对的手机数：%2$s。
+fleet_add_used	手机已配对。此二维码不再允许其他手机进入。
+fleet_add_end	使此二维码失效
+fleet_out_title	这部手机已被注销
+fleet_out_text	%1$s 不再允许这部手机访问。并没有出故障：您可以随时重新配对，或在此移除这台电脑。
+fleet_title	管理手机
+fleet_mine	这部手机的权限
+fleet_me	这部手机
+fleet_add	配对另一部手机
+fleet_add_hint	此手机会创建一个二维码，让另一部手机通过您的 Cloudflare 信箱从任何地方进入。电脑前不需要有人。之后可在下方列表中将新手机设为管理员。
+fleet_add_scan	在另一部手机上：打开此应用，点按“添加电脑”，然后扫描此二维码。如果它不在您身边，请把链接发过去，在同一页面粘贴即可。只给您信任的人，因为它能让一部手机进来。
+fleet_add_role	新手机的权限
+fleet_add_minutes	有效时间（分钟）
+fleet_add_count	可配对的手机数
+fleet_add_go	创建二维码
+fleet_add_send	发送链接
+net_ask	应用要访问家庭网络中的设备时，Android 会先征求你的同意。没有此权限，应用就找不到家里的电脑。
+net_state_offline	已断网 %s，游戏继续运行。
+net_good	电脑断过网，但一切正常
+net_good_sub	游戏甚至都没察觉。
+net_partly	电脑断过网，Steam 漏掉了一些
+net_partly_sub	Steam 眨了下眼，应用没有。
+net_unsure	电脑断过网，Steam 没有给出答复
+net_unsure_sub	有些内容无法核对。
+net_off_for	离线 %s
+net_li_games	继续运行的游戏：%s
+net_li_time_ok	游戏时间已送达 Steam
+net_li_time_wait	Steam 尚未更新时间的游戏：%s
+net_li_time_missing	未送达的游戏时间（分钟）：%s
+net_li_time_unsure	无法核对时间的游戏：%s
+net_li_time_short	时间太短，无法测量游戏时间
+net_li_time_nokey	未核对游戏时间：没有 Steam Web API 密钥
+net_li_ach_ok	已送达的成就：%s
+net_li_ach_wait	仍在途中的成就：%s
+net_li_ach_missing	未送达的成就：%s
+net_li_ach_unsure	无法核对的成就：%s
+net_li_catch_up	应用会补上缺少的部分
+net_li_free	Free Packages 已等待并继续
+net_close	知道了
+net_checking	电脑断过网，正在与 Steam 核对…
+net_title	网络中断
+net_group	网络和 IP 地址
+net_read	标为已读
+net_hist	以往的中断
+net_hist_none	还没有中断记录。
+net_hist_count	中断次数
+net_hist_total	离线总时长
+net_hist_long	最长一次
+net_hist_off	电脑目前不做记录。开关在电脑程序设置的“缓存”中。
+net_hist_all	全部显示
+net_res_good	全部送达
+net_res_partly	有部分缺失
+net_res_unsure	无法核对
+net_res_checking	仍在核对
+net_ip_title	IP 地址
+net_ip_pc	电脑
+net_ip_phone	这部手机
+net_ip_wifi	Wi-Fi
+net_ip_lan	网线
+net_ip_home	家庭网络
+net_ip_mobile	移动网络
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	其他适配器
+net_ip_public	在互联网上
+net_ip_hint	“在互联网上”是网站看到的地址。使用 VPN 时，它属于 VPN 服务器，而不是自己的线路。其他地址只在自己的网络内有效。点按即可复制地址。
+net_ip_none	未找到
+net_ip_copied	地址已复制
+net_ip_ask	查询互联网上的地址（询问 Cloudflare）
+net_ip_share	在电脑上显示这部手机的地址
+net_old_pc	此功能需要电脑程序 v5.2.3 或更新版本。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

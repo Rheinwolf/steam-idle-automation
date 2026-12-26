@@ -531,27 +531,6 @@ live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
-fleet_role_read	Nur lesen
-fleet_role_control	Steuern
-fleet_role_admin	Admin
-fleet_roles	Nur lesen: sieht alles, ändert nichts. Steuern: startet und stoppt Dinge auf diesem PC. Admin: darf zusätzlich die anderen Handys verwalten.
-fleet_shared	Browser oder ältere App (gemeinsamer Code)
-fleet_seen	Zuletzt gesehen %1$s · %2$s
-fleet_never	Noch nicht gesehen
-fleet_rename	Umbenennen
-fleet_name	Name dieses Handys
-fleet_remove	Abmelden
-fleet_remove_ask	%1$s abmelden? Es ist sofort draußen, auch unterwegs. Die anderen Handys bleiben. Der Kopplungscode wird neu, Browser und ältere Apps brauchen also den neuen.
-fleet_shared_ask	Den gemeinsamen Code erneuern? Browser und ältere Apps brauchen dann den neuen. Handys mit eigenem Schlüssel bleiben.
-fleet_removed	%1$s ist abgemeldet.
-fleet_admin_ask	%1$s zum Admin machen? Es darf dann andere Handys abmelden und ihre Rechte ändern.
-fleet_way_home	WLAN (zu Hause)
-fleet_way_other	ein anderes Netz
-fleet_out_title	Dieses Handy wurde abgemeldet
-fleet_out_text	%1$s lässt dieses Handy nicht mehr herein. Kaputt ist nichts: Kopple es neu, wann du magst, oder entferne den PC hier.
-fleet_title	Handys verwalten
-fleet_mine	Rechte dieses Handys
-fleet_me	dieses Handy
 ch_title	Messenger
 ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
 ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
@@ -623,61 +602,6 @@ ch_day_1	1 Tag
 ch_shut	Der Schlüsselbund gibt den Schlüssel zu deinen Chats gerade nicht heraus. Entsperre das iPhone und öffne die App noch einmal. Verloren ist nichts.
 chat_shots	Keine Screenshots von Chats
 chat_shade	Chats in der App-Übersicht verdecken
-net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
-net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
-net_good	Der PC war offline, aber alles gut
-net_good_sub	Die Spiele haben nicht mal was gemerkt.
-net_partly	Der PC war offline, und Steam hat was verpasst
-net_partly_sub	Steam hat geblinzelt. Die App nicht.
-net_unsure	Der PC war offline, und Steam schweigt dazu
-net_unsure_sub	Nicht alles ließ sich nachprüfen.
-net_off_for	%s offline
-net_li_games	Spiele liefen weiter: %s
-net_li_time_ok	Spielzeit ist bei Steam angekommen
-net_li_time_wait	Spielzeit, die Steam noch nicht gemeldet hat, Spiele: %s
-net_li_time_missing	Spielzeit, die nicht angekommen ist, Minuten: %s
-net_li_time_unsure	Spielzeit nicht nachprüfbar, Spiele: %s
-net_li_time_short	Zu kurz, um die Spielzeit nachzumessen
-net_li_time_nokey	Spielzeit nicht geprüft: kein Steam-Web-API-Schlüssel
-net_li_ach_ok	Achievements angekommen: %s
-net_li_ach_wait	Achievements noch unterwegs: %s
-net_li_ach_missing	Achievements nicht angekommen: %s
-net_li_ach_unsure	Achievements nicht nachprüfbar: %s
-net_li_catch_up	Was fehlt, holt die App nach
-net_li_free	Free Packages hat gewartet und macht weiter
-net_close	Alles klar
-net_checking	Der PC war offline. Vergleich mit Steam läuft …
-net_title	Internet-Ausfall
-net_group	Internet und IP-Adressen
-net_read	Als gelesen markieren
-net_hist	Bisherige Ausfälle
-net_hist_none	Noch kein Ausfall aufgeschrieben.
-net_hist_count	Ausfälle
-net_hist_total	Zusammen offline
-net_hist_long	Längster Ausfall
-net_hist_off	Der PC schreibt gerade nichts auf. Der Schalter steht im PC-Programm in den Einstellungen unter Cache.
-net_hist_all	Alle zeigen
-net_res_good	alles angekommen
-net_res_partly	etwas hat gefehlt
-net_res_unsure	nicht nachprüfbar
-net_res_checking	wird noch verglichen
-net_ip_title	IP-Adressen
-net_ip_pc	PC
-net_ip_phone	Dieses Handy
-net_ip_wifi	WLAN
-net_ip_lan	Netzwerkkabel
-net_ip_home	Heimnetz
-net_ip_mobile	Mobilfunk
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Anderer Adapter
-net_ip_public	Im Internet
-net_ip_hint	„Im Internet“ ist die Adresse, die Webseiten sehen. Mit einem VPN gehört sie dem VPN-Server und nicht dem eigenen Anschluss. Die anderen Adressen gelten nur im eigenen Netz. Antippen kopiert eine Adresse.
-net_ip_none	nicht gefunden
-net_ip_copied	Adresse kopiert
-net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
-net_ip_share	Adressen dieses Handys am PC zeigen
-net_old_pc	Dafür braucht das PC-Programm v5.2.3 oder neuer.
 boom_name	Selbstzerstörungsmodus
 boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
 boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
@@ -779,6 +703,93 @@ rv_rp_none	Steam liefert für dieses Jahr keinen Replay. Entweder gibt es keinen
 rv_rp_network	Steam ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
 rv_rp_changed	Steam hat anders geantwortet, als die App es kennt. Der Knopf unten öffnet die Seite von Steam.
 rv_rp_open	Steam Replay öffnen
+fleet_role_read	Nur lesen
+fleet_role_control	Steuern
+fleet_role_admin	Admin
+fleet_roles	Nur lesen: sieht alles, ändert nichts. Steuern: startet und stoppt Dinge auf diesem PC. Admin: darf zusätzlich die anderen Handys verwalten.
+fleet_shared	Browser oder ältere App (gemeinsamer Code)
+fleet_seen	Zuletzt gesehen %1$s · %2$s
+fleet_never	Noch nicht gesehen
+fleet_rename	Umbenennen
+fleet_name	Name dieses Handys
+fleet_remove	Abmelden
+fleet_remove_ask	%1$s abmelden? Es ist sofort draußen, auch unterwegs. Die anderen Handys bleiben. Der Kopplungscode wird neu, Browser und ältere Apps brauchen also den neuen.
+fleet_shared_ask	Den gemeinsamen Code erneuern? Browser und ältere Apps brauchen dann den neuen. Handys mit eigenem Schlüssel bleiben.
+fleet_removed	%1$s ist abgemeldet.
+fleet_admin_ask	%1$s zum Admin machen? Es darf dann andere Handys abmelden und ihre Rechte ändern.
+fleet_way_home	WLAN (zu Hause)
+fleet_way_other	ein anderes Netz
+fleet_add_left	Gültig bis %1$s. So viele Handys lässt er noch herein: %2$s.
+fleet_add_used	Das Handy ist gekoppelt. Dieser QR-Code lässt niemanden mehr herein.
+fleet_add_end	QR-Code ungültig machen
+fleet_out_title	Dieses Handy wurde abgemeldet
+fleet_out_text	%1$s lässt dieses Handy nicht mehr herein. Kaputt ist nichts: Kopple es neu, wann du magst, oder entferne den PC hier.
+fleet_title	Handys verwalten
+fleet_mine	Rechte dieses Handys
+fleet_me	dieses Handy
+fleet_add	Weiteres Handy koppeln
+fleet_add_hint	Dieses Handy erstellt einen QR-Code, der ein weiteres hereinlässt, von überall über dein Cloudflare-Postfach. Am PC muss niemand sitzen. Zum Admin machst du das neue Handy bei Bedarf danach unten in der Liste.
+fleet_add_scan	Am anderen Handy: diese App öffnen, auf „PC hinzufügen“ tippen und diesen QR-Code scannen. Liegt es nicht neben dir, schick ihm den Link, der dort eingefügt wird. Gib ihn nur Leuten, denen du vertraust, denn er lässt ein Handy herein.
+fleet_add_role	Rechte des neuen Handys
+fleet_add_minutes	Gültig für (Minuten)
+fleet_add_count	So viele Handys lässt er herein
+fleet_add_go	QR-Code erstellen
+fleet_add_send	Link senden
+net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
+net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
+net_good	Der PC war offline, aber alles gut
+net_good_sub	Die Spiele haben nicht mal was gemerkt.
+net_partly	Der PC war offline, und Steam hat was verpasst
+net_partly_sub	Steam hat geblinzelt. Die App nicht.
+net_unsure	Der PC war offline, und Steam schweigt dazu
+net_unsure_sub	Nicht alles ließ sich nachprüfen.
+net_off_for	%s offline
+net_li_games	Spiele liefen weiter: %s
+net_li_time_ok	Spielzeit ist bei Steam angekommen
+net_li_time_wait	Spielzeit, die Steam noch nicht gemeldet hat, Spiele: %s
+net_li_time_missing	Spielzeit, die nicht angekommen ist, Minuten: %s
+net_li_time_unsure	Spielzeit nicht nachprüfbar, Spiele: %s
+net_li_time_short	Zu kurz, um die Spielzeit nachzumessen
+net_li_time_nokey	Spielzeit nicht geprüft: kein Steam-Web-API-Schlüssel
+net_li_ach_ok	Achievements angekommen: %s
+net_li_ach_wait	Achievements noch unterwegs: %s
+net_li_ach_missing	Achievements nicht angekommen: %s
+net_li_ach_unsure	Achievements nicht nachprüfbar: %s
+net_li_catch_up	Was fehlt, holt die App nach
+net_li_free	Free Packages hat gewartet und macht weiter
+net_close	Alles klar
+net_checking	Der PC war offline. Vergleich mit Steam läuft …
+net_title	Internet-Ausfall
+net_group	Internet und IP-Adressen
+net_read	Als gelesen markieren
+net_hist	Bisherige Ausfälle
+net_hist_none	Noch kein Ausfall aufgeschrieben.
+net_hist_count	Ausfälle
+net_hist_total	Zusammen offline
+net_hist_long	Längster Ausfall
+net_hist_off	Der PC schreibt gerade nichts auf. Der Schalter steht im PC-Programm in den Einstellungen unter Cache.
+net_hist_all	Alle zeigen
+net_res_good	alles angekommen
+net_res_partly	etwas hat gefehlt
+net_res_unsure	nicht nachprüfbar
+net_res_checking	wird noch verglichen
+net_ip_title	IP-Adressen
+net_ip_pc	PC
+net_ip_phone	Dieses Handy
+net_ip_wifi	WLAN
+net_ip_lan	Netzwerkkabel
+net_ip_home	Heimnetz
+net_ip_mobile	Mobilfunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Anderer Adapter
+net_ip_public	Im Internet
+net_ip_hint	„Im Internet“ ist die Adresse, die Webseiten sehen. Mit einem VPN gehört sie dem VPN-Server und nicht dem eigenen Anschluss. Die anderen Adressen gelten nur im eigenen Netz. Antippen kopiert eine Adresse.
+net_ip_none	nicht gefunden
+net_ip_copied	Adresse kopiert
+net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
+net_ip_share	Adressen dieses Handys am PC zeigen
+net_old_pc	Dafür braucht das PC-Programm v5.2.3 oder neuer.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

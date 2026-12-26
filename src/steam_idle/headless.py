@@ -1570,6 +1570,17 @@ class Engine(BoomMixin, RankMixin):
     def remote_chat(self, phone: str, method: str, what: str, body: dict) -> tuple[int, dict]:
         return self.chat.answer(phone, method, what, body)
 
+    def remote_invitation(self) -> dict:
+        return self.phone_relay.invitation()
+
+    def remote_invite(self, phone: str, body: dict) -> tuple[int, dict]:
+        """Any thread: an admin phone lets another one in (v5.2.6)."""
+        status, out = self.phone_relay.invite_for(phone, body)
+        if out["ok"]:
+            name = next((r["name"] for r in self.phones.rows() if r["id"] == phone), "?")
+            self.post(lambda: self.log(self.t("ph_log_invite", name=name, role=self.t("ph_role_" + out["invite"]["role"]))))
+        return status, out
+
     def remote_road(self, phone: str) -> str:
         return self.phone_relay.road(phone)
 

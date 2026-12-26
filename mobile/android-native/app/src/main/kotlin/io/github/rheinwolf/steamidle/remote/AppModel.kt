@@ -21,6 +21,7 @@ import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
+import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
@@ -254,7 +255,7 @@ class AppModel(
     private suspend fun settle(pc: Pc, p: Ping, s: Status) { try { api(pc).settle(p, s) } catch (e: ApiError) { if (e is SignedOut) failed(e) } }
 
     // ---- the other phones, for an admin phone ----
-    var fleet by mutableStateOf<Pair<List<Paired>, Paired?>?>(null); private set
+    var fleet by mutableStateOf<Fleet?>(null); private set
     var fleetError by mutableStateOf(""); private set
 
     suspend fun loadFleet() {
@@ -274,6 +275,19 @@ class AppModel(
             if (what == "remove" && phone.id != "shared") message = t("fleet_removed", phone.name)
         } catch (e: ApiError) {
             message = reason(e)
+        }
+        loadFleet()
+    }
+
+    suspend fun invite(role: String, minutes: Int, count: Int) = inviting { val i = it.invite(role, minutes, count); fleet = fleet?.copy(invite = i) }
+    suspend fun endInvite() = inviting { it.manage("invite_end") }
+
+    private suspend fun inviting(work: suspend (Api) -> Unit) {
+        val pc = current ?: return
+        try {
+            work(api(pc))
+        } catch (e: ApiError) {
+            if (openId == pc.id) message = reason(e)
         }
         loadFleet()
     }

@@ -531,27 +531,6 @@ live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
-fleet_role_read	Alleen kijken
-fleet_role_control	Bedienen
-fleet_role_admin	Beheerder
-fleet_roles	Alleen kijken: ziet alles, verandert niets. Bedienen: start en stopt dingen op deze pc. Beheerder: mag ook de andere telefoons beheren.
-fleet_shared	Browser of oudere app (gedeelde code)
-fleet_seen	Laatst gezien %1$s · %2$s
-fleet_never	Nog niet gezien
-fleet_rename	Naam wijzigen
-fleet_name	Naam van deze telefoon
-fleet_remove	Afmelden
-fleet_remove_ask	%1$s afmelden? Die is meteen buiten, ook onderweg. De andere telefoons blijven. De koppelcode verandert, dus browsers en oudere apps hebben de nieuwe nodig.
-fleet_shared_ask	De gedeelde code vernieuwen? Browsers en oudere apps hebben dan de nieuwe nodig. Telefoons met een eigen sleutel blijven.
-fleet_removed	%1$s is afgemeld.
-fleet_admin_ask	%1$s beheerder maken? Die mag dan andere telefoons afmelden en hun rechten wijzigen.
-fleet_way_home	wifi (thuis)
-fleet_way_other	een ander netwerk
-fleet_out_title	Deze telefoon is afgemeld
-fleet_out_text	%1$s laat deze telefoon niet meer binnen. Er is niets kapot: koppel hem opnieuw wanneer je wilt, of verwijder de pc hier.
-fleet_title	Telefoons beheren
-fleet_mine	Rechten van deze telefoon
-fleet_me	deze telefoon
 ch_title	Messenger
 ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
 ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
@@ -623,61 +602,6 @@ ch_day_1	1 dag
 ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
 chat_shots	Geen schermafbeeldingen van chats
 chat_shade	Chats verbergen in de appkiezer
-net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
-net_state_offline	Al %s geen internet. De spellen draaien door.
-net_good	De pc was offline, maar alles is goed
-net_good_sub	De spellen hebben er niets van gemerkt.
-net_partly	De pc was offline en Steam heeft iets gemist
-net_partly_sub	Steam knipperde. De app niet.
-net_unsure	De pc was offline en Steam zwijgt erover
-net_unsure_sub	Niet alles kon worden gecontroleerd.
-net_off_for	%s offline
-net_li_games	Spellen die doordraaiden: %s
-net_li_time_ok	Speeltijd is bij Steam aangekomen
-net_li_time_wait	Speeltijd die Steam nog niet meldde, spellen: %s
-net_li_time_missing	Speeltijd die niet aankwam, minuten: %s
-net_li_time_unsure	Speeltijd niet te controleren, spellen: %s
-net_li_time_short	Te kort om de speeltijd na te meten
-net_li_time_nokey	Speeltijd niet gecontroleerd: geen Steam Web API-sleutel
-net_li_ach_ok	Prestaties aangekomen: %s
-net_li_ach_wait	Prestaties nog onderweg: %s
-net_li_ach_missing	Prestaties niet aangekomen: %s
-net_li_ach_unsure	Prestaties niet te controleren: %s
-net_li_catch_up	De app haalt in wat ontbreekt
-net_li_free	Free Packages wachtte en gaat verder
-net_close	Oké
-net_checking	De pc was offline. Vergelijken met Steam…
-net_title	Internetstoring
-net_group	Internet en IP-adressen
-net_read	Markeren als gelezen
-net_hist	Eerdere storingen
-net_hist_none	Nog geen storing opgeschreven.
-net_hist_count	Storingen
-net_hist_total	Samen offline
-net_hist_long	Langste storing
-net_hist_off	De pc schrijft nu niets op. De schakelaar staat in de instellingen van het pc-programma onder Cache.
-net_hist_all	Alles tonen
-net_res_good	alles aangekomen
-net_res_partly	er ontbrak iets
-net_res_unsure	niet te controleren
-net_res_checking	wordt nog vergeleken
-net_ip_title	IP-adressen
-net_ip_pc	Pc
-net_ip_phone	Deze telefoon
-net_ip_wifi	Wifi
-net_ip_lan	Netwerkkabel
-net_ip_home	Thuisnetwerk
-net_ip_mobile	Mobiel netwerk
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Andere adapter
-net_ip_public	Op het internet
-net_ip_hint	'Op het internet' is het adres dat websites zien. Met een VPN hoort het bij de VPN-server en niet bij de eigen aansluiting. De andere adressen gelden alleen in het eigen netwerk. Tikken kopieert een adres.
-net_ip_none	niet gevonden
-net_ip_copied	Adres gekopieerd
-net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
-net_ip_share	Adressen van deze telefoon op de pc tonen
-net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
 boom_name	Zelfvernietigingsmodus
 boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
 boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
@@ -779,6 +703,93 @@ rv_rp_none	Steam geeft geen Replay voor dit jaar. Er is er geen, of Steam laat h
 rv_rp_network	Steam is nu niet bereikbaar. Probeer het later opnieuw.
 rv_rp_changed	Steam antwoordde op een manier die de app niet begrijpt. De knop hieronder opent de pagina van Steam.
 rv_rp_open	Steam Replay openen
+fleet_role_read	Alleen kijken
+fleet_role_control	Bedienen
+fleet_role_admin	Beheerder
+fleet_roles	Alleen kijken: ziet alles, verandert niets. Bedienen: start en stopt dingen op deze pc. Beheerder: mag ook de andere telefoons beheren.
+fleet_shared	Browser of oudere app (gedeelde code)
+fleet_seen	Laatst gezien %1$s · %2$s
+fleet_never	Nog niet gezien
+fleet_rename	Naam wijzigen
+fleet_name	Naam van deze telefoon
+fleet_remove	Afmelden
+fleet_remove_ask	%1$s afmelden? Die is meteen buiten, ook onderweg. De andere telefoons blijven. De koppelcode verandert, dus browsers en oudere apps hebben de nieuwe nodig.
+fleet_shared_ask	De gedeelde code vernieuwen? Browsers en oudere apps hebben dan de nieuwe nodig. Telefoons met een eigen sleutel blijven.
+fleet_removed	%1$s is afgemeld.
+fleet_admin_ask	%1$s beheerder maken? Die mag dan andere telefoons afmelden en hun rechten wijzigen.
+fleet_way_home	wifi (thuis)
+fleet_way_other	een ander netwerk
+fleet_add_left	Geldig tot %1$s. Telefoons die nog binnen mogen: %2$s.
+fleet_add_used	De telefoon is gekoppeld. Deze QR-code laat niemand meer binnen.
+fleet_add_end	QR-code ongeldig maken
+fleet_out_title	Deze telefoon is afgemeld
+fleet_out_text	%1$s laat deze telefoon niet meer binnen. Er is niets kapot: koppel hem opnieuw wanneer je wilt, of verwijder de pc hier.
+fleet_title	Telefoons beheren
+fleet_mine	Rechten van deze telefoon
+fleet_me	deze telefoon
+fleet_add	Nog een telefoon koppelen
+fleet_add_hint	Deze telefoon maakt een QR-code die er nog een binnenlaat, vanaf elke plek via je Cloudflare-postbus. Niemand hoeft bij de pc te zitten. Je kunt de nieuwe telefoon daarna in de lijst hieronder admin maken.
+fleet_add_scan	Op de andere telefoon: open deze app, tik op “Pc toevoegen” en scan deze QR-code. Ligt hij niet naast je, stuur dan de link, die daar wordt geplakt. Geef hem alleen aan mensen die je vertrouwt, want hij laat een telefoon binnen.
+fleet_add_role	Rechten van de nieuwe telefoon
+fleet_add_minutes	Geldig (minuten)
+fleet_add_count	Aantal telefoons
+fleet_add_go	QR-code maken
+fleet_add_send	Link versturen
+net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
+net_state_offline	Al %s geen internet. De spellen draaien door.
+net_good	De pc was offline, maar alles is goed
+net_good_sub	De spellen hebben er niets van gemerkt.
+net_partly	De pc was offline en Steam heeft iets gemist
+net_partly_sub	Steam knipperde. De app niet.
+net_unsure	De pc was offline en Steam zwijgt erover
+net_unsure_sub	Niet alles kon worden gecontroleerd.
+net_off_for	%s offline
+net_li_games	Spellen die doordraaiden: %s
+net_li_time_ok	Speeltijd is bij Steam aangekomen
+net_li_time_wait	Speeltijd die Steam nog niet meldde, spellen: %s
+net_li_time_missing	Speeltijd die niet aankwam, minuten: %s
+net_li_time_unsure	Speeltijd niet te controleren, spellen: %s
+net_li_time_short	Te kort om de speeltijd na te meten
+net_li_time_nokey	Speeltijd niet gecontroleerd: geen Steam Web API-sleutel
+net_li_ach_ok	Prestaties aangekomen: %s
+net_li_ach_wait	Prestaties nog onderweg: %s
+net_li_ach_missing	Prestaties niet aangekomen: %s
+net_li_ach_unsure	Prestaties niet te controleren: %s
+net_li_catch_up	De app haalt in wat ontbreekt
+net_li_free	Free Packages wachtte en gaat verder
+net_close	Oké
+net_checking	De pc was offline. Vergelijken met Steam…
+net_title	Internetstoring
+net_group	Internet en IP-adressen
+net_read	Markeren als gelezen
+net_hist	Eerdere storingen
+net_hist_none	Nog geen storing opgeschreven.
+net_hist_count	Storingen
+net_hist_total	Samen offline
+net_hist_long	Langste storing
+net_hist_off	De pc schrijft nu niets op. De schakelaar staat in de instellingen van het pc-programma onder Cache.
+net_hist_all	Alles tonen
+net_res_good	alles aangekomen
+net_res_partly	er ontbrak iets
+net_res_unsure	niet te controleren
+net_res_checking	wordt nog vergeleken
+net_ip_title	IP-adressen
+net_ip_pc	Pc
+net_ip_phone	Deze telefoon
+net_ip_wifi	Wifi
+net_ip_lan	Netwerkkabel
+net_ip_home	Thuisnetwerk
+net_ip_mobile	Mobiel netwerk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Andere adapter
+net_ip_public	Op het internet
+net_ip_hint	'Op het internet' is het adres dat websites zien. Met een VPN hoort het bij de VPN-server en niet bij de eigen aansluiting. De andere adressen gelden alleen in het eigen netwerk. Tikken kopieert een adres.
+net_ip_none	niet gevonden
+net_ip_copied	Adres gekopieerd
+net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
+net_ip_share	Adressen van deze telefoon op de pc tonen
+net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

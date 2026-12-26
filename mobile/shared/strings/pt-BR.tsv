@@ -531,27 +531,6 @@ live_update	Progresso ao vivo
 live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução.
 wallpaper	Cores do papel de parede
 scheme_system	Igual ao celular
-fleet_role_read	Só ver
-fleet_role_control	Controlar
-fleet_role_admin	Admin
-fleet_roles	Só ver: vê tudo, não muda nada. Controlar: inicia e para coisas neste PC. Admin: também pode gerenciar os outros celulares.
-fleet_shared	Navegador ou app antigo (código comum)
-fleet_seen	Visto pela última vez %1$s · %2$s
-fleet_never	Ainda não visto
-fleet_rename	Renomear
-fleet_name	Nome deste celular
-fleet_remove	Desconectar
-fleet_remove_ask	Desconectar %1$s? Ele sai na hora, fora de casa também. Os outros celulares ficam. O código de pareamento muda, então navegadores e apps antigos precisam do novo.
-fleet_shared_ask	Renovar o código comum? Navegadores e apps antigos vão precisar do novo. Celulares com chave própria ficam.
-fleet_removed	%1$s foi desconectado.
-fleet_admin_ask	Tornar %1$s admin? Ele poderá desconectar outros celulares e mudar as permissões deles.
-fleet_way_home	Wi-Fi (em casa)
-fleet_way_other	outra rede
-fleet_out_title	Este celular foi desconectado
-fleet_out_text	%1$s não deixa mais este celular entrar. Nada quebrou: pareie de novo quando quiser ou remova o PC aqui.
-fleet_title	Gerenciar celulares
-fleet_mine	Permissões deste celular
-fleet_me	este celular
 ch_title	Mensageiro
 ch_hint	Escrever do PC para os celulares e de volta, a dois ou em grupo. Ninguém precisa. Está aqui mesmo assim.
 ch_empty	Ninguém por aqui ainda. Pareie um celular e abra o mensageiro nele uma vez.
@@ -623,61 +602,6 @@ ch_day_1	1 dia
 ch_shut	As Chaves não estão entregando a chave das suas conversas agora. Desbloqueie o iPhone e abra o app de novo. Nada se perdeu.
 chat_shots	Sem capturas de tela das conversas
 chat_shade	Cobrir as conversas no seletor de apps
-net_ask	O Android pergunta antes de um app poder acessar dispositivos da sua rede doméstica. Sem essa permissão, o app não encontra seu PC em casa.
-net_state_offline	Sem internet há %s. Os jogos continuam.
-net_good	O PC ficou offline, mas está tudo bem
-net_good_sub	Os jogos nem perceberam.
-net_partly	O PC ficou offline e a Steam perdeu algo
-net_partly_sub	A Steam piscou. O aplicativo não.
-net_unsure	O PC ficou offline e a Steam não diz nada
-net_unsure_sub	Nem tudo pôde ser verificado.
-net_off_for	Offline por %s
-net_li_games	Jogos que continuaram: %s
-net_li_time_ok	O tempo de jogo chegou à Steam
-net_li_time_wait	Tempo que a Steam ainda não confirmou, jogos: %s
-net_li_time_missing	Tempo de jogo que não chegou, minutos: %s
-net_li_time_unsure	Tempo de jogo impossível de verificar, jogos: %s
-net_li_time_short	Curto demais para medir o tempo de jogo
-net_li_time_nokey	Tempo de jogo não verificado: falta a chave da Steam Web API
-net_li_ach_ok	Conquistas que chegaram: %s
-net_li_ach_wait	Conquistas ainda a caminho: %s
-net_li_ach_missing	Conquistas que não chegaram: %s
-net_li_ach_unsure	Conquistas impossíveis de verificar: %s
-net_li_catch_up	O aplicativo recupera o que falta
-net_li_free	O Free Packages esperou e continua
-net_close	Entendi
-net_checking	O PC ficou offline. Comparando com a Steam…
-net_title	Queda da internet
-net_group	Internet e endereços IP
-net_read	Marcar como lido
-net_hist	Quedas anteriores
-net_hist_none	Nenhuma queda anotada ainda.
-net_hist_count	Quedas
-net_hist_total	Offline no total
-net_hist_long	A mais longa
-net_hist_off	O PC não está anotando nada agora. A opção fica nas configurações do programa do PC, em Cache.
-net_hist_all	Mostrar tudo
-net_res_good	tudo chegou
-net_res_partly	faltou algo
-net_res_unsure	não deu para verificar
-net_res_checking	ainda comparando
-net_ip_title	Endereços IP
-net_ip_pc	PC
-net_ip_phone	Este celular
-net_ip_wifi	Wi-Fi
-net_ip_lan	Cabo de rede
-net_ip_home	Rede doméstica
-net_ip_mobile	Rede móvel
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Outro adaptador
-net_ip_public	Na internet
-net_ip_hint	"Na internet" é o endereço que os sites veem. Com uma VPN, ele pertence ao servidor da VPN e não à própria conexão. Os outros endereços só valem na própria rede. Tocar em um endereço copia.
-net_ip_none	não encontrado
-net_ip_copied	Endereço copiado
-net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
-net_ip_share	Mostrar os endereços deste celular no PC
-net_old_pc	Para isso, o programa do PC precisa da v5.2.3 ou mais nova.
 boom_name	Modo autodestruição
 boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
 boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.
@@ -779,6 +703,93 @@ rv_rp_none	A Steam não fornece um Replay deste ano. Ou ele não existe, ou a St
 rv_rp_network	Não dá para acessar a Steam agora. Tente de novo mais tarde.
 rv_rp_changed	A Steam respondeu de um jeito que o app não entende. O botão abaixo abre a página da Steam.
 rv_rp_open	Abrir o Steam Replay
+fleet_role_read	Só ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Só ver: vê tudo, não muda nada. Controlar: inicia e para coisas neste PC. Admin: também pode gerenciar os outros celulares.
+fleet_shared	Navegador ou app antigo (código comum)
+fleet_seen	Visto pela última vez %1$s · %2$s
+fleet_never	Ainda não visto
+fleet_rename	Renomear
+fleet_name	Nome deste celular
+fleet_remove	Desconectar
+fleet_remove_ask	Desconectar %1$s? Ele sai na hora, fora de casa também. Os outros celulares ficam. O código de pareamento muda, então navegadores e apps antigos precisam do novo.
+fleet_shared_ask	Renovar o código comum? Navegadores e apps antigos vão precisar do novo. Celulares com chave própria ficam.
+fleet_removed	%1$s foi desconectado.
+fleet_admin_ask	Tornar %1$s admin? Ele poderá desconectar outros celulares e mudar as permissões deles.
+fleet_way_home	Wi-Fi (em casa)
+fleet_way_other	outra rede
+fleet_add_left	Válido até %1$s. Celulares que ainda deixa entrar: %2$s.
+fleet_add_used	O celular está pareado. Este QR code não deixa mais ninguém entrar.
+fleet_add_end	Invalidar este QR code
+fleet_out_title	Este celular foi desconectado
+fleet_out_text	%1$s não deixa mais este celular entrar. Nada quebrou: pareie de novo quando quiser ou remova o PC aqui.
+fleet_title	Gerenciar celulares
+fleet_mine	Permissões deste celular
+fleet_me	este celular
+fleet_add	Parear outro celular
+fleet_add_hint	Este celular cria um QR code que deixa outro entrar, de qualquer lugar pela sua caixa postal da Cloudflare. Ninguém precisa estar no PC. Depois você pode tornar o novo celular admin na lista abaixo.
+fleet_add_scan	No outro celular: abra este app, toque em “Adicionar PC” e escaneie este QR code. Se ele não estiver ao seu lado, envie o link, que é colado ali. Dê só a quem você confia, pois ele deixa um celular entrar.
+fleet_add_role	Direitos do novo celular
+fleet_add_minutes	Validade (minutos)
+fleet_add_count	Celulares que deixa entrar
+fleet_add_go	Criar QR code
+fleet_add_send	Enviar link
+net_ask	O Android pergunta antes de um app poder acessar dispositivos da sua rede doméstica. Sem essa permissão, o app não encontra seu PC em casa.
+net_state_offline	Sem internet há %s. Os jogos continuam.
+net_good	O PC ficou offline, mas está tudo bem
+net_good_sub	Os jogos nem perceberam.
+net_partly	O PC ficou offline e a Steam perdeu algo
+net_partly_sub	A Steam piscou. O aplicativo não.
+net_unsure	O PC ficou offline e a Steam não diz nada
+net_unsure_sub	Nem tudo pôde ser verificado.
+net_off_for	Offline por %s
+net_li_games	Jogos que continuaram: %s
+net_li_time_ok	O tempo de jogo chegou à Steam
+net_li_time_wait	Tempo que a Steam ainda não confirmou, jogos: %s
+net_li_time_missing	Tempo de jogo que não chegou, minutos: %s
+net_li_time_unsure	Tempo de jogo impossível de verificar, jogos: %s
+net_li_time_short	Curto demais para medir o tempo de jogo
+net_li_time_nokey	Tempo de jogo não verificado: falta a chave da Steam Web API
+net_li_ach_ok	Conquistas que chegaram: %s
+net_li_ach_wait	Conquistas ainda a caminho: %s
+net_li_ach_missing	Conquistas que não chegaram: %s
+net_li_ach_unsure	Conquistas impossíveis de verificar: %s
+net_li_catch_up	O aplicativo recupera o que falta
+net_li_free	O Free Packages esperou e continua
+net_close	Entendi
+net_checking	O PC ficou offline. Comparando com a Steam…
+net_title	Queda da internet
+net_group	Internet e endereços IP
+net_read	Marcar como lido
+net_hist	Quedas anteriores
+net_hist_none	Nenhuma queda anotada ainda.
+net_hist_count	Quedas
+net_hist_total	Offline no total
+net_hist_long	A mais longa
+net_hist_off	O PC não está anotando nada agora. A opção fica nas configurações do programa do PC, em Cache.
+net_hist_all	Mostrar tudo
+net_res_good	tudo chegou
+net_res_partly	faltou algo
+net_res_unsure	não deu para verificar
+net_res_checking	ainda comparando
+net_ip_title	Endereços IP
+net_ip_pc	PC
+net_ip_phone	Este celular
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cabo de rede
+net_ip_home	Rede doméstica
+net_ip_mobile	Rede móvel
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Outro adaptador
+net_ip_public	Na internet
+net_ip_hint	"Na internet" é o endereço que os sites veem. Com uma VPN, ele pertence ao servidor da VPN e não à própria conexão. Os outros endereços só valem na própria rede. Tocar em um endereço copia.
+net_ip_none	não encontrado
+net_ip_copied	Endereço copiado
+net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
+net_ip_share	Mostrar os endereços deste celular no PC
+net_old_pc	Para isso, o programa do PC precisa da v5.2.3 ou mais nova.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

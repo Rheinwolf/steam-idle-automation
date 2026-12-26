@@ -531,27 +531,6 @@ live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
-fleet_role_read	Look only
-fleet_role_control	Control
-fleet_role_admin	Admin
-fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
-fleet_shared	Browser or older app (shared code)
-fleet_seen	Last seen %1$s · %2$s
-fleet_never	Not seen yet
-fleet_rename	Rename
-fleet_name	Name of this phone
-fleet_remove	Sign off
-fleet_remove_ask	Sign off %1$s? It is out at once, on the road too. The other phones stay. The pairing code changes, so browsers and older apps need the new one.
-fleet_shared_ask	Renew the shared code? Browsers and older apps then need the new one. Phones with a key of their own stay.
-fleet_removed	%1$s is signed off.
-fleet_admin_ask	Make %1$s an admin? It may then sign off other phones and change their rights.
-fleet_way_home	Wi-Fi (at home)
-fleet_way_other	another network
-fleet_out_title	This phone was signed off
-fleet_out_text	%1$s no longer lets this phone in. Nothing is broken: pair it again whenever you like, or remove the PC here.
-fleet_title	Manage phones
-fleet_mine	Rights of this phone
-fleet_me	this phone
 ch_title	Messenger
 ch_hint	Write from the PC to the phones and back, one to one or as a group. Nobody needs it. It is here anyway.
 ch_empty	Nobody to write to yet. Pair a phone and open the messenger there once.
@@ -623,61 +602,6 @@ ch_day_1	1 day
 ch_shut	The Keychain does not hand out the key to your chats right now. Unlock the iPhone and open the app again. Nothing is lost.
 chat_shots	No screenshots of chats
 chat_shade	Cover chats in the app switcher
-net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
-net_state_offline	No internet for %s. The games keep running.
-net_good	The PC was offline, but all is well
-net_good_sub	The games did not even notice.
-net_partly	The PC was offline, and Steam missed something
-net_partly_sub	Steam blinked. The app did not.
-net_unsure	The PC was offline, and Steam keeps quiet about it
-net_unsure_sub	Not everything could be checked.
-net_off_for	Offline for %s
-net_li_games	Games that kept running: %s
-net_li_time_ok	Playtime arrived at Steam
-net_li_time_wait	Playtime Steam has not reported yet, games: %s
-net_li_time_missing	Playtime that did not arrive, minutes: %s
-net_li_time_unsure	Playtime that cannot be checked, games: %s
-net_li_time_short	Too short to measure the playtime
-net_li_time_nokey	Playtime not checked: no Steam Web API key
-net_li_ach_ok	Achievements that arrived: %s
-net_li_ach_wait	Achievements still on their way: %s
-net_li_ach_missing	Achievements that did not arrive: %s
-net_li_ach_unsure	Achievements that cannot be checked: %s
-net_li_catch_up	The app catches up on what is missing
-net_li_free	Free Packages waited and carries on
-net_close	All right
-net_checking	The PC was offline. Comparing with Steam …
-net_title	Internet outage
-net_group	Internet and IP addresses
-net_read	Mark as read
-net_hist	Outages so far
-net_hist_none	No outage written down yet.
-net_hist_count	Outages
-net_hist_total	Offline in total
-net_hist_long	Longest
-net_hist_off	The PC writes nothing down at the moment. The switch is in the settings of the PC program under Cache.
-net_hist_all	Show all
-net_res_good	everything arrived
-net_res_partly	something was missing
-net_res_unsure	could not be checked
-net_res_checking	still being compared
-net_ip_title	IP addresses
-net_ip_pc	PC
-net_ip_phone	This phone
-net_ip_wifi	Wi-Fi
-net_ip_lan	Network cable
-net_ip_home	Home network
-net_ip_mobile	Mobile data
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Other adapter
-net_ip_public	On the internet
-net_ip_hint	"On the internet" is the address websites see. With a VPN it belongs to the VPN server, not to the own connection. The other addresses only exist inside the own network. A tap copies an address.
-net_ip_none	not found
-net_ip_copied	Address copied
-net_ip_ask	Look up the address on the internet (asks Cloudflare)
-net_ip_share	Show the addresses of this phone on the PC
-net_old_pc	The PC program needs v5.2.3 or newer for this.
 boom_name	Self-destruct mode
 boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
 boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
@@ -779,6 +703,93 @@ rv_rp_none	Steam gives no Replay for this year. Either there is none, or Steam d
 rv_rp_network	Steam cannot be reached right now. Please try again later.
 rv_rp_changed	Steam answered in a way the app does not understand. The button below opens Steam's own page.
 rv_rp_open	Open Steam Replay
+fleet_role_read	Look only
+fleet_role_control	Control
+fleet_role_admin	Admin
+fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
+fleet_shared	Browser or older app (shared code)
+fleet_seen	Last seen %1$s · %2$s
+fleet_never	Not seen yet
+fleet_rename	Rename
+fleet_name	Name of this phone
+fleet_remove	Sign off
+fleet_remove_ask	Sign off %1$s? It is out at once, on the road too. The other phones stay. The pairing code changes, so browsers and older apps need the new one.
+fleet_shared_ask	Renew the shared code? Browsers and older apps then need the new one. Phones with a key of their own stay.
+fleet_removed	%1$s is signed off.
+fleet_admin_ask	Make %1$s an admin? It may then sign off other phones and change their rights.
+fleet_way_home	Wi-Fi (at home)
+fleet_way_other	another network
+fleet_add_left	Valid until %1$s. Phones it still lets in: %2$s.
+fleet_add_used	The phone is paired. This QR code lets nobody else in.
+fleet_add_end	Make this QR code invalid
+fleet_out_title	This phone was signed off
+fleet_out_text	%1$s no longer lets this phone in. Nothing is broken: pair it again whenever you like, or remove the PC here.
+fleet_title	Manage phones
+fleet_mine	Rights of this phone
+fleet_me	this phone
+fleet_add	Pair another phone
+fleet_add_hint	This phone makes a QR code that lets another one in, from anywhere through your Cloudflare mailbox. Nobody has to be at the PC. You can make the new phone an admin afterwards, in the list below.
+fleet_add_scan	On the other phone: open this app, tap “Add PC” and scan this QR code. If it is not next to you, send it the link, which it pastes there. Only give it to people you trust, because it lets a phone in.
+fleet_add_role	Rights of the new phone
+fleet_add_minutes	Valid for (minutes)
+fleet_add_count	Phones it lets in
+fleet_add_go	Make QR code
+fleet_add_send	Send link
+net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
+net_state_offline	No internet for %s. The games keep running.
+net_good	The PC was offline, but all is well
+net_good_sub	The games did not even notice.
+net_partly	The PC was offline, and Steam missed something
+net_partly_sub	Steam blinked. The app did not.
+net_unsure	The PC was offline, and Steam keeps quiet about it
+net_unsure_sub	Not everything could be checked.
+net_off_for	Offline for %s
+net_li_games	Games that kept running: %s
+net_li_time_ok	Playtime arrived at Steam
+net_li_time_wait	Playtime Steam has not reported yet, games: %s
+net_li_time_missing	Playtime that did not arrive, minutes: %s
+net_li_time_unsure	Playtime that cannot be checked, games: %s
+net_li_time_short	Too short to measure the playtime
+net_li_time_nokey	Playtime not checked: no Steam Web API key
+net_li_ach_ok	Achievements that arrived: %s
+net_li_ach_wait	Achievements still on their way: %s
+net_li_ach_missing	Achievements that did not arrive: %s
+net_li_ach_unsure	Achievements that cannot be checked: %s
+net_li_catch_up	The app catches up on what is missing
+net_li_free	Free Packages waited and carries on
+net_close	All right
+net_checking	The PC was offline. Comparing with Steam …
+net_title	Internet outage
+net_group	Internet and IP addresses
+net_read	Mark as read
+net_hist	Outages so far
+net_hist_none	No outage written down yet.
+net_hist_count	Outages
+net_hist_total	Offline in total
+net_hist_long	Longest
+net_hist_off	The PC writes nothing down at the moment. The switch is in the settings of the PC program under Cache.
+net_hist_all	Show all
+net_res_good	everything arrived
+net_res_partly	something was missing
+net_res_unsure	could not be checked
+net_res_checking	still being compared
+net_ip_title	IP addresses
+net_ip_pc	PC
+net_ip_phone	This phone
+net_ip_wifi	Wi-Fi
+net_ip_lan	Network cable
+net_ip_home	Home network
+net_ip_mobile	Mobile data
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Other adapter
+net_ip_public	On the internet
+net_ip_hint	"On the internet" is the address websites see. With a VPN it belongs to the VPN server, not to the own connection. The other addresses only exist inside the own network. A tap copies an address.
+net_ip_none	not found
+net_ip_copied	Address copied
+net_ip_ask	Look up the address on the internet (asks Cloudflare)
+net_ip_share	Show the addresses of this phone on the PC
+net_old_pc	The PC program needs v5.2.3 or newer for this.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

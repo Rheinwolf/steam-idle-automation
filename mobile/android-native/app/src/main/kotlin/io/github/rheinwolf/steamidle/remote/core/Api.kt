@@ -186,7 +186,10 @@ class Api(
     suspend fun sendAddresses(body: JSONObject) { call("POST", "net", body = body) }
     suspend fun pings(since: Long, limit: Int = 200) = PingHistory(call("GET", "pings", mapOf("since" to "$since", "limit" to "$limit")))
     /** All paired phones and the shared code (null while nobody uses it); only an admin phone gets them. */
-    suspend fun phones(): Pair<List<Paired>, Paired?> = call("GET", "phones").let { j -> j.list("phones").map(::Paired) to Paired(j.obj("shared")).takeIf { it.seen > 0 } }
+    suspend fun phones() = Fleet(call("GET", "phones"))
+    /** A QR code that lets another phone in, only for an admin phone (PC v5.2.6+). The one before is void. */
+    suspend fun invite(role: String, minutes: Int, count: Int) =
+        Invitation(call("POST", "phones", body = JSONObject().put("do", "invite").put("role", role).put("minutes", minutes).put("count", count)).obj("invite"))
     /** `rename`, `role` or `remove` another phone, `leave` with this one. */
     suspend fun manage(what: String, id: String = "", vararg more: Pair<String, String>) { call("POST", "phones", body = JSONObject(mapOf("do" to what, "id" to id, *more))) }
 

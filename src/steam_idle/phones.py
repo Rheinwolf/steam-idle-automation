@@ -13,6 +13,8 @@ phone was "New code", which threw all of them out. Now the code in the QR code o
 * v5.1.0: a phone that cannot reach this PC in the home network (a VPN, or it is somewhere else) comes in with an
   invitation (:meth:`Phones.invite`) through the mailbox. It is a key for joining and for nothing else, only for a few
   minutes and a set number of phones. The shared code is not part of it.
+* v5.2.6: an admin phone may make such an invitation too. It says what the new phone may do, but never "admin", and
+  it is void as soon as the phone that made it is no admin any more.
 
 Everything is stored in one encrypted setting (``remote_phones``). Fields this version does not know are kept.
 """
@@ -67,6 +69,8 @@ class Invite(NamedTuple):
     key: str
     until: int
     left: int
+    role: str = CONTROL                 # what a phone that comes in with it may do
+    by: str = ""                        # the admin phone that made it, "" = this PC
 
     @property
     def road(self) -> str:
@@ -150,6 +154,7 @@ def _invitation(raw: Any) -> dict[str, Any]:
             or any(type(raw.get(key)) is not int or not 0 < raw[key] < 1e11 for key in ("until", "max")):
         return {}
     used = raw.get("used")
+    raw = {key: value for key, value in raw.items() if key != "role" or value in (READ, CONTROL)}
     return {**raw, "used": [u for u in used if isinstance(u, str)] if isinstance(used, list) else []}
 
 
@@ -350,12 +355,17 @@ class Phones:
         return row
 
     # -- joining on the road (v5.1.0)
-    def invite(self) -> Invite:
-        """A new invitation; the one before is void."""
-        o = self.options()
+    def invite(self, role: str = "", minutes: Any = None, count: Any = None, by: str = "") -> Invite:
+        """A new invitation; the one before is void. What is not said comes from the settings."""
+        if role not in ("", READ, CONTROL):     # a photo of the QR code must not make anybody an admin
+            raise PhoneError("invalid")
+        given = {key: value for key, value in (("remote_invite_minutes", minutes), ("remote_invite_phones", count)) if value is not None}
+        o = {**self.options(), **{key: rights_from(given)[key] for key in given}}
         with self._lock:
+            if by and not may(str((self._find(by) or {}).get("role")), ADMIN):
+                raise PhoneError("unknown", 404)        # signed off a moment ago
             self._data["invite"] = {"id": self._new_id(), "key": secrets.token_urlsafe(32), "max": o["remote_invite_phones"],
-                                    "until": int(self._clock()) + 60 * o["remote_invite_minutes"], "used": []}
+                                    "until": int(self._clock()) + 60 * o["remote_invite_minutes"], "used": [], "role": role, "by": by}
             self._changed()
         found = self.invited()
         if found is None:
@@ -369,13 +379,19 @@ class Phones:
             i = self._data["invite"]
             if not i or not self.options()["remote_relay_pair"] or self._clock() >= i["until"]:
                 return None
-            return Invite(i["id"], i["key"], i["until"], max(0, i["max"] - len(i["used"])))
+            return Invite(i["id"], i["key"], i["until"], max(0, i["max"] - len(i["used"])),
+                          i.get("role") or self.role_of_shared(), str(i.get("by") or ""))
 
     def end_invite(self) -> None:
         with self._lock:
             if self._data["invite"]:
                 self._data["invite"] = {}
                 self._changed()
+
+    def _end_invite_of(self, idents: Iterable[str]) -> None:
+        """The phones that made it may not do so any more."""
+        if self._data["invite"].get("by") and self._data["invite"]["by"] in idents:
+            self._data["invite"] = {}
 
     def redeem(self, ident: str, body: dict[str, Any]) -> dict[str, Any]:
         """:meth:`join` with an invitation. The same phone may repeat it, another one only while there is room."""
@@ -386,7 +402,7 @@ class Phones:
             found, used = self.invited(), self._data["invite"].get("used", [])
             if found is None or found.id != ident or (mark not in used and not found.left):
                 raise PhoneError("invite", 410)
-            row = self.join(body, self.shared())
+            row = self.join(body, Who("", found.role))
             if mark not in used:
                 used.append(mark)
                 self._changed()
@@ -438,6 +454,8 @@ class Phones:
                 return False
             around = not may(role, phone["role"]) and not may(role, self.role_of_shared())
             phone["role"] = role
+            if role != ADMIN:
+                self._end_invite_of([ident])
             self._changed()
         if around:
             self.renew_shared()
@@ -458,6 +476,7 @@ class Phones:
                 self._data["phones"] = [p for p in self._data["phones"] if p["id"] not in wanted]
                 old = [p for p in self._data["out"] if p["time"] > now - OUT_SECONDS]
                 self._data["out"] = (old + [{"id": p["id"], "secret": p["secret"], "time": now} for p in gone])[-MAX_OUT:]
+                self._end_invite_of([p["id"] for p in gone])
                 self._changed()
         ids = [p["id"] for p in gone]
         if ids:

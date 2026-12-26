@@ -531,27 +531,6 @@ live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
-fleet_role_read	Tylko podgląd
-fleet_role_control	Sterowanie
-fleet_role_admin	Admin
-fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
-fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
-fleet_seen	Ostatnio widziany %1$s · %2$s
-fleet_never	Jeszcze niewidziany
-fleet_rename	Zmień nazwę
-fleet_name	Nazwa tego telefonu
-fleet_remove	Wyloguj
-fleet_remove_ask	Wylogować %1$s? Od razu traci dostęp, także poza domem. Pozostałe telefony zostają. Kod parowania się zmieni, więc przeglądarki i starsze aplikacje będą potrzebować nowego.
-fleet_shared_ask	Odnowić wspólny kod? Przeglądarki i starsze aplikacje będą potrzebować nowego. Telefony z własnym kluczem zostają.
-fleet_removed	%1$s: wylogowano.
-fleet_admin_ask	Nadać %1$s rolę admina? Będzie mógł wylogowywać inne telefony i zmieniać ich uprawnienia.
-fleet_way_home	Wi-Fi (w domu)
-fleet_way_other	inna sieć
-fleet_out_title	Ten telefon został wylogowany
-fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: sparuj go ponownie, kiedy chcesz, albo usuń tu komputer.
-fleet_title	Zarządzaj telefonami
-fleet_mine	Uprawnienia tego telefonu
-fleet_me	ten telefon
 ch_title	Komunikator
 ch_hint	Pisanie z komputera na telefony i z powrotem, w parze albo w grupie. Nikt tego nie potrzebuje. A jednak jest.
 ch_empty	Jeszcze nikogo nie ma. Sparuj telefon i otwórz na nim raz komunikator.
@@ -623,61 +602,6 @@ ch_day_1	1 dzień
 ch_shut	Pęk kluczy nie wydaje teraz klucza do Twoich czatów. Odblokuj iPhone'a i otwórz aplikację ponownie. Nic nie przepadło.
 chat_shots	Bez zrzutów ekranu czatów
 chat_shade	Zakrywaj czaty w przełączniku aplikacji
-net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
-net_state_offline	Brak internetu od %s. Gry działają dalej.
-net_good	Komputer był offline, ale wszystko gra
-net_good_sub	Gry nawet nie zauważyły.
-net_partly	Komputer był offline i Steam coś przegapił
-net_partly_sub	Steam mrugnął. Aplikacja nie.
-net_unsure	Komputer był offline, a Steam milczy
-net_unsure_sub	Nie wszystko dało się sprawdzić.
-net_off_for	Offline przez %s
-net_li_games	Gry, które działały dalej: %s
-net_li_time_ok	Czas gry dotarł do Steam
-net_li_time_wait	Czas gry jeszcze niepotwierdzony przez Steam, gry: %s
-net_li_time_missing	Czas gry, który nie dotarł, minuty: %s
-net_li_time_unsure	Czas gry nie do sprawdzenia, gry: %s
-net_li_time_short	Za krótko, by zmierzyć czas gry
-net_li_time_nokey	Czas gry niesprawdzony: brak klucza Steam Web API
-net_li_ach_ok	Osiągnięcia, które dotarły: %s
-net_li_ach_wait	Osiągnięcia w drodze: %s
-net_li_ach_missing	Osiągnięcia, które nie dotarły: %s
-net_li_ach_unsure	Osiągnięcia nie do sprawdzenia: %s
-net_li_catch_up	Aplikacja nadrabia braki
-net_li_free	Free Packages czekał i działa dalej
-net_close	W porządku
-net_checking	Komputer był offline. Porównywanie ze Steam…
-net_title	Awaria internetu
-net_group	Internet i adresy IP
-net_read	Oznacz jako przeczytane
-net_hist	Dotychczasowe awarie
-net_hist_none	Nie zapisano jeszcze żadnej awarii.
-net_hist_count	Awarie
-net_hist_total	Łącznie offline
-net_hist_long	Najdłuższa
-net_hist_off	Komputer niczego teraz nie zapisuje. Przełącznik jest w ustawieniach programu na PC, w sekcji pamięci podręcznej.
-net_hist_all	Pokaż wszystkie
-net_res_good	wszystko dotarło
-net_res_partly	czegoś brakowało
-net_res_unsure	nie do sprawdzenia
-net_res_checking	trwa porównywanie
-net_ip_title	Adresy IP
-net_ip_pc	Komputer
-net_ip_phone	Ten telefon
-net_ip_wifi	Wi-Fi
-net_ip_lan	Kabel sieciowy
-net_ip_home	Sieć domowa
-net_ip_mobile	Sieć komórkowa
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Inna karta
-net_ip_public	W internecie
-net_ip_hint	„W internecie” to adres, który widzą strony. Przy VPN należy on do serwera VPN, a nie do własnego łącza. Pozostałe adresy działają tylko we własnej sieci. Dotknięcie kopiuje adres.
-net_ip_none	nie znaleziono
-net_ip_copied	Skopiowano adres
-net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
-net_ip_share	Pokazuj adresy tego telefonu na komputerze
-net_old_pc	Do tego program na PC musi mieć wersję v5.2.3 lub nowszą.
 boom_name	Tryb samozniszczenia
 boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
 boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
@@ -779,6 +703,93 @@ rv_rp_none	Steam nie podaje Replay za ten rok. Albo go nie ma, albo Steam nie po
 rv_rp_network	Steam jest teraz nieosiągalny. Spróbuj ponownie później.
 rv_rp_changed	Steam odpowiedział w sposób, którego aplikacja nie rozumie. Przycisk poniżej otwiera stronę Steam.
 rv_rp_open	Otwórz Steam Replay
+fleet_role_read	Tylko podgląd
+fleet_role_control	Sterowanie
+fleet_role_admin	Admin
+fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
+fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
+fleet_seen	Ostatnio widziany %1$s · %2$s
+fleet_never	Jeszcze niewidziany
+fleet_rename	Zmień nazwę
+fleet_name	Nazwa tego telefonu
+fleet_remove	Wyloguj
+fleet_remove_ask	Wylogować %1$s? Od razu traci dostęp, także poza domem. Pozostałe telefony zostają. Kod parowania się zmieni, więc przeglądarki i starsze aplikacje będą potrzebować nowego.
+fleet_shared_ask	Odnowić wspólny kod? Przeglądarki i starsze aplikacje będą potrzebować nowego. Telefony z własnym kluczem zostają.
+fleet_removed	%1$s: wylogowano.
+fleet_admin_ask	Nadać %1$s rolę admina? Będzie mógł wylogowywać inne telefony i zmieniać ich uprawnienia.
+fleet_way_home	Wi-Fi (w domu)
+fleet_way_other	inna sieć
+fleet_add_left	Ważny do %1$s. Tyle telefonów jeszcze wpuści: %2$s.
+fleet_add_used	Telefon jest sparowany. Ten kod QR nie wpuści już nikogo więcej.
+fleet_add_end	Unieważnij ten kod QR
+fleet_out_title	Ten telefon został wylogowany
+fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: sparuj go ponownie, kiedy chcesz, albo usuń tu komputer.
+fleet_title	Zarządzaj telefonami
+fleet_mine	Uprawnienia tego telefonu
+fleet_me	ten telefon
+fleet_add	Sparuj kolejny telefon
+fleet_add_hint	Ten telefon tworzy kod QR, który wpuszcza kolejny, z dowolnego miejsca przez Twoją skrzynkę Cloudflare. Nikt nie musi siedzieć przy komputerze. Nowy telefon możesz potem zrobić administratorem na liście poniżej.
+fleet_add_scan	Na drugim telefonie: otwórz tę aplikację, dotknij „Dodaj komputer” i zeskanuj ten kod QR. Jeśli nie leży obok, wyślij mu link, który się tam wkleja. Dawaj go tylko zaufanym osobom, bo wpuszcza telefon.
+fleet_add_role	Uprawnienia nowego telefonu
+fleet_add_minutes	Ważność (minuty)
+fleet_add_count	Ile telefonów wpuszcza
+fleet_add_go	Utwórz kod QR
+fleet_add_send	Wyślij link
+net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
+net_state_offline	Brak internetu od %s. Gry działają dalej.
+net_good	Komputer był offline, ale wszystko gra
+net_good_sub	Gry nawet nie zauważyły.
+net_partly	Komputer był offline i Steam coś przegapił
+net_partly_sub	Steam mrugnął. Aplikacja nie.
+net_unsure	Komputer był offline, a Steam milczy
+net_unsure_sub	Nie wszystko dało się sprawdzić.
+net_off_for	Offline przez %s
+net_li_games	Gry, które działały dalej: %s
+net_li_time_ok	Czas gry dotarł do Steam
+net_li_time_wait	Czas gry jeszcze niepotwierdzony przez Steam, gry: %s
+net_li_time_missing	Czas gry, który nie dotarł, minuty: %s
+net_li_time_unsure	Czas gry nie do sprawdzenia, gry: %s
+net_li_time_short	Za krótko, by zmierzyć czas gry
+net_li_time_nokey	Czas gry niesprawdzony: brak klucza Steam Web API
+net_li_ach_ok	Osiągnięcia, które dotarły: %s
+net_li_ach_wait	Osiągnięcia w drodze: %s
+net_li_ach_missing	Osiągnięcia, które nie dotarły: %s
+net_li_ach_unsure	Osiągnięcia nie do sprawdzenia: %s
+net_li_catch_up	Aplikacja nadrabia braki
+net_li_free	Free Packages czekał i działa dalej
+net_close	W porządku
+net_checking	Komputer był offline. Porównywanie ze Steam…
+net_title	Awaria internetu
+net_group	Internet i adresy IP
+net_read	Oznacz jako przeczytane
+net_hist	Dotychczasowe awarie
+net_hist_none	Nie zapisano jeszcze żadnej awarii.
+net_hist_count	Awarie
+net_hist_total	Łącznie offline
+net_hist_long	Najdłuższa
+net_hist_off	Komputer niczego teraz nie zapisuje. Przełącznik jest w ustawieniach programu na PC, w sekcji pamięci podręcznej.
+net_hist_all	Pokaż wszystkie
+net_res_good	wszystko dotarło
+net_res_partly	czegoś brakowało
+net_res_unsure	nie do sprawdzenia
+net_res_checking	trwa porównywanie
+net_ip_title	Adresy IP
+net_ip_pc	Komputer
+net_ip_phone	Ten telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Kabel sieciowy
+net_ip_home	Sieć domowa
+net_ip_mobile	Sieć komórkowa
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Inna karta
+net_ip_public	W internecie
+net_ip_hint	„W internecie” to adres, który widzą strony. Przy VPN należy on do serwera VPN, a nie do własnego łącza. Pozostałe adresy działają tylko we własnej sieci. Dotknięcie kopiuje adres.
+net_ip_none	nie znaleziono
+net_ip_copied	Skopiowano adres
+net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
+net_ip_share	Pokazuj adresy tego telefonu na komputerze
+net_old_pc	Do tego program na PC musi mieć wersję v5.2.3 lub nowszą.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)
