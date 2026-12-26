@@ -112,7 +112,7 @@ private struct Leaf: View {
                 case .shift: Shifts(review: review)
                 case .duty: if review.top.isEmpty { Small(t("rv_note_none")) } else { Duties(top: review.top) }
                 case .medal: Medals(review: review)
-                case .letter: Letter(review: review, here: here)
+                case .letter: Reference(review: review, here: here)
                 case .replay: ReplaySheet(review: review)
                 }
             }
@@ -426,7 +426,7 @@ private struct Medals: View {
     }
 }
 
-private struct Letter: View {
+private struct Reference: View {
     var review: YearReview, here: Bool
 
     var body: some View {
