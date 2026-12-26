@@ -114,7 +114,13 @@ class OverviewPage(QWidget):
 
         self.names = {PLAYTIME: plain(t("view_playtime")), ACHIEVEMENTS: plain(t("view_achievements"))}
         self.title = TitleLabel(self.names[self.mode], self)
-        root.addWidget(self.title)
+        # the dice sits beside the title: one more button below would take a line from the list
+        self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
+        self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
+        head = QHBoxLayout()
+        head.addWidget(self.title, 1)
+        head.addWidget(self.dice_btn)
+        root.addLayout(head)
 
         # start / stop
         line = QHBoxLayout()
@@ -131,9 +137,6 @@ class OverviewPage(QWidget):
         self.lists_btn = PushButton(FIF.MUSIC, plain(t("pl_manage")), self)
         self.lists_btn.clicked.connect(lambda: playlists_dialog.open_playlists(win))
         run.addWidget(self.lists_btn)
-        self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
-        self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
-        run.addWidget(self.dice_btn)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
         self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
