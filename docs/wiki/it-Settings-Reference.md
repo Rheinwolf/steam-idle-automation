@@ -575,7 +575,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_address` (4.6.6) | – | Indirizzo nel codice QR; vuoto = il primo (rete domestica) |
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
-| `remote_relay` (4.5.9) | off | Raggiungere questo PC fuori casa tramite la mia cassetta postale |
+| `remote_relay` (4.5.9) | off | A casa e fuori |
 | `remote_relay_url` | – | Indirizzo della cassetta postale |
 | `remote_relay_access` / `remote_relay_key` | – | Le due chiavi della cassetta postale, salvate cifrate |
 | `remote_relay_actions` | on | Comandare anche fuori casa (disattivato: solo guardare) |

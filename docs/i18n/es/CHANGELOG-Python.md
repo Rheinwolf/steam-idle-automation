@@ -4,6 +4,13 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.2.7] – 2026-12-26
+
+### Cambiado – Control desde el móvil: todo en una página clara, con un solo código QR
+- **Tres pasos de arriba abajo:** activar, elegir dónde quieres usar el móvil y vincularlo. Justo debajo están tus móviles vinculados. Todo lo poco habitual está ordenado en «Avanzado».
+- **«Solo en casa» o «En casa y fuera»:** Cloudflare ya no es un segundo mundo junto a tu Wi-Fi, sino que se suma a ella. En casa todo sigue yendo por la Wi-Fi.
+- **Un código QR en lugar de dos:** la página muestra siempre el que corresponde a tu elección. Con «En casa y fuera» lo escaneas una vez y después el móvil cambia por sí solo entre Wi-Fi y buzón.
+
 ## [5.2.6] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

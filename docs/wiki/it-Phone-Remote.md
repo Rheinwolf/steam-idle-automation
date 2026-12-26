@@ -12,12 +12,32 @@ Controlla il programma del PC dal telefono – niente cloud, niente account. Il 
 
 ## Attivare (PC)
 
-*Impostazioni → Telecomando dal telefono → Attiva.* Compaiono un **codice QR**, un **codice di abbinamento di 8 caratteri** e gli indirizzi del PC. La prima volta su Windows: consenti la richiesta del firewall.
+*Impostazioni → Telecomando dal telefono* (5.2.7)
+
+**1. Attiva**
+
+Guarda e controlla questo programma dal telefono. Tre passi e hai finito.
+
+**2. Dove vuoi usare il telefono?**
+
+- **Solo a casa:** Telefono e PC sono nello stesso Wi-Fi. Non c'è altro da configurare.
+- **A casa e fuori:** A casa tutto continua a passare dal tuo Wi-Fi. Fuori si aggiunge la tua cassetta postale Cloudflare gratuita. Associ il telefono una sola volta, poi cambia strada da solo.
 
 ## Abbinare (telefono)
 
-- **Browser:** inquadra il QR con la fotocamera (stessa Wi-Fi).
-- **App:** *Aggiungi PC → Scansiona QR*.
+### Solo a casa
+
+1. Il telefono deve essere nella stessa rete Wi-Fi di questo PC.  
+2. Apri l'app, tocca «Aggiungi PC» e scansiona questo codice QR. Senza app: scansionalo con la fotocamera e apri il link nel browser.  
+3. Se Windows chiede del firewall, fai clic su «Consenti accesso».  
+Si fa una sola volta per telefono.  
+
+### A casa e fuori
+
+1. Apri l'app del telefono. Non importa dove sei, i dati mobili e una VPN non disturbano.  
+2. Tocca «Aggiungi PC» e scansiona questo codice QR.  
+Basta una volta per telefono. Poi cambia strada da solo: il tuo Wi-Fi a casa, la tua cassetta postale fuori.  
+Non mostrare il codice ad altri, perché fa entrare un telefono.  
 
 ## Installare l'app
 
@@ -252,7 +272,7 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 1. Crea un account gratuito su Cloudflare (o usa quello che hai).
 2. Apri la pagina del token. È già tutto compilato: «Continue to summary», poi «Create Token», e copialo.
 3. Incollalo qui e configura. Il programma usa il token una sola volta e non lo conserva.
-4. Apri l'app del telefono una volta a casa. Impara la strada da sola, senza un nuovo codice QR. Un nuovo telefono si associa proprio qui con un codice QR, ovunque sia.
+4. Poi associa il telefono con il codice QR. Basta una volta, per casa e per fuori.
 
 - **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.
 - **Nessuno legge:** ogni messaggio viene sigillato con AES-256 prima di lasciare il PC o il telefono. Cloudflare trasporta solo buste chiuse. Nel router non si apre nessuna porta e decidi tu se fuori casa il telefono può comandare, accedere a Steam e vedere il registro, oppure solo guardare.
@@ -264,7 +284,7 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 
 ### Associa un telefono da ovunque (5.1.0)
 
-- **Senza rete di casa:** *Impostazioni → Telecomando → Associa un telefono da ovunque* mostra un codice QR. Scansionalo con l'app, con i dati mobili, in un altro Wi-Fi o con una VPN attiva. Finora un telefono doveva essere una volta nello stesso Wi-Fi.
+- **Senza rete di casa:** *Impostazioni → Telecomando → A casa e fuori* mostra un codice QR. Scansionalo con l'app, con i dati mobili, in un altro Wi-Fi o con una VPN attiva. Finora un telefono doveva essere una volta nello stesso Wi-Fi.
 - **Un invito, non un passe-partout:** il codice QR fa entrare un telefono, per 10 minuti, e non può fare altro. Entrambi i numeri si possono impostare. Il codice di associazione comune non c'è. Il telefono riceve subito una chiave propria: puoi dargli diritti e disconnetterlo come ogni altro.
 - **La VPN viene chiamata per nome:** se il PC non risponde e una VPN è attiva, l'app lo dice e spiega cosa aiuta, invece di un semplice «non raggiungibile».
 - **Cosa serve:** la cassetta postale nel tuo account Cloudflare. Se la tua è troppo vecchia e va configurata di nuovo, te lo dice il PC.

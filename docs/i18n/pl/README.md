@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | Czujka: ile brakuje, dlaczego i jak to naprawić | ✅ |
 | 5.2.5 | Aplikacja na telefon: Telefony z Androidem pokazują swój model | ✅ |
 | 5.2.6 | Telefon może sparować kolejny telefon | ✅ |
+| 5.2.7 | Pilot w telefonie: wszystko na jednej przejrzystej stronie, z jednym kodem QR | ✅ |
 
 ## Społeczność
 

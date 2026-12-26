@@ -575,7 +575,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_address` (4.6.6) | – | Adresse im QR-Code; leer = die erste (Heimnetz) |
 | `remote_tls` | an | Verschlüsselung |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | Zertifikat erneuern |
-| `remote_relay` (4.5.9) | off | Diesen PC unterwegs über mein Postfach erreichen |
+| `remote_relay` (4.5.9) | off | Zu Hause und unterwegs |
 | `remote_relay_url` | – | Adresse des Postfachs |
 | `remote_relay_access` / `remote_relay_key` | – | Die beiden Schlüssel des Postfachs, verschlüsselt gespeichert |
 | `remote_relay_actions` | on | Auch unterwegs steuern (aus: nur schauen) |

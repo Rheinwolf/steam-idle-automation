@@ -20,7 +20,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - `<FINGERPRINT>`: SHA-256 of the PC's certificate (DER), base64url without padding (43 characters). The app accepts only this certificate (pinning).
 - `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
 - *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
-- Not in the home network, or is a VPN in the way? A second QR code pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-510).
+- Not in the home network, or is a VPN in the way? With *At home and on the road* the QR code on the PC pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-510).
 - Since 4.9.5 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
 
 ## Transport and security
@@ -615,7 +615,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### Pairing from anywhere (5.1.0)
 
-*Settings → Phone remote → Pair a phone from anywhere*, `steam-idle relay pair` or, since 5.2.6, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 5.2.6, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
 
 ```
 https://<mailbox>/#a=<access>&i=<key>

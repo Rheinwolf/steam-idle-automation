@@ -47,6 +47,12 @@ class Base(unittest.TestCase):
         self.addCleanup(server.stop)
         return server
 
+    def until(self, done, seconds: float = 5) -> None:
+        end = time.monotonic() + seconds
+        while not done():
+            self.assertLess(time.monotonic(), end, "took too long")
+            time.sleep(0.01)
+
     def stored(self) -> str:
         return Path(safe_store.inside(cfg.DATA_DIR, "config.json")).read_text(encoding="utf-8")
 
@@ -58,7 +64,7 @@ class QtTest(Base):
             os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtWidgets import QApplication
         from steam_idle.i18n import Translator
-        from steam_idle.qt_ui import part_relay, window
+        from steam_idle.qt_ui import part_pair, part_relay, window
         qapp = QApplication.instance() or QApplication([])
         for p in (mock.patch.object(window.MainWindow, "_begin", lambda _self: None),
                   mock.patch.object(window, "save_settings", cfg.save_settings)):
@@ -79,70 +85,96 @@ class QtTest(Base):
         engine = win.live.engine
         win.settings_page.open("remote")
         page = win.settings_page.pages["remote"]
-        part = page.parts()["relay"]
-        self.assertFalse(part.test_button.isEnabled())
+        part, tools, pair, code = (page.parts()[k] for k in ("relay", "relay_tools", "remote", "remote_code"))
+        self.assertTrue(part.home.isChecked() and part.mailbox.isHidden() and pair.body.isHidden())
+        self.assertEqual(pair.why.text(), win.t("rl_pair_first"))
+        self.assertFalse(tools.test_button.isEnabled() or tools.forget_button.isEnabled())
         self.assertEqual(engine.phone_relay.way_line(), win.t("rl_now_never"))
-        engine.relay_setup._work = self.set_up
-        engine.post = lambda fn: fn()       # the engine's thread is not running here
-        part.token.setText(TOKEN)
-        part.go.click()
-        self.assertEqual(part.token.text(), "")
-        end = time.monotonic() + 5
-        while engine.relay_setup.running and time.monotonic() < end:
-            time.sleep(0.01)
-        part.tick()
-        self.assertTrue(page.rows()["remote_relay"].control.isChecked())
-        self.assertEqual(part.said.text(), win.t("rl_done"))
-        self.assertTrue(all(w.isHidden() for w in part.steps))
-        self.assertEqual(part.state.text(), win.t("rl_state_home"))
-        engine._remote = self.server(engine, engine.phones)
-        engine.phone_relay.tick()
-        self.addCleanup(engine.phone_relay.close)
-        while engine.phone_relay.state()["state"] != "on" and time.monotonic() < end:
-            time.sleep(0.01)
-        part.test_button.click()
-        while not engine.phone_relay.state()["tested"] and time.monotonic() < end:
-            time.sleep(0.01)
-        part.tick()
-        self.assertIn("Works", part.said.text())
-        # v5.1.0: a phone that is not in this network
-        self.assertTrue(part.pairing.isHidden())
-        part.pair_button.click()
-        self.assertFalse(part.pairing.isHidden() or part.qr.isHidden())
-        self.assertIn("lets in: 1", part.pair_left.text())
-        part.copy_button.click()
-        link = qapp.clipboard().text()
-        self.assertTrue(link.startswith(self.box.url + "/#a=") and link == engine.phone_relay.invite_link())
-        part.pair_button.click()
-        self.assertNotEqual(engine.phone_relay.invite_link(), link)
-        engine.phones.redeem(engine.phones.invited().id, {"secret": rr.new_key(), "name": "Far away"})
-        part.tick()
-        self.assertEqual((part.pair_left.text(), part.qr.isHidden()), (win.t("rl_pair_used"), True))
-        part.end_button.click()
-        self.assertTrue(part.pairing.isHidden() and part.pair_over.isHidden())
-        part.pair_button.click()
-        engine.phones._clock = lambda: time.time() + 3600
-        part.tick()
-        self.assertEqual((part.pairing.isHidden(), part.pair_over.text()), (True, win.t("ph_err_invite")))
-        engine.phones._clock = time.time
-        s.remote_enabled = True
-        phone = page.parts()["remote"]
-        phone.tick()
-        phone._found([("192.168.0.5", "home"), ("100.70.1.2", "tailscale")])
-        for yes, want in ((False, 0), (True, 1)):
-            with mock.patch("steam_idle.qt_ui.settings_parts.ask", return_value=yes) as asked:
-                phone.group.button(1).click()
-            self.assertIn("100.70.1.2", asked.call_args[0][1])
-            self.assertEqual(phone.group.checkedId(), want)
-            self.assertIn(phone.addresses[want][0], phone.link())
+        # only at home: the fixed address of this PC
+        home = [("192.168.0.5", "home"), ("100.70.1.2", "tailscale")]
+        with mock.patch.object(remote_server, "local_addresses", return_value=home):
+            engine._remote = self.server(engine, engine.phones)
+            s.remote_enabled = True
+            pair._found(home)
+            code.tick()
+            self.assertFalse(pair.body.isHidden() or pair.qr.isHidden())
+            self.assertTrue(pair.new_button.isHidden() and pair.why.isHidden())
+            self.assertIn("192.168.0.5", pair.hand.text())
+            self.assertEqual(pair._drawn, pair.link())
+            # on the road as well: first the letter box
+            part.road.click()
+            self.assertTrue(s.remote_relay and not part.mailbox.isHidden() and pair.body.isHidden())
+            self.assertEqual(pair.why.text(), win.t("rl_pair_setup"))
+            engine.relay_setup._work = self.set_up
+            engine.post = lambda fn: fn()       # the engine's thread is not running here
+            part.token.setText(TOKEN)
+            part.go.click()
+            self.assertEqual(part.token.text(), "")
+            self.until(lambda: not engine.relay_setup.running)
+            part.tick()
+            self.assertEqual(part.said.text(), win.t("rl_done"))
+            self.assertTrue(all(w.isHidden() for w in part.steps))
+            self.assertIsNone(engine.phones.invited())
+            engine.phone_relay.tick()
+            self.addCleanup(engine.phone_relay.close)
+            self.until(lambda: not engine.phone_relay.can_invite())
+            # the one QR code is now the invitation, and it came by itself
+            self.until(lambda: qapp.processEvents() or pair.isVisible())    # nobody looks: no invitation
+            pair.tick()
+            link = engine.phone_relay.invite_link()
+            self.assertTrue(link.startswith(self.box.url + "/#a=") and pair._drawn == link)
+            self.assertIn("lets in: 1", pair.left.text())
+            self.assertTrue(pair.hand.isHidden() and pair.new_button.isHidden() and not pair.qr.isHidden())
+            pair.copy_button.click()
+            self.assertEqual(qapp.clipboard().text(), link)
+            engine.phones.redeem(engine.phones.invited().id, {"secret": rr.new_key(), "name": "Far away"})
+            pair.tick()
+            self.assertEqual((pair.left.text(), pair.qr.isHidden(), pair.new_button.isHidden()), (win.t("rl_pair_used"), True, False))
+            pair.new_button.click()
+            self.assertNotIn(engine.phone_relay.invite_link(), ("", link))
+            self.assertFalse(pair.qr.isHidden())
+            pair.end_button.click()
+            pair.tick()                         # it does not come back by itself
+            self.assertTrue(engine.phones.invited() is None and pair.qr.isHidden() and pair.why.isHidden())
+            pair.new_button.click()
+            engine.phones._clock = lambda: time.time() + 3600
+            pair.tick()
+            self.assertEqual((pair.qr.isHidden(), pair.why.text()), (True, win.t("ph_err_invite")))
+            engine.phones._clock = time.time
+            pair._end()
+            # pairing through the box is not allowed: the QR code for home, with the reason
+            s.remote_relay_pair = False
+            pair.tick()
+            self.assertEqual(pair.why.text(), win.t("rl_pair_off") + "\n" + win.t("rl_pair_only_home"))
+            self.assertEqual(pair._drawn, pair.link())
+            s.remote_relay_pair = True
+            # test, and back to "only at home": asks first and keeps the box
+            tools.tick()
+            tools.test_button.click()
+            self.until(lambda: engine.phone_relay.state()["tested"])
+            tools.tick()
+            self.assertIn("Works", tools.said.text())
+            for yes in (False, True):
+                with mock.patch.object(part_relay, "ask", return_value=yes) as asked:
+                    part.home.click()
+                asked.assert_called_once()
+                self.assertEqual((s.remote_relay, part.road.isChecked()), (not yes, not yes))
+            self.assertTrue(s.remote_relay_key and part.mailbox.isHidden())
+            self.assertEqual(pair._drawn, pair.link())
+            for yes, want in ((False, 0), (True, 1)):
+                with mock.patch.object(part_pair, "ask", return_value=yes) as asked:
+                    code.group.button(1).click()
+                self.assertIn("100.70.1.2", asked.call_args[0][1])
+                self.assertEqual(code.group.checkedId(), want)
+                self.assertIn(pair.addresses[want][0], pair._drawn)
         self.assertEqual(s.remote_address, "100.70.1.2")
         engine._remote.note_phone("100.70.1.9")
-        phone.tick()
-        self.assertEqual(phone.way.text(), win.t("rl_now", ways="Tailscale"))
+        part.tick()
+        self.assertEqual(part.way.text(), win.t("rl_now", ways="Tailscale"))
         engine.tailscale_check._run = lambda: None
         page.parts()["tailscale"].go.click()
         with mock.patch.object(part_relay, "ask", return_value=True):
-            part.forget_button.click()
+            tools.forget_button.click()
         self.assertEqual((s.remote_relay, s.remote_relay_url, s.remote_relay_key), (False, "", ""))
 
 

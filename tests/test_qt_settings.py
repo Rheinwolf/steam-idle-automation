@@ -415,7 +415,7 @@ class SettingsPageTest(unittest.TestCase):
 
     def test_dialogs_and_qr(self):
         from steam_idle import remote_tls
-        from steam_idle.qt_ui import part_ai, settings_parts as parts
+        from steam_idle.qt_ui import part_ai, part_pair, settings_parts as parts
         d = parts.PasswordDialog(self.win, confirm=True)
         d.edits[0].setText("short")
         self.assertFalse(d.validate())
@@ -424,7 +424,7 @@ class SettingsPageTest(unittest.TestCase):
         d.edits[1].setText("long enough 123")
         self.assertTrue(d.validate())
         d.close()
-        d = parts.SecretDialog(self.win)
+        d = part_pair.SecretDialog(self.win)
         self.assertFalse(d.yesButton.isEnabled())
         d.edit.setText(remote_tls.generate_password())
         self.assertTrue(d.yesButton.isEnabled())
@@ -436,7 +436,7 @@ class SettingsPageTest(unittest.TestCase):
             self.assertTrue(d.text.toPlainText())
         self.assertIn("secret-key", d.text.toPlainText())
         d.close()
-        pix = parts.qr_pixmap("https://192.168.0.2:8765/#t=ABCD", 196, 1.25)
+        pix = part_pair.qr_pixmap("https://192.168.0.2:8765/#t=ABCD", 196, 1.25)
         self.assertEqual(pix.width(), 245)
         image = pix.toImage()
         self.assertEqual(image.pixelColor(2, 2).name(), "#ffffff")

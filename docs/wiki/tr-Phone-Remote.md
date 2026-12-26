@@ -12,12 +12,32 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 
 ## Açın (PC)
 
-*Ayarlar → Telefon kumandası → Aç.* Bir **QR kod**, **8 karakterlik bir eşleştirme kodu** ve PC'nin adresleri görünür. Windows'ta ilk kez: güvenlik duvarı sorusuna izin verin.
+*Ayarlar → Telefon kumandası* (5.2.7)
+
+**1. Aç**
+
+Bu programı telefonunuzdan izleyin ve yönetin. Üç adımda hazır.
+
+**2. Telefonunuzu nerede kullanmak istiyorsunuz?**
+
+- **Yalnızca evde:** Telefon ve bilgisayar aynı Wi-Fi ağında. Başka bir şey kurmanız gerekmez.
+- **Evde ve dışarıda:** Evde her şey Wi-Fi üzerinden çalışmaya devam eder. Dışarıda buna kendi ücretsiz Cloudflare posta kutunuz eklenir. Telefonu yalnızca bir kez eşleştirirsiniz, sonra yolu kendisi değiştirir.
 
 ## Eşleştirin (telefon)
 
-- **Tarayıcı:** QR kodu kamerayla tarayın (aynı Wi-Fi).
-- **Uygulama:** *PC ekle → QR kodu tara*.
+### Yalnızca evde
+
+1. Telefon bu bilgisayarla aynı Wi-Fi ağında olmalıdır.  
+2. Telefon uygulamasını açın, “Bilgisayar ekle”ye dokunun ve bu QR kodunu tarayın. Uygulama olmadan: kamerayla tarayın ve bağlantıyı tarayıcıda açın.  
+3. Windows güvenlik duvarını sorarsa “Erişime izin ver”e tıklayın.  
+Bunu her telefon için yalnızca bir kez yaparsınız.  
+
+### Evde ve dışarıda
+
+1. Telefon uygulamasını açın. Nerede olduğunuz önemli değil, mobil veri ve VPN sorun olmaz.  
+2. “Bilgisayar ekle”ye dokunun ve bu QR kodunu tarayın.  
+Her telefon için bir kez yeterlidir. Sonra yolu kendisi değiştirir: evde Wi-Fi, dışarıda posta kutunuz.  
+Kodu başka kimseye göstermeyin, çünkü bir telefonu içeri alır.  
 
 ## Uygulamayı kurun
 
@@ -252,7 +272,7 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 1. Cloudflare'de ücretsiz bir hesap açın (ya da mevcut hesabınızı kullanın).
 2. Belirteç sayfasını açın. Her şey zaten doldurulmuştur: "Continue to summary", ardından "Create Token" ve kopyalayın.
 3. Buraya yapıştırıp kurun. Program belirteci bir kez kullanır ve saklamaz.
-4. Telefon uygulamasını evde bir kez açın. Yolu kendiliğinden öğrenir, yeni QR kodu gerekmez. Yeni bir telefonu nerede olursa olsun burada QR koduyla eşleştirebilirsiniz.
+4. Ardından telefonunuzu QR koduyla eşleştirin. Ev ve dışarısı için bir kez yeterlidir.
 
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
 - **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
@@ -264,7 +284,7 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 
 ### Telefonu her yerden eşleştir (5.1.0)
 
-- **Ev ağı gerekmez:** *Ayarlar → Telefon kumandası → Telefonu her yerden eşleştir* bir QR kodu gösterir. Uygulamayla tarayın: mobil veriyle, başka bir Wi-Fi ağında veya VPN açıkken. Şimdiye kadar telefonun bir kez aynı Wi-Fi ağında olması gerekiyordu.
+- **Ev ağı gerekmez:** *Ayarlar → Telefon kumandası → Evde ve dışarıda* bir QR kodu gösterir. Uygulamayla tarayın: mobil veriyle, başka bir Wi-Fi ağında veya VPN açıkken. Şimdiye kadar telefonun bir kez aynı Wi-Fi ağında olması gerekiyordu.
 - **Maymuncuk değil, davetiye:** QR kodu 10 dakika boyunca bir telefonu içeri alır ve başka hiçbir işe yaramaz. İki sayı da ayarlanabilir. Ortak eşleştirme kodu içinde yoktur. Telefon hemen kendi anahtarını alır; ona diğerleri gibi yetki verebilir ve oturumunu kapatabilirsiniz.
 - **VPN adıyla söyleniyor:** bilgisayar yanıt vermiyorsa ve VPN açıksa uygulama artık yalnızca “ulaşılamıyor” demek yerine bunu söyler ve neyin işe yarayacağını açıklar.
 - **Gereken:** kendi Cloudflare hesabınızdaki posta kutusu. Sizinki çok eskiyse ve bir kez daha kurulması gerekiyorsa bilgisayar bunu söyler.

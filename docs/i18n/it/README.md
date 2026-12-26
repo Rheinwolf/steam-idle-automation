@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | Allarme: quanto manca, perché e come rimediare | ✅ |
 | 5.2.5 | App per telefono: I telefoni Android mostrano il loro modello | ✅ |
 | 5.2.6 | Un telefono può abbinarne un altro | ✅ |
+| 5.2.7 | Telecomando dal telefono: tutto in una pagina chiara, con un solo codice QR | ✅ |
 
 ## Comunità
 

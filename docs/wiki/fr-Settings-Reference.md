@@ -575,7 +575,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_address` (4.6.6) | – | Adresse dans le QR code ; vide = la première (réseau domestique) |
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
-| `remote_relay` (4.5.9) | off | Accéder à ce PC en déplacement par ma boîte aux lettres |
+| `remote_relay` (4.5.9) | off | À la maison et en déplacement |
 | `remote_relay_url` | – | Adresse de la boîte aux lettres |
 | `remote_relay_access` / `remote_relay_key` | – | Les deux clés de la boîte aux lettres, stockées chiffrées |
 | `remote_relay_actions` | on | Commander aussi en déplacement (désactivé : regarder seulement) |

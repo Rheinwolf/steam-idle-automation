@@ -575,7 +575,7 @@
 | `remote_address` (4.6.6) | – | العنوان في رمز QR؛ فارغ = الأول (الشبكة المنزلية) |
 | `remote_tls` | مفعّل | التشفير |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
-| `remote_relay` (4.5.9) | off | الاتصال بهذا الحاسوب خارج المنزل عبر صندوق بريدي |
+| `remote_relay` (4.5.9) | off | في المنزل وخارجه |
 | `remote_relay_url` | – | عنوان صندوق البريد |
 | `remote_relay_access` / `remote_relay_key` | – | مفتاحا صندوق البريد، محفوظان مشفّرين |
 | `remote_relay_actions` | on | التحكم خارج المنزل أيضًا (متوقف: مشاهدة فقط) |
