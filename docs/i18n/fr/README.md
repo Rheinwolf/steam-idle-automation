@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 2.8.0 | Un dé choisit dans votre bibliothèque à quoi vous jouez aujourd'hui | ✅ |
 | 2.8.1 | Un calendrier des sorties montre quand paraissent les jeux de votre liste de souhaits | ✅ |
 | 2.8.2 | App mobile : Android 7.0 accède de nouveau à GitHub | ✅ |
+| 2.8.3 | App mobile : Le journal ne s'interrompt plus pendant le chargement | ✅ |
 
 ## Communauté
 

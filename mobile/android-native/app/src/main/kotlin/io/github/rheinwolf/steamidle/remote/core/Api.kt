@@ -44,6 +44,14 @@ class TooNew : ApiError("api")
 class WrongCert(val seen: String) : ApiError("cert")
 class Refused(val code: Int, text: String) : ApiError(text)
 
+/** Worth asking again: the line was gone, too slow or too full. The others stay as they are until somebody does something. */
+val IOException.passes: Boolean get() = when (this) {
+    is RoadError -> code in setOf("net", "offline", "silent", "limit")
+    is Refused -> code >= 500 || code == 413 // 413 = more than fits into one answer
+    is ApiError -> this is Offline
+    else -> true
+}
+
 /** How this phone introduces itself. */
 object ThisPhone { @Volatile var name: String = Build.MODEL.orEmpty() }
 

@@ -428,6 +428,9 @@ term_answer	De pc antwoordde na %1$s ms
 term_found	Regels op de pc: %1$s, %2$s worden geladen
 term_done	Regels geladen: %1$s in %2$s s
 term_failed	Niet geladen: %1$s
+term_gone	Onderbreking tijdens het laden: %1$s
+term_back	De verbinding is terug, verder na regel %1$s
+term_go_on	Verder laden
 term_live	live
 term_reload	Opnieuw laden
 term_pause	Niet meer volgen

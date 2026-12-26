@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 2.8.0 | Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt | ✅ |
 | 2.8.1 | Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen | ✅ |
 | 2.8.2 | Telefoon-app: Android 7.0 bereikt GitHub weer | ✅ |
+| 2.8.3 | Telefoon-app: Het logboek breekt niet meer af tijdens het laden | ✅ |
 
 ## Community
 

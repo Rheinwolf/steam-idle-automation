@@ -428,6 +428,9 @@ term_answer	Der PC hat nach %1$s ms geantwortet
 term_found	Zeilen auf dem PC: %1$s, lade %2$s
 term_done	Zeilen geladen: %1$s in %2$s s
 term_failed	Nicht geladen: %1$s
+term_gone	Abriss beim Laden: %1$s
+term_back	Verbindung wieder da, es geht nach Zeile %1$s weiter
+term_go_on	Weiterladen
 term_live	live
 term_reload	Neu laden
 term_pause	Nicht mehr mitlaufen

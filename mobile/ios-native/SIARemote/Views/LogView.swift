@@ -78,7 +78,7 @@ struct LogView: View {
                 Spacer()
                 Text("\(term.printed)")
             case .failed:
-                Button(t("term_reload")) { Task { await model.reloadLog() } }.buttonStyle(.plain).bold()
+                Button(t(term.broken ? "term_go_on" : "term_reload")) { Task { if term.broken { await model.resumeLog() } else { await model.reloadLog() } } }.buttonStyle(.plain).bold()
                 Spacer()
             default:
                 GeometryReader { g in
@@ -166,6 +166,7 @@ private struct LogBlock: View, Equatable {
             switch row.kind {
             case .command: add("$ ", ink.dim); add(row.text, ink.main, bold: true)
             case .ok: add("[ ok ] ", ink.dim); add(row.text, ink.main)
+            case .wait: add("[wait] ", Sia.warn, bold: true); add(row.text, Sia.warn)
             case .failed: add("[fail] ", Sia.bad, bold: true); add(row.text, Sia.bad)
             case .log:
                 let up = row.text.uppercased()

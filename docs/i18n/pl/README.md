@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 2.8.0 | Kostka wybiera z twojej biblioteki, w co dziś zagrasz | ✅ |
 | 2.8.1 | Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń | ✅ |
 | 2.8.2 | Aplikacja na telefon: Android 7.0 znów łączy się z GitHubem | ✅ |
+| 2.8.3 | Aplikacja na telefon: Dziennik nie urywa się już podczas wczytywania | ✅ |
 
 ## Społeczność
 

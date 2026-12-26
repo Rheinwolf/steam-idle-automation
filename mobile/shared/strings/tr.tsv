@@ -428,6 +428,9 @@ term_answer	Bilgisayar %1$s ms sonra yanıt verdi
 term_found	Bilgisayardaki satır: %1$s, yüklenen: %2$s
 term_done	Yüklenen satır: %1$s, süre: %2$s sn
 term_failed	Yüklenmedi: %1$s
+term_gone	Yükleme sırasında kesinti: %1$s
+term_back	Bağlantı geri geldi, %1$s. satırdan sonra devam ediliyor
+term_go_on	Yüklemeye devam et
 term_live	canlı
 term_reload	Yeniden yükle
 term_pause	Takibi bırak

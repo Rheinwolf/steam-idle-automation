@@ -428,6 +428,9 @@ term_answer	電腦在 %1$s 毫秒後回應
 term_found	電腦上的行數：%1$s，正在載入 %2$s
 term_done	已載入行數：%1$s，用時 %2$s 秒
 term_failed	未載入：%1$s
+term_gone	載入時中斷：%1$s
+term_back	連線已恢復，從第 %1$s 行之後繼續
+term_go_on	繼續載入
 term_live	即時
 term_reload	重新載入
 term_pause	停止跟隨
