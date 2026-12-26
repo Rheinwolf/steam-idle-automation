@@ -622,6 +622,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ai_lock_seconds` | 60 | Durée du blocage en secondes (10–3600) |
 | `ai_plugin_link` | désactivé | L'extension/le plugin Claude trouve seul l'adresse et la clé (un fichier réservé à ton compte utilisateur) |
 
+## Extension de navigateur (5.1.6)
+
+Montre sur les pages Steam du navigateur où en est un jeu ici : heures, objectif, succès, en cours ou non. Un clic le lance ou l'arrête.
+
+| Clé | Défaut | Signification |
+|---|---|---|
+| `browser_enabled` | désactivé | Laisser entrer l'extension de navigateur |
+| `browser_control` | activé | L'extension peut lancer et arrêter des jeux. Désactivé : elle regarde seulement. Elle ne peut jamais débloquer de succès, et les jeux exclus restent exclus. |
+| `browser_port` | 8767 | port (127.0.0.1 uniquement) |
+| `browser_key` | – | clé de l'interface |
+| `browser_lock_tries` | 10 | Clés erronées avant blocage (3–100) |
+| `browser_lock_seconds` | 60 | Durée du blocage en secondes (10–3600) |
+
 ## Ligne de commande et mode serveur (3.9.8)
 | Clé | Défaut | Signification |
 |---|---|---|

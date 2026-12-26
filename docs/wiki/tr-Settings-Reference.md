@@ -622,6 +622,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
 | `ai_plugin_link` | kapalı | Claude uzantısı/eklentisi adresi ve anahtarı kendisi bulsun (yalnızca kullanıcı hesabınıza ait bir dosya) |
 
+## Tarayıcı uzantısı (5.1.6)
+
+Tarayıcınızdaki Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir: saat, hedef, başarımlar, çalışıyor mu. Tek tıkla başlatır veya durdurur.
+
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `browser_enabled` | kapalı | Tarayıcı uzantısına izin ver |
+| `browser_control` | açık | Uzantı oyunları başlatıp durdurabilir. Kapalı: yalnızca bakar. Başarım açamaz ve hariç tuttuğunuz oyunlar hariç kalır. |
+| `browser_port` | 8767 | port (yalnızca 127.0.0.1) |
+| `browser_key` | – | arayüz anahtarı |
+| `browser_lock_tries` | 10 | Kilitlenene kadar yanlış anahtar (3–100) |
+| `browser_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
+
 ## Komut satırı ve sunucu modu (3.9.8)
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

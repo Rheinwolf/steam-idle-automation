@@ -711,7 +711,7 @@ def cmd_serve(args) -> int:
         check_seconds=pick(args.check_steam, s.server_check_seconds),
         status_minutes=pick(args.status_every, s.server_status_minutes),
         exit_when_done=args.exit_when_done or s.server_exit_when_done,
-        remote=s.server_remote and not args.no_remote, ai=s.server_ai and not args.no_ai,
+        remote=s.server_remote and not args.no_remote, ai=s.server_ai and not args.no_ai, browser=not args.no_browser,
         duration_hours=args.duration or 0.0, only=frozenset(args.only or ()), overrides=_serve_overrides(args))
     engine = headless.Engine(options, echo=(lambda _line: None) if args.quiet else out)
     from .remote_server import UiThreadBridge
@@ -823,6 +823,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--steam-path", help="Steam folder, when it is not found by itself")
     p.add_argument("--no-remote", action="store_true", help="do not serve the phone remote")
     p.add_argument("--no-ai", action="store_true", help="do not serve the AI endpoint")
+    p.add_argument("--no-browser", action="store_true", help="do not let the browser extension in")
     p.add_argument("--quiet", "-q", action="store_true", help="no output (the log file is still written)")
 
     p = add("remote", cmd_remote, "phone remote: switch it on or off, show address, code and QR code", json_flag=False)

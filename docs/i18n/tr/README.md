@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
 | 5.1.4 | 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş | ✅ |
 | 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
+| 5.1.6 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
 
 ## Topluluk
 

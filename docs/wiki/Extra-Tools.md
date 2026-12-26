@@ -183,3 +183,11 @@ As an event (steam_idle_message) or webhook, your automations can react to kind,
 ### Your own address (webhook)
 
 For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermost or a script of your own. Outside your home network the address has to start with https.
+
+## 🌐 A browser extension that shows on Steam's pages how far a game is here (5.1.6)
+
+- **A box on the game's page:** in the store, in the community and with the trading cards you see hours, target, achievements and whether the game is running. One click starts or stops it. If it is on your free list, the box says so.
+- **Small signs on pictures:** in the search, in lists and on the start page every game of your library carries its hours. ▶ = running, ✓ = target reached.
+- **The icon in the browser:** it shows how many games are running. Click it to see them, to stop single ones, and to start or stop playtime.
+- **How to get it:** Settings → Browser extension → “Set up the extension” shows the three steps. It works in Chrome, Edge, Brave, Opera, Vivaldi and Firefox. The extension is not in the browsers’ stores yet, so you load it from a folder; after an update of the program it renews itself. Firefox forgets it when it closes.
+- **Private:** it talks only to the program on the same PC, with its own key. It sees neither passwords nor your Steam sign-in and cannot unlock achievements. If you like, it may only look.

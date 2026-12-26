@@ -183,3 +183,11 @@ Olay (steam_idle_message) veya webhook olarak otomasyonlarınız kind, title ve 
 ### Kendi adresiniz (webhook)
 
 Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya kendi betiğiniz. Ev ağınızın dışında adres https ile başlamalıdır.
+
+## 🌐 Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir (5.1.6)
+
+- **Oyun sayfasında bir kutu:** mağazada, toplulukta ve takas kartlarında saatleri, hedefi, başarımları ve oyunun çalışıp çalışmadığını görürsünüz. Tek tıkla başlatır veya durdurursunuz. Ücretsiz listenizdeyse kutu bunu da söyler.
+- **Resimlerde küçük işaretler:** aramada, listelerde ve ana sayfada kütüphanenizdeki her oyun saatini taşır. ▶ = çalışıyor, ✓ = hedefe ulaşıldı.
+- **Tarayıcıdaki simge:** kaç oyunun çalıştığını gösterir. Tıklayınca onları görür, tek birini durdurur, oynama süresini başlatır veya durdurursunuz.
+- **Nasıl alınır:** Ayarlar → Tarayıcı uzantısı → “Uzantıyı kur” üç adımı gösterir. Chrome, Edge, Brave, Opera, Vivaldi ve Firefox’ta çalışır. Henüz tarayıcı mağazalarında olmadığı için onu bir klasörden yüklersiniz; program güncellenince kendini yeniler. Firefox kapanınca onu unutur.
+- **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.

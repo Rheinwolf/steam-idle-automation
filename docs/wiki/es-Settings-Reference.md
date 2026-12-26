@@ -622,6 +622,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ai_lock_seconds` | 60 | Tiempo de bloqueo en segundos (10–3600) |
 | `ai_plugin_link` | no | La extensión/el plugin de Claude encuentra solo la dirección y la clave (un archivo solo para tu cuenta de usuario) |
 
+## Extensión del navegador (5.1.6)
+
+Muestra en las páginas de Steam del navegador cómo va un juego aquí: horas, objetivo, logros, en marcha o no. Un clic lo inicia o lo detiene.
+
+| Clave | Defecto | Significado |
+|---|---|---|
+| `browser_enabled` | no | Dejar entrar a la extensión del navegador |
+| `browser_control` | sí | La extensión puede iniciar y detener juegos. Desactivado: solo mira. Nunca puede desbloquear logros, y los juegos excluidos siguen excluidos. |
+| `browser_port` | 8767 | puerto (solo 127.0.0.1) |
+| `browser_key` | – | clave de la interfaz |
+| `browser_lock_tries` | 10 | Claves erróneas hasta el bloqueo (3–100) |
+| `browser_lock_seconds` | 60 | Tiempo de bloqueo en segundos (10–3600) |
+
 ## Línea de comandos y modo servidor (3.9.8)
 | Clave | Defecto | Significado |
 |---|---|---|

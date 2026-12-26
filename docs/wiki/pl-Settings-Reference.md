@@ -622,6 +622,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ai_lock_seconds` | 60 | Czas blokady w sekundach (10–3600) |
 | `ai_plugin_link` | wył. | Rozszerzenie/wtyczka Claude samo znajduje adres i klucz (plik tylko dla twojego konta użytkownika) |
 
+## Rozszerzenie przeglądarki (5.1.6)
+
+Pokazuje na stronach Steam w przeglądarce, jak daleko jest tu gra: godziny, cel, osiągnięcia, działa czy nie. Jedno kliknięcie uruchamia ją lub zatrzymuje.
+
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `browser_enabled` | wył. | Wpuszczaj rozszerzenie przeglądarki |
+| `browser_control` | wł. | Rozszerzenie może uruchamiać i zatrzymywać gry. Wyłączone: tylko patrzy. Nigdy nie odblokuje osiągnięć, a wykluczone gry pozostają wykluczone. |
+| `browser_port` | 8767 | port (tylko 127.0.0.1) |
+| `browser_key` | – | klucz interfejsu |
+| `browser_lock_tries` | 10 | Błędne klucze do blokady (3–100) |
+| `browser_lock_seconds` | 60 | Czas blokady w sekundach (10–3600) |
+
 ## Wiersz poleceń i tryb serwera (3.9.8)
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|

@@ -4,6 +4,16 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.1.6] – 2026-12-26
+
+### Ajouté – Une extension de navigateur montre sur les pages Steam où en est un jeu ici
+- **Un encadré sur la page du jeu :** dans le magasin, la communauté et les cartes à échanger, vous voyez heures, objectif, succès et si le jeu tourne. Un clic le lance ou l’arrête. S’il est dans votre liste gratuite, l’encadré le dit aussi.
+- **De petites marques sur les images :** dans la recherche, les listes et la page d’accueil, chaque jeu de votre bibliothèque porte ses heures. ▶ = en cours, ✓ = objectif atteint.
+- **L’icône dans le navigateur :** elle montre combien de jeux tournent. Un clic les affiche, en arrête un seul, et lance ou arrête le temps de jeu.
+- **Comment l’obtenir :** Paramètres → Extension de navigateur → « Installer l'extension » montre les trois étapes. Elle fonctionne dans Chrome, Edge, Brave, Opera, Vivaldi et Firefox. Elle n’est pas encore dans les boutiques des navigateurs, vous la chargez donc depuis un dossier ; après une mise à jour du programme, elle se renouvelle seule. Firefox l’oublie à la fermeture.
+- **Privé :** elle ne parle qu’au programme du même PC, avec sa propre clé. Elle ne voit ni mots de passe ni connexion Steam et ne peut pas débloquer de succès. Si vous voulez, elle regarde seulement.
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
+
 ## [5.1.5] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

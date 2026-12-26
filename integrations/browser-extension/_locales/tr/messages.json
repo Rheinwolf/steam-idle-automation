@@ -1,0 +1,185 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Steam sayfalarında, PC'nizdeki Steam Idle Automation'ın bir oyun hakkında bildiklerini gösterir; oyunu başlatır veya durdurur."
+ },
+ "running": {
+  "message": "Çalışıyor"
+ },
+ "waiting": {
+  "message": "Bekliyor"
+ },
+ "done": {
+  "message": "Hedefe ulaşıldı"
+ },
+ "excluded": {
+  "message": "Hariç tutuldu"
+ },
+ "hours": {
+  "message": "Saat"
+ },
+ "ach": {
+  "message": "Başarımlar"
+ },
+ "start": {
+  "message": "Başlat"
+ },
+ "stop": {
+  "message": "Durdur"
+ },
+ "free_wait": {
+  "message": "Ücretsiz listenizde, henüz eklenmedi"
+ },
+ "free_done": {
+  "message": "Ücretsiz listenizle eklendi"
+ },
+ "not_linked": {
+  "message": "Henüz bağlı değil. Tarayıcının üstündeki uzantı simgesine tıklayın."
+ },
+ "offline": {
+  "message": "Program yanıt vermiyor. Açık mı ve ayarlarında tarayıcı uzantısı etkin mi?"
+ },
+ "e_key": {
+  "message": "Anahtar yanlış. Bağlantı kodunu programdan yeniden kopyalayın."
+ },
+ "e_locked": {
+  "message": "Çok fazla yanlış anahtar. Bir dakika bekleyin."
+ },
+ "e_control": {
+  "message": "Program uzantının yalnızca bakmasına izin veriyor. Bunu programın ayarlarından değiştirebilirsiniz."
+ },
+ "e_excluded": {
+  "message": "Bu oyunu programda hariç tuttunuz."
+ },
+ "e_unknown": {
+  "message": "Bu oyun programın kütüphanesinde yok."
+ },
+ "e_failed": {
+  "message": "Olmadı. Programın günlüğünde daha fazlası yazıyor."
+ },
+ "e_code": {
+  "message": "Bu bir bağlantı kodu değil. Şuna benzer: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Tarayıcı bağlantıya izin vermedi. Yeniden “Bağlan”a basıp onaylayın."
+ },
+ "code": {
+  "message": "Bağlantı kodu"
+ },
+ "code_help": {
+  "message": "Programda: Ayarlar, “Tarayıcı uzantısı”, “Kopyala”."
+ },
+ "connect": {
+  "message": "Bağlan"
+ },
+ "disconnect": {
+  "message": "Bağlantıyı kes"
+ },
+ "connected": {
+  "message": "$1 sürümüne bağlı"
+ },
+ "playtime": {
+  "message": "Oynama süresi"
+ },
+ "start_all": {
+  "message": "Tümünü başlat"
+ },
+ "stop_all": {
+  "message": "Tümünü durdur"
+ },
+ "active": {
+  "message": "Şu an çalışan"
+ },
+ "none": {
+  "message": "Hiçbir şey çalışmıyor."
+ },
+ "eta": {
+  "message": "Bitmesine"
+ },
+ "reload": {
+  "message": "Kütüphaneyi yenile"
+ },
+ "settings": {
+  "message": "Ayarlar"
+ },
+ "o_where": {
+  "message": "Nerede"
+ },
+ "o_store": {
+  "message": "Mağazadaki oyun sayfalarında"
+ },
+ "o_community": {
+  "message": "Topluluk ve takas kartı sayfalarında"
+ },
+ "o_lists": {
+  "message": "Listelerde ve aramada resimlerin üstünde küçük işaretler"
+ },
+ "o_what": {
+  "message": "Ne gösterilsin"
+ },
+ "o_progress": {
+  "message": "İlerleme çubuğu"
+ },
+ "o_button": {
+  "message": "Başlatma ve durdurma düğmesi"
+ },
+ "o_free": {
+  "message": "Oyunun ücretsiz listede olup olmadığı"
+ },
+ "o_adv": {
+  "message": "Gelişmiş"
+ },
+ "o_place": {
+  "message": "Kutunun yeri"
+ },
+ "p_page": {
+  "message": "Sayfanın içinde"
+ },
+ "p_right": {
+  "message": "Sağ alt köşe"
+ },
+ "p_left": {
+  "message": "Sol alt köşe"
+ },
+ "o_hide_done": {
+  "message": "Hedefe ulaşınca kutuyu gizle"
+ },
+ "o_confirm": {
+  "message": "Durdurmadan önce sor"
+ },
+ "o_refresh": {
+  "message": "Programa … saniyede bir sor"
+ },
+ "o_badge": {
+  "message": "Simgedeki sayı"
+ },
+ "b_running": {
+  "message": "Çalışan oyunlar"
+ },
+ "b_open": {
+  "message": "Bitmemiş oyunlar"
+ },
+ "b_off": {
+  "message": "Yok"
+ },
+ "o_signs": {
+  "message": "Listelerde işaret"
+ },
+ "s_all": {
+  "message": "Tüm oyunlar"
+ },
+ "s_open": {
+  "message": "Bitmemiş oyunlar"
+ },
+ "sure": {
+  "message": "Gerçekten durdurulsun mu?"
+ },
+ "paused": {
+  "message": "Duraklatıldı"
+ },
+ "saved": {
+  "message": "Kaydedildi"
+ }
+}

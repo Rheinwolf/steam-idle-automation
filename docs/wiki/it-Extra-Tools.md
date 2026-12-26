@@ -183,3 +183,11 @@ Come evento (steam_idle_message) o webhook, le tue automazioni possono reagire a
 ### Un tuo indirizzo (webhook)
 
 Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost o un tuo script. Fuori dalla rete di casa l'indirizzo deve iniziare con https.
+
+## 🌐 Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui (5.1.6)
+
+- **Un riquadro sulla pagina del gioco:** nel negozio, nella community e tra le carte collezionabili vedi ore, obiettivo, achievement e se il gioco è in corso. Un clic lo avvia o lo ferma. Se è nella tua lista gratuita, il riquadro dice anche questo.
+- **Piccoli segni sulle immagini:** nella ricerca, negli elenchi e nella pagina iniziale ogni gioco della tua libreria porta le sue ore. ▶ = in corso, ✓ = obiettivo raggiunto.
+- **L’icona nel browser:** mostra quanti giochi sono in corso. Con un clic li vedi, ne fermi uno solo e avvii o fermi il tempo di gioco.
+- **Come averla:** Impostazioni → Estensione del browser → «Configura l'estensione» mostra i tre passaggi. Funziona in Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Non è ancora negli store dei browser, quindi la carichi da una cartella; dopo un aggiornamento del programma si rinnova da sola. Firefox la dimentica alla chiusura.
+- **Privata:** parla solo con il programma sullo stesso PC, con una chiave propria. Non vede né password né il tuo accesso a Steam e non può sbloccare achievement. Se vuoi, può solo guardare.

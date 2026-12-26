@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 5.1.3 | App Android : retour à une ancienne version, et un nouveau nom | ✅ |
 | 5.1.4 | Temps de jeu total avec jusqu'à 20 décimales, réparti jusqu'à l'attoseconde | ✅ |
 | 5.1.5 | Le bilan de l’année est maintenant aussi sur le téléphone | ✅ |
+| 5.1.6 | Une extension de navigateur montre sur les pages Steam où en est un jeu ici | ✅ |
 
 ## Communauté
 

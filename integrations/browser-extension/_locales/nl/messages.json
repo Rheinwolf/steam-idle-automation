@@ -1,0 +1,185 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Toont op de Steam-pagina's wat Steam Idle Automation op je pc over een game weet, en start of stopt hem."
+ },
+ "running": {
+  "message": "Actief"
+ },
+ "waiting": {
+  "message": "Wacht"
+ },
+ "done": {
+  "message": "Doel bereikt"
+ },
+ "excluded": {
+  "message": "Uitgesloten"
+ },
+ "hours": {
+  "message": "Uren"
+ },
+ "ach": {
+  "message": "Prestaties"
+ },
+ "start": {
+  "message": "Starten"
+ },
+ "stop": {
+  "message": "Stoppen"
+ },
+ "free_wait": {
+  "message": "Op je gratis lijst, nog niet toegevoegd"
+ },
+ "free_done": {
+  "message": "Toegevoegd via je gratis lijst"
+ },
+ "not_linked": {
+  "message": "Nog niet verbonden. Klik bovenaan in de browser op het pictogram van de extensie."
+ },
+ "offline": {
+  "message": "Het programma antwoordt niet. Is het open, en staat de browserextensie aan in de instellingen?"
+ },
+ "e_key": {
+  "message": "De sleutel klopt niet. Kopieer de verbindingscode opnieuw uit het programma."
+ },
+ "e_locked": {
+  "message": "Te veel verkeerde sleutels. Wacht een minuut."
+ },
+ "e_control": {
+  "message": "Het programma laat de extensie alleen kijken. Dat kun je in de instellingen ervan wijzigen."
+ },
+ "e_excluded": {
+  "message": "Je hebt deze game in het programma uitgesloten."
+ },
+ "e_unknown": {
+  "message": "Het programma heeft deze game niet in de bibliotheek."
+ },
+ "e_failed": {
+  "message": "Dat is niet gelukt. In het logboek van het programma staat meer."
+ },
+ "e_code": {
+  "message": "Dat is geen verbindingscode. Hij ziet eruit als 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "De browser heeft de verbinding niet toegestaan. Klik nog eens op “Verbinden” en ga akkoord."
+ },
+ "code": {
+  "message": "Verbindingscode"
+ },
+ "code_help": {
+  "message": "In het programma: Instellingen, “Browserextensie”, “Kopiëren”."
+ },
+ "connect": {
+  "message": "Verbinden"
+ },
+ "disconnect": {
+  "message": "Verbinding verbreken"
+ },
+ "connected": {
+  "message": "Verbonden met versie $1"
+ },
+ "playtime": {
+  "message": "Speeltijd"
+ },
+ "start_all": {
+  "message": "Alles starten"
+ },
+ "stop_all": {
+  "message": "Alles stoppen"
+ },
+ "active": {
+  "message": "Nu actief"
+ },
+ "none": {
+  "message": "Er is niets actief."
+ },
+ "eta": {
+  "message": "Klaar over"
+ },
+ "reload": {
+  "message": "Bibliotheek opnieuw laden"
+ },
+ "settings": {
+  "message": "Instellingen"
+ },
+ "o_where": {
+  "message": "Waar"
+ },
+ "o_store": {
+  "message": "Op gamepagina's in de winkel"
+ },
+ "o_community": {
+  "message": "Op community- en ruilkaartpagina's"
+ },
+ "o_lists": {
+  "message": "Kleine tekens op plaatjes in lijsten en bij het zoeken"
+ },
+ "o_what": {
+  "message": "Wat wordt getoond"
+ },
+ "o_progress": {
+  "message": "Voortgangsbalk"
+ },
+ "o_button": {
+  "message": "Knop om te starten en te stoppen"
+ },
+ "o_free": {
+  "message": "Of de game op de gratis lijst staat"
+ },
+ "o_adv": {
+  "message": "Geavanceerd"
+ },
+ "o_place": {
+  "message": "Plaats van het vak"
+ },
+ "p_page": {
+  "message": "Op de pagina"
+ },
+ "p_right": {
+  "message": "Hoek rechtsonder"
+ },
+ "p_left": {
+  "message": "Hoek linksonder"
+ },
+ "o_hide_done": {
+  "message": "Vak verbergen als het doel is bereikt"
+ },
+ "o_confirm": {
+  "message": "Vragen voor het stoppen"
+ },
+ "o_refresh": {
+  "message": "Het programma elke … seconden vragen"
+ },
+ "o_badge": {
+  "message": "Getal op het pictogram"
+ },
+ "b_running": {
+  "message": "Actieve games"
+ },
+ "b_open": {
+  "message": "Nog openstaande games"
+ },
+ "b_off": {
+  "message": "Geen"
+ },
+ "o_signs": {
+  "message": "Tekens in lijsten voor"
+ },
+ "s_all": {
+  "message": "Alle games"
+ },
+ "s_open": {
+  "message": "Games die niet klaar zijn"
+ },
+ "sure": {
+  "message": "Echt stoppen?"
+ },
+ "paused": {
+  "message": "Gepauzeerd"
+ },
+ "saved": {
+  "message": "Opgeslagen"
+ }
+}

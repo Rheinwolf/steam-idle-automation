@@ -622,6 +622,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ai_lock_seconds` | 60 | Vergrendeltijd in seconden (10–3600) |
 | `ai_plugin_link` | uit | Claude-extensie/-plugin vindt adres en sleutel zelf (een bestand alleen voor jouw gebruikersaccount) |
 
+## Browserextensie (5.1.6)
+
+Toont op de Steam-pagina's in je browser hoe ver een game hier is: uren, doel, prestaties, actief of niet. Eén klik start of stopt hem.
+
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `browser_enabled` | uit | De browserextensie toelaten |
+| `browser_control` | aan | De extensie mag games starten en stoppen. Uit: hij kijkt alleen. Prestaties ontgrendelen kan hij nooit, en uitgesloten games blijven uitgesloten. |
+| `browser_port` | 8767 | poort (alleen 127.0.0.1) |
+| `browser_key` | – | sleutel van de koppeling |
+| `browser_lock_tries` | 10 | Foute sleutels tot vergrendeling (3–100) |
+| `browser_lock_seconds` | 60 | Vergrendeltijd in seconden (10–3600) |
+
 ## Opdrachtregel en servermodus (3.9.8)
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

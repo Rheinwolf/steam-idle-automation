@@ -83,20 +83,15 @@ def self_test(port: int, key: str, timeout: float = 5.0) -> tuple[bool, str]:
         return False, exc.__class__.__name__
 
 
-class AiServer:
-    """Background HTTP server for MCP. ``bridge`` methods run on the UI thread (``UiThreadBridge``)."""
+class LocalServer:
+    """A background HTTP server for programs on this PC, with its own key and a lock against guessing.
 
-    def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
-                 max_failures: int = 10, lockout_seconds: float = 60.0,
-                 blocked: Callable[[], Any] = lambda: (),
-                 max_page: Callable[[], int] = lambda: mcp_core.MAX_PAGE,
-                 language: Callable[[], str] = lambda: "en") -> None:
-        self.bridge = bridge
-        self.version = version
-        self.feed = remote_server.EventFeed()
-        self.core = mcp_core.McpCore(bridge, version=version, control_allowed=control_allowed,
-                                     events=self.feed.since, blocked=blocked, max_page=max_page,
-                                     language=language)
+    The AI endpoint below and the browser extension's (``browser_link``) are both one of these.
+    """
+
+    thread_name = "local-server"
+
+    def __init__(self, max_failures: int = 10, lockout_seconds: float = 60.0) -> None:
         self.key = ""
         self.max_failures = max_failures
         self.lockout_seconds = lockout_seconds
@@ -104,11 +99,9 @@ class AiServer:
         self._locked_until = 0.0
         self._lock = threading.Lock()
         self._httpd: Optional[ThreadingHTTPServer] = None
-        self._watch_stop = threading.Event()
-        self.last_client = ""     # "Claude Desktop 1.2" – shown in the settings
-        self.last_seen = 0.0
-        self.last_bridge = ""     # "claude-plugin/1.0.0" when the Claude plugin/extension was here
-        self.bridge_seen = 0.0
+
+    def handler(self) -> type[BaseHTTPRequestHandler]:
+        raise NotImplementedError
 
     @property
     def running(self) -> bool:
@@ -124,29 +117,19 @@ class AiServer:
         self.key = key
         self._failures = 0
         self._locked_until = 0.0
-        httpd = _AiHTTPServer((host, port), _make_handler(self))
+        httpd = _AiHTTPServer((host, port), self.handler())
         httpd.daemon_threads = True
         self._httpd = httpd
-        threading.Thread(target=httpd.serve_forever, name="ai-server", daemon=True).start()
-        self._watch_stop = threading.Event()
-        threading.Thread(target=self._watch, args=(self._watch_stop,), name="ai-events", daemon=True).start()
+        threading.Thread(target=httpd.serve_forever, name=self.thread_name, daemon=True).start()
 
     def stop(self) -> None:
-        self._watch_stop.set()
         httpd, self._httpd = self._httpd, None
         if httpd is not None:
             httpd.shutdown()
             httpd.server_close()
 
-    def _watch(self, stop: threading.Event) -> None:
-        while not stop.wait(remote_server.EVENT_POLL_SECONDS):
-            try:
-                self.feed.observe(self.bridge.remote_status())
-            except Exception:  # noqa: BLE001 - UI busy: next tick
-                pass
-
     def check_auth(self, header: str) -> int:
-        """200 ok, 401 wrong key, 429 locked (10 wrong keys -> one minute). Loopback only, so one counter."""
+        """200 ok, 401 wrong key, 429 locked (too many wrong keys). Loopback only, so one counter."""
         now = time.monotonic()
         with self._lock:
             if now < self._locked_until:
@@ -162,6 +145,49 @@ class AiServer:
             return 401
 
 
+class AiServer(LocalServer):
+    """Background HTTP server for MCP. ``bridge`` methods run on the UI thread (``UiThreadBridge``)."""
+
+    thread_name = "ai-server"
+
+    def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
+                 max_failures: int = 10, lockout_seconds: float = 60.0,
+                 blocked: Callable[[], Any] = lambda: (),
+                 max_page: Callable[[], int] = lambda: mcp_core.MAX_PAGE,
+                 language: Callable[[], str] = lambda: "en") -> None:
+        super().__init__(max_failures, lockout_seconds)
+        self.bridge = bridge
+        self.version = version
+        self.feed = remote_server.EventFeed()
+        self.core = mcp_core.McpCore(bridge, version=version, control_allowed=control_allowed,
+                                     events=self.feed.since, blocked=blocked, max_page=max_page,
+                                     language=language)
+        self._watch_stop = threading.Event()
+        self.last_client = ""     # "Claude Desktop 1.2" – shown in the settings
+        self.last_seen = 0.0
+        self.last_bridge = ""     # "claude-plugin/1.0.0" when the Claude plugin/extension was here
+        self.bridge_seen = 0.0
+
+    def handler(self) -> type[BaseHTTPRequestHandler]:
+        return _make_handler(self)
+
+    def start(self, port: int, key: str, host: str = "127.0.0.1") -> None:
+        super().start(port, key, host)
+        self._watch_stop = threading.Event()
+        threading.Thread(target=self._watch, args=(self._watch_stop,), name="ai-events", daemon=True).start()
+
+    def stop(self) -> None:
+        self._watch_stop.set()
+        super().stop()
+
+    def _watch(self, stop: threading.Event) -> None:
+        while not stop.wait(remote_server.EVENT_POLL_SECONDS):
+            try:
+                self.feed.observe(self.bridge.remote_status())
+            except Exception:  # noqa: BLE001 - UI busy: next tick
+                pass
+
+
 class _AiHTTPServer(ThreadingHTTPServer):
     allow_reuse_address = sys.platform != "win32"
 
@@ -174,31 +200,36 @@ class _AiHTTPServer(ThreadingHTTPServer):
         super().server_bind()
 
 
+class JsonHandler(BaseHTTPRequestHandler):
+    """Silent, answers in JSON, never cached."""
+
+    protocol_version = "HTTP/1.1"
+    timeout = 60
+
+    def log_message(self, *_args: Any) -> None:
+        return
+
+    def _send(self, status: int, body: bytes = b"", ctype: str = "application/json; charset=utf-8",
+              extra: Optional[dict] = None) -> None:
+        self.send_response(status)
+        if body or status not in (202, 204):
+            self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        if body and self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _json(self, status: int, obj: Any) -> None:
+        self._send(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
+
+
 def _make_handler(server: AiServer) -> type[BaseHTTPRequestHandler]:
-    class Handler(BaseHTTPRequestHandler):
-        protocol_version = "HTTP/1.1"
+    class Handler(JsonHandler):
         server_version = "SteamIdleMCP"
-        timeout = 60
-
-        def log_message(self, *_args: Any) -> None:
-            return
-
-        def _send(self, status: int, body: bytes = b"", ctype: str = "application/json; charset=utf-8",
-                  extra: Optional[dict] = None) -> None:
-            self.send_response(status)
-            if body or status not in (202, 204):
-                self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("X-Content-Type-Options", "nosniff")
-            for k, v in (extra or {}).items():
-                self.send_header(k, v)
-            self.end_headers()
-            if body and self.command != "HEAD":
-                self.wfile.write(body)
-
-        def _json(self, status: int, obj: Any) -> None:
-            self._send(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
 
         def _guard(self) -> bool:
             if not host_allowed(self.headers.get("Host", "")) or not origin_allowed(self.headers.get("Origin", "")):

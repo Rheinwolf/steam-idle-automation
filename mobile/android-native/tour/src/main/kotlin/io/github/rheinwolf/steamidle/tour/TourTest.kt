@@ -15,6 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.util.regex.Pattern
 
 /** Pairs the app with a pretend PC (mobile/tool/fake_pc.py --tls) and looks at every page. The phone speaks English. */
 @RunWith(AndroidJUnit4::class)
@@ -200,6 +201,8 @@ class TourTest {
             if (phone.wait(Until.findObject(By.text("Search the change log")), 5000) != null) break
         }
         see(By.text("Search the change log"), 30_000)
+        // The field is there before the list: without waiting, the first swipe could push a short newest entry off the top (v5.1.6)
+        see(By.text(Pattern.compile("v\\d+\\.\\d+\\.\\d+")), 30_000); Thread.sleep(1000)
         // the newest entries are open, the others open with a tap on their head
         for (i in 0..60) {
             if (phone.findObject(By.text("Downgrade to v$version …"))?.let { it.visibleCenter.y < phone.displayHeight * 8 / 10 } == true) break

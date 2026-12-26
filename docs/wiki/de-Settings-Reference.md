@@ -622,6 +622,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
 | `ai_plugin_link` | aus | Claude-Erweiterung/-Plugin findet Adresse und Schlüssel selbst (Datei nur für dein Benutzerkonto) |
 
+## Browser-Erweiterung (5.1.6)
+
+Zeigt auf den Steam-Seiten im Browser, wie weit ein Spiel hier ist: Stunden, Ziel, Achievements, läuft oder läuft nicht. Ein Klick startet oder stoppt es.
+
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `browser_enabled` | aus | Browser-Erweiterung hereinlassen |
+| `browser_control` | an | Die Erweiterung darf Spiele starten und stoppen. Aus: Sie schaut nur zu. Achievements freischalten kann sie nie, und ausgeschlossene Spiele bleiben ausgeschlossen. |
+| `browser_port` | 8767 | Port (nur 127.0.0.1) |
+| `browser_key` | – | Schlüssel der Schnittstelle |
+| `browser_lock_tries` | 10 | Falsche Schlüssel bis zur Sperre (3–100) |
+| `browser_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
+
 ## Kommandozeile & Server-Modus (3.9.8)
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|

@@ -622,6 +622,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ai_lock_seconds` | 60 | Durata del blocco in secondi (10–3600) |
 | `ai_plugin_link` | no | L'estensione/il plugin di Claude trova da solo indirizzo e chiave (un file solo per il tuo account utente) |
 
+## Estensione del browser (5.1.6)
+
+Mostra sulle pagine di Steam nel browser a che punto è un gioco qui: ore, obiettivo, achievement, in corso o no. Un clic lo avvia o lo ferma.
+
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `browser_enabled` | no | Fai entrare l'estensione del browser |
+| `browser_control` | sì | L'estensione può avviare e fermare giochi. Disattivato: guarda soltanto. Non può mai sbloccare achievement e i giochi esclusi restano esclusi. |
+| `browser_port` | 8767 | porta (solo 127.0.0.1) |
+| `browser_key` | – | chiave dell'interfaccia |
+| `browser_lock_tries` | 10 | Chiavi errate prima del blocco (3–100) |
+| `browser_lock_seconds` | 60 | Durata del blocco in secondi (10–3600) |
+
 ## Riga di comando e modalità server (3.9.8)
 | Chiave | Predefinito | Significato |
 |---|---|---|

@@ -183,3 +183,11 @@ Como evento (steam_idle_message) ou webhook, suas automações podem reagir a ki
 ### Seu próprio endereço (webhook)
 
 Para tudo o mais que aceite um webhook, como n8n, Node-RED, Slack, Mattermost ou um script seu. Fora da sua rede doméstica, o endereço precisa começar com https.
+
+## 🌐 Uma extensão do navegador mostra nas páginas da Steam como está um jogo aqui (5.1.6)
+
+- **Uma caixa na página do jogo:** na loja, na comunidade e nas cartas você vê horas, meta, conquistas e se o jogo está em execução. Um clique inicia ou para. Se ele está na sua lista grátis, a caixa também diz.
+- **Pequenas marcas nas imagens:** na busca, nas listas e na página inicial, cada jogo da sua biblioteca traz suas horas. ▶ = em execução, ✓ = meta alcançada.
+- **O ícone no navegador:** mostra quantos jogos estão em execução. Um clique mostra quais são, para um só e inicia ou para o tempo de jogo.
+- **Como conseguir:** Configurações → Extensão do navegador → “Configurar a extensão” mostra os três passos. Funciona no Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Ela ainda não está nas lojas dos navegadores, então você a carrega de uma pasta; depois de uma atualização do programa ela se renova sozinha. O Firefox a esquece ao fechar.
+- **Privada:** só fala com o programa no mesmo PC, com chave própria. Não vê senhas nem seu login da Steam e não pode desbloquear conquistas. Se quiser, ela só olha.

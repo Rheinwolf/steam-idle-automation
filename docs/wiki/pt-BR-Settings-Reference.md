@@ -622,6 +622,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ai_lock_seconds` | 60 | Tempo de bloqueio em segundos (10–3600) |
 | `ai_plugin_link` | não | A extensão/o plugin do Claude encontra sozinho o endereço e a chave (um arquivo só para sua conta de usuário) |
 
+## Extensão do navegador (5.1.6)
+
+Mostra nas páginas da Steam no navegador como está um jogo aqui: horas, meta, conquistas, em execução ou não. Um clique inicia ou para.
+
+| Chave | Padrão | Significado |
+|---|---|---|
+| `browser_enabled` | não | Deixar a extensão do navegador entrar |
+| `browser_control` | sim | A extensão pode iniciar e parar jogos. Desligado: ela só olha. Nunca pode desbloquear conquistas, e jogos excluídos continuam excluídos. |
+| `browser_port` | 8767 | porta (só 127.0.0.1) |
+| `browser_key` | – | chave da interface |
+| `browser_lock_tries` | 10 | Chaves erradas até bloquear (3–100) |
+| `browser_lock_seconds` | 60 | Tempo de bloqueio em segundos (10–3600) |
+
 ## Linha de comando e modo servidor (3.9.8)
 | Chave | Padrão | Significado |
 |---|---|---|

@@ -31,6 +31,7 @@ from .common import TextDialog, ask, in_background, mnemonic_safe, plain, qr_pix
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
+from .part_browser import Browser, BrowserRules
 from .part_inventory_log import CacheIndex, InventoryLogPart
 from .part_market import MarketPart
 from .part_market_history import MarketHistoryPart
@@ -754,7 +755,7 @@ PARTS: dict[str, type[Part]] = {
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart, "card_swap": CardSwapPart,
     "pace_friend": PaceFriend, "pace_templates": PaceTemplates, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
-    "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
+    "remote": Remote, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "tripwire": Tripwire, "net": Net, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
     "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "relay": RelayPart, "tailscale": TailscalePart,

@@ -622,6 +622,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_lock_seconds` | 60 | Lock time in seconds (10–3600) |
 | `ai_plugin_link` | off | Let the Claude extension/plugin find address and key by itself (a file only for your user account) |
 
+## Browser extension (5.1.6)
+
+Shows on Steam's pages in your browser how far a game is here: hours, target, achievements, running or not. One click starts or stops it.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `browser_enabled` | off | Let the browser extension in |
+| `browser_control` | on | The extension may start and stop games. Off: it only looks. It can never unlock achievements, and games you have left out stay left out. |
+| `browser_port` | 8767 | port (127.0.0.1 only) |
+| `browser_key` | – | key of the endpoint |
+| `browser_lock_tries` | 10 | Wrong keys until it locks (3–100) |
+| `browser_lock_seconds` | 60 | Lock time in seconds (10–3600) |
+
 ## Command line & server mode (3.9.8)
 | Key | Default | Meaning |
 |---|---|---|
