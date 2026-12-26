@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Dodano – Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy
+- **Koniec z przysypianiem:** dopóki działają czas gry, osiągnięcia, darmowe pakiety lub karty, komputer nie zaśnie sam. Ekran może zgasnąć, a gdy praca się skończy, komputer może spać jak zwykle. Na baterii to jest wyłączone.
+- **A potem na życzenie gasimy światło:** gdy wszystko się skończy, komputer może się uśpić, zahibernować lub wyłączyć. Domyślnie wyłączone (*Ustawienia → Uśpienie komputera*); po jednym razie opcja sama się wyłącza, chyba że chcesz tego za każdym razem.
+- **Nic nie przepada:** najpierw przez 10 minut nikt nie może dotykać myszy i klawiatury, potem okno przed wszystkim odlicza 2 minuty: anuluj, później lub teraz. Żaden program nie jest zamykany na siłę; przy niezapisanej pracy Windows pyta, a komputer zostaje włączony.
+- **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
+- **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
+
 ## [5.1.1] – 2026-12-26
 
 ### Dodano – iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie

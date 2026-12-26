@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.9 | Naprawiono: Setup nie poddaje się już przez program, który dawno się zakończył | ✅ |
 | 5.1.0 | Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN | ✅ |
 | 5.1.1 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
+| 5.1.7 | Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy | ✅ |
 
 ## Społeczność
 

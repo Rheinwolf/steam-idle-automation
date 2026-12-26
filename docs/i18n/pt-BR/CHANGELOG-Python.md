@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.1.7] – 2026-12-26
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [5.1.1] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

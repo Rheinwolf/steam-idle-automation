@@ -121,6 +121,16 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 - **Ausschlussliste:** Anti-Cheat-Spiele werden nie gestartet.
 - Steam erlaubt 32 Spiele gleichzeitig pro Konto; das Programm geht nie darüber.
 
+## PC-Schlaf (5.1.7)
+
+Der PC schläft nicht von allein ein, solange etwas läuft. Ist alles fertig, geht er auf Wunsch schlafen.
+
+- **Kein Einnicken mehr:** Solange Spielzeit, Achievements, Free Packages oder Sammelkarten laufen, schläft der PC nicht von allein ein. Der Bildschirm darf trotzdem ausgehen, und sobald die Arbeit endet, darf der PC wie gewohnt schlafen. Im Akkubetrieb ist das aus.
+- **Und danach auf Wunsch Licht aus:** Ist alles fertig, kann der PC Energie sparen, in den Ruhezustand gehen oder herunterfahren. Standardmäßig aus (*Einstellungen → PC-Schlaf*), und nach einem Mal schaltet es sich selbst wieder ab, außer du willst es jedes Mal.
+- **Nichts geht verloren:** Erst darf 10 Minuten lang niemand Maus und Tastatur anfassen, dann zählt ein Fenster vor allen anderen 2 Minuten herunter: abbrechen, später oder jetzt. Kein Programm wird erzwungen geschlossen; ist etwas ungespeichert, fragt Windows nach und der PC bleibt an.
+- **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
+- **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
+
 ## Ein Knopf stoppt alles (4.4.0)
 
 - **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.

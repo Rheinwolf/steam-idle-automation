@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Toegevoegd – De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is
+- **Geen knikkebollen meer:** zolang speeltijd, prestaties, gratis pakketten of kaarten draaien, valt de pc niet vanzelf in slaap. Het scherm mag wel uit, en zodra het werk stopt mag de pc gewoon slapen. Op de accu staat dit uit.
+- **En daarna op verzoek het licht uit:** is alles klaar, dan kan de pc in de slaapstand, in de sluimerstand of uit. Standaard uit (*Instellingen → Slaapstand pc*); na één keer schakelt het zichzelf weer uit, tenzij je het elke keer wilt.
+- **Er gaat niets verloren:** eerst mag 10 minuten lang niemand muis en toetsenbord aanraken, dan telt een venster vóór alles 2 minuten af: annuleren, later of nu. Geen programma wordt geforceerd gesloten; is er iets niet opgeslagen, dan vraagt Windows het en blijft de pc aan.
+- **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.
+- **Goed om te weten:** het deksel dichtdoen of zelf de slaapstand kiezen werkt altijd. Op Linux werkt afsluiten alleen met GNOME en KDE, omdat andere bureaubladen open programma’s niet eerst vragen; macOS kent geen sluimerstand.
+
 ## [5.1.1] – 2026-12-26
 
 ### Toegevoegd – De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal

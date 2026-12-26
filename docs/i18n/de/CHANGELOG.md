@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Neu – Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist
+- **Kein Einnicken mehr:** Solange Spielzeit, Achievements, Free Packages oder Sammelkarten laufen, schläft der PC nicht von allein ein. Der Bildschirm darf trotzdem ausgehen, und sobald die Arbeit endet, darf der PC wie gewohnt schlafen. Im Akkubetrieb ist das aus.
+- **Und danach auf Wunsch Licht aus:** Ist alles fertig, kann der PC Energie sparen, in den Ruhezustand gehen oder herunterfahren. Standardmäßig aus (*Einstellungen → PC-Schlaf*), und nach einem Mal schaltet es sich selbst wieder ab, außer du willst es jedes Mal.
+- **Nichts geht verloren:** Erst darf 10 Minuten lang niemand Maus und Tastatur anfassen, dann zählt ein Fenster vor allen anderen 2 Minuten herunter: abbrechen, später oder jetzt. Kein Programm wird erzwungen geschlossen; ist etwas ungespeichert, fragt Windows nach und der PC bleibt an.
+- **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
+- **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
+
 ## [5.1.1] – 2026-12-26
 
 ### Neu – Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall

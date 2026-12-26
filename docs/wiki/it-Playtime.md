@@ -121,6 +121,16 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 - **Lista di esclusione:** i giochi con anti-cheat non vengono mai avviati.
 - Steam consente 32 giochi contemporanei per account; il programma non li supera mai.
 
+## Sospensione del PC (5.1.7)
+
+Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto è finito, può andare a dormire se vuoi.
+
+- **Basta colpi di sonno:** finché girano tempo di gioco, obiettivi, pacchetti gratuiti o carte, il PC non va in sospensione da solo. Lo schermo può comunque spegnersi e, appena il lavoro finisce, il PC può dormire come al solito. A batteria è disattivato.
+- **E poi, se vuoi, luci spente:** quando tutto è finito, il PC può sospendersi, ibernarsi o spegnersi. Disattivato in partenza (*Impostazioni → Sospensione del PC*); dopo una volta si disattiva da solo, a meno che tu non lo voglia sempre.
+- **Non si perde nulla:** prima nessuno deve toccare mouse e tastiera per 10 minuti, poi una finestra davanti a tutto conta 2 minuti: annulla, più tardi o adesso. Nessun programma viene chiuso a forza; con lavoro non salvato Windows chiede e il PC resta acceso.
+- **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
+- **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
+
 ## Un solo pulsante ferma tutto (4.4.0)
 
 - **Ferma tutto:** termina con un clic tutto ciò che è in corso: giochi, achievement, Free Packages, carte collezionabili, ricerche e download. Il programma resta aperto e gli avvii automatici restano fermi finché non avvii qualcosa tu.

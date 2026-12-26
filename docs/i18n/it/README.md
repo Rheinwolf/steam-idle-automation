@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.9 | Corretto: Il Setup non si arrende più per un programma già terminato | ✅ |
 | 5.1.0 | Associare un telefono da ovunque, con i dati mobili e con una VPN attiva | ✅ |
 | 5.1.1 | L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque | ✅ |
+| 5.1.7 | Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito | ✅ |
 
 ## Comunità
 

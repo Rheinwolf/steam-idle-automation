@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Aggiunto – Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito
+- **Basta colpi di sonno:** finché girano tempo di gioco, obiettivi, pacchetti gratuiti o carte, il PC non va in sospensione da solo. Lo schermo può comunque spegnersi e, appena il lavoro finisce, il PC può dormire come al solito. A batteria è disattivato.
+- **E poi, se vuoi, luci spente:** quando tutto è finito, il PC può sospendersi, ibernarsi o spegnersi. Disattivato in partenza (*Impostazioni → Sospensione del PC*); dopo una volta si disattiva da solo, a meno che tu non lo voglia sempre.
+- **Non si perde nulla:** prima nessuno deve toccare mouse e tastiera per 10 minuti, poi una finestra davanti a tutto conta 2 minuti: annulla, più tardi o adesso. Nessun programma viene chiuso a forza; con lavoro non salvato Windows chiede e il PC resta acceso.
+- **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
+- **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
+
 ## [5.1.1] – 2026-12-26
 
 ### Aggiunto – L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque

@@ -121,6 +121,16 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 - **Lista de exclusión:** los juegos con antitrampas nunca se inician.
 - Steam permite 32 juegos a la vez por cuenta; el programa nunca lo supera.
 
+## Reposo del PC (5.1.7)
+
+El PC no se duerme solo mientras algo esté en marcha. Cuando todo termina, puede irse a dormir si quieres.
+
+- **Se acabaron las cabezadas:** mientras funcionen el tiempo de juego, los logros, los paquetes gratuitos o los cromos, el PC no se duerme solo. La pantalla sí puede apagarse y, en cuanto acaba el trabajo, el PC puede dormir como siempre. Con batería está desactivado.
+- **Y después, si quieres, luces fuera:** cuando todo termina, el PC puede suspenderse, hibernar o apagarse. Desactivado de fábrica (*Ajustes → Reposo del PC*); tras una vez se desactiva solo, salvo que lo quieras siempre.
+- **No se pierde nada:** primero nadie debe tocar ratón ni teclado durante 10 minutos, luego una ventana delante de todo cuenta 2 minutos: cancelar, más tarde o ahora. Ningún programa se cierra a la fuerza; si queda algo sin guardar, Windows pregunta y el PC sigue encendido.
+- **Considerado:** espera mientras juegas, mientras otro programa mantiene activo el PC (película, descarga) y, si quieres, a ciertas horas. Lo que detienes tú no cuenta como terminado. «Detener todo» en el móvil también lo cancela.
+- **Conviene saberlo:** cerrar la tapa o suspender a mano funciona siempre. En Linux el apagado solo va con GNOME y KDE, porque otros escritorios no preguntan antes a los programas abiertos; macOS no tiene hibernación.
+
 ## Un solo botón lo detiene todo (4.4.0)
 
 - **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.

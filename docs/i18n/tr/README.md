@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.9 | Düzeltildi: Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor | ✅ |
 | 5.1.0 | Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken | ✅ |
 | 5.1.1 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
+| 5.1.7 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
 
 ## Topluluk
 

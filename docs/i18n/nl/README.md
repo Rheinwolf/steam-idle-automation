@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.9 | Opgelost: De Setup geeft niet meer op vanwege een programma dat al gestopt is | ✅ |
 | 5.1.0 | Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan | ✅ |
 | 5.1.1 | De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal | ✅ |
+| 5.1.7 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
 
 ## Community
 
