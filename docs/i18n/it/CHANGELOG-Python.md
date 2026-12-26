@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.7.9] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [2.7.8] – 2026-12-26
 
 ### Aggiunto – Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui

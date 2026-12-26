@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.7.9] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [2.7.8] – 2026-12-26
 
 ### Toegevoegd – Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is

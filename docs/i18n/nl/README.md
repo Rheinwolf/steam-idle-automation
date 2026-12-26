@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 2.7.6 | Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde | ✅ |
 | 2.7.7 | Het jaaroverzicht staat nu ook op je telefoon | ✅ |
 | 2.7.8 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
+| 2.7.9 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
 
 ## Community
 

@@ -26,6 +26,7 @@ from ..library import Game
 from . import achievements_dialog, designs, quick_styles, scrolling
 from .background import Background
 from .boom import BoomBar
+from .power_dialog import PowerWatch
 from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom,
                      plain, tell)
 from .glow import GlowOverlay
@@ -410,6 +411,7 @@ class MainWindow(FluentWindow):
         self._build_menu()
         self.stopper = StopButtons(self)
         self.boom = BoomBar(self)
+        self.power = PowerWatch(self)
         self.title_buttons = TitleButtons(self)
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()

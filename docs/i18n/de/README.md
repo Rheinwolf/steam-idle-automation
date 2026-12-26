@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 2.7.6 | Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde | ✅ |
 | 2.7.7 | Den Jahresrückblick gibt es jetzt auch am Handy | ✅ |
 | 2.7.8 | Eine Browser-Erweiterung zeigt auf den Steam-Seiten, wie weit ein Spiel hier ist | ✅ |
+| 2.7.9 | Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist | ✅ |
 
 ## Community
 

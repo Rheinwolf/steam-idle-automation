@@ -125,6 +125,7 @@ class StopMixin:
         self.stops += 1
         self.hold.begin(parts, opts, time.monotonic())
         self._resume = [m for m in self._resume if m not in parts]
+        self.power.cancel()             # neither sleep nor shutdown: somebody is there
         self.boom_stop("stopped")       # whatever is ticked: this button must always end the self-destruct mode
         for mode in GAMES:
             if mode in parts:

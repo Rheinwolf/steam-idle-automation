@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 2.7.6 | Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo | ✅ |
 | 2.7.7 | Il riepilogo dell'anno ora c'è anche sul telefono | ✅ |
 | 2.7.8 | Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui | ✅ |
+| 2.7.9 | Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito | ✅ |
 
 ## Comunità
 

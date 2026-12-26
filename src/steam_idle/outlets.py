@@ -29,10 +29,11 @@ DISCORD, TELEGRAM, HOME, WEB = TARGETS = ("discord", "telegram", "home", "web")
 # kind: the text that names it in the settings
 KINDS = {"game": "pp_tell_game", "finished": "pp_tell_finished", "stopped": "pp_tell_stopped",
          "standby": "pp_tell_standby", "free": "pp_tell_free", "event": "pp_tell_notice", "check": "tw_title",
-         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "started": "pp_tell_started"}
+         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "power": "pw_title",
+         "started": "pp_tell_started"}
 DEFAULT_KINDS = tuple(KINDS)[:-1]
 ICONS = {"game": "🎮", "finished": "✅", "stopped": "⚠️", "standby": "⏳", "free": "🎁", "event": "🔔", "check": "🪤",
-         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "started": "▶️", "test": "🎉"}
+         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "power": "🌙", "started": "▶️", "test": "🎉"}
 COLOURS = {"finished": 0x2ECC71, "game": 0x2ECC71, "test": 0x2ECC71, "free": 0x9B59B6, "giveaway": 0x9B59B6, "stopped": 0xE67E22,
            "check": 0xE67E22, "limit": 0xE67E22, "net": 0xE67E22}
 BLUE = 0x3498DB

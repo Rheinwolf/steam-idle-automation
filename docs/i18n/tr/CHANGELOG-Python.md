@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.7.9] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [2.7.8] – 2026-12-26
 
 ### Eklendi – Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir

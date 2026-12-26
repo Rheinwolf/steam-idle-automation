@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -231,6 +231,10 @@ TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal"
 
 
 # -- conditions --------------------------------------------------------------------------
+def _after(s: Settings) -> bool:
+    return s.after_action != pc_power.NONE
+
+
 def _prices(s: Settings) -> bool:
     return price_target.uses_prices(s.target_mode)
 
@@ -475,6 +479,35 @@ GROUPS: tuple[Group, ...] = (
             switch("net_phone", "ev_phone", needs=on("net_watch")),
         )),
     ), hint="net_hint"),
+    Group("power", "pw_title", "QUIET_HOURS", (
+        Section(items=(
+            switch("awake_on"),
+            Part("power", ("pw_awake", "pw_cancel")),
+        )),
+        Section("after_title", (
+            choice("after_action", _pairs("after_action_", pc_power.ACTIONS)),
+            number("after_idle_minutes", *pc_power.LIMITS["after_idle_minutes"][1:], 5, needs=_after),
+            number("after_countdown", *pc_power.LIMITS["after_countdown"][1:], 30, needs=_after),
+            switch("after_repeat", needs=_after),
+        ), "after_hint"),
+        Section(advanced=True, items=(
+            Field("awake_parts", MULTI, choices=_pairs("schedule_mode_", pc_power.PARTS), needs=on("awake_on")),
+            switch("awake_display", needs=on("awake_on")),
+            switch("awake_paused", needs=on("awake_on")),
+            switch("awake_standby", needs=on("awake_on")),
+            switch("awake_battery", needs=on("awake_on")),
+            number("awake_battery_min", *pc_power.LIMITS["awake_battery_min"][1:], 5, needs=lambda s: s.awake_on and s.awake_battery),
+            Field("after_parts", MULTI, choices=_pairs("schedule_mode_", pc_power.PARTS), needs=_after),
+            switch("after_schedule", needs=_after),
+            switch("after_respect", needs=_after),
+            switch("after_window", needs=_after),
+            number("after_from", *pc_power.LIMITS["after_from"][1:], needs=lambda s: _after(s) and s.after_window),
+            number("after_to", *pc_power.LIMITS["after_to"][1:], needs=lambda s: _after(s) and s.after_window),
+            number("after_snooze", *pc_power.LIMITS["after_snooze"][1:], 5, needs=_after),
+            switch("after_desktop", "ev_desktop", needs=_after),
+            switch("after_phone", "ev_phone", needs=_after),
+        )),
+    ), hint="pw_hint"),
     Group("watch", "mw_title", "TAG", (
         Section(items=(
             switch("mw_on"),
@@ -1419,7 +1452,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "tripwire", "net", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "tripwire", "net", "power", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "browser", "cli")),

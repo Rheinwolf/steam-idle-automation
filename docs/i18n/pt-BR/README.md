@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 2.7.6 | Tempo de jogo total com até 20 casas decimais, dividido até o attossegundo | ✅ |
 | 2.7.7 | A retrospectiva do ano agora também está no celular | ✅ |
 | 2.7.8 | Uma extensão do navegador mostra nas páginas da Steam como está um jogo aqui | ✅ |
+| 2.7.9 | O PC fica acordado durante o idle e pode ir dormir quando tudo terminar | ✅ |
 
 ## Comunidade
 
