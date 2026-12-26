@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -25,7 +26,11 @@ def main() -> None:
     releases = {}
     for version, path in (x.split("=", 1) for x in args.apks):
         name = f"SteamIdleAutomation-v{version}-Android.apk"
-        files[f"/{name}"] = apk = Path(path).read_bytes()
+        path = os.path.realpath(path)
+        if not path.startswith(str(ROOT) + os.sep):
+            a.error(f"{path} is not in {ROOT}")
+        with open(path, "rb") as f:
+            files[f"/{name}"] = apk = f.read()
         releases[version] = {"tag_name": f"v{version}", "prerelease": False, "draft": False, "assets": [{
             "name": name, "size": len(apk), "digest": "sha256:" + hashlib.sha256(apk).hexdigest(), "browser_download_url": f"/{name}"}]}
 
