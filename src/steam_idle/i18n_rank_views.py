@@ -1,4 +1,4 @@
-"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1, decimals since v5.1.4) in all 17 languages, merged into
+"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1, decimals since v5.1.4, days since v5.2.2) in all 17 languages, merged into
 :data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
@@ -9,6 +9,8 @@ rk_col_hours rk_col_games rk_col_running rk_col_pace
 rk_no_prices rk_note_unasked rk_note_unsold
 rank_view_known rk_not_checked rk_note_learning rk_note_unchecked
 rank_decimals rk_decimals_hint rank_split rank_live_rate
+rk_day rk_days rk_total_days rank_days rank_days_total rank_days_split rank_days_off
+rank_far_goal rk_far_hint
 """.split()
 
 _LINES = {
@@ -33,6 +35,15 @@ Decimals of the total playtime
 For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show.
 From 4 decimals on, split into hours, minutes, seconds, milliseconds and so on
 Updates per second while split
+1 day
+{n} days
+= {time} in total
+Convert the total playtime to days below it
+Days with a decimal (730.4 days)
+Days, hours, minutes and seconds
+Off
+Second goal beside it, in hours
+A far goal with a countdown of its own, next to the one of the next step. 0 turns it off; once reached it disappears.
 """,
     "de": """
 Countdown und Etappen für
@@ -55,6 +66,15 @@ Nachkommastellen der Gesamtspielzeit
 Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show.
 Ab 4 Stellen in Stunden, Minuten, Sekunden, Millisekunden usw. aufteilen
 Aktualisierungen pro Sekunde, wenn aufgeteilt
+1 Tag
+{n} Tage
+= insgesamt {time}
+Gesamtspielzeit darunter in Tage umrechnen
+Tage mit Nachkommastelle (730,4 Tage)
+Tage, Stunden, Minuten und Sekunden
+Aus
+Zweites Ziel daneben, in Stunden
+Ein fernes Ziel mit eigenem Countdown, neben dem der nächsten Etappe. 0 schaltet es aus; ist es erreicht, verschwindet es.
 """,
     "fr": """
 Compte à rebours et objectifs pour
@@ -77,6 +97,15 @@ Décimales du temps de jeu total
 Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle.
 À partir de 4 décimales, répartir en heures, minutes, secondes, millisecondes, etc.
 Mises à jour par seconde une fois réparti
+1 jour
+{n} jours
+= {time} au total
+Convertir en dessous le temps de jeu total en jours
+Jours avec une décimale (730,4 jours)
+Jours, heures, minutes et secondes
+Désactivé
+Deuxième objectif à côté, en heures
+Un objectif lointain avec son propre compte à rebours, à côté de celui de la prochaine étape. 0 le désactive ; une fois atteint, il disparaît.
 """,
     "es": """
 Cuenta atrás y metas para
@@ -99,6 +128,15 @@ Decimales del tiempo de juego total
 Para el número grande de la página de estadísticas y de la app móvil; las tarjetas pequeñas siguen siendo breves. Steam solo cuenta minutos y el programa cuenta en directo todo lo más fino. Su reloj termina en los nanosegundos: ps, fs y as son puro espectáculo.
 A partir de 4 decimales, dividir en horas, minutos, segundos, milisegundos, etc.
 Actualizaciones por segundo si está dividido
+1 día
+{n} días
+= {time} en total
+Convertir debajo el tiempo de juego total en días
+Días con un decimal (730,4 días)
+Días, horas, minutos y segundos
+Desactivado
+Segundo objetivo al lado, en horas
+Un objetivo lejano con su propia cuenta atrás, junto a la de la próxima etapa. 0 lo desactiva; al alcanzarlo, desaparece.
 """,
     "it": """
 Conto alla rovescia e traguardi per
@@ -121,6 +159,15 @@ Decimali del tempo di gioco totale
 Per il numero grande nella pagina delle statistiche e nell'app per telefono; le schede piccole restano brevi. Steam conta solo i minuti, il programma conta dal vivo tutto ciò che è più fine. Il suo orologio si ferma ai nanosecondi: ps, fs e as sono puro spettacolo.
 Da 4 decimali in poi, dividere in ore, minuti, secondi, millisecondi e così via
 Aggiornamenti al secondo quando è diviso
+1 giorno
+{n} giorni
+= {time} in totale
+Convertire sotto il tempo di gioco totale in giorni
+Giorni con un decimale (730,4 giorni)
+Giorni, ore, minuti e secondi
+Disattivato
+Secondo obiettivo accanto, in ore
+Un obiettivo lontano con un proprio conto alla rovescia, accanto a quello della prossima tappa. 0 lo disattiva; una volta raggiunto, sparisce.
 """,
     "pt-BR": """
 Contagem regressiva e metas para
@@ -143,6 +190,15 @@ Casas decimais do tempo de jogo total
 Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo.
 A partir de 4 casas, dividir em horas, minutos, segundos, milissegundos etc.
 Atualizações por segundo quando dividido
+1 dia
+{n} dias
+= {time} no total
+Converter abaixo o tempo de jogo total em dias
+Dias com uma casa decimal (730,4 dias)
+Dias, horas, minutos e segundos
+Desligado
+Segunda meta ao lado, em horas
+Uma meta distante com contagem regressiva própria, ao lado da próxima etapa. 0 desliga; ao ser alcançada, ela some.
 """,
     "nl": """
 Aftellen en doelen voor
@@ -165,6 +221,15 @@ Decimalen van de totale speeltijd
 Voor het grote getal op de statistiekenpagina en in de telefoon-app; kleine kaarten blijven kort. Steam telt zelf alleen minuten, alles wat fijner is telt het programma live door. De klok daarvan eindigt bij nanoseconden: ps, fs en as zijn pure show.
 Vanaf 4 decimalen opsplitsen in uren, minuten, seconden, milliseconden enzovoort
 Updates per seconde bij opsplitsing
+1 dag
+{n} dagen
+= {time} in totaal
+Totale speeltijd eronder in dagen omrekenen
+Dagen met een decimaal (730,4 dagen)
+Dagen, uren, minuten en seconden
+Uit
+Tweede doel ernaast, in uren
+Een ver doel met een eigen aftelling, naast die van de volgende etappe. 0 zet het uit; is het bereikt, dan verdwijnt het.
 """,
     "pl": """
 Odliczanie i cele dla
@@ -187,6 +252,15 @@ Miejsca po przecinku łącznego czasu gry
 Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz.
 Od 4 miejsc dzielić na godziny, minuty, sekundy, milisekundy itd.
 Odświeżenia na sekundę po podziale
+1 dzień
+{n} dni
+= łącznie {time}
+Przelicz poniżej łączny czas gry na dni
+Dni z miejscem po przecinku (730,4 dni)
+Dni, godziny, minuty i sekundy
+Wyłączone
+Drugi cel obok, w godzinach
+Odległy cel z własnym odliczaniem, obok odliczania do następnego etapu. 0 go wyłącza; po osiągnięciu znika.
 """,
     "ru": """
 Отсчёт и цели для
@@ -209,6 +283,15 @@ Odświeżenia na sekundę po podziale
 Для большого числа на странице статистики и в приложении на телефоне; маленькие карточки остаются короткими. Steam считает только минуты, всё более мелкое программа досчитывает вживую. Её часы заканчиваются на наносекундах: ps, fs и as ниже этого — чистое шоу.
 Начиная с 4 знаков делить на часы, минуты, секунды, миллисекунды и так далее
 Обновлений в секунду при разделении
+1 день
+{n} дн.
+= всего {time}
+Пересчитывать ниже общее время в играх в дни
+Дни с десятичным знаком (730,4 дн.)
+Дни, часы, минуты и секунды
+Выключено
+Вторая цель рядом, в часах
+Дальняя цель с собственным обратным отсчётом рядом с отсчётом до следующего этапа. 0 выключает её; достигнутая цель исчезает.
 """,
     "uk": """
 Відлік і цілі для
@@ -231,6 +314,15 @@ Odświeżenia na sekundę po podziale
 Для великого числа на сторінці статистики та в застосунку на телефоні; маленькі картки лишаються короткими. Steam рахує лише хвилини, усе дрібніше програма дораховує наживо. Її годинник закінчується на наносекундах: ps, fs і as нижче — чисте шоу.
 Від 4 знаків ділити на години, хвилини, секунди, мілісекунди тощо
 Оновлень на секунду в разі поділу
+1 день
+{n} дн.
+= усього {time}
+Перераховувати нижче загальний час у іграх у дні
+Дні з десятковим знаком (730,4 дн.)
+Дні, години, хвилини й секунди
+Вимкнено
+Друга ціль поруч, у годинах
+Далека ціль із власним зворотним відліком поруч із відліком до наступного етапу. 0 вимикає її; досягнута ціль зникає.
 """,
     "tr": """
 Geri sayım ve hedefler
@@ -253,6 +345,15 @@ Toplam oyun süresinin ondalık basamakları
 İstatistik sayfasındaki ve telefon uygulamasındaki büyük sayı için; küçük kartlar kısa kalır. Steam yalnızca dakikaları sayar, daha ince olan her şeyi program canlı sayar. Saati nanosaniyede biter: altındaki ps, fs ve as tamamen gösteridir.
 4 basamaktan itibaren saat, dakika, saniye, milisaniye vb. olarak böl
 Bölünmüşken saniyedeki güncelleme sayısı
+1 gün
+{n} gün
+= toplam {time}
+Toplam oynama süresini altında güne çevir
+Ondalıklı gün (730,4 gün)
+Gün, saat, dakika ve saniye
+Kapalı
+Yanında ikinci hedef, saat olarak
+Sonraki aşamanın geri sayımının yanında, kendi geri sayımı olan uzak bir hedef. 0 kapatır; ulaşılınca kaybolur.
 """,
     "ja": """
 カウントダウンと目標の対象
@@ -275,6 +376,15 @@ Steam がどのゲームを数えるかはまだ確認していません。プ�
 統計ページとスマホアプリの大きな数字用です。小さなカードは短いままです。Steam 自体は分単位でしか数えず、それより細かい部分はプログラムがリアルタイムで数えます。時計の限界はナノ秒で、その下の ps、fs、as は完全に演出です。
 4 桁以上は時間、分、秒、ミリ秒などに分ける
 分けたときの 1 秒あたりの更新回数
+1 日
+{n} 日
+= 合計 {time}
+合計プレイ時間を下に日数で表示
+小数つきの日数（730.4 日）
+日、時間、分、秒
+オフ
+横に表示する 2 つ目の目標（時間）
+次の目標のカウントダウンの横に、専用のカウントダウンつきで遠い目標を表示します。0 でオフ、達成すると消えます。
 """,
     "zh-CN": """
 倒计时和目标针对
@@ -297,6 +407,15 @@ Steam 计入
 用于统计页面和手机应用中的大数字；小卡片保持简短。Steam 本身只按分钟计，更细的部分由程序实时累加。程序的时钟只到纳秒：再往下的 ps、fs 和 as 纯属表演。
 从 4 位小数起拆分为小时、分钟、秒、毫秒等
 拆分时每秒更新次数
+1 天
+{n} 天
+= 共 {time}
+在下方将总游戏时间换算为天
+带一位小数的天数（730.4 天）
+天、小时、分钟和秒
+关闭
+旁边的第二个目标（小时）
+一个较远的目标，有自己的倒计时，显示在下一阶段的倒计时旁边。0 为关闭；达到后自动消失。
 """,
     "zh-TW": """
 倒數與目標對象
@@ -319,6 +438,15 @@ Steam 計入
 用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。
 從 4 位小數起拆分為小時、分鐘、秒、毫秒等
 拆分時每秒更新次數
+1 天
+{n} 天
+= 共 {time}
+在下方將總遊玩時間換算為天
+帶一位小數的天數（730.4 天）
+天、小時、分鐘和秒
+關閉
+旁邊的第二個目標（小時）
+一個較遠的目標，有自己的倒數，顯示在下一階段的倒數旁邊。0 為關閉；達到後自動消失。
 """,
     "ko": """
 카운트다운과 목표 기준
@@ -341,6 +469,15 @@ Steam이 어떤 게임을 세는지 아직 확인하지 않았습니다. 프로�
 통계 페이지와 휴대폰 앱의 큰 숫자에 적용되며 작은 카드는 짧게 유지됩니다. Steam은 분 단위로만 세고, 더 세밀한 부분은 프로그램이 실시간으로 셉니다. 프로그램의 시계는 나노초까지입니다. 그 아래의 ps, fs, as는 순전히 쇼입니다.
 4자리부터 시간, 분, 초, 밀리초 등으로 나누기
 나눌 때 초당 업데이트 횟수
+1일
+{n}일
+= 총 {time}
+총 플레이 시간을 아래에 일 단위로 환산
+소수점 한 자리까지의 일수 (730.4일)
+일, 시간, 분, 초
+끔
+옆에 표시할 두 번째 목표(시간)
+다음 단계의 카운트다운 옆에 자체 카운트다운이 있는 먼 목표를 표시합니다. 0이면 끄고, 달성하면 사라집니다.
 """,
     "ar": """
 العد التنازلي والأهداف لـ
@@ -363,6 +500,15 @@ Steam이 어떤 게임을 세는지 아직 확인하지 않았습니다. 프로�
 للرقم الكبير في صفحة الإحصاءات وفي تطبيق الهاتف؛ وتبقى البطاقات الصغيرة قصيرة. يحسب Steam الدقائق فقط، ويعدّ البرنامج كل ما هو أدق مباشرةً. تنتهي ساعته عند النانوثانية: وما دونها من ps وfs وas مجرد استعراض.
 ابتداءً من 4 منازل، التقسيم إلى ساعات ودقائق وثوانٍ وميلي ثانية وهكذا
 عدد التحديثات في الثانية عند التقسيم
+يوم واحد
+{n} يوم
+= {time} إجمالًا
+تحويل إجمالي وقت اللعب إلى أيام أسفله
+أيام بمنزلة عشرية (730.4 يوم)
+أيام وساعات ودقائق وثوانٍ
+إيقاف
+هدف ثانٍ بجانبه، بالساعات
+هدف بعيد له عد تنازلي خاص به بجانب العد التنازلي للمرحلة التالية. القيمة 0 توقفه، ويختفي عند بلوغه.
 """,
     "hi": """
 काउंटडाउन और लक्ष्य किसके लिए
@@ -385,6 +531,15 @@ Steam जो गिनता है
 आँकड़े पृष्ठ और फ़ोन ऐप की बड़ी संख्या के लिए; छोटे कार्ड छोटे ही रहते हैं। Steam ख़ुद सिर्फ़ मिनट गिनता है, उससे बारीक सब कुछ प्रोग्राम लाइव गिनता है। उसकी घड़ी नैनोसेकंड पर ख़त्म होती है: उससे नीचे ps, fs और as सिर्फ़ दिखावा हैं।
 4 अंकों से आगे घंटे, मिनट, सेकंड, मिलीसेकंड आदि में बाँटें
 बाँटने पर प्रति सेकंड अपडेट
+1 दिन
+{n} दिन
+= कुल {time}
+कुल खेल समय को नीचे दिनों में बदलें
+एक दशमलव वाले दिन (730.4 दिन)
+दिन, घंटे, मिनट और सेकंड
+बंद
+बगल में दूसरा लक्ष्य, घंटों में
+अगले पड़ाव की उलटी गिनती के बगल में अपनी अलग उलटी गिनती वाला दूर का लक्ष्य। 0 इसे बंद करता है; पूरा होने पर यह हट जाता है।
 """,
 }
 

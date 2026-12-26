@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.2.2] – 2026-12-26
+
+### Modifié – Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours
+- **Compte à rebours sans tuiles :** le temps jusqu'à la prochaine étape s'écrit maintenant comme le temps de jeu total, sur une ligne sobre : 3 jours · 21 h · 47 min · 49 s. Toute la zone est plus compacte.
+- **Deux objectifs à la fois :** à côté de la prochaine étape, un deuxième compte à rebours va vers un objectif lointain, 100 000 heures sauf réglage contraire (*Réglages → Chasseur de classement → Deuxième objectif à côté, en heures*, 0 = désactivé). Dans une fenêtre étroite, les deux sont l'un sous l'autre.
+- **Le total en jours :** sous le temps de jeu total figure « = 730,4 jours au total ». C'est le même temps converti, rien à ajouter. Au choix, il est réparti en jours, heures, minutes et secondes, ou désactivé (*Convertir en dessous le temps de jeu total en jours*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 5.1.9 | Un calendrier des sorties montre quand paraissent les jeux de votre liste de souhaits | ✅ |
 | 5.2.0 | App mobile : Android 7.0 accède de nouveau à GitHub | ✅ |
 | 5.2.1 | App mobile : Le journal ne s'interrompt plus pendant le chargement | ✅ |
+| 5.2.2 | Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours | ✅ |
 
 ## Communauté
 

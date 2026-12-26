@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.2.2] – 2026-12-26
+
+### Zmienione – Łowca rankingów: proste odliczanie, drugi cel i suma w dniach
+- **Odliczanie bez kafelków:** czas do następnego etapu jest teraz zapisany tak jak łączny czas gry, w jednej prostej linii: 3 dni · 21 h · 47 min · 49 s. Cały obszar jest bardziej zwarty.
+- **Dwa cele naraz:** obok następnego etapu biegnie drugie odliczanie do odległego celu, 100 000 godzin, jeśli nie ustawisz inaczej (*Ustawienia → Łowca rankingów → Drugi cel obok, w godzinach*, 0 = wyłączone). W wąskim oknie stoją jedno pod drugim.
+- **Suma w dniach:** pod łącznym czasem gry widać „= łącznie 730,4 dni”. To ten sam czas po przeliczeniu, nic do dodania. Na życzenie jest podzielony na dni, godziny, minuty i sekundy albo wyłączony (*Przelicz poniżej łączny czas gry na dni*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

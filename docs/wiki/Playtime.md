@@ -159,6 +159,9 @@ The PC does not fall asleep by itself while something runs. When everything is f
 - **(5.1.1) New view of the total: “Steam counts”.** It leaves out the games Steam is still learning about, on the PC and in the phone apps, with its own countdown and goals. Tap a line on the phone to switch.
 - **(5.1.4) Total playtime with up to 20 decimals:** from the fourth on it is split into hours, minutes, seconds, milliseconds and so on down to attoseconds. It counts live, on the PC and in the phone apps.
 - **Honest about the joke:** Steam only counts minutes, the program counts on from there. Its clock ends at nanoseconds. The three steps below that are pure show, and the setting says so.
+- **(5.2.2) Countdown without tiles:** the time to the next goal is now written like the total playtime, as one plain line: 3 days · 21 h · 47 min · 49 s. The whole area is more compact.
+- **(5.2.2) Two goals at once:** next to the next goal, a second countdown runs to a far one, 100,000 hours unless you change it (*Settings → Rank hunter → Second goal beside it, in hours*, 0 = off). In a narrow window the two stand below each other.
+- **(5.2.2) The total in days:** below the total playtime you read “= 730.4 days in total”. It is the same time converted, nothing to add. If you like, it is split into days, hours, minutes and seconds, or turned off (*Convert the total playtime to days below it*).
 - **iPhone app:** The total hours show two decimals and count live, with the same switch for paid games.
 
 ## Estimated time (ETA)

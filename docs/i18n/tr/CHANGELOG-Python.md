@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.2.2] – 2026-12-26
+
+### Değişti – Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam
+- **Kutusuz geri sayım:** sonraki aşamaya kalan süre artık toplam oynama süresi gibi tek bir sade satırda yazıyor: 3 gün · 21 h · 47 min · 49 s. Bütün alan daha derli toplu.
+- **Aynı anda iki hedef:** sonraki aşamanın yanında uzak bir hedefe ikinci bir geri sayım işler, değiştirmezseniz 100.000 saat (*Ayarlar → Sıralama avcısı → Yanında ikinci hedef, saat olarak*, 0 = kapalı). Dar pencerede ikisi alt alta durur.
+- **Gün olarak toplam:** toplam oynama süresinin altında “= toplam 730,4 gün” yazar. Bu aynı sürenin çevrilmiş hâlidir, eklenecek bir şey yoktur. İsterseniz gün, saat, dakika ve saniyeye bölünür ya da kapatılır (*Toplam oynama süresini altında güne çevir*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

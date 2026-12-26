@@ -259,11 +259,13 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Liste des objectifs. Séparés par des points-virgules, 50k convient. Avec un nom, c'est un rival : Ami = 40k. Les rivaux comptent dans les deux modes. |
 | `rank_step_hours` | 2000 | Un objectif toutes les … heures |
 | `rank_step_rows` | 5 | Combien en afficher |
+| `rank_far_goal` | 100000 | Deuxième objectif à côté, en heures (0–100000000). Un objectif lointain avec son propre compte à rebours, à côté de celui de la prochaine étape. 0 le désactive ; une fois atteint, il disparaît. |
 | `rank_clock` | `seconds` | Compte à rebours: `seconds` = à la seconde / `minutes` = à la minute / `days` = en jours |
 | `rank_titles` | activé | Afficher mon titre |
 | `rank_decimals` | 3 | Décimales du temps de jeu total (0–20). Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle. |
 | `rank_split` | activé | À partir de 4 décimales, répartir en heures, minutes, secondes, millisecondes, etc. |
 | `rank_live_rate` | 10 | Mises à jour par seconde une fois réparti (1–30) |
+| `rank_days` | `total` | Convertir en dessous le temps de jeu total en jours: `total` = Jours avec une décimale (730,4 jours) / `split` = Jours, heures, minutes et secondes / `off` = Désactivé |
 | `rank_pace` | `auto` | Rythme: `auto` = automatique / `measured` = mesuré par l'application / `two_weeks` = deux dernières semaines selon Steam / `plan` = au mieux (toutes les places, jour et nuit) |
 | `rank_window_days` | 7 | Mesurer sur les … derniers jours |
 | `rank_min_hours` | 12 | Se fier à la mesure après … heures |

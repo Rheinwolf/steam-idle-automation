@@ -159,6 +159,9 @@ De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat
 - **(5.1.1) Nieuwe weergave van de totale speeltijd: “Telt voor Steam”.** Die laat de spellen weg die Steam nog leert kennen, op de pc en in de telefoon-apps, met een eigen aftelling en eigen doelen. Op de telefoon wisselt u door op een regel te tikken.
 - **(5.1.4) Totale speeltijd met tot 20 decimalen:** vanaf de vierde wordt die opgesplitst in uren, minuten, seconden, milliseconden enzovoort tot de attoseconde. Hij telt live, op de pc en in de telefoon-apps.
 - **Eerlijk over de grap:** Steam telt alleen minuten, vanaf daar telt het programma verder. De klok daarvan eindigt bij nanoseconden. De drie stappen daaronder zijn pure show, en dat staat ook bij de instelling.
+- **(5.2.2) Aftellen zonder tegels:** de tijd tot de volgende etappe staat er nu net zo als de totale speeltijd, als één eenvoudige regel: 3 dagen · 21 h · 47 min · 49 s. Het hele gedeelte is compacter.
+- **(5.2.2) Twee doelen tegelijk:** naast de volgende etappe loopt een tweede aftelling naar een ver doel, 100.000 uur als je niets anders kiest (*Instellingen → Ranglijstjager → Tweede doel ernaast, in uren*, 0 = uit). In een smal venster staan ze onder elkaar.
+- **(5.2.2) Het totaal in dagen:** onder de totale speeltijd staat “= 730,4 dagen in totaal”. Dat is dezelfde tijd omgerekend, niets om op te tellen. Als je wilt wordt die opgesplitst in dagen, uren, minuten en seconden, of uitgezet (*Totale speeltijd eronder in dagen omrekenen*).
 - **iPhone-app:** Het totaal aantal uren heeft twee decimalen en telt live mee, met dezelfde schakelaar voor betaalde games.
 
 ## Geschatte tijd (ETA)

@@ -259,11 +259,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Hedef listesi. Noktalı virgülle ayrılır, 50k da olur. Ad verirsen rakip olur: Arkadaş = 40k. Rakipler iki kipte de sayılır. |
 | `rank_step_hours` | 2000 | Her … saatte bir hedef |
 | `rank_step_rows` | 5 | Kaç tanesi gösterilsin |
+| `rank_far_goal` | 100000 | Yanında ikinci hedef, saat olarak (0–100000000). Sonraki aşamanın geri sayımının yanında, kendi geri sayımı olan uzak bir hedef. 0 kapatır; ulaşılınca kaybolur. |
 | `rank_clock` | `seconds` | Geri sayım: `seconds` = saniyesine kadar / `minutes` = dakikasına kadar / `days` = gün olarak |
 | `rank_titles` | açık | Unvanımı göster |
 | `rank_decimals` | 3 | Toplam oyun süresinin ondalık basamakları (0–20). İstatistik sayfasındaki ve telefon uygulamasındaki büyük sayı için; küçük kartlar kısa kalır. Steam yalnızca dakikaları sayar, daha ince olan her şeyi program canlı sayar. Saati nanosaniyede biter: altındaki ps, fs ve as tamamen gösteridir. |
 | `rank_split` | açık | 4 basamaktan itibaren saat, dakika, saniye, milisaniye vb. olarak böl |
 | `rank_live_rate` | 10 | Bölünmüşken saniyedeki güncelleme sayısı (1–30) |
+| `rank_days` | `total` | Toplam oynama süresini altında güne çevir: `total` = Ondalıklı gün (730,4 gün) / `split` = Gün, saat, dakika ve saniye / `off` = Kapalı |
 | `rank_pace` | `auto` | Tempo: `auto` = otomatik / `measured` = uygulamanın ölçtüğü / `two_weeks` = Steam'e göre son iki hafta / `plan` = en iyi durum (tüm yerler gece gündüz) |
 | `rank_window_days` | 7 | Son … günü ölç |
 | `rank_min_hours` | 12 | Ölçüme … saat sonra güven |

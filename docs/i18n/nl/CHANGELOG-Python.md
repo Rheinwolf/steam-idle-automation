@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.2.2] – 2026-12-26
+
+### Gewijzigd – Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen
+- **Aftellen zonder tegels:** de tijd tot de volgende etappe staat er nu net zo als de totale speeltijd, als één eenvoudige regel: 3 dagen · 21 h · 47 min · 49 s. Het hele gedeelte is compacter.
+- **Twee doelen tegelijk:** naast de volgende etappe loopt een tweede aftelling naar een ver doel, 100.000 uur als je niets anders kiest (*Instellingen → Ranglijstjager → Tweede doel ernaast, in uren*, 0 = uit). In een smal venster staan ze onder elkaar.
+- **Het totaal in dagen:** onder de totale speeltijd staat “= 730,4 dagen in totaal”. Dat is dezelfde tijd omgerekend, niets om op te tellen. Als je wilt wordt die opgesplitst in dagen, uren, minuten en seconden, of uitgezet (*Totale speeltijd eronder in dagen omrekenen*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

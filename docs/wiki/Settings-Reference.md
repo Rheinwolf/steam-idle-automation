@@ -259,11 +259,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | List of goals. Separated by semicolons, 50k is fine. A name makes it a rival: Friend = 40k. Rivals count in both modes. |
 | `rank_step_hours` | 2000 | A goal every … hours |
 | `rank_step_rows` | 5 | How many of them to show |
+| `rank_far_goal` | 100000 | Second goal beside it, in hours (0–100000000). A far goal with a countdown of its own, next to the one of the next step. 0 turns it off; once reached it disappears. |
 | `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
 | `rank_titles` | on | Show my rank title |
 | `rank_decimals` | 3 | Decimals of the total playtime (0–20). For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show. |
 | `rank_split` | on | From 4 decimals on, split into hours, minutes, seconds, milliseconds and so on |
 | `rank_live_rate` | 10 | Updates per second while split (1–30) |
+| `rank_days` | `total` | Convert the total playtime to days below it: `total` = Days with a decimal (730.4 days) / `split` = Days, hours, minutes and seconds / `off` = Off |
 | `rank_pace` | `auto` | Pace: `auto` = automatic / `measured` = measured by the app / `two_weeks` = Steam's last two weeks / `plan` = best case (all slots around the clock) |
 | `rank_window_days` | 7 | Measure over the last … days |
 | `rank_min_hours` | 12 | Trust the measurement after … hours |

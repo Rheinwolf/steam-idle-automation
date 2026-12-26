@@ -5,7 +5,7 @@ One text per line, in the order of :data:`KEYS`.
 from __future__ import annotations
 
 KEYS = """
-rk_title rk_total rk_until rk_days rk_hours rk_minutes rk_seconds
+rk_title rk_total rk_until
 rk_now rk_still rk_pace rk_src_measured rk_src_two_weeks rk_src_plan rk_never rk_all_reached
 rk_limit rk_limit_target
 rk_col_goal rk_col_missing rk_col_time rk_col_date
@@ -26,10 +26,6 @@ _LINES = {
 Rank hunter
 Total playtime
 Until {goal}
-days
-hours
-minutes
-seconds
 {n} games are adding to it right now.
 Nothing is running, so the countdown stands still.
 Pace: {hours} a day ({source}).
@@ -108,10 +104,6 @@ How many rivals to show
 Ranglisten-Jäger
 Gesamtspielzeit
 Bis {goal}
-Tage
-Stunden
-Minuten
-Sekunden
 {n} Spiele zählen gerade mit.
 Gerade läuft nichts, darum steht der Countdown still.
 Tempo: {hours} am Tag ({source}).
@@ -190,10 +182,6 @@ So viele Rivalen zeigen
 Chasseur de classement
 Temps de jeu total
 Jusqu'à {goal}
-jours
-heures
-minutes
-secondes
 {n} jeux font avancer le compteur en ce moment.
 Rien ne tourne, le compte à rebours est donc à l'arrêt.
 Rythme : {hours} par jour ({source}).
@@ -272,10 +260,6 @@ Combien de rivaux afficher
 Cazador de puestos
 Tiempo de juego total
 Hasta {goal}
-días
-horas
-minutos
-segundos
 {n} juegos están sumando ahora mismo.
 No hay nada en marcha, así que la cuenta atrás está parada.
 Ritmo: {hours} al día ({source}).
@@ -354,10 +338,6 @@ Cuántos rivales mostrar
 Cacciatore di classifica
 Tempo di gioco totale
 Fino a {goal}
-giorni
-ore
-minuti
-secondi
 {n} giochi stanno contando in questo momento.
 Non c'è niente in esecuzione, quindi il conto alla rovescia è fermo.
 Ritmo: {hours} al giorno ({source}).
@@ -436,10 +416,6 @@ Quanti rivali mostrare
 Caçador de ranking
 Tempo de jogo total
 Até {goal}
-dias
-horas
-minutos
-segundos
 {n} jogos estão somando agora.
 Nada está rodando, então a contagem regressiva está parada.
 Ritmo: {hours} por dia ({source}).
@@ -518,10 +494,6 @@ Quantos rivais mostrar
 Ranglijstjager
 Totale speeltijd
 Tot {goal}
-dagen
-uren
-minuten
-seconden
 {n} spellen tellen nu mee.
 Er draait niets, dus het aftellen staat stil.
 Tempo: {hours} per dag ({source}).
@@ -600,10 +572,6 @@ Hoeveel rivalen tonen
 Łowca rankingów
 Łączny czas gry
 Do {goal}
-dni
-godziny
-minuty
-sekundy
 Teraz dolicza się tyle gier: {n}.
 Nic nie działa, więc odliczanie stoi.
 Tempo: {hours} dziennie ({source}).
@@ -682,10 +650,6 @@ Ilu rywali pokazać
 Охотник за рейтингом
 Общее время в играх
 До {goal}
-дни
-часы
-минуты
-секунды
 Сейчас засчитывается игр: {n}.
 Ничего не запущено, поэтому отсчёт стоит.
 Темп: {hours} в день ({source}).
@@ -764,10 +728,6 @@ Steam Ladder сейчас недоступен.
 Мисливець за рейтингом
 Загальний час у іграх
 До {goal}
-дні
-години
-хвилини
-секунди
 Зараз зараховується ігор: {n}.
 Нічого не запущено, тому відлік стоїть.
 Темп: {hours} на день ({source}).
@@ -846,10 +806,6 @@ Steam Ladder зараз недоступний.
 Sıralama avcısı
 Toplam oynama süresi
 Hedef: {goal}
-gün
-saat
-dakika
-saniye
 Şu anda {n} oyun süreye ekleniyor.
 Hiçbir şey çalışmıyor, bu yüzden geri sayım duruyor.
 Tempo: günde {hours} ({source}).
@@ -928,10 +884,6 @@ Kaç rakip gösterilsin
 ランキングハンター
 合計プレイ時間
 {goal} まで
-日
-時間
-分
-秒
 現在 {n} 本のゲームが加算中です。
 何も動いていないので、カウントダウンは止まっています。
 ペース: 1日 {hours}({source})。
@@ -1010,10 +962,6 @@ steamladder.com のアカウントで取得します。暗号化して保存さ�
 排名猎人
 总游戏时间
 距离 {goal}
-天
-小时
-分钟
-秒
 现在有 {n} 款游戏正在累计。
 现在没有游戏在运行,所以倒计时停住了。
 速度:每天 {hours}({source})。
@@ -1092,10 +1040,6 @@ Steam Ladder 密钥
 排名獵人
 總遊玩時間
 距離 {goal}
-天
-小時
-分鐘
-秒
 現在有 {n} 款遊戲正在累計。
 現在沒有遊戲在執行,所以倒數停住了。
 速度:每天 {hours}({source})。
@@ -1174,10 +1118,6 @@ Steam Ladder 金鑰
 순위 사냥꾼
 총 플레이 시간
 {goal}까지
-일
-시간
-분
-초
 지금 게임 {n}개가 시간을 쌓고 있습니다.
 실행 중인 것이 없어 카운트다운이 멈춰 있습니다.
 속도: 하루 {hours} ({source}).
@@ -1256,10 +1196,6 @@ steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다.
 صياد الترتيب
 إجمالي وقت اللعب
 حتى {goal}
-أيام
-ساعات
-دقائق
-ثوانٍ
 عدد الألعاب التي تضيف وقتًا الآن: {n}.
 لا شيء يعمل الآن، لذلك توقف العد التنازلي.
 الوتيرة: {hours} في اليوم ({source}).
@@ -1338,10 +1274,6 @@ Steam Ladder في {when}: يعرف {hours} لك.
 रैंक शिकारी
 कुल खेल समय
 {goal} तक
-दिन
-घंटे
-मिनट
-सेकंड
 अभी {n} गेम समय जोड़ रहे हैं।
 कुछ नहीं चल रहा, इसलिए उलटी गिनती रुकी हुई है।
 रफ़्तार: रोज़ {hours} ({source})।

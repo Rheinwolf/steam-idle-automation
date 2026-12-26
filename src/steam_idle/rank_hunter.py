@@ -44,6 +44,7 @@ PACES = ("auto", "measured", "two_weeks", "plan")
 AREAS = ("country", "world")
 GOAL_MODES = ("list", "step")
 CLOCKS = ("seconds", "minutes", "days")
+DAYS = ("total", "split", "off")
 VIEWS = ("all", "paid", "known")       # known: without the games Steam "is learning about"
 # From how many hours each title counts.
 TITLES = (0, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
@@ -56,11 +57,13 @@ DEFAULTS: dict = {
     "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000",
     "rank_step_hours": 2000,
     "rank_step_rows": 5,
+    "rank_far_goal": 100_000,       # a second countdown beside the one of the next goal, 0 = none
     "rank_clock": "seconds",
     "rank_titles": True,
     "rank_decimals": 3,             # of the big total, here and in the phone app
     "rank_split": True,             # from the fourth decimal on: h, min, s, ms ... (rank_digits)
     "rank_live_rate": 10,           # so often a second the split total counts on
+    "rank_days": "total",           # the big total once more in days, below it
     "rank_pace": "auto",
     "rank_window_days": 7,
     "rank_min_hours": 12,           # so long a measurement has to be before "auto" trusts it
@@ -74,8 +77,8 @@ DEFAULTS: dict = {
     "rank_ladder_rows": 5,
 }
 CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
-           "rank_view": VIEWS}
-LIMITS = {"rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
+           "rank_view": VIEWS, "rank_days": DAYS}
+LIMITS = {"rank_far_goal": (0, 100_000_000), "rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
           "rank_ladder_hours": (0, 720), "rank_ladder_rows": (1, 100)}
 

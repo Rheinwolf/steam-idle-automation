@@ -159,6 +159,9 @@ El PC no se duerme solo mientras algo esté en marcha. Cuando todo termina, pued
 - **(5.1.1) Nueva vista del tiempo de juego total: «Cuenta para Steam».** Deja fuera los juegos que Steam aún está conociendo, en el PC y en las apps móviles, con su propia cuenta atrás y sus metas. En el móvil se cambia tocando una línea.
 - **(5.1.4) Tiempo de juego total con hasta 20 decimales:** a partir del cuarto se divide en horas, minutos, segundos, milisegundos, etc. hasta el attosegundo. Cuenta en directo, en el PC y en las apps móviles.
 - **Una broma honesta:** Steam solo cuenta minutos y el programa sigue contando desde ahí. Su reloj termina en los nanosegundos. Los tres niveles inferiores son puro espectáculo, y el ajuste lo dice.
+- **(5.2.2) Cuenta atrás sin recuadros:** el tiempo hasta la próxima etapa se escribe ahora como el tiempo de juego total, en una línea sencilla: 3 días · 21 h · 47 min · 49 s. Toda la zona es más compacta.
+- **(5.2.2) Dos objetivos a la vez:** junto a la próxima etapa, una segunda cuenta atrás corre hacia un objetivo lejano, 100 000 horas si no lo cambias (*Ajustes → Cazador de puestos → Segundo objetivo al lado, en horas*, 0 = desactivado). En una ventana estrecha van una debajo de la otra.
+- **(5.2.2) El total en días:** bajo el tiempo de juego total se lee «= 730,4 días en total». Es el mismo tiempo convertido, no hay nada que sumar. Si quieres, se divide en días, horas, minutos y segundos, o se desactiva (*Convertir debajo el tiempo de juego total en días*).
 - **App de iPhone:** Las horas totales tienen dos decimales y avanzan en directo, con el mismo interruptor para juegos de pago.
 
 ## Tiempo estimado (ETA)

@@ -524,11 +524,13 @@ class Settings:
     rank_goals: str = "10000; 20000; 50000; 100000; 250000; 500000; 1000000"
     rank_step_hours: int = 2000
     rank_step_rows: int = 5
+    rank_far_goal: int = 100_000
     rank_clock: str = "seconds"
     rank_titles: bool = True
     rank_decimals: int = 3
     rank_split: bool = True
     rank_live_rate: int = 10
+    rank_days: str = "total"
     rank_pace: str = "auto"
     rank_window_days: int = 7
     rank_min_hours: int = 12

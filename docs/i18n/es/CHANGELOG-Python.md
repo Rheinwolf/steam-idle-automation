@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.2.2] – 2026-12-26
+
+### Cambiado – Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días
+- **Cuenta atrás sin recuadros:** el tiempo hasta la próxima etapa se escribe ahora como el tiempo de juego total, en una línea sencilla: 3 días · 21 h · 47 min · 49 s. Toda la zona es más compacta.
+- **Dos objetivos a la vez:** junto a la próxima etapa, una segunda cuenta atrás corre hacia un objetivo lejano, 100 000 horas si no lo cambias (*Ajustes → Cazador de puestos → Segundo objetivo al lado, en horas*, 0 = desactivado). En una ventana estrecha van una debajo de la otra.
+- **El total en días:** bajo el tiempo de juego total se lee «= 730,4 días en total». Es el mismo tiempo convertido, no hay nada que sumar. Si quieres, se divide en días, horas, minutos y segundos, o se desactiva (*Convertir debajo el tiempo de juego total en días*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
