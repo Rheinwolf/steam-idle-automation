@@ -1151,6 +1151,17 @@ GROUPS: tuple[Group, ...] = (
                               "ai_test", "ai_direct")),
         ), hint="ai_safety", advanced=True),
     )),
+    Group("browser", "bx_title", "GLOBE", (
+        Section(items=(
+            switch("browser_enabled", "bx_on"),
+            switch("browser_control", "bx_control", hint="bx_control_hint", needs=on("browser_enabled")),
+            Part("browser", ("bx_setup", "bx_code", "ai_new_key")),
+        ), hint="bx_intro"),
+        Section(items=(
+            number("browser_port", 1024, 65_535, 1, "remote_port"),
+            Part("browser_rules", ("ai_lock_tries", "ai_lock_seconds")),
+        ), hint="bx_safety", advanced=True),
+    )),
     Group("cli", "cli_group", "COMMAND_PROMPT", (
         Section(items=(
             switch("cli_enabled", "cli_enable"),
@@ -1404,7 +1415,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )
 
 

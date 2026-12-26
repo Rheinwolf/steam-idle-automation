@@ -62,6 +62,10 @@ DOWNLOADS = (
         ("🧩 Plugin", [("Steam Deck plugin (.zip)", "Steam-Deck.zip")],
          "shows in Game Mode what the desktop app is doing; needs Decky Loader: do not unzip it, choose it in Decky "
          "under <i>Developer → Install plugin from ZIP file</i>")]),
+    ("🌐&nbsp;<b>Browser</b>", [
+        ("🧩 Extension", [("Browser extension (.zip)", "Browser-Extension.zip")],
+         "shows on Steam's pages how far a game is, and starts or stops it; for Chrome, Edge, Brave, Opera, Vivaldi and "
+         "Firefox. The desktop app has it already: <i>Settings → Browser extension</i>")]),
     ("🤖&nbsp;<b>Claude</b>", [
         ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],
          "connects the Claude app with the program: open the file, click <i>Install</i>, then press "

@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
+from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
                control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, outlets, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
@@ -69,6 +69,7 @@ class Options:
     exit_when_done: bool = False
     remote: bool = True
     ai: bool = True
+    browser: bool = True
     duration_hours: float = 0.0       # 0 = until stopped
     only: frozenset[int] = frozenset()
     overrides: dict = dataclasses.field(default_factory=dict)  # settings for this run, never saved
@@ -153,6 +154,7 @@ class Engine(BoomMixin, RankMixin):
         self._boom_init()
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
+        self._browser: Optional[browser_link.BrowserServer] = None
         self.control: Optional[control.ControlServer] = None
         self._handing_over = False      # ends for another version that carries on
         self.phone_push = phone_push.PhonePush(
@@ -427,7 +429,7 @@ class Engine(BoomMixin, RankMixin):
         for th in threads:
             th.join(timeout=self.stop_wait + 15)
         self._boom_close()
-        for server in (self._remote, self._ai):
+        for server in (self._remote, self._ai, self._browser):
             if server is not None:
                 server.stop()
         try:
@@ -1334,6 +1336,28 @@ class Engine(BoomMixin, RankMixin):
                 self.log(self.t("ai_log_started", url=ai_server.endpoint_url(s.ai_port)))
             except OSError as exc:
                 self.log(f"{self.t('remote_port_busy', port=s.ai_port)} ({exc})", LVL_WARN)
+        self._sync_browser(bridge)
+
+    def _sync_browser(self, bridge) -> None:
+        """v5.1.6: the door for the browser extension."""
+        s = self.settings
+        if self._browser is not None:
+            self._browser.stop()
+            self._browser = None
+        if not (s.browser_enabled and self.options.browser):
+            return
+        if not s.browser_key:
+            self._store(browser_key=browser_link.generate_key())
+            self._sync_secrets()
+        door = browser_link.BrowserServer(bridge, version=__version__, language=lambda: self.t.language,
+                                          control_allowed=lambda: bool(self.settings.browser_control))
+        door.max_failures, door.lockout_seconds = int(s.browser_lock_tries), float(s.browser_lock_seconds)
+        try:
+            door.start(int(s.browser_port), s.browser_key)
+            self._browser = door
+            self.log(self.t("bx_log_on", port=s.browser_port))
+        except OSError as exc:
+            self.log(f"{self.t('remote_port_busy', port=s.browser_port)} ({exc})", LVL_WARN)
 
     # RemoteBridge – same answers as the window, so phone, AI and command line see no difference
     def _views(self):

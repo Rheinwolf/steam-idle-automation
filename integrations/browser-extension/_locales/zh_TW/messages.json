@@ -1,0 +1,182 @@
+{
+ "desc": {
+  "message": "在 Steam 頁面上顯示你電腦中的 Steam Idle Automation 所掌握的遊戲情況，並可啟動或停止它。"
+ },
+ "running": {
+  "message": "執行中"
+ },
+ "waiting": {
+  "message": "等待中"
+ },
+ "done": {
+  "message": "已達目標"
+ },
+ "excluded": {
+  "message": "已排除"
+ },
+ "hours": {
+  "message": "時數"
+ },
+ "ach": {
+  "message": "成就"
+ },
+ "start": {
+  "message": "啟動"
+ },
+ "stop": {
+  "message": "停止"
+ },
+ "free_wait": {
+  "message": "在你的免費清單中，尚未加入"
+ },
+ "free_done": {
+  "message": "已透過你的免費清單加入"
+ },
+ "not_linked": {
+  "message": "尚未連線。請點擊瀏覽器頂端的擴充功能圖示。"
+ },
+ "offline": {
+  "message": "程式沒有回應。它開啟了嗎？其設定中的瀏覽器擴充功能是否已開啟？"
+ },
+ "e_key": {
+  "message": "金鑰不正確。請從程式中重新複製連線代碼。"
+ },
+ "e_locked": {
+  "message": "錯誤金鑰太多。請等待一分鐘。"
+ },
+ "e_control": {
+  "message": "程式只允許擴充功能查看。你可以在程式設定中更改。"
+ },
+ "e_excluded": {
+  "message": "你已在程式中排除此遊戲。"
+ },
+ "e_unknown": {
+  "message": "程式的收藏庫中沒有此遊戲。"
+ },
+ "e_failed": {
+  "message": "沒有成功。程式記錄中有更多資訊。"
+ },
+ "e_code": {
+  "message": "這不是連線代碼。它的樣子是 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "瀏覽器未允許連線。請再次按下「連線」並同意。"
+ },
+ "code": {
+  "message": "連線代碼"
+ },
+ "code_help": {
+  "message": "在程式中：設定，「瀏覽器擴充功能」，「複製」。"
+ },
+ "connect": {
+  "message": "連線"
+ },
+ "disconnect": {
+  "message": "中斷連線"
+ },
+ "connected": {
+  "message": "已連線到版本 $1"
+ },
+ "playtime": {
+  "message": "遊戲時間"
+ },
+ "start_all": {
+  "message": "全部啟動"
+ },
+ "stop_all": {
+  "message": "全部停止"
+ },
+ "active": {
+  "message": "正在執行"
+ },
+ "none": {
+  "message": "沒有正在執行的遊戲。"
+ },
+ "eta": {
+  "message": "剩餘時間"
+ },
+ "reload": {
+  "message": "重新載入收藏庫"
+ },
+ "settings": {
+  "message": "設定"
+ },
+ "o_where": {
+  "message": "位置"
+ },
+ "o_store": {
+  "message": "商店的遊戲頁面"
+ },
+ "o_community": {
+  "message": "社群和交換卡片頁面"
+ },
+ "o_lists": {
+  "message": "清單和搜尋圖片上的小標記"
+ },
+ "o_what": {
+  "message": "顯示內容"
+ },
+ "o_progress": {
+  "message": "進度列"
+ },
+ "o_button": {
+  "message": "啟動和停止按鈕"
+ },
+ "o_free": {
+  "message": "遊戲是否在免費清單中"
+ },
+ "o_adv": {
+  "message": "進階"
+ },
+ "o_place": {
+  "message": "方框位置"
+ },
+ "p_page": {
+  "message": "頁面內"
+ },
+ "p_right": {
+  "message": "右下角"
+ },
+ "p_left": {
+  "message": "左下角"
+ },
+ "o_hide_done": {
+  "message": "達到目標後隱藏方框"
+ },
+ "o_confirm": {
+  "message": "停止前詢問"
+ },
+ "o_refresh": {
+  "message": "每隔多少秒詢問程式"
+ },
+ "o_badge": {
+  "message": "圖示上的數字"
+ },
+ "b_running": {
+  "message": "執行中的遊戲"
+ },
+ "b_open": {
+  "message": "未完成的遊戲"
+ },
+ "b_off": {
+  "message": "無"
+ },
+ "o_signs": {
+  "message": "清單標記適用於"
+ },
+ "s_all": {
+  "message": "所有遊戲"
+ },
+ "s_open": {
+  "message": "未完成的遊戲"
+ },
+ "sure": {
+  "message": "確定要停止嗎？"
+ },
+ "paused": {
+  "message": "已暫停"
+ },
+ "saved": {
+  "message": "已儲存"
+ }
+}

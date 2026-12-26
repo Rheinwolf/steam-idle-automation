@@ -149,6 +149,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--hidden-import", "qrcodegen", "--add-data", f"{QR_LICENSE}{os.pathsep}licenses/qrcodegen"]
     # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
+    # Browser extension, unpacked into the user's folder by the settings page (read by steam_idle.browser_link)
+    cmd += ["--add-data", f"{ROOT / 'integrations' / 'browser-extension'}{os.pathsep}browser-extension"]
     cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)
     cmd += ["--hidden-import", "steam_idle.headless"]
     # The Qt window (requirements-qt.txt); its icons and styles are data files of qfluentwidgets

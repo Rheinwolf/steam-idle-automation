@@ -1,0 +1,182 @@
+{
+ "desc": {
+  "message": "在 Steam 页面上显示你电脑中的 Steam Idle Automation 所掌握的游戏情况，并可启动或停止它。"
+ },
+ "running": {
+  "message": "运行中"
+ },
+ "waiting": {
+  "message": "等待中"
+ },
+ "done": {
+  "message": "已达目标"
+ },
+ "excluded": {
+  "message": "已排除"
+ },
+ "hours": {
+  "message": "时长"
+ },
+ "ach": {
+  "message": "成就"
+ },
+ "start": {
+  "message": "启动"
+ },
+ "stop": {
+  "message": "停止"
+ },
+ "free_wait": {
+  "message": "在你的免费列表中，尚未添加"
+ },
+ "free_done": {
+  "message": "已通过你的免费列表添加"
+ },
+ "not_linked": {
+  "message": "尚未连接。请点击浏览器顶部的扩展图标。"
+ },
+ "offline": {
+  "message": "程序没有响应。它打开了吗？其设置中的浏览器扩展是否已开启？"
+ },
+ "e_key": {
+  "message": "密钥不正确。请从程序中重新复制连接代码。"
+ },
+ "e_locked": {
+  "message": "错误密钥太多。请等待一分钟。"
+ },
+ "e_control": {
+  "message": "程序只允许扩展查看。你可以在程序设置中更改。"
+ },
+ "e_excluded": {
+  "message": "你已在程序中排除此游戏。"
+ },
+ "e_unknown": {
+  "message": "程序的库中没有此游戏。"
+ },
+ "e_failed": {
+  "message": "没有成功。程序日志中有更多信息。"
+ },
+ "e_code": {
+  "message": "这不是连接代码。它的样子是 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "浏览器未允许连接。请再次点击“连接”并同意。"
+ },
+ "code": {
+  "message": "连接代码"
+ },
+ "code_help": {
+  "message": "在程序中：设置，“浏览器扩展”，“复制”。"
+ },
+ "connect": {
+  "message": "连接"
+ },
+ "disconnect": {
+  "message": "断开"
+ },
+ "connected": {
+  "message": "已连接到版本 $1"
+ },
+ "playtime": {
+  "message": "游戏时间"
+ },
+ "start_all": {
+  "message": "全部启动"
+ },
+ "stop_all": {
+  "message": "全部停止"
+ },
+ "active": {
+  "message": "正在运行"
+ },
+ "none": {
+  "message": "没有正在运行的游戏。"
+ },
+ "eta": {
+  "message": "剩余时间"
+ },
+ "reload": {
+  "message": "重新加载库"
+ },
+ "settings": {
+  "message": "设置"
+ },
+ "o_where": {
+  "message": "位置"
+ },
+ "o_store": {
+  "message": "商店的游戏页面"
+ },
+ "o_community": {
+  "message": "社区和集换式卡牌页面"
+ },
+ "o_lists": {
+  "message": "列表和搜索图片上的小标记"
+ },
+ "o_what": {
+  "message": "显示内容"
+ },
+ "o_progress": {
+  "message": "进度条"
+ },
+ "o_button": {
+  "message": "启动和停止按钮"
+ },
+ "o_free": {
+  "message": "游戏是否在免费列表中"
+ },
+ "o_adv": {
+  "message": "高级"
+ },
+ "o_place": {
+  "message": "方框位置"
+ },
+ "p_page": {
+  "message": "页面内"
+ },
+ "p_right": {
+  "message": "右下角"
+ },
+ "p_left": {
+  "message": "左下角"
+ },
+ "o_hide_done": {
+  "message": "达到目标后隐藏方框"
+ },
+ "o_confirm": {
+  "message": "停止前询问"
+ },
+ "o_refresh": {
+  "message": "每隔多少秒询问程序"
+ },
+ "o_badge": {
+  "message": "图标上的数字"
+ },
+ "b_running": {
+  "message": "运行中的游戏"
+ },
+ "b_open": {
+  "message": "未完成的游戏"
+ },
+ "b_off": {
+  "message": "无"
+ },
+ "o_signs": {
+  "message": "列表标记适用于"
+ },
+ "s_all": {
+  "message": "所有游戏"
+ },
+ "s_open": {
+  "message": "未完成的游戏"
+ },
+ "sure": {
+  "message": "确定要停止吗？"
+ },
+ "paused": {
+  "message": "已暂停"
+ },
+ "saved": {
+  "message": "已保存"
+ }
+}

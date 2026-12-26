@@ -1,0 +1,182 @@
+{
+ "desc": {
+  "message": "Shows on Steam's pages what Steam Idle Automation on your PC knows about a game, and starts or stops it."
+ },
+ "running": {
+  "message": "Running"
+ },
+ "waiting": {
+  "message": "Waiting"
+ },
+ "done": {
+  "message": "Target reached"
+ },
+ "excluded": {
+  "message": "Left out"
+ },
+ "hours": {
+  "message": "Hours"
+ },
+ "ach": {
+  "message": "Achievements"
+ },
+ "start": {
+  "message": "Start"
+ },
+ "stop": {
+  "message": "Stop"
+ },
+ "free_wait": {
+  "message": "On your free list, not added yet"
+ },
+ "free_done": {
+  "message": "Added through your free list"
+ },
+ "not_linked": {
+  "message": "Not connected yet. Click the extension's icon at the top of the browser."
+ },
+ "offline": {
+  "message": "The program does not answer. Is it open, and is the browser extension switched on in its settings?"
+ },
+ "e_key": {
+  "message": "The key is wrong. Copy the connection code from the program again."
+ },
+ "e_locked": {
+  "message": "Too many wrong keys. Wait a minute."
+ },
+ "e_control": {
+  "message": "The program only lets the extension look. You can change that in its settings."
+ },
+ "e_excluded": {
+  "message": "You have left this game out in the program."
+ },
+ "e_unknown": {
+  "message": "The program does not have this game in its library."
+ },
+ "e_failed": {
+  "message": "That did not work. The program's log says more."
+ },
+ "e_code": {
+  "message": "That is not a connection code. It looks like 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "The browser has not allowed the connection. Press “Connect” again and agree."
+ },
+ "code": {
+  "message": "Connection code"
+ },
+ "code_help": {
+  "message": "In the program: Settings, “Browser extension”, “Copy”."
+ },
+ "connect": {
+  "message": "Connect"
+ },
+ "disconnect": {
+  "message": "Disconnect"
+ },
+ "connected": {
+  "message": "Connected with version $1"
+ },
+ "playtime": {
+  "message": "Playtime"
+ },
+ "start_all": {
+  "message": "Start all"
+ },
+ "stop_all": {
+  "message": "Stop all"
+ },
+ "active": {
+  "message": "Running now"
+ },
+ "none": {
+  "message": "Nothing is running."
+ },
+ "eta": {
+  "message": "Done in"
+ },
+ "reload": {
+  "message": "Reload library"
+ },
+ "settings": {
+  "message": "Settings"
+ },
+ "o_where": {
+  "message": "Where"
+ },
+ "o_store": {
+  "message": "On game pages in the store"
+ },
+ "o_community": {
+  "message": "On community and trading card pages"
+ },
+ "o_lists": {
+  "message": "Small signs on pictures in lists and in the search"
+ },
+ "o_what": {
+  "message": "What is shown"
+ },
+ "o_progress": {
+  "message": "Progress bar"
+ },
+ "o_button": {
+  "message": "Button to start and stop"
+ },
+ "o_free": {
+  "message": "Whether the game is on the free list"
+ },
+ "o_adv": {
+  "message": "Advanced"
+ },
+ "o_place": {
+  "message": "Place of the box"
+ },
+ "p_page": {
+  "message": "In the page"
+ },
+ "p_right": {
+  "message": "Bottom right corner"
+ },
+ "p_left": {
+  "message": "Bottom left corner"
+ },
+ "o_hide_done": {
+  "message": "Hide the box when the target is reached"
+ },
+ "o_confirm": {
+  "message": "Ask before stopping"
+ },
+ "o_refresh": {
+  "message": "Ask the program every … seconds"
+ },
+ "o_badge": {
+  "message": "Number on the icon"
+ },
+ "b_running": {
+  "message": "Running games"
+ },
+ "b_open": {
+  "message": "Games still open"
+ },
+ "b_off": {
+  "message": "None"
+ },
+ "o_signs": {
+  "message": "Signs in lists for"
+ },
+ "s_all": {
+  "message": "All games"
+ },
+ "s_open": {
+  "message": "Games that are not done"
+ },
+ "sure": {
+  "message": "Really stop?"
+ },
+ "paused": {
+  "message": "Paused"
+ },
+ "saved": {
+  "message": "Saved"
+ }
+}

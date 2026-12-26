@@ -1,0 +1,182 @@
+{
+ "desc": {
+  "message": "PC の Steam Idle Automation が知っているゲームの状況を Steam のページに表示し、開始・停止もできます。"
+ },
+ "running": {
+  "message": "実行中"
+ },
+ "waiting": {
+  "message": "待機中"
+ },
+ "done": {
+  "message": "目標達成"
+ },
+ "excluded": {
+  "message": "除外中"
+ },
+ "hours": {
+  "message": "時間"
+ },
+ "ach": {
+  "message": "実績"
+ },
+ "start": {
+  "message": "開始"
+ },
+ "stop": {
+  "message": "停止"
+ },
+ "free_wait": {
+  "message": "無料リストにあり、まだ追加されていません"
+ },
+ "free_done": {
+  "message": "無料リストから追加済み"
+ },
+ "not_linked": {
+  "message": "まだ接続されていません。ブラウザー上部の拡張機能のアイコンをクリックしてください。"
+ },
+ "offline": {
+  "message": "プログラムが応答しません。起動していますか？設定でブラウザー拡張機能はオンですか？"
+ },
+ "e_key": {
+  "message": "キーが違います。プログラムから接続コードをもう一度コピーしてください。"
+ },
+ "e_locked": {
+  "message": "間違ったキーが多すぎます。1 分待ってください。"
+ },
+ "e_control": {
+  "message": "プログラムは拡張機能に閲覧だけを許可しています。プログラムの設定で変更できます。"
+ },
+ "e_excluded": {
+  "message": "このゲームはプログラムで除外されています。"
+ },
+ "e_unknown": {
+  "message": "このゲームはプログラムのライブラリにありません。"
+ },
+ "e_failed": {
+  "message": "うまくいきませんでした。詳しくはプログラムのログをご覧ください。"
+ },
+ "e_code": {
+  "message": "これは接続コードではありません。8767:siab_… のような形です"
+ },
+ "e_allow": {
+  "message": "ブラウザーが接続を許可していません。もう一度「接続」を押して許可してください。"
+ },
+ "code": {
+  "message": "接続コード"
+ },
+ "code_help": {
+  "message": "プログラムの「設定」→「ブラウザー拡張機能」→「コピー」。"
+ },
+ "connect": {
+  "message": "接続"
+ },
+ "disconnect": {
+  "message": "切断"
+ },
+ "connected": {
+  "message": "バージョン $1 に接続済み"
+ },
+ "playtime": {
+  "message": "プレイ時間"
+ },
+ "start_all": {
+  "message": "すべて開始"
+ },
+ "stop_all": {
+  "message": "すべて停止"
+ },
+ "active": {
+  "message": "実行中のゲーム"
+ },
+ "none": {
+  "message": "何も実行されていません。"
+ },
+ "eta": {
+  "message": "完了まで"
+ },
+ "reload": {
+  "message": "ライブラリを再読み込み"
+ },
+ "settings": {
+  "message": "設定"
+ },
+ "o_where": {
+  "message": "場所"
+ },
+ "o_store": {
+  "message": "ストアのゲームページ"
+ },
+ "o_community": {
+  "message": "コミュニティとトレーディングカードのページ"
+ },
+ "o_lists": {
+  "message": "リストや検索の画像に小さな印"
+ },
+ "o_what": {
+  "message": "表示する内容"
+ },
+ "o_progress": {
+  "message": "進行状況バー"
+ },
+ "o_button": {
+  "message": "開始・停止ボタン"
+ },
+ "o_free": {
+  "message": "無料リストにあるかどうか"
+ },
+ "o_adv": {
+  "message": "詳細設定"
+ },
+ "o_place": {
+  "message": "ボックスの位置"
+ },
+ "p_page": {
+  "message": "ページ内"
+ },
+ "p_right": {
+  "message": "右下の隅"
+ },
+ "p_left": {
+  "message": "左下の隅"
+ },
+ "o_hide_done": {
+  "message": "目標を達成したらボックスを隠す"
+ },
+ "o_confirm": {
+  "message": "停止する前に確認する"
+ },
+ "o_refresh": {
+  "message": "プログラムに問い合わせる間隔（秒）"
+ },
+ "o_badge": {
+  "message": "アイコンの数字"
+ },
+ "b_running": {
+  "message": "実行中のゲーム"
+ },
+ "b_open": {
+  "message": "未完了のゲーム"
+ },
+ "b_off": {
+  "message": "なし"
+ },
+ "o_signs": {
+  "message": "リストで印を付けるゲーム"
+ },
+ "s_all": {
+  "message": "すべてのゲーム"
+ },
+ "s_open": {
+  "message": "未完了のゲーム"
+ },
+ "sure": {
+  "message": "本当に停止しますか？"
+ },
+ "paused": {
+  "message": "一時停止中"
+ },
+ "saved": {
+  "message": "保存しました"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "desc": {
+  "message": "Mostra sulle pagine di Steam cosa sa di un gioco Steam Idle Automation sul tuo PC, e lo avvia o lo ferma."
+ },
+ "running": {
+  "message": "In corso"
+ },
+ "waiting": {
+  "message": "In attesa"
+ },
+ "done": {
+  "message": "Obiettivo raggiunto"
+ },
+ "excluded": {
+  "message": "Escluso"
+ },
+ "hours": {
+  "message": "Ore"
+ },
+ "ach": {
+  "message": "Achievement"
+ },
+ "start": {
+  "message": "Avvia"
+ },
+ "stop": {
+  "message": "Ferma"
+ },
+ "free_wait": {
+  "message": "Nella tua lista gratuita, non ancora aggiunto"
+ },
+ "free_done": {
+  "message": "Aggiunto dalla tua lista gratuita"
+ },
+ "not_linked": {
+  "message": "Non ancora connessa. Fai clic sull'icona dell'estensione in alto nel browser."
+ },
+ "offline": {
+  "message": "Il programma non risponde. È aperto, e l'estensione del browser è attiva nelle sue impostazioni?"
+ },
+ "e_key": {
+  "message": "La chiave è sbagliata. Copia di nuovo il codice di connessione dal programma."
+ },
+ "e_locked": {
+  "message": "Troppe chiavi sbagliate. Aspetta un minuto."
+ },
+ "e_control": {
+  "message": "Il programma lascia solo guardare l'estensione. Puoi cambiarlo nelle sue impostazioni."
+ },
+ "e_excluded": {
+  "message": "Hai escluso questo gioco nel programma."
+ },
+ "e_unknown": {
+  "message": "Il programma non ha questo gioco nella libreria."
+ },
+ "e_failed": {
+  "message": "Non ha funzionato. Il registro del programma dice di più."
+ },
+ "e_code": {
+  "message": "Questo non è un codice di connessione. Assomiglia a 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Il browser non ha permesso la connessione. Premi di nuovo «Connetti» e accetta."
+ },
+ "code": {
+  "message": "Codice di connessione"
+ },
+ "code_help": {
+  "message": "Nel programma: Impostazioni, «Estensione del browser», «Copia»."
+ },
+ "connect": {
+  "message": "Connetti"
+ },
+ "disconnect": {
+  "message": "Disconnetti"
+ },
+ "connected": {
+  "message": "Connessa alla versione $1"
+ },
+ "playtime": {
+  "message": "Tempo di gioco"
+ },
+ "start_all": {
+  "message": "Avvia tutti"
+ },
+ "stop_all": {
+  "message": "Ferma tutti"
+ },
+ "active": {
+  "message": "In corso ora"
+ },
+ "none": {
+  "message": "Non c'è niente in corso."
+ },
+ "eta": {
+  "message": "Finito tra"
+ },
+ "reload": {
+  "message": "Ricarica la libreria"
+ },
+ "settings": {
+  "message": "Impostazioni"
+ },
+ "o_where": {
+  "message": "Dove"
+ },
+ "o_store": {
+  "message": "Sulle pagine dei giochi nel negozio"
+ },
+ "o_community": {
+  "message": "Sulle pagine della community e delle carte collezionabili"
+ },
+ "o_lists": {
+  "message": "Piccoli segni sulle immagini di elenchi e ricerca"
+ },
+ "o_what": {
+  "message": "Cosa viene mostrato"
+ },
+ "o_progress": {
+  "message": "Barra di avanzamento"
+ },
+ "o_button": {
+  "message": "Pulsante per avviare e fermare"
+ },
+ "o_free": {
+  "message": "Se il gioco è nella lista gratuita"
+ },
+ "o_adv": {
+  "message": "Avanzate"
+ },
+ "o_place": {
+  "message": "Posizione del riquadro"
+ },
+ "p_page": {
+  "message": "Nella pagina"
+ },
+ "p_right": {
+  "message": "Angolo in basso a destra"
+ },
+ "p_left": {
+  "message": "Angolo in basso a sinistra"
+ },
+ "o_hide_done": {
+  "message": "Nascondi il riquadro quando l'obiettivo è raggiunto"
+ },
+ "o_confirm": {
+  "message": "Chiedi prima di fermare"
+ },
+ "o_refresh": {
+  "message": "Chiedi al programma ogni … secondi"
+ },
+ "o_badge": {
+  "message": "Numero sull'icona"
+ },
+ "b_running": {
+  "message": "Giochi in corso"
+ },
+ "b_open": {
+  "message": "Giochi ancora aperti"
+ },
+ "b_off": {
+  "message": "Nessuno"
+ },
+ "o_signs": {
+  "message": "Segni negli elenchi per"
+ },
+ "s_all": {
+  "message": "Tutti i giochi"
+ },
+ "s_open": {
+  "message": "Giochi non finiti"
+ },
+ "sure": {
+  "message": "Fermare davvero?"
+ },
+ "paused": {
+  "message": "In pausa"
+ },
+ "saved": {
+  "message": "Salvato"
+ }
+}

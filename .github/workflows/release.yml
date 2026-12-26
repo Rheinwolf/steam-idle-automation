@@ -116,13 +116,16 @@ jobs:
       - name: Steam Deck plugin (Decky, v4.3.5)
         run: python3 packaging/steam_deck.py
 
+      - name: Browser extension (Chrome and Firefox, v5.1.6)
+        run: python3 packaging/browser_extension.py
+
       - name: GitHub release (packaging/announce_release.sh) with the first files
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           bash packaging/announce_release.sh
-          gh release upload "v${{ steps.v.outputs.version }}" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
+          gh release upload "v${{ steps.v.outputs.version }}" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip SteamIdleAutomation-*-Browser-Extension.zip --clobber
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
