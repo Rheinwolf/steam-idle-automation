@@ -26,6 +26,7 @@ class Folder(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
         self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
         cfg.set_data_dir(Path(tmp.name))
         blocked = mock.patch.object(rc, "look", side_effect=AssertionError("asked Steam"))
@@ -140,7 +141,7 @@ class WindowTests(Folder):
 
     def test_calendar_file(self):
         from steam_idle.qt_ui import releases_dialog as rd
-        path = cfg.DATA_DIR / "x.ics"
+        path = self.dir / "x.ics"
         with mock.patch.object(rd.QFileDialog, "getSaveFileName", return_value=(str(path), "")), mock.patch.object(rd, "tell") as told:
             rd.save_dates(self.win)
         self.assertEqual(path.read_bytes().count(b"BEGIN:VEVENT\r\n"), 2)
