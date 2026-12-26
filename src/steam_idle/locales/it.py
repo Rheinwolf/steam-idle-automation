@@ -568,7 +568,6 @@ TEXTS = {
     "stats_show_protected": "Elenca le statistiche protette",
     "stats_show_avgrate": "Elenca le statistiche di tipo media",
     "stats_float_decimals": "Decimali:",
-    "stats_float_decimals_hint": "Vale per i numeri decimali dell'editor delle statistiche e per il tempo di gioco totale, su questo PC e nell'app per telefono.",
     "stats_respect_limits": "Mantieni i valori entro minimo/massimo del gioco",
     "stats_respect_increment_only": "Non abbassare mai statistiche che possono solo crescere",
     "stats_respect_max_change": "Avvisa quando un salto supera quanto il gioco consente in una volta",

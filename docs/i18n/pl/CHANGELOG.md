@@ -17,6 +17,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
 - **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
 
+## [5.1.4] – 2026-12-26
+
+### Dodano – Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy
+- **Łączny czas gry z maksymalnie 20 miejscami po przecinku:** od czwartego jest dzielony na godziny, minuty, sekundy, milisekundy i tak dalej aż do attosekundy. Liczy na żywo, na komputerze i w aplikacjach na telefon.
+- **Uczciwy żart:** Steam liczy tylko minuty, dalej liczy program. Jego zegar kończy się na nanosekundach. Trzy stopnie poniżej to czysty pokaz i ustawienie o tym mówi.
+- **Osobne ustawienie:** *Ustawienia → Łowca rankingów → Miejsca po przecinku łącznego czasu gry* zaczyna od 3. Jeśli wcześniej wybrano inną liczbę niż dwa, zostaje ona zachowana. Podział można wyłączyć i wybrać, ile razy na sekundę ma liczyć. Edytor statystyk zachowuje własne miejsca po przecinku.
+- **iPhone, liczba jeden:** gdy komputer wysyłał dokładnie 1, aplikacja mogła uznać to za „nic”. Przy jednej uruchomionej grze czas gry na przykład stał w miejscu. Teraz 0 i 1 są odczytywane jak każda inna liczba.
+
 ## [5.1.3] – 2026-12-26
 
 ### Dodano – Aplikacja na Androida: powrót do starszej wersji i nowa nazwa

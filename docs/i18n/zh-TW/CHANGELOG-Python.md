@@ -10,6 +10,12 @@
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
+## [5.1.4] – 2026-12-26
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_rank_digits.py`)
+
 ## [5.1.2] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

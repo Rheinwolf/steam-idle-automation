@@ -17,6 +17,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
+## [5.1.4] – 2026-12-26
+
+### Neu – Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde
+- **Gesamtspielzeit mit bis zu 20 Nachkommastellen:** Ab der vierten wird sie in Stunden, Minuten, Sekunden, Millisekunden usw. bis zur Attosekunde aufgeteilt. Sie zählt live, am PC und in den Handy-Apps.
+- **Ehrlich beim Spaß:** Steam zählt nur Minuten, ab da zählt das Programm weiter. Seine Uhr endet bei Nanosekunden. Die drei Stufen darunter sind reine Show, und das steht auch in der Einstellung.
+- **Eine eigene Einstellung:** *Einstellungen → Ranglisten-Jäger → Nachkommastellen der Gesamtspielzeit* beginnt bei 3. Wer vorher etwas anderes als zwei gewählt hatte, behält es. Die Aufteilung lässt sich abschalten, und du wählst, wie oft pro Sekunde gezählt wird. Der Statistik-Editor behält seine eigenen Nachkommastellen.
+- **iPhone, die Zahl Eins:** Schickte der PC genau 1, konnte die App das für „nichts da“ halten. Lief nur ein einziges Spiel, stand zum Beispiel die Spielzeit still. Jetzt werden 0 und 1 gelesen wie jede andere Zahl.
+
 ## [5.1.3] – 2026-12-26
 
 ### Neu – Android-App: zurück zu einer älteren Version, und ein neuer Name

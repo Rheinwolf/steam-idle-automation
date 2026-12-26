@@ -1,4 +1,4 @@
-"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1) in all 17 languages, merged into
+"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1, decimals since v5.1.4) in all 17 languages, merged into
 :data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
@@ -8,6 +8,7 @@ rank_view rank_view_all rank_view_paid rank_table rank_paid_unsold
 rk_col_hours rk_col_games rk_col_running rk_col_pace
 rk_no_prices rk_note_unasked rk_note_unsold
 rank_view_known rk_not_checked rk_note_learning rk_note_unchecked
+rank_decimals rk_decimals_hint rank_split rank_live_rate
 """.split()
 
 _LINES = {
@@ -28,6 +29,10 @@ Steam counts
 Not checked yet which games count for Steam. The profile check does that bit by bit (Settings, "Achievements").
 {n} games with {hours} are missing from "Steam counts": Steam is still learning about them.
 {n} games have not been checked yet and count for now.
+Decimals of the total playtime
+For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show.
+From 4 decimals on, split into hours, minutes, seconds, milliseconds and so on
+Updates per second while split
 """,
     "de": """
 Countdown und Etappen für
@@ -46,6 +51,10 @@ Zählt für Steam
 Noch nicht geprüft, welche Spiele für Steam zählen. Das erledigt die Profil-Prüfung nach und nach (Einstellungen, „Achievements“).
 {n} Spiele mit {hours} fehlen bei „Zählt für Steam“: Steam lernt sie noch kennen.
 {n} Spiele sind noch nicht geprüft und zählen vorerst mit.
+Nachkommastellen der Gesamtspielzeit
+Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show.
+Ab 4 Stellen in Stunden, Minuten, Sekunden, Millisekunden usw. aufteilen
+Aktualisierungen pro Sekunde, wenn aufgeteilt
 """,
     "fr": """
 Compte à rebours et objectifs pour
@@ -64,6 +73,10 @@ Compte pour Steam
 Pas encore vérifié quels jeux comptent pour Steam. La vérification du profil s'en charge petit à petit (Paramètres, « Succès »).
 {n} jeux avec {hours} manquent dans « Compte pour Steam » : Steam apprend encore à les connaître.
 {n} jeux n'ont pas encore été vérifiés et comptent pour l'instant.
+Décimales du temps de jeu total
+Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle.
+À partir de 4 décimales, répartir en heures, minutes, secondes, millisecondes, etc.
+Mises à jour par seconde une fois réparti
 """,
     "es": """
 Cuenta atrás y metas para
@@ -82,6 +95,10 @@ Cuenta para Steam
 Aún no se ha comprobado qué juegos cuentan para Steam. La comprobación del perfil lo hace poco a poco (Ajustes, «Logros»).
 {n} juegos con {hours} faltan en «Cuenta para Steam»: Steam aún los está conociendo.
 {n} juegos aún no se han comprobado y de momento cuentan.
+Decimales del tiempo de juego total
+Para el número grande de la página de estadísticas y de la app móvil; las tarjetas pequeñas siguen siendo breves. Steam solo cuenta minutos y el programa cuenta en directo todo lo más fino. Su reloj termina en los nanosegundos: ps, fs y as son puro espectáculo.
+A partir de 4 decimales, dividir en horas, minutos, segundos, milisegundos, etc.
+Actualizaciones por segundo si está dividido
 """,
     "it": """
 Conto alla rovescia e traguardi per
@@ -100,6 +117,10 @@ Conta per Steam
 Non è ancora stato verificato quali giochi contano per Steam. Ci pensa poco a poco la verifica del profilo (Impostazioni, «Obiettivi»).
 {n} giochi con {hours} mancano in «Conta per Steam»: Steam sta ancora imparando a conoscerli.
 {n} giochi non sono ancora stati verificati e per ora contano.
+Decimali del tempo di gioco totale
+Per il numero grande nella pagina delle statistiche e nell'app per telefono; le schede piccole restano brevi. Steam conta solo i minuti, il programma conta dal vivo tutto ciò che è più fine. Il suo orologio si ferma ai nanosecondi: ps, fs e as sono puro spettacolo.
+Da 4 decimali in poi, dividere in ore, minuti, secondi, millisecondi e così via
+Aggiornamenti al secondo quando è diviso
 """,
     "pt-BR": """
 Contagem regressiva e metas para
@@ -118,6 +139,10 @@ Conta para a Steam
 Ainda não foi verificado quais jogos contam para a Steam. A verificação do perfil faz isso aos poucos (Configurações, “Conquistas”).
 {n} jogos com {hours} ficam fora de “Conta para a Steam”: a Steam ainda os está conhecendo.
 {n} jogos ainda não foram verificados e contam por enquanto.
+Casas decimais do tempo de jogo total
+Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo.
+A partir de 4 casas, dividir em horas, minutos, segundos, milissegundos etc.
+Atualizações por segundo quando dividido
 """,
     "nl": """
 Aftellen en doelen voor
@@ -136,6 +161,10 @@ Telt voor Steam
 Nog niet nagegaan welke spellen voor Steam tellen. De profielcontrole doet dat stap voor stap (Instellingen, “Prestaties”).
 {n} spellen met {hours} ontbreken bij “Telt voor Steam”: Steam leert ze nog kennen.
 {n} spellen zijn nog niet nagegaan en tellen voorlopig mee.
+Decimalen van de totale speeltijd
+Voor het grote getal op de statistiekenpagina en in de telefoon-app; kleine kaarten blijven kort. Steam telt zelf alleen minuten, alles wat fijner is telt het programma live door. De klok daarvan eindigt bij nanoseconden: ps, fs en as zijn pure show.
+Vanaf 4 decimalen opsplitsen in uren, minuten, seconden, milliseconden enzovoort
+Updates per seconde bij opsplitsing
 """,
     "pl": """
 Odliczanie i cele dla
@@ -154,6 +183,10 @@ Liczy się dla Steam
 Jeszcze nie sprawdzono, które gry liczą się dla Steam. Robi to stopniowo sprawdzanie profilu (Ustawienia, „Osiągnięcia”).
 Gry pominięte w „Liczy się dla Steam”: {n}, razem {hours}. Steam dopiero je poznaje.
 Gry jeszcze niesprawdzone, na razie wliczone: {n}.
+Miejsca po przecinku łącznego czasu gry
+Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz.
+Od 4 miejsc dzielić na godziny, minuty, sekundy, milisekundy itd.
+Odświeżenia na sekundę po podziale
 """,
     "ru": """
 Отсчёт и цели для
@@ -172,6 +205,10 @@ Gry jeszcze niesprawdzone, na razie wliczone: {n}.
 Ещё не проверено, какие игры засчитывает Steam. Это постепенно делает проверка профиля (Настройки, «Достижения»).
 В «Засчитывает Steam» не входят игры, которые Steam ещё изучает: {n}, всего {hours}.
 Ещё не проверено и пока засчитано игр: {n}.
+Знаков после запятой в общем времени игры
+Для большого числа на странице статистики и в приложении на телефоне; маленькие карточки остаются короткими. Steam считает только минуты, всё более мелкое программа досчитывает вживую. Её часы заканчиваются на наносекундах: ps, fs и as ниже этого — чистое шоу.
+Начиная с 4 знаков делить на часы, минуты, секунды, миллисекунды и так далее
+Обновлений в секунду при разделении
 """,
     "uk": """
 Відлік і цілі для
@@ -190,6 +227,10 @@ Gry jeszcze niesprawdzone, na razie wliczone: {n}.
 Ще не перевірено, які ігри зараховує Steam. Це поступово робить перевірка профілю (Налаштування, «Досягнення»).
 До «Зараховує Steam» не входять ігри, які Steam ще вивчає: {n}, разом {hours}.
 Ще не перевірено й поки зараховано ігор: {n}.
+Знаків після коми в загальному часі гри
+Для великого числа на сторінці статистики та в застосунку на телефоні; маленькі картки лишаються короткими. Steam рахує лише хвилини, усе дрібніше програма дораховує наживо. Її годинник закінчується на наносекундах: ps, fs і as нижче — чисте шоу.
+Від 4 знаків ділити на години, хвилини, секунди, мілісекунди тощо
+Оновлень на секунду в разі поділу
 """,
     "tr": """
 Geri sayım ve hedefler
@@ -208,6 +249,10 @@ Steam'in saydığı
 Steam'in hangi oyunları saydığı henüz denetlenmedi. Profil denetimi bunu yavaş yavaş yapar (Ayarlar, “Başarımlar”).
 {hours} süreli {n} oyun “Steam'in saydığı” satırında yok: Steam onları henüz tanıyor.
 {n} oyun henüz denetlenmedi ve şimdilik sayılıyor.
+Toplam oyun süresinin ondalık basamakları
+İstatistik sayfasındaki ve telefon uygulamasındaki büyük sayı için; küçük kartlar kısa kalır. Steam yalnızca dakikaları sayar, daha ince olan her şeyi program canlı sayar. Saati nanosaniyede biter: altındaki ps, fs ve as tamamen gösteridir.
+4 basamaktan itibaren saat, dakika, saniye, milisaniye vb. olarak böl
+Bölünmüşken saniyedeki güncelleme sayısı
 """,
     "ja": """
 カウントダウンと目標の対象
@@ -226,6 +271,10 @@ Steam が数える分
 Steam がどのゲームを数えるかはまだ確認していません。プロフィール確認が少しずつ調べます（設定の「実績」）。
 「Steam が数える分」には {n} 本（{hours}）が含まれません。Steam がまだ学習中です。
 {n} 本は未確認のため、今のところ数えています。
+合計プレイ時間の小数点以下の桁数
+統計ページとスマホアプリの大きな数字用です。小さなカードは短いままです。Steam 自体は分単位でしか数えず、それより細かい部分はプログラムがリアルタイムで数えます。時計の限界はナノ秒で、その下の ps、fs、as は完全に演出です。
+4 桁以上は時間、分、秒、ミリ秒などに分ける
+分けたときの 1 秒あたりの更新回数
 """,
     "zh-CN": """
 倒计时和目标针对
@@ -244,6 +293,10 @@ Steam 计入
 尚未检查哪些游戏被 Steam 计入。个人资料检查会逐步完成（设置中的“成就”）。
 “Steam 计入”不含 {n} 款游戏（{hours}）：Steam 仍在了解它们。
 {n} 款游戏尚未检查，暂时计入。
+总游戏时间的小数位数
+用于统计页面和手机应用中的大数字；小卡片保持简短。Steam 本身只按分钟计，更细的部分由程序实时累加。程序的时钟只到纳秒：再往下的 ps、fs 和 as 纯属表演。
+从 4 位小数起拆分为小时、分钟、秒、毫秒等
+拆分时每秒更新次数
 """,
     "zh-TW": """
 倒數與目標對象
@@ -262,6 +315,10 @@ Steam 計入
 尚未檢查哪些遊戲會被 Steam 計入。個人檔案檢查會逐步完成（設定中的「成就」）。
 「Steam 計入」不含 {n} 款遊戲（{hours}）：Steam 仍在了解它們。
 {n} 款遊戲尚未檢查，暫時計入。
+總遊戲時數的小數位數
+用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。
+從 4 位小數起拆分為小時、分鐘、秒、毫秒等
+拆分時每秒更新次數
 """,
     "ko": """
 카운트다운과 목표 기준
@@ -280,6 +337,10 @@ Steam이 세는 수
 Steam이 어떤 게임을 세는지 아직 확인하지 않았습니다. 프로필 확인이 조금씩 처리합니다(설정의 “도전 과제”).
 “Steam이 세는 수”에는 게임 {n}개({hours})가 빠져 있습니다. Steam이 아직 알아가는 중입니다.
 게임 {n}개는 아직 확인되지 않아 일단 포함됩니다.
+총 플레이 시간의 소수점 자릿수
+통계 페이지와 휴대폰 앱의 큰 숫자에 적용되며 작은 카드는 짧게 유지됩니다. Steam은 분 단위로만 세고, 더 세밀한 부분은 프로그램이 실시간으로 셉니다. 프로그램의 시계는 나노초까지입니다. 그 아래의 ps, fs, as는 순전히 쇼입니다.
+4자리부터 시간, 분, 초, 밀리초 등으로 나누기
+나눌 때 초당 업데이트 횟수
 """,
     "ar": """
 العد التنازلي والأهداف لـ
@@ -298,6 +359,10 @@ Steam이 어떤 게임을 세는지 아직 확인하지 않았습니다. 프로�
 لم يُفحص بعد أي الألعاب يحتسبها Steam. يقوم فحص الملف الشخصي بذلك تدريجيًا (الإعدادات، «الإنجازات»).
 {n} من الألعاب بمجموع {hours} غير مشمولة في «ما يحتسبه Steam»: ما زال Steam يتعرف عليها.
 {n} من الألعاب لم تُفحص بعد وتُحتسب مؤقتًا.
+المنازل العشرية لإجمالي وقت اللعب
+للرقم الكبير في صفحة الإحصاءات وفي تطبيق الهاتف؛ وتبقى البطاقات الصغيرة قصيرة. يحسب Steam الدقائق فقط، ويعدّ البرنامج كل ما هو أدق مباشرةً. تنتهي ساعته عند النانوثانية: وما دونها من ps وfs وas مجرد استعراض.
+ابتداءً من 4 منازل، التقسيم إلى ساعات ودقائق وثوانٍ وميلي ثانية وهكذا
+عدد التحديثات في الثانية عند التقسيم
 """,
     "hi": """
 काउंटडाउन और लक्ष्य किसके लिए
@@ -316,6 +381,10 @@ Steam जो गिनता है
 अभी जाँचा नहीं गया कि Steam कौन से गेम गिनता है। प्रोफ़ाइल जाँच यह धीरे-धीरे करती है (सेटिंग्स, "उपलब्धियाँ")।
 "Steam जो गिनता है" में {hours} वाले {n} गेम शामिल नहीं हैं: Steam उन्हें अभी समझ रहा है।
 {n} गेम अभी जाँचे नहीं गए और फ़िलहाल गिने जाते हैं।
+कुल खेल समय के दशमलव अंक
+आँकड़े पृष्ठ और फ़ोन ऐप की बड़ी संख्या के लिए; छोटे कार्ड छोटे ही रहते हैं। Steam ख़ुद सिर्फ़ मिनट गिनता है, उससे बारीक सब कुछ प्रोग्राम लाइव गिनता है। उसकी घड़ी नैनोसेकंड पर ख़त्म होती है: उससे नीचे ps, fs और as सिर्फ़ दिखावा हैं।
+4 अंकों से आगे घंटे, मिनट, सेकंड, मिलीसेकंड आदि में बाँटें
+बाँटने पर प्रति सेकंड अपडेट
 """,
 }
 

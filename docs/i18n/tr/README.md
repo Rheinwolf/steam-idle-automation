@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.1.1 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
 | 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
+| 5.1.4 | 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş | ✅ |
 | 5.1.7 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
 
 ## Topluluk

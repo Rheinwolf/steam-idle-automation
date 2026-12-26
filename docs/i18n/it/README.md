@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.1.1 | L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque | ✅ |
 | 5.1.2 | Il log sul telefono è dal vivo e lungo quanto vuoi | ✅ |
 | 5.1.3 | App Android: ritorno a una versione precedente, e un nuovo nome | ✅ |
+| 5.1.4 | Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo | ✅ |
 | 5.1.7 | Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito | ✅ |
 
 ## Comunità

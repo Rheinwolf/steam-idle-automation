@@ -8,6 +8,12 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [5.1.4] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
+
 ## [5.1.3] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -17,6 +17,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
 - **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
 
+## [5.1.4] – 2026-12-26
+
+### Aggiunto – Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo
+- **Tempo di gioco totale con fino a 20 decimali:** dal quarto in poi è diviso in ore, minuti, secondi, millisecondi e così via fino all'attosecondo. Conta dal vivo, sul PC e nelle app per telefono.
+- **Uno scherzo onesto:** Steam conta solo i minuti, da lì in poi conta il programma. Il suo orologio si ferma ai nanosecondi. I tre livelli sotto sono puro spettacolo, e l'impostazione lo dice.
+- **Un'impostazione a parte:** *Impostazioni → Cacciatore di classifica → Decimali del tempo di gioco totale* parte da 3. Se avevi scelto un numero diverso da due, resta. La divisione si può disattivare e scegli quante volte al secondo conta. L'editor delle statistiche mantiene i propri decimali.
+- **iPhone, il numero uno:** quando il PC inviava esattamente 1, l'app poteva prenderlo per «niente». Con un solo gioco in esecuzione, per esempio, il tempo di gioco restava fermo. Ora 0 e 1 vengono letti come ogni altro numero.
+
 ## [5.1.3] – 2026-12-26
 
 ### Aggiunto – App Android: ritorno a una versione precedente, e un nuovo nome

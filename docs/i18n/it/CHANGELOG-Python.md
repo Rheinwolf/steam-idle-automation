@@ -10,6 +10,12 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
+## [5.1.4] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_rank_digits.py`)
+
 ## [5.1.2] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -17,6 +17,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.
 - **Goed om te weten:** het deksel dichtdoen of zelf de slaapstand kiezen werkt altijd. Op Linux werkt afsluiten alleen met GNOME en KDE, omdat andere bureaubladen open programma’s niet eerst vragen; macOS kent geen sluimerstand.
 
+## [5.1.4] – 2026-12-26
+
+### Toegevoegd – Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde
+- **Totale speeltijd met tot 20 decimalen:** vanaf de vierde wordt die opgesplitst in uren, minuten, seconden, milliseconden enzovoort tot de attoseconde. Hij telt live, op de pc en in de telefoon-apps.
+- **Eerlijk over de grap:** Steam telt alleen minuten, vanaf daar telt het programma verder. De klok daarvan eindigt bij nanoseconden. De drie stappen daaronder zijn pure show, en dat staat ook bij de instelling.
+- **Een eigen instelling:** *Instellingen → Ranglijstjager → Decimalen van de totale speeltijd* begint bij 3. Had je een ander aantal dan twee gekozen, dan blijft dat. De opsplitsing kan uit, en je kiest hoe vaak per seconde er wordt geteld. De statistiekeneditor houdt zijn eigen decimalen.
+- **iPhone, het getal één:** stuurde de pc precies 1, dan kon de app dat voor ‘niets’ houden. Draaide er maar één game, dan stond bijvoorbeeld de speeltijd stil. Nu worden 0 en 1 gelezen als elk ander getal.
+
 ## [5.1.3] – 2026-12-26
 
 ### Toegevoegd – Android-app: terug naar een oudere versie, en een nieuwe naam

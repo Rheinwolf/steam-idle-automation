@@ -111,16 +111,17 @@ def _rank(snap: Snapshot) -> Optional[dict]:
         return None
     views = make_views(snap.games, snap.done, snap.settings, snap.keeper, snap.playing)
     ladder = views.all.report.ladder
-    digits = stats_dashboard.decimals(snap.settings)
-    return {**_view(views.all, digits), "paid": _view(views.paid, digits) if views.paid else None,
-            "known": {**_view(views.known, digits), "left_out": views.steam.learning} if views.known else None,
+    opts = rank_hunter.options_from(snap.settings)
+    return {**_view(views.all, opts), "paid": _view(views.paid, opts) if views.paid else None,
+            "known": {**_view(views.known, opts), "left_out": views.steam.learning} if views.known else None,
             "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2)} if ladder else None}
 
 
-def _view(v: View, decimals: int) -> dict:
+def _view(v: View, opts: dict) -> dict:
     """The phone counts on by itself: ``total_hours`` plus ``running`` hours per hour."""
     rep = v.report
-    return {"total_hours": round(rep.total, 6), "decimals": decimals, "running": v.running, "games": v.games, "title": rank_hunter.title_of(rep.total),
+    return {"total_hours": round(rep.total, 12), "decimals": opts["rank_decimals"], "split": opts["rank_split"],
+            "rate": opts["rank_live_rate"], "running": v.running, "games": v.games, "title": rank_hunter.title_of(rep.total),
             "per_day": round(rep.pace.per_day, 1), "source": rep.pace.source, "reached": rep.reached,
             "limit": None if rep.limit is None else round(rep.limit, 1),
             "steps": [{"hours": s.goal.hours, "name": s.goal.name, "place": s.goal.place,
