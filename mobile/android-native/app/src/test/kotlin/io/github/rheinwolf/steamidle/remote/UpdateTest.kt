@@ -32,6 +32,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.xmlpull.v1.XmlPullParser
 import java.io.IOException
 import java.util.Locale
 
@@ -118,5 +119,15 @@ class UpdateTest {
         answer(PackageInstaller.STATUS_FAILURE_ABORTED) // the user said no: that is no error
         assertEquals("", Updater.view.value.error); assertEquals(Step.Rest, Updater.view.value.step)
         assertTrue(app.getSystemService(NotificationManager::class.java).activeNotifications.isEmpty())
+    }
+
+    /** Android 7.0 does not know Let's Encrypt, which GitHub uses. The app brings the two public roots along, exactly these. */
+    @Test fun letsEncryptsRootsComeAlong() {
+        val res = ApplicationProvider.getApplicationContext<Context>().resources
+        fun print(id: Int) = res.openRawResource(id).use { sha256(java.security.cert.CertificateFactory.getInstance("X.509").generateCertificate(it).encoded.inputStream()) }
+        assertEquals("96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6", print(R.raw.isrg_root_x1))
+        assertEquals("69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470", print(R.raw.isrg_root_x2))
+        val used = res.getXml(R.xml.network).let { x -> generateSequence { x.next() }.takeWhile { it != XmlPullParser.END_DOCUMENT }.filter { it == XmlPullParser.START_TAG && x.name == "certificates" }.map { x.getAttributeValue(null, "src") }.toList() }
+        assertEquals(listOf("system", "@${R.raw.isrg_root_x1}", "@${R.raw.isrg_root_x2}"), used)
     }
 }
