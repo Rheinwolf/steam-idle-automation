@@ -113,6 +113,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Quale dispositivo ha quale IP:** la stessa pagina elenca gli indirizzi del PC e dei tuoi telefoni: rete di casa, rete mobile, VPN e l'indirizzo visto da internet con il suo paese. Un tocco lo copia. L'indirizzo su internet viene da Cloudflare; si può disattivare.
 - **Cloudflare resta Cloudflare:** l'app del telefono diceva a volte «rete di casa» anche se era collegata tramite Cloudflare. Scambiava «non ancora noto» per «a casa». Ora mostra la via presa davvero dall'ultima risposta, e nulla finché non ce n'è una.
 
+### Allarme: quanto manca, perché e come rimediare (5.2.4)
+
+- **Basta con «qualcosa non va»:** l'allarme nomina ogni gioco interessato, con le ore nell'app, le ore su Steam, lo scarto tra le due e il momento da cui Steam non conta più. Sotto c'è la causa probabile, per esempio un'interruzione di internet con gli orari, sul PC e sul telefono.
+- **Riparare con un tocco:** «Riavvia il gioco» chiude il gioco, lo riavvia e recupera il tempo mancante. Con «Ripara da sola» l'app lo fa da sola, al massimo due volte per gioco; poi dice cos'altro può aiutare. Entrambe le cose si possono disattivare, e la pagina mostra che cosa è stato riparato e se Steam conta di nuovo.
+- **Allarme anticipato:** un aggiornamento dell'app non fa più ripartire l'attesa da capo. Per un gioco già terminato bastano 30 minuti mancanti per un avviso invece di tre ore. Entrambi i limiti sono nelle impostazioni.
+
 ## L'app Android si aggiorna da sola (4.9.0)
 
 - **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.

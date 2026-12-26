@@ -113,6 +113,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Qual aparelho tem qual IP:** a mesma página lista os endereços do PC e dos seus celulares: rede doméstica, rede móvel, VPN e o endereço que a internet vê, com o país. Um toque copia. O endereço na internet vem da Cloudflare; dá para desligar.
 - **Cloudflare continua Cloudflare:** o app do celular às vezes dizia “rede doméstica” mesmo conectado pela Cloudflare. Ele tomava “ainda não se sabe” por “em casa”. Agora mostra o caminho que a última resposta realmente tomou, e nada enquanto não houver nenhuma.
 
+### Alarme: quanto falta, por quê e como resolver (5.2.4)
+
+- **Chega de “algo está errado”:** o alarme informa cada jogo afetado, com as horas no aplicativo, as horas na Steam, a diferença entre elas e o momento desde o qual a Steam não conta mais. Abaixo está a causa provável, por exemplo uma queda de internet com os horários, no PC e no celular.
+- **Reparar com um toque:** “Reiniciar o jogo” encerra o jogo, inicia de novo e recupera o tempo que falta. Com “Reparar automaticamente”, o aplicativo faz isso sozinho, no máximo duas vezes por jogo; depois diz o que mais ajuda. As duas coisas podem ser desativadas, e a página mostra o que foi reparado e se a Steam voltou a contar.
+- **Alarme mais cedo:** uma atualização do aplicativo não faz mais a espera começar do zero. Em um jogo já encerrado, 30 minutos faltando bastam para um aviso, em vez de três horas. Os dois limites estão nas configurações.
+
 ## O app Android se atualiza sozinho (4.9.0)
 
 - **Atualizações automáticas (Android):** O app procura uma nova versão no GitHub, baixa e instala. Permita uma vez que ele instale apps; a partir do Android 12, ele não pergunta mais. Em celulares mais antigos, o Android pergunta toda vez. O botão para fazer na hora fica no topo das novidades.

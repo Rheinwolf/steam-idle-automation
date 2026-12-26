@@ -211,7 +211,9 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
            "known": {"left_out": 412 /* 5.1.1: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
            "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 4.8.7: what Steam Ladder knows; null = off
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
-  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
+  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
+               /* 5.2.4: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
+               "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
@@ -224,6 +226,17 @@ once a minute and stop counting after ten minutes without an answer. A page that
 <https://steamladder.com/> (a condition of their API).
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
+
+Since 5.2.4 the tripwire explains itself. `missing` is the sum of all missing minutes, `wait_minutes` how long the PC waits for Steam before an alarm. One entry of `cases` for every game that is wrong, all numbers in minutes, times in Unix seconds:
+
+```jsonc
+{"appid": 1492610, "name": "…", "kind": "diff", "running": false, "app": 1566, "steam": 1355, "missing": 211,   // missing < 0: Steam has more
+ "stopped": 1798273965,                              // since when Steam does not count, 0 = unknown
+ "why": "outage", "outage": [1798273860, 1798274000], // or "one" (only this game), "all" (no game at all), "ahead"; outage may be null
+ "tries": 0, "can_fix": true, "next": "auto"}         // what comes next: "auto" the PC repairs it, "you" a person has to, "gave_up", "" nothing
+```
+
+`unknown` names running games Steam gives no number for. `fixed` lists the last repairs: `{"appid", "name", "minutes", "at", "restart", "ok"}`, with `ok` as soon as Steam counts again. `auto` says what the PC does by itself. Offer only what `actions` names.
 
 `GET /api/v1/game?appid=N`
 
@@ -367,6 +380,10 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
+| `tripwire_fix` (5.2.4) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
+| `tripwire_check` (5.2.4) | – | asks Steam right now |
+| `tripwire_auto` (5.2.4) | `"value": true` | the PC repairs by itself, or no longer |
+| `tripwire_ignore` (5.2.4) | `"appid": 440` | never check this game again |
 | `boom_arm`, `boom_start`, `boom_cancel`, `boom_stop`, `boom_seen` | see "Self-destruct mode" | the whole library at once (5.0.4) |
 | `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
 

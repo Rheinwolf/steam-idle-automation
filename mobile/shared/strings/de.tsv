@@ -780,6 +780,35 @@ rv_rp_none	Steam liefert für dieses Jahr keinen Replay. Entweder gibt es keinen
 rv_rp_network	Steam ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
 rv_rp_changed	Steam hat anders geantwortet, als die App es kennt. Der Knopf unten öffnet die Seite von Steam.
 rv_rp_open	Steam Replay öffnen
+tw_missing	Bei Steam fehlen %s
+tw_count_app	In der App
+tw_count_steam	Bei Steam
+tw_offset	Versatz
+tw_since	Steam zählt nicht mehr seit
+tw_why	Wahrscheinliche Ursache
+tw_why_outage	Das Internet war von %1$s bis %2$s weg. Das Spiel lief weiter, erreicht Steam seitdem aber wahrscheinlich nicht mehr.
+tw_why_one	Steam zählt die anderen Spiele, nur dieses nicht. Wahrscheinlich hat es die Verbindung zu Steam verloren.
+tw_why_all	Steam zählt gerade keines der laufenden Spiele. Entweder ist Steam sehr spät dran, oder Steam am PC hat keine Verbindung.
+tw_why_ahead	Steam hat mehr, als die App zeigt. Es fehlt nichts, die Bibliothek muss nur neu geladen werden.
+tw_what	Was hilft
+tw_help_auto	Die App beendet das Spiel, startet es neu und holt die fehlende Zeit nach. Das macht sie von selbst.
+tw_help_you	Das Spiel einmal beenden und neu starten. Der Knopf macht das und holt die fehlende Zeit nach.
+tw_help_ended	Das Spiel ist schon beendet. Die App kann es noch einmal genau so lange laufen lassen, wie Zeit fehlt.
+tw_help_tried	%1$s× repariert. Jetzt wartet die App auf Steams nächste Meldung, das kann bis zu %2$s dauern.
+tw_help_gave_up	%s Versuche haben nicht geholfen. Steam am PC ganz beenden, neu starten und es dann hier noch einmal versuchen.
+tw_fix	Spiel neu starten
+tw_fix_ended	Zeit nachholen
+tw_fix_all	Alle reparieren
+tw_never	Dieses Spiel nie prüfen
+tw_auto	Von selbst reparieren
+tw_fixed	Zuletzt repariert
+tw_fixed_restart	neu gestartet
+tw_fixed_time	holt %s nach
+tw_fixed_ok	Steam zählt wieder
+tw_fixed_wait	wartet auf Steam
+tw_unknown	Nicht prüfbar, Steam nennt keine Zahl: %s
+tw_wait_hint	Steam meldet verspätet und in Schüben. Darum kommt ein Alarm erst nach %s ohne neue Minute.
+tw_check	Jetzt prüfen
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

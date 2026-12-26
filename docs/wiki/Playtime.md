@@ -115,7 +115,13 @@ The die picks something from your own library, so that you can play for once ins
 
 - **Notices by itself:** every 10 minutes the app asks Steam for its own hours. It speaks up when nothing is added for two hours although games run, when single games are left out, or when the app and Steam are more than 3 hours apart. The message goes to the log, the PC and the phone, and an all-clear follows.
 - **Hardly any false alarms:** Steam often reports late. So only real running time counts, an alarm needs several checks in a row, a pause, a sleeping PC or missing answers from Steam start the waiting again, and the app learns how late Steam usually is.
-- **Your choice:** all limits are in the settings under “Tripwire”. If you like, the app starts a silent game again once. The Steam Web API key is needed; borrowed family games cannot be checked.
+- **Your choice:** all limits are in the settings under “Tripwire”. The Steam Web API key is needed; borrowed family games cannot be checked.
+
+### Tripwire: how much is missing, why, and how to fix it (5.2.4)
+
+- **No more “something is wrong”:** the tripwire names every game that is affected, with the hours in the app, the hours at Steam, the offset between them and the time since when Steam no longer counts. Below it stands the probable cause, for example an internet outage with its times, on the PC and on the phone.
+- **Repair with one tap:** “Restart the game” ends the game, starts it again and makes up the missing time. With “Repair by itself” the app does that alone, at most twice per game; then it says what else helps. Both can be switched off, and the page shows what was repaired and whether Steam counts again.
+- **Earlier alarm:** an update of the app no longer starts the waiting all over again. For a game that has already ended, 30 missing minutes are enough for an alarm instead of three hours. Both limits are in the settings.
 
 ## Internet outage: keep running, compare afterwards (4.8.9)
 

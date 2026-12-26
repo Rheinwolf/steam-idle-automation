@@ -780,6 +780,35 @@ rv_rp_none	Steam nie podaje Replay za ten rok. Albo go nie ma, albo Steam nie po
 rv_rp_network	Steam jest teraz nieosiągalny. Spróbuj ponownie później.
 rv_rp_changed	Steam odpowiedział w sposób, którego aplikacja nie rozumie. Przycisk poniżej otwiera stronę Steam.
 rv_rp_open	Otwórz Steam Replay
+tw_missing	W Steam brakuje %s
+tw_count_app	W aplikacji
+tw_count_steam	W Steam
+tw_offset	Różnica
+tw_since	Steam nie liczy od
+tw_why	Prawdopodobna przyczyna
+tw_why_outage	Internetu nie było od %1$s do %2$s. Gra działała dalej, ale od tego czasu prawdopodobnie nie łączy się ze Steam.
+tw_why_one	Steam liczy inne gry, ale tej nie. Prawdopodobnie straciła połączenie ze Steam.
+tw_why_all	Steam nie liczy żadnej z działających gier. Albo Steam jest bardzo spóźniony, albo Steam na komputerze nie ma połączenia.
+tw_why_ahead	Steam ma więcej, niż pokazuje aplikacja. Nic nie przepadło, wystarczy ponownie wczytać bibliotekę.
+tw_what	Co pomaga
+tw_help_auto	Aplikacja zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Robi to sama.
+tw_help_you	Zamknąć grę i raz uruchomić ją ponownie. Przycisk to robi i nadrabia brakujący czas.
+tw_help_ended	Gra już się zakończyła. Aplikacja może uruchomić ją jeszcze raz dokładnie na brakujący czas.
+tw_help_tried	Naprawiono %1$s×. Teraz aplikacja czeka na kolejne dane ze Steam, to może potrwać do %2$s.
+tw_help_gave_up	%s prób nie pomogło. Zamknij całkowicie Steam na komputerze, uruchom go ponownie i spróbuj tu jeszcze raz.
+tw_fix	Uruchom grę ponownie
+tw_fix_ended	Nadrób czas
+tw_fix_all	Napraw wszystkie
+tw_never	Nigdy nie sprawdzaj tej gry
+tw_auto	Naprawiaj automatycznie
+tw_fixed	Ostatnio naprawione
+tw_fixed_restart	uruchomiono ponownie
+tw_fixed_time	nadrabia %s
+tw_fixed_ok	Steam znów liczy
+tw_fixed_wait	czeka na Steam
+tw_unknown	Nie da się sprawdzić, Steam nie podaje liczby: %s
+tw_wait_hint	Steam podaje dane z opóźnieniem i skokami. Dlatego alarm pojawia się dopiero po %s bez nowej minuty.
+tw_check	Sprawdź teraz
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

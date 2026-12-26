@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 5.2.1 | App mobile : Le journal ne s'interrompt plus pendant le chargement | ✅ |
 | 5.2.2 | Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours | ✅ |
 | 5.2.3 | Cocher les pannes d'internet, les revoir plus tard et voir toutes les adresses IP | ✅ |
+| 5.2.4 | Fil d'alerte : combien il manque, pourquoi, et comment réparer | ✅ |
 | 5.2.5 | App mobile : Les téléphones Android affichent leur modèle | ✅ |
 
 ## Communauté

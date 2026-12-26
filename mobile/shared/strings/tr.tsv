@@ -780,6 +780,35 @@ rv_rp_none	Steam bu yıl için Replay vermiyor. Ya yok ya da Steam onu uygulamay
 rv_rp_network	Steam’e şu anda ulaşılamıyor. Lütfen daha sonra yeniden dene.
 rv_rp_changed	Steam, uygulamanın anlamadığı bir yanıt verdi. Aşağıdaki düğme Steam’in sayfasını açar.
 rv_rp_open	Steam Replay’i aç
+tw_missing	Steam'de %s eksik
+tw_count_app	Uygulamada
+tw_count_steam	Steam'de
+tw_offset	Fark
+tw_since	Steam şu andan beri saymıyor
+tw_why	Olası neden
+tw_why_outage	İnternet %1$s ile %2$s arasında yoktu. Oyun çalışmaya devam etti ama o zamandan beri büyük olasılıkla Steam'e ulaşamıyor.
+tw_why_one	Steam diğer oyunları sayıyor ama bunu saymıyor. Büyük olasılıkla Steam bağlantısını kaybetti.
+tw_why_all	Steam çalışan oyunların hiçbirini saymıyor. Ya Steam çok gecikti ya da PC'deki Steam'in bağlantısı yok.
+tw_why_ahead	Steam'de uygulamanın gösterdiğinden fazlası var. Kayıp yok, kitaplığın yeniden yüklenmesi yeterli.
+tw_what	Ne işe yarar
+tw_help_auto	Uygulama oyunu kapatır, yeniden başlatır ve eksik süreyi telafi eder. Bunu kendiliğinden yapar.
+tw_help_you	Oyunu kapatıp bir kez yeniden başlatmak. Düğme bunu yapar ve eksik süreyi telafi eder.
+tw_help_ended	Oyun zaten bitti. Uygulama onu tam eksik süre kadar yeniden çalıştırabilir.
+tw_help_tried	%1$s× onarıldı. Şimdi Steam'in sonraki bildirimi bekleniyor, bu %2$s kadar sürebilir.
+tw_help_gave_up	%s deneme işe yaramadı. PC'de Steam'i tamamen kapatıp yeniden açın, sonra burada tekrar deneyin.
+tw_fix	Oyunu yeniden başlat
+tw_fix_ended	Süreyi telafi et
+tw_fix_all	Tümünü onar
+tw_never	Bu oyunu hiç kontrol etme
+tw_auto	Kendiliğinden onar
+tw_fixed	Son onarılanlar
+tw_fixed_restart	yeniden başlatıldı
+tw_fixed_time	%s telafi ediliyor
+tw_fixed_ok	Steam yeniden sayıyor
+tw_fixed_wait	Steam bekleniyor
+tw_unknown	Kontrol edilemiyor, Steam sayı vermiyor: %s
+tw_wait_hint	Steam geç ve sıçramalı bildirir. Bu yüzden alarm ancak %s boyunca yeni dakika gelmezse çalar.
+tw_check	Şimdi kontrol et
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

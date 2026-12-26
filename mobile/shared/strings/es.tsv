@@ -780,6 +780,35 @@ rv_rp_none	Steam no da ningún Replay de este año. O no existe, o Steam no se l
 rv_rp_network	Ahora no se puede contactar con Steam. Inténtalo más tarde.
 rv_rp_changed	Steam ha respondido de una forma que la app no entiende. El botón de abajo abre la página de Steam.
 rv_rp_open	Abrir Steam Replay
+tw_missing	A Steam le faltan %s
+tw_count_app	En la aplicación
+tw_count_steam	En Steam
+tw_offset	Diferencia
+tw_since	Steam dejó de contar
+tw_why	Causa probable
+tw_why_outage	No hubo internet de %1$s a %2$s. El juego siguió en marcha, pero desde entonces probablemente ya no llega a Steam.
+tw_why_one	Steam cuenta los demás juegos, pero no este. Probablemente perdió la conexión con Steam.
+tw_why_all	Steam no cuenta ninguno de los juegos en marcha. O Steam va muy retrasado, o Steam en el PC no tiene conexión.
+tw_why_ahead	Steam tiene más de lo que muestra la aplicación. No se ha perdido nada, solo hay que recargar la biblioteca.
+tw_what	Qué ayuda
+tw_help_auto	La aplicación cierra el juego, lo inicia de nuevo y recupera el tiempo que falta. Lo hace sola.
+tw_help_you	Cerrar el juego e iniciarlo de nuevo una vez. El botón lo hace y recupera el tiempo que falta.
+tw_help_ended	El juego ya ha terminado. La aplicación puede volver a ejecutarlo justo el tiempo que falta.
+tw_help_tried	Reparado %1$s×. Ahora espera el próximo dato de Steam, que puede tardar hasta %2$s.
+tw_help_gave_up	%s intentos no han servido. Cierra Steam por completo en el PC, ábrelo de nuevo e inténtalo otra vez aquí.
+tw_fix	Reiniciar el juego
+tw_fix_ended	Recuperar el tiempo
+tw_fix_all	Reparar todo
+tw_never	No comprobar nunca este juego
+tw_auto	Reparar automáticamente
+tw_fixed	Reparado hace poco
+tw_fixed_restart	reiniciado
+tw_fixed_time	recupera %s
+tw_fixed_ok	Steam vuelve a contar
+tw_fixed_wait	esperando a Steam
+tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
+tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
+tw_check	Comprobar ahora
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

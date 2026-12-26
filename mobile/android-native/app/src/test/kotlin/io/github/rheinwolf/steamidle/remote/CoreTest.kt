@@ -78,6 +78,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.util.Locale
+import io.github.rheinwolf.steamidle.remote.ui.tripwire
+import io.github.rheinwolf.steamidle.remote.ui.tripwireHelp
+import io.github.rheinwolf.steamidle.remote.ui.tripwireWhy
 
 /** The rules of the app without a PC. The fixtures are the ones the PC program is tested with too. */
 @RunWith(RobolectricTestRunner::class)
@@ -463,5 +466,20 @@ class CoreTest {
         val zone = java.util.TimeZone.getDefault()
         try { for (id in listOf("Pacific/Kiritimati", "Pacific/Pago_Pago")) { java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(id)); assertEquals("12/14/26", Day(2026, 12, 14).text(java.util.Locale.US)) } }
         finally { java.util.TimeZone.setDefault(zone) }
+    }
+
+    // v5.2.4
+    @Test fun `the tripwire says how much is missing and what helps`() {
+        val w = JSONObject("""{"state":"bad","missing":211,"cases":[
+            {"appid":1,"running":false,"can_fix":true,"next":"auto","tries":0,"why":"outage","outage":[1798273860,1798274000]},
+            {"appid":2,"running":true,"can_fix":true,"next":"auto","tries":0,"why":"one","outage":null},
+            {"appid":3,"running":true,"can_fix":true,"next":"you","tries":0},{"appid":4,"running":true,"can_fix":true,"next":"you","tries":1},
+            {"appid":5,"running":true,"can_fix":true,"next":"gave_up","tries":2},{"appid":6,"can_fix":false,"why":"ahead"}]}""")
+        val cases = w.list("cases")
+        assertEquals("Bei Steam fehlen 3 h 31 min", tripwire(w))
+        assertEquals(t("d_tw_bad"), tripwire(JSONObject("""{"state":"bad"}""")))   // a PC before v5.2.4
+        assertEquals(listOf("tw_help_ended", "tw_help_auto", "tw_help_you", "tw_help_tried", "tw_help_gave_up", ""), cases.map(::tripwireHelp))
+        assertTrue(tripwireWhy(cases[0]).startsWith("Das Internet war von"))
+        assertEquals(t("tw_why_one"), tripwireWhy(cases[1]))
     }
 }

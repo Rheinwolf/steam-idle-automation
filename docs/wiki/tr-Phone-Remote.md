@@ -113,6 +113,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Hangi cihazda hangi IP var:** aynı sayfa bilgisayarın ve telefonlarınızın adreslerini gösterir: ev ağı, mobil ağ, VPN ve internetin gördüğü adres, ülkesiyle. Dokununca kopyalanır. İnternetteki adres Cloudflare’den gelir; bu kapatılabilir.
 - **Cloudflare, Cloudflare olarak kalır:** telefon uygulaması Cloudflare üzerinden bağlıyken bazen “ev ağı” yazıyordu. “Henüz bilinmiyor”u “evde” sanıyordu. Artık son yanıtın gerçekten geldiği yolu gösterir, yanıt yoksa hiçbir şey göstermez.
 
+### Tuzak teli: ne kadar eksik, neden ve nasıl düzelir (5.2.4)
+
+- **Artık “bir şeyler yanlış” yok:** tuzak teli, etkilenen her oyunu uygulamadaki saatleri, Steam'deki saatleri, aradaki farkı ve Steam'in ne zamandan beri saymadığını göstererek söyler. Altında olası neden yazar, örneğin saatleriyle birlikte bir internet kesintisi, hem PC'de hem telefonda.
+- **Tek dokunuşla onarım:** “Oyunu yeniden başlat” oyunu kapatır, yeniden başlatır ve eksik süreyi telafi eder. “Kendiliğinden onar” ile uygulama bunu kendisi yapar, oyun başına en çok iki kez; sonra başka neyin yardımcı olacağını söyler. İkisi de kapatılabilir; sayfa neyin onarıldığını ve Steam'in yeniden sayıp saymadığını gösterir.
+- **Daha erken alarm:** uygulamanın güncellenmesi beklemeyi artık baştan başlatmaz. Kapanmış bir oyunda uyarı için üç saat yerine 30 eksik dakika yeterlidir. Her iki sınır da ayarlardadır.
+
 ## Android uygulaması kendini günceller (4.9.0)
 
 - **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.

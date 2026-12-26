@@ -123,7 +123,10 @@
 | `tripwire_confirm` | 3 | 绊线 – 提醒前连续异常的检查次数（1–20，推荐 3） |
 | `tripwire_repeat_hours` | 24 | 绊线 – … 小时后再次提醒同一问题（0 = 从不，推荐 24） |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 开 / 开 / 开 / 开 | 绊线 – 学习 Steam 平时的延迟，必要时等待更久（推荐） / 恢复正常时也提醒 / 在这台电脑上显示消息 / 在手机上显示消息 |
-| `tripwire_action` | `notify` (`restart`) | 绊线 – 当个别游戏没有增加时间时: `notify` = 仅提醒（推荐）, `restart` = 提醒并将这些游戏重启一次 |
+| `tripwire_restart` | 开 | 绊线 – 结束并重启 Steam 不再计时的游戏 (5.2.4) |
+| `tripwire_catch_up` | 开 | 绊线 – 补上 Steam 缺少的时间 (5.2.4) |
+| `tripwire_tries` | 2 | 绊线 – 放弃前每个游戏的尝试次数 (5.2.4) |
+| `tripwire_done_minutes` | 30 | 绊线 – 已结束的游戏：允许的偏差（分钟） (5.2.4) |
 | `tripwire_ignore` | 空 | 绊线 – 从不检查这些游戏（AppID，用逗号分隔） |
 | `dice_state` | `any` | 今天玩什么？ – 哪些游戏 (5.1.8): `any` = 全部, `new` = 从未真正玩过, `started` = 已开始玩, `forgotten` = 被遗忘的 |
 | `dice_players` | `any` | 今天玩什么？ – 谁来玩: `any` = 无所谓, `solo` = 单人, `coop` = 合作, `couch` = 同屏一起, `multi` = 多人 |

@@ -113,6 +113,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Quel appareil a quelle IP :** la même page donne les adresses du PC et de vos téléphones : réseau domestique, réseau mobile, VPN et l'adresse vue par internet avec son pays. Un appui la copie. L'adresse sur internet vient de Cloudflare ; cela peut être désactivé.
 - **Cloudflare reste Cloudflare :** l'app du téléphone affichait parfois « réseau domestique » alors qu'elle passait par Cloudflare. Elle prenait « pas encore connu » pour « à la maison ». Elle montre maintenant la voie réellement prise par la dernière réponse, et rien tant qu'il n'y en a pas.
 
+### Fil d'alerte : combien il manque, pourquoi, et comment réparer (5.2.4)
+
+- **Fini le « quelque chose ne va pas » :** le fil d'alerte nomme chaque jeu concerné, avec les heures dans l'application, les heures chez Steam, l'écart entre les deux et le moment depuis lequel Steam ne compte plus. En dessous figure la cause probable, par exemple une coupure d'internet avec ses horaires, sur le PC et sur le téléphone.
+- **Réparer d'un seul geste :** « Relancer le jeu » ferme le jeu, le relance et rattrape le temps manquant. Avec « Réparer automatiquement », l'application le fait seule, au plus deux fois par jeu ; ensuite, elle dit ce qui peut encore aider. Les deux peuvent être désactivés, et la page montre ce qui a été réparé et si Steam compte à nouveau.
+- **Alerte plus tôt :** une mise à jour de l'application ne relance plus l'attente depuis le début. Pour un jeu déjà terminé, 30 minutes manquantes suffisent pour une alerte au lieu de trois heures. Les deux limites se trouvent dans les réglages.
+
 ## L'app Android se met à jour elle-même (4.9.0)
 
 - **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.

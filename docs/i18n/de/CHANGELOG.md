@@ -17,6 +17,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
 - **Zwei Texte haben wieder Platz:** Auf dem iPhone wird der Titel „Internet und IP-Adressen“ nicht mehr abgeschnitten, und in den Android-Einstellungen steht der Name des PCs nicht mehr Buchstabe für Buchstabe untereinander.
 
+## [5.2.4] – 2026-12-26
+
+### Neu – Stolperdraht: wie viel fehlt, warum, und was hilft
+- **Schluss mit „irgendwas stimmt nicht“:** Der Stolperdraht nennt jedes betroffene Spiel, mit den Stunden in der App, den Stunden bei Steam, dem Versatz dazwischen und dem Zeitpunkt, seit dem Steam nicht mehr zählt. Darunter steht die wahrscheinliche Ursache, zum Beispiel ein Internet-Ausfall mit Uhrzeit, am PC und am Handy.
+- **Reparieren mit einem Tipp:** „Spiel neu starten“ beendet das Spiel, startet es neu und holt die fehlende Zeit nach. Mit „Von selbst reparieren“ macht die App das allein, höchstens zweimal je Spiel; danach sagt sie, was sonst noch hilft. Beides lässt sich abschalten, und die Seite zeigt, was repariert wurde und ob Steam wieder zählt.
+- **Früher Alarm:** Ein Update der App lässt das Warten nicht mehr von vorn beginnen. Bei einem schon beendeten Spiel reichen 30 fehlende Minuten für eine Meldung statt drei Stunden. Beide Grenzen stehen in den Einstellungen.
+
 ## [5.2.3] – 2026-12-26
 
 ### Neu – Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen

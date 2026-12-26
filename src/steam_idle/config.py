@@ -1257,7 +1257,10 @@ class Settings:
     tripwire_learn: bool = True            # wait longer when Steam usually reports later
     tripwire_repeat_hours: int = 24        # tell the same problem again, 0 = never (0-720)
     tripwire_recovered: bool = True        # say so when it is fine again
-    tripwire_action: str = "notify"        # notify | restart (start the game again once)
+    tripwire_done_minutes: int = 30        # v5.2.4: so much may be missing once a game has ended, 5-600
+    tripwire_restart: bool = True          # v5.2.4: start a game again that Steam stopped counting
+    tripwire_catch_up: bool = True         # v5.2.4: play the missing time again
+    tripwire_tries: int = 2                # v5.2.4: restarts of one game before the app gives up, 1-20
     tripwire_ignore: list[int] = field(default_factory=list)
     tripwire_desktop: bool = True
     tripwire_phone: bool = True

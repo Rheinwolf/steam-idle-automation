@@ -115,7 +115,13 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 
 - **Sama to zauważa:** co 10 minut aplikacja pyta Steam o jego własne godziny. Daje znać, gdy przez dwie godziny nic nie przybywa mimo działających gier, gdy pojedyncze gry nic nie dostają albo gdy różnica względem Steam przekracza 3 godziny. Wiadomość trafia do dziennika, na komputer i na telefon, a potem przychodzi odwołanie alarmu.
 - **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
-- **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
+- **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
+
+### Czujka: ile brakuje, dlaczego i jak to naprawić (5.2.4)
+
+- **Koniec z „coś się nie zgadza”:** czujka wymienia każdą dotkniętą grę, z godzinami w aplikacji, godzinami w Steam, różnicą między nimi i chwilą, od której Steam już nie liczy. Poniżej jest prawdopodobna przyczyna, na przykład przerwa w internecie z godzinami, na komputerze i na telefonie.
+- **Naprawa jednym dotknięciem:** „Uruchom grę ponownie” zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Z opcją „Naprawiaj automatycznie” aplikacja robi to sama, najwyżej dwa razy na grę; potem mówi, co jeszcze pomaga. Jedno i drugie można wyłączyć, a strona pokazuje, co naprawiono i czy Steam znów liczy.
+- **Wcześniejszy alarm:** aktualizacja aplikacji nie rozpoczyna już czekania od nowa. Przy zakończonej grze wystarczy 30 brakujących minut zamiast trzech godzin. Obie granice są w ustawieniach.
 
 ## Awaria internetu: działaj dalej, potem porównaj (4.8.9)
 

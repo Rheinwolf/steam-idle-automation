@@ -416,19 +416,100 @@ private struct RankPage: View {
 private struct TripwirePage: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
+    @State private var busy = false
+
     var body: some View {
         if let w = model.status?.tripwire {
             VStack(spacing: 12) {
                 Image(systemName: w.alarm ? "exclamationmark.triangle.fill" : (w.state == "ok" ? "checkmark.shield.fill" : "shield"))
                     .font(.system(size: 54)).foregroundStyle(w.alarm ? Sia.bad : (w.state == "ok" ? Sia.ok : Sia.muted)).symbolRenderingMode(.hierarchical)
                 Text(tripwireText(w)).font(.headline).multilineTextAlignment(.center)
-                Text(t("d_tw_hint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(w.wait > 0 ? t("tw_wait_hint", fmtHM(w.wait)) : t("d_tw_hint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                HStack(spacing: 10) {
+                    if can(w, "tripwire_check") { button("tw_check", "arrow.clockwise", "tripwire_check") }
+                    if can(w, "tripwire_fix"), w.cases.filter(\.canFix).count > 1 { button("tw_fix_all", "wrench.and.screwdriver", "tripwire_fix") }
+                }
             }
             .padding(20).frame(maxWidth: .infinity).siaCard(d, tint: w.alarm ? Sia.bad : nil)
+            ForEach(w.cases) { one($0, w) }
             if w.checked > 0 {
-                DetailCard(title: t("d_checked")) { FactRow(label: fmtWhen(w.checked), value: t("d_games_n", w.games), icon: "clock") }
+                DetailCard(title: t("d_checked")) {
+                    FactRow(label: fmtWhen(w.checked), value: t("d_games_n", w.games), icon: "clock")
+                    if can(w, "tripwire_auto") {
+                        Toggle(t("tw_auto"), isOn: Binding(get: { w.auto }, set: { on in send("tripwire_auto", ["value": on]) })).font(.subheadline).disabled(busy)
+                    }
+                    if !w.unknown.isEmpty { Text(t("tw_unknown", w.unknown.joined(separator: ", "))).font(.footnote).foregroundStyle(Color.soft) }
+                }
+            }
+            if !w.fixed.isEmpty {
+                DetailCard(title: t("tw_fixed")) { ForEach(Array(w.fixed.enumerated()), id: \.offset) { _, x in repair(x) } }
             }
         }
+    }
+
+    /// One game: both clocks, the offset between them, why, and the way out.
+    private func one(_ c: TripwireCase, _ w: Tripwire) -> some View {
+        DetailCard(title: c.name) {
+            FactRow(label: t("tw_count_app"), value: fmtHM(c.app), icon: "app.badge")
+            FactRow(label: t("tw_count_steam"), value: fmtHM(c.steam), icon: "cloud")
+            FactRow(label: t("tw_offset"), value: (c.missing > 0 ? "−" : c.missing < 0 ? "+" : "") + fmtHM(abs(c.missing)), icon: "arrow.left.and.right", color: c.missing > 0 ? Sia.bad : nil)
+            if c.stopped > 0 { FactRow(label: t("tw_since"), value: fmtMoment(c.stopped), icon: "stopwatch") }
+            words("tw_why", c.why == "outage" ? t("tw_why_outage", fmtMoment(c.from), fmtMoment(c.to)) : t("tw_why_\(c.why)"))
+            if !c.help.isEmpty { words("tw_what", help(c, w)) }
+            HStack(spacing: 10) {
+                if c.canFix, can(w, "tripwire_fix") {
+                    button(c.running ? "tw_fix" : "tw_fix_ended", "arrow.triangle.2.circlepath", "tripwire_fix", ["appid": c.id])
+                }
+                Spacer(minLength: 0)
+                if can(w, "tripwire_ignore") {
+                    Menu {
+                        Button(t("tw_never"), systemImage: "eye.slash") { send("tripwire_ignore", ["appid": c.id]) }
+                    } label: { Image(systemName: "ellipsis.circle").font(.title3).frame(width: 44, height: 44) }
+                }
+            }
+        }
+    }
+
+    private func help(_ c: TripwireCase, _ w: Tripwire) -> String {
+        switch c.help {
+        case "tw_help_gave_up": return t(c.help, "\(c.tries)")
+        case "tw_help_tried": return t(c.help, "\(c.tries)", fmtHM(w.wait))
+        default: return t(c.help)
+        }
+    }
+
+    private func words(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(t(title)).font(.footnote.weight(.semibold)).foregroundStyle(Color.soft)
+            Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.top, 4)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func repair(_ x: TripwireRepair) -> some View {
+        let what = [x.restart ? t("tw_fixed_restart") : "", x.minutes > 0 ? t("tw_fixed_time", fmtHM(x.minutes)) : ""].filter { !$0.isEmpty }.joined(separator: ", ")
+        return HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: x.ok ? "checkmark.circle.fill" : "hourglass").foregroundStyle(x.ok ? Sia.ok : Sia.warn).frame(width: 22).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(x.name).font(.subheadline.weight(.semibold))
+                Text("\(fmtMoment(x.at)) · \(what) · \(t(x.ok ? "tw_fixed_ok" : "tw_fixed_wait"))").font(.footnote).foregroundStyle(Color.soft)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func can(_ w: Tripwire, _ action: String) -> Bool { w.actions.contains(action) && model.status?.me?.may(action) != false }
+
+    private func button(_ title: String, _ icon: String, _ action: String, _ body: JSON = [:]) -> some View {
+        Button { send(action, body) } label: { Label(t(title), systemImage: icon).lineLimit(1).minimumScaleFactor(0.8) }
+            .siaButton(d).disabled(busy)
+    }
+
+    private func send(_ action: String, _ body: JSON = [:]) {
+        busy = true
+        Task { await model.action(action, body); busy = false }
     }
 }
 

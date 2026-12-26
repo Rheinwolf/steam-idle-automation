@@ -123,7 +123,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `tripwire_confirm` | 3 | Fil d'alerte – Contrôles suspects d'affilée avant l'alerte (1–20, conseillé 3) |
 | `tripwire_repeat_hours` | 24 | Fil d'alerte – Rappeler le même problème après … heures (0 = jamais, conseillé 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | activé / activé / activé / activé | Fil d'alerte – Apprendre le retard habituel de Steam et attendre plus si besoin (recommandé) / Me prévenir aussi quand tout est rentré dans l'ordre / Message sur ce PC / Message sur le téléphone |
-| `tripwire_action` | `notify` (`restart`) | Fil d'alerte – Si certains jeux ne reçoivent pas de temps: `notify` = Seulement prévenir (recommandé), `restart` = Prévenir et relancer ces jeux une fois |
+| `tripwire_restart` | activé | Fil d'alerte – Fermer et relancer un jeu que Steam ne compte plus (5.2.4) |
+| `tripwire_catch_up` | activé | Fil d'alerte – Rattraper le temps qui manque chez Steam (5.2.4) |
+| `tripwire_tries` | 2 | Fil d'alerte – Essais par jeu avant d'abandonner (5.2.4) |
+| `tripwire_done_minutes` | 30 | Fil d'alerte – Jeux terminés : écart admis en minutes (5.2.4) |
 | `tripwire_ignore` | vide | Fil d'alerte – Ne jamais vérifier ces jeux (AppID séparés par des virgules) |
 | `dice_state` | `any` | À quoi je joue aujourd'hui ? – Quels jeux (5.1.8): `any` = tous, `new` = jamais vraiment joués, `started` = commencés, `forgotten` = oubliés |
 | `dice_players` | `any` | À quoi je joue aujourd'hui ? – Qui joue: `any` = peu importe, `solo` = en solo, `coop` = ensemble (coop), `couch` = sur le même canapé, `multi` = multijoueur |

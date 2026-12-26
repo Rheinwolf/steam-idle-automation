@@ -17,6 +17,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
 - **İki metin yeniden sığıyor:** iPhone'da “İnternet ve IP adresleri” başlığı artık kesilmiyor, Android ayarlarında da bilgisayarın adı artık harf harf alt alta yazılmıyor.
 
+## [5.2.4] – 2026-12-26
+
+### Eklendi – Tuzak teli: ne kadar eksik, neden ve nasıl düzelir
+- **Artık “bir şeyler yanlış” yok:** tuzak teli, etkilenen her oyunu uygulamadaki saatleri, Steam'deki saatleri, aradaki farkı ve Steam'in ne zamandan beri saymadığını göstererek söyler. Altında olası neden yazar, örneğin saatleriyle birlikte bir internet kesintisi, hem PC'de hem telefonda.
+- **Tek dokunuşla onarım:** “Oyunu yeniden başlat” oyunu kapatır, yeniden başlatır ve eksik süreyi telafi eder. “Kendiliğinden onar” ile uygulama bunu kendisi yapar, oyun başına en çok iki kez; sonra başka neyin yardımcı olacağını söyler. İkisi de kapatılabilir; sayfa neyin onarıldığını ve Steam'in yeniden sayıp saymadığını gösterir.
+- **Daha erken alarm:** uygulamanın güncellenmesi beklemeyi artık baştan başlatmaz. Kapanmış bir oyunda uyarı için üç saat yerine 30 eksik dakika yeterlidir. Her iki sınır da ayarlardadır.
+
 ## [5.2.3] – 2026-12-26
 
 ### Eklendi – İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri

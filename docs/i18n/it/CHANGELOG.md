@@ -17,6 +17,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Nessun nuovo abbinamento:** i telefoni già abbinati lo comunicano la prossima volta che raggiungono il PC. D'ora in poi comunicano anche un nuovo nome o una nuova versione di Android.
 - **Due testi hanno di nuovo spazio:** sull'iPhone il titolo «Internet e indirizzi IP» non viene più tagliato, e nelle impostazioni Android il nome del PC non è più scritto una lettera per riga.
 
+## [5.2.4] – 2026-12-26
+
+### Aggiunto – Allarme: quanto manca, perché e come rimediare
+- **Basta con «qualcosa non va»:** l'allarme nomina ogni gioco interessato, con le ore nell'app, le ore su Steam, lo scarto tra le due e il momento da cui Steam non conta più. Sotto c'è la causa probabile, per esempio un'interruzione di internet con gli orari, sul PC e sul telefono.
+- **Riparare con un tocco:** «Riavvia il gioco» chiude il gioco, lo riavvia e recupera il tempo mancante. Con «Ripara da sola» l'app lo fa da sola, al massimo due volte per gioco; poi dice cos'altro può aiutare. Entrambe le cose si possono disattivare, e la pagina mostra che cosa è stato riparato e se Steam conta di nuovo.
+- **Allarme anticipato:** un aggiornamento dell'app non fa più ripartire l'attesa da capo. Per un gioco già terminato bastano 30 minuti mancanti per un avviso invece di tre ore. Entrambi i limiti sono nelle impostazioni.
+
 ## [5.2.3] – 2026-12-26
 
 ### Aggiunto – Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP

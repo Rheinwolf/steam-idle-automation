@@ -123,7 +123,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `tripwire_confirm` | 3 | Alarme – Verificações seguidas até o aviso (1–20, recomendado 3) |
 | `tripwire_repeat_hours` | 24 | Alarme – Lembrar do mesmo problema após … horas (0 = nunca, recomendado 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sim / sim / sim / sim | Alarme – Aprender o atraso habitual da Steam e esperar mais se preciso (recomendado) / Avisar também quando voltar ao normal / Mensagem neste PC / Mensagem no celular |
-| `tripwire_action` | `notify` (`restart`) | Alarme – Quando alguns jogos não recebem tempo: `notify` = Apenas avisar (recomendado), `restart` = Avisar e reiniciar esses jogos uma vez |
+| `tripwire_restart` | sim | Alarme – Fechar e reiniciar um jogo que a Steam não conta mais (5.2.4) |
+| `tripwire_catch_up` | sim | Alarme – Recuperar o tempo que falta na Steam (5.2.4) |
+| `tripwire_tries` | 2 | Alarme – Tentativas por jogo antes de desistir (5.2.4) |
+| `tripwire_done_minutes` | 30 | Alarme – Jogos terminados: diferença permitida em minutos (5.2.4) |
 | `tripwire_ignore` | vazio | Alarme – Nunca verificar estes jogos (AppIDs separados por vírgulas) |
 | `dice_state` | `any` | O que eu jogo hoje? – Quais jogos (5.1.8): `any` = todos, `new` = nunca jogados de verdade, `started` = começados, `forgotten` = esquecidos |
 | `dice_players` | `any` | O que eu jogo hoje? – Quem joga: `any` = tanto faz, `solo` = sozinho, `coop` = juntos (co-op), `couch` = no mesmo sofá, `multi` = multijogador |

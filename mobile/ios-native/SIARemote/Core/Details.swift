@@ -110,9 +110,41 @@ struct RankInfo: Equatable {
 /// Does Steam really count? (the tripwire of the PC program)
 struct Tripwire: Equatable {
     var state = "", checked = 0, games = 0, learned = 0
+    // PC v5.2.4+: minutes unless it says otherwise
+    var wait = 0, missing = 0, cases: [TripwireCase] = [], fixed: [TripwireRepair] = [], unknown: [String] = [], actions: [String] = [], auto = false
     init() {}
-    init(_ j: JSON) { state = J.s(j["state"]); checked = J.i(j["checked"]); games = J.i(j["games"]); learned = J.i(j["learned_minutes"]) }
+    init(_ j: JSON) {
+        state = J.s(j["state"]); checked = J.i(j["checked"]); games = J.i(j["games"]); learned = J.i(j["learned_minutes"])
+        wait = J.i(j["wait_minutes"]); missing = J.i(j["missing"])
+        cases = J.ml(j["cases"]).map(TripwireCase.init); fixed = J.ml(j["fixed"]).map(TripwireRepair.init)
+        unknown = (j["unknown"] as? [Any] ?? []).map { J.s($0) }; actions = (j["actions"] as? [Any] ?? []).map { J.s($0) }
+        let both = j["auto"] as? JSON ?? [:]
+        auto = J.b(both["restart"]) && J.b(both["catch_up"])
+    }
     var alarm: Bool { state == "bad" }
+}
+
+/// One game whose hours at Steam are wrong (v5.2.4).
+struct TripwireCase: Identifiable, Equatable {
+    var id = 0, name = "", running = false, app = 0, steam = 0, missing = 0, stopped = 0, why = "", from = 0, to = 0, tries = 0, canFix = false, next = ""
+    init(_ j: JSON) {
+        id = J.i(j["appid"]); name = J.s(j["name"]); running = J.b(j["running"]); app = J.i(j["app"]); steam = J.i(j["steam"])
+        missing = J.i(j["missing"]); stopped = J.i(j["stopped"]); why = J.s(j["why"]); tries = J.i(j["tries"]); canFix = J.b(j["can_fix"]); next = J.s(j["next"])
+        if let cut = j["outage"] as? [Any], cut.count == 2 { from = J.i(cut[0]); to = J.i(cut[1]) }
+    }
+    /// The key of what helps, "" = nothing to do.
+    var help: String {
+        if !canFix { return "" }
+        if next == "gave_up" { return "tw_help_gave_up" }
+        if tries > 0 { return "tw_help_tried" }
+        if !running { return "tw_help_ended" }
+        return next == "auto" ? "tw_help_auto" : "tw_help_you"
+    }
+}
+
+struct TripwireRepair: Equatable {
+    var name = "", minutes = 0, at = 0, restart = false, ok = false
+    init(_ j: JSON) { name = J.s(j["name"]); minutes = J.i(j["minutes"]); at = J.i(j["at"]); restart = J.b(j["restart"]); ok = J.b(j["ok"]) }
 }
 
 struct SteamEvents: Equatable {
