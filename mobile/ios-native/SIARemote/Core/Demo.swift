@@ -101,7 +101,7 @@ final class Demo: @unchecked Sendable {
     private func log(_ n: Int, after: Int?) -> JSON {
         let end = dropped + lines.count, low = after.map { min(end, max(dropped, $0)) } ?? max(dropped, end - n), high = min(end, low + n)
         return ["ok": true, "lines": Array(lines[(low - dropped)..<(high - dropped)].reversed()), "from": low, "to": high,
-                "start": dropped, "end": end, "run": "demo"]
+                "start": dropped, "end": end, "run": "demo", "src": "file", "size": lines.reduce(0) { $0 + $1.utf8.count + 1 }, "level": "all"]
     }
 
     /// Invented pings of the last days, and those of this visit.

@@ -448,33 +448,19 @@ term_amber	1983 gibi kehribar
 term_white	Beyaz
 term_app	Uygulamanın rengi
 term_wrap	Uzun satırları kaydır
-term_way	Bilgisayara giden yol: %1$s
-term_sealed	Şifreleme: %1$s
-term_unsealed	yok
-term_answer	Bilgisayar %1$s ms sonra yanıt verdi
-term_found	Bilgisayardaki satır: %1$s, yüklenen: %2$s
-term_done	Yüklenen satır: %1$s, süre: %2$s sn
-term_failed	Yüklenmedi: %1$s
-term_live	canlı
-term_reload	Yeniden yükle
-term_pause	Takibi bırak
-term_resume	En yeni satıra
-term_copy	Günlüğü kopyala
-term_title	Terminal olarak günlük
-term_replay	Yükle ve akıt
-term_once	Her bilgisayar ziyaretinde bir kez
-term_always	Günlük her açıldığında
-term_speed	Hız
-term_slow	Okunabilir
-term_normal	Hızlı
-term_fast	Matrix
-term_instant	Hemen, gösterisiz
-term_color	Renkler
-term_green	Hacker yeşili
-term_amber	1983 gibi kehribar
-term_white	Beyaz
-term_app	Uygulamanın rengi
-term_wrap	Uzun satırları kaydır
+term_all	Tümü
+term_all_long	Günlük dosyasındaki her şey
+term_source	Kaynak
+term_src_file	Günlük dosyasının tamamı
+term_src_app	Yalnızca program penceresindeki satırlar
+term_new	Yeni satırlar
+term_now	Canlı, gerçek zamanlı
+term_every_s	Her %1$s saniyede bir
+term_by_hand	Yalnızca yeniden yüklediğimde
+term_file	Günlük dosyası: %1$s MB
+term_important	PC dosyaya yalnızca önemli satırları yazıyor
+term_no_file	PC günlük dosyası yazmıyor, bunlar penceresindeki satırlar
+term_copied	Kopyalanan satır: %1$s
 # v4.8.8
 back	Geri
 allow	İzin ver

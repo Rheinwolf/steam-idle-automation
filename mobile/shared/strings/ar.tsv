@@ -448,33 +448,19 @@ term_amber	كهرماني كما في 1983
 term_white	أبيض
 term_app	لون التطبيق
 term_wrap	لفّ الأسطر الطويلة
-term_way	الطريق إلى الحاسوب: %1$s
-term_sealed	التشفير: %1$s
-term_unsealed	لا يوجد
-term_answer	أجاب الحاسوب بعد %1$s مللي ثانية
-term_found	الأسطر على الحاسوب: %1$s، يجري تحميل %2$s
-term_done	الأسطر المحمّلة: %1$s خلال %2$s ث
-term_failed	لم يُحمّل: %1$s
-term_live	مباشر
-term_reload	إعادة التحميل
-term_pause	إيقاف المتابعة
-term_resume	إلى أحدث سطر
-term_copy	نسخ السجل
-term_title	السجل كطرفية
-term_replay	التحميل مع التمرير
-term_once	مرة واحدة لكل زيارة للحاسوب
-term_always	كلما فُتح السجل
-term_speed	السرعة
-term_slow	قابل للقراءة
-term_normal	سريع
-term_fast	Matrix
-term_instant	فورًا بلا عرض
-term_color	الألوان
-term_green	أخضر الهاكر
-term_amber	كهرماني كما في 1983
-term_white	أبيض
-term_app	لون التطبيق
-term_wrap	لفّ الأسطر الطويلة
+term_all	الكل
+term_all_long	كل ما في ملف السجل
+term_source	المصدر
+term_src_file	ملف السجل بالكامل
+term_src_app	الأسطر الظاهرة في نافذة البرنامج فقط
+term_new	الأسطر الجديدة
+term_now	مباشر، في الوقت الفعلي
+term_every_s	كل %1$s ثانية
+term_by_hand	فقط عندما أعيد التحميل
+term_file	ملف السجل: %1$s ميغابايت
+term_important	يكتب الحاسوب فيه الأسطر المهمة فقط
+term_no_file	لا يكتب الحاسوب ملف سجل، هذه هي الأسطر من نافذته
+term_copied	الأسطر المنسوخة: %1$s
 # v4.8.8
 back	رجوع
 allow	سماح

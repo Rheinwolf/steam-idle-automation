@@ -448,33 +448,19 @@ term_amber	1983 年風アンバー
 term_white	白
 term_app	アプリの色
 term_wrap	長い行を折り返す
-term_way	PC への経路：%1$s
-term_sealed	暗号化：%1$s
-term_unsealed	なし
-term_answer	PC の応答：%1$s ミリ秒
-term_found	PC 上の行数：%1$s、読み込み：%2$s
-term_done	読み込んだ行数：%1$s（%2$s 秒）
-term_failed	読み込めませんでした：%1$s
-term_live	ライブ
-term_reload	再読み込み
-term_pause	追従を止める
-term_resume	最新の行へ
-term_copy	ログをコピー
-term_title	ターミナル風ログ
-term_replay	読み込んで流す
-term_once	PC を開くたびに 1 回
-term_always	ログを開くたび
-term_speed	速さ
-term_slow	読める速さ
-term_normal	速い
-term_fast	Matrix
-term_instant	すぐに（演出なし）
-term_color	色
-term_green	ハッカーグリーン
-term_amber	1983 年風アンバー
-term_white	白
-term_app	アプリの色
-term_wrap	長い行を折り返す
+term_all	すべて
+term_all_long	ログファイルのすべて
+term_source	読み込み元
+term_src_file	ログファイル全体
+term_src_app	プログラムのウィンドウの行のみ
+term_new	新しい行
+term_now	ライブ（リアルタイム）
+term_every_s	%1$s 秒ごと
+term_by_hand	再読み込みしたときのみ
+term_file	ログファイル: %1$s MB
+term_important	PC は重要な行だけを書き込んでいます
+term_no_file	PC はログファイルを書いていません。これはウィンドウの行です
+term_copied	コピーした行: %1$s
 # v4.8.8
 back	戻る
 allow	許可

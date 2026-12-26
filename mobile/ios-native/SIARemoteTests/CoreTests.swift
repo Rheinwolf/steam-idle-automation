@@ -655,11 +655,13 @@ final class CoreTests: XCTestCase {
         var lines = (0..<250).map { "l\($0)" }
         var run = "a"
         var asked = 0
-        func fetch(_ n: Int, _ after: Int?) async throws -> LogPage {
+        var patient = true
+        func fetch(_ n: Int, _ after: Int?, _ wait: Int) async throws -> LogPage {
             asked += 1
-            let end = lines.count, low = run.isEmpty ? max(0, end - n) : after.map { min(end, $0) } ?? max(0, end - n), high = min(end, low + n)
+            if patient { for _ in 0..<wait * 10 where after == lines.count { try await Task.sleep(for: .milliseconds(10)) } } // answers with the next line
+            let end = lines.count, low = run.isEmpty ? max(0, end - n) : after.map { min(end, $0) } ?? max(0, end - n), high = min(end, low + min(n, 700))
             let sent: JSON = ["lines": Array(lines[low..<high].reversed())]
-            return LogPage(run.isEmpty ? sent : sent.merging(["from": low, "to": high, "start": 0, "end": end, "run": run]) { $1 })
+            return LogPage(run.isEmpty ? sent : sent.merging(["from": low, "to": high, "start": 0, "end": end, "run": run, "src": "file"]) { $1 })
         }
     }
 
@@ -667,28 +669,85 @@ final class CoreTests: XCTestCase {
         for run in ["a", ""] {
             let pc = LogPC(), term = Terminal()
             pc.run = run
-            await term.load(lines: 100, speed: 0, facts: { ["way"] }, reason: { _ in "" }, fetch: pc.fetch)
+            await term.load(lines: 100, speed: 0, facts: { ["way \($0.src)"] }, reason: { _ in "" }, fetch: pc.fetch)
             XCTAssertEqual(term.phase, .live); XCTAssertEqual(term.percent, 100)
-            XCTAssertEqual(term.text.split(separator: "\n").map(String.init), (150..<250).map { "l\($0)" })
+            XCTAssertEqual(term.known, (150..<250).map { "l\($0)" })
             XCTAssertEqual(term.rows.first?.kind, .command); XCTAssertEqual(term.rows.last?.kind, .ok)
+            XCTAssertEqual(term.rows[1].text, run.isEmpty ? "way " : "way file")
             pc.lines += ["new", "new"]
-            var same = await term.follow(lines: 100, fetch: pc.fetch)
-            XCTAssertTrue(same); XCTAssertTrue(term.text.hasSuffix("l249\nnew\nnew")); XCTAssertEqual(term.printed, 102)
-            same = await term.follow(lines: 100, fetch: pc.fetch)
-            XCTAssertTrue(same); XCTAssertEqual(term.printed, 102)
+            var got = await term.follow(wait: 0, fetch: pc.fetch)
+            XCTAssertEqual(got, 2); XCTAssertEqual(term.known.suffix(3), ["l249", "new", "new"]); XCTAssertEqual(term.printed, 102)
+            got = await term.follow(wait: 0, fetch: pc.fetch)
+            XCTAssertEqual(got, 0); XCTAssertEqual(term.printed, 102)
             XCTAssertEqual(Set(term.rows.map(\.id)).count, term.rows.count)
+            XCTAssertTrue(term.copy().hasSuffix("l249\nnew\nnew")); XCTAssertTrue(term.rows.last?.text.contains("102") == true)
         }
         let pc = LogPC(), term = Terminal()
-        await term.load(lines: 100, speed: 3000, facts: { [] }, reason: { _ in "" }, fetch: pc.fetch)
+        await term.load(lines: 100, speed: 3000, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
         XCTAssertEqual(term.printed, 100); XCTAssertEqual(pc.asked, 5) // four pieces after the first question
         pc.run = "b" // the PC program was started again
-        let same = await term.follow(lines: 100, fetch: pc.fetch)
+        let got = await term.follow(wait: 0, fetch: pc.fetch)
+        XCTAssertNil(got)
+    }
+
+    // v5.1.2: the whole file, and every line in the moment it is written
+    @MainActor func testTheWholeLogIsLoaded() async {
+        let pc = LogPC(), term = Terminal(), clock = ContinuousClock()
+        pc.lines = (0..<30_000).map { "l\($0)" } // the PC gives 700 lines at most per answer
+        await term.load(lines: 0, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        XCTAssertEqual(term.printed, 30_000); XCTAssertEqual(term.known, pc.lines)
+        XCTAssertTrue(term.blocks.allSatisfy { $0.rows.count <= 50 })
+        pc.lines = (0..<300).map { "l\($0)" }
+        let begin = clock.now
+        await term.load(lines: 0, speed: 400, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        XCTAssertEqual(term.printed, 300); XCTAssertGreaterThan(clock.now - begin, .milliseconds(500))
+        await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        for _ in 0..<9 {
+            pc.lines += (0..<300).map { "m\($0)" }
+            _ = await term.follow(wait: 0, fetch: pc.fetch)
+        }
+        XCTAssertTrue((2000...2200).contains(term.rows.count), "\(term.rows.count)"); XCTAssertEqual(term.known.last, "m299") // old lines go
+    }
+
+    @MainActor func testTheLogIsLive() async {
+        let pc = LogPC(), term = Terminal()
+        await term.load(lines: 20, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        func pause(_ ms: Int) async { try? await Task.sleep(for: .milliseconds(ms)) }
+        let task = Task { await term.live(every: 0, pause: { 0.01 }, calm: false, fetch: pc.fetch) }
+        await pause(100)
+        for i in 0..<3 {
+            pc.lines.append("new \(i)")
+            await pause(200)
+            XCTAssertEqual(term.known.last, "new \(i)")
+        }
+        XCTAssertLessThan(pc.asked, 14) // the question lies at the PC and waits
+        pc.run = "b"; pc.lines.append("x")
+        let same = await task.value
         XCTAssertFalse(same)
+        let old = LogPC() // a PC that does not know how to wait is not asked without a break
+        old.patient = false
+        await term.load(lines: 20, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: old.fetch)
+        let before = old.asked, second = Task { await term.live(every: 0, pause: { 0.01 }, calm: false, fetch: old.fetch) }
+        await pause(500)
+        XCTAssertEqual(old.asked, before + 1)
+        second.cancel()
+        let ended = await second.value
+        XCTAssertTrue(ended)
+    }
+
+    func testTheSettingsOfTheLog() throws {
+        func of(_ json: String) throws -> AppPrefs { try JSONDecoder().decode(AppPrefs.self, from: Data(json.utf8)) }
+        XCTAssertEqual(try [20, 340, 500, 1000, 0].map { try of("{\"logLines\":\($0)}").logLines }, [100, 500, 500, 1000, 0]) // it was a slider
+        XCTAssertEqual(try of("{}").logLines, 500); XCTAssertEqual(try of(#"{"logEvery":7,"logSource":"x"}"#).logEvery, 0)
+        var p = AppPrefs(); p.logLines = 0; p.logSource = "app"; p.logEvery = -1
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        p.resetDesign()
+        XCTAssertEqual(p.logEvery, -1); XCTAssertEqual(p.logSource, "app") // not a matter of looks
     }
 
     @MainActor func testTheLogSaysWhyItIsMissing() async throws {
         let term = Terminal()
-        await term.load(lines: 100, speed: 0, facts: { [] }, reason: { _ in "why" }, fetch: { _, _ in throw ApiError.offline("") })
+        await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: { _, _, _ in throw ApiError.offline("") })
         XCTAssertEqual(term.phase, .failed); XCTAssertEqual(term.rows.last?.kind, .failed); XCTAssertNil(term.percent)
         XCTAssertTrue(try XCTUnwrap(term.rows.last?.text).contains("why"))
         XCTAssertEqual(Terminal.news(["a", "b", "b"], ["b", "b", "c"]), ["c"])

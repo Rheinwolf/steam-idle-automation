@@ -448,33 +448,19 @@ term_amber	1983 年的琥珀色
 term_white	白色
 term_app	應用程式的顏色
 term_wrap	長行自動換行
-term_way	到電腦的路徑：%1$s
-term_sealed	加密：%1$s
-term_unsealed	無
-term_answer	電腦在 %1$s 毫秒後回應
-term_found	電腦上的行數：%1$s，正在載入 %2$s
-term_done	已載入行數：%1$s，用時 %2$s 秒
-term_failed	未載入：%1$s
-term_live	即時
-term_reload	重新載入
-term_pause	停止跟隨
-term_resume	跳到最新一行
-term_copy	複製記錄
-term_title	終端機式記錄
-term_replay	載入並捲動
-term_once	每次開啟電腦時一次
-term_always	每次開啟記錄時
-term_speed	速度
-term_slow	可閱讀
-term_normal	快速
-term_fast	Matrix
-term_instant	立即，無動畫
-term_color	顏色
-term_green	駭客綠
-term_amber	1983 年的琥珀色
-term_white	白色
-term_app	應用程式的顏色
-term_wrap	長行自動換行
+term_all	全部
+term_all_long	記錄檔的全部內容
+term_source	讀取來源
+term_src_file	整個記錄檔
+term_src_app	僅程式視窗中的行
+term_new	新行
+term_now	即時直播
+term_every_s	每 %1$s 秒
+term_by_hand	僅在我重新載入時
+term_file	記錄檔：%1$s MB
+term_important	電腦只寫入重要的行
+term_no_file	電腦沒有寫記錄檔，這些是其視窗中的行
+term_copied	已複製行數：%1$s
 # v4.8.8
 back	返回
 allow	允許

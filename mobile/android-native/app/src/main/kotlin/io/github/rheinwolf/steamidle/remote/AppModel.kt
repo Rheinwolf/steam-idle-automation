@@ -14,6 +14,8 @@ import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
+import io.github.rheinwolf.steamidle.remote.core.LogFetch
+import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
@@ -36,6 +38,7 @@ import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Term
+import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.TooNew
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
@@ -349,27 +352,47 @@ class AppModel(
 
     // ---- the log as a terminal ----
     private var termJob: Job? = null
+    private var termFor: Pair<Int, String>? = null
     /** The log page was opened. [calm]: the phone is set to less movement. */
-    fun openLog(calm: Boolean) { if (terminal.phase == Term.Failed || terminal.phase == Term.Idle || prefs.termReplay == "always") reloadLog(calm) }
+    fun openLog(calm: Boolean) {
+        val other = termFor != prefs.logLines to prefs.logSource // changed in the settings meanwhile
+        if (terminal.phase == Term.Failed || terminal.phase == Term.Idle || prefs.termReplay == "always" || other) reloadLog(calm)
+    }
 
     fun reloadLog(calm: Boolean) {
         val pc = current ?: return
         termJob?.cancel()
+        termFor = prefs.logLines to prefs.logSource
         termJob = viewModelScope.launch {
-            terminal.load(prefs.logLines, if (calm) 0 else prefs.termSpeed, { facts(pc) }, ::reason) { n, after -> api(pc).log(n, after) }
+            terminal.load(prefs.logLines, if (calm) 0 else prefs.termSpeed, { facts(pc, it) }, ::reason, lines(pc))
         }
     }
 
-    /** Every few seconds while the log is open. */
+    private fun lines(pc: Pc) = prefs.logSource.let { src -> LogFetch { n, after, wait -> api(pc).log(n, after, wait, src) } }
+
+    /** As long as the log is open: every new line in the moment the PC writes it. Never ends by itself. */
     suspend fun followLog(calm: Boolean) {
-        val pc = current ?: return
-        if (terminal.phase == Term.Live && !terminal.follow(prefs.logLines) { n, after -> api(pc).log(n, after) }) reloadLog(calm)
+        while (true) {
+            val pc = current
+            if (pc != null && terminal.phase == Term.Live && prefs.logEvery >= 0) {
+                // the mailbox has a daily limit, so there two questions per second at most: enough for 14 hours of looking
+                val again = !terminal.live(prefs.logEvery, { if (Api.wayOf(pc) == true) 500 else 250 }, calm, lines(pc))
+                if (again) reloadLog(calm)
+            }
+            delay(300)
+        }
     }
 
-    /** How the log comes here: the way and what seals it. */
-    private fun facts(pc: Pc): List<String> {
+    /** How the log comes here: the way, what seals it, and where the lines come from. */
+    private fun facts(pc: Pc, head: LogPage): List<String> {
         val far = Api.wayOf(pc) == true
-        return listOf(t("term_way", Reach.of(pc.host, far).label), t("term_sealed", if (far) "AES-256-GCM" else if (pc.encrypted) "TLS" else t("term_unsealed")))
+        return listOfNotNull(
+            t("term_way", Reach.of(pc.host, far).label),
+            t("term_sealed", if (far) "AES-256-GCM" else if (pc.encrypted) "TLS" else t("term_unsealed")),
+            if (head.src == "file") t("term_file", String.format(Texts.locale, "%.1f", head.size / 1e6)) else null,
+            if (head.src == "file" && head.level == "important") t("term_important") else null,
+            if (head.src == "app" && prefs.logSource == "file") t("term_no_file") else null,
+        )
     }
 
     // ---- ping ----

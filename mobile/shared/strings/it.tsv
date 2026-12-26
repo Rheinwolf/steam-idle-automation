@@ -448,33 +448,19 @@ term_amber	Ambra come nel 1983
 term_white	Bianco
 term_app	Colore dell'app
 term_wrap	Vai a capo
-term_way	Via verso il PC: %1$s
-term_sealed	Crittografia: %1$s
-term_unsealed	nessuna
-term_answer	Il PC ha risposto dopo %1$s ms
-term_found	Righe sul PC: %1$s, ne carico %2$s
-term_done	Righe caricate: %1$s in %2$s s
-term_failed	Non caricato: %1$s
-term_live	in diretta
-term_reload	Ricarica
-term_pause	Non seguire più
-term_resume	Alla riga più recente
-term_copy	Copia il registro
-term_title	Registro come terminale
-term_replay	Carica e scorri
-term_once	Una volta per visita al PC
-term_always	Ogni volta che si apre
-term_speed	Velocità
-term_slow	Leggibile
-term_normal	Rapida
-term_fast	Matrix
-term_instant	Subito, senza spettacolo
-term_color	Colori
-term_green	Verde hacker
-term_amber	Ambra come nel 1983
-term_white	Bianco
-term_app	Colore dell'app
-term_wrap	Vai a capo
+term_all	Tutto
+term_all_long	Tutto il file di log
+term_source	Letto da
+term_src_file	L'intero file di log
+term_src_app	Solo le righe nella finestra del programma
+term_new	Nuove righe
+term_now	Dal vivo, in tempo reale
+term_every_s	Ogni %1$s secondi
+term_by_hand	Solo quando ricarico
+term_file	File di log: %1$s MB
+term_important	Il PC vi scrive solo le righe importanti
+term_no_file	Il PC non scrive un file di log, queste sono le righe della sua finestra
+term_copied	Righe copiate: %1$s
 # v4.8.8
 back	Indietro
 allow	Consenti

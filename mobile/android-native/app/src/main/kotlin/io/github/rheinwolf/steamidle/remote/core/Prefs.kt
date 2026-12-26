@@ -21,7 +21,9 @@ data class Prefs(
     /** the page of all hours shows only the games that cost money */
     val rankPaid: Boolean = false,
     val logOthers: Boolean = false, val logTests: Boolean = false,
-    val logLines: Int = 200, val logFontSize: Float = 11.5f, val termReplay: String = "once", val termSpeed: Int = 150,
+    /** the log: lines to load, 0 = everything; from the `file` or only what the `app` shows; new lines live (0), every so many seconds or by hand (-1) */
+    val logLines: Int = 500, val logSource: String = "file", val logEvery: Int = 0,
+    val logFontSize: Float = 11.5f, val termReplay: String = "once", val termSpeed: Int = 150,
     val termColor: String = "green", val termWrap: Boolean = true,
     /** keep a line open and hear news at once; [liveRoad] through the mailbox too, else look every [roadMinutes] */
     val live: Boolean = true, val liveRoad: Boolean = true, val roadMinutes: Int = 15, val liveAwake: Boolean = false,
@@ -46,7 +48,7 @@ data class Prefs(
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
         .put("pingCount", pingCount).put("pingJokes", pingJokes).put("pingBoth", pingBoth).put("pingDir", pingDir).put("pingPeriod", pingPeriod).put("pingId", pingId)
-        .put("rankPaid", rankPaid).put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logFontSize", logFontSize.toDouble())
+        .put("rankPaid", rankPaid).put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logSource", logSource).put("logEvery", logEvery).put("logFontSize", logFontSize.toDouble())
         .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
@@ -81,6 +83,10 @@ data class Prefs(
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
         val chatKeeps = listOf(0, 1, 7, 30, 90, 365)
+        val logChoices = listOf(100, 200, 500, 1000, 2000, 5000, 0)
+        val logPaces = listOf(0, 3, 5, 15, -1)
+        /** Until v5.1.1 it was any number from 20 to 1000. */
+        private fun lines(n: Int) = if (n <= 0) 0 else logChoices.firstOrNull { it >= n } ?: 5000
         val updateChoices = listOf(1, 6, 12, 24, 168)
 
         fun of(j: JSONObject): Prefs {
@@ -94,7 +100,9 @@ data class Prefs(
                 pingDir = one(j.text("pingDir"), setOf("up", "down"), "both"), pingPeriod = one(j.text("pingPeriod"), setOf("day", "all"), "week"),
                 pingId = j.text("pingId").takeIf { Regex("^[a-z0-9]{4,16}$").matches(it) }.orEmpty(),
                 rankPaid = j.optBoolean("rankPaid"), logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
-                logLines = j.optInt("logLines", d.logLines).coerceIn(20, 1000), logFontSize = (j.num("logFontSize")?.toFloat() ?: d.logFontSize).coerceIn(8f, 18f),
+                logLines = lines(j.optInt("logLines", d.logLines)), logSource = one(j.text("logSource"), setOf("app"), "file"),
+                logEvery = one(j.optInt("logEvery"), logPaces, 0),
+                logFontSize = (j.num("logFontSize")?.toFloat() ?: d.logFontSize).coerceIn(8f, 18f),
                 termReplay = one(j.text("termReplay"), setOf("always"), "once"), termSpeed = one(j.optInt("termSpeed", -1), setOf(0, 60, 400), 150),
                 termColor = one(j.text("termColor"), setOf("amber", "white", "app"), "green"), termWrap = j.optBoolean("termWrap", true),
                 live = j.optBoolean("live", true), liveRoad = j.optBoolean("liveRoad", true), roadMinutes = one(j.optInt("roadMinutes"), roadChoices, 15),

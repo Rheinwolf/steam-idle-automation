@@ -122,9 +122,15 @@ final class API: @unchecked Sendable {
         return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
     }
 
-    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest.
-    func logPage(_ n: Int = 150, after: Int? = nil) async throws -> LogPage {
-        LogPage(try await call("GET", "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "")))
+    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest. `src`: `file` or `app`.
+    /// The PC may `wait` so many seconds for a new line, on every way.
+    func logPage(_ n: Int = 150, after: Int? = nil, wait: Int = 0, src: String = "") async throws -> LogPage {
+        let path = "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "") + (src.isEmpty ? "" : "&src=\(src)") + (wait > 0 ? "&wait=\(wait)" : "")
+        var page = LogPage(try await call("GET", path))
+        if wait > 0, Demo.handles(baseURL) { // the demo cannot wait by itself
+            for _ in 0..<wait * 4 where page.lines.isEmpty { try await Task.sleep(for: .milliseconds(250)); page = LogPage(try await call("GET", path)) }
+        }
+        return page
     }
 
     /// State and channel of the push messages (PC v4.3.1+).

@@ -448,33 +448,19 @@ term_amber	Bernstein wie 1983
 term_white	Weiß
 term_app	Farbe der App
 term_wrap	Lange Zeilen umbrechen
-term_way	Weg zum PC: %1$s
-term_sealed	Verschlüsselung: %1$s
-term_unsealed	keine
-term_answer	Der PC hat nach %1$s ms geantwortet
-term_found	Zeilen auf dem PC: %1$s, lade %2$s
-term_done	Zeilen geladen: %1$s in %2$s s
-term_failed	Nicht geladen: %1$s
-term_live	live
-term_reload	Neu laden
-term_pause	Nicht mehr mitlaufen
-term_resume	Zur neuesten Zeile
-term_copy	Protokoll kopieren
-term_title	Protokoll als Terminal
-term_replay	Laden und durchrauschen
-term_once	Einmal je Besuch beim PC
-term_always	Jedes Mal beim Öffnen
-term_speed	Tempo
-term_slow	Zum Mitlesen
-term_normal	Rauschend
-term_fast	Matrix
-term_instant	Sofort, ohne Show
-term_color	Farben
-term_green	Hacker-Grün
-term_amber	Bernstein wie 1983
-term_white	Weiß
-term_app	Farbe der App
-term_wrap	Lange Zeilen umbrechen
+term_all	Alle
+term_all_long	Alles aus der Logdatei
+term_source	Gelesen wird
+term_src_file	Die ganze Logdatei
+term_src_app	Nur die Zeilen im Programmfenster
+term_new	Neue Zeilen
+term_now	Live, in Echtzeit
+term_every_s	Alle %1$s Sekunden
+term_by_hand	Nur wenn ich neu lade
+term_file	Logdatei: %1$s MB
+term_important	Der PC schreibt nur wichtige Zeilen hinein
+term_no_file	Der PC schreibt keine Logdatei, das sind die Zeilen aus seinem Fenster
+term_copied	Zeilen kopiert: %1$s
 # v4.8.8
 back	Zurück
 allow	Erlauben
