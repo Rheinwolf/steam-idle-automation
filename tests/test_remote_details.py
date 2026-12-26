@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from steam_idle import cache_store, config as cfg, price_target, rank_hunter, remote_details as rd, remote_server as rs  # noqa: E402
+from steam_idle import cache_store, config as cfg, price_target, profile_features, rank_engine, rank_hunter, remote_details as rd, remote_server as rs  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from test_remote_server import call, free_port  # noqa: E402
 
@@ -82,6 +82,12 @@ class DetailsTest(unittest.TestCase):
         price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0})
         rank = rd.overview(self.snap())["rank"]
         self.assertEqual((rank["decimals"], rank["paid"]["decimals"]), (5, 5))
+        self.assertIsNone(rank["known"])
+        cache = profile_features.ProfileFeaturesCache(self.dir / rank_engine.PROFILE_FILE)
+        cache.put(30, profile_features.LIMITED)
+        cache.save()
+        rank = rd.overview(self.snap())["rank"]
+        self.assertEqual((rank["known"]["total_hours"], rank["known"]["left_out"], rank["known"]["decimals"]), (10.0, 1, 5))
         self.settings.stats_float_decimals = 99       # config.json edited by hand
         self.assertEqual(rd.overview(self.snap())["rank"]["decimals"], 6)
 

@@ -652,6 +652,8 @@ boom_crash_pc	Last time the PC did not survive.
 boom_crash_app	Last time the program did not survive.
 boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
 boom_seen	Got it
+d_rank_known	Steam counts
+d_rank_learning	%1$d games Steam is still learning about are left out.
 name_title	Name of this device
 name_auto	Automatic: name from Settings, else the model
 name_model	Always the model

@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
 | `rank_card` | 开 | 在统计页面显示排名猎人 (4.3.8) |
-| `rank_view` | `all` | 倒计时和目标针对: `all` = 全部 / `paid` = 仅付费游戏 (4.8.7) |
+| `rank_view` | `all` | 倒计时和目标针对: `all` = 全部 / `paid` = 仅付费游戏 / `known` = Steam 计入 (4.8.7) |
 | `rank_table` | 开 | 显示“全部 / 仅付费游戏”表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目标: `list` = 来自列表 / `step` = 每隔若干小时 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目标列表. 用分号分隔,也可以写 50k。加上名字就成了对手:Friend = 40k。对手在两种方式中都有效。 |

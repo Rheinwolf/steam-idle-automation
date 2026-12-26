@@ -7,11 +7,12 @@ import time
 from dataclasses import dataclass
 from typing import Any, Container, Mapping, Optional
 
-from . import config as cfg, playlists, price_target, rank_hunter as rh, slot_share
+from . import cache_store, config as cfg, playlists, price_target, profile_features, rank_hunter as rh, slot_share
 from .debug_log import dlog_warn
 from .library import Game, detect_local_steam_id, find_steam_folder
 
 LOOK_SECONDS = 600.0
+PROFILE_FILE = "profile_features_cache.json"
 
 
 def account_id(settings: Any) -> str:
@@ -45,6 +46,31 @@ def paid_games(games, s: Any) -> Paid:
     unsold = [g for g in rest if g.kind == "game" and g.appid in store and not store[g.appid].free]
     return Paid(ids, bool(store or own), sum(1 for g in rest if g.appid not in store), len(unsold),
                 sum(g.playtime_hours for g in unsold))
+
+
+@dataclass(frozen=True)
+class Known:
+    """Which games Steam knows well enough to count (:mod:`profile_features`). A game without an answer counts for now."""
+
+    ids: frozenset[int] = frozenset()
+    checked: bool = False           # at least one answer is there, so the view can be shown
+    unchecked: int = 0
+    learning: int = 0               # games Steam "is learning about", left out
+    learning_hours: float = 0.0
+
+
+def known_games(games, s: Any) -> Known:
+    """From the profile check on this computer. Reads a file: not for the thread of a window."""
+    pool = counted(games, rh.options_from(s))
+    try:
+        rows = cache_store.load_entries(cfg.CACHE_DIR / PROFILE_FILE, "apps", [g.appid for g in pool])
+        status = {int(key): str(row.get("status") or "") for key, row in rows.items()}
+    except Exception:  # noqa: BLE001 - a broken cache file must not cost the total
+        return Known()
+    learning = [g for g in pool if status.get(g.appid) == profile_features.LIMITED]
+    left_out = {g.appid for g in learning}
+    return Known(frozenset(g.appid for g in pool if g.appid not in left_out), bool(status),
+                 sum(1 for g in pool if not status.get(g.appid)), len(learning), sum(g.playtime_hours for g in learning))
 
 
 def counted(games, opts: Mapping, only: Optional[Container[int]] = None) -> list[Game]:
@@ -89,23 +115,26 @@ class Views:
     all: View
     paid: Optional[View]            # None = no prices yet
     prices: Paid = Paid()
+    known: Optional[View] = None    # None = no game was checked yet
+    steam: Known = Known()
 
     def pick(self, name: str) -> View:
-        return self.paid if name == "paid" and self.paid is not None else self.all
+        return {"paid": self.paid, "known": self.known}.get(name) or self.all
 
 
 def make_views(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper,
                playing=()) -> Optional[Views]:
-    """Both views, from :func:`live_games`; ``None`` without a library. Reads files: not for a window's thread."""
+    """Every view, from :func:`live_games`; ``None`` without a library. Reads files: not for a window's thread."""
     if not games:
         return None
-    opts, prices = rh.options_from(s), paid_games(games, s)
+    opts, prices, steam = rh.options_from(s), paid_games(games, s), known_games(games, s)
 
     def view(name: str, only: Optional[Container[int]]) -> View:
         report = make_report(games, done, s, keeper, name, only)
         return View(report, running_games(games, playing, opts, only), len(counted(games, opts, only)))
 
-    return Views(view("all", None), view("paid", prices.ids) if prices.priced else None, prices)
+    return Views(view("all", None), view("paid", prices.ids) if prices.priced else None, prices,
+                 view("known", steam.ids) if steam.checked else None, steam)
 
 
 def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper, name: str = "all",
@@ -125,11 +154,13 @@ def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper
 
 def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
     """Remember the totals of :func:`live_games` for the pace (at most once an hour). Not for a window's thread."""
-    opts, prices = rh.options_from(s), paid_games(games, s)
+    opts, prices, steam = rh.options_from(s), paid_games(games, s), known_games(games, s)
     try:
         keeper.note(account_id(s), total_hours(games, opts), opts["rank_history_days"])
         if prices.priced:
             keeper.note(account_id(s), total_hours(games, opts, prices.ids), opts["rank_history_days"], view="paid")
+        if steam.checked:
+            keeper.note(account_id(s), total_hours(games, opts, steam.ids), opts["rank_history_days"], view="known")
     except OSError as exc:
         dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
 

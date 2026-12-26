@@ -652,6 +652,8 @@ boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
 boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
 boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
 boom_seen	알겠습니다
+d_rank_known	Steam이 세는 수
+d_rank_learning	Steam이 아직 알아가는 중인 게임 %1$d개는 여기서 세지 않습니다.
 name_title	이 기기의 이름
 name_auto	자동: 설정의 이름, 없으면 모델명
 name_model	항상 모델명

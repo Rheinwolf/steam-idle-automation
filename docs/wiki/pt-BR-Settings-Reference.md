@@ -225,7 +225,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
 | `rank_card` | sim | Mostrar o caçador de ranking na página de estatísticas (4.3.8) |
-| `rank_view` | `all` | Contagem regressiva e metas para: `all` = Tudo / `paid` = Só jogos pagos (4.8.7) |
+| `rank_view` | `all` | Contagem regressiva e metas para: `all` = Tudo / `paid` = Só jogos pagos / `known` = Conta para a Steam (4.8.7) |
 | `rank_table` | sim | Mostrar a tabela “tudo / só jogos pagos” (4.8.7) |
 | `rank_goal_mode` | `list` | Metas: `list` = de uma lista / `step` = a cada tantas horas |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista de metas. Separadas por ponto e vírgula, 50k também vale. Com um nome vira um rival: Amigo = 40k. Rivais contam nos dois modos. |

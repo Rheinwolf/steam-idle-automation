@@ -14,7 +14,8 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
 - **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
 - **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
-- **Los decimales valen en todas partes:** el ajuste *Decimales* (0 a 6) se aplica ahora también al tiempo de juego total, en el PC y en las apps móviles. Hasta ahora solo funcionaba en el editor de estadísticas y el total tenía siempre dos.
+- **Los decimales valen en todas partes:** el ajuste *Decimales* (0 a 6) se aplica ahora también al tiempo de juego total, en el PC y en las apps móviles. Hasta ahora solo funcionaba en el editor de estadísticas y el total tenía siempre dos. Las tarjetas pequeñas siguen siendo cortas, con dos como máximo.
+- **Nueva vista del tiempo de juego total: «Cuenta para Steam».** Deja fuera los juegos que Steam aún está conociendo, en el PC y en las apps móviles, con su propia cuenta atrás y sus metas. En el móvil se cambia tocando una línea.
 - **Ya no se corta nada en el resumen:** en la app móvil, el texto de la tarjeta *Mensajería* se lee hasta el final, en todos los idiomas. Los números largos se hacen más pequeños en vez de perder sus últimas cifras.
 - **Vinculación más rápida en Mac:** un Mac puede tardar segundos en buscar su propio nombre. Un móvil que se vincula fuera de casa ya no espera por eso.
 

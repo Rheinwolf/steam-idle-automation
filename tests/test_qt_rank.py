@@ -71,7 +71,8 @@ class QtRankTest(unittest.TestCase):
         self.assertEqual(self.card.tiles["rank"].value.text(), TEXTS["de"]["rk_title_3"])
         self.assertFalse(self.card.tiles["world"].isVisible())
         self.assertFalse(self.card.ask_btn.isVisible())
-        self.assertEqual(self.card.ladder.text(), TEXTS["de"]["rk_ladder_off"])
+        self.assertEqual(self.card.ladder.text(), "")                      # off: not a word about it, no link either
+        self.assertFalse(self.card.link.isVisible())
         self.assertEqual(self.card._rows[1][0].text(), "20.000 h")
 
     def test_tile_below_shows_the_same_total(self):
@@ -97,13 +98,31 @@ class QtRankTest(unittest.TestCase):
         self.assertEqual(self.card.head.text(), TEXTS["de"]["rank_view_paid"])
         self.assertFalse(self.card.no_prices.isVisible())
         self.assertEqual([[c.text() for c in line[:3]] for line in self.card.table.cells[1:]],
-                         [["Gesamt", "11.000,00 h", "2"], ["Nur bezahlte Spiele", "10.656,00 h", "1"]])
+                         [["Gesamt", "11.000,00 h", "2"], ["Nur bezahlte Spiele", "10.656,00 h", "1"], ["Zählt für Steam", "–", "–"]])
         self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.000,00 h")
         self.card.pick.items["all"].click()
         self.assertEqual((self.settings.rank_view, self.card.total.text()), ("all", "11.000,00 h"))
         self.settings.rank_table = False
         self.card.refresh()
         self.assertFalse(self.card.table.isVisible())
+
+    def test_without_games_steam_is_learning_about(self):
+        from steam_idle import profile_features as pf, rank_engine
+        self.engine.games = [*self.engine.games, Game(2, "New", playtime_minutes=344 * 60)]
+        self.settings.stats_float_decimals = 5
+        self.card.choose("known")
+        self.card.refresh()
+        self.assertEqual(self.card.total.text(), "11.000,00000 h")          # nothing checked yet
+        cache = pf.ProfileFeaturesCache(cfg.CACHE_DIR / rank_engine.PROFILE_FILE)
+        cache.put(1, pf.FULL)
+        cache.put(2, pf.LIMITED)
+        cache.save()
+        self.card.refresh()
+        self.assertEqual((self.card.head.text(), self.card.total.text()), ("Zählt für Steam", "10.656,00000 h"))
+        self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.000,00 h")      # a small card stays short
+        self.settings.rank_table = False
+        self.card.refresh()
+        self.assertFalse(self.card.no_prices.isVisible())
 
     def test_countdown_ticks_only_while_something_runs(self):
         before = self.card.clock.parts

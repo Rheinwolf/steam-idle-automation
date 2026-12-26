@@ -1,4 +1,4 @@
-"""Texts of v5.1.1: the name of the iPhone (phone app) and what the setting for decimals counts for (PC program).
+"""Texts of v5.1.1: the name of the iPhone and the hours that count for Steam (phone app) and what the setting for decimals counts for (PC program).
 
 Run it after a change here, then packaging/relay_l10n.py (its texts come last) and gen_mobile_strings.py. It writes mobile/shared/strings/*.tsv as well as
 i18n.py and locales/ of the PC program.
@@ -12,6 +12,40 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 PHONE = {
+    "d_rank_known": ("Steam counts",
+        "Zählt für Steam",
+        "Compte pour Steam",
+        "Cuenta para Steam",
+        "Conta per Steam",
+        "Conta para a Steam",
+        "Telt voor Steam",
+        "Liczy się dla Steam",
+        "Засчитывает Steam",
+        "Зараховує Steam",
+        "Steam'in saydığı",
+        "Steam が数える分",
+        "Steam 计入",
+        "Steam 計入",
+        "Steam이 세는 수",
+        "ما يحتسبه Steam",
+        "Steam जो गिनता है"),
+    "d_rank_learning": ("%1$d games Steam is still learning about are left out.",
+        "%1$d Spiele, die Steam noch kennenlernt, zählen hier nicht mit.",
+        "%1$d jeux que Steam apprend encore à connaître ne comptent pas ici.",
+        "%1$d juegos que Steam aún está conociendo no cuentan aquí.",
+        "%1$d giochi che Steam sta ancora imparando a conoscere qui non contano.",
+        "%1$d jogos que a Steam ainda está conhecendo não contam aqui.",
+        "%1$d spellen die Steam nog leert kennen, tellen hier niet mee.",
+        "Gry pominięte tutaj, bo Steam dopiero je poznaje: %1$d.",
+        "Здесь не учтены игры, которые Steam ещё изучает: %1$d.",
+        "Тут не враховано ігри, які Steam ще вивчає: %1$d.",
+        "Steam'in henüz tanımakta olduğu %1$d oyun burada sayılmaz.",
+        "Steam がまだ学習中の %1$d 本はここでは数えません。",
+        "Steam 仍在了解的 %1$d 款游戏不计入此处。",
+        "Steam 仍在了解的 %1$d 款遊戲不計入此處。",
+        "Steam이 아직 알아가는 중인 게임 %1$d개는 여기서 세지 않습니다.",
+        "لا تُحتسب هنا %1$d من الألعاب التي ما زال Steam يتعرف عليها.",
+        "जिन %1$d गेम को Steam अभी समझ रहा है, वे यहाँ नहीं गिने जाते।"),
     "name_title": ("Name of this device", "Name dieses Geräts", "Nom de cet appareil", "Nombre de este dispositivo",
                    "Nome di questo dispositivo", "Nome deste aparelho", "Naam van dit apparaat", "Nazwa tego urządzenia",
                    "Имя этого устройства", "Ім'я цього пристрою", "Bu cihazın adı", "このデバイスの名前", "此设备的名称",

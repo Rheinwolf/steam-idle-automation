@@ -390,19 +390,23 @@ final class CoreTests: XCTestCase {
 
     func testHoursCountOnBetweenTwoAnswers() {
         let d = Details(["rank": ["total_hours": 16756.86, "running": 32, "reached": 10000, "steps": [["hours": 20000]],
-                                  "paid": ["total_hours": 8398.5, "running": 0], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
+                                  "paid": ["total_hours": 8398.5, "running": 0],
+                                  "known": ["total_hours": 12000.5, "running": 3, "left_out": 40], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
         let rank = d.rank!
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(90)), 16757.66, accuracy: 0.001)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(-5)), 16756.86)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(86400)), 16756.86 + 32.0 / 6, accuracy: 0.001)
         XCTAssertEqual(rank.share(at: 15000), 0.5)
         XCTAssertEqual(d.paidRank?.live(since: d.read, now: d.read.addingTimeInterval(90)), 8398.5)
+        XCTAssertEqual(d.knownRank?.total, 12000.5)
+        XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
         XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
         XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 6, 0])
         L10n.setUp(preferred: ["en"])
         XCTAssertTrue(fmtHours2(0.123456, 5).contains("12346"))
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
+        XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
     }
 
     // MARK: - messenger (v4.9.6)

@@ -245,7 +245,7 @@ private struct LibraryPage: View {
                 Text(t("d_buckets_unit")).font(.caption).foregroundStyle(.secondary)
             }
             DetailCard(title: t("d_hours")) {
-                LiveHours(rank: model.details?.rank, otherwise: s.hours, read: model.details?.read ?? .now).font(.figure(24))
+                LiveHours(rank: model.details?.rank, otherwise: s.hours, read: model.details?.read ?? .now, short: true).font(.figure(24))
                 FactRow(label: t("d_nonstop"), value: t("d_days_n", Int(s.hours / 24).formatted()), icon: "calendar")
                 FactRow(label: t("d_two_weeks"), value: "\(fmtH(s.recentHours)) h", icon: "clock.arrow.circlepath")
                 FactRow(label: t("d_avg"), value: "\(fmtH(s.avgHours)) h", icon: "divide")
@@ -316,9 +316,12 @@ struct LiveHours: View {
     var rank: RankInfo?
     var otherwise = 0.0
     var read: Date
+    /// Small cards show two decimals at most, the page of the total all of them.
+    var short = false
     var body: some View {
+        let decimals = rank?.decimals ?? 2
         TimelineView(.periodic(from: .now, by: 1)) { tick in
-            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, rank?.decimals ?? 2)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
+            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, short ? min(2, decimals) : decimals)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
         }
     }
 }
@@ -327,19 +330,21 @@ func fmtHours2(_ hours: Double, _ decimals: Int = 2) -> String { hours.formatted
 
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
-    @AppStorage("rank_paid") private var paidOnly = false
+    @AppStorage("rank_view") private var view = UserDefaults.standard.bool(forKey: "rank_paid") ? "paid" : "all"
 
     var body: some View {
         if let details = model.details, let all = details.rank {
-            let r = paidOnly ? details.paidRank ?? all : all
-            if let paid = details.paidRank {
-                Picker("", selection: $paidOnly) {
-                    Text(t("d_rank_all")).tag(false); Text(t("d_rank_paid")).tag(true)
-                }
-                .pickerStyle(.segmented)
+            let chosen = view == "paid" ? details.paidRank : view == "known" ? details.knownRank : nil
+            let r = chosen ?? all
+            if details.paidRank != nil || details.knownRank != nil {
                 DetailCard(title: "") {
-                    line(t("d_rank_all"), all, details.read)
-                    line(t("d_rank_paid"), paid, details.read)
+                    line("all", t("d_rank_all"), all, details.read, on: chosen == nil)
+                    if let paid = details.paidRank { line("paid", t("d_rank_paid"), paid, details.read, on: chosen != nil && view == "paid") }
+                    if let known = details.knownRank { line("known", t("d_rank_known"), known, details.read, on: chosen != nil && view == "known") }
+                    if details.learning > 0 {
+                        Text(t("d_rank_learning", details.learning)).font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
             TimelineView(.periodic(from: .now, by: 1)) { tick in
@@ -368,13 +373,19 @@ private struct RankPage: View {
         }
     }
 
-    private func line(_ title: String, _ rank: RankInfo, _ read: Date) -> some View {
-        HStack {
-            Text(title)
-            Spacer(minLength: 8)
-            LiveHours(rank: rank, read: read).fontWeight(.semibold)
+    /// One view with its hours; a tap makes the countdown and the goals below about it.
+    private func line(_ name: String, _ title: String, _ rank: RankInfo, _ read: Date, on: Bool) -> some View {
+        Button { view = name } label: {
+            HStack {
+                Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                Text(title).multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                LiveHours(rank: rank, read: read).fontWeight(.semibold)
+            }
+            .font(.subheadline).padding(.vertical, 6).contentShape(Rectangle())
         }
-        .font(.subheadline).padding(.vertical, 4)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

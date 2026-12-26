@@ -247,7 +247,7 @@ class StatsPage(ScrollArea):
         """One truth for "total playtime": the card below shows what the rank hunter counts."""
         t = self.win.t
         self.cards["st_hours"].set(*stats_dashboard.hours_card(total, t, decimal_comma(t.language),
-                                                                stats_dashboard.decimals(self.win.settings)))
+                                                                min(2, stats_dashboard.decimals(self.win.settings))))
 
     def render_stats(self) -> None:
         self._round += 1        # what is still being counted would be older
@@ -288,7 +288,7 @@ class StatsPage(ScrollArea):
             self.status.setText(t("stats_empty"))
             return
         german, self.last = decimal_comma(t.language), st
-        for key, (value, sub) in stats_dashboard.card_texts(st, t, german, stats_dashboard.decimals(self.win.settings)).items():
+        for key, (value, sub) in stats_dashboard.card_texts(st, t, german, min(2, stats_dashboard.decimals(self.win.settings))).items():
             self.cards[key].set(value, sub)
         if self.win.settings.rank_card:
             self.rank.recount()

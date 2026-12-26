@@ -113,6 +113,7 @@ def _rank(snap: Snapshot) -> Optional[dict]:
     ladder = views.all.report.ladder
     digits = stats_dashboard.decimals(snap.settings)
     return {**_view(views.all, digits), "paid": _view(views.paid, digits) if views.paid else None,
+            "known": {**_view(views.known, digits), "left_out": views.steam.learning} if views.known else None,
             "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2)} if ladder else None}
 
 

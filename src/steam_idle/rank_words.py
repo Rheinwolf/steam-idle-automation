@@ -68,7 +68,7 @@ class Words:
     def ladder(self, s, error: str, ladder: Optional[rh.Ladder], when: Callable[[float], str]) -> str:
         """The line about Steam Ladder. ``when``: a time stamp as text."""
         if not s.rank_ladder:
-            return self.t("rk_ladder_off")
+            return ""
         if not s.ladder_key.strip():
             return self.t("rk_ladder_no_key")
         if error:
@@ -91,9 +91,9 @@ class Words:
                 self.number(v.running), self.hours(r.pace.per_day), self.hours(r.next.goal.hours) if r.next else "–",
                 format_eta_duration(self.t, left) if left is not None else "–")
 
-    def table(self, views: Views, seconds: float, when: Callable[[float], str]) -> Table:
-        """The whole library and the paid games below each other, with the total of this very second."""
-        t, prices, ladder = self.t, views.prices, views.all.report.ladder
+    def table(self, views: Views, seconds: float) -> Table:
+        """The whole library, the paid games and those that count for Steam below each other, with the total of this very second."""
+        t, prices = self.t, views.prices
         rows, notes = [self._view("all", views.all, seconds)], []
         if views.paid is None:
             rows.append((t("rank_view_paid"), t("rk_no_prices"), *[""] * (len(TABLE_HEAD) - 1)))
@@ -103,9 +103,15 @@ class Words:
                 notes.append(t("rk_note_unasked", n=self.number(prices.unasked)))
             if prices.unsold:
                 notes.append(t("rk_note_unsold", n=self.number(prices.unsold), hours=self.hours(prices.unsold_hours)))
-        if ladder is not None:
-            rows.append((t("rk_row_ladder", when=when(ladder.at)), self.hours(ladder.hours), *["–"] * (len(TABLE_HEAD) - 1)))
-            notes.append(t("rk_note_ladder"))
+        if views.known is None:
+            rows.append((t("rank_view_known"), *["–"] * len(TABLE_HEAD)))
+            notes.append(t("rk_not_checked"))
+        else:
+            rows.append(self._view("known", views.known, seconds))
+            if views.steam.learning:
+                notes.append(t("rk_note_learning", n=self.number(views.steam.learning), hours=self.hours(views.steam.learning_hours)))
+            if views.steam.unchecked:
+                notes.append(t("rk_note_unchecked", n=self.number(views.steam.unchecked)))
         return Table(("", *(t("rk_col_" + key) for key in TABLE_HEAD)), tuple(rows), tuple(notes))
 
     def rows(self, r: rh.Report, date: Callable[[int], str]) -> list[tuple[str, ...]]:

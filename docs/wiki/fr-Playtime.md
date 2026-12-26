@@ -137,7 +137,7 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 
 - **Deux totaux l'un sous l'autre :** Le chasseur de classement affiche un tableau avec toute la bibliothèque et avec les jeux payants seuls : heures, jeux, ce qui tourne, rythme et prochain objectif. Les deux avancent chaque seconde.
 - **Un seul sélecteur :** Le grand nombre, le compte à rebours et le tableau des objectifs passent de *Tout* à *Jeux payants uniquement*. À vous de décider si les jeux qui ne sont plus vendus comptent comme payants.
-- **Un regard juste sur Steam Ladder :** Steam Ladder compte aussi les jeux gratuits. Le tableau montre donc aussi les heures qu'il vous connaît, et c'est ce nombre qu'il faut comparer à ses joueurs.
+- **(5.1.1) Nouvelle vue du temps de jeu total : « Compte pour Steam ».** Elle laisse de côté les jeux que Steam apprend encore à connaître, sur le PC et dans les apps mobiles, avec son propre compte à rebours et ses objectifs. Sur le téléphone, touchez une ligne pour changer.
 - **App iPhone :** Le total d'heures affiche deux décimales et avance en direct, avec le même sélecteur pour les jeux payants.
 
 ## Temps estimé (ETA)

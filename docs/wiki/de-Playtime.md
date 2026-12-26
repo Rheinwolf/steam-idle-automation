@@ -137,7 +137,7 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 
 - **Zwei Summen untereinander:** Der Ranglisten-Jäger zeigt jetzt eine Tabelle mit der ganzen Bibliothek und mit nur den bezahlten Spielen: Stunden, Spiele, was gerade läuft, Tempo und die nächste Etappe. Beide zählen jede Sekunde mit.
 - **Ein Umschalter für alles:** Große Zahl, Countdown und die Tabelle der Etappen wechseln zwischen *Gesamt* und *Nur bezahlte Spiele*. Ob nicht mehr verkaufte Spiele als bezahlt zählen, entscheidest du.
-- **Ehrlicher Blick auf Steam Ladder:** Steam Ladder zählt auch kostenlose Spiele. Darum zeigt die Tabelle zusätzlich die Stunden, die es von dir kennt, und das ist die Zahl für den Vergleich mit den Spielern dort.
+- **(5.1.1) Neue Ansicht der Gesamtspielzeit: „Zählt für Steam“.** Sie lässt die Spiele weg, die Steam noch kennenlernt, am PC und in den Handy-Apps, mit eigenem Countdown und eigenen Etappen. Am Handy wechselt ein Tipp auf die Zeile.
 - **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
 
 ## Geschätzte Zeit (ETA)

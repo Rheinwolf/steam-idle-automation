@@ -652,6 +652,8 @@ boom_crash_pc	De vorige keer overleefde de pc het niet.
 boom_crash_app	De vorige keer overleefde het programma het niet.
 boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
 boom_seen	Begrepen
+d_rank_known	Telt voor Steam
+d_rank_learning	%1$d spellen die Steam nog leert kennen, tellen hier niet mee.
 name_title	Naam van dit apparaat
 name_auto	Automatisch: naam uit Instellingen, anders het model
 name_model	Altijd het model

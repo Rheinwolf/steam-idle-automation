@@ -14,7 +14,8 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
 - **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
 - **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
-- **Ondalık basamaklar her yerde geçerli:** *Ondalık basamak* ayarı (0 ila 6) artık bilgisayarda ve telefon uygulamalarında toplam oyun süresi için de geçerlidir. Şimdiye kadar yalnızca istatistik düzenleyicide işliyordu ve toplamda hep iki basamak vardı.
+- **Ondalık basamaklar her yerde geçerli:** *Ondalık basamak* ayarı (0 ila 6) artık bilgisayarda ve telefon uygulamalarında toplam oyun süresi için de geçerlidir. Şimdiye kadar yalnızca istatistik düzenleyicide işliyordu ve toplamda hep iki basamak vardı. Küçük kartlar en fazla iki basamakla kısa kalır.
+- **Toplam oyun süresi için yeni görünüm: “Steam'in saydığı”.** Steam'in henüz tanımakta olduğu oyunları bilgisayarda ve telefon uygulamalarında dışarıda bırakır, kendi geri sayımı ve hedefleri vardır. Telefonda bir satıra dokunarak geçiş yapılır.
 - **Genel bakışta artık hiçbir şey kesilmiyor:** telefon uygulamasında *Mesajlaşma* kartındaki metin her dilde sonuna kadar okunabilir. Uzun sayılar son basamaklarını kaybetmek yerine küçülür.
 - **Mac'te daha hızlı eşleştirme:** bir Mac kendi adını bulmak için saniyeler harcayabilir. Dışarıda eşleşen bir telefon artık bunu beklemez.
 

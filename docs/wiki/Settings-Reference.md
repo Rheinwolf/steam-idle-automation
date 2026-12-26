@@ -225,7 +225,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
 | `rank_card` | on | Show the rank hunter on the statistics page (4.3.8) |
-| `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only (4.8.7) |
+| `rank_view` | `all` | Countdown and goals for: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (4.8.7) |
 | `rank_table` | on | Show the table "everything / paid games only" (4.8.7) |
 | `rank_goal_mode` | `list` | Goals: `list` = from a list / `step` = every so many hours |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | List of goals. Separated by semicolons, 50k is fine. A name makes it a rival: Friend = 40k. Rivals count in both modes. |

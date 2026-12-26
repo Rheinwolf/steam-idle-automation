@@ -132,6 +132,10 @@ struct Details: Equatable {
     var rank: RankInfo?
     /// The same for the games that cost money; nil = the PC has no prices or is older than v4.8.7.
     var paidRank: RankInfo?
+    /// The same without the games Steam "is learning about"; nil = nothing checked yet or a PC older than v5.1.1.
+    var knownRank: RankInfo?
+    /// How many games `knownRank` leaves out.
+    var learning = 0
     /// What Steam Ladder knows, in hours. Its conditions want a link to steamladder.com wherever this is shown.
     var ladderHours: Double?
     var read = Date.now
@@ -141,6 +145,8 @@ struct Details: Equatable {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
         rank = (j["rank"] as? JSON).map(RankInfo.init)
         paidRank = (J.m(j["rank"])["paid"] as? JSON).map(RankInfo.init)
+        let known = J.m(j["rank"])["known"] as? JSON
+        knownRank = known.map(RankInfo.init); learning = J.i(known?["left_out"])
         ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
         schedule = ScheduleInfo(J.m(j["schedule"]))
     }

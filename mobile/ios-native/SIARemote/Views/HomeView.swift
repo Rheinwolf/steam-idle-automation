@@ -81,7 +81,7 @@ struct HomeView: View {
             } second: {
                 Tile(route: .rank, title: t("d_hours"), icon: "flag.checkered") {
                     if let r = model.details?.rank {
-                        LiveHours(rank: r, read: model.details?.read ?? .now).font(.figure(24))
+                        LiveHours(rank: r, read: model.details?.read ?? .now, short: true).font(.figure(24))
                         if let next = r.steps.first {
                             Bar(value: r.share, color: d.accent, height: 6)
                             Text("→ \(Int(next.hours).formatted()) h").font(.footnote).foregroundStyle(Color.soft)

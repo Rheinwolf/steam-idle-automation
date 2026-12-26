@@ -126,7 +126,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                     if (stats != null) Bars(stats.list("buckets").map { it.optInt("count") }, Modifier.fillMaxWidth().height(40.dp), c.primary, c.outlineVariant)
                 }
                 val rank = m.rank; val total = rank?.let { live(it, m.read) }
-                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), total?.let { exactHours(it, rank.decimals) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
+                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), total?.let { exactHours(it, rank.decimals.coerceAtMost(2)) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
                     rank?.next?.let { goal ->
                         LinearWavyProgressIndicator({ rank.share(total!!) }, Modifier.fillMaxWidth())
                         Text("→ ${number(goal.hours.toLong())} h", style = MaterialTheme.typography.bodyMedium)

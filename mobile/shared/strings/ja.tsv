@@ -652,6 +652,8 @@ boom_crash_pc	前回、PCは生き残れませんでした。
 boom_crash_app	前回、プログラムは生き残れませんでした。
 boom_crash_facts	開始 %1$s、持ちこたえた時間 %2$s、最大 %3$s / %4$s 本、最後の空きメモリ：%5$s、最後に開始したゲーム：%6$s。
 boom_seen	了解
+d_rank_known	Steam が数える分
+d_rank_learning	Steam がまだ学習中の %1$d 本はここでは数えません。
 name_title	このデバイスの名前
 name_auto	自動：「設定」の名前、なければ機種名
 name_model	常に機種名

@@ -652,6 +652,8 @@ boom_crash_pc	L'ultima volta il PC non è sopravvissuto.
 boom_crash_app	L'ultima volta il programma non è sopravvissuto.
 boom_crash_facts	Inizio %1$s, durata %2$s, fino a %3$s giochi su %4$s, memoria libera alla fine: %5$s, ultimo gioco avviato: %6$s.
 boom_seen	Capito
+d_rank_known	Conta per Steam
+d_rank_learning	%1$d giochi che Steam sta ancora imparando a conoscere qui non contano.
 name_title	Nome di questo dispositivo
 name_auto	Automatico: nome dalle Impostazioni, altrimenti il modello
 name_model	Sempre il modello

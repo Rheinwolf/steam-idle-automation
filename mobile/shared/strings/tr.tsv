@@ -652,6 +652,8 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+d_rank_known	Steam'in saydığı
+d_rank_learning	Steam'in henüz tanımakta olduğu %1$d oyun burada sayılmaz.
 name_title	Bu cihazın adı
 name_auto	Otomatik: Ayarlar'daki ad, yoksa model
 name_model	Her zaman model

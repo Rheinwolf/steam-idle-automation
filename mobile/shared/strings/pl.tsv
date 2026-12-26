@@ -652,6 +652,8 @@ boom_crash_pc	Ostatnim razem komputer nie przeżył.
 boom_crash_app	Ostatnim razem program nie przeżył.
 boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
 boom_seen	Rozumiem
+d_rank_known	Liczy się dla Steam
+d_rank_learning	Gry pominięte tutaj, bo Steam dopiero je poznaje: %1$d.
 name_title	Nazwa tego urządzenia
 name_auto	Automatycznie: nazwa z Ustawień, a bez niej model
 name_model	Zawsze model

@@ -14,7 +14,8 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.
 - **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
 - **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
-- **Decimal places count everywhere:** the setting *Decimal places* (0 to 6) now also applies to the total playtime, on the PC and in the phone apps. Until now it only worked in the stats editor, and the total always had two.
+- **Decimal places count everywhere:** the setting *Decimal places* (0 to 6) now also applies to the total playtime, on the PC and in the phone apps. Until now it only worked in the stats editor, and the total always had two. Small cards stay short with two at most.
+- **New view of the total: “Steam counts”.** It leaves out the games Steam is still learning about, on the PC and in the phone apps, with its own countdown and goals. Tap a line on the phone to switch.
 - **Nothing is cut off on the overview:** in the phone app the text on the *Messenger* card can be read to its end, in every language. Long numbers get smaller instead of losing their last digits.
 - **Faster pairing on a Mac:** a Mac can take seconds to look up its own name. A phone that pairs on the road no longer waits for that.
 
