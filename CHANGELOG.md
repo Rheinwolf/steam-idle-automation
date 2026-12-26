@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.3] – 2026-12-26
+
+### Added – Android app: back to an older version, and a new name
+- **Back to an older version:** open an older version in the change log of the Android app and tap “Downgrade to …”. A warning says what can go wrong and what you lose. “Continue” stays locked for 10 seconds. The app checks the file from GitHub before it uses it.
+- **From v5.1.3 on, everything stays:** these versions replace each other in both directions, with your paired PCs, settings and messages. The app writes your settings down first and fills in what the old version dropped when you return.
+- **Older than v5.1.3:** Android only allows this after uninstalling, and that deletes the paired PCs, settings and messages on the phone. The app puts the checked file into “Downloads” and shows the three remaining steps. Nothing changes on the PC.
+- **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
+- **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
+
 ## [5.1.2] – 2026-12-26
 
 ### Added – The log on the phone is live and as long as you like
