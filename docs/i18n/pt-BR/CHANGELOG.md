@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Adicionado – Um celular pode conectar outro celular
+- **Ninguém precisa estar no PC:** um celular administrador mostra um código QR em *Gerenciar celulares → Parear outro celular*. O outro celular o escaneia, ou você o envia como link. Funciona de qualquer lugar, pela sua própria caixa postal da Cloudflare.
+- **Você decide o que o novo pode fazer:** só olhar ou controlar, por quanto tempo o código QR vale e quantos celulares ele deixa entrar. Ele nunca cria um administrador; isso se faz depois na lista. Se o celular que convida perder os direitos de administrador, o código QR dele deixa de valer na hora.
+- **O que é preciso:** esta versão no PC e no celular administrador, além da caixa postal. O celular novo precisa da versão 5.1.0 ou mais recente.
+
 ## [5.2.5] – 2026-12-26
 
 ### Adicionado – App de celular: Celulares Android mostram o modelo

@@ -203,8 +203,30 @@ struct Paired: Identifiable, Equatable {
     }
 }
 
-/// [shared]: everybody who comes in with the shared pairing code, nil while nobody does.
-struct Fleet: Equatable { var phones: [Paired]; var shared: Paired? }
+/// The QR code with which an admin phone lets another one in (v5.2.6); `link` is empty while there is none, `why` says why there can be none.
+struct Invitation: Equatable {
+    var why = "", link = "", role = "control", until = 0, left = 0, minutes = 10, count = 1
+
+    init(_ j: JSON) {
+        why = J.s(j["why"]); link = J.s(j["link"]); role = J.s(j["role"]) == "read" ? "read" : "control"
+        until = J.i(j["until"]); left = J.i(j["left"]); minutes = max(1, J.i(j["minutes"])); count = max(1, J.i(j["count"]))
+    }
+
+    /// Somebody can still come in with it.
+    var waiting: Bool { !link.isEmpty && left > 0 }
+}
+
+/// `shared`: everybody who comes in with the shared pairing code, nil while nobody does. `invite`: nil on a PC before v5.2.6.
+struct Fleet: Equatable {
+    var phones: [Paired], shared: Paired?, invite: Invitation?
+
+    init(_ j: JSON) {
+        phones = J.ml(j["phones"]).map(Paired.init)
+        let all = Paired(J.m(j["shared"]))
+        shared = all.seen > 0 ? all : nil
+        invite = j["invite"] is JSON ? Invitation(J.m(j["invite"])) : nil
+    }
+}
 
 struct Library { var total = 0; var loading = false; var source = "" }
 

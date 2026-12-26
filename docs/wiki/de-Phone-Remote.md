@@ -269,6 +269,12 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 - **Das VPN wird beim Namen genannt:** Antwortet der PC nicht und ist ein VPN an, sagt die Handy-App das jetzt und erklärt, was hilft, statt nur „nicht erreichbar“.
 - **Was es braucht:** das Postfach in deinem eigenen Cloudflare-Konto. Ist deines zu alt und muss einmal neu eingerichtet werden, sagt es dir der PC.
 
+### Ein Handy kann ein weiteres Handy koppeln (5.2.6)
+
+- **Am PC muss niemand sitzen:** Ein Handy mit Admin-Rechten zeigt unter *Handys verwalten → Weiteres Handy koppeln* einen QR-Code. Das andere Handy scannt ihn, oder du schickst ihn als Link. Das geht von überall, über dein eigenes Cloudflare-Postfach.
+- **Du bestimmst, was das neue darf:** nur lesen oder steuern, wie lange der QR-Code gilt und wie viele Handys er hereinlässt. Zum Admin macht er nie jemanden; das geht danach in der Liste. Verliert das einladende Handy seine Admin-Rechte, ist sein QR-Code sofort ungültig.
+- **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 5.1.0 oder neuer.
+
 ### Der andere Weg: Tailscale (VPN)
 
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.

@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 5.2.3 | Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP | ✅ |
 | 5.2.4 | Allarme: quanto manca, perché e come rimediare | ✅ |
 | 5.2.5 | App per telefono: I telefoni Android mostrano il loro modello | ✅ |
+| 5.2.6 | Un telefono può abbinarne un altro | ✅ |
 
 ## Comunità
 

@@ -269,6 +269,12 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 - **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
 - **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.
 
+### Telefon może sparować kolejny telefon (5.2.6)
+
+- **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
+- **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
+- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 5.1.0 lub nowszej.
+
 ### Druga droga: Tailscale (VPN)
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.

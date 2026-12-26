@@ -269,6 +269,12 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 - **A VPN é chamada pelo nome:** se o PC não responde e há uma VPN ligada, o app diz isso e explica o que ajuda, em vez de só “inacessível”.
 - **O que é preciso:** a caixa postal na sua própria conta da Cloudflare. Se a sua for antiga demais e precisar ser configurada de novo, o PC avisa.
 
+### Um celular pode conectar outro celular (5.2.6)
+
+- **Ninguém precisa estar no PC:** um celular administrador mostra um código QR em *Gerenciar celulares → Parear outro celular*. O outro celular o escaneia, ou você o envia como link. Funciona de qualquer lugar, pela sua própria caixa postal da Cloudflare.
+- **Você decide o que o novo pode fazer:** só olhar ou controlar, por quanto tempo o código QR vale e quantos celulares ele deixa entrar. Ele nunca cria um administrador; isso se faz depois na lista. Se o celular que convida perder os direitos de administrador, o código QR dele deixa de valer na hora.
+- **O que é preciso:** esta versão no PC e no celular administrador, além da caixa postal. O celular novo precisa da versão 5.1.0 ou mais recente.
+
 ### O outro caminho: Tailscale (VPN)
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.

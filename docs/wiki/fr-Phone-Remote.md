@@ -269,6 +269,12 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 - **Le VPN est nommé :** si le PC ne répond pas et qu'un VPN est actif, l'application le dit et explique quoi faire, au lieu d'un simple « injoignable ».
 - **Ce qu'il faut :** la boîte aux lettres dans votre propre compte Cloudflare. Si la vôtre est trop ancienne et doit être réinstallée une fois, le PC vous le dit.
 
+### Un téléphone peut en associer un autre (5.2.6)
+
+- **Personne n'a besoin d'être au PC :** un téléphone administrateur affiche un QR code sous *Gérer les téléphones → Associer un autre téléphone*. L'autre téléphone le scanne, ou vous l'envoyez sous forme de lien. Cela marche de partout, par votre propre boîte Cloudflare.
+- **Vous décidez de ce que le nouveau peut faire :** seulement regarder ou piloter, la durée de validité du QR code et le nombre de téléphones qu'il laisse entrer. Il ne crée jamais d'administrateur ; cela se fait ensuite dans la liste. Si le téléphone qui invite perd ses droits d'administrateur, son QR code n'est plus valable aussitôt.
+- **Ce qu'il faut :** cette version sur le PC et sur le téléphone administrateur, ainsi que la boîte. Le nouveau téléphone a besoin de la version 5.1.0 ou plus récente.
+
 ### L'autre chemin : Tailscale (VPN)
 
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.

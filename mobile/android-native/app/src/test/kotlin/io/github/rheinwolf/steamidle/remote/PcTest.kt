@@ -261,7 +261,7 @@ class PcTest {
 
     @Test fun aNewNameReachesThePc() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ADMIN"); val other = joined("SIA_FAKE_PC_ADMIN")
-        suspend fun row() = boss.api.phones().first.single { it.id == other.pc.phone }
+        suspend fun row() = boss.api.phones().phones.single { it.id == other.pc.phone }
         try {
             assertEquals(ThisPhone.model, row().name)
             assertEquals(Api.line(), other.pc.told)
@@ -281,7 +281,7 @@ class PcTest {
     @Test fun anAdminPhoneManagesTheOthers() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ADMIN"); val other = joined("SIA_FAKE_PC_ADMIN")
         assertTrue(boss.api.status().me!!.admin)
-        suspend fun row() = boss.api.phones().first.single { it.id == other.pc.phone }
+        suspend fun row() = boss.api.phones().phones.single { it.id == other.pc.phone }
         boss.api.manage("rename", other.pc.phone, "name" to "Fridge")
         assertEquals("Fridge", row().name)
         boss.api.manage("role", other.pc.phone, "role" to "read")
@@ -293,7 +293,7 @@ class PcTest {
         assertEquals(403, refuses<Refused> { other.api.manage("remove", boss.pc.phone) }.code)
         boss.api.manage("remove", other.pc.phone)
         refuses<SignedOut> { other.api.status() }
-        assertTrue(boss.api.phones().first.none { it.id == other.pc.phone })
+        assertTrue(boss.api.phones().phones.none { it.id == other.pc.phone })
         boss.api.manage("leave")
     }
 
@@ -390,6 +390,29 @@ class PcTest {
         assertTrue(other.pcs.isEmpty())
         Api.forgetWays() // it was at home a moment ago, and a command is never sent twice
         phone.api.manage("leave")
+    }
+
+    /** v5.2.6: this phone lets another one in, and nobody sits at the PC. */
+    @Test fun aPhoneBringsInAnotherOne() = runBlocking {
+        val boss = joined("SIA_FAKE_PC_ROAD")
+        assertEquals(403, refuses<Refused> { boss.api.invite("control", 10, 1) }.code) // only an admin may
+        boss.api.action("test_admin", mapOf("value" to boss.pc.phone))
+        boss.api.manage("invite_end") // whatever another test left behind
+        val none = boss.api.phones().invite!!
+        assertEquals(listOf("", "", 10, 1), listOf(none.why, none.link, none.minutes, none.count))
+        val made = boss.api.invite("read", 5, 1)
+        assertEquals(listOf("read", 1), listOf(made.role, made.left))
+        assertEquals(made, boss.api.phones().invite)
+        val m = AppModel(store(folder.newFolder()), disk = Dispatchers.Unconfined)
+        withTimeout(10_000) { while (!m.pair(Pairing.parse(made.link))) delay(200) }
+        val new = boss.api.phones()
+        assertEquals("read", new.phones.single { it.id == m.pcs.single().phone }.role)
+        assertEquals(0, new.invite!!.left)
+        boss.api.manage("invite_end")
+        assertEquals("", boss.api.phones().invite!!.link)
+        assertEquals(400, refuses<Refused> { boss.api.invite("admin", 5, 1) }.code) // a photo of the code must not make an admin
+        boss.api.manage("remove", m.pcs.single().phone)
+        boss.api.manage("leave")
     }
 
     /** Without a shared secret nobody may talk this phone into another certificate. */

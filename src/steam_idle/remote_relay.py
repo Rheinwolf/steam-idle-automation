@@ -602,12 +602,13 @@ class Relay:
             old = self._open is not None and self._open.version < 3
         return "" if s["state"] == "on" and not old else t("rl_box_old") if s["state"] == "on" else self.line()
 
-    def invite(self) -> str:
-        """A new invitation; the answer is its link for the QR code. Raises :class:`RelayError` ("off") when it cannot be."""
+    def invite(self, role: str = "", minutes: Any = None, count: Any = None, by: str = "") -> str:
+        """A new invitation; the answer is its link for the QR code. Raises :class:`RelayError` ("off") when it cannot be.
+        ``by`` = the admin phone that asks for it (v5.2.6)."""
         why, phones = self.can_invite(), self._phones
         if why or phones is None:
             raise RelayError("off", why)
-        phones.invite()
+        phones.invite(role, minutes, count, by)
         self._list()                        # the box has to know it before the phone comes
         return self.invite_link()
 
@@ -618,6 +619,25 @@ class Relay:
         if found is None or not is_set_up(o):
             return ""
         return f"{o['remote_relay_url']}/#a={ph.road_access(o['remote_relay_access'], found.road)}&i={found.key}"
+
+    def invitation(self) -> dict[str, Any]:
+        """What an admin phone sees of it (v5.2.6). ``why`` = why there can be none, "" = there can."""
+        phones, link = self._phones, self.invite_link()
+        found = phones.invited() if phones is not None else None
+        o = phones.options() if phones is not None else {}
+        out = {"why": self.can_invite(), "link": "", "role": o.get("remote_new_role", ph.CONTROL),
+               "minutes": o.get("remote_invite_minutes", 10), "count": o.get("remote_invite_phones", 1)}
+        return out if found is None or not link else {**out, "link": link, "role": found.role, "until": found.until, "left": found.left}
+
+    def invite_for(self, phone: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        """The answer to an admin phone that wants to let another one in (v5.2.6)."""
+        try:
+            self.invite(str(body.get("role") or ""), body.get("minutes"), body.get("count"), by=phone)
+        except RelayError as exc:               # there is no way for it; the text says why
+            return 409, {"ok": False, "error": str(exc), "code": "road"}
+        except ph.PhoneError as exc:
+            return exc.status, {"ok": False, "error": self._tr()("ph_err_" + exc.code), "code": exc.code}
+        return 200, {"ok": True, "invite": self.invitation()}
 
     def _welcome(self, ident: str, body: dict[str, Any]) -> tuple[int, Any]:
         """Any thread: a phone wants in with an invitation. It gets what it would have learned at home, but not the

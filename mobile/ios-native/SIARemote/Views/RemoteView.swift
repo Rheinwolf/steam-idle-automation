@@ -66,7 +66,11 @@ struct RemoteView: View {
     /// Asks the PC every few seconds while the app is in the foreground – like the web remote.
     private func poll() async {
         #if DEBUG
-        if ProcessInfo.processInfo.environment["SIA_TAB"] == "log" { tab = 2 } // for the pictures of the simulator
+        switch ProcessInfo.processInfo.environment["SIA_TAB"] { // for the pictures of the simulator
+        case "log": tab = 2
+        case "phones", "invite": tab = 3
+        default: break
+        }
         #endif
         while !Task.isCancelled {
             if phase == .active {

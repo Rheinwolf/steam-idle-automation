@@ -269,6 +269,12 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
 - **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.
 
+### Een telefoon kan een andere telefoon koppelen (5.2.6)
+
+- **Niemand hoeft bij de pc te zitten:** een telefoon met beheerdersrechten toont een QR-code onder *Telefoons beheren → Nog een telefoon koppelen*. De andere telefoon scant hem, of je stuurt hem als link. Dat werkt overal vandaan, via je eigen Cloudflare-postbus.
+- **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
+- **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
+
 ### De andere weg: Tailscale (VPN)
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.

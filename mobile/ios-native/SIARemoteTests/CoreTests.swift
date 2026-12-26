@@ -1,3 +1,4 @@
+import CoreImage
 import CryptoKit
 import XCTest
 @testable import SIARemote
@@ -55,6 +56,21 @@ final class CoreTests: XCTestCase {
         for bad in ["http://sia.example/#a=\(a)&i=\(i)", "https://me@sia.example/#a=\(a)&i=\(i)", "https://sia.example/#a=\(a)&i=short", "https://sia.example/#i=\(i)"] {
             XCTAssertNil(Pairing.parse(bad), bad)
         }
+    }
+
+    func testInvitationOfAnAdminPhone() throws {
+        let link = "https://sia.example.workers.dev/#a=\(String(repeating: "A", count: 43))&i=\(String(repeating: "E", count: 43))"
+        let f = Fleet(["phones": [JSON](), "invite": ["why": "", "link": link, "role": "read", "until": 5, "left": 2, "minutes": 30, "count": 2] as JSON])
+        let i = try XCTUnwrap(f.invite)
+        XCTAssertEqual([i.role, "\(i.until)", "\(i.left)", "\(i.minutes)", "\(i.count)"], ["read", "5", "2", "30", "2"])
+        XCTAssertTrue(i.waiting)
+        XCTAssertFalse(Invitation(["link": link, "left": 0]).waiting)
+        XCTAssertNil(Fleet([:]).invite) // a PC before v5.2.6
+        // the picture says what the other phone has to read
+        let picture = CIImage(cgImage: try XCTUnwrap(QRCodeView.picture(link))).transformed(by: CGAffineTransform(scaleX: 8, y: 8), highQualityDownsample: false)
+        let framed = picture.composited(over: CIImage(color: .white).cropped(to: picture.extent.insetBy(dx: -40, dy: -40)))
+        let reader = CIDetector(ofType: CIDetectorTypeQRCode, context: nil, options: nil)
+        XCTAssertEqual((reader?.features(in: framed).first as? CIQRCodeFeature)?.messageString, link)
     }
 
     @MainActor func testWhyPairingFailed() throws {

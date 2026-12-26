@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 5.2.3 | Cocher les pannes d'internet, les revoir plus tard et voir toutes les adresses IP | ✅ |
 | 5.2.4 | Fil d'alerte : combien il manque, pourquoi, et comment réparer | ✅ |
 | 5.2.5 | App mobile : Les téléphones Android affichent leur modèle | ✅ |
+| 5.2.6 | Un téléphone peut en associer un autre | ✅ |
 
 ## Communauté
 

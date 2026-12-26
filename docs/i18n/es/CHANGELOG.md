@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Añadido – Un móvil puede vincular otro móvil
+- **Nadie tiene que estar en el PC:** un móvil administrador muestra un código QR en *Gestionar móviles → Vincular otro móvil*. El otro móvil lo escanea, o se lo envías como enlace. Funciona desde cualquier lugar, por tu propio buzón de Cloudflare.
+- **Tú decides qué puede hacer el nuevo:** solo mirar o controlar, cuánto vale el código QR y a cuántos móviles deja entrar. Nunca convierte a nadie en administrador; eso se hace después en la lista. Si el móvil que invita pierde sus derechos de administrador, su código QR deja de valer al instante.
+- **Qué hace falta:** esta versión en el PC y en el móvil administrador, además del buzón. El móvil nuevo necesita la versión 5.1.0 o posterior.
+
 ## [5.2.5] – 2026-12-26
 
 ### Añadido – App del móvil: Los teléfonos Android muestran su modelo

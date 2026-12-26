@@ -142,6 +142,35 @@ class ListTest(unittest.TestCase):
                          {"remote_invite_minutes": 1, "remote_invite_phones": 32})
         self.assertEqual(ph.rights_from({"remote_invite_minutes": "x"})["remote_invite_minutes"], 10)
 
+    def test_an_admin_phone_invites(self):
+        now, s = [1_000_000.0], cfg.Settings(remote_new_role="read")
+        phones = ph.Phones(lambda: s, lambda **values: vars(s).update(values), clock=lambda: now[0])
+        boss, kid = (phones.join({"secret": rr.new_key(), "name": n}, ph.Who("", ph.CONTROL))["id"] for n in ("Boss", "Kid"))
+        phones.set_role(boss, "admin")
+        self.assertEqual(phones.invite().role, "read")                  # nothing said: as in the settings
+        got = phones.invite("control", "30", 2, by=boss)
+        self.assertEqual((got.role, got.until, got.left, got.by), ("control", 1_001_800, 2, boss))
+        self.assertEqual((phones.invite(minutes=10**9, count=0).until, phones.invite(count=99).left), (1_086_400, 32))
+        got = phones.invite("control", by=boss)
+        phones.tick()
+        self.assertEqual(ph.Phones(lambda: s, lambda **_v: None, clock=lambda: now[0]).invited(), got)
+        self.assertEqual(phones.redeem(got.id, {"secret": rr.new_key()})["role"], "control")
+        for role in ("admin", "king"):
+            self.assertRaises(ph.PhoneError, phones.invite, role)
+        self.assertRaises(ph.PhoneError, phones.invite, by=kid)
+        self.assertRaises(ph.PhoneError, phones.invite, by="nobody")
+        self.assertEqual(phones.invited(), got._replace(left=0))        # none of that touched it
+        for end in (lambda: phones.set_role(boss, "control"), lambda: phones.sign_off([boss], renew=False)):
+            phones.set_role(boss, "admin")
+            phones.invite(by=boss)
+            phones.rename(boss, "Chief")
+            self.assertTrue(phones.invited())
+            end()
+            self.assertIsNone(phones.invited())                         # who is no admin any more lets nobody in
+        phones.invite()
+        phones.sign_off([kid], renew=False)
+        self.assertTrue(phones.invited())                               # made at the PC: it has nothing to do with that phone
+
     def test_settings(self):
         o = ph.options_from({"remote_new_role": "admin", "remote_away_days": "1e9", "remote_read_log": "no"})
         self.assertEqual((o["remote_new_role"], o["remote_away_days"], o["remote_read_log"], o["remote_phones"]), ("control", 0, True, ""))
@@ -364,6 +393,7 @@ class RoadTest(unittest.TestCase):
         self.addCleanup(self.relay.close)
         self.p.bridge.remote_relay = self.relay.answer
         self.p.bridge.remote_road = self.relay.road
+        self.p.bridge.remote_invitation, self.p.bridge.remote_invite = self.relay.invitation, self.relay.invite_for
 
     def on(self, box: int = rr.RELAY_VERSION):
         self.relay.tick()
@@ -486,6 +516,38 @@ class RoadTest(unittest.TestCase):
         self.assertEqual((status, no["ok"], no["code"], no["error"]), (410, False, "invite", "ph_err_invite"))
         self.assertEqual((len(news), len(self.p.phones.rows())), (1, 1))
         self.assertEqual(self.p.phones.rows()[0]["way"], "cloudflare")
+
+    def test_a_phone_brings_in_another_one(self):
+        """v5.2.6: both are far away, nobody sits at the PC."""
+        self.on()
+        boss, kid = Phone(self.p, "Boss", "admin"), Phone(self.p, "Kid")
+        self.told()
+        none = self.call(boss, "GET", "phones")[1]["invite"]
+        self.assertEqual((none["why"], none["link"], none["role"], none["minutes"], none["count"]), ("", "", "control", 10, 1))
+        self.assertEqual(self.call(kid, "POST", "phones", {"do": "invite"})[0], 403)
+        self.assertNotIn("invite", self.call(kid, "GET", "phones")[1])
+        self.assertIsNone(self.p.phones.invited())
+        status, got = self.call(boss, "POST", "phones", {"do": "invite", "role": "read", "minutes": 5, "count": 1})
+        self.assertEqual((status, got["ok"], got["invite"]["role"], got["invite"]["left"]), (200, True, "read", 1))
+        url = urlsplit(got["invite"]["link"])
+        a, i = (parse_qs(url.fragment)[key][0] for key in "ai")
+        if REAL:
+            time.sleep(1)
+        else:
+            name = ph.road_name(self.p.phones.invited().road)
+            self.assertTrue(until(lambda: name in self.box.known.get("ok", ())))
+        status, new = self.knock((f"{url.scheme}://{url.netloc}", a, i), {"do": "join", "secret": rr.new_key(), "name": "Pixel 8"})
+        self.assertEqual((status, new["phone"]["role"]), (200, "read"))
+        seen = self.call(boss, "GET", "phones")[1]
+        self.assertEqual(seen["invite"]["left"], 0)
+        self.assertIn(new["phone"]["id"], [p["id"] for p in seen["phones"]])
+        self.assertEqual(self.call(boss, "POST", "phones", {"do": "invite", "role": "admin"})[1]["code"], "invalid")
+        self.assertEqual(self.call(boss, "POST", "phones", {"do": "invite_end"})[0], 200)
+        self.assertIsNone(self.p.phones.invited())
+        self.p.s.remote_relay_pair = False
+        status, no = self.call(boss, "POST", "phones", {"do": "invite"})
+        self.assertEqual((status, no["code"], no["error"]), (409, "road", "rl_pair_off"))
+        self.assertEqual(self.call(boss, "GET", "phones")[1]["invite"]["why"], "rl_pair_off")
 
     def test_an_invitation_ends(self):
         self.on()

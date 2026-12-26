@@ -224,6 +224,24 @@ final class AppModel {
         await loadFleet()
     }
 
+    /// Lets another phone in (v5.2.6).
+    func invite(role: String, minutes: Int, count: Int) async {
+        await inviting { self.fleet?.invite = try await $0.invite(role: role, minutes: minutes, count: count) }
+    }
+
+    func endInvite() async { await inviting { try await $0.manage("invite_end") } }
+
+    private func inviting(_ work: (API) async throws -> Void) async {
+        guard let pc = current else { return }
+        do {
+            try await work(api(pc))
+            Haptics.success(prefs)
+        } catch {
+            show(Self.reason(error)); Haptics.error(prefs)
+        }
+        await loadFleet()
+    }
+
     /// One poll of `GET /status` (every few seconds while the PC is on screen).
     func refresh() async {
         guard let pc = current else { return }

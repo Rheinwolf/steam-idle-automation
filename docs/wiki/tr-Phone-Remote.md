@@ -269,6 +269,12 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 - **VPN adıyla söyleniyor:** bilgisayar yanıt vermiyorsa ve VPN açıksa uygulama artık yalnızca “ulaşılamıyor” demek yerine bunu söyler ve neyin işe yarayacağını açıklar.
 - **Gereken:** kendi Cloudflare hesabınızdaki posta kutusu. Sizinki çok eskiyse ve bir kez daha kurulması gerekiyorsa bilgisayar bunu söyler.
 
+### Bir telefon başka bir telefonu eşleyebilir (5.2.6)
+
+- **PC başında kimsenin olması gerekmez:** yönetici olan bir telefon *Telefonları yönet → Başka bir telefon eşleştir* altında bir QR kodu gösterir. Diğer telefon onu tarar ya da ona bağlantı olarak gönderirsin. Kendi Cloudflare posta kutun üzerinden her yerden çalışır.
+- **Yeni telefonun ne yapabileceğine sen karar verirsin:** yalnızca bakmak mı yönetmek mi, QR kodunun ne kadar geçerli olduğu ve kaç telefonu içeri aldığı. Kimseyi yönetici yapmaz; bunu sonra listeden yaparsın. Davet eden telefon yönetici haklarını kaybederse QR kodu hemen geçersiz olur.
+- **Gerekenler:** PC’de ve yönetici telefonda bu sürüm, ayrıca posta kutusu. Yeni telefonda 5.1.0 veya daha yeni bir sürüm gerekir.
+
 ### Diğer yol: Tailscale (VPN)
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.

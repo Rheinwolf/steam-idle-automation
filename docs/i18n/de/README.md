@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 5.2.3 | Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen | ✅ |
 | 5.2.4 | Stolperdraht: wie viel fehlt, warum, und was hilft | ✅ |
 | 5.2.5 | Handy-App: Android-Handys zeigen ihr Modell | ✅ |
+| 5.2.6 | Ein Handy kann ein weiteres Handy koppeln | ✅ |
 
 ## Community
 

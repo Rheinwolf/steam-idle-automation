@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Toegevoegd – Een telefoon kan een andere telefoon koppelen
+- **Niemand hoeft bij de pc te zitten:** een telefoon met beheerdersrechten toont een QR-code onder *Telefoons beheren → Nog een telefoon koppelen*. De andere telefoon scant hem, of je stuurt hem als link. Dat werkt overal vandaan, via je eigen Cloudflare-postbus.
+- **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
+- **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
+
 ## [5.2.5] – 2026-12-26
 
 ### Toegevoegd – Telefoon-app: Android-telefoons tonen hun model

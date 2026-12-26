@@ -12,6 +12,8 @@ import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Day
+import io.github.rheinwolf.steamidle.remote.core.Fleet
+import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Letter
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
@@ -176,6 +178,12 @@ class CoreTest {
         assertEquals(RelayWay("https://sia.example.workers.dev", a, i), Pairing.parse(" https://sia.example.workers.dev/#a=$a&i=$i ")!!.invite)
         assertNull(t.invite)
         for (bad in listOf("http://sia.example/#a=$a&i=$i", "https://me@sia.example/#a=$a&i=$i", "https://sia.example/#a=$a&i=short", "https://sia.example/#i=$i")) assertNull(Pairing.parse(bad))
+    }
+
+    @Test fun invitations() {
+        val f = Fleet(JSONObject("""{"phones": [], "invite": {"why": "", "link": "https://b/#a=1", "role": "read", "until": 5, "left": 2, "minutes": 10, "count": 2}}"""))
+        assertEquals(Invitation("", "https://b/#a=1", "read", 5, 2, 10, 2), f.invite)
+        assertEquals(null, Fleet(JSONObject("{}")).invite) // a PC before v5.2.6
     }
 
     @Test fun qrCodes() {

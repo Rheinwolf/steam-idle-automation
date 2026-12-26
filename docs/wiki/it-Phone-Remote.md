@@ -269,6 +269,12 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 - **La VPN viene chiamata per nome:** se il PC non risponde e una VPN è attiva, l'app lo dice e spiega cosa aiuta, invece di un semplice «non raggiungibile».
 - **Cosa serve:** la cassetta postale nel tuo account Cloudflare. Se la tua è troppo vecchia e va configurata di nuovo, te lo dice il PC.
 
+### Un telefono può abbinarne un altro (5.2.6)
+
+- **Nessuno deve essere al PC:** un telefono amministratore mostra un codice QR in *Gestisci telefoni → Associa un altro telefono*. L'altro telefono lo scansiona, oppure glielo mandi come link. Funziona da ovunque, tramite la tua casella Cloudflare.
+- **Decidi tu cosa può fare quello nuovo:** solo guardare o controllare, per quanto vale il codice QR e quanti telefoni fa entrare. Non crea mai un amministratore; lo fai dopo nell'elenco. Se il telefono che invita perde i diritti di amministratore, il suo codice QR non vale più da subito.
+- **Cosa serve:** questa versione sul PC e sul telefono amministratore, più la casella. Il nuovo telefono richiede la versione 5.1.0 o successiva.
+
 ### L'altra strada: Tailscale (VPN)
 
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.

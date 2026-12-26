@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from steam_idle.i18n_phones import PHONE_TEXTS  # noqa: E402
 
 PHONE = ROOT / "mobile" / "shared" / "strings"
-ORDER = ("name", "time", "way")         # {name} is always alone, {time} comes before {way}
+ORDER = ("name", "time", "way", "n")    # {name} is always alone, {time} comes before {way} and {n}
 
 
 def for_phones(text: str) -> str:

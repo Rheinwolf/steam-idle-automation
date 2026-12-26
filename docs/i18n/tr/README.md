@@ -462,6 +462,7 @@ steam-idle serve playtime
 | 5.2.3 | İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri | ✅ |
 | 5.2.4 | Tuzak teli: ne kadar eksik, neden ve nasıl düzelir | ✅ |
 | 5.2.5 | Telefon uygulaması: Android telefonlar modelini gösteriyor | ✅ |
+| 5.2.6 | Bir telefon başka bir telefonu eşleyebilir | ✅ |
 
 ## Topluluk
 

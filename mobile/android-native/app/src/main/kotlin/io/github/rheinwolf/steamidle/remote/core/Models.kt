@@ -117,6 +117,16 @@ data class Paired(val id: String, val name: String, val facts: String, val role:
     )
 }
 
+/** The QR code with which an admin phone lets another one in (v5.2.6); [link] is empty while there is none, [why] says why there can be none. */
+data class Invitation(val why: String, val link: String, val role: String, val until: Long, val left: Int, val minutes: Int, val count: Int) {
+    constructor(j: JSONObject) : this(j.text("why"), j.text("link"), j.text("role").ifEmpty { "control" }, j.optLong("until"), j.optInt("left"), j.optInt("minutes", 10), j.optInt("count", 1))
+}
+
+/** [shared]: everybody who comes in with the shared pairing code, null while nobody does. [invite]: null on a PC before v5.2.6. */
+data class Fleet(val phones: List<Paired>, val shared: Paired?, val invite: Invitation?) {
+    constructor(j: JSONObject) : this(j.list("phones").map(::Paired), Paired(j.obj("shared")).takeIf { it.seen > 0 }, j.optJSONObject("invite")?.let(::Invitation))
+}
+
 data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,

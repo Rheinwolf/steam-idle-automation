@@ -269,6 +269,12 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 - **The VPN is called by its name:** when the PC does not answer and a VPN is on, the phone app now says so and tells you what helps, instead of only “not reachable”.
 - **What it needs:** the mailbox in your own Cloudflare account. The PC tells you if yours is too old and has to be set up once more.
 
+### A phone can bring in another phone (5.2.6)
+
+- **Nobody has to be at the PC:** a phone that is an admin shows a QR code under *Manage phones → Pair another phone*. The other phone scans it, or you send it as a link. It works from anywhere, through your own Cloudflare mailbox.
+- **You decide what the new one may do:** look only or control, how long the QR code is valid and how many phones it lets in. It never makes an admin; you do that afterwards in the list. If the inviting phone loses its admin rights, its QR code is void at once.
+- **What it needs:** this version on the PC and on the admin phone, and the mailbox. The new phone needs version 5.1.0 or later.
+
 ### The other way: Tailscale (VPN)
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.

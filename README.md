@@ -472,6 +472,7 @@ steam-idle serve playtime
 | 5.2.3 | Tick off internet outages, look them up later, and see all IP addresses | ✅ |
 | 5.2.4 | Tripwire: how much is missing, why, and how to fix it | ✅ |
 | 5.2.5 | Phone app: Android phones show their model | ✅ |
+| 5.2.6 | A phone can bring in another phone | ✅ |
 
 ## For developers
 

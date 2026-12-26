@@ -531,27 +531,6 @@ live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
-fleet_role_read	閲覧のみ
-fleet_role_control	操作
-fleet_role_admin	管理者
-fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
-fleet_shared	ブラウザーまたは古いアプリ（共通コード）
-fleet_seen	最終確認 %1$s · %2$s
-fleet_never	まだ確認されていません
-fleet_rename	名前を変更
-fleet_name	このスマホの名前
-fleet_remove	登録解除
-fleet_remove_ask	%1$s の登録を解除しますか？外出先でもすぐに使えなくなります。ほかのスマホはそのままです。ペアリングコードが変わるため、ブラウザーと古いアプリには新しいコードが必要です。
-fleet_shared_ask	共通コードを更新しますか？ブラウザーと古いアプリには新しいコードが必要になります。自分の鍵を持つスマホはそのままです。
-fleet_removed	%1$s の登録を解除しました。
-fleet_admin_ask	%1$s を管理者にしますか？ほかのスマホの登録解除や権限の変更ができるようになります。
-fleet_way_home	Wi-Fi（自宅）
-fleet_way_other	別のネットワーク
-fleet_out_title	このスマホは登録解除されました
-fleet_out_text	%1$s はこのスマホを受け付けなくなりました。故障ではありません。いつでも再ペアリングするか、ここで PC を削除できます。
-fleet_title	スマホの管理
-fleet_mine	このスマホの権限
-fleet_me	このスマホ
 ch_title	メッセンジャー
 ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
 ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
@@ -623,61 +602,6 @@ ch_day_1	1 日
 ch_shut	キーチェーンが今、チャットの鍵を渡していません。iPhone のロックを解除して、アプリを開き直してください。何も失われていません。
 chat_shots	チャットのスクリーンショットを禁止
 chat_shade	アプリ切り替え画面でチャットを隠す
-net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
-net_state_offline	%s 前からオフライン。ゲームは動いています。
-net_good	PC はオフラインでしたが、問題ありません
-net_good_sub	ゲームは気づきもしませんでした。
-net_partly	PC のオフライン中に Steam が一部を取りこぼしました
-net_partly_sub	Steam は見逃しましたが、アプリは見ていました。
-net_unsure	PC のオフライン中について Steam から返答がありません
-net_unsure_sub	すべては確認できませんでした。
-net_off_for	オフライン %s
-net_li_games	動き続けたゲーム：%s
-net_li_time_ok	プレイ時間は Steam に届きました
-net_li_time_wait	Steam がまだ反映していないゲーム：%s
-net_li_time_missing	届かなかったプレイ時間（分）：%s
-net_li_time_unsure	プレイ時間を確認できないゲーム：%s
-net_li_time_short	短すぎてプレイ時間は測れません
-net_li_time_nokey	プレイ時間は未確認：Steam Web API キーがありません
-net_li_ach_ok	届いた実績：%s
-net_li_ach_wait	まだ届いていない実績：%s
-net_li_ach_missing	届かなかった実績：%s
-net_li_ach_unsure	確認できない実績：%s
-net_li_catch_up	足りない分はアプリが取り戻します
-net_li_free	Free Packages は待機後に再開しました
-net_close	了解
-net_checking	PC はオフラインでした。Steam と照合中…
-net_title	インターネットの切断
-net_group	インターネットと IP アドレス
-net_read	既読にする
-net_hist	これまでの切断
-net_hist_none	切断の記録はまだありません。
-net_hist_count	切断回数
-net_hist_total	切断時間の合計
-net_hist_long	最長
-net_hist_off	PC は現在何も記録していません。スイッチは PC プログラムの設定の「キャッシュ」にあります。
-net_hist_all	すべて表示
-net_res_good	すべて届いた
-net_res_partly	一部が不足
-net_res_unsure	確認できず
-net_res_checking	照合中
-net_ip_title	IP アドレス
-net_ip_pc	PC
-net_ip_phone	このスマホ
-net_ip_wifi	Wi-Fi
-net_ip_lan	有線 LAN
-net_ip_home	ホームネットワーク
-net_ip_mobile	モバイル通信
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	その他のアダプター
-net_ip_public	インターネット上
-net_ip_hint	「インターネット上」はウェブサイトから見えるアドレスです。VPN を使うと、自分の回線ではなく VPN サーバーのものになります。ほかのアドレスは自分のネットワーク内だけで有効です。タップするとコピーします。
-net_ip_none	見つかりません
-net_ip_copied	アドレスをコピーしました
-net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
-net_ip_share	このスマホのアドレスを PC に表示する
-net_old_pc	これには PC プログラム v5.2.3 以降が必要です。
 boom_name	自爆モード
 boom_warning	警告！このモードはライブラリ全体を同時に起動します！！（あなたの場合：%1$s本）
 boom_text	これはシミュレーションではありません。プレイ時間は記録されるかもしれませんが、PCがフリーズしたりブルースクリーンで落ちたりする可能性があります。開始する前にすべて保存し、他のプログラムを閉じてください。
@@ -809,6 +733,93 @@ tw_fixed_wait	Steam を待っています
 tw_unknown	確認できません（Steam が数字を出しません）：%s
 tw_wait_hint	Steam の反映は遅く、まとめて届きます。そのため %s 増えなかったときに初めて警告します。
 tw_check	今すぐ確認
+fleet_role_read	閲覧のみ
+fleet_role_control	操作
+fleet_role_admin	管理者
+fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
+fleet_shared	ブラウザーまたは古いアプリ（共通コード）
+fleet_seen	最終確認 %1$s · %2$s
+fleet_never	まだ確認されていません
+fleet_rename	名前を変更
+fleet_name	このスマホの名前
+fleet_remove	登録解除
+fleet_remove_ask	%1$s の登録を解除しますか？外出先でもすぐに使えなくなります。ほかのスマホはそのままです。ペアリングコードが変わるため、ブラウザーと古いアプリには新しいコードが必要です。
+fleet_shared_ask	共通コードを更新しますか？ブラウザーと古いアプリには新しいコードが必要になります。自分の鍵を持つスマホはそのままです。
+fleet_removed	%1$s の登録を解除しました。
+fleet_admin_ask	%1$s を管理者にしますか？ほかのスマホの登録解除や権限の変更ができるようになります。
+fleet_way_home	Wi-Fi（自宅）
+fleet_way_other	別のネットワーク
+fleet_add_left	%1$s まで有効。あと %2$s 台ペアリングできます。
+fleet_add_used	スマホをペアリングしました。この QR コードではもう誰も入れません。
+fleet_add_end	この QR コードを無効にする
+fleet_out_title	このスマホは登録解除されました
+fleet_out_text	%1$s はこのスマホを受け付けなくなりました。故障ではありません。いつでも再ペアリングするか、ここで PC を削除できます。
+fleet_title	スマホの管理
+fleet_mine	このスマホの権限
+fleet_me	このスマホ
+fleet_add	別のスマホをペアリング
+fleet_add_hint	このスマホで、別のスマホを入れる QR コードを作成します。Cloudflare の郵便受けを通るので、どこからでも使えます。PC の前に誰かがいる必要はありません。新しいスマホは、あとで下のリストから管理者にできます。
+fleet_add_scan	もう 1 台のスマホで：このアプリを開き、「PC を追加」をタップして、この QR コードを読み取ってください。そばにない場合はリンクを送り、同じ画面に貼り付けてもらいます。スマホを中に入れるコードなので、信頼できる人にだけ渡してください。
+fleet_add_role	新しいスマホの権限
+fleet_add_minutes	有効時間（分）
+fleet_add_count	入れる台数
+fleet_add_go	QR コードを作成
+fleet_add_send	リンクを送る
+net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
+net_state_offline	%s 前からオフライン。ゲームは動いています。
+net_good	PC はオフラインでしたが、問題ありません
+net_good_sub	ゲームは気づきもしませんでした。
+net_partly	PC のオフライン中に Steam が一部を取りこぼしました
+net_partly_sub	Steam は見逃しましたが、アプリは見ていました。
+net_unsure	PC のオフライン中について Steam から返答がありません
+net_unsure_sub	すべては確認できませんでした。
+net_off_for	オフライン %s
+net_li_games	動き続けたゲーム：%s
+net_li_time_ok	プレイ時間は Steam に届きました
+net_li_time_wait	Steam がまだ反映していないゲーム：%s
+net_li_time_missing	届かなかったプレイ時間（分）：%s
+net_li_time_unsure	プレイ時間を確認できないゲーム：%s
+net_li_time_short	短すぎてプレイ時間は測れません
+net_li_time_nokey	プレイ時間は未確認：Steam Web API キーがありません
+net_li_ach_ok	届いた実績：%s
+net_li_ach_wait	まだ届いていない実績：%s
+net_li_ach_missing	届かなかった実績：%s
+net_li_ach_unsure	確認できない実績：%s
+net_li_catch_up	足りない分はアプリが取り戻します
+net_li_free	Free Packages は待機後に再開しました
+net_close	了解
+net_checking	PC はオフラインでした。Steam と照合中…
+net_title	インターネットの切断
+net_group	インターネットと IP アドレス
+net_read	既読にする
+net_hist	これまでの切断
+net_hist_none	切断の記録はまだありません。
+net_hist_count	切断回数
+net_hist_total	切断時間の合計
+net_hist_long	最長
+net_hist_off	PC は現在何も記録していません。スイッチは PC プログラムの設定の「キャッシュ」にあります。
+net_hist_all	すべて表示
+net_res_good	すべて届いた
+net_res_partly	一部が不足
+net_res_unsure	確認できず
+net_res_checking	照合中
+net_ip_title	IP アドレス
+net_ip_pc	PC
+net_ip_phone	このスマホ
+net_ip_wifi	Wi-Fi
+net_ip_lan	有線 LAN
+net_ip_home	ホームネットワーク
+net_ip_mobile	モバイル通信
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	その他のアダプター
+net_ip_public	インターネット上
+net_ip_hint	「インターネット上」はウェブサイトから見えるアドレスです。VPN を使うと、自分の回線ではなく VPN サーバーのものになります。ほかのアドレスは自分のネットワーク内だけで有効です。タップするとコピーします。
+net_ip_none	見つかりません
+net_ip_copied	アドレスをコピーしました
+net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
+net_ip_share	このスマホのアドレスを PC に表示する
+net_old_pc	これには PC プログラム v5.2.3 以降が必要です。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）
