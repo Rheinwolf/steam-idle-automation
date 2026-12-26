@@ -467,6 +467,7 @@ steam-idle serve playtime
 | 5.2.4 | Stolperdraht: wie viel fehlt, warum, und was hilft | ✅ |
 | 5.2.5 | Handy-App: Android-Handys zeigen ihr Modell | ✅ |
 | 5.2.6 | Ein Handy kann ein weiteres Handy koppeln | ✅ |
+| 5.2.8 | Android-App: Demo ohne PC, bereit für Google Play | ✅ |
 
 ## Community
 

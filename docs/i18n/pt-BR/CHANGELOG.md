@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Novo – App Android: experimente sem PC
+- **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.
+- **O que o app faz, em um só lugar:** No fim das configurações do app você encontra agora para que ele serve, o que dizem as regras da Steam, a política de privacidade e o código-fonte.
+- **Pronto para o Google Play:** Cada versão agora também traz o arquivo para a loja (`Google-Play.aab`). O app dentro dele não tem atualização própria, porque lá o Google Play cuida disso. O app do GitHub continua se atualizando sozinho.
+
 ## [5.2.6] – 2026-12-26
 
 ### Adicionado – Um celular pode conectar outro celular

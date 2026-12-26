@@ -680,23 +680,30 @@ jobs:
           fi
           # v3.7.1: Maven Central / the Gradle plugin portal answer HTTP 429 now and then –
           # try again after a pause instead of failing the whole release
-          for try in 1 2 3; do
-            if ./gradlew :app:assembleRelease --no-configuration-cache --console=plain; then
-              break
-            fi
-            if [ "$try" = 3 ]; then exit 1; fi
-            echo "::warning::APK build failed (try $try), waiting $((try * 60)) s before the next try"
-            sleep $((try * 60))
-          done
+          build() {
+            for try in 1 2 3; do
+              if ./gradlew "$@" --no-configuration-cache --console=plain; then return; fi
+              if [ "$try" = 3 ]; then exit 1; fi
+              echo "::warning::Android build failed (try $try), waiting $((try * 60)) s before the next try"
+              sleep $((try * 60))
+            done
+          }
+          build :app:assembleRelease
           mkdir -p ../../dist
           cp app/build/outputs/apk/release/app-release.apk "../../dist/SteamIdleAutomation-v$v-Android.apk"
+          # v5.2.8: the same app for Google Play, without the updater of its own (docs/GOOGLE-PLAY.md). Google takes it only with a real key.
+          if [ -n "$SIA_ANDROID_KEYSTORE_B64" ]; then
+            build :app:bundleRelease -Psia.store=true
+            cp app/build/outputs/bundle/release/app-release.aab "../../dist/SteamIdleAutomation-v$v-Google-Play.aab"
+          fi
 
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Android.apk" --clobber
+          gh release upload "$tag" dist/SteamIdleAutomation-*-Android.apk --clobber
+          if ls dist/*-Google-Play.aab; then gh release upload "$tag" dist/*-Google-Play.aab --clobber; fi
 
   pack-portables-windows:
     needs: [release, build-windows, build-windows-arm64]

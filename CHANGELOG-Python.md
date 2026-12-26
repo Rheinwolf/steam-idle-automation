@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.2.8] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [5.2.6] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

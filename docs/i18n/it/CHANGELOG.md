@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Novità – App Android: provarla senza PC
+- **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.
+- **Cosa fa l'app, in un solo posto:** In fondo alle impostazioni dell'app trovi ora a cosa serve, cosa dicono le regole di Steam, l'informativa sulla privacy e il codice sorgente.
+- **Pronta per Google Play:** Ogni versione contiene ora anche il file per lo store (`Google-Play.aab`). L'app al suo interno non ha un aggiornamento proprio, perché lì ci pensa Google Play. L'app da GitHub continua ad aggiornarsi da sola.
+
 ## [5.2.6] – 2026-12-26
 
 ### Aggiunto – Un telefono può abbinarne un altro

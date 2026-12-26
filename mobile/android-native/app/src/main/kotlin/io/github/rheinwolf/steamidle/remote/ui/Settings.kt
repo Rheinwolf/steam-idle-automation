@@ -54,6 +54,9 @@ import kotlinx.coroutines.launch
 private val side = Modifier.padding(horizontal = 16.dp)
 private val gap = Arrangement.spacedBy(16.dp)
 
+private const val SOURCE = "https://github.com/Rheinwolf/steam-idle-automation"
+private const val PRIVACY = "$SOURCE/blob/main/docs/PRIVACY-Android.md"
+
 /** All paired PCs. */
 @Composable
 fun PcsPage(m: AppModel, padding: PaddingValues) {
@@ -64,13 +67,14 @@ fun PcsPage(m: AppModel, padding: PaddingValues) {
             val c = MaterialTheme.colorScheme
             Badge(R.drawable.ic_computer, MaterialShapes.Cookie12Sided, c.primaryContainer, c.onPrimaryContainer, 160.dp)
             Text(t(if (m.oldApp) "pair_again" else "pcs_empty"), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+            OutlinedButton(m::openDemo, shapes = ButtonDefaults.shapes()) { Text(t("ios_demo_start")) }
         }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
         item {
             Rows {
                 for (pc in shown + if (all) hidden else emptyList())
-                    row(pc.name, listOf("${pc.program} v${pc.version}".trim(), "${pc.host}:${pc.port}").joinToString(" · "), R.drawable.ic_computer) { m.open(pc.id) }
+                    row(pc.name, listOf("${pc.program} v${pc.version}".trim(), pc.address).joinToString(" · "), R.drawable.ic_computer) { m.open(pc.id) }
             }
         }
         if (hidden.isNotEmpty()) item {
@@ -85,7 +89,7 @@ fun PcsPage(m: AppModel, padding: PaddingValues) {
 /** Settings of the app itself. */
 @Composable
 fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
-    val p = m.prefs
+    val p = m.prefs; val context = LocalContext.current
     fun put(new: Prefs) = m.set(new)
     var naming by remember { mutableStateOf(false) }
     var system by remember { mutableStateOf(ThisPhone.system) }
@@ -148,10 +152,18 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         if (m.pcs.size > 1 && p.overview) item {
             Rows(t("shown_title")) {
                 note(t("shown_hint"))
-                m.pcs.forEach { pc -> switch(pc.name, pc.id !in p.hidden, "${pc.host}:${pc.port}") { on -> put(p.copy(hidden = if (on) p.hidden - pc.id else p.hidden + pc.id)) } }
+                m.pcs.forEach { pc -> switch(pc.name, pc.id !in p.hidden, pc.address) { on -> put(p.copy(hidden = if (on) p.hidden - pc.id else p.hidden + pc.id)) } }
             }
         }
         item { if (BuildConfig.UPDATER) UpdateSettings(m, open) else Rows { version(open) } }
+        item {
+            Rows(t("about")) {
+                note(t("ios_what_text")); note(t("ios_terms_text")); note(t("ios_not_valve"))
+                row(t("ios_demo_start"), t("ios_demo_hint"), R.drawable.ic_play_arrow) { m.openDemo() }
+                row(t("ios_privacy"), icon = R.drawable.ic_verified_user) { context.go(PRIVACY) }
+                row(t("ios_source"), icon = R.drawable.ic_terminal) { context.go(SOURCE) }
+            }
+        }
     }
 }
 
@@ -194,16 +206,16 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         if (m.has("push") && m.can("push_on")) item { Push(m) }
         item {
             Rows(t("about")) {
-                row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.host}:${pc.port}", R.drawable.ic_computer, end = 0) { }
+                row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.address}", R.drawable.ic_computer, end = 0) { }
                 m.reach?.let { note(t("via_now", it.label)) }
                 row(t("net_group"), icon = R.drawable.ic_network_ping) { open(Page.Internet) }
-                if (pc.encrypted) note("🔒 ${t("enc_on")} · ${Pairing.pretty(pc.fp, 4)}") else note(t("enc_off"), warn = true)
+                if (!pc.demo) if (pc.encrypted) note("🔒 ${t("enc_on")} · ${Pairing.pretty(pc.fp, 4)}") else note(t("enc_off"), warn = true)
                 version(open, new)
             }
         }
         if (!m.prefs.overview) item { // the overview is switched off: its list lives here
             Rows(t("pcs_title")) {
-                m.pcs.forEach { row(it.name, "${it.host}:${it.port}", R.drawable.ic_computer, end = if (it.id == pc.id) R.drawable.ic_check else 0) { if (it.id != pc.id) m.open(it.id) } }
+                m.pcs.forEach { row(it.name, it.address, R.drawable.ic_computer, end = if (it.id == pc.id) R.drawable.ic_check else 0) { if (it.id != pc.id) m.open(it.id) } }
                 row(t("add_pc"), icon = R.drawable.ic_add, end = 0) { open(Page.Pair) }
             }
         }

@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Nieuw – Android-app: uitproberen zonder pc
+- **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.
+- **Wat de app doet, op één plek:** Helemaal onderaan de app-instellingen staat nu waar de app voor is, wat de regels van Steam erover zeggen, het privacybeleid en de broncode.
+- **Klaar voor Google Play:** Elke release bevat nu ook het bestand voor de winkel (`Google-Play.aab`). De app daarin werkt zichzelf niet bij, omdat Google Play dat daar doet. De app van GitHub blijft zichzelf bijwerken.
+
 ## [5.2.6] – 2026-12-26
 
 ### Toegevoegd – Een telefoon kan een andere telefoon koppelen

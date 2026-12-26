@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Nowość – Aplikacja na Androida: wypróbuj bez komputera
+- **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.
+- **Co robi aplikacja, w jednym miejscu:** Na samym dole ustawień aplikacji jest teraz informacja, do czego służy, co mówią o tym zasady Steam, polityka prywatności i kod źródłowy.
+- **Gotowa na Google Play:** Każde wydanie zawiera teraz także plik dla sklepu (`Google-Play.aab`). Aplikacja w nim nie aktualizuje się sama, bo tam robi to Google Play. Aplikacja z GitHuba nadal aktualizuje się sama.
+
 ## [5.2.6] – 2026-12-26
 
 ### Dodano – Telefon może sparować kolejny telefon

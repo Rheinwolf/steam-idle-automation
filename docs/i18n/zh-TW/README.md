@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | 絆線：少了多少、為什麼、怎麼修復 | ✅ |
 | 5.2.5 | 手機 App：Android 手機顯示自己的型號 | ✅ |
 | 5.2.6 | 手機可以配對另一支手機 | ✅ |
+| 5.2.8 | Android App：不需電腦的示範，已為 Google Play 準備就緒 | ✅ |
 
 ## 社群
 

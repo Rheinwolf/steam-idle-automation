@@ -134,6 +134,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
 - **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
 
+## Aplikacja na Androida: wypróbuj bez komputera (5.2.8)
+
+- **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.
+- **Co robi aplikacja, w jednym miejscu:** Na samym dole ustawień aplikacji jest teraz informacja, do czego służy, co mówią o tym zasady Steam, polityka prywatności i kod źródłowy.
+- **Gotowa na Google Play:** Każde wydanie zawiera teraz także plik dla sklepu (`Google-Play.aab`). Aplikacja w nim nie aktualizuje się sama, bo tam robi to Google Play. Aplikacja z GitHuba nadal aktualizuje się sama.
+
 ## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (4.9.5)
 
 - **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.

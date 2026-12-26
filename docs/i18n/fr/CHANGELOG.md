@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Nouveau – App Android : l'essayer sans PC
+- **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.
+- **Ce que fait l'app, au même endroit:** Tout en bas des réglages de l'app se trouvent maintenant l'utilité de l'app, ce qu'en disent les règles de Steam, la politique de confidentialité et le code source.
+- **Prête pour Google Play:** Chaque version contient désormais aussi le fichier pour la boutique (`Google-Play.aab`). L'app qu'il contient n'a pas de mise à jour intégrée, car Google Play s'en charge. L'app de GitHub continue à se mettre à jour elle-même.
+
 ## [5.2.6] – 2026-12-26
 
 ### Ajouté – Un téléphone peut en associer un autre

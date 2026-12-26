@@ -194,7 +194,7 @@ esac
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         self.assertLess(script.index("-All-Files.zip\" --clobber"), script.index("-X DELETE"))
         for kept in ("*-Windows-Setup.exe", "*-Linux-Setup.run", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
-                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb", "*-Steam-Deck.zip",
+                     "*-Android.apk", "*-Google-Play.aab", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb", "*-Steam-Deck.zip",
                      "*-Browser-Extension.zip"):
             self.assertIn(kept, script)
         repack = (WORKFLOW.parent / "repack-release.yml").read_text(encoding="utf-8")
@@ -212,6 +212,18 @@ esac
         self.assertIn("run: python3 packaging/steam_deck.py\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Steam-Deck.zip"), 1)
         self.assertIn("-Steam-Deck.zip\">", release_notes.downloads("1.2.3", "o/r"))
+
+    def test_google_play_file_in_every_release(self):
+        """v5.2.8: the same phone app without its own updater, for Google Play."""
+        self.assertIn("build :app:bundleRelease -Psia.store=true\n", self.text)
+        self.assertIn("gh release upload \"$tag\" dist/*-Google-Play.aab --clobber", self.text)
+        root = WORKFLOW.parents[2]
+        app = root / "mobile" / "android-native" / "app" / "src"
+        forbidden = ("REQUEST_INSTALL_PACKAGES", "REQUEST_DELETE_PACKAGES", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS")
+        for word in forbidden:
+            self.assertNotIn(word, (app / "main" / "AndroidManifest.xml").read_text(encoding="utf-8"))
+            self.assertIn(word, (app / "updater" / "AndroidManifest.xml").read_text(encoding="utf-8"))
+        self.assertTrue((root / "docs" / "PRIVACY-Android.md").is_file())  # the app and Google Play link it
 
     def test_browser_extension_in_every_release(self):
         """v5.1.6: both variants in one ZIP, attached with its own link."""

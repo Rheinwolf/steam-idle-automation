@@ -1,0 +1,443 @@
+package io.github.rheinwolf.steamidle.remote.core
+
+import android.os.Build
+import io.github.rheinwolf.steamidle.remote.BuildConfig
+import kotlinx.coroutines.delay
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.GregorianCalendar
+import java.util.Locale
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.round
+
+private fun j(vararg all: Pair<String, Any?>) = JSONObject().apply { for ((k, v) in all) put(k, plain(v)) }
+private fun plain(v: Any?): Any = when (v) { null -> JSONObject.NULL; is Collection<*> -> JSONArray(v.map(::plain)); else -> v }
+private fun Boolean.n(yes: Int) = if (this) yes else 0
+
+/**
+ * The demo: a PC that only exists inside the app. It answers the same questions as a real PC (docs/REMOTE_API.md) with
+ * invented games, so everybody, Google's reviewers too, can try every page without the PC program. It is openly offered
+ * on the first page and in the settings, and a banner says "Demo". Nothing leaves the phone.
+ * iPhone: `mobile/ios-native/SIARemote/Core/Demo.swift`; a new question has to be answered in both.
+ */
+class Demo(private val clock: () -> Long = System::currentTimeMillis) {
+    companion object {
+        const val ID = "demo"
+        /** ".invalid" can never be a real address (RFC 2606): even a mistake could not reach anybody. */
+        const val HOST = "demo.invalid"
+        /** The invented games start here; real Steam AppIDs end far below. Steam is never asked for their pictures. */
+        private const val FIRST = 900_000_001
+        fun isDemo(appid: Int) = appid >= FIRST
+        val one by lazy { Demo() }
+
+        fun pc() = Pc(
+            ID, HOST, 1, "DEMO", t("ios_demo_pc"), app = "python", os = "Windows 11", version = BuildConfig.VERSION_NAME, notify = false, offlineAlarm = false,
+            phone = "me", // the messenger only talks to phones the PC knows by name
+        )
+
+        /** Invented addresses: 203.0.113.x belongs to nobody (RFC 5737). */
+        val addresses = listOf(Address("192.168.178.31", "wifi", "wlan0"))
+        val public = PublicAddress("203.0.113.20", "DE")
+
+        private const val BLOCK = 45 // MB for each started game
+        private const val GOAL = 26.0
+    }
+
+    private class Row(val appid: Int, val name: String, var hours: Double, val ach: Int, val total: Int, var picked: Boolean = true) { val done get() = hours >= GOAL }
+
+    /** Name, hours, unlocked achievements and all achievements (-1 = the game has none). */
+    private val rows = listOf(
+        Row(FIRST, "Potato Farmer 2077", 11.2, 12, 40), Row(FIRST + 1, "Dungeons & Deadlines", 24.6, 31, 50), Row(FIRST + 2, "Goat Accountant", 3.4, 4, 25),
+        Row(FIRST + 3, "Submarine Barista", 17.9, 9, 30), Row(FIRST + 4, "Lost in Laundry", 8.0, 0, 12), Row(FIRST + 5, "Space Snail Racing", 1.5, 2, 60),
+        Row(FIRST + 6, "Medieval Tax Office", GOAL, 45, 45), Row(FIRST + 7, "Zen Traffic Jam", GOAL, 18, 20), Row(FIRST + 8, "Ghosts Need Naps", 0.0, 0, -1),
+        Row(FIRST + 9, "Castle of Cables", 5.7, 7, 35), Row(FIRST + 10, "The Last Spreadsheet", 13.1, 20, 100), Row(FIRST + 11, "Penguin Parking", 0.4, 1, 15),
+    )
+    private var playtimeOn = true
+    private var achievementsOn = false
+    private var freeOn = false
+    private var slots = 4
+    private var last = clock()
+    private val began = clock() / 1000
+    private var boomKey: Pair<String, Long>? = null
+    private var boomSince = 0L
+    private val now get() = clock() / 1000
+
+    /** Answers like the PC, which may take up to [wait] seconds until there is something new. An unknown address gets the same "not found" an older PC would send. */
+    suspend fun answer(method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, wait: Int = 0): JSONObject {
+        var got = once(method, path, query, body)
+        repeat(wait * 4) {
+            if (got.optJSONArray(if (path == "log") "lines" else "events")?.length() != 0) return got
+            delay(250)
+            got = once(method, path, query, body)
+        }
+        return got.also { if (wait > 0) it.put("wait", wait) }
+    }
+
+    /** As text and back, like over a real line: nobody outside holds a piece of the demo. */
+    @Synchronized private fun once(method: String, path: String, query: Map<String, String>, body: JSONObject?) = JSONObject(reply(method, path, query, body).toString())
+
+    private fun reply(method: String, path: String, query: Map<String, String>, body: JSONObject?): JSONObject {
+        advance()
+        val post = method == "POST"; val b = body ?: JSONObject()
+        fun q(name: String) = query[name].orEmpty()
+        fun n(name: String, other: Int = 0) = q(name).toIntOrNull() ?: other
+        return when (path) {
+            "ping" -> j("ok" to true, "app" to "python", "version" to BuildConfig.VERSION_NAME, "api" to 1, "name" to t("ios_demo_pc"), "tls" to true, "capabilities" to can)
+            "status" -> status()
+            "phones" -> if (post) managed(b) else j("ok" to true, "phones" to phones, "invite" to invitation)
+            "games" -> games(q("list"), q("filter"), q("q"), n("offset"), n("limit", 50))
+            "log" -> log(n("n", 150), q("after").toIntOrNull())
+            "details" -> details()
+            "game" -> game(n("appid"))
+            "review" -> review(n("year"))
+            "achievements" -> achievements(n("appid"))
+            "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
+            "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
+            "net" -> if (post) j("ok" to true) else net(n("limit", 100))
+            "chat/people", "chat/hello", "chat/box", "chat/send", "chat/got" -> office.answer(path.removePrefix("chat/"), b, phones)
+            "action" -> if (post) act(b.text("action"), b) else missing()
+            else -> missing()
+        }
+    }
+
+    private fun missing(): Nothing = throw Refused(404, "not found")
+    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom") + listOf(
+        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen",
+    ).map { "action:$it" }
+
+    // ---- the games ----
+    /** The demo clock: one real second counts as one minute, so that something moves on the screen. */
+    private fun advance() {
+        val t = clock(); val hours = ((t - last) / 60_000.0).coerceIn(0.0, 1.0)
+        last = t
+        running().forEach { it.hours = minOf(GOAL, it.hours + hours) }
+    }
+
+    private fun running() = if (playtimeOn) rows.filter { it.picked && !it.done }.take(slots) else emptyList()
+
+    private fun json(r: Row, on: List<Row>) = j(
+        "appid" to r.appid, "name" to r.name, "mode" to "playtime", "state" to if (r.done) "done" else if (r in on) "running" else "queued", "hours" to round(r.hours * 10) / 10,
+        "target_hours" to GOAL, "progress" to r.hours / GOAL, "ach_unlocked" to r.ach, "ach_total" to r.total,
+    )
+
+    private fun status(): JSONObject {
+        val on = running(); val done = rows.count { it.done }; val ach = rows.filter { it.total > 0 }
+        return j(
+            "ok" to true, "api" to 1, "app" to "Desktop app (Windows 11)", "os" to "Windows 11", "version" to BuildConfig.VERSION_NAME, "host" to t("ios_demo_pc"), "time" to now,
+            "library" to j("total" to rows.size, "loading" to false, "source" to "Demo"),
+            "playtime" to j(
+                "running" to playtimeOn, "standby" to false, "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
+                "progress" to done.toDouble() / rows.size, "eta" to "${ceil(rows.sumOf { GOAL - it.hours } / slots).toInt()} h", "eta_sub" to "",
+            ),
+            "achievements" to j(
+                "running" to achievementsOn, "standby" to false, "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
+                "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
+            ),
+            "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
+            "active" to on.map { json(it, on) }, "me" to j("id" to "me", "role" to phones[0].text("role")), "boom" to boom(),
+        )
+    }
+
+    private fun games(list: String, filter: String, query: String, offset: Int, limit: Int): JSONObject {
+        val on = running()
+        val items = rows.mapIndexed { i, r ->
+            when (list) {
+                "achievements" -> json(r, on).put("mode", list).put("state", if (r.total < 0) "skipped" else if (r.ach >= r.total) "done" else "open")
+                "free" -> j("appid" to r.appid, "subid" to r.appid + 1000, "name" to r.name, "mode" to "free", "state" to listOf("waiting", "claimed", "claimed", "skipped")[i % 4], "detail" to "")
+                else -> json(r, on)
+            }
+        }.filter {
+            val state = it.text("state")
+            (filter.isEmpty() || filter == "all" || state == filter || filter == "open" && state in setOf("running", "queued")) && it.text("name").contains(query, true)
+        }
+        return j("ok" to true, "total" to items.size, "offset" to offset, "items" to items.drop(maxOf(0, offset)).take(maxOf(0, limit)))
+    }
+
+    private fun row(appid: Int) = rows.firstOrNull { it.appid == appid } ?: missing()
+
+    private fun game(appid: Int): JSONObject {
+        val r = row(appid); val on = running()
+        val play = json(r, on)
+        if (r in on) play.put("run", j("elapsed" to 5400, "remaining" to ((GOAL - r.hours) * 3600).toInt(), "unlocked_now" to 0))
+        return j(
+            "ok" to true, "appid" to appid, "name" to r.name, "kind" to "game", "hours" to r.hours, "recent_hours" to r.hours / 2, "playtime" to play,
+            "price" to j("currency" to "EUR", "free" to false, "regular" to 19.99, "current" to 9.99, "lowest" to 4.99, "chosen" to 9.99, "per_hour" to 9.99 / maxOf(1.0, r.hours), "target_hours" to GOAL),
+            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42),
+        ).apply { if (r.total > 0) put("achievements", json(r, on).put("mode", "achievements").put("state", if (r.ach >= r.total) "done" else "open").put("protected", 0)) }
+    }
+
+    private fun achievements(appid: Int): JSONObject {
+        val r = row(appid)
+        return j("ok" to true, "error" to "", "items" to (0 until maxOf(0, r.total)).map { i ->
+            val open = i >= r.ach
+            j(
+                "name" to "DEMO_$i", "display" to "${r.name} #${i + 1}", "desc" to "Demo", "hidden" to false, "icon" to "", "icon_locked" to "", "unlocked" to !open,
+                "time" to if (open) 0 else now - (i + 1) * 86_400L, "percent" to maxOf(1.5, 90 - i * 88.0 / r.total),
+            )
+        })
+    }
+
+    // ---- commands ----
+    private val news = ArrayList<JSONObject>()
+
+    private fun act(name: String, body: JSONObject): JSONObject {
+        val start = name.endsWith("start")
+        when (name) {
+            "playtime_start", "playtime_stop" -> playtimeOn = start
+            "achievements_start", "achievements_stop" -> {
+                // the same rule as on a real PC: never without an explicit confirmation
+                if (start && !body.optBoolean("confirm")) throw Refused(400, "confirm required")
+                achievementsOn = start
+            }
+            "free_start", "free_stop" -> freeOn = start
+            "set_playtime_slots" -> slots = body.optInt("value", slots).coerceIn(1, 32)
+            "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach { it.picked = !it.picked }
+            "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
+            "library_reload", "boom_seen" -> { }
+            "boom_arm" -> {
+                val token = random(16).hex()
+                boomKey = token to clock()
+                return j("ok" to true, "token" to token, "seconds" to 120, "open" to 600, "count" to rows.size, "need_mb" to rows.size * BLOCK, "ram_free_mb" to 9_200, "ram_total_mb" to 16_384)
+            }
+            "boom_start" -> {
+                // the same rule as on a real PC: only with the key, and only after the timer
+                val key = boomKey
+                if (key == null || key.first != body.text("token") || clock() - key.second < 120_000) throw Refused(409, t("boom_wait", "2:00"))
+                boomKey = null; boomSince = clock()
+            }
+            "boom_cancel" -> boomKey = null
+            "boom_stop" -> boomSince = 0
+            else -> throw Refused(400, "unknown action")
+        }
+        write(clock(), "DEMO $name")
+        return j("ok" to true, "message" to t("ios_demo_done"))
+    }
+
+    /** The demo blows nothing up: its library "starts" on paper only, but the timer is the real one. */
+    private fun boom(): JSONObject {
+        val on = if (boomSince == 0L) 0 else minOf(rows.size, ((clock() - boomSince) / 500).toInt())
+        return j(
+            "phase" to if (boomSince == 0L) "" else "running", "ready" to true, "count" to rows.size, "need_mb" to rows.size * BLOCK,
+            "ram_free_mb" to 9_200 - on * BLOCK, "ram_total_mb" to 16_384, "running" to on, "failed" to 0,
+        )
+    }
+
+    // ---- the log ----
+    private val lines = ArrayDeque<String>()
+    private var dropped = 0
+    init { repeat(180) { n -> write(clock() - (180 - n) * 40_000L, "${rows[n % rows.size].name}: ${n / 60}:${"%02d".format(Locale.ROOT, n % 60)}:00") } }
+
+    private fun write(at: Long, text: String) {
+        lines += "${"%tT".format(Locale.ROOT, at)}  $text"
+        if (lines.size > 300) { lines.removeFirst(); dropped++ }
+    }
+
+    private fun log(n: Int, after: Int?): JSONObject {
+        val end = dropped + lines.size; val low = after?.coerceIn(dropped, end) ?: maxOf(dropped, end - n); val high = minOf(end, low + maxOf(0, n))
+        return j(
+            "ok" to true, "lines" to lines.subList(low - dropped, high - dropped).reversed(), "from" to low, "to" to high, "start" to dropped, "end" to end,
+            "run" to "demo", "src" to "file", "size" to lines.sumOf { it.toByteArray().size + 1 }, "level" to "all",
+        )
+    }
+
+    // ---- phones, internet and pings ----
+    /** Invented phones, so that the page for managing them can be tried as well. The first one is this phone. */
+    private val phones by lazy {
+        fun one(id: String, name: String, os: String, role: String, ago: Int, way: String) =
+            j("id" to id, "name" to name, "os" to os, "app" to BuildConfig.VERSION_NAME, "role" to role, "seen" to began - ago, "way" to way)
+        mutableListOf(
+            one("me", ThisPhone.name, "Android ${Build.VERSION.RELEASE}", "admin", 0, "home"),
+            one("tablet", "Kitchen tablet", "Android 16", "read", 5400, "home"),
+            one("old", "Phone in the sofa", "Android 13", "control", 900_000, "cloudflare"),
+        )
+    }
+
+    /** It leads nowhere, so nobody comes in with it. */
+    private val invitation = j("why" to "", "link" to "", "role" to "control", "minutes" to 10, "count" to 1)
+
+    private fun managed(body: JSONObject): JSONObject {
+        val what = body.text("do")
+        if (what == "invite") return j("ok" to true, "invite" to invitation.apply {
+            put("link", "https://demo.example/#a=${"A".repeat(43)}&i=${"E".repeat(43)}").put("role", body.text("role"))
+            put("until", now + 60 * body.optInt("minutes")).put("left", body.optInt("count"))
+        })
+        if (what == "invite_end") { invitation.put("link", ""); return j("ok" to true) }
+        val i = phones.indexOfFirst { it.text("id") == body.text("id") }
+        if (i < 0) missing()
+        when {
+            what == "rename" -> phones[i].put("name", body.text("name"))
+            what == "role" && i > 0 -> phones[i].put("role", body.text("role"))
+            what == "remove" && i > 0 -> phones.removeAt(i)
+            else -> throw Refused(400, t("ios_demo_banner")) // the demo keeps this phone
+        }
+        return j("ok" to true)
+    }
+
+    private fun net(limit: Int): JSONObject {
+        val gone = listOf(Triple(2, 74, "unsure"), Triple(5, 2, ""), Triple(6, 17, "good"), Triple(11, 126, "partly"), Triple(15, 3, ""), Triple(23, 41, "good"))
+        return j(
+            "ok" to true,
+            "pc" to j(
+                "name" to t("ios_demo_pc"), "addresses" to listOf(j("ip" to "192.168.178.20", "kind" to "lan", "net" to "Ethernet")), "public_on" to true,
+                "public" to j("ip" to public.ip, "country" to public.country),
+            ),
+            "history" to j(
+                "keep" to true, "total" to gone.size, "seconds" to gone.sumOf { it.second } * 60, "longest" to gone.maxOf { it.second } * 60,
+                "outages" to gone.take(maxOf(1, limit)).map { (days, minutes, verdict) ->
+                    val start = began - days * 86_400 - minutes * 60
+                    j("start" to start, "end" to start + minutes * 60, "seconds" to minutes * 60, "games" to 4, "verdict" to verdict, "missing" to 0)
+                },
+            ),
+        )
+    }
+
+    /** Invented pings of the last days, and those of this visit. */
+    private val pings by lazy {
+        (0 until 24).flatMapTo(ArrayList()) { n ->
+            val at = clock() - (24 - n) * 5 * 3_600_000L; val far = n % 5 == 3; val way = if (far) "cloudflare" else "home"
+            val ms = if (far) 210.0 + n * 37 % 90 else 24.0 + n * 13 % 31
+            listOf(
+                j("t" to at, "dir" to "up", "ms" to ms, "way" to way, "name" to ThisPhone.name),
+                j("t" to at + 400, "dir" to "down", "ms" to ms + n * 7 % 17 - 5, "way" to way, "name" to ThisPhone.name),
+            )
+        }
+    }
+    private var marked = 0L
+
+    private fun timed(body: JSONObject): JSONObject {
+        val name = body.text("name"); val out = j("ok" to true)
+        fun note(at: Long, dir: String, ms: Double) { pings += j("t" to at, "dir" to dir, "ms" to ms, "way" to "", "name" to name) }
+        for (shot in body.list("shots")) note(shot.optLong("t"), "up", shot.optDouble("ms", 0.0))
+        if (body.text("mark") == ID && marked != 0L) maxOf(0.1, (System.nanoTime() - marked) / 1e6).let { note(clock(), "down", it); out.put("ms", it) }
+        marked = if (body.optBoolean("next")) System.nanoTime() else 0
+        if (marked != 0L) out.put("mark", ID)
+        return out
+    }
+
+    private fun history(since: Long): JSONObject {
+        val all = pings.filter { it.optLong("t") >= since }
+        fun sum(dir: String): JSONObject {
+            val ms = all.filter { it.text("dir") == dir }.map { it.optDouble("ms") }
+            return if (ms.isEmpty()) j("count" to 0) else j("count" to ms.size, "best" to ms.min(), "mean" to ms.average(), "slowest" to ms.max())
+        }
+        return j("ok" to true, "keep" to true, "total" to all.size, "up" to sum("up"), "down" to sum("down"), "pings" to all)
+    }
+
+    // ---- the pages with details ----
+    private fun details(): JSONObject {
+        val hours = rows.sumOf { it.hours }; val sorted = rows.sortedByDescending { it.hours }; val ach = rows.filter { it.total > 0 }
+        val limits = listOf(Triple("never", 0.0, 0.0), Triple("lt1", 0.0, 1.0), Triple("h1_5", 1.0, 5.0), Triple("h5_20", 5.0, 20.0), Triple("h20_100", 20.0, 100.0), Triple("h100", 100.0, null))
+        val buckets = limits.map { (key, from, to) ->
+            j("key" to key, "from" to from, "to" to to, "count" to rows.count { if (key == "never") it.hours == 0.0 else it.hours > 0 && it.hours >= from && it.hours < (to ?: 1e9) })
+        }
+        val ranked = sorted.map { j("appid" to it.appid, "name" to it.name, "hours" to it.hours, "price" to 9.99, "per_hour" to 9.99 / maxOf(1.0, it.hours)) }
+        val unlocked = ach.sumOf { it.ach }; val total = ach.sumOf { it.total }; val value = 9.99 * rows.size; val active = running().size
+        fun above(h: Double) = floor(h / 100) * 100 + 100
+        fun step(goal: Double, has: Double, perDay: Int) = j("hours" to goal, "name" to "", "place" to 0, "missing" to goal - has, "days" to (goal - has) / perDay, "beyond" to false)
+        val next = above(hours); val part = hours * 0.6; val counted = hours * 0.8
+        return j(
+            "ok" to true,
+            "stats" to j(
+                "games" to rows.size, "played" to rows.count { it.hours > 0 }, "unplayed" to rows.count { it.hours == 0.0 }, "hours" to hours, "avg_hours" to hours / rows.size,
+                "median_hours" to sorted[rows.size / 2].hours, "recent_hours" to hours / 2, "buckets" to buckets, "top" to ranked, "closest" to ranked.take(5), "worst" to ranked.takeLast(5),
+                "achievements" to j(
+                    "games" to ach.size, "unlocked" to unlocked, "total" to total, "perfect" to ach.count { it.ach == it.total }, "started" to ach.count { it.ach > 0 }, "percent" to 100.0 * unlocked / total,
+                ),
+                "value" to j(
+                    "currency" to "EUR", "priced" to rows.size, "at_goal" to 2, "regular" to value * 2, "current" to value, "lowest" to value / 2, "chosen" to value,
+                    "unplayed" to 9.99, "per_hour" to value / maxOf(1.0, hours),
+                ),
+            ),
+            "rank" to j(
+                "total_hours" to hours, "per_day" to 96, "reached" to next - 100, "games" to rows.size, "steps" to listOf(next, next + 100, next + 400).map { step(it, hours, 96) },
+                "running" to active, "ladder" to null,
+                "paid" to j("total_hours" to part, "running" to active / 2, "per_day" to 48, "reached" to above(part) - 100, "steps" to listOf(step(above(part), part, 48))),
+                "known" to j("total_hours" to counted, "running" to active, "per_day" to 72, "reached" to above(counted) - 100, "steps" to listOf(step(above(counted), counted, 72)), "left_out" to 3),
+            ),
+            "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
+            "review" to calendar().get(GregorianCalendar.YEAR),
+        )
+    }
+
+    private fun calendar() = GregorianCalendar().apply { timeInMillis = clock() }
+
+    /** A made-up year that always looks the same: 200 nights with a break in spring. */
+    private fun review(wanted: Int): JSONObject {
+        val today = calendar(); val current = today.get(GregorianCalendar.YEAR); val year = if (wanted == current - 1) wanted else current
+        fun iso(d: GregorianCalendar) = "%tF".format(Locale.ROOT, d)
+        val first = GregorianCalendar(year, 0, 1, 12, 0); val end = if (year == current) today else GregorianCalendar(year, 11, 31, 12, 0)
+        val days = LinkedHashMap<String, Int>(); val date = first.clone() as GregorianCalendar
+        for (n in 0 until if (year == current) today.get(GregorianCalendar.DAY_OF_YEAR) else today.getActualMaximum(GregorianCalendar.DAY_OF_YEAR)) {
+            if (n % 13 != 4 && n !in 80..100) days[iso(date)] = (20 + n * 7 % 61) * 3600
+            date.add(GregorianCalendar.DAY_OF_YEAR, 1)
+        }
+        val total = days.values.sum(); val best = days.maxByOrNull { it.value }
+        val months = (0 until 12).map { if (year < current || it <= today.get(GregorianCalendar.MONTH)) 9 + it * 17 % 31 else 0 }; val unlocked = months.sum()
+        val weight = listOf(9, 9, 8, 8, 7, 6, 4, 2, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 9)
+        val top = rows.sortedByDescending { it.hours }.take(10).mapIndexed { i, r -> j("appid" to r.appid, "name" to r.name, "seconds" to total / (5 + 2 * i)) }
+        return j(
+            "ok" to true, "year" to year, "years" to listOf(current, current - 1),
+            "options" to j("names" to true, "humor" to true, "animate" to true, "steam" to true, "compare" to true),
+            "since" to iso(first), "until" to iso(end), "from_log" to false, "seconds" to total, "clock" to total / 4, "factor" to 4, "runs" to 412, "games" to rows.size, "most" to 4,
+            "longest" to 61_200, "days" to JSONObject(days as Map<*, *>), "best_day" to best?.let { j("day" to it.key, "seconds" to it.value) }, "hours" to weight.map { total.toLong() * it / 119 }, "top" to top,
+            "unlocked" to unlocked, "unlocked_games" to 11, "unlock_months" to months, "unlock_day" to j("day" to iso(first), "count" to 6), "unlock_read" to 12, "unlock_total" to 12, "free" to 31,
+            "replay" to j(
+                "state" to "ready", "page" to "https://store.steampowered.com/replay/$year", "seconds" to total + 1_260_000, "sessions" to 1204, "games" to rows.size + 21, "new_games" to 7,
+                "achievements" to unlocked + 40, "streak" to 96, "months" to months.map { it * 36_000 }, "top" to top.take(5),
+            ),
+        )
+    }
+
+    private val office = DemoOffice { now }
+}
+
+/** The messenger of the demo: the invented devices seal and open real letters, they only have little to say. */
+private class DemoOffice(private val now: () -> Long) {
+    private class Device(val since: Long, val lines: List<String>) { val sign = ChatLetters.newSeed(); val letter = ChatLetters.newSeed(); var said = 0 }
+    private val devices by lazy {
+        mapOf(
+            "pc" to listOf("32 games are running. The electricity meter says hello.", "I am a computer. I have time.", "Beep."),
+            "tablet" to listOf("There is flour on me again.", "Nobody calls. Good.", "Is the potato farmer finished yet?"),
+            "old" to listOf("I am still between the cushions. Send snacks.", "It is dark in here.", "Battery at 1 %. Tell my story."),
+        ).mapValues { Device(now(), it.value) }
+    }
+    private var mine: Card? = null
+    private val box = ArrayList<JSONObject>()
+    private var count = 0L
+
+    fun answer(what: String, body: JSONObject, phones: List<JSONObject>): JSONObject {
+        when (what) {
+            "hello" -> mine = try { ChatLetters.readCard(body.optJSONObject("card")) } catch (_: LetterError) { null }
+            "people" -> { }
+            "box" -> return j("ok" to true, "letters" to box)
+            "got" -> {
+                val done = body.optJSONArray("q")?.let { a -> (0 until a.length()).mapTo(HashSet()) { a.optLong(it) } }.orEmpty()
+                box.removeAll { it.optLong("q") in done }
+                return j("ok" to true)
+            }
+            else -> return j("ok" to true, "refused" to take(body.text("to"), body.text("l")))
+        }
+        val rows = listOf(Triple("pc", t("ios_demo_pc"), "pc")) + phones.drop(1).map { Triple(it.text("id"), it.text("name"), "phone") }
+        return j("ok" to true, "me" to "me", "days" to 14, "write" to true, "card" to mine?.json(), "people" to rows.map { (id, name, kind) ->
+            val d = devices.getValue(id)
+            j("id" to id, "name" to name, "kind" to kind, "card" to ChatLetters.makeCard(d.sign, d.letter, d.since).json())
+        })
+    }
+
+    /** Takes a letter, says that it was read and answers. Returns why it was not taken, "" = it was. */
+    private fun take(who: String, letter: String): String {
+        val from = mine; val d = devices[who]
+        if (from == null || d == null) return "unknown"
+        val c = try { ChatLetters.unseal(d.sign, listOf(d.letter), from.s, letter) } catch (_: LetterError) { return "letter" }
+        if (c.text("k") != "text") return ""
+        put(who, d, from, j("k" to "read", "c" to c.text("c"), "ids" to listOf(c.text("i"))))
+        put(who, d, from, j(
+            "k" to "text", "i" to ChatClient.newId(), "c" to c.text("c"), "x" to d.lines[d.said++ % d.lines.size], "sec" to c.optBoolean("sec"), "burn" to c.optInt("burn"), "t" to now(),
+        ))
+        return ""
+    }
+
+    private fun put(who: String, d: Device, to: Card, content: JSONObject) { box += j("q" to ++count, "from" to who, "l" to ChatLetters.seal(d.sign, to, content)) }
+}
