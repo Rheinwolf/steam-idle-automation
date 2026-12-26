@@ -681,6 +681,71 @@ in_name	Namen dieses Geräts übernehmen
 in_name_text	Übernimmt den Namen dieses Geräts aus der Aktion davor, damit am PC nicht nur „iPhone“ steht.
 in_name_is	Name
 in_name_sum	Dieses Gerät %1$s nennen
+rv_button	Jahresrückblick
+rv_title	Personalakte %s
+rv_year	Jahr:
+rv_file	PERSONALAKTE
+rv_name	Name
+rv_name_value	Dein PC
+rv_dept	Abteilung
+rv_dept_value	Nachtschicht
+rv_since	Aktenkundig seit
+rv_hours_big	%s Stunden
+rv_hours_sub	Spielzeit gesammelt, alle Spiele zusammen
+rv_clock_sub	in %s wirklich vergangenen Stunden
+rv_note_none	Für dieses Jahr sind keine Läufe aufgezeichnet.
+rv_note_since	Die Stunden zählen ab dem %s. Davor hat die App nichts aufgezeichnet, deshalb kommt auch nichts dazu.
+rv_note_log	Die ältesten Läufe stammen aus dem Protokoll.
+rv_tab_card	Stechkarte
+rv_tab_shift	Schichten
+rv_tab_duty	Einsätze
+rv_tab_medal	Ehrungen
+rv_tab_letter	Zeugnis
+rv_card_less	wenig
+rv_card_more	viel
+rv_card_none	keine Aufzeichnung
+rv_best_day	Fleißigster Tag
+rv_day_hours	%1$s Stunden am %2$s
+rv_days_worked	Tage im Dienst
+rv_shift_hint	Gesammelte Stunden nach Uhrzeit
+rv_most	Meiste Spiele gleichzeitig
+rv_factor	Stunden pro echter Stunde
+rv_longest	Längste Schicht ohne Pause
+rv_games	Spiele im Einsatz
+rv_game_n	Spiel %s
+rv_unlocked	Achievements freigeschaltet
+rv_unlock_games	In Spielen
+rv_unlock_day	Bester Tag
+rv_unlock_value	%1$s am %2$s
+rv_unlock_read	Daten von Steam, gelesen für %1$s von %2$s Spielen.
+rv_free	Gratis-Pakete abgeholt
+rv_letter_title	Arbeitszeugnis
+rv_l_start	Dein PC war vom %1$s bis zum %2$s in unserer Abteilung Nachtschicht tätig.
+rv_l_hours	In dieser Zeit leistete er %1$s Stunden, obwohl nur %2$s Stunden vergangen sind. Wie er das macht, haben wir lieber nicht gefragt.
+rv_l_most	Er betreute bis zu %s Spiele gleichzeitig und hat kein einziges davon gespielt.
+rv_l_long	Seine längste Schicht ohne Pause dauerte %s Stunden. Der Betriebsrat ist informiert.
+rv_l_unlocked	In der Akte stehen %s Achievements. Wer sie verdient hat, ist nicht unsere Abteilung.
+rv_l_free	Nebenbei nahm er %s Gratis-Pakete mit nach Hause. Bezahlt hat er nie, beschwert hat sich niemand.
+rv_l_end	Er arbeitete stets zu unserer vollsten Zufriedenheit und war dabei sehr leise, vom Lüfter abgesehen.
+rv_sign	Die Geschäftsleitung (hat währenddessen geschlafen)
+rv_stamp	VERLÄNGERT
+rv_tab_replay	Steam Replay
+rv_rp_from	Gezählt ab
+rv_rp_hours	Stunden aller Spiele
+rv_rp_games	Spiele
+rv_rp_ach	Achievements
+rv_rp_streak	Tage am Stück
+rv_rp_sessions	Mal gestartet
+rv_rp_new	Neue Spiele
+rv_rp_months	Stunden pro Monat, von Steam gezählt
+rv_rp_top	Meistgespielt, von Steam gezählt
+rv_rp_note	Steam zählt vom 1. Januar bis zum 14. Dezember auf allen deinen Geräten, ohne Offline-Zeit und private Spiele. Die App zählt nur, was sie auf diesem PC gestartet hat. Deshalb weichen die Zahlen voneinander ab.
+rv_rp_loading	Steam wird gefragt …
+rv_rp_signin	Steam zeigt deinen Replay nur dir selbst. Melde dich auf der Seite „Free Packages“ bei Steam an und öffne die Akte danach neu. Der Knopf unten öffnet den Replay auf der Seite von Steam.
+rv_rp_none	Steam liefert für dieses Jahr keinen Replay. Entweder gibt es keinen, oder Steam zeigt ihn der App nicht. Der Knopf unten öffnet die Seite von Steam.
+rv_rp_network	Steam ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
+rv_rp_changed	Steam hat anders geantwortet, als die App es kennt. Der Knopf unten öffnet die Seite von Steam.
+rv_rp_open	Steam Replay öffnen
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

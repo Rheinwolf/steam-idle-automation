@@ -681,6 +681,71 @@ in_name	Imposta il nome di questo dispositivo
 in_name_text	Prende il nome di questo dispositivo dall'azione precedente, così il PC non mostra solo "iPhone".
 in_name_is	Nome
 in_name_sum	Chiama questo dispositivo %1$s
+rv_button	Riepilogo dell’anno
+rv_title	Fascicolo personale %s
+rv_year	Anno:
+rv_file	FASCICOLO PERSONALE
+rv_name	Nome
+rv_name_value	Il tuo PC
+rv_dept	Reparto
+rv_dept_value	Turno di notte
+rv_since	In archivio dal
+rv_hours_big	%s ore
+rv_hours_sub	di gioco accumulate, tutti i giochi insieme
+rv_clock_sub	in %s ore realmente trascorse
+rv_note_none	Nessuna sessione registrata per quest’anno.
+rv_note_since	Le ore contano dal %s. Prima l’app non registrava nulla, quindi non viene aggiunto nulla.
+rv_note_log	Le sessioni più vecchie provengono dal registro.
+rv_tab_card	Cartellino
+rv_tab_shift	Turni
+rv_tab_duty	Incarichi
+rv_tab_medal	Encomi
+rv_tab_letter	Referenze
+rv_card_less	poche
+rv_card_more	molte
+rv_card_none	nessun dato
+rv_best_day	Giorno più intenso
+rv_day_hours	%1$s ore il %2$s
+rv_days_worked	Giorni di servizio
+rv_shift_hint	Ore accumulate per ora del giorno
+rv_most	Più giochi insieme
+rv_factor	Ore per ogni ora reale
+rv_longest	Turno più lungo senza pausa
+rv_games	Giochi in servizio
+rv_game_n	Gioco %s
+rv_unlocked	achievement sbloccati
+rv_unlock_games	In quanti giochi
+rv_unlock_day	Giorno migliore
+rv_unlock_value	%1$s il %2$s
+rv_unlock_read	Date fornite da Steam, lette per %1$s giochi su %2$s.
+rv_free	Pacchetti gratuiti ottenuti
+rv_letter_title	Lettera di referenze
+rv_l_start	Il tuo PC ha lavorato nel nostro turno di notte dal %1$s al %2$s.
+rv_l_hours	In questo periodo ha fatto %1$s ore, anche se ne sono passate solo %2$s. Abbiamo preferito non chiedere come.
+rv_l_most	Ha seguito fino a %s giochi insieme e non ne ha giocato nemmeno uno.
+rv_l_long	Il suo turno più lungo senza pausa è durato %s ore. Il sindacato è stato informato.
+rv_l_unlocked	Nel fascicolo risultano %s achievement. Chi li abbia meritati non riguarda il nostro reparto.
+rv_l_free	Nel frattempo si è portato a casa %s pacchetti gratuiti. Non ha mai pagato e nessuno si è lamentato.
+rv_l_end	Ha sempre lavorato con nostra piena soddisfazione e in silenzio, ventola a parte.
+rv_sign	La direzione (addormentata in quel momento)
+rv_stamp	RINNOVATO
+rv_tab_replay	Steam Replay
+rv_rp_from	Contato dal
+rv_rp_hours	Ore di tutti i giochi
+rv_rp_games	Giochi
+rv_rp_ach	Achievement
+rv_rp_streak	Giorni di fila
+rv_rp_sessions	Avvii
+rv_rp_new	Nuovi giochi
+rv_rp_months	Ore al mese, contate da Steam
+rv_rp_top	Giochi più giocati, contati da Steam
+rv_rp_note	Steam conta dal 1° gennaio al 14 dicembre su tutti i tuoi dispositivi, senza il gioco offline e i giochi privati. L’app conta solo ciò che ha avviato su questo PC. Per questo i numeri sono diversi.
+rv_rp_loading	Richiesta a Steam …
+rv_rp_signin	Steam mostra il tuo Replay solo a te. Accedi a Steam nella pagina «Free Packages» e riapri questo fascicolo. Il pulsante qui sotto apre il Replay sulla pagina di Steam.
+rv_rp_none	Steam non fornisce un Replay per quest’anno. O non esiste, o Steam non lo mostra all’app. Il pulsante qui sotto apre la pagina di Steam.
+rv_rp_network	Steam non è raggiungibile al momento. Riprova più tardi.
+rv_rp_changed	Steam ha risposto in un modo che l’app non capisce. Il pulsante qui sotto apre la pagina di Steam.
+rv_rp_open	Apri Steam Replay
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

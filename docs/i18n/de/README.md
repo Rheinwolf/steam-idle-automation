@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 5.1.2 | Das Protokoll am Handy ist live und so lang, wie du willst | ✅ |
 | 5.1.3 | Android-App: zurück zu einer älteren Version, und ein neuer Name | ✅ |
 | 5.1.4 | Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde | ✅ |
+| 5.1.5 | Den Jahresrückblick gibt es jetzt auch am Handy | ✅ |
 
 ## Community
 

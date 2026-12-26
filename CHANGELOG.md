@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Added – The year in review is now on the phone too
+- **Your PC's personnel file, to swipe through:** cover, time card, shifts, duties, awards and letter of reference, with the same numbers as in the desktop app. The stamp comes down here as well, and you can feel it.
+- **With Steam Replay:** Steam's own numbers stand next to those of your PC. The PC asks Steam, so your sign-in stays on the PC.
+- **Where to find it:** on the page “Library” all year round, and around New Year right on the first page of the phone app. You can look back at earlier years too.
+- **Your choices on the PC count here:** hidden names, the sober letter and the page with Steam Replay are taken over. PC and phone app need this version or a newer one.
+
 ## [5.1.4] – 2026-12-26
 
 ### Added – Total playtime with up to 20 decimals, split down to attoseconds

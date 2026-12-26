@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz | ✅ |
 | 5.1.3 | Aplikacja na Androida: powrót do starszej wersji i nowa nazwa | ✅ |
 | 5.1.4 | Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy | ✅ |
+| 5.1.5 | Podsumowanie roku jest teraz także na telefonie | ✅ |
 
 ## Społeczność
 

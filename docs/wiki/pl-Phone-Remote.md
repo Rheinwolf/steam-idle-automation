@@ -90,6 +90,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Sparuj jeszcze raz:** Zainstaluj ją na starej aplikacji i ponownie zeskanuj kod QR z komputera. Aplikacja o tym przypomni. Na komputerze nic się nie zmienia. Android 17 pyta też, czy aplikacja może rozmawiać z urządzeniami w sieci domowej.
 - **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v4.8.7.
 
+## Podsumowanie roku jest teraz także na telefonie (5.1.5)
+
+- **Akta osobowe twojego komputera do przewijania palcem:** okładka, karta pracy, zmiany, zadania, pochwały i świadectwo pracy, z tymi samymi liczbami co w aplikacji na komputer. Pieczątka spada także tutaj i można ją poczuć.
+- **Ze Steam Replay:** liczby ze Steam stoją obok liczb twojego komputera. Steam pyta komputer, więc twoje logowanie zostaje na komputerze.
+- **Gdzie to znaleźć:** przez cały rok na stronie „Biblioteka”, a w okolicach Nowego Roku od razu na pierwszej stronie aplikacji na telefon. Możesz też obejrzeć wcześniejsze lata.
+- **Ustawienia z komputera działają i tutaj:** ukryte nazwy, rzeczowe świadectwo i strona Steam Replay są przejmowane. Komputer i aplikacja na telefon potrzebują tej wersji lub nowszej.
+
 ## Tablica informacyjna po awarii internetu (4.8.9)
 
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.

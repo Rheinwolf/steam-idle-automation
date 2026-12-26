@@ -90,6 +90,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Emparejar una vez más:** Instálala sobre la app antigua y vuelve a escanear el código QR de tu PC. La app te lo recuerda. En el PC no cambia nada. Android 17 pregunta además si la app puede hablar con los dispositivos de tu red doméstica.
 - **Dos apps de verdad:** Las dos apps móviles están escritas ahora en el lenguaje de su teléfono, el código Flutter común ha desaparecido. Por eso el archivo adicional para iPhone con iOS anterior a 17 termina con la v4.8.7.
 
+## El resumen del año ya está también en el móvil (5.1.5)
+
+- **El expediente laboral de tu PC para pasar con el dedo:** portada, fichajes, turnos, tareas, méritos y carta de recomendación, con las mismas cifras que en la app de escritorio. El sello también cae aquí, y lo notas.
+- **Con Steam Replay:** las cifras de Steam aparecen junto a las de tu PC. Es el PC quien pregunta a Steam, así que tu sesión se queda en el PC.
+- **Dónde está:** todo el año en la página «Biblioteca» y, en torno a Año Nuevo, directamente en la primera página de la app del móvil. También puedes ver años anteriores.
+- **Lo que eliges en el PC vale aquí:** se respetan los nombres ocultos, la carta sobria y la página de Steam Replay. El PC y la app del móvil necesitan esta versión o una más nueva.
+
 ## Panel informativo tras un corte de internet (4.8.9)
 
 - **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.

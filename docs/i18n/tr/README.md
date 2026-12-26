@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
 | 5.1.4 | 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş | ✅ |
+| 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
 
 ## Topluluk
 

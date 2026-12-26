@@ -90,6 +90,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Parear mais uma vez:** Instale por cima do app antigo e escaneie de novo o código QR do seu PC. O app lembra você disso. No PC nada muda. O Android 17 também pergunta se o app pode falar com aparelhos da sua rede doméstica.
 - **Dois apps de verdade:** Os dois apps agora são escritos na linguagem do próprio celular, o código Flutter em comum acabou. Por isso o arquivo extra para iPhone com iOS anterior ao 17 termina na v4.8.7.
 
+## A retrospectiva do ano agora também está no celular (5.1.5)
+
+- **A ficha funcional do seu PC para folhear com o dedo:** capa, ponto, turnos, tarefas, méritos e carta de recomendação, com os mesmos números do app para desktop. O carimbo também desce aqui, e você sente.
+- **Com o Steam Replay:** os números da Steam ficam ao lado dos do seu PC. Quem pergunta à Steam é o PC, então seu login fica no PC.
+- **Onde encontrar:** o ano inteiro na página “Biblioteca” e, perto do Ano-Novo, logo na primeira página do app do celular. Também dá para ver anos anteriores.
+- **O que você escolheu no PC vale aqui:** nomes ocultos, a carta sóbria e a página do Steam Replay são seguidos. O PC e o app do celular precisam desta versão ou de uma mais nova.
+
 ## Painel informativo após uma queda da internet (4.8.9)
 
 - **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.

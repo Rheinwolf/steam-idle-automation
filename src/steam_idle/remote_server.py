@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import log_feed, os_name, ping_history, remote_details, remote_tls
+from . import log_feed, os_name, ping_history, remote_details, remote_review, remote_tls
 from . import phones as ph
 
 API_VERSION = 1
@@ -40,7 +40,7 @@ CAPABILITIES = (
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "otp", "discover",
     "push", "action:push_on", "action:push_off", "action:push_test",
-    "game", "achievements", "details",
+    "game", "achievements", "details", "review",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
     "events_wait", "action:notify_test",
@@ -826,6 +826,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200, bridge.remote_relay(server.encrypted, who.id))
             elif method == "GET" and endpoint == "details" and hasattr(bridge, "remote_details"):
                 self._json(200, bridge.remote_details())
+            elif method == "GET" and endpoint == "review" and hasattr(bridge, "remote_review"):
+                self._json(200, bridge.remote_review(_int(q("year"), 0)))       # v5.1.5
             elif method == "GET" and endpoint in ("game", "achievements") and hasattr(bridge, "remote_details"):
                 # v4.4.8: what the phone shows when a game is tapped
                 appid = _int(q("appid"), 0)
@@ -984,6 +986,9 @@ class UiThreadBridge:
 
     def remote_details(self) -> dict:
         return remote_details.overview(self._snapshot())
+
+    def remote_review(self, year: int) -> dict:
+        return remote_review.answer(self._snapshot(), year)
 
     def remote_game(self, appid: int) -> Optional[dict]:
         return remote_details.game(self._snapshot(appid), appid)

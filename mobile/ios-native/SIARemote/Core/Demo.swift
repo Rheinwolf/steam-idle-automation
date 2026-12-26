@@ -60,7 +60,7 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "pings", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "review", "pings", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
@@ -69,6 +69,7 @@ final class Demo: @unchecked Sendable {
         case "log": return log(Int(q("n")) ?? 150, after: Int(q("after")))
         case "details": return details()
         case "game": return try game(J.i(q("appid")))
+        case "review": return review(Int(q("year")) ?? 0)
         case "achievements": return try achievements(J.i(q("appid")))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
@@ -239,7 +240,38 @@ final class Demo: @unchecked Sendable {
                                     "chosen": value, "unplayed": 9.99, "per_hour": value / max(1, hours)] as JSON] as JSON,
                 "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
                          "running": active, "paid": paid, "known": known, "ladder": NSNull()] as JSON,
-                "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON]
+                "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now)]
+    }
+
+    /// A made-up year that always looks the same: 200 nights with a break in spring.
+    private func review(_ wanted: Int) -> JSON {
+        let calendar = Calendar(identifier: .gregorian), now = Date(), this = calendar.component(.year, from: now)
+        let year = wanted == this - 1 ? wanted : this
+        func iso(_ d: Date) -> String { let c = calendar.dateComponents([.year, .month, .day], from: d); return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0) }
+        let first = calendar.date(from: DateComponents(year: year, month: 1, day: 1, hour: 12)) ?? now
+        let end = year == this ? now : calendar.date(from: DateComponents(year: year, month: 12, day: 31, hour: 12)) ?? now
+        var days: [String: Int] = [:], total = 0, best = ("", 0), date = first, n = 0
+        while date <= end {
+            if n % 13 != 4, !(80..<101).contains(n) {
+                let s = (20 + (n * 7) % 61) * 3600, key = iso(date)
+                days[key] = s; total += s
+                if s > best.1 { best = (key, s) }
+            }
+            n += 1; date = calendar.date(byAdding: .day, value: 1, to: date) ?? .distantFuture
+        }
+        let month = year == this ? calendar.component(.month, from: now) : 12, weight = [9, 9, 8, 8, 7, 6, 4, 2, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 9]
+        let months: [Int] = (0..<12).map { $0 < month ? 9 + ($0 * 17) % 31 : 0 }, unlocked = months.reduce(0, +)
+        let top: [JSON] = rows.sorted { $0.hours > $1.hours }.prefix(10).enumerated().map { i, r in ["appid": r.appid, "name": r.name, "seconds": total / (5 + 2 * i)] }
+        let bestDay: JSON? = best.1 > 0 ? ["day": best.0, "seconds": best.1] : nil
+        let replay: JSON = ["state": "ready", "page": "https://store.steampowered.com/replay/\(year)", "seconds": total + 1_260_000, "sessions": 1204, "games": rows.count + 21,
+                            "new_games": 7, "achievements": unlocked + 40, "streak": 96, "months": months.map { $0 * 36_000 }, "top": Array(top.prefix(5))]
+        return ["ok": true, "year": year, "years": [this, this - 1],
+                "options": ["names": true, "humor": true, "animate": true, "steam": true, "compare": true] as JSON,
+                "since": iso(first), "until": iso(end), "from_log": false, "seconds": total, "clock": total / 4, "factor": 4, "runs": 412, "games": rows.count, "most": 4,
+                "longest": 61_200, "days": days, "best_day": bestDay.map { $0 as Any } ?? NSNull(), "hours": weight.map { total * $0 / 119 }, "top": top,
+                "unlocked": unlocked, "unlocked_games": 11, "unlock_months": months, "unlock_day": ["day": iso(first), "count": 6] as JSON,
+                "unlock_read": 12, "unlock_total": 12, "free": 31, "replay": replay]
     }
 
     private func row(_ appid: Int) throws -> Int {
