@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.8.1] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
+
 ## [2.8.0] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

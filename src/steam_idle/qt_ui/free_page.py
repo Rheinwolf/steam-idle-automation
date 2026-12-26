@@ -22,7 +22,7 @@ from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CL
                             SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB, STATUS_TABS, VIEW_SORTS, FreeItem,
                             normalize_view_sort, status_tab_of)
 from ..store_userdata import base_appid_from_reason
-from . import giveaways_dialog, market_dialog, tool_dialogs as tools
+from . import giveaways_dialog, market_dialog, releases_dialog, tool_dialogs as tools
 from .common import add_tabs, flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
 from .side_panel import RoomForList, name_of
@@ -210,7 +210,8 @@ class FreePage(QWidget):
     def _more_menu(self) -> RoundMenu:
         t, win, menu = self.t, self.win, RoundMenu(parent=self)
         for icon, key, fn in ((FIF.VPN, "keys_open", tools.open_keys), (FIF.BROOM, "lic_open", tools.open_licenses),
-                              (FIF.HEART, "wish_open", tools.open_wishlist), (FIF.GAME, "cards_open", tools.open_cards),
+                              (FIF.HEART, "wish_open", tools.open_wishlist),
+                              (FIF.CALENDAR, "cal_btn", releases_dialog.open_releases), (FIF.GAME, "cards_open", tools.open_cards),
                               (FIF.SHOPPING_CART, "mk_open", market_dialog.open_market)):
             self._action(menu, icon, t(key), lambda f=fn: f(win))
         menu.addSeparator()

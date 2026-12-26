@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 2.7.8 | A browser extension that shows on Steam's pages how far a game is here | ✅ |
 | 2.7.9 | The PC stays awake while it idles and can go to sleep when everything is finished | ✅ |
 | 2.8.0 | A die picks from your own library what you play today | ✅ |
+| 2.8.1 | A release calendar shows when the games on your wishlist come out | ✅ |
 
 ## For developers
 

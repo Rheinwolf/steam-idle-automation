@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 2.7.8 | Rozszerzenie przeglądarki pokazuje na stronach Steam, jak daleko jest tu gra | ✅ |
 | 2.7.9 | Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy | ✅ |
 | 2.8.0 | Kostka wybiera z twojej biblioteki, w co dziś zagrasz | ✅ |
+| 2.8.1 | Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń | ✅ |
 
 ## Społeczność
 

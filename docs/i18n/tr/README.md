@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 2.7.8 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
 | 2.7.9 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
 | 2.8.0 | Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer | ✅ |
+| 2.8.1 | Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir | ✅ |
 
 ## Topluluk
 

@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 2.7.8 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
 | 2.7.9 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
 | 2.8.0 | Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt | ✅ |
+| 2.8.1 | Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen | ✅ |
 
 ## Community
 

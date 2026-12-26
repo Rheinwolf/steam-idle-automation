@@ -35,6 +35,7 @@
 | `own_times.json` (1.6.4) | 自分で入力したクリア時間 |
 | `rank_hunter.json` (1.9.5) | 測定した総プレイ時間と Steam Ladder の最後の回答 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
+| `release_calendar.json` (2.8.1) | 発売カレンダーの日付、通知済みの内容、通知を止めたゲーム |
 | `free_live.json` (1.8.4) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
 | `phone_push.json` (1.8.8) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
 | `morning_report.json` (1.9.6) | おはようレポート用のライブラリの記録と、前回のレポート |

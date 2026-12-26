@@ -35,6 +35,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `own_times.json` (1.6.4) | your own playthrough times |
 | `rank_hunter.json` (1.9.5) | measured total playtime and the last answer of Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
+| `release_calendar.json` (2.8.1) | dates of the release calendar, what was already reported, muted games |
 | `free_live.json` (1.8.4) | live finds and free packages that are not out yet (Steam's list of changes) |
 | `phone_push.json` (1.8.8) | push messages still waiting, today's count and the time of the offline alarm |
 | `morning_report.json` (1.9.6) | Picture of your library for the good-morning report, and the last report |
