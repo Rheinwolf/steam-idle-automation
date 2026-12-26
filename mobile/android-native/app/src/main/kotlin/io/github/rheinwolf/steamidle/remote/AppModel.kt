@@ -102,6 +102,7 @@ class AppModel(
     /** All hours together, and only those of games that cost money (null: the PC knows no prices). */
     var rank by mutableStateOf<Rank?>(null); private set
     var paidRank by mutableStateOf<Rank?>(null); private set
+    var knownRank by mutableStateOf<Rank?>(null); private set
     /** When [details] came, in milliseconds. */
     var read = 0L; private set
     var ping by mutableStateOf<Ping?>(null); private set
@@ -164,7 +165,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
@@ -268,7 +269,7 @@ class AppModel(
         val got = ask { it.details() } ?: return
         val all = got.optJSONObject("rank")
         read = System.currentTimeMillis()
-        rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank)
+        rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank); knownRank = all?.optJSONObject("known")?.let(::Rank)
         details = got
     }
     suspend fun game(appid: Int) = ask { it.game(appid) }

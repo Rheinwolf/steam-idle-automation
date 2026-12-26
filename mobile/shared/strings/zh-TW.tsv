@@ -661,6 +661,26 @@ boom_crash_pc	上次電腦沒能撐住。
 boom_crash_app	上次程式沒能撐住。
 boom_crash_facts	開始 %1$s，撐了 %2$s，最多執行 %3$s / %4$s 款，最後可用記憶體：%5$s，最後啟動的遊戲：%6$s。
 boom_seen	知道了
+d_rank_known	Steam 計入
+d_rank_learning	Steam 仍在了解的 %1$d 款遊戲不計入此處。
+name_title	此裝置的名稱
+name_auto	自動：設定中的名稱，否則用型號
+name_model	一律用型號
+name_own	自訂名稱
+name_hint	電腦會這樣顯示此裝置。在電腦上設定的名稱優先。
+name_sys	設定中的名稱
+name_none	尚未得知
+name_why	Apple 只告訴 App「iPhone」，而不是真正的名稱。不過「捷徑」可以讀取並轉交。若要自動保持最新，請在「捷徑」中新增自動化：App、本 App、已開啟、立即執行，然後選擇此捷徑。
+name_step1	新增一個捷徑（下方按鈕）。
+name_step2	加入取得裝置詳細資訊的動作（Get Device Details），並選擇裝置名稱。
+name_step3	在其下方加入本 App 的「設定此裝置的名稱」，並把裝置名稱放入欄位。
+name_step4	點一次播放即可完成。
+name_open	打開捷徑
+name_forget	忘記此名稱
+in_name	設定此裝置的名稱
+in_name_text	從前一個動作取得此裝置的名稱，讓電腦不再只顯示「iPhone」。
+in_name_is	名稱
+in_name_sum	將此裝置命名為%1$s
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

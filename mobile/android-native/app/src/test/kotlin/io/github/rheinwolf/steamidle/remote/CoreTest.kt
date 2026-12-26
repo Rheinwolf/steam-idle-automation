@@ -213,6 +213,9 @@ class CoreTest {
         assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops
         assertEquals(0.5f, r.share(150.0), 1e-6f)
         assertEquals("1.234,50 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5))
+        assertEquals("1.234,50000 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5, 5))
+        assertEquals(listOf(2, 5, 0, 6), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
+        assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
     }
 

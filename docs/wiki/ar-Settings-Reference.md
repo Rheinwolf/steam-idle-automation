@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |
 | `rank_card` | مفعّل | إظهار صياد الترتيب في صفحة الإحصاءات (4.3.8) |
-| `rank_view` | `all` | العد التنازلي والأهداف لـ: `all` = الكل / `paid` = الألعاب المدفوعة فقط (4.8.7) |
+| `rank_view` | `all` | العد التنازلي والأهداف لـ: `all` = الكل / `paid` = الألعاب المدفوعة فقط / `known` = ما يحتسبه Steam (4.8.7) |
 | `rank_table` | مفعّل | إظهار جدول «الكل / الألعاب المدفوعة فقط» (4.8.7) |
 | `rank_goal_mode` | `list` | الأهداف: `list` = من قائمة / `step` = كل عدد من الساعات |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | قائمة الأهداف. مفصولة بفاصلة منقوطة، ويمكن كتابة 50k. مع اسم يصبح منافسًا: Friend = 40k. المنافسون يُحتسبون في الوضعين. |
@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | نسخ احتياطي قبل الحفظ / عدد النسخ لكل لعبة، 0 = الكل |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | عرض *إعادة تعيين الكل* / إعادة تعيين الإنجازات أيضًا |
 | `stats_save_wait_seconds` | 5 | ثوانٍ للانتظار حتى يحفظ Steam |
-| `stats_float_decimals` | 2 | عدد المنازل العشرية المعروضة |
+| `stats_float_decimals` | 2 | المنازل العشرية المعروضة: محرر الإحصاءات وإجمالي وقت اللعب وتطبيق الهاتف |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | السؤال قبل الفتح/القفل / تحميل النسب العالمية |
 | `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | تغيير الإنجازات المحمية رغم ذلك |

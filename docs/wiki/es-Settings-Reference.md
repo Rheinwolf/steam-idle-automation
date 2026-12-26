@@ -225,7 +225,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre dos comprobaciones / Minutos de espera al terminar el juego / Continuar tras estos minutos sin respuesta (0 = seguir esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sí / sí / no / vacío | Consultar mis dispositivos de Steam conectados (inicio de sesión) / Consultar el perfil de Steam (clave Web API) / Contar también juegos ajenos a Steam (solo lista de dispositivos) / Dispositivos que no cuentan |
 | `rank_card` | sí | Mostrar el cazador de puestos en la página de estadísticas (4.3.8) |
-| `rank_view` | `all` | Cuenta atrás y metas para: `all` = Todo / `paid` = Solo juegos de pago (4.8.7) |
+| `rank_view` | `all` | Cuenta atrás y metas para: `all` = Todo / `paid` = Solo juegos de pago / `known` = Cuenta para Steam (4.8.7) |
 | `rank_table` | sí | Mostrar la tabla «todo / solo juegos de pago» (4.8.7) |
 | `rank_goal_mode` | `list` | Metas: `list` = de una lista / `step` = cada cierto número de horas |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista de metas. Separadas por punto y coma, 50k también vale. Con un nombre es un rival: Amigo = 40k. Los rivales cuentan en ambos modos. |
@@ -676,7 +676,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | copia antes de guardar / copias guardadas por juego, 0 = todas |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Restablecer todo* / restablecer también los logros |
 | `stats_save_wait_seconds` | 5 | segundos de espera hasta que Steam haya guardado |
-| `stats_float_decimals` | 2 | decimales mostrados |
+| `stats_float_decimals` | 2 | decimales mostrados: editor de estadísticas, tiempo de juego total y app móvil |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | preguntar antes de desbloquear/bloquear / cargar porcentajes globales |
 | `achv_default_filter` | `all` | filtro al abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | cambiar igualmente los logros protegidos |

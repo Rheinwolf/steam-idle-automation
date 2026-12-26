@@ -33,3 +33,7 @@
 "in_open_game_text" = "Opens the page of a game in the app.";
 "in_start_playtime" = "Start playtime";
 "in_stop_playtime" = "Stop playtime";
+"in_name" = "Set the name of this device";
+"in_name_text" = "Takes the name of this device from the action before it, so that the PC does not only show \"iPhone\".";
+"in_name_is" = "Name";
+"in_name_sum ${name}" = "Name this device ${name}";

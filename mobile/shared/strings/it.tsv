@@ -661,6 +661,26 @@ boom_crash_pc	L'ultima volta il PC non è sopravvissuto.
 boom_crash_app	L'ultima volta il programma non è sopravvissuto.
 boom_crash_facts	Inizio %1$s, durata %2$s, fino a %3$s giochi su %4$s, memoria libera alla fine: %5$s, ultimo gioco avviato: %6$s.
 boom_seen	Capito
+d_rank_known	Conta per Steam
+d_rank_learning	%1$d giochi che Steam sta ancora imparando a conoscere qui non contano.
+name_title	Nome di questo dispositivo
+name_auto	Automatico: nome dalle Impostazioni, altrimenti il modello
+name_model	Sempre il modello
+name_own	Un nome mio
+name_hint	Così il PC elenca questo dispositivo. Un nome dato sul PC ha la precedenza.
+name_sys	Nome dalle Impostazioni
+name_none	non ancora noto
+name_why	Apple comunica alle app solo "iPhone" al posto del vero nome. L'app Comandi Rapidi però può leggerlo e passarlo. Per tenerlo aggiornato da solo, crea un'automazione in Comandi Rapidi: App, questa app, Viene aperta, Esegui immediatamente, poi questo comando.
+name_step1	Crea un nuovo comando rapido (pulsante sotto).
+name_step2	Aggiungi l'azione dei dettagli del dispositivo ("Get Device Details") e scegli il nome del dispositivo.
+name_step3	Sotto, aggiungi "Imposta il nome di questo dispositivo" di questa app e metti il nome nel campo.
+name_step4	Tocca Riproduci una volta. Fatto.
+name_open	Apri Comandi Rapidi
+name_forget	Dimentica questo nome
+in_name	Imposta il nome di questo dispositivo
+in_name_text	Prende il nome di questo dispositivo dall'azione precedente, così il PC non mostra solo "iPhone".
+in_name_is	Nome
+in_name_sum	Chiama questo dispositivo %1$s
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

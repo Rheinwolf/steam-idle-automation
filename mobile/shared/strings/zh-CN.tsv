@@ -661,6 +661,26 @@ boom_crash_pc	上次电脑没能撑住。
 boom_crash_app	上次程序没能撑住。
 boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
 boom_seen	知道了
+d_rank_known	Steam 计入
+d_rank_learning	Steam 仍在了解的 %1$d 款游戏不计入此处。
+name_title	此设备的名称
+name_auto	自动：设置中的名称，否则用型号
+name_model	始终用型号
+name_own	自定义名称
+name_hint	电脑会这样显示此设备。在电脑上设置的名称优先。
+name_sys	设置中的名称
+name_none	尚未知道
+name_why	Apple 只告诉应用“iPhone”，而不是真正的名称。不过“快捷指令”可以读取并转交它。要让它自动保持最新，请在“快捷指令”中新建自动化：App、本应用、已打开、立即运行，然后选择此快捷指令。
+name_step1	新建一个快捷指令（下方按钮）。
+name_step2	添加获取设备详细信息的操作（Get Device Details），并选择设备名称。
+name_step3	在其下方添加本应用的“设置此设备的名称”，并把设备名称放入输入框。
+name_step4	点一次播放即可完成。
+name_open	打开快捷指令
+name_forget	忘记此名称
+in_name	设置此设备的名称
+in_name_text	从前一个操作获取此设备的名称，让电脑不再只显示“iPhone”。
+in_name_is	名称
+in_name_sum	将此设备命名为%1$s
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

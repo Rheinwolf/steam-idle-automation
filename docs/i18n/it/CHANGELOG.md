@@ -25,6 +25,17 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
 - **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
 
+## [5.1.1] – 2026-12-26
+
+### Aggiunto – L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque
+- **Basta con l'«iPhone» senza nome:** il PC ora mostra da solo il modello esatto, per esempio «iPhone 17 Pro». I telefoni già associati lo comunicano al prossimo contatto con il PC, senza associarli di nuovo.
+- **Il nome dalle Impostazioni dell'iPhone:** Apple lo nasconde alle app. L'app Comandi Rapidi può leggerlo e passarlo: *Impostazioni → Nome di questo dispositivo* nell'app per telefono mostra i quattro passaggi. Con un'automazione resta aggiornato da solo.
+- **Oppure un nome tuo:** nello stesso punto puoi scriverne uno o mostrare sempre il modello. Un nome dato sul PC ha la precedenza.
+- **I decimali valgono ovunque:** l'impostazione *Decimali* (da 0 a 6) ora vale anche per il tempo di gioco totale, sul PC e nelle app per telefono. Finora agiva solo nell'editor delle statistiche e il totale ne aveva sempre due. Le schede piccole restano brevi, con due al massimo.
+- **Nuova vista del tempo di gioco totale: «Conta per Steam».** Esclude i giochi che Steam sta ancora imparando a conoscere, sul PC e nelle app per telefono, con il proprio conto alla rovescia e i propri obiettivi. Sul telefono si cambia toccando una riga.
+- **Nella panoramica non viene più tagliato nulla:** nell'app per telefono il testo della scheda *Messenger* si legge fino in fondo, in ogni lingua. I numeri lunghi diventano più piccoli invece di perdere le ultime cifre.
+- **Associazione più rapida su Mac:** un Mac può impiegare secondi a cercare il proprio nome. Un telefono che si associa fuori casa non aspetta più.
+
 ## [5.1.0] – 2026-12-26
 
 ### Aggiunto – Associare un telefono da ovunque, con i dati mobili e con una VPN attiva

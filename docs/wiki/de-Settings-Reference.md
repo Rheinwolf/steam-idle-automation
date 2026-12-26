@@ -225,7 +225,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |
 | `rank_card` | an | Ranglisten-Jäger auf der Statistikseite zeigen (4.3.8) |
-| `rank_view` | `all` | Countdown und Etappen für: `all` = Gesamt / `paid` = Nur bezahlte Spiele (4.8.7) |
+| `rank_view` | `all` | Countdown und Etappen für: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (4.8.7) |
 | `rank_table` | an | Tabelle „Gesamt / nur bezahlte Spiele“ zeigen (4.8.7) |
 | `rank_goal_mode` | `list` | Etappen: `list` = aus einer Liste / `step` = alle paar Stunden eine |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Liste der Etappen. Mit Strichpunkt getrennt, 50k geht auch. Mit Namen wird es ein Rivale: Freund = 40k. Rivalen zählen in beiden Arten. |
@@ -676,7 +676,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | vor dem Speichern sichern / Sicherungen je Spiel, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles zurücksetzen* zeigen / auch Achievements zurücksetzen |
 | `stats_save_wait_seconds` | 5 | Sekunden warten, bis Steam gespeichert hat |
-| `stats_float_decimals` | 2 | angezeigte Nachkommastellen |
+| `stats_float_decimals` | 2 | angezeigte Nachkommastellen: Statistik-Editor, Gesamtspielzeit und Handy-App |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vor Freischalten/Sperren nachfragen / globale Prozente laden |
 | `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | geschützte Achievements trotzdem ändern |

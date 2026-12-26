@@ -10,6 +10,12 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
+## [5.1.1] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_remote_server.py`)
+
 ## [5.1.0] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

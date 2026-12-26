@@ -18,13 +18,13 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -163,26 +163,34 @@ fun live(rank: Rank, read: Long): Double {
 
 @Composable
 fun RankPage(m: AppModel, padding: PaddingValues) {
-    val all = m.rank; val paid = m.paidRank; val c = MaterialTheme.colorScheme; val context = LocalContext.current
+    val all = m.rank; val c = MaterialTheme.colorScheme; val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { OldPc(m) }
         if (all == null) return@LazyColumn
-        val only = m.prefs.rankPaid && paid != null
-        val r = if (only) paid else all
-        if (paid != null) item {
-            Row(side.fillMaxWidth(), Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
-                for ((on, label) in listOf(false to "d_rank_all", true to "d_rank_paid"))
-                    ToggleButton(only == on, { m.set(m.prefs.copy(rankPaid = on), sync = false) }, Modifier.weight(1f), shapes = if (on) ButtonGroupDefaults.connectedTrailingButtonShapes() else ButtonGroupDefaults.connectedLeadingButtonShapes()) { Text(t(label), maxLines = 1) }
+        val views = listOfNotNull("all" to all, m.paidRank?.let { "paid" to it }, m.knownRank?.let { "known" to it })
+        val (name, r) = views.firstOrNull { it.first == m.prefs.rankView } ?: views.first()
+        if (views.size > 1) item { // a tap makes the countdown and the goals below about this line
+            Column(side, Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                views.forEachIndexed { i, (key, x) ->
+                    SegmentedListItem(
+                        selected = key == name, onClick = { m.set(m.prefs.copy(rankView = key), sync = false) },
+                        shapes = ListItemDefaults.segmentedShapes(i, views.size),
+                        colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceContainerHigh),
+                        leadingContent = { RadioButton(key == name, null) },
+                        supportingContent = { Text(exactHours(live(x, m.read), x.decimals)) },
+                    ) { Text(t("d_rank_$key")) }
+                }
             }
         }
         item {
             val total = live(r, m.read)
-            Head(r.share(total), exactHours(total), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
+            Head(r.share(total), exactHours(total, r.decimals), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
         }
-        if (paid != null || r.running > 0) item {
+        val learning = m.details?.obj("rank")?.optJSONObject("known")?.optInt("left_out") ?: 0
+        if (learning > 0 || r.running > 0) item {
             Block("", side) {
-                if (paid != null) { Fact(t("d_rank_all"), exactHours(live(all, m.read))); Fact(t("d_rank_paid"), exactHours(live(paid, m.read))) }
                 if (r.running > 0) Note(t("d_rank_now", r.running))
+                if (learning > 0) Note(t("d_rank_learning", learning))
             }
         }
         if (r.steps.isNotEmpty()) item {
@@ -278,7 +286,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item {
-            Block(t("d_hours"), side, m.rank?.let { exactHours(live(it, m.read)) } ?: "${number((s.num("hours") ?: 0.0).toLong())} h") {
+            Block(t("d_hours"), side, m.rank?.let { exactHours(live(it, m.read), it.decimals.coerceAtMost(2)) } ?: "${number((s.num("hours") ?: 0.0).toLong())} h") {
                 Fact(t("d_nonstop"), t("d_days_n", number(((s.num("hours") ?: 0.0) / 24).toLong())))
                 Fact(t("d_two_weeks"), "${hours(s.num("recent_hours") ?: 0.0)} h")
                 Fact(t("d_avg"), "${hours(s.num("avg_hours") ?: 0.0)} h")

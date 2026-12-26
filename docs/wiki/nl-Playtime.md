@@ -137,7 +137,7 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
 
 - **Twee totalen onder elkaar:** De ranglijstjager toont een tabel met de hele bibliotheek en met alleen de betaalde games: uren, games, wat er nu loopt, tempo en het volgende doel. Beide tellen elke seconde mee.
 - **Eén schakelaar voor alles:** Het grote getal, de afteller en de tabel met doelen wisselen tussen *Alles* en *Alleen betaalde games*. Jij beslist of games die niet meer verkocht worden als betaald tellen.
-- **Een eerlijke blik op Steam Ladder:** Steam Ladder telt ook gratis games. Daarom toont de tabel ook de uren die het van jou kent, en dat is het getal om met de spelers daar te vergelijken.
+- **(5.1.1) Nieuwe weergave van de totale speeltijd: “Telt voor Steam”.** Die laat de spellen weg die Steam nog leert kennen, op de pc en in de telefoon-apps, met een eigen aftelling en eigen doelen. Op de telefoon wisselt u door op een regel te tikken.
 - **iPhone-app:** Het totaal aantal uren heeft twee decimalen en telt live mee, met dezelfde schakelaar voor betaalde games.
 
 ## Geschatte tijd (ETA)

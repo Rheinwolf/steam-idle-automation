@@ -390,15 +390,23 @@ final class CoreTests: XCTestCase {
 
     func testHoursCountOnBetweenTwoAnswers() {
         let d = Details(["rank": ["total_hours": 16756.86, "running": 32, "reached": 10000, "steps": [["hours": 20000]],
-                                  "paid": ["total_hours": 8398.5, "running": 0], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
+                                  "paid": ["total_hours": 8398.5, "running": 0],
+                                  "known": ["total_hours": 12000.5, "running": 3, "left_out": 40], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
         let rank = d.rank!
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(90)), 16757.66, accuracy: 0.001)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(-5)), 16756.86)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(86400)), 16756.86 + 32.0 / 6, accuracy: 0.001)
         XCTAssertEqual(rank.share(at: 15000), 0.5)
         XCTAssertEqual(d.paidRank?.live(since: d.read, now: d.read.addingTimeInterval(90)), 8398.5)
+        XCTAssertEqual(d.knownRank?.total, 12000.5)
+        XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
+        XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
+        XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 6, 0])
+        L10n.setUp(preferred: ["en"])
+        XCTAssertTrue(fmtHours2(0.123456, 5).contains("12346"))
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
+        XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
     }
 
     // MARK: - messenger (v4.9.6)
@@ -550,6 +558,35 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(PingHistory([:]).keep); XCTAssertTrue(PingHistory([:]).entries.isEmpty)
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         XCTAssertEqual(["day", "week", "all"].map { PingHistory.since($0, now: now) }, [1_799_913_600_000, 1_799_395_200_000, 0])
+    }
+
+    // MARK: - v5.1.1: what this phone is called
+
+    func testNameOfThisPhone() throws {
+        var p = AppPrefs()
+        func name(_ system: String = "iPhone") -> String { PhoneName.of(p, system: system, model: "iPhone 17 Pro") }
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        XCTAssertEqual(name(" Tobi's\nphone "), "Tobi's phone") // with the right from Apple the system says it
+        p.nameSettings = "Pocket"
+        XCTAssertEqual(name(), "Pocket")
+        p.nameSettings = "iPhone"
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameSettings = "Pocket"; p.nameFrom = "model"
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameFrom = "own"
+        XCTAssertEqual(name(), "Pocket") // nothing typed yet
+        p.nameOwn = String(repeating: "x", count: 99)
+        XCTAssertEqual(name().count, PhoneName.limit)
+        p.nameOwn = "Mine"
+        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
+        back.resetDesign()
+        XCTAssertEqual([back.nameFrom, back.nameOwn, back.nameSettings], ["own", "Mine", "Pocket"])
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"nameFrom":"x"}"#.utf8)).nameFrom, "auto")
+        XCTAssertEqual(PhoneName.models["iPhone18,1"], "iPhone 17 Pro")
+        XCTAssertEqual(PhoneName.models.count, PhoneName.list.split(whereSeparator: { " \n".contains($0) }).filter { $0.contains(",") }.count)
+        XCTAssertFalse(PhoneName.hardware.isEmpty)
+        var pc = PC(id: "a", host: "h", port: 1, token: "t"); pc.told = "Pocket"
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)).told, "Pocket")
     }
 
     func testOptionsOfTheHistory() throws {

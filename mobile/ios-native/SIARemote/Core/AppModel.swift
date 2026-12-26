@@ -125,7 +125,7 @@ final class AppModel {
         store.savePrefs(p)
         ChatVault.shared.tune(p)
         pushSoon?.cancel()
-        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync() } }
+        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync(); await settle() } }
     }
     @ObservationIgnored private var pushSoon: Task<Void, Never>?
 
@@ -290,7 +290,7 @@ final class AppModel {
             var p = prefs; p.pingId = String((0..<8).map { _ in "abcdefghijklmnopqrstuvwxyz".randomElement()! }); setPrefs(p)
         }
         unsentPings = unsentPings.suffix(20)
-        let me: JSON = ["phone": prefs.pingId, "name": UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone",
+        let me: JSON = ["phone": prefs.pingId, "name": PhoneName.now(prefs),
                         "way": pings.shots.last?.reach?.rawValue ?? ""]
         let rounds = prefs.pingBoth ? prefs.pingCount : 0
         var times: [Double] = []

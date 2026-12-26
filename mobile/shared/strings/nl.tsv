@@ -661,6 +661,26 @@ boom_crash_pc	De vorige keer overleefde de pc het niet.
 boom_crash_app	De vorige keer overleefde het programma het niet.
 boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
 boom_seen	Begrepen
+d_rank_known	Telt voor Steam
+d_rank_learning	%1$d spellen die Steam nog leert kennen, tellen hier niet mee.
+name_title	Naam van dit apparaat
+name_auto	Automatisch: naam uit Instellingen, anders het model
+name_model	Altijd het model
+name_own	Eigen naam
+name_hint	Zo staat dit apparaat in de lijst op de pc. Een naam die op de pc is gegeven, gaat voor.
+name_sys	Naam uit Instellingen
+name_none	nog onbekend
+name_why	Apple vertelt apps alleen "iPhone" in plaats van de echte naam. De app Opdrachten mag hem wel lezen en doorgeven. Maak in Opdrachten een automatisering om hem vanzelf actueel te houden: App, deze app, Wordt geopend, Voer direct uit, en dan deze opdracht.
+name_step1	Maak een nieuwe opdracht (knop hieronder).
+name_step2	Voeg de actie voor apparaatdetails toe ("Get Device Details") en kies de apparaatnaam.
+name_step3	Voeg daaronder "Naam van dit apparaat instellen" uit deze app toe en zet de naam in het veld.
+name_step4	Tik één keer op Speel af. Klaar.
+name_open	Open Opdrachten
+name_forget	Deze naam vergeten
+in_name	Naam van dit apparaat instellen
+in_name_text	Neemt de naam van dit apparaat over uit de actie ervoor, zodat de pc niet alleen "iPhone" toont.
+in_name_is	Naam
+in_name_sum	Noem dit apparaat %1$s
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

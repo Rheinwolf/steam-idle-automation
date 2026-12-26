@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
 | `rank_card` | चालू | आँकड़ों के पेज पर रैंक शिकारी दिखाएँ (4.3.8) |
-| `rank_view` | `all` | काउंटडाउन और लक्ष्य किसके लिए: `all` = सब कुछ / `paid` = केवल पेड गेम (4.8.7) |
+| `rank_view` | `all` | काउंटडाउन और लक्ष्य किसके लिए: `all` = सब कुछ / `paid` = केवल पेड गेम / `known` = Steam जो गिनता है (4.8.7) |
 | `rank_table` | चालू | "सब कुछ / केवल पेड गेम" तालिका दिखाएँ (4.8.7) |
 | `rank_goal_mode` | `list` | लक्ष्य: `list` = सूची से / `step` = हर कुछ घंटों पर |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | लक्ष्यों की सूची. सेमीकोलन से अलग करें, 50k भी चलेगा। नाम देने पर वह प्रतिद्वंद्वी बनता है: Friend = 40k। प्रतिद्वंद्वी दोनों तरीकों में गिने जाते हैं। |
@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | सहेजने से पहले बैकअप / हर गेम के बैकअप, 0 = सभी |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *सब रीसेट करें* दिखाएँ / अचीवमेंट भी रीसेट करें |
 | `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
-| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
+| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक: आँकड़ा संपादक, कुल खेल समय और फ़ोन ऐप |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
 | `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |

@@ -155,6 +155,20 @@ class HelperTests(unittest.TestCase):
         for ip, _kind in rs.local_addresses():
             self.assertFalse(ip.startswith("127."))
 
+    def test_a_slow_name_lookup_does_not_hold_up_a_phone(self):
+        """v5.1.1: a Mac took five seconds for its own name."""
+        free = threading.Event()
+
+        def slow(*_a, **_k):
+            free.wait(10)
+            return [(None, None, None, "", ("192.168.7.7", 0))]
+        with mock.patch.object(rs.socket, "getaddrinfo", slow), mock.patch.object(rs, "_named", ["192.168.9.9"]):
+            start = time.monotonic()
+            self.assertIn(("192.168.9.9", "home"), rs.local_addresses(patience=0.05))
+            self.assertLess(time.monotonic() - start, 3)
+            free.set()
+            self.assertIn(("192.168.7.7", "home"), rs.local_addresses())
+
     def test_ui_thread_bridge_runs_scheduled_and_reports_errors(self):
         jobs = []
         bridge = rs.UiThreadBridge(FakeBridge(), jobs.append, timeout=5)

@@ -661,6 +661,26 @@ boom_crash_pc	La última vez el PC no sobrevivió.
 boom_crash_app	La última vez el programa no sobrevivió.
 boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
 boom_seen	Entendido
+d_rank_known	Cuenta para Steam
+d_rank_learning	%1$d juegos que Steam aún está conociendo no cuentan aquí.
+name_title	Nombre de este dispositivo
+name_auto	Automático: nombre de Ajustes o, si no, el modelo
+name_model	Siempre el modelo
+name_own	Un nombre propio
+name_hint	Así aparece este dispositivo en el PC. Un nombre puesto en el PC tiene prioridad.
+name_sys	Nombre de Ajustes
+name_none	aún desconocido
+name_why	Apple solo dice a las apps «iPhone» en lugar del nombre real. Pero la app Atajos sí puede leerlo y pasarlo. Para que se mantenga al día solo, crea una automatización en Atajos: App, esta app, Se abre, Ejecutar inmediatamente y luego este atajo.
+name_step1	Crea un atajo nuevo (botón de abajo).
+name_step2	Añade la acción de detalles del dispositivo («Get Device Details») y elige el nombre del dispositivo.
+name_step3	Debajo, añade «Poner el nombre de este dispositivo» de esta app y coloca el nombre en su campo.
+name_step4	Toca Reproducir una vez. Listo.
+name_open	Abrir Atajos
+name_forget	Olvidar este nombre
+in_name	Poner el nombre de este dispositivo
+in_name_text	Toma el nombre de este dispositivo de la acción anterior, para que el PC no muestre solo «iPhone».
+in_name_is	Nombre
+in_name_sum	Llamar a este dispositivo %1$s
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

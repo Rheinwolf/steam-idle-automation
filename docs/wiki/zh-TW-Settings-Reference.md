@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 | `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
-| `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 (4.8.7) |
+| `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (4.8.7) |
 | `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標清單. 用分號分隔,也可以寫 50k。加上名字就成了對手:Friend = 40k。對手在兩種方式中都有效。 |
@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 儲存前備份 / 每個遊戲保留的備份數，0 = 全部 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | 顯示 *全部重設* / 同時重設成就 |
 | `stats_save_wait_seconds` | 5 | 等待 Steam 儲存完成的秒數 |
-| `stats_float_decimals` | 2 | 顯示的小數位數 |
+| `stats_float_decimals` | 2 | 顯示的小數位數：統計編輯器、總遊戲時數和手機 App |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
 | `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保護的成就 |

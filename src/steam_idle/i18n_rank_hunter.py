@@ -11,7 +11,7 @@ rk_limit rk_limit_target
 rk_col_goal rk_col_missing rk_col_time rk_col_date
 rk_world rk_region rk_country rk_rank rk_next_rank rk_top_rank
 rk_title_0 rk_title_1 rk_title_2 rk_title_3 rk_title_4 rk_title_5 rk_title_6 rk_title_7 rk_title_8 rk_title_9
-rk_ladder_btn rk_ladder_state rk_ladder_off rk_ladder_no_key
+rk_ladder_btn rk_ladder_state rk_ladder_no_key
 rk_err_key rk_err_unknown rk_err_throttled rk_err_network
 rank_card rank_goal_mode rank_goal_mode_list rank_goal_mode_step rank_goals rk_goals_hint rank_step_hours rank_step_rows
 rank_clock rank_clock_seconds rank_clock_minutes rank_clock_days rank_titles
@@ -62,7 +62,6 @@ Clock whisperer
 Lord of the clocks
 Ask Steam Ladder
 Steam Ladder on {when}: it knows {hours} of yours.
-Your place in the country and the world comes from Steam Ladder. Switch it on in the settings.
 Steam Ladder needs your own key. Enter it in the settings.
 Steam Ladder does not accept the key.
 Steam Ladder does not know this profile. Open it once on steamladder.com.
@@ -145,7 +144,6 @@ Uhrenflüsterer
 Herr der Uhren
 Steam Ladder fragen
 Steam Ladder am {when}: kennt {hours} von dir.
-Dein Platz im Land und in der Welt kommt von Steam Ladder. Einschalten kannst du das in den Einstellungen.
 Steam Ladder braucht deinen eigenen Schlüssel. Trag ihn in den Einstellungen ein.
 Steam Ladder nimmt den Schlüssel nicht an.
 Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
@@ -228,7 +226,6 @@ Murmureur d'horloges
 Seigneur des horloges
 Interroger Steam Ladder
 Steam Ladder le {when} : il vous connaît {hours}.
-Votre place dans le pays et le monde vient de Steam Ladder. Activez-le dans les paramètres.
 Steam Ladder a besoin de votre propre clé. Saisissez-la dans les paramètres.
 Steam Ladder refuse la clé.
 Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
@@ -311,7 +308,6 @@ Susurrador de relojes
 Señor de los relojes
 Preguntar a Steam Ladder
 Steam Ladder el {when}: te conoce {hours}.
-Tu puesto en el país y en el mundo viene de Steam Ladder. Actívalo en los ajustes.
 Steam Ladder necesita tu propia clave. Introdúcela en los ajustes.
 Steam Ladder no acepta la clave.
 Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
@@ -394,7 +390,6 @@ Sussurratore di orologi
 Signore degli orologi
 Chiedi a Steam Ladder
 Steam Ladder il {when}: conosce {hours} tue.
-Il tuo posto nel paese e nel mondo viene da Steam Ladder. Attivalo nelle impostazioni.
 Steam Ladder ha bisogno della tua chiave. Inseriscila nelle impostazioni.
 Steam Ladder non accetta la chiave.
 Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
@@ -477,7 +472,6 @@ Encantador de relógios
 Senhor dos relógios
 Perguntar ao Steam Ladder
 Steam Ladder em {when}: conhece {hours} suas.
-Sua posição no país e no mundo vem do Steam Ladder. Ative nas configurações.
 O Steam Ladder precisa da sua própria chave. Digite-a nas configurações.
 O Steam Ladder não aceita a chave.
 O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
@@ -560,7 +554,6 @@ Klokkenfluisteraar
 Heer der klokken
 Steam Ladder vragen
 Steam Ladder op {when}: kent {hours} van je.
-Je plaats in het land en de wereld komt van Steam Ladder. Zet het aan in de instellingen.
 Steam Ladder heeft je eigen sleutel nodig. Vul hem in bij de instellingen.
 Steam Ladder accepteert de sleutel niet.
 Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
@@ -643,7 +636,6 @@ Zaklinacz zegarów
 Władca zegarów
 Zapytaj Steam Ladder
 Steam Ladder, {when}: zna twoje {hours}.
-Twoje miejsce w kraju i na świecie pochodzi ze Steam Ladder. Włącz to w ustawieniach.
 Steam Ladder wymaga twojego własnego klucza. Wpisz go w ustawieniach.
 Steam Ladder nie przyjmuje klucza.
 Steam Ladder nie zna tego profilu. Otwórz go raz na steamladder.com.
@@ -726,7 +718,6 @@ Ilu rywali pokazać
 Повелитель часов
 Спросить Steam Ladder
 Steam Ladder, {when}: знает о ваших {hours}.
-Ваше место в стране и мире берётся из Steam Ladder. Включите его в настройках.
 Steam Ladder нужен ваш собственный ключ. Введите его в настройках.
 Steam Ladder не принимает ключ.
 Steam Ladder не знает этот профиль. Откройте его один раз на steamladder.com.
@@ -809,7 +800,6 @@ Steam Ladder сейчас недоступен.
 Володар годинників
 Запитати Steam Ladder
 Steam Ladder, {when}: знає про ваші {hours}.
-Ваше місце в країні та світі надходить зі Steam Ladder. Увімкніть його в налаштуваннях.
 Steam Ladder потребує вашого власного ключа. Введіть його в налаштуваннях.
 Steam Ladder не приймає ключ.
 Steam Ladder не знає цього профілю. Відкрийте його один раз на steamladder.com.
@@ -892,7 +882,6 @@ Saatlere fısıldayan
 Saatlerin efendisi
 Steam Ladder'a sor
 Steam Ladder, {when}: senden {hours} biliyor.
-Ülkendeki ve dünyadaki yerin Steam Ladder'dan gelir. Ayarlardan aç.
 Steam Ladder kendi anahtarını ister. Ayarlara gir.
 Steam Ladder anahtarı kabul etmiyor.
 Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
@@ -975,7 +964,6 @@ Steam の過去2週間
 時計の支配者
 Steam Ladder に問い合わせる
 Steam Ladder({when}): あなたの {hours} を把握しています。
-国内と世界での順位は Steam Ladder から取得します。設定でオンにしてください。
 Steam Ladder には自分のキーが必要です。設定で入力してください。
 Steam Ladder がキーを受け付けません。
 Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
@@ -1058,7 +1046,6 @@ Steam 的最近两周
 钟表之主
 询问 Steam Ladder
 Steam Ladder({when}):它知道你的 {hours}。
-你在国家和世界的名次来自 Steam Ladder。请在设置中开启。
 Steam Ladder 需要你自己的密钥。请在设置中输入。
 Steam Ladder 不接受该密钥。
 Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
@@ -1141,7 +1128,6 @@ Steam 的最近兩週
 鐘錶之主
 詢問 Steam Ladder
 Steam Ladder({when}):它知道你的 {hours}。
-你在國家和世界的名次來自 Steam Ladder。請在設定中開啟。
 Steam Ladder 需要你自己的金鑰。請在設定中輸入。
 Steam Ladder 不接受該金鑰。
 Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
@@ -1224,7 +1210,6 @@ Steam의 최근 2주
 시계의 군주
 Steam Ladder에 물어보기
 Steam Ladder({when}): 당신의 {hours}을 알고 있습니다.
-국가와 세계 순위는 Steam Ladder에서 옵니다. 설정에서 켜세요.
 Steam Ladder에는 본인의 키가 필요합니다. 설정에 입력하세요.
 Steam Ladder가 키를 받아들이지 않습니다.
 Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
@@ -1307,7 +1292,6 @@ steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다.
 سيد الساعات
 اسأل Steam Ladder
 Steam Ladder في {when}: يعرف {hours} لك.
-مركزك في البلد والعالم يأتي من Steam Ladder. فعّله في الإعدادات.
 يحتاج Steam Ladder إلى مفتاحك الخاص. أدخله في الإعدادات.
 لا يقبل Steam Ladder المفتاح.
 لا يعرف Steam Ladder هذا الملف الشخصي. افتحه مرة على steamladder.com.
@@ -1390,7 +1374,6 @@ Steam के पिछले दो हफ़्ते
 घड़ियों का स्वामी
 Steam Ladder से पूछें
 Steam Ladder, {when}: आपके {hours} जानता है।
-देश और दुनिया में आपका स्थान Steam Ladder से आता है। इसे सेटिंग्स में चालू करें।
 Steam Ladder को आपकी अपनी कुंजी चाहिए। इसे सेटिंग्स में डालें।
 Steam Ladder कुंजी स्वीकार नहीं करता।
 Steam Ladder इस प्रोफ़ाइल को नहीं जानता। इसे steamladder.com पर एक बार खोलें।

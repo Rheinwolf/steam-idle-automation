@@ -58,6 +58,26 @@ struct SetSlots: AppIntent {
     }
 }
 
+/// Brings the name from Settings into the app (v5.1.1): Apple tells it to the Shortcuts app, but not to other apps.
+struct NamePhone: AppIntent {
+    static let title = LocalizedStringResource("in_name", defaultValue: "Set the name of this device")
+    static let description = IntentDescription(LocalizedStringResource("in_name_text", defaultValue: "Takes the name of this device from the action before it, so that the PC does not only show \"iPhone\"."))
+    static var parameterSummary: some ParameterSummary { Summary("in_name_sum \(\.$name)") }
+    @Parameter(title: LocalizedStringResource("in_name_is", defaultValue: "Name")) var name: String
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let model = AppModel.running
+        var p = model?.prefs ?? Store.shared.loadPrefs()
+        let heard = PhoneName.clean(name)
+        if p.nameSettings != heard {
+            p.nameSettings = heard
+            if let model { model.setPrefs(p) } else { Store.shared.savePrefs(p) } // then the PC hears it when the app opens
+        }
+        return .result(value: PhoneName.now(p))
+    }
+}
+
 /// A game of the library, so a Shortcut can name one.
 struct GameEntity: AppEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("in_game", defaultValue: "Game"))

@@ -137,7 +137,7 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 
 - **Alt alta iki toplam:** Sıralama avcısı artık tüm kütüphaneyi ve yalnızca ücretli oyunları gösteren bir tablo sunuyor: saat, oyunlar, şu an çalışanlar, tempo ve sıradaki hedef. İkisi de her saniye ilerliyor.
 - **Her şey için tek anahtar:** Büyük sayı, geri sayım ve hedef tablosu *Tümü* ile *Yalnızca ücretli oyunlar* arasında geçiş yapıyor. Artık satılmayan oyunların ücretli sayılıp sayılmayacağına sen karar veriyorsun.
-- **Steam Ladder'a dürüst bakış:** Steam Ladder ücretsiz oyunları da sayıyor. Bu yüzden tablo, onun senden bildiği saatleri de gösteriyor; oradaki oyuncularla karşılaştırılacak sayı budur.
+- **(5.1.1) Toplam oyun süresi için yeni görünüm: “Steam'in saydığı”.** Steam'in henüz tanımakta olduğu oyunları bilgisayarda ve telefon uygulamalarında dışarıda bırakır, kendi geri sayımı ve hedefleri vardır. Telefonda bir satıra dokunarak geçiş yapılır.
 - **iPhone uygulaması:** Toplam saat iki ondalık basamakla canlı ilerliyor, ücretli oyunlar için aynı anahtar da var.
 
 ## Tahmini süre (ETA)
