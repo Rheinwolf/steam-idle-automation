@@ -113,6 +113,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Qué dispositivo tiene qué IP:** la misma página muestra las direcciones del PC y de tus móviles: red doméstica, red móvil, VPN y la dirección que ve internet, con su país. Un toque la copia. La dirección en internet viene de Cloudflare; se puede desactivar.
 - **Cloudflare sigue siendo Cloudflare:** la app del móvil decía a veces «red doméstica» aunque estaba conectada por Cloudflare. Tomaba «aún no se sabe» por «en casa». Ahora muestra la vía que tomó de verdad la última respuesta, y nada mientras no haya ninguna.
 
+### Alarma: cuánto falta, por qué y cómo arreglarlo (5.2.4)
+
+- **Se acabó el «algo va mal»:** la alarma nombra cada juego afectado, con las horas en la aplicación, las horas en Steam, la diferencia entre ambas y el momento desde el que Steam ya no cuenta. Debajo aparece la causa probable, por ejemplo un corte de internet con sus horas, en el PC y en el móvil.
+- **Reparar con un toque:** «Reiniciar el juego» cierra el juego, lo vuelve a iniciar y recupera el tiempo que falta. Con «Reparar automáticamente», la aplicación lo hace sola, como mucho dos veces por juego; después dice qué más puede ayudar. Ambas cosas se pueden desactivar, y la página muestra qué se reparó y si Steam vuelve a contar.
+- **Alarma más temprana:** una actualización de la aplicación ya no hace empezar la espera desde cero. En un juego ya terminado bastan 30 minutos de menos para un aviso, en lugar de tres horas. Ambos límites están en los ajustes.
+
 ## La app de Android se actualiza sola (4.9.0)
 
 - **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.

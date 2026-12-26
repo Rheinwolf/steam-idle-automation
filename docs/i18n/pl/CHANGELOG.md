@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.2.4] – 2026-12-26
+
+### Dodano – Czujka: ile brakuje, dlaczego i jak to naprawić
+- **Koniec z „coś się nie zgadza”:** czujka wymienia każdą dotkniętą grę, z godzinami w aplikacji, godzinami w Steam, różnicą między nimi i chwilą, od której Steam już nie liczy. Poniżej jest prawdopodobna przyczyna, na przykład przerwa w internecie z godzinami, na komputerze i na telefonie.
+- **Naprawa jednym dotknięciem:** „Uruchom grę ponownie” zamyka grę, uruchamia ją ponownie i nadrabia brakujący czas. Z opcją „Naprawiaj automatycznie” aplikacja robi to sama, najwyżej dwa razy na grę; potem mówi, co jeszcze pomaga. Jedno i drugie można wyłączyć, a strona pokazuje, co naprawiono i czy Steam znów liczy.
+- **Wcześniejszy alarm:** aktualizacja aplikacji nie rozpoczyna już czekania od nowa. Przy zakończonej grze wystarczy 30 brakujących minut zamiast trzech godzin. Obie granice są w ustawieniach.
+
 ## [5.2.3] – 2026-12-26
 
 ### Dodano – Odhaczanie awarii internetu, ich historia i wszystkie adresy IP

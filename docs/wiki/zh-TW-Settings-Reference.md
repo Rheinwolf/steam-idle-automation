@@ -123,7 +123,10 @@
 | `tripwire_confirm` | 3 | 絆線 – 提醒前連續異常的檢查次數（1–20，建議 3） |
 | `tripwire_repeat_hours` | 24 | 絆線 – … 小時後再次提醒同一問題（0 = 從不，建議 24） |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 開 / 開 / 開 / 開 | 絆線 – 學習 Steam 平時的延遲，必要時等待更久（建議） / 恢復正常時也提醒 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
-| `tripwire_action` | `notify` (`restart`) | 絆線 – 當個別遊戲沒有增加時間時: `notify` = 僅提醒（建議）, `restart` = 提醒並將這些遊戲重新啟動一次 |
+| `tripwire_restart` | 開 | 絆線 – 結束並重新啟動 Steam 不再計時的遊戲 (5.2.4) |
+| `tripwire_catch_up` | 開 | 絆線 – 補上 Steam 缺少的時間 (5.2.4) |
+| `tripwire_tries` | 2 | 絆線 – 放棄前每個遊戲的嘗試次數 (5.2.4) |
+| `tripwire_done_minutes` | 30 | 絆線 – 已結束的遊戲：允許的偏差（分鐘） (5.2.4) |
 | `tripwire_ignore` | 空 | 絆線 – 從不檢查這些遊戲（AppID，以逗號分隔） |
 | `dice_state` | `any` | 今天玩什麼？ – 哪些遊戲 (5.1.8): `any` = 全部, `new` = 從未真正玩過, `started` = 已開始玩, `forgotten` = 被遺忘的 |
 | `dice_players` | `any` | 今天玩什麼？ – 誰來玩: `any` = 無所謂, `solo` = 單人, `coop` = 合作, `couch` = 同螢幕一起, `multi` = 多人 |

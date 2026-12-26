@@ -123,7 +123,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_confirm` | 3 | Tripwire – Checks in a row before an alarm (1–20, recommended 3) |
 | `tripwire_repeat_hours` | 24 | Tripwire – Remind me of the same problem after … hours (0 = never, recommended 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
-| `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
+| `tripwire_restart` | on | Tripwire – End and restart a game Steam no longer counts (5.2.4) |
+| `tripwire_catch_up` | on | Tripwire – Make up the time that is missing at Steam (5.2.4) |
+| `tripwire_tries` | 2 | Tripwire – Attempts per game before the app gives up (5.2.4) |
+| `tripwire_done_minutes` | 30 | Tripwire – Finished games: allowed offset in minutes (5.2.4) |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
 | `dice_state` | `any` | What do I play today? – Which games (5.1.8): `any` = all, `new` = never really played, `started` = started, `forgotten` = forgotten |
 | `dice_players` | `any` | What do I play today? – Who plays: `any` = doesn't matter, `solo` = alone, `coop` = together (co-op), `couch` = on one couch, `multi` = multiplayer |
