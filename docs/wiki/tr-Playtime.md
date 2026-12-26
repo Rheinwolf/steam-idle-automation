@@ -159,6 +159,9 @@ Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey biti
 - **(5.1.1) Toplam oyun süresi için yeni görünüm: “Steam'in saydığı”.** Steam'in henüz tanımakta olduğu oyunları bilgisayarda ve telefon uygulamalarında dışarıda bırakır, kendi geri sayımı ve hedefleri vardır. Telefonda bir satıra dokunarak geçiş yapılır.
 - **(5.1.4) 20 ondalık basamağa kadar toplam oyun süresi:** dördüncü basamaktan itibaren saat, dakika, saniye, milisaniye ve attosaniyeye kadar bölünür. Bilgisayarda ve telefon uygulamalarında canlı sayar.
 - **Dürüst bir şaka:** Steam yalnızca dakikaları sayar, gerisini program sayar. Saati nanosaniyede biter. Altındaki üç basamak tamamen gösteridir ve ayar bunu söyler.
+- **(5.2.2) Kutusuz geri sayım:** sonraki aşamaya kalan süre artık toplam oynama süresi gibi tek bir sade satırda yazıyor: 3 gün · 21 h · 47 min · 49 s. Bütün alan daha derli toplu.
+- **(5.2.2) Aynı anda iki hedef:** sonraki aşamanın yanında uzak bir hedefe ikinci bir geri sayım işler, değiştirmezseniz 100.000 saat (*Ayarlar → Sıralama avcısı → Yanında ikinci hedef, saat olarak*, 0 = kapalı). Dar pencerede ikisi alt alta durur.
+- **(5.2.2) Gün olarak toplam:** toplam oynama süresinin altında “= toplam 730,4 gün” yazar. Bu aynı sürenin çevrilmiş hâlidir, eklenecek bir şey yoktur. İsterseniz gün, saat, dakika ve saniyeye bölünür ya da kapatılır (*Toplam oynama süresini altında güne çevir*).
 - **iPhone uygulaması:** Toplam saat iki ondalık basamakla canlı ilerliyor, ücretli oyunlar için aynı anahtar da var.
 
 ## Tahmini süre (ETA)

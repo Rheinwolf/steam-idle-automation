@@ -259,11 +259,13 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Liste der Etappen. Mit Strichpunkt getrennt, 50k geht auch. Mit Namen wird es ein Rivale: Freund = 40k. Rivalen zählen in beiden Arten. |
 | `rank_step_hours` | 2000 | Eine Etappe alle … Stunden |
 | `rank_step_rows` | 5 | So viele davon zeigen |
+| `rank_far_goal` | 100000 | Zweites Ziel daneben, in Stunden (0–100000000). Ein fernes Ziel mit eigenem Countdown, neben dem der nächsten Etappe. 0 schaltet es aus; ist es erreicht, verschwindet es. |
 | `rank_clock` | `seconds` | Countdown: `seconds` = auf die Sekunde / `minutes` = auf die Minute / `days` = in Tagen |
 | `rank_titles` | an | Meinen Rang-Titel zeigen |
 | `rank_decimals` | 3 | Nachkommastellen der Gesamtspielzeit (0–20). Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show. |
 | `rank_split` | an | Ab 4 Stellen in Stunden, Minuten, Sekunden, Millisekunden usw. aufteilen |
 | `rank_live_rate` | 10 | Aktualisierungen pro Sekunde, wenn aufgeteilt (1–30) |
+| `rank_days` | `total` | Gesamtspielzeit darunter in Tage umrechnen: `total` = Tage mit Nachkommastelle (730,4 Tage) / `split` = Tage, Stunden, Minuten und Sekunden / `off` = Aus |
 | `rank_pace` | `auto` | Tempo: `auto` = automatisch / `measured` = von der App gemessen / `two_weeks` = Steams letzte zwei Wochen / `plan` = Bestfall (alle Plätze rund um die Uhr) |
 | `rank_window_days` | 7 | Über die letzten … Tage messen |
 | `rank_min_hours` | 12 | Der Messung nach … Stunden vertrauen |

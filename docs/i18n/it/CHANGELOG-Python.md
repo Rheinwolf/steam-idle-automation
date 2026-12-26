@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.2.2] – 2026-12-26
+
+### Modificato – Cacciatore di classifiche: conti alla rovescia semplici, un secondo obiettivo e il totale in giorni
+- **Conto alla rovescia senza riquadri:** il tempo fino alla prossima tappa è ora scritto come il tempo di gioco totale, in una riga semplice: 3 giorni · 21 h · 47 min · 49 s. Tutta la zona è più compatta.
+- **Due obiettivi insieme:** accanto alla prossima tappa, un secondo conto alla rovescia va verso un obiettivo lontano, 100.000 ore se non lo cambi (*Impostazioni → Cacciatore di classifica → Secondo obiettivo accanto, in ore*, 0 = spento). In una finestra stretta stanno uno sotto l'altro.
+- **Il totale in giorni:** sotto il tempo di gioco totale si legge «= 730,4 giorni in totale». È lo stesso tempo convertito, niente da sommare. Volendo è diviso in giorni, ore, minuti e secondi, oppure disattivato (*Convertire sotto il tempo di gioco totale in giorni*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

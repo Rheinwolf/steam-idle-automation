@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.2.2] – 2026-12-26
+
+### Alterado – Caçador de ranking: contagens simples, uma segunda meta e o total em dias
+- **Contagem sem blocos:** o tempo até a próxima etapa agora aparece como o tempo de jogo total, em uma linha simples: 3 dias · 21 h · 47 min · 49 s. Toda a área ficou mais compacta.
+- **Duas metas ao mesmo tempo:** ao lado da próxima etapa, uma segunda contagem corre até uma meta distante, 100.000 horas se você não mudar (*Configurações → Caçador de ranking → Segunda meta ao lado, em horas*, 0 = desligado). Em uma janela estreita, uma fica abaixo da outra.
+- **O total em dias:** abaixo do tempo de jogo total aparece “= 730,4 dias no total”. É o mesmo tempo convertido, nada a somar. Se quiser, ele é dividido em dias, horas, minutos e segundos, ou desligado (*Converter abaixo o tempo de jogo total em dias*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

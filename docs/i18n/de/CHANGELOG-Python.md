@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.2.2] – 2026-12-26
+
+### Geändert – Ranglisten-Jäger: schlichte Countdowns, ein zweites Ziel und die Gesamtzeit in Tagen
+- **Countdown ohne Kacheln:** Die Zeit bis zur nächsten Etappe steht jetzt so da wie die Gesamtspielzeit, als eine schlichte Zeile: 3 Tage · 21 h · 47 min · 49 s. Der ganze Bereich ist kompakter.
+- **Zwei Ziele auf einmal:** Neben der nächsten Etappe läuft ein zweiter Countdown zu einem fernen Ziel, 100.000 Stunden, wenn du nichts anderes einstellst (*Einstellungen → Ranglisten-Jäger → Zweites Ziel daneben, in Stunden*, 0 = aus). In einem schmalen Fenster stehen die beiden untereinander.
+- **Die Gesamtzeit in Tagen:** Unter der Gesamtspielzeit steht „= insgesamt 730,4 Tage“. Das ist dieselbe Zeit umgerechnet, nichts zum Dazuzählen. Auf Wunsch wird sie in Tage, Stunden, Minuten und Sekunden aufgeteilt oder abgeschaltet (*Gesamtspielzeit darunter in Tage umrechnen*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

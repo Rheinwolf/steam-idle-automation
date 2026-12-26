@@ -159,6 +159,9 @@ Der PC schläft nicht von allein ein, solange etwas läuft. Ist alles fertig, ge
 - **(5.1.1) Neue Ansicht der Gesamtspielzeit: „Zählt für Steam“.** Sie lässt die Spiele weg, die Steam noch kennenlernt, am PC und in den Handy-Apps, mit eigenem Countdown und eigenen Etappen. Am Handy wechselt ein Tipp auf die Zeile.
 - **(5.1.4) Gesamtspielzeit mit bis zu 20 Nachkommastellen:** Ab der vierten wird sie in Stunden, Minuten, Sekunden, Millisekunden usw. bis zur Attosekunde aufgeteilt. Sie zählt live, am PC und in den Handy-Apps.
 - **Ehrlich beim Spaß:** Steam zählt nur Minuten, ab da zählt das Programm weiter. Seine Uhr endet bei Nanosekunden. Die drei Stufen darunter sind reine Show, und das steht auch in der Einstellung.
+- **(5.2.2) Countdown ohne Kacheln:** Die Zeit bis zur nächsten Etappe steht jetzt so da wie die Gesamtspielzeit, als eine schlichte Zeile: 3 Tage · 21 h · 47 min · 49 s. Der ganze Bereich ist kompakter.
+- **(5.2.2) Zwei Ziele auf einmal:** Neben der nächsten Etappe läuft ein zweiter Countdown zu einem fernen Ziel, 100.000 Stunden, wenn du nichts anderes einstellst (*Einstellungen → Ranglisten-Jäger → Zweites Ziel daneben, in Stunden*, 0 = aus). In einem schmalen Fenster stehen die beiden untereinander.
+- **(5.2.2) Die Gesamtzeit in Tagen:** Unter der Gesamtspielzeit steht „= insgesamt 730,4 Tage“. Das ist dieselbe Zeit umgerechnet, nichts zum Dazuzählen. Auf Wunsch wird sie in Tage, Stunden, Minuten und Sekunden aufgeteilt oder abgeschaltet (*Gesamtspielzeit darunter in Tage umrechnen*).
 - **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
 
 ## Geschätzte Zeit (ETA)

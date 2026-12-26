@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.2.2] – 2026-12-26
+
+### Changed – Rank hunter: plain countdowns, a second goal and the total in days
+- **Countdown without tiles:** the time to the next goal is now written like the total playtime, as one plain line: 3 days · 21 h · 47 min · 49 s. The whole area is more compact.
+- **Two goals at once:** next to the next goal, a second countdown runs to a far one, 100,000 hours unless you change it (*Settings → Rank hunter → Second goal beside it, in hours*, 0 = off). In a narrow window the two stand below each other.
+- **The total in days:** below the total playtime you read “= 730.4 days in total”. It is the same time converted, nothing to add. If you like, it is split into days, hours, minutes and seconds, or turned off (*Convert the total playtime to days below it*).
+- **Tests:** +3 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [5.1.9] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

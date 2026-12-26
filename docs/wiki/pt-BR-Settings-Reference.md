@@ -259,11 +259,13 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista de metas. Separadas por ponto e vírgula, 50k também vale. Com um nome vira um rival: Amigo = 40k. Rivais contam nos dois modos. |
 | `rank_step_hours` | 2000 | Uma meta a cada … horas |
 | `rank_step_rows` | 5 | Quantas mostrar |
+| `rank_far_goal` | 100000 | Segunda meta ao lado, em horas (0–100000000). Uma meta distante com contagem regressiva própria, ao lado da próxima etapa. 0 desliga; ao ser alcançada, ela some. |
 | `rank_clock` | `seconds` | Contagem regressiva: `seconds` = até o segundo / `minutes` = até o minuto / `days` = em dias |
 | `rank_titles` | sim | Mostrar meu título |
 | `rank_decimals` | 3 | Casas decimais do tempo de jogo total (0–20). Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo. |
 | `rank_split` | sim | A partir de 4 casas, dividir em horas, minutos, segundos, milissegundos etc. |
 | `rank_live_rate` | 10 | Atualizações por segundo quando dividido (1–30) |
+| `rank_days` | `total` | Converter abaixo o tempo de jogo total em dias: `total` = Dias com uma casa decimal (730,4 dias) / `split` = Dias, horas, minutos e segundos / `off` = Desligado |
 | `rank_pace` | `auto` | Ritmo: `auto` = automático / `measured` = medido pelo aplicativo / `two_weeks` = últimas duas semanas segundo a Steam / `plan` = melhor caso (todas as vagas dia e noite) |
 | `rank_window_days` | 7 | Medir os últimos … dias |
 | `rank_min_hours` | 12 | Confiar na medição após … horas |

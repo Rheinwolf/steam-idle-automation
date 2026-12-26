@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 5.1.9 | Un calendario de lanzamientos muestra cuándo salen los juegos de tu lista de deseos | ✅ |
 | 5.2.0 | App del móvil: Android 7.0 vuelve a llegar a GitHub | ✅ |
 | 5.2.1 | App del móvil: El registro ya no se corta al cargar | ✅ |
+| 5.2.2 | Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días | ✅ |
 
 ## Comunidad
 

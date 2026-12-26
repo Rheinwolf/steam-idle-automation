@@ -159,6 +159,9 @@ Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, moż
 - **(5.1.1) Nowy widok łącznego czasu gry: „Liczy się dla Steam”.** Pomija gry, które Steam dopiero poznaje, na komputerze i w aplikacjach na telefon, z własnym odliczaniem i celami. Na telefonie widok zmienia dotknięcie wiersza.
 - **(5.1.4) Łączny czas gry z maksymalnie 20 miejscami po przecinku:** od czwartego jest dzielony na godziny, minuty, sekundy, milisekundy i tak dalej aż do attosekundy. Liczy na żywo, na komputerze i w aplikacjach na telefon.
 - **Uczciwy żart:** Steam liczy tylko minuty, dalej liczy program. Jego zegar kończy się na nanosekundach. Trzy stopnie poniżej to czysty pokaz i ustawienie o tym mówi.
+- **(5.2.2) Odliczanie bez kafelków:** czas do następnego etapu jest teraz zapisany tak jak łączny czas gry, w jednej prostej linii: 3 dni · 21 h · 47 min · 49 s. Cały obszar jest bardziej zwarty.
+- **(5.2.2) Dwa cele naraz:** obok następnego etapu biegnie drugie odliczanie do odległego celu, 100 000 godzin, jeśli nie ustawisz inaczej (*Ustawienia → Łowca rankingów → Drugi cel obok, w godzinach*, 0 = wyłączone). W wąskim oknie stoją jedno pod drugim.
+- **(5.2.2) Suma w dniach:** pod łącznym czasem gry widać „= łącznie 730,4 dni”. To ten sam czas po przeliczeniu, nic do dodania. Na życzenie jest podzielony na dni, godziny, minuty i sekundy albo wyłączony (*Przelicz poniżej łączny czas gry na dni*).
 - **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
 
 ## Szacowany czas (ETA)

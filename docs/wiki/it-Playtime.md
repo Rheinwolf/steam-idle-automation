@@ -159,6 +159,9 @@ Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto �
 - **(5.1.1) Nuova vista del tempo di gioco totale: «Conta per Steam».** Esclude i giochi che Steam sta ancora imparando a conoscere, sul PC e nelle app per telefono, con il proprio conto alla rovescia e i propri obiettivi. Sul telefono si cambia toccando una riga.
 - **(5.1.4) Tempo di gioco totale con fino a 20 decimali:** dal quarto in poi è diviso in ore, minuti, secondi, millisecondi e così via fino all'attosecondo. Conta dal vivo, sul PC e nelle app per telefono.
 - **Uno scherzo onesto:** Steam conta solo i minuti, da lì in poi conta il programma. Il suo orologio si ferma ai nanosecondi. I tre livelli sotto sono puro spettacolo, e l'impostazione lo dice.
+- **(5.2.2) Conto alla rovescia senza riquadri:** il tempo fino alla prossima tappa è ora scritto come il tempo di gioco totale, in una riga semplice: 3 giorni · 21 h · 47 min · 49 s. Tutta la zona è più compatta.
+- **(5.2.2) Due obiettivi insieme:** accanto alla prossima tappa, un secondo conto alla rovescia va verso un obiettivo lontano, 100.000 ore se non lo cambi (*Impostazioni → Cacciatore di classifica → Secondo obiettivo accanto, in ore*, 0 = spento). In una finestra stretta stanno uno sotto l'altro.
+- **(5.2.2) Il totale in giorni:** sotto il tempo di gioco totale si legge «= 730,4 giorni in totale». È lo stesso tempo convertito, niente da sommare. Volendo è diviso in giorni, ore, minuti e secondi, oppure disattivato (*Convertire sotto il tempo di gioco totale in giorni*).
 - **App per iPhone:** Le ore totali hanno due decimali e avanzano in diretta, con lo stesso interruttore per i giochi a pagamento.
 
 ## Tempo stimato (ETA)
