@@ -1,6 +1,6 @@
 <!-- v4.4.9: Apple and the app link here. Keep it true: change it together with the app. -->
 
-# Privacy policy of the iPhone app “Idle Remote – for Steam”
+# Privacy policy of the iPhone app “SIA: Remote Control”
 
 🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी
 
@@ -15,7 +15,7 @@
 
 Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Datenschutzerklärung der iPhone-App „Idle Remote – für Steam“
+## Datenschutzerklärung der iPhone-App „SIA: Remote Control“
 
 - Wir sammeln nichts. Es gibt keinen Server von uns, kein Konto, keine Werbung und kein Tracking.
 - Die App spricht direkt mit deinem eigenen PC. Kopplungsdaten und Einstellungen bleiben im Schlüsselbund deines iPhones und verschwinden, wenn du den PC in der App entfernst.
@@ -28,7 +28,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Politique de confidentialité de l'app iPhone « Idle Remote – pour Steam »
+## Politique de confidentialité de l'app iPhone « SIA: Remote Control »
 
 - Nous ne collectons rien. Pas de serveur à nous, pas de compte, pas de publicité, pas de suivi.
 - L'app parle directement à votre propre PC. Les données d'association et les réglages restent dans le trousseau de votre iPhone et disparaissent quand vous retirez le PC dans l'app.
@@ -41,7 +41,7 @@ Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Política de privacidad de la app para iPhone «Idle Remote – para Steam»
+## Política de privacidad de la app para iPhone «SIA: Remote Control»
 
 - No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
 - La app habla directamente con tu propio PC. Los datos de emparejamiento y los ajustes quedan en el llavero de tu iPhone y desaparecen al quitar el PC en la app.
@@ -54,7 +54,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Informativa sulla privacy dell'app per iPhone «Idle Remote – per Steam»
+## Informativa sulla privacy dell'app per iPhone «SIA: Remote Control»
 
 - Non raccogliamo nulla. Nessun nostro server, nessun account, nessuna pubblicità, nessun tracciamento.
 - L'app parla direttamente con il tuo PC. I dati di abbinamento e le impostazioni restano nel portachiavi dell'iPhone e spariscono quando rimuovi il PC nell'app.
@@ -67,7 +67,7 @@ Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Política de privacidade do app para iPhone “Idle Remote – para Steam”
+## Política de privacidade do app para iPhone “SIA: Remote Control”
 
 - Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreamento.
 - O app fala diretamente com o seu próprio PC. Os dados de pareamento e os ajustes ficam nas Chaves do seu iPhone e somem quando você remove o PC no app.
@@ -80,7 +80,7 @@ Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Privacybeleid van de iPhone-app “Idle Remote – voor Steam”
+## Privacybeleid van de iPhone-app “SIA: Remote Control”
 
 - We verzamelen niets. Er is geen server van ons, geen account, geen reclame en geen tracking.
 - De app praat rechtstreeks met je eigen pc. Koppelgegevens en instellingen blijven in de sleutelhanger van je iPhone en verdwijnen als je de pc in de app verwijdert.
@@ -93,7 +93,7 @@ Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Polityka prywatności aplikacji na iPhone'a „Idle Remote – dla Steam”
+## Polityka prywatności aplikacji na iPhone'a „SIA: Remote Control”
 
 - Niczego nie zbieramy. Nie ma naszego serwera, konta, reklam ani śledzenia.
 - Aplikacja łączy się bezpośrednio z twoim komputerem. Dane parowania i ustawienia pozostają w pęku kluczy iPhone'a i znikają po usunięciu komputera w aplikacji.
@@ -106,7 +106,7 @@ Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Политика конфиденциальности приложения для iPhone «Idle Remote – для Steam»
+## Политика конфиденциальности приложения для iPhone «SIA: Remote Control»
 
 - Мы ничего не собираем. Нет нашего сервера, аккаунта, рекламы и слежки.
 - Приложение связывается напрямую с вашим ПК. Данные сопряжения и настройки хранятся в связке ключей iPhone и исчезают, когда вы удаляете ПК в приложении.
@@ -119,7 +119,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## Політика конфіденційності застосунку для iPhone «Idle Remote – для Steam»
+## Політика конфіденційності застосунку для iPhone «SIA: Remote Control»
 
 - Ми нічого не збираємо. Немає нашого сервера, акаунта, реклами та стеження.
 - Застосунок зв'язується напряму з вашим ПК. Дані сполучення та налаштування зберігаються у в'язці ключів iPhone і зникають, коли ви видаляєте ПК у застосунку.
@@ -132,7 +132,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhone uygulaması “Idle Remote – Steam için” gizlilik politikası
+## iPhone uygulaması “SIA: Remote Control” gizlilik politikası
 
 - Hiçbir şey toplamıyoruz. Bize ait sunucu, hesap, reklam veya izleme yoktur.
 - Uygulama doğrudan kendi bilgisayarınızla konuşur. Eşleştirme verileri ve ayarlar iPhone'unuzun anahtar zincirinde kalır ve bilgisayarı uygulamadan kaldırınca silinir.
@@ -145,7 +145,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhoneアプリ「Idle Remote – Steam用」プライバシーポリシー
+## iPhoneアプリ「SIA: Remote Control」プライバシーポリシー
 
 - 何も収集しません。当方のサーバー、アカウント、広告、追跡はありません。
 - アプリはご自分のPCと直接通信します。ペアリング情報と設定はiPhoneのキーチェーンに保存され、アプリでPCを削除すると消えます。
@@ -158,7 +158,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhone 应用“Idle Remote – 适用于 Steam”隐私政策
+## iPhone 应用“SIA: Remote Control”隐私政策
 
 - 我们不收集任何数据。没有我们的服务器，没有账户、广告或跟踪。
 - 应用直接与您自己的电脑通信。配对数据和设置保存在 iPhone 的钥匙串中，在应用中移除电脑后即删除。
@@ -171,7 +171,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhone App「Idle Remote – 適用於 Steam」隱私權政策
+## iPhone App「SIA: Remote Control」隱私權政策
 
 - 我們不蒐集任何資料。沒有我們的伺服器，沒有帳號、廣告或追蹤。
 - App 直接與您自己的電腦通訊。配對資料與設定保存在 iPhone 的鑰匙圈中，在 App 中移除電腦後即刪除。
@@ -184,7 +184,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhone 앱 “Idle Remote – Steam용” 개인정보 처리방침
+## iPhone 앱 “SIA: Remote Control” 개인정보 처리방침
 
 - 아무것도 수집하지 않습니다. 자체 서버, 계정, 광고, 추적이 없습니다.
 - 앱은 사용자의 PC와 직접 통신합니다. 페어링 정보와 설정은 iPhone의 키체인에 저장되며 앱에서 PC를 제거하면 삭제됩니다.
@@ -197,7 +197,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## سياسة خصوصية تطبيق iPhone ‏«Idle Remote – لـ Steam»
+## سياسة خصوصية تطبيق iPhone ‏«SIA: Remote Control»
 
 - لا نجمع أي شيء. لا يوجد خادم لنا ولا حساب ولا إعلانات ولا تتبّع.
 - يتواصل التطبيق مباشرة مع حاسوبك. تبقى بيانات الاقتران والإعدادات في سلسلة مفاتيح iPhone وتُحذف عند إزالة الحاسوب من التطبيق.
@@ -210,7 +210,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
 أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
 
-## iPhone ऐप “Idle Remote – Steam के लिए” की गोपनीयता नीति
+## iPhone ऐप “SIA: Remote Control” की गोपनीयता नीति
 
 - हम कुछ भी इकट्ठा नहीं करते। हमारा कोई सर्वर, खाता, विज्ञापन या ट्रैकिंग नहीं है।
 - ऐप सीधे आपके अपने PC से बात करता है। पेयरिंग डेटा और सेटिंग्स आपके iPhone के कीचेन में रहती हैं और ऐप में PC हटाने पर मिट जाती हैं।

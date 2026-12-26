@@ -101,6 +101,14 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
 - **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
 
+## Aplikacja na Androida: powrót do starszej wersji i nowa nazwa (5.1.3)
+
+- **Powrót do starszej wersji:** otwórz starszą wersję na liście zmian aplikacji na Androida i dotknij przycisku powrotu. Ostrzeżenie mówi, co może pójść źle i co stracisz. „Dalej” pozostaje zablokowane przez 10 sekund. Aplikacja sprawdza plik z GitHuba przed użyciem.
+- **Od v5.1.3 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
+- **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
+- **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
+- **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
+
 ## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (4.9.5)
 
 - **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.

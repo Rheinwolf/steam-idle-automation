@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Your PCs
 pcs_empty	No PC paired yet. On your PC open Settings → Phone remote, turn it on and scan the QR code.
 add_pc	Add PC
@@ -266,7 +266,7 @@ d_ach_open	Open
 d_ach_hidden	Hidden achievement
 d_ach_none	No achievements here
 d_tap_reveal	Tap to reveal
-ios_app_name	Idle Remote – for Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Not an official product of Valve. Steam is a trademark of Valve Corporation.
 ios_what_title	What this app does
 ios_what_text	This is the remote control for the free program Steam Idle Automation on your own PC. The program makes Steam count playtime for your games without anyone playing them, can unlock achievements and can claim free games. This app shows what it is doing and starts or stops it.
@@ -500,6 +500,29 @@ upd_err_install	Android did not install the update. %1$s
 upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
 upd_file	Get the file
 upd_tell_new	Tell me about new app versions
+back_btn	Downgrade to v%1$s …
+back_head	Really go back from v%1$s to v%2$s?
+back_looking	Looking for v%1$s on GitHub …
+back_next	Continue
+back_updates	Automatic updates after a downgrade
+back_updates_stay	Off, but still tell me about new versions
+back_updates_quiet	Off, and do not look for new versions
+back_updates_keep	Leave as they are (may pull the app up again at once)
+back_data	This old version may not know newer settings. It may ignore some, show wrong values or not start properly.
+back_swap	The app fetches v%1$s and replaces itself with it. Your paired PCs, settings and messages stay. The app closes while it does that.
+back_note	Before that, the app writes down your settings. When you return to v%1$s or newer, it fills in whatever the old version dropped.
+back_gone	Android does not let v%1$s replace this app: that only works from v%2$s on. The app has to be uninstalled first. This deletes ALL its data on this phone: paired PCs, settings and messages.
+back_again	Afterwards you pair every PC again with its QR code. Nothing changes on the PC itself: its games, playtimes and settings stay.
+back_climb	v%1$s updates itself again if you let it install apps. To stay on it, set “App updates” to “Off” there.
+back_missing	GitHub has no finished Android file of v%1$s.
+back_ready	v%1$s: three steps left
+back_step_file	The checked file %1$s is in the “Downloads” folder of this phone. It stays there when the app goes.
+back_step_web	Your browser is fetching the file %1$s. Wait until it is completely there.
+back_step_remove	Uninstall the app with the button below. Read step 3 first: this page disappears together with the app.
+back_step_open	Open the files app of your phone, go to “Downloads”, tap the file and allow the installation. Then pair your PCs again.
+back_remove	Uninstall the app
+back_retry	Try again
+back_done	The app is back on version %1$s.
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.

@@ -101,6 +101,14 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
 - **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
 
+## Android app: back to an older version, and a new name (5.1.3)
+
+- **Back to an older version:** open an older version in the change log of the Android app and tap “Downgrade to …”. A warning says what can go wrong and what you lose. “Continue” stays locked for 10 seconds. The app checks the file from GitHub before it uses it.
+- **From v5.1.3 on, everything stays:** these versions replace each other in both directions, with your paired PCs, settings and messages. The app writes your settings down first and fills in what the old version dropped when you return.
+- **Older than v5.1.3:** Android only allows this after uninstalling, and that deletes the paired PCs, settings and messages on the phone. The app puts the checked file into “Downloads” and shows the three remaining steps. Nothing changes on the PC.
+- **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
+- **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
+
 ## Manage phones: every phone with a key and rights of its own (4.9.5)
 
 - **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.

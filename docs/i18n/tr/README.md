@@ -449,6 +449,7 @@ steam-idle serve playtime
 | 5.1.0 | Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken | ✅ |
 | 5.1.1 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
 | 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
+| 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
 
 ## Topluluk
 

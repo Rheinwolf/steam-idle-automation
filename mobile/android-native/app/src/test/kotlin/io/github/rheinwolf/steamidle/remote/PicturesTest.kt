@@ -20,7 +20,9 @@ import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Update
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.BackDialog
 import io.github.rheinwolf.steamidle.remote.ui.Page
+import io.github.rheinwolf.steamidle.remote.watch.BackView
 import io.github.rheinwolf.steamidle.remote.watch.Step
 import io.github.rheinwolf.steamidle.remote.watch.UpdateView
 import io.github.rheinwolf.steamidle.remote.watch.Updater
@@ -68,9 +70,10 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         }
         val m = AppModel(safe)
         if (name.startsWith("update")) Updater.pretend(UpdateView(Update("99.0.1", "https://github.com/", 3_400_000, "0".repeat(64)), step = if (name == "update-loading") Step.Loading else Step.Rest, part = 0.42f, checked = 1_766_600_000_000))
+        if (name in backs) Updater.pretend(backs.getValue(name).takeIf { it.saved.isNotEmpty() || it.step != Step.Rest })
         rule.mainClock.autoAdvance = false
         val wallpaper = Color((System.getenv("SIA_WALLPAPER") ?: "4C6FBF").toLong(16) or 0xFF000000)
-        rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page) } }
+        rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page); if (name in backs) BackDialog(backs.getValue(name).version, "stay") { } } }
         val talks = listOf("Steht die Leitung?", "Startcode: 00000000", "Und bitte nichts anfassen, was rot ist. ☢")
         var group = if (name == "group") "" else "-"
         repeat(if (page is Page.Talk) 150 else 60) { // the network and the pictures need real time, the animations the test clock
@@ -85,7 +88,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         assertTrue("the made-up phones have not said hello", group.isNotEmpty())
         if (m.pcs.isNotEmpty() && name != "signedoff") assertNotNull(m.status)
         val file = File(folder, "$name-${if (dark) "dark" else "light"}.png").apply { parentFile!!.mkdirs() }
-        file.outputStream().use { (if (m.board != null) rule.onNode(isDialog()) else rule.onRoot()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        file.outputStream().use { (if (m.board != null || name in backs) rule.onNode(isDialog()) else rule.onRoot()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }
 
@@ -100,6 +103,12 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
     companion object { @JvmStatic @Parameters(name = "{0}") fun all() = pages }
 }
 
+/** Back to an older version: the warnings and the way there. */
+private val backs = mapOf(
+    "back" to BackView("5.1.9", Step.Rest), "back-gone" to BackView("5.1.0", Step.Rest), "back-loading" to BackView("5.1.9", Step.Loading, 0.42f),
+    "back-steps" to BackView("5.1.0", Step.Rest, saved = Update.file("5.1.0")),
+)
+
 private val chats = setOf(Page.Chats, Page.Talk("pc"), Page.ChatSettings, Page.ChatSafe)
 
 private val pages = listOf(
@@ -108,6 +117,7 @@ private val pages = listOf(
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
     arrayOf("pings", Page.Pings), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
     arrayOf("update", Page.ChangeLog), arrayOf("update-loading", Page.ChangeLog), arrayOf("update-settings", Page.Settings),
+    *backs.keys.map { arrayOf<Any>(it, Page.ChangeLog) }.toTypedArray(),
     arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe),
 )

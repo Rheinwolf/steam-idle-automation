@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	あなたのPC
 pcs_empty	まだPCがペアリングされていません。PCで「設定 → スマホリモコン」を開いてオンにし、QRコードをスキャンしてください。
 add_pc	PCを追加
@@ -181,7 +181,7 @@ ios_reset_design	デザインを推奨値に戻す
 ios_notify_kinds	通知する内容
 ios_preview	プレビュー
 ios_done	完了
-ios_app_name	Idle Remote – Steam用
+ios_app_name	SIA: Remote Control
 ios_not_valve	Valveの公式製品ではありません。SteamはValve Corporationの商標です。
 ios_what_title	このアプリの機能
 ios_what_text	自分のPCで動く無料プログラム「Steam Idle Automation」のリモコンです。このプログラムは、誰も遊んでいなくてもSteamにプレイ時間を記録させ、実績の解除や無料ゲームの受け取りもできます。このアプリは動作状況を表示し、開始や停止を行います。
@@ -500,6 +500,29 @@ upd_err_install	Android が更新をインストールしませんでした。%1
 upd_iphone	iPhone では、パソコンから入れたアプリが自分を更新することはできません。パソコンでファイルをダウンロードし、最初と同じ方法（Sideloadly など）でインストールしてください。ペアリングした PC はそのまま残ります。
 upd_file	ファイルを入手
 upd_tell_new	新しいバージョンを知らせる
+back_btn	v%1$s に戻す …
+back_head	本当に v%1$s から v%2$s に戻しますか？
+back_looking	GitHub で v%1$s を検索中 …
+back_next	続行
+back_updates	以前のバージョンに戻した後の自動アップデート
+back_updates_stay	オフ、ただし新しいバージョンは知らせる
+back_updates_quiet	オフ、新しいバージョンも探さない
+back_updates_keep	そのままにする（すぐ最新に戻ることがあります）
+back_data	この古いバージョンは新しい設定を知らない可能性があります。一部の設定が無視されたり、誤った値が表示されたり、正しく起動しないことがあります。
+back_swap	アプリが v%1$s をダウンロードし、自分自身を置き換えます。ペアリングした PC、設定、メッセージは残ります。その間アプリは閉じます。
+back_note	その前に、アプリが設定を控えておきます。v%1$s 以降に戻ると、古いバージョンが失った設定を補います。
+back_gone	Android では v%1$s でこのアプリを置き換えられません。可能なのは v%2$s 以降だけです。先にアプリをアンインストールする必要があり、このスマホにあるアプリのデータは【すべて】消えます：ペアリングした PC、設定、メッセージ。
+back_again	その後、各 PC を QR コードでもう一度ペアリングします。PC 側は何も変わりません。ゲーム、プレイ時間、設定は残ります。
+back_climb	v%1$s は、アプリのインストールを許可すると再び自動で更新されます。そのまま使うには、そこで「アプリの更新」を「オフ」にしてください。
+back_missing	GitHub に v%1$s の完成した Android ファイルがありません。
+back_ready	v%1$s：あと 3 ステップ
+back_step_file	確認済みのファイル %1$s は、このスマホの「ダウンロード」フォルダーにあります。アプリを消しても残ります。
+back_step_web	ブラウザーがファイル %1$s をダウンロードしています。完了するまで待ってください。
+back_step_remove	下のボタンでアプリをアンインストールします。先にステップ 3 を読んでください。このページはアプリと一緒に消えます。
+back_step_open	スマホのファイルアプリで「ダウンロード」を開き、ファイルをタップしてインストールを許可します。その後 PC をもう一度ペアリングしてください。
+back_remove	アプリをアンインストール
+back_retry	もう一度試す
+back_done	アプリはバージョン %1$s に戻りました。
 notify_blocked	Androidがこのアプリの通知をブロックしています。スマホの設定で許可してください。
 live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。

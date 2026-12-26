@@ -163,17 +163,83 @@ class TourTest {
         press(By.textStartsWith("App version $old"))
         see(By.text("Version $new is here"), 30_000); shoot("update-card")
         press(By.text("Download and install"))
-        val question = Build.VERSION.SDK_INT < 31 // older Android asks before every update
-        if (question) { see(By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)")), 60_000); shoot("update-question") }
-        val end = System.currentTimeMillis() + 120_000
-        while (version() != new && System.currentTimeMillis() < end) {
-            // the button may first scroll the list of permissions, so it is pressed until the new version is there
-            if (question) phone.findObject(By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)")))?.runCatching { click() }
-            Thread.sleep(2000)
-        }
-        if (version() != new) shoot("update-missing")
-        assertTrue("still ${version()}", version() == new)
+        becomes(new, "update")
         // the new version starts and still knows its PC
         Thread.sleep(3000); again(); shoot("updated")
+    }
+
+    private val yes = By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)"))
+
+    /** Waits until Android has put [wanted] in the place of the app, and answers its question where it asks one. */
+    private fun becomes(wanted: String, name: String) {
+        val question = Build.VERSION.SDK_INT < 31 // older Android asks before every update
+        if (question) { see(yes, 60_000); shoot("$name-question") }
+        val end = System.currentTimeMillis() + 120_000
+        while (version() != wanted && System.currentTimeMillis() < end) {
+            // the button may first scroll the list of permissions, so it is pressed until the new version is there
+            if (question) phone.findObject(yes)?.runCatching { click() }
+            Thread.sleep(2000)
+        }
+        if (version() != wanted) shoot("$name-missing")
+        assertTrue("still ${version()}", version() == wanted)
+    }
+
+    /** Opens the change log through the settings and presses "Downgrade to …" in the entry of [version]. */
+    private fun askBack(version: String) {
+        again()
+        press(By.desc("App settings")); see(By.text("App settings"))
+        val across = phone.displayWidth / 2
+        for (i in 0..25) {
+            val there = phone.wait(Until.findObject(By.textStartsWith("App version ")), 700)
+            if (there != null && there.visibleCenter.y < phone.displayHeight * 8 / 10) break
+            phone.swipe(across, phone.displayHeight * 7 / 10, across, phone.displayHeight * 3 / 10, 20)
+        }
+        // a touch on a list that still rolls only stops it, so it rests first and is pressed again if the page stays away
+        for (i in 0..3) {
+            Thread.sleep(1000); press(By.textStartsWith("App version "))
+            if (phone.wait(Until.findObject(By.text("Search the change log")), 5000) != null) break
+        }
+        see(By.text("Search the change log"), 30_000)
+        // the newest entries are open, the others open with a tap on their head
+        for (i in 0..60) {
+            if (phone.findObject(By.text("Downgrade to v$version …"))?.let { it.visibleCenter.y < phone.displayHeight * 8 / 10 } == true) break
+            val head = phone.findObject(By.text("v$version"))
+            if (head != null && head.visibleCenter.y < phone.displayHeight * 6 / 10 && phone.wait(Until.findObject(By.text("Downgrade to v$version …")), 500) == null && !opened) { opened = true; Thread.sleep(1000); press(By.text("v$version")); Thread.sleep(1000); continue }
+            phone.swipe(across, phone.displayHeight * 7 / 10, across, phone.displayHeight * 4 / 10, 25)
+            Thread.sleep(300)
+        }
+        shoot("back-entry"); press(By.text("Downgrade to v$version …"))
+        see(By.textStartsWith("Really go back from v")); shoot("back-warning")
+        val go = see(By.textStartsWith("Continue"))
+        go.click(); Thread.sleep(1500) // too early: nothing may happen
+        see(By.textStartsWith("Continue ("))
+        press(By.text("Continue")) // the seconds are over
+    }
+    private var opened = false
+
+    /** v5.1.3: back to the version before the update, right over the newer one. The pairing stays. Runs after [updatesItself]. */
+    @Test
+    fun goesBack() {
+        Configurator.getInstance().waitForIdleTimeout = 0
+        val old = InstrumentationRegistry.getArguments().getString("old").orEmpty()
+        assertTrue("${version()} is not newer than $old", old.isNotEmpty() && version() != old)
+        opened = true // the entry of this version is the newest one and already open
+        askBack(old)
+        becomes(old, "back")
+        Thread.sleep(3000); again(); shoot("back-again")
+    }
+
+    /** v5.1.3: a version from before that Android does not accept over this one. The file waits in the downloads, the app goes. Runs after [goesBack]. */
+    @Test
+    fun goesFarBack() {
+        Configurator.getInstance().waitForIdleTimeout = 0
+        val old = InstrumentationRegistry.getArguments().getString("old").orEmpty()
+        askBack(old)
+        see(By.text("v$old: three steps left"), 60_000); see(By.textContains("SteamIdleAutomation-v$old-Android.apk")); shoot("back-steps")
+        press(By.text("Uninstall the app"))
+        see(yes, 30_000); shoot("back-uninstall")
+        val end = System.currentTimeMillis() + 60_000
+        while (version() != null && System.currentTimeMillis() < end) { phone.findObject(yes)?.runCatching { click() }; Thread.sleep(2000) }
+        assertTrue("${version()} is still there", version() == null)
     }
 }

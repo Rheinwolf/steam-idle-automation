@@ -101,6 +101,14 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
 - **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
 
+## Android-App: zurück zu einer älteren Version, und ein neuer Name (5.1.3)
+
+- **Zurück zu einer älteren Version:** Öffne in der Änderungsliste der Android-App eine ältere Version und tippe auf „Downgrade auf …“. Eine Warnung sagt dir, was schiefgehen kann und was du verlierst. „Weiter“ bleibt 10 Sekunden gesperrt. Die App prüft die Datei von GitHub, bevor sie sie benutzt.
+- **Ab v5.1.3 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
+- **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
+- **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
+- **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
+
 ## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (4.9.5)
 
 - **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.

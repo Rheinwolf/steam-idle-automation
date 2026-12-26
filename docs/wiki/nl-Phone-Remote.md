@@ -101,6 +101,14 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
 - **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
 
+## Android-app: terug naar een oudere versie, en een nieuwe naam (5.1.3)
+
+- **Terug naar een oudere versie:** open een oudere versie in de wijzigingenlijst van de Android-app en tik op de knop om terug te gaan. Een waarschuwing zegt wat er mis kan gaan en wat je kwijtraakt. ‘Doorgaan’ blijft 10 seconden vergrendeld. De app controleert het bestand van GitHub voordat ze het gebruikt.
+- **Vanaf v5.1.3 blijft alles:** deze versies vervangen elkaar in beide richtingen, met gekoppelde pc's, instellingen en berichten. De app noteert eerst je instellingen en vult bij terugkeer aan wat de oude versie kwijtraakte.
+- **Ouder dan v5.1.3:** Android staat dit alleen toe na verwijderen, en dat wist de gekoppelde pc's, instellingen en berichten op de telefoon. De app zet het gecontroleerde bestand in ‘Downloads’ en toont de drie stappen die nog nodig zijn. Op de pc verandert niets.
+- **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
+- **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
+
 ## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
 
 - **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
