@@ -23,7 +23,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in demo/phones demo/invite; do
+  for page in demo/invite; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -48,6 +48,11 @@ for lang in $langs; do
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
     [ -z "$video" ] || { kill -INT "$video"; (sleep 60; kill -9 "$video" 2>/dev/null) & wait "$video" || true; }
+    if [ "$page" = demo/invite ]; then
+      for n in 1 2 3 4; do xcrun simctl io "$udid" screenshot "$out/$lang-invite-$n.png"; sleep 8; done
+      xcrun simctl spawn "$udid" log show --last 1m --style compact --predicate 'process == "SIARemote"' > "$out/invite.log" 2>&1 || true
+      ls -t ~/Library/Logs/DiagnosticReports | grep -i sia | head -3 > "$out/crashes.txt" || true
+    fi
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
