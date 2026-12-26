@@ -48,13 +48,17 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import coil3.compose.AsyncImage
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
 import java.text.DateFormat
+import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Date
 import kotlin.math.ceil
+import kotlin.random.Random
 
 @Composable
 fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = null, tint: Color = LocalContentColor.current) =
@@ -152,6 +156,14 @@ fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).fo
 fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
 /** The hours that count live, with the decimals chosen on the PC. */
 fun exactHours(h: Double, decimals: Int = 2): String = String.format(Texts.locale, "%,.${decimals}f h", h)
+/** The big number of this very moment and the line below it for everything finer than a second. */
+fun exactTotal(r: Rank, read: Long, now: Long): Pair<String, String> {
+    if (r.decimals <= RankDigits.PLAIN) return exactHours(r.live(read, now), r.decimals) to ""
+    val ns = r.exact(read, now)
+    if (!r.split) return "${number(ns / RankDigits.HOUR)}${DecimalFormatSymbols.getInstance(Texts.locale).decimalSeparator}${RankDigits.fraction(ns, r.decimals)} h" to ""
+    val s = RankDigits.split(ns, r.decimals) { if (r.running > 0) Random.nextInt(1000) else 0 }
+    return "${number(s.hours)} h · ${s.clock}" to s.small
+}
 /** "3 days", or hours and minutes when it is less than one. */
 fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
 /** How long something lasted, in seconds: "41 s", "13 min", "2 h 5 min". */

@@ -568,7 +568,6 @@ TEXTS = {
     "stats_show_protected": "列出受保护的统计",
     "stats_show_avgrate": "列出平均速率统计",
     "stats_float_decimals": "小数位数：",
-    "stats_float_decimals_hint": "适用于统计编辑器中的小数和总游戏时间，在这台电脑和手机应用中都有效。",
     "stats_respect_limits": "将数值保持在游戏的最小/最大值之内",
     "stats_respect_increment_only": "绝不降低只能增加的统计",
     "stats_respect_max_change": "变化超过游戏单次允许幅度时警告",

@@ -568,7 +568,6 @@ TEXTS = {
     "stats_show_protected": "Korumalı istatistikleri listele",
     "stats_show_avgrate": "Ortalama oran istatistiklerini listele",
     "stats_float_decimals": "Ondalık basamak:",
-    "stats_float_decimals_hint": "İstatistik düzenleyicideki ondalık sayılar ve toplam oyun süresi için geçerlidir; bu bilgisayarda ve telefon uygulamasında.",
     "stats_respect_limits": "Değerleri oyunun minimum/maksimum sınırlarında tut",
     "stats_respect_increment_only": "Yalnızca artabilen istatistikleri asla düşürme",
     "stats_respect_max_change": "Sıçrama oyunun tek seferde izin verdiğinden büyükse uyar",

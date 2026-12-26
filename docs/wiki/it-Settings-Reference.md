@@ -233,6 +233,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_step_rows` | 5 | Quanti mostrarne |
 | `rank_clock` | `seconds` | Conto alla rovescia: `seconds` = al secondo / `minutes` = al minuto / `days` = in giorni |
 | `rank_titles` | sì | Mostra il mio titolo |
+| `rank_decimals` | 3 | Decimali del tempo di gioco totale (0–20). Per il numero grande nella pagina delle statistiche e nell'app per telefono; le schede piccole restano brevi. Steam conta solo i minuti, il programma conta dal vivo tutto ciò che è più fine. Il suo orologio si ferma ai nanosecondi: ps, fs e as sono puro spettacolo. |
+| `rank_split` | sì | Da 4 decimali in poi, dividere in ore, minuti, secondi, millisecondi e così via |
+| `rank_live_rate` | 10 | Aggiornamenti al secondo quando è diviso (1–30) |
 | `rank_pace` | `auto` | Ritmo: `auto` = automatico / `measured` = misurato dall'app / `two_weeks` = ultime due settimane secondo Steam / `plan` = caso migliore (tutti i posti giorno e notte) |
 | `rank_window_days` | 7 | Misura sugli ultimi … giorni |
 | `rank_min_hours` | 12 | Fidati della misura dopo … ore |
@@ -676,7 +679,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | backup prima di salvare / backup tenuti per gioco, 0 = tutti |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostra *Azzera tutto* / azzera anche gli obiettivi |
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
-| `stats_float_decimals` | 2 | decimali mostrati: editor delle statistiche, tempo di gioco totale e app per telefono |
+| `stats_float_decimals` | 2 | cifre decimali mostrate |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
 | `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |

@@ -17,7 +17,7 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import price_target
+from . import price_target, rank_hunter
 from .library import KIND_FAMILY, KIND_FREE, Game
 
 TOP_N = 10
@@ -181,11 +181,8 @@ def money(value: float, currency: str = "EUR", german: bool = True) -> str:
 
 
 def decimals(settings: object) -> int:
-    """Decimal places of the total playtime: the same setting as in the stats editor. Also for a config.json edited by hand."""
-    try:
-        return max(0, min(int(getattr(settings, "stats_float_decimals", 2)), 6))
-    except (TypeError, ValueError):
-        return 2
+    """Decimal places of the total playtime. Also for a config.json edited by hand."""
+    return rank_hunter.options_from(settings)["rank_decimals"]
 
 
 def hours_text(hours: float, german: bool = True, digits: Optional[int] = None) -> str:

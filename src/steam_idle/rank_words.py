@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Callable, Optional
 
-from . import rank_hunter as rh, stats_dashboard
+from . import rank_digits, rank_hunter as rh, stats_dashboard
 from .ach_reach import Table
 from .eta import format_eta_duration
 from .i18n import decimal_comma
@@ -25,10 +25,21 @@ def live_total(report: rh.Report, running: int, seconds: float) -> float:
 class Words:
     def __init__(self, t: Callable[..., str]) -> None:
         self.t, self.german = t, decimal_comma(t.language)
-        self.decimals = 2       # of the total that counts live (setting stats_float_decimals)
+        self.decimals, self.split = 3, True     # of the total that counts live (settings rank_decimals, rank_split)
 
     def hours(self, value: float, digits: Optional[int] = None) -> str:
         return stats_dashboard.hours_text(value, self.german, digits)
+
+    def total(self, report: rh.Report, running: int, seconds: float) -> tuple[str, str]:
+        """The big number and the line below it for everything finer than a second."""
+        if self.decimals <= rank_digits.PLAIN:
+            return self.hours(live_total(report, running, seconds), self.decimals), ""
+        ns = rank_digits.nanoseconds(report.total, running, seconds)
+        if not self.split:
+            whole, digits = self.number(ns // rank_digits.HOUR), rank_digits.fraction(ns, self.decimals)
+            return f"{whole}{',' if self.german else '.'}{digits} h", ""
+        hours, clock, small = rank_digits.split(ns, self.decimals, rank_digits.made_up(running))
+        return f"{self.number(hours)} h · {clock}", small
 
     def goal(self, goal: rh.Goal) -> str:
         name = f"#{goal.place} {goal.name}" if goal.place else goal.name
@@ -87,7 +98,7 @@ class Words:
     def _view(self, name: str, v: View, seconds: float) -> tuple[str, ...]:
         r, total = v.report, live_total(v.report, v.running, seconds)
         left = r.seconds_to(r.next.goal, total) if r.next else None
-        return (self.t("rank_view_" + name), self.hours(total, self.decimals), self.number(v.games),
+        return (self.t("rank_view_" + name), self.hours(total, min(self.decimals, rank_digits.PLAIN)), self.number(v.games),
                 self.number(v.running), self.hours(r.pace.per_day), self.hours(r.next.goal.hours) if r.next else "–",
                 format_eta_duration(self.t, left) if left is not None else "–")
 

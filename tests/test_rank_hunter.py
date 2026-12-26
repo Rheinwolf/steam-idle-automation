@@ -265,7 +265,7 @@ class EngineTest(unittest.TestCase):
             words = rank_words.Words(Translator("de"))
             words.decimals = 5
             table = words.table(v, 0)
-            self.assertEqual(table.rows[2][:3], ("Zählt für Steam", "13,00000 h", "3"))
+            self.assertEqual(table.rows[2][:3], ("Zählt für Steam", "13,000 h", "3"))
             self.assertTrue(any("20,0 h" in note for note in table.notes))
             rank_engine.take_sample(e.rank, games, e.settings)
             self.assertEqual([h for _t, h in e.rank.samples(SID, "known")], [13])
@@ -276,13 +276,13 @@ class EngineTest(unittest.TestCase):
         two = rank_engine.View(rh.report(500.0, pace, opts), 0, 9)
         words = rank_words.Words(Translator("de"))
         table = words.table(rank_engine.Views(one, two, rank_engine.Paid(frozenset(), True, 3, 2, 50.0)), 60)
-        self.assertEqual(table.rows[0][:6], ("Gesamt", "1.000,53 h", "1.200", "32", "24,0 h", "2.000 h"))
-        self.assertEqual(table.rows[1][:4], ("Nur bezahlte Spiele", "500,00 h", "9", "0"))
+        self.assertEqual(table.rows[0][:6], ("Gesamt", "1.000,533 h", "1.200", "32", "24,0 h", "2.000 h"))
+        self.assertEqual(table.rows[1][:4], ("Nur bezahlte Spiele", "500,000 h", "9", "0"))
         self.assertEqual(table.rows[2][:2], ("Zählt für Steam", "–"))
         self.assertIn(TEXTS["de"]["rk_not_checked"], table.notes)
         self.assertEqual(len(table.rows), 3)            # Steam Ladder keeps to its own small line
         words.decimals = 5
-        self.assertEqual(words.table(rank_engine.Views(one, two), 60).rows[0][1], "1.000,53333 h")
+        self.assertEqual(words.table(rank_engine.Views(one, two), 60).rows[0][1], "1.000,533 h")   # the big number shows them
         self.assertEqual({len(r) for r in (table.head, *table.rows)}, {7})
         self.assertEqual(len(table.notes), 3)
         self.assertEqual(words.table(rank_engine.Views(two, None), 0).rows[1],

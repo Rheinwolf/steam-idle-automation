@@ -233,6 +233,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_step_rows` | 5 | Ile z nich pokazać |
 | `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
 | `rank_titles` | wł. | Pokaż mój tytuł |
+| `rank_decimals` | 3 | Miejsca po przecinku łącznego czasu gry (0–20). Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz. |
+| `rank_split` | wł. | Od 4 miejsc dzielić na godziny, minuty, sekundy, milisekundy itd. |
+| `rank_live_rate` | 10 | Odświeżenia na sekundę po podziale (1–30) |
 | `rank_pace` | `auto` | Tempo: `auto` = automatycznie / `measured` = zmierzone przez aplikację / `two_weeks` = ostatnie dwa tygodnie według Steam / `plan` = najlepszy przypadek (wszystkie miejsca całą dobę) |
 | `rank_window_days` | 7 | Mierz z ostatnich … dni |
 | `rank_min_hours` | 12 | Ufaj pomiarowi po … godzinach |
@@ -676,7 +679,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kopia przed zapisem / kopie trzymane na grę, 0 = wszystkie |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | pokaż *Zresetuj wszystko* / resetuj też osiągnięcia |
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
-| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku: edytor statystyk, łączny czas gry i aplikacja na telefon |
+| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
 | `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |

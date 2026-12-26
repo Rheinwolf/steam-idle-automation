@@ -233,6 +233,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_step_rows` | 5 | Kaç tanesi gösterilsin |
 | `rank_clock` | `seconds` | Geri sayım: `seconds` = saniyesine kadar / `minutes` = dakikasına kadar / `days` = gün olarak |
 | `rank_titles` | açık | Unvanımı göster |
+| `rank_decimals` | 3 | Toplam oyun süresinin ondalık basamakları (0–20). İstatistik sayfasındaki ve telefon uygulamasındaki büyük sayı için; küçük kartlar kısa kalır. Steam yalnızca dakikaları sayar, daha ince olan her şeyi program canlı sayar. Saati nanosaniyede biter: altındaki ps, fs ve as tamamen gösteridir. |
+| `rank_split` | açık | 4 basamaktan itibaren saat, dakika, saniye, milisaniye vb. olarak böl |
+| `rank_live_rate` | 10 | Bölünmüşken saniyedeki güncelleme sayısı (1–30) |
 | `rank_pace` | `auto` | Tempo: `auto` = otomatik / `measured` = uygulamanın ölçtüğü / `two_weeks` = Steam'e göre son iki hafta / `plan` = en iyi durum (tüm yerler gece gündüz) |
 | `rank_window_days` | 7 | Son … günü ölç |
 | `rank_min_hours` | 12 | Ölçüme … saat sonra güven |
@@ -676,7 +679,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kaydetmeden önce yedekle / oyun başına tutulan yedek, 0 = hepsi |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Her şeyi sıfırla*'yı göster / başarımları da sıfırla |
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
-| `stats_float_decimals` | 2 | gösterilen ondalık basamak: istatistik düzenleyici, toplam oyun süresi ve telefon uygulaması |
+| `stats_float_decimals` | 2 | gösterilen ondalık basamak |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
 | `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |

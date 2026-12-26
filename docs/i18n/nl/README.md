@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 2.7.3 | De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal | ✅ |
 | 2.7.4 | Het logboek op de telefoon is live en zo lang als je wilt | ✅ |
 | 2.7.5 | Android-app: terug naar een oudere versie, en een nieuwe naam | ✅ |
+| 2.7.6 | Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde | ✅ |
 
 ## Community
 

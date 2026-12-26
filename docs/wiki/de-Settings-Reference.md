@@ -233,6 +233,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_step_rows` | 5 | So viele davon zeigen |
 | `rank_clock` | `seconds` | Countdown: `seconds` = auf die Sekunde / `minutes` = auf die Minute / `days` = in Tagen |
 | `rank_titles` | an | Meinen Rang-Titel zeigen |
+| `rank_decimals` | 3 | Nachkommastellen der Gesamtspielzeit (0–20). Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show. |
+| `rank_split` | an | Ab 4 Stellen in Stunden, Minuten, Sekunden, Millisekunden usw. aufteilen |
+| `rank_live_rate` | 10 | Aktualisierungen pro Sekunde, wenn aufgeteilt (1–30) |
 | `rank_pace` | `auto` | Tempo: `auto` = automatisch / `measured` = von der App gemessen / `two_weeks` = Steams letzte zwei Wochen / `plan` = Bestfall (alle Plätze rund um die Uhr) |
 | `rank_window_days` | 7 | Über die letzten … Tage messen |
 | `rank_min_hours` | 12 | Der Messung nach … Stunden vertrauen |
@@ -676,7 +679,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | vor dem Speichern sichern / Sicherungen je Spiel, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles zurücksetzen* zeigen / auch Achievements zurücksetzen |
 | `stats_save_wait_seconds` | 5 | Sekunden warten, bis Steam gespeichert hat |
-| `stats_float_decimals` | 2 | angezeigte Nachkommastellen: Statistik-Editor, Gesamtspielzeit und Handy-App |
+| `stats_float_decimals` | 2 | angezeigte Nachkommastellen |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vor Freischalten/Sperren nachfragen / globale Prozente laden |
 | `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | geschützte Achievements trotzdem ändern |

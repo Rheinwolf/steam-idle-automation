@@ -3,6 +3,7 @@
     "rank_card": true, "rank_view": "all", "rank_table": true, "rank_paid_unsold": false, "rank_goal_mode": "list",
     "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000",
     "rank_step_hours": 2000, "rank_step_rows": 5, "rank_clock": "seconds", "rank_titles": true,
+    "rank_decimals": 3, "rank_split": true, "rank_live_rate": 10,
     "rank_pace": "auto", "rank_window_days": 7, "rank_min_hours": 12, "rank_history_days": 0,
     "rank_count_free": true, "rank_count_apps": true, "rank_count_family": false,
     "rank_ladder": false, "rank_ladder_area": "country", "rank_ladder_hours": 24, "rank_ladder_rows": 5

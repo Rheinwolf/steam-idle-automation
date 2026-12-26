@@ -459,6 +459,7 @@ steam-idle serve playtime
 | 2.7.3 | Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall | ✅ |
 | 2.7.4 | Das Protokoll am Handy ist live und so lang, wie du willst | ✅ |
 | 2.7.5 | Android-App: zurück zu einer älteren Version, und ein neuer Name | ✅ |
+| 2.7.6 | Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde | ✅ |
 
 ## Community
 

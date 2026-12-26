@@ -233,6 +233,9 @@
 | `rank_step_rows` | 5 | कितने दिखाएँ |
 | `rank_clock` | `seconds` | उलटी गिनती: `seconds` = सेकंड तक / `minutes` = मिनट तक / `days` = दिनों में |
 | `rank_titles` | चालू | मेरी उपाधि दिखाएँ |
+| `rank_decimals` | 3 | कुल खेल समय के दशमलव अंक (0–20). आँकड़े पृष्ठ और फ़ोन ऐप की बड़ी संख्या के लिए; छोटे कार्ड छोटे ही रहते हैं। Steam ख़ुद सिर्फ़ मिनट गिनता है, उससे बारीक सब कुछ प्रोग्राम लाइव गिनता है। उसकी घड़ी नैनोसेकंड पर ख़त्म होती है: उससे नीचे ps, fs और as सिर्फ़ दिखावा हैं। |
+| `rank_split` | चालू | 4 अंकों से आगे घंटे, मिनट, सेकंड, मिलीसेकंड आदि में बाँटें |
+| `rank_live_rate` | 10 | बाँटने पर प्रति सेकंड अपडेट (1–30) |
 | `rank_pace` | `auto` | रफ़्तार: `auto` = अपने आप / `measured` = ऐप का माप / `two_weeks` = Steam के पिछले दो हफ़्ते / `plan` = सबसे अच्छी स्थिति (सभी जगहें चौबीसों घंटे) |
 | `rank_window_days` | 7 | पिछले … दिनों का माप लें |
 | `rank_min_hours` | 12 | … घंटे बाद माप पर भरोसा करें |
@@ -676,7 +679,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | सहेजने से पहले बैकअप / हर गेम के बैकअप, 0 = सभी |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *सब रीसेट करें* दिखाएँ / अचीवमेंट भी रीसेट करें |
 | `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
-| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक: आँकड़ा संपादक, कुल खेल समय और फ़ोन ऐप |
+| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
 | `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |

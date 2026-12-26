@@ -233,6 +233,9 @@
 | `rank_step_rows` | 5 | 표시할 개수 |
 | `rank_clock` | `seconds` | 카운트다운: `seconds` = 초 단위까지 / `minutes` = 분 단위까지 / `days` = 일 단위 |
 | `rank_titles` | 켜짐 | 내 칭호 표시 |
+| `rank_decimals` | 3 | 총 플레이 시간의 소수점 자릿수 (0–20). 통계 페이지와 휴대폰 앱의 큰 숫자에 적용되며 작은 카드는 짧게 유지됩니다. Steam은 분 단위로만 세고, 더 세밀한 부분은 프로그램이 실시간으로 셉니다. 프로그램의 시계는 나노초까지입니다. 그 아래의 ps, fs, as는 순전히 쇼입니다. |
+| `rank_split` | 켜짐 | 4자리부터 시간, 분, 초, 밀리초 등으로 나누기 |
+| `rank_live_rate` | 10 | 나눌 때 초당 업데이트 횟수 (1–30) |
 | `rank_pace` | `auto` | 속도: `auto` = 자동 / `measured` = 앱에서 측정 / `two_weeks` = Steam의 최근 2주 / `plan` = 최선의 경우(모든 자리를 하루 종일) |
 | `rank_window_days` | 7 | 최근 … 일 측정 |
 | `rank_min_hours` | 12 | … 시간 후 측정값 신뢰 |
@@ -676,7 +679,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 저장 전 백업 / 게임당 보관할 백업 수, 0 = 모두 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *모두 초기화* 표시 / 도전 과제도 초기화 |
 | `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
-| `stats_float_decimals` | 2 | 표시할 소수점 자릿수: 통계 편집기, 총 플레이 시간, 휴대폰 앱 |
+| `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
 | `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |

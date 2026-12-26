@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [2.7.6] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
+
 ## [2.7.5] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

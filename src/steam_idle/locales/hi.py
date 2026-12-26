@@ -568,7 +568,6 @@ TEXTS = {
     "stats_show_protected": "सुरक्षित आँकड़े सूची में दिखाएँ",
     "stats_show_avgrate": "औसत-दर वाले आँकड़े सूची में दिखाएँ",
     "stats_float_decimals": "दशमलव अंक:",
-    "stats_float_decimals_hint": "आँकड़ा संपादक की दशमलव संख्याओं और कुल खेल समय पर लागू, इस PC पर और फ़ोन ऐप में।",
     "stats_respect_limits": "मानों को गेम की न्यूनतम/अधिकतम सीमा में रखें",
     "stats_respect_increment_only": "केवल बढ़ने वाले आँकड़ों को कभी कम न करें",
     "stats_respect_max_change": "जब छलांग गेम की एक बार की अनुमति से बड़ी हो तो चेतावनी दें",

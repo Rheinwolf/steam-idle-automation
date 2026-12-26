@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 2.7.3 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
 | 2.7.4 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 2.7.5 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
+| 2.7.6 | 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş | ✅ |
 
 ## Topluluk
 

@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 2.7.3 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
 | 2.7.4 | Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz | ✅ |
 | 2.7.5 | Aplikacja na Androida: powrót do starszej wersji i nowa nazwa | ✅ |
+| 2.7.6 | Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy | ✅ |
 
 ## Społeczność
 
