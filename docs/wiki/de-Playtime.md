@@ -138,6 +138,8 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 - **Zwei Summen untereinander:** Der Ranglisten-Jäger zeigt jetzt eine Tabelle mit der ganzen Bibliothek und mit nur den bezahlten Spielen: Stunden, Spiele, was gerade läuft, Tempo und die nächste Etappe. Beide zählen jede Sekunde mit.
 - **Ein Umschalter für alles:** Große Zahl, Countdown und die Tabelle der Etappen wechseln zwischen *Gesamt* und *Nur bezahlte Spiele*. Ob nicht mehr verkaufte Spiele als bezahlt zählen, entscheidest du.
 - **(5.1.1) Neue Ansicht der Gesamtspielzeit: „Zählt für Steam“.** Sie lässt die Spiele weg, die Steam noch kennenlernt, am PC und in den Handy-Apps, mit eigenem Countdown und eigenen Etappen. Am Handy wechselt ein Tipp auf die Zeile.
+- **(5.1.4) Gesamtspielzeit mit bis zu 20 Nachkommastellen:** Ab der vierten wird sie in Stunden, Minuten, Sekunden, Millisekunden usw. bis zur Attosekunde aufgeteilt. Sie zählt live, am PC und in den Handy-Apps.
+- **Ehrlich beim Spaß:** Steam zählt nur Minuten, ab da zählt das Programm weiter. Seine Uhr endet bei Nanosekunden. Die drei Stufen darunter sind reine Show, und das steht auch in der Einstellung.
 - **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
 
 ## Geschätzte Zeit (ETA)

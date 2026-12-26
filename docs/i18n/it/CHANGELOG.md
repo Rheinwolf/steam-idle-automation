@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.4] – 2026-12-26
+
+### Aggiunto – Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo
+- **Tempo di gioco totale con fino a 20 decimali:** dal quarto in poi è diviso in ore, minuti, secondi, millisecondi e così via fino all'attosecondo. Conta dal vivo, sul PC e nelle app per telefono.
+- **Uno scherzo onesto:** Steam conta solo i minuti, da lì in poi conta il programma. Il suo orologio si ferma ai nanosecondi. I tre livelli sotto sono puro spettacolo, e l'impostazione lo dice.
+- **Un'impostazione a parte:** *Impostazioni → Cacciatore di classifica → Decimali del tempo di gioco totale* parte da 3. Se avevi scelto un numero diverso da due, resta. La divisione si può disattivare e scegli quante volte al secondo conta. L'editor delle statistiche mantiene i propri decimali.
+
 ## [5.1.3] – 2026-12-26
 
 ### Aggiunto – App Android: ritorno a una versione precedente, e un nuovo nome

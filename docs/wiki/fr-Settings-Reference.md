@@ -233,6 +233,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_step_rows` | 5 | Combien en afficher |
 | `rank_clock` | `seconds` | Compte à rebours: `seconds` = à la seconde / `minutes` = à la minute / `days` = en jours |
 | `rank_titles` | activé | Afficher mon titre |
+| `rank_decimals` | 3 | Décimales du temps de jeu total (0–20). Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle. |
+| `rank_split` | activé | À partir de 4 décimales, répartir en heures, minutes, secondes, millisecondes, etc. |
+| `rank_live_rate` | 10 | Mises à jour par seconde une fois réparti (1–30) |
 | `rank_pace` | `auto` | Rythme: `auto` = automatique / `measured` = mesuré par l'application / `two_weeks` = deux dernières semaines selon Steam / `plan` = au mieux (toutes les places, jour et nuit) |
 | `rank_window_days` | 7 | Mesurer sur les … derniers jours |
 | `rank_min_hours` | 12 | Se fier à la mesure après … heures |
@@ -676,7 +679,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | sauvegarder avant d'enregistrer / sauvegardes gardées par jeu, 0 = toutes |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | afficher *Tout réinitialiser* / réinitialiser aussi les succès |
 | `stats_save_wait_seconds` | 5 | secondes d'attente jusqu'à l'enregistrement par Steam |
-| `stats_float_decimals` | 2 | décimales affichées : éditeur de statistiques, temps de jeu total et app mobile |
+| `stats_float_decimals` | 2 | décimales affichées |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | demander avant de débloquer/verrouiller / charger les pourcentages globaux |
 | `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifier quand même les succès protégés |

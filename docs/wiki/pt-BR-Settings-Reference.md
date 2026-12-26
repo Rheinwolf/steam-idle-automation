@@ -233,6 +233,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_step_rows` | 5 | Quantas mostrar |
 | `rank_clock` | `seconds` | Contagem regressiva: `seconds` = até o segundo / `minutes` = até o minuto / `days` = em dias |
 | `rank_titles` | sim | Mostrar meu título |
+| `rank_decimals` | 3 | Casas decimais do tempo de jogo total (0–20). Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo. |
+| `rank_split` | sim | A partir de 4 casas, dividir em horas, minutos, segundos, milissegundos etc. |
+| `rank_live_rate` | 10 | Atualizações por segundo quando dividido (1–30) |
 | `rank_pace` | `auto` | Ritmo: `auto` = automático / `measured` = medido pelo aplicativo / `two_weeks` = últimas duas semanas segundo a Steam / `plan` = melhor caso (todas as vagas dia e noite) |
 | `rank_window_days` | 7 | Medir os últimos … dias |
 | `rank_min_hours` | 12 | Confiar na medição após … horas |
@@ -676,7 +679,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | backup antes de salvar / backups mantidos por jogo, 0 = todos |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Redefinir tudo* / redefinir também as conquistas |
 | `stats_save_wait_seconds` | 5 | segundos de espera até a Steam salvar |
-| `stats_float_decimals` | 2 | casas decimais exibidas: editor de estatísticas, tempo de jogo total e app do celular |
+| `stats_float_decimals` | 2 | casas decimais exibidas |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | perguntar antes de desbloquear/bloquear / carregar porcentagens globais |
 | `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | alterar mesmo assim conquistas protegidas |

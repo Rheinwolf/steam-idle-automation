@@ -138,6 +138,8 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
 - **Dois totais um abaixo do outro:** O caçador de rankings mostra uma tabela com toda a biblioteca e com só os jogos pagos: horas, jogos, o que está rodando, ritmo e a próxima meta. Os dois avançam a cada segundo.
 - **Um botão para tudo:** O número grande, a contagem regressiva e a tabela de metas alternam entre *Tudo* e *Só jogos pagos*. Você decide se jogos que não são mais vendidos contam como pagos.
 - **(5.1.1) Nova visão do tempo de jogo total: “Conta para a Steam”.** Ela deixa de fora os jogos que a Steam ainda está conhecendo, no PC e nos apps de celular, com contagem regressiva e metas próprias. No celular, toque em uma linha para trocar.
+- **(5.1.4) Tempo de jogo total com até 20 casas decimais:** a partir da quarta, ele é dividido em horas, minutos, segundos, milissegundos etc. até o attossegundo. Conta ao vivo, no PC e nos apps do celular.
+- **Uma piada honesta:** o Steam só conta minutos, e o programa continua a partir daí. O relógio dele termina nos nanossegundos. Os três níveis abaixo são puro espetáculo, e a configuração diz isso.
 - **App para iPhone:** O total de horas tem duas casas decimais e avança ao vivo, com o mesmo botão para jogos pagos.
 
 ## Tempo estimado (ETA)

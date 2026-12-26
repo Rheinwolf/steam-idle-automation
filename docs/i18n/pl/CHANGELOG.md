@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.4] – 2026-12-26
+
+### Dodano – Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy
+- **Łączny czas gry z maksymalnie 20 miejscami po przecinku:** od czwartego jest dzielony na godziny, minuty, sekundy, milisekundy i tak dalej aż do attosekundy. Liczy na żywo, na komputerze i w aplikacjach na telefon.
+- **Uczciwy żart:** Steam liczy tylko minuty, dalej liczy program. Jego zegar kończy się na nanosekundach. Trzy stopnie poniżej to czysty pokaz i ustawienie o tym mówi.
+- **Osobne ustawienie:** *Ustawienia → Łowca rankingów → Miejsca po przecinku łącznego czasu gry* zaczyna od 3. Jeśli wcześniej wybrano inną liczbę niż dwa, zostaje ona zachowana. Podział można wyłączyć i wybrać, ile razy na sekundę ma liczyć. Edytor statystyk zachowuje własne miejsca po przecinku.
+
 ## [5.1.3] – 2026-12-26
 
 ### Dodano – Aplikacja na Androida: powrót do starszej wersji i nowa nazwa

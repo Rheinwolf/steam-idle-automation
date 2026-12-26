@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.4] – 2026-12-26
+
+### Eklendi – 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş
+- **20 ondalık basamağa kadar toplam oyun süresi:** dördüncü basamaktan itibaren saat, dakika, saniye, milisaniye ve attosaniyeye kadar bölünür. Bilgisayarda ve telefon uygulamalarında canlı sayar.
+- **Dürüst bir şaka:** Steam yalnızca dakikaları sayar, gerisini program sayar. Saati nanosaniyede biter. Altındaki üç basamak tamamen gösteridir ve ayar bunu söyler.
+- **Kendi ayarı:** *Ayarlar → Sıralama avcısı → Toplam oyun süresinin ondalık basamakları* 3 ile başlar. Daha önce ikiden farklı bir sayı seçtiyseniz o kalır. Bölme kapatılabilir ve saniyede kaç kez sayacağını siz seçersiniz. İstatistik düzenleyici kendi ondalık basamaklarını korur.
+
 ## [5.1.3] – 2026-12-26
 
 ### Eklendi – Android uygulaması: eski bir sürüme dönüş ve yeni ad

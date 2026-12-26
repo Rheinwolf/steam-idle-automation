@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.4] – 2026-12-26
+
+### Neu – Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde
+- **Gesamtspielzeit mit bis zu 20 Nachkommastellen:** Ab der vierten wird sie in Stunden, Minuten, Sekunden, Millisekunden usw. bis zur Attosekunde aufgeteilt. Sie zählt live, am PC und in den Handy-Apps.
+- **Ehrlich beim Spaß:** Steam zählt nur Minuten, ab da zählt das Programm weiter. Seine Uhr endet bei Nanosekunden. Die drei Stufen darunter sind reine Show, und das steht auch in der Einstellung.
+- **Eine eigene Einstellung:** *Einstellungen → Ranglisten-Jäger → Nachkommastellen der Gesamtspielzeit* beginnt bei 3. Wer vorher etwas anderes als zwei gewählt hatte, behält es. Die Aufteilung lässt sich abschalten, und du wählst, wie oft pro Sekunde gezählt wird. Der Statistik-Editor behält seine eigenen Nachkommastellen.
+
 ## [5.1.3] – 2026-12-26
 
 ### Neu – Android-App: zurück zu einer älteren Version, und ein neuer Name

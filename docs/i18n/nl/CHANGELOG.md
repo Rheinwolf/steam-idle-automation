@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.4] – 2026-12-26
+
+### Toegevoegd – Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde
+- **Totale speeltijd met tot 20 decimalen:** vanaf de vierde wordt die opgesplitst in uren, minuten, seconden, milliseconden enzovoort tot de attoseconde. Hij telt live, op de pc en in de telefoon-apps.
+- **Eerlijk over de grap:** Steam telt alleen minuten, vanaf daar telt het programma verder. De klok daarvan eindigt bij nanoseconden. De drie stappen daaronder zijn pure show, en dat staat ook bij de instelling.
+- **Een eigen instelling:** *Instellingen → Ranglijstjager → Decimalen van de totale speeltijd* begint bij 3. Had je een ander aantal dan twee gekozen, dan blijft dat. De opsplitsing kan uit, en je kiest hoe vaak per seconde er wordt geteld. De statistiekeneditor houdt zijn eigen decimalen.
+
 ## [5.1.3] – 2026-12-26
 
 ### Toegevoegd – Android-app: terug naar een oudere versie, en een nieuwe naam
