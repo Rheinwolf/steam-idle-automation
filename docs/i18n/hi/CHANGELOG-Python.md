@@ -12,7 +12,7 @@
 - **ब्राउज़र में आइकन:** वह दिखाता है कि कितने गेम चल रहे हैं। क्लिक करने पर आप उन्हें देखते हैं, किसी एक को बंद करते हैं और खेलने का समय शुरू या बंद करते हैं।
 - **कैसे मिलेगा:** सेटिंग्स → ब्राउज़र एक्सटेंशन → “एक्सटेंशन सेट करें” तीन चरण दिखाता है। यह Chrome, Edge, Brave, Opera, Vivaldi और Firefox में चलता है। यह अभी ब्राउज़र के स्टोर में नहीं है, इसलिए आप इसे फ़ोल्डर से लोड करते हैं; प्रोग्राम के अपडेट के बाद यह खुद नया हो जाता है। बंद होने पर Firefox इसे भूल जाता है।
 - **निजी:** यह केवल उसी PC के प्रोग्राम से, अपनी अलग कुंजी के साथ बात करता है। यह न पासवर्ड देखता है, न आपका Steam साइन-इन, और उपलब्धियाँ अनलॉक नहीं कर सकता। चाहें तो यह केवल देख सकता है।
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

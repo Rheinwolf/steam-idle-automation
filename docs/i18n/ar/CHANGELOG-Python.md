@@ -12,7 +12,7 @@
 - **الأيقونة في المتصفح:** تعرض عدد الألعاب العاملة. انقرها لترى الألعاب، وتوقف واحدة منها، وتشغّل وقت اللعب أو توقفه.
 - **كيف تحصل عليها:** الإعدادات ← إضافة المتصفح ← «إعداد الإضافة» يعرض الخطوات الثلاث. تعمل في Chrome وEdge وBrave وOpera وVivaldi وFirefox. ليست في متاجر المتصفحات بعد، لذا تحمّلها من مجلد، وبعد تحديث البرنامج تجدد نفسها. ينساها Firefox عند إغلاقه.
 - **الخصوصية:** لا تتحدث إلا مع البرنامج على الحاسوب نفسه، بمفتاح خاص بها. لا ترى كلمات المرور ولا تسجيل دخولك إلى Steam ولا يمكنها فتح الإنجازات. وإن أردت فلها المشاهدة فقط.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

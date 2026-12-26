@@ -12,7 +12,7 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **L’icona nel browser:** mostra quanti giochi sono in corso. Con un clic li vedi, ne fermi uno solo e avvii o fermi il tempo di gioco.
 - **Come averla:** Impostazioni → Estensione del browser → «Configura l'estensione» mostra i tre passaggi. Funziona in Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Non è ancora negli store dei browser, quindi la carichi da una cartella; dopo un aggiornamento del programma si rinnova da sola. Firefox la dimentica alla chiusura.
 - **Privata:** parla solo con il programma sullo stesso PC, con una chiave propria. Non vede né password né il tuo accesso a Steam e non può sbloccare achievement. Se vuoi, può solo guardare.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

@@ -12,7 +12,7 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **Ikona w przeglądarce:** pokazuje, ile gier działa. Po kliknięciu widzisz je, zatrzymujesz pojedyncze oraz uruchamiasz lub zatrzymujesz czas gry.
 - **Jak ją zdobyć:** Ustawienia → Rozszerzenie przeglądarki → „Skonfiguruj rozszerzenie” pokazuje trzy kroki. Działa w Chrome, Edge, Brave, Opera, Vivaldi i Firefox. Nie ma jej jeszcze w sklepach przeglądarek, więc wczytujesz ją z folderu; po aktualizacji programu odnawia się sama. Firefox zapomina ją po zamknięciu.
 - **Prywatność:** rozmawia tylko z programem na tym samym komputerze, własnym kluczem. Nie widzi haseł ani logowania do Steam i nie może odblokować osiągnięć. Jeśli chcesz, może tylko patrzeć.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

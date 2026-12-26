@@ -12,7 +12,7 @@
 - **브라우저의 아이콘:** 실행 중인 게임 수를 보여 줍니다. 클릭하면 목록을 보고, 하나만 중지하거나, 플레이 시간을 시작하고 중지할 수 있습니다.
 - **설치 방법:** 설정 → 브라우저 확장 프로그램 → ‘확장 프로그램 설정’에서 세 단계를 보여 줍니다. Chrome, Edge, Brave, Opera, Vivaldi, Firefox에서 작동합니다. 아직 브라우저 스토어에 없어서 폴더에서 불러옵니다. 프로그램을 업데이트하면 스스로 새로워집니다. Firefox는 닫히면 잊습니다.
 - **개인 정보:** 같은 PC의 프로그램하고만 전용 키로 통신합니다. 비밀번호도 Steam 로그인도 보지 못하고 도전 과제를 해제할 수 없습니다. 원하면 보기만 하게 할 수 있습니다.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

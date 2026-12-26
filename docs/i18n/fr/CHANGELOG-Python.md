@@ -12,7 +12,7 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **L’icône dans le navigateur :** elle montre combien de jeux tournent. Un clic les affiche, en arrête un seul, et lance ou arrête le temps de jeu.
 - **Comment l’obtenir :** Paramètres → Extension de navigateur → « Installer l'extension » montre les trois étapes. Elle fonctionne dans Chrome, Edge, Brave, Opera, Vivaldi et Firefox. Elle n’est pas encore dans les boutiques des navigateurs, vous la chargez donc depuis un dossier ; après une mise à jour du programme, elle se renouvelle seule. Firefox l’oublie à la fermeture.
 - **Privé :** elle ne parle qu’au programme du même PC, avec sa propre clé. Elle ne voit ni mots de passe ni connexion Steam et ne peut pas débloquer de succès. Si vous voulez, elle regarde seulement.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

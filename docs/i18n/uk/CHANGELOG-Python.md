@@ -12,7 +12,7 @@
 - **Значок у браузері:** показує, скільки ігор запущено. Після клацання видно які; можна зупинити одну, запустити або зупинити час у грі.
 - **Як отримати:** Налаштування → Розширення для браузера → «Налаштувати розширення» показує три кроки. Працює в Chrome, Edge, Brave, Opera, Vivaldi і Firefox. У магазинах браузерів розширення ще немає, тож ви завантажуєте його з папки; після оновлення програми воно оновлюється саме. Firefox забуває його після закриття.
 - **Приватність:** воно спілкується лише з програмою на тому самому ПК, з власним ключем. Не бачить ні паролів, ні входу в Steam і не може відкривати досягнення. За бажанням може лише дивитися.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

@@ -58,6 +58,15 @@ class SharedChangelogTest(unittest.TestCase):
                 self.assertTrue(version in shared or any(bullets(a) for a in app),
                                 f"{version}: nothing in CHANGELOG.md and no own changes in the app change logs")
 
+    def test_the_phone_knows_the_current_version(self):
+        """v5.1.6: the phone reads only the shared and its own log. A version that stands in neither is missing
+        in its list, and nobody can go back to it."""
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        for base in self.bases():
+            with self.subTest(base=str(base.relative_to(ROOT))):
+                self.assertTrue(any(version in sections(base / n) for n in ("CHANGELOG.md", "CHANGELOG-Mobile.md")),
+                                f"{version}: a line in CHANGELOG-Mobile.md is missing (a version only for the desktop app needs one too)")
+
     def test_the_flutter_log_is_closed(self):
         for base in self.bases():
             with self.subTest(base=str(base.relative_to(ROOT))):

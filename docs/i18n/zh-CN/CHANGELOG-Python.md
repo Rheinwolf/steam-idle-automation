@@ -12,7 +12,7 @@
 - **浏览器中的图标：** 显示有多少游戏正在运行。点击可查看它们、单独停止某一个，或启动和停止游戏时间。
 - **如何获取：** 设置 → 浏览器扩展 → “设置扩展”会显示三个步骤。适用于 Chrome、Edge、Brave、Opera、Vivaldi 和 Firefox。它尚未在浏览器商店上架，因此需要从文件夹加载；程序更新后它会自动更新。Firefox 关闭后会忘记它。
 - **隐私：** 它只与同一台电脑上的程序通信，并使用专用密钥。它看不到密码和你的 Steam 登录信息，也无法解锁成就。你也可以让它只能查看。
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

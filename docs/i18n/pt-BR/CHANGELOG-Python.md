@@ -12,7 +12,7 @@ Uma versão que não aparece aqui não traz mudanças para este programa.
 - **O ícone no navegador:** mostra quantos jogos estão em execução. Um clique mostra quais são, para um só e inicia ou para o tempo de jogo.
 - **Como conseguir:** Configurações → Extensão do navegador → “Configurar a extensão” mostra os três passos. Funciona no Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Ela ainda não está nas lojas dos navegadores, então você a carrega de uma pasta; depois de uma atualização do programa ela se renova sozinha. O Firefox a esquece ao fechar.
 - **Privada:** só fala com o programa no mesmo PC, com chave própria. Não vê senhas nem seu login da Steam e não pode desbloquear conquistas. Se quiser, ela só olha.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

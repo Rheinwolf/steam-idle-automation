@@ -12,7 +12,7 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Tarayıcıdaki simge:** kaç oyunun çalıştığını gösterir. Tıklayınca onları görür, tek birini durdurur, oynama süresini başlatır veya durdurursunuz.
 - **Nasıl alınır:** Ayarlar → Tarayıcı uzantısı → “Uzantıyı kur” üç adımı gösterir. Chrome, Edge, Brave, Opera, Vivaldi ve Firefox’ta çalışır. Henüz tarayıcı mağazalarında olmadığı için onu bir klasörden yüklersiniz; program güncellenince kendini yeniler. Firefox kapanınca onu unutur.
 - **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

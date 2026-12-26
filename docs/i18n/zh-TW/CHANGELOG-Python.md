@@ -12,7 +12,7 @@
 - **瀏覽器中的圖示：** 顯示有多少遊戲正在執行。點擊可查看它們、單獨停止某一個，或啟動和停止遊戲時間。
 - **如何取得：** 設定 → 瀏覽器擴充功能 → 「設定擴充功能」會顯示三個步驟。適用於 Chrome、Edge、Brave、Opera、Vivaldi 和 Firefox。它尚未在瀏覽器商店上架，因此需要從資料夾載入；程式更新後它會自動更新。Firefox 關閉後會忘記它。
 - **隱私：** 它只與同一台電腦上的程式通訊，並使用專用金鑰。它看不到密碼和你的 Steam 登入資訊，也無法解鎖成就。你也可以讓它只能查看。
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 

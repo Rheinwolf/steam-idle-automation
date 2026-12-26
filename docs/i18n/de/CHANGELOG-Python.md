@@ -12,7 +12,7 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **Das Symbol im Browser:** Es zeigt, wie viele Spiele laufen. Ein Klick darauf zeigt sie dir, stoppt einzelne und startet oder stoppt die Spielzeit.
 - **So bekommst du sie:** Einstellungen → Browser-Erweiterung → „Erweiterung einrichten“ zeigt die drei Schritte. Sie läuft in Chrome, Edge, Brave, Opera, Vivaldi und Firefox. In den Browser-Stores steht sie noch nicht, darum lädst du sie aus einem Ordner; nach einem Update des Programms erneuert sie sich selbst. Firefox vergisst sie beim Schließen.
 - **Privat:** Sie spricht nur mit dem Programm auf demselben PC, mit eigenem Schlüssel. Sie sieht weder Passwörter noch deine Steam-Anmeldung und kann keine Achievements freischalten. Auf Wunsch darf sie nur zuschauen.
-- **Tests:** +26 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`)
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
 
 ## [5.1.5] – 2026-12-26
 
