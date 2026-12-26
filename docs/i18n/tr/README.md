@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 2.8.1 | Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir | ✅ |
 | 2.8.2 | Telefon uygulaması: Android 7.0 GitHub'a yeniden ulaşıyor | ✅ |
 | 2.8.3 | Telefon uygulaması: Günlük artık yükleme sırasında kesilmiyor | ✅ |
+| 2.8.4 | Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam | ✅ |
 
 ## Topluluk
 

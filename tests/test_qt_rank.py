@@ -65,7 +65,8 @@ class QtRankTest(unittest.TestCase):
     def test_headline_without_ladder(self):
         self.assertEqual(self.card.total.text(), "10.656,000 h")
         self.assertEqual(self.card.until.text(), "Bis 20.000 h")
-        self.assertEqual(self.card.clock.parts, (15, 13, 45, 36))
+        self.assertEqual(self.card.clock.text(), "15 Tage · 13 h · 45 min · 36 s")
+        self.assertEqual(self.card.days.text(), "= insgesamt 444,0 Tage")
         self.assertIn("600 h am Tag", self.card.pace.text())
         self.assertIn("still", self.card.pace.text())
         self.assertEqual(self.card.tiles["rank"].value.text(), TEXTS["de"]["rk_title_3"])
@@ -125,9 +126,9 @@ class QtRankTest(unittest.TestCase):
         self.assertFalse(self.card.no_prices.isVisible())
 
     def test_countdown_ticks_only_while_something_runs(self):
-        before = self.card.clock.parts
+        before = self.card.clock.text()
         self.card._count(30)
-        self.assertEqual(self.card.clock.parts, before)
+        self.assertEqual(self.card.clock.text(), before)
         self.card._running = 32
         self.card._count(60)
         self.assertEqual(self.card.total.text(), "10.656,533 h")
@@ -142,7 +143,13 @@ class QtRankTest(unittest.TestCase):
         self.settings.rank_decimals, self.settings.rank_split = 20, True
         self.card._count(60)
         self.assertRegex(self.card.fine.text(), r"^000 ms · 000 µs · 000 ns · \d{3} ps · \d{3} fs · \d{3} as$")
-        self.assertEqual(self.card.clock.parts, (15, 13, 44, 20))
+        self.assertEqual(self.card.clock.text(), "15 Tage · 13 h · 44 min · 20 s")
+        self.settings.rank_days = "split"
+        self.card._count(60)
+        self.assertEqual(self.card.days.text(), "= insgesamt 444 Tage · 00 h · 32 min · 00 s")
+        self.settings.rank_days = "off"
+        self.card._count(60)
+        self.assertFalse(self.card.days.isVisible())
         self.card.hide()
         self.assertFalse(self.card.fast.isActive())
 
@@ -153,7 +160,7 @@ class QtRankTest(unittest.TestCase):
         self.card.refresh()
         self.spin()
         self.assertEqual(self.card.until.text(), "Bis 12.000 h")
-        self.assertEqual(self.card.clock.shown, 1)
+        self.assertRegex(self.card.clock.text(), r"^\d+ Tage$")
         self.assertEqual(self.card.tiles["country"].value.text(), "#8.685")
         self.assertIn("(DE)", self.card.tiles["country"].heading.text())
         self.assertIn("#3 Near", self.card._rows[1][0].text())
@@ -173,6 +180,20 @@ class QtRankTest(unittest.TestCase):
         self.engine.rank.error = "key"
         self.card.refresh()
         self.assertEqual(self.card.ladder.text(), TEXTS["de"]["rk_err_key"])
+
+    def test_second_goal(self):
+        from PySide6.QtWidgets import QBoxLayout
+        self.assertEqual((self.card.far.head.text(), self.card.far.time.text()), ("Bis 100.000 h", "148 Tage · 21 h · 45 min · 36 s"))
+        self.win.resize(1700, 900)
+        self.spin()
+        self.assertEqual(self.card.downs.direction(), QBoxLayout.Direction.LeftToRight)
+        self.win.resize(900, 900)
+        self.spin()
+        self.assertEqual(self.card.downs.direction(), QBoxLayout.Direction.TopToBottom)
+        for off in (0, 10000, 20000):                       # off, reached, the next goal anyway
+            self.settings.rank_far_goal = off
+            self.card.recount()
+            self.assertFalse(self.card.far.isVisible(), off)
 
     def test_all_reached_and_off(self):
         self.settings.rank_goals = "5000"

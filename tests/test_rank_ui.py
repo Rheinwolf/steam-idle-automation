@@ -42,6 +42,20 @@ class ClaimReasonTest(unittest.TestCase):
 
 
 class WordsTest(unittest.TestCase):
+    def test_countdown_reads_like_the_total(self):
+        words = rank_words.Words(i18n.Translator("de"))
+        for seconds, shown, text in ((337669, 4, "3 Tage · 21 h · 47 min · 49 s"), (337669, 3, "3 Tage · 21 h · 47 min"),
+                                     (90000, 4, "1 Tag · 01 h · 00 min · 00 s"), (59, 4, "00 h · 00 min · 59 s"), (59, 1, "0 Tage"),
+                                     (1500 * 86400, 1, "1.500 Tage")):
+            self.assertEqual(words.clock(seconds, shown), text)
+
+    def test_total_in_days_is_a_conversion(self):
+        report = rh.report(17529.665, rh.Pace(632.0, "measured", 73), rh.normalize_options({}))
+        for lang, how, text in (("de", "total", "= insgesamt 730,4 Tage"), ("en", "total", "= 730.4 days in total"),
+                                ("de", "split", "= insgesamt 730 Tage · 09 h · 39 min · 54 s"), ("de", "off", "")):
+            self.assertEqual(rank_words.Words(i18n.Translator(lang)).days(report, 0, 0.0, how), text)
+        for lang in i18n.TEXTS:
+            self.assertTrue(i18n.TEXTS[lang]["rk_total_days"].startswith("= "), lang)
 
     def test_never_and_far_away_have_no_date(self):
         words = rank_words.Words(i18n.Translator("de"))

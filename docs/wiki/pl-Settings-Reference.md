@@ -259,11 +259,13 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista celów. Oddzielone średnikami, może być 50k. Z nazwą to rywal: Kolega = 40k. Rywale liczą się w obu trybach. |
 | `rank_step_hours` | 2000 | Cel co … godzin |
 | `rank_step_rows` | 5 | Ile z nich pokazać |
+| `rank_far_goal` | 100000 | Drugi cel obok, w godzinach (0–100000000). Odległy cel z własnym odliczaniem, obok odliczania do następnego etapu. 0 go wyłącza; po osiągnięciu znika. |
 | `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
 | `rank_titles` | wł. | Pokaż mój tytuł |
 | `rank_decimals` | 3 | Miejsca po przecinku łącznego czasu gry (0–20). Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz. |
 | `rank_split` | wł. | Od 4 miejsc dzielić na godziny, minuty, sekundy, milisekundy itd. |
 | `rank_live_rate` | 10 | Odświeżenia na sekundę po podziale (1–30) |
+| `rank_days` | `total` | Przelicz poniżej łączny czas gry na dni: `total` = Dni z miejscem po przecinku (730,4 dni) / `split` = Dni, godziny, minuty i sekundy / `off` = Wyłączone |
 | `rank_pace` | `auto` | Tempo: `auto` = automatycznie / `measured` = zmierzone przez aplikację / `two_weeks` = ostatnie dwa tygodnie według Steam / `plan` = najlepszy przypadek (wszystkie miejsca całą dobę) |
 | `rank_window_days` | 7 | Mierz z ostatnich … dni |
 | `rank_min_hours` | 12 | Ufaj pomiarowi po … godzinach |

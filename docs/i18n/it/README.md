@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 2.8.1 | Un calendario delle uscite mostra quando escono i giochi della tua lista dei desideri | ✅ |
 | 2.8.2 | App per telefono: Android 7.0 raggiunge di nuovo GitHub | ✅ |
 | 2.8.3 | App per telefono: Il log non si interrompe più durante il caricamento | ✅ |
+| 2.8.4 | Cacciatore di classifiche: conti alla rovescia semplici, un secondo obiettivo e il totale in giorni | ✅ |
 
 ## Comunità
 

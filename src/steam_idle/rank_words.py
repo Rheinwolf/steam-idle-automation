@@ -10,7 +10,6 @@ from .i18n import decimal_comma
 from .rank_engine import View, Views
 
 REFRESH_SECONDS = 60.0      # read again this often, count every second in between
-CLOCK_KEYS = ("rk_days", "rk_hours", "rk_minutes", "rk_seconds")
 CLOCK_PARTS = {"seconds": 4, "minutes": 3, "days": 1}
 FAR_DAYS = 365 * 500        # no calendar date beyond this, it would only be a joke
 
@@ -41,12 +40,39 @@ class Words:
         hours, clock, small = rank_digits.split(ns, self.decimals, rank_digits.made_up(running))
         return f"{self.number(hours)} h · {clock}", small
 
+    def clock(self, seconds: float, shown: int = 4) -> str:
+        """"3 days · 21 h · 47 min · 49 s", written like the total. ``shown``: how many of the four."""
+        days, *rest = rh.clock_parts(seconds)
+        parts = [self.t("rk_day") if days == 1 else self.t("rk_days", n=self.number(days))] if days or shown == 1 else []
+        if self.t.language == "ar" and parts:
+            parts = [f"\u2067{parts[0]}\u2069"]        # keeps the Arabic word from turning the rest around
+        return " · ".join([*parts, *(f"{n:02d} {unit}" for n, unit in zip(rest[:shown - 1], ("h", "min", "s")))])
+
+    def days(self, report: rh.Report, running: int, seconds: float, how: str) -> str:
+        """The same total once more in days, with "=" and "in total" so that nobody adds it to the hours."""
+        if how == "off":
+            return ""
+        whole = rank_digits.nanoseconds(report.total, running, seconds) // 1_000_000_000
+        if how == "split":
+            return self.t("rk_total_days", time=self.clock(whole))
+        tenths = whole // 8640          # never rounded up
+        number = f"{self.number(tenths // 10)}{',' if self.german else '.'}{tenths % 10}"
+        return self.t("rk_total_days", time=self.t("rk_days", n=number))
+
     def goal(self, goal: rh.Goal) -> str:
         name = f"#{goal.place} {goal.name}" if goal.place else goal.name
         return f"{name} ({self.hours(goal.hours)})" if name else self.hours(goal.hours)
 
     def until(self, r: rh.Report) -> str:
         return self.t("rk_until", goal=self.goal(r.next.goal)) if r.next else self.t("rk_all_reached")
+
+    def far(self, r: rh.Report, total: float, hours: int) -> Optional[tuple[str, rh.Goal]]:
+        """Heading and goal of the second countdown; None when it is off, reached or the next goal anyway."""
+        if hours <= total or r.next and r.next.goal.hours == hours:
+            return None
+        goal = rh.Goal(float(hours))
+        beyond = r.limit is not None and hours > r.limit
+        return ("⚠ " if beyond else "") + self.t("rk_until", goal=self.goal(goal)), goal
 
     def way(self, r: rh.Report, total: float) -> tuple[float, str, str, str]:
         """(share of the way to the next goal, the last goal, percent, the next goal)."""

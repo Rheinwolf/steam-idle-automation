@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 2.8.1 | Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen | ✅ |
 | 2.8.2 | Telefoon-app: Android 7.0 bereikt GitHub weer | ✅ |
 | 2.8.3 | Telefoon-app: Het logboek breekt niet meer af tijdens het laden | ✅ |
+| 2.8.4 | Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen | ✅ |
 
 ## Community
 

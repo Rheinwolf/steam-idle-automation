@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 2.8.1 | A release calendar shows when the games on your wishlist come out | ✅ |
 | 2.8.2 | Phone app: Android 7.0 reaches GitHub again | ✅ |
 | 2.8.3 | Phone app: The log no longer breaks off while loading | ✅ |
+| 2.8.4 | Rank hunter: plain countdowns, a second goal and the total in days | ✅ |
 
 ## For developers
 

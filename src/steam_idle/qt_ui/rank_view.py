@@ -9,7 +9,7 @@ from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer, QUrl
 from PySide6.QtGui import QColor, QFontDatabase, QLinearGradient, QPainter, QPainterPath
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QBoxLayout, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SegmentedWidget, SimpleCardWidget,
@@ -17,62 +17,27 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import rank_hunter as rh
 from ..rank_engine import Views
-from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from ..rank_words import CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .ach_table import AchTable
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
 
 
-class Clock(QWidget):
-    """Days, hours, minutes and seconds on tiles. Plain painter, nothing that wakes the GPU."""
+class Countdown(QWidget):
+    """A small heading and the time that is left, written like the total."""
 
-    def __init__(self, tr, parent=None) -> None:
+    def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.t = tr
-        self.parts: tuple[int, ...] = ()
-        self.shown = 4
-        self.setFixedHeight(92)
-
-    def set_seconds(self, seconds: Optional[float], shown: int) -> None:
-        parts = () if seconds is None else rh.clock_parts(seconds)
-        if (parts[:shown], shown) == (self.parts[:self.shown], self.shown):
-            return
-        self.parts, self.shown = parts, shown
-        self.setAccessibleName(self.text())
-        self.update()
-
-    def text(self) -> str:
-        if not self.parts:
-            return "–"
-        return " ".join(f"{n} {self.t(key)}" for n, key in zip(self.parts[:self.shown], CLOCK_KEYS))
-
-    def paintEvent(self, _e) -> None:  # noqa: N802
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        gap, count = 10, self.shown
-        width = min(150.0, (self.width() - gap * (count - 1)) / count)
-        left = (self.width() - width * count - gap * (count - 1)) / 2
-        if self.layoutDirection() == Qt.LayoutDirection.RightToLeft:
-            left = max(0.0, left)
-        accent, ink = QColor(themeColor()), QColor("#ffffff" if isDarkTheme() else "#1b1b1b")
-        fill = QColor(accent)
-        fill.setAlpha(46 if isDarkTheme() else 30)
-        muted = QColor(ink)
-        muted.setAlpha(170)
-        for i in range(count):
-            box = QRectF(left + i * (width + gap), 0, width, self.height())
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(fill)
-            p.drawRoundedRect(box, 10, 10)
-            value = "–" if not self.parts else str(self.parts[i]) if i == 0 else f"{self.parts[i]:02d}"
-            size = 38 if len(value) < 5 else 26
-            p.setFont(getFont(size))
-            p.setPen(ink)
-            p.drawText(QRectF(box.x(), 4, width, 58), int(Qt.AlignmentFlag.AlignCenter), value)
-            p.setFont(getFont(12))
-            p.setPen(muted)
-            p.drawText(QRectF(box.x(), 62, width, 22), int(Qt.AlignmentFlag.AlignCenter), self.t(CLOCK_KEYS[i]))
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(0)
+        self.head, self.time = CaptionLabel("", self), TitleLabel("", self)
+        self.head.setTextColor(*GREY)
+        for label in (self.head, self.time):
+            label.setMinimumWidth(1)        # the card decides whether both fit next to each other
+            lay.addWidget(label, 0, Qt.AlignmentFlag.AlignRight)
+        lay.addStretch(1)
 
 
 class Way(QWidget):
@@ -206,17 +171,23 @@ class RankCard(SimpleCardWidget):
         self.fine.setTextColor("#0b7a3b", "#3ddc84")
         self.fine.hide()
         numbers.addWidget(self.total)
-        numbers.addWidget(self.fine)
+        self.days = CaptionLabel("", self)          # the same total in days
+        self.days.setTextColor(*GREY)
+        small = QHBoxLayout()
+        small.setSpacing(14)
+        small.addWidget(self.fine)
+        small.addWidget(self.days)
+        small.addStretch(1)
+        numbers.addLayout(small)
         numbers.addStretch(1)
         middle.addLayout(numbers, 0)
-        right = QVBoxLayout()
-        right.setSpacing(4)
-        self.until = StrongBodyLabel("", self)
-        self.until.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.clock = Clock(t, self)
-        right.addWidget(self.until)
-        right.addWidget(self.clock)
-        middle.addLayout(right, 1)
+        self.near, self.far = Countdown(self), Countdown(self)
+        self.until, self.clock = self.near.head, self.near.time
+        self.downs = QBoxLayout(QBoxLayout.Direction.LeftToRight)
+        self.downs.setSpacing(0)
+        self.downs.addWidget(self.near, 1)
+        self.downs.addWidget(self.far, 1)
+        middle.addLayout(self.downs, 1)
         lay.addLayout(middle)
         self.way = Way(self)
         lay.addWidget(self.way)
@@ -331,16 +302,40 @@ class RankCard(SimpleCardWidget):
             if self.win.settings.rank_table:
                 self.table.show_table(self.words.table(self.views, seconds))
         step, shown = r.next, CLOCK_PARTS[self.win.settings.rank_clock]
+        far = self.words.far(r, total, opts["rank_far_goal"])
+        self.far.setVisible(far is not None)
+        if far:
+            self.far.head.setText(far[0])
+            self._left(self.far, r.seconds_to(far[1], total), shown)
+        self._arrange()
         if step is None:
             return
-        self.clock.set_seconds(r.seconds_to(step.goal, total), shown)
+        self._left(self.near, r.seconds_to(step.goal, total), shown)
+        self._arrange()
         self.way.set(*self.words.way(r, total))
         if total >= step.goal.hours:
             self.refresh()
 
+    def _left(self, down: Countdown, seconds: Optional[float], shown: int) -> None:
+        down.time.setText("–" if seconds is None else self.words.clock(seconds, shown))
+
+    def _arrange(self) -> None:
+        """Both countdowns next to each other, or below each other where the window is too narrow."""
+        numbers = max(self.total.sizeHint().width(), self.fine.sizeHint().width() * bool(self.fine.text()) + self.days.sizeHint().width() + 14)
+        wide = max(max(d.head.sizeHint().width(), d.time.sizeHint().width()) for d in (self.near, self.far))
+        way = QBoxLayout.Direction.LeftToRight if self.width() - 40 >= numbers + 24 + 2 * (wide + 28) else QBoxLayout.Direction.TopToBottom
+        if self.downs.direction() != way:
+            self.downs.setDirection(way)
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        self._arrange()
+
     def _count_total(self, seconds: Optional[float] = None) -> None:
-        big, small = self.words.total(self.report, self._running, time.monotonic() - self._read_at if seconds is None else seconds)
+        seconds = time.monotonic() - self._read_at if seconds is None else seconds
+        big, small = self.words.total(self.report, self._running, seconds)
         self.total.setText(big)
+        self._say(self.days, self.words.days(self.report, self._running, seconds, self.win.settings.rank_days))
         self._say(self.fine, small)
 
     def show_views(self, views: Views) -> None:
