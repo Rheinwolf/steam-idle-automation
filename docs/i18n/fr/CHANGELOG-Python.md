@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.7.4] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
+
 ## [2.7.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

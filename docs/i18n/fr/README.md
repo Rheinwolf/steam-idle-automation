@@ -453,6 +453,7 @@ steam-idle serve playtime
 | 2.7.1 | Corrigé: Le Setup n'abandonne plus à cause d'un programme déjà terminé | ✅ |
 | 2.7.2 | Associer un téléphone de n'importe où, avec les données mobiles et un VPN actif | ✅ |
 | 2.7.3 | L'iPhone affiche son propre nom, et les décimales choisies valent partout | ✅ |
+| 2.7.4 | Le journal sur le téléphone est en direct et aussi long que vous voulez | ✅ |
 
 ## Communauté
 

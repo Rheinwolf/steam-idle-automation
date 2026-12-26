@@ -248,7 +248,9 @@ struct AppSettingsView: View {
                                                           (0, t("term_instant"))], r.termSpeed)
                     picker(t("term_color"), \.termColor, [("green", t("term_green")), ("amber", t("term_amber")),
                                                           ("white", t("term_white")), ("app", t("term_app"))], r.termColor)
-                    stepper(t("ios_log_lines"), \.logLines, 20...1000, r.logLines, step: 20) { "\($0)" }
+                    picker(t("ios_log_lines"), \.logLines, LogMenu.lines, r.logLines)
+                    picker(t("term_source"), \.logSource, LogMenu.sources, r.logSource)
+                    picker(t("term_new"), \.logEvery, LogMenu.paces, r.logEvery)
                     slider(t("ios_log_size"), \.logFontSize, 8...18, 0.5, r.logFontSize, "%.1f pt")
                     toggle(t("term_wrap"), \.termWrap)
                 }

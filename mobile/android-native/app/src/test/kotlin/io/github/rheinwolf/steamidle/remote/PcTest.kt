@@ -127,9 +127,18 @@ class PcTest {
 
     @Test fun logArrivesInPieces() = runBlocking {
         val a = Api(pc("SIA_FAKE_PC")); val term = LogTerminal()
-        term.load(40, 0, { emptyList() }, { "$it" }) { n, after -> a.log(n, after) }
+        term.load(40, 0, { emptyList() }, { "$it" }) { n, after, wait -> a.log(n, after, wait, "file") }
         assertEquals(Term.Live, term.phase)
         assertTrue(term.printed > 0)
+        assertEquals("app", a.log(1, src = "file").src) // the pretend PC writes no file
+        // live: the question waits at the PC, the answer comes with the next line
+        val before = term.printed
+        val job = launch { term.live(0, { 50 }, true) { n, after, wait -> a.log(n, after, wait, "file") } }
+        delay(700); assertEquals(before, term.printed)
+        a.action("set_playtime_slots", mapOf("value" to 9))
+        withTimeout(2000) { while (term.printed == before) delay(10) }
+        assertTrue("set_playtime_slots" in term.known().last())
+        job.cancel()
     }
 
     @Test fun encryptedLine() = runBlocking {

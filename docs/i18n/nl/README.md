@@ -453,6 +453,7 @@ steam-idle serve playtime
 | 2.7.1 | Opgelost: De Setup geeft niet meer op vanwege een programma dat al gestopt is | ✅ |
 | 2.7.2 | Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan | ✅ |
 | 2.7.3 | De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal | ✅ |
+| 2.7.4 | Het logboek op de telefoon is live en zo lang als je wilt | ✅ |
 
 ## Community
 

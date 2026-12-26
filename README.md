@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 2.7.1 | Fixed: The Setup no longer gives up because of a program that has already ended | ✅ |
 | 2.7.2 | Pair a phone from anywhere, over mobile data and with a VPN on | ✅ |
 | 2.7.3 | The iPhone shows its own name, and the decimals you chose count everywhere | ✅ |
+| 2.7.4 | The log on the phone is live and as long as you like | ✅ |
 
 ## For developers
 

@@ -200,8 +200,11 @@ class FakeBridge:
     def remote_log(self, n: int) -> list[str]:
         return self.feed.newest(n)
 
-    def remote_log_page(self, n: int, after: int | None = None) -> dict:
-        return self.feed.page(n, after)
+    def remote_log_page(self, n: int, after: int | None = None, src: str = "") -> dict:
+        return {**self.feed.page(n, after), "src": "app"}
+
+    def remote_log_wait(self, after: int, src: str, seconds: float, alive) -> None:
+        self.feed.wait(after, seconds, alive)
 
     def remote_push(self, encrypted: bool) -> dict:
         return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
