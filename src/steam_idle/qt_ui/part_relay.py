@@ -1,35 +1,40 @@
-"""The phone remote on the road in the settings: setting up the letter box, a test and the Tailscale check."""
+"""Where the phone is to be used (v5.2.7): only at home or on the road as well, the letter box for it, and the Tailscale check."""
 from __future__ import annotations
 
 import contextlib
 import io
-import time
 import webbrowser
 
-from PySide6.QtCore import QSize, Qt
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QButtonGroup, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import BodyLabel, FluentIcon as FIF, PasswordLineEdit
+    from qfluentwidgets import BodyLabel, FluentIcon as FIF, PasswordLineEdit, RadioButton
 
-from .. import qr, relay_setup
-from ..remote_relay import RelayError
-from .common import ask, qr_pixmap, tell
+from .. import relay_setup
+from .common import ask
 from .part_base import Part
 
 
 class RelayPart(Part):
-    SIZE = 196
+    """Where the phone is to be used. Home always works; the letter box for the road comes on top of it."""
 
     def build(self) -> None:
         engine = self.win.live.engine
-        self.relay, self.setup, self.phones = engine.phone_relay, engine.relay_setup, engine.phones
-        self.state = BodyLabel("", self)
-        self.state.setWordWrap(True)
-        self.lay.addWidget(self.state)
+        self.relay, self.setup = engine.phone_relay, engine.relay_setup
+        self.group = QButtonGroup(self)
+        self.home = self._choice("rl_reach_home", 0)
+        self.road = self._choice("rl_reach_road", 1)
+        self.group.idClicked.connect(self._choose)
+        self.mailbox = QWidget(self)            # only for the road
+        lay, outer = QVBoxLayout(self.mailbox), self.lay
+        lay.setContentsMargins(28, 2, 0, 0)
+        lay.setSpacing(8)
+        outer.addWidget(self.mailbox)
+        self.lay = lay                          # row() and note() put things here
+        hint = self.note(self.t("rl_hint"))
         steps = BodyLabel(self.t("rl_steps"), self)
         steps.setWordWrap(True)
-        self.lay.addWidget(steps)
+        lay.addWidget(steps)
         links = [self.button("rl_signup", lambda: webbrowser.open(relay_setup.SIGN_UP), FIF.PEOPLE),
                  self.button("rl_token_page", lambda: webbrowser.open(relay_setup.token_url()), FIF.GLOBE)]
         self.row(*links)
@@ -39,16 +44,29 @@ class RelayPart(Part):
         self.token.returnPressed.connect(self._set_up)
         self.go = self.button("rl_set_up", self._set_up, FIF.CLOUD, primary=True)
         self.row(self.token, self.go)
-        self.steps = [steps, *links, self.token, self.go]       # out of the way once it is set up
-        self.test_button = self.button("rl_test", self._test, FIF.SEND)
-        self.forget_button = self.button("rl_remove", self._forget, FIF.DELETE)
-        self.pair_button = self.button("rl_pair", self._pair, FIF.ADD, primary=True)
-        self.row(self.pair_button, self.test_button, self.forget_button)
-        self._build_pairing()
-        self.said = BodyLabel("", self)
-        self.said.setWordWrap(True)
-        self.lay.addWidget(self.said)
+        self.steps = [hint, steps, *links, self.token, self.go]     # out of the way once it is set up
+        self.state, self.said = BodyLabel("", self), BodyLabel("", self)
+        for label in (self.state, self.said):
+            label.setWordWrap(True)
+            lay.addWidget(label)
+        self.lay = outer
+        self.way = self.note()
         self._seen: tuple = ()
+
+    def _choice(self, key: str, i: int) -> RadioButton:
+        button = RadioButton(self.t(key), self)
+        self.group.addButton(button, i)
+        self.lay.addWidget(button)
+        hint = self.note(self.t(key + "_hint"))
+        hint.setContentsMargins(28, 0, 0, 4)
+        return button
+
+    def _choose(self, i: int) -> None:
+        road = i == 1
+        if road != self.s.remote_relay and (road or not self.s.remote_relay_key or ask(self.win, self.t("rl_home_ask"))):
+            self.setup.text = ""
+            self.win.set_option("remote_relay", road)
+        self.page.sync()
 
     def _set_up(self) -> None:
         token = self.token.text()
@@ -56,95 +74,19 @@ class RelayPart(Part):
         self.setup.start(token, self.s.remote_relay_url, self.relay.keys_to_keep())
         self._show()
 
-    def _test(self) -> None:
-        self.setup.text = ""
-        self.relay.test()
-        self._show()
-
-    def _forget(self) -> None:
-        if ask(self.win, self.t("rl_remove_ask")):
-            self.setup.text = ""
-            for key, value in relay_setup.FORGET.items():
-                self.win.set_option(key, value)
-            self.page.sync()
-
-    # -- pairing on the road (v5.1.0)
-    def _build_pairing(self) -> None:
-        self.pairing = QWidget(self)
-        lay = QHBoxLayout(self.pairing)
-        lay.setContentsMargins(0, 4, 0, 4)
-        lay.setSpacing(18)
-        self.qr = QLabel(self.pairing)
-        self.qr.setFixedSize(QSize(self.SIZE, self.SIZE))
-        self.qr.setAccessibleName("QR")
-        self.qr.setWordWrap(True)
-        lay.addWidget(self.qr, 0, Qt.AlignmentFlag.AlignTop)
-        side = QVBoxLayout()
-        side.setSpacing(8)
-        lay.addLayout(side, 1)
-        self.pair_hint, self.pair_left = BodyLabel(self.t("rl_pair_hint"), self.pairing), BodyLabel("", self.pairing)
-        for label in (self.pair_hint, self.pair_left):
-            label.setWordWrap(True)
-            side.addWidget(label)
-        self.copy_button = self.button("rl_pair_copy", lambda: self.copy(self.relay.invite_link()), FIF.COPY)
-        self.end_button = self.button("rl_pair_end", self._end_pairing, FIF.CANCEL)
-        buttons = QHBoxLayout()
-        for b in (self.copy_button, self.end_button):
-            buttons.addWidget(b)
-        buttons.addStretch(1)
-        side.addLayout(buttons)
-        side.addStretch(1)
-        self.lay.addWidget(self.pairing)
-        self.pair_over = self.note()
-        self._link = ""
-
-    def _pair(self) -> None:
-        try:
-            self.relay.invite()
-        except RelayError as exc:
-            tell(self.win, exc.detail, error=True)
-        self._show()
-
-    def _end_pairing(self) -> None:
-        self.phones.end_invite()
-        self._link = ""
-        self._show()
-
-    def _show_pairing(self) -> None:
-        found, link = self.phones.invited(), self.relay.invite_link()
-        if link:
-            self.say(self.pair_over, "")
-        elif self._link:
-            self.say(self.pair_over, self.t("ph_err_invite"))       # its time is over
-        self.pairing.setVisible(bool(link))
-        if link and link != self._link:
-            pix = qr_pixmap(link, self.SIZE, self.devicePixelRatioF())
-            if pix is None:
-                self.qr.setText(self.t("qr_missing", package=qr.PACKAGE))
-            else:
-                self.qr.setPixmap(pix)
-        self._link = link
-        if link and found is not None:
-            for w in (self.qr, self.pair_hint, self.copy_button):
-                w.setVisible(bool(found.left))
-            self.say(self.pair_left, self.t("rl_pair_left", time=time.strftime("%H:%M", time.localtime(found.until)), n=found.left)
-                     if found.left else self.t("rl_pair_used"))
-
     def _now(self) -> tuple:
         return self.s.remote_relay, self.s.remote_relay_url
 
     def _show(self) -> None:
-        relay = self.relay.state()
-        ready, busy = relay["state"] != "setup", self.setup.running
+        busy = self.setup.running
+        (self.road if self.s.remote_relay else self.home).setChecked(True)
+        self.mailbox.setVisible(self.s.remote_relay)
         self.say(self.state, self.relay.line())
-        self.say(self.said, relay_setup.said(self.t, relay, self.setup))
+        self.say(self.said, self.setup.text)
         for w in self.steps:
             w.setVisible(busy or self.relay.needs_setup())
         self.go.setEnabled(not busy)
-        self.test_button.setEnabled(ready and not busy and not relay["testing"])
-        self.forget_button.setEnabled(ready and not busy)
-        self.pair_button.setEnabled(ready and not busy)
-        self._show_pairing()
+        self.say(self.way, self.relay.way_line() if self.s.remote_enabled else "")
 
     def sync(self) -> None:
         self._seen = self._now()
@@ -157,10 +99,44 @@ class RelayPart(Part):
             self._show()
 
 
+class RelayTools(Part):
+    """Testing the letter box and forgetting it."""
+
+    def build(self) -> None:
+        engine = self.win.live.engine
+        self.relay, self.setup = engine.phone_relay, engine.relay_setup
+        self.test_button = self.button("rl_test", self._test, FIF.SEND)
+        self.forget_button = self.button("rl_remove", self._forget, FIF.DELETE)
+        self.row(self.test_button, self.forget_button)
+        self.said = BodyLabel("", self)
+        self.said.setWordWrap(True)
+        self.lay.addWidget(self.said)
+
+    def _test(self) -> None:
+        self.setup.text = ""
+        self.relay.test()
+        self.tick()
+
+    def _forget(self) -> None:
+        if ask(self.win, self.t("rl_remove_ask")):
+            self.setup.text = ""
+            for key, value in relay_setup.FORGET.items():
+                self.win.set_option(key, value)
+            self.page.sync()
+
+    def tick(self) -> None:
+        relay, busy = self.relay.state(), self.setup.running
+        ready = bool(self.s.remote_relay_key) and not busy
+        self.test_button.setEnabled(ready and self.s.remote_relay and not relay["testing"])
+        self.forget_button.setEnabled(ready)
+        self.say(self.said, self.t("rl_testing") if relay["testing"] else relay["tested"])
+
+    sync = tick
+
+
 class TailscalePart(Part):
     def build(self) -> None:
         self.check = self.win.live.engine.tailscale_check
-        self.lay.addWidget(BodyLabel(self.t("rl_ts_title"), self))
         self.note(self.t("rl_ts_hint"))
         self.go = self.button("rl_ts_test", self._start, FIF.SEARCH)
         self.row(self.go)

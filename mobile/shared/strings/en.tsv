@@ -11,9 +11,9 @@ pair_port	Port
 pair_code	Pairing code
 pair_connect	Connect
 pair_checking	Checking…
-pair_tailscale	Is this phone not in the PC's Wi-Fi, or is a VPN in the way? On the PC open Settings → Phone remote → “Pair a phone from anywhere” and scan that QR code. It needs the mailbox in your Cloudflare account. With Tailscale on both devices, the PC's 100.x address works too.
+pair_tailscale	Is this phone not in the PC's Wi-Fi, or is a VPN in the way? On the PC open Settings → Phone remote → “At home and on the road” and scan that QR code. It needs the mailbox in your Cloudflare account. With Tailscale on both devices, the PC's 100.x address works too.
 err_offline	PC not reachable. Is it on and in the same network? On the road it needs the mailbox or Tailscale.
-err_vpn	The PC does not answer, and a VPN is active on this phone. VPNs often block the way to the PC in your own Wi-Fi. What helps: choose “Pair a phone from anywhere” on the PC and scan that QR code, or allow local network (LAN) connections in the VPN app, or pause the VPN while you pair. A VPN on the PC can be the cause too.
+err_vpn	The PC does not answer, and a VPN is active on this phone. VPNs often block the way to the PC in your own Wi-Fi. What helps: choose “At home and on the road” on the PC and scan that QR code, or allow local network (LAN) connections in the VPN app, or pause the VPN while you pair. A VPN on the PC can be the cause too.
 err_invite	This QR code is no longer valid. Make a new one on the PC.
 err_auth	Wrong pairing code. Pair the PC again.
 err_locked	Too many wrong codes. Wait a minute and try again.
@@ -784,11 +784,11 @@ road_hint	At home the app talks to the PC directly. On the road it uses the mail
 road_auto	Choose by itself (recommended)
 road_home	Only directly (home network or VPN)
 road_only	Only through the mailbox
-road_none	Not set up on the PC yet: Settings → "Phone remote on the road".
+road_none	Not set up on the PC yet: Settings → "At home and on the road".
 road_ready	This phone knows the way and can leave the house.
 road_direct	Connected directly.
 road_relay	Connected through your mailbox.
 road_offline	The mailbox answers, but the PC does not. It is switched off or has no internet.
 road_key	The PC has a new pairing code. Open the app once at home or pair the PC again.
 road_limit	The free daily limit of your mailbox is used up. It starts again at midnight UTC.
-road_gone	The mailbox is gone or was set up again. Open the app once at home, then it knows the new one. Or scan the QR code “Pair a phone from anywhere” on the PC.
+road_gone	The mailbox is gone or was set up again. Open the app once at home, then it knows the new one. Or scan the QR code “At home and on the road” on the PC.

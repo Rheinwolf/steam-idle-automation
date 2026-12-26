@@ -1074,19 +1074,40 @@ GROUPS: tuple[Group, ...] = (
         ), advanced=True),
     )),
     Group("remote", "remote_group", "PHONE", (
-        Section(items=(
+        Section("rl_sec_on", items=(
             switch("remote_enabled", "remote_enable"),
-            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
         ), hint="rl_intro"),
+        Section("rl_sec_where", items=(
+            Part("relay", ("rl_reach_home", "rl_reach_home_hint", "rl_reach_road", "rl_reach_road_hint", "rl_hint", "rl_steps",
+                           "rl_signup", "rl_token_page", "rl_token", "rl_set_up")),
+        )),
+        Section("rl_sec_pair", items=(
+            Part("remote", ("rl_pair_new", "rl_pair_copy", "rl_pair_end", "rl_home_steps", "rl_pair_hint")),
+        )),
         Section("ph_paired", items=(
             Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
-            choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
         ), hint="ph_hint"),
-        Section("rl_part_road", items=(
-            switch("remote_relay", "rl_enable"),
-            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_pair", "rl_test", "rl_remove")),
-        ), hint="rl_hint"),
-        Section(items=(
+        Section("rl_sec_rights", items=(
+            choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
+            switch("remote_control_login", "ph_control_login"),
+            switch("remote_read_log", "ph_read_log"),
+            switch("remote_phone_note", "ph_note"),
+            number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
+        ), advanced=True),
+        Section("rl_sec_road", items=(
+            Part("relay_tools", ("rl_test", "rl_remove")),
+            switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
+            switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
+            switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
+            switch("remote_relay_pair", "rl_pair_allow", needs=on("remote_relay")),
+            number("remote_invite_minutes", 1, 1440, 5, "rl_pair_minutes", needs=on("remote_relay_pair")),
+            number("remote_invite_phones", 1, phones.MAX_PHONES, 1, "rl_pair_phones", needs=on("remote_relay_pair")),
+            Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
+                  check=lambda x: bool(remote_relay.clean_url(x))),
+        ), advanced=True),
+        Section("rl_sec_code", items=(
+            Part("remote_code", ("remote_code", "remote_new_code", "remote_otp_password", "rl_addr_title", "remote_fp")),
             number("remote_port", 1024, 65_535),
             switch("remote_tls", hint="remote_tls_hint"),
             choice("remote_cert_renew", _pairs("remote_renew_", ("never", "start", "interval")), "remote_renew",
@@ -1095,19 +1116,8 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
             choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
-            switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
-            switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
-            switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
-            switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
-            switch("remote_relay_pair", "rl_pair_allow", needs=on("remote_relay")),
-            number("remote_invite_minutes", 1, 1440, 5, "rl_pair_minutes", needs=on("remote_relay_pair")),
-            number("remote_invite_phones", 1, phones.MAX_PHONES, 1, "rl_pair_phones", needs=on("remote_relay_pair")),
-            switch("remote_control_login", "ph_control_login"),
-            switch("remote_read_log", "ph_read_log"),
-            switch("remote_phone_note", "ph_note"),
-            number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
-            Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
-                  check=lambda x: bool(remote_relay.clean_url(x))),
+        ), advanced=True),
+        Section("rl_ts_title", items=(
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
         ), advanced=True),
     )),
