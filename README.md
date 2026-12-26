@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 2.8.6 | Tripwire: how much is missing, why, and how to fix it | ✅ |
 | 2.8.7 | Phone app: Android phones show their model | ✅ |
 | 2.8.8 | A phone can bring in another phone | ✅ |
+| 2.8.9 | Phone remote: everything on one clear page, with one QR code | ✅ |
 
 ## For developers
 

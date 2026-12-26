@@ -575,7 +575,7 @@
 | `remote_address` (2.2.3) | – | Адреса в QR-коді; порожньо = перша (домашня мережа) |
 | `remote_tls` | увімк. | шифрування |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | оновлення сертифіката |
-| `remote_relay` (2.1.6) | off | Доступ до цього ПК поза домом через мою скриньку |
+| `remote_relay` (2.1.6) | off | Удома та поза домом |
 | `remote_relay_url` | – | Адреса скриньки |
 | `remote_relay_access` / `remote_relay_key` | – | Два ключі поштової скриньки, зберігаються зашифрованими |
 | `remote_relay_actions` | on | Керувати й поза домом (вимк.: лише перегляд) |

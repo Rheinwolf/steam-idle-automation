@@ -468,6 +468,7 @@ steam-idle serve playtime
 | 2.8.6 | Tuzak teli: ne kadar eksik, neden ve nasıl düzelir | ✅ |
 | 2.8.7 | Telefon uygulaması: Android telefonlar modelini gösteriyor | ✅ |
 | 2.8.8 | Bir telefon başka bir telefonu eşleyebilir | ✅ |
+| 2.8.9 | Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla | ✅ |
 
 ## Topluluk
 

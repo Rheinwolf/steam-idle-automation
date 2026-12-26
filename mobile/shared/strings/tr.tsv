@@ -11,9 +11,9 @@ pair_port	Port
 pair_code	Eşleştirme kodu
 pair_connect	Bağlan
 pair_checking	Kontrol ediliyor…
-pair_tailscale	Bu telefon bilgisayarın Wi-Fi ağında değil mi veya VPN mi engel oluyor? Bilgisayarda Ayarlar → Telefon kumandası → “Telefonu her yerden eşleştir” bölümünü açıp o QR kodunu tarayın. Cloudflare hesabınızdaki posta kutusu gerekir. İki cihazda da Tailscale varsa bilgisayarın 100.x adresi de olur.
+pair_tailscale	Bu telefon bilgisayarın Wi-Fi ağında değil mi veya VPN mi engel oluyor? Bilgisayarda Ayarlar → Telefon kumandası → “Evde ve dışarıda” bölümünü açıp o QR kodunu tarayın. Cloudflare hesabınızdaki posta kutusu gerekir. İki cihazda da Tailscale varsa bilgisayarın 100.x adresi de olur.
 err_offline	Bilgisayara ulaşılamıyor. Açık ve aynı ağda mı? Dışarıdayken posta kutusu veya Tailscale gerekir.
-err_vpn	Bilgisayar yanıt vermiyor ve bu telefonda VPN etkin. VPN çoğu zaman kendi Wi-Fi ağınızda bilgisayara giden yolu kapatır. Çözüm: bilgisayarda “Telefonu her yerden eşleştir” seçip o QR kodunu tarayın, ya da VPN uygulamasında yerel ağ (LAN) bağlantılarına izin verin, ya da eşleştirirken VPN'i duraklatın. Bilgisayardaki bir VPN de neden olabilir.
+err_vpn	Bilgisayar yanıt vermiyor ve bu telefonda VPN etkin. VPN çoğu zaman kendi Wi-Fi ağınızda bilgisayara giden yolu kapatır. Çözüm: bilgisayarda “Evde ve dışarıda” seçip o QR kodunu tarayın, ya da VPN uygulamasında yerel ağ (LAN) bağlantılarına izin verin, ya da eşleştirirken VPN'i duraklatın. Bilgisayardaki bir VPN de neden olabilir.
 err_invite	Bu QR kodu artık geçerli değil. Bilgisayarda yeni bir tane oluşturun.
 err_auth	Yanlış eşleştirme kodu. Bilgisayarı yeniden eşleştir.
 err_locked	Çok fazla yanlış kod. Bir dakika bekleyip tekrar dene.
@@ -825,11 +825,11 @@ road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloud
 road_auto	Kendisi seçsin (önerilir)
 road_home	Yalnızca doğrudan (ev ağı veya VPN)
 road_only	Yalnızca posta kutusu üzerinden
-road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
+road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Evde ve dışarıda".
 road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
 road_direct	Doğrudan bağlı.
 road_relay	Posta kutunuz üzerinden bağlı.
 road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
 road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
 road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
-road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir. Ya da bilgisayardaki “Telefonu her yerden eşleştir” QR kodunu tarayın.
+road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir. Ya da bilgisayardaki “Evde ve dışarıda” QR kodunu tarayın.

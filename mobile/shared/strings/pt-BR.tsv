@@ -11,9 +11,9 @@ pair_port	Porta
 pair_code	Código de pareamento
 pair_connect	Conectar
 pair_checking	Verificando…
-pair_tailscale	Este celular não está no Wi-Fi do PC ou há uma VPN no caminho? No PC, abra Configurações → Controle remoto → “Parear um celular de qualquer lugar” e escaneie esse QR code. É preciso ter a caixa postal na sua conta Cloudflare. Com o Tailscale nos dois aparelhos, o endereço 100.x do PC também funciona.
+pair_tailscale	Este celular não está no Wi-Fi do PC ou há uma VPN no caminho? No PC, abra Configurações → Controle remoto → “Em casa e fora” e escaneie esse QR code. É preciso ter a caixa postal na sua conta Cloudflare. Com o Tailscale nos dois aparelhos, o endereço 100.x do PC também funciona.
 err_offline	PC inacessível. Está ligado e na mesma rede? Fora de casa é preciso a caixa postal ou o Tailscale.
-err_vpn	O PC não responde e há uma VPN ativa neste celular. Uma VPN costuma bloquear o caminho até o PC no seu próprio Wi-Fi. O que ajuda: escolha “Parear um celular de qualquer lugar” no PC e escaneie esse QR code, ou permita conexões de rede local (LAN) no app da VPN, ou pause a VPN enquanto pareia. Uma VPN no PC também pode ser a causa.
+err_vpn	O PC não responde e há uma VPN ativa neste celular. Uma VPN costuma bloquear o caminho até o PC no seu próprio Wi-Fi. O que ajuda: escolha “Em casa e fora” no PC e escaneie esse QR code, ou permita conexões de rede local (LAN) no app da VPN, ou pause a VPN enquanto pareia. Uma VPN no PC também pode ser a causa.
 err_invite	Este QR code não vale mais. Crie um novo no PC.
 err_auth	Código de pareamento errado. Pareie o PC de novo.
 err_locked	Códigos errados demais. Espere um minuto e tente de novo.
@@ -825,11 +825,11 @@ road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da s
 road_auto	Escolher sozinho (recomendado)
 road_home	Só diretamente (rede de casa ou VPN)
 road_only	Só pela caixa postal
-road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
+road_none	Ainda não configurado no PC: Configurações → "Em casa e fora".
 road_ready	Este celular conhece o caminho e pode sair de casa.
 road_direct	Conectado diretamente.
 road_relay	Conectado pela sua caixa postal.
 road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
 road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
 road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
-road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova. Ou escaneie o QR code “Parear um celular de qualquer lugar” no PC.
+road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova. Ou escaneie o QR code “Em casa e fora” no PC.

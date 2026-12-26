@@ -11,9 +11,9 @@ pair_port	Port
 pair_code	Kod parowania
 pair_connect	Połącz
 pair_checking	Sprawdzanie…
-pair_tailscale	Ten telefon nie jest w sieci Wi-Fi komputera albo przeszkadza VPN? Na komputerze otwórz Ustawienia → Pilot w telefonie → „Sparuj telefon z dowolnego miejsca” i zeskanuj ten kod QR. Potrzebna jest skrzynka na Twoim koncie Cloudflare. Z Tailscale na obu urządzeniach działa też adres 100.x komputera.
+pair_tailscale	Ten telefon nie jest w sieci Wi-Fi komputera albo przeszkadza VPN? Na komputerze otwórz Ustawienia → Pilot w telefonie → „W domu i poza domem” i zeskanuj ten kod QR. Potrzebna jest skrzynka na Twoim koncie Cloudflare. Z Tailscale na obu urządzeniach działa też adres 100.x komputera.
 err_offline	Komputer nieosiągalny. Czy jest włączony i w tej samej sieci? Poza domem potrzebna jest skrzynka lub Tailscale.
-err_vpn	Komputer nie odpowiada, a na tym telefonie jest aktywny VPN. VPN często blokuje drogę do komputera we własnej sieci Wi-Fi. Co pomaga: wybierz „Sparuj telefon z dowolnego miejsca” na komputerze i zeskanuj ten kod QR, albo zezwól w aplikacji VPN na połączenia w sieci lokalnej (LAN), albo wstrzymaj VPN na czas parowania. Przyczyną może być też VPN na komputerze.
+err_vpn	Komputer nie odpowiada, a na tym telefonie jest aktywny VPN. VPN często blokuje drogę do komputera we własnej sieci Wi-Fi. Co pomaga: wybierz „W domu i poza domem” na komputerze i zeskanuj ten kod QR, albo zezwól w aplikacji VPN na połączenia w sieci lokalnej (LAN), albo wstrzymaj VPN na czas parowania. Przyczyną może być też VPN na komputerze.
 err_invite	Ten kod QR jest już nieważny. Utwórz nowy na komputerze.
 err_auth	Zły kod parowania. Sparuj komputer ponownie.
 err_locked	Za dużo błędnych kodów. Poczekaj minutę i spróbuj ponownie.
@@ -825,11 +825,11 @@ road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem u
 road_auto	Wybieraj samodzielnie (zalecane)
 road_home	Tylko bezpośrednio (sieć domowa lub VPN)
 road_only	Tylko przez skrzynkę
-road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
+road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „W domu i poza domem”.
 road_ready	Ten telefon zna drogę i może wyjść z domu.
 road_direct	Połączono bezpośrednio.
 road_relay	Połączono przez Twoją skrzynkę.
 road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
 road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
 road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
-road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową. Albo zeskanuj kod QR „Sparuj telefon z dowolnego miejsca” na komputerze.
+road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową. Albo zeskanuj kod QR „W domu i poza domem” na komputerze.

@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.8.9] – 2026-12-26
+
+### Geändert – Handy-Fernbedienung: alles auf einer übersichtlichen Seite, mit einem QR-Code
+- **Drei Schritte von oben nach unten:** einschalten, aussuchen, wo du das Handy benutzen möchtest, koppeln. Direkt darunter stehen deine gekoppelten Handys. Alles Seltene liegt sortiert unter „Erweitert“.
+- **„Nur zu Hause“ oder „Zu Hause und unterwegs“:** Cloudflare ist keine zweite Welt neben deinem WLAN mehr, sondern kommt obendrauf. Zu Hause läuft alles weiter über das WLAN.
+- **Ein QR-Code statt zwei:** Die Seite zeigt immer den, der zu deiner Wahl passt. Bei „Zu Hause und unterwegs“ scannst du ihn einmal, danach wechselt das Handy von selbst zwischen WLAN und Postfach.
+
 ## [2.8.8] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
