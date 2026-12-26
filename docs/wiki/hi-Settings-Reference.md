@@ -10,6 +10,7 @@
 | `api_key` | ख़ाली | Steam Web API कुंजी (वैकल्पिक, 32 अक्षर) |
 | `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
 | `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` में से एक; पुनः आरंभ के बाद लागू (3.8.3) |
+| `setup_show` | `first` | सेटअप सहायक दिखाएँ: `first` (केवल पहली बार), `always` (हर बार शुरू होने पर), `never` (कभी नहीं). यह सबसे ज़रूरी सेटिंग्स को एक-एक कदम करके दिखाता है। कंप्यूटर के साथ शुरू होने या अपडेट के बाद यह कभी अपने आप नहीं खुलता। (5.2.9) |
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | `update_mode` = `off`: फिर भी नए वर्ज़न खोजें और सिर्फ़ मुझे बताएँ |

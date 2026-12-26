@@ -10,6 +10,7 @@
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
 | `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。再起動後に反映 (3.8.3) |
+| `setup_show` | `first` | セットアップアシスタントを表示: `first` (初回のみ), `always` (起動のたびに), `never` (表示しない). いちばん大事な設定を順番に確認します。自動起動時と更新後に勝手に開くことはありません。 (5.2.9) |
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | `update_mode` = `off`: それでも新しいバージョンを探し、知らせるだけにする |

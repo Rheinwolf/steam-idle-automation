@@ -10,6 +10,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
 | `steam_id` | auto | je 17-cijferige SteamID64 |
 | `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; geldt na een herstart (3.8.3) |
+| `setup_show` | `first` | Installatieassistent tonen: `first` (Alleen de eerste keer), `always` (Bij elke start), `never` (Nooit). Hij loopt stap voor stap door de belangrijkste instellingen. Bij het opstarten van de computer en na een update opent hij nooit vanzelf. (5.2.9) |
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | `update_mode` = `off`: Toch naar nieuwe versies zoeken en het alleen melden |

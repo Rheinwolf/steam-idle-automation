@@ -12,6 +12,7 @@ param(
   [switch] $AiBridge   # also keep "--mcp" open like Claude Desktop does (Python program only)
 )
 $ErrorActionPreference = "Stop"
+$env:SIA_NO_GUIDE = "1"   # v5.2.9: a fresh installation would begin with the setup assistant
 
 $p = Start-Process (Resolve-Path $Setup) -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/ALLUSERS', '/NORESTART'
 if ($p.ExitCode) { throw "Setup exit code $($p.ExitCode)" }

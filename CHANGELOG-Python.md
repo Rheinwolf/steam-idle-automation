@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.2.9] – 2026-12-26
+
+### Added – Setup assistant: step by step through the most important settings
+- **At the first start** it asks one question at a time, in nine short steps: language, Steam account, playtime, look, phone, AI, pictures and what closing the window does. Good suggestions are already chosen or marked “recommended”.
+- **Nothing is a must:** “Skip” closes it at any time, and everything can be changed later in the settings. Those who already use the program are not bothered. You find it again at any time in the settings under “General”.
+- **Arabic:** the circles of choices now stand on the right, and their text is no longer cut off.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

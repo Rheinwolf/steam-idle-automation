@@ -12,13 +12,13 @@ from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QGridLayout, QHB
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, CheckBox, ComboBox, DropDownPushButton,
-                                FluentIcon as FIF, LineEdit, MessageBoxBase, RadioButton, RoundMenu, ScrollArea,
+                                FluentIcon as FIF, LineEdit, MessageBoxBase, RoundMenu, ScrollArea,
                                 SubtitleLabel, SwitchButton, TableWidget, TimeEdit, TransparentToolButton)
 
 from .. import schedule
 from . import schedule_text
 from .click_away import ClickAway
-from .common import IntBox, ask, mnemonic_safe, plain, tell
+from .common import IntBox, Radio, ask, mnemonic_safe, plain, tell
 from .part_base import Part
 
 
@@ -73,7 +73,7 @@ class RuleDialog(MessageBoxBase):
         kinds = QVBoxLayout()
         self.action = QButtonGroup(self)
         for i, a in enumerate(schedule.ACTIONS):
-            b = RadioButton(t("schedule_action_long_" + a), body)
+            b = Radio(t("schedule_action_long_" + a), body)
             b.setChecked(a == rule["action"])
             self.action.addButton(b, i)
             kinds.addWidget(b)

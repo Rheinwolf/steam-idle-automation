@@ -10,6 +10,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `api_key` | leer | Steam-Web-API-Key (optional, 32 Zeichen) |
 | `steam_id` | auto | deine 17-stellige SteamID64 |
 | `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; gilt nach einem Neustart (3.8.3) |
+| `setup_show` | `first` | Einrichtungsassistenten zeigen: `first` (Nur beim ersten Mal), `always` (Bei jedem Start), `never` (Nie). Er geht die wichtigsten Einstellungen Schritt für Schritt durch. Beim Autostart und nach einem Update öffnet er sich nie von selbst. (5.2.9) |
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigene `steamclient64.dll` (empfohlen); `game` = Debug: `steam_api64.dll` eines Spiels, sonst Steams eigene. Das alte `auto` wird zu `steamclient` |
 | `check_updates` | an | `update_mode` = `off`: Trotzdem nach neuen Versionen suchen und nur Bescheid sagen |

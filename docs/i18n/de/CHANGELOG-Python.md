@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.2.9] – 2026-12-26
+
+### Neu – Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen
+- **Beim ersten Start** stellt er in neun kurzen Schritten eine Frage nach der anderen: Sprache, Steam-Konto, Spielzeit, Aussehen, Handy, KI, Bilder und was beim Schließen des Fensters passiert. Gute Vorschläge sind schon ausgewählt oder mit „empfohlen“ markiert.
+- **Nichts ist Pflicht:** „Überspringen“ schließt ihn jederzeit, und alles lässt sich später in den Einstellungen ändern. Wer das Programm schon benutzt, wird nicht gestört. In den Einstellungen unter „Allgemein“ findest du ihn jederzeit wieder.
+- **Arabisch:** Die Kreise von Auswahlen stehen jetzt rechts, und ihr Text wird nicht mehr abgeschnitten.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -10,6 +10,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
 | `steam_id` | auto | twój 17-cyfrowy SteamID64 |
 | `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; działa po ponownym uruchomieniu (3.8.3) |
+| `setup_show` | `first` | Pokazuj asystenta konfiguracji: `first` (Tylko za pierwszym razem), `always` (Przy każdym uruchomieniu), `never` (Nigdy). Przechodzi krok po kroku przez najważniejsze ustawienia. Nigdy nie otwiera się sam po starcie z komputerem ani po aktualizacji. (5.2.9) |
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | `update_mode` = `off`: Mimo to szukaj nowych wersji i tylko powiadamiaj |

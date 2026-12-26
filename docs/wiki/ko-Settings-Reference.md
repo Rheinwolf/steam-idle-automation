@@ -10,6 +10,7 @@
 | `api_key` | 비어 있음 | Steam Web API 키(선택, 32자) |
 | `steam_id` | 자동 | 17자리 SteamID64 |
 | `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 중 하나; 다시 시작한 후 적용 (3.8.3) |
+| `setup_show` | `first` | 설정 도우미 표시: `first` (처음 한 번만), `always` (시작할 때마다), `never` (표시 안 함). 가장 중요한 설정을 단계별로 안내합니다. 자동 시작이나 업데이트 후에는 스스로 열리지 않습니다. (5.2.9) |
 | `steam_path` | 자동 | Steam 폴더 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |

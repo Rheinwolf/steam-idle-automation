@@ -10,6 +10,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `api_key` | boş | Steam Web API anahtarı (isteğe bağlı, 32 karakter) |
 | `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
 | `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; yeniden başlatmadan sonra geçerli (3.8.3) |
+| `setup_show` | `first` | Kurulum asistanını göster: `first` (Yalnızca ilk seferde), `always` (Her başlatmada), `never` (Asla). En önemli ayarları adım adım gezer. Bilgisayarla birlikte başlarken ve güncellemeden sonra asla kendiliğinden açılmaz. (5.2.9) |
 | `steam_path` | otomatik | Steam klasörü |
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | `update_mode` = `off`: Yine de yeni sürümleri ara ve yalnızca haber ver |

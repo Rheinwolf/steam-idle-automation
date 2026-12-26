@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 5.2.6 | Un telefono può abbinarne un altro | ✅ |
 | 5.2.7 | Telecomando dal telefono: tutto in una pagina chiara, con un solo codice QR | ✅ |
 | 5.2.8 | App Android: demo senza PC, pronta per Google Play | ✅ |
+| 5.2.9 | Assistente di configurazione: le impostazioni più importanti, passo dopo passo | ✅ |
 
 ## Comunità
 

@@ -10,6 +10,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `api_key` | vide | clé Steam Web API (facultative, 32 caractères) |
 | `steam_id` | auto | votre SteamID64 à 17 chiffres |
 | `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; s'applique après un redémarrage (3.8.3) |
+| `setup_show` | `first` | Afficher l'assistant de configuration: `first` (Seulement la première fois), `always` (À chaque démarrage), `never` (Jamais). Il parcourt les réglages les plus importants étape par étape. Il ne s'ouvre jamais de lui-même au démarrage de l'ordinateur ni après une mise à jour. (5.2.9) |
 | `steam_path` | auto | dossier Steam |
 | `steam_library` | `steamclient` | `steamclient` = le `steamclient64.dll` de Steam (recommandé) ; `game` = débogage : le `steam_api64.dll` d'un jeu, sinon celui de Steam. L'ancien `auto` devient `steamclient` |
 | `check_updates` | activé | `update_mode` = `off`: Chercher quand même de nouvelles versions et seulement me prévenir |

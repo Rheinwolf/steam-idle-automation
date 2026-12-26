@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.2.9] – 2026-12-26
+
+### Adicionado – Assistente de configuração: as configurações mais importantes, passo a passo
+- **Na primeira vez** ele faz uma pergunta por vez, em nove passos curtos: idioma, conta Steam, tempo de jogo, aparência, celular, IA, imagens e o que acontece ao fechar a janela. Boas sugestões já vêm escolhidas ou marcadas como “recomendado”.
+- **Nada é obrigatório:** “Pular” o fecha a qualquer momento, e tudo pode ser mudado depois nas configurações. Quem já usa o programa não é incomodado. Você o encontra de novo quando quiser nas configurações, em “Geral”.
+- **Árabe:** os círculos das opções agora ficam à direita e o texto não é mais cortado.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

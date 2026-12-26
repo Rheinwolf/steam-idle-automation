@@ -9,6 +9,11 @@
 
 Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beendet, und der nächste Start macht dort weiter, wo du aufgehört hast.
 
+## Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen (5.2.9)
+
+- **Beim ersten Start** stellt er in neun kurzen Schritten eine Frage nach der anderen: Sprache, Steam-Konto, Spielzeit, Aussehen, Handy, KI, Bilder und was beim Schließen des Fensters passiert. Gute Vorschläge sind schon ausgewählt oder mit „empfohlen“ markiert.
+- **Nichts ist Pflicht:** „Überspringen“ schließt ihn jederzeit, und alles lässt sich später in den Einstellungen ändern. Wer das Programm schon benutzt, wird nicht gestört. In den Einstellungen unter „Allgemein“ findest du ihn jederzeit wieder.
+
 ## Die Reiter
 
 | Reiter | Was dort ist |

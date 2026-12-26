@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.2.9] – 2026-12-26
+
+### Toegevoegd – Installatieassistent: stap voor stap door de belangrijkste instellingen
+- **Bij de eerste start** stelt hij in negen korte stappen één vraag tegelijk: taal, Steam-account, speeltijd, uiterlijk, telefoon, AI, afbeeldingen en wat er gebeurt als je het venster sluit. Goede voorstellen zijn al gekozen of gemarkeerd met “aanbevolen”.
+- **Niets is verplicht:** “Overslaan” sluit hem op elk moment, en alles is later in de instellingen te veranderen. Wie het programma al gebruikt, wordt niet gestoord. Je vindt hem altijd terug in de instellingen onder “Algemeen”.
+- **Arabisch:** de rondjes van keuzes staan nu rechts en hun tekst wordt niet meer afgesneden.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

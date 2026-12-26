@@ -721,6 +721,10 @@ class Settings:
     update_back_keep: int = 5             # ... and keep so many copies
     setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
     setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
+    setup_show: str = "first"             # v5.2.9: setup assistant: "first" start only · "always" · "never" (setup_guide)
+    setup_seen: int = 0                   # v5.2.9: edition of the assistant that was closed last (0 = never seen)
+    setup_todo: list[str] = field(default_factory=list)   # v5.2.9: what it leaves for afterwards (setup_guide.TODO)
+    setup_folder: str = ""                # v5.2.9: where the caches shall move to, "" = the standard folder
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
@@ -1711,6 +1715,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
                                                                    if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    from . import setup_guide
+    setup_guide.normalize(settings, data)
     from . import limit_watch
     old_room = {}
     if limit_watch.room_by_default(data):

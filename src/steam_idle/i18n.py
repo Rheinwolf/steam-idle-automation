@@ -3745,3 +3745,9 @@ from .i18n_dice import TEXTS as _DICE_TEXTS  # noqa: E402
 
 for _lang, _texts in _DICE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.2.9: the setup assistant, also in its own file (all 17 languages)
+from .i18n_setup_guide import TEXTS as _SETUP_GUIDE_TEXTS  # noqa: E402
+
+for _lang, _texts in _SETUP_GUIDE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
