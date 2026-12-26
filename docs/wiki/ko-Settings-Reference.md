@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 저장 전 백업 / 게임당 보관할 백업 수, 0 = 모두 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *모두 초기화* 표시 / 도전 과제도 초기화 |
 | `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
-| `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
+| `stats_float_decimals` | 2 | 표시할 소수점 자릿수: 통계 편집기, 총 플레이 시간, 휴대폰 앱 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
 | `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |

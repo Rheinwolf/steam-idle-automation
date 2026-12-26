@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | نسخ احتياطي قبل الحفظ / عدد النسخ لكل لعبة، 0 = الكل |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | عرض *إعادة تعيين الكل* / إعادة تعيين الإنجازات أيضًا |
 | `stats_save_wait_seconds` | 5 | ثوانٍ للانتظار حتى يحفظ Steam |
-| `stats_float_decimals` | 2 | عدد المنازل العشرية المعروضة |
+| `stats_float_decimals` | 2 | المنازل العشرية المعروضة: محرر الإحصاءات وإجمالي وقت اللعب وتطبيق الهاتف |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | السؤال قبل الفتح/القفل / تحميل النسب العالمية |
 | `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | تغيير الإنجازات المحمية رغم ذلك |

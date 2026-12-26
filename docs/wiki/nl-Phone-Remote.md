@@ -102,6 +102,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
 - **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
 
+## Naam van dit apparaat (5.1.1)
+
+- **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.
+- **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
+- **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
+
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
 
 - **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.

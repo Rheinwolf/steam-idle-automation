@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | копия перед сохранением / копий на игру, 0 = все |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | показывать *Сбросить всё* / сбрасывать и достижения |
 | `stats_save_wait_seconds` | 5 | секунды ожидания, пока Steam сохранит |
-| `stats_float_decimals` | 2 | отображаемые знаки после запятой |
+| `stats_float_decimals` | 2 | отображаемые знаки после запятой: редактор статистики, общее время в игре и приложение на телефоне |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | спрашивать перед разблокировкой/блокировкой / загружать глобальные проценты |
 | `achv_default_filter` | `all` | фильтр при открытии: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | всё равно менять защищённые достижения |

@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | सहेजने से पहले बैकअप / हर गेम के बैकअप, 0 = सभी |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *सब रीसेट करें* दिखाएँ / अचीवमेंट भी रीसेट करें |
 | `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
-| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
+| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक: आँकड़ा संपादक, कुल खेल समय और फ़ोन ऐप |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
 | `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |

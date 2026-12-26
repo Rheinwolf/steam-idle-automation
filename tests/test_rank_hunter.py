@@ -249,8 +249,10 @@ class EngineTest(unittest.TestCase):
         words = rank_words.Words(Translator("de"))
         table = words.table(rank_engine.Views(one, two, rank_engine.Paid(frozenset(), True, 3, 2, 50.0)), 60, str)
         self.assertEqual(table.rows[0][:6], ("Gesamt", "1.000,53 h", "1.200", "32", "24,0 h", "2.000 h"))
-        self.assertEqual(table.rows[1][:4], ("Nur bezahlte Spiele", "500 h", "9", "0"))
+        self.assertEqual(table.rows[1][:4], ("Nur bezahlte Spiele", "500,00 h", "9", "0"))
         self.assertEqual(table.rows[2][:3], ("Steam Ladder (5.0)", "700 h", "–"))
+        words.decimals = 5
+        self.assertEqual(words.table(rank_engine.Views(one, two), 60, str).rows[0][1], "1.000,53333 h")
         self.assertEqual({len(r) for r in (table.head, *table.rows)}, {7})
         self.assertEqual(len(table.notes), 3)
         self.assertEqual(words.table(rank_engine.Views(two, None), 0, str).rows[1],

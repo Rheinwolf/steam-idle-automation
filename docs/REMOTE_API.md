@@ -166,7 +166,8 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
               "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
     "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
   },
-  "rank": {"total_hours": 18420.43, "running": 32, "games": 1249,          // 4.8.7: two decimals, running, games
+  "rank": {"total_hours": 18420.433333, "decimals": 2,                      // 5.1.1: more digits, and how many of them the PC shows (0 to 6)
+           "running": 32, "games": 1249,                                    // 4.8.7
            "title": 3, "per_day": 768.0, "source": "measured", "reached": 18000, "limit": null,
            "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
            "paid": {/* 4.8.7: the same fields for the games that cost money; null = no prices on the PC yet */},
@@ -177,7 +178,8 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
 }
 ```
 
-Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank` and `rank.paid` alike. Ask again
+Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank` and `rank.paid` alike. Show it with
+`decimals` places, the setting of the PC program (missing before 5.1.1: 2). Ask again
 once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
 <https://steamladder.com/> (a condition of their API).
 
@@ -342,6 +344,8 @@ POST /api/v1/phones
 
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
+A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
+app does so since 5.1.1). A name given on the PC (`alias`) stays in front.
 Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 

@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 5.0.8 | Naprawiono: Jeden wpis na pasku zadań i w menu Start systemu Windows | ✅ |
 | 5.0.9 | Naprawiono: Setup nie poddaje się już przez program, który dawno się zakończył | ✅ |
 | 5.1.0 | Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN | ✅ |
+| 5.1.1 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
 
 ## Społeczność
 

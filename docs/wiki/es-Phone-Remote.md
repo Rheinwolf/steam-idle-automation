@@ -102,6 +102,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
 - **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
 
+## Nombre de este dispositivo (5.1.1)
+
+- **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
+- **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
+- **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
+
 ## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (4.9.6)
 
 - **Escribíos:** La nueva página *Mensajería* envía mensajes del PC al móvil y de vuelta. Con varios móviles hay chats individuales y grupos, también de móvil a móvil. En casa por wifi, fuera por tu propio buzón de Cloudflare.

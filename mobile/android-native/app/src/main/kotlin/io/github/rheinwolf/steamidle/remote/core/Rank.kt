@@ -7,9 +7,9 @@ data class RankStep(val hours: Double, val name: String, val place: Int, val day
     constructor(j: JSONObject) : this(j.num("hours") ?: 0.0, j.text("name"), j.optInt("place"), j.num("days"), j.optBoolean("beyond"))
 }
 
-/** All hours together. [running]: so many games add an hour per hour right now (PC v4.8.7+). */
-data class Rank(val total: Double, val perDay: Double, val reached: Double, val running: Int, val steps: List<RankStep>) {
-    constructor(j: JSONObject) : this(j.num("total_hours") ?: 0.0, j.num("per_day") ?: 0.0, j.num("reached") ?: 0.0, j.optInt("running"), j.list("steps").map(::RankStep))
+/** All hours together. [running]: so many games add an hour per hour right now (PC v4.8.7+). [decimals]: as the PC program shows them (v5.1.1). */
+data class Rank(val total: Double, val perDay: Double, val reached: Double, val running: Int, val steps: List<RankStep>, val decimals: Int = 2) {
+    constructor(j: JSONObject) : this(j.num("total_hours") ?: 0.0, j.num("per_day") ?: 0.0, j.num("reached") ?: 0.0, j.optInt("running"), j.list("steps").map(::RankStep), j.optInt("decimals", 2).coerceIn(0, 6))
 
     /** The total of this very second. Without news from the PC the count stops after ten minutes: nobody knows then. */
     fun live(read: Long, now: Long = System.currentTimeMillis()) = total + running * ((now - read) / 1000.0).coerceIn(0.0, 600.0) / 3600

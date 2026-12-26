@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.1] – 2026-12-26
+
+### Añadido – El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes
+- **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
+- **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
+- **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
+- **Los decimales valen en todas partes:** el ajuste *Decimales* (0 a 6) se aplica ahora también al tiempo de juego total, en el PC y en las apps móviles. Hasta ahora solo funcionaba en el editor de estadísticas y el total tenía siempre dos.
+- **Vinculación más rápida en Mac:** un Mac puede tardar segundos en buscar su propio nombre. Un móvil que se vincula fuera de casa ya no espera por eso.
+
 ## [5.1.0] – 2026-12-26
 
 ### Añadido – Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa

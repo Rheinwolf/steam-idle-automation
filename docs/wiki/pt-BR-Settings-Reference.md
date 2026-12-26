@@ -676,7 +676,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | backup antes de salvar / backups mantidos por jogo, 0 = todos |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Redefinir tudo* / redefinir também as conquistas |
 | `stats_save_wait_seconds` | 5 | segundos de espera até a Steam salvar |
-| `stats_float_decimals` | 2 | casas decimais exibidas |
+| `stats_float_decimals` | 2 | casas decimais exibidas: editor de estatísticas, tempo de jogo total e app do celular |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | perguntar antes de desbloquear/bloquear / carregar porcentagens globais |
 | `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | alterar mesmo assim conquistas protegidas |

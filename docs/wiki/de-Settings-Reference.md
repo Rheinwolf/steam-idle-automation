@@ -676,7 +676,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | vor dem Speichern sichern / Sicherungen je Spiel, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles zurücksetzen* zeigen / auch Achievements zurücksetzen |
 | `stats_save_wait_seconds` | 5 | Sekunden warten, bis Steam gespeichert hat |
-| `stats_float_decimals` | 2 | angezeigte Nachkommastellen |
+| `stats_float_decimals` | 2 | angezeigte Nachkommastellen: Statistik-Editor, Gesamtspielzeit und Handy-App |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vor Freischalten/Sperren nachfragen / globale Prozente laden |
 | `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | geschützte Achievements trotzdem ändern |

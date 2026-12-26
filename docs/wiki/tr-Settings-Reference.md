@@ -676,7 +676,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kaydetmeden önce yedekle / oyun başına tutulan yedek, 0 = hepsi |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Her şeyi sıfırla*'yı göster / başarımları da sıfırla |
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
-| `stats_float_decimals` | 2 | gösterilen ondalık basamak |
+| `stats_float_decimals` | 2 | gösterilen ondalık basamak: istatistik düzenleyici, toplam oyun süresi ve telefon uygulaması |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
 | `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |

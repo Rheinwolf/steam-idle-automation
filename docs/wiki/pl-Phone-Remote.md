@@ -102,6 +102,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
 - **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
 
+## Nazwa tego urządzenia (5.1.1)
+
+- **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
+- **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
+- **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
+
 ## Komunikator między komputerem a telefonami, szyfrowany end-to-end (4.9.6)
 
 - **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.

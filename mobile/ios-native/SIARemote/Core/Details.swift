@@ -68,11 +68,14 @@ struct RankInfo: Equatable {
     var total = 0.0, perDay = 0.0, reached = 0.0
     /// So many games add an hour per hour to `total` (PC v4.8.7+).
     var running = 0
+    /// How many decimals the PC program shows (v5.1.1).
+    var decimals = 2
     var steps: [Step] = []
 
     init() {}
     init(_ j: JSON) {
         total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"]); running = J.i(j["running"])
+        decimals = min(6, max(0, J.i(j["decimals"], 2)))
         steps = J.ml(j["steps"]).map(Step.init)
     }
 

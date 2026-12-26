@@ -88,6 +88,7 @@ final class Demo: @unchecked Sendable {
     private let office = DemoOffice()
 
     private func managed(_ body: JSON) throws -> JSON {
+        if J.s(body["do"]) == "join" { phones[0].merge(body.filter { ["name", "model", "os"].contains($0.key) }) { $1 }; return ["ok": true, "phone": phones[0]] }
         guard let i = phones.firstIndex(where: { J.s($0["id"]) == J.s(body["id"]) }) else { throw ApiError.server(code: 404, text: "not found") }
         switch J.s(body["do"]) {
         case "rename": phones[i]["name"] = J.s(body["name"])

@@ -652,6 +652,24 @@ boom_crash_pc	Last time the PC did not survive.
 boom_crash_app	Last time the program did not survive.
 boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
 boom_seen	Got it
+name_title	Name of this device
+name_auto	Automatic: name from Settings, else the model
+name_model	Always the model
+name_own	My own name
+name_hint	This is how the PC lists this device. A name given on the PC comes first.
+name_sys	Name from Settings
+name_none	not known yet
+name_why	Apple only tells apps "iPhone" instead of the real name. The Shortcuts app may read it, though, and hand it over. To keep it up to date by itself, create an automation in Shortcuts: App, this app, Is Opened, Run Immediately, then this shortcut.
+name_step1	Create a new shortcut (button below).
+name_step2	Add the action "Get Device Details" and choose "Device Name".
+name_step3	Below it, add "Set the name of this device" from this app and put the device name into its field.
+name_step4	Tap Play once. Done.
+name_open	Open Shortcuts
+name_forget	Forget this name
+in_name	Set the name of this device
+in_name_text	Takes the name of this device from the action before it, so that the PC does not only show "iPhone".
+in_name_is	Name
+in_name_sum	Name this device %1$s
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

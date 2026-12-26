@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.1] – 2026-12-26
+
+### Dodano – iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie
+- **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
+- **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
+- **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
+- **Miejsca po przecinku działają wszędzie:** ustawienie *Miejsca po przecinku* (0 do 6) dotyczy teraz także łącznego czasu gry, na komputerze i w aplikacjach na telefon. Dotąd działało tylko w edytorze statystyk, a suma zawsze miała dwa.
+- **Szybsze parowanie na Macu:** Mac potrafi kilka sekund szukać własnej nazwy. Telefon parowany poza domem już na to nie czeka.
+
 ## [5.1.0] – 2026-12-26
 
 ### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN

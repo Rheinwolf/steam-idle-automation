@@ -25,12 +25,10 @@ def live_total(report: rh.Report, running: int, seconds: float) -> float:
 class Words:
     def __init__(self, t: Callable[..., str]) -> None:
         self.t, self.german = t, decimal_comma(t.language)
+        self.decimals = 2       # of the total that counts live (setting stats_float_decimals)
 
     def hours(self, value: float, digits: Optional[int] = None) -> str:
-        if digits is None:
-            return stats_dashboard.hours_text(value, self.german)
-        text = f"{value:,.{digits}f}"
-        return (text.translate(str.maketrans(",.", ".,")) if self.german else text) + " h"
+        return stats_dashboard.hours_text(value, self.german, digits)
 
     def goal(self, goal: rh.Goal) -> str:
         name = f"#{goal.place} {goal.name}" if goal.place else goal.name
@@ -89,7 +87,7 @@ class Words:
     def _view(self, name: str, v: View, seconds: float) -> tuple[str, ...]:
         r, total = v.report, live_total(v.report, v.running, seconds)
         left = r.seconds_to(r.next.goal, total) if r.next else None
-        return (self.t("rank_view_" + name), self.hours(total, 2 if v.running else 0), self.number(v.games),
+        return (self.t("rank_view_" + name), self.hours(total, self.decimals), self.number(v.games),
                 self.number(v.running), self.hours(r.pace.per_day), self.hours(r.next.goal.hours) if r.next else "–",
                 format_eta_duration(self.t, left) if left is not None else "–")
 

@@ -102,6 +102,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
 
+## Name dieses Geräts (5.1.1)
+
+- **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
+- **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
+- **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
+
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 
 - **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.

@@ -676,7 +676,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | copia antes de guardar / copias guardadas por juego, 0 = todas |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Restablecer todo* / restablecer también los logros |
 | `stats_save_wait_seconds` | 5 | segundos de espera hasta que Steam haya guardado |
-| `stats_float_decimals` | 2 | decimales mostrados |
+| `stats_float_decimals` | 2 | decimales mostrados: editor de estadísticas, tiempo de juego total y app móvil |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | preguntar antes de desbloquear/bloquear / cargar porcentajes globales |
 | `achv_default_filter` | `all` | filtro al abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | cambiar igualmente los logros protegidos |

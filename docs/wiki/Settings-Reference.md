@@ -676,7 +676,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | back up before saving / backups kept per game, 0 = all |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | show *Reset everything* / reset achievements too |
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
-| `stats_float_decimals` | 2 | decimal places shown |
+| `stats_float_decimals` | 2 | decimal places shown: stats editor, total playtime and phone app |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
 | `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |

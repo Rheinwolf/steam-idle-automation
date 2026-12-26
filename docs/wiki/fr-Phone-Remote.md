@@ -102,6 +102,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
 - **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
 
+## Nom de cet appareil (5.1.1)
+
+- **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.
+- **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
+- **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
+
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
 
 - **Écrivez-vous :** La nouvelle page *Messagerie* envoie des messages du PC au téléphone et inversement. Avec plusieurs téléphones, il y a des discussions à deux et des groupes, aussi de téléphone à téléphone. À la maison par le Wi-Fi, en déplacement par votre propre boîte aux lettres Cloudflare.

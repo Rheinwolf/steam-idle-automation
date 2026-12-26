@@ -676,7 +676,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kopia przed zapisem / kopie trzymane na grę, 0 = wszystkie |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | pokaż *Zresetuj wszystko* / resetuj też osiągnięcia |
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
-| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
+| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku: edytor statystyk, łączny czas gry i aplikacja na telefon |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
 | `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |

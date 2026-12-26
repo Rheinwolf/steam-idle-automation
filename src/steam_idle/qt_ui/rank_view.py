@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import rank_hunter as rh
 from ..rank_engine import Views
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from ..stats_dashboard import decimals
 from .ach_table import AchTable
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
@@ -311,7 +312,8 @@ class RankCard(SimpleCardWidget):
 
     def _count(self, seconds: float) -> None:
         r, total = self.report, live_total(self.report, self._running, seconds)
-        self.total.setText(self.hours(total, 2 if self._running else 0))
+        self.words.decimals = decimals(self.win.settings)
+        self.total.setText(self.hours(total, self.words.decimals))
         if self.views is not None:
             self.on_total(live_total(self.views.all.report, self.views.all.running, seconds))
             if self.win.settings.rank_table:

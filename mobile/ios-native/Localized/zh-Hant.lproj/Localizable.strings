@@ -33,3 +33,7 @@
 "in_open_game_text" = "在 App 中打開某款遊戲的頁面。";
 "in_start_playtime" = "開始遊戲時數";
 "in_stop_playtime" = "停止遊戲時數";
+"in_name" = "設定此裝置的名稱";
+"in_name_text" = "從前一個動作取得此裝置的名稱，讓電腦不再只顯示「iPhone」。";
+"in_name_is" = "名稱";
+"in_name_sum ${name}" = "將此裝置命名為${name}";

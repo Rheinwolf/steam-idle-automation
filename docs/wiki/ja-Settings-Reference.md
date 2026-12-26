@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前にバックアップ / ゲームごとに残す数、0 = すべて |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *すべてリセット* を表示 / 実績もリセット |
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
-| `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
+| `stats_float_decimals` | 2 | 表示する小数点以下の桁数：統計エディター、合計プレイ時間、スマホアプリ |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
 | `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |

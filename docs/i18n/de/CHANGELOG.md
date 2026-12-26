@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.1] – 2026-12-26
+
+### Neu – Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall
+- **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
+- **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
+- **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
+- **Nachkommastellen gelten überall:** Die Einstellung *Nachkommastellen* (0 bis 6) gilt jetzt auch für die Gesamtspielzeit, am PC und in den Handy-Apps. Bisher wirkte sie nur im Statistik-Editor, und die Gesamtzeit hatte immer zwei.
+- **Schnelleres Koppeln am Mac:** Ein Mac braucht manchmal Sekunden, um seinen eigenen Namen nachzuschlagen. Ein Handy, das unterwegs koppelt, wartet darauf nicht mehr.
+
 ## [5.1.0] – 2026-12-26
 
 ### Neu – Handy von überall koppeln, über mobile Daten und mit VPN

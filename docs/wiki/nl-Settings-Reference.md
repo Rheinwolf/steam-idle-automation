@@ -676,7 +676,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | back-up voor opslaan / back-ups per game bewaard, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles resetten* tonen / ook prestaties resetten |
 | `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
-| `stats_float_decimals` | 2 | getoonde decimalen |
+| `stats_float_decimals` | 2 | getoonde decimalen: statistiekeneditor, totale speeltijd en telefoon-app |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
 | `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |

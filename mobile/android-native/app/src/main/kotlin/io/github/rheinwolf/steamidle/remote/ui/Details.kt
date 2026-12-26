@@ -177,11 +177,11 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
         }
         item {
             val total = live(r, m.read)
-            Head(r.share(total), exactHours(total), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
+            Head(r.share(total), exactHours(total, r.decimals), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
         }
         if (paid != null || r.running > 0) item {
             Block("", side) {
-                if (paid != null) { Fact(t("d_rank_all"), exactHours(live(all, m.read))); Fact(t("d_rank_paid"), exactHours(live(paid, m.read))) }
+                if (paid != null) { Fact(t("d_rank_all"), exactHours(live(all, m.read), all.decimals)); Fact(t("d_rank_paid"), exactHours(live(paid, m.read), paid.decimals)) }
                 if (r.running > 0) Note(t("d_rank_now", r.running))
             }
         }
@@ -278,7 +278,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item {
-            Block(t("d_hours"), side, m.rank?.let { exactHours(live(it, m.read)) } ?: "${number((s.num("hours") ?: 0.0).toLong())} h") {
+            Block(t("d_hours"), side, m.rank?.let { exactHours(live(it, m.read), it.decimals) } ?: "${number((s.num("hours") ?: 0.0).toLong())} h") {
                 Fact(t("d_nonstop"), t("d_days_n", number(((s.num("hours") ?: 0.0) / 24).toLong())))
                 Fact(t("d_two_weeks"), "${hours(s.num("recent_hours") ?: 0.0)} h")
                 Fact(t("d_avg"), "${hours(s.num("avg_hours") ?: 0.0)} h")

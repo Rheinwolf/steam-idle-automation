@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前备份 / 每个游戏保留的备份数，0 = 全部 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | 显示 *全部重置* / 同时重置成就 |
 | `stats_save_wait_seconds` | 5 | 等待 Steam 保存完成的秒数 |
-| `stats_float_decimals` | 2 | 显示的小数位数 |
+| `stats_float_decimals` | 2 | 显示的小数位数：统计编辑器、总游戏时间和手机应用 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解锁/锁定前询问 / 加载全球百分比 |
 | `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保护的成就 |

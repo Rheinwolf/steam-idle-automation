@@ -676,7 +676,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | sauvegarder avant d'enregistrer / sauvegardes gardées par jeu, 0 = toutes |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | afficher *Tout réinitialiser* / réinitialiser aussi les succès |
 | `stats_save_wait_seconds` | 5 | secondes d'attente jusqu'à l'enregistrement par Steam |
-| `stats_float_decimals` | 2 | décimales affichées |
+| `stats_float_decimals` | 2 | décimales affichées : éditeur de statistiques, temps de jeu total et app mobile |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | demander avant de débloquer/verrouiller / charger les pourcentages globaux |
 | `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifier quand même les succès protégés |

@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.1] – 2026-12-26
+
+### Eklendi – iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli
+- **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
+- **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
+- **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
+- **Ondalık basamaklar her yerde geçerli:** *Ondalık basamak* ayarı (0 ila 6) artık bilgisayarda ve telefon uygulamalarında toplam oyun süresi için de geçerlidir. Şimdiye kadar yalnızca istatistik düzenleyicide işliyordu ve toplamda hep iki basamak vardı.
+- **Mac'te daha hızlı eşleştirme:** bir Mac kendi adını bulmak için saniyeler harcayabilir. Dışarıda eşleşen bir telefon artık bunu beklemez.
+
 ## [5.1.0] – 2026-12-26
 
 ### Eklendi – Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken

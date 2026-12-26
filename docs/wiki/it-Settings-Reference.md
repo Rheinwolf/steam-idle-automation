@@ -676,7 +676,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | backup prima di salvare / backup tenuti per gioco, 0 = tutti |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostra *Azzera tutto* / azzera anche gli obiettivi |
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
-| `stats_float_decimals` | 2 | cifre decimali mostrate |
+| `stats_float_decimals` | 2 | decimali mostrati: editor delle statistiche, tempo di gioco totale e app per telefono |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
 | `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |

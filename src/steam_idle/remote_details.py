@@ -89,7 +89,7 @@ def _stats(snap: Snapshot) -> Optional[dict]:
     limits = {key: (low, high) for key, low, high in stats_dashboard.BUCKETS}
     return {
         "games": st.total, "by_kind": st.by_kind, "played": st.played, "unplayed": st.unplayed,
-        "hours": round(st.total_hours, 2), "avg_hours": round(st.avg_hours, 2),
+        "hours": round(st.total_hours, 6), "avg_hours": round(st.avg_hours, 2),
         "median_hours": round(st.median_hours, 2),
         "recent_hours": round(sum(g.recent_minutes for g in snap.games) / 60, 1),
         "buckets": [{"key": key, "from": limits[key][0], "to": limits[key][1], "count": n} for key, n in st.buckets],
@@ -111,14 +111,15 @@ def _rank(snap: Snapshot) -> Optional[dict]:
         return None
     views = make_views(snap.games, snap.done, snap.settings, snap.keeper, snap.playing)
     ladder = views.all.report.ladder
-    return {**_view(views.all), "paid": _view(views.paid) if views.paid else None,
+    digits = stats_dashboard.decimals(snap.settings)
+    return {**_view(views.all, digits), "paid": _view(views.paid, digits) if views.paid else None,
             "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2)} if ladder else None}
 
 
-def _view(v: View) -> dict:
+def _view(v: View, decimals: int) -> dict:
     """The phone counts on by itself: ``total_hours`` plus ``running`` hours per hour."""
     rep = v.report
-    return {"total_hours": round(rep.total, 2), "running": v.running, "games": v.games, "title": rank_hunter.title_of(rep.total),
+    return {"total_hours": round(rep.total, 6), "decimals": decimals, "running": v.running, "games": v.games, "title": rank_hunter.title_of(rep.total),
             "per_day": round(rep.pace.per_day, 1), "source": rep.pace.source, "reached": rep.reached,
             "limit": None if rep.limit is None else round(rep.limit, 1),
             "steps": [{"hours": s.goal.hours, "name": s.goal.name, "place": s.goal.place,
