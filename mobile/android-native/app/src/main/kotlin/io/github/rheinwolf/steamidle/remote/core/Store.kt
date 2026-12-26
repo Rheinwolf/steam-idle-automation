@@ -110,6 +110,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
 
     /** The messenger of a PC. App and service share this one, otherwise they would overwrite each other's letters. */
     @Synchronized fun chat(id: String): ChatClient = chats.getOrPut(id) {
+        if (id == Demo.ID) return@getOrPut ChatClient(JSONObject()).also { it.tune(prefs()) } // invented people, new ones each time: nothing is kept
         val name = "chat-$id"
         lateinit var one: ChatClient
         ChatClient(read(name), keep = { state -> keep(id, one, state) }).also { one = it; it.tune(prefs()); known.remove(name) }

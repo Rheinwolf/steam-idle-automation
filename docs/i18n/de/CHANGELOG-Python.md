@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.9.0] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [2.8.9] – 2026-12-26
 
 ### Geändert – Handy-Fernbedienung: alles auf einer übersichtlichen Seite, mit einem QR-Code

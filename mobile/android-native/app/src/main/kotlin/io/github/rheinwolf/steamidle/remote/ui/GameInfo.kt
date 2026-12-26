@@ -64,9 +64,10 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Box(Modifier.fillMaxWidth().height(320.dp)) {
-                Art(wide(page.appid), "", Modifier.fillMaxSize())
+                Art(wide(page.appid), "", Modifier.fillMaxSize(), seed = page.name)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.35f), 0.3f to Color.Transparent, 0.45f to Color.Transparent, 1f to c.surface)))
                 FilledTonalIconButton(back, modifier = Modifier.statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
+                if (m.demo) DemoBanner(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp))
                 Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
                     Text(page.name, style = MaterialTheme.typography.displaySmall)
                     Text(stateLabel(row.state), style = MaterialTheme.typography.titleMedium, color = c.primary)
@@ -84,7 +85,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                     Spacer(Modifier.width(8.dp))
                     Text(t(if (row.running) "stop" else "start"), style = MaterialTheme.typography.titleMedium)
                 }
-                FilledTonalButton({ links.openUri("https://store.steampowered.com/app/${page.appid}/") }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
+                if (!m.demo) FilledTonalButton({ links.openUri("https://store.steampowered.com/app/${page.appid}/") }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
                     Sym(R.drawable.ic_shopping_cart)
                     Spacer(Modifier.width(8.dp))
                     Text(t("d_store"), style = MaterialTheme.typography.titleMedium)

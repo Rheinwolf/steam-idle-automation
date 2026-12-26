@@ -1,0 +1,159 @@
+package io.github.rheinwolf.steamidle.remote
+
+import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.ChatClient
+import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.GameList
+import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.list
+import io.github.rheinwolf.steamidle.remote.core.num
+import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.ui.portrait
+import io.github.rheinwolf.steamidle.remote.ui.small
+import io.github.rheinwolf.steamidle.remote.ui.wide
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+import java.util.GregorianCalendar
+import java.util.Locale
+
+/** The demo answers everything the app asks, and asks nobody. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class DemoTest {
+    @get:Rule val temp = TemporaryFolder()
+    private var time = GregorianCalendar(2026, 11, 20, 12, 0).timeInMillis
+    private val demo = Demo { time }
+    private fun ask(path: String, vararg query: Pair<String, String>) = runBlocking { demo.answer("GET", path, mapOf(*query)) }
+    private fun tell(path: String, vararg body: Pair<String, Any>) = runBlocking { demo.answer("POST", path, body = JSONObject(mapOf(*body))) }
+    private fun refused(work: () -> Unit) = try { work(); 0 } catch (e: Refused) { e.code }
+
+    @Before fun texts() = Texts.load(RuntimeEnvironment.getApplication(), Locale.GERMAN)
+
+    /** Every question of [Api], read by the app's own classes. */
+    @Test fun everyQuestionHasAnAnswer() = runBlocking {
+        val api = Api(Demo.pc())
+        val ping = api.ping(); assertEquals("Demo-PC", ping.name)
+        val s = api.status()
+        assertEquals(4, s.active.size); assertTrue(s.me!!.admin); assertEquals(12, s.libraryTotal); assertFalse(s.boom!!.on)
+        for (list in GameList.entries) for (f in list.filters) {
+            val (n, page) = api.games(list, f, "")
+            assertEquals("${list.api} $f", n, page.size)
+            if (f == "all") assertEquals(12, n) else assertTrue(page.all { it.state == f || f == "open" && it.state in setOf("running", "queued") })
+        }
+        assertEquals(listOf("Goat Accountant"), api.games(GameList.Playtime, "all", "goat").second.map { it.name })
+        assertEquals(2, api.games(GameList.Playtime, "all", "", 10, 50).second.size)
+        val d = api.details()
+        assertTrue(Rank(d.obj("rank")).toString().isNotEmpty()); assertEquals(12, d.obj("stats").optInt("games")); assertEquals(6, d.obj("stats").list("buckets").size)
+        assertFalse(api.review(0).empty); assertEquals("ready", api.review(0).replay!!.state)
+        assertEquals("Potato Farmer 2077", api.game(900_000_001).text("name")); assertEquals(40, api.achievements(900_000_001).size)
+        assertEquals(3, api.net(3).outages.size); assertEquals(6, api.net(100).total)
+        assertEquals(48, api.pings(0).total)
+        val (ms, far) = api.timedPing(); assertTrue(ms >= 0); assertFalse(far)
+        assertEquals(3, api.phones().phones.size); assertNotNull(api.phones().invite)
+        assertEquals(0, refused { runBlocking { api.settle(ping, s) } })
+        for (action in listOf("steam_login", "push", "relay")) assertFalse(ping.has(action))
+        assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
+    }
+
+    @Test fun nothingAsksSteamForInventedGames() {
+        for (pictures in listOf(portrait(900_000_001), wide(900_000_005), small(900_000_012))) assertTrue(pictures.isEmpty())
+        assertEquals(2, portrait(440).size)
+        assertTrue(Demo.HOST.endsWith(".invalid")); assertNull(Demo.pc().relay)
+        assertFalse(Demo.pc().watched) // no service and no question about notifications just for looking around
+        assertFalse(Demo.pc().address.contains("invalid"))
+    }
+
+    @Test fun oneSecondIsAMinute() {
+        fun hours() = ask("game", "appid" to "900000001").num("hours")!!
+        val before = hours()
+        time += 30_000
+        assertEquals(before + 0.5, hours(), 1e-9)
+        tell("action", "action" to "playtime_stop"); time += 30_000
+        assertEquals(before + 0.5, hours(), 1e-9)
+        assertEquals(0, ask("status").obj("playtime").optInt("active"))
+        tell("action", "action" to "playtime_start"); tell("action", "action" to "set_playtime_slots", "value" to 99)
+        assertEquals(10, ask("status").obj("playtime").optInt("active")) // two have reached their goal
+    }
+
+    /** What a real PC refuses, the demo refuses too. */
+    @Test fun sameRulesAsAPc() {
+        assertEquals(400, refused { tell("action", "action" to "achievements_start") })
+        tell("action", "action" to "achievements_start", "confirm" to true)
+        assertTrue(ask("status").obj("achievements").optBoolean("running"))
+        val key = tell("action", "action" to "boom_arm").text("token")
+        assertEquals(409, refused { tell("action", "action" to "boom_start", "token" to key) })
+        time += 120_000
+        assertEquals(409, refused { tell("action", "action" to "boom_start", "token" to "x") })
+        tell("action", "action" to "boom_start", "token" to key); time += 10_000
+        assertEquals("running" to 12, ask("status").obj("boom").let { it.text("phase") to it.optInt("running") })
+        assertEquals(409, refused { tell("action", "action" to "boom_start", "token" to key) })
+        tell("action", "action" to "boom_stop"); assertEquals("", ask("status").obj("boom").text("phase"))
+        assertEquals(404, refused { ask("something") }); assertEquals(404, refused { ask("game", "appid" to "440") }); assertEquals(400, refused { tell("action", "action" to "format_c") })
+    }
+
+    @Test fun logAndMessages() {
+        val head = ask("log", "n" to "1"); val end = head.optInt("end")
+        assertEquals(180, end); assertEquals(1, head.getJSONArray("lines").length())
+        assertEquals(0, ask("log", "after" to "$end").getJSONArray("lines").length())
+        tell("action", "action" to "notify_test")
+        assertTrue(ask("log", "after" to "$end").getJSONArray("lines").getString(0).endsWith("DEMO notify_test"))
+        assertEquals("notice", ask("events", "since" to "0").list("events").single().text("kind"))
+        assertEquals(1, ask("events", "since" to "1").optInt("seq")); assertEquals(0, ask("events", "since" to "1").list("events").size)
+        repeat(200) { tell("action", "action" to "library_reload") }
+        val all = ask("log", "n" to "1000"); assertEquals(300, all.getJSONArray("lines").length()); assertEquals(381, all.optInt("end")); assertEquals(81, all.optInt("start"))
+        val t = System.nanoTime(); runBlocking { demo.answer("GET", "events", mapOf("since" to "1"), wait = 1) }
+        assertTrue(System.nanoTime() - t > 900_000_000) // waits like the PC, so the service does not run in circles
+    }
+
+    @Test fun phonesCanBeManaged() {
+        tell("phones", "do" to "rename", "id" to "old", "name" to "Found it"); tell("phones", "do" to "remove", "id" to "tablet")
+        assertEquals(listOf("me", "old"), ask("phones").list("phones").map { it.text("id") }); assertEquals("Found it", ask("phones").list("phones")[1].text("name"))
+        assertEquals(400, refused { tell("phones", "do" to "remove", "id" to "me") }); assertEquals(404, refused { tell("phones", "do" to "leave") })
+        assertTrue(tell("phones", "do" to "invite", "role" to "read", "minutes" to 5, "count" to 2).obj("invite").text("link").isNotEmpty())
+        tell("phones", "do" to "invite_end"); assertEquals("", ask("phones").obj("invite").text("link"))
+    }
+
+    /** Real letters, really sealed, only that nobody carries them away. */
+    @Test fun theInventedDevicesWriteBack() = runBlocking {
+        val chat = ChatClient(JSONObject()); val post = Api(Demo.pc()).post
+        chat.sync(post)
+        assertEquals(setOf("pc", "tablet", "old"), chat.now.people.keys)
+        assertTrue(chat.write("tablet", "Hallo")); chat.sync(post)
+        val news = chat.sync(post) + chat.now.chats.getValue("tablet").msgs.filter { it.from == "tablet" }
+        assertTrue(news.isNotEmpty())
+        assertEquals(listOf("tablet"), chat.now.chats.getValue("tablet").msgs.first().read)
+        assertTrue(chat.now.chats.getValue("tablet").msgs.last().text.contains("flour"))
+    }
+
+    @Test fun opensAndGoesAgain() {
+        val safe = store(temp.root); val m = AppModel(safe, disk = Dispatchers.Unconfined)
+        fun wait(until: () -> Boolean) { for (i in 0 until 200) { ShadowLooper.idleMainLooper(); if (until()) return; Thread.sleep(20) }; assertTrue(until()) }
+        wait { m.loaded }
+        m.openDemo(); m.openDemo()
+        wait { m.status != null && m.ping != null && m.details != null }
+        assertEquals(1, m.pcs.size); assertTrue(m.demo); assertEquals(Conn.Online, m.conn); assertNull(m.reach)
+        runBlocking { m.lookAtAddresses() }
+        assertEquals("203.0.113.20", m.publicAddress!!.ip)
+        m.forget(Demo.ID)
+        wait { m.pcs.isEmpty() && m.openId == null }
+        assertTrue(safe.pcs().isEmpty())
+    }
+}

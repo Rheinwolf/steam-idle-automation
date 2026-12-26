@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 2.8.7 | App per telefono: I telefoni Android mostrano il loro modello | ✅ |
 | 2.8.8 | Un telefono può abbinarne un altro | ✅ |
 | 2.8.9 | Telecomando dal telefono: tutto in una pagina chiara, con un solo codice QR | ✅ |
+| 2.9.0 | App Android: demo senza PC, pronta per Google Play | ✅ |
 
 ## Comunità
 

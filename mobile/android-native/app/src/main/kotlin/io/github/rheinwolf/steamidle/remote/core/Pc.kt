@@ -24,6 +24,10 @@ data class Pc(
     /** How this phone introduced itself there ([Api.line]); when that changes, it does so again. */
     val told: String = "",
 ) {
+    /** Only exists in the app, see [Demo]. */
+    val demo get() = host == Demo.HOST
+    /** Where it is, for the user. */
+    val address get() = if (demo) t("ios_demo_banner") else "$host:$port"
     /** The user wants to hear of it, and it would answer. */
     val watched get() = notify && !gone
     /** The PC tells this phone from the others. */

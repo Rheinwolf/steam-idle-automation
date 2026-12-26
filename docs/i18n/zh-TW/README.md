@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 2.8.7 | 手機 App：Android 手機顯示自己的型號 | ✅ |
 | 2.8.8 | 手機可以配對另一支手機 | ✅ |
 | 2.8.9 | 手機遙控：全部集中在一個清楚的頁面，只有一個 QR 碼 | ✅ |
+| 2.9.0 | Android App：不需電腦的示範，已為 Google Play 準備就緒 | ✅ |
 
 ## 社群
 

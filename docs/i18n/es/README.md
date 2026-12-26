@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 2.8.7 | App del móvil: Los teléfonos Android muestran su modelo | ✅ |
 | 2.8.8 | Un móvil puede vincular otro móvil | ✅ |
 | 2.8.9 | Control desde el móvil: todo en una página clara, con un solo código QR | ✅ |
+| 2.9.0 | App para Android: demo sin PC, lista para Google Play | ✅ |
 
 ## Comunidad
 

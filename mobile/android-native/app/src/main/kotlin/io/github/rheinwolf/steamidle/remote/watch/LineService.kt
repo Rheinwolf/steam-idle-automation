@@ -21,7 +21,9 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import io.github.rheinwolf.steamidle.remote.BuildConfig
 import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.ui.openAppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -83,6 +85,8 @@ object Watching {
 
     @SuppressLint("BatteryLife") // the line to the PC is what the app is for; asked only when the user taps the button
     fun askToSpare(context: Context) {
+        // Google Play only allows few apps to ask directly, so there the user finds the switch on the page of the app
+        if (!BuildConfig.UPDATER) { context.openAppSettings(); return }
         runCatching { context.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))) }
     }
 

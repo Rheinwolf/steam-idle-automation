@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 2.8.7 | App de celular: Celulares Android mostram o modelo | ✅ |
 | 2.8.8 | Um celular pode conectar outro celular | ✅ |
 | 2.8.9 | Controle pelo celular: tudo em uma página clara, com um só QR code | ✅ |
+| 2.9.0 | App Android: demonstração sem PC, pronto para o Google Play | ✅ |
 
 ## Comunidade
 
