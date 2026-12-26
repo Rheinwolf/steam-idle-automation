@@ -35,6 +35,7 @@ from .i18n import Translator, steam_language
 from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
+from .release_desk import ReleaseDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -204,6 +205,11 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("giveaways", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._phone_note, out=lambda *note: self.outlets.send("giveaway", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.releases = ReleaseDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
+            changed=lambda: self._emit("releases", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._release_phone, out=lambda *note: self.outlets.send("release", *note),
+            blocked=lambda: getattr(self, "account_busy", False))
         self.power = pc_power.PowerDesk(
             lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
             log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
@@ -233,6 +239,7 @@ class Engine(BoomMixin, RankMixin):
         self.tripwire.options_changed()
         self.net.options_changed()
         self.giveaways.options_changed()
+        self.releases.options_changed()
         self.power.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
@@ -329,6 +336,12 @@ class Engine(BoomMixin, RankMixin):
         if self._remote is not None:
             self._remote.feed.emit("notice", title=title, text=text)
         self.phone_push.notice(title, text)
+
+    def _release_phone(self, title: str, text: str, plain: str) -> None:
+        """The own phone app reads the names from this PC; ntfy may be a foreign server."""
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.notice(title, text if self.settings.push_names else plain)
 
     # -- the PC itself (v5.1.7) ------------------------------------------------------------------
     def _power_work(self) -> dict[str, str]:
@@ -462,6 +475,7 @@ class Engine(BoomMixin, RankMixin):
         self.phones.close()
         self.chat.close()
         self.giveaways.stop()
+        self.releases.stop()
         for th in threads:
             th.start()
         for th in threads:
@@ -509,6 +523,7 @@ class Engine(BoomMixin, RankMixin):
         self.morning.tick(now)
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
+            self.releases.tick(now)
         self.power.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:

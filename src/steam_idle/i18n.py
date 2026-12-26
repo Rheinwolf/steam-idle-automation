@@ -3566,6 +3566,12 @@ from .i18n_giveaways import TEXTS as _GIVEAWAY_TEXTS  # noqa: E402
 for _lang, _texts in _GIVEAWAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v5.1.9: the release calendar of the wishlist, also in its own file (all 17 languages)
+from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
+
+for _lang, _texts in _RELEASE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v5.1.6: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 

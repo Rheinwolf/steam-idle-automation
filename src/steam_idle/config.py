@@ -1126,6 +1126,23 @@ class Settings:
     gw_hide_done: bool = False             # hide what the person already has
     gw_desktop: bool = True                # message on the PC
     gw_phone: bool = True                  # message on the phone
+    # v5.1.9 release calendar of the wishlist (see release_calendar.py)
+    cal_on: bool = True                    # look by itself
+    cal_hours: int = 12                    # look every … hours, 1-168
+    cal_on_time: bool = True               # look again shortly after the planned hour of a release
+    cal_tell: list[str] = field(default_factory=lambda: ["soon", "out", "moved", "dated"])
+    cal_days_before: int = 1               # remind this many days before, 1-60
+    cal_days_first: int = 0                # one more reminder this many days before, 0-180, 0 = none
+    cal_from_hour: int = 9                 # reminders not before this hour, 0-23
+    cal_extras: bool = True                # also DLCs, soundtracks, software
+    cal_early: bool = True                 # also Early Access releases
+    cal_rough: bool = True                 # also games with only a month, a quarter or a year
+    cal_undated: bool = True               # also games without any date
+    cal_past_days: int = 30                # released games stay listed this many days, 0-365
+    cal_view: str = "month"                # month | list
+    cal_week: str = "auto"                 # auto | monday | sunday
+    cal_desktop: bool = True               # message on the PC
+    cal_phone: bool = True                 # message on the phone
     # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
     push_enabled: bool = False             # off: nothing goes to the ntfy server
     push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
@@ -1150,7 +1167,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1158,7 +1175,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1169,7 +1186,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1178,7 +1195,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1812,8 +1829,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import giveaways, net_watch, pc_power, tripwire
-    for key, value in {**giveaways.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import giveaways, net_watch, pc_power, release_calendar, tripwire
+    for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
