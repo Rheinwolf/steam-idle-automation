@@ -467,6 +467,7 @@ steam-idle serve playtime
 | 2.8.5 | Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP | ✅ |
 | 2.8.6 | Alarme: quanto falta, por quê e como resolver | ✅ |
 | 2.8.7 | App de celular: Celulares Android mostram o modelo | ✅ |
+| 2.8.8 | Um celular pode conectar outro celular | ✅ |
 
 ## Comunidade
 

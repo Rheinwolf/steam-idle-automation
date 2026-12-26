@@ -467,6 +467,7 @@ steam-idle serve playtime
 | 2.8.5 | Odhaczanie awarii internetu, ich historia i wszystkie adresy IP | ✅ |
 | 2.8.6 | Czujka: ile brakuje, dlaczego i jak to naprawić | ✅ |
 | 2.8.7 | Aplikacja na telefon: Telefony z Androidem pokazują swój model | ✅ |
+| 2.8.8 | Telefon może sparować kolejny telefon | ✅ |
 
 ## Społeczność
 

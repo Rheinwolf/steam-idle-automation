@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.8.8] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
 ## [2.8.6] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.8.8] – 2026-12-26
+
+### Aggiunto – Un telefono può abbinarne un altro
+- **Nessuno deve essere al PC:** un telefono amministratore mostra un codice QR in *Gestisci telefoni → Associa un altro telefono*. L'altro telefono lo scansiona, oppure glielo mandi come link. Funziona da ovunque, tramite la tua casella Cloudflare.
+- **Decidi tu cosa può fare quello nuovo:** solo guardare o controllare, per quanto vale il codice QR e quanti telefoni fa entrare. Non crea mai un amministratore; lo fai dopo nell'elenco. Se il telefono che invita perde i diritti di amministratore, il suo codice QR non vale più da subito.
+- **Cosa serve:** questa versione sul PC e sul telefono amministratore, più la casella. Il nuovo telefono richiede la versione 2.7.2 o successiva.
+
 ## [2.8.7] – 2026-12-26
 
 ### Aggiunto – App per telefono: I telefoni Android mostrano il loro modello

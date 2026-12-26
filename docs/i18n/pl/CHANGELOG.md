@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.8.8] – 2026-12-26
+
+### Dodano – Telefon może sparować kolejny telefon
+- **Nikt nie musi siedzieć przy PC:** telefon z prawami administratora pokazuje kod QR w *Zarządzaj telefonami → Sparuj kolejny telefon*. Drugi telefon go skanuje albo wysyłasz go jako link. Działa to z każdego miejsca, przez twoją własną skrzynkę Cloudflare.
+- **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
+- **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 2.7.2 lub nowszej.
+
 ## [2.8.7] – 2026-12-26
 
 ### Dodano – Aplikacja na telefon: Telefony z Androidem pokazują swój model

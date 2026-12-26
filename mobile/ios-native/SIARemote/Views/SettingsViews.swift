@@ -111,6 +111,13 @@ struct PCSettingsView: View {
             .sheet(isPresented: $appSettings) { AppSettingsView() }
             .sheet(isPresented: $pairing) { PairView() }
             .sheet(isPresented: $fleet) { FleetView() }
+            #if DEBUG
+            .task { // for the pictures of the simulator
+                let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
+                if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
+                if tab == "invite" || tab == "phones" { fleet = true }
+            }
+            #endif
             .sheet(isPresented: $chat) {
                 NavigationStack { ChatSettingsView().toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { chat = false } } } }
             }

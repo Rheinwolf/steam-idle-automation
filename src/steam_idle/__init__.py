@@ -1,3 +1,3 @@
 """Steam Idle Automation – idle your own Steam library to accumulate playtime."""
 
-__version__ = "2.8.7"
+__version__ = "2.8.8"

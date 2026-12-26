@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
-        case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones]
+        case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones, "invite": invitation]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
         case "log": return log(Int(q("n")) ?? 150, after: Int(q("after")))
         case "details": return details()
@@ -103,10 +103,19 @@ final class Demo: @unchecked Sendable {
         ["id": "old", "name": "Phone in the sofa", "os": "Android 13", "app": AppInfo.version, "role": "control", "seen": Int(Date().timeIntervalSince1970) - 900_000, "way": "cloudflare"],
     ]
 
+    /// It leads nowhere, so nobody comes in with it.
+    private var invitation: JSON = ["why": "", "link": "", "role": "control", "minutes": 10, "count": 1]
+
     private let office = DemoOffice()
 
     private func managed(_ body: JSON) throws -> JSON {
         if J.s(body["do"]) == "join" { phones[0].merge(body.filter { ["name", "model", "os"].contains($0.key) }) { $1 }; return ["ok": true, "phone": phones[0]] }
+        if J.s(body["do"]) == "invite" {
+            invitation.merge(["link": "https://demo.example/#a=\(String(repeating: "A", count: 43))&i=\(String(repeating: "E", count: 43))", "role": J.s(body["role"]),
+                              "until": Int(Date().timeIntervalSince1970) + 60 * J.i(body["minutes"]), "left": J.i(body["count"])]) { $1 }
+            return ["ok": true, "invite": invitation]
+        }
+        if J.s(body["do"]) == "invite_end" { invitation["link"] = ""; return ["ok": true] }
         guard let i = phones.firstIndex(where: { J.s($0["id"]) == J.s(body["id"]) }) else { throw ApiError.server(code: 404, text: "not found") }
         switch J.s(body["do"]) {
         case "rename": phones[i]["name"] = J.s(body["name"])

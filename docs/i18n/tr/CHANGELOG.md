@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.8.8] – 2026-12-26
+
+### Eklendi – Bir telefon başka bir telefonu eşleyebilir
+- **PC başında kimsenin olması gerekmez:** yönetici olan bir telefon *Telefonları yönet → Başka bir telefon eşleştir* altında bir QR kodu gösterir. Diğer telefon onu tarar ya da ona bağlantı olarak gönderirsin. Kendi Cloudflare posta kutun üzerinden her yerden çalışır.
+- **Yeni telefonun ne yapabileceğine sen karar verirsin:** yalnızca bakmak mı yönetmek mi, QR kodunun ne kadar geçerli olduğu ve kaç telefonu içeri aldığı. Kimseyi yönetici yapmaz; bunu sonra listeden yaparsın. Davet eden telefon yönetici haklarını kaybederse QR kodu hemen geçersiz olur.
+- **Gerekenler:** PC’de ve yönetici telefonda bu sürüm, ayrıca posta kutusu. Yeni telefonda 2.7.2 veya daha yeni bir sürüm gerekir.
+
 ## [2.8.7] – 2026-12-26
 
 ### Eklendi – Telefon uygulaması: Android telefonlar modelini gösteriyor

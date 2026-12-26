@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.8.8] – 2026-12-26
+
+### Added – A phone can bring in another phone
+- **Nobody has to be at the PC:** a phone that is an admin shows a QR code under *Manage phones → Pair another phone*. The other phone scans it, or you send it as a link. It works from anywhere, through your own Cloudflare mailbox.
+- **You decide what the new one may do:** look only or control, how long the QR code is valid and how many phones it lets in. It never makes an admin; you do that afterwards in the list. If the inviting phone loses its admin rights, its QR code is void at once.
+- **What it needs:** this version on the PC and on the admin phone, and the mailbox. The new phone needs version 2.7.2 or later.
+
 ## [2.8.7] – 2026-12-26
 
 ### Added – Phone app: Android phones show their model
