@@ -91,6 +91,11 @@ struct AppPrefs: Codable, Equatable {
 
     /// The last outage of each PC whose report was seen on this phone (v4.8.9).
     var netSeen: [String: Int] = [:]
+    /// The last outage of each PC that was marked as read here (v5.2.3).
+    var netRead: [String: Int] = [:]
+    /// Ask Cloudflare which address the internet sees; tell the PC which addresses this phone has.
+    var netIpAsk = true
+    var netIpShare = true
 
     // ---- notifications: which events become a notification ----
     var notifyGameFinished = true
@@ -157,7 +162,7 @@ struct AppPrefs: Codable, Equatable {
         pingId = v(.pingId, d.pingId); if pingId.range(of: "^[a-z0-9]{4,16}$", options: .regularExpression) == nil { pingId = "" }
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
-        netSeen = v(.netSeen, d.netSeen)
+        netSeen = v(.netSeen, d.netSeen); netRead = v(.netRead, d.netRead); netIpAsk = v(.netIpAsk, d.netIpAsk); netIpShare = v(.netIpShare, d.netIpShare)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
@@ -171,13 +176,13 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen, name = (nameFrom, nameOwn, nameSettings), lines = (logLines, logSource, logEvery)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = (netSeen, netRead, netIpAsk, netIpShare), name = (nameFrom, nameOwn, nameSettings), lines = (logLines, logSource, logEvery)
         let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests, updateTell) = log
         (pingBoth, pingDir, pingPeriod, pingId) = history
-        netSeen = seen
+        (netSeen, netRead, netIpAsk, netIpShare) = seen
         (logLines, logSource, logEvery) = lines
         (nameFrom, nameOwn, nameSettings) = name
         (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade) = chat

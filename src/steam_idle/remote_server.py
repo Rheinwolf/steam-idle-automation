@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import log_feed, os_name, ping_history, remote_details, remote_review, remote_tls
+from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_tls
 from . import phones as ph
 
 API_VERSION = 1
@@ -44,13 +44,13 @@ CAPABILITIES = (
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
     "events_wait", "action:notify_test",
-    "pings",
+    "pings", "net",
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
-READ_POSTS = {"pings", "phones"}        # what a phone that may only look can post; "phones" checks for itself
+READ_POSTS = {"pings", "net", "phones"}       # what a phone that may only look can post; "phones" checks for itself
 CHAT = "chat/"                          # so does the messenger (v4.9.6)
 CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
@@ -882,6 +882,17 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 res = bridge.remote_pings().post(self._body(length))
                 self._json(200 if res["ok"] else 400, res)
+            elif endpoint == "net" and method in ("GET", "POST") and hasattr(bridge, "remote_net"):
+                # v5.2.3: outages and addresses; the history has its own lock and the public address may take a moment
+                if method == "GET":
+                    self._json(200, bridge.remote_net().answer(_int(q("limit"), 100), max(0, _int(q("since"), 0))))
+                    return
+                length = _int(self.headers.get("Content-Length", "0"), 0)
+                if length > 4096:
+                    self._json(413, {"error": "too large"})
+                    return
+                res = bridge.remote_net().post(who.id, self._body(length))
+                self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
                 if length > 4096:
@@ -979,6 +990,9 @@ class UiThreadBridge:
 
     def remote_pings(self) -> ping_history.PingHistory:
         return self.inner.remote_pings()  # type: ignore[attr-defined]    # it has its own lock
+
+    def remote_net(self) -> net_history.NetHistory:
+        return self.inner.remote_net()  # type: ignore[attr-defined]    # it has its own lock
 
     # v4.4.8: the window's thread only copies what it knows, the reading happens here
     def _snapshot(self, appid: int = 0) -> remote_details.Snapshot:

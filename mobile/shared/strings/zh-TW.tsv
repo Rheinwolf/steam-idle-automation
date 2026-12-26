@@ -648,6 +648,36 @@ net_li_free	Free Packages 已等待並繼續
 net_close	知道了
 net_checking	電腦斷過網，正在與 Steam 核對…
 net_title	網路中斷
+net_group	網路和 IP 位址
+net_read	標為已讀
+net_hist	以往的中斷
+net_hist_none	還沒有中斷記錄。
+net_hist_count	中斷次數
+net_hist_total	離線總時長
+net_hist_long	最長一次
+net_hist_off	電腦目前不做記錄。開關在電腦程式設定的「快取」中。
+net_hist_all	全部顯示
+net_res_good	全部送達
+net_res_partly	有部分缺失
+net_res_unsure	無法核對
+net_res_checking	仍在核對
+net_ip_title	IP 位址
+net_ip_pc	電腦
+net_ip_phone	這支手機
+net_ip_wifi	Wi-Fi
+net_ip_lan	網路線
+net_ip_home	家用網路
+net_ip_mobile	行動網路
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	其他介面卡
+net_ip_public	在網際網路上
+net_ip_hint	「在網際網路上」是網站看到的位址。使用 VPN 時，它屬於 VPN 伺服器，而不是自己的線路。其他位址只在自己的網路內有效。點一下即可複製位址。
+net_ip_none	找不到
+net_ip_copied	位址已複製
+net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
+net_ip_share	在電腦上顯示這支手機的位址
+net_old_pc	此功能需要電腦程式 v5.2.3 或更新版本。
 boom_name	自毀模式
 boom_warning	警告！此模式會同時啟動您的整個收藏庫！！（您共有 %1$s 個應用程式）
 boom_text	這不是模擬。遊戲時間也許會被記錄，但電腦可能當機或出現藍色畫面。開始之前請儲存所有內容並關閉其他程式。

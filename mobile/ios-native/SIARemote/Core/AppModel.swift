@@ -34,10 +34,19 @@ final class AppModel {
     /// What lies over the app right now: a finished report comes up by itself exactly once.
     var board: NetReport? {
         if let again { return again }
-        guard let id = openId, let net = status?.net, net.board, let r = net.report, r.done, prefs.netSeen[id] != r.id else { return nil }
+        guard let id = openId, let net = status?.net, net.board, let r = net.report, r.done, prefs.netSeen[id] != r.id, !isRead(r) else { return nil }
         return r
     }
     func showBoard(_ r: NetReport) { again = r }
+    func isRead(_ r: NetReport) -> Bool { openId.map { prefs.netRead[$0] == r.id } ?? false }
+    /// Gone from the first page, here at once and on the PC as soon as it hears of it (v5.2.3).
+    func markRead(_ r: NetReport) {
+        guard let pc = current else { return }
+        again = nil
+        var p = prefs; p.netRead[pc.id] = r.id; p.netSeen[pc.id] = r.id; setPrefs(p)
+        Haptics.success(prefs)
+        if ping?.canNet == true { Task { try? await api(pc).readNet(r.id) } }
+    }
     func closeBoard() {
         guard let id = openId, let r = board else { return }
         again = nil
@@ -114,9 +123,7 @@ final class AppModel {
     /// How the open PC is reached right now, nil while it does not answer.
     var reach: Reach? {
         guard conn == .online, let pc = current, pc.id != Demo.id else { return nil }
-        let roads = Roads.shared, mode = roads.mode
-        let far = pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
-        return Reach.of(pc.host, far: far)
+        return Roads.shared.last(pc).map { Reach.of(pc.host, far: $0) }
     }
 
     func setPrefs(_ p: AppPrefs) {
@@ -143,7 +150,7 @@ final class AppModel {
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
-        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -227,6 +234,7 @@ final class AppModel {
             feel(s)
             status = s; conn = .online; roadError = ""; fails = 0
             Task { await LiveKeeper.news(pc, s, prefs: prefs) }
+            Task { await tellAddresses() }
             if ping?.version != s.version { Task { await loadPing() } } // first contact, or the PC program was updated
             else if pc.own, let me = s.me, me.road != pc.road { Task { await settle() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os) {
@@ -313,6 +321,50 @@ final class AppModel {
         guard let pc = current, ping?.canPings == true,
               let got = try? await api(pc).pings(since: PingHistory.since(period)), openId == pc.id, prefs.pingPeriod == period else { return }
         pingHistory = got
+    }
+
+    // MARK: - internet and addresses (v5.2.3)
+
+    /// What the PC says about it, nil = not loaded.
+    var netBook: NetBook?
+    var addresses: [Address]?
+    var publicAddress: PublicAddress?
+    /// What the open PC was told last, and when.
+    @ObservationIgnored private var told: (mine: [Address], at: Date)?
+    @ObservationIgnored private var telling = false
+
+    func loadNet(_ limit: Int) async {
+        guard let pc = current, ping?.canNet == true, let got = try? await api(pc).net(limit: limit), openId == pc.id else { return }
+        netBook = got
+    }
+
+    /// Looks at this phone's own addresses, and at the public one when that is allowed. The demo leaves the internet alone.
+    func lookAtAddresses() async {
+        if openId == Demo.id {
+            addresses = Demo.phoneAddresses; publicAddress = prefs.netIpAsk ? Demo.phonePublic : nil
+            return
+        }
+        let mine = Addresses.mine()
+        if mine != addresses { publicAddress = nil } // another network, so the old one is wrong
+        addresses = mine
+        if prefs.netIpAsk { publicAddress = await Addresses.publicOne() ?? publicAddress } else { publicAddress = nil }
+    }
+
+    /// Tells the PC which addresses this phone has: when they changed, else every quarter of an hour, or `now`.
+    func tellAddresses(now: Bool = false) async {
+        while telling { // a wish of the user waits for the one on its way, the clock comes back by itself
+            guard now else { return }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        guard let pc = current, pc.id != Demo.id, pc.own, ping?.canNet == true, prefs.netIpShare || now else { return }
+        telling = true
+        defer { telling = false }
+        let mine = prefs.netIpShare ? Addresses.mine() : []
+        if !now, let told, told.mine == mine, told.at.timeIntervalSinceNow > -900 { return }
+        if prefs.netIpShare, !now || addresses == nil { await lookAtAddresses() }
+        guard openId == pc.id else { return }
+        told = (mine, Date()) // when it does not arrive, the next time is soon enough
+        try? await api(pc).sendAddresses(prefs.netIpShare ? Addresses.letter(mine, publicAddress) : Addresses.letter([], nil))
     }
 
     // MARK: - messenger (v4.9.6)
@@ -563,10 +615,7 @@ final class AppModel {
     /// Lines and source of the log on the screen.
     private struct TermWish: Equatable { let lines: Int, source: String; init(_ p: AppPrefs) { lines = p.logLines; source = p.logSource } }
 
-    private static func isFar(_ pc: PC) -> Bool {
-        let roads = Roads.shared, mode = roads.mode
-        return pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
-    }
+    private static func isFar(_ pc: PC) -> Bool { Roads.shared.last(pc) == true }
 
     /// How the log comes here: the way, what seals it, and where the lines come from.
     private func lineFacts(_ pc: PC, _ head: LogPage) -> [String] {
@@ -731,7 +780,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
-        p.netSeen[id] = nil
+        p.netSeen[id] = nil; p.netRead[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

@@ -194,6 +194,7 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows(t("about")) {
                 row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.host}:${pc.port}", R.drawable.ic_computer, end = 0) { }
                 m.reach?.let { note(t("via_now", it.label)) }
+                row(t("net_group"), icon = R.drawable.ic_network_ping) { open(Page.Internet) }
                 if (pc.encrypted) note("🔒 ${t("enc_on")} · ${Pairing.pretty(pc.fp, 4)}") else note(t("enc_off"), warn = true)
                 version(open, new)
             }

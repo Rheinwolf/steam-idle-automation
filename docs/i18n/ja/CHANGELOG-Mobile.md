@@ -4,6 +4,18 @@
 
 スマホアプリは PC 版と同じバージョン番号を持ち、リリースごとにビルドし直されます。ここにないバージョンでは、アプリに変更はありません。
 
+## [5.2.5] – 2026-12-26
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +2 (`mobile/android-native/app/src/test`)
+
+## [5.2.3] – 2026-12-26
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.2.2] – 2026-12-26
 
 個別の変更はありません。このバージョンで変わるのはデスクトップアプリだけです。

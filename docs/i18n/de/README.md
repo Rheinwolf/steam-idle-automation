@@ -463,6 +463,8 @@ steam-idle serve playtime
 | 5.2.0 | Handy-App: Android 7.0 erreicht GitHub wieder | ✅ |
 | 5.2.1 | Handy-App: Das Protokoll bricht beim Laden nicht mehr ab | ✅ |
 | 5.2.2 | Ranglisten-Jäger: schlichte Countdowns, ein zweites Ziel und die Gesamtzeit in Tagen | ✅ |
+| 5.2.3 | Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen | ✅ |
+| 5.2.5 | Handy-App: Android-Handys zeigen ihr Modell | ✅ |
 
 ## Community
 

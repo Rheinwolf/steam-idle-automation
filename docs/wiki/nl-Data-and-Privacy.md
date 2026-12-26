@@ -17,6 +17,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `store_pictures.db` (4.5.7) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
 | `ping_history` / `steam_cache.db` (4.7.2) | Pinggeschiedenis. Hoelang telefoon en pc nodig hadden om elkaar te antwoorden. De telefoon-app toont het. Het bestaat alleen hier: 'Vernieuwen' verandert niets en verwijderen is definitief. |
+| `net_history` / `steam_cache.db` (5.2.3) | Internetstoringen: begin, einde, duur en de uitkomst van de vergelijking met Steam. Ze bestaan alleen hier, verwijderen is dus definitief. |
 | `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |
@@ -71,6 +72,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
 - Telefoonbediening onderweg (4.5.9, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
+- Internet en IP-adressen (5.2.3): Vraagt Cloudflare vanaf welk adres deze pc komt, alleen als iemand het overzicht op de pc of telefoon bekijkt. Verder wordt niets verzonden.
 - Meldingen – rechtstreeks uit de telefoonapp (4.7.5): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
 - Messenger (4.9.6): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
 - Berichten naar Discord, Telegram, Home Assistant of een eigen adres (4.9.8, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.

@@ -1273,6 +1273,11 @@ class Settings:
     net_board: bool = True                 # the phone app shows the result once
     net_desktop: bool = True
     net_phone: bool = True
+    # v5.2.3 history of the outages and the addresses of PC and phones (see net_history.py)
+    net_keep: bool = True                  # write every outage into steam_cache.db
+    net_keep_short: bool = True            # also those shorter than net_min_minutes
+    net_keep_days: int = 365               # 0 = for good
+    net_public_ip: bool = True             # ask Cloudflare for the address the internet sees
     # v5.1.7 keep the PC awake while it idles, put it to sleep when everything is finished (see pc_power.py)
     awake_on: bool = True
     awake_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements", "free", "cards"])
@@ -1849,8 +1854,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in (phone_push.options_from(settings) | outlets.options_from(settings) | remote_relay.options_from(settings)
                        | phones.options_from(settings) | chat_options.options_from(settings)).items():
         setattr(settings, key, value)
-    from . import ping_history
-    for key, value in ping_history.options_from(settings).items():
+    from . import net_history, ping_history
+    for key, value in (ping_history.options_from(settings) | net_history.options_from(settings)).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)

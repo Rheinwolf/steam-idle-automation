@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from steam_idle import idle_review, play_history, remote_review, steam_replay  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
+from steam_idle.net_history import NetHistory  # noqa: E402
+from steam_idle.own_addresses import Address  # noqa: E402
 from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 from steam_idle.self_destruct import Gate  # noqa: E402
@@ -50,6 +52,7 @@ class FakeBridge:
         self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
+        self.net_history = self._net_history()
         self.feed = LogFeed()
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
@@ -71,6 +74,21 @@ class FakeBridge:
 
     def remote_pings(self) -> PingHistory:
         return self.history
+
+    def _net_history(self) -> NetHistory:
+        """v5.2.3: some outages of the last weeks, and made-up addresses; a report that is marked as read goes."""
+        book = NetHistory(dict, lambda: Path(self.folder.name), read=lambda _id: setattr(self, "outage", "none"),
+                          local=lambda: [Address("192.168.178.20", "lan", "Ethernet"), Address("10.2.0.2", "vpn", "ProtonVPN")],
+                          public=lambda: {"ip": "203.0.113.20", "country": "DE"})
+        for days, minutes, verdict, missing in ((23, 41, "good", 0), (15, 3, "", 0), (11, 126, "partly", 412), (6, 17, "good", 0),
+                                                (5, 2, "", 0), (2, 74, "unsure", 0), (0.01, 13.7, "good", 0)):
+            start = int(self.start - days * 86400 - minutes * 60)
+            book.add(start, start + minutes * 60, seconds=minutes * 60, games=32)
+            book.judged([start], verdict, missing)
+        return book
+
+    def remote_net(self) -> NetHistory:
+        return self.net_history
 
     def remote_status(self) -> dict:
         rows = self.rows()

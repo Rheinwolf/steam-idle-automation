@@ -8,6 +8,23 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.5] – 2026-12-26
+
+### Adicionado – App de celular: Celulares Android mostram o modelo
+- **“Galaxy S24 Ultra” em vez de “SM-S928B”:** na lista de celulares, um aparelho Android agora aparece sozinho com o nome do modelo com que é vendido. O app traz mais de 12.000 celulares e tablets da lista pública do Google, nada é consultado online.
+- **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
+- **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+
+## [5.2.3] – 2026-12-26
+
+### Adicionado – Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP
+- **Marcou, sumiu:** o aviso de uma queda tem um botão “Marcar como lido”. Depois ele some da visão geral, no PC e em cada celular. Antes ficava lá um dia inteiro.
+- **Histórico das quedas:** o PC anota quando a internet caiu, por quanto tempo e se depois tudo chegou ao Steam. PC e celular mostram isso em “Internet e endereços IP”, com a quantidade, o tempo total e a mais longa. Você decide por quanto tempo guardar, se quedas curtas contam e se algo é gravado (*Configurações → Cache*).
+- **Qual aparelho tem qual IP:** a mesma página lista os endereços do PC e dos seus celulares: rede doméstica, rede móvel, VPN e o endereço que a internet vê, com o país. Um toque copia. O endereço na internet vem da Cloudflare; dá para desligar.
+
+### Corrigido – App de celular: O caminho certo é mostrado
+- **Cloudflare continua Cloudflare:** o app do celular às vezes dizia “rede doméstica” mesmo conectado pela Cloudflare. Ele tomava “ainda não se sabe” por “em casa”. Agora mostra o caminho que a última resposta realmente tomou, e nada enquanto não houver nenhuma.
+
 ## [5.2.1] – 2026-12-26
 
 ### Corrigido – App de celular: O log não para mais no meio do carregamento

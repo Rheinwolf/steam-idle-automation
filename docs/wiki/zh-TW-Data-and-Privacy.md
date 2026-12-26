@@ -17,6 +17,7 @@
 | `store_pictures.db` (4.5.7) | 遊戲圖片 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 遊戲清單, Steam 家庭, 願望清單, 物品庫, 市集價格, 交換機器人的庫存, 模組最新版本 |
 | `ping_history` / `steam_cache.db` (4.7.2) | Ping 歷史. 手機和電腦互相回應所用的時間。手機應用程式會顯示它。它只存在於此：「重新整理」不會改變任何內容，刪除後無法復原。 |
+| `net_history` / `steam_cache.db` (5.2.3) | 網際網路中斷：開始、結束、時長以及與 Steam 比對的結果。只儲存在這裡，因此刪除後無法復原。 |
 | `store_pictures.db` (4.1.7) | 整個 Steam 商店的圖片，僅在你開啟後 |
 | `family.json` (4.1.2) | Steam 家庭：成員、分享的遊戲、最近遊玩時間 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日誌, 從 GitHub 載入 |
@@ -71,6 +72,7 @@
 - 沒有遙測，沒有我們這邊的賬戶，沒有云端。
 - 手機遙控：手機 ↔ 電腦直連，加密。
 - 外出時的手機遙控（4.5.9，僅在你設定後）：封好的訊息經過你自己的 Cloudflare 帳戶。Cloudflare 看得到網際網路位址、時間和大小，但看不到內容。
+- 網路和 IP 位址 (5.2.3): 向 Cloudflare 詢問這台電腦來自哪個位址，僅在有人在電腦或手機上查看概覽時進行。不會傳送其他內容。
 - 通知 – 直接來自手機應用程式 (4.7.5): 通知為選用功能。App 會自行向您的電腦詢問新消息。只有當您把 Apple 推播金鑰放入自己的 Cloudflare 信箱時，該信箱才會儲存此 iPhone 的推播位址，並由 Apple 送達一則不含遊戲名稱的簡短通用訊息。獨立的 ntfy App 是另一種方式，適用其規則。
 - 訊息 (4.9.6): 每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。 電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
 - 傳送到 Discord、Telegram、Home Assistant 或自己位址的訊息（4.9.8，僅在你設定後）：訊息直接從你的電腦發出。Discord 和 Telegram 可以讀取內容並看到你的 IP 位址。可以不包含遊戲名稱。

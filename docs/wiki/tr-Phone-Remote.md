@@ -106,6 +106,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 
+### İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri (5.2.3)
+
+- **İşaretle, kaybolsun:** kesinti bildiriminde bir “Okundu olarak işaretle” düğmesi var. Ardından bildirim genel bakıştan kaybolur, bilgisayarda ve her telefonda. Önceden bütün bir gün duruyordu.
+- **Kesintilerin geçmişi:** bilgisayar internetin ne zaman, ne kadar süre kesildiğini ve sonrasında her şeyin Steam’e ulaşıp ulaşmadığını yazar. Bilgisayar ve telefon bunu “İnternet ve IP adresleri” altında gösterir: sayı, toplam süre ve en uzunu. Ne kadar saklanacağına, kısa kesintilerin sayılıp sayılmayacağına ve kayıt tutulup tutulmayacağına siz karar verirsiniz (*Ayarlar → Önbellek*).
+- **Hangi cihazda hangi IP var:** aynı sayfa bilgisayarın ve telefonlarınızın adreslerini gösterir: ev ağı, mobil ağ, VPN ve internetin gördüğü adres, ülkesiyle. Dokununca kopyalanır. İnternetteki adres Cloudflare’den gelir; bu kapatılabilir.
+- **Cloudflare, Cloudflare olarak kalır:** telefon uygulaması Cloudflare üzerinden bağlıyken bazen “ev ağı” yazıyordu. “Henüz bilinmiyor”u “evde” sanıyordu. Artık son yanıtın gerçekten geldiği yolu gösterir, yanıt yoksa hiçbir şey göstermez.
+
 ## Android uygulaması kendini günceller (4.9.0)
 
 - **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
@@ -134,6 +141,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
 - **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
 - **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
+
+### Android telefonlar modelini gösteriyor (5.2.5)
+
+- **“SM-S928B” yerine “Galaxy S24 Ultra”:** telefon listesinde bir Android telefon artık kendiliğinden satıldığı model adıyla görünür. Uygulama bunun için Google'ın herkese açık listesinden 12.000'den fazla telefon ve tablet içerir, internette hiçbir şey aranmaz.
+- **Karar sizin:** *Uygulama ayarları → Bu cihazın adı* modeli (önerilir), Android ayarlarındaki adı ya da kendi adınızı sunar. Bilgisayarda verilen ad önceliklidir.
+- **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
 
 ## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (4.9.6)
 

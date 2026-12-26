@@ -17,6 +17,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `store_pictures.db` (4.5.7) | Immagini dei giochi (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Elenco dei giochi, Famiglia di Steam, Lista dei desideri, Inventario, Prezzi del mercato, Scorte del bot di scambio, Ultime versioni delle mod |
 | `ping_history` / `steam_cache.db` (4.7.2) | Cronologia dei ping. Quanto hanno impiegato telefono e PC a rispondersi. L'app del telefono lo mostra. Esiste solo qui: «Aggiorna» non cambia nulla ed eliminarlo è definitivo. |
+| `net_history` / `steam_cache.db` (5.2.3) | Interruzioni di internet: inizio, fine, durata ed esito del confronto con Steam. Esistono solo qui, quindi eliminarle è definitivo. |
 | `store_pictures.db` (4.1.7) | Immagini di tutto il negozio di Steam, solo se le hai attivate |
 | `family.json` (4.1.2) | Famiglia di Steam: membri, giochi condivisi, ultime partite |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Registro delle modifiche, caricato da GitHub |
@@ -71,6 +72,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 - Telecomando fuori casa (4.5.9, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
+- Internet e indirizzi IP (5.2.3): Chiede a Cloudflare da quale indirizzo arriva questo PC, solo quando qualcuno guarda il riepilogo sul PC o sul telefono. Non viene inviato altro.
 - Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 - Messenger (4.9.6): Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo. Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
 - Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo (4.9.8, solo se le configuri): il messaggio parte direttamente dal tuo PC. Discord e Telegram possono leggerlo e vedono il tuo indirizzo IP. I nomi dei giochi si possono omettere.

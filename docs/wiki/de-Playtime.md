@@ -124,6 +124,12 @@ Der Würfel sucht etwas aus deiner eigenen Bibliothek aus, damit du auch mal spi
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
 - **Fehlalarm weg:** Während eines Ausfalls hielt die App ihre eigene Testverbindung für ein Spiel, das du gestartet hast („Spacewar“), und startete jede Minute ein anderes Spiel neu.
 
+### Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen (5.2.3)
+
+- **Abgehakt heißt weg:** Die Meldung über einen Ausfall hat einen Knopf „Als gelesen markieren“. Danach verschwindet sie aus der Übersicht, am PC und auf jedem Handy. Vorher blieb sie einen ganzen Tag stehen.
+- **Verlauf der Ausfälle:** Der PC schreibt auf, wann das Internet weg war, wie lange und ob danach bei Steam alles angekommen ist. PC und Handy zeigen das unter „Internet und IP-Adressen“, mit Anzahl, Gesamtdauer und dem längsten Ausfall. Wie lange er aufbewahrt wird, ob kurze Ausfälle zählen und ob überhaupt etwas gespeichert wird, bestimmst du (*Einstellungen → Cache*).
+- **Welches Gerät hat welche IP:** Dieselbe Seite nennt die Adressen des PCs und deiner Handys: Heimnetz, Mobilfunk, VPN und die Adresse, die das Internet sieht, mit Land. Antippen kopiert. Die Adresse im Internet kommt von Cloudflare; das lässt sich abschalten.
+
 ## Schutz
 
 - **Rückerstattungs-Schutz** (3.0.6): Spiele, die vor weniger als 14 Tagen gekauft **und** weniger als 2 Stunden gespielt wurden, bleiben unangetastet – Idlen kostet dich nie dein Rückgaberecht.

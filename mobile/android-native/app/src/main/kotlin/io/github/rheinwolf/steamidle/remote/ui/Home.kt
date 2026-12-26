@@ -86,7 +86,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val c = MaterialTheme.colorScheme
     val pt = st.playtime; val ach = st.achievements; val fr = st.free
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        st.net?.let { net -> netCard(net)?.let { shown -> item { NetCard(net, shown, m::showBoard) } } }
+        st.net?.let { net -> netCard(net, read = net.report?.let(m::isRead) == true)?.let { shown -> item { NetCard(net, shown, m::showBoard, m::markRead) { open(Page.Internet) } } } }
         st.boom?.takeIf { it.on || it.before?.crashed == true }?.let { boom -> item { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { BoomNews(m, boom) } } }
         item { Running(st.active) { open(Page.GameInfo(it.appid, it.name)) } }
         item {

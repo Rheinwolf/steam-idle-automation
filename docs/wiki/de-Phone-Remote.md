@@ -106,6 +106,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
 
+### Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen (5.2.3)
+
+- **Abgehakt heißt weg:** Die Meldung über einen Ausfall hat einen Knopf „Als gelesen markieren“. Danach verschwindet sie aus der Übersicht, am PC und auf jedem Handy. Vorher blieb sie einen ganzen Tag stehen.
+- **Verlauf der Ausfälle:** Der PC schreibt auf, wann das Internet weg war, wie lange und ob danach bei Steam alles angekommen ist. PC und Handy zeigen das unter „Internet und IP-Adressen“, mit Anzahl, Gesamtdauer und dem längsten Ausfall. Wie lange er aufbewahrt wird, ob kurze Ausfälle zählen und ob überhaupt etwas gespeichert wird, bestimmst du (*Einstellungen → Cache*).
+- **Welches Gerät hat welche IP:** Dieselbe Seite nennt die Adressen des PCs und deiner Handys: Heimnetz, Mobilfunk, VPN und die Adresse, die das Internet sieht, mit Land. Antippen kopiert. Die Adresse im Internet kommt von Cloudflare; das lässt sich abschalten.
+- **Cloudflare bleibt Cloudflare:** Die Handy-App zeigte manchmal „Heimnetz“, obwohl sie über Cloudflare verbunden war. Sie hielt „noch nicht bekannt“ für „zu Hause“. Jetzt zeigt sie den Weg, den die letzte Antwort wirklich genommen hat, und gar nichts, solange es noch keine gab.
+
 ## Die Android-App aktualisiert sich selbst (4.9.0)
 
 - **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.
@@ -134,6 +141,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
 - **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
 - **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
+
+### Android-Handys zeigen ihr Modell (5.2.5)
+
+- **„Galaxy S24 Ultra“ statt „SM-S928B“:** Ein Android-Handy steht in der Handy-Liste jetzt von selbst unter dem Modellnamen, unter dem es verkauft wird. Die App bringt dafür über 12.000 Handys und Tablets aus Googles öffentlicher Geräteliste mit, online nachgeschlagen wird nichts.
+- **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
+- **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
 
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 

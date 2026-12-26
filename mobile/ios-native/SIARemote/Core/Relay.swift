@@ -68,6 +68,8 @@ final class Roads: @unchecked Sendable {
     static let good: TimeInterval = 60
     private let lock = NSLock()
     private var ways: [String: (far: Bool, until: Date)] = [:]
+    /// The way the last answer really took (v5.2.3). A doubt about the next one does not change it.
+    private var came: [String: Bool] = [:]
     private var looking: Set<String> = []
     private var chosen: String?
 
@@ -89,6 +91,17 @@ final class Roads: @unchecked Sendable {
 
     func set(_ secret: String, far: Bool?) {
         lock.lock(); ways[secret] = far.map { (far: $0, until: Date(timeIntervalSinceNow: Self.good)) }; lock.unlock()
+    }
+
+    func arrived(_ secret: String, far: Bool) { lock.lock(); came[secret] = far; lock.unlock() }
+    func forgetAnswers() { lock.lock(); came = [:]; lock.unlock() }
+
+    /// How the last answer of this PC came: true = through the letter box, false = directly, nil = there was none yet.
+    func last(_ pc: PC) -> Bool? {
+        guard pc.relay != nil, !pc.sign.isEmpty, mode != "home" else { return false }
+        if mode == "only" { return true }
+        lock.lock(); defer { lock.unlock() }
+        return came[pc.sign]
     }
 
     func beginLook(_ secret: String) -> Bool { lock.lock(); defer { lock.unlock() }; return looking.insert(secret).inserted }

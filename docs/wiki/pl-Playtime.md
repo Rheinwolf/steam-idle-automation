@@ -124,6 +124,12 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
 - **Koniec fałszywego alarmu:** Podczas awarii aplikacja brała własne połączenie testowe za grę uruchomioną przez ciebie („Spacewar”) i co minutę uruchamiała ponownie inną grę.
 
+### Odhaczanie awarii internetu, ich historia i wszystkie adresy IP (5.2.3)
+
+- **Odhaczone znaczy znika:** komunikat o awarii ma przycisk „Oznacz jako przeczytane”. Potem znika z przeglądu, na komputerze i na każdym telefonie. Wcześniej wisiał przez cały dzień.
+- **Historia awarii:** komputer zapisuje, kiedy nie było internetu, jak długo i czy potem wszystko dotarło do Steam. Komputer i telefon pokazują to w „Internet i adresy IP”, z liczbą, łącznym czasem i najdłuższą awarią. Jak długo ją trzymać, czy liczyć krótkie awarie i czy w ogóle zapisywać, decydujesz ty (*Ustawienia → Pamięć podręczna*).
+- **Które urządzenie ma jaki adres IP:** ta sama strona podaje adresy komputera i telefonów: sieć domowa, sieć komórkowa, VPN i adres widoczny w internecie wraz z krajem. Dotknięcie kopiuje. Adres w internecie podaje Cloudflare; można to wyłączyć.
+
 ## Ochrona
 
 - **Ochrona zwrotu** (3.0.6): gry kupione mniej niż 14 dni temu **i** grane krócej niż 2 godziny pozostają nietknięte – idle nigdy nie odbierze ci prawa do zwrotu.

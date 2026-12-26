@@ -60,7 +60,7 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "review", "pings", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
@@ -73,10 +73,27 @@ final class Demo: @unchecked Sendable {
         case "achievements": return try achievements(J.i(q("appid")))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
+        case "net": return method == "POST" ? ["ok": true] : net(Int(q("limit")) ?? 100)
         case "chat/people", "chat/hello", "chat/box", "chat/send", "chat/got": return try office.answer(String(path.dropFirst(5)), body ?? [:], phones)
         case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
         default: throw ApiError.server(code: 404, text: "not found")
         }
+    }
+
+    /// Invented addresses (203.0.113.x belongs to nobody, RFC 5737) and outages.
+    static let phoneAddresses = [Address(ip: "192.168.178.31", kind: "wifi", net: "en0")], phonePublic = PublicAddress(ip: "203.0.113.20", country: "DE")
+    private let began = Int(Date().timeIntervalSince1970)
+
+    private func net(_ limit: Int) -> JSON {
+        let rows: [JSON] = [(2, 74, "unsure"), (5, 2, ""), (6, 17, "good"), (11, 126, "partly"), (15, 3, ""), (23, 41, "good")].map { days, minutes, verdict in
+            let start = began - days * 86_400 - minutes * 60
+            return ["start": start, "end": start + minutes * 60, "seconds": minutes * 60, "games": 4, "verdict": verdict, "missing": 0]
+        }
+        let all = rows.map { J.i($0["seconds"]) }
+        return ["ok": true,
+                "pc": ["name": t("ios_demo_pc"), "addresses": [["ip": "192.168.178.20", "kind": "lan", "net": "Ethernet"] as JSON], "public_on": true,
+                       "public": ["ip": "203.0.113.20", "country": "DE"] as JSON] as JSON,
+                "history": ["keep": true, "total": rows.count, "seconds": all.reduce(0, +), "longest": all.max() ?? 0, "outages": Array(rows.prefix(max(1, limit)))] as JSON]
     }
 
     /// Invented phones, so that the page for managing them can be tried as well.

@@ -106,6 +106,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
 
+### Odhaczanie awarii internetu, ich historia i wszystkie adresy IP (5.2.3)
+
+- **Odhaczone znaczy znika:** komunikat o awarii ma przycisk „Oznacz jako przeczytane”. Potem znika z przeglądu, na komputerze i na każdym telefonie. Wcześniej wisiał przez cały dzień.
+- **Historia awarii:** komputer zapisuje, kiedy nie było internetu, jak długo i czy potem wszystko dotarło do Steam. Komputer i telefon pokazują to w „Internet i adresy IP”, z liczbą, łącznym czasem i najdłuższą awarią. Jak długo ją trzymać, czy liczyć krótkie awarie i czy w ogóle zapisywać, decydujesz ty (*Ustawienia → Pamięć podręczna*).
+- **Które urządzenie ma jaki adres IP:** ta sama strona podaje adresy komputera i telefonów: sieć domowa, sieć komórkowa, VPN i adres widoczny w internecie wraz z krajem. Dotknięcie kopiuje. Adres w internecie podaje Cloudflare; można to wyłączyć.
+- **Cloudflare pozostaje Cloudflare:** aplikacja na telefonie pokazywała czasem „sieć domowa”, choć była połączona przez Cloudflare. Brała „jeszcze nieznane” za „w domu”. Teraz pokazuje drogę, którą naprawdę przyszła ostatnia odpowiedź, a dopóki żadnej nie było, nie pokazuje nic.
+
 ## Aplikacja na Androida aktualizuje się sama (4.9.0)
 
 - **Samodzielne aktualizacje (Android):** Aplikacja szuka nowej wersji na GitHubie, pobiera ją i instaluje. Zezwól jej raz na instalowanie aplikacji; od Androida 12 potem już nie pyta. Na starszych telefonach Android pyta za każdym razem. Przycisk, by zrobić to od razu, jest na samej górze listy zmian.
@@ -134,6 +141,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
 - **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
 - **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
+
+### Telefony z Androidem pokazują swój model (5.2.5)
+
+- **„Galaxy S24 Ultra” zamiast „SM-S928B”:** na liście telefonów telefon z Androidem sam pojawia się teraz pod nazwą modelu, pod którą jest sprzedawany. Aplikacja zawiera w tym celu ponad 12 000 telefonów i tabletów z publicznej listy Google, niczego nie szuka w internecie.
+- **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
+- **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
 
 ## Komunikator między komputerem a telefonami, szyfrowany end-to-end (4.9.6)
 

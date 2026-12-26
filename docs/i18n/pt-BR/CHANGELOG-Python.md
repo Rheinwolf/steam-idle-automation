@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.2.3] – 2026-12-26
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [5.2.2] – 2026-12-26
 
 ### Alterado – Caçador de ranking: contagens simples, uma segunda meta e o total em dias

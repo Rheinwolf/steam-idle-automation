@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.2.3] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [5.2.2] – 2026-12-26
 
 ### Modifié – Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours

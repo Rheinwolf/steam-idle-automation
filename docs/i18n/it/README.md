@@ -459,6 +459,8 @@ steam-idle serve playtime
 | 5.2.0 | App per telefono: Android 7.0 raggiunge di nuovo GitHub | ✅ |
 | 5.2.1 | App per telefono: Il log non si interrompe più durante il caricamento | ✅ |
 | 5.2.2 | Cacciatore di classifiche: conti alla rovescia semplici, un secondo obiettivo e il totale in giorni | ✅ |
+| 5.2.3 | Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP | ✅ |
+| 5.2.5 | App per telefono: I telefoni Android mostrano il loro modello | ✅ |
 
 ## Comunità
 

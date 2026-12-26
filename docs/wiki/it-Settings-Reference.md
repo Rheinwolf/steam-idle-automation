@@ -157,6 +157,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `net_board` | sì | Internet assente – Mostra una volta l'esito nell'app del telefono (consigliato) (4.8.9) |
 | `net_desktop` | sì | Internet assente – Messaggio su questo PC (4.8.9) |
 | `net_phone` | sì | Internet assente – Messaggio sul telefono (4.8.9) |
+| `net_keep` | sì | Internet assente – Conserva una cronologia delle interruzioni di internet. Ogni interruzione finisce nel database della cache di questo PC con inizio, fine e durata, più l'esito del confronto con Steam. PC e telefono la mostrano in «Internet e indirizzi IP». (5.2.3) |
+| `net_keep_days` | 365 | Internet assente – Conserva le interruzioni (giorni). 0 = per sempre. Restano al massimo le 5.000 interruzioni più recenti. (5.2.3) |
+| `net_keep_short` | sì | Internet assente – Annota anche le interruzioni brevi senza avviso (5.2.3) |
+| `net_public_ip` | sì | Internet assente – Trova l'indirizzo su internet. Chiede a Cloudflare da quale indirizzo arriva questo PC, solo quando qualcuno guarda il riepilogo sul PC o sul telefono. Non viene inviato altro. (5.2.3) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |

@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -461,12 +461,19 @@ GROUPS: tuple[Group, ...] = (
             switch("tripwire_phone", "ev_phone", needs=on("tripwire")),
         )),
     ), hint="tw_hint"),
-    Group("net", "net_title", "WIFI", (
+    Group("net", "net_group", "WIFI", (
         Section(items=(
             switch("net_watch"),
             number("net_check_minutes", *net_watch.LIMITS["net_check_minutes"][1:], 1, needs=on("net_watch")),
             switch("net_compare", needs=on("net_watch")),
-            Part("net", ("net_check",)),
+            Part("net", ("net_check", "net_read")),
+        )),
+        Section("net_ip_title", (
+            Part("net_ip", ("net_ip_public", "net_ip_vpn", "net_ip_refresh")),
+            switch("net_public_ip", hint="net_public_ip_hint"),
+        )),
+        Section("net_hist", (
+            Part("net_history", ("net_hist_clear", "net_hist_all")),
         )),
         Section(advanced=True, items=(
             number("net_compare_minutes", *net_watch.LIMITS["net_compare_minutes"][1:], 10, needs=on("net_compare")),
@@ -1422,6 +1429,9 @@ GROUPS: tuple[Group, ...] = (
             _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
             switch("ping_keep", hint="ping_keep_hint"),
             number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
+            switch("net_keep", hint="net_keep_hint"),
+            number("net_keep_days", 0, net_history.DAYS_MAX, 30, hint="net_keep_days_hint", needs=on("net_keep")),
+            switch("net_keep_short", needs=on("net_keep")),
         )),
         Section("pace_sec_cache", (
             _pace("ach_pace_keep_days", "pace_keep_days", 0, 3650),

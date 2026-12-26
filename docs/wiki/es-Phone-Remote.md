@@ -106,6 +106,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
 
+### Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP (5.2.3)
+
+- **Marcado, y desaparece:** el aviso sobre un corte tiene un botón «Marcar como leído». Después desaparece del resumen, en el PC y en cada móvil. Antes se quedaba un día entero.
+- **Historial de los cortes:** el PC anota cuándo faltó internet, cuánto tiempo y si después llegó todo a Steam. El PC y el móvil lo muestran en «Internet y direcciones IP», con la cantidad, el tiempo total y el más largo. Tú decides cuánto se guarda, si cuentan los cortes breves y si se anota algo (*Ajustes → Caché*).
+- **Qué dispositivo tiene qué IP:** la misma página muestra las direcciones del PC y de tus móviles: red doméstica, red móvil, VPN y la dirección que ve internet, con su país. Un toque la copia. La dirección en internet viene de Cloudflare; se puede desactivar.
+- **Cloudflare sigue siendo Cloudflare:** la app del móvil decía a veces «red doméstica» aunque estaba conectada por Cloudflare. Tomaba «aún no se sabe» por «en casa». Ahora muestra la vía que tomó de verdad la última respuesta, y nada mientras no haya ninguna.
+
 ## La app de Android se actualiza sola (4.9.0)
 
 - **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
@@ -134,6 +141,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
 - **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
 - **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
+
+### Los teléfonos Android muestran su modelo (5.2.5)
+
+- **«Galaxy S24 Ultra» en lugar de «SM-S928B»:** en la lista de teléfonos, un teléfono Android aparece ahora por sí solo con el nombre de modelo con el que se vende. La aplicación incluye más de 12 000 teléfonos y tabletas de la lista pública de Google; no se consulta nada en línea.
+- **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
+- **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
 
 ## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (4.9.6)
 

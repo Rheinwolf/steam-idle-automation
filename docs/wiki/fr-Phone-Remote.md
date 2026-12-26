@@ -106,6 +106,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Panneau sur le téléphone :** À la prochaine ouverture de l'application mobile, un panneau s'affiche une fois : combien de temps le PC était absent, ce qui a continué et ce qui est arrivé. Un message indique quand le PC est revenu et comment la comparaison s'est terminée.
 
+### Cocher les pannes d'internet, les revoir plus tard et voir toutes les adresses IP (5.2.3)
+
+- **Coché, donc parti :** le message sur une panne a un bouton « Marquer comme lu ». Il disparaît alors de l'aperçu, sur le PC et sur chaque téléphone. Avant, il restait une journée entière.
+- **Historique des pannes :** le PC note quand internet a manqué, combien de temps, et si tout est arrivé chez Steam ensuite. PC et téléphone l'affichent sous « Internet et adresses IP », avec le nombre, la durée totale et la plus longue. La durée de conservation, les coupures brèves et l'enregistrement lui-même se règlent (*Paramètres → Cache*).
+- **Quel appareil a quelle IP :** la même page donne les adresses du PC et de vos téléphones : réseau domestique, réseau mobile, VPN et l'adresse vue par internet avec son pays. Un appui la copie. L'adresse sur internet vient de Cloudflare ; cela peut être désactivé.
+- **Cloudflare reste Cloudflare :** l'app du téléphone affichait parfois « réseau domestique » alors qu'elle passait par Cloudflare. Elle prenait « pas encore connu » pour « à la maison ». Elle montre maintenant la voie réellement prise par la dernière réponse, et rien tant qu'il n'y en a pas.
+
 ## L'app Android se met à jour elle-même (4.9.0)
 
 - **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
@@ -134,6 +141,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.
 - **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
 - **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
+
+### Les téléphones Android affichent leur modèle (5.2.5)
+
+- **« Galaxy S24 Ultra » au lieu de « SM-S928B » :** dans la liste des téléphones, un téléphone Android apparaît maintenant de lui-même sous le nom de modèle sous lequel il est vendu. L'application contient pour cela plus de 12 000 téléphones et tablettes de la liste publique de Google, rien n'est cherché en ligne.
+- **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
+- **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
 
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
 

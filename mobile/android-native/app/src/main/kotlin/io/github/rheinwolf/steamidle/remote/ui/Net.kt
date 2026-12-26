@@ -9,11 +9,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +28,7 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -51,16 +55,16 @@ import io.github.rheinwolf.steamidle.remote.core.NetLine
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.t
 
-/** What the first page says about the PC's internet, null = nothing worth a card. A finished report stays for a day. */
-fun netCard(n: Net, now: Long = System.currentTimeMillis() / 1000): String? = when {
+/** What the first page says about the PC's internet, null = nothing worth a card. A finished report stays for a day or until it was [read]. */
+fun netCard(n: Net, now: Long = System.currentTimeMillis() / 1000, read: Boolean = false): String? = when {
     n.state == "offline" -> t("net_state_offline", lasted(n.seconds))
     n.state == "checking" -> t("net_checking")
-    n.report?.done == true && now - n.report.end < 86_400 -> t(n.report.title)
+    n.report?.done == true && !read && now - n.report.end < 86_400 -> t(n.report.title)
     else -> null
 }
 
 @Composable
-fun NetCard(n: Net, text: String, open: (NetReport) -> Unit) {
+fun NetCard(n: Net, text: String, open: (NetReport) -> Unit, read: (NetReport) -> Unit, more: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val report = n.report?.takeIf { it.done && n.state == "online" }
     val body: @Composable () -> Unit = {
@@ -78,15 +82,23 @@ fun NetCard(n: Net, text: String, open: (NetReport) -> Unit) {
         }
     }
     val m = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-    if (report != null) Surface({ open(report) }, m, shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh, content = body)
+    if (report != null) Surface({ open(report) }, m, shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh) {
+        Column {
+            body()
+            FlowRow(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 8.dp), Arrangement.End) {
+                TextButton(more) { Text(t("net_hist")) }
+                TextButton({ read(report) }) { Sym(R.drawable.ic_check, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t("net_read")) }
+            }
+        }
+    }
     else Surface(m, MaterialTheme.shapes.extraLarge, c.tertiaryContainer, content = body)
 }
 
 @DrawableRes private fun face(r: NetReport) = when (r.verdict) { "good" -> R.drawable.ic_check; "partly" -> R.drawable.ic_warning; else -> R.drawable.ic_visibility_off }
 
-/** The board about an outage: it lies over the app once, when the PC is back and has compared everything with Steam. */
+/** The board about an outage: it lies over the app once, when the PC is back and has compared everything with Steam. Its button marks it as read, a tap beside it only puts it away. */
 @Composable
-fun NetBoard(r: NetReport, close: () -> Unit) = Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+fun NetBoard(r: NetReport, read: () -> Unit, close: () -> Unit) = Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
     val c = MaterialTheme.colorScheme
     val bad = r.verdict == "partly"
     Surface(Modifier.padding(20.dp).widthIn(max = 480.dp), MaterialTheme.shapes.extraLargeIncreased, c.surfaceContainerHigh) {
@@ -98,7 +110,7 @@ fun NetBoard(r: NetReport, close: () -> Unit) = Dialog(close, DialogProperties(u
             }
             Tracks(r)
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) { r.lines.forEach { Point(it) } }
-            Button(close, ButtonDefaults.shapes(), Modifier.fillMaxWidth().height(56.dp)) { Text(t("net_close"), style = MaterialTheme.typography.titleMedium) }
+            Button(read, ButtonDefaults.shapes(), Modifier.fillMaxWidth().height(56.dp)) { Text(t("net_read"), style = MaterialTheme.typography.titleMedium) }
         }
     }
 }

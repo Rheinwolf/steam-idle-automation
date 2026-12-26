@@ -44,6 +44,10 @@ import io.github.rheinwolf.steamidle.remote.core.TooNew
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.Address
+import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.obj
@@ -114,8 +118,16 @@ class AppModel(
     /** The board about an outage, opened again by hand. */
     private var again by mutableStateOf<NetReport?>(null)
     /** What lies over the app right now: the report about an outage, by itself only once. */
-    val board: NetReport? get() = again ?: status?.net?.takeIf { it.board }?.report?.takeIf { it.done && prefs.netSeen[openId] != it.id }
+    val board: NetReport? get() = again ?: status?.net?.takeIf { it.board }?.report?.takeIf { it.done && prefs.netSeen[openId] != it.id && !isRead(it) }
     fun showBoard(r: NetReport) { again = r }
+    fun isRead(r: NetReport) = prefs.netRead[openId] == r.id
+    /** Gone from the first page, here at once and on the PC as soon as it hears of it. */
+    fun markRead(r: NetReport) {
+        val pc = current ?: return
+        again = null
+        set(prefs.copy(netRead = prefs.netRead + (pc.id to r.id), netSeen = prefs.netSeen + (pc.id to r.id)), sync = false)
+        if (has("net")) viewModelScope.launch { ask { it.readNet(r.id) } }
+    }
     fun closeBoard() {
         val id = openId; val r = board ?: return
         again = null
@@ -160,14 +172,14 @@ class AppModel(
     }
 
     /** How the open PC is reached right now, null while it does not answer. */
-    val reach: Reach? get() = current?.takeIf { conn == Conn.Online }?.let { Reach.of(it.host, Api.wayOf(it) == true) }
+    val reach: Reach? get() = current?.takeIf { conn == Conn.Online }?.let { pc -> Api.wayOf(pc)?.let { Reach.of(pc.host, it) } }
 
     fun open(id: String) {
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
         again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
-        pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
+        pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
@@ -187,7 +199,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
             openId = null
             if (!prefs.overview) startPc?.let(::open)
@@ -213,6 +225,7 @@ class AppModel(
             if (fresh) loadPing(pc)
             val p = ping
             if (p != null && (fresh || pc.own && (s.me?.road != pc.road || pc.told != Api.line()))) current?.let { settle(it, p, s) }
+            tellAddresses()
         } catch (e: ApiError) {
             if (openId == pc.id) failed(e)
         }
@@ -401,10 +414,10 @@ class AppModel(
 
     /** How the log comes here: the way, what seals it, and where the lines come from. */
     private fun facts(pc: Pc, head: LogPage): List<String> {
-        val far = Api.wayOf(pc) == true
+        val way = Api.wayOf(pc)
         return listOfNotNull(
-            t("term_way", Reach.of(pc.host, far).label),
-            t("term_sealed", if (far) "AES-256-GCM" else if (pc.encrypted) "TLS" else t("term_unsealed")),
+            way?.let { t("term_way", Reach.of(pc.host, it).label) },
+            way?.let { t("term_sealed", if (it) "AES-256-GCM" else if (pc.encrypted) "TLS" else t("term_unsealed")) },
             if (head.src == "file") t("term_file", String.format(Texts.locale, "%.1f", head.size / 1e6)) else null,
             if (head.src == "file" && head.level == "important") t("term_important") else null,
             if (head.src == "app" && prefs.logSource == "file") t("term_no_file") else null,
@@ -476,6 +489,39 @@ class AppModel(
         if (!has("pings")) return
         val period = prefs.pingPeriod
         ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
+    }
+
+    // ---- internet and addresses (v5.2.3) ----
+    /** What the PC says about it, null = not loaded. */
+    var netBook by mutableStateOf<NetBook?>(null); private set
+    var addresses by mutableStateOf<List<Address>?>(null); private set
+    var publicAddress by mutableStateOf<PublicAddress?>(null); private set
+    private var told: Pair<List<Address>, Long>? = null // what the open PC was told last, and when (System.nanoTime)
+    private var telling = false
+
+    suspend fun loadNet(limit: Int = 100) { if (has("net")) ask { it.net(limit) }?.let { netBook = it } }
+
+    /** Looks at this phone's own addresses, and at the public one when that is allowed. */
+    suspend fun lookAtAddresses() {
+        val mine = Addresses.mine()
+        if (mine != addresses) publicAddress = null // another network, so the old one is wrong
+        addresses = mine
+        publicAddress = if (prefs.netIpAsk) Addresses.public() ?: publicAddress else null
+    }
+
+    /** Tells the PC which addresses this phone has: when they changed, else every quarter of an hour, or [now]. */
+    suspend fun tellAddresses(now: Boolean = false) {
+        while (telling) { if (!now) return; delay(200) } // a wish of the user waits for the one on its way, the clock comes back by itself
+        val pc = current ?: return
+        if (!has("net") || !pc.own || !prefs.netIpShare && !now) return
+        telling = true
+        try {
+            val mine = if (prefs.netIpShare) Addresses.mine() else emptyList(); val before = told
+            if (!now && before != null && before.first == mine && System.nanoTime() - before.second < 900_000_000_000) return
+            if (prefs.netIpShare && (!now || addresses == null)) lookAtAddresses()
+            told = mine to System.nanoTime() // when it does not arrive, the next time is soon enough
+            ask { it.sendAddresses(if (prefs.netIpShare) Addresses.letter(mine, publicAddress) else Addresses.letter(emptyList(), null)) }
+        } finally { telling = false }
     }
 
     // ---- messenger ----

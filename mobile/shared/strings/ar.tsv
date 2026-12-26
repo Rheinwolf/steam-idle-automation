@@ -648,6 +648,36 @@ net_li_free	انتظر Free Packages ثم تابع
 net_close	حسنًا
 net_checking	كان الحاسوب دون اتصال. تجري المقارنة مع Steam…
 net_title	انقطاع الإنترنت
+net_group	الإنترنت وعناوين IP
+net_read	وضع علامة كمقروء
+net_hist	الانقطاعات السابقة
+net_hist_none	لم يُسجَّل أي انقطاع بعد.
+net_hist_count	الانقطاعات
+net_hist_total	إجمالي وقت الانقطاع
+net_hist_long	الأطول
+net_hist_off	لا يسجّل الكمبيوتر شيئًا حاليًا. المفتاح في إعدادات برنامج الكمبيوتر ضمن ذاكرة التخزين المؤقت.
+net_hist_all	عرض الكل
+net_res_good	وصل كل شيء
+net_res_partly	كان هناك نقص
+net_res_unsure	تعذّر التحقق
+net_res_checking	لا تزال المقارنة جارية
+net_ip_title	عناوين IP
+net_ip_pc	الكمبيوتر
+net_ip_phone	هذا الهاتف
+net_ip_wifi	Wi-Fi
+net_ip_lan	كابل الشبكة
+net_ip_home	الشبكة المنزلية
+net_ip_mobile	بيانات الجوال
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	محوّل آخر
+net_ip_public	على الإنترنت
+net_ip_hint	«على الإنترنت» هو العنوان الذي تراه المواقع. مع VPN يعود إلى خادم VPN لا إلى اتصالك. العناوين الأخرى صالحة داخل شبكتك فقط. اللمس ينسخ العنوان.
+net_ip_none	غير موجود
+net_ip_copied	تم نسخ العنوان
+net_ip_ask	معرفة العنوان على الإنترنت (يسأل Cloudflare)
+net_ip_share	عرض عناوين هذا الهاتف على الكمبيوتر
+net_old_pc	يتطلب ذلك برنامج الكمبيوتر v5.2.3 أو أحدث.
 boom_name	وضع التدمير الذاتي
 boom_warning	تحذير! هذا الوضع يشغّل مكتبتك بالكامل دفعة واحدة!! (لديك: %1$s تطبيقًا)
 boom_text	هذه ليست محاكاة. قد يُحفظ وقت لعبك، لكن الحاسوب قد يتجمد أو ينهار بشاشة زرقاء. احفظ كل شيء وأغلق جميع البرامج الأخرى قبل البدء.

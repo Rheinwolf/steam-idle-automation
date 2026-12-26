@@ -1,5 +1,8 @@
 package io.github.rheinwolf.steamidle.remote
 
+import io.github.rheinwolf.steamidle.remote.core.Address
+import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
@@ -71,6 +74,7 @@ class PcTest {
     @Before fun fresh() {
         Texts.load(RuntimeEnvironment.getApplication(), Locale.ENGLISH)
         Api.forgetWays()
+        Api.forgetAnswers()
         Api.roadMode = "auto"
     }
 
@@ -105,6 +109,19 @@ class PcTest {
         refuses<WrongCode> { Api(pc("SIA_FAKE_PC").copy(token = "WRONGCOD")).status() }
         refuses<Offline> { Api(Pc("x", "127.0.0.1", 1)).status() }
         Unit
+    }
+
+    /** v5.2.3: the outages and addresses, and a report marked as read. */
+    @Test fun internetAndAddresses() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS"); val a = phone.api
+        assertTrue(a.ping().has("net"))
+        val b = a.net(2)
+        assertTrue(b.total > 2 && b.outages.size == 2 && b.addresses.isNotEmpty() && b.public!!.country.length == 2)
+        assertTrue(b.outages[0].start > b.outages[1].start)
+        a.sendAddresses(Addresses.letter(listOf(Address("10.2.0.2", "vpn")), PublicAddress("185.1.2.3", "CH")))
+        val r = a.status().net!!.report ?: return@runBlocking // only with --outage good
+        a.readNet(r.id)
+        assertNull(a.status().net!!.report)
     }
 
     @Test fun nobodySkipsTheTimer() = runBlocking {
@@ -177,6 +194,11 @@ class PcTest {
         val home = sealed("SIA_FAKE_PC_ROAD"); val way = Api(home).road()!!
         assertTrue(Api(home.copy(relay = way)).status().host.isNotEmpty())
         assertEquals(false, Api.wayOf(home.copy(relay = way)))
+        assertEquals(false, Api.wayOf(home))
+        // it answered at home a moment ago and not any more: the answer comes through the mailbox, and so says the app
+        val left = home.copy(port = 1, relay = way)
+        assertTrue(Api(left).status().playtime.total > 0)
+        assertEquals(true, Api.wayOf(left)); assertTrue(Api(left).far)
         Api.forgetWays()
         val gone = home.copy(port = 1, relay = way); val far = Api(gone) // nobody answers at the home address
         assertTrue(far.status().playtime.total > 0)
@@ -186,6 +208,11 @@ class PcTest {
         assertEquals(7, far.status().playtime.slots)
         assertEquals(403, refuses<Refused> { far.log(5) }.code) // held back on the PC
         assertTrue(far.timedPing().second)
+        // v5.2.3: not sure about the next call, but the last answer still came through the mailbox and not from "home"
+        Api.forgetWays()
+        assertEquals(true, Api.wayOf(gone))
+        refuses<RoadError> { Api(gone.copy(relay = way.copy(access = "I".repeat(43)))).status() }
+        assertEquals(true, Api.wayOf(gone))
         Api.forgetWays()
         assertFalse(Api(home.copy(relay = way)).timedPing().second)
     }
