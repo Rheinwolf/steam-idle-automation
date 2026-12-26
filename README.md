@@ -457,6 +457,7 @@ steam-idle serve playtime
 | 5.0.8 | Fixed: One entry in the taskbar and Start menu of Windows | ✅ |
 | 5.0.9 | Fixed: The Setup no longer gives up because of a program that has already ended | ✅ |
 | 5.1.0 | Pair a phone from anywhere, over mobile data and with a VPN on | ✅ |
+| 5.1.3 | Android app: back to an older version, and a new name | ✅ |
 
 ## For developers
 

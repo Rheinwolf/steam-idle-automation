@@ -215,6 +215,9 @@ jobs:
           github=-Psia.updates=http://10.0.2.2:18791
           ./gradlew :app:assembleRelease -Psia.version=9.9.9 $github --console=plain
           cp app/build/outputs/apk/release/app-release.apk update.apk
+          # v5.1.3: one from before, which Android only accepts once the newer app is gone
+          ./gradlew :app:assembleRelease -Psia.version=5.1.0 $github --console=plain
+          cp app/build/outputs/apk/release/app-release.apk old.apk
           ./gradlew :app:assembleRelease :tour:assembleRelease $github --console=plain
 
       - name: Start the emulator

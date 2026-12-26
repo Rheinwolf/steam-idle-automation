@@ -7,7 +7,7 @@ Apple checks App Store apps against all rules, also 3.2.2 (vii), "artificially i
 
 ## Once, by hand
 1. Join the Apple Developer Program, accept the current contracts, declare the trader status.
-2. Create the App IDs, the App Group (if the app has a widget) and the app in App Store Connect: name `Idle Remote – für Steam`, bundle ID `io.github.rheinwolf.steamidle.remote`.
+2. Create the App IDs, the App Group (if the app has a widget) and the app in App Store Connect: name `SIA: Remote Control`, bundle ID `io.github.rheinwolf.steamidle.remote`.
 3. App Store Connect > Users and Access > Integrations: request API access, create a **team key** with the role *Admin* (cloud signing needs it). The `.p8` file can be downloaded only once.
 4. GitHub > Settings > Environments > `apple`, only for the branch `main`, with the secrets `APPLE_API_KEY_P8` (whole file as text), `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID`.
 5. **Last:** GitHub > Settings > Secrets and variables > Actions > Variables: `APPLE_TEAM_ID`. This is the main switch; deleting it switches everything off. Optional: `APPLE_DEVELOPER_NAME`, the name shown in AltStore.

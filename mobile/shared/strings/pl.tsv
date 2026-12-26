@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Twoje komputery
 pcs_empty	Nie sparowano jeszcze żadnego komputera. Na komputerze otwórz Ustawienia → Pilot w telefonie, włącz go i zeskanuj kod QR.
 add_pc	Dodaj komputer
@@ -181,7 +181,7 @@ ios_reset_design	Przywróć zalecany wygląd
 ios_notify_kinds	O czym powiadamiać
 ios_preview	Podgląd
 ios_done	Gotowe
-ios_app_name	Idle Remote – dla Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	To nie jest oficjalny produkt Valve. Steam jest znakiem towarowym Valve Corporation.
 ios_what_title	Co robi ta aplikacja
 ios_what_text	To pilot do darmowego programu Steam Idle Automation na twoim własnym komputerze. Program sprawia, że Steam nalicza czas gry, choć nikt nie gra, może odblokowywać osiągnięcia i odbierać darmowe gry. Ta aplikacja pokazuje, co robi program, oraz uruchamia go lub zatrzymuje.
@@ -514,6 +514,29 @@ upd_err_install	Android nie zainstalował aktualizacji. %1$s
 upd_iphone	iPhone nie pozwala, aby aplikacja z komputera sama się aktualizowała. Pobierz plik na komputerze i zainstaluj go jak za pierwszym razem, na przykład przez Sideloadly. Sparowane komputery zostają.
 upd_file	Pobierz plik
 upd_tell_new	Powiadamiaj o nowych wersjach
+back_btn	Wróć do v%1$s …
+back_head	Na pewno wrócić z v%1$s do v%2$s?
+back_looking	Szukam v%1$s na GitHubie …
+back_next	Dalej
+back_updates	Automatyczne aktualizacje po powrocie do starszej wersji
+back_updates_stay	Wyłączone, ale informuj o nowych wersjach
+back_updates_quiet	Wyłączone, bez szukania nowych wersji
+back_updates_keep	Zostaw bez zmian (może od razu wrócić do najnowszej)
+back_data	Ta stara wersja może nie znać nowszych ustawień. Może część pominąć, pokazać błędne wartości albo źle się uruchomić.
+back_swap	Aplikacja pobiera v%1$s i zastępuje nią samą siebie. Sparowane komputery, ustawienia i wiadomości zostają. Aplikacja zamknie się na ten czas.
+back_note	Wcześniej aplikacja zapisuje twoje ustawienia. Gdy wrócisz do v%1$s lub nowszej, uzupełni to, co stara wersja zgubiła.
+back_gone	Android nie pozwala, by v%1$s zastąpiła tę aplikację: działa to dopiero od v%2$s. Najpierw trzeba odinstalować aplikację. To usuwa WSZYSTKIE jej dane na tym telefonie: sparowane komputery, ustawienia i wiadomości.
+back_again	Potem sparujesz każdy komputer na nowo kodem QR. Na samym komputerze nic się nie zmienia: gry, czasy gry i ustawienia zostają.
+back_climb	v%1$s znów sama się zaktualizuje, jeśli pozwolisz jej instalować aplikacje. Aby przy niej zostać, ustaw tam „Aktualizacje aplikacji” na „Wyłączone”.
+back_missing	Na GitHubie nie ma gotowego pliku Androida dla v%1$s.
+back_ready	v%1$s: jeszcze trzy kroki
+back_step_file	Sprawdzony plik %1$s jest w folderze „Pobrane” tego telefonu. Zostanie tam po usunięciu aplikacji.
+back_step_web	Przeglądarka pobiera plik %1$s. Poczekaj, aż będzie kompletny.
+back_step_remove	Odinstaluj aplikację przyciskiem poniżej. Najpierw przeczytaj krok 3: ta strona zniknie razem z aplikacją.
+back_step_open	Otwórz aplikację plików w telefonie, przejdź do „Pobrane”, dotknij pliku i zezwól na instalację. Potem sparuj komputery na nowo.
+back_remove	Odinstaluj aplikację
+back_retry	Spróbuj ponownie
+back_done	Aplikacja wróciła do wersji %1$s.
 notify_blocked	Android blokuje powiadomienia tej aplikacji. Zezwól na nie w ustawieniach telefonu.
 live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.

@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.3] – 2026-12-26
+
+### Dodano – Aplikacja na Androida: powrót do starszej wersji i nowa nazwa
+- **Powrót do starszej wersji:** otwórz starszą wersję na liście zmian aplikacji na Androida i dotknij przycisku powrotu. Ostrzeżenie mówi, co może pójść źle i co stracisz. „Dalej” pozostaje zablokowane przez 10 sekund. Aplikacja sprawdza plik z GitHuba przed użyciem.
+- **Od v5.1.3 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
+- **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
+- **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
+- **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
+
 ## [5.1.0] – 2026-12-26
 
 ### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN

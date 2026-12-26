@@ -42,6 +42,8 @@ data class Prefs(
     val updateWhen: String = "unused", val updateCharging: Boolean = false, val updateTellAfter: Boolean = true,
     /** the version the user does not want */
     val updateSkip: String = "",
+    /** updates after a downgrade (v5.1.3): `stay` off but tells, `quiet` or `keep` them as they are */
+    val updateBack: String = "stay",
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -56,7 +58,7 @@ data class Prefs(
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots)
         .put("netSeen", JSONObject(netSeen))
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
-        .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip)
+        .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
 
     /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
     fun startPc(ids: List<String>): String? {
@@ -110,6 +112,7 @@ data class Prefs(
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
+                updateBack = one(j.text("updateBack"), Back.choices, "stay"),
             )
         }
     }

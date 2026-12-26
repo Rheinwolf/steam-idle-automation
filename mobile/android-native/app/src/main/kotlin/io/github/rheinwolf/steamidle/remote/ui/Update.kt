@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.BuildConfig
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Back
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Step
@@ -57,14 +58,14 @@ fun UpdateDot(m: AppModel, content: @Composable () -> Unit) = if (newVersion(m) 
 
 /** Whether Android lets the app install; looked at again after a visit to Android's own page. */
 @Composable
-private fun allowed(): Boolean {
+internal fun allowed(): Boolean {
     val context = LocalContext.current
     var yes by remember { mutableStateOf(Updater.mayInstall(context)) }
     LifecycleResumeEffect(Unit) { yes = Updater.mayInstall(context); onPauseOrDispose { } }
     return yes
 }
 
-private fun allowText() = t("upd_allow") + " " + t(if (Build.VERSION.SDK_INT >= 31) "upd_silent" else "upd_asks")
+internal fun allowText() = t("upd_allow") + " " + t(if (Build.VERSION.SDK_INT >= 31) "upd_silent" else "upd_asks")
 
 /** On top of "What's new": the newer version and the button that brings it. */
 @Composable
@@ -123,6 +124,7 @@ fun UpdateSettings(m: AppModel, open: (Page) -> Unit) = Column(verticalArrangeme
         if (p.updateMode == "off") return@Rows
         row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
         if (!more) return@Rows
+        choice(t("back_updates"), p.updateBack, Back.choices.map { it to t("back_updates_$it") }) { put(p.copy(updateBack = it)) }
         choice(t("upd_every"), p.updateHours, Prefs.updateChoices.map { it to if (it > 24) t("d_days_n", it / 24) else t("hours", it) }) { put(p.copy(updateHours = it)) }
         if (p.updateMode == "tell") return@Rows
         switch(t("upd_wifi"), p.updateWifi) { put(p.copy(updateWifi = it)) }

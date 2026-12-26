@@ -1,8 +1,14 @@
-# Değişiklik günlüğü – Steam Idle Remote (telefon uygulaması, Android + iPhone)
+# Değişiklik günlüğü – SIA: Remote Control (telefon uygulaması, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Türkçe
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
+
+## [5.1.3] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.0] – 2026-12-26
 

@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 5.0.8 | Opgelost: Eén vermelding in de taakbalk en het Startmenu van Windows | ✅ |
 | 5.0.9 | Opgelost: De Setup geeft niet meer op vanwege een programma dat al gestopt is | ✅ |
 | 5.1.0 | Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan | ✅ |
+| 5.1.3 | Android-app: terug naar een oudere versie, en een nieuwe naam | ✅ |
 
 ## Community
 
