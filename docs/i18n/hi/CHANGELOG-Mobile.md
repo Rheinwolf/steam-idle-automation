@@ -8,6 +8,12 @@
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
 
+## [5.1.2] – 2026-12-26
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.1] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

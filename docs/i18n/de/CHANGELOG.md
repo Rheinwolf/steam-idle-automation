@@ -17,6 +17,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
+## [5.1.2] – 2026-12-26
+
+### Neu – Das Protokoll am Handy ist live und so lang, wie du willst
+- **In Echtzeit:** Eine neue Zeile steht in dem Moment auf dem Handy, in dem der PC sie schreibt, auch unterwegs über dein Cloudflare-Postfach. Bisher kamen alle paar Sekunden ganze Pakete von Zeilen auf einmal.
+- **So viele Zeilen, wie du willst:** Wähle oben auf der Protokoll-Seite 100, 200, 500, 1000, 2000, 5000 oder alles aus der Logdatei. Alles rauscht durch, und auch eine riesige Datei steht schnell auf dem Bildschirm.
+- **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
+- **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
+
 ## [5.1.1] – 2026-12-26
 
 ### Neu – Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall

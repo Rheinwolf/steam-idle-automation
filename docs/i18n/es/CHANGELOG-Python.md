@@ -10,6 +10,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
+## [5.1.2] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
+
 ## [5.1.1] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

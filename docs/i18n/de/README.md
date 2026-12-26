@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 5.0.9 | Behoben: Das Setup gibt nicht mehr wegen eines Programms auf, das längst beendet ist | ✅ |
 | 5.1.0 | Handy von überall koppeln, über mobile Daten und mit VPN | ✅ |
 | 5.1.1 | Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall | ✅ |
+| 5.1.2 | Das Protokoll am Handy ist live und so lang, wie du willst | ✅ |
 | 5.1.7 | Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist | ✅ |
 
 ## Community

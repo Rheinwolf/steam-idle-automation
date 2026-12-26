@@ -17,6 +17,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
 - **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
 
+## [5.1.2] – 2026-12-26
+
+### Dodano – Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz
+- **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
+- **Tyle wierszy, ile chcesz:** wybierz 100, 200, 500, 1000, 2000, 5000 albo cały plik dziennika, u góry strony dziennika. Wszystko przelatuje przez ekran, a nawet ogromny plik pojawia się szybko.
+- **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
+- **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
+
 ## [5.1.1] – 2026-12-26
 
 ### Dodano – iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie

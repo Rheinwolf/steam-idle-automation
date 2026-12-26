@@ -8,6 +8,12 @@
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
+## [5.1.2] – 2026-12-26
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.1] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

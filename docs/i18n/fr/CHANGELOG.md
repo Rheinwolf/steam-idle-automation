@@ -17,6 +17,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
 - **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
 
+## [5.1.2] – 2026-12-26
+
+### Ajouté – Le journal sur le téléphone est en direct et aussi long que vous voulez
+- **En temps réel :** une nouvelle ligne apparaît sur le téléphone au moment où le PC l'écrit, aussi en déplacement via votre boîte aux lettres Cloudflare. Jusqu'ici, des paquets entiers de lignes arrivaient toutes les quelques secondes.
+- **Autant de lignes que vous voulez :** choisissez 100, 200, 500, 1000, 2000, 5000 ou tout le fichier journal, en haut de la page du journal. Tout défile, et même un fichier énorme est vite à l'écran.
+- **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
+- **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
+
 ## [5.1.1] – 2026-12-26
 
 ### Ajouté – L'iPhone affiche son propre nom, et les décimales choisies valent partout

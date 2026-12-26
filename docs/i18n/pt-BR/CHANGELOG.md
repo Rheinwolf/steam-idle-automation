@@ -17,6 +17,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Atencioso:** ele espera enquanto você joga, enquanto outro programa mantém o PC acordado (filme, download) e, se quiser, por certos horários. O que você mesmo parou não conta como terminado. “Parar tudo” no celular também cancela.
 - **Bom saber:** fechar a tampa ou suspender por conta própria sempre funciona. No Linux, desligar só funciona com GNOME e KDE, porque outros ambientes não perguntam antes aos programas abertos; o macOS não tem hibernação.
 
+## [5.1.2] – 2026-12-26
+
+### Adicionado – O log no celular é ao vivo e tão longo quanto você quiser
+- **Em tempo real:** uma linha nova aparece no celular no momento em que o PC a grava, também fora de casa pela sua caixa de correio Cloudflare. Até agora chegavam pacotes inteiros de linhas a cada poucos segundos.
+- **Quantas linhas você quiser:** escolha 100, 200, 500, 1000, 2000, 5000 ou todo o arquivo de log, no topo da página do log. Tudo passa voando, e até um arquivo enorme aparece rápido na tela.
+- **O arquivo de log inteiro:** o celular agora mostra o que o PC grava no arquivo de log, não só as linhas da janela do programa. Você pode voltar atrás e escolher ao vivo, a cada 3, 5 ou 15 segundos, ou só manualmente.
+- **O que é preciso:** PC e app a partir desta versão. Com um PC mais antigo, a página procura linhas novas a cada 3 segundos.
+
 ## [5.1.1] – 2026-12-26
 
 ### Adicionado – O iPhone mostra o próprio nome, e as casas decimais escolhidas valem em todo lugar

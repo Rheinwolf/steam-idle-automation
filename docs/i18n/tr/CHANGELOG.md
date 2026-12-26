@@ -17,6 +17,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
 - **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
 
+## [5.1.2] – 2026-12-26
+
+### Eklendi – Telefondaki günlük canlı ve istediğiniz kadar uzun
+- **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
+- **İstediğiniz kadar satır:** günlük sayfasının üstünden 100, 200, 500, 1000, 2000, 5000 ya da günlük dosyasının tamamını seçin. Hepsi ekrandan akıp geçer, dev bir dosya bile hızla görünür.
+- **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
+- **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
+
 ## [5.1.1] – 2026-12-26
 
 ### Eklendi – iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli

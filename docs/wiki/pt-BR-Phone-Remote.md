@@ -76,6 +76,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Chega de “vazio” por engano:** A página dizia “O registro está vazio” mesmo enquanto carregava ou quando o PC não respondia. Agora ela diz o que está acontecendo e por quê. No iPhone, o fundo volta a ocupar toda a largura.
 - **Tudo ajustável:** Velocidade (ou sem show), uma vez por visita ou sempre, verde, âmbar, branco ou a cor do app, número de linhas, tamanho da letra e quebra de linha.
 
+### O log no celular é ao vivo e tão longo quanto você quiser (5.1.2)
+
+- **Em tempo real:** uma linha nova aparece no celular no momento em que o PC a grava, também fora de casa pela sua caixa de correio Cloudflare. Até agora chegavam pacotes inteiros de linhas a cada poucos segundos.
+- **Quantas linhas você quiser:** escolha 100, 200, 500, 1000, 2000, 5000 ou todo o arquivo de log, no topo da página do log. Tudo passa voando, e até um arquivo enorme aparece rápido na tela.
+- **O arquivo de log inteiro:** o celular agora mostra o que o PC grava no arquivo de log, não só as linhas da janela do programa. Você pode voltar atrás e escolher ao vivo, a cada 3, 5 ou 15 segundos, ou só manualmente.
+- **O que é preciso:** PC e app a partir desta versão. Com um PC mais antigo, a página procura linhas novas a cada 3 segundos.
+
 ## App Android: refeito do zero com o visual do Pixel (4.8.8)
 
 - **As peças do próprio Google:** O app Android usa agora o design mais novo do Google, o Material 3 Expressive: as cores do seu papel de parede, números grandes, ondas de progresso em movimento e imagens reais dos jogos. Ele parece e se move como os apps de um Pixel.

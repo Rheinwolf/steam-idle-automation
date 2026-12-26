@@ -17,6 +17,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **Considerate:** it waits while you play, while another program keeps the PC awake (film, download) and, if you like, for certain hours. Runs you stopped yourself do not count as finished. “Stop everything” on the phone cancels it as well.
 - **Good to know:** closing the lid or choosing sleep yourself always works. On Linux, shutting down works on GNOME and KDE only, because other desktops do not ask open programs first; macOS has no hibernation.
 
+## [5.1.2] – 2026-12-26
+
+### Added – The log on the phone is live and as long as you like
+- **In real time:** a new line stands on the phone in the moment the PC writes it, also on the road through your Cloudflare mailbox. Until now whole packs of lines arrived every few seconds.
+- **As many lines as you like:** choose 100, 200, 500, 1000, 2000, 5000 or everything in the log file, right at the top of the log page. Everything rushes through, and even a huge file is on the screen quickly.
+- **The whole log file:** the phone now shows what the PC writes into its log file, not only the lines in the program window. You can switch back, and you can choose live, every 3, 5 or 15 seconds, or only by hand.
+- **What it needs:** PC and phone app from this version on. With an older PC the page looks for new lines every 3 seconds.
+
 ## [5.1.1] – 2026-12-26
 
 ### Added – The iPhone shows its own name, and the decimals you chose count everywhere

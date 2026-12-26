@@ -448,33 +448,19 @@ term_amber	Бурштиновий, як у 1983
 term_white	Білий
 term_app	Колір застосунку
 term_wrap	Переносити довгі рядки
-term_way	Шлях до ПК: %1$s
-term_sealed	Шифрування: %1$s
-term_unsealed	немає
-term_answer	ПК відповів через %1$s мс
-term_found	Рядків на ПК: %1$s, завантажую %2$s
-term_done	Завантажено рядків: %1$s за %2$s с
-term_failed	Не завантажено: %1$s
-term_live	наживо
-term_reload	Завантажити знову
-term_pause	Не стежити за новими рядками
-term_resume	До останнього рядка
-term_copy	Скопіювати журнал
-term_title	Журнал як термінал
-term_replay	Завантажувати з прокруткою
-term_once	Один раз за відвідування ПК
-term_always	Під час кожного відкриття
-term_speed	Швидкість
-term_slow	Можна читати
-term_normal	Швидко
-term_fast	Matrix
-term_instant	Одразу, без шоу
-term_color	Кольори
-term_green	Хакерський зелений
-term_amber	Бурштиновий, як у 1983
-term_white	Білий
-term_app	Колір застосунку
-term_wrap	Переносити довгі рядки
+term_all	Усі
+term_all_long	Увесь файл журналу
+term_source	Джерело
+term_src_file	Увесь файл журналу
+term_src_app	Лише рядки з вікна програми
+term_new	Нові рядки
+term_now	Наживо, у реальному часі
+term_every_s	Кожні %1$s с
+term_by_hand	Лише коли я завантажую знову
+term_file	Файл журналу: %1$s МБ
+term_important	ПК записує туди лише важливі рядки
+term_no_file	ПК не веде файл журналу, це рядки з його вікна
+term_copied	Скопійовано рядків: %1$s
 # v4.8.8
 back	Назад
 allow	Дозволити

@@ -36,7 +36,7 @@ from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .net_desk import NetDesk
-from .log_feed import LogFeed, old_lines
+from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
                       fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
@@ -97,6 +97,7 @@ class Engine(BoomMixin, RankMixin):
         for line in old_lines(cfg.LOG_FILE):    # v4.8.6: the end of the run before
             self.log_feed.append(get_logger().redact(line))
         self.lines = self.log_feed.lines
+        self.phone_log = PhoneLog(self.log_feed, get_logger())
         # Other front ends may listen: fn("log", line) from any thread, fn("library", games),
         # fn("run", (mode, "started"|"ended")) and fn("steam", state) from the engine thread.
         self.listeners: list[Callable[[str, Any], None]] = []
@@ -1501,8 +1502,11 @@ class Engine(BoomMixin, RankMixin):
     def remote_log(self, n: int) -> list[str]:
         return self.log_feed.newest(n)
 
-    def remote_log_page(self, n: int, after: Optional[int] = None) -> dict:
-        return self.log_feed.page(n, after)
+    def remote_log_page(self, n: int, after: Optional[int] = None, src: str = "") -> dict:
+        return self.phone_log.page(n, after, src)
+
+    def remote_log_wait(self, after: int, src: str, seconds: float, alive: Callable[[], bool]) -> None:
+        self.phone_log.wait(after, src, seconds, alive)
 
     def remote_push(self, encrypted: bool) -> dict:
         return self.phone_push.answer(encrypted)
