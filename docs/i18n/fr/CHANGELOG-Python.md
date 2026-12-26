@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.1.4] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_rank_digits.py`)
+
 ## [5.1.2] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

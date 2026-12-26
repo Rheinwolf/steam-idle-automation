@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [5.1.4] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
+
 ## [5.1.3] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

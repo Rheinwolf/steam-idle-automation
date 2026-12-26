@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 5.1.1 | The iPhone shows its own name, and the decimals you chose count everywhere | ✅ |
 | 5.1.2 | The log on the phone is live and as long as you like | ✅ |
 | 5.1.3 | Android app: back to an older version, and a new name | ✅ |
+| 5.1.4 | Total playtime with up to 20 decimals, split down to attoseconds | ✅ |
 
 ## For developers
 

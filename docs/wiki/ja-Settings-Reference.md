@@ -233,6 +233,9 @@
 | `rank_step_rows` | 5 | 表示する数 |
 | `rank_clock` | `seconds` | カウントダウン: `seconds` = 秒まで / `minutes` = 分まで / `days` = 日数で |
 | `rank_titles` | オン | 自分の称号を表示 |
+| `rank_decimals` | 3 | 合計プレイ時間の小数点以下の桁数 (0–20). 統計ページとスマホアプリの大きな数字用です。小さなカードは短いままです。Steam 自体は分単位でしか数えず、それより細かい部分はプログラムがリアルタイムで数えます。時計の限界はナノ秒で、その下の ps、fs、as は完全に演出です。 |
+| `rank_split` | オン | 4 桁以上は時間、分、秒、ミリ秒などに分ける |
+| `rank_live_rate` | 10 | 分けたときの 1 秒あたりの更新回数 (1–30) |
 | `rank_pace` | `auto` | ペース: `auto` = 自動 / `measured` = アプリの計測 / `two_weeks` = Steam の過去2週間 / `plan` = 最良の場合(全枠を24時間) |
 | `rank_window_days` | 7 | 過去 … 日間で計測 |
 | `rank_min_hours` | 12 | … 時間後に計測を信頼 |
@@ -676,7 +679,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前にバックアップ / ゲームごとに残す数、0 = すべて |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *すべてリセット* を表示 / 実績もリセット |
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
-| `stats_float_decimals` | 2 | 表示する小数点以下の桁数：統計エディター、合計プレイ時間、スマホアプリ |
+| `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
 | `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |

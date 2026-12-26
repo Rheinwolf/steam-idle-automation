@@ -233,6 +233,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_step_rows` | 5 | How many of them to show |
 | `rank_clock` | `seconds` | Countdown: `seconds` = to the second / `minutes` = to the minute / `days` = in days |
 | `rank_titles` | on | Show my rank title |
+| `rank_decimals` | 3 | Decimals of the total playtime (0–20). For the big number on the statistics page and in the phone app; small cards stay short. Steam itself only counts minutes, the program counts everything finer live. Its clock ends at nanoseconds: ps, fs and as below that are pure show. |
+| `rank_split` | on | From 4 decimals on, split into hours, minutes, seconds, milliseconds and so on |
+| `rank_live_rate` | 10 | Updates per second while split (1–30) |
 | `rank_pace` | `auto` | Pace: `auto` = automatic / `measured` = measured by the app / `two_weeks` = Steam's last two weeks / `plan` = best case (all slots around the clock) |
 | `rank_window_days` | 7 | Measure over the last … days |
 | `rank_min_hours` | 12 | Trust the measurement after … hours |
@@ -676,7 +679,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | back up before saving / backups kept per game, 0 = all |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | show *Reset everything* / reset achievements too |
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
-| `stats_float_decimals` | 2 | decimal places shown: stats editor, total playtime and phone app |
+| `stats_float_decimals` | 2 | decimal places shown |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
 | `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |

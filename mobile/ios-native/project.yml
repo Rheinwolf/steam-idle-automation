@@ -9,8 +9,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "5.1.3"
-    CURRENT_PROJECT_VERSION: "5.1.3"
+    MARKETING_VERSION: "5.1.4"
+    CURRENT_PROJECT_VERSION: "5.1.4"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
     CODE_SIGNING_ALLOWED: "NO"
@@ -83,6 +83,8 @@ targets:
       - path: ../../tests/fixtures/shared/otp_vectors.json
         buildPhase: resources
       - path: ../../tests/fixtures/shared/relay_vectors.json
+        buildPhase: resources
+      - path: ../../tests/fixtures/shared/rank_digits.json
         buildPhase: resources
       - path: ../../tests/fixtures/shared/changelog.json
         buildPhase: resources

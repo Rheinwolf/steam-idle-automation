@@ -233,6 +233,9 @@
 | `rank_step_rows` | 5 | 显示几个 |
 | `rank_clock` | `seconds` | 倒计时: `seconds` = 精确到秒 / `minutes` = 精确到分钟 / `days` = 按天 |
 | `rank_titles` | 开 | 显示我的称号 |
+| `rank_decimals` | 3 | 总游戏时间的小数位数 (0–20). 用于统计页面和手机应用中的大数字；小卡片保持简短。Steam 本身只按分钟计，更细的部分由程序实时累加。程序的时钟只到纳秒：再往下的 ps、fs 和 as 纯属表演。 |
+| `rank_split` | 开 | 从 4 位小数起拆分为小时、分钟、秒、毫秒等 |
+| `rank_live_rate` | 10 | 拆分时每秒更新次数 (1–30) |
 | `rank_pace` | `auto` | 速度: `auto` = 自动 / `measured` = 由应用测量 / `two_weeks` = Steam 的最近两周 / `plan` = 最佳情况(所有位置全天运行) |
 | `rank_window_days` | 7 | 测量最近 … 天 |
 | `rank_min_hours` | 12 | … 小时后信任测量 |
@@ -676,7 +679,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前备份 / 每个游戏保留的备份数，0 = 全部 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | 显示 *全部重置* / 同时重置成就 |
 | `stats_save_wait_seconds` | 5 | 等待 Steam 保存完成的秒数 |
-| `stats_float_decimals` | 2 | 显示的小数位数：统计编辑器、总游戏时间和手机应用 |
+| `stats_float_decimals` | 2 | 显示的小数位数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解锁/锁定前询问 / 加载全球百分比 |
 | `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保护的成就 |

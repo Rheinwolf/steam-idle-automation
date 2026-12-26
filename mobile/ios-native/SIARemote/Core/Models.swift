@@ -5,17 +5,22 @@ import Foundation
 typealias JSON = [String: Any]
 
 enum J {
+    /// `is Bool` is also true for the plain numbers 0 and 1 of a JSON answer, so the kind of the NSNumber decides (v5.1.4).
+    private static func number(_ v: Any?) -> NSNumber? {
+        guard let n = v as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() else { return nil }
+        return n
+    }
     static func i(_ v: Any?, _ d: Int = 0) -> Int {
-        if let n = v as? NSNumber, !(v is Bool) { return n.intValue }
+        if let n = number(v) { return n.intValue }
         if let s = v as? String { return Int(s) ?? d }
         return d
     }
     static func d(_ v: Any?, _ def: Double = 0) -> Double {
-        if let n = v as? NSNumber, !(v is Bool) { return n.doubleValue }
+        if let n = number(v) { return n.doubleValue }
         if let s = v as? String { return Double(s) ?? def }
         return def
     }
-    static func dn(_ v: Any?) -> Double? { (v as? NSNumber).flatMap { v is Bool ? nil : $0.doubleValue } }
+    static func dn(_ v: Any?) -> Double? { number(v)?.doubleValue }
     static func s(_ v: Any?, _ d: String = "") -> String {
         guard let v, !(v is NSNull) else { return d }
         if let s = v as? String { return s }

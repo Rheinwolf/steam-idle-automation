@@ -63,7 +63,7 @@ class QtRankTest(unittest.TestCase):
             self.app.processEvents()
 
     def test_headline_without_ladder(self):
-        self.assertEqual(self.card.total.text(), "10.656,00 h")
+        self.assertEqual(self.card.total.text(), "10.656,000 h")
         self.assertEqual(self.card.until.text(), "Bis 20.000 h")
         self.assertEqual(self.card.clock.parts, (15, 13, 45, 36))
         self.assertIn("600 h am Tag", self.card.pace.text())
@@ -89,19 +89,19 @@ class QtRankTest(unittest.TestCase):
         self.engine.games = [*self.engine.games, Game(2, "Free", playtime_minutes=344 * 60)]
         self.card.choose("paid")
         self.card.refresh()
-        self.assertEqual(self.card.total.text(), "11.000,00 h")            # no prices yet: the whole library
+        self.assertEqual(self.card.total.text(), "11.000,000 h")            # no prices yet: the whole library
         self.assertEqual(self.card.no_prices.text(), TEXTS["de"]["rk_no_prices"])
         price_target.save_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME, {
             1: price_target.StorePrice(final=999, regular=999), 2: price_target.StorePrice(free=True)})
         self.card.refresh()
-        self.assertEqual(self.card.total.text(), "10.656,00 h")
+        self.assertEqual(self.card.total.text(), "10.656,000 h")
         self.assertEqual(self.card.head.text(), TEXTS["de"]["rank_view_paid"])
         self.assertFalse(self.card.no_prices.isVisible())
         self.assertEqual([[c.text() for c in line[:3]] for line in self.card.table.cells[1:]],
-                         [["Gesamt", "11.000,00 h", "2"], ["Nur bezahlte Spiele", "10.656,00 h", "1"], ["Zählt für Steam", "–", "–"]])
+                         [["Gesamt", "11.000,000 h", "2"], ["Nur bezahlte Spiele", "10.656,000 h", "1"], ["Zählt für Steam", "–", "–"]])
         self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.000,00 h")
         self.card.pick.items["all"].click()
-        self.assertEqual((self.settings.rank_view, self.card.total.text()), ("all", "11.000,00 h"))
+        self.assertEqual((self.settings.rank_view, self.card.total.text()), ("all", "11.000,000 h"))
         self.settings.rank_table = False
         self.card.refresh()
         self.assertFalse(self.card.table.isVisible())
@@ -109,7 +109,7 @@ class QtRankTest(unittest.TestCase):
     def test_without_games_steam_is_learning_about(self):
         from steam_idle import profile_features as pf, rank_engine
         self.engine.games = [*self.engine.games, Game(2, "New", playtime_minutes=344 * 60)]
-        self.settings.stats_float_decimals = 5
+        self.settings.rank_decimals, self.settings.rank_split = 5, False
         self.card.choose("known")
         self.card.refresh()
         self.assertEqual(self.card.total.text(), "11.000,00000 h")          # nothing checked yet
@@ -130,11 +130,21 @@ class QtRankTest(unittest.TestCase):
         self.assertEqual(self.card.clock.parts, before)
         self.card._running = 32
         self.card._count(60)
-        self.assertEqual(self.card.total.text(), "10.656,53 h")
-        self.settings.stats_float_decimals = 5              # the total follows the setting at once (v5.1.1)
+        self.assertEqual(self.card.total.text(), "10.656,533 h")
+        self.settings.rank_decimals = 5                     # the total follows the setting at once (v5.1.1)
         self.card._count(60)
-        self.assertEqual(self.card.total.text(), "10.656,53333 h")
+        self.assertEqual((self.card.total.text(), self.card.fine.text()), ("10.656 h · 32 min · 00 s", "000 ms"))
+        self.assertTrue(self.card.fast.isActive())
+        self.settings.rank_split = False
+        self.card._count(60)
+        self.assertEqual((self.card.total.text(), self.card.fine.isVisible()), ("10.656,53333 h", False))
+        self.assertFalse(self.card.fast.isActive())
+        self.settings.rank_decimals, self.settings.rank_split = 20, True
+        self.card._count(60)
+        self.assertRegex(self.card.fine.text(), r"^000 ms · 000 µs · 000 ns · \d{3} ps · \d{3} fs · \d{3} as$")
         self.assertEqual(self.card.clock.parts, (15, 13, 44, 20))
+        self.card.hide()
+        self.assertFalse(self.card.fast.isActive())
 
     def test_steps_and_ladder(self):
         s = self.settings
