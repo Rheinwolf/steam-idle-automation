@@ -17,6 +17,16 @@ tour=io.github.rheinwolf.steamidle.tour
 apks="$root/mobile/android-native"
 [[ "$(adb get-serialno)" == emulator-* ]] || { echo "only for an emulator"; exit 1; }
 
+# TEMPORARY: does this Android trust GitHub, and does GitHub still answer this computer without signing in?
+adb pull /system/etc/security/cacerts "$out/roots" > /dev/null 2>&1 || true
+cat "$out"/roots/* | sed -n '/BEGIN CERT/,/END CERT/p' > "$out/roots.pem"; rm -rf "$out/roots"
+echo "roots on this Android: $(grep -c 'BEGIN CERT' "$out/roots.pem")"
+for h in api.github.com github.com raw.githubusercontent.com release-assets.githubusercontent.com; do
+  echo "== $h"; curl -sS -o /dev/null -w '%{http_code} trusted\n' --cacert "$out/roots.pem" --capath /nonexistent "https://$h/" || true
+  echo | openssl s_client -connect "$h:443" -servername "$h" 2> /dev/null | grep -E '^ *[0-9] s:|^ +i:' || true
+done
+curl -s https://api.github.com/rate_limit | head -8 || true
+
 python3 -u "$root/mobile/tool/fake_pc.py" --port 18790 --tls --signed-in --outage good > "$out/fake_pc.log" 2>&1 & pc=$!
 trap 'kill $pc ${github:-} 2>/dev/null || true' EXIT
 for _ in $(seq 40); do grep -q fingerprint "$out/fake_pc.log" && break; sleep 0.5; done
