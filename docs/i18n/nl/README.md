@@ -461,6 +461,7 @@ steam-idle serve playtime
 | 2.7.9 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
 | 2.8.0 | Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt | ✅ |
 | 2.8.1 | Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen | ✅ |
+| 2.8.2 | Telefoon-app: Android 7.0 bereikt GitHub weer | ✅ |
 
 ## Community
 

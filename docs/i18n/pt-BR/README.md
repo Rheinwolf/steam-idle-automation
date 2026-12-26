@@ -461,6 +461,7 @@ steam-idle serve playtime
 | 2.7.9 | O PC fica acordado durante o idle e pode ir dormir quando tudo terminar | ✅ |
 | 2.8.0 | Um dado escolhe da sua própria biblioteca o que você joga hoje | ✅ |
 | 2.8.1 | Um calendário de lançamentos mostra quando saem os jogos da sua lista de desejos | ✅ |
+| 2.8.2 | App de celular: o Android 7.0 volta a acessar o GitHub | ✅ |
 
 ## Comunidade
 

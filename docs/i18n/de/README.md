@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 2.7.9 | Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist | ✅ |
 | 2.8.0 | Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst | ✅ |
 | 2.8.1 | Ein Erscheinungskalender zeigt, wann die Spiele deiner Wunschliste herauskommen | ✅ |
+| 2.8.2 | Handy-App: Android 7.0 erreicht GitHub wieder | ✅ |
 
 ## Community
 

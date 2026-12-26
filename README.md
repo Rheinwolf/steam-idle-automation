@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 2.7.9 | The PC stays awake while it idles and can go to sleep when everything is finished | ✅ |
 | 2.8.0 | A die picks from your own library what you play today | ✅ |
 | 2.8.1 | A release calendar shows when the games on your wishlist come out | ✅ |
+| 2.8.2 | Phone app: Android 7.0 reaches GitHub again | ✅ |
 
 ## For developers
 

@@ -6,6 +6,7 @@ import android.content.pm.PackageInstaller
 import androidx.test.core.app.ApplicationProvider
 import io.github.rheinwolf.steamidle.remote.core.Answer
 import io.github.rheinwolf.steamidle.remote.core.Back
+import io.github.rheinwolf.steamidle.remote.core.LogLoader
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Texts
@@ -113,6 +114,18 @@ class BackTest {
         assertNull(updates(Answer(404, ByteArray(0))).find("1.6.0")) // never had an Android file
         assertThrows(IOException::class.java) { runBlocking { updates(Answer(403, ByteArray(0))).find("2.7.5") } }
         Unit
+    }
+
+    /** The marks "(Preview)" come from the list the updates come from. A fixed address once made the emulator's test ask the real GitHub. */
+    @Test fun unfinishedVersionsComeFromTheListOfUpdates() = runBlocking {
+        val asked = ArrayList<String>()
+        fun loader(list: Answer) = LogLoader(temp.root) { url, _ -> asked += url; if (url.startsWith(BuildConfig.LOG_FILES)) Answer(404, ByteArray(0)) else list }
+        val list = JSONArray().put(JSONObject().put("tag_name", "v2.8.0").put("prerelease", true)).put(JSONObject().put("tag_name", "v2.7.9").put("prerelease", false))
+        val (cache, offline) = loader(Answer(200, list.toString().toByteArray())).load("en", others = false)
+        assertFalse(offline); assertEquals(setOf("2.8.0"), cache.unfinished)
+        assertEquals(listOf(BuildConfig.UPDATE_LIST), asked.filterNot { it.startsWith(BuildConfig.LOG_FILES) })
+        assertFalse(Back.possible("2.8.0", "2.8.1", cache.unfinished)); assertTrue(Back.possible("2.7.9", "2.8.1", cache.unfinished))
+        assertEquals("without an answer the marks stay", setOf("2.8.0"), loader(Answer(403, ByteArray(0))).load("en", others = false).first.unfinished)
     }
 
     @Test fun androidsAnswerIsShown() {
