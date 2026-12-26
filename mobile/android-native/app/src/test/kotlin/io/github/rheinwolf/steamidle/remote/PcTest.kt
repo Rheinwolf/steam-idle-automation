@@ -23,6 +23,7 @@ import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
@@ -256,6 +257,25 @@ class PcTest {
         assertTrue(kid.pc.gone)
         assertTrue(boss.api.status().me!!.id == boss.pc.phone)
         boss.api.manage("leave")
+    }
+
+    @Test fun aNewNameReachesThePc() = runBlocking {
+        val boss = joined("SIA_FAKE_PC_ADMIN"); val other = joined("SIA_FAKE_PC_ADMIN")
+        suspend fun row() = boss.api.phones().first.single { it.id == other.pc.phone }
+        try {
+            assertEquals(ThisPhone.model, row().name)
+            assertEquals(Api.line(), other.pc.told)
+            Api.use(Prefs(nameMaker = true))
+            other.api.run { settle(ping(), status()) }
+            assertEquals(ThisPhone.full, row().name)
+            Api.use(Prefs(nameFrom = "own", nameOwn = "Pocket"))
+            assertTrue(other.pc.told != Api.line())
+            val id = other.pc.phone
+            other.api.run { settle(ping(), status()) }
+            assertEquals("Pocket", row().name); assertTrue(ThisPhone.model in row().facts); assertEquals(id, other.pc.phone)
+        } finally {
+            Api.use(Prefs()); other.api.manage("leave"); boss.api.manage("leave")
+        }
     }
 
     @Test fun anAdminPhoneManagesTheOthers() = runBlocking {

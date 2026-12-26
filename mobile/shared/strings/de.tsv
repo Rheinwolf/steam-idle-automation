@@ -700,6 +700,7 @@ name_title	Name dieses Geräts
 name_auto	Automatisch: Name aus den Einstellungen, sonst das Modell
 name_model	Immer das Modell
 name_own	Eigener Name
+name_maker	Hersteller vor dem Modell anzeigen
 name_hint	So steht dieses Gerät in der Liste am PC. Ein Name, der am PC vergeben wurde, geht vor.
 name_sys	Name aus den Einstellungen
 name_none	noch unbekannt

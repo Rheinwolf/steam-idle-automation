@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 2.8.4 | Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días | ✅ |
 | 2.8.5 | Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP | ✅ |
 | 2.8.6 | Alarma: cuánto falta, por qué y cómo arreglarlo | ✅ |
+| 2.8.7 | App del móvil: Los teléfonos Android muestran su modelo | ✅ |
 
 ## Comunidad
 

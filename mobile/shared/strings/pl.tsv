@@ -700,6 +700,7 @@ name_title	Nazwa tego urządzenia
 name_auto	Automatycznie: nazwa z Ustawień, a bez niej model
 name_model	Zawsze model
 name_own	Własna nazwa
+name_maker	Pokazuj producenta przed modelem
 name_hint	Tak komputer pokazuje to urządzenie. Nazwa nadana na komputerze ma pierwszeństwo.
 name_sys	Nazwa z Ustawień
 name_none	jeszcze nieznana

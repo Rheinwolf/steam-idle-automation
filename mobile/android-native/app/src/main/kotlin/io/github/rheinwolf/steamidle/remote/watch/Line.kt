@@ -69,7 +69,7 @@ class Line(
         val pc = store.pcs().firstOrNull { it.id == id }
         if (pc == null || !pc.watched) return sleep(60)
         name = pc.name
-        Api.roadMode = prefs.road
+        Api.use(prefs)
         val api = news.api(pc)
         val asked = mayWait && store.watch(id).lastSeq >= 0
         var fine = true

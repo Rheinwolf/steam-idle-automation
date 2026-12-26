@@ -601,6 +601,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(name(), "iPhone 17 Pro")
         p.nameSettings = "Pocket"; p.nameFrom = "model"
         XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameMaker = true
+        XCTAssertEqual(name(), "Apple iPhone 17 Pro")
         p.nameFrom = "own"
         XCTAssertEqual(name(), "Pocket") // nothing typed yet
         p.nameOwn = String(repeating: "x", count: 99)
@@ -609,6 +611,7 @@ final class CoreTests: XCTestCase {
         var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
         back.resetDesign()
         XCTAssertEqual([back.nameFrom, back.nameOwn, back.nameSettings], ["own", "Mine", "Pocket"])
+        XCTAssertTrue(back.nameMaker)
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"nameFrom":"x"}"#.utf8)).nameFrom, "auto")
         XCTAssertEqual(PhoneName.models["iPhone18,1"], "iPhone 17 Pro")
         XCTAssertEqual(PhoneName.models.count, PhoneName.list.split(whereSeparator: { " \n".contains($0) }).filter { $0.contains(",") }.count)

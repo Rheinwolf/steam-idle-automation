@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 2.8.4 | Chasseur de classement : comptes à rebours sobres, un deuxième objectif et le total en jours | ✅ |
 | 2.8.5 | Cocher les pannes d'internet, les revoir plus tard et voir toutes les adresses IP | ✅ |
 | 2.8.6 | Fil d'alerte : combien il manque, pourquoi, et comment réparer | ✅ |
+| 2.8.7 | App mobile : Les téléphones Android affichent leur modèle | ✅ |
 
 ## Communauté
 

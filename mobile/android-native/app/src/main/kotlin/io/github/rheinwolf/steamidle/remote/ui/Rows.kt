@@ -73,6 +73,8 @@ class RowsScope {
     }
 
     fun fact(title: String, value: String) = free { Fact(title, value) }
+    /** like [fact], for a whole sentence: beside it the [title] would have no room left */
+    fun about(title: String, text: String) = free { Column { Text(title, style = MaterialTheme.typography.titleMedium); Text(text, style = MaterialTheme.typography.bodyMedium) } }
 
     fun switch(title: String, on: Boolean, sub: String = "", set: (Boolean) -> Unit) {
         rows += { s -> SegmentedListItem(checked = on, onCheckedChange = set, shapes = s.copy(selectedShape = s.shape), colors = plain(), supportingContent = words(sub), trailingContent = { Switch(on, null) }) { Text(title) } }

@@ -466,6 +466,7 @@ steam-idle serve playtime
 | 2.8.4 | Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam | ✅ |
 | 2.8.5 | İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri | ✅ |
 | 2.8.6 | Tuzak teli: ne kadar eksik, neden ve nasıl düzelir | ✅ |
+| 2.8.7 | Telefon uygulaması: Android telefonlar modelini gösteriyor | ✅ |
 
 ## Topluluk
 

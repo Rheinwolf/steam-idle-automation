@@ -700,6 +700,7 @@ name_title	Bu cihazın adı
 name_auto	Otomatik: Ayarlar'daki ad, yoksa model
 name_model	Her zaman model
 name_own	Kendi adım
+name_maker	Modelden önce üreticiyi göster
 name_hint	Bilgisayar bu cihazı böyle listeler. Bilgisayarda verilen ad önceliklidir.
 name_sys	Ayarlar'daki ad
 name_none	henüz bilinmiyor

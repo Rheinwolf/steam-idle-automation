@@ -700,6 +700,7 @@ name_title	此裝置的名稱
 name_auto	自動：設定中的名稱，否則用型號
 name_model	一律用型號
 name_own	自訂名稱
+name_maker	在型號前顯示製造商
 name_hint	電腦會這樣顯示此裝置。在電腦上設定的名稱優先。
 name_sys	設定中的名稱
 name_none	尚未得知

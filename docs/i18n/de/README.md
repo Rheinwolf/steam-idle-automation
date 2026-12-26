@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 2.8.4 | Ranglisten-Jäger: schlichte Countdowns, ein zweites Ziel und die Gesamtzeit in Tagen | ✅ |
 | 2.8.5 | Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen | ✅ |
 | 2.8.6 | Stolperdraht: wie viel fehlt, warum, und was hilft | ✅ |
+| 2.8.7 | Handy-App: Android-Handys zeigen ihr Modell | ✅ |
 
 ## Community
 

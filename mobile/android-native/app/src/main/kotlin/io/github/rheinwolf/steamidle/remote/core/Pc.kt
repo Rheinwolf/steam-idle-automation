@@ -21,6 +21,8 @@ data class Pc(
     val gone: Boolean = false,
     /** What the PC said about [relay] when it was fetched; when that changes, it is fetched again. */
     val road: String = "",
+    /** How this phone introduced itself there ([Api.line]); when that changes, it does so again. */
+    val told: String = "",
 ) {
     /** The user wants to hear of it, and it would answer. */
     val watched get() = notify && !gone
@@ -36,14 +38,14 @@ data class Pc(
         .put("id", id).put("host", host).put("port", port).put("token", token).put("name", name).put("app", app).put("os", os)
         .put("version", version).put("notify", notify).put("fp", fp).put("secret", secret)
         .put("offlineAlarm", offlineAlarm).put("offlineMinutes", offlineMinutes).putOpt("relay", relay?.json())
-        .put("key", key).put("phone", phone).put("gone", gone).put("road", road)
+        .put("key", key).put("phone", phone).put("gone", gone).put("road", road).put("told", told)
 
     companion object {
         fun of(j: JSONObject) = Pc(
             j.text("id"), j.text("host"), j.optInt("port", Pairing.PORT), j.text("token"), j.text("name").ifEmpty { j.text("host") },
             j.text("app"), j.text("os"), j.text("version"), j.optBoolean("notify", true), j.text("fp"), j.text("secret"),
             j.optBoolean("offlineAlarm", true), j.optInt("offlineMinutes", 30).coerceIn(15, 24 * 60), RelayWay.of(j.optJSONObject("relay")),
-            j.text("key"), j.text("phone"), j.optBoolean("gone"), j.text("road"),
+            j.text("key"), j.text("phone"), j.optBoolean("gone"), j.text("road"), j.text("told"),
         )
     }
 }
