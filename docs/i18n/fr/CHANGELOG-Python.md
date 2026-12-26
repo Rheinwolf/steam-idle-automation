@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.5] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
+
 ## [2.9.4] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -37,6 +37,8 @@ data class Prefs(
     /** The messenger. [chatNote]: `off`, `some`, `name` or `full`; [chatSecret] and [chatBurn] are what a new message starts with. */
     val chatNote: String = "name", val chatReceipts: Boolean = true, val chatSecret: Boolean = false, val chatBurn: Int = 0,
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
+    /** what this phone has in common with the devices that share their messenger settings (v2.9.5) */
+    val chatSyncWhat: Set<String> = chatShared,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
     /** the last outage of each PC that was marked as read here (v2.8.5) */
@@ -64,11 +66,35 @@ data class Prefs(
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted)
         .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
-        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots)
+        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted()))
         .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
+
+    /** The messenger settings as they travel to the other devices, see [Circle]. */
+    fun shared(): Map<String, String> {
+        fun x(on: Boolean) = if (on) "1" else "0"
+        return mapOf("note" to chatNote, "receipts" to x(chatReceipts), "secret" to x(chatSecret), "burn" to "$chatBurn", "keep" to "$chatKeepDays", "keys" to "$chatKeyDays", "shots" to x(chatShots))
+    }
+
+    /** With the shared values of [other], without those in [but]. */
+    fun sharing(other: Prefs, but: Set<String> = emptySet()) = other.shared().entries.fold(this) { p, (name, text) -> if (name in but) p else p.with(name, text) ?: p }
+
+    /** With a value another device has set. null: only a newer version knows what that is. */
+    fun with(name: String, text: String): Prefs? {
+        val on = when (text) { "1" -> true; "0" -> false; else -> null }; val n = text.toIntOrNull()?.takeIf { "$it" == text }
+        return when (name) {
+            "note" -> if (text in chatNotes) copy(chatNote = text) else null
+            "receipts" -> on?.let { copy(chatReceipts = it) }
+            "secret" -> on?.let { copy(chatSecret = it) }
+            "shots" -> on?.let { copy(chatShots = it) }
+            "burn" -> n?.takeIf { it in ChatClient.BURN }?.let { copy(chatBurn = it) }
+            "keep" -> n?.takeIf { it in chatKeeps }?.let { copy(chatKeepDays = it) }
+            "keys" -> n?.takeIf { it in ChatClient.KEY_DAYS }?.let { copy(chatKeyDays = it) }
+            else -> null
+        }
+    }
 
     /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
     fun startPc(ids: List<String>): String? {
@@ -93,6 +119,7 @@ data class Prefs(
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
         val chatKeeps = listOf(0, 1, 7, 30, 90, 365)
+        val chatShared = linkedSetOf("note", "receipts", "secret", "burn", "keep", "keys", "shots", Circle.GROUPS)
         val logChoices = listOf(100, 200, 500, 1000, 2000, 5000, 0)
         val logPaces = listOf(0, 3, 5, 15, -1)
         /** Until v2.7.3 it was any number from 20 to 1000. */
@@ -127,6 +154,7 @@ data class Prefs(
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
+                chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()) else chatShared,
                 netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),

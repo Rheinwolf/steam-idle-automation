@@ -431,6 +431,7 @@ private class DemoOffice(private val now: () -> Long) {
         val from = mine; val d = devices[who]
         if (from == null || d == null) return "unknown"
         val c = try { ChatLetters.unseal(d.sign, listOf(d.letter), from.s, letter) } catch (_: LetterError) { return "letter" }
+        if (c.text("k") == "sync" && c.optBoolean("on")) put(who, d, from, c.put("m", JSONObject().put(who, ChatLetters.signPublic(d.sign))).put("to", JSONArray())) // they all agree at once
         if (c.text("k") != "text") return ""
         put(who, d, from, j("k" to "read", "c" to c.text("c"), "ids" to listOf(c.text("i"))))
         put(who, d, from, j(

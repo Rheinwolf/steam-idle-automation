@@ -195,7 +195,15 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
 - Les clés des lettres sont remplacées régulièrement puis jetées. Ce que quelqu'un enregistre aujourd'hui ne s'ouvre plus quelques semaines plus tard, même avec un appareil volé.
 - Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
+- Avec les mêmes réglages partout, les appareils participants s'échangent leurs réglages, scellés comme chaque message. Aucun ne participe sans votre accord sur l'appareil même. Un participant peut aussi modifier les réglages des autres, par exemple quand les anciens messages sont supprimés.
 - Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+
+**Messagerie : les mêmes réglages sur tous les appareils (2.9.5)**
+
+- **Un interrupteur, et tous les appareils sont d'accord :** activez « Mêmes réglages sur tous les appareils » dans les réglages de la messagerie. Ce que vous changez sur un appareil, par exemple la durée de conservation des messages, change aussi sur le PC et sur chaque téléphone participant, pour les discussions à deux comme pour les groupes.
+- **Une seule question, puis plus jamais :** chaque autre appareil pose la question une fois, et rien n'y change avant votre oui. Ensuite tout se fait tout seul, même en déplacement. Un appareil éteint rattrape son retard dès qu'il est de nouveau en ligne.
+- **Les groupes aussi :** vous pouvez renommer un groupe et changer ses membres depuis chaque appareil participant, pas seulement depuis celui qui l'a créé.
+- **Vous décidez de ce qui est partagé :** sous « Ce que cet appareil partage avec les autres », chaque appareil peut garder certains réglages pour lui ou se retirer à tout moment. Les réglages voyagent scellés comme chaque message. Tous les appareils ont besoin de cette version.
 
 ## App iPhone avec Liquid Glass (1.4.2)
 

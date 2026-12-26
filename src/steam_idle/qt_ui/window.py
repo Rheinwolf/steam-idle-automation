@@ -559,6 +559,8 @@ class MainWindow(FluentWindow):
                 self.mode_items[mode].setText(text)
 
     def _chat_news(self, news: int) -> None:
+        if self.pages.made("settings") is not None:
+            self.settings_page.sync()               # another device may have changed something here
         unread = self.live.engine.chat.unread()
         self.chat_item.setText(self.t("ch_title") + (f" · {unread}" if unread else ""))
         if news and self.settings.chat_sound and time.monotonic() - self._beeped > 2:

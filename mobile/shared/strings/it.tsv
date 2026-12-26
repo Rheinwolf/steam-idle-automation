@@ -531,77 +531,6 @@ live_update	Avanzamento in diretta
 live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
 wallpaper	Colori dallo sfondo
 scheme_system	Come il telefono
-ch_title	Messenger
-ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
-ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
-ch_no_msgs	Ancora niente. Di' qualcosa di storico.
-ch_input	Messaggio
-ch_send	Invia
-ch_secret	Top secret
-ch_covered	Top secret. Tocca per leggere.
-ch_burn	Autodistruzione
-ch_burn_0	Mai
-ch_burn_10	10 secondi
-ch_burn_60	1 minuto
-ch_burn_3600	1 ora
-ch_burn_86400	1 giorno
-ch_day_7	7 giorni
-ch_day_14	14 giorni
-ch_day_30	30 giorni
-ch_day_90	90 giorni
-ch_day_365	1 anno
-ch_waiting	In attesa
-ch_sent	Inviato
-ch_failed	Non consegnato
-ch_read	Letto
-ch_group_new	Nuovo gruppo
-ch_group_name	Nome del gruppo
-ch_group_edit	Modifica gruppo
-ch_group_left	Non fai più parte di questo gruppo.
-ch_group_owner	Solo il dispositivo che ha creato il gruppo può modificarlo.
-ch_delete_chat	Elimina chat
-ch_delete_chat_ask	Eliminare questa chat su questo dispositivo? Gli altri tengono la loro. Così esci da un gruppo.
-ch_delete_msg	Elimina messaggio
-ch_delete_msg_ask	Eliminare questo messaggio? Se è tuo, sparisce anche dagli altri.
-ch_copy	Copia
-ch_you	Tu
-ch_gone	Questo dispositivo non è più associato. Puoi ancora leggere la chat.
-ch_no_rights	Il PC non permette a questo telefono di scrivere.
-ch_number	Numero di sicurezza
-ch_number_hint	Confronta queste cifre sui due dispositivi. Se sono uguali, nessuno sta in mezzo.
-ch_number_same	I numeri sono uguali
-ch_unchecked	Cifrato, numero non ancora confrontato
-ch_checked	Cifrato e confrontato
-ch_key_new	%1$s mostra una nuova chiave. Dopo una reinstallazione è normale, altrimenti è sospetto. Nulla parte finché non accetti.
-ch_key_accept	Accetta la nuova chiave
-ch_safe	Cosa è protetto
-ch_safe_1	Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo.
-ch_safe_2	Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
-ch_safe_3	Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
-ch_safe_4	Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
-ch_safe_5	Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
-ch_off_pc	Il messenger è disattivato sul PC.
-ch_missing	Il PC non offre il messenger. Serve la versione 2.5.8 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
-ch_note_one	Nuovo messaggio
-ch_note_from	Nuovo messaggio da %1$s
-ch_note_many	Nuovi messaggi: %1$s
-ch_wipe	Distruggi tutti i messaggi
-ch_wipe_ask	Eliminare tutti i messaggi su questo dispositivo? Non si torna indietro, nemmeno per le spie.
-ch_earlier	Messaggi precedenti
-chat_note	Notifica per i nuovi messaggi
-chat_note_off	Nessuna
-chat_note_some	Solo che ce n'è uno
-chat_note_name	Chi scrive
-chat_note_full	Anche il testo
-chat_receipts	Mostra agli altri cosa ho letto
-chat_secret	Copri i nuovi messaggi (top secret)
-chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
-chat_key_days	Nuova chiave delle lettere dopo
-chat_keep_days	Elimina i messaggi su questo dispositivo dopo
-ch_day_1	1 giorno
-ch_shut	Il portachiavi al momento non consegna la chiave delle tue chat. Sblocca l'iPhone e riapri l'app. Non si è perso nulla.
-chat_shots	Niente screenshot delle chat
-chat_shade	Copri le chat nel selettore delle app
 boom_name	Modalità autodistruzione
 boom_warning	ATTENZIONE! Questa modalità avvia TUTTA LA TUA LIBRERIA CONTEMPORANEAMENTE!! (Per te: %1$s app)
 boom_text	Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare.
@@ -766,6 +695,99 @@ fleet_add_minutes	Validità (minuti)
 fleet_add_count	Telefoni ammessi
 fleet_add_go	Crea codice QR
 fleet_add_send	Invia link
+d_places	Prossime posizioni
+d_place_up	▲ %1$s dal %2$s
+d_place_down	▼ %1$s dal %2$s
+d_place_same	invariato dal %1$s
+d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
+d_place_measured	Calcolato dalla tua salita reale dal %1$s.
+d_area_country	Paese
+d_area_region	Regione
+d_area_world	Mondo
+ch_title	Messenger
+ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
+ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
+ch_no_msgs	Ancora niente. Di' qualcosa di storico.
+ch_input	Messaggio
+ch_send	Invia
+ch_secret	Top secret
+ch_covered	Top secret. Tocca per leggere.
+ch_burn	Autodistruzione
+ch_burn_0	Mai
+ch_burn_10	10 secondi
+ch_burn_60	1 minuto
+ch_burn_3600	1 ora
+ch_burn_86400	1 giorno
+ch_day_7	7 giorni
+ch_day_14	14 giorni
+ch_day_30	30 giorni
+ch_day_90	90 giorni
+ch_day_365	1 anno
+ch_waiting	In attesa
+ch_sent	Inviato
+ch_failed	Non consegnato
+ch_read	Letto
+ch_group_new	Nuovo gruppo
+ch_group_name	Nome del gruppo
+ch_group_edit	Modifica gruppo
+ch_group_left	Non fai più parte di questo gruppo.
+ch_group_owner	Può modificare il gruppo solo il dispositivo che lo ha creato, o uno che condivide con esso le stesse impostazioni.
+ch_delete_chat	Elimina chat
+ch_delete_chat_ask	Eliminare questa chat su questo dispositivo? Gli altri tengono la loro. Così esci da un gruppo.
+ch_delete_msg	Elimina messaggio
+ch_delete_msg_ask	Eliminare questo messaggio? Se è tuo, sparisce anche dagli altri.
+ch_copy	Copia
+ch_you	Tu
+ch_gone	Questo dispositivo non è più associato. Puoi ancora leggere la chat.
+ch_no_rights	Il PC non permette a questo telefono di scrivere.
+ch_number	Numero di sicurezza
+ch_number_hint	Confronta queste cifre sui due dispositivi. Se sono uguali, nessuno sta in mezzo.
+ch_number_same	I numeri sono uguali
+ch_unchecked	Cifrato, numero non ancora confrontato
+ch_checked	Cifrato e confrontato
+ch_key_new	%1$s mostra una nuova chiave. Dopo una reinstallazione è normale, altrimenti è sospetto. Nulla parte finché non accetti.
+ch_key_accept	Accetta la nuova chiave
+ch_safe	Cosa è protetto
+ch_safe_1	Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo.
+ch_safe_2	Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
+ch_safe_3	Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
+ch_safe_4	Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
+ch_safe_5	Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+ch_off_pc	Il messenger è disattivato sul PC.
+ch_missing	Il PC non offre il messenger. Serve la versione 2.5.8 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
+ch_note_one	Nuovo messaggio
+ch_note_from	Nuovo messaggio da %1$s
+ch_note_many	Nuovi messaggi: %1$s
+ch_wipe	Distruggi tutti i messaggi
+ch_wipe_ask	Eliminare tutti i messaggi su questo dispositivo? Non si torna indietro, nemmeno per le spie.
+ch_earlier	Messaggi precedenti
+chat_note	Notifica per i nuovi messaggi
+chat_note_off	Nessuna
+chat_note_some	Solo che ce n'è uno
+chat_note_name	Chi scrive
+chat_note_full	Anche il testo
+chat_receipts	Mostra agli altri cosa ho letto
+chat_secret	Copri i nuovi messaggi (top secret)
+chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
+chat_key_days	Nuova chiave delle lettere dopo
+chat_keep_days	Elimina i messaggi su questo dispositivo dopo
+ch_sync	Stesse impostazioni su tutti i dispositivi
+ch_sync_hint	Se cambi qui un'impostazione del messenger, cambia anche sugli altri. Ogni dispositivo ti chiede una volta se può partecipare. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 2.9.5 ovunque.
+ch_sync_ask	“%1$s” vuole che il messenger abbia le stesse impostazioni su tutti i dispositivi. Partecipare con questo dispositivo? Le impostazioni qui possono cambiare.
+ch_sync_yes	Partecipa
+ch_sync_no	No, grazie
+ch_sync_in	Partecipa
+ch_sync_wait	Attende la tua conferma su quel dispositivo
+ch_sync_out	Non partecipa
+ch_sync_invite	Chiedi
+chat_sync_what	Cosa condivide questo dispositivo con gli altri
+ch_sync_groups	Modificare i gruppi da ogni dispositivo
+ch_sync_sent	La modifica va a “%1$s”, dove è stato creato il gruppo, e vale appena quel dispositivo la riceve.
+ch_safe_6	Con le stesse impostazioni ovunque, i dispositivi che partecipano si comunicano le impostazioni, sigillate come ogni messaggio. Nessuno partecipa senza un sì sul dispositivo stesso. Chi partecipa può anche cambiare le impostazioni degli altri, per esempio quando si eliminano i vecchi messaggi.
+ch_day_1	1 giorno
+ch_shut	Il portachiavi al momento non consegna la chiave delle tue chat. Sblocca l'iPhone e riapri l'app. Non si è perso nulla.
+chat_shots	Niente screenshot delle chat
+chat_shade	Copri le chat nel selettore delle app
 net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
 net_state_offline	Senza internet da %s. I giochi continuano.
 net_good	Il PC era offline, ma va tutto bene
@@ -821,15 +843,6 @@ net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
 net_old_pc	Per questo il programma per PC deve essere v2.8.5 o successivo.
-d_places	Prossime posizioni
-d_place_up	▲ %1$s dal %2$s
-d_place_down	▼ %1$s dal %2$s
-d_place_same	invariato dal %1$s
-d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
-d_place_measured	Calcolato dalla tua salita reale dal %1$s.
-d_area_country	Paese
-d_area_region	Regione
-d_area_world	Mondo
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -23,6 +23,13 @@ CHOICES: dict[str, tuple[Any, tuple]] = {   # recommended, allowed
 }
 
 
+# v2.9.5: what all devices can have in common, by the name it has in the letters (docs/REMOTE_API.md)
+SHARED = {"note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn",
+          "keep": "chat_keep_days", "keys": "chat_key_days"}
+GROUPS = "groups"               # names and members of the groups
+WHAT = (*SHARED, GROUPS)
+
+
 def options_from(source: Any) -> dict[str, Any]:
     """All ``chat_*`` settings, checked. ``source`` = Settings or a dict."""
     def get(key: str, default: Any) -> Any:
@@ -35,7 +42,22 @@ def options_from(source: Any) -> dict[str, Any]:
     for key, (best, allowed) in CHOICES.items():
         value = get(key, best)
         out[key] = value if type(value) is type(best) and value in allowed else best
+    what = get("chat_sync_what", list(WHAT))
+    out["chat_sync_what"] = [k for k in WHAT if k in what] if isinstance(what, (list, tuple)) else list(WHAT)
     return out
+
+
+def shared_from(options: dict[str, Any]) -> dict[str, str]:
+    """The common settings as they travel: "1", "60", "name"."""
+    return {k: str(int(options[key])) if key in SWITCHES or type(options[key]) is int else options[key] for k, key in SHARED.items()}
+
+
+def shared_to(name: str, text: str) -> dict[str, Any]:
+    """What to set here for a common value; nothing for one this version does not know."""
+    key = SHARED.get(name, "")
+    if key in SWITCHES:
+        return {key: text == "1"} if text in ("0", "1") else {}
+    return next(({key: x} for x in CHOICES.get(key, (None, ()))[1] if str(x) == text), {})
 
 
 def rules(options: dict[str, Any]) -> dict[str, Any]:

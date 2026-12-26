@@ -170,7 +170,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat = ChatDesk(
             lambda: self.settings, lambda: self.t, rows=self.phones.rows, folder=lambda: cfg.DATA_DIR, post=self.post,
             feed=lambda: self._remote.feed if self._remote is not None else None,
-            changed=lambda news: self._emit("chat", news), desktop=lambda *note: self._emit("event_note", note))
+            changed=lambda news: self._emit("chat", news), desktop=lambda *note: self._emit("event_note", note), store=self._store)
         self.phones.on_out.append(self.chat.signed_out)
         self.phones.on_out.append(lambda gone: self.net_history.forget_phones(gone))
         self.net_history = net_history.NetHistory(
@@ -249,6 +249,7 @@ class Engine(BoomMixin, RankMixin):
         self._sync_servers()
         self.phone_push.options_changed()
         self.outlets.options_changed()
+        self.chat.wake()
 
     def _store(self, **values: Any) -> None:
         """Save single settings without writing this run's overrides into config.json."""

@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Nuevo – Mensajería: los mismos ajustes en todos los dispositivos
+- **Un interruptor y todos los dispositivos de acuerdo:** activa «Mismos ajustes en todos los dispositivos» en los ajustes de la mensajería. Si cambias algo en un dispositivo, por ejemplo cuánto tiempo se guardan los mensajes, también cambia en el PC y en cada móvil que participe, tanto en chats de dos como en grupos.
+- **Se pregunta una vez y nunca más:** cada uno de los demás dispositivos muestra la pregunta una vez, y allí no cambia nada antes de tu sí. Después funciona solo, también fuera de casa. Un dispositivo que estaba apagado se pone al día en cuanto vuelve a tener conexión.
+- **También los grupos:** puedes cambiar el nombre de un grupo y quién está en él desde cada dispositivo que participe, no solo desde el que lo creó.
+- **Tú decides qué se comparte:** en «Lo que este dispositivo comparte con los demás» cada dispositivo puede reservarse ajustes sueltos o dejar de participar cuando quieras. Los ajustes viajan sellados como cada mensaje. Todos los dispositivos necesitan esta versión.
+
 ## [2.9.4] – 2026-12-26
 
 ### Nuevo – Lista de móviles: ¿de cuándo es la actualización de seguridad de Android?

@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [2.9.5] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
+
 ## [2.9.4] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

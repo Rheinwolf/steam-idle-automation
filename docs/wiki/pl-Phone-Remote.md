@@ -195,7 +195,15 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
 - Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
 - Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
+- Przy tych samych ustawieniach wszędzie urządzenia biorące udział przekazują sobie ustawienia, zapieczętowane jak każda wiadomość. Żadne nie dołącza bez zgody na nim samym. Kto bierze udział, może też zmienić ustawienia pozostałych, na przykład kiedy usuwane są stare wiadomości.
 - Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+
+**Komunikator: te same ustawienia na wszystkich urządzeniach (2.9.5)**
+
+- **Jeden przełącznik i wszystkie urządzenia są zgodne:** włącz „Te same ustawienia na wszystkich urządzeniach” w ustawieniach komunikatora. Zmiana na jednym urządzeniu, na przykład jak długo zostają wiadomości, pojawia się też na komputerze i na każdym telefonie, który bierze udział, w czatach we dwoje i w grupach.
+- **Jedno pytanie i nigdy więcej:** każde inne urządzenie pyta raz i nic się tam nie zmienia, dopóki nie powiesz „tak”. Potem wszystko działa samo, także poza domem. Urządzenie, które było wyłączone, nadrabia zmiany, gdy tylko znów jest w sieci.
+- **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
+- **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
 
 ## Aplikacja na iPhone'a z Liquid Glass (1.4.2)
 

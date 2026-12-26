@@ -38,6 +38,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge as Count
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
@@ -87,8 +88,13 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatState
+import io.github.rheinwolf.steamidle.remote.core.Circle
 import io.github.rheinwolf.steamidle.remote.core.Msg
+import io.github.rheinwolf.steamidle.remote.core.Part
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.asking
+import io.github.rheinwolf.steamidle.remote.core.canChange
+import io.github.rheinwolf.steamidle.remote.core.circleRows
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
 
@@ -122,6 +128,7 @@ fun ChatsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         val problem = m.chatError.ifEmpty { if (m.ping != null && !m.has("chat")) t("ch_missing") else "" }
         if (problem.isNotEmpty()) item { Rows { note(problem, warn = true) } }
+        s.asking.firstOrNull()?.let { who -> item(key = "ask") { SyncAsk(m, s, who) } }
         val order = s.order
         if (order.isEmpty()) item {
             Column(Modifier.fillMaxWidth().padding(32.dp), Arrangement.spacedBy(20.dp), Alignment.CenterHorizontally) {
@@ -194,7 +201,10 @@ fun TalkPage(m: AppModel, id: String, back: () -> Unit, banner: @Composable () -
         )
     }
     if (number.isNotEmpty()) NumberDialog(m, chat, s, number) { number = "" }
-    if (editing && talk != null) GroupDialog(t("ch_group_edit"), s, talk.name, talk.members.keys, { editing = false }) { name, who -> editing = false; m.talk { it.setGroup(id, name, who) } }
+    if (editing && talk != null) GroupDialog(t("ch_group_edit"), s, talk.name, talk.members.keys, { editing = false }, talk.owner) { name, who ->
+        editing = false; m.talk { it.setGroup(id, name, who) }
+        if (talk.owner != s.me) m.message = t("ch_sync_sent", s.title(talk.owner))
+    }
 
     val inside = if (group) talk?.members.orEmpty().keys.filter { it != s.me } else listOf(id)
     val suspect = inside.firstOrNull { s.people[it]?.new != null }
@@ -211,7 +221,7 @@ fun TalkPage(m: AppModel, id: String, back: () -> Unit, banner: @Composable () -
             navigationIcon = { FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) } },
             actions = {
                 if (!group && person != null) IconButton({ number = id }) { Sym(R.drawable.ic_verified_user, label = t("ch_number")) }
-                if (group && talk?.owner == s.me && talk.out.not()) IconButton({ editing = true }) { Sym(R.drawable.ic_edit, label = t("ch_group_edit")) }
+                if (group && s.canChange(id)) IconButton({ editing = true }) { Sym(R.drawable.ic_edit, label = t("ch_group_edit")) }
                 if (talk != null) IconButton({ ask = Sure(t("ch_delete_chat"), t("ch_delete_chat_ask")) { back(); m.talk { it.forget(id) } } }) { Sym(R.drawable.ic_delete, label = t("ch_delete_chat")) }
             },
         )
@@ -355,7 +365,7 @@ private fun NumberDialog(m: AppModel, chat: ChatClient, s: ChatState, who: Strin
 }
 
 @Composable
-private fun GroupDialog(title: String, s: ChatState, old: String, inside: Set<String>, close: () -> Unit, done: (String, List<String>) -> Unit) {
+private fun GroupDialog(title: String, s: ChatState, old: String, inside: Set<String>, close: () -> Unit, owner: String = "", done: (String, List<String>) -> Unit) {
     var name by remember { mutableStateOf(old) }
     var who by remember { mutableStateOf(inside - s.me) }
     AlertDialog(
@@ -365,7 +375,8 @@ private fun GroupDialog(title: String, s: ChatState, old: String, inside: Set<St
                 OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), label = { Text(t("ch_group_name")) }, singleLine = true)
                 s.people.filter { it.value.canGet }.forEach { (id, p) ->
                     fun turn() { who = if (id in who) who - id else who + id }
-                    Row(Modifier.fillMaxWidth().combinedClickable(onClick = ::turn), verticalAlignment = Alignment.CenterVertically) { Checkbox(id in who, { turn() }); Text(p.name) }
+                    val free = id != owner // without the one who made it there is no group
+                    Row(Modifier.fillMaxWidth().combinedClickable(free, onClick = ::turn), verticalAlignment = Alignment.CenterVertically) { Checkbox(id in who || !free, { turn() }, enabled = free); Text(p.name) }
                 }
             }
         },
@@ -374,10 +385,53 @@ private fun GroupDialog(title: String, s: ChatState, old: String, inside: Set<St
     )
 }
 
+/** Another device wants to have the same settings everywhere: yes or no. */
+@Composable
+private fun SyncAsk(m: AppModel, s: ChatState, who: String) = Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.tertiaryContainer) {
+    Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
+        Text(t("ch_sync_ask", s.title(who)), style = MaterialTheme.typography.bodyLarge)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ m.talk { it.joinSync(who) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_yes")) }
+            TextButton({ m.talk { it.refuseSync(who) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_no")) }
+        }
+    }
+}
+
+/** The switch for the same settings on every device, who takes part, and what is shared. */
+@Composable
+private fun SyncSettings(m: AppModel, chat: ChatClient, p: Prefs, put: (Prefs) -> Unit) {
+    val s by chat.state.collectAsState()
+    var more by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        s.asking.firstOrNull()?.let { SyncAsk(m, s, it) }
+        Rows {
+            switch(t("ch_sync"), s.sync.on, t("ch_sync_hint")) { on -> m.talk { if (on) it.startSync() else it.stopSync() } }
+            if (s.sync.on) {
+                for ((who, part) in s.circleRows) free {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(s.title(who), style = MaterialTheme.typography.bodyLarge)
+                            Text(t(when (part) { Part.In -> "ch_sync_in"; Part.Waits -> "ch_sync_wait"; Part.Left -> "ch_sync_out" }), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (part != Part.In && s.canWrite(who)) TextButton({ m.talk { it.inviteSync(who) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_invite")) }
+                    }
+                }
+                row(t("chat_sync_what"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
+                if (more) for (name in Prefs.chatShared) switch(t(SYNC_NAMES.getValue(name)), name in p.chatSyncWhat) { on -> put(p.copy(chatSyncWhat = if (on) p.chatSyncWhat + name else p.chatSyncWhat - name)) }
+            }
+        }
+    }
+}
+
+private val SYNC_NAMES = mapOf(
+    "note" to "chat_note", "receipts" to "chat_receipts", "secret" to "chat_secret", "burn" to "chat_burn", "keep" to "chat_keep_days", "keys" to "chat_key_days",
+    "shots" to "chat_shots", Circle.GROUPS to "ch_sync_groups",
+)
+
 /** What is protected, and what is not. */
 @Composable
 fun ChatSafePage(padding: PaddingValues) = LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
-    item { Rows { for (i in 1..5) free { Text(t("ch_safe_$i"), style = MaterialTheme.typography.bodyLarge) } } }
+    item { Rows { for (i in listOf(1, 2, 3, 4, 6, 5)) free { Text(t("ch_safe_$i"), style = MaterialTheme.typography.bodyLarge) } } }
 }
 
 @Composable
@@ -402,6 +456,7 @@ fun ChatSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
                 switch(t("chat_shots"), p.chatShots) { put(p.copy(chatShots = it)) }
             }
         }
+        m.chat?.takeIf { m.chatOn }?.let { item { SyncSettings(m, it, p, ::put) } }
         item {
             Rows {
                 row(t("ch_safe"), icon = R.drawable.ic_verified_user) { open(Page.ChatSafe) }

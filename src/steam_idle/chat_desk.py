@@ -64,14 +64,17 @@ class SealedFile:
 
 class ChatDesk:
     """``rows()`` = the paired phones; ``feed()`` = the event list of the running server or None;
-    ``changed(news)`` tells the window that something moved, ``desktop(title, text)`` shows a notification."""
+    ``changed(news)`` tells the window that something moved, ``desktop(title, text)`` shows a notification,
+    ``store(**settings)`` saves what another device has changed (:mod:`chat_sync`)."""
 
     def __init__(self, settings: Callable[[], Any], tr: Callable[[], Callable[..., str]], *,
                  rows: Callable[[], Iterable[dict]], feed: Callable[[], Any], folder: Callable[[], Path],
                  post: Callable[[Callable[[], None]], None], changed: Callable[[int], None] = lambda _n: None,
                  desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  key: Callable[[], Optional[bytes]] = secret_box._key,
+                 store: Callable[..., None] = lambda **_values: None,
                  clock: Callable[[], float] = time.time) -> None:
+        self._store = store
         self._settings, self._tr, self._rows, self._feed, self._post = settings, tr, rows, feed, post
         self._changed, self._desktop, self._key, self._clock = changed, desktop, key, clock
         self.lock = threading.RLock()
@@ -82,6 +85,7 @@ class ChatDesk:
         self.watched = ""               # the chat somebody is looking at right now
         self._waking = threading.Event()
         self._clean_at = 0.0
+        self._asked: set[str] = set()   # offers of the same settings the user was told about
         self._untold: list[dict] = []   # came right after the last notification
         self._told_at = 0.0
         self._refused = ""              # "" | "library" | "key" | "busy"
@@ -135,6 +139,25 @@ class ChatDesk:
     def _take_options(self, client: Any) -> None:
         o = self.options()
         client.receipts, client.key_days, client.keep_days = o["chat_receipts"], o["chat_key_days"], o["chat_keep_days"]
+        what = o["chat_sync_what"]
+        client.circle.own(chat_options.shared_from(o), [k for k in chat_options.SHARED if k not in what], chat_options.GROUPS in what)
+
+    def _share(self) -> bool:
+        """Sets here what another device has changed. True = something was."""
+        circle, new = self.client.circle, {}
+        now = chat_options.shared_from(self.options())
+        for name, text in circle.wanted().items():
+            if now[name] == circle.s["mine"][name]:     # else the user has just changed it here, and that is later
+                known = chat_options.shared_to(name, text)
+                if known:                               # else a newer version knows what that is
+                    new.update(known)
+                    circle.took(name, text)
+        if new:
+            self._store(**new)
+            self._take_options(self.client)
+            self.client.tidy()
+            self._keep_mine()
+        return bool(new)
 
     def _keep_letters(self, state: dict) -> None:
         self._letters.write(state)
@@ -190,6 +213,8 @@ class ChatDesk:
                 news = self.client.sync(self.office.of(PC), self._keep_mine)
                 if self.watched and self.client.read(self.watched):
                     self.client.sync(self.office.of(PC), self._keep_mine)
+                self._share()
+                asks = {who: self.client.people[who]["name"] for who in self.client.circle.asking()}
         except OSError as exc:
             dlog_warn("messenger", f"cannot save: {type(exc).__name__}")
             return
@@ -197,6 +222,10 @@ class ChatDesk:
             dlog_debug("messenger", f"{len(news)} new message(s)")
         fresh = [m for m in news if m["chat"] != self.watched]
         self._changed(len(fresh))
+        for who in asks.keys() - self._asked:
+            if self.options()["chat_note"] != "off":
+                self._desktop(self._tr()("ch_title"), self._tr()("ch_sync_ask", name=asks[who]))
+        self._asked = set(asks)
         self._untold += fresh
         self._tell_soon()
 
@@ -261,6 +290,7 @@ class ChatDesk:
     def do(self, work: Callable[[Any], Any]) -> Any:
         """``work(client)`` changes something, then the letters go out. Any thread."""
         with self.lock:
+            self._take_options(self.client)
             out = work(self.client)
         self.wake()
         return out

@@ -836,6 +836,8 @@ class Settings:
     chat_keep_days: int = 0               # delete older messages here: 0 = never, 1, 7, 30, 90, 365
     chat_days: int = 14                   # so long letters wait for their reader: 1, 7, 14, 30
     chat_key_days: int = 7                # a new letter key every 1, 7 or 30 days
+    # v2.9.5 what this PC has in common with the other devices, once the user has switched that on (see chat_sync.py)
+    chat_sync_what: list[str] = field(default_factory=lambda: ["note", "receipts", "secret", "burn", "keep", "keys", "groups"])
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766

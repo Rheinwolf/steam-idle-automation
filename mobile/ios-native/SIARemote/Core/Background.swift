@@ -89,10 +89,14 @@ enum Background {
         if rang { quiet.remove(pc.id) }
         guard rang || !chat.state.out.isEmpty || !quiet.contains(pc.id) else { return }
         do {
+            let asked = chat.state.asking
             let news = try await chat.sync(ChatLine(api: api))
             quiet.insert(pc.id)
+            ChatVault.shared.follow(pc.id)
+            let note = ChatVault.shared.fresh?.chatNote ?? prefs.chatNote // another device may have changed it just now
             let looking = UIApplication.shared.applicationState == .active ? AppModel.looking : ""
-            let notes = ChatNote.of(chat.state, news.filter { looking != "\(pc.id)|\($0.chat)" }, prefs.chatNote)
+            var notes = ChatNote.of(chat.state, news.filter { looking != "\(pc.id)|\($0.chat)" }, note)
+            if note != "off", let who = chat.state.asking.first(where: { !asked.contains($0) }) { notes.append(.ask(chat.state, who, note)) }
             var place = place
             for n in notes {
                 await notify(title: n.title, body: n.text, id: place ?? "\(pc.id)-chat-\(n.chat)", route: (n.chat.isEmpty ? Route.chats : .talk(id: n.chat)).url.absoluteString + "?pc=\(pc.id)")

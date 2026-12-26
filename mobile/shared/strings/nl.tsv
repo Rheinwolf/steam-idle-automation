@@ -531,77 +531,6 @@ live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
-ch_title	Messenger
-ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
-ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
-ch_no_msgs	Nog niets. Zeg iets historisch.
-ch_input	Bericht
-ch_send	Versturen
-ch_secret	Topgeheim
-ch_covered	Topgeheim. Tik om te lezen.
-ch_burn	Zelfvernietiging
-ch_burn_0	Nooit
-ch_burn_10	10 seconden
-ch_burn_60	1 minuut
-ch_burn_3600	1 uur
-ch_burn_86400	1 dag
-ch_day_7	7 dagen
-ch_day_14	14 dagen
-ch_day_30	30 dagen
-ch_day_90	90 dagen
-ch_day_365	1 jaar
-ch_waiting	Wacht
-ch_sent	Verstuurd
-ch_failed	Niet bezorgd
-ch_read	Gelezen
-ch_group_new	Nieuwe groep
-ch_group_name	Naam van de groep
-ch_group_edit	Groep bewerken
-ch_group_left	Je zit niet meer in deze groep.
-ch_group_owner	Alleen het apparaat dat de groep maakte, kan hem wijzigen.
-ch_delete_chat	Chat verwijderen
-ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
-ch_delete_msg	Bericht verwijderen
-ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
-ch_copy	Kopiëren
-ch_you	Jij
-ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
-ch_no_rights	De pc laat deze telefoon niet schrijven.
-ch_number	Veiligheidsnummer
-ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
-ch_number_same	De nummers zijn gelijk
-ch_unchecked	Versleuteld, nummer nog niet vergeleken
-ch_checked	Versleuteld en vergeleken
-ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
-ch_key_accept	Nieuwe sleutel accepteren
-ch_safe	Wat beschermd is
-ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
-ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
-ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
-ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
-ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
-ch_off_pc	De messenger staat uit op de pc.
-ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
-ch_note_one	Nieuw bericht
-ch_note_from	Nieuw bericht van %1$s
-ch_note_many	Nieuwe berichten: %1$s
-ch_wipe	Alle berichten vernietigen
-ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
-ch_earlier	Eerdere berichten
-chat_note	Melding bij nieuwe berichten
-chat_note_off	Geen
-chat_note_some	Alleen dat er een is
-chat_note_name	Wie schrijft
-chat_note_full	Ook de tekst
-chat_receipts	Anderen tonen wat ik heb gelezen
-chat_secret	Nieuwe berichten afdekken (topgeheim)
-chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
-chat_key_days	Nieuwe briefsleutel na
-chat_keep_days	Berichten op dit apparaat verwijderen na
-ch_day_1	1 dag
-ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
-chat_shots	Geen schermafbeeldingen van chats
-chat_shade	Chats verbergen in de appkiezer
 boom_name	Zelfvernietigingsmodus
 boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
 boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
@@ -766,6 +695,99 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
+ch_title	Messenger
+ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
+ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
+ch_no_msgs	Nog niets. Zeg iets historisch.
+ch_input	Bericht
+ch_send	Versturen
+ch_secret	Topgeheim
+ch_covered	Topgeheim. Tik om te lezen.
+ch_burn	Zelfvernietiging
+ch_burn_0	Nooit
+ch_burn_10	10 seconden
+ch_burn_60	1 minuut
+ch_burn_3600	1 uur
+ch_burn_86400	1 dag
+ch_day_7	7 dagen
+ch_day_14	14 dagen
+ch_day_30	30 dagen
+ch_day_90	90 dagen
+ch_day_365	1 jaar
+ch_waiting	Wacht
+ch_sent	Verstuurd
+ch_failed	Niet bezorgd
+ch_read	Gelezen
+ch_group_new	Nieuwe groep
+ch_group_name	Naam van de groep
+ch_group_edit	Groep bewerken
+ch_group_left	Je zit niet meer in deze groep.
+ch_group_owner	Alleen het apparaat dat de groep maakte kan hem wijzigen, of een apparaat dat dezelfde instellingen ermee deelt.
+ch_delete_chat	Chat verwijderen
+ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
+ch_delete_msg	Bericht verwijderen
+ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
+ch_copy	Kopiëren
+ch_you	Jij
+ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
+ch_no_rights	De pc laat deze telefoon niet schrijven.
+ch_number	Veiligheidsnummer
+ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
+ch_number_same	De nummers zijn gelijk
+ch_unchecked	Versleuteld, nummer nog niet vergeleken
+ch_checked	Versleuteld en vergeleken
+ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
+ch_key_accept	Nieuwe sleutel accepteren
+ch_safe	Wat beschermd is
+ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+ch_off_pc	De messenger staat uit op de pc.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_note_one	Nieuw bericht
+ch_note_from	Nieuw bericht van %1$s
+ch_note_many	Nieuwe berichten: %1$s
+ch_wipe	Alle berichten vernietigen
+ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
+ch_earlier	Eerdere berichten
+chat_note	Melding bij nieuwe berichten
+chat_note_off	Geen
+chat_note_some	Alleen dat er een is
+chat_note_name	Wie schrijft
+chat_note_full	Ook de tekst
+chat_receipts	Anderen tonen wat ik heb gelezen
+chat_secret	Nieuwe berichten afdekken (topgeheim)
+chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
+chat_key_days	Nieuwe briefsleutel na
+chat_keep_days	Berichten op dit apparaat verwijderen na
+ch_sync	Dezelfde instellingen op alle apparaten
+ch_sync_hint	Wijzig je hier een instelling van de messenger, dan verandert die ook op de andere. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.5 nodig.
+ch_sync_ask	“%1$s” wil dat de messenger op alle apparaten hetzelfde is ingesteld. Meedoen met dit apparaat? De instellingen hier kunnen veranderen.
+ch_sync_yes	Meedoen
+ch_sync_no	Nee, bedankt
+ch_sync_in	Doet mee
+ch_sync_wait	Wacht op je ja op dat apparaat
+ch_sync_out	Doet niet mee
+ch_sync_invite	Vragen
+chat_sync_what	Wat dit apparaat met de andere deelt
+ch_sync_groups	Groepen vanaf elk apparaat wijzigen
+ch_sync_sent	De wijziging gaat naar “%1$s”, waar de groep is gemaakt, en geldt zodra dat apparaat die heeft.
+ch_safe_6	Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
+ch_day_1	1 dag
+ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
+chat_shots	Geen schermafbeeldingen van chats
+chat_shade	Chats verbergen in de appkiezer
 net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
 net_state_offline	Al %s geen internet. De spellen draaien door.
 net_good	De pc was offline, maar alles is goed
@@ -821,15 +843,6 @@ net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
 net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
-d_places	Volgende plaatsen
-d_place_up	▲ %1$s sinds %2$s
-d_place_down	▼ %1$s sinds %2$s
-d_place_same	onveranderd sinds %1$s
-d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
-d_place_measured	Berekend uit je echte klim sinds %1$s.
-d_area_country	Land
-d_area_region	Regio
-d_area_world	Wereld
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

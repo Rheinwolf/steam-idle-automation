@@ -1,5 +1,6 @@
 package io.github.rheinwolf.steamidle.remote.watch
 
+import io.github.rheinwolf.steamidle.remote.core.asking
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.EventPage
@@ -79,9 +80,12 @@ class News(
         try {
             val chat = withContext(Dispatchers.IO) { store.chat(pc.id).apply { tidy() } }
             if (pc.id in unread || chat.now.out.isNotEmpty()) {
+                val asked = chat.now.asking
                 val news = chat.sync(api.post)
                 unread -= pc.id
-                Letter.of(chat.now, news.filter { looking != "${pc.id}|${it.chat}" }, prefs.chatNote).forEach { ring(pc, it) }
+                val note = (withContext(Dispatchers.IO) { store.follow(pc.id) } ?: prefs).chatNote // another device may have changed it just now
+                Letter.of(chat.now, news.filter { looking != "${pc.id}|${it.chat}" }, note).forEach { ring(pc, it) }
+                if (note != "off") (chat.now.asking - asked.toSet()).firstOrNull()?.let { ring(pc, Letter("", t("ch_title"), if (note == "some") t("ch_note_one") else t("ch_sync_ask", chat.now.title(it)))) }
             }
         } catch (_: Refused) {
             unread -= pc.id // an older PC program, or the messenger is switched off there

@@ -531,77 +531,6 @@ live_update	Progreso en directo
 live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
 wallpaper	Colores del fondo de pantalla
 scheme_system	Como el móvil
-ch_title	Mensajería
-ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
-ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.
-ch_no_msgs	Nada todavía. Di algo histórico.
-ch_input	Mensaje
-ch_send	Enviar
-ch_secret	Alto secreto
-ch_covered	Alto secreto. Toca para leer.
-ch_burn	Autodestrucción
-ch_burn_0	Nunca
-ch_burn_10	10 segundos
-ch_burn_60	1 minuto
-ch_burn_3600	1 hora
-ch_burn_86400	1 día
-ch_day_7	7 días
-ch_day_14	14 días
-ch_day_30	30 días
-ch_day_90	90 días
-ch_day_365	1 año
-ch_waiting	En espera
-ch_sent	Enviado
-ch_failed	No entregado
-ch_read	Leído
-ch_group_new	Nuevo grupo
-ch_group_name	Nombre del grupo
-ch_group_edit	Editar grupo
-ch_group_left	Ya no estás en este grupo.
-ch_group_owner	Solo el dispositivo que creó el grupo puede cambiarlo.
-ch_delete_chat	Eliminar chat
-ch_delete_chat_ask	¿Eliminar este chat en este dispositivo? Los demás conservan el suyo. Así sales de un grupo.
-ch_delete_msg	Eliminar mensaje
-ch_delete_msg_ask	¿Eliminar este mensaje? Si es tuyo, desaparece también en los demás.
-ch_copy	Copiar
-ch_you	Tú
-ch_gone	Este dispositivo ya no está vinculado. Aún puedes leer el chat.
-ch_no_rights	El PC no deja escribir a este móvil.
-ch_number	Número de seguridad
-ch_number_hint	Compara estas cifras en ambos dispositivos. Si son iguales, no hay nadie en medio.
-ch_number_same	Los números son iguales
-ch_unchecked	Cifrado, número aún sin comparar
-ch_checked	Cifrado y comparado
-ch_key_new	%1$s muestra una clave nueva. Tras reinstalar es normal, si no, sospechoso. No se envía nada hasta que aceptes.
-ch_key_accept	Aceptar la clave nueva
-ch_safe	Qué está protegido
-ch_safe_1	Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo.
-ch_safe_2	El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
-ch_safe_3	Las claves de las cartas se cambian con regularidad y se tiran. Lo que alguien grabe hoy ya no se podrá abrir en unas semanas, ni siquiera con un dispositivo robado.
-ch_safe_4	No está protegido: un dispositivo desbloqueado o infectado, las capturas de pantalla, quien mire por encima de tu hombro. Hasta comparar el número de seguridad, la primera clave se acepta por confianza. Futuros ordenadores cuánticos podrían abrir cartas grabadas.
-ch_safe_5	Ningún experto externo ha revisado esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
-ch_off_pc	La mensajería está desactivada en el PC.
-ch_missing	El PC no ofrece la mensajería. Necesita la versión 2.5.8 o posterior, una conexión cifrada y la mensajería activada en sus ajustes.
-ch_note_one	Mensaje nuevo
-ch_note_from	Mensaje nuevo de %1$s
-ch_note_many	Mensajes nuevos: %1$s
-ch_wipe	Destruir todos los mensajes
-ch_wipe_ask	¿Eliminar todos los mensajes de este dispositivo? No hay vuelta atrás, ni para espías.
-ch_earlier	Mensajes anteriores
-chat_note	Aviso de mensajes nuevos
-chat_note_off	Ninguno
-chat_note_some	Solo que hay uno
-chat_note_name	Quién escribe
-chat_note_full	También el texto
-chat_receipts	Mostrar a los demás lo que he leído
-chat_secret	Cubrir los mensajes nuevos (alto secreto)
-chat_burn	Los mensajes nuevos se autodestruyen al leerlos
-chat_key_days	Nueva clave de cartas tras
-chat_keep_days	Eliminar mensajes de este dispositivo tras
-ch_day_1	1 día
-ch_shut	El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se ha perdido nada.
-chat_shots	Sin capturas de pantalla de los chats
-chat_shade	Ocultar los chats en el selector de apps
 boom_name	Modo autodestrucción
 boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
 boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.
@@ -766,6 +695,99 @@ fleet_add_minutes	Validez (minutos)
 fleet_add_count	Móviles que deja entrar
 fleet_add_go	Crear código QR
 fleet_add_send	Enviar enlace
+d_places	Próximos puestos
+d_place_up	▲ %1$s desde el %2$s
+d_place_down	▼ %1$s desde el %2$s
+d_place_same	sin cambios desde el %1$s
+d_place_estimated	Estimado a partir de tu puesto, tus horas y los jugadores de la cima. En cuanto hayas subido durante un día, contará tu avance real.
+d_place_measured	Calculado a partir de tu avance real desde el %1$s.
+d_area_country	País
+d_area_region	Región
+d_area_world	Mundo
+ch_title	Mensajería
+ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
+ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.
+ch_no_msgs	Nada todavía. Di algo histórico.
+ch_input	Mensaje
+ch_send	Enviar
+ch_secret	Alto secreto
+ch_covered	Alto secreto. Toca para leer.
+ch_burn	Autodestrucción
+ch_burn_0	Nunca
+ch_burn_10	10 segundos
+ch_burn_60	1 minuto
+ch_burn_3600	1 hora
+ch_burn_86400	1 día
+ch_day_7	7 días
+ch_day_14	14 días
+ch_day_30	30 días
+ch_day_90	90 días
+ch_day_365	1 año
+ch_waiting	En espera
+ch_sent	Enviado
+ch_failed	No entregado
+ch_read	Leído
+ch_group_new	Nuevo grupo
+ch_group_name	Nombre del grupo
+ch_group_edit	Editar grupo
+ch_group_left	Ya no estás en este grupo.
+ch_group_owner	Solo puede cambiar el grupo el dispositivo que lo creó, o uno que comparta los mismos ajustes con él.
+ch_delete_chat	Eliminar chat
+ch_delete_chat_ask	¿Eliminar este chat en este dispositivo? Los demás conservan el suyo. Así sales de un grupo.
+ch_delete_msg	Eliminar mensaje
+ch_delete_msg_ask	¿Eliminar este mensaje? Si es tuyo, desaparece también en los demás.
+ch_copy	Copiar
+ch_you	Tú
+ch_gone	Este dispositivo ya no está vinculado. Aún puedes leer el chat.
+ch_no_rights	El PC no deja escribir a este móvil.
+ch_number	Número de seguridad
+ch_number_hint	Compara estas cifras en ambos dispositivos. Si son iguales, no hay nadie en medio.
+ch_number_same	Los números son iguales
+ch_unchecked	Cifrado, número aún sin comparar
+ch_checked	Cifrado y comparado
+ch_key_new	%1$s muestra una clave nueva. Tras reinstalar es normal, si no, sospechoso. No se envía nada hasta que aceptes.
+ch_key_accept	Aceptar la clave nueva
+ch_safe	Qué está protegido
+ch_safe_1	Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo.
+ch_safe_2	El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
+ch_safe_3	Las claves de las cartas se cambian con regularidad y se tiran. Lo que alguien grabe hoy ya no se podrá abrir en unas semanas, ni siquiera con un dispositivo robado.
+ch_safe_4	No está protegido: un dispositivo desbloqueado o infectado, las capturas de pantalla, quien mire por encima de tu hombro. Hasta comparar el número de seguridad, la primera clave se acepta por confianza. Futuros ordenadores cuánticos podrían abrir cartas grabadas.
+ch_safe_5	Ningún experto externo ha revisado esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
+ch_off_pc	La mensajería está desactivada en el PC.
+ch_missing	El PC no ofrece la mensajería. Necesita la versión 2.5.8 o posterior, una conexión cifrada y la mensajería activada en sus ajustes.
+ch_note_one	Mensaje nuevo
+ch_note_from	Mensaje nuevo de %1$s
+ch_note_many	Mensajes nuevos: %1$s
+ch_wipe	Destruir todos los mensajes
+ch_wipe_ask	¿Eliminar todos los mensajes de este dispositivo? No hay vuelta atrás, ni para espías.
+ch_earlier	Mensajes anteriores
+chat_note	Aviso de mensajes nuevos
+chat_note_off	Ninguno
+chat_note_some	Solo que hay uno
+chat_note_name	Quién escribe
+chat_note_full	También el texto
+chat_receipts	Mostrar a los demás lo que he leído
+chat_secret	Cubrir los mensajes nuevos (alto secreto)
+chat_burn	Los mensajes nuevos se autodestruyen al leerlos
+chat_key_days	Nueva clave de cartas tras
+chat_keep_days	Eliminar mensajes de este dispositivo tras
+ch_sync	Mismos ajustes en todos los dispositivos
+ch_sync_hint	Si cambias aquí un ajuste de la mensajería, también cambia en los demás. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 2.9.5 en todos.
+ch_sync_ask	«%1$s» quiere que la mensajería tenga los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar.
+ch_sync_yes	Participar
+ch_sync_no	No, gracias
+ch_sync_in	Participa
+ch_sync_wait	Espera tu confirmación en ese dispositivo
+ch_sync_out	No participa
+ch_sync_invite	Preguntar
+chat_sync_what	Lo que este dispositivo comparte con los demás
+ch_sync_groups	Cambiar los grupos desde cualquier dispositivo
+ch_sync_sent	El cambio va a «%1$s», donde se creó el grupo, y se aplica en cuanto ese dispositivo lo recibe.
+ch_safe_6	Con los mismos ajustes en todos, los dispositivos que participan se comunican sus ajustes, sellados como cualquier mensaje. Ninguno participa sin un sí en el propio dispositivo. Quien participa también puede cambiar ajustes de los demás, por ejemplo cuándo se borran los mensajes antiguos.
+ch_day_1	1 día
+ch_shut	El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se ha perdido nada.
+chat_shots	Sin capturas de pantalla de los chats
+chat_shade	Ocultar los chats en el selector de apps
 net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
 net_state_offline	Sin internet desde hace %s. Los juegos siguen.
 net_good	El PC estuvo sin conexión, pero todo bien
@@ -821,15 +843,6 @@ net_ip_copied	Dirección copiada
 net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
 net_ip_share	Mostrar las direcciones de este móvil en el PC
 net_old_pc	Para esto el programa del PC necesita la v2.8.5 o posterior.
-d_places	Próximos puestos
-d_place_up	▲ %1$s desde el %2$s
-d_place_down	▼ %1$s desde el %2$s
-d_place_same	sin cambios desde el %1$s
-d_place_estimated	Estimado a partir de tu puesto, tus horas y los jugadores de la cima. En cuanto hayas subido durante un día, contará tu avance real.
-d_place_measured	Calculado a partir de tu avance real desde el %1$s.
-d_area_country	País
-d_area_region	Región
-d_area_world	Mundo
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

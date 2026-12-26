@@ -384,6 +384,11 @@ private final class DemoOffice {
             let who = J.s(body["to"])
             guard let mine, let me = devices[who], let lines = Self.lines[who] else { return ["ok": true, "refused": "unknown"] }
             guard let c = try? ChatLetters.unseal(me.sign, [me.letter], from: mine.s, J.s(body["l"])) else { return ["ok": true, "refused": "letter"] }
+            if c.k == "sync", c.on == true { // they all agree at once
+                var yes = c
+                yes.m = [who: (try? ChatLetters.signPublic(me.sign)) ?? ""]; yes.to = []
+                put(who, yes)
+            }
             guard c.k == "text", let id = c.i else { return ["ok": true, "refused": ""] }
             devices[who]?.said += 1
             put(who, ChatContent(k: "read", c: c.c, ids: [id]))

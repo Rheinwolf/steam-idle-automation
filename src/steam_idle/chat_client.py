@@ -15,6 +15,7 @@ import time
 from typing import Any, Callable, Iterable, Optional, Protocol
 
 from . import chat_letters as cl
+from . import chat_sync
 
 DAY = 86400
 MAX_TEXT = 4000                 # bytes of UTF-8
@@ -50,7 +51,7 @@ def clean(text: Any, limit: int = MAX_TEXT) -> str:
 
 def fresh(now: int) -> dict[str, Any]:
     return {"v": 1, "s": cl.new_seed(), "keys": [{"p": cl.new_seed(), "t": now}], "told": 0, "me": "", "days": 30,
-            "people": {}, "chats": {}, "out": [], "early": [], "held": [], "seen": {}}
+            "people": {}, "chats": {}, "out": [], "early": [], "held": [], "seen": {}, "sync": chat_sync.fresh()}
 
 
 def usable(state: Any) -> bool:
@@ -64,6 +65,7 @@ class Client:
         self.receipts = True
         self.key_days = 7
         self.keep_days = 0          # 0 = for ever
+        self.circle = chat_sync.Circle(self)
 
     def now(self) -> int:
         return int(self._clock())
@@ -101,6 +103,7 @@ class Client:
     # -- who is there --------------------------------------------------------------------------------
     def _learn(self, answer: dict) -> None:
         self.state["me"] = str(answer.get("me") or "")
+        self.state["write"] = answer.get("write") is not False
         days = answer.get("days")
         self.state["days"] = min(30, max(1, days)) if type(days) is int else 30
         there = set()
@@ -139,6 +142,7 @@ class Client:
         p = self.people.get(who)
         if p and p["new"]:
             p["card"], p["new"], p["checked"] = p["new"], None, False
+            self.circle.forget(who)
             for chat in self.chats.values():
                 if chat["owner"] == self.me and who in chat["m"]:
                     chat["m"][who] = p["card"]["s"]
@@ -272,10 +276,23 @@ class Client:
         self._tell_group(cid, who)
         return cid
 
+    def can_change(self, cid: str) -> bool:
+        chat = self.chats.get(cid)
+        if chat is None or not cid.startswith(GROUP) or chat["out"]:
+            return False
+        owner = chat["owner"]
+        return owner == self.me or self.circle.groups and self.circle.knows(owner) and owner in self.others(cid) \
+            and self.circle.s["pals"][owner]["in"] == chat_sync.IN and self.circle.s["pals"][owner]["g"]
+
     def change_group(self, cid: str, name: str, members: Iterable[str]) -> bool:
-        """Only the one who made the group can do that. Newcomers do not see what was written before."""
+        """The one who made the group does that. A device with the same settings (:mod:`chat_sync`) asks it to.
+        Newcomers do not see what was written before."""
         chat = self.chats.get(cid)
         name = clean(name, MAX_NAME * 4)
+        if name and self.can_change(cid) and chat["owner"] != self.me:
+            hidden = [m for m in chat["m"] if m != self.me and not self.can_write(m)]       # nobody could choose them here
+            self._post([chat["owner"]], {"k": "gset", "c": cid, "name": name, "ids": list(dict.fromkeys([*members, *hidden]))[:MAX_GROUP]}, True)
+            return True
         if chat is None or chat["owner"] != self.me or chat["out"] or not name:
             return False
         before = self.others(cid)
@@ -296,6 +313,8 @@ class Client:
         s = self.people[who]["card"]["s"]
         if kind == "group":
             return self._apply_group(who, s, cid, c)
+        if kind == "sync":
+            return self.circle.hear(who, c)
         if cid:
             chat = self.chats.get(cid)
             if not cid.startswith(GROUP) or chat is None:
@@ -320,7 +339,10 @@ class Client:
         chat = self.chats.get(cid or who)
         if chat is None:
             return None
-        if kind == "read":
+        if kind == "gset" and cid:              # a device with the same settings changes a group of mine
+            if chat["owner"] == self.me and self.circle.groups and self.circle.knows(who) and self.circle.s["pals"][who]["in"] == chat_sync.IN:
+                self.change_group(cid, c.get("name"), [who, *ids])
+        elif kind == "read":
             for m in chat["msgs"]:
                 if m["i"] in ids and m["f"] == self.me and who in m["to"] and who not in m["read"]:
                     m["read"].append(who)
@@ -369,6 +391,7 @@ class Client:
         self.state["told"] = key
         self._learn(answer)
         news = self._fetch(post, save)
+        self.circle.spread()
         self._bring(post)
         self.tidy()
         save()

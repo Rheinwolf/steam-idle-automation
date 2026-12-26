@@ -126,7 +126,10 @@ final class AppModel {
         return Roads.shared.last(pc).map { Reach.of(pc.host, far: $0) }
     }
 
-    func setPrefs(_ p: AppPrefs) {
+    func setPrefs(_ new: AppPrefs) {
+        let p = ChatVault.shared.fresh.map { new.sharing($0, since: prefs) } ?? new // another device may have changed something just now
+        ChatVault.shared.fresh = nil
+        if p.shared != prefs.shared || p.chatSyncWhat != prefs.chatSyncWhat { Task { await syncChat() } }
         prefs = p
         Roads.shared.mode = p.road
         store.savePrefs(p)
@@ -405,6 +408,8 @@ final class AppModel {
             let news = try await chat.sync(ChatLine(api: api(pc)))
             guard openId == pc.id else { return }
             chatError = ""
+            ChatVault.shared.follow(pc.id)
+            if let p = ChatVault.shared.fresh { ChatVault.shared.fresh = nil; prefs = prefs.sharing(p, since: prefs) }
             let note = ChatNote.of(chat.state, news.filter { Self.looking != "\(pc.id)|\($0.chat)" }, prefs.chatNote == "off" ? "off" : "name").last
             if let note { show(note.text); Haptics.success(prefs) }
         } catch ApiError.server(_, let text) {

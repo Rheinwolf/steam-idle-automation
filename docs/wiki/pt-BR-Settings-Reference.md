@@ -612,6 +612,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `chat_keep_days` | 0 | Apagar mensagens deste aparelho após (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Mensagens não entregues esperam (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nova chave de cartas após (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Mesmas configurações em todos os aparelhos: O que este aparelho compartilha com os outros (`note` = Aviso de novas mensagens, `receipts` = Mostrar aos outros o que eu li, `secret` = Cobrir novas mensagens (ultrassecreto), `burn` = Novas mensagens se autodestroem após a leitura, `keep` = Apagar mensagens deste aparelho após, `keys` = Nova chave de cartas após, `groups` = Alterar grupos em qualquer aparelho) |
 | `ping_keep` (2.3.3) | on | Guardar um histórico dos pings |
 | `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
 | `push_enabled` (1.8.8) | não | Enviar mensagens para o celular |

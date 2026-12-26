@@ -29,6 +29,8 @@ struct ChatCard: Codable, Equatable, Sendable {
 struct ChatContent: Codable, Equatable, Sendable {
     var k = "", c: String?, i: String?, x: String?, sec: Bool?, burn: Int?, t: Int?
     var ids: [String]?, name: String?, m: [String: String]?, rev: Int?
+    // the same settings on every device, see `ChatCircle`
+    var on: Bool?, since: Int?, v: [String: String]?, w: [String: Int]?, g: Bool?, to: [String]?
 }
 
 /// The letters of the messenger: sealed on one device, opened on one other, unreadable in between.

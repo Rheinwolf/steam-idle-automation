@@ -4,6 +4,12 @@
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [2.9.5] – 2026-12-26
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
+
 ## [2.9.4] – 2026-12-26
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

@@ -612,6 +612,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `chat_keep_days` | 0 | Nachrichten auf diesem Gerät löschen nach (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Nicht abgeholte Nachrichten warten (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Neuer Briefschlüssel nach (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Gleiche Einstellungen auf allen Geräten: Was dieses Gerät mit den anderen teilt (`note` = Meldung bei neuen Nachrichten, `receipts` = Den anderen zeigen, was ich gelesen habe, `secret` = Neue Nachrichten verdecken (streng geheim), `burn` = Neue Nachrichten zerstören sich nach dem Lesen, `keep` = Nachrichten auf diesem Gerät löschen nach, `keys` = Neuer Briefschlüssel nach, `groups` = Gruppen von jedem Gerät aus ändern) |
 | `ping_keep` (2.3.3) | on | Ping-Verlauf speichern |
 | `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (1.8.8) | aus | Meldungen aufs Handy schicken |

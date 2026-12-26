@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Nieuw – Messenger: dezelfde instellingen op alle apparaten
+- **Eén schakelaar en alle apparaten zijn het eens:** zet “Dezelfde instellingen op alle apparaten” aan in de instellingen van de messenger. Verander je iets op één apparaat, bijvoorbeeld hoe lang berichten blijven, dan verandert het ook op de pc en op elke telefoon die meedoet, in gesprekken met z’n tweeën en in groepen.
+- **Eén keer gevraagd, daarna nooit meer:** elk ander apparaat stelt de vraag één keer, en vóór jouw ja verandert daar niets. Daarna gaat het vanzelf, ook onderweg. Een apparaat dat uit stond, haalt alles in zodra het weer online is.
+- **Ook groepen:** je kunt een groep hernoemen en veranderen wie erin zit vanaf elk apparaat dat meedoet, niet alleen vanaf het apparaat dat de groep heeft gemaakt.
+- **Jij bepaalt wat wordt gedeeld:** onder “Wat dit apparaat met de andere deelt” kan elk apparaat losse instellingen voor zichzelf houden of op elk moment weer stoppen. De instellingen reizen verzegeld zoals elk bericht. Alle apparaten hebben deze versie nodig.
+
 ## [2.9.4] – 2026-12-26
 
 ### Nieuw – Telefoonlijst: hoe oud is de beveiligingsupdate van Android?

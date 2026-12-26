@@ -531,77 +531,6 @@ live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
-ch_title	Mesajlaşma
-ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
-ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
-ch_no_msgs	Henüz bir şey yok. Tarihî bir söz söyleyin.
-ch_input	Mesaj
-ch_send	Gönder
-ch_secret	Çok gizli
-ch_covered	Çok gizli. Okumak için dokunun.
-ch_burn	Kendini imha
-ch_burn_0	Asla
-ch_burn_10	10 saniye
-ch_burn_60	1 dakika
-ch_burn_3600	1 saat
-ch_burn_86400	1 gün
-ch_day_7	7 gün
-ch_day_14	14 gün
-ch_day_30	30 gün
-ch_day_90	90 gün
-ch_day_365	1 yıl
-ch_waiting	Bekliyor
-ch_sent	Gönderildi
-ch_failed	Teslim edilmedi
-ch_read	Okundu
-ch_group_new	Yeni grup
-ch_group_name	Grup adı
-ch_group_edit	Grubu düzenle
-ch_group_left	Artık bu grupta değilsiniz.
-ch_group_owner	Grubu yalnızca onu oluşturan cihaz değiştirebilir.
-ch_delete_chat	Sohbeti sil
-ch_delete_chat_ask	Bu sohbet bu cihazdan silinsin mi? Diğerlerinde kalır. Bir gruptan böylece çıkarsınız.
-ch_delete_msg	Mesajı sil
-ch_delete_msg_ask	Bu mesaj silinsin mi? Sizin mesajınızsa diğerlerinden de silinir.
-ch_copy	Kopyala
-ch_you	Siz
-ch_gone	Bu cihaz artık eşleştirilmiş değil. Sohbeti hâlâ okuyabilirsiniz.
-ch_no_rights	PC bu telefonun yazmasına izin vermiyor.
-ch_number	Güvenlik numarası
-ch_number_hint	Bu rakamları iki cihazda karşılaştırın. Aynıysa arada kimse yoktur.
-ch_number_same	Numaralar aynı
-ch_unchecked	Şifreli, numara henüz karşılaştırılmadı
-ch_checked	Şifreli ve karşılaştırıldı
-ch_key_new	%1$s yeni bir anahtar gösteriyor. Yeniden kurulumdan sonra normal, aksi hâlde şüpheli. Siz onaylayana kadar hiçbir şey gönderilmez.
-ch_key_accept	Yeni anahtarı kabul et
-ch_safe	Neler korunuyor
-ch_safe_1	Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
-ch_safe_2	PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
-ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
-ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
-ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
-ch_off_pc	Mesajlaşma PC'de kapalı.
-ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
-ch_note_one	Yeni mesaj
-ch_note_from	Yeni mesaj: %1$s
-ch_note_many	Yeni mesajlar: %1$s
-ch_wipe	Tüm mesajları yok et
-ch_wipe_ask	Bu cihazdaki tüm mesajlar silinsin mi? Geri dönüş yok, casuslar için bile.
-ch_earlier	Önceki mesajlar
-chat_note	Yeni mesaj bildirimi
-chat_note_off	Yok
-chat_note_some	Yalnızca geldiği
-chat_note_name	Kimin yazdığı
-chat_note_full	Metin de
-chat_receipts	Okuduklarımı diğerlerine göster
-chat_secret	Yeni mesajları ört (çok gizli)
-chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
-chat_key_days	Yeni mektup anahtarı
-chat_keep_days	Bu cihazdaki mesajları silme süresi
-ch_day_1	1 gün
-ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
-chat_shots	Sohbetlerin ekran görüntüsü alınamaz
-chat_shade	Uygulama değiştiricide sohbetleri gizle
 boom_name	Kendini imha modu
 boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
 boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
@@ -766,6 +695,99 @@ fleet_add_minutes	Geçerlilik (dakika)
 fleet_add_count	İçeri aldığı telefon sayısı
 fleet_add_go	QR kodu oluştur
 fleet_add_send	Bağlantıyı gönder
+d_places	Sıradaki yerler
+d_place_up	▲ %1$s (%2$s tarihinden beri)
+d_place_down	▼ %1$s (%2$s tarihinden beri)
+d_place_same	%1$s tarihinden beri aynı
+d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
+d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
+d_area_country	Ülke
+d_area_region	Bölge
+d_area_world	Dünya
+ch_title	Mesajlaşma
+ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
+ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
+ch_no_msgs	Henüz bir şey yok. Tarihî bir söz söyleyin.
+ch_input	Mesaj
+ch_send	Gönder
+ch_secret	Çok gizli
+ch_covered	Çok gizli. Okumak için dokunun.
+ch_burn	Kendini imha
+ch_burn_0	Asla
+ch_burn_10	10 saniye
+ch_burn_60	1 dakika
+ch_burn_3600	1 saat
+ch_burn_86400	1 gün
+ch_day_7	7 gün
+ch_day_14	14 gün
+ch_day_30	30 gün
+ch_day_90	90 gün
+ch_day_365	1 yıl
+ch_waiting	Bekliyor
+ch_sent	Gönderildi
+ch_failed	Teslim edilmedi
+ch_read	Okundu
+ch_group_new	Yeni grup
+ch_group_name	Grup adı
+ch_group_edit	Grubu düzenle
+ch_group_left	Artık bu grupta değilsiniz.
+ch_group_owner	Grubu yalnızca onu oluşturan cihaz veya onunla aynı ayarları paylaşan bir cihaz değiştirebilir.
+ch_delete_chat	Sohbeti sil
+ch_delete_chat_ask	Bu sohbet bu cihazdan silinsin mi? Diğerlerinde kalır. Bir gruptan böylece çıkarsınız.
+ch_delete_msg	Mesajı sil
+ch_delete_msg_ask	Bu mesaj silinsin mi? Sizin mesajınızsa diğerlerinden de silinir.
+ch_copy	Kopyala
+ch_you	Siz
+ch_gone	Bu cihaz artık eşleştirilmiş değil. Sohbeti hâlâ okuyabilirsiniz.
+ch_no_rights	PC bu telefonun yazmasına izin vermiyor.
+ch_number	Güvenlik numarası
+ch_number_hint	Bu rakamları iki cihazda karşılaştırın. Aynıysa arada kimse yoktur.
+ch_number_same	Numaralar aynı
+ch_unchecked	Şifreli, numara henüz karşılaştırılmadı
+ch_checked	Şifreli ve karşılaştırıldı
+ch_key_new	%1$s yeni bir anahtar gösteriyor. Yeniden kurulumdan sonra normal, aksi hâlde şüpheli. Siz onaylayana kadar hiçbir şey gönderilmez.
+ch_key_accept	Yeni anahtarı kabul et
+ch_safe	Neler korunuyor
+ch_safe_1	Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
+ch_safe_2	PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
+ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
+ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+ch_off_pc	Mesajlaşma PC'de kapalı.
+ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
+ch_note_one	Yeni mesaj
+ch_note_from	Yeni mesaj: %1$s
+ch_note_many	Yeni mesajlar: %1$s
+ch_wipe	Tüm mesajları yok et
+ch_wipe_ask	Bu cihazdaki tüm mesajlar silinsin mi? Geri dönüş yok, casuslar için bile.
+ch_earlier	Önceki mesajlar
+chat_note	Yeni mesaj bildirimi
+chat_note_off	Yok
+chat_note_some	Yalnızca geldiği
+chat_note_name	Kimin yazdığı
+chat_note_full	Metin de
+chat_receipts	Okuduklarımı diğerlerine göster
+chat_secret	Yeni mesajları ört (çok gizli)
+chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
+chat_key_days	Yeni mektup anahtarı
+chat_keep_days	Bu cihazdaki mesajları silme süresi
+ch_sync	Tüm cihazlarda aynı ayarlar
+ch_sync_hint	Burada bir mesajlaşma ayarını değiştirdiğinizde diğerlerinde de değişir. Her cihaz katılıp katılmayacağını size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.5 sürümü gerekir.
+ch_sync_ask	“%1$s” mesajlaşma ayarlarının tüm cihazlarda aynı olmasını istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir.
+ch_sync_yes	Katıl
+ch_sync_no	Hayır, teşekkürler
+ch_sync_in	Katılıyor
+ch_sync_wait	O cihazda onayınızı bekliyor
+ch_sync_out	Katılmıyor
+ch_sync_invite	Sor
+chat_sync_what	Bu cihazın diğerleriyle paylaştıkları
+ch_sync_groups	Grupları her cihazdan değiştir
+ch_sync_sent	Değişiklik, grubun oluşturulduğu “%1$s” cihazına gider ve oraya ulaşınca geçerli olur.
+ch_safe_6	Tüm cihazlarda aynı ayarlar kullanıldığında katılan cihazlar ayarlarını birbirine, her mesaj gibi mühürlü olarak bildirir. Cihazın kendisinde onay verilmeden hiçbiri katılmaz. Katılan bir cihaz diğerlerinin ayarlarını da değiştirebilir, örneğin eski mesajların ne zaman silineceğini.
+ch_day_1	1 gün
+ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
+chat_shots	Sohbetlerin ekran görüntüsü alınamaz
+chat_shade	Uygulama değiştiricide sohbetleri gizle
 net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
 net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
 net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
@@ -821,15 +843,6 @@ net_ip_copied	Adres kopyalandı
 net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
 net_ip_share	Bu telefonun adreslerini PC'de göster
 net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
-d_places	Sıradaki yerler
-d_place_up	▲ %1$s (%2$s tarihinden beri)
-d_place_down	▼ %1$s (%2$s tarihinden beri)
-d_place_same	%1$s tarihinden beri aynı
-d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
-d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
-d_area_country	Ülke
-d_area_region	Bölge
-d_area_world	Dünya
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

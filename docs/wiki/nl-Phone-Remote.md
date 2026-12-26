@@ -195,7 +195,15 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
 - De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
 - Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+- Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
 - Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+
+**Messenger: dezelfde instellingen op alle apparaten (2.9.5)**
+
+- **Eén schakelaar en alle apparaten zijn het eens:** zet “Dezelfde instellingen op alle apparaten” aan in de instellingen van de messenger. Verander je iets op één apparaat, bijvoorbeeld hoe lang berichten blijven, dan verandert het ook op de pc en op elke telefoon die meedoet, in gesprekken met z’n tweeën en in groepen.
+- **Eén keer gevraagd, daarna nooit meer:** elk ander apparaat stelt de vraag één keer, en vóór jouw ja verandert daar niets. Daarna gaat het vanzelf, ook onderweg. Een apparaat dat uit stond, haalt alles in zodra het weer online is.
+- **Ook groepen:** je kunt een groep hernoemen en veranderen wie erin zit vanaf elk apparaat dat meedoet, niet alleen vanaf het apparaat dat de groep heeft gemaakt.
+- **Jij bepaalt wat wordt gedeeld:** onder “Wat dit apparaat met de andere deelt” kan elk apparaat losse instellingen voor zichzelf houden of op elk moment weer stoppen. De instellingen reizen verzegeld zoals elk bericht. Alle apparaten hebben deze versie nodig.
 
 ## iPhone-app met Liquid Glass (1.4.2)
 

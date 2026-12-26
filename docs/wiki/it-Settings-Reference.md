@@ -612,6 +612,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `chat_keep_days` | 0 | Elimina i messaggi su questo dispositivo dopo (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | I messaggi non consegnati attendono (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nuova chiave delle lettere dopo (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Stesse impostazioni su tutti i dispositivi: Cosa condivide questo dispositivo con gli altri (`note` = Notifica per i nuovi messaggi, `receipts` = Mostra agli altri cosa ho letto, `secret` = Copri i nuovi messaggi (top secret), `burn` = I nuovi messaggi si autodistruggono dopo la lettura, `keep` = Elimina i messaggi su questo dispositivo dopo, `keys` = Nuova chiave delle lettere dopo, `groups` = Modificare i gruppi da ogni dispositivo) |
 | `ping_keep` (2.3.3) | on | Conserva una cronologia dei ping |
 | `ping_keep_days` | 365 | Conserva i ping (giorni). 0 = per sempre. Si conservano al massimo le 4.000 misurazioni più recenti. |
 | `push_enabled` (1.8.8) | no | Invia messaggi al telefono |

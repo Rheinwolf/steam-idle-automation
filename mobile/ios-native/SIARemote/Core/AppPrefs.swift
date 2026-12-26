@@ -119,6 +119,9 @@ struct AppPrefs: Codable, Equatable {
     var chatKeepDays = 0
     /// Nothing to see in the app switcher.
     var chatShade = true
+    /// What this phone has in common with the devices that share their messenger settings (v2.9.5).
+    var chatSyncWhat = Set(AppPrefs.chatShared)
+    static let chatShared = ["note", "receipts", "secret", "burn", "keep", "keys", "shade", "groups"]
     static let chatNotes = ["off", "some", "name", "full"], chatKeeps = [0, 1, 7, 30, 90, 365]
 
     static let recommended = AppPrefs()
@@ -174,12 +177,13 @@ struct AppPrefs: Codable, Equatable {
         chatBurn = v(.chatBurn, d.chatBurn); if !ChatClient.burns.contains(chatBurn) { chatBurn = 0 }
         chatKeyDays = v(.chatKeyDays, d.chatKeyDays); if !ChatClient.keyChoices.contains(chatKeyDays) { chatKeyDays = 7 }
         chatKeepDays = v(.chatKeepDays, d.chatKeepDays); if !Self.chatKeeps.contains(chatKeepDays) { chatKeepDays = 0 }
+        chatSyncWhat = v(.chatSyncWhat, d.chatSyncWhat).intersection(Self.chatShared)
     }
 
     /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
     mutating func resetDesign() {
         let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = (netSeen, netRead, netIpAsk, netIpShare), name = (nameFrom, nameOwn, nameSettings, nameMaker), lines = (logLines, logSource, logEvery)
-        let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade)
+        let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade, chatSyncWhat)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests, updateTell) = log
@@ -187,7 +191,38 @@ struct AppPrefs: Codable, Equatable {
         (netSeen, netRead, netIpAsk, netIpShare) = seen
         (logLines, logSource, logEvery) = lines
         (nameFrom, nameOwn, nameSettings, nameMaker) = name
-        (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade) = chat
+        (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade, chatSyncWhat) = chat
+    }
+
+    /// The messenger settings as they travel to the other devices, see `ChatCircle`.
+    var shared: [String: String] {
+        func x(_ on: Bool) -> String { on ? "1" : "0" }
+        return ["note": chatNote, "receipts": x(chatReceipts), "secret": x(chatSecret), "burn": "\(chatBurn)", "keep": "\(chatKeepDays)", "keys": "\(chatKeyDays)", "shade": x(chatShade)]
+    }
+
+    /// Sets a value another device has set. false: only a newer version knows what that is.
+    mutating func take(_ name: String, _ text: String) -> Bool {
+        func one(_ of: [Int]) -> Int? { of.first { "\($0)" == text } }
+        let on: Bool? = text == "1" ? true : text == "0" ? false : nil
+        switch name {
+        case "note": guard Self.chatNotes.contains(text) else { return false }; chatNote = text
+        case "receipts": guard let on else { return false }; chatReceipts = on
+        case "secret": guard let on else { return false }; chatSecret = on
+        case "shade": guard let on else { return false }; chatShade = on
+        case "burn": guard let n = one(ChatClient.burns) else { return false }; chatBurn = n
+        case "keep": guard let n = one(Self.chatKeeps) else { return false }; chatKeepDays = n
+        case "keys": guard let n = one(ChatClient.keyChoices) else { return false }; chatKeyDays = n
+        default: return false
+        }
+        return true
+    }
+
+    /// With the shared values of `other`, except those that `self` changed since `old`.
+    func sharing(_ other: AppPrefs, since old: AppPrefs) -> AppPrefs {
+        var p = self
+        let mine = shared, before = old.shared
+        for (name, text) in other.shared where mine[name] == before[name] { _ = p.take(name, text) }
+        return p
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.

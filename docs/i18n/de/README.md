@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 2.9.2 | Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100 | ✅ |
 | 2.9.3 | Handy-App: Lange Werte zerquetschen den Text nicht mehr | ✅ |
 | 2.9.4 | Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? | ✅ |
+| 2.9.5 | Messenger: gleiche Einstellungen auf allen Geräten | ✅ |
 
 ## Community
 

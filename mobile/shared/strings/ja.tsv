@@ -531,77 +531,6 @@ live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
-ch_title	メッセンジャー
-ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
-ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
-ch_no_msgs	まだ何もありません。歴史に残る一言をどうぞ。
-ch_input	メッセージ
-ch_send	送信
-ch_secret	極秘
-ch_covered	極秘。タップして読む。
-ch_burn	自動消滅
-ch_burn_0	しない
-ch_burn_10	10 秒
-ch_burn_60	1 分
-ch_burn_3600	1 時間
-ch_burn_86400	1 日
-ch_day_7	7 日
-ch_day_14	14 日
-ch_day_30	30 日
-ch_day_90	90 日
-ch_day_365	1 年
-ch_waiting	待機中
-ch_sent	送信済み
-ch_failed	届きませんでした
-ch_read	既読
-ch_group_new	新しいグループ
-ch_group_name	グループ名
-ch_group_edit	グループを編集
-ch_group_left	もうこのグループのメンバーではありません。
-ch_group_owner	グループを変更できるのは、作成した端末だけです。
-ch_delete_chat	チャットを削除
-ch_delete_chat_ask	この端末でこのチャットを削除しますか？相手側には残ります。グループの場合は退出します。
-ch_delete_msg	メッセージを削除
-ch_delete_msg_ask	このメッセージを削除しますか？自分のものは相手側からも消えます。
-ch_copy	コピー
-ch_you	自分
-ch_gone	この端末のペアリングは解除されています。チャットはまだ読めます。
-ch_no_rights	PC がこのスマホからの送信を許可していません。
-ch_number	安全番号
-ch_number_hint	両方の端末でこの数字を見比べてください。同じなら、間に誰もいません。
-ch_number_same	番号は同じです
-ch_unchecked	暗号化済み、番号は未確認
-ch_checked	暗号化済み、番号も確認済み
-ch_key_new	%1$s の鍵が変わりました。再インストール後なら普通ですが、そうでなければ怪しいです。同意するまで何も送信されません。
-ch_key_accept	新しい鍵を受け入れる
-ch_safe	守られるもの
-ch_safe_1	メッセージは送信側の端末で封をされ、受信側でだけ開きます（X25519 と AES-256 による HPKE、Ed25519 で署名）。Cloudflare にも、スマホ同士の間にいる PC にも読めません。
-ch_safe_2	PC には、誰が誰にいつ、おおよそどれだけ書いたかが見えます。Cloudflare には何かが通ったことしか見えません。
-ch_safe_3	手紙の鍵は定期的に取り替えられ、捨てられます。今日記録されたものも、数週間後には盗まれた端末を使っても開けません。
-ch_safe_4	守られないもの：ロック解除された端末や感染した端末、スクリーンショット、肩越しにのぞく人。安全番号を見比べるまでは、最初の鍵を信用しています。将来の量子コンピューターなら、記録された手紙を開けるかもしれません。
-ch_safe_5	このメッセンジャーは外部の専門家の検証を受けていません。本物の発射コードには、引き続き赤い電話をお使いください。
-ch_off_pc	PC でメッセンジャーがオフになっています。
-ch_missing	PC がメッセンジャーに対応していません。バージョン 2.5.8 以降、暗号化された接続、設定でのメッセンジャーの有効化が必要です。
-ch_note_one	新しいメッセージ
-ch_note_from	%1$s から新しいメッセージ
-ch_note_many	新しいメッセージ: %1$s 件
-ch_wipe	すべてのメッセージを破棄
-ch_wipe_ask	この端末のすべてのメッセージを削除しますか？スパイでも元に戻せません。
-ch_earlier	以前のメッセージ
-chat_note	新着メッセージの通知
-chat_note_off	なし
-chat_note_some	届いたことだけ
-chat_note_name	送信者
-chat_note_full	本文も
-chat_receipts	既読を相手に知らせる
-chat_secret	新しいメッセージを隠す（極秘）
-chat_burn	新しいメッセージは読んだ後に消滅
-chat_key_days	手紙の鍵を取り替える間隔
-chat_keep_days	この端末のメッセージを削除するまでの期間
-ch_day_1	1 日
-ch_shut	キーチェーンが今、チャットの鍵を渡していません。iPhone のロックを解除して、アプリを開き直してください。何も失われていません。
-chat_shots	チャットのスクリーンショットを禁止
-chat_shade	アプリ切り替え画面でチャットを隠す
 boom_name	自爆モード
 boom_warning	警告！このモードはライブラリ全体を同時に起動します！！（あなたの場合：%1$s本）
 boom_text	これはシミュレーションではありません。プレイ時間は記録されるかもしれませんが、PCがフリーズしたりブルースクリーンで落ちたりする可能性があります。開始する前にすべて保存し、他のプログラムを閉じてください。
@@ -766,6 +695,99 @@ fleet_add_minutes	有効時間（分）
 fleet_add_count	入れる台数
 fleet_add_go	QR コードを作成
 fleet_add_send	リンクを送る
+d_places	次の順位
+d_place_up	▲ %1$s（%2$s から）
+d_place_down	▼ %1$s（%2$s から）
+d_place_same	%1$s から変化なし
+d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
+d_place_measured	%1$s からの実際の上昇をもとに計算しています。
+d_area_country	国
+d_area_region	地域
+d_area_world	世界
+ch_title	メッセンジャー
+ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
+ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
+ch_no_msgs	まだ何もありません。歴史に残る一言をどうぞ。
+ch_input	メッセージ
+ch_send	送信
+ch_secret	極秘
+ch_covered	極秘。タップして読む。
+ch_burn	自動消滅
+ch_burn_0	しない
+ch_burn_10	10 秒
+ch_burn_60	1 分
+ch_burn_3600	1 時間
+ch_burn_86400	1 日
+ch_day_7	7 日
+ch_day_14	14 日
+ch_day_30	30 日
+ch_day_90	90 日
+ch_day_365	1 年
+ch_waiting	待機中
+ch_sent	送信済み
+ch_failed	届きませんでした
+ch_read	既読
+ch_group_new	新しいグループ
+ch_group_name	グループ名
+ch_group_edit	グループを編集
+ch_group_left	もうこのグループのメンバーではありません。
+ch_group_owner	グループを変更できるのは、作成した端末か、その端末と同じ設定を共有している端末だけです。
+ch_delete_chat	チャットを削除
+ch_delete_chat_ask	この端末でこのチャットを削除しますか？相手側には残ります。グループの場合は退出します。
+ch_delete_msg	メッセージを削除
+ch_delete_msg_ask	このメッセージを削除しますか？自分のものは相手側からも消えます。
+ch_copy	コピー
+ch_you	自分
+ch_gone	この端末のペアリングは解除されています。チャットはまだ読めます。
+ch_no_rights	PC がこのスマホからの送信を許可していません。
+ch_number	安全番号
+ch_number_hint	両方の端末でこの数字を見比べてください。同じなら、間に誰もいません。
+ch_number_same	番号は同じです
+ch_unchecked	暗号化済み、番号は未確認
+ch_checked	暗号化済み、番号も確認済み
+ch_key_new	%1$s の鍵が変わりました。再インストール後なら普通ですが、そうでなければ怪しいです。同意するまで何も送信されません。
+ch_key_accept	新しい鍵を受け入れる
+ch_safe	守られるもの
+ch_safe_1	メッセージは送信側の端末で封をされ、受信側でだけ開きます（X25519 と AES-256 による HPKE、Ed25519 で署名）。Cloudflare にも、スマホ同士の間にいる PC にも読めません。
+ch_safe_2	PC には、誰が誰にいつ、おおよそどれだけ書いたかが見えます。Cloudflare には何かが通ったことしか見えません。
+ch_safe_3	手紙の鍵は定期的に取り替えられ、捨てられます。今日記録されたものも、数週間後には盗まれた端末を使っても開けません。
+ch_safe_4	守られないもの：ロック解除された端末や感染した端末、スクリーンショット、肩越しにのぞく人。安全番号を見比べるまでは、最初の鍵を信用しています。将来の量子コンピューターなら、記録された手紙を開けるかもしれません。
+ch_safe_5	このメッセンジャーは外部の専門家の検証を受けていません。本物の発射コードには、引き続き赤い電話をお使いください。
+ch_off_pc	PC でメッセンジャーがオフになっています。
+ch_missing	PC がメッセンジャーに対応していません。バージョン 2.5.8 以降、暗号化された接続、設定でのメッセンジャーの有効化が必要です。
+ch_note_one	新しいメッセージ
+ch_note_from	%1$s から新しいメッセージ
+ch_note_many	新しいメッセージ: %1$s 件
+ch_wipe	すべてのメッセージを破棄
+ch_wipe_ask	この端末のすべてのメッセージを削除しますか？スパイでも元に戻せません。
+ch_earlier	以前のメッセージ
+chat_note	新着メッセージの通知
+chat_note_off	なし
+chat_note_some	届いたことだけ
+chat_note_name	送信者
+chat_note_full	本文も
+chat_receipts	既読を相手に知らせる
+chat_secret	新しいメッセージを隠す（極秘）
+chat_burn	新しいメッセージは読んだ後に消滅
+chat_key_days	手紙の鍵を取り替える間隔
+chat_keep_days	この端末のメッセージを削除するまでの期間
+ch_sync	すべての端末で同じ設定にする
+ch_sync_hint	ここでメッセンジャーの設定を変えると、ほかの端末でも変わります。各端末は、参加してよいか一度だけ確認します。最初は、これをオンにした端末の設定が使われます。すべての端末にバージョン 2.9.5 が必要です。
+ch_sync_ask	「%1$s」が、すべての端末でメッセンジャーを同じ設定にしようとしています。この端末も参加しますか？ここの設定が変わることがあります。
+ch_sync_yes	参加する
+ch_sync_no	参加しない
+ch_sync_in	参加中
+ch_sync_wait	その端末での確認待ち
+ch_sync_out	参加していません
+ch_sync_invite	確認を送る
+chat_sync_what	この端末がほかの端末と共有するもの
+ch_sync_groups	どの端末からでもグループを変更する
+ch_sync_sent	変更は、グループを作成した「%1$s」に送られ、届き次第反映されます。
+ch_safe_6	同じ設定にすると、参加している端末どうしが設定を伝え合います。設定はメッセージと同じように封印されます。その端末自体で同意しない限り、参加することはありません。ただし参加した端末は、古いメッセージをいつ削除するかなど、ほかの端末の設定も変えられます。
+ch_day_1	1 日
+ch_shut	キーチェーンが今、チャットの鍵を渡していません。iPhone のロックを解除して、アプリを開き直してください。何も失われていません。
+chat_shots	チャットのスクリーンショットを禁止
+chat_shade	アプリ切り替え画面でチャットを隠す
 net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
 net_state_offline	%s 前からオフライン。ゲームは動いています。
 net_good	PC はオフラインでしたが、問題ありません
@@ -821,15 +843,6 @@ net_ip_copied	アドレスをコピーしました
 net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
 net_ip_share	このスマホのアドレスを PC に表示する
 net_old_pc	これには PC プログラム v2.8.5 以降が必要です。
-d_places	次の順位
-d_place_up	▲ %1$s（%2$s から）
-d_place_down	▼ %1$s（%2$s から）
-d_place_same	%1$s から変化なし
-d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
-d_place_measured	%1$s からの実際の上昇をもとに計算しています。
-d_area_country	国
-d_area_region	地域
-d_area_world	世界
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

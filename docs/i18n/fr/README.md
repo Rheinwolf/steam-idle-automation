@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 2.9.2 | Chasseur de classement : chaque place suivante, même loin du top 100 | ✅ |
 | 2.9.3 | App mobile : les valeurs longues n'écrasent plus le texte | ✅ |
 | 2.9.4 | Liste des téléphones : de quand date la mise à jour de sécurité Android ? | ✅ |
+| 2.9.5 | Messagerie : les mêmes réglages sur tous les appareils | ✅ |
 
 ## Communauté
 

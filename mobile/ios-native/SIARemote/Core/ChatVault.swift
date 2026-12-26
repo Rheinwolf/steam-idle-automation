@@ -48,7 +48,27 @@ final class ChatVault {
     }
 
     func tune(_ p: AppPrefs) { open.values.forEach { tune($0, p) } }
-    private func tune(_ c: ChatClient, _ p: AppPrefs) { c.receipts = p.chatReceipts; c.keyDays = p.chatKeyDays; c.keepDays = p.chatKeepDays }
+    private func tune(_ c: ChatClient, _ p: AppPrefs) {
+        c.receipts = p.chatReceipts; c.keyDays = p.chatKeyDays; c.keepDays = p.chatKeepDays
+        c.own(p.shared, skip: Set(AppPrefs.chatShared).subtracting(p.chatSyncWhat), groups: p.chatSyncWhat.contains("groups"))
+    }
+
+    /// Set by `follow` until the app shows them.
+    var fresh: AppPrefs?
+
+    /// Sets here what another device has changed (v2.9.5), after a round with the PC `id`. The settings count for the whole phone,
+    /// so its other PCs hear of it too.
+    func follow(_ id: String) {
+        guard let from = open[id]?.state.circle, !from.wanted.isEmpty else { return }
+        var p = Store.shared.loadPrefs(), took: [String: ChatCircle.Value] = [:]
+        for (name, text) in from.wanted where p.take(name, text) { took[name] = from.values[name] }
+        if took.isEmpty { return }
+        if id != Demo.id { for pc in Store.shared.loadPCs() { _ = try? chat(pc.id) } }
+        open.values.forEach { $0.follow(took) }
+        Store.shared.savePrefs(p)
+        tune(p)
+        fresh = p
+    }
 
     func forget(_ id: String) {
         open[id] = nil
@@ -105,6 +125,9 @@ struct ChatLine: ChatPost {
 /// The notification about one chat; `chat` is empty when it does not say which.
 struct ChatNote: Equatable, Sendable {
     var chat: String, title: String, text: String
+
+    /// A device asks for the same settings.
+    static func ask(_ s: ChatState, _ who: String, _ note: String) -> ChatNote { ChatNote(chat: "", title: t("ch_title"), text: note == "some" ? t("ch_note_one") : t("ch_sync_ask", s.title(who))) }
 
     /// As much as the user wants to have on the lock screen. A secret message never shows its text.
     static func of(_ s: ChatState, _ news: [NewMsg], _ note: String) -> [ChatNote] {

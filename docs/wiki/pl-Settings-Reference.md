@@ -612,6 +612,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `chat_keep_days` | 0 | Usuwaj wiadomości na tym urządzeniu po (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Niedostarczone wiadomości czekają (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nowy klucz do listów po (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Te same ustawienia na wszystkich urządzeniach: Co to urządzenie dzieli z pozostałymi (`note` = Powiadomienie o nowych wiadomościach, `receipts` = Pokazuj innym, co przeczytano, `secret` = Zakrywaj nowe wiadomości (ściśle tajne), `burn` = Nowe wiadomości niszczą się po przeczytaniu, `keep` = Usuwaj wiadomości na tym urządzeniu po, `keys` = Nowy klucz do listów po, `groups` = Zmiana grup z każdego urządzenia) |
 | `ping_keep` (2.3.3) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
 | `push_enabled` (1.8.8) | wył. | Wysyłaj wiadomości na telefon |

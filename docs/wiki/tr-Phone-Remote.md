@@ -195,7 +195,15 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
 - Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
 - Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
+- Tüm cihazlarda aynı ayarlar kullanıldığında katılan cihazlar ayarlarını birbirine, her mesaj gibi mühürlü olarak bildirir. Cihazın kendisinde onay verilmeden hiçbiri katılmaz. Katılan bir cihaz diğerlerinin ayarlarını da değiştirebilir, örneğin eski mesajların ne zaman silineceğini.
 - Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+
+**Mesajlaşma: tüm cihazlarda aynı ayarlar (2.9.5)**
+
+- **Tek anahtar, bütün cihazlar aynı fikirde:** mesajlaşma ayarlarında “Tüm cihazlarda aynı ayarlar” seçeneğini aç. Bir cihazda bir şeyi değiştirdiğinde, örneğin mesajların ne kadar kalacağını, bilgisayarda ve katılan her telefonda da değişir; ikili sohbetlerde de gruplarda da.
+- **Bir kez sorulur, bir daha asla:** diğer her cihaz soruyu bir kez gösterir ve sen evet demeden orada hiçbir şey değişmez. Sonrası kendiliğinden yürür, dışarıdayken de. Kapalı kalan bir cihaz yeniden çevrimiçi olduğunda her şeyi yakalar.
+- **Gruplar da:** bir grubun adını ve üyelerini yalnızca onu kuran cihazdan değil, katılan her cihazdan değiştirebilirsin.
+- **Neyin paylaşılacağına sen karar verirsin:** “Bu cihazın diğerleriyle paylaştıkları” altında her cihaz bazı ayarları kendine saklayabilir ya da istediği an ayrılabilir. Ayarlar her mesaj gibi mühürlü yolculuk eder. Bütün cihazlarda bu sürüm gerekir.
 
 ## Liquid Glass'lı iPhone uygulaması (1.4.2)
 

@@ -84,6 +84,12 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
     @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))
     @Synchronized fun save(p: Prefs) { write("prefs", p.json()); chats.values.forEach { it.tune(p) } }
 
+    /** The user changed [old] to [new]. What another device has set meanwhile, while the app still showed the old value, stays. */
+    @Synchronized fun save(new: Prefs, old: Prefs) {
+        val was = old.shared()
+        save(new.sharing(prefs(), new.shared().filter { (name, text) -> was[name] != text }.keys))
+    }
+
     /** Last step before the older version [to] starts: write everything down, then keep it from climbing up again. */
     @Synchronized fun goBack(to: String, own: String) {
         pcs() // every PC has its own secret now
@@ -123,7 +129,25 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
 
     @Synchronized fun forgetChat(id: String) { chats.remove(id); AtomicFile(File(folder, "chat-$id")).delete() }
 
-    private fun ChatClient.tune(p: Prefs) { receipts = p.chatReceipts; keyDays = p.chatKeyDays; keepDays = p.chatKeepDays }
+    private fun ChatClient.tune(p: Prefs) {
+        receipts = p.chatReceipts; keyDays = p.chatKeyDays; keepDays = p.chatKeepDays
+        own(p.shared(), Prefs.chatShared - p.chatSyncWhat, Circle.GROUPS in p.chatSyncWhat)
+    }
+
+    /**
+     * Sets here what another device has changed (v2.9.5), after a round with the PC [id]. The settings count for the whole
+     * phone, so its other PCs hear of it too. Returns the settings when something is new.
+     */
+    @Synchronized fun follow(id: String): Prefs? {
+        val from = chat(id).now.sync
+        var p = prefs(); val took = HashMap<String, Shared>()
+        for ((name, text) in from.wanted) p.with(name, text)?.let { p = it; took[name] = from.values.getValue(name) }
+        if (took.isEmpty()) return null
+        if (id != Demo.ID) for (pc in pcs()) chat(pc.id)
+        chats.values.forEach { it.follow(took) }
+        save(p)
+        return p
+    }
 
     @Synchronized fun watch(id: String): Watch = read("watch").obj(id).let { Watch(it.optInt("seq", -1), it.optLong("ok"), it.optBoolean("alerted")) }
     @Synchronized fun save(id: String, w: Watch?) =

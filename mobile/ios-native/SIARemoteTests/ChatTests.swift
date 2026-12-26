@@ -227,4 +227,119 @@ final class ChatTests: XCTestCase {
         XCTAssertFalse(anna.write("bert", "jemand da?"))
         XCTAssertNil(anna.state.people["bert"])
     }
+
+    // MARK: - the same settings on every device
+
+    /// The same text for the same content, whatever the order of its keys; "to" of a letter has no order either.
+    private func plain(_ x: Any?) -> String {
+        if let d = x as? [String: Any] {
+            return "{" + d.sorted { $0.key < $1.key }.map { "\($0):" + ($0 == "to" ? "\(($1 as? [String] ?? []).sorted())" : plain($1)) }.joined(separator: ",") + "}"
+        }
+        if let l = x as? [Any] { return "[" + l.map(plain).joined(separator: ",") + "]" }
+        if let n = x as? NSNumber { return n.stringValue }
+        return x.map { "\($0)" } ?? ""
+    }
+
+    private func view(_ s: ChatState) throws -> String {
+        let c = s.circle
+        let seen: [String: Any] = ["on": c.on, "since": c.since, "v": c.values.mapValues(\.text), "w": c.values.mapValues(\.at), "asks": s.asking, "wanted": c.wanted,
+                                   "pals": c.pals.mapValues { [$0.part.rawValue, $0.due, $0.told, $0.groups] as [Any] }]
+        return plain(try JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: seen)))
+    }
+
+    /// Step by step what the PC has recorded.
+    func testSettingsPlayLikeThePC() throws {
+        let url = ProcessInfo.processInfo.environment["SIA_PLAY"].map { URL(fileURLWithPath: $0) } ?? Bundle(for: ChatTests.self).url(forResource: "chat_sync_play", withExtension: "json")
+        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: XCTUnwrap(url))) as? [String: Any])
+        let seeds = v["seeds"] as! [String: String], plays = v["plays"] as! [[[String: Any]]]
+        XCTAssertFalse(plays.isEmpty)
+        for (n, steps) in plays.enumerated() {
+            var all: [String: ChatState] = [:]
+            for (me, seed) in seeds {
+                var s = ChatState(now: 0)
+                s.seed = seed; s.me = me
+                for (who, other) in seeds where who != me { s.people[who] = ChatPerson(name: who, kind: "phone", card: ChatCard(s: try ChatLetters.signPublic(other), k: "", t: 1, g: "")) }
+                all[me] = s
+            }
+            for (i, step) in steps.enumerated() {
+                let at = step["at"] as! String, t = step["t"] as! Int, who = step["who"] as? String ?? "", act = step["do"] as! String
+                var s = all[at]!
+                switch act {
+                case "hear": s.hearSync(step["from"] as! String, try JSONDecoder().decode(ChatContent.self, from: JSONSerialization.data(withJSONObject: step["c"]!)), now: t)
+                case "own": s.own(step["set"] as! [String: String], skip: Set(step["skip"] as! [String]), groups: step["groups"] as! Bool, now: t)
+                case "join": s.joinSync(who, now: t)
+                case "refuse": s.refuseSync(who, now: t)
+                case "start": s.startSync(now: t)
+                case "invite": s.inviteSync(who)
+                case "stop": s.stopSync(now: t)
+                default:
+                    s.spread(now: t)
+                    let sent = try s.out.map { "\($0.to) \($0.quiet) " + plain(try JSONSerialization.jsonObject(with: JSONEncoder().encode($0.content))) }
+                    let want = (step["sent"] as! [[String: Any]]).map { "\($0["to"]!) \($0["quiet"] as! Bool) " + plain($0["c"]) }
+                    XCTAssertEqual(sent.sorted(), want.sorted(), "\(n)/\(i)")
+                    s.out = []
+                }
+                XCTAssertEqual(try view(s), plain(step["then"]), "\(n)/\(i) \(act)")
+                all[at] = try JSONDecoder().decode(ChatState.self, from: JSONEncoder().encode(s)) // survives being closed
+            }
+        }
+    }
+
+    private var prefs: [String: AppPrefs] = [:]
+    /// A few rounds with the settings of every device, as the app does it.
+    private func share(_ times: Int = 3) async throws {
+        for _ in 0..<times {
+            for (who, c) in all {
+                var p = prefs[who] ?? AppPrefs()
+                c.own(p.shared, skip: Set(AppPrefs.chatShared).subtracting(p.chatSyncWhat), groups: p.chatSyncWhat.contains("groups"))
+                _ = try await c.sync(office.of(who))
+                let wanted = c.state.circle.wanted
+                for (name, text) in wanted { XCTAssertTrue(p.take(name, text), name) }
+                prefs[who] = p
+                c.follow(wanted.reduce(into: [:]) { $0[$1.key] = c.state.circle.values[$1.key] })
+            }
+        }
+    }
+
+    func testOneYesAndThenEverythingIsTheSame() async throws {
+        try await begin()
+        prefs["pc", default: AppPrefs()].chatNote = "off"
+        try await share(); pc.startSync(); try await share()
+        XCTAssertEqual(anna.state.asking, ["pc"])
+        XCTAssertEqual(prefs["anna"]?.chatNote, AppPrefs().chatNote, "nothing happens before the yes")
+        anna.joinSync("pc"); try await share(); bert.joinSync("pc"); try await share()
+        XCTAssertEqual(Set(prefs.values.map(\.chatNote)), ["off"])
+        office.time += 5
+        prefs["bert"]?.chatBurn = 60
+        try await share()
+        XCTAssertEqual(Set(prefs.values.map(\.chatBurn)), [60])
+        let g = anna.setGroup("", "Bunker", ["bert"])
+        try await share()
+        XCTAssertTrue(bert.state.canChange(g))
+        XCTAssertEqual(bert.setGroup(g, "Bunker 2", ["anna", "pc"]), g)
+        try await share()
+        XCTAssertEqual(Set(all.values.map { $0.state.title(g) }), ["Bunker 2"])
+        XCTAssertEqual(pc.state.chats[g]?.owner, "anna")
+        office.time += 5; anna.stopSync(); try await share()
+        prefs["pc"]?.chatBurn = 0; try await share()
+        XCTAssertEqual(["anna", "bert"].map { prefs[$0]?.chatBurn }, [60, 0])
+        XCTAssertFalse(bert.state.canChange(g))
+    }
+
+    func testValuesOfTheSettings() throws {
+        var p = AppPrefs()
+        p.chatNote = "full"; p.chatReceipts = false; p.chatSecret = true; p.chatBurn = 3600; p.chatKeepDays = 90; p.chatKeyDays = 1; p.chatShade.toggle()
+        XCTAssertEqual(AppPrefs().sharing(p, since: AppPrefs()).shared, p.shared)
+        var mine = AppPrefs()
+        mine.chatBurn = 60 // changed here while the others came in
+        XCTAssertEqual(mine.sharing(p, since: AppPrefs()).chatBurn, 60)
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data("{}".utf8)).chatSyncWhat, Set(AppPrefs.chatShared))
+        for (name, text) in [("note", "loud"), ("burn", "7"), ("burn", "060"), ("receipts", "yes"), ("shots", "1")] { XCTAssertFalse(p.take(name, text), name) }
+    }
+
+    func testChatsFromBeforeTheSyncAreKept() throws {
+        var old = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(ChatState(now: 0))) as? [String: Any])
+        old["sync"] = nil
+        XCTAssertFalse(try JSONDecoder().decode(ChatState.self, from: JSONSerialization.data(withJSONObject: old)).circle.on)
+    }
 }

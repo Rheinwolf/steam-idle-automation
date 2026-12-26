@@ -61,6 +61,7 @@ data class ChatState(
     val seed: String, val keys: List<LetterKey>, val told: Long = 0, val me: String = "", val days: Int = 30, val mayWrite: Boolean = true,
     val people: Map<String, Person> = emptyMap(), val chats: Map<String, Talk> = emptyMap(),
     val out: List<OutLetter> = emptyList(), val early: List<EarlyLetter> = emptyList(), val held: List<HeldLetter> = emptyList(), val seen: Map<String, Long> = emptyMap(),
+    val sync: Circle = Circle(),
 ) {
     val public: String by lazy { ChatLetters.signPublic(seed) }
 
@@ -85,7 +86,7 @@ data class ChatState(
         .put("me", me).put("days", days).put("write", mayWrite).put("people", people.toJson(Person::json)).put("chats", chats.toJson(Talk::json))
         .put("out", JSONArray(out.map { JSONObject().put("n", it.n).put("to", it.to).put("c", it.content).put("q", it.quiet) }))
         .put("early", JSONArray(early.map { JSONObject().put("f", it.from).put("c", it.content) })).put("held", JSONArray(held.map { JSONObject().put("f", it.from).put("l", it.letter) }))
-        .put("seen", JSONObject(seen))
+        .put("seen", JSONObject(seen)).put("sync", sync.json())
 
     companion object {
         const val GROUP = "g:"
@@ -98,7 +99,7 @@ data class ChatState(
                 j.map("people", Person::of), j.map("chats", Talk::of),
                 j.list("out").map { OutLetter(it.text("n"), it.text("to"), it.obj("c"), it.optBoolean("q")) },
                 j.list("early").map { EarlyLetter(it.text("f"), it.obj("c")) }, j.list("held").map { HeldLetter(it.text("f"), it.text("l")) },
-                j.obj("seen").let { s -> s.keys().asSequence().associateWith { s.optLong(it) } },
+                j.obj("seen").let { s -> s.keys().asSequence().associateWith { s.optLong(it) } }, Circle.of(j.obj("sync")),
             )
         }
     }
@@ -152,7 +153,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         s.copy(
             people = s.people + (who to p.copy(card = card, new = null, checked = false)),
             chats = s.chats.mapValues { (_, c) -> if (c.owner == s.me && who in c.members) c.copy(members = c.members + (who to card.s)) else c },
-        )
+        ).forgetSync(who)
     }
 
     /** The user has compared the numbers. */
@@ -207,22 +208,45 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     /** Everything written and read, on this phone. */
     fun wipe() = user { s -> s.copy(chats = s.chats.filterKeys { it.startsWith(ChatState.GROUP) }.mapValues { it.value.copy(msgs = emptyList(), unread = 0) }) }
 
-    /** With [id] = "" a new group. Only the one who made a group can change it; newcomers do not see what was written before. */
+    /**
+     * With [id] = "" a new group. The one who made a group changes it, a device with the same settings asks it to.
+     * Newcomers do not see what was written before.
+     */
     fun setGroup(id: String, name: String, members: List<String>): String {
         val made = change { s ->
-            val label = clean(name, NAME); val who = members.distinct().filter(s::canWrite).take(MAX_GROUP - 1)
-            val old = s.chats[id]
-            if (label.isEmpty() || s.me.isEmpty() || (if (id.isEmpty()) who.isEmpty() else old == null || old.owner != s.me || old.out)) return@change s to ""
-            val cid = id.ifEmpty { ChatState.GROUP + newId() }
-            val all = mapOf(s.me to s.public) + who.associateWith { s.people.getValue(it).card.s }
-            val next = s.chat(cid) { it.copy(name = label, owner = s.me, rev = it.rev + 1, members = all) }
-            val c = next.chats.getValue(cid)
-            val news = JSONObject().put("k", "group").put("c", cid).put("name", label).put("m", JSONObject(all)).put("rev", c.rev)
-            next.post((s.others(cid) + who).distinct(), news, true) to cid
+            val owner = s.chats[id]?.owner; val label = clean(name, NAME)
+            if (id.isEmpty() || owner == s.me || !s.canChange(id) || owner == null) return@change s.setGroup(id, label, members)
+            if (label.isEmpty()) return@change s to ""
+            val hidden = s.chats.getValue(id).members.keys.filter { it != s.me && !s.canWrite(it) } // nobody could choose them here
+            s.post(listOf(owner), JSONObject().put("k", "gset").put("c", id).put("name", label).put("ids", JSONArray((members + hidden).distinct().take(MAX_GROUP))), true) to id
         }
         if (made.isNotEmpty()) save()
         return made
     }
+
+    private fun ChatState.setGroup(id: String, label: String, members: List<String>): Pair<ChatState, String> {
+        val who = members.distinct().filter(::canWrite).take(MAX_GROUP - 1); val old = chats[id]
+        if (label.isEmpty() || me.isEmpty() || (if (id.isEmpty()) who.isEmpty() else old == null || old.owner != me || old.out)) return this to ""
+        val cid = id.ifEmpty { ChatState.GROUP + newId() }
+        val all = mapOf(me to public) + who.associateWith { people.getValue(it).card.s }
+        val next = chat(cid) { it.copy(name = label, owner = me, rev = it.rev + 1, members = all) }
+        val news = JSONObject().put("k", "group").put("c", cid).put("name", label).put("m", JSONObject(all)).put("rev", next.chats.getValue(cid).rev)
+        return next.post((others(cid) + who).distinct(), news, true) to cid
+    }
+
+    // ---- the same settings on every device ----
+    /** What is set here; [skip] and, without [groups], the groups stay this phone's own. Written down only when it is new. */
+    fun own(set: Map<String, String>, skip: Set<String>, groups: Boolean) {
+        val before = now.sync
+        edit { it.own(set, skip, groups, clock()) }
+        if (now.sync != before) save()
+    }
+    internal fun follow(set: Map<String, Shared>) = user { it.follow(set) }
+    fun startSync() = user { it.startSync(clock()) }
+    fun stopSync() = user { it.stopSync(clock()) }
+    fun joinSync(who: String) = user { it.joinSync(who, clock()) }
+    fun refuseSync(who: String) = user { it.refuseSync(who, clock()) }
+    fun inviteSync(who: String) = user { it.inviteSync(who) }
 
     /** Burnt and old messages go. */
     fun tidy() {
@@ -237,10 +261,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     private fun room(id: String) = if (id.startsWith(ChatState.GROUP)) id else ""
     private fun ChatState.chat(id: String, work: (Talk) -> Talk) = copy(chats = chats + (id to work(chats[id] ?: Talk())))
     private fun Msg.opened() = copy(open = true, end = if (burn > 0) clock() + burn else 0)
-    private fun ChatState.post(who: List<String>, content: JSONObject, quiet: Boolean): ChatState {
-        content.put("t", clock())
-        return copy(out = (out + who.map { OutLetter(newId(), it, content, quiet) }).takeLast(MAX_OUT))
-    }
+    private fun ChatState.post(who: List<String>, content: JSONObject, quiet: Boolean) = post(who, content, quiet, clock())
     private fun ChatState.sayRead(id: String, seen: List<Msg>): ChatState {
         if (!receipts) return this
         return seen.groupBy { it.from }.filterKeys(::canWrite).entries.fold(this) { s, (who, all) ->
@@ -260,6 +281,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         if (mine?.text("s") != card.s || mine.optLong("t") != card.t) answer = post.hello(card.json()) // the PC lost it, or has somebody else's
         edit { it.copy(told = key.t).learn(answer) }
         val news = fetch(post)
+        edit { it.spread(clock()) }
         bring(post)
         tidy()
         edit { s ->
@@ -314,7 +336,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     /** Paired again, this phone has another number: what I wrote stays mine, the groups know only the old one. */
     private fun ChatState.moved(id: String) = if (me.isEmpty() || me == id) this else copy(chats = chats.mapValues { (room, c) ->
         c.copy(out = c.out || room.startsWith(ChatState.GROUP), msgs = c.msgs.map { if (it.from == me) it.copy(from = id) else it })
-    })
+    }, sync = sync.copy(pals = sync.pals - id, asks = sync.asks - id).due())
 
     private fun ChatState.learn(answer: JSONObject): ChatState {
         val id = answer.text("me")
@@ -348,6 +370,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         val s = people[who]?.card?.s ?: return same
         val room = c.text("c"); val kind = c.text("k")
         if (kind == "group") return group(who, s, room, c) to null
+        if (kind == "sync") return hearSync(who, c, clock()) to null
         if (room.isNotEmpty()) {
             val chat = chats[room]?.takeIf { room.startsWith(ChatState.GROUP) } ?: return copy(early = early + EarlyLetter(who, c)) to null // before its group
             if (chat.out || chat.members[who] != s) return same // not a member (any more)
@@ -366,6 +389,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
                 val gone = it.msgs.filter { m -> m.id in ids && m.from == who }
                 it.copy(msgs = it.msgs - gone.toSet(), unread = maxOf(0, it.unread - gone.count { m -> !m.open }))
             }
+            "gset" -> if (room.isEmpty() || !listensTo(who)) this else setGroup(room, clean(c.text("name"), NAME), listOf(who) + ids).first // a device with the same settings
             "leave" -> if (room.isEmpty()) this else chat(at) { if (who == chat.owner) it.copy(out = true) else it.copy(members = it.members - who) }
             else -> this
         } to null
@@ -386,7 +410,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         const val NAME = 160
         const val MAX_GROUP = 17 // the PC and 16 phones
         private const val MAX_EARLY = 50
-        private const val MAX_OUT = 500
+        internal const val MAX_OUT = 500
         private const val SEEN_DAYS = 70
         val BURN = listOf(0, 10, 60, 3600, 86400)
         val KEY_DAYS = listOf(1, 7, 30)

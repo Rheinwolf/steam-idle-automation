@@ -500,8 +500,37 @@ key, then the content as JSON, padded to 256 bytes. The letter key is replaced e
 letter can be waiting for them. Exact bytes: `src/steam_idle/chat_letters.py` and the test cases in `tests/fixtures/shared/chat_vectors.json`.
 
 **Content** (`k`): `text` with ID `i`, text `x` (up to 4000 bytes), `sec` (covered), `burn` (seconds after reading) and time `t`;
-`read` and `del` with `ids`; `group` with `name`, members `m` and number `rev` (only from the founder); `leave`. `c` names the chat: empty for
+`read` and `del` with `ids`; `group` with `name`, members `m` and number `rev` (only from the founder); `leave`; `sync` and `gset` see below. `c` names the chat: empty for
 two, `g:` and 16 hex digits for a group. A group letter is sealed once for every member.
+
+### The same settings everywhere (2.9.5)
+
+Devices that agree to it form a circle and keep the settings of their messengers in step. The PC is one of them, not the master; every
+letter is sealed like a message. Two more kinds of content, both with the time `t`:
+
+| `k` | Fields | Meaning |
+| --- | --- | --- |
+| `sync` | `on`, `since`, `v`, `w`, `g`, `m`, `to` | offer, answer and every later change |
+| `sync` | `on`: `false` | the sender does not take part (any more) |
+| `gset` | `c`, `name`, `ids` | asks the founder of the group `c` to change it |
+
+- `v` holds the values as texts, `w` for each of them the Unix time of the last change. Names: `note`, `receipts`, `secret`, `burn`, `keep`,
+  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}`, a value `[a-z0-9_-]{0,16}`, and there are at
+  most 24. What a client does not know it keeps and passes on; what is malformed it leaves out.
+- **The later change wins** by (`w`, `v`), so all of them arrive at the same result in any order. An own change gets the time
+  `max(now, old + 1)`.
+- `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new adds only values the circle does not have yet.
+- `m` lists the members with their signing keys. One yes on a device is a yes to the whole circle: later offers from members with the same key are
+  accepted without asking. `to` names everybody who gets this letter, so that nobody passes it on to them again.
+- An offer from outside the circle waits for the user. Nothing changes on that device before the yes. An offer whose `t` is not later than the
+  last no is ignored. Only the first offer rings, every other letter is `quiet`.
+- After a new key (`people` shows another `s`) the device counts as a stranger and is asked again. If nothing was sent for longer than `days`,
+  everybody gets the full state once more, because letters may have expired.
+- `g` says that the sender lets others change its groups. `gset` counts only if both take part, both share their groups, the sender is in the
+  group, and the receiver founded it. The founder then sends the usual `group`. `ids` also names members the sender cannot write to itself.
+- A phone with several PCs has one circle per PC but only one set of settings. A value from one PC goes to the others with its original time.
+
+All three clients replay the same recording, `tests/fixtures/shared/chat_sync_play.json`, written by `packaging/gen_chat_sync_play.py`.
 
 **What the PC still learns:** who writes to whom, when, and roughly how much. It also hands out the cards, so a manipulated PC could
 slip in a wrong first key. Comparing the safety number uncovers that.

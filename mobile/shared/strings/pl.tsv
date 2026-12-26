@@ -531,77 +531,6 @@ live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
-ch_title	Komunikator
-ch_hint	Pisanie z komputera na telefony i z powrotem, w parze albo w grupie. Nikt tego nie potrzebuje. A jednak jest.
-ch_empty	Jeszcze nikogo nie ma. Sparuj telefon i otwórz na nim raz komunikator.
-ch_no_msgs	Jeszcze nic. Powiedz coś historycznego.
-ch_input	Wiadomość
-ch_send	Wyślij
-ch_secret	Ściśle tajne
-ch_covered	Ściśle tajne. Dotknij, aby przeczytać.
-ch_burn	Samozniszczenie
-ch_burn_0	Nigdy
-ch_burn_10	10 sekund
-ch_burn_60	1 minuta
-ch_burn_3600	1 godzina
-ch_burn_86400	1 dzień
-ch_day_7	7 dni
-ch_day_14	14 dni
-ch_day_30	30 dni
-ch_day_90	90 dni
-ch_day_365	1 rok
-ch_waiting	Czeka
-ch_sent	Wysłano
-ch_failed	Nie dostarczono
-ch_read	Przeczytano
-ch_group_new	Nowa grupa
-ch_group_name	Nazwa grupy
-ch_group_edit	Edytuj grupę
-ch_group_left	Nie należysz już do tej grupy.
-ch_group_owner	Grupę może zmienić tylko urządzenie, które ją utworzyło.
-ch_delete_chat	Usuń czat
-ch_delete_chat_ask	Usunąć ten czat na tym urządzeniu? Inni zachowają swój. Grupę w ten sposób opuszczasz.
-ch_delete_msg	Usuń wiadomość
-ch_delete_msg_ask	Usunąć tę wiadomość? Twoja własna zniknie też u innych.
-ch_copy	Kopiuj
-ch_you	Ty
-ch_gone	To urządzenie nie jest już sparowane. Czat nadal można czytać.
-ch_no_rights	Komputer nie pozwala temu telefonowi pisać.
-ch_number	Numer bezpieczeństwa
-ch_number_hint	Porównaj te cyfry na obu urządzeniach. Jeśli są takie same, nikogo nie ma pośrodku.
-ch_number_same	Numery są takie same
-ch_unchecked	Zaszyfrowane, numer jeszcze nieporównany
-ch_checked	Zaszyfrowane i porównane
-ch_key_new	%1$s pokazuje nowy klucz. Po ponownej instalacji to normalne, inaczej podejrzane. Nic nie wyjdzie bez Twojej zgody.
-ch_key_accept	Przyjmij nowy klucz
-ch_safe	Co jest chronione
-ch_safe_1	Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami.
-ch_safe_2	Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
-ch_safe_3	Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
-ch_safe_4	Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
-ch_safe_5	Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
-ch_off_pc	Komunikator jest wyłączony na komputerze.
-ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 2.5.8 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
-ch_note_one	Nowa wiadomość
-ch_note_from	Nowa wiadomość od: %1$s
-ch_note_many	Nowe wiadomości: %1$s
-ch_wipe	Zniszcz wszystkie wiadomości
-ch_wipe_ask	Usunąć wszystkie wiadomości na tym urządzeniu? Nie ma odwrotu, nawet dla szpiegów.
-ch_earlier	Wcześniejsze wiadomości
-chat_note	Powiadomienie o nowych wiadomościach
-chat_note_off	Brak
-chat_note_some	Tylko że jest
-chat_note_name	Kto pisze
-chat_note_full	Także treść
-chat_receipts	Pokazuj innym, co przeczytano
-chat_secret	Zakrywaj nowe wiadomości (ściśle tajne)
-chat_burn	Nowe wiadomości niszczą się po przeczytaniu
-chat_key_days	Nowy klucz do listów po
-chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
-ch_day_1	1 dzień
-ch_shut	Pęk kluczy nie wydaje teraz klucza do Twoich czatów. Odblokuj iPhone'a i otwórz aplikację ponownie. Nic nie przepadło.
-chat_shots	Bez zrzutów ekranu czatów
-chat_shade	Zakrywaj czaty w przełączniku aplikacji
 boom_name	Tryb samozniszczenia
 boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
 boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
@@ -766,6 +695,99 @@ fleet_add_minutes	Ważność (minuty)
 fleet_add_count	Ile telefonów wpuszcza
 fleet_add_go	Utwórz kod QR
 fleet_add_send	Wyślij link
+d_places	Następne miejsca
+d_place_up	▲ %1$s od %2$s
+d_place_down	▼ %1$s od %2$s
+d_place_same	bez zmian od %1$s
+d_place_estimated	Oszacowane na podstawie twojego miejsca, twoich godzin i graczy na szczycie. Gdy będziesz się wspinać przez jeden dzień, liczyć się będzie twoje prawdziwe tempo.
+d_place_measured	Obliczone na podstawie twojego prawdziwego awansu od %1$s.
+d_area_country	Kraj
+d_area_region	Region
+d_area_world	Świat
+ch_title	Komunikator
+ch_hint	Pisanie z komputera na telefony i z powrotem, w parze albo w grupie. Nikt tego nie potrzebuje. A jednak jest.
+ch_empty	Jeszcze nikogo nie ma. Sparuj telefon i otwórz na nim raz komunikator.
+ch_no_msgs	Jeszcze nic. Powiedz coś historycznego.
+ch_input	Wiadomość
+ch_send	Wyślij
+ch_secret	Ściśle tajne
+ch_covered	Ściśle tajne. Dotknij, aby przeczytać.
+ch_burn	Samozniszczenie
+ch_burn_0	Nigdy
+ch_burn_10	10 sekund
+ch_burn_60	1 minuta
+ch_burn_3600	1 godzina
+ch_burn_86400	1 dzień
+ch_day_7	7 dni
+ch_day_14	14 dni
+ch_day_30	30 dni
+ch_day_90	90 dni
+ch_day_365	1 rok
+ch_waiting	Czeka
+ch_sent	Wysłano
+ch_failed	Nie dostarczono
+ch_read	Przeczytano
+ch_group_new	Nowa grupa
+ch_group_name	Nazwa grupy
+ch_group_edit	Edytuj grupę
+ch_group_left	Nie należysz już do tej grupy.
+ch_group_owner	Grupę może zmienić tylko urządzenie, które ją utworzyło, albo takie, które dzieli z nim te same ustawienia.
+ch_delete_chat	Usuń czat
+ch_delete_chat_ask	Usunąć ten czat na tym urządzeniu? Inni zachowają swój. Grupę w ten sposób opuszczasz.
+ch_delete_msg	Usuń wiadomość
+ch_delete_msg_ask	Usunąć tę wiadomość? Twoja własna zniknie też u innych.
+ch_copy	Kopiuj
+ch_you	Ty
+ch_gone	To urządzenie nie jest już sparowane. Czat nadal można czytać.
+ch_no_rights	Komputer nie pozwala temu telefonowi pisać.
+ch_number	Numer bezpieczeństwa
+ch_number_hint	Porównaj te cyfry na obu urządzeniach. Jeśli są takie same, nikogo nie ma pośrodku.
+ch_number_same	Numery są takie same
+ch_unchecked	Zaszyfrowane, numer jeszcze nieporównany
+ch_checked	Zaszyfrowane i porównane
+ch_key_new	%1$s pokazuje nowy klucz. Po ponownej instalacji to normalne, inaczej podejrzane. Nic nie wyjdzie bez Twojej zgody.
+ch_key_accept	Przyjmij nowy klucz
+ch_safe	Co jest chronione
+ch_safe_1	Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami.
+ch_safe_2	Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
+ch_safe_3	Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
+ch_safe_4	Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
+ch_safe_5	Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+ch_off_pc	Komunikator jest wyłączony na komputerze.
+ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 2.5.8 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
+ch_note_one	Nowa wiadomość
+ch_note_from	Nowa wiadomość od: %1$s
+ch_note_many	Nowe wiadomości: %1$s
+ch_wipe	Zniszcz wszystkie wiadomości
+ch_wipe_ask	Usunąć wszystkie wiadomości na tym urządzeniu? Nie ma odwrotu, nawet dla szpiegów.
+ch_earlier	Wcześniejsze wiadomości
+chat_note	Powiadomienie o nowych wiadomościach
+chat_note_off	Brak
+chat_note_some	Tylko że jest
+chat_note_name	Kto pisze
+chat_note_full	Także treść
+chat_receipts	Pokazuj innym, co przeczytano
+chat_secret	Zakrywaj nowe wiadomości (ściśle tajne)
+chat_burn	Nowe wiadomości niszczą się po przeczytaniu
+chat_key_days	Nowy klucz do listów po
+chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
+ch_sync	Te same ustawienia na wszystkich urządzeniach
+ch_sync_hint	Zmień tu ustawienie komunikatora, a zmieni się też na pozostałych. Każde urządzenie raz pyta, czy może dołączyć. Na początku obowiązują ustawienia urządzenia, na którym to włączysz. Wszędzie potrzebna jest wersja 2.9.5.
+ch_sync_ask	„%1$s” chce, aby komunikator miał te same ustawienia na wszystkich urządzeniach. Dołączyć to urządzenie? Ustawienia tutaj mogą się zmienić.
+ch_sync_yes	Dołącz
+ch_sync_no	Nie, dziękuję
+ch_sync_in	Bierze udział
+ch_sync_wait	Czeka na Twoją zgodę na tym urządzeniu
+ch_sync_out	Nie bierze udziału
+ch_sync_invite	Zapytaj
+chat_sync_what	Co to urządzenie dzieli z pozostałymi
+ch_sync_groups	Zmiana grup z każdego urządzenia
+ch_sync_sent	Zmiana trafia do „%1$s”, gdzie utworzono grupę, i obowiązuje, gdy tylko tam dotrze.
+ch_safe_6	Przy tych samych ustawieniach wszędzie urządzenia biorące udział przekazują sobie ustawienia, zapieczętowane jak każda wiadomość. Żadne nie dołącza bez zgody na nim samym. Kto bierze udział, może też zmienić ustawienia pozostałych, na przykład kiedy usuwane są stare wiadomości.
+ch_day_1	1 dzień
+ch_shut	Pęk kluczy nie wydaje teraz klucza do Twoich czatów. Odblokuj iPhone'a i otwórz aplikację ponownie. Nic nie przepadło.
+chat_shots	Bez zrzutów ekranu czatów
+chat_shade	Zakrywaj czaty w przełączniku aplikacji
 net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
 net_state_offline	Brak internetu od %s. Gry działają dalej.
 net_good	Komputer był offline, ale wszystko gra
@@ -821,15 +843,6 @@ net_ip_copied	Skopiowano adres
 net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
 net_ip_share	Pokazuj adresy tego telefonu na komputerze
 net_old_pc	Do tego program na PC musi mieć wersję v2.8.5 lub nowszą.
-d_places	Następne miejsca
-d_place_up	▲ %1$s od %2$s
-d_place_down	▼ %1$s od %2$s
-d_place_same	bez zmian od %1$s
-d_place_estimated	Oszacowane na podstawie twojego miejsca, twoich godzin i graczy na szczycie. Gdy będziesz się wspinać przez jeden dzień, liczyć się będzie twoje prawdziwe tempo.
-d_place_measured	Obliczone na podstawie twojego prawdziwego awansu od %1$s.
-d_area_country	Kraj
-d_area_region	Region
-d_area_world	Świat
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

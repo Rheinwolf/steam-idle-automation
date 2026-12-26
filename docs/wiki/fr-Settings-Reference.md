@@ -612,6 +612,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `chat_keep_days` | 0 | Supprimer les messages de cet appareil après (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Les messages non distribués attendent (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nouvelle clé de lettre après (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Mêmes réglages sur tous les appareils: Ce que cet appareil partage avec les autres (`note` = Notification des nouveaux messages, `receipts` = Montrer aux autres ce que j'ai lu, `secret` = Masquer les nouveaux messages (top secret), `burn` = Les nouveaux messages s'autodétruisent après lecture, `keep` = Supprimer les messages de cet appareil après, `keys` = Nouvelle clé de lettre après, `groups` = Modifier les groupes depuis chaque appareil) |
 | `ping_keep` (2.3.3) | on | Garder un historique des pings |
 | `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
 | `push_enabled` (1.8.8) | désactivé | Envoyer des messages au téléphone |

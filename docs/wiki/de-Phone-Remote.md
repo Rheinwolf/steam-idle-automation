@@ -195,7 +195,15 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
 - Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
 - Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+- Bei gleichen Einstellungen auf allen Geräten sagen sich die beteiligten Geräte ihre Einstellungen, versiegelt wie jede Nachricht. Ohne ein Ja auf dem Gerät selbst macht keines mit. Wer mitmacht, kann aber auch für die anderen etwas ändern, zum Beispiel, wann alte Nachrichten gelöscht werden.
 - Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+
+**Messenger: gleiche Einstellungen auf allen Geräten (2.9.5)**
+
+- **Ein Schalter, und alle Geräte sind sich einig:** Schalte in den Messenger-Einstellungen „Gleiche Einstellungen auf allen Geräten“ ein. Änderst du auf einem Gerät etwas, zum Beispiel wie lange Nachrichten bleiben, ändert es sich auch am PC und auf jedem Handy, das mitmacht, bei Einzelchats genauso wie bei Gruppen.
+- **Einmal gefragt, dann nie wieder:** Jedes andere Gerät zeigt die Frage einmal, und vor deinem Ja ändert sich dort nichts. Danach läuft es von selbst, auch unterwegs. Ein Gerät, das aus war, holt alles nach, sobald es wieder online ist.
+- **Auch Gruppen:** Du kannst eine Gruppe von jedem beteiligten Gerät aus umbenennen und ändern, wer darin ist, nicht nur von dem, das sie angelegt hat.
+- **Du entscheidest, was geteilt wird:** Unter „Was dieses Gerät mit den anderen teilt“ kann jedes Gerät einzelne Einstellungen für sich behalten oder jederzeit wieder aussteigen. Die Einstellungen reisen versiegelt wie jede Nachricht. Alle Geräte brauchen diese Version.
 
 ## iPhone-App mit Liquid Glass (1.4.2)
 

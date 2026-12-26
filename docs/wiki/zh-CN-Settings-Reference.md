@@ -612,6 +612,7 @@
 | `chat_keep_days` | 0 | 此设备上的消息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 未送达消息保留 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 信件密钥更换间隔 (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 所有设备使用相同设置: 此设备与其他设备共享的内容 (`note` = 新消息通知, `receipts` = 向他人显示已读, `secret` = 遮住新消息（绝密）, `burn` = 新消息阅后即焚, `keep` = 此设备上的消息保留, `keys` = 信件密钥更换间隔, `groups` = 可从任意设备更改群组) |
 | `ping_keep` (2.3.3) | on | 保存 Ping 历史 |
 | `ping_keep_days` | 365 | Ping 保存天数. 0 = 永久。最多保存最新的 4,000 次测量。 |
 | `push_enabled` (1.8.8) | 关 | 向手机发送消息 |

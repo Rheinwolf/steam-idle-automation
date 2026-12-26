@@ -13,6 +13,7 @@ struct ChatsView: View {
             VStack(spacing: d.spacing) {
                 let problem = model.chat == nil ? t("ch_shut") : !model.chatError.isEmpty ? model.chatError : (model.ping?.canChat == false ? t("ch_missing") : "")
                 if !problem.isEmpty { ChatWarning(text: problem) }
+                if let s, let who = s.asking.first { SyncAsk(who: who, name: s.title(who)).padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                 if let s, !s.order.isEmpty {
                     LazyVStack(spacing: 10) { ForEach(s.order, id: \.self) { ChatRow(id: $0, state: s) } }
                 } else if s != nil {
@@ -149,7 +150,12 @@ struct TalkView: View {
             .sheet(item: $sheet) { which in
                 switch which {
                 case .number(let who): NumberSheet(who: who)
-                case .group: GroupSheet(title: t("ch_group_edit"), state: s, name: talk?.name ?? "", inside: Set(inside)) { name, who in model.talk { $0.setGroup(id, name, who) } }
+                case .group:
+                    let owner = talk?.owner ?? ""
+                    GroupSheet(title: t("ch_group_edit"), state: s, owner: owner, name: talk?.name ?? "", inside: Set(inside)) { name, who in
+                        model.talk { $0.setGroup(id, name, who) }
+                        if owner != s.me { model.show(t("ch_sync_sent", s.title(owner))) }
+                    }
                 }
             }
             .confirmationDialog(t("ch_delete_msg_ask"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible, presenting: deleting) { m in
@@ -184,7 +190,7 @@ struct TalkView: View {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 if !group, s.people[id] != nil { Button { sheet = .number(id) } label: { Label(t("ch_number"), systemImage: "checkmark.shield") } }
-                if group, talk?.owner == s.me, talk?.out == false { Button { sheet = .group } label: { Label(t("ch_group_edit"), systemImage: "pencil") } }
+                if group, s.canChange(id) { Button { sheet = .group } label: { Label(t("ch_group_edit"), systemImage: "pencil") } }
                 if talk != nil { Button(role: .destructive) { askForget = true } label: { Label(t("ch_delete_chat"), systemImage: "trash") } }
             } label: { Image(systemName: "ellipsis.circle") }
         }
@@ -365,7 +371,7 @@ private struct NumberSheet: View {
 
 private struct GroupSheet: View {
     @Environment(\.dismiss) private var dismiss
-    var title: String, state: ChatState
+    var title: String, state: ChatState, owner = ""
     @State var name = ""
     @State var inside: Set<String> = []
     var done: (String, [String]) -> Void
@@ -377,6 +383,7 @@ private struct GroupSheet: View {
                 Section {
                     ForEach(state.people.filter { $0.value.canGet }.sorted { $0.value.name < $1.value.name }, id: \.key) { id, p in
                         Toggle(p.name, isOn: Binding(get: { inside.contains(id) }, set: { if $0 { inside.insert(id) } else { inside.remove(id) } }))
+                            .disabled(id == owner) // without the one who made it there is no group
                     }
                 }
                 .listRowBackground(RowBackground())
@@ -396,11 +403,69 @@ private struct GroupSheet: View {
     }
 }
 
+/// Another device wants to have the same settings everywhere: yes or no.
+private struct SyncAsk: View {
+    @Environment(AppModel.self) private var model
+    var who: String, name: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(t("ch_sync_ask", name)).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button(t("ch_sync_yes")) { withAnimation { model.talk { $0.joinSync(who) } } }.buttonStyle(.borderedProminent)
+                Button(t("ch_sync_no")) { withAnimation { model.talk { $0.refuseSync(who) } } }.buttonStyle(.bordered)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The switch for the same settings on every device, who takes part, and what is shared.
+private struct SyncSettings: View {
+    @Environment(AppModel.self) private var model
+    var chat: ChatClient
+
+    private static let names = ["note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn", "keep": "chat_keep_days", "keys": "chat_key_days",
+                                "shade": "chat_shade", "groups": "ch_sync_groups"]
+
+    var body: some View {
+        let s = chat.state
+        Section {
+            if let who = s.asking.first { SyncAsk(who: who, name: s.title(who)) }
+            Toggle(t("ch_sync"), isOn: Binding(get: { s.circle.on }, set: { on in withAnimation { model.talk { if on { $0.startSync() } else { $0.stopSync() } } } }))
+            if s.circle.on {
+                ForEach(s.circleRows, id: \.who) { who, part in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(s.title(who))
+                            Text(t(part == .takesPart ? "ch_sync_in" : part == .waits ? "ch_sync_wait" : "ch_sync_out")).font(.footnote).foregroundStyle(Color.soft)
+                        }
+                        Spacer(minLength: 8)
+                        if part != .takesPart, s.canWrite(who) { Button(t("ch_sync_invite")) { model.talk { $0.inviteSync(who) } }.buttonStyle(.bordered) }
+                    }
+                }
+                DisclosureGroup(t("chat_sync_what")) {
+                    ForEach(AppPrefs.chatShared, id: \.self) { name in Toggle(t(Self.names[name] ?? name), isOn: shares(name)) }
+                }
+            }
+        } footer: { Text(t("ch_sync_hint")) }
+        .listRowBackground(RowBackground())
+    }
+
+    private func shares(_ name: String) -> Binding<Bool> {
+        Binding(get: { model.prefs.chatSyncWhat.contains(name) }, set: { on in
+            var p = model.prefs
+            if on { p.chatSyncWhat.insert(name) } else { p.chatSyncWhat.remove(name) }
+            model.setPrefs(p)
+        })
+    }
+}
+
 /// What is protected, and what is not.
 struct ChatSafeView: View {
     var body: some View {
         Form {
-            ForEach(1...5, id: \.self) { n in Section { Text(t("ch_safe_\(n)")) }.listRowBackground(RowBackground()) }
+            ForEach([1, 2, 3, 4, 6, 5], id: \.self) { n in Section { Text(t("ch_safe_\(n)")) }.listRowBackground(RowBackground()) }
         }
         .scrollContentBackground(.hidden)
         .background { PageBackdrop() }
@@ -426,6 +491,7 @@ struct ChatSettingsView: View {
                 Toggle(t("chat_shade"), isOn: binding(\.chatShade))
             }
             .listRowBackground(RowBackground())
+            if model.chatOn, let chat = model.chat { SyncSettings(chat: chat) }
             Section {
                 NavigationLink { ChatSafeView() } label: { Label(t("ch_safe"), systemImage: "checkmark.shield") }
                 Button(role: .destructive) { askWipe = true } label: { Label(t("ch_wipe"), systemImage: "trash") }.disabled(model.chat == nil)

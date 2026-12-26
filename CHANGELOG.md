@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Added – Messenger: the same settings on all devices
+- **One switch, and all devices agree:** switch on “Same settings on all devices” in the messenger settings. Change something on one device, for example how long messages stay, and it changes on the PC and on every phone that takes part, one-to-one chats and groups alike.
+- **Asked once, then never again:** every other device shows the question once, and nothing changes there before you say yes. After that it runs by itself, also on the road. A device that was off catches up the next time it is online.
+- **Groups too:** you can rename a group and change who is in it from every device that takes part, not only from the one that made it.
+- **You decide what is shared:** under “What this device shares with the others” every device can keep single settings to itself, or leave again at any time. The settings travel sealed like every message. All devices need this version.
+
 ## [2.9.4] – 2026-12-26
 
 ### Added – Phone list: how old is Android's security update?

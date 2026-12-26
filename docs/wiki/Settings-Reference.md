@@ -612,6 +612,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `chat_keep_days` | 0 | Delete messages on this device after (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Undelivered messages wait for (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | New letter key after (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Same settings on all devices: What this device shares with the others (`note` = Notification for new messages, `receipts` = Tell the others what I have read, `secret` = Cover new messages (top secret), `burn` = New messages destroy themselves after reading, `keep` = Delete messages on this device after, `keys` = New letter key after, `groups` = Change groups from every device) |
 | `ping_keep` (2.3.3) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (1.8.8) | off | Send messages to the phone |

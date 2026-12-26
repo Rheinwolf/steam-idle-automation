@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Nowość – Komunikator: te same ustawienia na wszystkich urządzeniach
+- **Jeden przełącznik i wszystkie urządzenia są zgodne:** włącz „Te same ustawienia na wszystkich urządzeniach” w ustawieniach komunikatora. Zmiana na jednym urządzeniu, na przykład jak długo zostają wiadomości, pojawia się też na komputerze i na każdym telefonie, który bierze udział, w czatach we dwoje i w grupach.
+- **Jedno pytanie i nigdy więcej:** każde inne urządzenie pyta raz i nic się tam nie zmienia, dopóki nie powiesz „tak”. Potem wszystko działa samo, także poza domem. Urządzenie, które było wyłączone, nadrabia zmiany, gdy tylko znów jest w sieci.
+- **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
+- **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
+
 ## [2.9.4] – 2026-12-26
 
 ### Nowość – Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida?

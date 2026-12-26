@@ -31,6 +31,8 @@ struct ChatState: Codable, Equatable, Sendable {
     var v = 1, seed: String, keys: [Key], told = 0, me = "", days = 30, mayWrite = true
     var people: [String: ChatPerson] = [:], chats: [String: ChatTalk] = [:]
     var out: [Out] = [], early: [Early] = [], held: [Held] = [], seen: [String: Int] = [:]
+    /// Not there in a file from before v2.9.5; see `circle`.
+    var sync: ChatCircle?
 
     init(now: Int) { seed = ChatLetters.newSeed(); keys = [Key(seed: ChatLetters.newSeed(), t: now)] }
 
@@ -78,7 +80,8 @@ struct NewMsg: Equatable, Sendable { var chat: String, msg: ChatMsg }
 final class ChatClient {
     nonisolated static let day = 86400, maxText = 4000, maxName = 160, maxGroup = 17
     nonisolated static let burns = [0, 10, 60, 3600, 86400], keyChoices = [1, 7, 30]
-    private static let maxEarly = 50, maxOut = 500, seenDays = 70
+    private static let maxEarly = 50, seenDays = 70
+    nonisolated static let maxOut = 500
 
     private(set) var state: ChatState
     /// From the settings: say when a message was read, new letter key every so many days, delete after so many days (0 = never).
@@ -104,6 +107,7 @@ final class ChatClient {
         user { s in
             s.people[who]?.card = card; s.people[who]?.new = nil; s.people[who]?.checked = false
             for (id, c) in s.chats where c.owner == s.me && c.members[who] != nil { s.chats[id]?.members[who] = card.s }
+            s.forgetSync(who)
         }
     }
 
@@ -168,9 +172,18 @@ final class ChatClient {
         }
     }
 
-    /// With `id` = "" a new group. Only the one who made a group can change it; newcomers do not see what was written before.
+    /// With `id` = "" a new group. The one who made a group changes it, a device with the same settings asks it to.
+    /// Newcomers do not see what was written before.
     @discardableResult
     func setGroup(_ id: String, _ name: String, _ members: [String]) -> String {
+        if let chat = state.chats[id], chat.owner != state.me, state.canChange(id) {
+            let label = Self.clean(name, Self.maxName)
+            guard !label.isEmpty else { return "" }
+            let hidden = chat.members.keys.filter { $0 != state.me && !state.canWrite($0) } // nobody could choose them here
+            let ids = Array(Set(members).union(hidden).sorted().prefix(Self.maxGroup))
+            user { post(&$0, [chat.owner], ChatContent(k: "gset", c: id, ids: ids, name: label), quiet: true) }
+            return id
+        }
         let label = Self.clean(name, Self.maxName), who = Array(Set(members).filter { state.canWrite($0) }.sorted().prefix(Self.maxGroup - 1)), old = state.chats[id]
         guard !label.isEmpty, !state.me.isEmpty, id.isEmpty ? !who.isEmpty : (old != nil && old?.owner == state.me && old?.out == false) else { return "" }
         let cid = id.isEmpty ? ChatState.group + Self.newId() : id
@@ -185,6 +198,21 @@ final class ChatClient {
         }
         return cid
     }
+
+    // MARK: - the same settings on every device
+
+    /// What is set here; `skip` and, without `groups`, the groups stay this phone's own. Written down only when it is new.
+    func own(_ set: [String: String], skip: Set<String>, groups: Bool) {
+        var s = state
+        s.own(set, skip: skip, groups: groups, now: clock())
+        if s.circle != state.circle { user { $0 = s } }
+    }
+    func follow(_ set: [String: ChatCircle.Value]) { user { $0.follow(set) } }
+    func startSync() { let now = clock(); user { $0.startSync(now: now) } }
+    func stopSync() { let now = clock(); user { $0.stopSync(now: now) } }
+    func joinSync(_ who: String) { let now = clock(); user { $0.joinSync(who, now: now) } }
+    func refuseSync(_ who: String) { let now = clock(); user { $0.refuseSync(who, now: now) } }
+    func inviteSync(_ who: String) { user { $0.inviteSync(who) } }
 
     /// Burnt and old messages go.
     func tidy() {
@@ -208,11 +236,7 @@ final class ChatClient {
         s.chats[id]!.msgs[i].open = true
         if s.chats[id]!.msgs[i].burn > 0 { s.chats[id]!.msgs[i].end = clock() + s.chats[id]!.msgs[i].burn }
     }
-    private func post(_ s: inout ChatState, _ who: [String], _ content: ChatContent, quiet: Bool) {
-        var c = content
-        c.t = clock()
-        s.out = Array((s.out + who.map { ChatState.Out(n: Self.newId(), to: $0, content: c, quiet: quiet) }).suffix(Self.maxOut))
-    }
+    private func post(_ s: inout ChatState, _ who: [String], _ content: ChatContent, quiet: Bool) { s.post(who, content, quiet: quiet, now: clock()) }
     private func sayRead(_ s: inout ChatState, _ id: String, _ seen: [ChatMsg]) {
         guard receipts else { return }
         for (who, all) in Dictionary(grouping: seen, by: \.from) where s.canWrite(who) {
@@ -220,7 +244,7 @@ final class ChatClient {
         }
     }
 
-    static func newId() -> String { (0..<8).map { _ in let b = UInt8.random(in: 0...255); return (b < 16 ? "0" : "") + String(b, radix: 16) }.joined() }
+    nonisolated static func newId() -> String { (0..<8).map { _ in let b = UInt8.random(in: 0...255); return (b < 16 ? "0" : "") + String(b, radix: 16) }.joined() }
     private static func isId(_ s: some StringProtocol) -> Bool { s.utf8.count == 16 && s.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) } }
 
     /// Without control characters, cut to `limit` bytes of UTF-8 between two characters.
@@ -256,6 +280,7 @@ final class ChatClient {
         state.told = key.t
         learn(answer)
         let news = try await fetch(post)
+        state.spread(now: clock())
         try await bring(post)
         tidy()
         let now = clock(), used = Set(state.chats.keys).union(state.chats.values.flatMap(\.members.keys))
@@ -316,6 +341,7 @@ final class ChatClient {
             state.chats[room]?.out = c.out || room.hasPrefix(ChatState.group)
             for i in c.msgs.indices where c.msgs[i].from == old { state.chats[room]?.msgs[i].from = id }
         }
+        state.movedSync(id)
     }
 
     private func learn(_ answer: [String: Any]) {
@@ -358,6 +384,7 @@ final class ChatClient {
         guard let s = state.people[who]?.card.s else { return nil }
         let room = c.c ?? ""
         if c.k == "group" { group(who, s, room, c); return nil }
+        if c.k == "sync" { state.hearSync(who, c, now: clock()); return nil }
         if !room.isEmpty {
             guard room.hasPrefix(ChatState.group), let chat = state.chats[room] else { state.early.append(.init(from: who, content: c)); return nil } // before its group
             if chat.out || chat.members[who] != s { return nil } // not a member (any more)
@@ -373,6 +400,10 @@ final class ChatClient {
             return NewMsg(chat: at, msg: m)
         }
         guard var chat = state.chats[at] else { return nil }
+        if c.k == "gset" { // a device with the same settings changes a group of mine
+            if !room.isEmpty, chat.owner == state.me, state.listens(to: who) { setGroup(room, c.name ?? "", [who] + ids) }
+            return nil
+        }
         switch c.k {
         case "read": for i in chat.msgs.indices where ids.contains(chat.msgs[i].id) && chat.msgs[i].from == state.me && chat.msgs[i].to.contains(who) && !chat.msgs[i].read.contains(who) { chat.msgs[i].read.append(who) }
         case "del": // only what the sender wrote

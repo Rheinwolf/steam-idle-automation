@@ -64,7 +64,12 @@ class Base(unittest.TestCase):
     def open(self) -> ChatDesk:
         return ChatDesk(lambda: self.p.s, lambda: lambda key, **kw: f"{key} {kw}" if kw else key, rows=self.p.phones.rows,
                         feed=lambda: self.p.server.feed, folder=lambda: self.folder, post=self.jobs.append, changed=self.changes.append,
-                        desktop=lambda *n: self.notes.append(n), key=lambda: self.key, clock=lambda: self.p.now)
+                        desktop=lambda *n: self.notes.append(n), key=lambda: self.key, clock=lambda: self.p.now,
+                        store=self.store)
+
+    def store(self, **values) -> None:
+        for name, value in values.items():
+            setattr(self.p.s, name, value)
 
     def work(self) -> None:
         while self.jobs:
@@ -79,6 +84,37 @@ class Base(unittest.TestCase):
 
 
 class DeskTest(Base):
+    def test_the_same_settings_on_the_pc_and_a_phone(self) -> None:
+        phone, other = self.join("Pixel"), self.join("iPhone")
+
+        def round_(times=3):
+            for _ in range(times):
+                self.p.now += 6
+                for p in (phone, other):
+                    p.chat.sync(p.post)
+                self.desk.wake()
+                self.work()
+                self.desk.tick()
+        round_()
+        self.notes.clear()
+        phone.chat.circle.own({"receipts": "0", "keep": "30", "note": "off", "shots": "1"}, set(), True)
+        phone.chat.circle.start()
+        round_()
+        self.assertEqual([n for n in self.notes if "sync" in n[1]], [("ch_title", "ch_sync_ask {'name': 'Pixel'}")])
+        self.assertTrue(self.p.s.chat_receipts)                             # nothing happens without a yes
+        self.assertFalse(self.desk.client.circle.on)
+        self.desk.do(lambda c: c.circle.join(phone.id))
+        round_()
+        self.assertEqual((self.p.s.chat_receipts, self.p.s.chat_keep_days, self.p.s.chat_note), (False, 30, "off"))
+        self.p.s.chat_keep_days = 7                                         # changed in the window of the PC
+        round_()
+        self.assertEqual(phone.chat.circle.s["v"]["keep"], "7")
+        self.assertEqual(phone.chat.circle.s["v"]["shots"], "1")            # only phones know that one: untouched
+        self.p.s.chat_sync_what = ["keep"]
+        phone.chat.circle.own({"receipts": "1", "keep": "90", "note": "off", "shots": "1"}, set(), True)
+        round_()
+        self.assertEqual((self.p.s.chat_receipts, self.p.s.chat_keep_days), (False, 90))
+
     def test_a_flood_makes_one_notification_every_few_seconds(self) -> None:
         phone = self.join("Pixel")
         for i in range(20):

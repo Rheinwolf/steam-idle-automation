@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 2.9.2 | Cacciatore di classifiche: ogni prossimo posto, anche molto sotto la top 100 | ✅ |
 | 2.9.3 | App per telefono: i valori lunghi non schiacciano più il testo | ✅ |
 | 2.9.4 | Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android? | ✅ |
+| 2.9.5 | Messenger: le stesse impostazioni su tutti i dispositivi | ✅ |
 
 ## Comunità
 

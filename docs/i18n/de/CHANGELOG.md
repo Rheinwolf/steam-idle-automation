@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Neu – Messenger: gleiche Einstellungen auf allen Geräten
+- **Ein Schalter, und alle Geräte sind sich einig:** Schalte in den Messenger-Einstellungen „Gleiche Einstellungen auf allen Geräten“ ein. Änderst du auf einem Gerät etwas, zum Beispiel wie lange Nachrichten bleiben, ändert es sich auch am PC und auf jedem Handy, das mitmacht, bei Einzelchats genauso wie bei Gruppen.
+- **Einmal gefragt, dann nie wieder:** Jedes andere Gerät zeigt die Frage einmal, und vor deinem Ja ändert sich dort nichts. Danach läuft es von selbst, auch unterwegs. Ein Gerät, das aus war, holt alles nach, sobald es wieder online ist.
+- **Auch Gruppen:** Du kannst eine Gruppe von jedem beteiligten Gerät aus umbenennen und ändern, wer darin ist, nicht nur von dem, das sie angelegt hat.
+- **Du entscheidest, was geteilt wird:** Unter „Was dieses Gerät mit den anderen teilt“ kann jedes Gerät einzelne Einstellungen für sich behalten oder jederzeit wieder aussteigen. Die Einstellungen reisen versiegelt wie jede Nachricht. Alle Geräte brauchen diese Version.
+
 ## [2.9.4] – 2026-12-26
 
 ### Neu – Handy-Liste: Wie alt ist das Android-Sicherheitsupdate?

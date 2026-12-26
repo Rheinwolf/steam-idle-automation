@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Novo – Mensageiro: as mesmas configurações em todos os aparelhos
+- **Um botão, e todos os aparelhos ficam de acordo:** ative “Mesmas configurações em todos os aparelhos” nas configurações do mensageiro. O que você muda em um aparelho, por exemplo por quanto tempo as mensagens ficam, muda também no PC e em cada celular que participa, tanto em conversas a dois quanto em grupos.
+- **Uma pergunta só, e nunca mais:** cada um dos outros aparelhos mostra a pergunta uma vez, e nada muda ali antes do seu sim. Depois funciona sozinho, também fora de casa. Um aparelho que estava desligado se atualiza assim que voltar a ficar online.
+- **Grupos também:** você pode renomear um grupo e mudar quem está nele a partir de cada aparelho que participa, não só daquele que o criou.
+- **Você decide o que é compartilhado:** em “O que este aparelho compartilha com os outros” cada aparelho pode guardar certas configurações só para si ou sair a qualquer momento. As configurações viajam lacradas como cada mensagem. Todos os aparelhos precisam desta versão.
+
 ## [2.9.4] – 2026-12-26
 
 ### Novo – Lista de celulares: de quando é a atualização de segurança do Android?

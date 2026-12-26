@@ -18,7 +18,7 @@ SHOTS = os.environ.get("SIA_SHOTS", "")
 
 @unittest.skipUnless(HAVE, "needs PySide6, QFluentWidgets and cryptography 47")
 class ChatPageTest(unittest.TestCase):
-    lang = "en"
+    lang = os.environ.get("SIA_LANG", "en")
 
     def setUp(self) -> None:
         if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
@@ -98,6 +98,44 @@ class ChatPageTest(unittest.TestCase):
                 phone.sync(self.desk.office.of(ident))
             self.desk.wake()
         self.spin()
+
+    def test_the_same_settings_everywhere(self) -> None:
+        page, t, desk = self.page, self.win.t, self.desk
+        pixel, iphone = self.join("p1", "Pixel"), self.join("p2", "iPhone")
+        self.win.open_settings("chat")
+        self.spin()
+        part = self.win.settings_page.pages["chat"].parts()["chat_sync"]
+        part.tick()
+        self.assertFalse(part.switch.isChecked())
+        self.assertTrue(part.place.isHidden())
+        part.switch.setChecked(True)
+        self.assertTrue(desk.client.circle.on)
+        self.sync()
+        part.tick()
+        self.assertEqual((part.grid.itemAtPosition(0, 0).widget().text(), part.grid.itemAtPosition(0, 1).widget().text()),
+                         ("iPhone", t("ch_sync_wait")))
+        self.assertEqual(list(pixel.circle.asking()), ["pc"])
+        pixel.circle.join("pc")
+        self.sync()
+        part.tick()
+        self.assertEqual(part.grid.itemAtPosition(part.grid.rowCount() - 1, 1).widget().text(), t("ch_sync_in"))
+        bar = self.win.settings_page.pages["chat"].verticalScrollBar()
+        bar.setValue(bar.maximum())
+        self.shot("sync-settings")
+        part.switch.setChecked(False)
+        self.assertFalse(desk.client.circle.on)
+        self.sync()
+        time.sleep(1.1)                                         # a question from before the no would not count
+        iphone.circle.start()                                   # now somebody else asks
+        self.sync()
+        self.win.open_page("chat")
+        page.refresh()
+        self.assertFalse(page.ask.isHidden())
+        self.assertEqual(page.ask.text.text(), t("ch_sync_ask", name="iPhone"))
+        self.shot("sync-ask")
+        page.ask.yes.click()
+        self.assertTrue(page.ask.isHidden())
+        self.assertTrue(desk.client.circle.on)
 
     def test_talk_groups_and_numbers(self) -> None:
         page, t = self.page, self.win.t

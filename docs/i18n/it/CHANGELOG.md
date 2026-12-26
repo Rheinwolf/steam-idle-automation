@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Novità – Messenger: le stesse impostazioni su tutti i dispositivi
+- **Un interruttore e tutti i dispositivi sono d'accordo:** attiva «Stesse impostazioni su tutti i dispositivi» nelle impostazioni del messenger. Se cambi qualcosa su un dispositivo, per esempio per quanto tempo restano i messaggi, cambia anche sul PC e su ogni telefono che partecipa, nelle chat a due come nei gruppi.
+- **Una sola domanda, poi mai più:** ogni altro dispositivo mostra la domanda una volta, e lì non cambia nulla prima del tuo sì. Poi funziona da solo, anche fuori casa. Un dispositivo rimasto spento recupera tutto appena torna online.
+- **Anche i gruppi:** puoi rinominare un gruppo e cambiare chi ne fa parte da ogni dispositivo che partecipa, non solo da quello che l'ha creato.
+- **Decidi tu cosa condividere:** in «Cosa condivide questo dispositivo con gli altri» ogni dispositivo può tenere per sé singole impostazioni o uscire in qualsiasi momento. Le impostazioni viaggiano sigillate come ogni messaggio. Tutti i dispositivi hanno bisogno di questa versione.
+
 ## [2.9.4] – 2026-12-26
 
 ### Novità – Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android?

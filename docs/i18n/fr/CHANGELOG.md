@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.5] – 2026-12-26
+
+### Nouveau – Messagerie : les mêmes réglages sur tous les appareils
+- **Un interrupteur, et tous les appareils sont d'accord :** activez « Mêmes réglages sur tous les appareils » dans les réglages de la messagerie. Ce que vous changez sur un appareil, par exemple la durée de conservation des messages, change aussi sur le PC et sur chaque téléphone participant, pour les discussions à deux comme pour les groupes.
+- **Une seule question, puis plus jamais :** chaque autre appareil pose la question une fois, et rien n'y change avant votre oui. Ensuite tout se fait tout seul, même en déplacement. Un appareil éteint rattrape son retard dès qu'il est de nouveau en ligne.
+- **Les groupes aussi :** vous pouvez renommer un groupe et changer ses membres depuis chaque appareil participant, pas seulement depuis celui qui l'a créé.
+- **Vous décidez de ce qui est partagé :** sous « Ce que cet appareil partage avec les autres », chaque appareil peut garder certains réglages pour lui ou se retirer à tout moment. Les réglages voyagent scellés comme chaque message. Tous les appareils ont besoin de cette version.
+
 ## [2.9.4] – 2026-12-26
 
 ### Nouveau – Liste des téléphones : de quand date la mise à jour de sécurité Android ?

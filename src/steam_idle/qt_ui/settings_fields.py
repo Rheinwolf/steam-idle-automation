@@ -1146,6 +1146,9 @@ GROUPS: tuple[Group, ...] = (
             _chat_choice("chat_burn", "ch_burn_"),
             Part("chat", ("ch_safe", "ch_wipe")),
         )),
+        Section("ch_sync", (
+            Part("chat_sync", ("ch_sync", "ch_sync_invite")),
+        )),
         Section(advanced=True, items=(
             switch("chat_enter", needs=on("chat_on")),
             switch("chat_receipts", needs=on("chat_on")),
@@ -1155,6 +1158,7 @@ GROUPS: tuple[Group, ...] = (
             _chat_choice("chat_keep_days", "ch_day_"),
             _chat_choice("chat_days", "ch_day_"),
             _chat_choice("chat_key_days", "ch_day_"),
+            Field("chat_sync_what", MULTI, needs=on("chat_on"), choices=(*chat_options.SHARED.items(), (chat_options.GROUPS, "ch_sync_groups"))),
         )),
     ), hint="ch_hint"),
     Group("push", "pp_title", "MESSAGE", (

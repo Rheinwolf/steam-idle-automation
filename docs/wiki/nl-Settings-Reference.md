@@ -612,6 +612,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `chat_keep_days` | 0 | Berichten op dit apparaat verwijderen na (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | Niet-bezorgde berichten wachten (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | Nieuwe briefsleutel na (`1`, `7`, `30`) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Dezelfde instellingen op alle apparaten: Wat dit apparaat met de andere deelt (`note` = Melding bij nieuwe berichten, `receipts` = Anderen tonen wat ik heb gelezen, `secret` = Nieuwe berichten afdekken (topgeheim), `burn` = Nieuwe berichten vernietigen zichzelf na het lezen, `keep` = Berichten op dit apparaat verwijderen na, `keys` = Nieuwe briefsleutel na, `groups` = Groepen vanaf elk apparaat wijzigen) |
 | `ping_keep` (2.3.3) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (1.8.8) | uit | Berichten naar de telefoon sturen |

@@ -195,7 +195,15 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
 - Letter keys are replaced regularly and thrown away. What somebody records today can no longer be opened a few weeks later, not even with a stolen device.
 - Not protected: an unlocked or infected device, screenshots, somebody looking over your shoulder. Until you compare the safety number, the first key is taken on trust. Future quantum computers could open recorded letters.
+- With the same settings on all devices, those that take part tell each other their settings, sealed like every message. Nobody takes part without a yes on the device itself. Whoever takes part can also change settings for the others, for example when old messages are deleted.
 - No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+
+**Messenger: the same settings on all devices (2.9.5)**
+
+- **One switch, and all devices agree:** switch on “Same settings on all devices” in the messenger settings. Change something on one device, for example how long messages stay, and it changes on the PC and on every phone that takes part, one-to-one chats and groups alike.
+- **Asked once, then never again:** every other device shows the question once, and nothing changes there before you say yes. After that it runs by itself, also on the road. A device that was off catches up the next time it is online.
+- **Groups too:** you can rename a group and change who is in it from every device that takes part, not only from the one that made it.
+- **You decide what is shared:** under “What this device shares with the others” every device can keep single settings to itself, or leave again at any time. The settings travel sealed like every message. All devices need this version.
 
 ## iPhone app with Liquid Glass (1.4.2)
 

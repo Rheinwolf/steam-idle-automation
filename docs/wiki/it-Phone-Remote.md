@@ -195,7 +195,15 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
 - Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
 - Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
+- Con le stesse impostazioni ovunque, i dispositivi che partecipano si comunicano le impostazioni, sigillate come ogni messaggio. Nessuno partecipa senza un sì sul dispositivo stesso. Chi partecipa può anche cambiare le impostazioni degli altri, per esempio quando si eliminano i vecchi messaggi.
 - Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+
+**Messenger: le stesse impostazioni su tutti i dispositivi (2.9.5)**
+
+- **Un interruttore e tutti i dispositivi sono d'accordo:** attiva «Stesse impostazioni su tutti i dispositivi» nelle impostazioni del messenger. Se cambi qualcosa su un dispositivo, per esempio per quanto tempo restano i messaggi, cambia anche sul PC e su ogni telefono che partecipa, nelle chat a due come nei gruppi.
+- **Una sola domanda, poi mai più:** ogni altro dispositivo mostra la domanda una volta, e lì non cambia nulla prima del tuo sì. Poi funziona da solo, anche fuori casa. Un dispositivo rimasto spento recupera tutto appena torna online.
+- **Anche i gruppi:** puoi rinominare un gruppo e cambiare chi ne fa parte da ogni dispositivo che partecipa, non solo da quello che l'ha creato.
+- **Decidi tu cosa condividere:** in «Cosa condivide questo dispositivo con gli altri» ogni dispositivo può tenere per sé singole impostazioni o uscire in qualsiasi momento. Le impostazioni viaggiano sigillate come ogni messaggio. Tutti i dispositivi hanno bisogno di questa versione.
 
 ## App iPhone con Liquid Glass (1.4.2)
 

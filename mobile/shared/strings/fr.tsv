@@ -531,77 +531,6 @@ live_update	Progression en direct
 live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
-ch_title	Messagerie
-ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
-ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
-ch_no_msgs	Rien pour l'instant. Dites quelque chose d'historique.
-ch_input	Message
-ch_send	Envoyer
-ch_secret	Top secret
-ch_covered	Top secret. Touchez pour lire.
-ch_burn	Autodestruction
-ch_burn_0	Jamais
-ch_burn_10	10 secondes
-ch_burn_60	1 minute
-ch_burn_3600	1 heure
-ch_burn_86400	1 jour
-ch_day_7	7 jours
-ch_day_14	14 jours
-ch_day_30	30 jours
-ch_day_90	90 jours
-ch_day_365	1 an
-ch_waiting	En attente
-ch_sent	Envoyé
-ch_failed	Non distribué
-ch_read	Lu
-ch_group_new	Nouveau groupe
-ch_group_name	Nom du groupe
-ch_group_edit	Modifier le groupe
-ch_group_left	Vous n'êtes plus dans ce groupe.
-ch_group_owner	Seul l'appareil qui a créé le groupe peut le modifier.
-ch_delete_chat	Supprimer la discussion
-ch_delete_chat_ask	Supprimer cette discussion sur cet appareil ? Les autres gardent la leur. Vous quittez ainsi un groupe.
-ch_delete_msg	Supprimer le message
-ch_delete_msg_ask	Supprimer ce message ? S'il est de vous, il disparaît aussi chez les autres.
-ch_copy	Copier
-ch_you	Vous
-ch_gone	Cet appareil n'est plus associé. Vous pouvez encore lire la discussion.
-ch_no_rights	Le PC n'autorise pas ce téléphone à écrire.
-ch_number	Numéro de sécurité
-ch_number_hint	Comparez ces chiffres sur les deux appareils. S'ils sont identiques, personne n'est au milieu.
-ch_number_same	Les numéros sont identiques
-ch_unchecked	Chiffré, numéro pas encore comparé
-ch_checked	Chiffré et comparé
-ch_key_new	%1$s présente une nouvelle clé. Normal après une réinstallation, suspect sinon. Rien n'est envoyé avant votre accord.
-ch_key_accept	Accepter la nouvelle clé
-ch_safe	Ce qui est protégé
-ch_safe_1	Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire.
-ch_safe_2	Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
-ch_safe_3	Les clés des lettres sont remplacées régulièrement puis jetées. Ce que quelqu'un enregistre aujourd'hui ne s'ouvre plus quelques semaines plus tard, même avec un appareil volé.
-ch_safe_4	Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
-ch_safe_5	Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
-ch_off_pc	La messagerie est désactivée sur le PC.
-ch_missing	Le PC ne propose pas la messagerie. Il lui faut la version 2.5.8 ou plus récente, une connexion chiffrée et la messagerie activée dans ses réglages.
-ch_note_one	Nouveau message
-ch_note_from	Nouveau message de %1$s
-ch_note_many	Nouveaux messages : %1$s
-ch_wipe	Détruire tous les messages
-ch_wipe_ask	Supprimer tous les messages sur cet appareil ? Aucun retour possible, même pour les espions.
-ch_earlier	Messages précédents
-chat_note	Notification des nouveaux messages
-chat_note_off	Aucune
-chat_note_some	Seulement qu'il y en a un
-chat_note_name	Qui écrit
-chat_note_full	Le texte aussi
-chat_receipts	Montrer aux autres ce que j'ai lu
-chat_secret	Masquer les nouveaux messages (top secret)
-chat_burn	Les nouveaux messages s'autodétruisent après lecture
-chat_key_days	Nouvelle clé de lettre après
-chat_keep_days	Supprimer les messages de cet appareil après
-ch_day_1	1 jour
-ch_shut	Le trousseau ne donne pas la clé de vos discussions pour le moment. Déverrouillez l'iPhone et rouvrez l'app. Rien n'est perdu.
-chat_shots	Pas de captures d'écran des discussions
-chat_shade	Masquer les discussions dans le sélecteur d'apps
 boom_name	Mode autodestruction
 boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
 boom_text	Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer.
@@ -766,6 +695,99 @@ fleet_add_minutes	Validité (minutes)
 fleet_add_count	Téléphones admis
 fleet_add_go	Créer un QR code
 fleet_add_send	Envoyer le lien
+d_places	Prochaines places
+d_place_up	▲ %1$s depuis le %2$s
+d_place_down	▼ %1$s depuis le %2$s
+d_place_same	inchangé depuis le %1$s
+d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
+d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
+d_area_country	Pays
+d_area_region	Région
+d_area_world	Monde
+ch_title	Messagerie
+ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
+ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
+ch_no_msgs	Rien pour l'instant. Dites quelque chose d'historique.
+ch_input	Message
+ch_send	Envoyer
+ch_secret	Top secret
+ch_covered	Top secret. Touchez pour lire.
+ch_burn	Autodestruction
+ch_burn_0	Jamais
+ch_burn_10	10 secondes
+ch_burn_60	1 minute
+ch_burn_3600	1 heure
+ch_burn_86400	1 jour
+ch_day_7	7 jours
+ch_day_14	14 jours
+ch_day_30	30 jours
+ch_day_90	90 jours
+ch_day_365	1 an
+ch_waiting	En attente
+ch_sent	Envoyé
+ch_failed	Non distribué
+ch_read	Lu
+ch_group_new	Nouveau groupe
+ch_group_name	Nom du groupe
+ch_group_edit	Modifier le groupe
+ch_group_left	Vous n'êtes plus dans ce groupe.
+ch_group_owner	Seul l'appareil qui a créé le groupe peut le modifier, ou un appareil qui partage les mêmes réglages avec lui.
+ch_delete_chat	Supprimer la discussion
+ch_delete_chat_ask	Supprimer cette discussion sur cet appareil ? Les autres gardent la leur. Vous quittez ainsi un groupe.
+ch_delete_msg	Supprimer le message
+ch_delete_msg_ask	Supprimer ce message ? S'il est de vous, il disparaît aussi chez les autres.
+ch_copy	Copier
+ch_you	Vous
+ch_gone	Cet appareil n'est plus associé. Vous pouvez encore lire la discussion.
+ch_no_rights	Le PC n'autorise pas ce téléphone à écrire.
+ch_number	Numéro de sécurité
+ch_number_hint	Comparez ces chiffres sur les deux appareils. S'ils sont identiques, personne n'est au milieu.
+ch_number_same	Les numéros sont identiques
+ch_unchecked	Chiffré, numéro pas encore comparé
+ch_checked	Chiffré et comparé
+ch_key_new	%1$s présente une nouvelle clé. Normal après une réinstallation, suspect sinon. Rien n'est envoyé avant votre accord.
+ch_key_accept	Accepter la nouvelle clé
+ch_safe	Ce qui est protégé
+ch_safe_1	Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire.
+ch_safe_2	Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
+ch_safe_3	Les clés des lettres sont remplacées régulièrement puis jetées. Ce que quelqu'un enregistre aujourd'hui ne s'ouvre plus quelques semaines plus tard, même avec un appareil volé.
+ch_safe_4	Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
+ch_safe_5	Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+ch_off_pc	La messagerie est désactivée sur le PC.
+ch_missing	Le PC ne propose pas la messagerie. Il lui faut la version 2.5.8 ou plus récente, une connexion chiffrée et la messagerie activée dans ses réglages.
+ch_note_one	Nouveau message
+ch_note_from	Nouveau message de %1$s
+ch_note_many	Nouveaux messages : %1$s
+ch_wipe	Détruire tous les messages
+ch_wipe_ask	Supprimer tous les messages sur cet appareil ? Aucun retour possible, même pour les espions.
+ch_earlier	Messages précédents
+chat_note	Notification des nouveaux messages
+chat_note_off	Aucune
+chat_note_some	Seulement qu'il y en a un
+chat_note_name	Qui écrit
+chat_note_full	Le texte aussi
+chat_receipts	Montrer aux autres ce que j'ai lu
+chat_secret	Masquer les nouveaux messages (top secret)
+chat_burn	Les nouveaux messages s'autodétruisent après lecture
+chat_key_days	Nouvelle clé de lettre après
+chat_keep_days	Supprimer les messages de cet appareil après
+ch_sync	Mêmes réglages sur tous les appareils
+ch_sync_hint	Modifiez ici un réglage de la messagerie et il change aussi sur les autres. Chaque appareil vous demande une fois s'il peut participer. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 2.9.5 requise partout.
+ch_sync_ask	« %1$s » souhaite que la messagerie ait les mêmes réglages sur tous les appareils. Participer avec cet appareil ? Les réglages ici peuvent changer.
+ch_sync_yes	Participer
+ch_sync_no	Non merci
+ch_sync_in	Participe
+ch_sync_wait	Attend votre accord sur cet appareil
+ch_sync_out	Ne participe pas
+ch_sync_invite	Demander
+chat_sync_what	Ce que cet appareil partage avec les autres
+ch_sync_groups	Modifier les groupes depuis chaque appareil
+ch_sync_sent	La modification part vers « %1$s », où le groupe a été créé, et s'applique dès que cet appareil l'a reçue.
+ch_safe_6	Avec les mêmes réglages partout, les appareils participants s'échangent leurs réglages, scellés comme chaque message. Aucun ne participe sans votre accord sur l'appareil même. Un participant peut aussi modifier les réglages des autres, par exemple quand les anciens messages sont supprimés.
+ch_day_1	1 jour
+ch_shut	Le trousseau ne donne pas la clé de vos discussions pour le moment. Déverrouillez l'iPhone et rouvrez l'app. Rien n'est perdu.
+chat_shots	Pas de captures d'écran des discussions
+chat_shade	Masquer les discussions dans le sélecteur d'apps
 net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
 net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
 net_good	Le PC était hors ligne, mais tout va bien
@@ -821,15 +843,6 @@ net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
 net_old_pc	Le programme PC doit être en v2.8.5 ou plus récent.
-d_places	Prochaines places
-d_place_up	▲ %1$s depuis le %2$s
-d_place_down	▼ %1$s depuis le %2$s
-d_place_same	inchangé depuis le %1$s
-d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
-d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
-d_area_country	Pays
-d_area_region	Région
-d_area_world	Monde
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

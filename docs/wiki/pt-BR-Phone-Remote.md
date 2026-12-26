@@ -195,7 +195,15 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
 - As chaves das cartas são trocadas regularmente e jogadas fora. O que alguém gravar hoje não abre mais daqui a algumas semanas, nem com um aparelho roubado.
 - Não protegido: um aparelho desbloqueado ou infectado, capturas de tela, alguém olhando por cima do ombro. Até você comparar o número de segurança, a primeira chave vale na confiança. Futuros computadores quânticos poderiam abrir cartas gravadas.
+- Com as mesmas configurações em todos, os aparelhos participantes trocam suas configurações, lacradas como qualquer mensagem. Nenhum participa sem um sim no próprio aparelho. Quem participa também pode mudar configurações dos outros, por exemplo quando mensagens antigas são apagadas.
 - Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+
+**Mensageiro: as mesmas configurações em todos os aparelhos (2.9.5)**
+
+- **Um botão, e todos os aparelhos ficam de acordo:** ative “Mesmas configurações em todos os aparelhos” nas configurações do mensageiro. O que você muda em um aparelho, por exemplo por quanto tempo as mensagens ficam, muda também no PC e em cada celular que participa, tanto em conversas a dois quanto em grupos.
+- **Uma pergunta só, e nunca mais:** cada um dos outros aparelhos mostra a pergunta uma vez, e nada muda ali antes do seu sim. Depois funciona sozinho, também fora de casa. Um aparelho que estava desligado se atualiza assim que voltar a ficar online.
+- **Grupos também:** você pode renomear um grupo e mudar quem está nele a partir de cada aparelho que participa, não só daquele que o criou.
+- **Você decide o que é compartilhado:** em “O que este aparelho compartilha com os outros” cada aparelho pode guardar certas configurações só para si ou sair a qualquer momento. As configurações viajam lacradas como cada mensagem. Todos os aparelhos precisam desta versão.
 
 ## App de iPhone com Liquid Glass (1.4.2)
 

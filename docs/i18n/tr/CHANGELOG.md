@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.5] – 2026-12-26
+
+### Yeni – Mesajlaşma: tüm cihazlarda aynı ayarlar
+- **Tek anahtar, bütün cihazlar aynı fikirde:** mesajlaşma ayarlarında “Tüm cihazlarda aynı ayarlar” seçeneğini aç. Bir cihazda bir şeyi değiştirdiğinde, örneğin mesajların ne kadar kalacağını, bilgisayarda ve katılan her telefonda da değişir; ikili sohbetlerde de gruplarda da.
+- **Bir kez sorulur, bir daha asla:** diğer her cihaz soruyu bir kez gösterir ve sen evet demeden orada hiçbir şey değişmez. Sonrası kendiliğinden yürür, dışarıdayken de. Kapalı kalan bir cihaz yeniden çevrimiçi olduğunda her şeyi yakalar.
+- **Gruplar da:** bir grubun adını ve üyelerini yalnızca onu kuran cihazdan değil, katılan her cihazdan değiştirebilirsin.
+- **Neyin paylaşılacağına sen karar verirsin:** “Bu cihazın diğerleriyle paylaştıkları” altında her cihaz bazı ayarları kendine saklayabilir ya da istediği an ayrılabilir. Ayarlar her mesaj gibi mühürlü yolculuk eder. Bütün cihazlarda bu sürüm gerekir.
+
 ## [2.9.4] – 2026-12-26
 
 ### Yeni – Telefon listesi: Android güvenlik güncellemesi ne kadar eski?
