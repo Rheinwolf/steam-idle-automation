@@ -261,7 +261,7 @@ class PcTest {
 
     @Test fun aNewNameReachesThePc() = runBlocking {
         val boss = joined("SIA_FAKE_PC_ADMIN"); val other = joined("SIA_FAKE_PC_ADMIN")
-        suspend fun row() = boss.api.phones().first.single { it.id == other.pc.phone }
+        suspend fun row() = boss.api.phones().phones.single { it.id == other.pc.phone }
         try {
             assertEquals(ThisPhone.model, row().name)
             assertEquals(Api.line(), other.pc.told)
