@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.2.6] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_phones.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

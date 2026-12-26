@@ -413,14 +413,29 @@ working with the shared code and has the rights of `remote_new_role`.
 
 | Request to `/api/v1/phones` | Who | What it does |
 | --- | --- | --- |
-| `GET` | admin | `{"phones": […], "shared": {…}, "me": "<id>", "max": 32}` |
+| `GET` | admin | `{"phones": […], "shared": {…}, "me": "<id>", "max": 32, "invite": {…}}` |
 | `{"do": "leave"}` | every phone with its own key | signs this phone off |
 | `{"do": "rename", "id", "name"}` | admin | another name; an empty one brings the phone's own back |
 | `{"do": "role", "id", "role"}` | admin | other rights |
 | `{"do": "remove", "id"}` | admin | signs that phone off; the ID `shared` renews the shared code |
+| `{"do": "invite", "role", "minutes", "count"}` (5.2.6) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
+| `{"do": "invite_end"}` (5.2.6) | admin | makes the invitation invalid |
 
 A phone in the list: `{"id", "name", "own_name", "model", "os", "app", "role", "paired", "seen", "way"}`. `seen` and `paired`
 are Unix times, `way` is how it came last. `shared` stands for browsers and older apps that use the shared code.
+
+**Letting another phone in** (5.2.6): `invite` lets an admin phone pair another one while nobody is at the PC. `role` is `read` or `control`,
+never `admin` (`400`, `invalid`), so a photo of the QR code makes nobody an admin; `minutes` is 1 to 1440 and `count` 1 to 32. What is left out
+comes from the settings of the PC. The answer is `{"ok": true, "invite": {…}}`, the same object that `GET` has:
+
+```jsonc
+{"why": "", "link": "https://<mailbox>/#a=<access>&i=<key>", "role": "read", "until": 1766760000, "left": 1, "minutes": 10, "count": 1}
+```
+
+`link` goes into the QR code and is empty while there is no invitation; `left` is how many phones it still lets in, `minutes` and `count` are
+what the PC would take by itself. `why` is the reason why there can be none, for example no mailbox; `invite` then answers `409` with
+`"code": "road"`. There is one invitation at a time, no matter who made it. It is void as soon as the phone that made it is signed off or no
+admin any more. An older PC sends no `invite` at all, so hide the button there.
 
 Signing a phone off, or taking rights away from it, also renews the shared code where the phone could use it to get back in.
 Phones with a key of their own do not notice.
@@ -583,7 +598,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### Pairing from anywhere (5.1.0)
 
-*Settings → Phone remote → Pair a phone from anywhere*, or `steam-idle relay pair`, makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+*Settings → Phone remote → Pair a phone from anywhere*, `steam-idle relay pair` or, since 5.2.6, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
 
 ```
 https://<mailbox>/#a=<access>&i=<key>

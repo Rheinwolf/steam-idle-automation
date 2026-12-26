@@ -377,6 +377,7 @@ class PcTest {
         val boss = joined("SIA_FAKE_PC_ROAD")
         assertEquals(403, refuses<Refused> { boss.api.invite("control", 10, 1) }.code) // only an admin may
         boss.api.action("test_admin", mapOf("value" to boss.pc.phone))
+        boss.api.manage("invite_end") // whatever another test left behind
         val none = boss.api.phones().invite!!
         assertEquals(listOf("", "", 10, 1), listOf(none.why, none.link, none.minutes, none.count))
         val made = boss.api.invite("read", 5, 1)

@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.2.6] – 2026-12-26
+
+### Neu – Ein Handy kann ein weiteres Handy koppeln
+- **Am PC muss niemand sitzen:** Ein Handy mit Admin-Rechten zeigt unter *Handys verwalten → Weiteres Handy koppeln* einen QR-Code. Das andere Handy scannt ihn, oder du schickst ihn als Link. Das geht von überall, über dein eigenes Cloudflare-Postfach.
+- **Du bestimmst, was das neue darf:** nur lesen oder steuern, wie lange der QR-Code gilt und wie viele Handys er hereinlässt. Zum Admin macht er nie jemanden; das geht danach in der Liste. Verliert das einladende Handy seine Admin-Rechte, ist sein QR-Code sofort ungültig.
+- **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 5.1.0 oder neuer.
+
 ## [5.2.3] – 2026-12-26
 
 ### Neu – Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen

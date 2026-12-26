@@ -82,6 +82,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             ShadowLooper.idleMainLooper()
             if (name == "talk" && it == 60) talks.forEachIndexed { i, text -> m.talk { chat -> chat.write("pc", text, i == 1, if (i == 1) 60 else 0) } }
             if (group.isEmpty() && name == "group") m.chat?.now?.chats?.keys?.firstOrNull { id -> id.startsWith("g:") }?.let { id -> group = id; m.wantedChat = id }
+            if (name == "invite" && it == 40) runBlocking { m.invite("control", 10, 1) }
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
@@ -120,6 +121,6 @@ private val pages = listOf(
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
     arrayOf("update", Page.ChangeLog), arrayOf("update-loading", Page.ChangeLog), arrayOf("update-settings", Page.Settings),
     *backs.keys.map { arrayOf<Any>(it, Page.ChangeLog) }.toTypedArray(),
-    arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
+    arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("invite", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe),
 )
