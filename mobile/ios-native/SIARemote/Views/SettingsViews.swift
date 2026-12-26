@@ -115,6 +115,7 @@ struct PCSettingsView: View {
             .task { // for the pictures of the simulator
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
+                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
             }
             #endif
