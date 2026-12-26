@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 5.1.7 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
 | 5.1.8 | Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer | ✅ |
 | 5.1.9 | Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir | ✅ |
+| 5.2.0 | Telefon uygulaması: Android 7.0 GitHub'a yeniden ulaşıyor | ✅ |
 
 ## Topluluk
 

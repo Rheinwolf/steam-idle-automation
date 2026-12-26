@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Opgelost – Telefoon-app: Android 7.0 bereikt GitHub weer
+- **Updates, wijzigingenlijst en teruggaan naar oudere versies werken weer op Android 7.0:** de app meldde daar dat GitHub niet bereikbaar was, omdat Android 7.0 de certificaten niet kent die GitHub nu gebruikt. De app brengt ze nu zelf mee. Nieuwere Android-versies en de iPhone hadden hier geen last van.
+- **Eén keer met de hand:** staat de app al op een telefoon met Android 7.0, download deze versie dan één keer in de browser van de releasepagina en installeer haar over de oude. Je gekoppelde pc's en instellingen blijven. Daarna werkt de app zichzelf weer bij.
+
 ## [5.1.9] – 2026-12-26
 
 ### Toegevoegd – Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen

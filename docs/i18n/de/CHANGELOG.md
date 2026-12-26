@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Behoben – Handy-App: Android 7.0 erreicht GitHub wieder
+- **Updates, Änderungsliste und Downgrade gehen auf Android 7.0 wieder:** Die App meldete dort „GitHub ist gerade nicht erreichbar“, weil Android 7.0 die Zertifikate nicht kennt, die GitHub heute benutzt. Die App bringt sie jetzt selbst mit. Neuere Android-Versionen und das iPhone waren nicht betroffen.
+- **Einmal von Hand:** Ist die App schon auf einem Handy mit Android 7.0, lade diese Version einmal im Browser von der Release-Seite und installiere sie über die alte. Gekoppelte PCs und Einstellungen bleiben. Danach aktualisiert sich die App wieder selbst.
+
 ## [5.1.9] – 2026-12-26
 
 ### Neu – Ein Erscheinungskalender zeigt, wann die Spiele deiner Wunschliste herauskommen

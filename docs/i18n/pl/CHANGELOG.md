@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Naprawiono – Aplikacja na telefon: Android 7.0 znów łączy się z GitHubem
+- **Aktualizacje, lista zmian i powrót do starszych wersji znów działają na Androidzie 7.0:** aplikacja zgłaszała tam, że GitHub jest nieosiągalny, bo Android 7.0 nie zna certyfikatów, których GitHub dziś używa. Teraz aplikacja ma je ze sobą. Nowsze wersje Androida i iPhone nie były dotknięte problemem.
+- **Raz ręcznie:** jeśli aplikacja jest już na telefonie z Androidem 7.0, pobierz tę wersję raz w przeglądarce ze strony wydania i zainstaluj ją na starej. Sparowane komputery i ustawienia zostają. Potem aplikacja znów aktualizuje się sama.
+
 ## [5.1.9] – 2026-12-26
 
 ### Dodano – Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń

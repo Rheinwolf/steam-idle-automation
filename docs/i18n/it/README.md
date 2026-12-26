@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 5.1.7 | Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito | ✅ |
 | 5.1.8 | Un dado sceglie dalla tua libreria a cosa giochi oggi | ✅ |
 | 5.1.9 | Un calendario delle uscite mostra quando escono i giochi della tua lista dei desideri | ✅ |
+| 5.2.0 | App per telefono: Android 7.0 raggiunge di nuovo GitHub | ✅ |
 
 ## Comunità
 

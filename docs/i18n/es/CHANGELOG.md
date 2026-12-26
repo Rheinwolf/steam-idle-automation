@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Corregido – App del móvil: Android 7.0 vuelve a llegar a GitHub
+- **Las actualizaciones, el registro de cambios y la vuelta atrás funcionan de nuevo en Android 7.0:** la app decía allí que no podía llegar a GitHub, porque Android 7.0 no conoce los certificados que GitHub usa hoy. Ahora la app los trae consigo. Las versiones más nuevas de Android y el iPhone no estaban afectados.
+- **Una vez a mano:** si la app ya está en un teléfono con Android 7.0, descarga esta versión una vez en el navegador desde la página de la versión e instálala sobre la antigua. Tus PC vinculados y ajustes se conservan. Después la app vuelve a actualizarse sola.
+
 ## [5.1.9] – 2026-12-26
 
 ### Añadido – Un calendario de lanzamientos muestra cuándo salen los juegos de tu lista de deseos

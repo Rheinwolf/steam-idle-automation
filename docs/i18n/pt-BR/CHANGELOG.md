@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Corrigido – App de celular: o Android 7.0 volta a acessar o GitHub
+- **Atualizações, registro de mudanças e volta a versões anteriores funcionam de novo no Android 7.0:** ali o app dizia que não conseguia acessar o GitHub, porque o Android 7.0 não conhece os certificados que o GitHub usa hoje. Agora o app os traz consigo. Versões mais novas do Android e o iPhone não foram afetados.
+- **Uma vez à mão:** se o app já está em um celular com Android 7.0, baixe esta versão uma vez no navegador, na página da versão, e instale-a por cima da antiga. Seus PCs pareados e configurações ficam. Depois disso o app volta a se atualizar sozinho.
+
 ## [5.1.9] – 2026-12-26
 
 ### Adicionado – Um calendário de lançamentos mostra quando saem os jogos da sua lista de desejos
