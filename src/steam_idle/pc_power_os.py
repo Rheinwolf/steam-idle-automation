@@ -201,12 +201,19 @@ class WindowsPower(Power):
         finally:
             self.kernel.CloseHandle(token)
 
+    def _system(self) -> str:
+        """The folder of Windows' own programs, asked from Windows: a variable could point anywhere."""
+        room = self.c.create_unicode_buffer(260)
+        if not 0 < self.kernel.GetSystemDirectoryW(room, 260) < 260:
+            raise PowerError("GetSystemDirectory")
+        return room.value
+
     def do(self, action: str) -> None:
         if action not in self.actions():
             raise PowerError(action)
         if action == SHUTDOWN:
             # Without /f and without a wait of Windows' own: either would close programs with unsaved work.
-            return order([os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "shutdown.exe"), "/s", "/t", "0"])
+            return order([self._system() + r"\shutdown.exe", "/s", "/t", "0"])
         caps = self._caps or b""
         if action == SLEEP and not any(caps[3:6]):
             # Modern Standby has no sleep to call: the PC dozes off as soon as the screen is off.

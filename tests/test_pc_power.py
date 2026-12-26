@@ -415,9 +415,10 @@ class SystemTests(unittest.TestCase):
         """Neither /f nor a wait of Windows' own (which would mean /f), no poweroff behind the back of open programs."""
         with mock.patch.object(pos, "order") as order:
             win = pos.WindowsPower.__new__(pos.WindowsPower)
-            with mock.patch.object(pos.WindowsPower, "actions", return_value=frozenset({SHUTDOWN})):
+            with mock.patch.object(pos.WindowsPower, "actions", return_value=frozenset({SHUTDOWN})), \
+                    mock.patch.object(pos.WindowsPower, "_system", return_value=r"C:\Windows\system32"):
                 win.do(SHUTDOWN)
-            self.assertEqual(order.call_args[0][0][1:], ["/s", "/t", "0"])
+            self.assertEqual(order.call_args[0][0], [r"C:\Windows\system32\shutdown.exe", "/s", "/t", "0"])
             with mock.patch.dict(os.environ, {"DISPLAY": ":0", "XDG_CURRENT_DESKTOP": "XFCE"}):
                 with self.assertRaises(pos.PowerError):
                     pos.LinuxPower().do(SHUTDOWN)
@@ -461,6 +462,7 @@ class SystemTests(unittest.TestCase):
         power.keep(True)
         try:
             self.assertTrue(power._others())        # asked without putting the own request aside
+            self.assertTrue((Path(power._system()) / "shutdown.exe").is_file())
         finally:
             power.close()
 
