@@ -1,14 +1,8 @@
-# Journal des modifications – SIA: Remote Control (app mobile, Android + iPhone)
+# Journal des modifications – Steam Idle Remote (app mobile, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Français
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
-
-## [5.1.3] – 2026-12-26
-
-Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-
-- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

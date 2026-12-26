@@ -1,14 +1,8 @@
-# Änderungsprotokoll – SIA: Remote Control (Handy-App, Android + iPhone)
+# Änderungsprotokoll – Steam Idle Remote (Handy-App, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Deutsch
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
-
-## [5.1.3] – 2026-12-26
-
-Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-
-- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

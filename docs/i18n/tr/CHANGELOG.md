@@ -8,15 +8,6 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
-## [5.1.3] – 2026-12-26
-
-### Eklendi – Android uygulaması: eski bir sürüme dönüş ve yeni ad
-- **Eski bir sürüme dönüş:** Android uygulamasının değişiklik listesinde eski bir sürümü aç ve geri dönüş düğmesine dokun. Bir uyarı neyin ters gidebileceğini ve neyi kaybedeceğini söyler. “Devam” 10 saniye kilitli kalır. Uygulama GitHub'daki dosyayı kullanmadan önce denetler.
-- **v5.1.3 sürümünden itibaren her şey kalır:** bu sürümler eşlenen bilgisayarlar, ayarlar ve mesajlarla birlikte iki yönde de birbirinin yerine geçer. Uygulama önce ayarlarını not eder, döndüğünde eski sürümün unuttuklarını tamamlar.
-- **v5.1.3 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
-- **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
-- **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
-
 ## [5.1.2] – 2026-12-26
 
 ### Eklendi – Telefondaki günlük canlı ve istediğiniz kadar uzun

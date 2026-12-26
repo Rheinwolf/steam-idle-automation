@@ -453,7 +453,6 @@ steam-idle serve playtime
 | 5.1.0 | Handy von überall koppeln, über mobile Daten und mit VPN | ✅ |
 | 5.1.1 | Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall | ✅ |
 | 5.1.2 | Das Protokoll am Handy ist live und so lang, wie du willst | ✅ |
-| 5.1.3 | Android-App: zurück zu einer älteren Version, und ein neuer Name | ✅ |
 
 ## Community
 

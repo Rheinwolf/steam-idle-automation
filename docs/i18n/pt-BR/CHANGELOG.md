@@ -8,15 +8,6 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
-## [5.1.3] – 2026-12-26
-
-### Adicionado – App Android: voltar para uma versão anterior, e um novo nome
-- **Voltar para uma versão anterior:** abra uma versão anterior no registro de mudanças do app Android e toque no botão para voltar. Um aviso diz o que pode dar errado e o que você perde. “Continuar” fica bloqueado por 10 segundos. O app verifica o arquivo do GitHub antes de usá-lo.
-- **A partir da v5.1.3 fica tudo:** essas versões se substituem nos dois sentidos, com PCs pareados, configurações e mensagens. O app anota suas configurações antes e, na volta, repõe o que a versão antiga perdeu.
-- **Antes da v5.1.3:** o Android só permite depois de desinstalar, e isso apaga os PCs pareados, configurações e mensagens no celular. O app coloca o arquivo verificado em “Downloads” e mostra os três passos que faltam. No PC nada muda.
-- **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
-- **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
-
 ## [5.1.2] – 2026-12-26
 
 ### Adicionado – O log no celular é ao vivo e tão longo quanto você quiser

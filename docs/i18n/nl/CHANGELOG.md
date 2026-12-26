@@ -8,15 +8,6 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
-## [5.1.3] – 2026-12-26
-
-### Toegevoegd – Android-app: terug naar een oudere versie, en een nieuwe naam
-- **Terug naar een oudere versie:** open een oudere versie in de wijzigingenlijst van de Android-app en tik op de knop om terug te gaan. Een waarschuwing zegt wat er mis kan gaan en wat je kwijtraakt. ‘Doorgaan’ blijft 10 seconden vergrendeld. De app controleert het bestand van GitHub voordat ze het gebruikt.
-- **Vanaf v5.1.3 blijft alles:** deze versies vervangen elkaar in beide richtingen, met gekoppelde pc's, instellingen en berichten. De app noteert eerst je instellingen en vult bij terugkeer aan wat de oude versie kwijtraakte.
-- **Ouder dan v5.1.3:** Android staat dit alleen toe na verwijderen, en dat wist de gekoppelde pc's, instellingen en berichten op de telefoon. De app zet het gecontroleerde bestand in ‘Downloads’ en toont de drie stappen die nog nodig zijn. Op de pc verandert niets.
-- **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
-- **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
-
 ## [5.1.2] – 2026-12-26
 
 ### Toegevoegd – Het logboek op de telefoon is live en zo lang als je wilt

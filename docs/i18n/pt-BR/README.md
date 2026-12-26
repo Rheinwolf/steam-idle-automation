@@ -449,7 +449,6 @@ steam-idle serve playtime
 | 5.1.0 | Parear um celular de qualquer lugar, com dados móveis e com uma VPN ligada | ✅ |
 | 5.1.1 | O iPhone mostra o próprio nome, e as casas decimais escolhidas valem em todo lugar | ✅ |
 | 5.1.2 | O log no celular é ao vivo e tão longo quanto você quiser | ✅ |
-| 5.1.3 | App Android: voltar para uma versão anterior, e um novo nome | ✅ |
 
 ## Comunidade
 
