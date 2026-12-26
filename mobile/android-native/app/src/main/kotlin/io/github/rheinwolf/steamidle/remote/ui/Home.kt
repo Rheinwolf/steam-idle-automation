@@ -232,7 +232,8 @@ private class Strip(val page: Page, val icon: Int, val shape: RoundedPolygon, va
 
 fun tripwire(w: JSONObject) = when (val s = w.text("state")) {
     "ok" -> t("d_tw_ok", w.optInt("games"))
-    "bad", "no_key", "error", "wait", "off" -> t("d_tw_$s")
+    "bad" -> w.optInt("missing").let { if (it > 0) t("tw_missing", hoursMinutes(it)) else t("d_tw_bad") }
+    "no_key", "error", "wait", "off" -> t("d_tw_$s")
     else -> t("d_tw_idle")
 }
 

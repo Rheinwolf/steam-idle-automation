@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.8.6] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [2.8.5] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

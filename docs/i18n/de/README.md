@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 2.8.3 | Handy-App: Das Protokoll bricht beim Laden nicht mehr ab | ✅ |
 | 2.8.4 | Ranglisten-Jäger: schlichte Countdowns, ein zweites Ziel und die Gesamtzeit in Tagen | ✅ |
 | 2.8.5 | Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen | ✅ |
+| 2.8.6 | Stolperdraht: wie viel fehlt, warum, und was hilft | ✅ |
 
 ## Community
 

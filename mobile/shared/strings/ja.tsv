@@ -779,6 +779,35 @@ rv_rp_none	この年の Replay は Steam から取得できません。Replay �
 rv_rp_network	現在 Steam に接続できません。後でもう一度お試しください。
 rv_rp_changed	Steam の応答をアプリが理解できませんでした。下のボタンで Steam のページを開けます。
 rv_rp_open	Steam Replay を開く
+tw_missing	Steam に %s 足りません
+tw_count_app	アプリの時間
+tw_count_steam	Steam の時間
+tw_offset	ずれ
+tw_since	Steam の計測停止
+tw_why	考えられる原因
+tw_why_outage	%1$s から %2$s までインターネットが切れていました。ゲームは動き続けましたが、それ以降 Steam に届いていないようです。
+tw_why_one	ほかのゲームは計測されていますが、このゲームだけ止まっています。Steam との接続が切れたようです。
+tw_why_all	実行中のどのゲームも計測されていません。Steam の反映が大きく遅れているか、PC の Steam が接続されていません。
+tw_why_ahead	Steam の時間のほうがアプリより多い状態です。失われたものはなく、ライブラリを読み込み直すだけです。
+tw_what	対処
+tw_help_auto	アプリがゲームを終了して再起動し、足りない時間を取り戻します。自動で行います。
+tw_help_you	ゲームを一度終了して再起動します。ボタンで実行でき、足りない時間も取り戻します。
+tw_help_ended	ゲームはすでに終了しています。足りない時間だけもう一度動かせます。
+tw_help_tried	%1$s 回修復しました。Steam の次の反映を待っています。最長で %2$s かかります。
+tw_help_gave_up	%s 回試しましたが直りませんでした。PC の Steam を完全に終了して起動し直し、もう一度ここで試してください。
+tw_fix	ゲームを再起動
+tw_fix_ended	時間を取り戻す
+tw_fix_all	すべて修復
+tw_never	このゲームは確認しない
+tw_auto	自動で修復する
+tw_fixed	最近の修復
+tw_fixed_restart	再起動済み
+tw_fixed_time	%s を取り戻し中
+tw_fixed_ok	Steam の計測が再開
+tw_fixed_wait	Steam を待っています
+tw_unknown	確認できません（Steam が数字を出しません）：%s
+tw_wait_hint	Steam の反映は遅く、まとめて届きます。そのため %s 増えなかったときに初めて警告します。
+tw_check	今すぐ確認
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

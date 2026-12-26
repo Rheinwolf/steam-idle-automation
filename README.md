@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 2.8.3 | Phone app: The log no longer breaks off while loading | ✅ |
 | 2.8.4 | Rank hunter: plain countdowns, a second goal and the total in days | ✅ |
 | 2.8.5 | Tick off internet outages, look them up later, and see all IP addresses | ✅ |
+| 2.8.6 | Tripwire: how much is missing, why, and how to fix it | ✅ |
 
 ## For developers
 

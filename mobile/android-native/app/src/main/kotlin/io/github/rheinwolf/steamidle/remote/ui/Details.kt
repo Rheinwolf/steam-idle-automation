@@ -219,19 +219,6 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
 }
 
 @Composable
-fun TripwirePage(m: AppModel, padding: PaddingValues) {
-    val w = m.status?.tripwire ?: return
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Block(tripwire(w), side) {
-                Note(t("d_tw_hint"))
-                w.optLong("checked").takeIf { it > 0 }?.let { Fact(t("d_checked"), moment(it)) }
-            }
-        }
-    }
-}
-
-@Composable
 fun EventsPage(m: AppModel, padding: PaddingValues) {
     val e = m.status?.events ?: return
     val c = MaterialTheme.colorScheme

@@ -779,6 +779,35 @@ rv_rp_none	Steam gives no Replay for this year. Either there is none, or Steam d
 rv_rp_network	Steam cannot be reached right now. Please try again later.
 rv_rp_changed	Steam answered in a way the app does not understand. The button below opens Steam's own page.
 rv_rp_open	Open Steam Replay
+tw_missing	Steam is missing %s
+tw_count_app	In the app
+tw_count_steam	At Steam
+tw_offset	Offset
+tw_since	Steam stopped counting
+tw_why	Probable cause
+tw_why_outage	The internet was gone from %1$s to %2$s. The game kept running, but since then it probably no longer reaches Steam.
+tw_why_one	Steam counts the other games, but not this one. It has probably lost its connection to Steam.
+tw_why_all	Steam is counting none of the running games. Either Steam is very late, or Steam on the PC has no connection.
+tw_why_ahead	Steam has more than the app shows. Nothing is lost, the library only needs to be loaded again.
+tw_what	What helps
+tw_help_auto	The app ends the game, starts it again and makes up the missing time. It does that by itself.
+tw_help_you	End the game and start it again once. The button does that and makes up the missing time.
+tw_help_ended	The game has ended already. The app can let it run again for exactly the missing time.
+tw_help_tried	Repaired %1$s×. Now it waits for the next report from Steam, which can take up to %2$s.
+tw_help_gave_up	%s attempts did not help. Quit Steam on the PC completely, start it again and then try once more here.
+tw_fix	Restart the game
+tw_fix_ended	Make up the time
+tw_fix_all	Repair all
+tw_never	Never check this game
+tw_auto	Repair by itself
+tw_fixed	Repaired recently
+tw_fixed_restart	restarted
+tw_fixed_time	making up %s
+tw_fixed_ok	Steam counts again
+tw_fixed_wait	waiting for Steam
+tw_unknown	Cannot be checked, Steam gives no number: %s
+tw_wait_hint	Steam reports late and in steps. That is why an alarm only comes after %s without a new minute.
+tw_check	Check now
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

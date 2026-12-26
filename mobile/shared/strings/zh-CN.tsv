@@ -779,6 +779,35 @@ rv_rp_none	Steam 没有提供这一年的 Replay。可能并不存在，也可�
 rv_rp_network	目前无法连接 Steam，请稍后再试。
 rv_rp_changed	本应用无法理解 Steam 的回应。下方按钮可打开 Steam 的页面。
 rv_rp_open	打开 Steam Replay
+tw_missing	Steam 少了 %s
+tw_count_app	应用中
+tw_count_steam	Steam 中
+tw_offset	偏差
+tw_since	Steam 停止计时于
+tw_why	可能原因
+tw_why_outage	%1$s 至 %2$s 断网。游戏继续运行，但此后可能一直没有连上 Steam。
+tw_why_one	Steam 在计算其他游戏，唯独没有计算这个。它可能与 Steam 断开了连接。
+tw_why_all	Steam 没有计算任何正在运行的游戏。可能是 Steam 严重延迟，或电脑上的 Steam 没有连接。
+tw_why_ahead	Steam 的时长比应用显示的多。没有丢失，只需重新加载游戏库。
+tw_what	解决办法
+tw_help_auto	应用会结束并重新启动游戏，然后补上缺少的时间。这一切自动完成。
+tw_help_you	结束游戏并重新启动一次。按钮会完成这些并补上缺少的时间。
+tw_help_ended	游戏已经结束。应用可以让它再运行刚好缺少的时间。
+tw_help_tried	已修复 %1$s 次。正在等待 Steam 的下一次更新，最长可能需要 %2$s。
+tw_help_gave_up	尝试 %s 次仍无效。请在电脑上完全退出 Steam 并重新启动，然后在这里再试一次。
+tw_fix	重启游戏
+tw_fix_ended	补上时间
+tw_fix_all	全部修复
+tw_never	从不检查此游戏
+tw_auto	自动修复
+tw_fixed	最近修复
+tw_fixed_restart	已重启
+tw_fixed_time	正在补上 %s
+tw_fixed_ok	Steam 已恢复计时
+tw_fixed_wait	正在等待 Steam
+tw_unknown	无法检查，Steam 未提供数字：%s
+tw_wait_hint	Steam 的更新有延迟且成批出现，因此只有在 %s 没有新增分钟后才会报警。
+tw_check	立即检查
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

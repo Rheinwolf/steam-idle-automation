@@ -90,12 +90,26 @@ class DeskTests(Folder):
                 raise self.steam
             return "76561190000000001", dict(self.steam)
 
+        self.back, self.saved, self.outages = [], {}, []
+        self.hours = {10: ("Ten", 10.0), 20: ("Twenty", 10.0)}
+
         def restart(ids):
             self.again.append(ids)
             return len(ids)
+
+        def catch_up(minutes):
+            self.back.append(minutes)
+            self.hours.update({a: (self.hours[a][0], m / 60) for a, m in minutes.items()})
+            return set(minutes)
+
+        def store(**values):
+            self.saved.update(values)
+            for key, value in values.items():
+                setattr(self.s, key, value)
         return td.TripwireDesk(
             lambda: self.s, lambda: Translator("en"), log=self.lines.append, post=self.jobs.append,
-            running=lambda: self.running, shown=lambda: {10: ("Ten", 10.0), 20: ("Twenty", 10.0)}, restart=restart,
+            running=lambda: self.running, shown=lambda: self.hours, restart=restart,
+            catch_up=catch_up, outages=lambda: self.outages, store=store,
             desktop=lambda *n: self.pc.append(n), phone=lambda *n: self.phone.append(n),
             blocked=lambda: self.blocked, ask=ask, clock=lambda: self.wall)
 
@@ -128,6 +142,7 @@ class DeskTests(Folder):
         self.assertEqual(self.lines, [])
 
     def test_quiet_while_steam_counts(self) -> None:
+        problems.take()
         desk = self.desk()
         for _ in range(6):
             self.minutes(desk, 20)
@@ -136,15 +151,99 @@ class DeskTests(Folder):
         self.assertEqual(problems.take(), [])
         self.assertIn("2 games", desk.lines()[0])
 
-    def test_restart_only_once_and_only_when_wanted(self) -> None:
-        for action, expect in (("notify", []), ("restart", [[20]])):
-            desk = self.desk(tripwire_action=action, tripwire_repeat_hours=1)
-            self.state_file.unlink(missing_ok=True)
-            for _ in range(20):
-                self.minutes(desk, 10)
-                self.steam[10] += 10
-            self.assertEqual(self.again, expect)
-            self.assertGreater(len(self.lines), 1)
+    def silent(self, desk, rounds: int) -> None:
+        """Twenty runs, but Steam counts only Ten."""
+        for _ in range(rounds):
+            self.minutes(desk, 10)
+            self.steam[10] += 10
+            self.hours = {a: (n, h + 1 / 6) for a, (n, h) in self.hours.items()}
+
+    def test_a_silent_game_is_restarted_and_makes_up_the_time(self) -> None:
+        desk = self.desk()
+        self.outages = [{"start": self.wall - 60, "end": self.wall + 90}]
+        self.silent(desk, 4)
+        self.assertEqual((self.again, self.back), ([], []))
+        self.silent(desk, 1)
+        self.assertEqual((self.again, self.back), ([[20]], [{20: 600}]))
+        self.assertIn("Starting again: Twenty", self.lines[-1] + self.lines[-2])
+        self.assertIn("Twenty (40 min)", self.lines[-1])
+        self.assertEqual(self.pc[-1][1].count("\n"), 2)         # one note: what, restarted, made up
+        case, = desk.status()["cases"]
+        self.assertEqual((case["appid"], case["tries"], case["next"], case["why"]), (20, 1, "auto", "outage"))
+        done, = desk.status()["fixed"]
+        self.assertEqual((done["name"], done["minutes"], done["restart"], done["ok"]), ("Twenty", 40, True, False))
+        self.steam[20] += 10                                    # it helped
+        self.silent(desk, 1)
+        self.assertEqual((desk.state, desk.status()["fixed"][0]["ok"], desk.watch.tries), ("ok", True, {}))
+        self.assertIn("Twenty", self.lines[-1])
+
+    def test_it_gives_up_after_the_tries(self) -> None:
+        desk = self.desk(tripwire_tries=2)
+        self.silent(desk, 5)
+        for _ in range(4):
+            self.running = [10]         # stopped and started: the wait begins again
+            self.silent(desk, 1)
+            self.running = [10, 20]
+            self.silent(desk, 6)
+        self.assertEqual(self.again, [[20], [20]])
+        self.assertEqual(sum("2 attempts did not help" in line for line in self.lines), 1)
+        self.assertEqual(desk.status()["cases"][0]["next"], "gave_up")
+        self.assertTrue(desk.action("tripwire_fix", {"appid": 20})["ok"])       # a person may always try
+        self.assertEqual(len(self.again), 3)
+
+    def test_only_tells_when_repairs_are_off(self) -> None:
+        desk = self.desk(tripwire_restart=False, tripwire_catch_up=False)
+        self.silent(desk, 8)
+        self.assertEqual((self.again, self.back), ([], []))
+        case, = desk.status()["cases"]
+        self.assertEqual((case["name"], case["steam"], case["next"], case["why"], case["running"]), ("Twenty", 600, "you", "one", True))
+        self.assertEqual(case["missing"], 70)
+        self.assertAlmostEqual(case["stopped"], self.wall - 80 * 60, delta=660)
+        self.assertEqual(desk.status()["missing"], 70)
+
+    def test_all_silent_is_not_repaired_by_itself(self) -> None:
+        desk = self.desk()
+        self.minutes(desk, 90)
+        self.assertEqual((self.again, self.back), ([], []))
+        self.assertEqual([c["why"] for c in desk.status()["cases"]], ["all", "all"])
+        self.assertTrue(desk.action("tripwire_fix", {})["ok"])
+        self.assertEqual(self.again, [[10], [20]])
+
+    def test_a_finished_game_plays_the_rest_also_after_an_update(self) -> None:
+        """26.12.: 211 minutes were missing and nobody said so for hours, because every update began anew."""
+        desk = self.desk()
+        self.hours = {10: ("Ten", 26.1), 20: ("Twenty", 10.0)}
+        self.steam = {10: 1355, 20: 600}
+        self.minutes(desk, 5)
+        self.hours[10] = ("Ten", 22.6)                          # the new program knows only the library of Steam
+        saved = self.hours, self.steam
+        desk = self.desk()
+        self.hours, self.steam = saved
+        self.running = [20]
+        for _ in range(6):
+            self.minutes(desk, 10)
+            self.steam[20] += 10
+        self.assertEqual((self.again, self.back), ([], [{10: 1355}]))
+        self.assertIn("Ten (3 h 31 min)", self.lines[-1])
+        self.assertEqual(desk.state, "ok")
+
+    def test_buttons(self) -> None:
+        desk = self.desk(tripwire_restart=False, tripwire_catch_up=False)
+        self.assertEqual(desk.action("tripwire_fix", {}), {"ok": False, "error": Translator("en")("tw_fix_none")})
+        for action, body in (("tripwire_x", {}), ("tripwire_fix", {"appid": "20"}), ("tripwire_ignore", {}), ("tripwire_auto", {"value": 1})):
+            self.assertFalse(desk.action(action, body)["ok"])
+        self.silent(desk, 8)
+        self.assertEqual(desk.state, "bad")
+        self.assertTrue(desk.action("tripwire_auto", {"value": True})["ok"])
+        self.assertEqual(self.saved, {"tripwire_restart": True, "tripwire_catch_up": True})
+        self.assertTrue(desk.action("tripwire_ignore", {"appid": 20})["ok"])
+        self.assertEqual((self.saved["tripwire_ignore"], desk.state, desk.status()["cases"]), ([20], "ok", []))
+
+    def test_games_without_a_number_are_named(self) -> None:
+        desk = self.desk()
+        del self.steam[20]
+        self.minutes(desk, 10)
+        self.assertEqual((desk.status()["unknown"], desk.state), (["Twenty"], "ok"))
 
     def test_no_answer_and_no_key_are_no_alarm(self) -> None:
         for problem, state in ((LibraryError("down"), "error"), (td.NoKey(), "no_key"), (OSError("x"), "error")):
@@ -206,7 +305,43 @@ class SchedulerTests(unittest.TestCase):
             self.assertIs(new[1], old[1])
 
 
+    def test_correct(self) -> None:
+        from test_slot_share import FakeJob, idle_game
+        FakeJob.ends = set()
+        with mock.patch.object(sch, "Job", FakeJob):
+            s = cfg.Settings(max_parallel=2, skip_above_hours=26, hours_per_game=0, language="en")
+            run = sch.Scheduler([idle_game(i, 5) for i in (1, 2, 3)], s, set(), log=lambda _l: None,
+                                on_change=lambda *_a: None, remember=False, mode=sch.MODE_IDLE,
+                                slot_pool=sch.SteamSlotPool(), watch_mode=True)
+            run._fill()
+            jobs = {j.game.appid: j for j in run.jobs}
+            waiting, = run.pending
+            a, b = jobs
+            jobs[a].elapsed = lambda: 7200.0
+            jobs[b].elapsed = lambda: 7200.0
+            run.completed[99] = 30.0
+            run.correct({a: 400, b: 30, waiting.appid: 60, 99: 1200})
+            self.assertEqual(jobs[a].game.playtime_minutes, 280)        # 280 + 120 = what Steam says
+            self.assertEqual((run.pending[0].playtime_minutes, run.completed[99]), (60, 20.0))
+            self.assertEqual(run._requeue, {b})                         # less than this run: it begins a new one
+
+
 class EngineTests(Folder):
+    def test_catch_up(self) -> None:
+        from steam_idle.headless import PLAYTIME, Engine
+        engine = Engine(echo=lambda _l: None)
+        engine.settings.skip_above_hours, engine.settings.hours_per_game = 26, 0
+        engine.games = [Game(10, "Ten", playtime_minutes=1355), Game(20, "Twenty", playtime_minutes=700), Game(30, "Thirty", playtime_minutes=9)]
+        engine._session_hours = {10: 26.1, 20: 15.0}
+        engine.done = {10}
+        runner = engine.runners[PLAYTIME] = mock.Mock(fixed_seconds=None, jobs=[], pending=[])
+        with mock.patch.object(engine, "_views", return_value=(mock.Mock(rows=[mock.Mock(appid=10, played_hours=26.1), mock.Mock(appid=20, played_hours=15.0)]),)):
+            self.assertEqual(engine._tripwire_catch_up({10: 1355, 20: 600}), {10})      # Twenty was stopped by hand
+        runner.correct.assert_called_once_with({10: 1355, 20: 600})
+        self.assertEqual([g.appid for g in runner.enqueue_games.call_args.args[0]], [10])
+        self.assertEqual([g.playtime_minutes for g in engine.games], [1355, 600, 9])
+        self.assertEqual((engine.done, engine._session_hours[20]), (set(), 10.0))
+
     def test_server_mode_watches_too(self) -> None:
         from steam_idle.headless import PLAYTIME, Engine
         engine = Engine(echo=lambda _l: None)
@@ -219,16 +354,31 @@ class EngineTests(Folder):
         self.assertEqual(engine._tripwire_restart([10]), 1)
         engine.runners[PLAYTIME].fixed_seconds = 5
         self.assertEqual(engine._tripwire_running(), [])
-        engine.tripwire._tell([tw.Finding(tw.STALL, (10,), 130)], {10: "Ten"}, engine.tripwire.options())
+        engine.tripwire._tell(["Ten"], engine.tripwire.options())
         self.assertEqual([k for k, _d in notes if k == "event_note"], ["event_note"])
         engine.runners.clear()
         self.assertEqual(engine.remote_status()["tripwire"]["state"], "idle")
+
+    def test_the_phone_apps_have_the_same_words(self) -> None:
+        import runpy
+        make = runpy.run_path(str(ROOT / "packaging" / "tripwire_l10n.py"))
+        for lang in i18n_tripwire.TEXTS:
+            have = [x for x in (make["PHONE"] / f"{lang}.tsv").read_text(encoding="utf-8").splitlines() if x.startswith("tw_")]
+            self.assertEqual(have, make["lines"](lang), "run packaging/tripwire_l10n.py")
+
+    def test_the_phone_reaches_the_tripwire(self) -> None:
+        from steam_idle.headless import Engine
+        eng = mock.Mock()
+        eng.stop_event.is_set.return_value = False
+        eng.phone_push.action.return_value = eng.boom_action.return_value = None
+        Engine.remote_action(eng, "tripwire_fix", {"appid": 10})
+        eng.tripwire.action.assert_called_once_with("tripwire_fix", {"appid": 10})
 
     @unittest.skipUnless(HAVE_QT, "PySide6 is not installed")
     def test_part_of_the_new_window(self) -> None:
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6.QtCore import QObject, Signal
-        from PySide6.QtWidgets import QApplication, QWidget
+        from PySide6.QtWidgets import QApplication, QLabel, QWidget
         from steam_idle.qt_ui.live import QtEngine
         from steam_idle.qt_ui.part_tripwire import Tripwire
         app = QApplication.instance() or QApplication([])
@@ -246,6 +396,19 @@ class EngineTests(Folder):
         live.tripwire.emit(None)
         self.assertIn("Web-API", part.state.text())
         self.assertFalse(part.check.isEnabled())
+        case = {"appid": 10, "name": "<b>Ten</b>", "kind": "stall", "running": True, "app": 1566, "steam": 1355, "missing": 211, "stopped": 1798273965,
+                "why": "outage", "outage": [1798273860, 1798274000], "tries": 0, "can_fix": True, "next": "auto"}
+        desk = live.engine.tripwire
+        desk.view = {**desk.view, "state": "bad", "missing": 211, "cases": [case], "unknown": ["Tool"],
+                     "fixed": [{"appid": 1, "name": "One", "minutes": 40, "at": 1798273965, "restart": True, "ok": True}]}
+        part.sync()
+        self.assertEqual(part.head.text(), "Bei Steam fehlen 3 Std. 31 Min.")
+        texts = [w.text() for w in part.place.findChildren(QLabel)]
+        self.assertIn("<b>Ten</b>", texts)
+        self.assertIn("−3 Std. 31 Min.", texts)
+        self.assertTrue(any("Das Internet war von" in x for x in texts))
+        self.assertIn("Steam zählt wieder", part.fixed.text())
+        self.assertIn("Tool", part.unknown.text())
         app.processEvents()
 
 

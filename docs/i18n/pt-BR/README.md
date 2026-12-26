@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 2.8.3 | App de celular: O log não para mais no meio do carregamento | ✅ |
 | 2.8.4 | Caçador de ranking: contagens simples, uma segunda meta e o total em dias | ✅ |
 | 2.8.5 | Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP | ✅ |
+| 2.8.6 | Alarme: quanto falta, por quê e como resolver | ✅ |
 
 ## Comunidade
 

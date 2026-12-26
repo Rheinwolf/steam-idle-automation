@@ -17,7 +17,7 @@ app="build/shots/Build/Products/Debug-iphonesimulator/SIARemote.app"
 id=io.github.rheinwolf.steamidle.remote
 
 python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
-python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v2.5.1
+python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good --tripwire bad > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v2.5.1
 trap 'kill $pc $pc2 2>/dev/null || true' EXIT
 xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
@@ -32,7 +32,7 @@ for lang in $langs; do
     case "$page" in
       start) ;;
       log) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=log ;; # v2.4.8: also as a video
-      outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
+      outage|tripwire) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v2.2.4: no arrow to the overview
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;

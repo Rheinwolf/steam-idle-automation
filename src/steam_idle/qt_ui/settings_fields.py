@@ -447,13 +447,14 @@ GROUPS: tuple[Group, ...] = (
             switch("tripwire", "tw_on"),
             switch("tripwire_stall", "tw_stall", needs=on("tripwire")),
             switch("tripwire_diff", "tw_diff", needs=on("tripwire")),
+            switch("tripwire_restart", "tw_restart", needs=on("tripwire_stall")),
+            switch("tripwire_catch_up", "tw_catch_up", needs=on("tripwire")),
             Part("tripwire", ("tw_check",)),
         )),
         Section(advanced=True, items=(
             *(number(key, low, high, 0.5 if isinstance(default, float) else 1, key.replace("tripwire_", "tw_"),
                      digits=1 if isinstance(default, float) else 0, needs=on("tripwire"))
               for key, (default, low, high) in tripwire.LIMITS.items()),
-            choice("tripwire_action", _pairs("tw_action_", tripwire.ACTIONS), "tw_action", needs=on("tripwire_stall")),
             Field("tripwire_ignore", IDS, "tw_ignore", clean=tripwire.parse_ids, needs=on("tripwire")),
             switch("tripwire_learn", "tw_learn", needs=on("tripwire")),
             switch("tripwire_recovered", "tw_recovered", needs=on("tripwire")),

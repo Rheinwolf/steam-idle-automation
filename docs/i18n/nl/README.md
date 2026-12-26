@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 2.8.3 | Telefoon-app: Het logboek breekt niet meer af tijdens het laden | ✅ |
 | 2.8.4 | Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen | ✅ |
 | 2.8.5 | Internetstoringen afvinken, later terugkijken en alle IP-adressen zien | ✅ |
+| 2.8.6 | Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt | ✅ |
 
 ## Community
 

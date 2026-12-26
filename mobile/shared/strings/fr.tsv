@@ -779,6 +779,35 @@ rv_rp_none	Steam ne fournit pas de Replay pour cette année. Soit il n’y en a 
 rv_rp_network	Steam est injoignable pour le moment. Réessayer plus tard.
 rv_rp_changed	Steam a répondu d’une façon que l’app ne comprend pas. Le bouton ci-dessous ouvre la page de Steam.
 rv_rp_open	Ouvrir Steam Replay
+tw_missing	Il manque %s chez Steam
+tw_count_app	Dans l'application
+tw_count_steam	Chez Steam
+tw_offset	Écart
+tw_since	Steam ne compte plus depuis
+tw_why	Cause probable
+tw_why_outage	Internet était coupé de %1$s à %2$s. Le jeu a continué, mais il ne joint sans doute plus Steam depuis.
+tw_why_one	Steam compte les autres jeux, mais pas celui-ci. Il a sans doute perdu la connexion à Steam.
+tw_why_all	Steam ne compte aucun des jeux en marche. Soit Steam a beaucoup de retard, soit Steam sur le PC n'a pas de connexion.
+tw_why_ahead	Steam a plus que ce que montre l'application. Rien n'est perdu, il suffit de recharger la bibliothèque.
+tw_what	Que faire
+tw_help_auto	L'application ferme le jeu, le relance et rattrape le temps manquant. Elle le fait toute seule.
+tw_help_you	Fermer le jeu et le relancer une fois. Le bouton s'en charge et rattrape le temps manquant.
+tw_help_ended	Le jeu est déjà terminé. L'application peut le relancer juste pour le temps manquant.
+tw_help_tried	Réparé %1$s×. L'application attend maintenant la prochaine réponse de Steam, jusqu'à %2$s.
+tw_help_gave_up	%s essais n'ont rien donné. Quittez complètement Steam sur le PC, relancez-le, puis réessayez ici.
+tw_fix	Relancer le jeu
+tw_fix_ended	Rattraper le temps
+tw_fix_all	Tout réparer
+tw_never	Ne jamais vérifier ce jeu
+tw_auto	Réparer automatiquement
+tw_fixed	Réparé récemment
+tw_fixed_restart	relancé
+tw_fixed_time	rattrape %s
+tw_fixed_ok	Steam compte à nouveau
+tw_fixed_wait	en attente de Steam
+tw_unknown	Non vérifiable, Steam ne donne aucun chiffre : %s
+tw_wait_hint	Steam répond en retard et par à-coups. L'alerte ne vient donc qu'après %s sans nouvelle minute.
+tw_check	Vérifier maintenant
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -779,6 +779,35 @@ rv_rp_none	Steam non fornisce un Replay per quest’anno. O non esiste, o Steam 
 rv_rp_network	Steam non è raggiungibile al momento. Riprova più tardi.
 rv_rp_changed	Steam ha risposto in un modo che l’app non capisce. Il pulsante qui sotto apre la pagina di Steam.
 rv_rp_open	Apri Steam Replay
+tw_missing	A Steam mancano %s
+tw_count_app	Nell'app
+tw_count_steam	Su Steam
+tw_offset	Scarto
+tw_since	Steam non conta più da
+tw_why	Causa probabile
+tw_why_outage	Internet è mancato dalle %1$s alle %2$s. Il gioco ha continuato, ma da allora probabilmente non raggiunge più Steam.
+tw_why_one	Steam conta gli altri giochi, ma non questo. Probabilmente ha perso la connessione a Steam.
+tw_why_all	Steam non conta nessuno dei giochi attivi. O Steam è molto in ritardo, o Steam sul PC non ha connessione.
+tw_why_ahead	Steam ha più di quanto mostra l'app. Non manca nulla, basta ricaricare la libreria.
+tw_what	Cosa aiuta
+tw_help_auto	L'app chiude il gioco, lo riavvia e recupera il tempo mancante. Lo fa da sola.
+tw_help_you	Chiudere il gioco e riavviarlo una volta. Il pulsante lo fa e recupera il tempo mancante.
+tw_help_ended	Il gioco è già finito. L'app può farlo girare ancora solo per il tempo mancante.
+tw_help_tried	Riparato %1$s×. Ora attende il prossimo dato di Steam, può volerci fino a %2$s.
+tw_help_gave_up	%s tentativi non sono serviti. Chiudi del tutto Steam sul PC, riavvialo e poi riprova qui.
+tw_fix	Riavvia il gioco
+tw_fix_ended	Recupera il tempo
+tw_fix_all	Ripara tutto
+tw_never	Non controllare mai questo gioco
+tw_auto	Ripara da sola
+tw_fixed	Riparati di recente
+tw_fixed_restart	riavviato
+tw_fixed_time	recupera %s
+tw_fixed_ok	Steam conta di nuovo
+tw_fixed_wait	in attesa di Steam
+tw_unknown	Non controllabili, Steam non dà numeri: %s
+tw_wait_hint	Steam aggiorna in ritardo e a scatti. Per questo l'allarme arriva solo dopo %s senza un nuovo minuto.
+tw_check	Controlla ora
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

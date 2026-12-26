@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 2.8.3 | App per telefono: Il log non si interrompe più durante il caricamento | ✅ |
 | 2.8.4 | Cacciatore di classifiche: conti alla rovescia semplici, un secondo obiettivo e il totale in giorni | ✅ |
 | 2.8.5 | Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP | ✅ |
+| 2.8.6 | Allarme: quanto manca, perché e come rimediare | ✅ |
 
 ## Comunità
 

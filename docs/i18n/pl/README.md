@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 2.8.3 | Aplikacja na telefon: Dziennik nie urywa się już podczas wczytywania | ✅ |
 | 2.8.4 | Łowca rankingów: proste odliczanie, drugi cel i suma w dniach | ✅ |
 | 2.8.5 | Odhaczanie awarii internetu, ich historia i wszystkie adresy IP | ✅ |
+| 2.8.6 | Czujka: ile brakuje, dlaczego i jak to naprawić | ✅ |
 
 ## Społeczność
 
