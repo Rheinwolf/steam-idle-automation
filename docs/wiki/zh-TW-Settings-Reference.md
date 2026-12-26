@@ -572,7 +572,7 @@
 | `remote_address` (4.6.6) | – | QR 碼中的位址；空 = 第一個（家庭網路） |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
-| `remote_relay` (4.5.9) | off | 外出時透過我的信箱連線到這台電腦 |
+| `remote_relay` (4.5.9) | off | 在家和外出 |
 | `remote_relay_url` | – | 信箱位址 |
 | `remote_relay_access` / `remote_relay_key` | – | 信箱的兩把金鑰，加密儲存 |
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |

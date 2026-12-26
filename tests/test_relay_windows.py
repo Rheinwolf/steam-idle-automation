@@ -119,6 +119,7 @@ class QtTest(Base):
             self.addCleanup(engine.phone_relay.close)
             self.until(lambda: not engine.phone_relay.can_invite())
             # the one QR code is now the invitation, and it came by itself
+            self.until(lambda: qapp.processEvents() or pair.isVisible())    # nobody looks: no invitation
             pair.tick()
             link = engine.phone_relay.invite_link()
             self.assertTrue(link.startswith(self.box.url + "/#a=") and pair._drawn == link)

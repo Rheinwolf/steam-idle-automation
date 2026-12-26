@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.2.7] – 2026-12-26
+
+### Modifié – Télécommande mobile : tout sur une page claire, avec un seul QR code
+- **Trois étapes de haut en bas :** activer, choisir où utiliser le téléphone, l'associer. Vos téléphones associés sont juste en dessous. Tout ce qui est rare est rangé sous « Avancé ».
+- **« Seulement à la maison » ou « À la maison et en déplacement » :** Cloudflare n'est plus un second monde à côté de votre Wi-Fi, il s'y ajoute. À la maison, tout continue de passer par le Wi-Fi.
+- **Un QR code au lieu de deux :** la page montre toujours celui qui correspond à votre choix. Avec « À la maison et en déplacement », vous le scannez une fois, puis le téléphone passe tout seul du Wi-Fi à la boîte aux lettres.
+
 ## [5.2.3] – 2026-12-26
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

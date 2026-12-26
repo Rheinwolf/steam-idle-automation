@@ -572,7 +572,7 @@
 | `remote_address` (4.6.6) | – | QR कोड का पता; खाली = पहला (घरेलू नेटवर्क) |
 | `remote_tls` | चालू | एन्क्रिप्शन |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
-| `remote_relay` (4.5.9) | off | घर से बाहर मेरी डाक पेटी से इस PC तक पहुँचें |
+| `remote_relay` (4.5.9) | off | घर पर और बाहर |
 | `remote_relay_url` | – | डाक पेटी का पता |
 | `remote_relay_access` / `remote_relay_key` | – | डाक पेटी की दो कुंजियाँ, एन्क्रिप्ट करके सहेजी गईं |
 | `remote_relay_actions` | on | घर से बाहर भी नियंत्रण करें (बंद: केवल देखें) |

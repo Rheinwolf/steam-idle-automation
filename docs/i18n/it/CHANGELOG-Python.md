@@ -4,6 +4,13 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.2.7] – 2026-12-26
+
+### Modificato – Telecomando dal telefono: tutto in una pagina chiara, con un solo codice QR
+- **Tre passi dall'alto in basso:** attivare, scegliere dove usare il telefono, associarlo. Subito sotto ci sono i telefoni associati. Tutto ciò che serve di rado è ordinato in «Avanzate».
+- **«Solo a casa» o «A casa e fuori»:** Cloudflare non è più un secondo mondo accanto al tuo Wi-Fi, ma si aggiunge. A casa tutto continua a passare dal Wi-Fi.
+- **Un codice QR invece di due:** la pagina mostra sempre quello adatto alla tua scelta. Con «A casa e fuori» lo scansioni una volta, poi il telefono passa da solo dal Wi-Fi alla cassetta postale.
+
 ## [5.2.3] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

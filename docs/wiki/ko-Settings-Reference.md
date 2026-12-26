@@ -572,7 +572,7 @@
 | `remote_address` (4.6.6) | – | QR 코드의 주소. 비어 있음 = 첫 번째(홈 네트워크) |
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
-| `remote_relay` (4.5.9) | off | 밖에서 내 우편함을 통해 이 PC에 연결 |
+| `remote_relay` (4.5.9) | off | 집과 밖에서 |
 | `remote_relay_url` | – | 우편함 주소 |
 | `remote_relay_access` / `remote_relay_key` | – | 우편함의 키 두 개, 암호화하여 저장 |
 | `remote_relay_actions` | on | 밖에서도 조작(끔: 보기만) |

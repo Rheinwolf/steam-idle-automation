@@ -12,12 +12,32 @@ Steuere das PC-Programm vom Handy aus – keine Cloud, kein Konto. Das Handy spr
 
 ## Einschalten (PC)
 
-*Einstellungen → Handy-Fernbedienung → Einschalten.* Ein **QR-Code**, ein **8-stelliger Kopplungscode** und die Adressen des PCs erscheinen. Beim ersten Mal unter Windows: die Firewall-Frage erlauben.
+*Einstellungen → Handy-Fernbedienung* (5.2.7)
+
+**1. Einschalten**
+
+Sieh und steuere dieses Programm vom Handy aus. Drei Schritte, dann bist du fertig.
+
+**2. Wo möchtest du dein Handy benutzen?**
+
+- **Nur zu Hause:** Handy und PC sind im selben WLAN. Mehr musst du nicht einrichten.
+- **Zu Hause und unterwegs:** Zu Hause läuft alles weiter über dein WLAN. Unterwegs kommt dein eigenes, kostenloses Cloudflare-Postfach dazu. Du koppelst das Handy nur einmal, danach wechselt es von selbst.
 
 ## Koppeln (Handy)
 
-- **Browser:** QR-Code mit der Kamera scannen (gleiches WLAN).
-- **App:** *PC hinzufügen → QR-Code scannen*.
+### Nur zu Hause
+
+1. Das Handy muss im selben WLAN sein wie dieser PC.  
+2. Öffne die Handy-App, tippe auf „PC hinzufügen“ und scanne diesen QR-Code. Ohne App: mit der Kamera scannen und den Link im Browser öffnen.  
+3. Fragt Windows nach der Firewall, klicke auf „Zugriff zulassen“.  
+Das machst du je Handy nur einmal.  
+
+### Zu Hause und unterwegs
+
+1. Öffne die Handy-App. Wo du gerade bist, ist egal, auch mobile Daten und VPN stören nicht.  
+2. Tippe auf „PC hinzufügen“ und scanne diesen QR-Code.  
+Einmal je Handy genügt. Danach wechselt es von selbst: zu Hause dein WLAN, unterwegs dein Postfach.  
+Zeig den Code sonst niemandem, denn er lässt ein Handy herein.  
 
 ## App installieren
 
@@ -239,7 +259,7 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 1. Lege bei Cloudflare ein kostenloses Konto an (oder nimm dein vorhandenes).
 2. Öffne die Token-Seite. Dort ist schon alles ausgefüllt: „Continue to summary“, dann „Create Token“, und kopieren.
 3. Hier einfügen und einrichten. Das Programm benutzt den Token einmal und speichert ihn nicht.
-4. Öffne die Handy-App einmal zu Hause. Sie lernt den Weg von selbst, ohne neuen QR-Code. Ein neues Handy koppelst du gleich hier mit einem QR-Code, egal wo es gerade ist.
+4. Kopple dann dein Handy mit dem QR-Code. Einmal genügt, für zu Hause und unterwegs.
 
 - **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
 - **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
@@ -251,7 +271,7 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 
 ### Handy von überall koppeln (5.1.0)
 
-- **Kein Heimnetz nötig:** *Einstellungen → Handy-Fernbedienung → Handy von überall koppeln* zeigt einen QR-Code. Scanne ihn mit der Handy-App, über mobile Daten, in einem anderen WLAN oder mit eingeschaltetem VPN. Bisher musste ein Handy einmal im selben WLAN sein.
+- **Kein Heimnetz nötig:** *Einstellungen → Handy-Fernbedienung → Zu Hause und unterwegs* zeigt einen QR-Code. Scanne ihn mit der Handy-App, über mobile Daten, in einem anderen WLAN oder mit eingeschaltetem VPN. Bisher musste ein Handy einmal im selben WLAN sein.
 - **Eine Einladung, kein Generalschlüssel:** Der QR-Code lässt ein Handy herein, 10 Minuten lang, und kann sonst nichts. Beide Zahlen lassen sich einstellen. Der gemeinsame Kopplungscode steht nicht darin. Das Handy bekommt sofort einen eigenen Schlüssel, du kannst ihm also Rechte geben und es abmelden wie jedes andere.
 - **Das VPN wird beim Namen genannt:** Antwortet der PC nicht und ist ein VPN an, sagt die Handy-App das jetzt und erklärt, was hilft, statt nur „nicht erreichbar“.
 - **Was es braucht:** das Postfach in deinem eigenen Cloudflare-Konto. Ist deines zu alt und muss einmal neu eingerichtet werden, sagt es dir der PC.

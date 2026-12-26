@@ -12,12 +12,32 @@ Steruj programem na komputerze z telefonu – bez chmury, bez konta. Telefon roz
 
 ## Włączanie (komputer)
 
-*Ustawienia → Pilot w telefonie → Włącz.* Pojawi się **kod QR**, **8-znakowy kod parowania** i adresy komputera. Za pierwszym razem w Windows: zezwól w pytaniu zapory.
+*Ustawienia → Pilot w telefonie* (5.2.7)
+
+**1. Włącz**
+
+Oglądaj ten program i steruj nim z telefonu. Trzy kroki i gotowe.
+
+**2. Gdzie chcesz używać telefonu?**
+
+- **Tylko w domu:** Telefon i komputer są w tej samej sieci Wi-Fi. Nic więcej nie trzeba konfigurować.
+- **W domu i poza domem:** W domu wszystko nadal działa przez Twoje Wi-Fi. Poza domem dochodzi Twoja własna bezpłatna skrzynka Cloudflare. Telefon parujesz tylko raz, potem sam zmienia drogę.
 
 ## Parowanie (telefon)
 
-- **Przeglądarka:** zeskanuj kod QR aparatem (ta sama sieć Wi-Fi).
-- **Aplikacja:** *Dodaj komputer → Skanuj kod QR*.
+### Tylko w domu
+
+1. Telefon musi być w tej samej sieci Wi-Fi co ten komputer.  
+2. Otwórz aplikację, dotknij „Dodaj komputer” i zeskanuj ten kod QR. Bez aplikacji: zeskanuj go aparatem i otwórz link w przeglądarce.  
+3. Jeśli Windows zapyta o zaporę, kliknij „Zezwalaj na dostęp”.  
+Robisz to tylko raz na każdy telefon.  
+
+### W domu i poza domem
+
+1. Otwórz aplikację w telefonie. Nieważne, gdzie jesteś, dane komórkowe i VPN nie przeszkadzają.  
+2. Dotknij „Dodaj komputer” i zeskanuj ten kod QR.  
+Wystarczy raz na każdy telefon. Potem sam zmienia drogę: w domu Twoje Wi-Fi, poza domem Twoja skrzynka.  
+Nie pokazuj kodu nikomu innemu, bo wpuszcza telefon.  
 
 ## Instalacja aplikacji
 
@@ -239,7 +259,7 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 1. Załóż bezpłatne konto w Cloudflare (lub użyj swojego).
 2. Otwórz stronę tokenu. Wszystko jest już wypełnione: „Continue to summary”, potem „Create Token” i skopiuj go.
 3. Wklej go tutaj i skonfiguruj. Program używa tokenu tylko raz i go nie zapisuje.
-4. Otwórz raz aplikację w telefonie w domu. Sama pozna drogę, bez nowego kodu QR. Nowy telefon sparujesz tutaj kodem QR, gdziekolwiek jest.
+4. Potem sparuj telefon kodem QR. Wystarczy raz, na dom i poza domem.
 
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
 - **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
@@ -251,7 +271,7 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 
 ### Sparuj telefon z dowolnego miejsca (5.1.0)
 
-- **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → Sparuj telefon z dowolnego miejsca* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
+- **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → W domu i poza domem* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
 - **Zaproszenie, nie klucz uniwersalny:** kod QR wpuszcza jeden telefon, przez 10 minut, i do niczego innego się nie nadaje. Obie liczby można ustawić. Wspólnego kodu parowania w nim nie ma. Telefon od razu dostaje własny klucz, więc możesz nadać mu uprawnienia i wylogować go jak każdy inny.
 - **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
 - **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.

@@ -572,7 +572,7 @@
 | `remote_address` (4.6.6) | – | Адрес в QR-коде; пусто = первый (домашняя сеть) |
 | `remote_tls` | вкл | шифрование |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | обновление сертификата |
-| `remote_relay` (4.5.9) | off | Доступ к этому ПК вне дома через мой ящик |
+| `remote_relay` (4.5.9) | off | Дома и вне дома |
 | `remote_relay_url` | – | Адрес ящика |
 | `remote_relay_access` / `remote_relay_key` | – | Два ключа почтового ящика, хранятся в зашифрованном виде |
 | `remote_relay_actions` | on | Управлять и вне дома (выкл.: только просмотр) |

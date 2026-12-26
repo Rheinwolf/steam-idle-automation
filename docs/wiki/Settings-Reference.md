@@ -572,7 +572,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_address` (4.6.6) | – | Address in the QR code; empty = the first one (home network) |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
-| `remote_relay` (4.5.9) | off | Reach this PC on the road through my mailbox |
+| `remote_relay` (4.5.9) | off | At home and on the road |
 | `remote_relay_url` | – | Address of the mailbox |
 | `remote_relay_access` / `remote_relay_key` | – | The two keys of the mailbox, stored encrypted |
 | `remote_relay_actions` | on | Control on the road too (off: only look) |

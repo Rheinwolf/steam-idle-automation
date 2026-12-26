@@ -12,12 +12,32 @@ Controle o programa do PC pelo celular – sem nuvem, sem conta. O celular fala 
 
 ## Ligar (PC)
 
-*Configurações → Controle pelo celular → Ligar.* Aparecem um **QR code**, um **código de pareamento de 8 caracteres** e os endereços do PC. Na primeira vez no Windows: permita a pergunta do firewall.
+*Configurações → Controle pelo celular* (5.2.7)
+
+**1. Ligar**
+
+Veja e controle este programa pelo celular. Três passos e pronto.
+
+**2. Onde você quer usar o celular?**
+
+- **Só em casa:** O celular e o PC estão no mesmo Wi-Fi. Não há mais nada para configurar.
+- **Em casa e fora:** Em casa tudo continua pelo seu Wi-Fi. Fora, entra também a sua própria caixa postal gratuita da Cloudflare. Você pareia o celular uma única vez e depois ele troca de caminho sozinho.
 
 ## Parear (celular)
 
-- **Navegador:** escaneie o QR com a câmera (mesmo Wi-Fi).
-- **App:** *Adicionar PC → Escanear QR*.
+### Só em casa
+
+1. O celular precisa estar no mesmo Wi-Fi que este PC.  
+2. Abra o app, toque em “Adicionar PC” e escaneie este QR code. Sem o app: escaneie com a câmera e abra o link no navegador.  
+3. Se o Windows perguntar sobre o firewall, clique em “Permitir acesso”.  
+Você só faz isso uma vez por celular.  
+
+### Em casa e fora
+
+1. Abra o app do celular. Não importa onde você está, dados móveis e VPN não atrapalham.  
+2. Toque em “Adicionar PC” e escaneie este QR code.  
+Uma vez por celular basta. Depois ele troca de caminho sozinho: seu Wi-Fi em casa, sua caixa postal fora.  
+Não mostre o código a mais ninguém, pois ele deixa um celular entrar.  
 
 ## Instalar o app
 
@@ -239,7 +259,7 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 1. Crie uma conta gratuita na Cloudflare (ou use a que você tem).
 2. Abra a página do token. Tudo já está preenchido: "Continue to summary", depois "Create Token", e copie.
 3. Cole aqui e configure. O programa usa o token uma única vez e não o guarda.
-4. Abra o app do celular uma vez em casa. Ele aprende o caminho sozinho, sem novo QR code. Um celular novo é pareado aqui mesmo com um QR code, onde quer que esteja.
+4. Depois pareie seu celular com o QR code. Uma vez basta, para casa e para fora.
 
 - **Seu PC ao alcance de qualquer lugar:** o celular e o PC se encontram em uma pequena caixa postal na sua própria conta gratuita da Cloudflare. Configure uma vez com poucos cliques nas configurações, grupo do controle pelo celular. Os apps aprendem o caminho sozinhos na próxima vez que você os abrir em casa, sem novo QR code. Em casa eles continuam falando direto com o PC.
 - **Ninguém lê:** cada mensagem é lacrada com AES-256 antes de sair do PC ou do celular. A Cloudflare só transporta envelopes fechados. Nenhuma porta é aberta no roteador, e você decide se fora de casa o celular pode controlar, entrar na Steam e ver o registro, ou só olhar.
@@ -251,7 +271,7 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 
 ### Parear um celular de qualquer lugar (5.1.0)
 
-- **Sem rede doméstica:** *Configurações → Controle remoto → Parear um celular de qualquer lugar* mostra um QR code. Escaneie com o app, com dados móveis, em outro Wi-Fi ou com uma VPN ligada. Até agora o celular precisava estar uma vez no mesmo Wi-Fi.
+- **Sem rede doméstica:** *Configurações → Controle remoto → Em casa e fora* mostra um QR code. Escaneie com o app, com dados móveis, em outro Wi-Fi ou com uma VPN ligada. Até agora o celular precisava estar uma vez no mesmo Wi-Fi.
 - **Um convite, não uma chave mestra:** o QR code deixa entrar um celular, por 10 minutos, e não serve para mais nada. Os dois números podem ser ajustados. O código de pareamento comum não está nele. O celular recebe logo uma chave própria, então você pode dar permissões e desconectá-lo como qualquer outro.
 - **A VPN é chamada pelo nome:** se o PC não responde e há uma VPN ligada, o app diz isso e explica o que ajuda, em vez de só “inacessível”.
 - **O que é preciso:** a caixa postal na sua própria conta da Cloudflare. Se a sua for antiga demais e precisar ser configurada de novo, o PC avisa.

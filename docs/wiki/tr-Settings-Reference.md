@@ -572,7 +572,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_address` (4.6.6) | – | QR kodundaki adres; boş = ilki (ev ağı) |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
-| `remote_relay` (4.5.9) | off | Dışarıdayken bu bilgisayara posta kutumdan ulaş |
+| `remote_relay` (4.5.9) | off | Evde ve dışarıda |
 | `remote_relay_url` | – | Posta kutusunun adresi |
 | `remote_relay_access` / `remote_relay_key` | – | Posta kutusunun iki anahtarı, şifreli saklanır |
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |

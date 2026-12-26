@@ -572,7 +572,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_address` (4.6.6) | – | Endereço no QR code; vazio = o primeiro (rede de casa) |
 | `remote_tls` | sim | criptografia |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
-| `remote_relay` (4.5.9) | off | Acessar este PC fora de casa pela minha caixa postal |
+| `remote_relay` (4.5.9) | off | Em casa e fora |
 | `remote_relay_url` | – | Endereço da caixa postal |
 | `remote_relay_access` / `remote_relay_key` | – | As duas chaves da caixa postal, guardadas criptografadas |
 | `remote_relay_actions` | on | Controlar também fora de casa (desligado: só olhar) |

@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.2.7] – 2026-12-26
+
+### Zmienione – Pilot w telefonie: wszystko na jednej przejrzystej stronie, z jednym kodem QR
+- **Trzy kroki od góry do dołu:** włącz, wybierz, gdzie chcesz używać telefonu, i sparuj go. Tuż poniżej są sparowane telefony. Wszystko, co rzadkie, jest uporządkowane w sekcji „Zaawansowane”.
+- **„Tylko w domu” albo „W domu i poza domem”:** Cloudflare nie jest już drugim światem obok Twojego Wi-Fi, tylko do niego dochodzi. W domu wszystko nadal działa przez Wi-Fi.
+- **Jeden kod QR zamiast dwóch:** strona zawsze pokazuje ten, który pasuje do Twojego wyboru. Przy „W domu i poza domem” skanujesz go raz, potem telefon sam przełącza się między Wi-Fi a skrzynką.
+
 ## [5.2.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

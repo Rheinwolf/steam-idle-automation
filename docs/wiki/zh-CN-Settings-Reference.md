@@ -572,7 +572,7 @@
 | `remote_address` (4.6.6) | – | 二维码中的地址；空 = 第一个（家庭网络） |
 | `remote_tls` | 开 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 证书更新 |
-| `remote_relay` (4.5.9) | off | 外出时通过我的信箱连接这台电脑 |
+| `remote_relay` (4.5.9) | off | 在家和外出 |
 | `remote_relay_url` | – | 信箱地址 |
 | `remote_relay_access` / `remote_relay_key` | – | 信箱的两个密钥，加密保存 |
 | `remote_relay_actions` | on | 外出时也可控制（关闭：仅查看） |

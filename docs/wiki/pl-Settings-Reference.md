@@ -572,7 +572,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_address` (4.6.6) | – | Adres w kodzie QR; puste = pierwszy (sieć domowa) |
 | `remote_tls` | wł. | szyfrowanie |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
-| `remote_relay` (4.5.9) | off | Łącz z tym komputerem poza domem przez moją skrzynkę |
+| `remote_relay` (4.5.9) | off | W domu i poza domem |
 | `remote_relay_url` | – | Adres skrzynki |
 | `remote_relay_access` / `remote_relay_key` | – | Dwa klucze skrzynki, zapisane w postaci zaszyfrowanej |
 | `remote_relay_actions` | on | Steruj także poza domem (wyłączone: tylko podgląd) |
