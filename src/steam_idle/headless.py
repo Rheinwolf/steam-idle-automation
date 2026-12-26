@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, outlets, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -123,6 +123,7 @@ class Engine(BoomMixin, RankMixin):
         self._next_cert = 0.0
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
+        self._power_games = play_detect.PlayDetector()
         self._next_play_check = 0.0
         self._limit_desk = limit_watch.Desk(
             settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
@@ -200,6 +201,11 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("giveaways", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._phone_note, out=lambda *note: self.outlets.send("giveaway", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.power = pc_power.PowerDesk(
+            lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
+            log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
+            out=lambda title, text: self.outlets.send("power", title, text))
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -224,6 +230,7 @@ class Engine(BoomMixin, RankMixin):
         self.tripwire.options_changed()
         self.net.options_changed()
         self.giveaways.options_changed()
+        self.power.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
         self.outlets.options_changed()
@@ -320,6 +327,35 @@ class Engine(BoomMixin, RankMixin):
             self._remote.feed.emit("notice", title=title, text=text)
         self.phone_push.notice(title, text)
 
+    # -- the PC itself (v5.1.7) ------------------------------------------------------------------
+    def _power_work(self) -> dict[str, str]:
+        """What every function is doing, see :mod:`pc_power`; the ones that are not running are left out."""
+        out = {}
+        for mode in (PLAYTIME, ACHIEVEMENTS):
+            runner = self.runners.get(mode)
+            if runner is None:
+                if mode in self._want or self._handed_over(mode):
+                    out[mode] = pc_power.PAUSED         # begins as soon as Steam and the library are there
+            elif runner is self.boom or runner.fixed_seconds is not None:
+                out[mode] = pc_power.TEST
+            elif runner._stop.is_set():
+                out[mode] = pc_power.ENDING
+            elif runner.is_paused:
+                out[mode] = self._power_paused(mode)
+            else:
+                out[mode] = pc_power.STANDBY if runner.snapshot().waiting_for_games else pc_power.BUSY
+        if self.boom_phase:
+            out[PLAYTIME] = pc_power.TEST
+        return out
+
+    def _power_paused(self, mode: str) -> str:
+        other = self._steam_down or self._detector.paused or mode in self._other_paused()
+        return pc_power.SCHEDULE if mode in self._schedule_paused and not other else pc_power.PAUSED
+
+    def _power_playing(self) -> bool:
+        """Is a game of the person's own running? Asked anew: the pause for own games may be off."""
+        return not play_detect.env_disabled() and bool(self._power_games.foreign(self.slot_pool.active_appids()))
+
     # -- internet outage (v4.8.9) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
@@ -414,6 +450,7 @@ class Engine(BoomMixin, RankMixin):
 
     def _shutdown(self) -> None:
         self.log("Stopping: closing the running games cleanly …")
+        self.power.rest()
         # The game stop can take some seconds; do both runs at the same time.
         threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
@@ -445,6 +482,7 @@ class Engine(BoomMixin, RankMixin):
             for desk in (self.phone_push, self.outlets, self.chat, self.phone_relay):
                 desk.tick(now)
             self.phones.tick()
+            self.power.tick(now)
             return
         if self._boom_reload and now >= self._boom_reload and not self.loading:
             self._boom_reload = 0.0
@@ -468,6 +506,7 @@ class Engine(BoomMixin, RankMixin):
         self.morning.tick(now)
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
+        self.power.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:
             self._start_wanted()
@@ -494,7 +533,8 @@ class Engine(BoomMixin, RankMixin):
         if hours > 0 and now - self._started >= hours * 3600:
             self.log(f"The chosen running time of {hours:g} h is over.")
             self.request_stop()
-        elif self.options.exit_when_done and not self._want and not self.loading and self._all_done():
+        elif self.options.exit_when_done and not self._want and not self.loading and self._all_done() \
+                and not self.power.due:
             self.log("Everything is done.")
             self.request_stop()
 
@@ -1062,6 +1102,8 @@ class Engine(BoomMixin, RankMixin):
                 self._boom_over(runner)
                 continue
             stopped = runner._stop.is_set()
+            if stopped:
+                self.power.stopped(mode)
             snap = runner.snapshot()
             note_hours(self._session_hours, snap.completed)
             note_hours(self._session_unlocked, snap.completed_unlocked)
@@ -1241,6 +1283,8 @@ class Engine(BoomMixin, RankMixin):
                 self._want.append(mode)
             elif state != "allowed" and opts[mode]["outside"] == "stop" and active and not first:
                 self.log(self.t("schedule_log_stopped", mode=name))
+                if mode in self.runners:
+                    self.power.plan_stops(mode)
                 self._stop_mode(mode)
         self._schedule_paused = {m for m in schedule.PAUSABLE if opts[m]["outside"] == "pause"
                                  and not schedule.is_allowed(rules, m, wall)}

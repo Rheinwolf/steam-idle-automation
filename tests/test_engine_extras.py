@@ -46,7 +46,7 @@ class FakeEngine(ee.ExtrasMixin):
 
     def __init__(self, settings: cfg.Settings) -> None:
         self.settings, self.t, self.runners, self.free = settings, Translator("en"), {}, FakeFree()
-        self.slot_pool = SteamSlotPool(32)
+        self.slot_pool, self.power = SteamSlotPool(32), mock.Mock()
         self.jobs, self.lines, self.events, self.pause = [], [], [], False
         self._extras_init()
 

@@ -3723,3 +3723,9 @@ from .i18n_boom import TEXTS as _BOOM_TEXTS  # noqa: E402
 
 for _lang, _texts in _BOOM_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.1.7: keep the PC awake and put it to sleep, also in its own file (all 17 languages)
+from .i18n_power import TEXTS as _POWER_TEXTS  # noqa: E402
+
+for _lang, _texts in _POWER_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

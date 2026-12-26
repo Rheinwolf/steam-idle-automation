@@ -52,6 +52,7 @@ from .part_phones import PhonesPart
 from .part_push import OwnPushPart, PhonePushPart
 from .part_relay import RelayPart, TailscalePart
 from .part_net import Net
+from .part_power import PowerState
 from .part_tripwire import Tripwire
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
@@ -756,7 +757,7 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "tripwire": Tripwire, "net": Net, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "tripwire": Tripwire, "net": Net, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
     "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "relay": RelayPart, "tailscale": TailscalePart,
     **OUTLET_PARTS,
 }

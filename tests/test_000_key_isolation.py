@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 os.environ["SIA_KEY_DIR"] = tempfile.mkdtemp(prefix="sia-key-")
 os.environ.setdefault("STEAM_IDLE_NO_STREAM", "1")     # no test asks the real Steam for changes (v4.2.7)
+os.environ.setdefault("STEAM_IDLE_NO_POWER", "1")      # no test keeps this PC awake or puts it to sleep (v5.1.7)
 
 from steam_idle import key_vault  # noqa: E402
 

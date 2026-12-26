@@ -263,6 +263,8 @@ class ExtrasMixin:
         run = self.runners.get(CARDS)
         if run is not None and not run.is_alive():
             self._card_games = tuple(run.farmer.todo) or self._card_games
+            if run.farmer.stopping:
+                self.power.stopped(CARDS)
             del self.runners[CARDS]
             self._cards_changed()
             self._emit("run", (CARDS, "ended"))
@@ -288,6 +290,7 @@ class ExtrasMixin:
                     self.log(t("schedule_problem", text=problem))
             elif state != "allowed" and opts[mode]["outside"] == "stop" and active:
                 self.log(t("schedule_log_stopped", mode=name))
+                self.power.plan_stops(mode)
                 self.stop_cards() if mode == CARDS else self.free.stop_claiming()
 
     # -- wishlist ----------------------------------------------------------------------------------
