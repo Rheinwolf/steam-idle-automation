@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.8.0] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
+
 ## [2.7.9] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

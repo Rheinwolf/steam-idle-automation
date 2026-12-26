@@ -25,7 +25,7 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -227,6 +227,10 @@ class OverviewPage(QWidget):
         self.ach_table_btn.setToolTip(t("ach_table_on"))
         self.ach_table_btn.clicked.connect(self._fold_ach_table)
         bar.addWidget(self.ach_table_btn)
+        # beside the tabs there is always room; one more button further up can take a whole line from the list
+        self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
+        self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
+        bar.addWidget(self.dice_btn)
         root.addLayout(bar)
 
         # the table
@@ -624,6 +628,7 @@ class OverviewPage(QWidget):
         self.test_btn.setVisible(self.mode == PLAYTIME)
         self.what_pair.setVisible(self.mode == PLAYTIME)
         self.lists_btn.setVisible(self.mode == PLAYTIME)
+        self.dice_btn.setVisible(self.mode == PLAYTIME)
         self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
 

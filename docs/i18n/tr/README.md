@@ -459,6 +459,7 @@ steam-idle serve playtime
 | 2.7.7 | Yılın özeti artık telefonda da var | ✅ |
 | 2.7.8 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
 | 2.7.9 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
+| 2.8.0 | Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer | ✅ |
 
 ## Topluluk
 
