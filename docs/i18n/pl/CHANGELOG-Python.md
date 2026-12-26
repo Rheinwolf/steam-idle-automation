@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.1.2] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
+
 ## [5.1.0] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

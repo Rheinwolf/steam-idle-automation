@@ -46,7 +46,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
-| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces (see below) |
+| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces, `src` and `wait` since 5.1.2 (see below) |
 | GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
@@ -69,6 +69,12 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 ```
 
 `lines` (newest first) are the numbers `from` up to but not including `to`; `start` … `end` is what the PC still has. With `after=N` the piece begins at number `N`, without it the newest `n` lines come. Begin with `n=1` to learn `end`, then go up from `end - wanted` with `after=<to of the last piece>`. When `run` changes, the PC program was started again and the numbers began anew: load again. After a start the last lines of the run before are there too, read from the log file. An older PC ignores `page` and answers without `run`.
+
+**Live, and the whole file (5.1.2, capability `log_live`):**
+
+- `src=file` reads the log file of the PC (`steam_idle.log`, split parts included) instead of the lines in the program window, cleaned of secrets like everything that leaves the PC. The answer then also holds `"src": "file"`, `size` (bytes) and `level` (`important` or `all`). When the PC writes no log file, it answers with `"src": "app"` and the lines of its window. Each source has a `run` and numbers of its own.
+- `n` may be up to 5000. A piece can hold fewer lines than asked for, because an answer has to fit into a letter: always go on from `to`.
+- `wait=S` (at most 12 seconds) together with `after=<end>`: the PC answers as soon as the next line is written, or after `S` seconds with an empty list. This also works through the mailbox. If an empty answer comes back at once, the PC did not wait (an older one, or 16 requests are waiting already): then ask every few seconds instead. Through the mailbox leave some time between two questions, because a free Cloudflare account has a daily limit.
 
 ### `GET /api/v1/ping`
 

@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 5.0.8 | Corrigé: Une seule entrée dans la barre des tâches et le menu Démarrer de Windows | ✅ |
 | 5.0.9 | Corrigé: Le Setup n'abandonne plus à cause d'un programme déjà terminé | ✅ |
 | 5.1.0 | Associer un téléphone de n'importe où, avec les données mobiles et un VPN actif | ✅ |
+| 5.1.2 | Le journal sur le téléphone est en direct et aussi long que vous voulez | ✅ |
 
 ## Communauté
 

@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.0.8 | Behoben: Ein Eintrag in Taskleiste und Startmenü von Windows | ✅ |
 | 5.0.9 | Behoben: Das Setup gibt nicht mehr wegen eines Programms auf, das längst beendet ist | ✅ |
 | 5.1.0 | Handy von überall koppeln, über mobile Daten und mit VPN | ✅ |
+| 5.1.2 | Das Protokoll am Handy ist live und so lang, wie du willst | ✅ |
 
 ## Community
 

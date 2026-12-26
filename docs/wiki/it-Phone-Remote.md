@@ -76,6 +76,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Niente più «vuoto» per errore:** La pagina diceva «Il registro è vuoto» anche mentre caricava o quando il PC non rispondeva. Ora dice che cosa succede e perché. Su iPhone lo sfondo riempie di nuovo tutta la larghezza.
 - **Tutto regolabile:** Velocità (o nessuno spettacolo), una volta per visita o sempre, verde, ambra, bianco o il colore dell'app, numero di righe, dimensione del testo e a capo automatico.
 
+### Il log sul telefono è dal vivo e lungo quanto vuoi (5.1.2)
+
+- **In tempo reale:** una nuova riga appare sul telefono nel momento in cui il PC la scrive, anche fuori casa tramite la tua casella Cloudflare. Finora arrivavano interi pacchetti di righe ogni pochi secondi.
+- **Quante righe vuoi:** scegli 100, 200, 500, 1000, 2000, 5000 o tutto il file di log, in alto nella pagina del log. Tutto scorre veloce, e anche un file enorme è presto sullo schermo.
+- **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
+- **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
+
 ## App Android: rifatta da zero nello stile Pixel (4.8.8)
 
 - **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
