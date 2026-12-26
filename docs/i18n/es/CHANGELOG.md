@@ -16,6 +16,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Dónde está:** todo el año en la página «Biblioteca» y, en torno a Año Nuevo, directamente en la primera página de la app del móvil. También puedes ver años anteriores.
 - **Lo que eliges en el PC vale aquí:** se respetan los nombres ocultos, la carta sobria y la página de Steam Replay. El PC y la app del móvil necesitan esta versión o una más nueva.
 
+## [5.1.4] – 2026-12-26
+
+### Añadido – Tiempo de juego total con hasta 20 decimales, dividido hasta el attosegundo
+- **Tiempo de juego total con hasta 20 decimales:** a partir del cuarto se divide en horas, minutos, segundos, milisegundos, etc. hasta el attosegundo. Cuenta en directo, en el PC y en las apps móviles.
+- **Una broma honesta:** Steam solo cuenta minutos y el programa sigue contando desde ahí. Su reloj termina en los nanosegundos. Los tres niveles inferiores son puro espectáculo, y el ajuste lo dice.
+- **Un ajuste propio:** *Ajustes → Cazador de puestos → Decimales del tiempo de juego total* empieza en 3. Si habías elegido un número distinto de dos, se conserva. La división se puede desactivar y eliges cuántas veces por segundo cuenta. El editor de estadísticas mantiene sus propios decimales.
+
 ## [5.1.3] – 2026-12-26
 
 ### Añadido – App de Android: volver a una versión anterior, y un nombre nuevo

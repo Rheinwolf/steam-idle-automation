@@ -233,6 +233,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rank_step_rows` | 5 | Cuántas mostrar |
 | `rank_clock` | `seconds` | Cuenta atrás: `seconds` = al segundo / `minutes` = al minuto / `days` = en días |
 | `rank_titles` | sí | Mostrar mi título |
+| `rank_decimals` | 3 | Decimales del tiempo de juego total (0–20). Para el número grande de la página de estadísticas y de la app móvil; las tarjetas pequeñas siguen siendo breves. Steam solo cuenta minutos y el programa cuenta en directo todo lo más fino. Su reloj termina en los nanosegundos: ps, fs y as son puro espectáculo. |
+| `rank_split` | sí | A partir de 4 decimales, dividir en horas, minutos, segundos, milisegundos, etc. |
+| `rank_live_rate` | 10 | Actualizaciones por segundo si está dividido (1–30) |
 | `rank_pace` | `auto` | Ritmo: `auto` = automático / `measured` = medido por la aplicación / `two_weeks` = últimas dos semanas según Steam / `plan` = mejor caso (todas las plazas día y noche) |
 | `rank_window_days` | 7 | Medir los últimos … días |
 | `rank_min_hours` | 12 | Confiar en la medición tras … horas |
@@ -676,7 +679,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | copia antes de guardar / copias guardadas por juego, 0 = todas |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Restablecer todo* / restablecer también los logros |
 | `stats_save_wait_seconds` | 5 | segundos de espera hasta que Steam haya guardado |
-| `stats_float_decimals` | 2 | decimales mostrados: editor de estadísticas, tiempo de juego total y app móvil |
+| `stats_float_decimals` | 2 | decimales mostrados |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | preguntar antes de desbloquear/bloquear / cargar porcentajes globales |
 | `achv_default_filter` | `all` | filtro al abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | cambiar igualmente los logros protegidos |

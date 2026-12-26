@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.1.1 | O iPhone mostra o próprio nome, e as casas decimais escolhidas valem em todo lugar | ✅ |
 | 5.1.2 | O log no celular é ao vivo e tão longo quanto você quiser | ✅ |
 | 5.1.3 | App Android: voltar para uma versão anterior, e um novo nome | ✅ |
+| 5.1.4 | Tempo de jogo total com até 20 casas decimais, dividido até o attossegundo | ✅ |
 | 5.1.5 | A retrospectiva do ano agora também está no celular | ✅ |
 
 ## Comunidade

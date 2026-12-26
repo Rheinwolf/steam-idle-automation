@@ -10,6 +10,12 @@
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
+## [5.1.4] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_rank_digits.py`)
+
 ## [5.1.2] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

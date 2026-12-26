@@ -138,6 +138,8 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 - **Deux totaux l'un sous l'autre :** Le chasseur de classement affiche un tableau avec toute la bibliothèque et avec les jeux payants seuls : heures, jeux, ce qui tourne, rythme et prochain objectif. Les deux avancent chaque seconde.
 - **Un seul sélecteur :** Le grand nombre, le compte à rebours et le tableau des objectifs passent de *Tout* à *Jeux payants uniquement*. À vous de décider si les jeux qui ne sont plus vendus comptent comme payants.
 - **(5.1.1) Nouvelle vue du temps de jeu total : « Compte pour Steam ».** Elle laisse de côté les jeux que Steam apprend encore à connaître, sur le PC et dans les apps mobiles, avec son propre compte à rebours et ses objectifs. Sur le téléphone, touchez une ligne pour changer.
+- **(5.1.4) Temps de jeu total avec jusqu'à 20 décimales :** à partir de la quatrième, il est réparti en heures, minutes, secondes, millisecondes, etc. jusqu'à l'attoseconde. Il compte en direct, sur le PC et dans les apps mobiles.
+- **Une blague honnête :** Steam ne compte que les minutes, le programme continue à partir de là. Son horloge s'arrête aux nanosecondes. Les trois niveaux en dessous ne sont que du spectacle, et le réglage le dit.
 - **App iPhone :** Le total d'heures affiche deux décimales et avance en direct, avec le même sélecteur pour les jeux payants.
 
 ## Temps estimé (ETA)

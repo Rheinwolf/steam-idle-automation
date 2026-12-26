@@ -138,6 +138,8 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 - **Dwie sumy jedna pod drugą:** Łowca rankingów pokazuje tabelę z całą biblioteką i z samymi płatnymi grami: godziny, gry, co teraz działa, tempo i następny cel. Obie rosną co sekundę.
 - **Jeden przełącznik do wszystkiego:** Duża liczba, odliczanie i tabela celów przełączają się między *Wszystko* a *Tylko płatne gry*. Ty decydujesz, czy gry wycofane ze sprzedaży liczą się jako płatne.
 - **(5.1.1) Nowy widok łącznego czasu gry: „Liczy się dla Steam”.** Pomija gry, które Steam dopiero poznaje, na komputerze i w aplikacjach na telefon, z własnym odliczaniem i celami. Na telefonie widok zmienia dotknięcie wiersza.
+- **(5.1.4) Łączny czas gry z maksymalnie 20 miejscami po przecinku:** od czwartego jest dzielony na godziny, minuty, sekundy, milisekundy i tak dalej aż do attosekundy. Liczy na żywo, na komputerze i w aplikacjach na telefon.
+- **Uczciwy żart:** Steam liczy tylko minuty, dalej liczy program. Jego zegar kończy się na nanosekundach. Trzy stopnie poniżej to czysty pokaz i ustawienie o tym mówi.
 - **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
 
 ## Szacowany czas (ETA)

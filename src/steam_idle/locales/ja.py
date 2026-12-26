@@ -568,7 +568,6 @@ TEXTS = {
     "stats_show_protected": "保護された統計を表示",
     "stats_show_avgrate": "平均レートの統計を表示",
     "stats_float_decimals": "小数点以下の桁数:",
-    "stats_float_decimals_hint": "統計エディターの小数と合計プレイ時間に適用されます。このPCとスマホアプリの両方です。",
     "stats_respect_limits": "値をゲームの最小/最大の範囲内に保つ",
     "stats_respect_increment_only": "増加のみの統計を決して下げない",
     "stats_respect_max_change": "ゲームが一度に許す以上の変化で警告",

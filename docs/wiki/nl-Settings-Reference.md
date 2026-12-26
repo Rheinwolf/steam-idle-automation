@@ -233,6 +233,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_step_rows` | 5 | Hoeveel ervan tonen |
 | `rank_clock` | `seconds` | Aftellen: `seconds` = op de seconde / `minutes` = op de minuut / `days` = in dagen |
 | `rank_titles` | aan | Mijn rangtitel tonen |
+| `rank_decimals` | 3 | Decimalen van de totale speeltijd (0–20). Voor het grote getal op de statistiekenpagina en in de telefoon-app; kleine kaarten blijven kort. Steam telt zelf alleen minuten, alles wat fijner is telt het programma live door. De klok daarvan eindigt bij nanoseconden: ps, fs en as zijn pure show. |
+| `rank_split` | aan | Vanaf 4 decimalen opsplitsen in uren, minuten, seconden, milliseconden enzovoort |
+| `rank_live_rate` | 10 | Updates per seconde bij opsplitsing (1–30) |
 | `rank_pace` | `auto` | Tempo: `auto` = automatisch / `measured` = gemeten door de app / `two_weeks` = laatste twee weken volgens Steam / `plan` = beste geval (alle plekken dag en nacht) |
 | `rank_window_days` | 7 | Meten over de laatste … dagen |
 | `rank_min_hours` | 12 | De meting vertrouwen na … uur |
@@ -676,7 +679,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | back-up voor opslaan / back-ups per game bewaard, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles resetten* tonen / ook prestaties resetten |
 | `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
-| `stats_float_decimals` | 2 | getoonde decimalen: statistiekeneditor, totale speeltijd en telefoon-app |
+| `stats_float_decimals` | 2 | getoonde decimalen |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
 | `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |

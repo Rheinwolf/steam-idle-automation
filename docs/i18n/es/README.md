@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.1.1 | El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes | ✅ |
 | 5.1.2 | El registro en el móvil va en directo y es tan largo como quieras | ✅ |
 | 5.1.3 | App de Android: volver a una versión anterior, y un nombre nuevo | ✅ |
+| 5.1.4 | Tiempo de juego total con hasta 20 decimales, dividido hasta el attosegundo | ✅ |
 | 5.1.5 | El resumen del año ya está también en el móvil | ✅ |
 
 ## Comunidad

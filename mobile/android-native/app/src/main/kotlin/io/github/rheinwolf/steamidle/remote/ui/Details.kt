@@ -38,6 +38,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,6 +47,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
 import io.github.rheinwolf.steamidle.remote.core.obj
@@ -57,7 +60,7 @@ private val side = Modifier.padding(horizontal = 16.dp)
 
 /** The ring and the big number on top of a detail page. */
 @Composable
-private fun Head(part: Float, value: String, below: String, color: Color, on: Color, ring: Color) =
+private fun Head(part: Float, value: String, below: String, color: Color, on: Color, ring: Color, fine: String = "") =
     Surface(side.fillMaxWidth(), MaterialTheme.shapes.extraLargeIncreased, color, on) {
         Row(Modifier.padding(24.dp), Arrangement.spacedBy(22.dp), Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {
@@ -65,7 +68,8 @@ private fun Head(part: Float, value: String, below: String, color: Color, on: Co
                 Text(percent(part), style = figure(22))
             }
             Column {
-                Text(value, style = figure(38), maxLines = 1, autoSize = TextAutoSize.StepBased(16.sp, 38.sp))
+                Text(value, style = figure(38), maxLines = 1, autoSize = TextAutoSize.StepBased(14.sp, 38.sp))
+                if (fine.isNotEmpty()) Text(fine, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold)
                 Text(below, style = MaterialTheme.typography.bodyLarge)
             }
         }
@@ -157,9 +161,13 @@ fun FreePage(m: AppModel, padding: PaddingValues) {
 
 /** The hours of this very second, new every second. */
 @Composable
-fun live(rank: Rank, read: Long): Double {
-    val now by produceState(System.currentTimeMillis(), rank, read) { while (true) { value = System.currentTimeMillis(); delay(1000) } }
-    return rank.live(read, now)
+fun live(rank: Rank, read: Long): Double = rank.live(read, clock(rank, read, 1000))
+
+/** The time, new every [beat] milliseconds. */
+@Composable
+private fun clock(rank: Rank, read: Long, beat: Long = rank.beat): Long {
+    val now by produceState(System.currentTimeMillis(), rank, read, beat) { while (true) { value = System.currentTimeMillis(); delay(beat) } }
+    return now
 }
 
 @Composable
@@ -178,14 +186,15 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
                         shapes = ListItemDefaults.segmentedShapes(i, views.size),
                         colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceContainerHigh),
                         leadingContent = { RadioButton(key == name, null) },
-                        supportingContent = { Text(exactHours(live(x, m.read), x.decimals)) },
+                        supportingContent = { Text(exactHours(live(x, m.read), x.decimals.coerceAtMost(RankDigits.PLAIN))) },
                     ) { Text(t("d_rank_$key")) }
                 }
             }
         }
         item {
-            val total = live(r, m.read)
-            Head(r.share(total), exactHours(total, r.decimals), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
+            val now = clock(r, m.read)
+            val (big, fine) = exactTotal(r, m.read, now)
+            Head(r.share(r.live(m.read, now)), big, t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary, fine)
         }
         val learning = m.details?.obj("rank")?.optJSONObject("known")?.optInt("left_out") ?: 0
         if (learning > 0 || r.running > 0) item {

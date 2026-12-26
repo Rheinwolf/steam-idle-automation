@@ -16,6 +16,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
 - **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
 
+## [5.1.4] – 2026-12-26
+
+### Eklendi – 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş
+- **20 ondalık basamağa kadar toplam oyun süresi:** dördüncü basamaktan itibaren saat, dakika, saniye, milisaniye ve attosaniyeye kadar bölünür. Bilgisayarda ve telefon uygulamalarında canlı sayar.
+- **Dürüst bir şaka:** Steam yalnızca dakikaları sayar, gerisini program sayar. Saati nanosaniyede biter. Altındaki üç basamak tamamen gösteridir ve ayar bunu söyler.
+- **Kendi ayarı:** *Ayarlar → Sıralama avcısı → Toplam oyun süresinin ondalık basamakları* 3 ile başlar. Daha önce ikiden farklı bir sayı seçtiyseniz o kalır. Bölme kapatılabilir ve saniyede kaç kez sayacağını siz seçersiniz. İstatistik düzenleyici kendi ondalık basamaklarını korur.
+
 ## [5.1.3] – 2026-12-26
 
 ### Eklendi – Android uygulaması: eski bir sürüme dönüş ve yeni ad

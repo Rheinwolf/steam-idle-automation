@@ -17,6 +17,7 @@ import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayKeys
@@ -210,6 +211,23 @@ class CoreTest {
         assertEquals(listOf(1, 2, 3, 4, 5, 6), listOf(5.0, 30.0, 100.0, 250.0, 600.0, 1500.0).map(PingLog::grade))
     }
 
+    /** v5.1.4: up to 20 decimals, split into units, the same as on the PC. */
+    @Test fun digitsOfTheTotal() {
+        val v = fixture("rank_digits"); val cases = v.getJSONArray("cases")
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i); val decimals = c.getInt("decimals")
+            val ns = RankDigits.nanoseconds(c.getDouble("hours"), c.getInt("running"), c.getDouble("seconds"))
+            assertEquals(c.getLong("ns"), ns)
+            assertEquals(RankDigits.Split(c.getLong("whole"), c.getString("clock"), c.getString("small")), RankDigits.split(ns, decimals) { v.getInt("made_up") })
+            assertEquals(c.getString("fraction"), RankDigits.fraction(ns, decimals))
+        }
+        fun r(more: String) = Rank(JSONObject("""{"total_hours":1234.5,"running":0,$more}"""))
+        assertEquals("1.234 h · 30 min · 00 s" to "000 ms", io.github.rheinwolf.steamidle.remote.ui.exactTotal(r(""""decimals":5,"split":true"""), 0, 0))
+        assertEquals("1.234,50000 h" to "", io.github.rheinwolf.steamidle.remote.ui.exactTotal(r(""""decimals":5"""), 0, 0))
+        assertEquals("1.234,500 h" to "", io.github.rheinwolf.steamidle.remote.ui.exactTotal(r(""""decimals":3,"split":true"""), 0, 0))
+        assertEquals(1000L, r(""""decimals":9,"split":true,"rate":10""").beat) // nothing runs, nothing to hurry for
+    }
+
     @Test fun hoursCountLive() {
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
         assertEquals(100.75, r.live(0, 30_000), 1e-9)
@@ -217,7 +235,7 @@ class CoreTest {
         assertEquals(0.5f, r.share(150.0), 1e-6f)
         assertEquals("1.234,50 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5))
         assertEquals("1.234,50000 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5, 5))
-        assertEquals(listOf(2, 5, 0, 6), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
+        assertEquals(listOf(2, 5, 0, 20), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
         assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
     }
