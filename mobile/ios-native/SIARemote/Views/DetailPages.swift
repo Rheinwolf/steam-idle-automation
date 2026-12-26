@@ -93,7 +93,7 @@ private struct Headline: View {
             }
             .frame(width: 96, height: 96)
             VStack(alignment: .leading, spacing: 4) {
-                Text(value).font(.figure(28)).lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText())
+                Text(value).font(.figure(28)).lineLimit(1).minimumScaleFactor(0.35).contentTransition(.numericText())
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
@@ -318,7 +318,7 @@ struct LiveHours: View {
     var read: Date
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { tick in
-            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, rank?.decimals ?? 2)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, rank?.decimals ?? 2)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
         }
     }
 }

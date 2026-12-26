@@ -15,6 +15,7 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Il nome dalle Impostazioni dell'iPhone:** Apple lo nasconde alle app. L'app Comandi Rapidi può leggerlo e passarlo: *Impostazioni → Nome di questo dispositivo* nell'app per telefono mostra i quattro passaggi. Con un'automazione resta aggiornato da solo.
 - **Oppure un nome tuo:** nello stesso punto puoi scriverne uno o mostrare sempre il modello. Un nome dato sul PC ha la precedenza.
 - **I decimali valgono ovunque:** l'impostazione *Decimali* (da 0 a 6) ora vale anche per il tempo di gioco totale, sul PC e nelle app per telefono. Finora agiva solo nell'editor delle statistiche e il totale ne aveva sempre due.
+- **Nella panoramica non viene più tagliato nulla:** nell'app per telefono il testo della scheda *Messenger* si legge fino in fondo, in ogni lingua. I numeri lunghi diventano più piccoli invece di perdere le ultime cifre.
 - **Associazione più rapida su Mac:** un Mac può impiegare secondi a cercare il proprio nome. Un telefono che si associa fuori casa non aspetta più.
 
 ## [5.1.0] – 2026-12-26

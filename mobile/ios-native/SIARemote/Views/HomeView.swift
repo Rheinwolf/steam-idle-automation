@@ -241,7 +241,7 @@ private struct Strip: View {
                 Image(systemName: icon).font(.title3).foregroundStyle(color).frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold))
-                    Text(text).font(.footnote).foregroundStyle(Color.soft).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(text).font(.footnote).foregroundStyle(Color.soft).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)

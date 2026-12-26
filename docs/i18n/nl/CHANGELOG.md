@@ -15,6 +15,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
 - **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
 - **Decimalen gelden overal:** de instelling *Decimalen* (0 tot 6) geldt nu ook voor de totale speeltijd, op de pc en in de telefoon-apps. Tot nu toe werkte ze alleen in de statistiekeneditor en had het totaal er altijd twee.
+- **Op het overzicht wordt niets meer afgekapt:** in de telefoon-app is de tekst op de kaart *Messenger* tot het einde te lezen, in elke taal. Lange getallen worden kleiner in plaats van hun laatste cijfers te verliezen.
 - **Sneller koppelen op een Mac:** een Mac doet er soms seconden over om zijn eigen naam op te zoeken. Een telefoon die onderweg koppelt, wacht daar niet meer op.
 
 ## [5.1.0] – 2026-12-26

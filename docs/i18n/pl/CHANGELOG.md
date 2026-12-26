@@ -15,6 +15,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
 - **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
 - **Miejsca po przecinku działają wszędzie:** ustawienie *Miejsca po przecinku* (0 do 6) dotyczy teraz także łącznego czasu gry, na komputerze i w aplikacjach na telefon. Dotąd działało tylko w edytorze statystyk, a suma zawsze miała dwa.
+- **Na przeglądzie nic już nie jest ucinane:** w aplikacji na telefon tekst na karcie *Komunikator* można przeczytać do końca, w każdym języku. Długie liczby zmniejszają się, zamiast tracić ostatnie cyfry.
 - **Szybsze parowanie na Macu:** Mac potrafi kilka sekund szukać własnej nazwy. Telefon parowany poza domem już na to nie czeka.
 
 ## [5.1.0] – 2026-12-26

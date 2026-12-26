@@ -15,6 +15,7 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **O nome dos Ajustes do iPhone:** a Apple o esconde dos apps. O app Atalhos pode lê-lo e repassá-lo: *Configurações → Nome deste aparelho* no app do celular mostra os quatro passos. Com uma automação, ele se mantém atualizado sozinho.
 - **Ou um nome seu:** no mesmo lugar você pode digitar um ou mostrar sempre o modelo. Um nome dado no PC tem prioridade.
 - **As casas decimais valem em todo lugar:** a opção *Casas decimais* (0 a 6) agora vale também para o tempo de jogo total, no PC e nos apps de celular. Até agora só funcionava no editor de estatísticas, e o total tinha sempre duas.
+- **Nada mais é cortado na visão geral:** no app do celular, o texto do cartão *Mensageiro* pode ser lido até o fim, em todos os idiomas. Números longos ficam menores em vez de perder os últimos dígitos.
 - **Pareamento mais rápido no Mac:** um Mac pode levar segundos para consultar o próprio nome. Um celular que pareia fora de casa não espera mais por isso.
 
 ## [5.1.0] – 2026-12-26

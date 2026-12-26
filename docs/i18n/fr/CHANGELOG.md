@@ -15,6 +15,7 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
 - **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
 - **Les décimales valent partout :** le réglage *Décimales* (0 à 6) s'applique maintenant aussi au temps de jeu total, sur le PC et dans les apps mobiles. Jusqu'ici, il n'agissait que dans l'éditeur de statistiques, et le total en avait toujours deux.
+- **Plus rien n'est coupé dans l'aperçu :** dans l'app mobile, le texte de la carte *Messagerie* se lit jusqu'au bout, dans toutes les langues. Les longs nombres rapetissent au lieu de perdre leurs derniers chiffres.
 - **Association plus rapide sur Mac :** un Mac met parfois des secondes à chercher son propre nom. Un téléphone qui s'associe en déplacement n'attend plus.
 
 ## [5.1.0] – 2026-12-26

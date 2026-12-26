@@ -15,6 +15,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
 - **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
 - **Los decimales valen en todas partes:** el ajuste *Decimales* (0 a 6) se aplica ahora también al tiempo de juego total, en el PC y en las apps móviles. Hasta ahora solo funcionaba en el editor de estadísticas y el total tenía siempre dos.
+- **Ya no se corta nada en el resumen:** en la app móvil, el texto de la tarjeta *Mensajería* se lee hasta el final, en todos los idiomas. Los números largos se hacen más pequeños en vez de perder sus últimas cifras.
 - **Vinculación más rápida en Mac:** un Mac puede tardar segundos en buscar su propio nombre. Un móvil que se vincula fuera de casa ya no espera por eso.
 
 ## [5.1.0] – 2026-12-26
