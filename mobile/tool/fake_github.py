@@ -10,12 +10,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOGS = re.compile(r"/main/((?:docs/i18n/[A-Za-z-]+/)?CHANGELOG(?:-[A-Za-z]+)?\.md)")
 
 
 def main() -> None:
@@ -23,7 +21,8 @@ def main() -> None:
     a.add_argument("--port", type=int, default=18791)
     a.add_argument("apks", nargs="+", metavar="VERSION=APK")
     args = a.parse_args()
-    files, releases = {}, {}
+    files = {f"/main/{p.relative_to(ROOT).as_posix()}": p.read_bytes() for where in ("", "docs/i18n/*/") for p in ROOT.glob(where + "CHANGELOG*.md")}
+    releases = {}
     for version, path in (x.split("=", 1) for x in args.apks):
         name = f"SteamIdleAutomation-v{version}-Android.apk"
         files[f"/{name}"] = apk = Path(path).read_bytes()
@@ -34,9 +33,6 @@ def main() -> None:
         def answer(self) -> bytes | None:
             if self.path in files:
                 return files[self.path]
-            if log := LOGS.fullmatch(self.path):
-                file = ROOT / log[1]
-                return file.read_bytes() if file.is_file() else None
             found = list(releases.values()) if self.path == "/releases" else releases.get(self.path.removeprefix("/releases/tags/v"))
             return None if found is None else json.dumps(found).replace('_url": "/', f'_url": "http://{self.headers["Host"]}/').encode()
 
