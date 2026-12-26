@@ -81,6 +81,8 @@ private struct Headline: View {
     @Environment(\.design) private var d
     var share: Double
     var value: String
+    /// Everything below a second, from the fourth decimal on.
+    var fine = ""
     var text: String
     var color: Color? = nil
     var body: some View {
@@ -94,7 +96,12 @@ private struct Headline: View {
             }
             .frame(width: 96, height: 96)
             VStack(alignment: .leading, spacing: 4) {
-                Text(value).font(.figure(28)).lineLimit(1).minimumScaleFactor(0.35).contentTransition(.numericText())
+                Text(value).font(.figure(28)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
+                    .contentTransition(fine.isEmpty ? .numericText() : .identity)
+                if !fine.isEmpty {
+                    Text(fine).font(.system(.footnote, design: .monospaced).weight(.semibold)).foregroundStyle(Sia.ok)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
@@ -329,17 +336,15 @@ struct LiveHours: View {
     var rank: RankInfo?
     var otherwise = 0.0
     var read: Date
-    /// Small cards show two decimals at most, the page of the total all of them.
+    /// Small cards show two decimals at most, the list of views three.
     var short = false
     var body: some View {
         let decimals = rank?.decimals ?? 2
         TimelineView(.periodic(from: .now, by: 1)) { tick in
-            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, short ? min(2, decimals) : decimals)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
+            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise, min(short ? 2 : RankDigits.plain, decimals))).monospacedDigit().lineLimit(1).minimumScaleFactor(0.35)
         }
     }
 }
-
-func fmtHours2(_ hours: Double, _ decimals: Int = 2) -> String { hours.formatted(.number.precision(.fractionLength(decimals))) + " h" }
 
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
@@ -360,9 +365,10 @@ private struct RankPage: View {
                     }
                 }
             }
-            TimelineView(.periodic(from: .now, by: 1)) { tick in
+            TimelineView(.periodic(from: .now, by: r.beat)) { tick in
                 let total = r.live(since: details.read, now: tick.date)
-                Headline(share: r.share(at: total), value: fmtHours2(total, r.decimals), text: t("d_per_day", Int(r.perDay).formatted()))
+                let exact = r.exact(since: details.read, now: tick.date)
+                Headline(share: r.share(at: total), value: exact.big, fine: exact.fine, text: t("d_per_day", Int(r.perDay).formatted()))
             }
             if r.running > 0 { Text(t("d_rank_now", r.running)).font(.footnote).foregroundStyle(.secondary) }
             if !r.steps.isEmpty {

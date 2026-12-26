@@ -138,6 +138,8 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
 - **Twee totalen onder elkaar:** De ranglijstjager toont een tabel met de hele bibliotheek en met alleen de betaalde games: uren, games, wat er nu loopt, tempo en het volgende doel. Beide tellen elke seconde mee.
 - **Eén schakelaar voor alles:** Het grote getal, de afteller en de tabel met doelen wisselen tussen *Alles* en *Alleen betaalde games*. Jij beslist of games die niet meer verkocht worden als betaald tellen.
 - **(5.1.1) Nieuwe weergave van de totale speeltijd: “Telt voor Steam”.** Die laat de spellen weg die Steam nog leert kennen, op de pc en in de telefoon-apps, met een eigen aftelling en eigen doelen. Op de telefoon wisselt u door op een regel te tikken.
+- **(5.1.4) Totale speeltijd met tot 20 decimalen:** vanaf de vierde wordt die opgesplitst in uren, minuten, seconden, milliseconden enzovoort tot de attoseconde. Hij telt live, op de pc en in de telefoon-apps.
+- **Eerlijk over de grap:** Steam telt alleen minuten, vanaf daar telt het programma verder. De klok daarvan eindigt bij nanoseconden. De drie stappen daaronder zijn pure show, en dat staat ook bij de instelling.
 - **iPhone-app:** Het totaal aantal uren heeft twee decimalen en telt live mee, met dezelfde schakelaar voor betaalde games.
 
 ## Geschatte tijd (ETA)

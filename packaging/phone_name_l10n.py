@@ -1,4 +1,4 @@
-"""Texts of v5.1.1: the name of the iPhone and the hours that count for Steam (phone app) and what the setting for decimals counts for (PC program).
+"""Texts of v5.1.1: the name of the iPhone and the hours that count for Steam (phone app).
 
 Run it after a change here, then packaging/relay_l10n.py (its texts come last) and gen_mobile_strings.py. It writes mobile/shared/strings/*.tsv as well as
 i18n.py and locales/ of the PC program.
@@ -182,22 +182,6 @@ PC = {
     "stats_float_decimals": ("Decimal places:", "Nachkommastellen:", "Décimales :", "Decimales:", "Decimali:", "Casas decimais:",
                              "Decimalen:", "Miejsca po przecinku:", "Знаков после запятой:", "Знаків після коми:", "Ondalık basamak:",
                              "小数点以下の桁数:", "小数位数：", "小數位數：", "소수점 자릿수:", "المنازل العشرية:", "दशमलव अंक:"),
-    "stats_float_decimals_hint": (
-        "Counts for decimal numbers in the stats editor and for the total playtime, on this PC and in the phone app.",
-        "Gilt für Kommazahlen im Statistik-Editor und für die Gesamtspielzeit, hier am PC und in der Handy-App.",
-        "Vaut pour les nombres décimaux de l'éditeur de statistiques et pour le temps de jeu total, sur ce PC et dans l'app mobile.",
-        "Vale para los decimales del editor de estadísticas y para el tiempo de juego total, en este PC y en la app móvil.",
-        "Vale per i numeri decimali dell'editor delle statistiche e per il tempo di gioco totale, su questo PC e nell'app per telefono.",
-        "Vale para os números decimais do editor de estatísticas e para o tempo de jogo total, neste PC e no app do celular.",
-        "Geldt voor decimale getallen in de statistiekeneditor en voor de totale speeltijd, op deze pc en in de telefoon-app.",
-        "Dotyczy liczb dziesiętnych w edytorze statystyk i łącznego czasu gry, na tym komputerze i w aplikacji na telefon.",
-        "Действует для дробных чисел в редакторе статистики и для общего времени в игре, на этом ПК и в приложении на телефоне.",
-        "Діє для дробових чисел у редакторі статистики та для загального часу у грі, на цьому ПК і в застосунку на телефоні.",
-        "İstatistik düzenleyicideki ondalık sayılar ve toplam oyun süresi için geçerlidir; bu bilgisayarda ve telefon uygulamasında.",
-        "統計エディターの小数と合計プレイ時間に適用されます。このPCとスマホアプリの両方です。", "适用于统计编辑器中的小数和总游戏时间，在这台电脑和手机应用中都有效。",
-        "適用於統計編輯器中的小數和總遊戲時數，在這台電腦和手機 App 中都有效。", "통계 편집기의 소수와 총 플레이 시간에 적용됩니다. 이 PC와 휴대폰 앱 모두에서요.",
-        "ينطبق على الأعداد العشرية في محرر الإحصاءات وعلى إجمالي وقت اللعب، على هذا الحاسوب وفي تطبيق الهاتف.",
-        "आँकड़ा संपादक की दशमलव संख्याओं और कुल खेल समय पर लागू, इस PC पर और फ़ोन ऐप में।"),
 }
 
 

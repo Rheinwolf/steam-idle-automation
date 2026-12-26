@@ -68,14 +68,17 @@ struct RankInfo: Equatable {
     var total = 0.0, perDay = 0.0, reached = 0.0
     /// So many games add an hour per hour to `total` (PC v4.8.7+).
     var running = 0
-    /// How many decimals the PC program shows (v5.1.1).
+    /// How many decimals the PC program shows (v5.1.1, up to 20 since v5.1.4).
     var decimals = 2
+    /// From the fourth decimal on: hours, minutes, seconds, milliseconds ... `rate` times a second (PC v5.1.4+).
+    var split = false, rate = 1
     var steps: [Step] = []
 
     init() {}
     init(_ j: JSON) {
         total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"]); running = J.i(j["running"])
-        decimals = min(6, max(0, J.i(j["decimals"], 2)))
+        decimals = min(RankDigits.most, max(0, J.i(j["decimals"], 2)))
+        split = J.b(j["split"]); rate = min(30, max(1, J.i(j["rate"], 1)))
         steps = J.ml(j["steps"]).map(Step.init)
     }
 
@@ -83,6 +86,18 @@ struct RankInfo: Equatable {
     func live(since read: Date, now: Date = .now) -> Double {
         total + Double(running) * min(600, max(0, now.timeIntervalSince(read))) / 3600
     }
+
+    /// The big number of this very moment and the line below it for everything finer than a second.
+    func exact(since read: Date, now: Date = .now) -> (big: String, fine: String) {
+        if decimals <= RankDigits.plain { return (fmtHours2(live(since: read, now: now), decimals), "") }
+        let ns = RankDigits.nanoseconds(total, running: running, seconds: min(600, max(0, now.timeIntervalSince(read))))
+        if !split { return ((ns / RankDigits.hour).formatted() + (Locale.current.decimalSeparator ?? ".") + RankDigits.fraction(ns, decimals) + " h", "") }
+        let s = RankDigits.split(ns, decimals) { running > 0 ? Int.random(in: 0..<1000) : 0 }
+        return ("\(s.hours.formatted()) h · \(s.clock)", s.small)
+    }
+
+    /// Seconds between two updates of the big number.
+    var beat: Double { split && decimals > RankDigits.plain && running > 0 ? 1 / Double(rate) : 1 }
 
     /// How far it is from the last goal to the next one.
     var share: Double { share(at: total) }

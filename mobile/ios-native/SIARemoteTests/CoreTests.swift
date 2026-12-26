@@ -402,11 +402,39 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
         XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
-        XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 6, 0])
+        XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 20, 0])
         L10n.setUp(preferred: ["en"])
         XCTAssertTrue(fmtHours2(0.123456, 5).contains("12346"))
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
+    }
+
+    /// v5.1.4: up to 20 decimals, split into units, the same as on the PC.
+    func testZeroAndOneAreNumbers() throws {
+        let j = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"{"zero":0,"one":1,"yes":true,"no":false}"#.utf8)) as? JSON)
+        XCTAssertEqual([J.i(j["zero"], 9), J.i(j["one"], 9), J.i(j["yes"], 9), J.i(j["no"], 9)], [0, 1, 9, 9])
+        XCTAssertEqual([J.d(j["zero"], 9), J.d(j["one"], 9), J.d(j["yes"], 9)], [0, 1, 9])
+        XCTAssertEqual([J.dn(j["zero"]), J.dn(j["one"]), J.dn(j["yes"])], [0, 1, nil])
+        XCTAssertEqual([J.b(j["yes"]), J.b(j["no"], true)], [true, false])
+    }
+
+    func testDigitsOfTheTotal() throws {
+        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "rank_digits", withExtension: "json"))
+        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+        for c in J.ml(v["cases"]) {
+            let ns = RankDigits.nanoseconds(J.d(c["hours"]), running: J.i(c["running"]), seconds: J.d(c["seconds"]))
+            let s = RankDigits.split(ns, J.i(c["decimals"])) { J.i(v["made_up"]) }
+            XCTAssertEqual(ns, J.i(c["ns"]))
+            XCTAssertEqual([String(s.hours), s.clock, s.small], [String(J.i(c["whole"])), J.s(c["clock"]), J.s(c["small"])])
+            XCTAssertEqual(RankDigits.fraction(ns, J.i(c["decimals"])), J.s(c["fraction"]))
+        }
+        L10n.setUp(preferred: ["en"])
+        let rank = RankInfo(["total_hours": 234.5, "decimals": 20, "split": true, "rate": 10])
+        XCTAssertEqual(rank.exact(since: .now).big, "234 h · 30 min · 00 s")
+        XCTAssertEqual(rank.exact(since: .now).fine, "000 ms · 000 µs · 000 ns · 000 ps · 000 fs · 000 as")
+        XCTAssertEqual(rank.beat, 1)        // nothing runs, nothing to hurry for
+        XCTAssertEqual(RankInfo(["running": 3, "decimals": 4, "split": true, "rate": 10]).beat, 0.1)
+        XCTAssertEqual(RankInfo(["total_hours": 5, "decimals": 5]).exact(since: .now).fine, "")     // PC v5.1.1
     }
 
     // MARK: - messenger (v4.9.6)

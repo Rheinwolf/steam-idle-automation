@@ -84,6 +84,8 @@ targets:
         buildPhase: resources
       - path: ../../tests/fixtures/shared/relay_vectors.json
         buildPhase: resources
+      - path: ../../tests/fixtures/shared/rank_digits.json
+        buildPhase: resources
       - path: ../../tests/fixtures/shared/changelog.json
         buildPhase: resources
       - path: ../../tests/fixtures/shared/chat_vectors.json

@@ -10,6 +10,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [5.1.4] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
+
 ## [5.1.3] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

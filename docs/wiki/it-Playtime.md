@@ -138,6 +138,8 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 - **Due totali uno sotto l'altro:** Il cacciatore di classifiche mostra una tabella con tutta la libreria e con i soli giochi a pagamento: ore, giochi, cosa è in corso, ritmo e prossimo traguardo. Entrambi avanzano ogni secondo.
 - **Un solo interruttore:** Il numero grande, il conto alla rovescia e la tabella dei traguardi passano da *Tutto* a *Solo giochi a pagamento*. Decidi tu se i giochi non più in vendita contano come a pagamento.
 - **(5.1.1) Nuova vista del tempo di gioco totale: «Conta per Steam».** Esclude i giochi che Steam sta ancora imparando a conoscere, sul PC e nelle app per telefono, con il proprio conto alla rovescia e i propri obiettivi. Sul telefono si cambia toccando una riga.
+- **(5.1.4) Tempo di gioco totale con fino a 20 decimali:** dal quarto in poi è diviso in ore, minuti, secondi, millisecondi e così via fino all'attosecondo. Conta dal vivo, sul PC e nelle app per telefono.
+- **Uno scherzo onesto:** Steam conta solo i minuti, da lì in poi conta il programma. Il suo orologio si ferma ai nanosecondi. I tre livelli sotto sono puro spettacolo, e l'impostazione lo dice.
 - **App per iPhone:** Le ore totali hanno due decimali e avanzano in diretta, con lo stesso interruttore per i giochi a pagamento.
 
 ## Tempo stimato (ETA)

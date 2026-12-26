@@ -20,6 +20,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
+## [5.1.4] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_rank_digits.py`)
+
 ## [5.1.2] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -16,6 +16,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Où le trouver :** toute l'année sur la page « Bibliothèque », et autour du Nouvel An dès la première page de l'application mobile. Vous pouvez aussi revoir les années précédentes.
 - **Vos choix sur le PC s'appliquent ici :** noms masqués, certificat sobre et page Steam Replay sont repris. Le PC et l'application mobile ont besoin de cette version ou d'une plus récente.
 
+## [5.1.4] – 2026-12-26
+
+### Ajouté – Temps de jeu total avec jusqu'à 20 décimales, réparti jusqu'à l'attoseconde
+- **Temps de jeu total avec jusqu'à 20 décimales :** à partir de la quatrième, il est réparti en heures, minutes, secondes, millisecondes, etc. jusqu'à l'attoseconde. Il compte en direct, sur le PC et dans les apps mobiles.
+- **Une blague honnête :** Steam ne compte que les minutes, le programme continue à partir de là. Son horloge s'arrête aux nanosecondes. Les trois niveaux en dessous ne sont que du spectacle, et le réglage le dit.
+- **Un réglage à part :** *Réglages → Chasseur de classement → Décimales du temps de jeu total* commence à 3. Si vous aviez choisi un autre nombre que deux, il est conservé. La répartition peut être désactivée, et vous choisissez combien de fois par seconde elle compte. L'éditeur de statistiques garde ses propres décimales.
+- **iPhone, le nombre un :** quand le PC envoyait exactement 1, l'app pouvait le prendre pour « rien ». Avec un seul jeu lancé, le temps de jeu restait par exemple figé. Désormais, 0 et 1 sont lus comme tout autre nombre.
+
 ## [5.1.3] – 2026-12-26
 
 ### Ajouté – App Android : retour à une ancienne version, et un nouveau nom

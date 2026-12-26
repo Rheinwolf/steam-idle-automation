@@ -33,7 +33,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Container, Iterable, Mapping, Optional, Sequence
 
-from . import safe_store
+from . import rank_digits, safe_store
 
 FILE = "rank_hunter.json"
 LADDER_URL = "https://steamladder.com/api/v1"
@@ -58,6 +58,9 @@ DEFAULTS: dict = {
     "rank_step_rows": 5,
     "rank_clock": "seconds",
     "rank_titles": True,
+    "rank_decimals": 3,             # of the big total, here and in the phone app
+    "rank_split": True,             # from the fourth decimal on: h, min, s, ms ... (rank_digits)
+    "rank_live_rate": 10,           # so often a second the split total counts on
     "rank_pace": "auto",
     "rank_window_days": 7,
     "rank_min_hours": 12,           # so long a measurement has to be before "auto" trusts it
@@ -72,7 +75,7 @@ DEFAULTS: dict = {
 }
 CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
            "rank_view": VIEWS}
-LIMITS = {"rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
+LIMITS = {"rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
           "rank_ladder_hours": (0, 720), "rank_ladder_rows": (1, 100)}
 
