@@ -211,6 +211,11 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           cd mobile/android-native
+          # TEMPORARY: the app with the real addresses, without and with Let's Encrypt's roots
+          net=app/src/main/res/xml/network.xml; cp "$net" /tmp/network.xml; sed -i '/isrg_root/d' "$net"
+          ./gradlew :app:assembleRelease --console=plain && cp app/build/outputs/apk/release/app-release.apk real-without.apk
+          cp /tmp/network.xml "$net"
+          ./gradlew :app:assembleRelease --console=plain && cp app/build/outputs/apk/release/app-release.apk real-with.apk
           # v4.9.0: first a pretend newer version, then the app that updates itself to it
           github=-Psia.updates=http://10.0.2.2:18791
           ./gradlew :app:assembleRelease -Psia.version=9.9.9 $github --console=plain
