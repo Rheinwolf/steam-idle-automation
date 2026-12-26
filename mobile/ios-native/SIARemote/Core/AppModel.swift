@@ -521,7 +521,15 @@ final class AppModel {
     /// The log tab comes up: runs through once per visit to the PC, or every time.
     func openLog() async {
         let other = termFor != TermWish(prefs) // changed in the settings meanwhile
-        if terminal.phase == .failed || terminal.phase == .idle || prefs.termReplay == "always" || other { await reloadLog() }
+        if terminal.phase == .failed || terminal.phase == .idle || prefs.termReplay == "always" || other {
+            if terminal.broken, !other { await resumeLog() } else { await reloadLog() }
+        }
+    }
+
+    /// Goes on at the line where the load broke off.
+    func resumeLog() async {
+        guard let pc = current, terminal.broken else { return }
+        await terminal.resume(reason: Self.reason, fetch: logFetch(pc))
     }
 
     func reloadLog() async {
@@ -539,6 +547,9 @@ final class AppModel {
                 let same = await terminal.live(every: prefs.logEvery, pause: { Self.isFar(pc) ? 0.5 : 0.25 },
                                                calm: UIAccessibility.isReduceMotionEnabled, fetch: logFetch(pc))
                 if !same, !Task.isCancelled { Task { await reloadLog() } }
+            } else if terminal.broken { // looked at again, or still: the line may be back
+                Task { await resumeLog() }
+                try? await Task.sleep(for: .seconds(10))
             }
             try? await Task.sleep(for: .milliseconds(300))
         }

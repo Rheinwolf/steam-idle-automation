@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.2.1] – 2026-12-26
+
+### Behoben – Handy-App: Das Protokoll bricht beim Laden nicht mehr ab
+- **Es kommt wirklich alles an:** Bei „Alle“ konnte das Protokoll nach ein paar tausend Zeilen stehen bleiben, weil eine einzige verlorene Antwort das ganze Laden beendete. Über Mobilfunk, ein VPN oder dein Cloudflare-Postfach passiert das leicht. Jetzt fragt die App von selbst noch einmal und macht an genau derselben Zeile weiter, ohne Lücke und ohne Doppeltes.
+- **Es passt sich der Leitung an:** Bei schneller Verbindung werden die Stücke größer, bei schlechter kleiner. Bleibt die Verbindung länger weg, bleibt alles schon Geladene stehen, und es geht von selbst weiter, sobald sie wieder da ist, oder mit „Weiterladen“. Neu sein muss dafür nur die Handy-App.
+
 ## [5.2.0] – 2026-12-26
 
 ### Behoben – Handy-App: Android 7.0 erreicht GitHub wieder

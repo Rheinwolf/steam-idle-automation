@@ -83,6 +83,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **The whole log file:** the phone now shows what the PC writes into its log file, not only the lines in the program window. You can switch back, and you can choose live, every 3, 5 or 15 seconds, or only by hand.
 - **What it needs:** PC and phone app from this version on. With an older PC the page looks for new lines every 3 seconds.
 
+### The log no longer breaks off while loading (5.2.1)
+
+- **Everything really arrives:** with “All” the log could stop after a few thousand lines, because one single lost answer ended the whole load. On mobile data, through a VPN or your Cloudflare mailbox that happens easily. Now the app asks again by itself and goes on at exactly the same line, with nothing missing and nothing twice.
+- **It adapts to the line:** the pieces grow on a quick connection and shrink on a bad one. If the connection stays away for longer, everything loaded so far stays, and the log goes on by itself as soon as it is back, or with “Go on loading”. Only the phone app has to be new for this.
+
 ## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
 
 - **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.

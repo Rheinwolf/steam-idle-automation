@@ -428,6 +428,9 @@ term_answer	PC가 %1$s ms 후에 응답함
 term_found	PC의 줄 수: %1$s, 불러오는 중: %2$s
 term_done	불러온 줄: %1$s (%2$s초)
 term_failed	불러오지 못함: %1$s
+term_gone	불러오는 중 끊김: %1$s
+term_back	연결이 돌아왔습니다. %1$s번째 줄 다음부터 계속합니다
+term_go_on	계속 불러오기
 term_live	실시간
 term_reload	다시 불러오기
 term_pause	따라가기 중지

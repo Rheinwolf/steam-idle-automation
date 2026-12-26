@@ -27,7 +27,7 @@ class LogPage(
 }
 
 enum class Term { Idle, Loading, Live, Failed }
-enum class RowKind { Command, Ok, Failed, Log }
+enum class RowKind { Command, Ok, Wait, Failed, Log }
 data class TermRow(val id: Int, val kind: RowKind, val text: String)
 
 /** Asks for [n] lines after number [after], null = the newest. The PC may take up to [wait] seconds until there is a new one. */
@@ -37,7 +37,7 @@ fun interface LogFetch { suspend fun get(n: Int, after: Int?, wait: Int): LogPag
  * The log as a terminal. It loads the real log piece by piece and lets it rush through; every status line says something
  * measured, and the percentage counts lines. iPhone: `mobile/ios-native/SIARemote/Core/Terminal.swift`.
  */
-class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
+class LogTerminal(private val clock: () -> Long = System::currentTimeMillis, private val pauses: List<Long> = PAUSES) {
     val rows = mutableStateListOf<TermRow>()
     var phase by mutableStateOf(Term.Idle); private set
     /** Lines on the screen and lines wanted; 0 wanted = not known yet. */
@@ -49,6 +49,13 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
     private var bell = CompletableDeferred<Unit>()
     private var count = 0
     private var next = 0
+    private var stop = 0 // the load ends before this line
+    private var step = 0 // and asks for so many at once
+    private var roof = 0 // after a loss the pieces stay small for a while: a size that does not get through is not tried again right away
+    private var began = 0L
+    private var speed = 0
+    /** The line broke in the middle, and [resume] goes on at the same line. */
+    var broken by mutableStateOf(false); private set
     private var amount = 0 // for a PC without numbers: always the same, so the overlap is found
     private var run = ""
     private var pumping = false
@@ -62,29 +69,25 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
 
     fun reset() {
         visit++; widest = 0
-        rows.clear(); waiting.clear(); printed = 0; goal = 0; next = 0; run = ""; phase = Term.Idle
+        rows.clear(); waiting.clear(); printed = 0; goal = 0; next = 0; stop = 0; broken = false; run = ""; phase = Term.Idle
     }
 
     /** [lines]: how many, 0 = everything. [speed]: lines per second, 0 = at once. [facts] is asked after the first answer, when the way is known. Cancelling stops it. */
-    suspend fun load(lines: Int, speed: Int, facts: (LogPage) -> List<String>, reason: (Exception) -> String, fetch: LogFetch) = coroutineScope {
+    suspend fun load(lines: Int, speed: Int, facts: (LogPage) -> List<String>, reason: (Exception) -> String, fetch: LogFetch) {
         reset()
-        val mine = visit
-        val began = clock()
+        began = clock(); this.speed = speed
         val wanted = if (lines > 0) lines else Int.MAX_VALUE
-        phase = Term.Loading
-        pumping = speed > 0
         amount = minOf(wanted, OLD)
         keep = if (lines > 0) maxOf(KEEP, 2 * lines) else KEEP_ALL
-        // a huge log rushes faster, the show never takes much longer than [SHOW] seconds
-        val pump = if (pumping) launch { pump(mine) { ms -> maxOf(speed, goal / SHOW) * ms / 1000.0 } } else null
-        put(RowKind.Command, "load last protocol")
-        try {
-            val head = fetch.get(1, null, 0)
-            val ms = clock() - began
+        work(reason) {
+            put(RowKind.Command, "load last protocol")
+            var asked = began
+            val head = again(reason) { asked = clock(); fetch.get(1, null, 0) }
+            val ms = clock() - asked
             facts(head).forEach { put(RowKind.Ok, it) }
             put(RowKind.Ok, t("term_answer", ms))
             if (head.run.isEmpty()) {
-                val all = fetch.get(amount, null, 0).lines
+                val all = again(reason) { fetch.get(amount, null, 0) }.lines
                 goal = all.size
                 put(RowKind.Ok, t("term_found", goal, goal))
                 all.forEach { put(RowKind.Log, it) }
@@ -93,14 +96,60 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
                 put(RowKind.Ok, t("term_found", head.end - head.start, goal))
                 run = head.run
                 next = head.end - goal
-                val step = ((goal + 9) / 10).coerceIn(25, 2000)
-                while (next < head.end) {
-                    val piece = fetch.get(minOf(step, head.end - next), next, 0)
-                    if (piece.run != run || piece.to <= next) break // started again meanwhile: follow() notices
-                    piece.lines.forEach { put(RowKind.Log, it) }
-                    next = piece.to
-                }
+                stop = head.end
+                step = minOf(most, FIRST); roof = most
+                pieces(reason, fetch)
             }
+        }
+    }
+
+    /** Goes on where the line broke, if it is [broken]. Cancelling stops it. */
+    suspend fun resume(reason: (Exception) -> String, fetch: LogFetch) {
+        if (!broken) return
+        broken = false
+        work(reason) { pieces(reason, fetch) }
+    }
+
+    /** Lines per question at most: ten questions for a small log, so the bar moves. */
+    private val most get() = ((goal + 9) / 10).coerceIn(25, 2000)
+
+    private suspend fun pieces(reason: (Exception) -> String, fetch: LogFetch) {
+        while (next < stop) {
+            var asked = 0L
+            val piece = again(reason) { asked = clock(); fetch.get(minOf(step, stop - next), next, 0) }
+            if (piece.run != run || piece.to <= next) return // started again meanwhile: follow() notices
+            piece.lines.forEach { put(RowKind.Log, it) }
+            next = piece.to
+            val took = clock() - asked
+            if (took > 5000) smaller() else if (took < 2000) { roof = minOf(most, roof + LEAST); step = minOf(roof, step * 2) }
+        }
+    }
+
+    private fun smaller() { step = maxOf(minOf(most, LEAST), step / 2); roof = step }
+
+    /** Asks until there is an answer. A line that stays away for all [pauses] is an error. */
+    private suspend fun again(reason: (Exception) -> String, ask: suspend () -> LogPage): LogPage {
+        var tries = 0
+        while (true) {
+            try {
+                return ask().also { if (tries > 0) put(RowKind.Ok, t("term_back", goal - (stop - next))) }
+            } catch (e: IOException) {
+                if (!e.passes || tries >= pauses.size) throw e
+                if (tries == 0) put(RowKind.Wait, t("term_gone", reason(e)))
+                smaller() // a smaller piece gets through a bad line sooner
+                delay(pauses[tries++])
+            }
+        }
+    }
+
+    private suspend fun work(reason: (Exception) -> String, load: suspend () -> Unit) = coroutineScope {
+        val mine = visit
+        phase = Term.Loading
+        pumping = speed > 0
+        // a huge log rushes faster, the show never takes much longer than [SHOW] seconds
+        val pump = if (pumping) launch { pump(mine) { ms -> maxOf(speed, goal / SHOW) * ms / 1000.0 } } else null
+        try {
+            load()
             while (waiting.isNotEmpty()) delay(20)
             goal = printed
             put(RowKind.Ok, t("term_done", printed, String.format(Texts.locale, "%.1f", (clock() - began) / 1000.0)))
@@ -108,6 +157,7 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
+            broken = next < stop && e.passes
             put(RowKind.Failed, t("term_failed", reason(e)))
             phase = Term.Failed
         } finally {
@@ -199,6 +249,11 @@ class LogTerminal(private val clock: () -> Long = System::currentTimeMillis) {
     }
 
     companion object {
+        /** Milliseconds between two tries when the line breaks while loading; after the last one the load stops and can go on later. */
+        val PAUSES = listOf(500L, 1000, 2000, 4000, 8000, 15_000)
+        /** Lines of the first piece. Quick answers make the pieces grow, slow or lost ones make them shrink, never below [LEAST]. */
+        private const val FIRST = 500
+        private const val LEAST = 50
         const val KEEP = 2000
         /** Lines on the screen when everything is wanted; the log of the PC is split long before. */
         const val KEEP_ALL = 150_000

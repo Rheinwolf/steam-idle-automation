@@ -467,6 +467,7 @@ steam-idle serve playtime
 | 5.1.8 | A die picks from your own library what you play today | ✅ |
 | 5.1.9 | A release calendar shows when the games on your wishlist come out | ✅ |
 | 5.2.0 | Phone app: Android 7.0 reaches GitHub again | ✅ |
+| 5.2.1 | Phone app: The log no longer breaks off while loading | ✅ |
 
 ## For developers
 

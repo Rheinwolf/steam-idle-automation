@@ -75,6 +75,7 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 
 - `src=file` reads the log file of the PC (`steam_idle.log`, split parts included) instead of the lines in the program window, cleaned of secrets like everything that leaves the PC. The answer then also holds `"src": "file"`, `size` (bytes) and `level` (`important` or `all`). When the PC writes no log file, it answers with `"src": "app"` and the lines of its window. Each source has a `run` and numbers of its own.
 - `n` may be up to 5000. A piece can hold fewer lines than asked for, because an answer has to fit into a letter: always go on from `to`.
+- When an answer stays away while you load, ask again from the same `to`, with a smaller `n` and growing pauses. Nothing is lost by that: the numbers stay the same as long as `run` does.
 - `wait=S` (at most 12 seconds) together with `after=<end>`: the PC answers as soon as the next line is written, or after `S` seconds with an empty list. This also works through the mailbox. If an empty answer comes back at once, the PC did not wait (an older one, or 16 requests are waiting already): then ask every few seconds instead. Through the mailbox leave some time between two questions, because a free Cloudflare account has a daily limit.
 
 ### `GET /api/v1/ping`

@@ -461,6 +461,7 @@ steam-idle serve playtime
 | 5.1.8 | Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst | ✅ |
 | 5.1.9 | Ein Erscheinungskalender zeigt, wann die Spiele deiner Wunschliste herauskommen | ✅ |
 | 5.2.0 | Handy-App: Android 7.0 erreicht GitHub wieder | ✅ |
+| 5.2.1 | Handy-App: Das Protokoll bricht beim Laden nicht mehr ab | ✅ |
 
 ## Community
 

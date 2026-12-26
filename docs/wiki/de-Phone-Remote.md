@@ -83,6 +83,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
 - **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
 
+### Das Protokoll bricht beim Laden nicht mehr ab (5.2.1)
+
+- **Es kommt wirklich alles an:** Bei „Alle“ konnte das Protokoll nach ein paar tausend Zeilen stehen bleiben, weil eine einzige verlorene Antwort das ganze Laden beendete. Über Mobilfunk, ein VPN oder dein Cloudflare-Postfach passiert das leicht. Jetzt fragt die App von selbst noch einmal und macht an genau derselben Zeile weiter, ohne Lücke und ohne Doppeltes.
+- **Es passt sich der Leitung an:** Bei schneller Verbindung werden die Stücke größer, bei schlechter kleiner. Bleibt die Verbindung länger weg, bleibt alles schon Geladene stehen, und es geht von selbst weiter, sobald sie wieder da ist, oder mit „Weiterladen“. Neu sein muss dafür nur die Handy-App.
+
 ## Android-App: von Grund auf neu im Pixel-Look (4.8.8)
 
 - **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.

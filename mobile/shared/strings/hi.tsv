@@ -428,6 +428,9 @@ term_answer	PC ने %1$s ms बाद जवाब दिया
 term_found	PC पर पंक्तियाँ: %1$s, लोड हो रही हैं: %2$s
 term_done	लोड हुई पंक्तियाँ: %1$s, %2$s से. में
 term_failed	लोड नहीं हुआ: %1$s
+term_gone	लोड करते समय रुकावट: %1$s
+term_back	कनेक्शन वापस आ गया, पंक्ति %1$s के बाद जारी
+term_go_on	लोड करना जारी रखें
 term_live	लाइव
 term_reload	फिर से लोड करें
 term_pause	साथ चलना बंद करें

@@ -10,6 +10,9 @@ import io.github.rheinwolf.steamidle.remote.core.Letter
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
+import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
@@ -272,8 +275,10 @@ class CoreTest {
         val old = LogPc().apply { run = "" } // before v4.8.6: no numbers, always the newest lines
         term.load(60, 0, { emptyList() }, { "x" }, old); old.end += 2
         assertEquals(2, term.follow(0, old)); assertEquals(0, term.follow(0, old)); assertEquals(62, term.printed)
-        term.load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw java.io.IOException() }
-        assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
+        val gone = LogTerminal(pauses = listOf(5L, 5L)).apply { load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw java.io.IOException() } }
+        assertFalse(gone.broken); assertEquals(Term.Failed, gone.phase); assertEquals(RowKind.Failed, gone.rows.last().kind)
+        term.load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw WrongCode(null, true) } // asking again would not help
+        assertEquals(2, term.rows.size); assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
         assertEquals(listOf("c", "d"), LogTerminal.news(listOf("a", "b"), listOf("b", "c", "d")))
     }
 
@@ -288,6 +293,34 @@ class CoreTest {
         term.load(100, 0, { emptyList() }, { "x" }, pc)
         repeat(9) { pc.end += 300; term.follow(0, pc) }
         assertTrue(term.rows.size in 2000..2200); assertEquals(pc.line(pc.end - 1), term.known().last()) // old lines go
+    }
+
+    // v5.2.1: a line over mobile data, a VPN and the mailbox breaks now and then
+    @Test fun terminalGoesOnAfterABreak() = runBlocking {
+        val pc = LogPc(30_000); val term = LogTerminal(pauses = listOf(1L, 1L, 1L)); val sizes = mutableListOf<Int>()
+        var asked = 0; var dead = Int.MAX_VALUE
+        val bad = LogFetch { n, after, wait ->
+            sizes += n
+            if (++asked % 3 == 0 || (after ?: 0) >= dead) throw if (asked % 2 == 0) RoadError("net") else Refused(502, "x")
+            pc.get(n, after, wait)
+        }
+        term.load(0, 0, { emptyList() }, { "weg" }, bad) // every third answer is lost
+        assertEquals(Term.Live, term.phase); assertEquals((0 until 30_000).map(pc::line), term.known())
+        assertTrue(term.rows.count { it.kind == RowKind.Wait } > 3)
+        assertTrue(sizes.max() <= 2000 && sizes.min() >= 1)
+        var lost = 0
+        term.load(0, 0, { emptyList() }, { "weg" }) { n, after, wait -> if (n > 700) { lost++; throw RoadError("silent") } else pc.get(n, after, wait) }
+        assertEquals(30_000, term.printed); assertTrue("$lost", lost in 1..12) // big answers never arrive: hardly tried again
+        dead = 9000; asked = 0; sizes.clear()
+        term.load(0, 0, { emptyList() }, { "weg" }, bad) // away for long: it stops there …
+        assertEquals(Term.Failed, term.phase); assertTrue(term.broken); assertTrue(term.printed in 9000 until 30_000)
+        val had = term.printed
+        term.resume({ "weg" }, bad); assertTrue(term.broken); assertEquals(had, term.printed)
+        dead = Int.MAX_VALUE
+        term.resume({ "weg" }, bad) // … and goes on at the same line
+        assertEquals(Term.Live, term.phase); assertFalse(term.broken); assertEquals((0 until 30_000).map(pc::line), term.known())
+        assertEquals(0, term.follow(0, pc))
+        term.resume({ "weg" }) { _, _, _ -> error("nothing to do") }
     }
 
     @Test fun terminalIsLive() = runBlocking {

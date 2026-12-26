@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.1] – 2026-12-26
+
+### Opgelost – Telefoon-app: Het logboek breekt niet meer af tijdens het laden
+- **Alles komt echt aan:** bij “Alles” kon het logboek na een paar duizend regels stoppen, omdat één enkel verloren antwoord het hele laden beëindigde. Via mobiele data, een VPN of je Cloudflare-postbus gebeurt dat snel. Nu vraagt de app vanzelf opnieuw en gaat ze op precies dezelfde regel verder, zonder gaten en zonder dubbele regels.
+- **Het past zich aan de verbinding aan:** de stukken groeien bij een snelle verbinding en krimpen bij een slechte. Blijft de verbinding langer weg, dan blijft alles wat al geladen is staan, en gaat het vanzelf verder zodra ze terug is, of met “Verder laden”. Alleen de telefoon-app moet hiervoor nieuw zijn.
+
 ## [5.2.0] – 2026-12-26
 
 ### Opgelost – Telefoon-app: Android 7.0 bereikt GitHub weer

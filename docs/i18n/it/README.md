@@ -457,6 +457,7 @@ steam-idle serve playtime
 | 5.1.8 | Un dado sceglie dalla tua libreria a cosa giochi oggi | ✅ |
 | 5.1.9 | Un calendario delle uscite mostra quando escono i giochi della tua lista dei desideri | ✅ |
 | 5.2.0 | App per telefono: Android 7.0 raggiunge di nuovo GitHub | ✅ |
+| 5.2.1 | App per telefono: Il log non si interrompe più durante il caricamento | ✅ |
 
 ## Comunità
 

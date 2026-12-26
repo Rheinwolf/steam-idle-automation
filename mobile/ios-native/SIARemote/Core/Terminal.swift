@@ -22,7 +22,7 @@ struct LogPage: Equatable {
 @MainActor @Observable
 final class Terminal {
     enum Phase { case idle, loading, live, failed }
-    enum Kind { case command, ok, failed, log }
+    enum Kind { case command, ok, wait, failed, log }
     struct Row: Identifiable, Equatable { let id: Int; let kind: Kind; let text: String }
     /// Fifty lines that are drawn as one text: a hundred thousand lines stay fluent, because only the last block changes.
     struct Block: Identifiable, Equatable {
@@ -40,6 +40,10 @@ final class Terminal {
     static let old = 1000
     /// Seconds the PC may wait for the next line; the direct way gives up after 12.
     static let wait = 8
+    /// Seconds between two tries when the line breaks while loading; after the last one the load stops and can go on later.
+    nonisolated static let pauses = [0.5, 1, 2, 4, 8, 15]
+    /// Lines of the first piece. Quick answers make the pieces grow, slow or lost ones make them shrink, never below `least`.
+    private static let first = 500, least = 50
     private static let tick = 0.033, show = 12, slow = 3.0, block = 50
 
     private(set) var blocks: [Block] = []
@@ -64,59 +68,120 @@ final class Terminal {
     @ObservationIgnored private var count = 0
     @ObservationIgnored private var run = ""
     @ObservationIgnored private var next = 0
+    /// The load ends before this line, asks for so many at once and started then.
+    @ObservationIgnored private var stop = 0
+    @ObservationIgnored private var step = 0
+    /// After a loss the pieces stay small for a while: a size that does not get through is not tried again right away.
+    @ObservationIgnored private var roof = 0
+    @ObservationIgnored private var begin = ContinuousClock.now
+    @ObservationIgnored private let pauses: [Double]
     /// For a PC without numbers: always the same amount, so the overlap is found.
     @ObservationIgnored private var amount = 0
+
+    /// The line broke in the middle, and `resume` goes on at the same line.
+    private(set) var broken = false
+
+    init(pauses: [Double] = Terminal.pauses) { self.pauses = pauses }
 
     /// Forgets everything, also a load that is still running.
     func reset() {
         visit += 1
         pump?.cancel(); pump = nil
-        blocks = []; waiting = []; shown = 0; onScreen = 0; printed = 0; goal = 0; run = ""; next = 0; phase = .idle
+        blocks = []; waiting = []; shown = 0; onScreen = 0; printed = 0; goal = 0; run = ""; next = 0; stop = 0; broken = false; phase = .idle
     }
 
     /// `lines`: how many, 0 = everything. `speed`: lines per second, 0 = at once. `facts` is asked after the first answer, when the way is known.
     func load(lines: Int, speed: Int, facts: (LogPage) -> [String], reason: (Error) -> String, fetch: Fetch) async {
         reset()
-        let mine = visit, clock = ContinuousClock(), begin = clock.now, wanted = lines > 0 ? lines : Int.max
-        self.speed = speed; phase = .loading
+        let mine = visit, wanted = lines > 0 ? lines : Int.max
+        self.speed = speed; phase = .loading; begin = .now
         amount = min(wanted, Self.old)
         limit = lines > 0 ? max(Self.keep, 2 * lines) : Self.keepAll
         put(.command, "load last protocol")
         do {
-            let head = try await fetch(1, nil, 0)
-            guard mine == visit else { return }
-            let ms = Int(((clock.now - begin) / .milliseconds(1)).rounded())
+            var asked = ContinuousClock.now
+            guard let head = try await again(mine, reason, { asked = .now; return try await fetch(1, nil, 0) }) else { return }
+            let ms = Int(((.now - asked) / .milliseconds(1)).rounded())
             for line in facts(head) { put(.ok, line) }
             put(.ok, t("term_answer", "\(ms)"))
             if head.run.isEmpty {
-                let all = try await fetch(amount, nil, 0).lines
-                guard mine == visit else { return }
+                guard let all = try await again(mine, reason, { try await fetch(self.amount, nil, 0) })?.lines else { return }
                 goal = all.count
                 put(.ok, t("term_found", "\(all.count)", "\(all.count)"))
                 all.forEach { put(.log, $0) }
             } else {
                 goal = min(wanted, head.end - head.start)
                 put(.ok, t("term_found", "\(head.end - head.start)", "\(goal)"))
-                run = head.run; next = head.end - goal
-                let step = min(2000, max(25, (goal + 9) / 10))
-                while next < head.end {
-                    let piece = try await fetch(min(step, head.end - next), next, 0)
-                    guard mine == visit else { return }
-                    guard piece.run == run, piece.to > next else { break } // started again meanwhile: follow() notices
-                    piece.lines.forEach { put(.log, $0) }
-                    next = piece.to
-                }
+                run = head.run; next = head.end - goal; stop = head.end
+                step = min(most, Self.first); roof = most
+                try await pieces(mine, reason, fetch)
             }
-            while let pump { await pump.value; if mine != visit { return } }
-            goal = printed
-            let seconds = (clock.now - begin) / .seconds(1)
-            put(.ok, t("term_done", "\(printed)", String(format: "%.1f", seconds)))
-            phase = .live
-        } catch {
-            guard mine == visit else { return }
-            put(.failed, t("term_failed", reason(error)))
-            phase = .failed
+            await done(mine)
+        } catch { failed(mine, reason(error), error) }
+    }
+
+    /// Goes on where the line broke, if it is `broken`.
+    func resume(reason: (Error) -> String, fetch: Fetch) async {
+        guard broken else { return }
+        let mine = visit
+        phase = .loading; broken = false
+        do {
+            try await pieces(mine, reason, fetch)
+            await done(mine)
+        } catch { failed(mine, reason(error), error) }
+    }
+
+    /// Lines per question at most: ten questions for a small log, so the bar moves.
+    private var most: Int { min(2000, max(25, (goal + 9) / 10)) }
+
+    private func pieces(_ mine: Int, _ reason: (Error) -> String, _ fetch: Fetch) async throws {
+        while next < stop {
+            var asked = ContinuousClock.now
+            guard let piece = try await again(mine, reason, { asked = .now; return try await fetch(min(self.step, self.stop - self.next), self.next, 0) }) else { return }
+            guard piece.run == run, piece.to > next else { return } // started again meanwhile: follow() notices
+            piece.lines.forEach { put(.log, $0) }
+            next = piece.to
+            let took = (.now - asked) / .seconds(1)
+            if took > 5 { smaller() } else if took < 2 { roof = min(most, roof + Self.least); step = min(roof, step * 2) }
         }
+    }
+
+    private func smaller() { step = max(min(most, Self.least), step / 2); roof = step }
+
+    /// Asks until there is an answer. nil = somebody else loads now. A line that stays away for all `pauses` is an error.
+    private func again(_ mine: Int, _ reason: (Error) -> String, _ ask: () async throws -> LogPage) async throws -> LogPage? {
+        var tries = 0
+        while true {
+            do {
+                let got = try await ask()
+                guard mine == visit else { return nil }
+                if tries > 0 { put(.ok, t("term_back", "\(goal - (stop - next))")) }
+                return got
+            } catch {
+                guard mine == visit else { return nil }
+                guard (error as? ApiError)?.passes == true, tries < pauses.count else { throw error }
+                if tries == 0 { put(.wait, t("term_gone", reason(error))) }
+                smaller() // a smaller piece gets through a bad line sooner
+                try? await Task.sleep(for: .seconds(pauses[tries]))
+                guard mine == visit else { return nil }
+                tries += 1
+            }
+        }
+    }
+
+    private func done(_ mine: Int) async {
+        while mine == visit, let pump { await pump.value }
+        guard mine == visit else { return }
+        goal = printed
+        put(.ok, t("term_done", "\(printed)", String(format: "%.1f", (.now - begin) / .seconds(1))))
+        phase = .live
+    }
+
+    private func failed(_ mine: Int, _ why: String, _ error: Error) {
+        guard mine == visit else { return }
+        broken = next < stop && (error as? ApiError)?.passes == true
+        put(.failed, t("term_failed", why))
+        phase = .failed
     }
 
     /// Stays with the log: the PC answers in the moment it writes the next line. `every`: seconds between two looks, 0 = live.

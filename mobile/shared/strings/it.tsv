@@ -428,6 +428,9 @@ term_answer	Il PC ha risposto dopo %1$s ms
 term_found	Righe sul PC: %1$s, ne carico %2$s
 term_done	Righe caricate: %1$s in %2$s s
 term_failed	Non caricato: %1$s
+term_gone	Interruzione durante il caricamento: %1$s
+term_back	La connessione è tornata, si continua dopo la riga %1$s
+term_go_on	Continua a caricare
 term_live	in diretta
 term_reload	Ricarica
 term_pause	Non seguire più

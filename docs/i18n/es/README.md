@@ -457,6 +457,7 @@ steam-idle serve playtime
 | 5.1.8 | Un dado elige de tu propia biblioteca a qué juegas hoy | ✅ |
 | 5.1.9 | Un calendario de lanzamientos muestra cuándo salen los juegos de tu lista de deseos | ✅ |
 | 5.2.0 | App del móvil: Android 7.0 vuelve a llegar a GitHub | ✅ |
+| 5.2.1 | App del móvil: El registro ya no se corta al cargar | ✅ |
 
 ## Comunidad
 
