@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Neu – Handy-Liste: Wie alt ist das Android-Sicherheitsupdate?
+- **Das wahre Alter eines Android-Handys:** Ein Pixel sagt immer nur „Android 17“, auch nach großen Updates. Die Liste der gekoppelten Handys am PC zeigt jetzt auch das Datum des Sicherheitsupdates. Die Handy-App schickt es nur an deinen PC, und nach jedem Update neu.
+- **Update-Schlafmützen fallen auf:** Ist das Update älter als 90 Tage, steht ein ⚠ davor. Die Zahl der Tage kannst du einstellen („Sicherheitsupdates markieren, die älter als so viele Tage sind“) oder das Datum ganz ausschalten („Bei Android-Handys das Datum des Sicherheitsupdates anzeigen“), beides unter *Handy-Fernbedienung → Erweitert*. Auch die App auf dem Handy braucht diese Version.
+
 ## [2.9.3] – 2026-12-26
 
 ### Behoben – Handy-App: Lange Werte zerquetschen den Text nicht mehr

@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 2.9.1 | Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen | ✅ |
 | 2.9.2 | Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100 | ✅ |
 | 2.9.3 | Handy-App: Lange Werte zerquetschen den Text nicht mehr | ✅ |
+| 2.9.4 | Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? | ✅ |
 
 ## Community
 

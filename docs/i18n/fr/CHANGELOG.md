@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Nouveau – Liste des téléphones : de quand date la mise à jour de sécurité Android ?
+- **L'âge réel d'un téléphone Android :** un Pixel affiche toujours « Android 17 », même après de grandes mises à jour. La liste des téléphones associés sur le PC montre maintenant aussi la date de la mise à jour de sécurité. L'app mobile ne l'envoie qu'à votre PC, et de nouveau après chaque mise à jour.
+- **Les retardataires se remarquent :** si la mise à jour a plus de 90 jours, un ⚠ apparaît. Vous pouvez régler le nombre de jours (« Signaler les mises à jour de sécurité plus anciennes que ce nombre de jours ») ou masquer la date (« Afficher la date de la mise à jour de sécurité des téléphones Android »), dans la partie avancée des réglages de la télécommande. L'app du téléphone doit aussi avoir cette version.
+
 ## [2.9.3] – 2026-12-26
 
 ### Corrigé – App mobile : les valeurs longues n'écrasent plus le texte

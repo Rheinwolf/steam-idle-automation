@@ -594,6 +594,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
+| `remote_patch_show` (2.9.4) | sí | Mostrar la fecha de la actualización de seguridad en móviles Android |
+| `remote_patch_days` | 90 | Marcar actualizaciones de seguridad con más de estos días (0 = nunca) |
 | `remote_relay_pair` (2.7.2) | sí | Vincular móviles nuevos por el buzón |
 | `remote_invite_minutes` | 10 | Vincular desde cualquier lugar: minutos hasta que caduca el código QR |
 | `remote_invite_phones` | 1 | Vincular desde cualquier lugar: móviles que admite un código QR |

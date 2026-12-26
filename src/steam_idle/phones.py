@@ -21,6 +21,7 @@ Everything is stored in one encrypted setting (``remote_phones``). Fields this v
 from __future__ import annotations
 
 import base64
+import datetime
 import hashlib
 import hmac
 import json
@@ -42,9 +43,10 @@ SAVE_SECONDS = 600.0                    # "last seen" alone is not worth a write
 JOIN_PER_MINUTE = 10
 NAME_MAX = 40
 SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_phone_note": True,
-            "remote_relay_pair": True}
+            "remote_relay_pair": True, "remote_patch_show": True}
 AWAY_MAX = 3650
-NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES)}
+NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES),
+           "remote_patch_days": (90, 0, AWAY_MAX)}
 _ID_LETTERS = "abcdefghijklmnopqrstuvwxyz0123456789"
 _SECRET = re.compile(r"[-_A-Za-z0-9]{42}[AEIMQUYcgkosw048]")       # 32 bytes, base64url
 
@@ -120,6 +122,26 @@ def clean_name(text: Any, limit: int = NAME_MAX) -> str:
     return "".join(ch for ch in words if ch.isprintable()).strip()[:limit].strip()
 
 
+def clean_patch(text: Any) -> str:
+    """The day of Android's security update as Android writes it ("2026-12-05"), "" = none or no such day (v2.9.4)."""
+    if not isinstance(text, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
+        return ""
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return ""
+    return text
+
+
+def patch_of(row: dict[str, Any], options: dict[str, Any], today: Optional[datetime.date] = None) -> tuple[str, bool]:
+    """What the list shows: the day ("" = nothing to show) and whether it is so long ago that it should catch the eye."""
+    day = clean_patch(row.get("patch")) if options["remote_patch_show"] else ""
+    if not day:
+        return "", False
+    age = ((today or datetime.date.today()) - datetime.date.fromisoformat(day)).days
+    return day, 0 < options["remote_patch_days"] < age
+
+
 def valid_secret(text: Any) -> bool:
     return isinstance(text, str) and bool(_SECRET.fullmatch(text))
 
@@ -181,6 +203,7 @@ def parse(text: Any) -> dict[str, Any]:
                 row["paired"] = int(row["paired"]) if isinstance(row.get("paired"), (int, float)) else 0
                 for key in ("name", "alias", "model", "os", "app"):
                     row[key] = clean_name(row.get(key))
+                row["patch"] = clean_patch(row.get("patch"))
             else:
                 row["time"] = int(row["time"]) if isinstance(row.get("time"), (int, float)) else 0
             data[part].append(row)
@@ -325,6 +348,7 @@ class Phones:
         if not valid_secret(secret):
             raise PhoneError("invalid")
         facts = {key: clean_name(body.get(key)) for key in ("name", "model", "os", "app")}
+        facts["patch"] = clean_patch(body.get("patch"))
         with self._lock:
             now = self._clock()
             same = next((p for p in self._data["phones"] if hmac.compare_digest(p["secret"], str(secret))), None)
@@ -423,7 +447,7 @@ class Phones:
         seen = dict(p.get("seen") or {})
         way = max(seen, key=lambda w: seen[w]) if seen else ""
         return {"id": p["id"], "name": p["alias"] or p["name"] or p["model"] or "?", "own_name": p["name"], "model": p["model"],
-                "os": p["os"], "app": p["app"], "role": p["role"], "paired": p["paired"], "seen": seen.get(way, 0), "way": way}
+                "os": p["os"], "patch": p["patch"], "app": p["app"], "role": p["role"], "paired": p["paired"], "seen": seen.get(way, 0), "way": way}
 
     def rows(self) -> list[dict[str, Any]]:
         """All phones with a key of their own, the one that asked last first."""

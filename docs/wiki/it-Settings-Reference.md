@@ -594,6 +594,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
+| `remote_patch_show` (2.9.4) | sì | Mostrare la data dell'aggiornamento di sicurezza dei telefoni Android |
+| `remote_patch_days` | 90 | Segnala gli aggiornamenti di sicurezza più vecchi di questi giorni (0 = mai) |
 | `remote_relay_pair` (2.7.2) | sì | Associa nuovi telefoni tramite la cassetta postale |
 | `remote_invite_minutes` | 10 | Associazione da ovunque: minuti alla scadenza del codice QR |
 | `remote_invite_phones` | 1 | Associazione da ovunque: telefoni ammessi da un codice QR |

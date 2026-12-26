@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Nowość – Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida?
+- **Prawdziwy wiek telefonu z Androidem:** Pixel zawsze podaje tylko „Android 17”, nawet po dużych aktualizacjach. Lista sparowanych telefonów na komputerze pokazuje teraz także datę aktualizacji zabezpieczeń. Aplikacja na telefon wysyła ją tylko do Twojego komputera, i ponownie po każdej aktualizacji.
+- **Spóźnialskich widać od razu:** jeśli aktualizacja ma ponad 90 dni, pojawia się ⚠. Liczbę dni można ustawić („Oznaczaj aktualizacje zabezpieczeń starsze niż tyle dni”), a datę wyłączyć („Pokazuj datę aktualizacji zabezpieczeń telefonów z Androidem”), w zaawansowanej części ustawień pilota. Aplikacja na telefonie też musi mieć tę wersję.
+
 ## [2.9.3] – 2026-12-26
 
 ### Naprawiono – Aplikacja na telefon: długie wartości nie zgniatają już tekstu

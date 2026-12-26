@@ -302,6 +302,11 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 - **Ty decydujesz, co wolno nowemu:** tylko podgląd czy sterowanie, jak długo kod QR jest ważny i ile telefonów wpuszcza. Nigdy nie robi z nikogo administratora; to zmienisz potem na liście. Gdy zapraszający telefon straci prawa administratora, jego kod QR od razu traci ważność.
 - **Co jest potrzebne:** ta wersja na PC i na telefonie administratora oraz skrzynka. Nowy telefon potrzebuje wersji 2.7.2 lub nowszej.
 
+### Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? (2.9.4)
+
+- **Prawdziwy wiek telefonu z Androidem:** Pixel zawsze podaje tylko „Android 17”, nawet po dużych aktualizacjach. Lista sparowanych telefonów na komputerze pokazuje teraz także datę aktualizacji zabezpieczeń. Aplikacja na telefon wysyła ją tylko do Twojego komputera, i ponownie po każdej aktualizacji.
+- **Spóźnialskich widać od razu:** jeśli aktualizacja ma ponad 90 dni, pojawia się ⚠. Liczbę dni można ustawić („Oznaczaj aktualizacje zabezpieczeń starsze niż tyle dni”), a datę wyłączyć („Pokazuj datę aktualizacji zabezpieczeń telefonów z Androidem”), w zaawansowanej części ustawień pilota. Aplikacja na telefonie też musi mieć tę wersję.
+
 ### Druga droga: Tailscale (VPN)
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.

@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Novità – Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android?
+- **La vera età di un telefono Android:** un Pixel dice sempre solo “Android 17”, anche dopo grandi aggiornamenti. L'elenco dei telefoni associati sul PC ora mostra anche la data dell'aggiornamento di sicurezza. L'app per telefono la invia solo al tuo PC, e di nuovo dopo ogni aggiornamento.
+- **I ritardatari si notano:** se l'aggiornamento ha più di 90 giorni, compare un ⚠. Puoi impostare il numero di giorni (“Segnala gli aggiornamenti di sicurezza più vecchi di questi giorni”) o nascondere la data (“Mostrare la data dell'aggiornamento di sicurezza dei telefoni Android”), nella parte avanzata delle impostazioni del telecomando. Anche l'app sul telefono deve avere questa versione.
+
 ## [2.9.3] – 2026-12-26
 
 ### Corretto – App per telefono: i valori lunghi non schiacciano più il testo

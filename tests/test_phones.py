@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import dataclasses
+import datetime
 import importlib.util
 import io
 import json
@@ -180,6 +181,18 @@ class ListTest(unittest.TestCase):
         self.assertFalse(ph.may("king", ph.READ) or ph.may(ph.READ, ph.CONTROL))
         self.assertTrue(ph.may(ph.ADMIN, ph.CONTROL))
 
+    def test_the_day_of_the_security_update(self):
+        day = datetime.date(2026, 12, 26)
+        for text, want in (("2026-12-05", "2026-12-05"), ("2026-13-01", ""), ("5.12.2026", ""), ("20261205", ""), ("2026-12-05\n", ""), (None, ""), (7, "")):
+            self.assertEqual(ph.clean_patch(text), want, text)
+        show = ph.rights_from({})
+        self.assertEqual((show["remote_patch_show"], show["remote_patch_days"]), (True, 90))
+        for text, options, want in (("2026-12-05", {}, ("2026-12-05", False)), ("2026-09-27", {}, ("2026-09-27", False)), ("2026-09-26", {}, ("2026-09-26", True)),
+                                    ("2020-01-01", {"remote_patch_days": 0}, ("2020-01-01", False)), ("2027-01-05", {}, ("2027-01-05", False)),
+                                    ("2020-01-01", {"remote_patch_show": False}, ("", False)), ("", {}, ("", False))):
+            self.assertEqual(ph.patch_of({"patch": text}, ph.rights_from(options), day), want, (text, options))
+        self.assertEqual(ph.patch_of({}, show), ("", False))                            # an iPhone, or a program from before
+
     def test_the_key_to_the_box(self):
         access = rr.new_key()
         key = ph.road_access(access, "abcdefgh1234")
@@ -210,6 +223,12 @@ class HomeTest(unittest.TestCase):
         self.assertEqual((row["name"], row["own_name"], row["os"], row["role"]), ("Mum's", "Pixel new", "Android 17", "control"))
         self.assertEqual(phone.join("Bearer " + CODE)[1]["phone"]["id"], phone.id)
         self.assertEqual(len(self.list.rows()), 1)
+        self.assertEqual(row["patch"], "")
+        body = {"do": "join", "secret": phone.secret, "patch": "2026-12-05"}            # it says so since v2.9.4, and after every update
+        self.assertEqual(self.p.ask(phone.header, "POST", "phones", body)[1]["phone"]["patch"], "2026-12-05")
+        self.p.ask(phone.header, "POST", "phones", {**body, "patch": "yesterday"})
+        self.list.tick()
+        self.assertEqual(ph.parse(self.p.s.remote_phones)["phones"][0]["patch"], "2026-12-05")
         self.list.tick()
         self.assertEqual(ph.parse(self.p.s.remote_phones)["phones"][0]["secret"], phone.secret)
         self.assertNotIn(phone.secret, json.dumps([self.list.rows(), self.list.shared_row()]))
@@ -626,10 +645,13 @@ class CommandLineTest(unittest.TestCase):
         s = cfg.Settings(remote_token=CODE, remote_pair_secret=SECRET)
         phones = cli._phone_list(s)
         one, two = self.fill(phones)
+        phones._data["phones"][0]["patch"] = "2020-01-05"
+        phones._changed()
         phones.tick()
         cfg.save_settings(s)
         code, text = self.run_cli()
         self.assertEqual(code, 0)
+        self.assertEqual(text.count("security update 2020-01-05 (out of date)"), 1)
         self.assertTrue(one in text and "Tablet" in text and "shared" in text)
         self.assertEqual(self.run_cli("role", "pixel", "read")[0], 0)
         self.assertNotEqual(cfg.load_settings().remote_token, CODE)     # it knew the shared code, which may do more
@@ -708,6 +730,17 @@ class WindowTest(unittest.TestCase):
         box = part.boxes[one]
         part.tick()
         self.assertIs(part.boxes[one], box)                         # an open list is not pulled away
+        today = datetime.date.today()
+        for days, start in ((5, "security update "), (200, "⚠ security update ")):
+            engine.phones._find(one)["patch"] = (today - datetime.timedelta(days)).isoformat()
+            part.tick()
+            words = part.lines[one].text().split(" · ")
+            self.assertTrue(words[-1].startswith(start), words)
+            self.assertEqual(words[-1].endswith(", out of date"), days == 200)
+            self.assertNotIn("security", part.lines[two].text())
+        engine.settings.remote_patch_show = False
+        part.tick()
+        self.assertNotIn("security", part.lines[one].text())
         with mock.patch.object(part_phones, "ask", lambda *_a: False):
             box.setCurrentIndex(2)
             self.assertEqual({r["role"] for r in engine.phones.rows()}, {"control"})

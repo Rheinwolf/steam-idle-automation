@@ -594,6 +594,8 @@
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
+| `remote_patch_show` (2.9.4) | 켜짐 | Android 휴대폰의 보안 업데이트 날짜 표시 |
+| `remote_patch_days` | 90 | 이 일수보다 오래된 보안 업데이트 표시(0 = 안 함) |
 | `remote_relay_pair` (2.7.2) | 켜짐 | 우편함을 통해 새 휴대폰 페어링 |
 | `remote_invite_minutes` | 10 | 어디서나 페어링: QR 코드 유효 시간(분) |
 | `remote_invite_phones` | 1 | 어디서나 페어링: QR 코드 하나로 들어올 수 있는 휴대폰 수 |

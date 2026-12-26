@@ -302,6 +302,11 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 - **Yeni telefonun ne yapabileceğine sen karar verirsin:** yalnızca bakmak mı yönetmek mi, QR kodunun ne kadar geçerli olduğu ve kaç telefonu içeri aldığı. Kimseyi yönetici yapmaz; bunu sonra listeden yaparsın. Davet eden telefon yönetici haklarını kaybederse QR kodu hemen geçersiz olur.
 - **Gerekenler:** PC’de ve yönetici telefonda bu sürüm, ayrıca posta kutusu. Yeni telefonda 2.7.2 veya daha yeni bir sürüm gerekir.
 
+### Telefon listesi: Android güvenlik güncellemesi ne kadar eski? (2.9.4)
+
+- **Bir Android telefonun gerçek yaşı:** Pixel, büyük güncellemelerden sonra bile yalnızca “Android 17” der. Bilgisayardaki eşleştirilmiş telefonlar listesi artık güvenlik güncellemesinin tarihini de gösteriyor. Telefon uygulaması bunu yalnızca sizin bilgisayarınıza, her güncellemeden sonra yeniden gönderir.
+- **Geride kalanlar göze çarpar:** güncelleme 90 günden eskiyse bir ⚠ görünür. Gün sayısını ayarlayabilir (“Bu kadar günden eski güvenlik güncellemelerini işaretle”) veya tarihi kapatabilirsiniz (“Android telefonlarda güvenlik güncellemesinin tarihini göster”); ikisi de uzaktan kumanda ayarlarının gelişmiş bölümünde. Telefondaki uygulamanın da bu sürüme ihtiyacı var.
+
 ### Diğer yol: Tailscale (VPN)
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.

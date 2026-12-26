@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Nieuw – Telefoonlijst: hoe oud is de beveiligingsupdate van Android?
+- **De echte leeftijd van een Android-telefoon:** een Pixel zegt altijd alleen ‘Android 17’, ook na grote updates. De lijst met gekoppelde telefoons op de pc toont nu ook de datum van de beveiligingsupdate. De telefoon-app stuurt die alleen naar je eigen pc, en na elke update opnieuw.
+- **Achterblijvers vallen op:** is de update ouder dan 90 dagen, dan verschijnt er een ⚠. Je kunt het aantal dagen instellen (‘Beveiligingsupdates markeren die ouder zijn dan zoveel dagen’) of de datum uitzetten (‘Bij Android-telefoons de datum van de beveiligingsupdate tonen’), in het geavanceerde deel van de instellingen van de afstandsbediening. De app op de telefoon heeft deze versie ook nodig.
+
 ## [2.9.3] – 2026-12-26
 
 ### Opgelost – Telefoon-app: lange waarden drukken de tekst niet meer plat

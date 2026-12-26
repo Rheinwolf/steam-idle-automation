@@ -594,6 +594,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
+| `remote_patch_show` (2.9.4) | aan | Bij Android-telefoons de datum van de beveiligingsupdate tonen |
+| `remote_patch_days` | 90 | Beveiligingsupdates markeren die ouder zijn dan zoveel dagen (0 = nooit) |
 | `remote_relay_pair` (2.7.2) | aan | Nieuwe telefoons via de postbus koppelen |
 | `remote_invite_minutes` | 10 | Vanaf elke plek koppelen: minuten tot de QR-code verloopt |
 | `remote_invite_phones` | 1 | Vanaf elke plek koppelen: telefoons per QR-code |

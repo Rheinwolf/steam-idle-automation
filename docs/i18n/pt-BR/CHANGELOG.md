@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Novo – Lista de celulares: de quando é a atualização de segurança do Android?
+- **A idade real de um celular Android:** um Pixel sempre diz só “Android 17”, mesmo depois de grandes atualizações. A lista de celulares pareados no PC agora mostra também a data da atualização de segurança. O app de celular a envia só para o seu PC, e de novo depois de cada atualização.
+- **Os atrasados chamam atenção:** se a atualização tem mais de 90 dias, aparece um ⚠. Você pode mudar o número de dias (“Marcar atualizações de segurança com mais de tantos dias”) ou ocultar a data (“Mostrar a data da atualização de segurança em celulares Android”), na parte avançada das configurações do controle por celular. O app no celular também precisa desta versão.
+
 ## [2.9.3] – 2026-12-26
 
 ### Corrigido – App de celular: valores longos não espremem mais o texto

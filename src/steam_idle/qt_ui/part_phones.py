@@ -5,7 +5,7 @@ import contextlib
 import io
 from typing import Any
 
-from PySide6.QtCore import QDateTime, QLocale
+from PySide6.QtCore import QDate, QDateTime, QLocale, Qt
 from PySide6.QtWidgets import QGridLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -40,7 +40,7 @@ class PhonesPart(Part):
         self.grid = QGridLayout(self.place)
         self.grid.setContentsMargins(0, 0, 0, 0)
         self.grid.setHorizontalSpacing(10)
-        self.grid.setVerticalSpacing(10)
+        self.grid.setVerticalSpacing(2)
         self.grid.setColumnStretch(0, 1)
         self.lay.addWidget(self.place)
         self.none = self.note(self.t("ph_nobody"))
@@ -71,7 +71,11 @@ class PhonesPart(Part):
             when = self.locale_.toString(QDateTime.fromSecsSinceEpoch(int(row["seen"])), QLocale.FormatType.ShortFormat)
             seen = self.t("ph_seen", time=when, way=way_name(self.t, row["way"]))
         model = row.get("model") if row.get("model") != row.get("name") else ""
-        return " · ".join(x for x in (seen, model, row.get("os"), row.get("app") and "v" + row["app"]) if x)
+        day, old = phones.patch_of(row, self.list.options())
+        if day:
+            date = self.locale_.toString(QDate.fromString(day, Qt.DateFormat.ISODate), QLocale.FormatType.ShortFormat)
+            day = self.t("ph_patch_old" if old else "ph_patch", date=date)
+        return " · ".join(x for x in (seen, model, row.get("os"), day, row.get("app") and "v" + row["app"]) if x)
 
     def _draw(self, rows: list[dict[str, Any]], shared: dict[str, Any]) -> None:
         while self.grid.count():
@@ -89,32 +93,28 @@ class PhonesPart(Part):
             box.setAccessibleName(row["name"])
             box.currentIndexChanged.connect(lambda n, r=row: self._role(r, phones.ROLES[n]))
             self.boxes[row["id"]] = box
-            self.grid.addWidget(box, i, 1)
-            self.grid.addWidget(self.button("ph_rename", lambda r=row: self._rename(r), FIF.EDIT), i, 2)
-            self.grid.addWidget(self.button("ph_remove", lambda r=row: self._remove(r), FIF.REMOVE_FROM), i, 3)
+            self.grid.addWidget(box, 2 * i, 1)
+            self.grid.addWidget(self.button("ph_rename", lambda r=row: self._rename(r), FIF.EDIT), 2 * i, 2)
+            self.grid.addWidget(self.button("ph_remove", lambda r=row: self._remove(r), FIF.REMOVE_FROM), 2 * i, 3)
         if shared["seen"]:      # nobody uses it: nothing to see
             i = len(rows)
             self._head(i, phones.SHARED, self.t("ph_shared"))
-            self.grid.addWidget(BodyLabel(self.t("ph_role_" + shared["role"]), self.place), i, 1)
-            self.grid.addWidget(self.button("ph_remove", self._renew, FIF.REMOVE_FROM), i, 3)
+            self.grid.addWidget(BodyLabel(self.t("ph_role_" + shared["role"]), self.place), 2 * i, 1)
+            self.grid.addWidget(self.button("ph_remove", self._renew, FIF.REMOVE_FROM), 2 * i, 3)
 
     def _head(self, i: int, ident: str, name: str) -> None:
-        place = QWidget(self.place)
-        lay = QGridLayout(place)
-        lay.setContentsMargins(0, 0, 0, 0)
-        lay.setVerticalSpacing(0)
-        title = BodyLabel(place)
+        title = BodyLabel(self.place)
         title.setTextFormat(title.textFormat().PlainText)       # the phone chose this name
         title.setText(name)
         title.setWordWrap(True)
-        lay.addWidget(title, 0, 0)
-        line = CaptionLabel(place)
+        self.grid.addWidget(title, 2 * i, 0)
+        line = CaptionLabel(self.place)
         line.setTextFormat(line.textFormat().PlainText)
         line.setWordWrap(True)
         line.setTextColor("#606060", "#a5a5a5")
-        lay.addWidget(line, 1, 0)
+        line.setContentsMargins(0, 0, 0, 10)
+        self.grid.addWidget(line, 2 * i + 1, 0, 1, 4)          # below the buttons, so that it has the whole width (v2.9.4)
         self.lines[ident] = line
-        self.grid.addWidget(place, i, 0)
 
     # -- doing
     def _do(self, what: str, ident: str, **body) -> bool:

@@ -302,6 +302,11 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 - **Vous décidez de ce que le nouveau peut faire :** seulement regarder ou piloter, la durée de validité du QR code et le nombre de téléphones qu'il laisse entrer. Il ne crée jamais d'administrateur ; cela se fait ensuite dans la liste. Si le téléphone qui invite perd ses droits d'administrateur, son QR code n'est plus valable aussitôt.
 - **Ce qu'il faut :** cette version sur le PC et sur le téléphone administrateur, ainsi que la boîte. Le nouveau téléphone a besoin de la version 2.7.2 ou plus récente.
 
+### Liste des téléphones : de quand date la mise à jour de sécurité Android ? (2.9.4)
+
+- **L'âge réel d'un téléphone Android :** un Pixel affiche toujours « Android 17 », même après de grandes mises à jour. La liste des téléphones associés sur le PC montre maintenant aussi la date de la mise à jour de sécurité. L'app mobile ne l'envoie qu'à votre PC, et de nouveau après chaque mise à jour.
+- **Les retardataires se remarquent :** si la mise à jour a plus de 90 jours, un ⚠ apparaît. Vous pouvez régler le nombre de jours (« Signaler les mises à jour de sécurité plus anciennes que ce nombre de jours ») ou masquer la date (« Afficher la date de la mise à jour de sécurité des téléphones Android »), dans la partie avancée des réglages de la télécommande. L'app du téléphone doit aussi avoir cette version.
+
 ### L'autre chemin : Tailscale (VPN)
 
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.

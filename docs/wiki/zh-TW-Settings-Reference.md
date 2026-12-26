@@ -594,6 +594,8 @@
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
+| `remote_patch_show` (2.9.4) | 開 | 顯示 Android 手機的安全性更新日期 |
+| `remote_patch_days` | 90 | 標記早於這麼多天的安全性更新（0 = 永不） |
 | `remote_relay_pair` (2.7.2) | 開 | 透過信箱配對新手機 |
 | `remote_invite_minutes` | 10 | 從任何地方配對：QR 碼有效分鐘數 |
 | `remote_invite_phones` | 1 | 從任何地方配對：一個 QR 碼可配對的手機數 |

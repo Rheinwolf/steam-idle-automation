@@ -302,6 +302,11 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 - **You decide what the new one may do:** look only or control, how long the QR code is valid and how many phones it lets in. It never makes an admin; you do that afterwards in the list. If the inviting phone loses its admin rights, its QR code is void at once.
 - **What it needs:** this version on the PC and on the admin phone, and the mailbox. The new phone needs version 2.7.2 or later.
 
+### Phone list: how old is Android's security update? (2.9.4)
+
+- **The real age of an Android phone:** Pixels only ever say “Android 17”, even after big updates. The list of paired phones on the PC now also shows the date of the security update. The phone app sends it to your PC only, and again after every update.
+- **Late phones stand out:** if the update is more than 90 days old, a ⚠ appears next to it. You can set the number of days (“Mark security updates older than this many days”) or switch the date off (“Show the date of the security update for Android phones”), both under *Phone remote → Advanced*. The app on the phone needs this version too.
+
 ### The other way: Tailscale (VPN)
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.

@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 2.9.1 | Asistente de configuración: los ajustes más importantes, paso a paso | ✅ |
 | 2.9.2 | Cazador de rangos: cada puesto siguiente, también muy por debajo del top 100 | ✅ |
 | 2.9.3 | App del móvil: los valores largos ya no aplastan el texto | ✅ |
+| 2.9.4 | Lista de móviles: ¿de cuándo es la actualización de seguridad de Android? | ✅ |
 
 ## Comunidad
 

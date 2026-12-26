@@ -419,14 +419,15 @@ bytes, base64url) instead of the code all phones share. That is what makes signi
 
 ```jsonc
 POST /api/v1/phones
-{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.5.7"}
+{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "patch": "2026-12-05", "app": "2.5.7"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …}}
 ```
 
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
 A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
-app does so since 2.7.3, the Android app since 2.8.7). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. A name given on the PC (`alias`) stays in front.
+app does so since 2.7.3, the Android app since 2.8.7). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. `patch` (2.9.4, Android only,
+optional) is the day of the security update as `YYYY-MM-DD`; anything else is ignored. A name given on the PC (`alias`) stays in front.
 Phones paired before 2.5.7 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 
@@ -443,7 +444,7 @@ working with the shared code and has the rights of `remote_new_role`.
 | `{"do": "invite", "role", "minutes", "count"}` (2.8.8) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
 | `{"do": "invite_end"}` (2.8.8) | admin | makes the invitation invalid |
 
-A phone in the list: `{"id", "name", "own_name", "model", "os", "app", "role", "paired", "seen", "way"}`. `seen` and `paired`
+A phone in the list: `{"id", "name", "own_name", "model", "os", "patch", "app", "role", "paired", "seen", "way"}`. `patch` is empty when the phone did not say it. `seen` and `paired`
 are Unix times, `way` is how it came last. `shared` stands for browsers and older apps that use the shared code.
 
 **Letting another phone in** (2.8.8): `invite` lets an admin phone pair another one while nobody is at the PC. `role` is `read` or `control`,

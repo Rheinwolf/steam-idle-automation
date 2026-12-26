@@ -302,6 +302,11 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 - **Você decide o que o novo pode fazer:** só olhar ou controlar, por quanto tempo o código QR vale e quantos celulares ele deixa entrar. Ele nunca cria um administrador; isso se faz depois na lista. Se o celular que convida perder os direitos de administrador, o código QR dele deixa de valer na hora.
 - **O que é preciso:** esta versão no PC e no celular administrador, além da caixa postal. O celular novo precisa da versão 2.7.2 ou mais recente.
 
+### Lista de celulares: de quando é a atualização de segurança do Android? (2.9.4)
+
+- **A idade real de um celular Android:** um Pixel sempre diz só “Android 17”, mesmo depois de grandes atualizações. A lista de celulares pareados no PC agora mostra também a data da atualização de segurança. O app de celular a envia só para o seu PC, e de novo depois de cada atualização.
+- **Os atrasados chamam atenção:** se a atualização tem mais de 90 dias, aparece um ⚠. Você pode mudar o número de dias (“Marcar atualizações de segurança com mais de tantos dias”) ou ocultar a data (“Mostrar a data da atualização de segurança em celulares Android”), na parte avançada das configurações do controle por celular. O app no celular também precisa desta versão.
+
 ### O outro caminho: Tailscale (VPN)
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.

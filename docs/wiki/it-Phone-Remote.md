@@ -302,6 +302,11 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 - **Decidi tu cosa può fare quello nuovo:** solo guardare o controllare, per quanto vale il codice QR e quanti telefoni fa entrare. Non crea mai un amministratore; lo fai dopo nell'elenco. Se il telefono che invita perde i diritti di amministratore, il suo codice QR non vale più da subito.
 - **Cosa serve:** questa versione sul PC e sul telefono amministratore, più la casella. Il nuovo telefono richiede la versione 2.7.2 o successiva.
 
+### Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android? (2.9.4)
+
+- **La vera età di un telefono Android:** un Pixel dice sempre solo “Android 17”, anche dopo grandi aggiornamenti. L'elenco dei telefoni associati sul PC ora mostra anche la data dell'aggiornamento di sicurezza. L'app per telefono la invia solo al tuo PC, e di nuovo dopo ogni aggiornamento.
+- **I ritardatari si notano:** se l'aggiornamento ha più di 90 giorni, compare un ⚠. Puoi impostare il numero di giorni (“Segnala gli aggiornamenti di sicurezza più vecchi di questi giorni”) o nascondere la data (“Mostrare la data dell'aggiornamento di sicurezza dei telefoni Android”), nella parte avanzata delle impostazioni del telecomando. Anche l'app sul telefono deve avere questa versione.
+
 ### L'altra strada: Tailscale (VPN)
 
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.

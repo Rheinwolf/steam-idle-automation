@@ -305,6 +305,7 @@ def _phone_list(s: cfg.Settings):
 
 def cmd_phones(args) -> int:
     """Every paired phone by itself (v2.5.7): see them, name them, change their rights, sign one off."""
+    from . import phones
     from .i18n import Translator
     from .phones import SHARED, PhoneError
     t = Translator("en")
@@ -357,8 +358,11 @@ def cmd_phones(args) -> int:
 
     def seen(row: dict) -> str:
         return time.strftime("%Y-%m-%d %H:%M", time.localtime(row["seen"])) + f" ({row['way']})" if row["seen"] else "never"
+    options = phones.rights_from(s)
     for p in got["phones"]:
-        out(f"{p['id']}  {p['role']:<8}  {p['name'][:32]:<32}  last seen {seen(p)}")
+        day, old = phones.patch_of(p, options)
+        patch = f"  security update {day}" + (" (out of date)" if old else "") if day else ""
+        out(f"{p['id']}  {p['role']:<8}  {p['name'][:32]:<32}  last seen {seen(p)}{patch}")
     if not got["phones"]:
         out(t("ph_nobody"))
     out(f"{SHARED:<12}  {got['shared']['role']:<8}  {'browsers and older apps':<32}  last seen {seen(got['shared'])}")

@@ -594,6 +594,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
+| `remote_patch_show` (2.9.4) | on | Show the date of the security update for Android phones |
+| `remote_patch_days` | 90 | Mark security updates older than this many days (0 = never) |
 | `remote_relay_pair` (2.7.2) | on | Pair new phones through the mailbox |
 | `remote_invite_minutes` | 10 | Pairing from anywhere: minutes until the QR code expires |
 | `remote_invite_phones` | 1 | Pairing from anywhere: phones one QR code lets in |

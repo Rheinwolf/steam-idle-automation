@@ -594,6 +594,8 @@
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
+| `remote_patch_show` (2.9.4) | 开 | 显示 Android 手机的安全更新日期 |
+| `remote_patch_days` | 90 | 标记早于这么多天的安全更新（0 = 从不） |
 | `remote_relay_pair` (2.7.2) | 开 | 通过信箱配对新手机 |
 | `remote_invite_minutes` | 10 | 从任何地方配对：二维码有效分钟数 |
 | `remote_invite_phones` | 1 | 从任何地方配对：一个二维码可配对的手机数 |

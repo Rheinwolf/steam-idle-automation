@@ -302,6 +302,11 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
 - **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 2.7.2 of nieuwer nodig.
 
+### Telefoonlijst: hoe oud is de beveiligingsupdate van Android? (2.9.4)
+
+- **De echte leeftijd van een Android-telefoon:** een Pixel zegt altijd alleen ‘Android 17’, ook na grote updates. De lijst met gekoppelde telefoons op de pc toont nu ook de datum van de beveiligingsupdate. De telefoon-app stuurt die alleen naar je eigen pc, en na elke update opnieuw.
+- **Achterblijvers vallen op:** is de update ouder dan 90 dagen, dan verschijnt er een ⚠. Je kunt het aantal dagen instellen (‘Beveiligingsupdates markeren die ouder zijn dan zoveel dagen’) of de datum uitzetten (‘Bij Android-telefoons de datum van de beveiligingsupdate tonen’), in het geavanceerde deel van de instellingen van de afstandsbediening. De app op de telefoon heeft deze versie ook nodig.
+
 ### De andere weg: Tailscale (VPN)
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.

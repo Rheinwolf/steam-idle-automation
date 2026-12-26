@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.4] – 2026-12-26
+
+### Yeni – Telefon listesi: Android güvenlik güncellemesi ne kadar eski?
+- **Bir Android telefonun gerçek yaşı:** Pixel, büyük güncellemelerden sonra bile yalnızca “Android 17” der. Bilgisayardaki eşleştirilmiş telefonlar listesi artık güvenlik güncellemesinin tarihini de gösteriyor. Telefon uygulaması bunu yalnızca sizin bilgisayarınıza, her güncellemeden sonra yeniden gönderir.
+- **Geride kalanlar göze çarpar:** güncelleme 90 günden eskiyse bir ⚠ görünür. Gün sayısını ayarlayabilir (“Bu kadar günden eski güvenlik güncellemelerini işaretle”) veya tarihi kapatabilirsiniz (“Android telefonlarda güvenlik güncellemesinin tarihini göster”); ikisi de uzaktan kumanda ayarlarının gelişmiş bölümünde. Telefondaki uygulamanın da bu sürüme ihtiyacı var.
+
 ## [2.9.3] – 2026-12-26
 
 ### Düzeltildi – Telefon uygulaması: uzun değerler artık metni ezmiyor

@@ -594,6 +594,8 @@
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
+| `remote_patch_show` (2.9.4) | オン | Android スマホのセキュリティ アップデートの日付を表示 |
+| `remote_patch_days` | 90 | この日数より古いセキュリティ アップデートに印を付ける（0 = しない） |
 | `remote_relay_pair` (2.7.2) | オン | 新しいスマホを郵便受け経由でペアリングする |
 | `remote_invite_minutes` | 10 | どこからでもペアリング：QR コードの有効時間（分） |
 | `remote_invite_phones` | 1 | どこからでもペアリング：1 つの QR コードで入れる台数 |

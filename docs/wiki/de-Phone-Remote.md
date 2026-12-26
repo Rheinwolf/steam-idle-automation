@@ -302,6 +302,11 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 - **Du bestimmst, was das neue darf:** nur lesen oder steuern, wie lange der QR-Code gilt und wie viele Handys er hereinlässt. Zum Admin macht er nie jemanden; das geht danach in der Liste. Verliert das einladende Handy seine Admin-Rechte, ist sein QR-Code sofort ungültig.
 - **Was es braucht:** diese Version auf dem PC und auf dem Admin-Handy, dazu das Postfach. Das neue Handy braucht Version 2.7.2 oder neuer.
 
+### Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? (2.9.4)
+
+- **Das wahre Alter eines Android-Handys:** Ein Pixel sagt immer nur „Android 17“, auch nach großen Updates. Die Liste der gekoppelten Handys am PC zeigt jetzt auch das Datum des Sicherheitsupdates. Die Handy-App schickt es nur an deinen PC, und nach jedem Update neu.
+- **Update-Schlafmützen fallen auf:** Ist das Update älter als 90 Tage, steht ein ⚠ davor. Die Zahl der Tage kannst du einstellen („Sicherheitsupdates markieren, die älter als so viele Tage sind“) oder das Datum ganz ausschalten („Bei Android-Handys das Datum des Sicherheitsupdates anzeigen“), beides unter *Handy-Fernbedienung → Erweitert*. Auch die App auf dem Handy braucht diese Version.
+
 ### Der andere Weg: Tailscale (VPN)
 
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.

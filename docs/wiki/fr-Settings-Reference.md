@@ -594,6 +594,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
 | `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
 | `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |
+| `remote_patch_show` (2.9.4) | activé | Afficher la date de la mise à jour de sécurité des téléphones Android |
+| `remote_patch_days` | 90 | Signaler les mises à jour de sécurité plus anciennes que ce nombre de jours (0 = jamais) |
 | `remote_relay_pair` (2.7.2) | activé | Associer de nouveaux téléphones par la boîte aux lettres |
 | `remote_invite_minutes` | 10 | Association de n'importe où : minutes avant l'expiration du QR code |
 | `remote_invite_phones` | 1 | Association de n'importe où : téléphones admis par QR code |

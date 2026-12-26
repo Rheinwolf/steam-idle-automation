@@ -1,5 +1,6 @@
 package io.github.rheinwolf.steamidle.remote
 
+import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
@@ -265,6 +266,7 @@ class PcTest {
         try {
             assertEquals(ThisPhone.model, row().name)
             assertEquals(Api.line(), other.pc.told)
+            assertTrue(Build.VERSION.SECURITY_PATCH.orEmpty() in Api.line().lines()) // a new security update is news for the PC too
             Api.use(Prefs(nameMaker = true))
             other.api.run { settle(ping(), status()) }
             assertEquals(ThisPhone.full, row().name)

@@ -111,9 +111,10 @@ class Api(
 
         /** What a new phone brings to the PC: the [key] it signs with from now on, and how it is shown there. */
         private fun joining(key: String) = facts().put("do", "join").put("secret", key)
-        private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.shown).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
+        private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.shown).put("os", "Android ${Build.VERSION.RELEASE}")
+            .put("patch", Build.VERSION.SECURITY_PATCH.orEmpty()).put("app", BuildConfig.VERSION_NAME) // the patch since v2.9.4: Pixels only say "17", this day tells how new it is
         /** The same as one line, to notice that something of it changed. */
-        fun line() = facts().let { f -> listOf("name", "model", "os", "app").joinToString("\n") { f.text(it) } }
+        fun line() = facts().let { f -> listOf("name", "model", "os", "patch", "app").joinToString("\n") { f.text(it) } }
 
         /** Pairs through the mailbox (v2.7.2): the PC lets this phone in with its own [key] and tells what it would have learned at home. */
         suspend fun join(invite: RelayWay, key: String): JSONObject {

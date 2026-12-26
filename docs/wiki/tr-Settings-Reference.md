@@ -594,6 +594,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
+| `remote_patch_show` (2.9.4) | açık | Android telefonlarda güvenlik güncellemesinin tarihini göster |
+| `remote_patch_days` | 90 | Bu kadar günden eski güvenlik güncellemelerini işaretle (0 = asla) |
 | `remote_relay_pair` (2.7.2) | açık | Yeni telefonları posta kutusu üzerinden eşleştir |
 | `remote_invite_minutes` | 10 | Her yerden eşleştirme: QR kodunun süresi (dakika) |
 | `remote_invite_phones` | 1 | Her yerden eşleştirme: bir QR kodunun aldığı telefon sayısı |

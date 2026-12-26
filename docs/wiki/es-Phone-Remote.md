@@ -302,6 +302,11 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 - **Tú decides qué puede hacer el nuevo:** solo mirar o controlar, cuánto vale el código QR y a cuántos móviles deja entrar. Nunca convierte a nadie en administrador; eso se hace después en la lista. Si el móvil que invita pierde sus derechos de administrador, su código QR deja de valer al instante.
 - **Qué hace falta:** esta versión en el PC y en el móvil administrador, además del buzón. El móvil nuevo necesita la versión 2.7.2 o posterior.
 
+### Lista de móviles: ¿de cuándo es la actualización de seguridad de Android? (2.9.4)
+
+- **La edad real de un móvil Android:** un Pixel siempre dice solo «Android 17», incluso tras grandes actualizaciones. La lista de móviles vinculados en el PC muestra ahora también la fecha de la actualización de seguridad. La app del móvil la envía solo a tu PC, y de nuevo tras cada actualización.
+- **Los rezagados saltan a la vista:** si la actualización tiene más de 90 días, aparece un ⚠. Puedes cambiar el número de días («Marcar actualizaciones de seguridad con más de estos días») u ocultar la fecha («Mostrar la fecha de la actualización de seguridad en móviles Android»), en la parte avanzada de los ajustes del control por móvil. La app del móvil también necesita esta versión.
+
 ### El otro camino: Tailscale (VPN)
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.

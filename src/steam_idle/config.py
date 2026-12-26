@@ -820,6 +820,8 @@ class Settings:
     remote_invite_minutes: int = 10       # how long such a QR code is valid
     remote_invite_phones: int = 1         # how many phones it lets in
     remote_away_days: int = 0             # sign off phones that did not ask for so many days, 0 = never
+    remote_patch_show: bool = True        # the phone list shows the day of Android's security update (v2.9.4)
+    remote_patch_days: int = 90           # … and points it out when it is more days old than that, 0 = never
     # v2.5.8 messenger between this PC and the phones, end-to-end encrypted (see chat_options.py)
     chat_on: bool = True
     chat_between: bool = True             # phones may write to each other

@@ -1107,6 +1107,8 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_read_log", "ph_read_log"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
+            switch("remote_patch_show", "ph_patch_show"),
+            number("remote_patch_days", 0, phones.AWAY_MAX, 10, "ph_patch_days", needs=on("remote_patch_show")),
         ), advanced=True),
         Section("rl_sec_road", items=(
             Part("relay_tools", ("rl_test", "rl_remove")),

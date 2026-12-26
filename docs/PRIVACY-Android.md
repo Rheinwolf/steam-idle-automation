@@ -9,7 +9,7 @@
 - Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
 - Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
 - Notifications are optional. The app keeps its own line to your PC for them, without Google's push service. The separate app ntfy is another way, with its own rules.
-- Your own PC receives the name, model and Android version of this phone and the version of the app, so that you can tell your phones apart.
+- Your own PC receives the name, model, Android version and date of the security update of this phone and the version of the app, so that you can tell your phones apart.
 - Messages between your devices are end-to-end encrypted. If you set up your own Cloudflare mailbox, only sealed data passes through it; Cloudflare sees internet addresses, time and size, not the content.
 - The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. The version from GitHub also asks there for the newest version, which can be switched off; the version from Google Play does not.
 - The overview of the IP addresses asks Cloudflare at which address the internet sees this phone; nothing else is sent along. Your own PC receives the addresses of this phone so that it can show them. Both can be switched off there.

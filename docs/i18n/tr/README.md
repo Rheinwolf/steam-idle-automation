@@ -473,6 +473,7 @@ steam-idle serve playtime
 | 2.9.1 | Kurulum asistanı: en önemli ayarlar adım adım | ✅ |
 | 2.9.2 | Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra | ✅ |
 | 2.9.3 | Telefon uygulaması: uzun değerler artık metni ezmiyor | ✅ |
+| 2.9.4 | Telefon listesi: Android güvenlik güncellemesi ne kadar eski? | ✅ |
 
 ## Topluluk
 

@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.4] – 2026-12-26
+
+### Added – Phone list: how old is Android's security update?
+- **The real age of an Android phone:** Pixels only ever say “Android 17”, even after big updates. The list of paired phones on the PC now also shows the date of the security update. The phone app sends it to your PC only, and again after every update.
+- **Late phones stand out:** if the update is more than 90 days old, a ⚠ appears next to it. You can set the number of days (“Mark security updates older than this many days”) or switch the date off (“Show the date of the security update for Android phones”), both under *Phone remote → Advanced*. The app on the phone needs this version too.
+
 ## [2.9.3] – 2026-12-26
 
 ### Fixed – Phone app: long values no longer squash the text
