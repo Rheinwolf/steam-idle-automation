@@ -210,6 +210,11 @@ def _tripwire(theirs: dict, ours: dict, newer: bool) -> dict:
     out = deep(theirs, ours, newer)
     a, b = _dict(theirs.get("told")), _dict(ours.get("told"))
     out["told"] = {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}}
+    side = ours if newer else theirs
+    for key in ("at", "quiet", "games", "reached", "tries", "fixed"):      # one evening, never half of two
+        out.pop(key, None)
+        if key in side:
+            out[key] = side[key]
     return out
 
 

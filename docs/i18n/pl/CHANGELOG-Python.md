@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.2.4] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

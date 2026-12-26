@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.4] – 2026-12-26
+
+### Toegevoegd – Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt
+- **Geen “er klopt iets niet” meer:** de struikeldraad noemt elk getroffen spel, met de uren in de app, de uren bij Steam, het verschil ertussen en het moment sinds wanneer Steam niet meer telt. Daaronder staat de waarschijnlijke oorzaak, bijvoorbeeld een internetstoring met tijden, op de pc en op de telefoon.
+- **Repareren met één tik:** “Spel herstarten” sluit het spel af, start het opnieuw en haalt de ontbrekende tijd in. Met “Vanzelf repareren” doet de app dat alleen, hooguit twee keer per spel; daarna zegt ze wat er nog meer helpt. Beide kun je uitzetten, en de pagina toont wat er gerepareerd is en of Steam weer telt.
+- **Eerder alarm:** een update van de app laat het wachten niet meer opnieuw beginnen. Bij een al beëindigd spel zijn 30 ontbrekende minuten genoeg voor een melding in plaats van drie uur. Beide grenzen staan in de instellingen.
+
 ## [5.2.3] – 2026-12-26
 
 ### Toegevoegd – Internetstoringen afvinken, later terugkijken en alle IP-adressen zien

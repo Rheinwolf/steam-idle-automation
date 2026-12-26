@@ -173,6 +173,10 @@ fun lasted(seconds: Long): String = when {
     seconds < 86400 -> "${seconds / 3600} h ${seconds / 60 % 60} min"
     else -> t("d_days_n", seconds / 86400) + " ${seconds / 3600 % 24} h"
 }
+/** Minutes as "26 h 6 min", never in days: such numbers are compared with each other. */
+fun hoursMinutes(minutes: Int): String = if (minutes < 60) "$minutes min" else "${number(minutes / 60)} h ${minutes % 60} min"
+/** Today only the time. */
+fun recent(unix: Long): String = if (day(unix) == day(System.currentTimeMillis() / 1000)) clock(unix) else moment(unix)
 /** A time the PC names in seconds, as the phone writes dates. */
 fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
 fun clock(unix: Long): String = DateFormat.getTimeInstance(DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))

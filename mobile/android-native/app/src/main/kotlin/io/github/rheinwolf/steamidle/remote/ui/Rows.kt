@@ -119,5 +119,8 @@ class RowsScope {
 
 /** A few words of explanation. */
 @Composable
+fun Words(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)
+
+@Composable
 fun Note(text: String, warn: Boolean = false, modifier: Modifier = Modifier) =
     Text(text, modifier, color = if (warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)

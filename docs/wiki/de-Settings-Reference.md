@@ -123,7 +123,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `tripwire_confirm` | 3 | Stolperdraht – Auffällige Prüfungen in Folge bis zur Meldung (1–20, empfohlen 3) |
 | `tripwire_repeat_hours` | 24 | Stolperdraht – Nach … Stunden erneut an dasselbe Problem erinnern (0 = nie, empfohlen 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | an / an / an / an | Stolperdraht – Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen) / Auch melden, wenn wieder alles stimmt / Meldung auf diesem PC / Meldung auf dem Handy |
-| `tripwire_action` | `notify` (`restart`) | Stolperdraht – Wenn einzelne Spiele keine Spielzeit bekommen: `notify` = Nur melden (empfohlen), `restart` = Melden und diese Spiele einmal neu starten |
+| `tripwire_restart` | an | Stolperdraht – Ein Spiel, das Steam nicht mehr zählt, beenden und neu starten (5.2.4) |
+| `tripwire_catch_up` | an | Stolperdraht – Zeit nachholen, die bei Steam fehlt (5.2.4) |
+| `tripwire_tries` | 2 | Stolperdraht – Versuche je Spiel, bevor die App aufgibt (5.2.4) |
+| `tripwire_done_minutes` | 30 | Stolperdraht – Beendete Spiele: erlaubter Versatz in Minuten (5.2.4) |
 | `tripwire_ignore` | leer | Stolperdraht – Diese Spiele nie prüfen (AppIDs, mit Komma getrennt) |
 | `dice_state` | `any` | Was spiele ich heute? – Welche Spiele (5.1.8): `any` = alle, `new` = nie richtig gespielt, `started` = angefangen, `forgotten` = vergessen |
 | `dice_players` | `any` | Was spiele ich heute? – Wer spielt: `any` = egal, `solo` = allein, `coop` = zusammen (Koop), `couch` = auf einem Sofa, `multi` = Mehrspieler |

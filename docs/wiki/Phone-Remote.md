@@ -113,6 +113,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Which device has which IP:** the same page lists the addresses of the PC and of your phones: home network, mobile network, VPN, and the address the internet sees with its country. A tap copies one. The address on the internet comes from Cloudflare; you can switch that off.
 - **Cloudflare stays Cloudflare:** the phone app sometimes said “home network” although it was connected through Cloudflare. It took “not known yet” for “at home”. Now it shows the way the last answer really took, and nothing as long as there was none.
 
+### Tripwire: how much is missing, why, and how to fix it (5.2.4)
+
+- **No more “something is wrong”:** the tripwire names every game that is affected, with the hours in the app, the hours at Steam, the offset between them and the time since when Steam no longer counts. Below it stands the probable cause, for example an internet outage with its times, on the PC and on the phone.
+- **Repair with one tap:** “Restart the game” ends the game, starts it again and makes up the missing time. With “Repair by itself” the app does that alone, at most twice per game; then it says what else helps. Both can be switched off, and the page shows what was repaired and whether Steam counts again.
+- **Earlier alarm:** an update of the app no longer starts the waiting all over again. For a game that has already ended, 30 missing minutes are enough for an alarm instead of three hours. Both limits are in the settings.
+
 ## The Android app updates itself (4.9.0)
 
 - **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.

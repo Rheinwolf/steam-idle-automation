@@ -779,6 +779,35 @@ rv_rp_none	A Steam não fornece um Replay deste ano. Ou ele não existe, ou a St
 rv_rp_network	Não dá para acessar a Steam agora. Tente de novo mais tarde.
 rv_rp_changed	A Steam respondeu de um jeito que o app não entende. O botão abaixo abre a página da Steam.
 rv_rp_open	Abrir o Steam Replay
+tw_missing	Faltam %s na Steam
+tw_count_app	No aplicativo
+tw_count_steam	Na Steam
+tw_offset	Diferença
+tw_since	A Steam parou de contar
+tw_why	Causa provável
+tw_why_outage	A internet caiu das %1$s às %2$s. O jogo continuou, mas desde então provavelmente não alcança mais a Steam.
+tw_why_one	A Steam conta os outros jogos, mas não este. Provavelmente ele perdeu a conexão com a Steam.
+tw_why_all	A Steam não está contando nenhum dos jogos em execução. Ou ela está muito atrasada, ou a Steam no PC está sem conexão.
+tw_why_ahead	A Steam tem mais do que o aplicativo mostra. Nada se perdeu, basta recarregar a biblioteca.
+tw_what	O que ajuda
+tw_help_auto	O aplicativo fecha o jogo, inicia de novo e recupera o tempo que falta. Ele faz isso sozinho.
+tw_help_you	Fechar o jogo e iniciá-lo de novo uma vez. O botão faz isso e recupera o tempo que falta.
+tw_help_ended	O jogo já terminou. O aplicativo pode executá-lo de novo só pelo tempo que falta.
+tw_help_tried	Reparado %1$s×. Agora espera a próxima atualização da Steam, que pode levar até %2$s.
+tw_help_gave_up	%s tentativas não ajudaram. Feche a Steam por completo no PC, abra de novo e tente mais uma vez aqui.
+tw_fix	Reiniciar o jogo
+tw_fix_ended	Recuperar o tempo
+tw_fix_all	Reparar tudo
+tw_never	Nunca verificar este jogo
+tw_auto	Reparar automaticamente
+tw_fixed	Reparados recentemente
+tw_fixed_restart	reiniciado
+tw_fixed_time	recupera %s
+tw_fixed_ok	A Steam voltou a contar
+tw_fixed_wait	aguardando a Steam
+tw_unknown	Não dá para verificar, a Steam não informa números: %s
+tw_wait_hint	A Steam atualiza com atraso e aos saltos. Por isso o alarme só vem após %s sem um novo minuto.
+tw_check	Verificar agora
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

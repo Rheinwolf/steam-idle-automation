@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.4] – 2026-12-26
+
+### Añadido – Alarma: cuánto falta, por qué y cómo arreglarlo
+- **Se acabó el «algo va mal»:** la alarma nombra cada juego afectado, con las horas en la aplicación, las horas en Steam, la diferencia entre ambas y el momento desde el que Steam ya no cuenta. Debajo aparece la causa probable, por ejemplo un corte de internet con sus horas, en el PC y en el móvil.
+- **Reparar con un toque:** «Reiniciar el juego» cierra el juego, lo vuelve a iniciar y recupera el tiempo que falta. Con «Reparar automáticamente», la aplicación lo hace sola, como mucho dos veces por juego; después dice qué más puede ayudar. Ambas cosas se pueden desactivar, y la página muestra qué se reparó y si Steam vuelve a contar.
+- **Alarma más temprana:** una actualización de la aplicación ya no hace empezar la espera desde cero. En un juego ya terminado bastan 30 minutos de menos para un aviso, en lugar de tres horas. Ambos límites están en los ajustes.
+
 ## [5.2.3] – 2026-12-26
 
 ### Añadido – Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP

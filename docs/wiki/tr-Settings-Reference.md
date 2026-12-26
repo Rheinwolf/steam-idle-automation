@@ -123,7 +123,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `tripwire_confirm` | 3 | Tuzak teli – Uyarıdan önce art arda kontrol (1–20, önerilen 3) |
 | `tripwire_repeat_hours` | 24 | Tuzak teli – Aynı sorunu … saat sonra yeniden hatırlat (0 = asla, önerilen 24) |
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
-| `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
+| `tripwire_restart` | açık | Tuzak teli – Steam'in artık saymadığı oyunu kapatıp yeniden başlat (5.2.4) |
+| `tripwire_catch_up` | açık | Tuzak teli – Steam'de eksik olan süreyi telafi et (5.2.4) |
+| `tripwire_tries` | 2 | Tuzak teli – Uygulama vazgeçmeden önce oyun başına deneme (5.2.4) |
+| `tripwire_done_minutes` | 30 | Tuzak teli – Biten oyunlar: izin verilen fark (dakika) (5.2.4) |
 | `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
 | `dice_state` | `any` | Bugün ne oynasam? – Hangi oyunlar (5.1.8): `any` = hepsi, `new` = hiç doğru dürüst oynanmamış, `started` = başlanmış, `forgotten` = unutulmuş |
 | `dice_players` | `any` | Bugün ne oynasam? – Kim oynuyor: `any` = fark etmez, `solo` = tek başına, `coop` = birlikte (eşli), `couch` = aynı koltukta, `multi` = çok oyunculu |

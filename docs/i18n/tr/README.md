@@ -460,6 +460,7 @@ steam-idle serve playtime
 | 5.2.1 | Telefon uygulaması: Günlük artık yükleme sırasında kesilmiyor | ✅ |
 | 5.2.2 | Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam | ✅ |
 | 5.2.3 | İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri | ✅ |
+| 5.2.4 | Tuzak teli: ne kadar eksik, neden ve nasıl düzelir | ✅ |
 
 ## Topluluk
 
