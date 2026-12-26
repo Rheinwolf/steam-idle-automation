@@ -245,28 +245,4 @@ class TourTest {
         while (version() != null && System.currentTimeMillis() < end) { phone.findObject(yes)?.runCatching { click() }; Thread.sleep(2000) }
         assertTrue("${version()} is still there", version() == null)
     }
-
-    /** TEMPORARY: the change log comes from the real GitHub, on Android 7 only with the roots the app brings along. */
-    @Test
-    fun readsGitHub() {
-        Configurator.getInstance().waitForIdleTimeout = 0
-        val way = InstrumentationRegistry.getArguments().getString("way")
-        again()
-        press(By.desc("App settings")); see(By.text("App settings"))
-        val across = phone.displayWidth / 2
-        for (i in 0..25) {
-            val there = phone.wait(Until.findObject(By.textStartsWith("App version ")), 700)
-            if (there != null && there.visibleCenter.y < phone.displayHeight * 8 / 10) break
-            phone.swipe(across, phone.displayHeight * 7 / 10, across, phone.displayHeight * 3 / 10, 20)
-        }
-        // a touch on a list that still rolls only stops it, so it rests first and is pressed again if the page stays away
-        for (i in 0..3) {
-            Thread.sleep(1000); press(By.textStartsWith("App version "))
-            if (phone.wait(Until.findObject(By.text("Search the change log")), 5000) != null) break
-        }
-        see(By.text("Search the change log"), 30_000)
-        val there = phone.wait(Until.findObject(By.text(Pattern.compile("v\\d+\\.\\d+\\.\\d+"))), 45_000) != null
-        shoot("real-$way")
-        assertTrue("change log there: $there", there == (way == "with" || Build.VERSION.SDK_INT > 24))
-    }
 }

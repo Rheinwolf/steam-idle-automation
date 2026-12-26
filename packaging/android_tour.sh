@@ -40,16 +40,6 @@ good=1
 run everyPage "-e pc 'https://10.0.2.2:18790/?t=TESTTEST&fp=$print&s=test-pair-secret'" || good=
 adb pull "/sdcard/Android/data/$tour/files/tour" "$out/pictures" || true
 
-# TEMPORARY: the app with the real addresses, without and with Let's Encrypt's roots
-if [ -n "$good" ]; then
-  for w in without with; do
-    adb install -r "$apks/real-$w.apk"
-    run readsGitHub "-e way $w" || good=
-    adb pull "/sdcard/Android/data/$tour/files/tour" "$out/pictures-real-$w" || true
-  done
-  adb install -r "$apks/app/build/outputs/apk/release/app-release.apk"
-fi
-
 if [ -n "$good" ]; then
   version="$(tr -d '[:space:]' < "$root/VERSION")"
   python3 -u "$root/mobile/tool/fake_github.py" --port 18791 "9.9.9=$apks/update.apk" "$version=$apks/app/build/outputs/apk/release/app-release.apk" "5.1.0=$apks/old.apk" > "$out/fake_github.log" 2>&1 & github=$!
