@@ -358,7 +358,17 @@ class AppModel(
     /** The log page was opened. [calm]: the phone is set to less movement. */
     fun openLog(calm: Boolean) {
         val other = termFor != prefs.logLines to prefs.logSource // changed in the settings meanwhile
-        if (terminal.phase == Term.Failed || terminal.phase == Term.Idle || prefs.termReplay == "always" || other) reloadLog(calm)
+        if (terminal.phase == Term.Failed || terminal.phase == Term.Idle || prefs.termReplay == "always" || other) {
+            if (terminal.broken && !other) resumeLog() else reloadLog(calm)
+        }
+    }
+
+    /** Goes on at the line where the load broke off. */
+    fun resumeLog() {
+        val pc = current ?: return
+        if (!terminal.broken) return
+        termJob?.cancel()
+        termJob = viewModelScope.launch { terminal.resume(::reason, lines(pc)) }
     }
 
     fun reloadLog(calm: Boolean) {
@@ -380,6 +390,9 @@ class AppModel(
                 // the mailbox has a daily limit, so there two questions per second at most: enough for 14 hours of looking
                 val again = !terminal.live(prefs.logEvery, { if (Api.wayOf(pc) == true) 500 else 250 }, calm, lines(pc))
                 if (again) reloadLog(calm)
+            } else if (pc != null && terminal.broken) { // looked at again, or still: the line may be back
+                resumeLog()
+                delay(10_000)
             }
             delay(300)
         }

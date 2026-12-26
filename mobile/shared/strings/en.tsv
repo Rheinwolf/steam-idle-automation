@@ -428,6 +428,9 @@ term_answer	The PC answered after %1$s ms
 term_found	Lines on the PC: %1$s, loading %2$s
 term_done	Lines loaded: %1$s in %2$s s
 term_failed	Not loaded: %1$s
+term_gone	Break while loading: %1$s
+term_back	The connection is back, going on after line %1$s
+term_go_on	Go on loading
 term_live	live
 term_reload	Load again
 term_pause	Stop following

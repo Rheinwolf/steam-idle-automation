@@ -83,6 +83,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
 - **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
 
+### Le journal ne s'interrompt plus pendant le chargement (5.2.1)
+
+- **Tout arrive vraiment :** avec « Tout », le journal pouvait s'arrêter après quelques milliers de lignes, car une seule réponse perdue mettait fin au chargement. En données mobiles, par un VPN ou votre boîte aux lettres Cloudflare, cela arrive facilement. L'application redemande maintenant d'elle-même et continue exactement à la même ligne, sans trou ni doublon.
+- **Il s'adapte à la connexion :** les morceaux grandissent quand elle est rapide et rétrécissent quand elle est mauvaise. Si la connexion reste absente plus longtemps, tout ce qui est chargé reste, et la suite arrive d'elle-même dès son retour, ou avec « Continuer le chargement ». Seule l'application du téléphone doit être à jour.
+
 ## Application Android : entièrement refaite dans le style Pixel (4.8.8)
 
 - **Les briques de Google :** L'application Android utilise maintenant le design le plus récent de Google, Material 3 Expressive : les couleurs de votre fond d'écran, de grands chiffres, des vagues de progression animées et de vraies images de jeux. Elle ressemble aux applications d'un Pixel et bouge comme elles.

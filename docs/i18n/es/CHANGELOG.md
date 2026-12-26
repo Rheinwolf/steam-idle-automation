@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.1] – 2026-12-26
+
+### Corregido – App del móvil: El registro ya no se corta al cargar
+- **Llega todo de verdad:** con «Todo», el registro podía pararse tras unos miles de líneas, porque una sola respuesta perdida terminaba toda la carga. Con datos móviles, a través de una VPN o de tu buzón de Cloudflare, eso pasa con facilidad. Ahora la app vuelve a preguntar sola y sigue exactamente en la misma línea, sin huecos ni repeticiones.
+- **Se adapta a la conexión:** los trozos crecen si es rápida y se encogen si es mala. Si la conexión falta más tiempo, todo lo cargado se queda, y la carga sigue sola en cuanto vuelve, o con «Seguir cargando». Solo la app del móvil tiene que ser nueva.
+
 ## [5.2.0] – 2026-12-26
 
 ### Corregido – App del móvil: Android 7.0 vuelve a llegar a GitHub

@@ -428,6 +428,9 @@ term_answer	El PC respondió tras %1$s ms
 term_found	Líneas en el PC: %1$s, cargando %2$s
 term_done	Líneas cargadas: %1$s en %2$s s
 term_failed	No cargado: %1$s
+term_gone	Corte durante la carga: %1$s
+term_back	La conexión ha vuelto, sigo después de la línea %1$s
+term_go_on	Seguir cargando
 term_live	en directo
 term_reload	Volver a cargar
 term_pause	Dejar de seguir

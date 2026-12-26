@@ -83,6 +83,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **O arquivo de log inteiro:** o celular agora mostra o que o PC grava no arquivo de log, não só as linhas da janela do programa. Você pode voltar atrás e escolher ao vivo, a cada 3, 5 ou 15 segundos, ou só manualmente.
 - **O que é preciso:** PC e app a partir desta versão. Com um PC mais antigo, a página procura linhas novas a cada 3 segundos.
 
+### O log não para mais no meio do carregamento (5.2.1)
+
+- **Chega tudo mesmo:** com “Tudo”, o log podia parar depois de alguns milhares de linhas, porque uma única resposta perdida encerrava todo o carregamento. Com dados móveis, por uma VPN ou pela sua caixa de correio Cloudflare, isso acontece fácil. Agora o app pergunta de novo sozinho e continua exatamente na mesma linha, sem falhas nem repetições.
+- **Ele se adapta à conexão:** os pedaços crescem quando ela é rápida e encolhem quando é ruim. Se a conexão ficar fora por mais tempo, tudo o que já carregou permanece, e o log continua sozinho assim que ela volta, ou com “Continuar carregando”. Só o app de celular precisa ser novo.
+
 ## App Android: refeito do zero com o visual do Pixel (4.8.8)
 
 - **As peças do próprio Google:** O app Android usa agora o design mais novo do Google, o Material 3 Expressive: as cores do seu papel de parede, números grandes, ondas de progresso em movimento e imagens reais dos jogos. Ele parece e se move como os apps de um Pixel.

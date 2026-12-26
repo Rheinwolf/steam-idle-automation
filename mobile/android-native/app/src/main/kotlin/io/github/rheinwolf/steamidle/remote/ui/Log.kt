@@ -176,6 +176,7 @@ private fun line(row: TermRow, ink: Color, dim: Color): AnnotatedString = buildA
     when (row.kind) {
         RowKind.Command -> two("$ ", dim, row.text, ink, true)
         RowKind.Ok -> two("[ ok ] ", dim, row.text, ink)
+        RowKind.Wait -> two("[wait] ", yellow, row.text, yellow)
         RowKind.Failed -> two("[fail] ", red, row.text, red)
         RowKind.Log -> {
             val up = row.text.uppercase()
@@ -196,7 +197,7 @@ private fun RowScope.Foot(m: AppModel, ink: Color, dim: Color, reload: () -> Uni
             Spacer(Modifier.weight(1f))
             Text("${term.printed}", color = ink, style = style)
         }
-        Term.Failed -> TextButton(reload) { Text(t("term_reload"), color = ink, style = style, fontWeight = FontWeight.Bold) }
+        Term.Failed -> TextButton({ if (term.broken) m.resumeLog() else reload() }) { Text(t(if (term.broken) "term_go_on" else "term_reload"), color = ink, style = style, fontWeight = FontWeight.Bold) }
         else -> {
             val percent = term.percent
             Box(Modifier.weight(1f).height(9.dp).background(ink.copy(alpha = 0.15f))) { Box(Modifier.fillMaxHeight().fillMaxWidth((percent ?: 0) / 100f).background(ink)) }

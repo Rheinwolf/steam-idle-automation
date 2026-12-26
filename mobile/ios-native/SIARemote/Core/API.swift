@@ -16,6 +16,16 @@ enum ApiError: Error, Equatable {
     /// The PC showed another certificate than the pinned one and could not prove it.
     case cert(seen: String)
     case server(code: Int, text: String)
+
+    /// Worth asking again: the line was gone, too slow or too full. The others stay as they are until somebody does something.
+    var passes: Bool {
+        switch self {
+        case .offline: true
+        case .road(let code): ["net", "offline", "silent", "limit"].contains(code)
+        case .server(let code, _): code >= 500 || code == 413 // 413 = more than fits into one answer
+        default: false
+        }
+    }
 }
 
 /// Remembers per PC address how far the PC's clock is ahead and which PCs take no one-time codes.

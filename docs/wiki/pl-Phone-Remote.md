@@ -83,6 +83,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
 - **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
 
+### Dziennik nie urywa się już podczas wczytywania (5.2.1)
+
+- **Naprawdę dociera wszystko:** przy „Wszystko” dziennik mógł stanąć po kilku tysiącach wierszy, bo jedna zgubiona odpowiedź kończyła całe wczytywanie. Przez internet mobilny, VPN lub twoją skrzynkę Cloudflare zdarza się to łatwo. Teraz aplikacja sama pyta ponownie i kontynuuje dokładnie od tego samego wiersza, bez luk i powtórzeń.
+- **Dopasowuje się do łącza:** porcje rosną przy szybkim połączeniu i maleją przy słabym. Gdy połączenia nie ma dłużej, wszystko, co już wczytano, zostaje, a wczytywanie samo rusza dalej, gdy tylko wróci, albo po dotknięciu „Wczytuj dalej”. Nowa musi być tylko aplikacja na telefonie.
+
 ## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
 
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.

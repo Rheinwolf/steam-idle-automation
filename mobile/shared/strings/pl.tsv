@@ -428,6 +428,9 @@ term_answer	Komputer odpowiedział po %1$s ms
 term_found	Wiersze na komputerze: %1$s, wczytuję %2$s
 term_done	Wczytane wiersze: %1$s w %2$s s
 term_failed	Nie wczytano: %1$s
+term_gone	Przerwa podczas wczytywania: %1$s
+term_back	Połączenie wróciło, dalej po wierszu %1$s
+term_go_on	Wczytuj dalej
 term_live	na żywo
 term_reload	Wczytaj ponownie
 term_pause	Przestań śledzić

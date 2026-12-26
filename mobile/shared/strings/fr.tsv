@@ -428,6 +428,9 @@ term_answer	Le PC a répondu après %1$s ms
 term_found	Lignes sur le PC : %1$s, chargement de %2$s
 term_done	Lignes chargées : %1$s en %2$s s
 term_failed	Non chargé : %1$s
+term_gone	Coupure pendant le chargement : %1$s
+term_back	La connexion est revenue, suite après la ligne %1$s
+term_go_on	Continuer le chargement
 term_live	en direct
 term_reload	Recharger
 term_pause	Ne plus suivre

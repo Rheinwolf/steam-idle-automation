@@ -774,6 +774,39 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue((2000...2200).contains(term.rows.count), "\(term.rows.count)"); XCTAssertEqual(term.known.last, "m299") // old lines go
     }
 
+    // v5.2.1: a line over mobile data, a VPN and the mailbox breaks now and then
+    @MainActor func testTheLogGoesOnAfterABreak() async {
+        let pc = LogPC(), term = Terminal(pauses: [0.001, 0.001, 0.001])
+        pc.lines = (0..<30_000).map { "l\($0)" }
+        var asked = 0, dead = Int.max, most = 0
+        func bad(_ n: Int, _ after: Int?, _ wait: Int) async throws -> LogPage {
+            asked += 1; most = max(most, n)
+            if asked % 3 == 0 || (after ?? 0) >= dead { throw asked % 2 == 0 ? ApiError.road("net") : ApiError.server(code: 502, text: "x") }
+            return try await pc.fetch(n, after, wait)
+        }
+        func load() async { await term.load(lines: 0, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: bad) }
+        await load() // every third answer is lost
+        XCTAssertEqual(term.phase, .live); XCTAssertEqual(term.known, pc.lines); XCTAssertLessThanOrEqual(most, 2000)
+        XCTAssertGreaterThan(term.rows.filter { $0.kind == .wait }.count, 3)
+        var lost = 0
+        await term.load(lines: 0, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: { n, after, wait in
+            if n > 700 { lost += 1; throw ApiError.road("silent") }
+            return try await pc.fetch(n, after, wait)
+        })
+        XCTAssertEqual(term.printed, 30_000); XCTAssertTrue((1...12).contains(lost), "\(lost)") // big answers never arrive: hardly tried again
+        dead = 9000; asked = 0
+        await load() // away for long: it stops there …
+        XCTAssertEqual(term.phase, .failed); XCTAssertTrue(term.broken); XCTAssertTrue((9000..<30_000).contains(term.printed))
+        let had = term.printed
+        await term.resume(reason: { _ in "why" }, fetch: bad)
+        XCTAssertTrue(term.broken); XCTAssertEqual(term.printed, had)
+        dead = Int.max
+        await term.resume(reason: { _ in "why" }, fetch: bad) // … and goes on at the same line
+        XCTAssertEqual(term.phase, .live); XCTAssertFalse(term.broken); XCTAssertEqual(term.known, pc.lines)
+        let got = await term.follow(wait: 0, fetch: pc.fetch)
+        XCTAssertEqual(got, 0)
+    }
+
     @MainActor func testTheLogIsLive() async {
         let pc = LogPC(), term = Terminal()
         await term.load(lines: 20, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
@@ -811,8 +844,11 @@ final class CoreTests: XCTestCase {
     }
 
     @MainActor func testTheLogSaysWhyItIsMissing() async throws {
-        let term = Terminal()
+        let term = Terminal(pauses: [0.001, 0.001])
+        await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: { _, _, _ in throw ApiError.auth(serverTime: nil, otp: true) })
+        XCTAssertEqual(term.rows.count, 2) // asking again would not help
         await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: { _, _, _ in throw ApiError.offline("") })
+        XCTAssertFalse(term.broken); XCTAssertEqual(term.rows.count, 3)
         XCTAssertEqual(term.phase, .failed); XCTAssertEqual(term.rows.last?.kind, .failed); XCTAssertNil(term.percent)
         XCTAssertTrue(try XCTUnwrap(term.rows.last?.text).contains("why"))
         XCTAssertEqual(Terminal.news(["a", "b", "b"], ["b", "b", "c"]), ["c"])

@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.2.1] – 2026-12-26
+
+### Corretto – App per telefono: Il log non si interrompe più durante il caricamento
+- **Arriva davvero tutto:** con «Tutto» il log poteva fermarsi dopo qualche migliaio di righe, perché una sola risposta persa terminava tutto il caricamento. Con i dati mobili, una VPN o la tua casella Cloudflare succede facilmente. Ora l'app richiede da sola e continua esattamente dalla stessa riga, senza buchi né doppioni.
+- **Si adatta alla linea:** i pezzi crescono con una connessione veloce e si riducono con una cattiva. Se la connessione manca più a lungo, tutto ciò che è già caricato resta, e si continua da soli appena torna, oppure con «Continua a caricare». Solo l'app del telefono deve essere nuova.
+
 ## [5.2.0] – 2026-12-26
 
 ### Corretto – App per telefono: Android 7.0 raggiunge di nuovo GitHub

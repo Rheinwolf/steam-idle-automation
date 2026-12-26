@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.2.1] – 2026-12-26
+
+### Fixed – Phone app: The log no longer breaks off while loading
+- **Everything really arrives:** with “All” the log could stop after a few thousand lines, because one single lost answer ended the whole load. On mobile data, through a VPN or your Cloudflare mailbox that happens easily. Now the app asks again by itself and goes on at exactly the same line, with nothing missing and nothing twice.
+- **It adapts to the line:** the pieces grow on a quick connection and shrink on a bad one. If the connection stays away for longer, everything loaded so far stays, and the log goes on by itself as soon as it is back, or with “Go on loading”. Only the phone app has to be new for this.
+
 ## [5.2.0] – 2026-12-26
 
 ### Fixed – Phone app: Android 7.0 reaches GitHub again

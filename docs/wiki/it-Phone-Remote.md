@@ -83,6 +83,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
 - **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
 
+### Il log non si interrompe più durante il caricamento (5.2.1)
+
+- **Arriva davvero tutto:** con «Tutto» il log poteva fermarsi dopo qualche migliaio di righe, perché una sola risposta persa terminava tutto il caricamento. Con i dati mobili, una VPN o la tua casella Cloudflare succede facilmente. Ora l'app richiede da sola e continua esattamente dalla stessa riga, senza buchi né doppioni.
+- **Si adatta alla linea:** i pezzi crescono con una connessione veloce e si riducono con una cattiva. Se la connessione manca più a lungo, tutto ciò che è già caricato resta, e si continua da soli appena torna, oppure con «Continua a caricare». Solo l'app del telefono deve essere nuova.
+
 ## App Android: rifatta da zero nello stile Pixel (4.8.8)
 
 - **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
