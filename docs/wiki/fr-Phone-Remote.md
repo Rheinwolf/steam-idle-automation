@@ -146,6 +146,7 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **« Galaxy S24 Ultra » au lieu de « SM-S928B » :** dans la liste des téléphones, un téléphone Android apparaît maintenant de lui-même sous le nom de modèle sous lequel il est vendu. L'application contient pour cela plus de 12 000 téléphones et tablettes de la liste publique de Google, rien n'est cherché en ligne.
 - **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
+- **Avec le fabricant, si vous voulez :** un nouvel interrupteur transforme « Pixel 8 » en « Google Pixel 8 » et « iPhone 17 Pro » en « Apple iPhone 17 Pro ». Il existe sur Android et sur l'iPhone, et il est désactivé au départ.
 - **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
 
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)

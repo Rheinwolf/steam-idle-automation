@@ -700,6 +700,7 @@ name_title	Name of this device
 name_auto	Automatic: name from Settings, else the model
 name_model	Always the model
 name_own	My own name
+name_maker	Show the maker before the model
 name_hint	This is how the PC lists this device. A name given on the PC comes first.
 name_sys	Name from Settings
 name_none	not known yet

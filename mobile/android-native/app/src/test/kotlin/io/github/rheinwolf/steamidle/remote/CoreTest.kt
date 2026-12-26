@@ -125,7 +125,10 @@ class CoreTest {
         fun name(way: String, own: String = "", system: String = "Tobi's phone") = ThisPhone.of(way, own, system, "Pixel 8")
         assertEquals(listOf("Pixel 8", "Tobi's phone", "Pixel 8", "Pixel 8", "Mine"), listOf(name("model", "Mine"), name("system"), name("system", system = ""), name("own"), name("own", "Mine")))
         assertEquals("a b", ThisPhone.clean(" a\nb ")); assertEquals(ThisPhone.LIMIT, ThisPhone.clean("x".repeat(99)).length)
-        val p = Prefs(nameFrom = "own", nameOwn = "Mine")
+        for ((phone, name) in listOf(("Pixel 8" to "Google") to "Google Pixel 8", ("Galaxy S24 Ultra" to "samsung") to "Samsung Galaxy S24 Ultra", ("OnePlus 12" to "OnePlus") to "OnePlus 12", ("Redmi Note 13" to "Xiaomi") to "Xiaomi Redmi Note 13",
+            ("P60 Pro" to "HUAWEI") to "Huawei P60 Pro", ("U23" to "HTC") to "HTC U23", ("LG Velvet" to "LGE") to "LG Velvet", ("Nokia G42" to "HMD Global") to "Nokia G42", ("SPARK 20" to "TECNO MOBILE LIMITED") to "Tecno SPARK 20", ("X" to "unknown") to "X"))
+            assertEquals(name, ThisPhone.withMaker(phone.first, phone.second))
+        val p = Prefs(nameFrom = "own", nameOwn = "Mine", nameMaker = true)
         assertEquals(p, Prefs.of(p.json())); assertEquals("model", Prefs.of(JSONObject().put("nameFrom", "x")).nameFrom)
         assertEquals("Pocket", Pc.of(Pc("a", "h", told = "Pocket").json()).told)
     }

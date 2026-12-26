@@ -265,6 +265,9 @@ class PcTest {
         try {
             assertEquals(ThisPhone.model, row().name)
             assertEquals(Api.line(), other.pc.told)
+            Api.use(Prefs(nameMaker = true))
+            other.api.run { settle(ping(), status()) }
+            assertEquals(ThisPhone.full, row().name)
             Api.use(Prefs(nameFrom = "own", nameOwn = "Pocket"))
             assertTrue(other.pc.told != Api.line())
             val id = other.pc.phone

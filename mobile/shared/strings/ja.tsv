@@ -700,6 +700,7 @@ name_title	このデバイスの名前
 name_auto	自動：「設定」の名前、なければ機種名
 name_model	常に機種名
 name_own	自分で付けた名前
+name_maker	機種名の前にメーカー名を表示
 name_hint	PCの一覧にはこの名前で表示されます。PC側で付けた名前が優先されます。
 name_sys	「設定」の名前
 name_none	まだ不明

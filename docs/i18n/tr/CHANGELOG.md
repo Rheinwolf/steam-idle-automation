@@ -13,6 +13,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Eklendi – Telefon uygulaması: Android telefonlar modelini gösteriyor
 - **“SM-S928B” yerine “Galaxy S24 Ultra”:** telefon listesinde bir Android telefon artık kendiliğinden satıldığı model adıyla görünür. Uygulama bunun için Google'ın herkese açık listesinden 12.000'den fazla telefon ve tablet içerir, internette hiçbir şey aranmaz.
 - **Karar sizin:** *Uygulama ayarları → Bu cihazın adı* modeli (önerilir), Android ayarlarındaki adı ya da kendi adınızı sunar. Bilgisayarda verilen ad önceliklidir.
+- **İsterseniz üreticiyle:** yeni bir anahtar “Pixel 8” adını “Google Pixel 8”, “iPhone 17 Pro” adını “Apple iPhone 17 Pro” yapar. Android'de ve iPhone'da vardır, başlangıçta kapalıdır.
 - **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
 
 ## [5.2.3] – 2026-12-26

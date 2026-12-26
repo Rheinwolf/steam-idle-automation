@@ -111,7 +111,7 @@ class Api(
 
         /** What a new phone brings to the PC: the [key] it signs with from now on, and how it is shown there. */
         private fun joining(key: String) = facts().put("do", "join").put("secret", key)
-        private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.model).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
+        private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.shown).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
         /** The same as one line, to notice that something of it changed. */
         fun line() = facts().let { f -> listOf("name", "model", "os", "app").joinToString("\n") { f.text(it) } }
 

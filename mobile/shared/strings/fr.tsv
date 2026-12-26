@@ -700,6 +700,7 @@ name_title	Nom de cet appareil
 name_auto	Automatique : nom des Réglages, sinon le modèle
 name_model	Toujours le modèle
 name_own	Mon propre nom
+name_maker	Afficher le fabricant avant le modèle
 name_hint	C'est ainsi que le PC affiche cet appareil. Un nom donné sur le PC est prioritaire.
 name_sys	Nom des Réglages
 name_none	pas encore connu

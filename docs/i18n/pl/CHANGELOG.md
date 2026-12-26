@@ -13,6 +13,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ### Dodano – Aplikacja na telefon: Telefony z Androidem pokazują swój model
 - **„Galaxy S24 Ultra” zamiast „SM-S928B”:** na liście telefonów telefon z Androidem sam pojawia się teraz pod nazwą modelu, pod którą jest sprzedawany. Aplikacja zawiera w tym celu ponad 12 000 telefonów i tabletów z publicznej listy Google, niczego nie szuka w internecie.
 - **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
+- **Z producentem, jeśli chcesz:** nowy przełącznik zmienia „Pixel 8” w „Google Pixel 8”, a „iPhone 17 Pro” w „Apple iPhone 17 Pro”. Jest na Androidzie i na iPhonie, na początku wyłączony.
 - **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
 
 ## [5.2.3] – 2026-12-26

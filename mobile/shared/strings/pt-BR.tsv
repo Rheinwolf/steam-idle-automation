@@ -700,6 +700,7 @@ name_title	Nome deste aparelho
 name_auto	Automático: nome dos Ajustes, senão o modelo
 name_model	Sempre o modelo
 name_own	Um nome meu
+name_maker	Mostrar o fabricante antes do modelo
 name_hint	É assim que o PC lista este aparelho. Um nome dado no PC tem prioridade.
 name_sys	Nome dos Ajustes
 name_none	ainda desconhecido

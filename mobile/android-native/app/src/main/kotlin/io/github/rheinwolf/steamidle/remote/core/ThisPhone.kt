@@ -18,15 +18,19 @@ object ThisPhone {
     private var app: Context? = null
     @Volatile private var way = ways.first()
     @Volatile private var own = ""
+    @Volatile private var maker = false
 
     fun load(context: Context) {
         app = context.applicationContext
         thread(name = "model") { model } // reading the list must not hold up the first page
     }
 
-    fun use(p: Prefs) { way = p.nameFrom; own = p.nameOwn }
+    fun use(p: Prefs) { way = p.nameFrom; own = p.nameOwn; maker = p.nameMaker }
 
-    val name: String get() = of(way, own, system, model)
+    val name: String get() = of(way, own, system, shown)
+    /** the model, with its maker in front if the user wants that */
+    val shown: String get() = if (maker) full else model
+    val full: String get() = withMaker(model, Build.MANUFACTURER.orEmpty())
     val model: String by lazy { model(Build.MODEL.orEmpty(), Build.DEVICE.orEmpty()) }
 
     /** The name in Android's settings, '' = none. */
@@ -37,6 +41,19 @@ object ThisPhone {
         "own" -> own.ifEmpty { model }
         "system" -> system.ifEmpty { model }
         else -> model
+    }
+
+    /** "Google Pixel 8". Some makers write themselves like "samsung" or "HUAWEI", some models already begin with theirs ("OnePlus 12"). */
+    fun withMaker(model: String, manufacturer: String): String {
+        val plain = manufacturer.trim().replace(Regex("(?i)( mobile| mobility)? limited$| global$"), "")
+        val maker = when (plain.lowercase()) {
+            "", "unknown" -> return model
+            "lge" -> "LG"
+            "sony ericsson" -> "Sony"
+            else -> if (plain == plain.lowercase() || plain.length > 4 && plain == plain.uppercase()) plain.lowercase().replaceFirstChar { it.uppercase() } else plain
+        }
+        val own = model.startsWith(maker, true) || model.startsWith("Nokia", true) // Nokia's phones came from HMD
+        return if (own) model else clean("$maker $model")
     }
 
     fun clean(text: String) = text.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim().take(LIMIT).trim()
