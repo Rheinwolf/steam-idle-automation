@@ -183,7 +183,8 @@ class Engine(BoomMixin, RankMixin):
         self.tripwire = TripwireDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._tripwire_running,
             shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
-            restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
+            restart=self._tripwire_restart, catch_up=self._tripwire_catch_up,
+            outages=lambda: self.net_history.history(20)["outages"], store=self._store, changed=lambda: self._emit("tripwire", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
             out=lambda title, text: self.outlets.send("check", title, text, ""),
             blocked=lambda: getattr(self, "account_busy", False), paused=lambda: self.net.watching)
@@ -336,6 +337,35 @@ class Engine(BoomMixin, RankMixin):
         runner = self.runners.get(PLAYTIME)
         return runner.restart_games(appids) if runner is not None and not self._holds(PLAYTIME) else 0
 
+    def _tripwire_catch_up(self, minutes: dict[int, int]) -> set[int]:
+        """Steam has only so many minutes of these games: count from there. Returns the games that make up for the rest."""
+        before = {g.appid: g for g in self._believed(minutes)}
+        done = {a for a, g in before.items() if a in self.done or at_target(g, self.run_settings)}
+        self.games = games = [dataclasses.replace(g, playtime_minutes=minutes[g.appid]) if g.appid in minutes else g
+                              for g in self.games or []]
+        self._session_hours.update({a: m / 60 for a, m in minutes.items() if a in self._session_hours})
+        for runner in self.runners.values():
+            runner.correct(minutes)
+        again = [g for g in games if g.appid in done and not at_target(g, self.run_settings)]
+        if self.done & {g.appid for g in again}:
+            self.done -= {g.appid for g in again}
+            self._save_done(self.done, cfg.DONE_FILE)
+        runner = self.runners.get(PLAYTIME)
+        waiting: set[int] = set()
+        if runner is not None:
+            todo = select_games(again, self.done, self.run_settings, random_seed=self._seed).todo
+            waiting = {g.appid for g in todo}
+            runner.enqueue_games(todo, force_requeue=True)      # nothing that a person stopped
+            waiting |= {a for a in (*(j.game.appid for j in list(runner.jobs)), *(g.appid for g in list(runner.pending))) if a in minutes}
+        self._emit("library", self.games)
+        return waiting
+
+    def _believed(self, appids: Iterable[int]) -> list[Game]:
+        """These games with the hours the app shows."""
+        hours = {r.appid: r.played_hours for r in self._views()[0].rows}
+        return [dataclasses.replace(g, playtime_minutes=round(hours.get(g.appid, g.playtime_hours) * 60))
+                for g in self.games or [] if g.appid in set(appids)]
+
     def _phone_note(self, title: str, text: str) -> None:
         if self._remote is not None:
             self._remote.feed.emit("notice", title=title, text=text)
@@ -435,6 +465,7 @@ class Engine(BoomMixin, RankMixin):
                     self._session_hours[a] = max(0.0, self._session_hours[a] - m / 60)
             for runner in self.runners.values():
                 runner.take_back(less)
+            self.tripwire.taken_back(less)
             short = {g.appid for g in games if g.appid in less and g.appid in self.done
                      and game_target(g.appid, self.run_settings) > 0 and not at_target(g, self.run_settings)}
             if short:
@@ -1624,6 +1655,8 @@ class Engine(BoomMixin, RankMixin):
             self.options.overrides.pop(key, None)
             self._store(**{key: value})
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
+        if action.startswith("tripwire_"):      # v5.2.4
+            return self.tripwire.action(action, body)
         if action == "game_toggle":
             return self._toggle(body)
         if action in ("free_start", "free_stop"):

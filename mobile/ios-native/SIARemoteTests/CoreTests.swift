@@ -617,6 +617,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(name(), "iPhone 17 Pro")
         p.nameSettings = "Pocket"; p.nameFrom = "model"
         XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameMaker = true
+        XCTAssertEqual(name(), "Apple iPhone 17 Pro")
         p.nameFrom = "own"
         XCTAssertEqual(name(), "Pocket") // nothing typed yet
         p.nameOwn = String(repeating: "x", count: 99)
@@ -625,6 +627,7 @@ final class CoreTests: XCTestCase {
         var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
         back.resetDesign()
         XCTAssertEqual([back.nameFrom, back.nameOwn, back.nameSettings], ["own", "Mine", "Pocket"])
+        XCTAssertTrue(back.nameMaker)
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"nameFrom":"x"}"#.utf8)).nameFrom, "auto")
         XCTAssertEqual(PhoneName.models["iPhone18,1"], "iPhone 17 Pro")
         XCTAssertEqual(PhoneName.models.count, PhoneName.list.split(whereSeparator: { " \n".contains($0) }).filter { $0.contains(",") }.count)
@@ -965,5 +968,25 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(roads.last(pc), false)
         roads.mode = "only"; XCTAssertEqual(roads.last(pc), true)
         roads.mode = "home"; XCTAssertEqual(roads.last(pc), false)
+    }
+
+    // v5.2.4: the tripwire says which game, how much is missing and what helps
+    func testTripwireCases() throws {
+        var w = Tripwire(["state": "bad", "checked": 5, "games": 32])      // a PC before v5.2.4
+        XCTAssertTrue(w.alarm); XCTAssertTrue(w.cases.isEmpty && w.actions.isEmpty && !w.auto)
+        let text = #"""
+        {"state": "bad", "missing": 211, "wait_minutes": 136, "auto": {"restart": true, "catch_up": true}, "unknown": ["Tool"], "actions": ["tripwire_fix"],
+         "cases": [{"appid": 1492610, "name": "Moonshot", "running": false, "app": 1566, "steam": 1355, "missing": 211, "stopped": 100, "why": "outage",
+                    "outage": [90, 200], "tries": 0, "can_fix": true, "next": "auto"},
+                   {"appid": 2, "name": "B", "running": true, "outage": null, "tries": 2, "can_fix": true, "next": "gave_up"}],
+         "fixed": [{"appid": 3, "name": "C", "minutes": 40, "at": 7, "restart": true, "ok": true}]}
+        """#
+        w = Tripwire(try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? JSON))
+        XCTAssertEqual(w.cases.map(\.help), ["tw_help_ended", "tw_help_gave_up"])
+        XCTAssertEqual([w.cases[0].from, w.cases[0].to, w.cases[1].from], [90, 200, 0])
+        XCTAssertTrue(w.auto && w.fixed[0].ok); XCTAssertEqual(w.unknown, ["Tool"])
+        L10n.setUp(preferred: ["de"])
+        XCTAssertTrue(tripwireText(w).hasPrefix("Bei Steam fehlen 3"))
+        L10n.setUp(preferred: ["en"])
     }
 }

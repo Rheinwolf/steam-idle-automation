@@ -247,7 +247,7 @@ final class API: @unchecked Sendable {
 
     private static func facts() async -> JSON {
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        let (name, kind, system) = await MainActor.run { (PhoneName.now(), PhoneName.model, UIDevice.current.systemName) }
+        let (name, kind, system) = await MainActor.run { (PhoneName.now(), PhoneName.shown(Store.shared.loadPrefs(), PhoneName.model), UIDevice.current.systemName) }
         return ["name": name, "model": kind, "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version]
     }
 

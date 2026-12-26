@@ -115,7 +115,13 @@ O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quand
 
 - **Percebe sozinho:** a cada 10 minutos o aplicativo pergunta à Steam pelas horas dela. Ele avisa quando nada é somado por duas horas com jogos em execução, quando alguns jogos ficam sem tempo ou quando a diferença para a Steam passa de 3 horas. O aviso vai para o registro, o PC e o celular, e depois vem o fim do alarme.
 - **Quase sem alarmes falsos:** a Steam costuma atualizar com atraso. Por isso só conta o tempo real de execução, são necessárias várias verificações seguidas, uma pausa, um PC suspenso ou a falta de resposta da Steam reiniciam a espera, e o aplicativo aprende o atraso habitual da Steam.
-- **Você decide:** todos os limites estão nas configurações, em “Alarme”. Se quiser, o aplicativo reinicia uma vez um jogo parado. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
+- **Você decide:** todos os limites estão nas configurações, em “Alarme”. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
+
+### Alarme: quanto falta, por quê e como resolver (5.2.4)
+
+- **Chega de “algo está errado”:** o alarme informa cada jogo afetado, com as horas no aplicativo, as horas na Steam, a diferença entre elas e o momento desde o qual a Steam não conta mais. Abaixo está a causa provável, por exemplo uma queda de internet com os horários, no PC e no celular.
+- **Reparar com um toque:** “Reiniciar o jogo” encerra o jogo, inicia de novo e recupera o tempo que falta. Com “Reparar automaticamente”, o aplicativo faz isso sozinho, no máximo duas vezes por jogo; depois diz o que mais ajuda. As duas coisas podem ser desativadas, e a página mostra o que foi reparado e se a Steam voltou a contar.
+- **Alarme mais cedo:** uma atualização do aplicativo não faz mais a espera começar do zero. Em um jogo já encerrado, 30 minutos faltando bastam para um aviso, em vez de três horas. Os dois limites estão nas configurações.
 
 ## Queda da internet: continuar e comparar depois (4.8.9)
 

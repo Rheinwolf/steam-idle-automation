@@ -15,6 +15,22 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Tú decides qué puede hacer el nuevo:** solo mirar o controlar, cuánto vale el código QR y a cuántos móviles deja entrar. Nunca convierte a nadie en administrador; eso se hace después en la lista. Si el móvil que invita pierde sus derechos de administrador, su código QR deja de valer al instante.
 - **Qué hace falta:** esta versión en el PC y en el móvil administrador, además del buzón. El móvil nuevo necesita la versión 5.1.0 o posterior.
 
+## [5.2.5] – 2026-12-26
+
+### Añadido – App del móvil: Los teléfonos Android muestran su modelo
+- **«Galaxy S24 Ultra» en lugar de «SM-S928B»:** en la lista de teléfonos, un teléfono Android aparece ahora por sí solo con el nombre de modelo con el que se vende. La aplicación incluye más de 12 000 teléfonos y tabletas de la lista pública de Google; no se consulta nada en línea.
+- **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
+- **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
+- **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
+- **Dos textos vuelven a tener sitio:** en el iPhone ya no se corta el título «Internet y direcciones IP», y en los ajustes de Android el nombre del PC ya no aparece letra por letra.
+
+## [5.2.4] – 2026-12-26
+
+### Añadido – Alarma: cuánto falta, por qué y cómo arreglarlo
+- **Se acabó el «algo va mal»:** la alarma nombra cada juego afectado, con las horas en la aplicación, las horas en Steam, la diferencia entre ambas y el momento desde el que Steam ya no cuenta. Debajo aparece la causa probable, por ejemplo un corte de internet con sus horas, en el PC y en el móvil.
+- **Reparar con un toque:** «Reiniciar el juego» cierra el juego, lo vuelve a iniciar y recupera el tiempo que falta. Con «Reparar automáticamente», la aplicación lo hace sola, como mucho dos veces por juego; después dice qué más puede ayudar. Ambas cosas se pueden desactivar, y la página muestra qué se reparó y si Steam vuelve a contar.
+- **Alarma más temprana:** una actualización de la aplicación ya no hace empezar la espera desde cero. En un juego ya terminado bastan 30 minutos de menos para un aviso, en lugar de tres horas. Ambos límites están en los ajustes.
+
 ## [5.2.3] – 2026-12-26
 
 ### Añadido – Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP

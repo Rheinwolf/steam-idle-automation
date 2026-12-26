@@ -460,6 +460,8 @@ steam-idle serve playtime
 | 5.2.1 | App de celular: O log não para mais no meio do carregamento | ✅ |
 | 5.2.2 | Caçador de ranking: contagens simples, uma segunda meta e o total em dias | ✅ |
 | 5.2.3 | Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP | ✅ |
+| 5.2.4 | Alarme: quanto falta, por quê e como resolver | ✅ |
+| 5.2.5 | App de celular: Celulares Android mostram o modelo | ✅ |
 | 5.2.6 | Um celular pode conectar outro celular | ✅ |
 
 ## Comunidade

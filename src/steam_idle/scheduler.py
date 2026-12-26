@@ -1245,6 +1245,25 @@ class Scheduler:
                     self.completed[appid] = max(0.0, self.completed[appid] - gone / 60)
         self._notify()
 
+    def correct(self, minutes: Mapping[int, int]) -> None:
+        """These games have so many minutes, says Steam (v5.2.4): count from there and run on until the target."""
+        with self._lock:
+            self.pending = [replace(g, playtime_minutes=minutes[g.appid]) if g.appid in minutes else g for g in self.pending]
+            for job in self.jobs:
+                appid = job.game.appid
+                if appid not in minutes:
+                    continue
+                before = minutes[appid] - int(job.elapsed() // 60)
+                job.game = replace(job.game, playtime_minutes=before)
+                if self.mode == MODE_IDLE and self.fixed_seconds is None:
+                    self._owed.add(appid)
+                if before < 0 and appid not in self._requeue:   # below zero means "unknown" elsewhere: begin a new run
+                    self._requeue.add(appid)
+                    job.request_stop()
+            self.completed.update({a: m / 60 for a, m in minutes.items() if a in self.completed})
+        self._wake.set()
+        self._notify()
+
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 

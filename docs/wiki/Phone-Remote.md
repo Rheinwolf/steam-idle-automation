@@ -113,6 +113,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Which device has which IP:** the same page lists the addresses of the PC and of your phones: home network, mobile network, VPN, and the address the internet sees with its country. A tap copies one. The address on the internet comes from Cloudflare; you can switch that off.
 - **Cloudflare stays Cloudflare:** the phone app sometimes said “home network” although it was connected through Cloudflare. It took “not known yet” for “at home”. Now it shows the way the last answer really took, and nothing as long as there was none.
 
+### Tripwire: how much is missing, why, and how to fix it (5.2.4)
+
+- **No more “something is wrong”:** the tripwire names every game that is affected, with the hours in the app, the hours at Steam, the offset between them and the time since when Steam no longer counts. Below it stands the probable cause, for example an internet outage with its times, on the PC and on the phone.
+- **Repair with one tap:** “Restart the game” ends the game, starts it again and makes up the missing time. With “Repair by itself” the app does that alone, at most twice per game; then it says what else helps. Both can be switched off, and the page shows what was repaired and whether Steam counts again.
+- **Earlier alarm:** an update of the app no longer starts the waiting all over again. For a game that has already ended, 30 missing minutes are enough for an alarm instead of three hours. Both limits are in the settings.
+
 ## The Android app updates itself (4.9.0)
 
 - **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
@@ -141,6 +147,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.
 - **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
 - **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
+
+### Android phones show their model (5.2.5)
+
+- **“Galaxy S24 Ultra” instead of “SM-S928B”:** in the list of phones, an Android phone now appears by itself under the model name it is sold as. The app brings more than 12,000 phones and tablets from Google's public device list along, nothing is looked up online.
+- **You decide:** *App settings → Name of this device* offers the model (recommended), the name from the Android settings or one of your own. A name given on the PC comes first.
+- **Maker in front, if you like:** a new switch turns “Pixel 8” into “Google Pixel 8” and “iPhone 17 Pro” into “Apple iPhone 17 Pro”. It is there on Android and on the iPhone, and off at first.
+- **No pairing again:** phones that are already paired report it the next time they reach the PC. From now on they also report a new name or a new Android version.
 
 ## Messenger between PC and phones, end-to-end encrypted (4.9.6)
 

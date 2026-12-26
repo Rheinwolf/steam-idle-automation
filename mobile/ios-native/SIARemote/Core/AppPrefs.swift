@@ -19,6 +19,8 @@ struct AppPrefs: Codable, Equatable {
     var nameFrom = "auto"
     var nameOwn = ""
     var nameSettings = ""
+    /// "Apple" in front of the model (v5.2.5)
+    var nameMaker = false
 
     // ---- design: basic ----
     /// `auto` (Liquid Glass on iOS 26, frosted glass before) · `glass` · `material` · `solid`
@@ -132,7 +134,7 @@ struct AppPrefs: Codable, Equatable {
         hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
         road = v(.road, d.road); if !["home", "only"].contains(road) { road = "auto" }
         nameFrom = v(.nameFrom, d.nameFrom); if !PhoneName.ways.contains(nameFrom) { nameFrom = "auto" }
-        nameOwn = PhoneName.clean(v(.nameOwn, d.nameOwn)); nameSettings = PhoneName.clean(v(.nameSettings, d.nameSettings))
+        nameOwn = PhoneName.clean(v(.nameOwn, d.nameOwn)); nameSettings = PhoneName.clean(v(.nameSettings, d.nameSettings)); nameMaker = v(.nameMaker, d.nameMaker)
         look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
         accent = v(.accent, d.accent); background = v(.background, d.background); scheme = v(.scheme, d.scheme)
         haptics = v(.haptics, d.haptics); interactiveGlass = v(.interactiveGlass, d.interactiveGlass)
@@ -176,7 +178,7 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = (netSeen, netRead, netIpAsk, netIpShare), name = (nameFrom, nameOwn, nameSettings), lines = (logLines, logSource, logEvery)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = (netSeen, netRead, netIpAsk, netIpShare), name = (nameFrom, nameOwn, nameSettings, nameMaker), lines = (logLines, logSource, logEvery)
         let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
@@ -184,7 +186,7 @@ struct AppPrefs: Codable, Equatable {
         (pingBoth, pingDir, pingPeriod, pingId) = history
         (netSeen, netRead, netIpAsk, netIpShare) = seen
         (logLines, logSource, logEvery) = lines
-        (nameFrom, nameOwn, nameSettings) = name
+        (nameFrom, nameOwn, nameSettings, nameMaker) = name
         (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade) = chat
     }
 

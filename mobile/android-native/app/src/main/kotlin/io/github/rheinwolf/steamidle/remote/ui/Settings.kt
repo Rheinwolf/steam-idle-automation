@@ -22,6 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +44,7 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.mayNotify
@@ -85,6 +87,19 @@ fun PcsPage(m: AppModel, padding: PaddingValues) {
 fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val p = m.prefs
     fun put(new: Prefs) = m.set(new)
+    var naming by remember { mutableStateOf(false) }
+    var system by remember { mutableStateOf(ThisPhone.system) }
+    val phone = if (p.nameMaker) ThisPhone.full else ThisPhone.model
+    LifecycleResumeEffect(Unit) { system = ThisPhone.system; onPauseOrDispose { } } // back from Android's own settings
+    if (naming) {
+        var name by remember { mutableStateOf(p.nameOwn) }
+        AlertDialog(
+            onDismissRequest = { naming = false }, title = { Text(t("name_own")) },
+            text = { OutlinedTextField(name, { name = it.take(ThisPhone.LIMIT) }, placeholder = { Text(phone) }, singleLine = true) },
+            confirmButton = { TextButton({ naming = false; ThisPhone.clean(name).let { put(p.copy(nameFrom = if (it.isEmpty()) "model" else "own", nameOwn = it)) } }) { Text(t("fleet_rename")) } },
+            dismissButton = { TextButton({ naming = false }) { Text(t("cancel")) } },
+        )
+    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
         item {
             Rows(t("ios_look")) {
@@ -106,7 +121,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows(t("road_title")) {
                 note(t("road_hint"))
                 for (way in listOf("auto", "home", "only")) radio(t("road_$way"), p.road == way) { put(p.copy(road = way)) }
-                m.pcs.forEach { fact(it.name, t(if (it.relay == null) "road_none" else "road_ready")) }
+                m.pcs.forEach { about(it.name, t(if (it.relay == null) "road_none" else "road_ready")) }
             }
         }
         item {
@@ -119,6 +134,15 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 choice(t("term_new"), p.logEvery, logPaceChoices()) { put(p.copy(logEvery = it)) }
                 slider(t("ios_log_size"), p.logFontSize, 8f..18f, 0.5f, { hours(it.toDouble()) }) { put(p.copy(logFontSize = it)) }
                 switch(t("term_wrap"), p.termWrap) { put(p.copy(termWrap = it)) }
+            }
+        }
+        item {
+            Rows(t("name_title")) {
+                note(t("name_hint"))
+                radio("${t("name_model")}: $phone ${t("ios_recommended")}", p.nameFrom == "model") { put(p.copy(nameFrom = "model")) }
+                radio("${t("name_sys")}: ${system.ifEmpty { t("name_none") }}", p.nameFrom == "system") { put(p.copy(nameFrom = "system")) }
+                radio(t("name_own") + if (p.nameOwn.isEmpty()) "" else ": ${p.nameOwn}", p.nameFrom == "own") { naming = true }
+                switch(t("name_maker"), p.nameMaker, ThisPhone.full) { put(p.copy(nameMaker = it)) }
             }
         }
         if (m.pcs.size > 1 && p.overview) item {

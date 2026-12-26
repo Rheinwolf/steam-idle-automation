@@ -49,6 +49,7 @@ class FakeBridge:
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v5.0.4: the real timer in front of a pretend bang
         self.outage = "none"
+        self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
@@ -181,7 +182,20 @@ class FakeBridge:
                 "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False} for h, m, d in steps]}
 
     def _tripwire(self) -> dict:
-        return {"state": "ok", "checked": int(time.time()) - 540, "games": self.slots, "problems": [], "learned_minutes": 4}
+        """v5.2.4: with ``--tripwire bad`` Steam lost one game in an outage and is silent about a second one."""
+        now, start = int(time.time()), int(self.start)
+        moon = {"appid": 1492610, "name": "Moonshot - The Great Espionage", "kind": "diff", "running": False, "app": 1566, "steam": 1355, "missing": 211,
+                "stopped": start - 13500, "why": "outage", "outage": [start - 13560, start - 13409], "tries": 0, "can_fix": True, "next": "you"}
+        village = {"appid": 1455840, "name": "Dorfromantik", "kind": "stall", "running": True, "app": 640, "steam": 498, "missing": 142,
+                   "stopped": start - 142 * 60, "why": "one", "outage": None, "tries": 0, "can_fix": True, "next": "auto" if self.repairs else "you"}
+        cases = [c for c in (moon, village) if c["appid"] in self.silent]
+        fixed = [{"appid": c["appid"], "name": c["name"], "minutes": c["missing"], "at": now - 60, "restart": c["running"], "ok": False}
+                 for c in (moon, village) if c["appid"] in self.mended]
+        fixed.append({"appid": 413150, "name": "Stardew Valley", "minutes": 138, "at": start - 7200, "restart": True, "ok": True})
+        return {"state": "bad" if cases else "ok", "checked": now - 540, "games": self.slots, "problems": [c["appid"] for c in cases], "learned_minutes": 4,
+                "wait_minutes": 120, "missing": sum(c["missing"] for c in cases), "cases": cases, "unknown": ["American Truck Simulator Dedicated Server"],
+                "fixed": fixed, "auto": {"restart": self.repairs, "catch_up": self.repairs}, "tries": 2,
+                "actions": ["tripwire_fix", "tripwire_check", "tripwire_auto", "tripwire_ignore"]}
 
     def _boom(self) -> dict:
         """v5.0.4: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
@@ -310,6 +324,12 @@ class FakeBridge:
             if not body.get("encrypted"):
                 return {"ok": False, "error": "not encrypted"}
             self.login = "code" if action.endswith("start") else "idle"
+        elif action == "tripwire_auto":
+            self.repairs = body.get("value") is True
+        elif action in ("tripwire_fix", "tripwire_ignore"):
+            these = {body["appid"]} if body.get("appid") else set(self.silent)
+            self.mended |= these if action == "tripwire_fix" else set()
+            self.silent -= these
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
         elif action == "notify_test":
@@ -322,7 +342,7 @@ class FakeBridge:
             self.server.phones.set_role(body.get("value"), "admin")
         elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show
             return {"ok": True, "message": self.road.invite()}
-        elif action not in ("library_reload", "game_toggle", "push_test"):
+        elif action not in ("library_reload", "game_toggle", "push_test", "tripwire_check"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
 
@@ -394,6 +414,7 @@ def main() -> None:
     ap.add_argument("--tls", action="store_true", help="HTTPS with a fresh self-made certificate")
     ap.add_argument("--secret", default="test-pair-secret", help="pairing secret for certificate renewals")
     ap.add_argument("--signed-in", action="store_true", help="the PC is signed in to Steam")
+    ap.add_argument("--tripwire", choices=("ok", "bad"), default="ok", help="does Steam count the games?")
     ap.add_argument("--outage", choices=("none", "now", "good", "partly"), default="none", help="the PC was offline, and how that ended")
     ap.add_argument("--admin", action="store_true", help="every new phone is an admin, and there are made-up phones to manage")
     ap.add_argument("--relay", default="", help="address of a letter box (tests/fake_relay.py) for the way on the road")
@@ -401,6 +422,8 @@ def main() -> None:
     a = ap.parse_args()
     bridge = FakeBridge()
     bridge.signed_in, bridge.outage = a.signed_in, a.outage
+    if a.tripwire == "bad":
+        bridge.silent, bridge.repairs = {1492610, 1455840}, False
     from types import SimpleNamespace
     from steam_idle import chat_options
     from steam_idle.phones import Phones

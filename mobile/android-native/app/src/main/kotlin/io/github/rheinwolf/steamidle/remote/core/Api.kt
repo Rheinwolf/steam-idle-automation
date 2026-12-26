@@ -52,9 +52,6 @@ val IOException.passes: Boolean get() = when (this) {
     else -> true
 }
 
-/** How this phone introduces itself. */
-object ThisPhone { @Volatile var name: String = Build.MODEL.orEmpty() }
-
 private class Way(val far: Boolean, val until: Long)
 
 /**
@@ -79,6 +76,8 @@ class Api(
     companion object {
         /** `auto`, `home` (never through the mailbox) or `only` (never directly). */
         @Volatile var roadMode = "auto"
+        /** What the user chose about the way and the name of this phone. */
+        fun use(p: Prefs) { roadMode = p.road; ThisPhone.use(p) }
         private const val WAY_FOR = 60_000L
         private const val SEARCH_PAUSE = 60_000L
         private val ways = ConcurrentHashMap<String, Way>()
@@ -111,8 +110,10 @@ class Api(
         }
 
         /** What a new phone brings to the PC: the [key] it signs with from now on, and how it is shown there. */
-        private fun joining(key: String) = JSONObject().put("do", "join").put("secret", key).put("name", ThisPhone.name)
-            .put("model", Build.MODEL.orEmpty()).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
+        private fun joining(key: String) = facts().put("do", "join").put("secret", key)
+        private fun facts() = JSONObject().put("name", ThisPhone.name).put("model", ThisPhone.shown).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
+        /** The same as one line, to notice that something of it changed. */
+        fun line() = facts().let { f -> listOf("name", "model", "os", "app").joinToString("\n") { f.text(it) } }
 
         /** Pairs through the mailbox (v5.1.0): the PC lets this phone in with its own [key] and tells what it would have learned at home. */
         suspend fun join(invite: RelayWay, key: String): JSONObject {
@@ -193,12 +194,13 @@ class Api(
     /** `rename`, `role` or `remove` another phone, `leave` with this one. */
     suspend fun manage(what: String, id: String = "", vararg more: Pair<String, String>) { call("POST", "phones", body = JSONObject(mapOf("do" to what, "id" to id, *more))) }
 
-    /** Gets this phone a key of its own, and the way to the mailbox that belongs to it. [p] and [s]: what the PC just said. */
+    /** Gets this phone a key of its own, tells the PC when its name or Android changed (v5.2.5), and gets the way to the mailbox that belongs to it. [p] and [s]: what the PC just said. */
     suspend fun settle(p: Ping, s: Status) {
         var me = s.me
-        if (!pc.own && pc.encrypted && pc.key.isNotEmpty() && p.has("phones")) try {
+        val told = line(); val first = !pc.own
+        if ((first || pc.told != told) && pc.encrypted && pc.key.isNotEmpty() && p.has("phones")) try {
             val id = call("POST", "phones", body = joining(pc.key)).obj("phone").text("id")
-            if (id.isNotEmpty()) { learn { it.copy(phone = id) }; me = status().me }
+            if (id.isNotEmpty()) { learn { it.copy(phone = id, told = told) }; if (first) me = status().me }
         } catch (_: Refused) { } // the list is full: the shared code still works
         if (p.has("relay") && pc.encrypted && (!pc.own || me?.road != pc.road)) {
             val way = road()

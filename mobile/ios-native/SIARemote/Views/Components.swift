@@ -235,6 +235,19 @@ func fmtSpan(_ seconds: Int) -> String {
     return f.string(from: TimeInterval(max(60, seconds))) ?? "–"
 }
 
+/// Minutes as "26 h 6 min", never in days: such numbers are compared with each other.
+func fmtHM(_ minutes: Int) -> String {
+    let f = DateComponentsFormatter()
+    f.unitsStyle = .abbreviated; f.allowedUnits = [.hour, .minute]
+    return f.string(from: TimeInterval(max(0, minutes) * 60)) ?? "–"
+}
+
+/// Today only the time.
+func fmtMoment(_ unix: Int) -> String {
+    let at = Date(timeIntervalSince1970: TimeInterval(unix))
+    return Calendar.current.isDateInToday(at) ? at.formatted(date: .omitted, time: .shortened) : fmtWhen(unix)
+}
+
 func fmtWhen(_ unix: Int) -> String {
     Date(timeIntervalSince1970: TimeInterval(unix)).formatted(date: .abbreviated, time: .shortened)
 }

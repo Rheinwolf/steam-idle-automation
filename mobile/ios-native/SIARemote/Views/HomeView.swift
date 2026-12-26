@@ -124,7 +124,7 @@ func waitText(_ reason: String) -> String? {
 func tripwireText(_ w: Tripwire) -> String {
     switch w.state {
     case "ok": return t("d_tw_ok", w.games)
-    case "bad": return t("d_tw_bad")
+    case "bad": return w.missing > 0 ? t("tw_missing", fmtHM(w.missing)) : t("d_tw_bad")
     case "no_key": return t("d_tw_no_key")
     case "error": return t("d_tw_error")
     case "wait": return t("d_tw_wait")

@@ -22,8 +22,11 @@ enum PhoneName {
             if !generic(told) { return told }
             if !generic(heard) { return heard }
         }
-        return model
+        return shown(p, model)
     }
+
+    /// The model, with its maker in front if the user wants that (v5.2.5): "Apple iPhone 17 Pro".
+    static func shown(_ p: AppPrefs, _ model: String) -> String { p.nameMaker ? "Apple \(model)" : model }
 
     @MainActor static func now(_ p: AppPrefs = Store.shared.loadPrefs()) -> String { of(p, system: UIDevice.current.name, model: model) }
 

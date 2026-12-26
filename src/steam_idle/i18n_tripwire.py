@@ -4,6 +4,8 @@ One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 
+from .i18n_tripwire_help import ROWS as _HELP_ROWS
+
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 _ROWS = {
@@ -89,20 +91,6 @@ _ROWS = {
         "Avvisa anche quando torna tutto a posto", "Avisar também quando voltar ao normal", "Ook melden als alles weer klopt", "Powiadom też, gdy znów jest dobrze",
         "Сообщать и о том, что всё снова в порядке", "Повідомляти й тоді, коли все знову гаразд", "Düzeldiğinde de haber ver", "元に戻ったときも知らせる",
         "恢复正常时也提醒", "恢復正常時也提醒", "다시 정상이 되면 그것도 알림", "نبّهني أيضًا عند عودة كل شيء إلى طبيعته", "फिर ठीक होने पर भी बताएँ"),
-    "tw_action": (
-        "When single games get no playtime", "Wenn einzelne Spiele keine Spielzeit bekommen", "Si certains jeux ne reçoivent pas de temps", "Cuando algunos juegos no suman tiempo",
-        "Se singoli giochi non ricevono tempo", "Quando alguns jogos não recebem tempo", "Als losse spellen geen speeltijd krijgen", "Gdy pojedyncze gry nie dostają czasu",
-        "Если отдельные игры не получают время", "Якщо окремі ігри не отримують час", "Tek tek oyunlara süre eklenmezse", "一部のゲームだけ時間が増えないとき",
-        "当个别游戏没有增加时间时", "當個別遊戲沒有增加時間時", "일부 게임만 시간이 늘지 않을 때", "عندما لا تحصل ألعاب معينة على وقت", "जब कुछ गेम को समय न मिले"),
-    "tw_action_notify": (
-        "Only tell me (recommended)", "Nur melden (empfohlen)", "Seulement prévenir (recommandé)", "Solo avisar (recomendado)", "Avvisa soltanto (consigliato)", "Apenas avisar (recomendado)",
-        "Alleen melden (aanbevolen)", "Tylko powiadom (zalecane)", "Только сообщить (рекомендуется)", "Лише повідомити (рекомендовано)", "Yalnızca haber ver (önerilir)", "知らせるだけ（推奨）",
-        "仅提醒（推荐）", "僅提醒（建議）", "알리기만 함 (권장)", "التنبيه فقط (موصى به)", "केवल बताएँ (अनुशंसित)"),
-    "tw_action_restart": (
-        "Tell me and start these games again once", "Melden und diese Spiele einmal neu starten", "Prévenir et relancer ces jeux une fois", "Avisar y reiniciar esos juegos una vez",
-        "Avvisa e riavvia questi giochi una volta", "Avisar e reiniciar esses jogos uma vez", "Melden en deze spellen één keer herstarten", "Powiadom i raz uruchom te gry ponownie",
-        "Сообщить и один раз перезапустить эти игры", "Повідомити й один раз перезапустити ці ігри", "Haber ver ve bu oyunları bir kez yeniden başlat", "知らせて、そのゲームを一度だけ再起動する",
-        "提醒并将这些游戏重启一次", "提醒並將這些遊戲重新啟動一次", "알리고 해당 게임을 한 번 다시 시작", "التنبيه وإعادة تشغيل هذه الألعاب مرة واحدة", "बताएँ और इन गेम को एक बार फिर शुरू करें"),
     "tw_ignore": (
         "Never check these games (AppIDs, separated by commas)", "Diese Spiele nie prüfen (AppIDs, mit Komma getrennt)", "Ne jamais vérifier ces jeux (AppID séparés par des virgules)",
         "No comprobar nunca estos juegos (AppID separados por comas)", "Non controllare mai questi giochi (AppID separati da virgole)", "Nunca verificar estes jogos (AppIDs separados por vírgulas)",
@@ -144,11 +132,23 @@ _ROWS = {
         "Остання перевірка {time}: усе гаразд, запущено ігор: {games}.", "Son kontrol {time}: olağan dışı bir şey yok, {games} oyun çalışıyor.", "最終確認 {time}：異常なし、{games} 本が動作中。",
         "上次检查 {time}：无异常，{games} 个游戏在运行。", "上次檢查 {time}：無異常，{games} 個遊戲在執行。", "마지막 확인 {time}: 이상 없음, 게임 {games}개 실행 중.", "آخر فحص {time}: لا شيء غير عادي، {games} ألعاب تعمل.", "पिछली जाँच {time}: कुछ असामान्य नहीं, {games} गेम चल रहे हैं।"),
     "tw_state_bad": (
-        "Last check {time}: something is wrong with {count} games. Details are in the log.", "Letzte Prüfung {time}: Bei {count} Spielen stimmt etwas nicht. Einzelheiten stehen im Protokoll.", "Dernier contrôle {time} : problème avec {count} jeux. Détails dans le journal.",
-        "Última comprobación {time}: algo falla en {count} juegos. Detalles en el registro.", "Ultimo controllo {time}: qualcosa non va in {count} giochi. Dettagli nel registro.", "Última verificação {time}: há algo errado com {count} jogos. Detalhes no registro.",
-        "Laatste controle {time}: er klopt iets niet bij {count} spellen. Details staan in het logboek.", "Ostatnia kontrola {time}: coś jest nie tak, liczba gier: {count}. Szczegóły w dzienniku.", "Последняя проверка {time}: проблемы, игр: {count}. Подробности в журнале.",
-        "Остання перевірка {time}: проблеми, ігор: {count}. Подробиці в журналі.", "Son kontrol {time}: {count} oyunda bir sorun var. Ayrıntılar günlükte.", "最終確認 {time}：{count} 本に問題があります。詳細はログをご覧ください。",
-        "上次检查 {time}：{count} 个游戏有问题。详情见日志。", "上次檢查 {time}：{count} 個遊戲有問題。詳情見記錄。", "마지막 확인 {time}: 게임 {count}개에 문제가 있습니다. 자세한 내용은 로그를 보세요.", "آخر فحص {time}: هناك مشكلة في {count} ألعاب. التفاصيل في السجل.", "पिछली जाँच {time}: {count} गेम में कुछ गड़बड़ है। विवरण लॉग में है।"),
+        "Last check {time}: something is wrong with {count} games.",
+        "Letzte Prüfung {time}: Bei {count} Spielen stimmt etwas nicht.",
+        "Dernier contrôle {time} : problème avec {count} jeux.",
+        "Última comprobación {time}: algo falla en {count} juegos.",
+        "Ultimo controllo {time}: qualcosa non va in {count} giochi.",
+        "Última verificação {time}: há algo errado com {count} jogos.",
+        "Laatste controle {time}: er klopt iets niet bij {count} spellen.",
+        "Ostatnia kontrola {time}: coś jest nie tak, liczba gier: {count}.",
+        "Последняя проверка {time}: проблемы, игр: {count}.",
+        "Остання перевірка {time}: проблеми, ігор: {count}.",
+        "Son kontrol {time}: {count} oyunda bir sorun var.",
+        "最終確認 {time}：{count} 本に問題があります。",
+        "上次检查 {time}：{count} 个游戏有问题。",
+        "上次檢查 {time}：{count} 個遊戲有問題。",
+        "마지막 확인 {time}: 게임 {count}개에 문제가 있습니다.",
+        "آخر فحص {time}: هناك مشكلة في {count} ألعاب.",
+        "पिछली जाँच {time}: {count} गेम में कुछ गड़बड़ है।"),
     "tw_learned": (
         "Longest normal delay of Steam so far: {minutes} minutes.", "Längste normale Verspätung von Steam bisher: {minutes} Minuten.", "Plus long retard normal de Steam jusqu'ici : {minutes} minutes.",
         "Mayor retraso normal de Steam hasta ahora: {minutes} minutos.", "Ritardo normale più lungo di Steam finora: {minutes} minuti.", "Maior atraso normal da Steam até agora: {minutes} minutos.",
@@ -196,6 +196,7 @@ _ROWS = {
     "tw_msg_restart": (
         "Starting again: {names}.", "Wird neu gestartet: {names}.", "Relance : {names}.", "Reiniciando: {names}.", "Riavvio: {names}.", "Reiniciando: {names}.", "Wordt opnieuw gestart: {names}.", "Ponowne uruchamianie: {names}.",
         "Перезапуск: {names}.", "Перезапуск: {names}.", "Yeniden başlatılıyor: {names}.", "再起動します：{names}。", "正在重新启动：{names}。", "正在重新啟動：{names}。", "다시 시작 중: {names}.", "تجري إعادة التشغيل: {names}.", "फिर शुरू हो रहे हैं: {names}।"),
+    **_HELP_ROWS,           # v5.2.4
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}

@@ -113,6 +113,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Quale dispositivo ha quale IP:** la stessa pagina elenca gli indirizzi del PC e dei tuoi telefoni: rete di casa, rete mobile, VPN e l'indirizzo visto da internet con il suo paese. Un tocco lo copia. L'indirizzo su internet viene da Cloudflare; si può disattivare.
 - **Cloudflare resta Cloudflare:** l'app del telefono diceva a volte «rete di casa» anche se era collegata tramite Cloudflare. Scambiava «non ancora noto» per «a casa». Ora mostra la via presa davvero dall'ultima risposta, e nulla finché non ce n'è una.
 
+### Allarme: quanto manca, perché e come rimediare (5.2.4)
+
+- **Basta con «qualcosa non va»:** l'allarme nomina ogni gioco interessato, con le ore nell'app, le ore su Steam, lo scarto tra le due e il momento da cui Steam non conta più. Sotto c'è la causa probabile, per esempio un'interruzione di internet con gli orari, sul PC e sul telefono.
+- **Riparare con un tocco:** «Riavvia il gioco» chiude il gioco, lo riavvia e recupera il tempo mancante. Con «Ripara da sola» l'app lo fa da sola, al massimo due volte per gioco; poi dice cos'altro può aiutare. Entrambe le cose si possono disattivare, e la pagina mostra che cosa è stato riparato e se Steam conta di nuovo.
+- **Allarme anticipato:** un aggiornamento dell'app non fa più ripartire l'attesa da capo. Per un gioco già terminato bastano 30 minuti mancanti per un avviso invece di tre ore. Entrambi i limiti sono nelle impostazioni.
+
 ## L'app Android si aggiorna da sola (4.9.0)
 
 - **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.
@@ -141,6 +147,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Basta con l'«iPhone» senza nome:** il PC ora mostra da solo il modello esatto, per esempio «iPhone 17 Pro». I telefoni già associati lo comunicano al prossimo contatto con il PC, senza associarli di nuovo.
 - **Il nome dalle Impostazioni dell'iPhone:** Apple lo nasconde alle app. L'app Comandi Rapidi può leggerlo e passarlo: *Impostazioni → Nome di questo dispositivo* nell'app per telefono mostra i quattro passaggi. Con un'automazione resta aggiornato da solo.
 - **Oppure un nome tuo:** nello stesso punto puoi scriverne uno o mostrare sempre il modello. Un nome dato sul PC ha la precedenza.
+
+### I telefoni Android mostrano il loro modello (5.2.5)
+
+- **«Galaxy S24 Ultra» invece di «SM-S928B»:** nell'elenco dei telefoni, un telefono Android compare ora da solo con il nome del modello con cui è venduto. L'app contiene oltre 12.000 telefoni e tablet dell'elenco pubblico di Google, non cerca nulla online.
+- **Decidi tu:** *Impostazioni dell'app → Nome di questo dispositivo* offre il modello (consigliato), il nome dalle impostazioni di Android o uno tuo. Un nome dato sul PC ha la precedenza.
+- **Con il produttore, se vuoi:** un nuovo interruttore trasforma «Pixel 8» in «Google Pixel 8» e «iPhone 17 Pro» in «Apple iPhone 17 Pro». C'è su Android e su iPhone, all'inizio è disattivato.
+- **Nessun nuovo abbinamento:** i telefoni già abbinati lo comunicano la prossima volta che raggiungono il PC. D'ora in poi comunicano anche un nuovo nome o una nuova versione di Android.
 
 ## Messenger tra PC e telefoni, cifrato end-to-end (4.9.6)
 

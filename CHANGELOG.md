@@ -15,6 +15,22 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **You decide what the new one may do:** look only or control, how long the QR code is valid and how many phones it lets in. It never makes an admin; you do that afterwards in the list. If the inviting phone loses its admin rights, its QR code is void at once.
 - **What it needs:** this version on the PC and on the admin phone, and the mailbox. The new phone needs version 5.1.0 or later.
 
+## [5.2.5] – 2026-12-26
+
+### Added – Phone app: Android phones show their model
+- **“Galaxy S24 Ultra” instead of “SM-S928B”:** in the list of phones, an Android phone now appears by itself under the model name it is sold as. The app brings more than 12,000 phones and tablets from Google's public device list along, nothing is looked up online.
+- **You decide:** *App settings → Name of this device* offers the model (recommended), the name from the Android settings or one of your own. A name given on the PC comes first.
+- **Maker in front, if you like:** a new switch turns “Pixel 8” into “Google Pixel 8” and “iPhone 17 Pro” into “Apple iPhone 17 Pro”. It is there on Android and on the iPhone, and off at first.
+- **No pairing again:** phones that are already paired report it the next time they reach the PC. From now on they also report a new name or a new Android version.
+- **Two texts have room again:** on the iPhone the title “Internet and IP addresses” is no longer cut off, and in the Android settings the name of the PC no longer stands one letter per line.
+
+## [5.2.4] – 2026-12-26
+
+### Added – Tripwire: how much is missing, why, and how to fix it
+- **No more “something is wrong”:** the tripwire names every game that is affected, with the hours in the app, the hours at Steam, the offset between them and the time since when Steam no longer counts. Below it stands the probable cause, for example an internet outage with its times, on the PC and on the phone.
+- **Repair with one tap:** “Restart the game” ends the game, starts it again and makes up the missing time. With “Repair by itself” the app does that alone, at most twice per game; then it says what else helps. Both can be switched off, and the page shows what was repaired and whether Steam counts again.
+- **Earlier alarm:** an update of the app no longer starts the waiting all over again. For a game that has already ended, 30 missing minutes are enough for an alarm instead of three hours. Both limits are in the settings.
+
 ## [5.2.3] – 2026-12-26
 
 ### Added – Tick off internet outages, look them up later, and see all IP addresses

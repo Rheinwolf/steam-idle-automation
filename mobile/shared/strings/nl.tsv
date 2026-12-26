@@ -624,6 +624,7 @@ name_title	Naam van dit apparaat
 name_auto	Automatisch: naam uit Instellingen, anders het model
 name_model	Altijd het model
 name_own	Eigen naam
+name_maker	Fabrikant vóór het model tonen
 name_hint	Zo staat dit apparaat in de lijst op de pc. Een naam die op de pc is gegeven, gaat voor.
 name_sys	Naam uit Instellingen
 name_none	nog onbekend
@@ -703,6 +704,35 @@ rv_rp_none	Steam geeft geen Replay voor dit jaar. Er is er geen, of Steam laat h
 rv_rp_network	Steam is nu niet bereikbaar. Probeer het later opnieuw.
 rv_rp_changed	Steam antwoordde op een manier die de app niet begrijpt. De knop hieronder opent de pagina van Steam.
 rv_rp_open	Steam Replay openen
+tw_missing	Bij Steam ontbreekt %s
+tw_count_app	In de app
+tw_count_steam	Bij Steam
+tw_offset	Verschil
+tw_since	Steam telt niet meer sinds
+tw_why	Waarschijnlijke oorzaak
+tw_why_outage	Het internet was weg van %1$s tot %2$s. Het spel draaide door, maar bereikt Steam sindsdien waarschijnlijk niet meer.
+tw_why_one	Steam telt de andere spellen, maar dit niet. Waarschijnlijk is de verbinding met Steam verbroken.
+tw_why_all	Steam telt geen van de draaiende spellen. Of Steam is erg laat, of Steam op de pc heeft geen verbinding.
+tw_why_ahead	Steam heeft meer dan de app toont. Er is niets kwijt, de bibliotheek moet alleen opnieuw worden geladen.
+tw_what	Wat helpt
+tw_help_auto	De app sluit het spel, start het opnieuw en haalt de ontbrekende tijd in. Dat gaat vanzelf.
+tw_help_you	Sluit het spel en start het één keer opnieuw. De knop doet dat en haalt de ontbrekende tijd in.
+tw_help_ended	Het spel is al klaar. De app kan het nog eens precies zo lang laten draaien als er tijd ontbreekt.
+tw_help_tried	%1$s× gerepareerd. Nu wacht de app op de volgende melding van Steam, dat kan tot %2$s duren.
+tw_help_gave_up	%s pogingen hielpen niet. Sluit Steam op de pc helemaal af, start het opnieuw en probeer het hier nog eens.
+tw_fix	Spel herstarten
+tw_fix_ended	Tijd inhalen
+tw_fix_all	Alles repareren
+tw_never	Dit spel nooit controleren
+tw_auto	Vanzelf repareren
+tw_fixed	Onlangs gerepareerd
+tw_fixed_restart	herstart
+tw_fixed_time	haalt %s in
+tw_fixed_ok	Steam telt weer
+tw_fixed_wait	wacht op Steam
+tw_unknown	Niet te controleren, Steam geeft geen getal: %s
+tw_wait_hint	Steam meldt laat en in sprongen. Daarom komt een alarm pas na %s zonder nieuwe minuut.
+tw_check	Nu controleren
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder

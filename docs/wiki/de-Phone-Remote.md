@@ -113,6 +113,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Welches Gerät hat welche IP:** Dieselbe Seite nennt die Adressen des PCs und deiner Handys: Heimnetz, Mobilfunk, VPN und die Adresse, die das Internet sieht, mit Land. Antippen kopiert. Die Adresse im Internet kommt von Cloudflare; das lässt sich abschalten.
 - **Cloudflare bleibt Cloudflare:** Die Handy-App zeigte manchmal „Heimnetz“, obwohl sie über Cloudflare verbunden war. Sie hielt „noch nicht bekannt“ für „zu Hause“. Jetzt zeigt sie den Weg, den die letzte Antwort wirklich genommen hat, und gar nichts, solange es noch keine gab.
 
+### Stolperdraht: wie viel fehlt, warum, und was hilft (5.2.4)
+
+- **Schluss mit „irgendwas stimmt nicht“:** Der Stolperdraht nennt jedes betroffene Spiel, mit den Stunden in der App, den Stunden bei Steam, dem Versatz dazwischen und dem Zeitpunkt, seit dem Steam nicht mehr zählt. Darunter steht die wahrscheinliche Ursache, zum Beispiel ein Internet-Ausfall mit Uhrzeit, am PC und am Handy.
+- **Reparieren mit einem Tipp:** „Spiel neu starten“ beendet das Spiel, startet es neu und holt die fehlende Zeit nach. Mit „Von selbst reparieren“ macht die App das allein, höchstens zweimal je Spiel; danach sagt sie, was sonst noch hilft. Beides lässt sich abschalten, und die Seite zeigt, was repariert wurde und ob Steam wieder zählt.
+- **Früher Alarm:** Ein Update der App lässt das Warten nicht mehr von vorn beginnen. Bei einem schon beendeten Spiel reichen 30 fehlende Minuten für eine Meldung statt drei Stunden. Beide Grenzen stehen in den Einstellungen.
+
 ## Die Android-App aktualisiert sich selbst (4.9.0)
 
 - **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.
@@ -141,6 +147,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
 - **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
 - **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
+
+### Android-Handys zeigen ihr Modell (5.2.5)
+
+- **„Galaxy S24 Ultra“ statt „SM-S928B“:** Ein Android-Handy steht in der Handy-Liste jetzt von selbst unter dem Modellnamen, unter dem es verkauft wird. Die App bringt dafür über 12.000 Handys und Tablets aus Googles öffentlicher Geräteliste mit, online nachgeschlagen wird nichts.
+- **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
+- **Auf Wunsch mit Hersteller:** Ein neuer Schalter macht aus „Pixel 8“ ein „Google Pixel 8“ und aus „iPhone 17 Pro“ ein „Apple iPhone 17 Pro“. Es gibt ihn auf Android und auf dem iPhone, anfangs ist er aus.
+- **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
 
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 

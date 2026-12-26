@@ -10,6 +10,12 @@
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
+## [5.2.4] – 2026-12-26
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +10 (`tests/test_tripwire.py`)
+
 ## [5.2.3] – 2026-12-26
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

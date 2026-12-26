@@ -115,7 +115,13 @@ Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece d
 
 - **Se ne accorge da sola:** ogni 10 minuti l'app chiede a Steam le sue ore. Avvisa se per due ore non si aggiunge nulla con i giochi attivi, se singoli giochi restano a secco o se la differenza con Steam supera le 3 ore. Il messaggio arriva nel registro, sul PC e sul telefono, poi segue il cessato allarme.
 - **Quasi nessun falso allarme:** Steam spesso aggiorna in ritardo. Perciò conta solo il vero tempo di esecuzione, servono più controlli sospetti di fila, una pausa, un PC in sospensione o le mancate risposte di Steam fanno ripartire l'attesa, e l'app impara quanto tarda di solito Steam.
-- **Decidi tu:** tutti i limiti sono nelle impostazioni sotto «Allarme». Se vuoi, l'app riavvia una volta un gioco muto. Serve la chiave Steam Web API; i giochi in prestito dalla famiglia non si possono controllare.
+- **Decidi tu:** tutti i limiti sono nelle impostazioni sotto «Allarme». Serve la chiave Steam Web API; i giochi in prestito dalla famiglia non si possono controllare.
+
+### Allarme: quanto manca, perché e come rimediare (5.2.4)
+
+- **Basta con «qualcosa non va»:** l'allarme nomina ogni gioco interessato, con le ore nell'app, le ore su Steam, lo scarto tra le due e il momento da cui Steam non conta più. Sotto c'è la causa probabile, per esempio un'interruzione di internet con gli orari, sul PC e sul telefono.
+- **Riparare con un tocco:** «Riavvia il gioco» chiude il gioco, lo riavvia e recupera il tempo mancante. Con «Ripara da sola» l'app lo fa da sola, al massimo due volte per gioco; poi dice cos'altro può aiutare. Entrambe le cose si possono disattivare, e la pagina mostra che cosa è stato riparato e se Steam conta di nuovo.
+- **Allarme anticipato:** un aggiornamento dell'app non fa più ripartire l'attesa da capo. Per un gioco già terminato bastano 30 minuti mancanti per un avviso invece di tre ore. Entrambi i limiti sono nelle impostazioni.
 
 ## Internet assente: continuare, poi confrontare (4.8.9)
 

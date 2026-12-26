@@ -15,6 +15,22 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Jij bepaalt wat de nieuwe mag:** alleen kijken of bedienen, hoelang de QR-code geldt en hoeveel telefoons hij binnenlaat. Hij maakt nooit iemand beheerder; dat doe je daarna in de lijst. Verliest de uitnodigende telefoon haar beheerdersrechten, dan is haar QR-code meteen ongeldig.
 - **Wat je nodig hebt:** deze versie op de pc en op de beheerderstelefoon, plus de postbus. De nieuwe telefoon heeft versie 5.1.0 of nieuwer nodig.
 
+## [5.2.5] – 2026-12-26
+
+### Toegevoegd – Telefoon-app: Android-telefoons tonen hun model
+- **“Galaxy S24 Ultra” in plaats van “SM-S928B”:** in de lijst met telefoons staat een Android-telefoon nu vanzelf onder de modelnaam waaronder hij wordt verkocht. De app brengt daarvoor meer dan 12.000 telefoons en tablets uit de openbare lijst van Google mee, er wordt niets online opgezocht.
+- **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
+- **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
+- **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
+- **Twee teksten hebben weer ruimte:** op de iPhone wordt de titel “Internet en IP-adressen” niet meer afgekapt, en in de Android-instellingen staat de naam van de pc niet meer letter voor letter onder elkaar.
+
+## [5.2.4] – 2026-12-26
+
+### Toegevoegd – Struikeldraad: hoeveel er ontbreekt, waarom, en wat helpt
+- **Geen “er klopt iets niet” meer:** de struikeldraad noemt elk getroffen spel, met de uren in de app, de uren bij Steam, het verschil ertussen en het moment sinds wanneer Steam niet meer telt. Daaronder staat de waarschijnlijke oorzaak, bijvoorbeeld een internetstoring met tijden, op de pc en op de telefoon.
+- **Repareren met één tik:** “Spel herstarten” sluit het spel af, start het opnieuw en haalt de ontbrekende tijd in. Met “Vanzelf repareren” doet de app dat alleen, hooguit twee keer per spel; daarna zegt ze wat er nog meer helpt. Beide kun je uitzetten, en de pagina toont wat er gerepareerd is en of Steam weer telt.
+- **Eerder alarm:** een update van de app laat het wachten niet meer opnieuw beginnen. Bij een al beëindigd spel zijn 30 ontbrekende minuten genoeg voor een melding in plaats van drie uur. Beide grenzen staan in de instellingen.
+
 ## [5.2.3] – 2026-12-26
 
 ### Toegevoegd – Internetstoringen afvinken, later terugkijken en alle IP-adressen zien

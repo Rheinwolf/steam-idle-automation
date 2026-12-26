@@ -40,6 +40,7 @@ import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.YearReview
 import io.github.rheinwolf.steamidle.remote.core.hex
@@ -79,6 +80,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.util.Locale
+import io.github.rheinwolf.steamidle.remote.ui.tripwire
+import io.github.rheinwolf.steamidle.remote.ui.tripwireHelp
+import io.github.rheinwolf.steamidle.remote.ui.tripwireWhy
 
 /** The rules of the app without a PC. The fixtures are the ones the PC program is tested with too. */
 @RunWith(RobolectricTestRunner::class)
@@ -109,6 +113,29 @@ class CoreTest {
         for (bad in listOf(ask.copyOf().also { it[40] = (it[40] + 1).toByte() }, ask.copyOf(20)))
             assertEquals("key", assertThrows(RelayError::class.java) { Letter.open(keys.up, bad, Letter.ask) }.code)
         assertThrows(RelayError::class.java) { Letter.open(keys.down, answer, Letter.replyTo(answer)) } // belongs to another letter
+    }
+
+    /** v5.2.5: the PC lists the model as it is sold, not the number behind it. */
+    @Test fun whatThisPhoneIsCalled() {
+        val file = File("src/main/assets/phones.txt")
+        fun find(number: String, device: String = "x") = file.useLines { ThisPhone.find(it, number, device) }
+        for ((number, name) in listOf("SM-S928B" to "Galaxy S24 Ultra", "CPH2581" to "OnePlus 12", "2311DRK48G" to "POCO X6 Pro 5G", "XQ-DQ54" to "Xperia 1 V", "FP5" to "Fairphone 5 5G")) assertEquals(name, find(number))
+        assertNull(find("Pixel 8")); assertEquals("Pixel 8", ThisPhone.model("Pixel 8", "shiba")) // Google's phones already say it themselves
+        assertEquals("Galaxy S24 Ultra", ThisPhone.model("SM-S928B", "e3q")); assertEquals("XY-1", ThisPhone.model("XY-1", "x")); assertEquals("Android", ThisPhone.model("", ""))
+        val shared = "One\tA1/left\tB\nTwo\tA1/right".split('\n').asSequence()
+        assertEquals(listOf("One", "Two", null), listOf("left", "right", "up").map { ThisPhone.find(shared, "A1", it) })
+        val seen = HashSet<String>() // no number twice, otherwise the first line would win by chance
+        file.forEachLine { l -> val parts = l.split('\t'); assertTrue(l, parts.size > 1 && parts.none { it.isBlank() }); parts.drop(1).forEach { assertTrue(it, seen.add(it)) } }
+
+        fun name(way: String, own: String = "", system: String = "Tobi's phone") = ThisPhone.of(way, own, system, "Pixel 8")
+        assertEquals(listOf("Pixel 8", "Tobi's phone", "Pixel 8", "Pixel 8", "Mine"), listOf(name("model", "Mine"), name("system"), name("system", system = ""), name("own"), name("own", "Mine")))
+        assertEquals("a b", ThisPhone.clean(" a\nb ")); assertEquals(ThisPhone.LIMIT, ThisPhone.clean("x".repeat(99)).length)
+        for ((phone, name) in listOf(("Pixel 8" to "Google") to "Google Pixel 8", ("Galaxy S24 Ultra" to "samsung") to "Samsung Galaxy S24 Ultra", ("OnePlus 12" to "OnePlus") to "OnePlus 12", ("Redmi Note 13" to "Xiaomi") to "Xiaomi Redmi Note 13",
+            ("P60 Pro" to "HUAWEI") to "Huawei P60 Pro", ("U23" to "HTC") to "HTC U23", ("LG Velvet" to "LGE") to "LG Velvet", ("Nokia G42" to "HMD Global") to "Nokia G42", ("SPARK 20" to "TECNO MOBILE LIMITED") to "Tecno SPARK 20", ("X" to "unknown") to "X"))
+            assertEquals(name, ThisPhone.withMaker(phone.first, phone.second))
+        val p = Prefs(nameFrom = "own", nameOwn = "Mine", nameMaker = true)
+        assertEquals(p, Prefs.of(p.json())); assertEquals("model", Prefs.of(JSONObject().put("nameFrom", "x")).nameFrom)
+        assertEquals("Pocket", Pc.of(Pc("a", "h", told = "Pocket").json()).told)
     }
 
     @Test fun mailboxAddress() {
@@ -447,5 +474,20 @@ class CoreTest {
         val zone = java.util.TimeZone.getDefault()
         try { for (id in listOf("Pacific/Kiritimati", "Pacific/Pago_Pago")) { java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(id)); assertEquals("12/14/26", Day(2026, 12, 14).text(java.util.Locale.US)) } }
         finally { java.util.TimeZone.setDefault(zone) }
+    }
+
+    // v5.2.4
+    @Test fun `the tripwire says how much is missing and what helps`() {
+        val w = JSONObject("""{"state":"bad","missing":211,"cases":[
+            {"appid":1,"running":false,"can_fix":true,"next":"auto","tries":0,"why":"outage","outage":[1798273860,1798274000]},
+            {"appid":2,"running":true,"can_fix":true,"next":"auto","tries":0,"why":"one","outage":null},
+            {"appid":3,"running":true,"can_fix":true,"next":"you","tries":0},{"appid":4,"running":true,"can_fix":true,"next":"you","tries":1},
+            {"appid":5,"running":true,"can_fix":true,"next":"gave_up","tries":2},{"appid":6,"can_fix":false,"why":"ahead"}]}""")
+        val cases = w.list("cases")
+        assertEquals("Bei Steam fehlen 3 h 31 min", tripwire(w))
+        assertEquals(t("d_tw_bad"), tripwire(JSONObject("""{"state":"bad"}""")))   // a PC before v5.2.4
+        assertEquals(listOf("tw_help_ended", "tw_help_auto", "tw_help_you", "tw_help_tried", "tw_help_gave_up", ""), cases.map(::tripwireHelp))
+        assertTrue(tripwireWhy(cases[0]).startsWith("Das Internet war von"))
+        assertEquals(t("tw_why_one"), tripwireWhy(cases[1]))
     }
 }

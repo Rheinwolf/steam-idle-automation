@@ -15,6 +15,22 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Vous décidez de ce que le nouveau peut faire :** seulement regarder ou piloter, la durée de validité du QR code et le nombre de téléphones qu'il laisse entrer. Il ne crée jamais d'administrateur ; cela se fait ensuite dans la liste. Si le téléphone qui invite perd ses droits d'administrateur, son QR code n'est plus valable aussitôt.
 - **Ce qu'il faut :** cette version sur le PC et sur le téléphone administrateur, ainsi que la boîte. Le nouveau téléphone a besoin de la version 5.1.0 ou plus récente.
 
+## [5.2.5] – 2026-12-26
+
+### Ajouté – App mobile : Les téléphones Android affichent leur modèle
+- **« Galaxy S24 Ultra » au lieu de « SM-S928B » :** dans la liste des téléphones, un téléphone Android apparaît maintenant de lui-même sous le nom de modèle sous lequel il est vendu. L'application contient pour cela plus de 12 000 téléphones et tablettes de la liste publique de Google, rien n'est cherché en ligne.
+- **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
+- **Avec le fabricant, si vous voulez :** un nouvel interrupteur transforme « Pixel 8 » en « Google Pixel 8 » et « iPhone 17 Pro » en « Apple iPhone 17 Pro ». Il existe sur Android et sur l'iPhone, et il est désactivé au départ.
+- **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
+- **Deux textes ont de nouveau de la place :** sur l'iPhone, le titre « Internet et adresses IP » n'est plus coupé, et dans les réglages Android, le nom du PC ne s'affiche plus lettre par lettre.
+
+## [5.2.4] – 2026-12-26
+
+### Ajouté – Fil d'alerte : combien il manque, pourquoi, et comment réparer
+- **Fini le « quelque chose ne va pas » :** le fil d'alerte nomme chaque jeu concerné, avec les heures dans l'application, les heures chez Steam, l'écart entre les deux et le moment depuis lequel Steam ne compte plus. En dessous figure la cause probable, par exemple une coupure d'internet avec ses horaires, sur le PC et sur le téléphone.
+- **Réparer d'un seul geste :** « Relancer le jeu » ferme le jeu, le relance et rattrape le temps manquant. Avec « Réparer automatiquement », l'application le fait seule, au plus deux fois par jeu ; ensuite, elle dit ce qui peut encore aider. Les deux peuvent être désactivés, et la page montre ce qui a été réparé et si Steam compte à nouveau.
+- **Alerte plus tôt :** une mise à jour de l'application ne relance plus l'attente depuis le début. Pour un jeu déjà terminé, 30 minutes manquantes suffisent pour une alerte au lieu de trois heures. Les deux limites se trouvent dans les réglages.
+
 ## [5.2.3] – 2026-12-26
 
 ### Ajouté – Cocher les pannes d'internet, les revoir plus tard et voir toutes les adresses IP

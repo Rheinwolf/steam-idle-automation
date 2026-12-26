@@ -624,6 +624,7 @@ name_title	이 기기의 이름
 name_auto	자동: 설정의 이름, 없으면 모델명
 name_model	항상 모델명
 name_own	직접 정한 이름
+name_maker	모델명 앞에 제조사 표시
 name_hint	PC 목록에 이 이름으로 표시됩니다. PC에서 정한 이름이 우선합니다.
 name_sys	설정의 이름
 name_none	아직 모름
@@ -703,6 +704,35 @@ rv_rp_none	Steam이 이 연도의 Replay를 제공하지 않습니다. 없거나
 rv_rp_network	지금은 Steam에 연결할 수 없습니다. 나중에 다시 시도하세요.
 rv_rp_changed	앱이 이해할 수 없는 응답을 Steam이 보냈습니다. 아래 버튼은 Steam 페이지를 엽니다.
 rv_rp_open	Steam Replay 열기
+tw_missing	Steam에 %s 부족
+tw_count_app	앱
+tw_count_steam	Steam
+tw_offset	차이
+tw_since	Steam 집계 중단 시각
+tw_why	예상 원인
+tw_why_outage	%1$s부터 %2$s까지 인터넷이 끊겼습니다. 게임은 계속 실행됐지만 그 뒤로 Steam에 연결되지 않는 것 같습니다.
+tw_why_one	Steam이 다른 게임은 집계하지만 이 게임만 집계하지 않습니다. Steam 연결이 끊긴 것 같습니다.
+tw_why_all	Steam이 실행 중인 게임을 하나도 집계하지 않습니다. Steam이 많이 늦거나 PC의 Steam이 연결되지 않은 상태입니다.
+tw_why_ahead	Steam의 시간이 앱보다 많습니다. 사라진 것은 없으며 라이브러리만 다시 불러오면 됩니다.
+tw_what	해결 방법
+tw_help_auto	앱이 게임을 종료하고 다시 시작한 뒤 부족한 시간을 채웁니다. 자동으로 진행됩니다.
+tw_help_you	게임을 한 번 종료하고 다시 시작하세요. 버튼이 이를 처리하고 부족한 시간을 채웁니다.
+tw_help_ended	게임이 이미 끝났습니다. 앱이 부족한 시간만큼만 다시 실행할 수 있습니다.
+tw_help_tried	%1$s회 복구했습니다. Steam의 다음 보고를 기다리는 중이며 최대 %2$s 걸릴 수 있습니다.
+tw_help_gave_up	%s회 시도했지만 해결되지 않았습니다. PC에서 Steam을 완전히 종료하고 다시 시작한 뒤 여기서 다시 시도하세요.
+tw_fix	게임 다시 시작
+tw_fix_ended	시간 채우기
+tw_fix_all	모두 복구
+tw_never	이 게임은 확인 안 함
+tw_auto	자동으로 복구
+tw_fixed	최근 복구
+tw_fixed_restart	다시 시작함
+tw_fixed_time	%s 채우는 중
+tw_fixed_ok	Steam이 다시 집계 중
+tw_fixed_wait	Steam 대기 중
+tw_unknown	확인 불가, Steam이 숫자를 제공하지 않음: %s
+tw_wait_hint	Steam은 늦게 한꺼번에 보고합니다. 그래서 %s 동안 새로운 분이 없을 때만 알립니다.
+tw_check	지금 확인
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자
