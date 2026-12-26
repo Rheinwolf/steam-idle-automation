@@ -225,7 +225,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
 | `rank_card` | açık | Sıralama avcısını istatistik sayfasında göster (4.3.8) |
-| `rank_view` | `all` | Geri sayım ve hedefler: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar (4.8.7) |
+| `rank_view` | `all` | Geri sayım ve hedefler: `all` = Tümü / `paid` = Yalnızca ücretli oyunlar / `known` = Steam'in saydığı (4.8.7) |
 | `rank_table` | açık | “Tümü / yalnızca ücretli oyunlar” tablosunu göster (4.8.7) |
 | `rank_goal_mode` | `list` | Hedefler: `list` = listeden / `step` = belirli saatte bir |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Hedef listesi. Noktalı virgülle ayrılır, 50k da olur. Ad verirsen rakip olur: Arkadaş = 40k. Rakipler iki kipte de sayılır. |
@@ -676,7 +676,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kaydetmeden önce yedekle / oyun başına tutulan yedek, 0 = hepsi |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Her şeyi sıfırla*'yı göster / başarımları da sıfırla |
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
-| `stats_float_decimals` | 2 | gösterilen ondalık basamak |
+| `stats_float_decimals` | 2 | gösterilen ondalık basamak: istatistik düzenleyici, toplam oyun süresi ve telefon uygulaması |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
 | `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |

@@ -225,7 +225,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
 | `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (4.3.8) |
-| `rank_view` | `all` | Aftellen en doelen voor: `all` = Alles / `paid` = Alleen betaalde games (4.8.7) |
+| `rank_view` | `all` | Aftellen en doelen voor: `all` = Alles / `paid` = Alleen betaalde games / `known` = Telt voor Steam (4.8.7) |
 | `rank_table` | aan | Tabel “alles / alleen betaalde games” tonen (4.8.7) |
 | `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lijst met doelen. Gescheiden door puntkomma's, 50k mag ook. Met een naam wordt het een rivaal: Vriend = 40k. Rivalen tellen in beide standen. |
@@ -676,7 +676,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | back-up voor opslaan / back-ups per game bewaard, 0 = alle |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles resetten* tonen / ook prestaties resetten |
 | `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
-| `stats_float_decimals` | 2 | getoonde decimalen |
+| `stats_float_decimals` | 2 | getoonde decimalen: statistiekeneditor, totale speeltijd en telefoon-app |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
 | `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |

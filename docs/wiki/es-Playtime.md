@@ -137,7 +137,7 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 
 - **Dos totales uno debajo del otro:** El cazador de rankings muestra una tabla con toda la biblioteca y con solo los juegos de pago: horas, juegos, lo que está en marcha, ritmo y la próxima meta. Ambos avanzan cada segundo.
 - **Un interruptor para todo:** El número grande, la cuenta atrás y la tabla de metas cambian entre *Todo* y *Solo juegos de pago*. Tú decides si los juegos que ya no se venden cuentan como de pago.
-- **Una mirada justa a Steam Ladder:** Steam Ladder también cuenta los juegos gratuitos. Por eso la tabla muestra además las horas que conoce de ti, y ese es el número para compararte con sus jugadores.
+- **(5.1.1) Nueva vista del tiempo de juego total: «Cuenta para Steam».** Deja fuera los juegos que Steam aún está conociendo, en el PC y en las apps móviles, con su propia cuenta atrás y sus metas. En el móvil se cambia tocando una línea.
 - **App de iPhone:** Las horas totales tienen dos decimales y avanzan en directo, con el mismo interruptor para juegos de pago.
 
 ## Tiempo estimado (ETA)

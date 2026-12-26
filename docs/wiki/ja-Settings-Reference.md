@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
 | `rank_card` | オン | 統計ページにランキングハンターを表示 (4.3.8) |
-| `rank_view` | `all` | カウントダウンと目標の対象: `all` = すべて / `paid` = 有料ゲームのみ (4.8.7) |
+| `rank_view` | `all` | カウントダウンと目標の対象: `all` = すべて / `paid` = 有料ゲームのみ / `known` = Steam が数える分 (4.8.7) |
 | `rank_table` | オン | 「すべて / 有料ゲームのみ」の表を表示 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標のリスト. セミコロンで区切ります。50k も使えます。名前を付けるとライバルになります: Friend = 40k。ライバルはどちらの方式でも有効です。 |
@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前にバックアップ / ゲームごとに残す数、0 = すべて |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *すべてリセット* を表示 / 実績もリセット |
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
-| `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
+| `stats_float_decimals` | 2 | 表示する小数点以下の桁数：統計エディター、合計プレイ時間、スマホアプリ |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
 | `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |

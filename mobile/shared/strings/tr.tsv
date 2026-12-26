@@ -638,6 +638,26 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+d_rank_known	Steam'in saydığı
+d_rank_learning	Steam'in henüz tanımakta olduğu %1$d oyun burada sayılmaz.
+name_title	Bu cihazın adı
+name_auto	Otomatik: Ayarlar'daki ad, yoksa model
+name_model	Her zaman model
+name_own	Kendi adım
+name_hint	Bilgisayar bu cihazı böyle listeler. Bilgisayarda verilen ad önceliklidir.
+name_sys	Ayarlar'daki ad
+name_none	henüz bilinmiyor
+name_why	Apple, uygulamalara gerçek ad yerine yalnızca "iPhone" der. Ancak Kestirmeler uygulaması adı okuyup aktarabilir. Kendiliğinden güncel kalması için Kestirmeler'de bir otomasyon oluştur: Uygulama, bu uygulama, Açıldığında, Hemen Çalıştır, sonra bu kestirme.
+name_step1	Yeni bir kestirme oluştur (aşağıdaki düğme).
+name_step2	Aygıt ayrıntıları eylemini ("Get Device Details") ekle ve aygıt adını seç.
+name_step3	Altına bu uygulamadan "Bu cihazın adını ayarla" eylemini ekle ve adı alana koy.
+name_step4	Bir kez Oynat'a dokun. Bitti.
+name_open	Kestirmeler'i aç
+name_forget	Bu adı unut
+in_name	Bu cihazın adını ayarla
+in_name_text	Bu cihazın adını önceki eylemden alır; böylece bilgisayarda yalnızca "iPhone" yazmaz.
+in_name_is	Ad
+in_name_sum	Bu cihaza %1$s adını ver
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

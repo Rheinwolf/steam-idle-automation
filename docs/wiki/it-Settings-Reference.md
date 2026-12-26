@@ -225,7 +225,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
 | `rank_card` | sì | Mostra il cacciatore di classifica nella pagina delle statistiche (4.3.8) |
-| `rank_view` | `all` | Conto alla rovescia e traguardi per: `all` = Tutto / `paid` = Solo giochi a pagamento (4.8.7) |
+| `rank_view` | `all` | Conto alla rovescia e traguardi per: `all` = Tutto / `paid` = Solo giochi a pagamento / `known` = Conta per Steam (4.8.7) |
 | `rank_table` | sì | Mostra la tabella «tutto / solo giochi a pagamento» (4.8.7) |
 | `rank_goal_mode` | `list` | Traguardi: `list` = da un elenco / `step` = ogni tot ore |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Elenco dei traguardi. Separati da punto e virgola, va bene anche 50k. Con un nome diventa un rivale: Amico = 40k. I rivali contano in entrambi i modi. |
@@ -676,7 +676,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | backup prima di salvare / backup tenuti per gioco, 0 = tutti |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostra *Azzera tutto* / azzera anche gli obiettivi |
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
-| `stats_float_decimals` | 2 | cifre decimali mostrate |
+| `stats_float_decimals` | 2 | decimali mostrati: editor delle statistiche, tempo di gioco totale e app per telefono |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
 | `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |

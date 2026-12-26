@@ -225,7 +225,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 | `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (4.3.8) |
-| `rank_view` | `all` | Odliczanie i cele dla: `all` = Wszystko / `paid` = Tylko płatne gry (4.8.7) |
+| `rank_view` | `all` | Odliczanie i cele dla: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (4.8.7) |
 | `rank_table` | wł. | Pokaż tabelę „wszystko / tylko płatne gry” (4.8.7) |
 | `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista celów. Oddzielone średnikami, może być 50k. Z nazwą to rywal: Kolega = 40k. Rywale liczą się w obu trybach. |
@@ -676,7 +676,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | kopia przed zapisem / kopie trzymane na grę, 0 = wszystkie |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | pokaż *Zresetuj wszystko* / resetuj też osiągnięcia |
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
-| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
+| `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku: edytor statystyk, łączny czas gry i aplikacja na telefon |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
 | `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |

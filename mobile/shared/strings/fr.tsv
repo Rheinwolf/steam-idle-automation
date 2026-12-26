@@ -638,6 +638,26 @@ boom_crash_pc	La dernière fois, le PC n'a pas survécu.
 boom_crash_app	La dernière fois, le programme n'a pas survécu.
 boom_crash_facts	Début %1$s, durée %2$s, jusqu'à %3$s jeux sur %4$s, mémoire libre à la fin : %5$s, dernier jeu lancé : %6$s.
 boom_seen	Compris
+d_rank_known	Compte pour Steam
+d_rank_learning	%1$d jeux que Steam apprend encore à connaître ne comptent pas ici.
+name_title	Nom de cet appareil
+name_auto	Automatique : nom des Réglages, sinon le modèle
+name_model	Toujours le modèle
+name_own	Mon propre nom
+name_hint	C'est ainsi que le PC affiche cet appareil. Un nom donné sur le PC est prioritaire.
+name_sys	Nom des Réglages
+name_none	pas encore connu
+name_why	Apple ne donne aux apps que « iPhone » au lieu du vrai nom. L'app Raccourcis peut toutefois le lire et le transmettre. Pour qu'il reste à jour tout seul, créez une automatisation dans Raccourcis : App, cette app, Est ouverte, Exécuter immédiatement, puis ce raccourci.
+name_step1	Créez un nouveau raccourci (bouton ci-dessous).
+name_step2	Ajoutez l'action des détails de l'appareil (« Get Device Details ») et choisissez le nom de l'appareil.
+name_step3	En dessous, ajoutez « Définir le nom de cet appareil » de cette app et placez le nom dans le champ.
+name_step4	Touchez Lecture une fois. C'est fait.
+name_open	Ouvrir Raccourcis
+name_forget	Oublier ce nom
+in_name	Définir le nom de cet appareil
+in_name_text	Reprend le nom de cet appareil de l'action précédente, pour que le PC n'affiche pas seulement « iPhone ».
+in_name_is	Nom
+in_name_sum	Nommer cet appareil %1$s
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

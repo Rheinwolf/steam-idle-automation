@@ -19,7 +19,8 @@ data class Prefs(
     /** random name of this phone in the PC's history, '' until the first ping */
     val pingId: String = "",
     /** the page of all hours shows only the games that cost money */
-    val rankPaid: Boolean = false,
+    /** Which hours the page of the total is about: all, paid or known (those that count for Steam). */
+    val rankView: String = "all",
     val logOthers: Boolean = false, val logTests: Boolean = false,
     /** the log: lines to load, 0 = everything; from the `file` or only what the `app` shows; new lines live (0), every so many seconds or by hand (-1) */
     val logLines: Int = 500, val logSource: String = "file", val logEvery: Int = 0,
@@ -48,7 +49,7 @@ data class Prefs(
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
         .put("pingCount", pingCount).put("pingJokes", pingJokes).put("pingBoth", pingBoth).put("pingDir", pingDir).put("pingPeriod", pingPeriod).put("pingId", pingId)
-        .put("rankPaid", rankPaid).put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logSource", logSource).put("logEvery", logEvery).put("logFontSize", logFontSize.toDouble())
+        .put("rankView", rankView).put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logSource", logSource).put("logEvery", logEvery).put("logFontSize", logFontSize.toDouble())
         .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
@@ -99,7 +100,7 @@ data class Prefs(
                 pingCount = one(j.optInt("pingCount"), pingChoices, 1), pingJokes = j.optBoolean("pingJokes", true), pingBoth = j.optBoolean("pingBoth", true),
                 pingDir = one(j.text("pingDir"), setOf("up", "down"), "both"), pingPeriod = one(j.text("pingPeriod"), setOf("day", "all"), "week"),
                 pingId = j.text("pingId").takeIf { Regex("^[a-z0-9]{4,16}$").matches(it) }.orEmpty(),
-                rankPaid = j.optBoolean("rankPaid"), logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
+                rankView = one(j.text("rankView").ifEmpty { if (j.optBoolean("rankPaid")) "paid" else "" }, setOf("paid", "known"), "all"), logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
                 logLines = lines(j.optInt("logLines", d.logLines)), logSource = one(j.text("logSource"), setOf("app"), "file"),
                 logEvery = one(j.optInt("logEvery"), logPaces, 0),
                 logFontSize = (j.num("logFontSize")?.toFloat() ?: d.logFontSize).coerceIn(8f, 18f),

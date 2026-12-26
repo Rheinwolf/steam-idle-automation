@@ -16,6 +16,17 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **El archivo de registro completo:** el móvil muestra ahora lo que el PC escribe en su archivo de registro, no solo las líneas de la ventana del programa. Puedes volver a lo anterior y elegir en directo, cada 3, 5 o 15 segundos, o solo a mano.
 - **Qué necesita:** el PC y la app desde esta versión. Con un PC más antiguo, la página busca líneas nuevas cada 3 segundos.
 
+## [5.1.1] – 2026-12-26
+
+### Añadido – El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes
+- **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.
+- **El nombre de los Ajustes del iPhone:** Apple se lo oculta a las apps. La app Atajos puede leerlo y pasarlo: *Ajustes → Nombre de este dispositivo* en la app móvil muestra los cuatro pasos. Con una automatización se mantiene al día solo.
+- **O un nombre propio:** en el mismo sitio puedes escribir uno o mostrar siempre el modelo. Un nombre puesto en el PC tiene prioridad.
+- **Los decimales valen en todas partes:** el ajuste *Decimales* (0 a 6) se aplica ahora también al tiempo de juego total, en el PC y en las apps móviles. Hasta ahora solo funcionaba en el editor de estadísticas y el total tenía siempre dos. Las tarjetas pequeñas siguen siendo cortas, con dos como máximo.
+- **Nueva vista del tiempo de juego total: «Cuenta para Steam».** Deja fuera los juegos que Steam aún está conociendo, en el PC y en las apps móviles, con su propia cuenta atrás y sus metas. En el móvil se cambia tocando una línea.
+- **Ya no se corta nada en el resumen:** en la app móvil, el texto de la tarjeta *Mensajería* se lee hasta el final, en todos los idiomas. Los números largos se hacen más pequeños en vez de perder sus últimas cifras.
+- **Vinculación más rápida en Mac:** un Mac puede tardar segundos en buscar su propio nombre. Un móvil que se vincula fuera de casa ya no espera por eso.
+
 ## [5.1.0] – 2026-12-26
 
 ### Añadido – Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa

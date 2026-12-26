@@ -33,3 +33,7 @@
 "in_open_game_text" = "Bir oyunun sayfasını uygulamada açar.";
 "in_start_playtime" = "Oyun süresini başlat";
 "in_stop_playtime" = "Oyun süresini durdur";
+"in_name" = "Bu cihazın adını ayarla";
+"in_name_text" = "Bu cihazın adını önceki eylemden alır; böylece bilgisayarda yalnızca \"iPhone\" yazmaz.";
+"in_name_is" = "Ad";
+"in_name_sum ${name}" = "Bu cihaza ${name} adını ver";

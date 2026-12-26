@@ -16,6 +16,17 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Het hele logbestand:** de telefoon toont nu wat de pc in zijn logbestand schrijft, niet alleen de regels in het programmavenster. Je kunt terugschakelen en kiezen tussen live, elke 3, 5 of 15 seconden, of alleen met de hand.
 - **Wat je nodig hebt:** pc en telefoon-app vanaf deze versie. Bij een oudere pc zoekt de pagina elke 3 seconden naar nieuwe regels.
 
+## [5.1.1] – 2026-12-26
+
+### Toegevoegd – De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal
+- **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.
+- **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
+- **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
+- **Decimalen gelden overal:** de instelling *Decimalen* (0 tot 6) geldt nu ook voor de totale speeltijd, op de pc en in de telefoon-apps. Tot nu toe werkte ze alleen in de statistiekeneditor en had het totaal er altijd twee. Kleine kaarten blijven kort met hooguit twee.
+- **Nieuwe weergave van de totale speeltijd: “Telt voor Steam”.** Die laat de spellen weg die Steam nog leert kennen, op de pc en in de telefoon-apps, met een eigen aftelling en eigen doelen. Op de telefoon wisselt u door op een regel te tikken.
+- **Op het overzicht wordt niets meer afgekapt:** in de telefoon-app is de tekst op de kaart *Messenger* tot het einde te lezen, in elke taal. Lange getallen worden kleiner in plaats van hun laatste cijfers te verliezen.
+- **Sneller koppelen op een Mac:** een Mac doet er soms seconden over om zijn eigen naam op te zoeken. Een telefoon die onderweg koppelt, wacht daar niet meer op.
+
 ## [5.1.0] – 2026-12-26
 
 ### Toegevoegd – Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan

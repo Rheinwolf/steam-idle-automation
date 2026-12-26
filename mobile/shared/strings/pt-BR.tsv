@@ -638,6 +638,26 @@ boom_crash_pc	Da última vez o PC não sobreviveu.
 boom_crash_app	Da última vez o programa não sobreviveu.
 boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
 boom_seen	Entendi
+d_rank_known	Conta para a Steam
+d_rank_learning	%1$d jogos que a Steam ainda está conhecendo não contam aqui.
+name_title	Nome deste aparelho
+name_auto	Automático: nome dos Ajustes, senão o modelo
+name_model	Sempre o modelo
+name_own	Um nome meu
+name_hint	É assim que o PC lista este aparelho. Um nome dado no PC tem prioridade.
+name_sys	Nome dos Ajustes
+name_none	ainda desconhecido
+name_why	A Apple só informa "iPhone" aos apps em vez do nome real. Mas o app Atalhos pode lê-lo e repassá-lo. Para mantê-lo atualizado sozinho, crie uma automação em Atalhos: App, este app, É aberto, Executar imediatamente e depois este atalho.
+name_step1	Crie um atalho novo (botão abaixo).
+name_step2	Adicione a ação de detalhes do dispositivo ("Get Device Details") e escolha o nome do dispositivo.
+name_step3	Abaixo, adicione "Definir o nome deste aparelho" deste app e coloque o nome no campo.
+name_step4	Toque em Reproduzir uma vez. Pronto.
+name_open	Abrir Atalhos
+name_forget	Esquecer este nome
+in_name	Definir o nome deste aparelho
+in_name_text	Pega o nome deste aparelho da ação anterior, para o PC não mostrar só "iPhone".
+in_name_is	Nome
+in_name_sum	Chamar este aparelho de %1$s
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

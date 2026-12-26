@@ -225,7 +225,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
 | `rank_card` | activé | Afficher le chasseur de classement sur la page des statistiques (4.3.8) |
-| `rank_view` | `all` | Compte à rebours et objectifs pour: `all` = Tout / `paid` = Jeux payants uniquement (4.8.7) |
+| `rank_view` | `all` | Compte à rebours et objectifs pour: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (4.8.7) |
 | `rank_table` | activé | Afficher le tableau « tout / jeux payants uniquement » (4.8.7) |
 | `rank_goal_mode` | `list` | Objectifs: `list` = depuis une liste / `step` = toutes les tant d'heures |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Liste des objectifs. Séparés par des points-virgules, 50k convient. Avec un nom, c'est un rival : Ami = 40k. Les rivaux comptent dans les deux modes. |
@@ -676,7 +676,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | sauvegarder avant d'enregistrer / sauvegardes gardées par jeu, 0 = toutes |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | afficher *Tout réinitialiser* / réinitialiser aussi les succès |
 | `stats_save_wait_seconds` | 5 | secondes d'attente jusqu'à l'enregistrement par Steam |
-| `stats_float_decimals` | 2 | décimales affichées |
+| `stats_float_decimals` | 2 | décimales affichées : éditeur de statistiques, temps de jeu total et app mobile |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | demander avant de débloquer/verrouiller / charger les pourcentages globaux |
 | `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifier quand même les succès protégés |

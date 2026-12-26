@@ -25,12 +25,10 @@ def live_total(report: rh.Report, running: int, seconds: float) -> float:
 class Words:
     def __init__(self, t: Callable[..., str]) -> None:
         self.t, self.german = t, decimal_comma(t.language)
+        self.decimals = 2       # of the total that counts live (setting stats_float_decimals)
 
     def hours(self, value: float, digits: Optional[int] = None) -> str:
-        if digits is None:
-            return stats_dashboard.hours_text(value, self.german)
-        text = f"{value:,.{digits}f}"
-        return (text.translate(str.maketrans(",.", ".,")) if self.german else text) + " h"
+        return stats_dashboard.hours_text(value, self.german, digits)
 
     def goal(self, goal: rh.Goal) -> str:
         name = f"#{goal.place} {goal.name}" if goal.place else goal.name
@@ -70,7 +68,7 @@ class Words:
     def ladder(self, s, error: str, ladder: Optional[rh.Ladder], when: Callable[[float], str]) -> str:
         """The line about Steam Ladder. ``when``: a time stamp as text."""
         if not s.rank_ladder:
-            return self.t("rk_ladder_off")
+            return ""
         if not s.ladder_key.strip():
             return self.t("rk_ladder_no_key")
         if error:
@@ -89,13 +87,13 @@ class Words:
     def _view(self, name: str, v: View, seconds: float) -> tuple[str, ...]:
         r, total = v.report, live_total(v.report, v.running, seconds)
         left = r.seconds_to(r.next.goal, total) if r.next else None
-        return (self.t("rank_view_" + name), self.hours(total, 2 if v.running else 0), self.number(v.games),
+        return (self.t("rank_view_" + name), self.hours(total, self.decimals), self.number(v.games),
                 self.number(v.running), self.hours(r.pace.per_day), self.hours(r.next.goal.hours) if r.next else "–",
                 format_eta_duration(self.t, left) if left is not None else "–")
 
-    def table(self, views: Views, seconds: float, when: Callable[[float], str]) -> Table:
-        """The whole library and the paid games below each other, with the total of this very second."""
-        t, prices, ladder = self.t, views.prices, views.all.report.ladder
+    def table(self, views: Views, seconds: float) -> Table:
+        """The whole library, the paid games and those that count for Steam below each other, with the total of this very second."""
+        t, prices = self.t, views.prices
         rows, notes = [self._view("all", views.all, seconds)], []
         if views.paid is None:
             rows.append((t("rank_view_paid"), t("rk_no_prices"), *[""] * (len(TABLE_HEAD) - 1)))
@@ -105,9 +103,15 @@ class Words:
                 notes.append(t("rk_note_unasked", n=self.number(prices.unasked)))
             if prices.unsold:
                 notes.append(t("rk_note_unsold", n=self.number(prices.unsold), hours=self.hours(prices.unsold_hours)))
-        if ladder is not None:
-            rows.append((t("rk_row_ladder", when=when(ladder.at)), self.hours(ladder.hours), *["–"] * (len(TABLE_HEAD) - 1)))
-            notes.append(t("rk_note_ladder"))
+        if views.known is None:
+            rows.append((t("rank_view_known"), *["–"] * len(TABLE_HEAD)))
+            notes.append(t("rk_not_checked"))
+        else:
+            rows.append(self._view("known", views.known, seconds))
+            if views.steam.learning:
+                notes.append(t("rk_note_learning", n=self.number(views.steam.learning), hours=self.hours(views.steam.learning_hours)))
+            if views.steam.unchecked:
+                notes.append(t("rk_note_unchecked", n=self.number(views.steam.unchecked)))
         return Table(("", *(t("rk_col_" + key) for key in TABLE_HEAD)), tuple(rows), tuple(notes))
 
     def rows(self, r: rh.Report, date: Callable[[int], str]) -> list[tuple[str, ...]]:

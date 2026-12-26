@@ -81,7 +81,7 @@ struct HomeView: View {
             } second: {
                 Tile(route: .rank, title: t("d_hours"), icon: "flag.checkered") {
                     if let r = model.details?.rank {
-                        LiveHours(rank: r, read: model.details?.read ?? .now).font(.figure(24))
+                        LiveHours(rank: r, read: model.details?.read ?? .now, short: true).font(.figure(24))
                         if let next = r.steps.first {
                             Bar(value: r.share, color: d.accent, height: 6)
                             Text("→ \(Int(next.hours).formatted()) h").font(.footnote).foregroundStyle(Color.soft)
@@ -241,7 +241,7 @@ private struct Strip: View {
                 Image(systemName: icon).font(.title3).foregroundStyle(color).frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold))
-                    Text(text).font(.footnote).foregroundStyle(Color.soft).lineLimit(2).multilineTextAlignment(.leading)
+                    Text(text).font(.footnote).foregroundStyle(Color.soft).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
