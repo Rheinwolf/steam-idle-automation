@@ -449,6 +449,7 @@ steam-idle serve playtime
 | 5.1.0 | Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN | ✅ |
 | 5.1.1 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
 | 5.1.2 | Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz | ✅ |
+| 5.1.3 | Aplikacja na Androida: powrót do starszej wersji i nowa nazwa | ✅ |
 | 5.1.7 | Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy | ✅ |
 
 ## Społeczność

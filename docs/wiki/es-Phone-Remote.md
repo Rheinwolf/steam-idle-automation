@@ -101,6 +101,14 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Comprobado antes de instalar:** La app compara la suma de comprobación del archivo con la de GitHub y su firma con la propia. Un archivo que no coincide se elimina.
 - **iPhone:** Apple no permite que una app instalada desde un ordenador se sustituya a sí misma. La app avisa cuando hay una versión nueva y lleva al archivo.
 
+## App de Android: volver a una versión anterior, y un nombre nuevo (5.1.3)
+
+- **Volver a una versión anterior:** abre una versión anterior en el registro de cambios de la app de Android y toca el botón para volver. Un aviso dice qué puede salir mal y qué pierdes. «Continuar» queda bloqueado 10 segundos. La app comprueba el archivo de GitHub antes de usarlo.
+- **Desde la v5.1.3 todo se conserva:** estas versiones se sustituyen en ambos sentidos, con tus PC vinculados, ajustes y mensajes. La app anota antes tus ajustes y al volver recupera lo que la versión antigua perdió.
+- **Anteriores a la v5.1.3:** Android solo lo permite tras desinstalar, y eso borra los PC vinculados, ajustes y mensajes del teléfono. La app deja el archivo comprobado en «Descargas» y muestra los tres pasos que faltan. En el PC no cambia nada.
+- **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
+- **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
+
 ## Gestionar móviles: cada uno con su llave y sus permisos (4.9.5)
 
 - **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.

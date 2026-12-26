@@ -101,6 +101,14 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
 - **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
 
+## App Android: ritorno a una versione precedente, e un nuovo nome (5.1.3)
+
+- **Ritorno a una versione precedente:** apri una versione precedente nel registro delle modifiche dell'app Android e tocca il pulsante per tornare indietro. Un avviso dice cosa può andare storto e cosa perdi. «Continua» resta bloccato per 10 secondi. L'app verifica il file di GitHub prima di usarlo.
+- **Dalla v5.1.3 resta tutto:** queste versioni si sostituiscono in entrambe le direzioni, con PC abbinati, impostazioni e messaggi. L'app annota prima le impostazioni e al ritorno ripristina ciò che la vecchia versione ha perso.
+- **Prima della v5.1.3:** Android lo consente solo dopo la disinstallazione, che cancella PC abbinati, impostazioni e messaggi sul telefono. L'app mette il file verificato in «Download» e mostra i tre passaggi mancanti. Sul PC non cambia nulla.
+- **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
+- **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
+
 ## Gestire i telefoni: ognuno con chiave e permessi propri (4.9.5)
 
 - **Ogni telefono per sé:** *Impostazioni → Telecomando dal telefono* elenca tutti i telefoni associati con nome, dispositivo, ultima visita e percorso. Ognuno si può rinominare e scollegare da solo, gli altri restano associati.

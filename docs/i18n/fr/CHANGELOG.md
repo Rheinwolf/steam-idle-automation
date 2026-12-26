@@ -17,6 +17,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
 - **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
 
+## [5.1.3] – 2026-12-26
+
+### Ajouté – App Android : retour à une ancienne version, et un nouveau nom
+- **Retour à une ancienne version :** ouvrez une ancienne version dans le journal des modifications de l'app Android et touchez le bouton de retour. Un avertissement dit ce qui peut mal tourner et ce que vous perdez. « Continuer » reste bloqué 10 secondes. L'app vérifie le fichier de GitHub avant de l'utiliser.
+- **À partir de la v5.1.3, tout reste :** ces versions se remplacent dans les deux sens, avec vos PC associés, réglages et messages. L'app note d'abord vos réglages et rétablit au retour ce que l'ancienne version a perdu.
+- **Avant la v5.1.3 :** Android ne le permet qu'après désinstallation, ce qui efface les PC associés, réglages et messages du téléphone. L'app place le fichier vérifié dans « Téléchargements » et montre les trois étapes restantes. Rien ne change sur le PC.
+- **Mises à jour automatiques ensuite :** par défaut, l'app signale seulement les nouvelles versions et ne remonte pas d'elle-même. Vous le choisissez dans les réglages avancés des mises à jour de l'app.
+- **Nouveau nom :** l'app mobile s'appelle désormais *SIA: Remote Control* sur Android et iPhone, en bref *SIA Remote* sous l'icône. SIA signifie Steam Idle Automation. Vos PC associés restent. Le retour n'existe pas sur l'iPhone, car Apple ne le permet pas.
+
 ## [5.1.2] – 2026-12-26
 
 ### Ajouté – Le journal sur le téléphone est en direct et aussi long que vous voulez

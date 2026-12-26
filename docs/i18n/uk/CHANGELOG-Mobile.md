@@ -1,4 +1,4 @@
-# Журнал змін – Steam Idle Remote (застосунок для телефона, Android + iPhone)
+# Журнал змін – SIA: Remote Control (застосунок для телефона, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Українська
 
@@ -7,6 +7,12 @@
 ## [5.1.7] – 2026-12-26
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [5.1.3] – 2026-12-26
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

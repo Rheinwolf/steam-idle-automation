@@ -1,4 +1,4 @@
-# Changelog – Steam Idle Remote (phone app, Android + iPhone)
+# Changelog – SIA: Remote Control (phone app, Android + iPhone)
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Mobile.md) · [Français](docs/i18n/fr/CHANGELOG-Mobile.md) · [Español](docs/i18n/es/CHANGELOG-Mobile.md) · [Italiano](docs/i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Mobile.md) · [Polski](docs/i18n/pl/CHANGELOG-Mobile.md) · [Русский](docs/i18n/ru/CHANGELOG-Mobile.md) · [Українська](docs/i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Mobile.md) · [日本語](docs/i18n/ja/CHANGELOG-Mobile.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](docs/i18n/ko/CHANGELOG-Mobile.md) · [العربية](docs/i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Mobile.md)
 
@@ -7,6 +7,12 @@ The phone app shares the version number of the PC programs and is rebuilt for ev
 ## [5.1.7] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [5.1.3] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

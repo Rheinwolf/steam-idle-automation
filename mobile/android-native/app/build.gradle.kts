@@ -5,7 +5,10 @@ plugins {
 
 // -Psia.version=…: only for the test of the updater, which needs a newer version (packaging/android_tour.sh)
 val release = providers.gradleProperty("sia.version").getOrElse(rootDir.resolve("../../VERSION").readText().trim())
-val (major, minor, patch) = release.split(".").map(String::toInt)
+// Android refuses a lower versionCode. From this version on it stays the same, so that the app can go back as well (v5.1.3, core/Back.kt).
+// Google Play wants a higher one each time, and so did every version before.
+val free = "5.1.3"
+fun code(version: String) = version.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
 val store = providers.gradleProperty("sia.store").orNull == "true"
 
 android {
@@ -15,7 +18,7 @@ android {
         applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the app before v4.8.8, so it installs over it
         minSdk = 24
         targetSdk = 37
-        versionCode = major * 10_000 + minor * 100 + patch
+        versionCode = if (store) code(release) else minOf(code(release), code(free))
         versionName = release
 
         // The app updates itself from GitHub (v4.9.0). Google Play forbids that: with -Psia.store=true the updater and its permissions are left out.
@@ -24,6 +27,8 @@ android {
         val test = providers.gradleProperty("sia.updates").orNull
         buildConfigField("String", "UPDATE_LIST", "\"${test?.plus("/releases") ?: "https://api.github.com/repos/Rheinwolf/steam-idle-automation/releases?per_page=20"}\"")
         buildConfigField("String", "UPDATE_FILES", "\"${test?.plus("/") ?: "https://github.com/Rheinwolf/steam-idle-automation/releases/download/"}\"")
+        buildConfigField("String", "LOG_FILES", "\"${test?.plus("/main/") ?: "https://raw.githubusercontent.com/Rheinwolf/steam-idle-automation/main/"}\"")
+        buildConfigField("String", "FREE_SINCE", "\"$free\"")
     }
     // The release key only exists as a secret of the release workflow. Without it: the throw-away debug key.
     val key = System.getenv("SIA_ANDROID_KEYSTORE")?.takeIf { it.isNotEmpty() }

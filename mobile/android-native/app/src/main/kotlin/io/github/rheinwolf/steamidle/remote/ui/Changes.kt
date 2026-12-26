@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -20,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.BuildConfig
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Back
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.LogCache
 import io.github.rheinwolf.steamidle.remote.core.LogEntry
@@ -90,6 +93,8 @@ fun ChangeLogPage(m: AppModel, padding: PaddingValues) {
         show(cache)
         offline = failed; loading = false
     }
+    var back by rememberSaveable { mutableStateOf("") } // the older version somebody asked for
+    if (back.isNotEmpty()) BackDialog(back, p.updateBack) { back = "" }
     val words = query.trim()
     val shown = remember(entries, words) { if (words.isEmpty()) entries else entries.filter { it.matches(words) } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -105,13 +110,13 @@ fun ChangeLogPage(m: AppModel, padding: PaddingValues) {
         }
         itemsIndexed(shown, key = { _, e -> e.version }) { i, e ->
             val open = words.isNotEmpty() || (i < 3) != (e.version in turned)
-            Entry(e, open, m.status?.version, e.version in unfinished) { if (words.isEmpty()) turned = if (e.version in turned) turned - e.version else turned + e.version }
+            Entry(e, open, m.status?.version, e.version in unfinished, { back = e.version }.takeIf { BuildConfig.UPDATER && Back.possible(e.version, BuildConfig.VERSION_NAME, unfinished) }) { if (words.isEmpty()) turned = if (e.version in turned) turned - e.version else turned + e.version }
         }
     }
 }
 
 @Composable
-private fun Entry(e: LogEntry, open: Boolean, pc: String?, unfinished: Boolean, turn: () -> Unit) {
+private fun Entry(e: LogEntry, open: Boolean, pc: String?, unfinished: Boolean, back: (() -> Unit)?, turn: () -> Unit) {
     val c = MaterialTheme.colorScheme; val own = BuildConfig.VERSION_NAME
     Surface(turn, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainer) {
         Column(Modifier.padding(18.dp), Arrangement.spacedBy(6.dp)) {
@@ -134,6 +139,9 @@ private fun Entry(e: LogEntry, open: Boolean, pc: String?, unfinished: Boolean, 
             for ((kind, text) in e.parts) {
                 ChangeLogs.title(kind, e.version).takeIf { it.isNotEmpty() }?.let { Text(it, Modifier.padding(top = 6.dp), color = c.primary, style = MaterialTheme.typography.titleMedium) }
                 ChangeLogs.lines(text).forEach { Line(it) }
+            }
+            if (back != null) OutlinedButton(back, modifier = Modifier.padding(top = 6.dp), shapes = ButtonDefaults.shapes()) {
+                Sym(R.drawable.ic_history); Text(t("back_btn", e.version), Modifier.padding(start = 8.dp))
             }
         }
     }

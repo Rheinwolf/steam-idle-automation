@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	내 PC
 pcs_empty	아직 페어링된 PC가 없습니다. PC에서 설정 → 휴대폰 리모컨을 열어 켜고 QR 코드를 스캔하세요.
 add_pc	PC 추가
@@ -181,7 +181,7 @@ ios_reset_design	디자인을 권장값으로 초기화
 ios_notify_kinds	알림 받을 항목
 ios_preview	미리보기
 ios_done	완료
-ios_app_name	Idle Remote – Steam용
+ios_app_name	SIA: Remote Control
 ios_not_valve	Valve의 공식 제품이 아닙니다. Steam은 Valve Corporation의 상표입니다.
 ios_what_title	이 앱이 하는 일
 ios_what_text	내 PC에서 실행되는 무료 프로그램 Steam Idle Automation의 리모컨입니다. 이 프로그램은 아무도 플레이하지 않아도 Steam이 플레이 시간을 집계하게 하고, 도전 과제를 해제하거나 무료 게임을 받을 수 있습니다. 이 앱은 현재 동작을 보여 주고 시작하거나 중지합니다.
@@ -500,6 +500,29 @@ upd_err_install	Android가 업데이트를 설치하지 않았습니다. %1$s
 upd_iphone	iPhone은 컴퓨터에서 설치한 앱이 스스로 업데이트하는 것을 허용하지 않습니다. 컴퓨터에서 파일을 내려받아 처음처럼 설치하세요(예: Sideloadly). 연결된 PC는 그대로 유지됩니다.
 upd_file	파일 받기
 upd_tell_new	새 앱 버전 알리기
+back_btn	v%1$s(으)로 되돌리기 …
+back_head	정말 v%1$s에서 v%2$s(으)로 되돌릴까요?
+back_looking	GitHub에서 v%1$s 찾는 중 …
+back_next	계속
+back_updates	되돌린 뒤의 자동 업데이트
+back_updates_stay	끄기, 새 버전은 계속 알림
+back_updates_quiet	끄기, 새 버전도 찾지 않음
+back_updates_keep	그대로 두기(바로 다시 최신 버전이 될 수 있음)
+back_data	이 이전 버전은 새 설정을 모를 수 있습니다. 일부를 무시하거나 잘못된 값을 표시하거나 제대로 시작되지 않을 수 있습니다.
+back_swap	앱이 v%1$s을(를) 내려받아 스스로 교체합니다. 연결된 PC, 설정, 메시지는 그대로 남습니다. 그동안 앱이 닫힙니다.
+back_note	그 전에 앱이 설정을 적어 둡니다. v%1$s 이상으로 돌아오면 이전 버전이 잃어버린 내용을 다시 채웁니다.
+back_gone	Android에서는 v%1$s이(가) 이 앱을 대체할 수 없습니다. v%2$s부터만 가능합니다. 먼저 앱을 삭제해야 하며, 그러면 이 휴대폰에 있는 앱 데이터가 모두 지워집니다: 연결된 PC, 설정, 메시지.
+back_again	그런 다음 QR 코드로 각 PC를 다시 연결합니다. PC에서는 아무것도 바뀌지 않습니다. 게임, 플레이 시간, 설정은 그대로입니다.
+back_climb	앱 설치를 허용하면 v%1$s은(는) 다시 스스로 업데이트됩니다. 그 버전에 머물려면 거기서 ‘앱 업데이트’을(를) ‘끄기’(으)로 설정하세요.
+back_missing	GitHub에 v%1$s의 완성된 Android 파일이 없습니다.
+back_ready	v%1$s: 세 단계 남음
+back_step_file	확인된 파일 %1$s이(가) 이 휴대폰의 ‘다운로드’ 폴더에 있습니다. 앱이 없어져도 그대로 남습니다.
+back_step_web	브라우저가 파일 %1$s을(를) 내려받고 있습니다. 완전히 받을 때까지 기다리세요.
+back_step_remove	아래 버튼으로 앱을 삭제하세요. 먼저 3단계를 읽으세요. 이 화면은 앱과 함께 사라집니다.
+back_step_open	휴대폰의 파일 앱을 열고 ‘다운로드’로 가서 파일을 탭하고 설치를 허용하세요. 그런 다음 PC를 다시 연결하세요.
+back_remove	앱 삭제
+back_retry	다시 시도
+back_done	앱이 버전 %1$s(으)로 돌아왔습니다.
 notify_blocked	Android가 이 앱의 알림을 차단하고 있습니다. 휴대폰 설정에서 허용해 주세요.
 live_update	실시간 진행 상황
 live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다.

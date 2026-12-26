@@ -17,6 +17,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
 - **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
 
+## [5.1.3] – 2026-12-26
+
+### Aggiunto – App Android: ritorno a una versione precedente, e un nuovo nome
+- **Ritorno a una versione precedente:** apri una versione precedente nel registro delle modifiche dell'app Android e tocca il pulsante per tornare indietro. Un avviso dice cosa può andare storto e cosa perdi. «Continua» resta bloccato per 10 secondi. L'app verifica il file di GitHub prima di usarlo.
+- **Dalla v5.1.3 resta tutto:** queste versioni si sostituiscono in entrambe le direzioni, con PC abbinati, impostazioni e messaggi. L'app annota prima le impostazioni e al ritorno ripristina ciò che la vecchia versione ha perso.
+- **Prima della v5.1.3:** Android lo consente solo dopo la disinstallazione, che cancella PC abbinati, impostazioni e messaggi sul telefono. L'app mette il file verificato in «Download» e mostra i tre passaggi mancanti. Sul PC non cambia nulla.
+- **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
+- **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
+
 ## [5.1.2] – 2026-12-26
 
 ### Aggiunto – Il log sul telefono è dal vivo e lungo quanto vuoi

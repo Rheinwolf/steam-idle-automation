@@ -459,6 +459,7 @@ steam-idle serve playtime
 | 5.1.0 | Pair a phone from anywhere, over mobile data and with a VPN on | ✅ |
 | 5.1.1 | The iPhone shows its own name, and the decimals you chose count everywhere | ✅ |
 | 5.1.2 | The log on the phone is live and as long as you like | ✅ |
+| 5.1.3 | Android app: back to an older version, and a new name | ✅ |
 | 5.1.7 | The PC stays awake while it idles and can go to sleep when everything is finished | ✅ |
 
 ## For developers

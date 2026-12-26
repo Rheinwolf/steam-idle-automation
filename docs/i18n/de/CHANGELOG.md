@@ -17,6 +17,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
+## [5.1.3] – 2026-12-26
+
+### Neu – Android-App: zurück zu einer älteren Version, und ein neuer Name
+- **Zurück zu einer älteren Version:** Öffne in der Änderungsliste der Android-App eine ältere Version und tippe auf „Downgrade auf …“. Eine Warnung sagt dir, was schiefgehen kann und was du verlierst. „Weiter“ bleibt 10 Sekunden gesperrt. Die App prüft die Datei von GitHub, bevor sie sie benutzt.
+- **Ab v5.1.3 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
+- **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
+- **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
+- **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
+
 ## [5.1.2] – 2026-12-26
 
 ### Neu – Das Protokoll am Handy ist live und so lang, wie du willst

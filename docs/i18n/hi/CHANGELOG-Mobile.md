@@ -1,4 +1,4 @@
-# बदलाव लॉग – Steam Idle Remote (फ़ोन ऐप, Android + iPhone)
+# बदलाव लॉग – SIA: Remote Control (फ़ोन ऐप, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · हिन्दी
 
@@ -7,6 +7,12 @@
 ## [5.1.7] – 2026-12-26
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+## [5.1.3] – 2026-12-26
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

@@ -1,4 +1,4 @@
-# Registro delle modifiche – Steam Idle Remote (app per telefono, Android + iPhone)
+# Registro delle modifiche – SIA: Remote Control (app per telefono, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Italiano
 
@@ -7,6 +7,12 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 ## [5.1.7] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [5.1.3] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

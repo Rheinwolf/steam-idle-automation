@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Bilgisayarların
 pcs_empty	Henüz eşleşmiş bilgisayar yok. Bilgisayarda Ayarlar → Telefon kumandası'nı aç, etkinleştir ve QR kodunu tara.
 add_pc	Bilgisayar ekle
@@ -181,7 +181,7 @@ ios_reset_design	Tasarımı önerilene sıfırla
 ios_notify_kinds	Neler için bildirim
 ios_preview	Önizleme
 ios_done	Bitti
-ios_app_name	Idle Remote – Steam için
+ios_app_name	SIA: Remote Control
 ios_not_valve	Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.
 ios_what_title	Bu uygulama ne yapar
 ios_what_text	Bu, kendi bilgisayarınızdaki ücretsiz Steam Idle Automation programının uzaktan kumandasıdır. Program, kimse oynamadan Steam'in oyun süresi saymasını sağlar, başarımları açabilir ve ücretsiz oyunları alabilir. Bu uygulama programın ne yaptığını gösterir, başlatır ve durdurur.
@@ -500,6 +500,29 @@ upd_err_install	Android güncellemeyi yüklemedi. %1$s
 upd_iphone	iPhone, bilgisayardan yüklenen bir uygulamanın kendini güncellemesine izin vermez. Dosyayı bilgisayarında indir ve ilk seferki gibi yükle, örneğin Sideloadly ile. Eşleştirilmiş PC'lerin kalır.
 upd_file	Dosyayı al
 upd_tell_new	Yeni uygulama sürümlerini bildir
+back_btn	v%1$s sürümüne dön …
+back_head	v%1$s sürümünden v%2$s sürümüne gerçekten dönülsün mü?
+back_looking	v%1$s GitHub'da aranıyor …
+back_next	Devam
+back_updates	Eski sürüme dönüşten sonra otomatik güncellemeler
+back_updates_stay	Kapalı, ama yeni sürümleri haber ver
+back_updates_quiet	Kapalı, yeni sürüm de aranmasın
+back_updates_keep	Olduğu gibi bırak (hemen yeni sürüme geri çekebilir)
+back_data	Bu eski sürüm yeni ayarları tanımayabilir. Bazılarını yok sayabilir, yanlış değerler gösterebilir veya düzgün açılmayabilir.
+back_swap	Uygulama v%1$s sürümünü indirir ve kendini onunla değiştirir. Eşlenen bilgisayarların, ayarların ve mesajların kalır. Bu sırada uygulama kapanır.
+back_note	Bundan önce uygulama ayarlarını not eder. v%1$s veya daha yeni bir sürüme döndüğünde eski sürümün unuttuklarını tamamlar.
+back_gone	Android, v%1$s sürümünün bu uygulamanın yerine geçmesine izin vermez; bu ancak v%2$s sürümünden itibaren mümkündür. Önce uygulamanın kaldırılması gerekir. Bu, telefondaki TÜM verilerini siler: eşlenen bilgisayarlar, ayarlar ve mesajlar.
+back_again	Ardından her bilgisayarı QR koduyla yeniden eşlersin. Bilgisayarda hiçbir şey değişmez: oyunlar, süreler ve ayarlar kalır.
+back_climb	v%1$s, uygulama yüklemesine izin verirsen kendini yine günceller. Onda kalmak için orada “Uygulama güncellemeleri” ayarını “Kapalı” yap.
+back_missing	GitHub'da v%1$s için tamamlanmış bir Android dosyası yok.
+back_ready	v%1$s: üç adım kaldı
+back_step_file	Doğrulanan %1$s dosyası bu telefonun “İndirilenler” klasöründe. Uygulama gidince de orada kalır.
+back_step_web	Tarayıcın %1$s dosyasını indiriyor. Tamamlanmasını bekle.
+back_step_remove	Aşağıdaki düğmeyle uygulamayı kaldır. Önce 3. adımı oku: bu sayfa uygulamayla birlikte kaybolur.
+back_step_open	Telefonunun dosya uygulamasını aç, “İndirilenler”e git, dosyaya dokun ve yüklemeye izin ver. Ardından bilgisayarlarını yeniden eşle.
+back_remove	Uygulamayı kaldır
+back_retry	Yeniden dene
+back_done	Uygulama %1$s sürümüne döndü.
 notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
 live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.

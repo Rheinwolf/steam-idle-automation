@@ -101,6 +101,14 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
 - **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
 
+## App Android: voltar para uma versão anterior, e um novo nome (5.1.3)
+
+- **Voltar para uma versão anterior:** abra uma versão anterior no registro de mudanças do app Android e toque no botão para voltar. Um aviso diz o que pode dar errado e o que você perde. “Continuar” fica bloqueado por 10 segundos. O app verifica o arquivo do GitHub antes de usá-lo.
+- **A partir da v5.1.3 fica tudo:** essas versões se substituem nos dois sentidos, com PCs pareados, configurações e mensagens. O app anota suas configurações antes e, na volta, repõe o que a versão antiga perdeu.
+- **Antes da v5.1.3:** o Android só permite depois de desinstalar, e isso apaga os PCs pareados, configurações e mensagens no celular. O app coloca o arquivo verificado em “Downloads” e mostra os três passos que faltam. No PC nada muda.
+- **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
+- **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
+
 ## Gerenciar celulares: cada um com chave e permissões próprias (4.9.5)
 
 - **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.

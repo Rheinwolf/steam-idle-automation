@@ -1,4 +1,4 @@
-# Dziennik zmian – Steam Idle Remote (aplikacja na telefon, Android + iPhone)
+# Dziennik zmian – SIA: Remote Control (aplikacja na telefon, Android + iPhone)
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · Polski
 
@@ -7,6 +7,12 @@ Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana o
 ## [5.1.7] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+## [5.1.3] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 

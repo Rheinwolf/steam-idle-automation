@@ -1,4 +1,4 @@
-# 更新紀錄 – Steam Idle Remote（手機 App，Android + iPhone）
+# 更新紀錄 – SIA: Remote Control（手機 App，Android + iPhone）
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · 繁體中文
 
@@ -7,6 +7,12 @@
 ## [5.1.7] – 2026-12-26
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [5.1.3] – 2026-12-26
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [5.1.2] – 2026-12-26
 
