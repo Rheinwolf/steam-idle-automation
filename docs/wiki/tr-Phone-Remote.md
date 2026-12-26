@@ -148,6 +148,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
 - **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
 
+### Android telefonlar modelini gösteriyor (5.2.5)
+
+- **“SM-S928B” yerine “Galaxy S24 Ultra”:** telefon listesinde bir Android telefon artık kendiliğinden satıldığı model adıyla görünür. Uygulama bunun için Google'ın herkese açık listesinden 12.000'den fazla telefon ve tablet içerir, internette hiçbir şey aranmaz.
+- **Karar sizin:** *Uygulama ayarları → Bu cihazın adı* modeli (önerilir), Android ayarlarındaki adı ya da kendi adınızı sunar. Bilgisayarda verilen ad önceliklidir.
+- **İsterseniz üreticiyle:** yeni bir anahtar “Pixel 8” adını “Google Pixel 8”, “iPhone 17 Pro” adını “Apple iPhone 17 Pro” yapar. Android'de ve iPhone'da vardır, başlangıçta kapalıdır.
+- **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
+
 ## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (4.9.6)
 
 - **Birbirinize yazın:** Yeni *Mesajlaşma* sayfası PC'den telefona ve telefondan PC'ye mesaj gönderir. Birden fazla telefon varsa tekli sohbetler ve gruplar olur, telefondan telefona da. Evde Wi-Fi ile, dışarıda kendi Cloudflare posta kutunuz üzerinden.

@@ -461,6 +461,7 @@ steam-idle serve playtime
 | 5.2.2 | Łowca rankingów: proste odliczanie, drugi cel i suma w dniach | ✅ |
 | 5.2.3 | Odhaczanie awarii internetu, ich historia i wszystkie adresy IP | ✅ |
 | 5.2.4 | Czujka: ile brakuje, dlaczego i jak to naprawić | ✅ |
+| 5.2.5 | Aplikacja na telefon: Telefony z Androidem pokazują swój model | ✅ |
 
 ## Społeczność
 

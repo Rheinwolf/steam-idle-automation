@@ -700,6 +700,7 @@ name_title	Nome di questo dispositivo
 name_auto	Automatico: nome dalle Impostazioni, altrimenti il modello
 name_model	Sempre il modello
 name_own	Un nome mio
+name_maker	Mostra il produttore prima del modello
 name_hint	Così il PC elenca questo dispositivo. Un nome dato sul PC ha la precedenza.
 name_sys	Nome dalle Impostazioni
 name_none	non ancora noto

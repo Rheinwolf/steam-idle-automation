@@ -148,6 +148,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **O nome dos Ajustes do iPhone:** a Apple o esconde dos apps. O app Atalhos pode lê-lo e repassá-lo: *Configurações → Nome deste aparelho* no app do celular mostra os quatro passos. Com uma automação, ele se mantém atualizado sozinho.
 - **Ou um nome seu:** no mesmo lugar você pode digitar um ou mostrar sempre o modelo. Um nome dado no PC tem prioridade.
 
+### Celulares Android mostram o modelo (5.2.5)
+
+- **“Galaxy S24 Ultra” em vez de “SM-S928B”:** na lista de celulares, um aparelho Android agora aparece sozinho com o nome do modelo com que é vendido. O app traz mais de 12.000 celulares e tablets da lista pública do Google, nada é consultado online.
+- **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
+- **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
+- **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+
 ## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
 
 - **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.

@@ -700,6 +700,7 @@ name_title	Naam van dit apparaat
 name_auto	Automatisch: naam uit Instellingen, anders het model
 name_model	Altijd het model
 name_own	Eigen naam
+name_maker	Fabrikant vóór het model tonen
 name_hint	Zo staat dit apparaat in de lijst op de pc. Een naam die op de pc is gegeven, gaat voor.
 name_sys	Naam uit Instellingen
 name_none	nog onbekend

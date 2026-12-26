@@ -148,6 +148,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Il nome dalle Impostazioni dell'iPhone:** Apple lo nasconde alle app. L'app Comandi Rapidi può leggerlo e passarlo: *Impostazioni → Nome di questo dispositivo* nell'app per telefono mostra i quattro passaggi. Con un'automazione resta aggiornato da solo.
 - **Oppure un nome tuo:** nello stesso punto puoi scriverne uno o mostrare sempre il modello. Un nome dato sul PC ha la precedenza.
 
+### I telefoni Android mostrano il loro modello (5.2.5)
+
+- **«Galaxy S24 Ultra» invece di «SM-S928B»:** nell'elenco dei telefoni, un telefono Android compare ora da solo con il nome del modello con cui è venduto. L'app contiene oltre 12.000 telefoni e tablet dell'elenco pubblico di Google, non cerca nulla online.
+- **Decidi tu:** *Impostazioni dell'app → Nome di questo dispositivo* offre il modello (consigliato), il nome dalle impostazioni di Android o uno tuo. Un nome dato sul PC ha la precedenza.
+- **Con il produttore, se vuoi:** un nuovo interruttore trasforma «Pixel 8» in «Google Pixel 8» e «iPhone 17 Pro» in «Apple iPhone 17 Pro». C'è su Android e su iPhone, all'inizio è disattivato.
+- **Nessun nuovo abbinamento:** i telefoni già abbinati lo comunicano la prossima volta che raggiungono il PC. D'ora in poi comunicano anche un nuovo nome o una nuova versione di Android.
+
 ## Messenger tra PC e telefoni, cifrato end-to-end (4.9.6)
 
 - **Scrivetevi:** La nuova pagina *Messenger* manda messaggi dal PC al telefono e viceversa. Con più telefoni ci sono chat singole e gruppi, anche da telefono a telefono. A casa con il Wi-Fi, fuori casa con la tua casella Cloudflare.

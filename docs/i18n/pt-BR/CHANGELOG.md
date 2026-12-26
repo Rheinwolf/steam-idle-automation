@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.2.5] – 2026-12-26
+
+### Adicionado – App de celular: Celulares Android mostram o modelo
+- **“Galaxy S24 Ultra” em vez de “SM-S928B”:** na lista de celulares, um aparelho Android agora aparece sozinho com o nome do modelo com que é vendido. O app traz mais de 12.000 celulares e tablets da lista pública do Google, nada é consultado online.
+- **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
+- **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
+- **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+- **Dois textos voltaram a ter espaço:** no iPhone, o título “Internet e endereços IP” não é mais cortado, e nas configurações do Android o nome do PC não aparece mais letra por letra.
+
 ## [5.2.4] – 2026-12-26
 
 ### Adicionado – Alarme: quanto falta, por quê e como resolver

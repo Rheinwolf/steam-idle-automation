@@ -148,6 +148,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
 - **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
 
+### Android-Handys zeigen ihr Modell (5.2.5)
+
+- **„Galaxy S24 Ultra“ statt „SM-S928B“:** Ein Android-Handy steht in der Handy-Liste jetzt von selbst unter dem Modellnamen, unter dem es verkauft wird. Die App bringt dafür über 12.000 Handys und Tablets aus Googles öffentlicher Geräteliste mit, online nachgeschlagen wird nichts.
+- **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
+- **Auf Wunsch mit Hersteller:** Ein neuer Schalter macht aus „Pixel 8“ ein „Google Pixel 8“ und aus „iPhone 17 Pro“ ein „Apple iPhone 17 Pro“. Es gibt ihn auf Android und auf dem iPhone, anfangs ist er aus.
+- **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
+
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 
 - **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.

@@ -148,6 +148,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
 - **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
 
+### Android-telefoons tonen hun model (5.2.5)
+
+- **“Galaxy S24 Ultra” in plaats van “SM-S928B”:** in de lijst met telefoons staat een Android-telefoon nu vanzelf onder de modelnaam waaronder hij wordt verkocht. De app brengt daarvoor meer dan 12.000 telefoons en tablets uit de openbare lijst van Google mee, er wordt niets online opgezocht.
+- **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
+- **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
+- **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
+
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
 
 - **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.

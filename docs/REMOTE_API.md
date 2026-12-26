@@ -421,7 +421,7 @@ POST /api/v1/phones
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
 A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
-app does so since 5.1.1). A name given on the PC (`alias`) stays in front.
+app does so since 5.1.1, the Android app since 5.2.5). `model` is the name the phone is sold under ("Galaxy S24 Ultra"), if the app knows it. A name given on the PC (`alias`) stays in front.
 Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 

@@ -38,6 +38,7 @@ import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.YearReview
 import io.github.rheinwolf.steamidle.remote.core.hex
@@ -110,6 +111,29 @@ class CoreTest {
         for (bad in listOf(ask.copyOf().also { it[40] = (it[40] + 1).toByte() }, ask.copyOf(20)))
             assertEquals("key", assertThrows(RelayError::class.java) { Letter.open(keys.up, bad, Letter.ask) }.code)
         assertThrows(RelayError::class.java) { Letter.open(keys.down, answer, Letter.replyTo(answer)) } // belongs to another letter
+    }
+
+    /** v5.2.5: the PC lists the model as it is sold, not the number behind it. */
+    @Test fun whatThisPhoneIsCalled() {
+        val file = File("src/main/assets/phones.txt")
+        fun find(number: String, device: String = "x") = file.useLines { ThisPhone.find(it, number, device) }
+        for ((number, name) in listOf("SM-S928B" to "Galaxy S24 Ultra", "CPH2581" to "OnePlus 12", "2311DRK48G" to "POCO X6 Pro 5G", "XQ-DQ54" to "Xperia 1 V", "FP5" to "Fairphone 5 5G")) assertEquals(name, find(number))
+        assertNull(find("Pixel 8")); assertEquals("Pixel 8", ThisPhone.model("Pixel 8", "shiba")) // Google's phones already say it themselves
+        assertEquals("Galaxy S24 Ultra", ThisPhone.model("SM-S928B", "e3q")); assertEquals("XY-1", ThisPhone.model("XY-1", "x")); assertEquals("Android", ThisPhone.model("", ""))
+        val shared = "One\tA1/left\tB\nTwo\tA1/right".split('\n').asSequence()
+        assertEquals(listOf("One", "Two", null), listOf("left", "right", "up").map { ThisPhone.find(shared, "A1", it) })
+        val seen = HashSet<String>() // no number twice, otherwise the first line would win by chance
+        file.forEachLine { l -> val parts = l.split('\t'); assertTrue(l, parts.size > 1 && parts.none { it.isBlank() }); parts.drop(1).forEach { assertTrue(it, seen.add(it)) } }
+
+        fun name(way: String, own: String = "", system: String = "Tobi's phone") = ThisPhone.of(way, own, system, "Pixel 8")
+        assertEquals(listOf("Pixel 8", "Tobi's phone", "Pixel 8", "Pixel 8", "Mine"), listOf(name("model", "Mine"), name("system"), name("system", system = ""), name("own"), name("own", "Mine")))
+        assertEquals("a b", ThisPhone.clean(" a\nb ")); assertEquals(ThisPhone.LIMIT, ThisPhone.clean("x".repeat(99)).length)
+        for ((phone, name) in listOf(("Pixel 8" to "Google") to "Google Pixel 8", ("Galaxy S24 Ultra" to "samsung") to "Samsung Galaxy S24 Ultra", ("OnePlus 12" to "OnePlus") to "OnePlus 12", ("Redmi Note 13" to "Xiaomi") to "Xiaomi Redmi Note 13",
+            ("P60 Pro" to "HUAWEI") to "Huawei P60 Pro", ("U23" to "HTC") to "HTC U23", ("LG Velvet" to "LGE") to "LG Velvet", ("Nokia G42" to "HMD Global") to "Nokia G42", ("SPARK 20" to "TECNO MOBILE LIMITED") to "Tecno SPARK 20", ("X" to "unknown") to "X"))
+            assertEquals(name, ThisPhone.withMaker(phone.first, phone.second))
+        val p = Prefs(nameFrom = "own", nameOwn = "Mine", nameMaker = true)
+        assertEquals(p, Prefs.of(p.json())); assertEquals("model", Prefs.of(JSONObject().put("nameFrom", "x")).nameFrom)
+        assertEquals("Pocket", Pc.of(Pc("a", "h", told = "Pocket").json()).told)
     }
 
     @Test fun mailboxAddress() {

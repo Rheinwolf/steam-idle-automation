@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.5] – 2026-12-26
+
+### Añadido – App del móvil: Los teléfonos Android muestran su modelo
+- **«Galaxy S24 Ultra» en lugar de «SM-S928B»:** en la lista de teléfonos, un teléfono Android aparece ahora por sí solo con el nombre de modelo con el que se vende. La aplicación incluye más de 12 000 teléfonos y tabletas de la lista pública de Google; no se consulta nada en línea.
+- **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
+- **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
+- **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
+- **Dos textos vuelven a tener sitio:** en el iPhone ya no se corta el título «Internet y direcciones IP», y en los ajustes de Android el nombre del PC ya no aparece letra por letra.
+
 ## [5.2.4] – 2026-12-26
 
 ### Añadido – Alarma: cuánto falta, por qué y cómo arreglarlo

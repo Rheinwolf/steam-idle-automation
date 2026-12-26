@@ -18,8 +18,12 @@ struct PhoneNameView: View {
                 }
                 .pickerStyle(.inline).labelsHidden()
                 if p.nameFrom == "own" {
-                    TextField(PhoneName.model, text: $own)
+                    TextField(PhoneName.shown(p, PhoneName.model), text: $own)
                         .onChange(of: own) { if own.count > PhoneName.limit { own = String(own.prefix(PhoneName.limit)) }; change { $0.nameOwn = own } }
+                }
+                Toggle(isOn: Binding(get: { p.nameMaker }, set: { v in change { $0.nameMaker = v } })) {
+                    Text(t("name_maker"))
+                    Text(verbatim: "Apple \(PhoneName.model)")
                 }
             } footer: { Text(t("name_hint")) }
             .listRowBackground(RowBackground())

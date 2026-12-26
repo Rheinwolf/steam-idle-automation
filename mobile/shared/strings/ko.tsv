@@ -700,6 +700,7 @@ name_title	이 기기의 이름
 name_auto	자동: 설정의 이름, 없으면 모델명
 name_model	항상 모델명
 name_own	직접 정한 이름
+name_maker	모델명 앞에 제조사 표시
 name_hint	PC 목록에 이 이름으로 표시됩니다. PC에서 정한 이름이 우선합니다.
 name_sys	설정의 이름
 name_none	아직 모름

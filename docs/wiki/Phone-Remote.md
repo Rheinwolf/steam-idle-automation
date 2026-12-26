@@ -148,6 +148,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
 - **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
 
+### Android phones show their model (5.2.5)
+
+- **“Galaxy S24 Ultra” instead of “SM-S928B”:** in the list of phones, an Android phone now appears by itself under the model name it is sold as. The app brings more than 12,000 phones and tablets from Google's public device list along, nothing is looked up online.
+- **You decide:** *App settings → Name of this device* offers the model (recommended), the name from the Android settings or one of your own. A name given on the PC comes first.
+- **Maker in front, if you like:** a new switch turns “Pixel 8” into “Google Pixel 8” and “iPhone 17 Pro” into “Apple iPhone 17 Pro”. It is there on Android and on the iPhone, and off at first.
+- **No pairing again:** phones that are already paired report it the next time they reach the PC. From now on they also report a new name or a new Android version.
+
 ## Messenger between PC and phones, end-to-end encrypted (4.9.6)
 
 - **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.
