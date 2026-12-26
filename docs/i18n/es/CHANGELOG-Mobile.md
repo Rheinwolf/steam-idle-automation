@@ -8,7 +8,7 @@ La app móvil comparte el número de versión de los programas del PC y se compi
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
-- **Tests:** +2 (`CoreTest.kt`, `CoreTests.swift`)
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
 ## [5.1.3] – 2026-12-26
 

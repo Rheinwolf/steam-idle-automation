@@ -8,7 +8,7 @@ Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana o
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
-- **Tests:** +2 (`CoreTest.kt`, `CoreTests.swift`)
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
 ## [5.1.3] – 2026-12-26
 

@@ -14,6 +14,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **20 ondalık basamağa kadar toplam oyun süresi:** dördüncü basamaktan itibaren saat, dakika, saniye, milisaniye ve attosaniyeye kadar bölünür. Bilgisayarda ve telefon uygulamalarında canlı sayar.
 - **Dürüst bir şaka:** Steam yalnızca dakikaları sayar, gerisini program sayar. Saati nanosaniyede biter. Altındaki üç basamak tamamen gösteridir ve ayar bunu söyler.
 - **Kendi ayarı:** *Ayarlar → Sıralama avcısı → Toplam oyun süresinin ondalık basamakları* 3 ile başlar. Daha önce ikiden farklı bir sayı seçtiyseniz o kalır. Bölme kapatılabilir ve saniyede kaç kez sayacağını siz seçersiniz. İstatistik düzenleyici kendi ondalık basamaklarını korur.
+- **iPhone, bir sayısı:** bilgisayar tam olarak 1 gönderdiğinde uygulama bunu “hiçbir şey yok” sanabiliyordu. Örneğin tek bir oyun çalışırken oyun süresi yerinde sayıyordu. Artık 0 ve 1 diğer sayılar gibi okunuyor.
 
 ## [5.1.3] – 2026-12-26
 
