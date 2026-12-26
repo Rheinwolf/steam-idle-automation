@@ -467,6 +467,7 @@ steam-idle serve playtime
 | 2.7.5 | Android app: back to an older version, and a new name | ✅ |
 | 2.7.6 | Total playtime with up to 20 decimals, split down to attoseconds | ✅ |
 | 2.7.7 | The year in review is now on the phone too | ✅ |
+| 2.7.8 | A browser extension that shows on Steam's pages how far a game is here | ✅ |
 
 ## For developers
 

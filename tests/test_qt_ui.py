@@ -339,7 +339,7 @@ class QtWindowTest(unittest.TestCase):
         win.show()
         self.assertTrue(self._wait(lambda: win.overview.model.rowCount() >= 800))
         win.switchTo(win.stats)
-        self.assertTrue(self._wait(lambda: win.stats.last is not None, 3000))
+        self.assertTrue(self._wait(lambda: win.stats.last is not None))
         self.assertEqual(win.stats.cards["st_games"].value.text(), "800")
         self.assertGreater(win.stats.top_model.rowCount(), 0)
         self.assertEqual(sum(n for _k, n in win.stats.chart.buckets), 800)

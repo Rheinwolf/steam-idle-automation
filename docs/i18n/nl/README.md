@@ -457,6 +457,7 @@ steam-idle serve playtime
 | 2.7.5 | Android-app: terug naar een oudere versie, en een nieuwe naam | ✅ |
 | 2.7.6 | Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde | ✅ |
 | 2.7.7 | Het jaaroverzicht staat nu ook op je telefoon | ✅ |
+| 2.7.8 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
 
 ## Community
 

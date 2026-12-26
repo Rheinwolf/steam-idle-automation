@@ -457,6 +457,7 @@ steam-idle serve playtime
 | 2.7.5 | App Android: ritorno a una versione precedente, e un nuovo nome | ✅ |
 | 2.7.6 | Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo | ✅ |
 | 2.7.7 | Il riepilogo dell'anno ora c'è anche sul telefono | ✅ |
+| 2.7.8 | Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui | ✅ |
 
 ## Comunità
 
