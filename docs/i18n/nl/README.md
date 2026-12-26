@@ -464,6 +464,7 @@ steam-idle serve playtime
 | 2.8.2 | Telefoon-app: Android 7.0 bereikt GitHub weer | ✅ |
 | 2.8.3 | Telefoon-app: Het logboek breekt niet meer af tijdens het laden | ✅ |
 | 2.8.4 | Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen | ✅ |
+| 2.8.5 | Internetstoringen afvinken, later terugkijken en alle IP-adressen zien | ✅ |
 
 ## Community
 

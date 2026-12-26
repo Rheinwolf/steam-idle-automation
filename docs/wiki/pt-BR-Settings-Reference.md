@@ -157,6 +157,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `net_board` | sim | Queda da internet – Mostrar o resultado uma vez no app do celular (recomendado) (2.5.1) |
 | `net_desktop` | sim | Queda da internet – Mensagem neste PC (2.5.1) |
 | `net_phone` | sim | Queda da internet – Mensagem no celular (2.5.1) |
+| `net_keep` | sim | Queda da internet – Guardar um histórico das quedas da internet. Cada queda é anotada no banco de dados de cache deste PC com início, fim e duração, além do resultado da comparação com a Steam. PC e celular mostram em "Internet e endereços IP". (2.8.5) |
+| `net_keep_days` | 365 | Queda da internet – Guardar as quedas (dias). 0 = para sempre. Ficam no máximo as 5.000 quedas mais recentes. (2.8.5) |
+| `net_keep_short` | sim | Queda da internet – Anotar também quedas curtas sem aviso (2.8.5) |
+| `net_public_ip` | sim | Queda da internet – Descobrir o endereço na internet. Pergunta à Cloudflare de qual endereço este PC vem, só quando alguém olha o resumo no PC ou no celular. Nada mais é enviado. (2.8.5) |
 
 ## Biblioteca
 | Chave | Padrão | Significado |

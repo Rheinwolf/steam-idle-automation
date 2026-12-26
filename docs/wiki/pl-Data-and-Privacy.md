@@ -17,6 +17,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `store_pictures.db` (2.1.4) | Obrazki gier (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | Lista gier, Rodzina Steam, Lista życzeń, Ekwipunek, Ceny rynkowe, Zapas bota wymiany, Najnowsze wersje modów |
 | `ping_history` / `steam_cache.db` (2.3.3) | Historia pingów. Ile czasu telefon i komputer potrzebowały, by sobie odpowiedzieć. Pokazuje to aplikacja na telefonie. Istnieje tylko tutaj: „Odśwież” nic nie zmienia, a usunięcie jest ostateczne. |
+| `net_history` / `steam_cache.db` (2.8.5) | Awarie internetu: początek, koniec, czas trwania i wynik porównania ze Steam. Istnieją tylko tutaj, więc usunięcie jest ostateczne. |
 | `store_pictures.db` (1.7.4) | Obrazki całego sklepu Steam, tylko jeśli je włączysz |
 | `family.json` (1.6.9) | Rodzina Steam: członkowie, wspólne gry, ostatnio grane |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Lista zmian, pobrane z GitHuba |
@@ -71,6 +72,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 - Pilot poza domem (2.1.6, tylko jeśli go skonfigurujesz): zapieczętowane wiadomości idą przez twoje własne konto Cloudflare. Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
+- Internet i adresy IP (2.8.5): Pyta Cloudflare, z jakiego adresu łączy się ten komputer, i tylko wtedy, gdy ktoś ogląda przegląd na komputerze lub telefonie. Nic więcej nie jest wysyłane.
 - Powiadomienia – prosto z aplikacji w telefonie (2.3.7): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Komunikator (2.5.8): Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami. Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
 - Wiadomości na Discord, Telegram, Home Assistant lub własny adres (2.6.0, tylko jeśli je skonfigurujesz): wiadomość idzie bezpośrednio z twojego komputera. Discord i Telegram mogą ją przeczytać i widzą twój adres IP. Nazwy gier można pominąć.

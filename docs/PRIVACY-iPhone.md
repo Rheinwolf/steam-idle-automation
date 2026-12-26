@@ -11,6 +11,7 @@
 - Widgets and the Live Activity keep the last status and small game pictures only on this iPhone, until you delete the app.
 - Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 - The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. If you installed the app from a computer, it also asks GitHub for the newest version when you open its settings; this can be switched off.
+- The overview of the IP addresses asks Cloudflare at which address the internet sees this iPhone; nothing else is sent along. Your own PC receives the addresses of this iPhone so that it can show them. Both can be switched off there.
 - The demo uses invented data and sends nothing.
 
 Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -24,6 +25,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Widgets und Live-Aktivität speichern den letzten Stand und kleine Spielbilder nur auf diesem iPhone, bis du die App löschst.
 - Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 - Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt. Hast du die App vom Computer aus installiert, fragt sie GitHub auch beim Öffnen der Einstellungen nach der neuesten Version; das lässt sich abschalten.
+- Die Übersicht der IP-Adressen fragt Cloudflare, unter welcher Adresse das Internet dieses iPhone sieht; sonst wird nichts mitgeschickt. Dein eigener PC bekommt die Adressen dieses iPhones, damit er sie anzeigen kann. Beides lässt sich dort abschalten.
 - Die Demo benutzt erfundene Daten und sendet nichts.
 
 Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -37,6 +39,7 @@ Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Les widgets et l'activité en direct gardent le dernier état et de petites images de jeux uniquement sur cet iPhone, jusqu'à la suppression de l'app.
 - Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - La liste des nouveautés est chargée depuis GitHub quand tu l'ouvres. GitHub voit alors ton adresse IP ; rien sur toi ou ton PC n'est envoyé. Si tu as installé l'app depuis un ordinateur, elle demande aussi à GitHub la dernière version quand tu ouvres ses réglages ; cela peut être désactivé.
+- L'aperçu des adresses IP demande à Cloudflare sous quelle adresse internet voit cet iPhone ; rien d'autre n'est envoyé. Votre propre PC reçoit les adresses de cet iPhone pour pouvoir les afficher. Les deux peuvent y être désactivés.
 - La démo utilise des données inventées et n'envoie rien.
 
 Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -50,6 +53,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Los widgets y la actividad en vivo guardan el último estado y pequeñas imágenes de juegos solo en este iPhone, hasta que borres la app.
 - Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
 - La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. Si instalaste la app desde un ordenador, también pregunta a GitHub por la última versión al abrir sus ajustes; se puede desactivar.
+- El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este iPhone; no se envía nada más. Tu propio PC recibe las direcciones de este iPhone para poder mostrarlas. Ambas cosas se pueden desactivar allí.
 - La demo usa datos inventados y no envía nada.
 
 Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -63,6 +67,7 @@ Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - I widget e l'attività in tempo reale conservano l'ultimo stato e piccole immagini dei giochi solo su questo iPhone, finché non elimini l'app.
 - Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 - L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC. Se hai installato l'app da un computer, chiede a GitHub la versione più recente anche quando apri le impostazioni; si può disattivare.
+- La panoramica degli indirizzi IP chiede a Cloudflare con quale indirizzo internet vede questo iPhone; non viene inviato altro. Il tuo PC riceve gli indirizzi di questo iPhone per poterli mostrare. Entrambe le cose si possono disattivare lì.
 - La demo usa dati inventati e non invia nulla.
 
 Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -76,6 +81,7 @@ Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Os widgets e a atividade ao vivo guardam o último estado e pequenas imagens de jogos só neste iPhone, até você apagar o app.
 - As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
 - A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado. Se você instalou o app pelo computador, ele também pergunta ao GitHub pela versão mais recente ao abrir os ajustes; isso pode ser desligado.
+- A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este iPhone; nada mais é enviado. O seu próprio PC recebe os endereços deste iPhone para poder mostrá-los. As duas coisas podem ser desligadas ali.
 - A demonstração usa dados inventados e não envia nada.
 
 Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -89,6 +95,7 @@ Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Widgets en de live-activiteit bewaren de laatste stand en kleine spelafbeeldingen alleen op deze iPhone, tot je de app verwijdert.
 - Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
 - De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd. Heb je de app vanaf een computer geïnstalleerd, dan vraagt hij GitHub ook naar de nieuwste versie als je de instellingen opent; dat kan uit.
+- Het overzicht van de IP-adressen vraagt Cloudflare onder welk adres het internet deze iPhone ziet; verder wordt niets meegestuurd. Je eigen pc krijgt de adressen van deze iPhone om ze te kunnen tonen. Beide kun je daar uitzetten.
 - De demo gebruikt verzonnen gegevens en verstuurt niets.
 
 Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -102,6 +109,7 @@ Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Widżety i aktywność na żywo przechowują ostatni stan i małe obrazki gier tylko na tym iPhonie, do usunięcia aplikacji.
 - Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane. Jeśli aplikacja została zainstalowana z komputera, pyta GitHuba o najnowszą wersję także po otwarciu ustawień; można to wyłączyć.
+- Przegląd adresów IP pyta Cloudflare, pod jakim adresem internet widzi tego iPhone’a; nic więcej nie jest wysyłane. Twój własny komputer dostaje adresy tego iPhone’a, aby móc je pokazać. Jedno i drugie można tam wyłączyć.
 - Demo używa zmyślonych danych i niczego nie wysyła.
 
 Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -115,6 +123,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Виджеты и Live Activity хранят последнее состояние и маленькие картинки игр только на этом iPhone, пока вы не удалите приложение.
 - Уведомления необязательны. Приложение само спрашивает новости у вашего ПК. Только если вы поместите push-ключ Apple в свой собственный ящик Cloudflare, этот ящик хранит push-адрес этого iPhone, а Apple доставляет короткое общее сообщение без названий игр. Отдельное приложение ntfy: другой способ, по его правилам.
 - Список изменений загружается с GitHub, когда ты его открываешь. GitHub при этом видит твой IP-адрес; о тебе или твоём ПК ничего не передаётся. Если приложение установлено с компьютера, оно спрашивает у GitHub новейшую версию и при открытии настроек; это можно отключить.
+- Обзор IP-адресов спрашивает у Cloudflare, под каким адресом интернет видит этот iPhone; больше ничего не отправляется. Ваш собственный ПК получает адреса этого iPhone, чтобы их показать. И то и другое можно там выключить.
 - Демо использует вымышленные данные и ничего не отправляет.
 
 Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -128,6 +137,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Віджети та Live Activity зберігають останній стан і маленькі зображення ігор лише на цьому iPhone, доки ви не видалите застосунок.
 - Сповіщення необов'язкові. Застосунок сам питає новини у вашого ПК. Лише якщо ви покладете push-ключ Apple у власну скриньку Cloudflare, ця скринька зберігає push-адресу цього iPhone, а Apple доставляє коротке загальне повідомлення без назв ігор. Окремий застосунок ntfy: інший спосіб, за його правилами.
 - Список змін завантажується з GitHub, коли ти його відкриваєш. GitHub при цьому бачить твою IP-адресу; про тебе чи твій ПК нічого не надсилається. Якщо застосунок установлено з комп'ютера, він питає в GitHub найновішу версію і під час відкриття налаштувань; це можна вимкнути.
+- Огляд IP-адрес запитує в Cloudflare, під якою адресою інтернет бачить цей iPhone; більше нічого не надсилається. Ваш власний ПК отримує адреси цього iPhone, щоб їх показати. І те, і те можна там вимкнути.
 - Демо використовує вигадані дані й нічого не надсилає.
 
 Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -141,6 +151,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Araç takımları ve Canlı Etkinlik, son durumu ve küçük oyun resimlerini uygulamayı silene kadar yalnızca bu iPhone'da saklar.
 - Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Değişiklik listesi açtığında GitHub'dan yüklenir. GitHub bu sırada IP adresini görür; sen ya da PC'n hakkında hiçbir şey gönderilmez. Uygulamayı bilgisayardan yüklediysen, ayarlarını açtığında da GitHub'a en yeni sürümü sorar; bu kapatılabilir.
+- IP adresleri özeti, internetin bu iPhone’u hangi adresle gördüğünü Cloudflare’e sorar; başka bir şey gönderilmez. Kendi bilgisayarınız, gösterebilmek için bu iPhone’un adreslerini alır. İkisi de orada kapatılabilir.
 - Demo uydurma veriler kullanır ve hiçbir şey göndermez.
 
 Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -154,6 +165,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - ウィジェットとライブアクティビティは、最後の状態と小さなゲーム画像をこのiPhoneにのみ保存し、アプリを削除すると消えます。
 - 通知は任意です。アプリが自分でPCに新着を確認します。Appleのプッシュ鍵をご自分のCloudflare郵便受けに入れた場合に限り、その郵便受けがこのiPhoneのプッシュ用アドレスを保存し、Appleがゲーム名を含まない短い一般的なメッセージを届けます。別アプリntfyは別の方法で、その規約に従います。
 - 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。パソコンからインストールした場合は、設定を開いたときにも GitHub に最新バージョンを問い合わせます。これはオフにできます。
+- IP アドレスの概要では、インターネットからこの iPhone がどのアドレスに見えるかを Cloudflare に照会します。ほかには何も送りません。表示のため、この iPhone のアドレスはあなた自身の PC に送られます。どちらもその画面でオフにできます。
 - デモは架空のデータを使い、何も送信しません。
 
 お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -167,6 +179,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 小组件和实时活动仅在此 iPhone 上保存最近状态和小幅游戏图片，删除应用后即消失。
 - 通知为可选项。应用会自行向您的电脑询问新消息。只有当您把 Apple 推送密钥放入自己的 Cloudflare 信箱时，该信箱才会保存此 iPhone 的推送地址，并由 Apple 送达一条不含游戏名称的简短通用消息。独立应用 ntfy 是另一种方式，适用其规则。
 - 打开更新内容时会从 GitHub 加载。GitHub 此时会看到你的 IP 地址；不会发送任何关于你或你电脑的信息。如果应用是从电脑安装的，打开设置时也会向 GitHub 查询最新版本；此功能可以关闭。
+- IP 地址概览会向 Cloudflare 查询互联网看到的这部 iPhone 的地址；不会发送其他内容。你自己的电脑会收到这部 iPhone 的地址以便显示。两者都可以在那里关闭。
 - 演示使用虚构数据，不发送任何内容。
 
 问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -180,6 +193,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 小工具和即時動態只在這部 iPhone 上儲存最近狀態和小型遊戲圖片，刪除 App 後即消失。
 - 通知為選用功能。App 會自行向您的電腦詢問新消息。只有當您把 Apple 推播金鑰放入自己的 Cloudflare 信箱時，該信箱才會儲存此 iPhone 的推播位址，並由 Apple 送達一則不含遊戲名稱的簡短通用訊息。獨立的 ntfy App 是另一種方式，適用其規則。
 - 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到你的 IP 位址；不會傳送任何關於你或你電腦的資訊。如果應用程式是從電腦安裝的，開啟設定時也會向 GitHub 查詢最新版本；此功能可以關閉。
+- IP 位址總覽會向 Cloudflare 查詢網際網路看到的這支 iPhone 的位址；不會傳送其他內容。你自己的電腦會收到這支 iPhone 的位址以便顯示。兩者都可以在那裡關閉。
 - 示範使用虛構資料，不傳送任何內容。
 
 問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -193,6 +207,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 위젯과 실시간 현황은 마지막 상태와 작은 게임 그림을 이 iPhone에만 저장하며, 앱을 삭제하면 사라집니다.
 - 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
 - 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다. 컴퓨터에서 앱을 설치한 경우 설정을 열 때도 GitHub에 최신 버전을 묻습니다. 이 기능은 끌 수 있습니다.
+- IP 주소 개요는 인터넷이 이 iPhone을 어떤 주소로 보는지 Cloudflare에 묻습니다. 그 밖에는 아무것도 보내지 않습니다. 표시할 수 있도록 본인의 PC가 이 iPhone의 주소를 받습니다. 둘 다 그곳에서 끌 수 있습니다.
 - 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
 
 문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -206,6 +221,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - تحفظ الأدوات والنشاط المباشر آخر حالة وصور ألعاب صغيرة على هذا الـ iPhone فقط، حتى تحذف التطبيق.
 - الإشعارات اختيارية. يسأل التطبيق جهاز الكمبيوتر بنفسه عن الجديد. فقط إذا وضعت مفتاح إشعارات من Apple في صندوق بريد Cloudflare الخاص بك، يحفظ هذا الصندوق عنوان الإشعارات لهذا الـ iPhone وتسلّم Apple رسالة عامة قصيرة لا تحتوي على أسماء ألعاب. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
 - تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن جهازك. إذا ثبّتَّ التطبيق من كمبيوتر فإنه يسأل GitHub عن أحدث إصدار أيضًا عند فتح إعداداته، ويمكن إيقاف ذلك.
+- تسأل نظرة عناوين IP خدمة Cloudflare عن العنوان الذي يرى به الإنترنت هذا الـ iPhone، ولا يُرسل شيء آخر. ويتلقى الكمبيوتر الخاص بك عناوين هذا الـ iPhone ليعرضها. ويمكن إيقاف الأمرين هناك.
 - يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
 
 أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
@@ -219,6 +235,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - विजेट और लाइव ऐक्टिविटी आख़िरी स्थिति और छोटे गेम चित्र केवल इसी iPhone पर रखते हैं, जब तक आप ऐप नहीं हटाते।
 - सूचनाएँ वैकल्पिक हैं। ऐप खुद आपके PC से नई खबरें पूछता है। केवल यदि आप अपने Cloudflare मेलबॉक्स में Apple की पुश कुंजी रखते हैं, तो वह मेलबॉक्स इस iPhone का पुश पता रखता है और Apple एक छोटा सामान्य संदेश पहुँचाता है, जिसमें गेम के नाम नहीं होते। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।
 - बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता। अगर आपने ऐप कंप्यूटर से इंस्टॉल किया है, तो सेटिंग खोलने पर भी वह GitHub से नवीनतम संस्करण पूछता है; इसे बंद किया जा सकता है।
+- IP पतों का अवलोकन Cloudflare से पूछता है कि इंटरनेट इस iPhone को किस पते से देखता है; और कुछ नहीं भेजा जाता। आपका अपना PC इस iPhone के पते पाता है ताकि उन्हें दिखा सके। दोनों वहीं बंद किए जा सकते हैं।
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 
 प्रश्न: <https://github.com/rheinwolf/steam-idle-automation/issues>

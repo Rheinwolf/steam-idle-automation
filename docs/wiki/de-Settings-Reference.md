@@ -157,6 +157,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `net_board` | an | Internet-Ausfall – Ergebnis einmal als Info-Tafel in der Handy-App zeigen (empfohlen) (2.5.1) |
 | `net_desktop` | an | Internet-Ausfall – Meldung auf diesem PC (2.5.1) |
 | `net_phone` | an | Internet-Ausfall – Meldung auf dem Handy (2.5.1) |
+| `net_keep` | an | Internet-Ausfall – Verlauf der Internet-Ausfälle speichern. Jeder Ausfall landet mit Beginn, Ende und Dauer in der Cache-Datenbank dieses PCs, dazu das Ergebnis des Vergleichs mit Steam. PC und Handy zeigen ihn unter „Internet und IP-Adressen“. (2.8.5) |
+| `net_keep_days` | 365 | Internet-Ausfall – Ausfälle aufbewahren (Tage). 0 = für immer. Höchstens die neuesten 5.000 Ausfälle bleiben. (2.8.5) |
+| `net_keep_short` | an | Internet-Ausfall – Auch kurze Ausfälle ohne Meldung aufschreiben (2.8.5) |
+| `net_public_ip` | an | Internet-Ausfall – Adresse im Internet ermitteln. Fragt Cloudflare, von welcher Adresse dieser PC kommt, und zwar nur, wenn jemand die Übersicht am PC oder Handy ansieht. Sonst wird nichts gesendet. (2.8.5) |
 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |

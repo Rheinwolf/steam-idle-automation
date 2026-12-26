@@ -17,6 +17,7 @@ struct RoutePage: View {
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
+        case .internet: DetailScroll(title: t("net_group")) { InternetPage() }
         case .changelog: ChangeLogView()
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()

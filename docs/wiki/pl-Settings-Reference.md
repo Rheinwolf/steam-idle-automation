@@ -157,6 +157,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `net_board` | wł. | Awaria internetu – Pokaż wynik raz na tablicy w aplikacji na telefonie (zalecane) (2.5.1) |
 | `net_desktop` | wł. | Awaria internetu – Wiadomość na tym komputerze (2.5.1) |
 | `net_phone` | wł. | Awaria internetu – Wiadomość na telefonie (2.5.1) |
+| `net_keep` | wł. | Awaria internetu – Zapisuj historię awarii internetu. Każda awaria trafia do bazy pamięci podręcznej tego komputera z początkiem, końcem i czasem trwania oraz wynikiem porównania ze Steam. Komputer i telefon pokazują ją w „Internet i adresy IP”. (2.8.5) |
+| `net_keep_days` | 365 | Awaria internetu – Przechowuj awarie (dni). 0 = na zawsze. Zostaje najwyżej 5000 najnowszych awarii. (2.8.5) |
+| `net_keep_short` | wł. | Awaria internetu – Zapisuj też krótkie awarie bez powiadomienia (2.8.5) |
+| `net_public_ip` | wł. | Awaria internetu – Sprawdzaj adres w internecie. Pyta Cloudflare, z jakiego adresu łączy się ten komputer, i tylko wtedy, gdy ktoś ogląda przegląd na komputerze lub telefonie. Nic więcej nie jest wysyłane. (2.8.5) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |

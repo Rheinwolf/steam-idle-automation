@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.8.5] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [2.8.4] – 2026-12-26
 
 ### Değişti – Sıralama avcısı: sade geri sayımlar, ikinci bir hedef ve gün olarak toplam

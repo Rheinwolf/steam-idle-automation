@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.8.5] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [2.8.4] – 2026-12-26
 
 ### Gewijzigd – Ranglijstjager: eenvoudige aftellingen, een tweede doel en het totaal in dagen

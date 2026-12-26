@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.8.5] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [2.8.4] – 2026-12-26
 
 ### Zmienione – Łowca rankingów: proste odliczanie, drugi cel i suma w dniach

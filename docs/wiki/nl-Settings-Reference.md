@@ -157,6 +157,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `net_board` | aan | Internetstoring – Uitkomst eenmaal als bord in de telefoonapp tonen (aanbevolen) (2.5.1) |
 | `net_desktop` | aan | Internetstoring – Melding op deze pc (2.5.1) |
 | `net_phone` | aan | Internetstoring – Melding op de telefoon (2.5.1) |
+| `net_keep` | aan | Internetstoring – Geschiedenis van de internetstoringen bewaren. Elke storing komt met begin, einde en duur in de cachedatabase van deze pc, samen met de uitkomst van de vergelijking met Steam. Pc en telefoon tonen het onder 'Internet en IP-adressen'. (2.8.5) |
+| `net_keep_days` | 365 | Internetstoring – Storingen bewaren (dagen). 0 = altijd. Hooguit de nieuwste 5.000 storingen blijven. (2.8.5) |
+| `net_keep_short` | aan | Internetstoring – Ook korte storingen zonder melding opschrijven (2.8.5) |
+| `net_public_ip` | aan | Internetstoring – Adres op het internet opzoeken. Vraagt Cloudflare vanaf welk adres deze pc komt, alleen als iemand het overzicht op de pc of telefoon bekijkt. Verder wordt niets verzonden. (2.8.5) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |

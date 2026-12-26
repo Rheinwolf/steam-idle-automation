@@ -157,6 +157,10 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `net_board` | activé | Panne d'internet – Afficher une fois le résultat dans l'appli mobile (recommandé) (2.5.1) |
 | `net_desktop` | activé | Panne d'internet – Message sur ce PC (2.5.1) |
 | `net_phone` | activé | Panne d'internet – Message sur le téléphone (2.5.1) |
+| `net_keep` | activé | Panne d'internet – Garder un historique des pannes d'internet. Chaque coupure est notée dans la base de cache de ce PC avec son début, sa fin et sa durée, ainsi que le résultat de la comparaison avec Steam. PC et téléphone l'affichent sous « Internet et adresses IP ». (2.8.5) |
+| `net_keep_days` | 365 | Panne d'internet – Garder les coupures (jours). 0 = toujours. Au plus les 5 000 coupures les plus récentes sont gardées. (2.8.5) |
+| `net_keep_short` | activé | Panne d'internet – Noter aussi les coupures brèves sans message (2.8.5) |
+| `net_public_ip` | activé | Panne d'internet – Chercher l'adresse sur internet. Demande à Cloudflare de quelle adresse vient ce PC, uniquement quand on regarde l'aperçu sur le PC ou le téléphone. Rien d'autre n'est envoyé. (2.8.5) |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |

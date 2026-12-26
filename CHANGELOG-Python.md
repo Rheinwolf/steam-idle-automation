@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.8.5] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [2.8.4] – 2026-12-26
 
 ### Changed – Rank hunter: plain countdowns, a second goal and the total in days

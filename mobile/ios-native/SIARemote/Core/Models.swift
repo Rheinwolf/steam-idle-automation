@@ -137,6 +137,8 @@ struct Ping {
     var canReview: Bool { capabilities.contains("review") }
     /// The PC keeps a history of the pings and measures the way to the phone (v2.3.3+).
     var canPings: Bool { capabilities.contains("pings") }
+    /// The PC keeps a history of its outages and tells its addresses (v2.8.5+).
+    var canNet: Bool { capabilities.contains("net") }
 
     /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
     func can(_ action: String) -> Bool { capabilities.isEmpty || capabilities.contains("action:\(action)") }

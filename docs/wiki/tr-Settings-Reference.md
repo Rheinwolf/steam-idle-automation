@@ -157,6 +157,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `net_board` | açık | İnternet kesintisi – Sonucu telefon uygulamasında bir kez göster (önerilir) (2.5.1) |
 | `net_desktop` | açık | İnternet kesintisi – Bu bilgisayarda ileti (2.5.1) |
 | `net_phone` | açık | İnternet kesintisi – Telefonda ileti (2.5.1) |
+| `net_keep` | açık | İnternet kesintisi – İnternet kesintilerinin geçmişini sakla. Her kesinti; başlangıcı, bitişi, süresi ve Steam karşılaştırmasının sonucuyla bu PC'nin önbellek veritabanına yazılır. PC ve telefon bunu "İnternet ve IP adresleri" altında gösterir. (2.8.5) |
+| `net_keep_days` | 365 | İnternet kesintisi – Kesintileri sakla (gün). 0 = süresiz. En fazla en yeni 5.000 kesinti saklanır. (2.8.5) |
+| `net_keep_short` | açık | İnternet kesintisi – Bildirimsiz kısa kesintileri de kaydet (2.8.5) |
+| `net_public_ip` | açık | İnternet kesintisi – İnternetteki adresi öğren. Bu PC'nin hangi adresten geldiğini Cloudflare'e sorar; yalnızca biri PC'de veya telefonda genel bakışa baktığında. Başka bir şey gönderilmez. (2.8.5) |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |

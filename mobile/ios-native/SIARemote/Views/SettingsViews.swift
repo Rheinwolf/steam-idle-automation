@@ -72,6 +72,7 @@ struct PCSettingsView: View {
                           systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
                         .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
                     if let way = model.reach { Label(t("via_now", way.label), systemImage: way.icon) }
+                    Button { Haptics.tap(model.prefs); model.wanted = .internet } label: { Label(t("net_group"), systemImage: "network") }
                     VersionButton()
                 }
                 .listRowBackground(rowBackground)

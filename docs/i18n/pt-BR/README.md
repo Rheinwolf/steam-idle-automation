@@ -464,6 +464,7 @@ steam-idle serve playtime
 | 2.8.2 | App de celular: o Android 7.0 volta a acessar o GitHub | ✅ |
 | 2.8.3 | App de celular: O log não para mais no meio do carregamento | ✅ |
 | 2.8.4 | Caçador de ranking: contagens simples, uma segunda meta e o total em dias | ✅ |
+| 2.8.5 | Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP | ✅ |
 
 ## Comunidade
 

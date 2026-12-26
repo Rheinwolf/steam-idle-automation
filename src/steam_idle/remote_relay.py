@@ -236,7 +236,7 @@ def refused(o: dict[str, Any], method: str, path: str, body: Any) -> str:
         return "" if own or o.get("remote_relay_admin", True) else "admin"
     if endpoint.startswith("chat/"):      # letters nobody on the way can read, a switch of their own
         return "" if o.get("chat_road", True) else "chat"
-    if method == "POST" and endpoint != "pings" and not o["remote_relay_actions"]:    # a ping changes nothing
+    if method == "POST" and endpoint not in ("pings", "net") and not o["remote_relay_actions"]:    # these change nothing
         return "actions"
     return "log" if endpoint == "log" and not o["remote_relay_log"] else ""
 

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +27,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
@@ -62,6 +64,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -93,6 +96,7 @@ sealed interface Page {
     data object Tripwire : Page
     data object Events : Page
     data object Pings : Page
+    data object Internet : Page
     data object Fleet : Page
     data class GameInfo(val appid: Int, val name: String) : Page
     data object Chats : Page
@@ -136,7 +140,7 @@ fun App(m: AppModel, start: Page = Page.Home) {
     val notes = remember { SnackbarHostState() }
     LaunchedEffect(m.message) { m.message?.let { m.message = null; notes.showSnackbar(it) } }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { if (m.loaded) key(m.openId) { Pages(m, if (m.openId == null && start !in alone) Page.Pcs else start, notes) } }
-    m.board?.let { NetBoard(it, m::closeBoard) }
+    m.board?.let { r -> NetBoard(r, { m.markRead(r) }, m::closeBoard) }
     m.armed?.let { BoomAlarm(m, it) }
     val scope = rememberCoroutineScope()
     AskForNotifications(m.pcs.any { it.notify }) { scope.launch { m.resume() } }
@@ -203,6 +207,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
                             Page.Pings -> PingPage(m, pad)
+                            Page.Internet -> InternetPage(m, pad)
                             Page.Fleet -> FleetPage(m, pad)
                             Page.Chats -> ChatsPage(m, pad, open)
                             is Page.Talk -> TalkPage(m, page.id, back) { Banner(m) }
@@ -260,12 +265,13 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Fleet -> t("fleet_title")
+                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe")
                 is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
+            // a long title gets smaller before it is cut off
+            autoSize = LocalTextStyle.current.fontSize.let { TextAutoSize.StepBased(it * 0.6f, it, 1.sp) }, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
     val arrow: @Composable () -> Unit = {

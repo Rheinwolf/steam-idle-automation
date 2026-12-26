@@ -9,10 +9,27 @@ struct NetCard: View {
 
     var body: some View {
         if net.state == "online", let r = net.report {
-            Button { Haptics.tap(model.prefs); model.showBoard(r) } label: { row(r.icon, r.color, chevron: true) }.buttonStyle(.plain)
+            VStack(alignment: .leading, spacing: 0) {
+                Button { Haptics.tap(model.prefs); model.showBoard(r) } label: { row(r.icon, r.color, chevron: true) }.buttonStyle(.plain)
+                Divider().padding(.horizontal, 14)
+                ViewThatFits(in: .horizontal) {
+                    HStack { more; Spacer(minLength: 16); read(r) }
+                    VStack(alignment: .leading, spacing: 12) { read(r); more }
+                }
+                .font(.subheadline.weight(.semibold)).buttonStyle(.borderless).tint(d.accent)
+                .padding(.horizontal, 14).padding(.vertical, 12)
+            }
+            .siaCard(d, radius: max(12, d.radius - 4))
         } else {
             row(net.state == "checking" ? "arrow.triangle.2.circlepath" : "wifi.slash", Sia.warn, chevron: false)
+                .siaCard(d, tint: Sia.warn, radius: max(12, d.radius - 4))
         }
+    }
+
+    private var more: some View { NavigationLink(value: Route.internet) { Text(t("net_hist")).lineLimit(1) } }
+    private func read(_ r: NetReport) -> some View {
+        Button { withAnimation(.spring(duration: 0.35)) { model.markRead(r) } } label: { Label(t("net_read"), systemImage: "checkmark").lineLimit(1) }
+            .accessibilityIdentifier("net-read")
     }
 
     private func row(_ icon: String, _ color: Color, chevron: Bool) -> some View {
@@ -27,17 +44,16 @@ struct NetCard: View {
             if chevron { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary) }
         }
         .padding(14).contentShape(Rectangle())
-        .siaCard(d, tint: chevron ? nil : color, radius: max(12, d.radius - 4))
         .accessibilityElement(children: .combine)
     }
 }
 
 extension Net {
-    /// What the first page says, nil = nothing worth a card. A finished report stays for a day.
-    func card(now: Int = Int(Date().timeIntervalSince1970)) -> String? {
+    /// What the first page says, nil = nothing worth a card. A finished report stays for a day or until it was read.
+    func card(now: Int = Int(Date().timeIntervalSince1970), read: Bool = false) -> String? {
         if state == "offline" { return t("net_state_offline", fmtSpan(seconds)) }
         if state == "checking" { return t("net_checking") }
-        if let r = report, r.done, now - r.end < 86_400 { return t(r.title) }
+        if let r = report, r.done, !read, now - r.end < 86_400 { return t(r.title) }
         return nil
     }
 }
@@ -48,6 +64,7 @@ extension NetReport {
 }
 
 /// The board about an outage: it lies over the app once, when the PC is back and has compared everything with Steam.
+/// Its button marks it as read, swiping it away only closes it.
 struct NetBoard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
@@ -74,7 +91,7 @@ struct NetBoard: View {
             .padding(24)
         }
         .safeAreaInset(edge: .bottom) {
-            Button { dismiss() } label: { Text(t("net_close")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6) }
+            Button { model.markRead(report); dismiss() } label: { Text(t("net_read")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6) }
                 .siaProminentButton(d, tint: d.accent)
                 .padding(.horizontal, 24).padding(.bottom, 12)
         }
