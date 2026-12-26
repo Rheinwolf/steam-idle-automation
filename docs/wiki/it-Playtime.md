@@ -64,6 +64,15 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
   - obiettivo delle impostazioni
 - **Avvia anche i giochi della lista di esclusione:** Attenzione: quella lista contiene giochi online con anti-cheat, come Counter-Strike 2. Restano fuori se non decidi diversamente.
 
+## A cosa gioco oggi? (5.1.8)
+
+Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece di accumulare solo ore. Decidi tu cosa può uscire.
+
+- **Decide il dado:** il nuovo pulsante della pagina Tempo di gioco estrae a caso da uno a sei giochi e mostra immagine, ore, durata e recensioni. Da lì giochi o installi, apri la pagina del negozio, avvii l'idle o lo metti in una playlist. «Mai più» tiene fuori un gioco per sempre.
+- **Conta solo il gioco vero:** il tempo accumulato da questo programma viene tolto. Un gioco con 100 ore di idle che non hai mai visto resta quindi «mai giocato davvero».
+- **Il dado lo trucchi tu:** giochi nuovi, iniziati o dimenticati, da solo o insieme, genere, durata, recensioni, installato o no. In «Avanzate» trovi cosa esce più spesso, per quanto una proposta non si ripete e condizioni personali come nelle regole delle collezioni.
+- **Buono a sapersi:** le durate richiedono la tua chiave IGDB gratuita. I giochi senza dati partecipano solo su richiesta. Si possono togliere solo le sessioni registrate da questo programma, non quelle di altri strumenti.
+
 ## Modalità autodistruzione (5.0.4)
 
 - **Tutta la libreria in un colpo solo, per davvero:** *Tempo di gioco → Cosa gira → Modalità autodistruzione*, o il pulsante rosso nella prima pagina dell’app per telefono. Un avviso rosso fuoco mostra quanti giochi sono nel tuo caso, e «Avvia» resta bloccato per almeno 120 secondi, sul PC e sul telefono. Il tempo lo misura il PC stesso.

@@ -118,6 +118,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
 | `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
 | `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
+| `dice_state` | `any` | Wat speel ik vandaag? – Welke games (5.1.8): `any` = alle, `new` = nooit echt gespeeld, `started` = begonnen, `forgotten` = vergeten |
+| `dice_players` | `any` | Wat speel ik vandaag? – Wie speelt: `any` = maakt niet uit, `solo` = alleen, `coop` = samen (co-op), `couch` = op één bank, `multi` = multiplayer |
+| `dice_installed` / `dice_genres` | `any` / `[]` | Wat speel ik vandaag? – Geïnstalleerd: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | Wat speel ik vandaag? – Uitgespeeld in hoogstens … uur [0–500] / Uitgespeeld in minstens … uur [0–500] / Minstens … % positieve recensies [0–100]; 0 = maakt niet uit |
+| `dice_count` | 1 | Wat speel ik vandaag? – Games per worp [1–6] |
+| `dice_weight` | `equal` | Wat speel ik vandaag? – Valt vaker: `equal` = alles gelijk, `new` = weinig gespeeld, `reviews` = goed beoordeeld, `short` = snel uit, `forgotten` = lang niet gespeeld |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Wat speel ik vandaag? – “Nooit echt gespeeld” tot … uur [0–100] / “Vergeten” na … dagen niet spelen [1–3650] / De laatste … voorstellen niet herhalen [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | aan / aan / aan | Wat speel ik vandaag? – Alleen echt spelen tellen: de idle-tijd van deze app aftrekken / Ook gratis games / Ook games van de Steam-familie |
+| `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / aan | Wat speel ik vandaag? – Ook demo's, tools en soundtracks / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
+| `dice_conds` / `dice_match` | `[]` / `all` | Wat speel ik vandaag? – Eigen voorwaarden / Een game past als die voldoet aan: `all` = alle voorwaarden, `any` = minstens één voorwaarde |
+| `dice_never` / `dice_last` | `[]` / `[]` | Wat speel ik vandaag? – Nooit voorstellen (AppIDs) / De laatste … voorstellen niet herhalen (AppIDs) |
 | `awake_on` | aan | Slaapstand pc – Pc wakker houden zolang er iets draait (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Wakker houden voor: `playtime` = Speeltijd, `achievements` = Prestaties, `free` = Gratis pakketten, `cards` = Kaarten farmen |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | uit / aan / uit / uit | Slaapstand pc – Ook het scherm aan laten / Ook als iets alleen wacht (eigen spel, schema, internet, Steam) / Ook als er alleen op nieuwe spellen wordt gewacht / Ook op de accu |

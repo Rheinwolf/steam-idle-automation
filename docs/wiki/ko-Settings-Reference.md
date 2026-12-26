@@ -118,6 +118,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
 | `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
+| `dice_state` | `any` | 오늘 뭐 하지? – 어떤 게임 (5.1.8): `any` = 모두, `new` = 제대로 안 해 본 게임, `started` = 시작한 게임, `forgotten` = 잊힌 게임 |
+| `dice_players` | `any` | 오늘 뭐 하지? – 누가 플레이하나: `any` = 상관없음, `solo` = 혼자, `coop` = 함께 (협동), `couch` = 한 화면에서, `multi` = 멀티플레이 |
+| `dice_installed` / `dice_genres` | `any` / `[]` | 오늘 뭐 하지? – 설치됨: `any`, `yes`, `no` / 장르 |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 오늘 뭐 하지? – 최대 … 시간 안에 완료 [0–500] / 완료까지 최소 … 시간 [0–500] / 긍정적 평가 최소 … % [0–100]; 0 = 상관없음 |
+| `dice_count` | 1 | 오늘 뭐 하지? – 한 번에 나오는 게임 수 [1–6] |
+| `dice_weight` | `equal` | 오늘 뭐 하지? – 더 자주 나오는 게임: `equal` = 모두 똑같이, `new` = 적게 플레이한 게임, `reviews` = 평가가 좋은 게임, `short` = 금방 끝나는 게임, `forgotten` = 오래 안 한 게임 |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 오늘 뭐 하지? – ‘제대로 안 해 본 게임’ 기준: … 시간까지 [0–100] / ‘잊힌 게임’ 기준: … 일 동안 안 함 [1–3650] / 최근 제안 … 개는 반복하지 않기 [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | 켜짐 / 켜짐 / 켜짐 | 오늘 뭐 하지? – 실제 플레이만 계산: 이 앱이 쌓은 시간 빼기 / 무료 게임도 포함 / Steam 가족의 게임도 포함 |
+| `dice_other` / `dice_unknown` / `dice_animate` | 꺼짐 / 꺼짐 / 켜짐 | 오늘 뭐 하지? – 데모, 도구, 사운드트랙도 포함 / 정보가 없는 게임도 포함 / 주사위 굴러가는 효과 |
+| `dice_conds` / `dice_match` | `[]` / `all` | 오늘 뭐 하지? – 직접 정한 조건 / 게임이 맞는 기준:: `all` = 모든 조건 충족, `any` = 조건 하나 이상 충족 |
+| `dice_never` / `dice_last` | `[]` / `[]` | 오늘 뭐 하지? – 제안하지 않을 게임 (AppIDs) / 최근 제안 … 개는 반복하지 않기 (AppIDs) |
 | `awake_on` | 켜짐 | PC 절전 – 실행 중에는 PC를 깨어 있게 하기 (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC 절전 – 깨어 있게 할 기능: `playtime` = 플레이 시간, `achievements` = 도전 과제, `free` = 무료 패키지, `cards` = 카드 파밍 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 꺼짐 / 켜짐 / 꺼짐 / 꺼짐 | PC 절전 – 화면도 켜 두기 / 대기 중일 때도 (직접 하는 게임, 일정, 인터넷, Steam) / 새 게임만 기다릴 때도 / 배터리 사용 중에도 |

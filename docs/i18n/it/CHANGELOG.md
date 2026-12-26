@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Aggiunto – Un dado sceglie dalla tua libreria a cosa giochi oggi
+- **Decide il dado:** il nuovo pulsante della pagina Tempo di gioco estrae a caso da uno a sei giochi e mostra immagine, ore, durata e recensioni. Da lì giochi o installi, apri la pagina del negozio, avvii l'idle o lo metti in una playlist. «Mai più» tiene fuori un gioco per sempre.
+- **Conta solo il gioco vero:** il tempo accumulato da questo programma viene tolto. Un gioco con 100 ore di idle che non hai mai visto resta quindi «mai giocato davvero».
+- **Il dado lo trucchi tu:** giochi nuovi, iniziati o dimenticati, da solo o insieme, genere, durata, recensioni, installato o no. In «Avanzate» trovi cosa esce più spesso, per quanto una proposta non si ripete e condizioni personali come nelle regole delle collezioni.
+- **Buono a sapersi:** le durate richiedono la tua chiave IGDB gratuita. I giochi senza dati partecipano solo su richiesta. Si possono togliere solo le sessioni registrate da questo programma, non quelle di altri strumenti.
+
 ## [5.1.7] – 2026-12-26
 
 ### Aggiunto – Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito

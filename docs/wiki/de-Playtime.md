@@ -64,6 +64,15 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
   - Ziel aus den Einstellungen
 - **Auch Spiele von der Ausschlussliste laufen lassen:** Vorsicht: Auf dieser Liste stehen Online-Spiele mit Cheat-Schutz, zum Beispiel Counter-Strike 2. Sie bleiben draußen, solange du es nicht anders willst.
 
+## Was spiele ich heute? (5.1.8)
+
+Der Würfel sucht etwas aus deiner eigenen Bibliothek aus, damit du auch mal spielst statt nur zu idlen. Was fallen darf, bestimmst du.
+
+- **Der Würfel entscheidet:** Der neue Knopf auf der Spielzeit-Seite zieht zufällig ein bis sechs Spiele und zeigt Bild, eigene Stunden, Durchspielzeit und Bewertungen. Von dort aus spielst oder installierst du, öffnest die Shop-Seite, idlest das Spiel oder legst es auf eine Playlist. „Nie wieder“ hält ein Spiel dauerhaft draußen.
+- **Nur echtes Spielen zählt:** Die Zeit, die dieses Programm geidlet hat, wird abgezogen. Ein Spiel mit 100 geidleten Stunden, das du nie gesehen hast, gilt also weiter als „nie richtig gespielt“.
+- **Du zinkst den Würfel:** neue, angefangene oder vergessene Spiele, allein oder zusammen, Genre, Durchspielzeit, Bewertungen, installiert oder nicht. Unter „Erweitert“ stehen dazu, was öfter fällt, wie lange ein Vorschlag nicht wiederkommt, und eigene Bedingungen wie bei den Sammlungs-Regeln.
+- **Gut zu wissen:** Durchspielzeiten brauchen deinen eigenen kostenlosen IGDB-Schlüssel. Spiele, zu denen Angaben fehlen, machen nur auf Wunsch mit. Abziehen lassen sich nur Idle-Läufe, die dieses Programm aufgezeichnet hat, nicht die anderer Werkzeuge.
+
 ## Selbstzerstörungsmodus (5.0.4)
 
 - **Die ganze Bibliothek auf einmal, und zwar in echt:** *Spielzeit → Was läuft → Selbstzerstörungsmodus* oder der rote Knopf auf der ersten Seite der Handy-App. Eine feuerrote Warnung zeigt, wie viele Spiele das bei dir sind, und „Starten“ bleibt mindestens 120 Sekunden gesperrt, am PC und am Handy. Die Zeit misst der PC selbst.

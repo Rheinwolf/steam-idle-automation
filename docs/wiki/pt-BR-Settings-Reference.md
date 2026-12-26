@@ -118,6 +118,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sim / sim / sim / sim | Alarme – Aprender o atraso habitual da Steam e esperar mais se preciso (recomendado) / Avisar também quando voltar ao normal / Mensagem neste PC / Mensagem no celular |
 | `tripwire_action` | `notify` (`restart`) | Alarme – Quando alguns jogos não recebem tempo: `notify` = Apenas avisar (recomendado), `restart` = Avisar e reiniciar esses jogos uma vez |
 | `tripwire_ignore` | vazio | Alarme – Nunca verificar estes jogos (AppIDs separados por vírgulas) |
+| `dice_state` | `any` | O que eu jogo hoje? – Quais jogos (5.1.8): `any` = todos, `new` = nunca jogados de verdade, `started` = começados, `forgotten` = esquecidos |
+| `dice_players` | `any` | O que eu jogo hoje? – Quem joga: `any` = tanto faz, `solo` = sozinho, `coop` = juntos (co-op), `couch` = no mesmo sofá, `multi` = multijogador |
+| `dice_installed` / `dice_genres` | `any` / `[]` | O que eu jogo hoje? – Instalados: `any`, `yes`, `no` / Gênero |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | O que eu jogo hoje? – Concluído em no máximo … horas [0–500] / Concluído em no mínimo … horas [0–500] / Pelo menos … % de análises positivas [0–100]; 0 = tanto faz |
+| `dice_count` | 1 | O que eu jogo hoje? – Jogos por lançamento [1–6] |
+| `dice_weight` | `equal` | O que eu jogo hoje? – Sai com mais frequência: `equal` = todos por igual, `new` = pouco jogados, `reviews` = bem avaliados, `short` = rápidos de concluir, `forgotten` = parados há muito tempo |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | O que eu jogo hoje? – “Nunca jogado de verdade” até … horas [0–100] / “Esquecido” após … dias sem jogar [1–3650] / Não repetir as últimas … sugestões [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | sim / sim / sim | O que eu jogo hoje? – Contar só o jogo de verdade: descontar o tempo acumulado por este app / Também jogos gratuitos / Também jogos da família Steam |
+| `dice_other` / `dice_unknown` / `dice_animate` | não / não / sim | O que eu jogo hoje? – Também demos, ferramentas e trilhas sonoras / Também jogos sem dados / Fazer o dado girar |
+| `dice_conds` / `dice_match` | `[]` / `all` | O que eu jogo hoje? – Condições próprias / Um jogo se encaixa se cumprir: `all` = todas as condições, `any` = pelo menos uma condição |
+| `dice_never` / `dice_last` | `[]` / `[]` | O que eu jogo hoje? – Nunca sugeridos (AppIDs) / Não repetir as últimas … sugestões (AppIDs) |
 | `awake_on` | sim | Suspensão do PC – Manter o PC acordado enquanto algo estiver rodando (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Suspensão do PC – Manter acordado para: `playtime` = Tempo de jogo, `achievements` = Conquistas, `free` = Pacotes grátis, `cards` = Farm de cartas |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | não / sim / não / não | Suspensão do PC – Manter a tela ligada também / Também enquanto algo só espera (seu jogo, horário, internet, Steam) / Também enquanto só espera novos jogos / Também na bateria |

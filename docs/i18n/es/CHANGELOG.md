@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Añadido – Un dado elige de tu propia biblioteca a qué juegas hoy
+- **El dado decide:** el nuevo botón de la página Tiempo de juego saca al azar de uno a seis juegos y muestra imagen, horas propias, duración y reseñas. Desde ahí juegas o instalas, abres la tienda, haces idle o lo añades a una playlist. «Nunca más» deja un juego fuera para siempre.
+- **Solo cuenta el juego real:** se resta el tiempo que acumuló este programa. Un juego con 100 horas de idle que nunca viste sigue contando como «nunca jugado de verdad».
+- **Tú trucas el dado:** juegos nuevos, empezados u olvidados, en solitario o juntos, género, duración, reseñas, instalado o no. En «Avanzado» está qué sale más a menudo, cuánto tarda en repetirse una sugerencia y condiciones propias como en las reglas de colecciones.
+- **Conviene saberlo:** las duraciones necesitan tu propia clave gratuita de IGDB. Los juegos sin datos solo participan si quieres. Solo se restan las sesiones registradas por este programa, no las de otras herramientas.
+
 ## [5.1.7] – 2026-12-26
 
 ### Añadido – El PC sigue activo mientras hace idle y puede irse a dormir cuando todo termina

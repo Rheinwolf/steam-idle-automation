@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 5.1.5 | Den Jahresrückblick gibt es jetzt auch am Handy | ✅ |
 | 5.1.6 | Eine Browser-Erweiterung zeigt auf den Steam-Seiten, wie weit ein Spiel hier ist | ✅ |
 | 5.1.7 | Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist | ✅ |
+| 5.1.8 | Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst | ✅ |
 
 ## Community
 

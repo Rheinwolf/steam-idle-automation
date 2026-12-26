@@ -118,6 +118,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
 | `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
 | `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
+| `dice_state` | `any` | 今日は何を遊ぶ？ – 対象のゲーム (5.1.8): `any` = すべて, `new` = まともに遊んでいない, `started` = 遊び始めたもの, `forgotten` = 忘れていたもの |
+| `dice_players` | `any` | 今日は何を遊ぶ？ – 誰と遊ぶ: `any` = どちらでも, `solo` = 一人で, `coop` = 協力プレイ, `couch` = 同じ画面で, `multi` = マルチプレイ |
+| `dice_installed` / `dice_genres` | `any` / `[]` | 今日は何を遊ぶ？ – インストール済み: `any`, `yes`, `no` / ジャンル |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 今日は何を遊ぶ？ – クリアまで最長 … 時間 [0–500] / クリアまで最短 … 時間 [0–500] / 好評率 … % 以上 [0–100]; 0 = どちらでも |
+| `dice_count` | 1 | 今日は何を遊ぶ？ – 1回に出る本数 [1–6] |
+| `dice_weight` | `equal` | 今日は何を遊ぶ？ – 出やすくするもの: `equal` = すべて同じ, `new` = あまり遊んでいないもの, `reviews` = 評価の高いもの, `short` = すぐ終わるもの, `forgotten` = 長く遊んでいないもの |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今日は何を遊ぶ？ – 「まともに遊んでいない」は … 時間まで [0–100] / 「忘れていたもの」は … 日遊ばなかったら [1–3650] / 直近 … 件は繰り返さない [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | オン / オン / オン | 今日は何を遊ぶ？ – 本当に遊んだ分だけ数える（このアプリの放置時間を差し引く） / 無料ゲームも含める / Steamファミリーのゲームも含める |
+| `dice_other` / `dice_unknown` / `dice_animate` | オフ / オフ / オン | 今日は何を遊ぶ？ – 体験版・ツール・サントラも含める / 情報が足りないゲームも含める / サイコロを転がす演出 |
+| `dice_conds` / `dice_match` | `[]` / `all` | 今日は何を遊ぶ？ – 自分の条件 / ゲームが合う条件：: `all` = すべての条件を満たす, `any` = 少なくとも 1 つの条件を満たす |
+| `dice_never` / `dice_last` | `[]` / `[]` | 今日は何を遊ぶ？ – 提案しないゲーム (AppIDs) / 直近 … 件は繰り返さない (AppIDs) |
 | `awake_on` | オン | PCのスリープ – 何かが動いている間はスリープさせない (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PCのスリープ – スリープを防ぐ対象: `playtime` = プレイ時間, `achievements` = 実績, `free` = 無料パッケージ, `cards` = カード集め |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | オフ / オン / オフ / オフ | PCのスリープ – 画面もつけたままにする / 待機中も防ぐ（自分のゲーム、スケジュール、ネット、Steam） / 新しいゲームを待つだけのときも防ぐ / バッテリー使用中も |

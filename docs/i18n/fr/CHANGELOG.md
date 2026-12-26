@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Ajouté – Un dé choisit dans votre bibliothèque à quoi vous jouez aujourd'hui
+- **Le dé décide :** le nouveau bouton de la page Temps de jeu tire au hasard un à six jeux et montre image, heures, durée pour finir et avis. De là, vous jouez ou installez, ouvrez la page du magasin, lancez l'idle ou l'ajoutez à une playlist. « Plus jamais » écarte un jeu pour de bon.
+- **Seul le vrai jeu compte :** le temps généré par ce programme est retiré. Un jeu avec 100 heures d'idle que vous n'avez jamais vu reste donc « jamais vraiment joué ».
+- **Vous pipez le dé :** jeux nouveaux, commencés ou oubliés, seul ou à plusieurs, genre, durée, avis, installé ou non. Sous « Avancé » : ce qui sort plus souvent, combien de temps une proposition ne revient pas, et des conditions personnelles comme pour les règles de collections.
+- **Bon à savoir :** les durées demandent votre propre clé IGDB gratuite. Les jeux aux données manquantes ne participent que sur demande. Seules les sessions d'idle enregistrées par ce programme peuvent être retirées, pas celles d'autres outils.
+
 ## [5.1.7] – 2026-12-26
 
 ### Ajouté – Le PC reste éveillé pendant l'idle et peut s'endormir quand tout est fini

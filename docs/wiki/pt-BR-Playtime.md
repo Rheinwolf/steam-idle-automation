@@ -64,6 +64,15 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
   - meta das configurações
 - **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
 
+## O que eu jogo hoje? (5.1.8)
+
+O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quando em vez de só acumular horas. Você decide o que pode sair.
+
+- **O dado decide:** o novo botão da página Tempo de jogo sorteia de um a seis jogos e mostra imagem, horas, duração e análises. Dali você joga ou instala, abre a loja, faz idle ou coloca em uma playlist. “Nunca mais” deixa um jogo de fora para sempre.
+- **Só conta jogar de verdade:** o tempo acumulado por este programa é descontado. Um jogo com 100 horas de idle que você nunca viu continua como “nunca jogado de verdade”.
+- **Você vicia o dado:** jogos novos, começados ou esquecidos, sozinho ou juntos, gênero, duração, análises, instalado ou não. Em “Avançado” ficam o que sai mais, por quanto tempo uma sugestão não se repete e condições próprias como nas regras de coleções.
+- **Bom saber:** as durações precisam da sua própria chave gratuita do IGDB. Jogos sem dados só participam se você quiser. Só dá para descontar sessões registradas por este programa, não as de outras ferramentas.
+
 ## Modo autodestruição (5.0.4)
 
 - **A biblioteca inteira de uma vez, de verdade:** *Tempo de jogo → O que roda → Modo autodestruição*, ou o botão vermelho na primeira página do app do celular. Um aviso vermelho-fogo mostra quantos jogos são no seu caso, e “Iniciar” fica bloqueado por pelo menos 120 segundos, no PC e no celular. Quem mede o tempo é o próprio PC.

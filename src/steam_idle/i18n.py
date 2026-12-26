@@ -3733,3 +3733,9 @@ from .i18n_power import TEXTS as _POWER_TEXTS  # noqa: E402
 
 for _lang, _texts in _POWER_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.1.8: the dice "What do I play today?", also in its own file (all 17 languages)
+from .i18n_dice import TEXTS as _DICE_TEXTS  # noqa: E402
+
+for _lang, _texts in _DICE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

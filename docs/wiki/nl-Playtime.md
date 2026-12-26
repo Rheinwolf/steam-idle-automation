@@ -64,6 +64,15 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
   - doel uit de instellingen
 - **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
 
+## Wat speel ik vandaag? (5.1.8)
+
+De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in plaats van alleen te idlen. Jij bepaalt wat er mag vallen.
+
+- **De dobbelsteen beslist:** de nieuwe knop op de pagina Speeltijd trekt willekeurig één tot zes games en toont afbeelding, eigen uren, speelduur en recensies. Van daaruit speel of installeer je, open je de winkelpagina, idle je de game of zet je hem op een playlist. “Nooit meer” houdt een game voorgoed weg.
+- **Alleen echt spelen telt:** de tijd die dit programma heeft geïdled wordt afgetrokken. Een game met 100 idle-uren die je nooit hebt gezien, blijft dus “nooit echt gespeeld”.
+- **Jij verzwaart de dobbelsteen:** nieuwe, begonnen of vergeten games, alleen of samen, genre, speelduur, recensies, geïnstalleerd of niet. Onder “Geavanceerd” staan wat vaker valt, hoe lang een voorstel niet terugkomt en eigen voorwaarden zoals bij de verzamelingsregels.
+- **Goed om te weten:** speelduren vragen je eigen gratis IGDB-sleutel. Games met ontbrekende gegevens doen alleen op verzoek mee. Alleen idle-sessies die dit programma heeft vastgelegd kunnen worden afgetrokken, niet die van andere tools.
+
 ## Zelfvernietigingsmodus (5.0.4)
 
 - **De hele bibliotheek in één keer, en wel echt:** *Speeltijd → Wat draait → Zelfvernietigingsmodus*, of de rode knop op de eerste pagina van de telefoon-app. Een vuurrode waarschuwing toont hoeveel games dat bij jou zijn, en “Starten” blijft minstens 120 seconden vergrendeld, op de pc en op de telefoon. De pc meet de tijd zelf.

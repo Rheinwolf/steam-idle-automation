@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Toegevoegd – Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt
+- **De dobbelsteen beslist:** de nieuwe knop op de pagina Speeltijd trekt willekeurig één tot zes games en toont afbeelding, eigen uren, speelduur en recensies. Van daaruit speel of installeer je, open je de winkelpagina, idle je de game of zet je hem op een playlist. “Nooit meer” houdt een game voorgoed weg.
+- **Alleen echt spelen telt:** de tijd die dit programma heeft geïdled wordt afgetrokken. Een game met 100 idle-uren die je nooit hebt gezien, blijft dus “nooit echt gespeeld”.
+- **Jij verzwaart de dobbelsteen:** nieuwe, begonnen of vergeten games, alleen of samen, genre, speelduur, recensies, geïnstalleerd of niet. Onder “Geavanceerd” staan wat vaker valt, hoe lang een voorstel niet terugkomt en eigen voorwaarden zoals bij de verzamelingsregels.
+- **Goed om te weten:** speelduren vragen je eigen gratis IGDB-sleutel. Games met ontbrekende gegevens doen alleen op verzoek mee. Alleen idle-sessies die dit programma heeft vastgelegd kunnen worden afgetrokken, niet die van andere tools.
+
 ## [5.1.7] – 2026-12-26
 
 ### Toegevoegd – De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is
