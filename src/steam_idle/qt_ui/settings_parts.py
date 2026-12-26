@@ -338,6 +338,17 @@ class Autostart(Part):
         self.box.blockSignals(False)
 
 
+class SetupGuide(Part):
+    """The setup assistant once more."""
+
+    def build(self) -> None:
+        self.row(self.button("sg_again", self._open, FIF.LEAF))
+
+    def _open(self) -> None:
+        from .guide_dialog import open_guide
+        open_guide(self.win)
+
+
 class TrayIconPlace(Part):
     """Windows decides which icons are visible; the button opens the page where the user can change that."""
 
@@ -579,7 +590,7 @@ PARTS: dict[str, type[Part]] = {
     "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart, "market_history": MarketHistoryPart, "market_watch": MarketWatchPart,
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart, "card_swap": CardSwapPart,
     "pace_friend": PaceFriend, "pace_templates": PaceTemplates, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
-    "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
+    "autostart": Autostart, "setup_guide": SetupGuide, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": PairPart, "remote_code": CodePart, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "releases": Releases, "tripwire": Tripwire, "net": Net, "net_history": NetHistoryPart, "net_ip": NetAddresses, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,

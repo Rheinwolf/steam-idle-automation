@@ -8,10 +8,10 @@ import webbrowser
 from PySide6.QtWidgets import QButtonGroup, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import BodyLabel, FluentIcon as FIF, PasswordLineEdit, RadioButton
+    from qfluentwidgets import BodyLabel, FluentIcon as FIF, PasswordLineEdit
 
 from .. import relay_setup
-from .common import ask
+from .common import Radio, ask
 from .part_base import Part
 
 
@@ -53,8 +53,8 @@ class RelayPart(Part):
         self.way = self.note()
         self._seen: tuple = ()
 
-    def _choice(self, key: str, i: int) -> RadioButton:
-        button = RadioButton(self.t(key), self)
+    def _choice(self, key: str, i: int) -> Radio:
+        button = Radio(self.t(key), self)
         self.group.addButton(button, i)
         self.lay.addWidget(button)
         hint = self.note(self.t(key + "_hint"))

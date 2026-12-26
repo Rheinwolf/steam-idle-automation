@@ -474,6 +474,7 @@ steam-idle serve playtime
 | 2.8.8 | Ein Handy kann ein weiteres Handy koppeln | ✅ |
 | 2.8.9 | Handy-Fernbedienung: alles auf einer übersichtlichen Seite, mit einem QR-Code | ✅ |
 | 2.9.0 | Android-App: Demo ohne PC, bereit für Google Play | ✅ |
+| 2.9.1 | Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen | ✅ |
 
 ## Community
 

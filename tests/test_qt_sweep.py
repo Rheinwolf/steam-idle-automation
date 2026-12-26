@@ -101,6 +101,7 @@ class SweepTest(unittest.TestCase):
                 mock.patch.object(window, "MainWindow", Window), \
                 mock.patch.object(type(self.app), "exec", lambda *_a: 0), \
                 mock.patch.object(main, "_start_log"), \
+                mock.patch("steam_idle.qt_ui.guide_dialog.begin"), \
                 mock.patch.object(main, "_card_of_the_old_program", return_value=None), \
                 mock.patch("steam_idle.config.load_settings", return_value=Settings()), \
                 mock.patch("steam_idle.config.ensure_data_dir", return_value=[]), \

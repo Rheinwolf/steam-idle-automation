@@ -86,6 +86,9 @@ def main(argv: list[str] | None = None) -> int:
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])
+    if SMOKE_TEST not in sys.argv:
+        from . import guide_dialog
+        guide_dialog.begin(win, sys.argv[1:])
     if card is not None:
         from PySide6.QtCore import QTimer
         QTimer.singleShot(400, lambda: update_card.put_away(card))      # the window is painted by then

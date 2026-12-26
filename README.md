@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.8.8 | A phone can bring in another phone | ✅ |
 | 2.8.9 | Phone remote: everything on one clear page, with one QR code | ✅ |
 | 2.9.0 | Android app: demo without a PC, ready for Google Play | ✅ |
+| 2.9.1 | Setup assistant: step by step through the most important settings | ✅ |
 
 ## For developers
 

@@ -11,11 +11,11 @@ from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QW
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, MessageBoxBase, PasswordLineEdit, PushButton,
-                                RadioButton, SubtitleLabel, TitleLabel)
+                                SubtitleLabel, TitleLabel)
 
 from .. import qr, remote_server, remote_tls
 from ..remote_relay import RelayError
-from .common import ask, in_background, plain, qr_pixmap, tell
+from .common import Radio, ask, in_background, plain, qr_pixmap, tell
 from .part_base import Part
 
 
@@ -272,7 +272,7 @@ class CodePart(Part):
             b.hide()
             b.deleteLater()
         for i, text in enumerate(places):
-            b = RadioButton(text, self)
+            b = Radio(text, self)
             self.group.addButton(b, i)
             self.places.addWidget(b)
             b.setChecked(i == used)

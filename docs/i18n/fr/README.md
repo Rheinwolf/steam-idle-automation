@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 2.8.8 | Un téléphone peut en associer un autre | ✅ |
 | 2.8.9 | Télécommande mobile : tout sur une page claire, avec un seul QR code | ✅ |
 | 2.9.0 | App Android : démo sans PC, prête pour Google Play | ✅ |
+| 2.9.1 | Assistant de configuration : les réglages les plus importants, étape par étape | ✅ |
 
 ## Communauté
 

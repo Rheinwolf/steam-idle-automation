@@ -470,6 +470,7 @@ steam-idle serve playtime
 | 2.8.8 | Bir telefon başka bir telefonu eşleyebilir | ✅ |
 | 2.8.9 | Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla | ✅ |
 | 2.9.0 | Android uygulaması: PC olmadan demo, Google Play'e hazır | ✅ |
+| 2.9.1 | Kurulum asistanı: en önemli ayarlar adım adım | ✅ |
 
 ## Topluluk
 

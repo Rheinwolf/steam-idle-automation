@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -904,6 +904,10 @@ GROUPS: tuple[Group, ...] = (
             switch("tray_always", hint="tray_always_hint"),
             Part("tray_icon", ("tray_taskbar_btn",)),
             switch("tray_keep_shown", hint="tray_keep_shown_hint", needs=lambda s: sys.platform == "win32"),
+        )),
+        Section(items=(
+            choice("setup_show", _pairs("setup_show_", setup_guide.SHOWS), hint="setup_show_hint"),
+            Part("setup_guide", ("sg_again",)),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),
