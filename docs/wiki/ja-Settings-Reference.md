@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
 | `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
 | `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
+| `awake_on` | オン | PCのスリープ – 何かが動いている間はスリープさせない (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | PCのスリープ – スリープを防ぐ対象: `playtime` = プレイ時間, `achievements` = 実績, `free` = 無料パッケージ, `cards` = カード集め |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | オフ / オン / オフ / オフ | PCのスリープ – 画面もつけたままにする / 待機中も防ぐ（自分のゲーム、スケジュール、ネット、Steam） / 新しいゲームを待つだけのときも防ぐ / バッテリー使用中も |
+| `awake_battery_min` | 30 | PCのスリープ – バッテリー使用中の下限（%） [5–100] |
+| `after_action` | `none` | PCのスリープ – すべて終わったら: `none` = つけたまま, `sleep` = スリープ, `hibernate` = 休止状態, `shutdown` = シャットダウン |
+| `after_parts` | `playtime, achievements, free, cards` | PCのスリープ – 終わっている必要があるもの |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PCのスリープ – マウスとキーボードの無操作時間（分、0＝見ない） [0–240] / 中止できるカウントダウン（秒） [30–3600] / 「あとで」の待ち時間（分） [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | オフ / オン / オフ | PCのスリープ – スケジュールの時間が終わったら完了とみなす / 他のプログラムがスリープを防いでいる間は待つ（動画、ダウンロード） / 毎回行う（オフなら1回だけで、その後はつけたまま） |
+| `after_window` / `after_from` / `after_to` | オフ / 22 / 7 | PCのスリープ – 決まった時間帯のみ / 開始（時） / 終了（時） |
+| `after_desktop` / `after_phone` | オン / オン | PCのスリープ – この PC に通知 / スマホに通知 |
 | `net_watch` | オン | インターネットの切断 – インターネットの切断を検知する（推奨） (4.8.9) |
 | `net_check_minutes` | 1 | インターネットの切断 – 接続を確認する間隔（分、1–60、推奨 1） (4.8.9) |
 | `net_compare` | オン | インターネットの切断 – 復旧後に Steam と照合する（推奨） (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `power` = PCのスリープ, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

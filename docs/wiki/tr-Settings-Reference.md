@@ -118,6 +118,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
 | `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
 | `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
+| `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar için uyanık tut: `playtime` = Oynama süresi, `achievements` = Başarımlar, `free` = Ücretsiz paketler, `cards` = Kart toplama |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | kapalı / açık / kapalı / kapalı | Bilgisayar uykusu – Ekranı da açık tut / Bir şey yalnızca beklerken de (kendi oyununuz, zamanlama, internet, Steam) / Yalnızca yeni oyun beklerken de / Pilde de |
+| `awake_battery_min` | 30 | Bilgisayar uykusu – Pilde yalnızca şuna kadar (yüzde) [5–100] |
+| `after_action` | `none` | Bilgisayar uykusu – Her şey bitince: `none` = Açık kalsın, `sleep` = Uyku, `hibernate` = Hazırda beklet, `shutdown` = Kapat |
+| `after_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar bitmiş olmalı |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Bilgisayar uykusu – Fare ve klavyeye dokunulmayan süre (dakika, 0 = bakma) [0–240] / İptal için geri sayım (saniye) [30–3600] / "Sonra" bekleme süresi (dakika) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | kapalı / açık / kapalı | Bilgisayar uykusu – Zamanlama saatlerinin sonu bitmiş sayılır / Başka bir program bilgisayarı uyanık tutarken bekle (film, indirme) / Her seferinde (yoksa yalnızca bir kez, sonra yine açık kalır) |
+| `after_window` / `after_from` / `after_to` | kapalı / 22 / 7 | Bilgisayar uykusu – Yalnızca belirli saatlerde / Başlangıç (saat) / Bitiş (saat) |
+| `after_desktop` / `after_phone` | açık / açık | Bilgisayar uykusu – Bu bilgisayarda ileti / Telefonda ileti |
 | `net_watch` | açık | İnternet kesintisi – İnternetin kesildiğini fark et (önerilir) (4.8.9) |
 | `net_check_minutes` | 1 | İnternet kesintisi – İnterneti her … dakikada bir denetle (1–60, önerilen 1) (4.8.9) |
 | `net_compare` | açık | İnternet kesintisi – Sonra Steam ile karşılaştır (önerilir) (4.8.9) |
@@ -582,7 +592,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `started` = Bir şey başlatıldı |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

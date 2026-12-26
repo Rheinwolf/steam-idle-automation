@@ -1150,7 +1150,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1158,7 +1158,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1169,7 +1169,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1178,7 +1178,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1231,6 +1231,27 @@ class Settings:
     net_board: bool = True                 # the phone app shows the result once
     net_desktop: bool = True
     net_phone: bool = True
+    # v5.1.7 keep the PC awake while it idles, put it to sleep when everything is finished (see pc_power.py)
+    awake_on: bool = True
+    awake_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements", "free", "cards"])
+    awake_display: bool = False            # the screen stays on as well
+    awake_paused: bool = True              # also while something only waits
+    awake_standby: bool = False            # also while "wait for new games" has nothing to do
+    awake_battery: bool = False            # also without mains ...
+    awake_battery_min: int = 30            # ... down to this charge in percent, 5-100
+    after_action: str = "none"             # none | sleep | hibernate | shutdown
+    after_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements", "free", "cards"])
+    after_schedule: bool = False           # the end of a schedule's time counts as finished
+    after_idle_minutes: int = 10           # nobody at mouse and keyboard, 0-240 (0 = do not look)
+    after_countdown: int = 120             # seconds to cancel it, 30-3600
+    after_respect: bool = True             # wait while another program keeps the PC awake
+    after_window: bool = False             # only between these hours
+    after_from: int = 22                   # 0-23
+    after_to: int = 7                      # 0-23
+    after_snooze: int = 30                 # "later": minutes, 5-480
+    after_repeat: bool = False             # stays set after it has happened once
+    after_desktop: bool = True
+    after_phone: bool = True
     # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
     morning_enabled: bool = True
     morning_hour: int = 8                  # 0-23
@@ -1791,8 +1812,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import giveaways, net_watch, tripwire
-    for key, value in {**giveaways.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings)}.items():
+    from . import giveaways, net_watch, pc_power, tripwire
+    for key, value in {**giveaways.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+                       **pc_power.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

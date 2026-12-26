@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -152,6 +152,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._phone_note, out=lambda title, text: self.outlets.send("event", title, text),
             blocked=lambda: self.account_busy)
+        self._free_was = False
         self._stop_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
@@ -218,6 +219,20 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.market.close()
         super()._shutdown()
 
+    def _power_work(self) -> dict[str, str]:
+        out, status = super()._power_work(), self.free.status
+        run = self.runners.get("cards")
+        if run is not None and run.is_alive():
+            out["cards"] = pc_power.ENDING if run.farmer.stopping else \
+                self._power_paused("cards") if run.is_paused else pc_power.BUSY
+        if self.free.claiming:
+            out["free"] = pc_power.ENDING if self.free.claim_stop.is_set() else \
+                pc_power.PAUSED if status.waits_for_login else pc_power.BUSY
+        elif self._free_was and self.free.claim_stop.is_set():
+            self.power.stopped("free")
+        self._free_was = self.free.claiming
+        return out
+
     def _net_waiting(self) -> bool:
         return self.free.claiming or (self.settings.free_watch_hours > 0 and not self.free.held)
 
@@ -227,6 +242,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.stop()
             self.giveaways.stop()
             self.phone_login.stop()
+            self.power.rest()
             self._reap()
             self._reap_cards()
             self._accounts_tick()
@@ -416,6 +432,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._watch_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
+        if any(k.startswith(("awake_", "after_")) for k in keys):
+            self.power.options_changed()
         if any(k.startswith("gw_") for k in keys):
             self.giveaways.options_changed()
         if any(k.startswith("push_") for k in keys):
@@ -779,6 +797,7 @@ class Live(QObject):
     event_note = Signal(str, str)     # title, text for the tray bubble
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
+    power = Signal(object)            # pc_power.View: awake, waiting or counting down
     boom = Signal(object)             # self-destruct mode: its new phase
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -801,7 +820,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "answer": self.answer,
+                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

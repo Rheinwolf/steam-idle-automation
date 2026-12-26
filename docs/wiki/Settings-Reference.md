@@ -118,6 +118,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
 | `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
+| `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | PC sleep – Keep awake for: `playtime` = Playtime, `achievements` = Achievements, `free` = Free Packages, `cards` = Card farming |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | off / on / off / off | PC sleep – Keep the screen on as well / Also while something only waits (own game, schedule, internet, Steam) / Also while it only waits for new games / Also on battery |
+| `awake_battery_min` | 30 | PC sleep – On battery only down to (percent) [5–100] |
+| `after_action` | `none` | PC sleep – When everything is finished: `none` = Stay on, `sleep` = Sleep, `hibernate` = Hibernate, `shutdown` = Shut down |
+| `after_parts` | `playtime, achievements, free, cards` | PC sleep – These have to be finished |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC sleep – Nobody at mouse and keyboard for (minutes, 0 = do not look) [0–240] / Countdown to cancel it (seconds) [30–3600] / "Later" waits (minutes) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | off / on / off | PC sleep – The end of a schedule's hours counts as finished / Wait while another program keeps the PC awake (film, download) / Every time (otherwise only once, then it stays on again) |
+| `after_window` / `after_from` / `after_to` | off / 22 / 7 | PC sleep – Only at certain hours / From (hour) / To (hour) |
+| `after_desktop` / `after_phone` | on / on | PC sleep – Message on this PC / Message on the phone |
 | `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (4.8.9) |
 | `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (4.8.9) |
 | `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (4.8.9) |
@@ -582,7 +592,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `power` = PC sleep, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

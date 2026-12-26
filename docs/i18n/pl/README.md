@@ -453,6 +453,7 @@ steam-idle serve playtime
 | 5.1.4 | Łączny czas gry z maksymalnie 20 miejscami po przecinku, podzielony aż do attosekundy | ✅ |
 | 5.1.5 | Podsumowanie roku jest teraz także na telefonie | ✅ |
 | 5.1.6 | Rozszerzenie przeglądarki pokazuje na stronach Steam, jak daleko jest tu gra | ✅ |
+| 5.1.7 | Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy | ✅ |
 
 ## Społeczność
 

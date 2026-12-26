@@ -118,6 +118,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | wł. / wł. / wł. / wł. | Czujka – Ucz się, jak późno zwykle zgłasza Steam, i w razie potrzeby czekaj dłużej (zalecane) / Powiadom też, gdy znów jest dobrze / Wiadomość na tym komputerze / Wiadomość na telefonie |
 | `tripwire_action` | `notify` (`restart`) | Czujka – Gdy pojedyncze gry nie dostają czasu: `notify` = Tylko powiadom (zalecane), `restart` = Powiadom i raz uruchom te gry ponownie |
 | `tripwire_ignore` | puste | Czujka – Nigdy nie sprawdzaj tych gier (AppID po przecinku) |
+| `awake_on` | wł. | Uśpienie komputera – Nie usypiaj komputera, dopóki coś działa (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Uśpienie komputera – Nie usypiaj dla: `playtime` = Czas gry, `achievements` = Osiągnięcia, `free` = Darmowe pakiety, `cards` = Farmienie kart |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | wył. / wł. / wył. / wył. | Uśpienie komputera – Zostaw też włączony ekran / Także gdy coś tylko czeka (własna gra, harmonogram, internet, Steam) / Także gdy czeka już tylko na nowe gry / Także na baterii |
+| `awake_battery_min` | 30 | Uśpienie komputera – Na baterii tylko do (procent) [5–100] |
+| `after_action` | `none` | Uśpienie komputera – Gdy wszystko się skończy: `none` = Pozostać włączony, `sleep` = Uśpienie, `hibernate` = Hibernacja, `shutdown` = Wyłączenie |
+| `after_parts` | `playtime, achievements, free, cards` | Uśpienie komputera – To musi być skończone |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Uśpienie komputera – Nikt przy myszy i klawiaturze od (minuty, 0 = pomiń) [0–240] / Odliczanie na anulowanie (sekundy) [30–3600] / „Później” czeka (minuty) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | wył. / wł. / wył. | Uśpienie komputera – Koniec godzin harmonogramu liczy się jako skończone / Czekaj, gdy inny program nie pozwala zasnąć (film, pobieranie) / Za każdym razem (inaczej tylko raz, potem znów zostaje włączony) |
+| `after_window` / `after_from` / `after_to` | wył. / 22 / 7 | Uśpienie komputera – Tylko w określonych godzinach / Od (godzina) / Do (godzina) |
+| `after_desktop` / `after_phone` | wł. / wł. | Uśpienie komputera – Wiadomość na tym komputerze / Wiadomość na telefonie |
 | `net_watch` | wł. | Awaria internetu – Wykrywaj brak internetu (zalecane) (4.8.9) |
 | `net_check_minutes` | 1 | Awaria internetu – Sprawdzaj internet co … minut (1–60, zalecane 1) (4.8.9) |
 | `net_compare` | wł. | Awaria internetu – Potem porównaj ze Steam (zalecane) (4.8.9) |
@@ -582,7 +592,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `started` = Coś uruchomiono |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `power` = Uśpienie komputera, `started` = Coś uruchomiono |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
 | `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |

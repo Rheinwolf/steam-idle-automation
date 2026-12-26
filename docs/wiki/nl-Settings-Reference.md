@@ -118,6 +118,16 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
 | `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
 | `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
+| `awake_on` | aan | Slaapstand pc – Pc wakker houden zolang er iets draait (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Wakker houden voor: `playtime` = Speeltijd, `achievements` = Prestaties, `free` = Gratis pakketten, `cards` = Kaarten farmen |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | uit / aan / uit / uit | Slaapstand pc – Ook het scherm aan laten / Ook als iets alleen wacht (eigen spel, schema, internet, Steam) / Ook als er alleen op nieuwe spellen wordt gewacht / Ook op de accu |
+| `awake_battery_min` | 30 | Slaapstand pc – Op de accu alleen tot (procent) [5–100] |
+| `after_action` | `none` | Slaapstand pc – Als alles klaar is: `none` = Aan blijven, `sleep` = Slaapstand, `hibernate` = Sluimerstand, `shutdown` = Afsluiten |
+| `after_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Dit moet klaar zijn |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Slaapstand pc – Niemand aan muis en toetsenbord sinds (minuten, 0 = negeren) [0–240] / Aftelling om te annuleren (seconden) [30–3600] / "Later" wacht (minuten) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | uit / aan / uit | Slaapstand pc – Het einde van de schema-uren telt als klaar / Wachten zolang een ander programma de pc wakker houdt (film, download) / Elke keer (anders één keer, daarna blijft hij weer aan) |
+| `after_window` / `after_from` / `after_to` | uit / 22 / 7 | Slaapstand pc – Alleen op bepaalde uren / Van (uur) / Tot (uur) |
+| `after_desktop` / `after_phone` | aan / aan | Slaapstand pc – Melding op deze pc / Melding op de telefoon |
 | `net_watch` | aan | Internetstoring – Merken wanneer het internet weg is (aanbevolen) (4.8.9) |
 | `net_check_minutes` | 1 | Internetstoring – Elke … minuten controleren of er internet is (1–60, aanbevolen 1) (4.8.9) |
 | `net_compare` | aan | Internetstoring – Daarna met Steam vergelijken (aanbevolen) (4.8.9) |
@@ -582,7 +592,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `started` = Er is iets gestart |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `power` = Slaapstand pc, `started` = Er is iets gestart |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

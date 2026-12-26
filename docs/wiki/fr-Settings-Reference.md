@@ -118,6 +118,16 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | activé / activé / activé / activé | Fil d'alerte – Apprendre le retard habituel de Steam et attendre plus si besoin (recommandé) / Me prévenir aussi quand tout est rentré dans l'ordre / Message sur ce PC / Message sur le téléphone |
 | `tripwire_action` | `notify` (`restart`) | Fil d'alerte – Si certains jeux ne reçoivent pas de temps: `notify` = Seulement prévenir (recommandé), `restart` = Prévenir et relancer ces jeux une fois |
 | `tripwire_ignore` | vide | Fil d'alerte – Ne jamais vérifier ces jeux (AppID séparés par des virgules) |
+| `awake_on` | activé | Veille du PC – Garder le PC éveillé tant que quelque chose tourne (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Veille du PC – Rester éveillé pour: `playtime` = Temps de jeu, `achievements` = Succès, `free` = Paquets gratuits, `cards` = Farm de cartes |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | désactivé / activé / désactivé / désactivé | Veille du PC – Laisser aussi l'écran allumé / Aussi pendant une simple attente (votre jeu, horaire, Internet, Steam) / Aussi en attendant seulement de nouveaux jeux / Aussi sur batterie |
+| `awake_battery_min` | 30 | Veille du PC – Sur batterie, seulement jusqu'à (%) [5–100] |
+| `after_action` | `none` | Veille du PC – Quand tout est fini: `none` = Rester allumé, `sleep` = Veille, `hibernate` = Veille prolongée, `shutdown` = Arrêter |
+| `after_parts` | `playtime, achievements, free, cards` | Veille du PC – Doivent être terminés |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Veille du PC – Personne à la souris ni au clavier depuis (minutes, 0 = ignorer) [0–240] / Compte à rebours pour annuler (secondes) [30–3600] / « Plus tard » attend (minutes) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | désactivé / activé / désactivé | Veille du PC – La fin d'une plage horaire compte comme terminé / Attendre tant qu'un autre programme garde le PC éveillé (film, téléchargement) / À chaque fois (sinon une seule fois, puis il reste allumé) |
+| `after_window` / `after_from` / `after_to` | désactivé / 22 / 7 | Veille du PC – Seulement à certaines heures / De (heure) / À (heure) |
+| `after_desktop` / `after_phone` | activé / activé | Veille du PC – Message sur ce PC / Message sur le téléphone |
 | `net_watch` | activé | Panne d'internet – Détecter la perte d'internet (recommandé) (4.8.9) |
 | `net_check_minutes` | 1 | Panne d'internet – Vérifier internet toutes les … minutes (1–60, conseillé 1) (4.8.9) |
 | `net_compare` | activé | Panne d'internet – Comparer ensuite avec Steam (recommandé) (4.8.9) |
@@ -582,7 +592,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | désactivé | Messages vers Discord, Telegram et plus – Envoyer les messages ici (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `price` = Alerte de prix, `giveaway` = Jeux gratuits d'autres boutiques, `started` = Quelque chose a démarré |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `price` = Alerte de prix, `giveaway` = Jeux gratuits d'autres boutiques, `power` = Veille du PC, `started` = Quelque chose a démarré |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | activé | Mentionner le nom des jeux |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | désactivé | Toujours arriver sans son |
 | `out_discord_url` / `out_discord_card` | – / activé | Discord: URL du webhook (à garder secrète) / Sous forme de carte colorée plutôt que de texte simple |

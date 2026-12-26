@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | вкл / вкл / вкл / вкл | Растяжка – Запоминать обычную задержку Steam и при необходимости ждать дольше (рекомендуется) / Сообщать и о том, что всё снова в порядке / Сообщение на этом ПК / Сообщение на телефоне |
 | `tripwire_action` | `notify` (`restart`) | Растяжка – Если отдельные игры не получают время: `notify` = Только сообщить (рекомендуется), `restart` = Сообщить и один раз перезапустить эти игры |
 | `tripwire_ignore` | пусто | Растяжка – Никогда не проверять эти игры (AppID через запятую) |
+| `awake_on` | вкл | Сон ПК – Не давать ПК уснуть, пока что-то работает (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Сон ПК – Не засыпать ради: `playtime` = Время игры, `achievements` = Достижения, `free` = Бесплатные пакеты, `cards` = Фарм карточек |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | выкл / вкл / выкл / выкл | Сон ПК – Не гасить и экран / И когда что-то только ждёт (своя игра, расписание, интернет, Steam) / И когда остаётся только ждать новых игр / И при работе от батареи |
+| `awake_battery_min` | 30 | Сон ПК – От батареи только до (процентов) [5–100] |
+| `after_action` | `none` | Сон ПК – Когда всё готово: `none` = Остаться включённым, `sleep` = Сон, `hibernate` = Гибернация, `shutdown` = Выключение |
+| `after_parts` | `playtime, achievements, free, cards` | Сон ПК – Должно быть готово |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Сон ПК – Никто не трогал мышь и клавиатуру (минут, 0 = не учитывать) [0–240] / Отсчёт для отмены (секунды) [30–3600] / «Позже» ждёт (минуты) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | выкл / вкл / выкл | Сон ПК – Конец часов расписания считается завершением / Ждать, пока другая программа не даёт ПК уснуть (фильм, загрузка) / Каждый раз (иначе один раз, потом снова остаётся включённым) |
+| `after_window` / `after_from` / `after_to` | выкл / 22 / 7 | Сон ПК – Только в определённые часы / С (час) / До (час) |
+| `after_desktop` / `after_phone` | вкл / вкл | Сон ПК – Сообщение на этом ПК / Сообщение на телефоне |
 | `net_watch` | вкл | Обрыв интернета – Замечать пропажу интернета (рекомендуется) (4.8.9) |
 | `net_check_minutes` | 1 | Обрыв интернета – Проверять интернет каждые … минут (1–60, рекомендуется 1) (4.8.9) |
 | `net_compare` | вкл | Обрыв интернета – Потом сверить со Steam (рекомендуется) (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | Не больше сообщений в день |
 | `push_click` | вкл | Нажатие на сообщение открывает наше приложение |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | выкл | Сообщения в Discord, Telegram и другие – Отправлять сообщения сюда (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | О чём сообщать: `game` = Игра достигла цели, `finished` = Всё готово, `stopped` = Остановлено, хотя ещё не всё готово, `standby` = Ожидание новых игр, `free` = Добавлены новые бесплатные пакеты, `event` = События Steam (распродажи, стикеры, даты), `check` = Растяжка: контроль времени игры, `limit` = Все места Steam заняты, `net` = Обрыв интернета, `morning` = Утренний отчёт, `price` = Ценовой сигнал, `giveaway` = Бесплатные игры в других магазинах, `started` = Что-то запущено |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | О чём сообщать: `game` = Игра достигла цели, `finished` = Всё готово, `stopped` = Остановлено, хотя ещё не всё готово, `standby` = Ожидание новых игр, `free` = Добавлены новые бесплатные пакеты, `event` = События Steam (распродажи, стикеры, даты), `check` = Растяжка: контроль времени игры, `limit` = Все места Steam заняты, `net` = Обрыв интернета, `morning` = Утренний отчёт, `price` = Ценовой сигнал, `giveaway` = Бесплатные игры в других магазинах, `power` = Сон ПК, `started` = Что-то запущено |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | вкл | Называть игры |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | выкл | Всегда приходят без звука |
 | `out_discord_url` / `out_discord_card` | – / вкл | Discord: URL вебхука (храните в секрете) / Цветной карточкой вместо простого текста |

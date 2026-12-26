@@ -453,6 +453,7 @@ steam-idle serve playtime
 | 5.1.4 | 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş | ✅ |
 | 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
 | 5.1.6 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
+| 5.1.7 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
 
 ## Topluluk
 

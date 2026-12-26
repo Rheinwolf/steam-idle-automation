@@ -118,6 +118,16 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | an / an / an / an | Stolperdraht – Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen) / Auch melden, wenn wieder alles stimmt / Meldung auf diesem PC / Meldung auf dem Handy |
 | `tripwire_action` | `notify` (`restart`) | Stolperdraht – Wenn einzelne Spiele keine Spielzeit bekommen: `notify` = Nur melden (empfohlen), `restart` = Melden und diese Spiele einmal neu starten |
 | `tripwire_ignore` | leer | Stolperdraht – Diese Spiele nie prüfen (AppIDs, mit Komma getrennt) |
+| `awake_on` | an | PC-Schlaf – PC wach halten, solange etwas läuft (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | PC-Schlaf – Wach halten für: `playtime` = Spielzeit, `achievements` = Achievements, `free` = Free Packages, `cards` = Sammelkarten |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | aus / an / aus / aus | PC-Schlaf – Auch den Bildschirm anlassen / Auch wenn etwas nur wartet (eigenes Spiel, Zeitplan, Internet, Steam) / Auch wenn nur noch auf neue Spiele gewartet wird / Auch im Akkubetrieb |
+| `awake_battery_min` | 30 | PC-Schlaf – Im Akkubetrieb nur bis (Prozent) [5–100] |
+| `after_action` | `none` | PC-Schlaf – Wenn alles fertig ist: `none` = Anbleiben, `sleep` = Energie sparen, `hibernate` = Ruhezustand, `shutdown` = Herunterfahren |
+| `after_parts` | `playtime, achievements, free, cards` | PC-Schlaf – Das muss fertig sein |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC-Schlaf – Niemand an Maus und Tastatur seit (Minuten, 0 = nicht beachten) [0–240] / Countdown zum Abbrechen (Sekunden) [30–3600] / "Später" wartet (Minuten) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | aus / an / aus | PC-Schlaf – Das Ende der Zeitplan-Stunden zählt als fertig / Warten, solange ein anderes Programm den PC wach hält (Film, Download) / Jedes Mal (sonst nur einmal, danach bleibt er wieder an) |
+| `after_window` / `after_from` / `after_to` | aus / 22 / 7 | PC-Schlaf – Nur zu bestimmten Uhrzeiten / Von (Uhr) / Bis (Uhr) |
+| `after_desktop` / `after_phone` | an / an | PC-Schlaf – Meldung auf diesem PC / Meldung auf dem Handy |
 | `net_watch` | an | Internet-Ausfall – Erkennen, wenn das Internet weg ist (empfohlen) (4.8.9) |
 | `net_check_minutes` | 1 | Internet-Ausfall – Alle … Minuten prüfen, ob das Internet da ist (1–60, empfohlen 1) (4.8.9) |
 | `net_compare` | an | Internet-Ausfall – Danach mit Steam vergleichen (empfohlen) (4.8.9) |
@@ -582,7 +592,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | aus | Meldungen an Discord, Telegram und mehr – Meldungen hierhin schicken (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `started` = Etwas wurde gestartet |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `power` = PC-Schlaf, `started` = Etwas wurde gestartet |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | an | Namen der Spiele nennen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | aus | Immer ohne Ton ankommen |
 | `out_discord_url` / `out_discord_card` | – / an | Discord: Webhook-URL (geheim halten) / Als farbige Karte statt als einfacher Text |

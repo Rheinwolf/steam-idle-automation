@@ -121,6 +121,16 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
 - **Lista de exclusão:** jogos com anti-cheat nunca são abertos.
 - A Steam permite 32 jogos ao mesmo tempo por conta; o programa nunca passa disso.
 
+## Suspensão do PC (5.1.7)
+
+O PC não dorme sozinho enquanto algo estiver rodando. Quando tudo terminar, ele pode ir dormir, se você quiser.
+
+- **Chega de cochilos:** enquanto tempo de jogo, conquistas, pacotes gratuitos ou cartas estiverem rodando, o PC não dorme sozinho. A tela ainda pode apagar e, assim que o trabalho acaba, o PC pode dormir como sempre. Na bateria isso fica desligado.
+- **E depois, se quiser, luzes apagadas:** quando tudo terminar, o PC pode suspender, hibernar ou desligar. Desligado por padrão (*Configurações → Suspensão do PC*); depois de uma vez a opção se desliga sozinha, a menos que você queira sempre.
+- **Nada se perde:** primeiro ninguém pode tocar no mouse e no teclado por 10 minutos, depois uma janela na frente de tudo conta 2 minutos: cancelar, mais tarde ou agora. Nenhum programa é fechado à força; se algo não foi salvo, o Windows pergunta e o PC continua ligado.
+- **Atencioso:** ele espera enquanto você joga, enquanto outro programa mantém o PC acordado (filme, download) e, se quiser, por certos horários. O que você mesmo parou não conta como terminado. “Parar tudo” no celular também cancela.
+- **Bom saber:** fechar a tampa ou suspender por conta própria sempre funciona. No Linux, desligar só funciona com GNOME e KDE, porque outros ambientes não perguntam antes aos programas abertos; o macOS não tem hibernação.
+
 ## Um só botão para tudo (4.4.0)
 
 - **Parar tudo:** encerra com um clique tudo o que está em execução: jogos, conquistas, Free Packages, cartas colecionáveis, buscas e downloads. O programa continua aberto, e os inícios automáticos ficam suspensos até você iniciar algo.

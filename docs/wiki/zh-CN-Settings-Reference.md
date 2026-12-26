@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 开 / 开 / 开 / 开 | 绊线 – 学习 Steam 平时的延迟，必要时等待更久（推荐） / 恢复正常时也提醒 / 在这台电脑上显示消息 / 在手机上显示消息 |
 | `tripwire_action` | `notify` (`restart`) | 绊线 – 当个别游戏没有增加时间时: `notify` = 仅提醒（推荐）, `restart` = 提醒并将这些游戏重启一次 |
 | `tripwire_ignore` | 空 | 绊线 – 从不检查这些游戏（AppID，用逗号分隔） |
+| `awake_on` | 开 | 电脑睡眠 – 有任务运行时保持电脑唤醒 (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | 电脑睡眠 – 为以下功能保持唤醒: `playtime` = 游戏时长, `achievements` = 成就, `free` = 免费包, `cards` = 挂卡 |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 关 / 开 / 关 / 关 | 电脑睡眠 – 同时保持屏幕常亮 / 仅在等待时也保持唤醒（自己的游戏、计划、网络、Steam） / 只等待新游戏时也保持唤醒 / 使用电池时也保持 |
+| `awake_battery_min` | 30 | 电脑睡眠 – 使用电池时的下限（%） [5–100] |
+| `after_action` | `none` | 电脑睡眠 – 全部完成后: `none` = 保持开机, `sleep` = 睡眠, `hibernate` = 休眠, `shutdown` = 关机 |
+| `after_parts` | `playtime, achievements, free, cards` | 电脑睡眠 – 以下功能必须完成 |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | 电脑睡眠 – 鼠标键盘无人操作（分钟，0 = 不检查） [0–240] / 可取消的倒计时（秒） [30–3600] / “稍后”等待（分钟） [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | 关 / 开 / 关 | 电脑睡眠 – 计划时段结束视为完成 / 其他程序保持唤醒时等待（影片、下载） / 每次都执行（否则仅一次，之后保持开机） |
+| `after_window` / `after_from` / `after_to` | 关 / 22 / 7 | 电脑睡眠 – 仅在特定时段 / 从（点） / 到（点） |
+| `after_desktop` / `after_phone` | 开 / 开 | 电脑睡眠 – 在这台电脑上显示消息 / 在手机上显示消息 |
 | `net_watch` | 开 | 网络中断 – 检测网络中断（推荐） (4.8.9) |
 | `net_check_minutes` | 1 | 网络中断 – 每隔几分钟检查网络（1–60，推荐 1） (4.8.9) |
 | `net_compare` | 开 | 网络中断 – 恢复后与 Steam 核对（推荐） (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `started` = 有任务启动 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `power` = 电脑睡眠, `started` = 有任务启动 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

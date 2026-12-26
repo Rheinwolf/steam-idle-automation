@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.1.7] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [5.1.6] – 2026-12-26
 
 ### Neu – Eine Browser-Erweiterung zeigt auf den Steam-Seiten, wie weit ein Spiel hier ist

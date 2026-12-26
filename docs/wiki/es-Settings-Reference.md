@@ -118,6 +118,16 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sí / sí / sí / sí | Alarma – Aprender cuánto suele tardar Steam y esperar más si hace falta (recomendado) / Avisar también cuando vuelva a estar bien / Mensaje en este PC / Mensaje en el teléfono |
 | `tripwire_action` | `notify` (`restart`) | Alarma – Cuando algunos juegos no suman tiempo: `notify` = Solo avisar (recomendado), `restart` = Avisar y reiniciar esos juegos una vez |
 | `tripwire_ignore` | vacío | Alarma – No comprobar nunca estos juegos (AppID separados por comas) |
+| `awake_on` | sí | Reposo del PC – Mantener el PC activo mientras algo esté en marcha (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | Reposo del PC – Mantener activo para: `playtime` = Tiempo de juego, `achievements` = Logros, `free` = Paquetes gratuitos, `cards` = Farmeo de cromos |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | no / sí / no / no | Reposo del PC – Mantener también la pantalla encendida / También mientras algo solo espera (tu juego, horario, internet, Steam) / También mientras solo espera juegos nuevos / También con batería |
+| `awake_battery_min` | 30 | Reposo del PC – Con batería, solo hasta (%) [5–100] |
+| `after_action` | `none` | Reposo del PC – Cuando todo termine: `none` = Seguir encendido, `sleep` = Suspender, `hibernate` = Hibernar, `shutdown` = Apagar |
+| `after_parts` | `playtime, achievements, free, cards` | Reposo del PC – Esto debe haber terminado |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Reposo del PC – Nadie al ratón ni al teclado desde hace (minutos, 0 = ignorar) [0–240] / Cuenta atrás para cancelar (segundos) [30–3600] / «Más tarde» espera (minutos) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | no / sí / no | Reposo del PC – El fin del horario cuenta como terminado / Esperar mientras otro programa mantenga activo el PC (película, descarga) / Cada vez (si no, solo una vez y luego sigue encendido) |
+| `after_window` / `after_from` / `after_to` | no / 22 / 7 | Reposo del PC – Solo a ciertas horas / Desde (hora) / Hasta (hora) |
+| `after_desktop` / `after_phone` | sí / sí | Reposo del PC – Mensaje en este PC / Mensaje en el teléfono |
 | `net_watch` | sí | Corte de internet – Detectar cuando no hay internet (recomendado) (4.8.9) |
 | `net_check_minutes` | 1 | Corte de internet – Comprobar internet cada … minutos (1–60, recomendado 1) (4.8.9) |
 | `net_compare` | sí | Corte de internet – Comparar después con Steam (recomendado) (4.8.9) |
@@ -582,7 +592,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Avisos a Discord, Telegram y más – Enviar avisos aquí (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `started` = Algo se ha iniciado |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `power` = Reposo del PC, `started` = Algo se ha iniciado |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sí | Mencionar los nombres de los juegos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Llegar siempre sin sonido |
 | `out_discord_url` / `out_discord_card` | – / sí | Discord: URL del webhook (mantenla en secreto) / Como tarjeta de color en vez de texto simple |

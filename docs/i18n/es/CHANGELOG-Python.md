@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.1.7] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +44 (`tests/test_pc_power.py`)
+
 ## [5.1.6] – 2026-12-26
 
 ### Añadido – Una extensión del navegador muestra en las páginas de Steam cómo va un juego aquí

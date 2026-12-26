@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | مفعّل / مفعّل / مفعّل / مفعّل | سلك الإنذار – تعلّم تأخر Steam المعتاد والانتظار أطول عند الحاجة (موصى به) / نبّهني أيضًا عند عودة كل شيء إلى طبيعته / رسالة على هذا الكمبيوتر / رسالة على الهاتف |
 | `tripwire_action` | `notify` (`restart`) | سلك الإنذار – عندما لا تحصل ألعاب معينة على وقت: `notify` = التنبيه فقط (موصى به), `restart` = التنبيه وإعادة تشغيل هذه الألعاب مرة واحدة |
 | `tripwire_ignore` | فارغ | سلك الإنذار – عدم فحص هذه الألعاب أبدًا (أرقام AppID مفصولة بفواصل) |
+| `awake_on` | مفعّل | سكون الحاسوب – إبقاء الحاسوب مستيقظًا ما دام هناك شيء يعمل (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | سكون الحاسوب – البقاء مستيقظًا من أجل: `playtime` = وقت اللعب, `achievements` = الإنجازات, `free` = الحزم المجانية, `cards` = جمع البطاقات |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | معطّل / مفعّل / معطّل / معطّل | سكون الحاسوب – إبقاء الشاشة مضاءة أيضًا / أيضًا أثناء الانتظار فقط (لعبتك أو الجدول أو الإنترنت أو Steam) / أيضًا عندما ينتظر ألعابًا جديدة فقط / أيضًا عند العمل بالبطارية |
+| `awake_battery_min` | 30 | سكون الحاسوب – بالبطارية حتى (٪) فقط [5–100] |
+| `after_action` | `none` | سكون الحاسوب – عند انتهاء كل شيء: `none` = البقاء قيد التشغيل, `sleep` = سكون, `hibernate` = إسبات, `shutdown` = إيقاف التشغيل |
+| `after_parts` | `playtime, achievements, free, cards` | سكون الحاسوب – يجب أن ينتهي ما يلي |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | سكون الحاسوب – لا أحد على الفأرة ولوحة المفاتيح منذ (دقائق، 0 = تجاهل) [0–240] / عدّ تنازلي للإلغاء (ثوانٍ) [30–3600] / «لاحقًا» ينتظر (دقائق) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | معطّل / مفعّل / معطّل | سكون الحاسوب – انتهاء ساعات الجدول يُعد انتهاءً / الانتظار ما دام برنامج آخر يبقي الحاسوب مستيقظًا (فيلم، تنزيل) / في كل مرة (وإلا مرة واحدة فقط ثم يبقى قيد التشغيل) |
+| `after_window` / `after_from` / `after_to` | معطّل / 22 / 7 | سكون الحاسوب – في ساعات معينة فقط / من (ساعة) / إلى (ساعة) |
+| `after_desktop` / `after_phone` | مفعّل / مفعّل | سكون الحاسوب – رسالة على هذا الكمبيوتر / رسالة على الهاتف |
 | `net_watch` | مفعّل | انقطاع الإنترنت – ملاحظة انقطاع الإنترنت (موصى به) (4.8.9) |
 | `net_check_minutes` | 1 | انقطاع الإنترنت – فحص الإنترنت كل … دقيقة (1–60، الموصى به 1) (4.8.9) |
 | `net_compare` | مفعّل | انقطاع الإنترنت – المقارنة مع Steam بعد ذلك (موصى به) (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
 | `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | معطّل | رسائل إلى Discord وTelegram وغيرهما – إرسال الرسائل إلى هنا (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `price` = تنبيه السعر, `giveaway` = ألعاب مجانية في متاجر أخرى, `started` = بدأ تشغيل شيء ما |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `price` = تنبيه السعر, `giveaway` = ألعاب مجانية في متاجر أخرى, `power` = سكون الحاسوب, `started` = بدأ تشغيل شيء ما |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | مفعّل | ذكر أسماء الألعاب |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | معطّل | تصل دائمًا بلا صوت |
 | `out_discord_url` / `out_discord_card` | – / مفعّل | Discord: عنوان Webhook (أبقه سريًا) / كبطاقة ملوّنة بدل النص العادي |

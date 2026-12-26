@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | चालू / चालू / चालू / चालू | चौकीदार – Steam की सामान्य देरी सीखें और ज़रूरत हो तो ज़्यादा रुकें (अनुशंसित) / फिर ठीक होने पर भी बताएँ / इस PC पर संदेश / फ़ोन पर संदेश |
 | `tripwire_action` | `notify` (`restart`) | चौकीदार – जब कुछ गेम को समय न मिले: `notify` = केवल बताएँ (अनुशंसित), `restart` = बताएँ और इन गेम को एक बार फिर शुरू करें |
 | `tripwire_ignore` | ख़ाली | चौकीदार – इन गेम को कभी न जाँचें (AppID, अल्पविराम से अलग) |
+| `awake_on` | चालू | PC स्लीप – कुछ चलते समय PC को जगाए रखें (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | PC स्लीप – इनके लिए जगाए रखें: `playtime` = प्लेटाइम, `achievements` = उपलब्धियाँ, `free` = फ़्री पैकेज, `cards` = कार्ड फ़ार्मिंग |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | बंद / चालू / बंद / बंद | PC स्लीप – स्क्रीन भी चालू रखें / केवल प्रतीक्षा के दौरान भी (अपना गेम, शेड्यूल, इंटरनेट, Steam) / केवल नए गेम का इंतज़ार करते समय भी / बैटरी पर भी |
+| `awake_battery_min` | 30 | PC स्लीप – बैटरी पर केवल इतने तक (%) [5–100] |
+| `after_action` | `none` | PC स्लीप – सब पूरा होने पर: `none` = चालू रखना, `sleep` = स्लीप, `hibernate` = हाइबरनेट, `shutdown` = शट डाउन |
+| `after_parts` | `playtime, achievements, free, cards` | PC स्लीप – ये पूरे होने चाहिए |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC स्लीप – माउस और कीबोर्ड पर कोई नहीं (मिनट, 0 = न देखें) [0–240] / रद्द करने का काउंटडाउन (सेकंड) [30–3600] / "बाद में" की प्रतीक्षा (मिनट) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | बंद / चालू / बंद | PC स्लीप – शेड्यूल का समय खत्म होना पूरा माना जाए / जब तक कोई और प्रोग्राम PC को जगाए रखे, रुकें (फ़िल्म, डाउनलोड) / हर बार (वरना केवल एक बार, फिर चालू रहेगा) |
+| `after_window` / `after_from` / `after_to` | बंद / 22 / 7 | PC स्लीप – केवल तय घंटों में / से (घंटा) / तक (घंटा) |
+| `after_desktop` / `after_phone` | चालू / चालू | PC स्लीप – इस PC पर संदेश / फ़ोन पर संदेश |
 | `net_watch` | चालू | इंटरनेट बंद होना – इंटरनेट जाने का पता लगाएँ (अनुशंसित) (4.8.9) |
 | `net_check_minutes` | 1 | इंटरनेट बंद होना – हर … मिनट में इंटरनेट जाँचें (1–60, अनुशंसित 1) (4.8.9) |
 | `net_compare` | चालू | इंटरनेट बंद होना – बाद में Steam से मिलान करें (अनुशंसित) (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `started` = कुछ शुरू हुआ |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `power` = PC स्लीप, `started` = कुछ शुरू हुआ |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

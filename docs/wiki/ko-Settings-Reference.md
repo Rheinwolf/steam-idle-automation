@@ -118,6 +118,16 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
 | `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
+| `awake_on` | 켜짐 | PC 절전 – 실행 중에는 PC를 깨어 있게 하기 (5.1.7) |
+| `awake_parts` | `playtime, achievements, free, cards` | PC 절전 – 깨어 있게 할 기능: `playtime` = 플레이 시간, `achievements` = 도전 과제, `free` = 무료 패키지, `cards` = 카드 파밍 |
+| `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 꺼짐 / 켜짐 / 꺼짐 / 꺼짐 | PC 절전 – 화면도 켜 두기 / 대기 중일 때도 (직접 하는 게임, 일정, 인터넷, Steam) / 새 게임만 기다릴 때도 / 배터리 사용 중에도 |
+| `awake_battery_min` | 30 | PC 절전 – 배터리 하한(%) [5–100] |
+| `after_action` | `none` | PC 절전 – 모두 끝나면: `none` = 켜 두기, `sleep` = 절전, `hibernate` = 최대 절전 모드, `shutdown` = 종료 |
+| `after_parts` | `playtime, achievements, free, cards` | PC 절전 – 끝나야 하는 기능 |
+| `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC 절전 – 마우스·키보드 미사용 시간(분, 0 = 확인 안 함) [0–240] / 취소용 카운트다운(초) [30–3600] / "나중에" 대기 시간(분) [5–480] |
+| `after_schedule` / `after_respect` / `after_repeat` | 꺼짐 / 켜짐 / 꺼짐 | PC 절전 – 일정 시간이 끝나면 완료로 간주 / 다른 프로그램이 PC를 깨워 두면 기다리기(영화, 다운로드) / 매번(아니면 한 번만, 이후 다시 켜 둠) |
+| `after_window` / `after_from` / `after_to` | 꺼짐 / 22 / 7 | PC 절전 – 특정 시간대에만 / 시작(시) / 끝(시) |
+| `after_desktop` / `after_phone` | 켜짐 / 켜짐 | PC 절전 – 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `net_watch` | 켜짐 | 인터넷 끊김 – 인터넷 끊김 감지 (권장) (4.8.9) |
 | `net_check_minutes` | 1 | 인터넷 끊김 – 인터넷 확인 간격(분, 1–60, 권장 1) (4.8.9) |
 | `net_compare` | 켜짐 | 인터넷 끊김 – 이후 Steam과 비교 (권장) (4.8.9) |
@@ -582,7 +592,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `started` = 무언가 시작됨 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `power` = PC 절전, `started` = 무언가 시작됨 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

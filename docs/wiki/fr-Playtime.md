@@ -121,6 +121,16 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 - **Liste d'exclusion :** les jeux avec anti-triche ne sont jamais lancés.
 - Steam autorise 32 jeux simultanés par compte ; le programme ne dépasse jamais.
 
+## Veille du PC (5.1.7)
+
+Le PC ne se met pas en veille tout seul tant que quelque chose tourne. Quand tout est fini, il peut s'endormir si vous le souhaitez.
+
+- **Fini de piquer du nez :** tant que le temps de jeu, les succès, les paquets gratuits ou les cartes tournent, le PC ne se met pas en veille tout seul. L'écran peut s'éteindre, et dès que le travail se termine, le PC peut dormir comme d'habitude. Sur batterie, c'est désactivé.
+- **Puis extinction des feux, si vous voulez :** quand tout est fini, le PC peut passer en veille, en veille prolongée ou s'arrêter. Désactivé par défaut (*Paramètres → Veille du PC*) ; après une fois, l'option se coupe d'elle-même, sauf si vous la voulez à chaque fois.
+- **Rien ne se perd :** d'abord, personne ne doit toucher la souris ni le clavier pendant 10 minutes, puis une fenêtre au premier plan décompte 2 minutes : annuler, plus tard ou maintenant. Aucun programme n'est fermé de force ; s'il reste du travail non enregistré, Windows demande et le PC reste allumé.
+- **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
+- **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
+
 ## Un seul bouton arrête tout (4.4.0)
 
 - **Tout arrêter :** met fin en un clic à tout ce qui tourne : jeux, succès, Free Packages, cartes à échanger, recherches et téléchargements. Le programme reste ouvert et les démarrages automatiques sont suspendus jusqu'à ce que tu lances toi-même quelque chose.

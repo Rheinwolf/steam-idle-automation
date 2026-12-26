@@ -121,6 +121,16 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 - **Hariç tutma listesi:** hile korumalı oyunlar asla başlatılmaz.
 - Steam hesap başına aynı anda 32 oyuna izin verir; program bunu asla aşmaz.
 
+## Bilgisayar uykusu (5.1.7)
+
+Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey bitince isterseniz uykuya geçer.
+
+- **Artık uyuklamak yok:** oyun süresi, başarımlar, ücretsiz paketler veya kartlar çalıştığı sürece bilgisayar kendiliğinden uyumaz. Ekran yine kapanabilir; iş biter bitmez bilgisayar her zamanki gibi uyuyabilir. Pilde bu kapalıdır.
+- **Sonra isterseniz ışıklar sönsün:** her şey bitince bilgisayar uyuyabilir, hazırda bekleyebilir veya kapanabilir. Varsayılan olarak kapalı (*Ayarlar → Bilgisayar uykusu*); her seferinde istemediğiniz sürece bir kez çalıştıktan sonra kendini kapatır.
+- **Hiçbir şey kaybolmaz:** önce 10 dakika kimse fareye ve klavyeye dokunmamalı, sonra her şeyin önündeki bir pencere 2 dakika geri sayar: iptal, sonra veya şimdi. Hiçbir program zorla kapatılmaz; kaydedilmemiş iş varsa Windows sorar ve bilgisayar açık kalır.
+- **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
+- **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
+
 ## Tek düğme her şeyi durdurur (4.4.0)
 
 - **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.

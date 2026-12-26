@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Added – The PC stays awake while it idles and can go to sleep when everything is finished
+- **No more nodding off:** as long as playtime, achievements, free packages or trading cards are running, the PC does not fall asleep by itself. The screen may still turn off, and the moment the work ends the PC may sleep as usual. On battery this is off.
+- **And then lights out, on request:** when everything is finished, the PC can sleep, hibernate or shut down. Off by default (*Settings → PC sleep*), and after one time it switches itself off again unless you want it every time.
+- **Nothing gets lost:** first nobody may touch mouse and keyboard for 10 minutes, then a window in front of everything counts down from 2 minutes: cancel, later or now. No program is ever forced to close; if something is unsaved, Windows asks and the PC stays on.
+- **Considerate:** it waits while you play, while another program keeps the PC awake (film, download) and, if you like, for certain hours. Runs you stopped yourself do not count as finished. “Stop everything” on the phone cancels it as well.
+- **Good to know:** closing the lid or choosing sleep yourself always works. On Linux, shutting down works on GNOME and KDE only, because other desktops do not ask open programs first; macOS has no hibernation.
+
 ## [5.1.5] – 2026-12-26
 
 ### Added – The year in review is now on the phone too

@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.7] – 2026-12-26
+
+### Ajouté – Le PC reste éveillé pendant l'idle et peut s'endormir quand tout est fini
+- **Fini de piquer du nez :** tant que le temps de jeu, les succès, les paquets gratuits ou les cartes tournent, le PC ne se met pas en veille tout seul. L'écran peut s'éteindre, et dès que le travail se termine, le PC peut dormir comme d'habitude. Sur batterie, c'est désactivé.
+- **Puis extinction des feux, si vous voulez :** quand tout est fini, le PC peut passer en veille, en veille prolongée ou s'arrêter. Désactivé par défaut (*Paramètres → Veille du PC*) ; après une fois, l'option se coupe d'elle-même, sauf si vous la voulez à chaque fois.
+- **Rien ne se perd :** d'abord, personne ne doit toucher la souris ni le clavier pendant 10 minutes, puis une fenêtre au premier plan décompte 2 minutes : annuler, plus tard ou maintenant. Aucun programme n'est fermé de force ; s'il reste du travail non enregistré, Windows demande et le PC reste allumé.
+- **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
+- **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
+
 ## [5.1.5] – 2026-12-26
 
 ### Ajouté – Le bilan de l’année est maintenant aussi sur le téléphone
