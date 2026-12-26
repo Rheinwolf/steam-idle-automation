@@ -17,7 +17,7 @@ struct RoutePage: View {
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
-        case .internet: DetailScroll(title: t("net_group")) { InternetPage() }
+        case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
@@ -31,6 +31,8 @@ struct DetailScroll<Content: View>: View {
     @Environment(\.design) private var d
     @Environment(AppModel.self) private var model
     var title: String
+    /// A long title: iOS cuts a large one off instead of shrinking it.
+    var small = false
     @ViewBuilder var content: Content
     var body: some View {
         ScrollView {
@@ -41,7 +43,7 @@ struct DetailScroll<Content: View>: View {
         .scrollContentBackground(.hidden)
         .background { PageBackdrop() }
         .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(small ? .inline : .large)
         .task { await model.followDetails() }
     }
 }
