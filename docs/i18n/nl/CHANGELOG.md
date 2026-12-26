@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Toegevoegd – Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen
+- **Je verlanglijst als kalender:** *Gratis pakketten → Releasekalender* toont elke game met plaatje op de dag dat hij uitkomt, maand voor maand of als lijst met aftelling. Eén klik opent de winkelpagina.
+- **Meldt zich op tijd:** je krijgt een bericht op de dag ervoor, als een game uit is, als een datum bekend wordt en als die verschuift. Op de pc, op de telefoon en desgewenst op Discord en dergelijke. Losse games kun je dempen.
+- **Verzint nooit een dag:** noemt Steam alleen een maand, kwartaal of jaar, dan staat de game onder de maand en niet op een verzonnen datum.
+- **Om mee te nemen:** alle exacte dagen zijn op te slaan als kalenderbestand voor Google Agenda, Outlook of de telefoon. Inloggen hoeft niet, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
+
 ## [5.1.8] – 2026-12-26
 
 ### Toegevoegd – Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt

@@ -109,6 +109,13 @@
 | `gw_prime_days` | 34 | दूसरे स्टोर के मुफ़्त गेम – Prime गेम सूची में रखें (दिन) [7–120]. Amazon सिर्फ़ गेम शुरू होने का दिन बताता है, अंत कभी नहीं। इतने दिनों बाद गेम सूची से हट जाता है; हो सकता है वह फिर भी उपलब्ध हो। |
 | `gw_extras` / `gw_hide_done` | बंद / बंद | दूसरे स्टोर के मुफ़्त गेम – मुफ़्त ऐड-ऑन (DLC) भी दिखाएँ / जो गेम मेरे पास हैं उन्हें छिपाएँ |
 | `gw_country` | – | दूसरे स्टोर के मुफ़्त गेम – स्टोर देश. दो अक्षर, मुद्रा तय करते हैं (DE = यूरो)। |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | चालू / चालू / चालू / चालू | रिलीज़ कैलेंडर – विशलिस्ट की रिलीज़ तारीख़ों पर नज़र रखें / तय समय के थोड़ी देर बाद फिर देखें / इस PC पर संदेश / फ़ोन पर संदेश |
+| `cal_tell` | `soon, out, moved, dated` | रिलीज़ कैलेंडर – किसकी सूचना दें: `soon` = जल्द आ रहा है, `out` = आ गया, `moved` = तारीख़ बदली, `dated` = तारीख़ घोषित हुई |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | रिलीज़ कैलेंडर – इतने दिन पहले याद दिलाएँ [1–60] / अतिरिक्त याद, दिन पहले (0 = नहीं) [0–180] / इस घंटे से पहले याद न दिलाएँ [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | चालू / चालू / चालू / चालू | रिलीज़ कैलेंडर – DLC, साउंडट्रैक और सॉफ़्टवेयर भी / अर्ली एक्सेस रिलीज़ भी / वे गेम भी जिनका सिर्फ़ महीना, तिमाही या साल पता है / बिना किसी तारीख़ वाले गेम भी |
+| `cal_hours` / `cal_past_days` | 12 / 30 | रिलीज़ कैलेंडर – हर (घंटे) देखें [1–168] / आ चुके गेम इतने दिन और दिखाएँ [0–365] |
+| `cal_view` | `month` | रिलीज़ कैलेंडर – कैलेंडर इस रूप में खुले: `month` = महीना, `list` = सूची |
+| `cal_week` | `auto` | रिलीज़ कैलेंडर – सप्ताह की शुरुआत: `auto` = सिस्टम जैसा, `monday` = सोमवार, `sunday` = रविवार |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | चालू / चालू / चालू | चौकीदार – खेल के समय पर नज़र रखें (अनुशंसित) / Steam समय न जोड़े तो बताएँ / ऐप और Steam के घंटे अलग हों तो बताएँ |
 | `tripwire_minutes` | 120 | चौकीदार – चेतावनी से पहले बिना नए समय के मिनट (30–1440, अनुशंसित 120) |
 | `tripwire_diff_hours` | 3 | चौकीदार – अनुमत अंतर घंटों में (0.5–100, अनुशंसित 3) |
@@ -603,7 +610,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `power` = PC स्लीप, `started` = कुछ शुरू हुआ |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `power` = PC स्लीप, `started` = कुछ शुरू हुआ |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Aggiunto – Un calendario delle uscite mostra quando escono i giochi della tua lista dei desideri
+- **La lista dei desideri come calendario:** *Pacchetti gratuiti → Calendario delle uscite* mostra ogni gioco con la sua immagine nel giorno in cui esce, mese per mese o come lista con conto alla rovescia. Un clic apre la pagina del negozio.
+- **Avvisa in tempo:** ricevi un messaggio il giorno prima, quando un gioco è uscito, quando viene annunciata una data e quando viene spostata. Sul PC, sul telefono e, se vuoi, su Discord e simili. I singoli giochi si possono silenziare.
+- **Non inventa mai un giorno:** se Steam indica solo un mese, un trimestre o un anno, il gioco sta sotto il mese e non in una data immaginaria.
+- **Da portare via:** tutti i giorni esatti si possono salvare come file di calendario per Google Calendar, Outlook o il telefono. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
+
 ## [5.1.8] – 2026-12-26
 
 ### Aggiunto – Un dado sceglie dalla tua libreria a cosa giochi oggi

@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 5.1.6 | Una extensión del navegador muestra en las páginas de Steam cómo va un juego aquí | ✅ |
 | 5.1.7 | El PC sigue activo mientras hace idle y puede irse a dormir cuando todo termina | ✅ |
 | 5.1.8 | Un dado elige de tu propia biblioteca a qué juegas hoy | ✅ |
+| 5.1.9 | Un calendario de lanzamientos muestra cuándo salen los juegos de tu lista de deseos | ✅ |
 
 ## Comunidad
 

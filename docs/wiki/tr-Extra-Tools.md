@@ -56,6 +56,14 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 
+## 📅 Çıkış takvimi (5.1.9)
+Steam istek listenizdeki oyunların ne zaman çıkacağını gösterir ve önceden haber verir. Steam bazı oyunlar için kesin günü, bazıları için yalnızca ayı, çeyreği ya da yılı belirtir; bunlar ayın altında durur, çünkü takvim asla gün uydurmaz. Oturum açmak gerekmez, ancak liste herkese açık olmalı ya da bir Web API anahtarı girilmelidir.
+
+- **Takvim olarak istek listen:** *Ücretsiz paketler → Çıkış takvimi* her oyunu resmiyle birlikte çıktığı günde gösterir; ay ay ya da geri sayımlı liste olarak. Tek tık mağaza sayfasını açar.
+- **Zamanında haber verir:** bir gün önce, oyun çıktığında, tarih açıklandığında ve ertelendiğinde mesaj alırsın. Bilgisayarda, telefonda ve istersen Discord ve benzerlerinde. Tek tek oyunlar sessize alınabilir.
+- **Asla gün uydurmaz:** Steam yalnızca ay, çeyrek ya da yıl söylüyorsa oyun uydurma bir günde değil, ayın altında durur.
+- **Yanında götür:** bütün kesin günler Google Takvim, Outlook ya da telefon için takvim dosyası olarak kaydedilebilir. Giriş gerekmez, ama liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
+
 ## 🔑 Anahtar etkinleştirme (3.1.8)
 Birçok Steam anahtarını aynı anda yapıştırın; program Steam'in sınırına uyarak sırayla etkinleştirir. Sonuç listesi (`keys_redeemed.json`) anahtarları yalnızca **maskelenmiş** saklar.
 

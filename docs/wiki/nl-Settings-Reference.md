@@ -109,6 +109,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `gw_prime_days` | 34 | Gratis games bij andere winkels – Prime-games in de lijst houden (dagen) [7–120]. Amazon noemt alleen de dag waarop een game begint, nooit het einde. Na zoveel dagen verdwijnt de game uit de lijst; misschien is hij dan nog te krijgen. |
 | `gw_extras` / `gw_hide_done` | uit / uit | Gratis games bij andere winkels – Ook gratis uitbreidingen (DLC) tonen / Games verbergen die ik al heb |
 | `gw_country` | – | Gratis games bij andere winkels – Winkelland. Twee letters, bepaalt de munteenheid (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | aan / aan / aan / aan | Releasekalender – Releasedata van de verlanglijst volgen / Kort na het geplande tijdstip opnieuw kijken / Melding op deze pc / Melding op de telefoon |
+| `cal_tell` | `soon, out, moved, dated` | Releasekalender – Melden bij: `soon` = Komt binnenkort uit, `out` = Is uit, `moved` = Datum verschoven, `dated` = Datum bekendgemaakt |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Releasekalender – Zoveel dagen vooraf herinneren [1–60] / Extra herinnering, dagen vooraf (0 = geen) [0–180] / Herinneringen niet voor (uur) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | aan / aan / aan / aan | Releasekalender – Ook DLC's, soundtracks en software / Ook early access-releases / Ook games met alleen een maand, kwartaal of jaar / Ook games zonder datum |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Releasekalender – Kijken elke (uren) [1–168] / Uitgekomen games nog tonen (dagen) [0–365] |
+| `cal_view` | `month` | Releasekalender – De kalender opent als: `month` = Maand, `list` = Lijst |
+| `cal_week` | `auto` | Releasekalender – De week begint op: `auto` = Zoals in het systeem, `monday` = Maandag, `sunday` = Zondag |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | aan / aan / aan | Struikeldraad – Speeltijd bewaken (aanbevolen) / Melden als Steam geen speeltijd bijtelt / Melden als app en Steam verschillende uren tonen |
 | `tripwire_minutes` | 120 | Struikeldraad – Minuten zonder nieuwe speeltijd tot de melding (30–1440, aanbevolen 120) |
 | `tripwire_diff_hours` | 3 | Struikeldraad – Toegestaan verschil in uren (0,5–100, aanbevolen 3) |
@@ -603,7 +610,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `power` = Slaapstand pc, `started` = Er is iets gestart |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `power` = Slaapstand pc, `started` = Er is iets gestart |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

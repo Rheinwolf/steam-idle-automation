@@ -370,6 +370,7 @@ class WishlistDialog(ToolDialog):
         self.status.setText(t("wish_press_check"))
         self.check_btn = self.button("wish_check_now", self.check, primary=True)
         self.button("wish_open_store", self.open_store)
+        self.button("cal_btn", self.open_calendar)
         win.live.wishlist.connect(self.show_result)
         last = win.last_wishlist
         if last is not None:
@@ -417,6 +418,11 @@ class WishlistDialog(ToolDialog):
     def open_store(self) -> None:
         for item in self.table.selected():
             webbrowser.open(item.url)
+
+    def open_calendar(self) -> None:
+        from .releases_dialog import open_releases      # that page is built on this module
+        self.done(0)
+        open_releases(self.win)
 
 
 class CardsDialog(ToolDialog):

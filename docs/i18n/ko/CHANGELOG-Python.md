@@ -4,6 +4,12 @@
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [5.1.9] – 2026-12-26
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
+
 ## [5.1.8] – 2026-12-26
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

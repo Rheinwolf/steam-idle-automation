@@ -109,6 +109,13 @@
 | `gw_prime_days` | 34 | 他ストアの無料ゲーム – Prime のゲームをリストに残す日数 [7–120]. Amazon が公表するのは開始日だけで、終了日はありません。この日数を過ぎるとリストから消えますが、まだ受け取れる場合もあります。 |
 | `gw_extras` / `gw_hide_done` | オフ / オフ | 他ストアの無料ゲーム – 無料の追加コンテンツ（DLC）も表示 / 入手済みのゲームを隠す |
 | `gw_country` | – | 他ストアの無料ゲーム – ストアの国. 2 文字、通貨を決めます（DE = ユーロ）。 |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | オン / オン / オン / オン | 発売カレンダー – ウィッシュリストの発売日を見守る / 発売予定時刻の直後にもう一度確認する / この PC に通知 / スマホに通知 |
+| `cal_tell` | `soon, out, moved, dated` | 発売カレンダー – 通知する内容: `soon` = まもなく発売, `out` = 発売された, `moved` = 日程が変わった, `dated` = 日程が発表された |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | 発売カレンダー – 何日前に知らせるか [1–60] / 追加のお知らせ、何日前（0 = なし） [0–180] / お知らせはこの時刻以降（時） [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | オン / オン / オン / オン | 発売カレンダー – DLC、サウンドトラック、ソフトウェアも含める / 早期アクセスの開始も含める / 月・四半期・年だけわかっているゲームも含める / 日程がまったくないゲームも含める |
+| `cal_hours` / `cal_past_days` | 12 / 30 | 発売カレンダー – 確認の間隔（時間） [1–168] / 発売済みのゲームを表示し続ける日数 [0–365] |
+| `cal_view` | `month` | 発売カレンダー – カレンダーの最初の表示: `month` = 月, `list` = リスト |
+| `cal_week` | `auto` | 発売カレンダー – 週の始まり: `auto` = システムと同じ, `monday` = 月曜日, `sunday` = 日曜日 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
 | `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
 | `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
@@ -603,7 +610,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `power` = PCのスリープ, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `power` = PCのスリープ, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

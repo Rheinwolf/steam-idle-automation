@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [5.1.9] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
+
 ## [5.1.8] – 2026-12-26
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

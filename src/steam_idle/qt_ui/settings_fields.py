@@ -12,7 +12,7 @@ from typing import Any, Callable, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -576,6 +576,26 @@ GROUPS: tuple[Group, ...] = (
                   clean=lambda x: x.strip().upper()),
             switch("gw_desktop", "ev_desktop", needs=on("gw_on")),
             switch("gw_phone", "ev_phone", needs=on("gw_on")),
+        ), advanced=True),
+    )),
+    Group("releases", "cal_title", "CALENDAR", (
+        Section(items=(
+            switch("cal_on"),
+            Field("cal_tell", MULTI, "gw_tell", choices=_pairs("cal_tell_", release_calendar.NOTICES), needs=on("cal_on")),
+            number("cal_days_before", *release_calendar.LIMITS["cal_days_before"][1:], needs=on("cal_on")),
+            Part("releases", ("cal_look", "cal_show", "cal_export")),
+        ), hint="cal_hint"),
+        Section(items=(
+            number("cal_days_first", *release_calendar.LIMITS["cal_days_first"][1:], needs=on("cal_on")),
+            number("cal_from_hour", *release_calendar.LIMITS["cal_from_hour"][1:], needs=on("cal_on")),
+            number("cal_hours", *release_calendar.LIMITS["cal_hours"][1:], label="gw_hours", needs=on("cal_on")),
+            switch("cal_on_time", needs=on("cal_on")),
+            *(switch(key) for key in ("cal_extras", "cal_early", "cal_rough", "cal_undated")),
+            number("cal_past_days", *release_calendar.LIMITS["cal_past_days"][1:]),
+            choice("cal_view", _pairs("cal_view_", release_calendar.VIEWS)),
+            choice("cal_week", _pairs("cal_week_", release_calendar.WEEK_STARTS)),
+            switch("cal_desktop", "ev_desktop", needs=on("cal_on")),
+            switch("cal_phone", "ev_phone", needs=on("cal_on")),
         ), advanced=True),
     )),
     Group("morning", "mr_title", "MAIL", (
@@ -1452,7 +1472,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "tripwire", "net", "power", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "browser", "cli")),

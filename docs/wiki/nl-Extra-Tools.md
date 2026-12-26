@@ -56,6 +56,14 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 ## 💖 Verlanglijst en koopjesalarm (3.1.9)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 
+## 📅 Releasekalender (5.1.9)
+Toont wanneer de games op je Steam-verlanglijst uitkomen en waarschuwt je vooraf. Van sommige games noemt Steam de precieze dag, van andere alleen de maand, het kwartaal of het jaar; die staan onder de maand, want de kalender verzint nooit een dag. Aanmelden is niet nodig, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
+
+- **Je verlanglijst als kalender:** *Gratis pakketten → Releasekalender* toont elke game met plaatje op de dag dat hij uitkomt, maand voor maand of als lijst met aftelling. Eén klik opent de winkelpagina.
+- **Meldt zich op tijd:** je krijgt een bericht op de dag ervoor, als een game uit is, als een datum bekend wordt en als die verschuift. Op de pc, op de telefoon en desgewenst op Discord en dergelijke. Losse games kun je dempen.
+- **Verzint nooit een dag:** noemt Steam alleen een maand, kwartaal of jaar, dan staat de game onder de maand en niet op een verzonnen datum.
+- **Om mee te nemen:** alle exacte dagen zijn op te slaan als kalenderbestand voor Google Agenda, Outlook of de telefoon. Inloggen hoeft niet, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
+
 ## 🔑 Keys activeren (3.1.8)
 Plak veel Steam-keys tegelijk; het programma activeert ze één voor één en houdt rekening met Steams limiet. De resultatenlijst (`keys_redeemed.json`) bewaart keys alleen **gemaskeerd**.
 

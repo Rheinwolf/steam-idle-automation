@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Añadido – Un calendario de lanzamientos muestra cuándo salen los juegos de tu lista de deseos
+- **Tu lista de deseos como calendario:** *Paquetes gratis → Calendario de lanzamientos* muestra cada juego con su imagen el día en que sale, mes a mes o como lista con cuenta atrás. Un clic abre la página de la tienda.
+- **Avisa a tiempo:** recibes un aviso el día antes, cuando un juego ha salido, cuando se anuncia una fecha y cuando se cambia. En el PC, en el móvil y, si quieres, en Discord y similares. Puedes silenciar juegos sueltos.
+- **Nunca se inventa un día:** si Steam solo da un mes, un trimestre o un año, el juego aparece debajo del mes y no en una fecha imaginaria.
+- **Para llevar:** todos los días exactos se pueden guardar como archivo de calendario para Google Calendar, Outlook o el móvil. No hace falta iniciar sesión, pero la lista debe ser pública o haber una clave Web API.
+
 ## [5.1.8] – 2026-12-26
 
 ### Añadido – Un dado elige de tu propia biblioteca a qué juegas hoy

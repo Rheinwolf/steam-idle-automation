@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Added – A release calendar shows when the games on your wishlist come out
+- **Your wishlist as a calendar:** *Free Packages → Release calendar* shows every game on the day it comes out, with its picture, month by month or as a list with a countdown. One click opens the store page.
+- **Tells you in time:** you get a message the day before, when a game is out, when a date is announced and when it is moved. On the PC, on the phone and, if you like, on Discord and the like. Single games can be muted.
+- **Never invents a day:** if Steam only names a month, a quarter or a year, the game stands below the month instead of on a made-up day.
+- **Take it along:** all exact days can be saved as a calendar file for Google Calendar, Outlook or the phone. No sign-in is needed, but the wishlist must be public or a Web API key entered.
+
 ## [5.1.8] – 2026-12-26
 
 ### Added – A die picks from your own library what you play today

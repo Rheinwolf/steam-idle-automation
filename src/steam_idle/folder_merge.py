@@ -222,6 +222,15 @@ def _giveaways(theirs: dict, ours: dict, newer: bool) -> dict:
     return out
 
 
+def _releases(theirs: dict, ours: dict, newer: bool) -> dict:
+    """The dates come whole from the newer side; muted games and what was already heard stay from both."""
+    out = {**theirs, **ours} if newer else {**ours, **theirs}
+    for part in ("told", "muted"):
+        a, b = _dict(theirs.get(part)), _dict(ours.get(part))
+        out[part] = {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}}
+    return out
+
+
 def _watch_list(theirs: dict, ours: dict, newer: bool) -> dict:
     """Everything that is on one of the two lists; what is on both comes from the newer file."""
     first, second = (theirs, ours) if newer else (ours, theirs)
@@ -249,6 +258,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "market_watch.json": _watch_list,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two
     "giveaways.json": _giveaways,
+    "release_calendar.json": _releases,
     "messenger.json": lambda a, b, newer: b if newer else a,     # sealed as a whole
     "messenger_post.json": lambda a, b, newer: b if newer else a,
 }

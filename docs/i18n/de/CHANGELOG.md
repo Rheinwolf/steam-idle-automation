@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Neu – Ein Erscheinungskalender zeigt, wann die Spiele deiner Wunschliste herauskommen
+- **Die Wunschliste als Kalender:** *Free Packages → Erscheinungskalender* zeigt jedes Spiel mit Bild an dem Tag, an dem es erscheint, Monat für Monat oder als Liste mit Countdown. Ein Klick öffnet die Store-Seite.
+- **Sagt rechtzeitig Bescheid:** Du bekommst eine Meldung am Tag davor, wenn ein Spiel erschienen ist, wenn ein Termin genannt und wenn er verschoben wird. Am PC, am Handy und auf Wunsch bei Discord und Co. Einzelne Spiele lassen sich stummschalten.
+- **Erfindet keinen Tag:** Nennt Steam nur Monat, Quartal oder Jahr, steht das Spiel unter dem Monat und nicht an einem ausgedachten Datum.
+- **Zum Mitnehmen:** Alle genauen Termine lassen sich als Kalenderdatei für Google Kalender, Outlook oder das Handy speichern. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
+
 ## [5.1.8] – 2026-12-26
 
 ### Neu – Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst

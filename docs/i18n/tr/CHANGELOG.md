@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.9] – 2026-12-26
+
+### Eklendi – Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir
+- **Takvim olarak istek listen:** *Ücretsiz paketler → Çıkış takvimi* her oyunu resmiyle birlikte çıktığı günde gösterir; ay ay ya da geri sayımlı liste olarak. Tek tık mağaza sayfasını açar.
+- **Zamanında haber verir:** bir gün önce, oyun çıktığında, tarih açıklandığında ve ertelendiğinde mesaj alırsın. Bilgisayarda, telefonda ve istersen Discord ve benzerlerinde. Tek tek oyunlar sessize alınabilir.
+- **Asla gün uydurmaz:** Steam yalnızca ay, çeyrek ya da yıl söylüyorsa oyun uydurma bir günde değil, ayın altında durur.
+- **Yanında götür:** bütün kesin günler Google Takvim, Outlook ya da telefon için takvim dosyası olarak kaydedilebilir. Giriş gerekmez, ama liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
+
 ## [5.1.8] – 2026-12-26
 
 ### Eklendi – Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer

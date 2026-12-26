@@ -109,6 +109,13 @@
 | `gw_prime_days` | 34 | 其他商店的免費遊戲 – Prime 遊戲在清單中保留（天） [7–120]. Amazon 只公布遊戲開始的日期，從不公布結束日期。超過這個天數後遊戲會從清單中消失，但可能仍可領取。 |
 | `gw_extras` / `gw_hide_done` | 關 / 關 | 其他商店的免費遊戲 – 同時顯示免費附加內容（DLC） / 隱藏已領取的遊戲 |
 | `gw_country` | – | 其他商店的免費遊戲 – 商店國家/地區. 兩個字母，決定貨幣（DE = 歐元）。 |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | 開 / 開 / 開 / 開 | 發售日曆 – 關注願望清單的發售日期 / 在計劃發售時間後不久再檢查一次 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `cal_tell` | `soon, out, moved, dated` | 發售日曆 – 通知內容: `soon` = 即將發售, `out` = 已發售, `moved` = 日期已變更, `dated` = 日期已公布 |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | 發售日曆 – 提前多少天提醒 [1–60] / 額外提醒，提前天數（0 = 無） [0–180] / 提醒不早於（時） [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | 開 / 開 / 開 / 開 | 發售日曆 – 包括 DLC、原聲音樂和軟體 / 包括搶先體驗發售 / 包括只有月份、季度或年份的遊戲 / 包括沒有任何日期的遊戲 |
+| `cal_hours` / `cal_past_days` | 12 / 30 | 發售日曆 – 查看間隔（小時） [1–168] / 已發售遊戲繼續顯示（天） [0–365] |
+| `cal_view` | `month` | 發售日曆 – 日曆開啟時顯示為: `month` = 月, `list` = 清單 |
+| `cal_week` | `auto` | 發售日曆 – 每週開始於: `auto` = 與系統相同, `monday` = 星期一, `sunday` = 星期日 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | 開 / 開 / 開 | 絆線 – 監視遊戲時間（建議） / 當 Steam 沒有增加遊戲時間時提醒 / 當應用程式與 Steam 顯示的時數不同時提醒 |
 | `tripwire_minutes` | 120 | 絆線 – 提醒前沒有新增時間的分鐘數（30–1440，建議 120） |
 | `tripwire_diff_hours` | 3 | 絆線 – 允許的小時差（0.5–100，建議 3） |
@@ -603,7 +610,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `power` = 電腦睡眠, `started` = 有工作啟動 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `power` = 電腦睡眠, `started` = 有工作啟動 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

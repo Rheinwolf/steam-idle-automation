@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Ajouté – Un calendrier des sorties montre quand paraissent les jeux de votre liste de souhaits
+- **Votre liste de souhaits en calendrier :** *Paquets gratuits → Calendrier des sorties* montre chaque jeu avec son image le jour de sa sortie, mois par mois ou en liste avec compte à rebours. Un clic ouvre la page du magasin.
+- **Prévient à temps :** vous recevez un message la veille, quand un jeu est sorti, quand une date est annoncée et quand elle est reportée. Sur le PC, sur le téléphone et, si vous voulez, sur Discord et autres. Certains jeux peuvent être mis en sourdine.
+- **N'invente jamais un jour :** si Steam ne donne qu'un mois, un trimestre ou une année, le jeu figure sous le mois et non à une date imaginaire.
+- **À emporter :** tous les jours exacts s'enregistrent dans un fichier de calendrier pour Google Agenda, Outlook ou le téléphone. Aucune connexion n'est nécessaire, mais la liste doit être publique ou une clé Web API saisie.
+
 ## [5.1.8] – 2026-12-26
 
 ### Ajouté – Un dé choisit dans votre bibliothèque à quoi vous jouez aujourd'hui

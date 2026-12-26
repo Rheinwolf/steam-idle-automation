@@ -109,6 +109,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `gw_prime_days` | 34 | Free games at other stores – Keep Prime games in the list for (days) [7–120]. Amazon only names the day a game begins, never the end. After this many days the game leaves the list; it may still be available. |
 | `gw_extras` / `gw_hide_done` | off / off | Free games at other stores – Also show free add-ons (DLC) / Hide games I already have |
 | `gw_country` | – | Free games at other stores – Store country. Two letters, decides the currency (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | on / on / on / on | Release calendar – Watch the release dates of the wishlist / Look again shortly after the planned hour of a release / Message on this PC / Message on the phone |
+| `cal_tell` | `soon, out, moved, dated` | Release calendar – Tell me about: `soon` = Release is close, `out` = Is out now, `moved` = Date was moved, `dated` = Date was announced |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Release calendar – Remind me this many days before [1–60] / Extra reminder, days before (0 = none) [0–180] / Reminders not before (hour) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | on / on / on / on | Release calendar – Also DLCs, soundtracks and software / Also Early Access releases / Also games with only a month, quarter or year / Also games without any date |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Release calendar – Look every (hours) [1–168] / Keep released games listed for (days) [0–365] |
+| `cal_view` | `month` | Release calendar – The calendar opens as: `month` = Month, `list` = List |
+| `cal_week` | `auto` | Release calendar – The week begins on: `auto` = As in your system, `monday` = Monday, `sunday` = Sunday |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | on / on / on | Tripwire – Watch the playtime (recommended) / Tell me when Steam adds no playtime / Tell me when the app and Steam show different hours |
 | `tripwire_minutes` | 120 | Tripwire – Minutes without new playtime before an alarm (30–1440, recommended 120) |
 | `tripwire_diff_hours` | 3 | Tripwire – Allowed difference in hours (0.5–100, recommended 3) |
@@ -603,7 +610,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `power` = PC sleep, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `power` = PC sleep, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Dodano – Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń
+- **Lista życzeń jako kalendarz:** *Darmowe pakiety → Kalendarz premier* pokazuje każdą grę z obrazkiem w dniu premiery, miesiąc po miesiącu albo jako listę z odliczaniem. Jedno kliknięcie otwiera stronę sklepu.
+- **Powiadamia na czas:** dostajesz wiadomość dzień wcześniej, po premierze gry, po ogłoszeniu daty i po jej przesunięciu. Na komputerze, w telefonie i, jeśli chcesz, na Discordzie i podobnych. Pojedyncze gry można wyciszyć.
+- **Nigdy nie wymyśla dnia:** jeśli Steam podaje tylko miesiąc, kwartał lub rok, gra stoi pod miesiącem, a nie pod zmyśloną datą.
+- **Na wynos:** wszystkie dokładne terminy można zapisać jako plik kalendarza dla Google Kalendarza, Outlooka lub telefonu. Logowanie nie jest potrzebne, ale lista musi być publiczna albo trzeba podać klucz Web API.
+
 ## [5.1.8] – 2026-12-26
 
 ### Dodano – Kostka wybiera z twojej biblioteki, w co dziś zagrasz

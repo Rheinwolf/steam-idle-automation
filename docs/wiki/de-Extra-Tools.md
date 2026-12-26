@@ -56,6 +56,14 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 ## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 
+## 📅 Erscheinungskalender (5.1.9)
+Zeigt, wann die Spiele deiner Steam-Wunschliste erscheinen, und sagt dir vorher Bescheid. Bei manchen Spielen nennt Steam den genauen Tag, bei anderen nur Monat, Quartal oder Jahr; die stehen unter dem Monat, denn der Kalender erfindet keinen Tag. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
+
+- **Die Wunschliste als Kalender:** *Free Packages → Erscheinungskalender* zeigt jedes Spiel mit Bild an dem Tag, an dem es erscheint, Monat für Monat oder als Liste mit Countdown. Ein Klick öffnet die Store-Seite.
+- **Sagt rechtzeitig Bescheid:** Du bekommst eine Meldung am Tag davor, wenn ein Spiel erschienen ist, wenn ein Termin genannt und wenn er verschoben wird. Am PC, am Handy und auf Wunsch bei Discord und Co. Einzelne Spiele lassen sich stummschalten.
+- **Erfindet keinen Tag:** Nennt Steam nur Monat, Quartal oder Jahr, steht das Spiel unter dem Monat und nicht an einem ausgedachten Datum.
+- **Zum Mitnehmen:** Alle genauen Termine lassen sich als Kalenderdatei für Google Kalender, Outlook oder das Handy speichern. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
+
 ## 🔑 Keys einlösen (3.1.8)
 Viele Steam-Keys auf einmal einfügen; das Programm löst sie nacheinander ein und beachtet Steams Grenze. Die Ergebnisliste (`keys_redeemed.json`) speichert Keys nur **maskiert**.
 

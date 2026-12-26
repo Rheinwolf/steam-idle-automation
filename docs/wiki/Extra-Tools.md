@@ -56,6 +56,14 @@ Idles games that still have card drops and checks your badges page every 20 minu
 ## 💖 Wishlist and deal alarm (3.1.9)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 
+## 📅 Release calendar (5.1.9)
+Shows when the games on your Steam wishlist come out and tells you before it happens. Steam names an exact day for some games and only a month, a quarter or a year for others; those stand below the month, because the calendar never invents a day. No sign-in is needed, but the wishlist must be public or a Web API key entered.
+
+- **Your wishlist as a calendar:** *Free Packages → Release calendar* shows every game on the day it comes out, with its picture, month by month or as a list with a countdown. One click opens the store page.
+- **Tells you in time:** you get a message the day before, when a game is out, when a date is announced and when it is moved. On the PC, on the phone and, if you like, on Discord and the like. Single games can be muted.
+- **Never invents a day:** if Steam only names a month, a quarter or a year, the game stands below the month instead of on a made-up day.
+- **Take it along:** all exact days can be saved as a calendar file for Google Calendar, Outlook or the phone. No sign-in is needed, but the wishlist must be public or a Web API key entered.
+
 ## 🔑 Redeem keys (3.1.8)
 Paste many Steam keys at once; the program redeems them one by one and respects Steam's limit. The result list (`keys_redeemed.json`) stores keys only **masked**.
 

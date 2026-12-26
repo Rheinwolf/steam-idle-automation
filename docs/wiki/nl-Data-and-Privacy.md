@@ -35,6 +35,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `own_times.json` (4.0.7) | je eigen uitspeeltijden |
 | `rank_hunter.json` (4.3.8) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
+| `release_calendar.json` (5.1.9) | datums van de releasekalender, wat al gemeld is, gedempte games |
 | `free_live.json` (4.2.7) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (4.3.1) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `morning_report.json` (4.3.9) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |
