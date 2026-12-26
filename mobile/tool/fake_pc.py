@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, play_history, remote_review, steam_replay  # noqa: E402
+from steam_idle import idle_review, note_bundle, play_history, remote_review, steam_replay  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.net_history import NetHistory  # noqa: E402
 from steam_idle.own_addresses import Address  # noqa: E402
@@ -45,6 +45,8 @@ class FakeBridge:
         self.slots = 4
         self.start = time.time()
         self.push = False
+        self.nb: dict = {}
+        self.when = note_bundle.Bundle(lambda: self.nb, lambda: Path(tempfile.gettempdir()) / "sia-fake-pc-nowhere")
         self.login = "idle"
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
@@ -276,7 +278,7 @@ class FakeBridge:
         self.feed.wait(after, seconds, alive)
 
     def remote_push(self, encrypted: bool) -> dict:
-        return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
+        return {"when": self.when.answer(), "enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
                 "subscribe": "ntfy://ntfy.sh/sia-fake-pc" if encrypted else "", "encrypted": encrypted,
                 "state": "ready" if self.push else "off", "error": ""}
 
@@ -337,12 +339,14 @@ class FakeBridge:
             self.silent -= these
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
+        elif action == "notify_when":
+            self.nb.update(self.when.wish(body))
         elif action == "notify_test":
             srv = self.server
             if body.get("value"):  # tests: the news comes a little later, while the phone is waiting
-                threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test")).start()
+                threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test", test=True)).start()
             else:
-                srv.feed.emit("notice", text="Test")
+                srv.feed.emit("notice", text="Test", test=True)
         elif action == "test_admin":  # tests: this phone becomes an admin
             self.server.phones.set_role(body.get("value"), "admin")
         elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show

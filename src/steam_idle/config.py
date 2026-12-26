@@ -1181,6 +1181,14 @@ class Settings:
     cal_week: str = "auto"                 # auto | monday | sunday
     cal_desktop: bool = True               # message on the PC
     cal_phone: bool = True                 # message on the phone
+    # v2.9.6 one message in the phone app instead of many (see note_bundle.py)
+    nb_kinds: list[str] = field(default_factory=lambda: ["free", "game"])      # + other (events, prices, internet …)
+    nb_way: str = "calm"                   # calm = once nothing new comes | every = every … minutes | daily = once a day | each = every single one at once
+    nb_quiet_minutes: int = 5              # calm: nothing new for so long, 1-120
+    nb_max_minutes: int = 60               # calm: never wait longer than this, 1-1440
+    nb_every_minutes: int = 60             # every: 5-1440
+    nb_hour: int = 18                      # daily: at this hour, 0-23
+    nb_names: int = 5                      # name so many packages or games, 0-30
     # v1.8.8 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
     push_enabled: bool = False             # off: nothing goes to the ntfy server
     push_server: str = "https://ntfy.sh"   # or an ntfy server of your own

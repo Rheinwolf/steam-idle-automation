@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Nowość – Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia
+- **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.
+- **Najpierw co, potem kiedy:** strona powiadomień w aplikacji na telefonie pyta teraz po kolei, o czym chcesz wiedzieć i kiedy: gdy zrobi się spokojnie, w stałych odstępach, raz dziennie albo od razu. „Kiedy” dotyczy wszystkich telefonów tego komputera i można to zmienić na telefonie i na komputerze.
+- **Dla miłośników spamu:** osobna wiadomość o każdym pakiecie nadal istnieje, jako „Od razu, każde osobno (dużo powiadomień)”. Po prostu nie jest już domyślna.
+- **ntfy na dalszym planie:** dodatkowa aplikacja jest zwinięta i lepiej opisana. Na Androidzie nikt jej nie potrzebuje, aplikacja na telefonie powiadamia sama. Pomaga tylko na iPhonie, gdy wiadomości mają przychodzić od razu.
+
 ## [2.9.5] – 2026-12-26
 
 ### Nowość – Komunikator: te same ustawienia na wszystkich urządzeniach

@@ -914,6 +914,7 @@ class FreeEngine(ClaimMixin):
         if status == CLAIM_OK:
             self.edit_history(lambda h: h.record_success(item))
             self.log(t("free_watch_claimed", name=item.display_name))
+            self._set(claimed=self._status.claimed + 1)      # v2.9.6: the phone hears of these as well
             self._added(item)
         elif status == CLAIM_OWNED:
             self.edit_history(lambda h: h.record_skipped(item, detail, category=SKIP_CAT_OWNED))

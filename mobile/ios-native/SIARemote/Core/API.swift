@@ -160,7 +160,7 @@ final class API: @unchecked Sendable {
 
     func events(since: Int) async throws -> EventPage {
         let j = try await call("GET", "events?since=\(max(0, since))")
-        return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init))
+        return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init), single: J.b(j["single"]))
     }
 
     /// Runs a command; returns the PC's (translated) message. A refusal throws `.server`.

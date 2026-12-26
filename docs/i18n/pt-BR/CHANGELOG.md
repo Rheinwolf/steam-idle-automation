@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Novo – Notificações: uma mensagem em vez de 29 e configurações mais arrumadas
+- **Uma mensagem em vez de 29:** novos pacotes grátis e jogos concluídos são reunidos e chegam juntos, por exemplo “29 novos pacotes grátis 💸”, com os primeiros nomes embaixo. Os pacotes que o programa adiciona sozinho assim que aparecem agora também são contados.
+- **Primeiro o quê, depois quando:** a página de notificações do app do celular agora pergunta nesta ordem sobre o que você quer ser avisado e quando: assim que tudo estiver calmo, em intervalos fixos, uma vez por dia ou na hora. O “quando” vale para todos os celulares deste PC e pode ser mudado no celular e no PC.
+- **Para amigos do spam:** uma mensagem por pacote continua existindo, como “Na hora, um por um (muitas mensagens)”. Só não é mais o padrão.
+- **O ntfy foi para o fundo:** o app extra está recolhido e mais bem explicado. No Android ninguém precisa dele, o app do celular avisa sozinho. Ele só ajuda no iPhone, se as mensagens tiverem de chegar na hora.
+
 ## [2.9.5] – 2026-12-26
 
 ### Novo – Mensageiro: as mesmas configurações em todos os aparelhos

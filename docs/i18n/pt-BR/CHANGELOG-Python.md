@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.9.6] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_note_bundle.py`)
+
 ## [2.9.5] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

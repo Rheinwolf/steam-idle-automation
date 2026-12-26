@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 2.9.3 | Telefoon-app: lange waarden drukken de tekst niet meer plat | ✅ |
 | 2.9.4 | Telefoonlijst: hoe oud is de beveiligingsupdate van Android? | ✅ |
 | 2.9.5 | Messenger: dezelfde instellingen op alle apparaten | ✅ |
+| 2.9.6 | Meldingen: één bericht in plaats van 29, en opgeruimde instellingen | ✅ |
 
 ## Community
 

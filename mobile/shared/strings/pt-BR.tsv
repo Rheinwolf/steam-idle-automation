@@ -99,6 +99,29 @@ n_stopped	%1$s parado com tarefas pendentes
 n_standby	%1$s aguardando novos jogos
 n_game_finished	%1$s atingiu a meta
 n_free_claimed	%1$d novos pacotes grátis adicionados
+n_free_many	%1$d novos pacotes grátis chegaram 💸
+n_games_many	%1$d jogos atingiram a meta 🎮
+nt_direct	Direto do seu PC para este app, sem precisar de outro.
+nt_what	Sobre o que você quer ser avisado?
+nt_free	Novos pacotes grátis
+nt_game	Um jogo atingiu a meta
+nt_done	Tudo pronto, nada mais a fazer
+nt_stopped	Parado, embora ainda falte algo
+nt_standby	Aguardando novos jogos
+nt_started	Algo foi iniciado
+nt_news	Outras novidades do PC: eventos da Steam, preços, quedas da internet…
+nt_when_hint	Para novos pacotes grátis e jogos concluídos. Agrupada significa uma só mensagem, por exemplo “29 novos pacotes grátis 💸”. Vale para todos os celulares deste PC; o resto chega na hora.
+nt_other_android	No Android você não precisa disso: este app avisa tudo sozinho. O ntfy é só para quem quer as mensagens sem este app.
+nt_other_ios	No iPhone só é preciso se as mensagens tiverem de chegar na hora: o iOS deixa este app verificar só de vez em quando.
+nt_when	Quando a mensagem deve chegar?
+nt_way_calm	Agrupada, assim que nada de novo chegar (recomendado)
+nt_way_every	Agrupada, em intervalos fixos
+nt_way_daily	Agrupada, uma vez por dia
+nt_way_each	Na hora, um por um (muitas mensagens)
+nt_quiet	Nada de novo há (minutos)
+nt_max	Mas esperar no máximo (minutos)
+nt_every	Intervalo (minutos)
+nt_hour	A que horas (0–23)
 err_cert	O certificado do PC não corresponde ao código QR. Leia de novo o código QR atual do PC.
 conn_cert	O PC mostra um novo certificado que este celular não consegue verificar. Pareie o PC de novo (Adicionar PC).
 fp_title	Comparar a impressão digital
@@ -178,7 +201,6 @@ ios_log_lines	Linhas do registro
 ios_log_size	Tamanho do texto do registro
 ios_confirm_stop	Perguntar antes de parar
 ios_reset_design	Restaurar o visual recomendado
-ios_notify_kinds	Sobre o que avisar
 ios_preview	Pré-visualização
 ios_done	OK
 ios_app_name	SIA: Remote Control

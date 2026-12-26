@@ -3588,6 +3588,12 @@ from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
 for _lang, _texts in _RELAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v2.9.6: one message in the phone app instead of many, also in its own file (all 17 languages)
+from .i18n_note_bundle import TEXTS as _NOTE_BUNDLE_TEXTS  # noqa: E402
+
+for _lang, _texts in _NOTE_BUNDLE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.5.7: the list of paired phones and their rights, also in its own file (all 17 languages)
 from .i18n_phones import TEXTS as _PHONES_TEXTS  # noqa: E402
 

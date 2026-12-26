@@ -99,6 +99,29 @@ n_stopped	%1$s stopped with work left
 n_standby	%1$s is waiting for new games
 n_game_finished	%1$s reached its goal
 n_free_claimed	%1$d new free packages added
+n_free_many	%1$d new free packages are here 💸
+n_games_many	%1$d games reached their goal 🎮
+nt_direct	Straight from your PC into this app, you need no other app.
+nt_what	What should I be told about?
+nt_free	New free packages
+nt_game	A game has reached its goal
+nt_done	Everything finished, nothing left to do
+nt_stopped	Stopped although something is left
+nt_standby	Waiting for new games
+nt_started	Something was started
+nt_news	Other news from the PC: Steam events, prices, internet outages …
+nt_when_hint	For new free packages and finished games. Combined means one message, such as “29 new free packages are here 💸”. Counts for all phones of this PC; all other news comes at once.
+nt_other_android	You do not need this on Android: this app tells you everything itself. ntfy is only for those who want the messages without this app.
+nt_other_ios	Only needed on the iPhone if messages have to arrive at once: iOS lets this app look just now and then.
+nt_when	When should the message come?
+nt_way_calm	Combined, as soon as nothing new comes in (recommended)
+nt_way_every	Combined, at a fixed interval
+nt_way_daily	Combined, once a day
+nt_way_each	At once, every single one (many messages)
+nt_quiet	Nothing new for (minutes)
+nt_max	But wait no longer than (minutes)
+nt_every	Interval (minutes)
+nt_hour	At this hour (0–23)
 err_cert	The PC's certificate does not match the QR code. Scan the current QR code on the PC again.
 conn_cert	The PC shows a new certificate this phone cannot verify. Pair the PC again (Add PC).
 fp_title	Compare the fingerprint
@@ -178,7 +201,6 @@ ios_log_lines	Log lines
 ios_log_size	Log text size
 ios_confirm_stop	Ask before stopping
 ios_reset_design	Reset design to recommended
-ios_notify_kinds	What to notify about
 ios_preview	Preview
 ios_done	Done
 d_store	Store page

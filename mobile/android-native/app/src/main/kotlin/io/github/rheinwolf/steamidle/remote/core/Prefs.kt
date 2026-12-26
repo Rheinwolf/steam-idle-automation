@@ -30,6 +30,7 @@ data class Prefs(
     val live: Boolean = true, val liveRoad: Boolean = true, val roadMinutes: Int = 15, val liveAwake: Boolean = false,
     val notifyGameFinished: Boolean = true, val notifyModuleFinished: Boolean = true, val notifyStopped: Boolean = true,
     val notifyStandby: Boolean = true, val notifyFreeClaimed: Boolean = true, val notifyStarted: Boolean = false,
+    val notifyNews: Boolean = true, // ready-made messages of the PC: Steam events, prices, …
     /** how far the PC is, in the notification and as a chip in the status bar (Android 16+) */
     val liveUpdate: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
@@ -63,7 +64,7 @@ data class Prefs(
         .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
-        .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted)
+        .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
         .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted()))
@@ -150,6 +151,7 @@ data class Prefs(
                 notifyGameFinished = j.optBoolean("notifyGameFinished", true), notifyModuleFinished = j.optBoolean("notifyModuleFinished", true),
                 notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
                 notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
+                notifyNews = j.optBoolean("notifyNews", true),
                 liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),

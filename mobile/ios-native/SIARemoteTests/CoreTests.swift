@@ -538,6 +538,25 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Background.route(RemoteEvent(["kind": "notice"])), "")
     }
 
+    func testOneMessageInsteadOfMany() {
+        func e(_ seq: Int, _ kind: String, _ more: JSON = [:]) -> RemoteEvent { RemoteEvent(more.merging(["seq": seq, "kind": kind]) { a, _ in a }) }
+        let many = e(1, "free_claimed", ["count": 29, "names": ["A", "B"]])
+        XCTAssertEqual(Background.text(many), t("n_free_many", 29) + "\nA, B …")
+        XCTAssertEqual(Background.text(e(1, "free_claimed", ["count": 1])), t("n_free_claimed", 1)) // an older PC
+        let games = e(1, "game_finished", ["appid": 5, "name": "A, B", "count": 2, "names": ["A", "B"]])
+        XCTAssertEqual(Background.text(games), t("n_games_many", 2) + "\nA, B")
+        XCTAssertEqual(Background.route(games), "steamidle://playtime")
+        let got = Background.together([many, e(2, "game_finished", ["name": "C"]), e(3, "notice", ["text": "x"]), e(4, "free_claimed", ["count": 1]),
+                                       e(5, "game_finished", ["name": "D"]), e(6, "notice", ["text": "y"])])
+        XCTAssertEqual(got.map(\.seq), [3, 4, 5, 6])
+        XCTAssertEqual([got[1].count, got[2].count], [30, 2])
+        XCTAssertEqual(got[2].names, ["C", "D"])
+        XCTAssertTrue(AppPrefs().notifyNews)
+        XCTAssertEqual(Background.text(e(1, "notice", ["text": "x", "test": true])), "x")
+        XCTAssertEqual(PushInfo(["when": ["way": "daily", "hour": 7]]).whenTo?.hour, 7)
+        XCTAssertNil(PushInfo([:]).whenTo)
+    }
+
     func testGlanceCountsDownToTheNextGoal() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         func game(_ id: Int, _ hours: Double, _ goal: Double) -> JSON {

@@ -615,6 +615,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Dezelfde instellingen op alle apparaten: Wat dit apparaat met de andere deelt (`note` = Melding bij nieuwe berichten, `receipts` = Anderen tonen wat ik heb gelezen, `secret` = Nieuwe berichten afdekken (topgeheim), `burn` = Nieuwe berichten vernietigen zichzelf na het lezen, `keep` = Berichten op dit apparaat verwijderen na, `keys` = Nieuwe briefsleutel na, `groups` = Groepen vanaf elk apparaat wijzigen) |
 | `ping_keep` (2.3.3) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
+| `nb_way` (2.9.6) | `calm` | Wanneer moet de melding komen? `calm` = Gebundeld, zodra er niets nieuws meer bijkomt (aanbevolen), `every` = Gebundeld, met een vaste tussentijd, `daily` = Gebundeld, eén keer per dag, `each` = Meteen, elk apart (veel meldingen) |
+| `nb_kinds` | `free, game` | Wat wordt gebundeld: `free` = Nieuwe gratis pakketten toegevoegd, `game` = Een spel heeft zijn doel bereikt, `other` = Al het andere (Steam-evenementen, prijzen, internetstoring …) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Niets nieuws sinds (minuten) / Maar hooguit wachten (minuten) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Tussentijd (minuten) / Om hoe laat (0–23) |
+| `nb_names` | 5 | Zoveel pakketten of spellen bij naam noemen (0 = alleen het aantal) |
 | `push_enabled` (1.8.8) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |

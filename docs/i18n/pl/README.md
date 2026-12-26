@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 2.9.3 | Aplikacja na telefon: długie wartości nie zgniatają już tekstu | ✅ |
 | 2.9.4 | Lista telefonów: z kiedy jest aktualizacja zabezpieczeń Androida? | ✅ |
 | 2.9.5 | Komunikator: te same ustawienia na wszystkich urządzeniach | ✅ |
+| 2.9.6 | Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia | ✅ |
 
 ## Społeczność
 

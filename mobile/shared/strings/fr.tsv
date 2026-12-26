@@ -99,6 +99,29 @@ n_stopped	%1$s arrêté, il reste du travail
 n_standby	%1$s attend de nouveaux jeux
 n_game_finished	%1$s a atteint son objectif
 n_free_claimed	%1$d nouveaux paquets gratuits ajoutés
+n_free_many	%1$d nouveaux paquets gratuits sont là 💸
+n_games_many	%1$d jeux ont atteint leur objectif 🎮
+nt_direct	Directement de votre PC vers cette application, sans autre application.
+nt_what	De quoi voulez-vous être informé ?
+nt_free	Nouveaux packs gratuits
+nt_game	Un jeu a atteint son objectif
+nt_done	Tout est terminé, plus rien à faire
+nt_stopped	Arrêté alors qu'il reste quelque chose
+nt_standby	En attente de nouveaux jeux
+nt_started	Quelque chose a démarré
+nt_news	Autres nouvelles du PC : événements Steam, prix, coupures Internet…
+nt_when_hint	Pour les nouveaux packs gratuits et les jeux terminés. Groupé signifie un seul message, par exemple « 29 nouveaux packs gratuits 💸 ». Vaut pour tous les téléphones de ce PC ; le reste arrive tout de suite.
+nt_other_android	Inutile sur Android : cette application signale tout elle-même. ntfy ne sert qu'à ceux qui veulent les messages sans cette application.
+nt_other_ios	Utile sur l'iPhone seulement si les messages doivent arriver tout de suite : iOS ne laisse cette application vérifier que de temps en temps.
+nt_when	Quand le message doit-il arriver ?
+nt_way_calm	Groupé, dès que plus rien n'arrive (recommandé)
+nt_way_every	Groupé, à intervalle fixe
+nt_way_daily	Groupé, une fois par jour
+nt_way_each	Tout de suite, chacun séparément (beaucoup de messages)
+nt_quiet	Rien de nouveau depuis (minutes)
+nt_max	Mais attendre au plus (minutes)
+nt_every	Intervalle (minutes)
+nt_hour	À quelle heure (0–23)
 err_cert	Le certificat du PC ne correspond pas au code QR. Scannez à nouveau le code QR actuel du PC.
 conn_cert	Le PC présente un nouveau certificat que ce téléphone ne peut pas vérifier. Associez à nouveau le PC (Ajouter un PC).
 fp_title	Comparer l'empreinte
@@ -178,7 +201,6 @@ ios_log_lines	Lignes du journal
 ios_log_size	Taille du texte du journal
 ios_confirm_stop	Demander avant d'arrêter
 ios_reset_design	Rétablir l'apparence recommandée
-ios_notify_kinds	Quoi notifier
 ios_preview	Aperçu
 ios_done	OK
 ios_app_name	SIA: Remote Control

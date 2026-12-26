@@ -99,6 +99,29 @@ n_stopped	%1$s zatrzymano, zostało jeszcze coś do zrobienia
 n_standby	%1$s czeka na nowe gry
 n_game_finished	%1$s osiągnął cel
 n_free_claimed	Dodano %1$d nowych darmowych pakietów
+n_free_many	Nowe darmowe pakiety: %1$d 💸
+n_games_many	Gry, które osiągnęły cel: %1$d 🎮
+nt_direct	Prosto z komputera do tej aplikacji, bez żadnej innej.
+nt_what	O czym chcesz wiedzieć?
+nt_free	Nowe darmowe pakiety
+nt_game	Gra osiągnęła swój cel
+nt_done	Wszystko gotowe, nic więcej do zrobienia
+nt_stopped	Zatrzymano, choć coś jeszcze zostało
+nt_standby	Czeka na nowe gry
+nt_started	Coś uruchomiono
+nt_news	Inne wieści z komputera: wydarzenia Steam, ceny, awarie internetu…
+nt_when_hint	Dla nowych darmowych pakietów i ukończonych gier. Zbiorczo oznacza jedno powiadomienie, na przykład „29 nowych darmowych pakietów 💸”. Dotyczy wszystkich telefonów tego komputera; reszta przychodzi od razu.
+nt_other_android	Na Androidzie nie jest to potrzebne: ta aplikacja sama o wszystkim powiadamia. ntfy jest tylko dla tych, którzy chcą wiadomości bez tej aplikacji.
+nt_other_ios	Na iPhonie potrzebne tylko wtedy, gdy wiadomości mają przychodzić od razu: iOS pozwala tej aplikacji sprawdzać tylko co jakiś czas.
+nt_when	Kiedy ma przyjść powiadomienie?
+nt_way_calm	Zbiorczo, gdy nic nowego już nie dochodzi (zalecane)
+nt_way_every	Zbiorczo, w stałych odstępach
+nt_way_daily	Zbiorczo, raz dziennie
+nt_way_each	Od razu, każde osobno (dużo powiadomień)
+nt_quiet	Nic nowego od (minut)
+nt_max	Ale czekaj najwyżej (minut)
+nt_every	Odstęp (minuty)
+nt_hour	O której godzinie (0–23)
 err_cert	Certyfikat komputera nie pasuje do kodu QR. Zeskanuj ponownie aktualny kod QR z komputera.
 conn_cert	Komputer pokazuje nowy certyfikat, którego ten telefon nie może sprawdzić. Sparuj komputer ponownie (Dodaj PC).
 fp_title	Porównaj odcisk
@@ -178,7 +201,6 @@ ios_log_lines	Wiersze dziennika
 ios_log_size	Rozmiar tekstu dziennika
 ios_confirm_stop	Pytaj przed zatrzymaniem
 ios_reset_design	Przywróć zalecany wygląd
-ios_notify_kinds	O czym powiadamiać
 ios_preview	Podgląd
 ios_done	Gotowe
 ios_app_name	SIA: Remote Control

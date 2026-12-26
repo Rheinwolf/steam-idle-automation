@@ -43,7 +43,7 @@ CAPABILITIES = (
     "game", "achievements", "details", "review",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
-    "events_wait", "action:notify_test",
+    "events_wait", "action:notify_test", "action:notify_when",
     "pings", "net",
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
@@ -422,7 +422,8 @@ class RemoteServer:
 
     def __init__(self, bridge: RemoteBridge, *, version: str, app_kind: str = "python",
                  max_failures: int = 10, lockout_seconds: float = 60.0,
-                 phones: Optional[ph.Phones] = None, tr: Optional[Callable[..., str]] = None) -> None:
+                 phones: Optional[ph.Phones] = None, tr: Optional[Callable[..., str]] = None,
+                 feed: Optional[EventFeed] = None) -> None:
         self.bridge = bridge
         self.phones = phones            # None = only the shared code, which may do everything but manage phones
         self.tr = tr
@@ -436,7 +437,7 @@ class RemoteServer:
         self._lock = threading.Lock()
         self._failures: dict[str, int] = {}
         self._locked_until: dict[str, float] = {}
-        self.feed = EventFeed()
+        self.feed = feed or EventFeed()
         self.log_waiters = threading.BoundedSemaphore(LOG_WAITERS)
         self._watch_stop = threading.Event()
         self._watch_thread: Optional[threading.Thread] = None

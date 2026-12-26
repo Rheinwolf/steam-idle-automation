@@ -99,6 +99,29 @@ n_stopped	%1$s 중지됨, 남은 작업이 있습니다
 n_standby	%1$s이(가) 새 게임을 기다리는 중
 n_game_finished	%1$s이(가) 목표에 도달했습니다
 n_free_claimed	새 무료 패키지 %1$d개 추가됨
+n_free_many	새 무료 패키지 %1$d개가 도착했습니다 💸
+n_games_many	게임 %1$d개가 목표에 도달했습니다 🎮
+nt_direct	PC에서 이 앱으로 바로 옵니다. 다른 앱은 필요 없습니다.
+nt_what	무엇을 알려 드릴까요?
+nt_free	새 무료 패키지
+nt_game	게임이 목표에 도달함
+nt_done	모두 완료, 남은 일 없음
+nt_stopped	남은 것이 있는데 중지됨
+nt_standby	새 게임을 기다리는 중
+nt_started	무언가 시작됨
+nt_news	PC의 기타 소식: Steam 이벤트, 가격, 인터넷 장애 등
+nt_when_hint	새 무료 패키지와 완료된 게임에 적용됩니다. 묶으면 “새 무료 패키지 29개 💸”처럼 알림이 하나로 옵니다. 이 PC의 모든 휴대폰에 적용되며, 나머지는 바로 옵니다.
+nt_other_android	Android에서는 필요 없습니다. 이 앱이 모든 것을 직접 알립니다. ntfy는 이 앱 없이 알림을 받고 싶은 사람을 위한 것입니다.
+nt_other_ios	iPhone에서는 알림이 바로 와야 할 때만 필요합니다. iOS는 이 앱이 가끔만 확인하도록 허용합니다.
+nt_when	알림을 언제 받을까요?
+nt_way_calm	묶어서, 새로운 것이 더 오지 않으면(권장)
+nt_way_every	묶어서, 일정한 간격으로
+nt_way_daily	묶어서, 하루에 한 번
+nt_way_each	바로, 하나씩(알림이 많음)
+nt_quiet	새로운 것이 없는 시간(분)
+nt_max	단, 최대 대기 시간(분)
+nt_every	간격(분)
+nt_hour	몇 시에(0–23)
 err_cert	PC 인증서가 QR 코드와 일치하지 않습니다. PC의 현재 QR 코드를 다시 스캔하세요.
 conn_cert	PC가 이 휴대폰이 확인할 수 없는 새 인증서를 보여 줍니다. PC를 다시 페어링하세요(PC 추가).
 fp_title	지문 비교
@@ -178,7 +201,6 @@ ios_log_lines	로그 줄 수
 ios_log_size	로그 글자 크기
 ios_confirm_stop	중지 전에 확인
 ios_reset_design	디자인을 권장값으로 초기화
-ios_notify_kinds	알림 받을 항목
 ios_preview	미리보기
 ios_done	완료
 ios_app_name	SIA: Remote Control

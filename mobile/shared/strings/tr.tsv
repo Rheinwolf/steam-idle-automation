@@ -99,6 +99,29 @@ n_stopped	%1$s durduruldu, iş kaldı
 n_standby	%1$s yeni oyun bekliyor
 n_game_finished	%1$s hedefine ulaştı
 n_free_claimed	%1$d yeni ücretsiz paket eklendi
+n_free_many	%1$d yeni ücretsiz paket geldi 💸
+n_games_many	%1$d oyun hedefine ulaştı 🎮
+nt_direct	Doğrudan bilgisayarından bu uygulamaya; başka uygulama gerekmez.
+nt_what	Neler bildirilsin?
+nt_free	Yeni ücretsiz paketler
+nt_game	Bir oyun hedefine ulaştı
+nt_done	Her şey bitti, yapılacak bir şey kalmadı
+nt_stopped	Kalan olduğu hâlde durdu
+nt_standby	Yeni oyun bekliyor
+nt_started	Bir şey başlatıldı
+nt_news	PC'den diğer haberler: Steam etkinlikleri, fiyatlar, internet kesintileri…
+nt_when_hint	Yeni ücretsiz paketler ve biten oyunlar için. Birleşik, tek ileti demektir; örneğin “29 yeni ücretsiz paket 💸”. Bu PC'nin tüm telefonları için geçerlidir; diğer her şey hemen gelir.
+nt_other_android	Android'de buna gerek yok: bu uygulama her şeyi kendisi bildirir. ntfy yalnızca iletileri bu uygulama olmadan isteyenler içindir.
+nt_other_ios	iPhone'da yalnızca iletilerin hemen gelmesi gerekiyorsa lazım: iOS bu uygulamanın ancak ara sıra bakmasına izin verir.
+nt_when	İleti ne zaman gelsin?
+nt_way_calm	Birleşik, yeni bir şey gelmeyince (önerilir)
+nt_way_every	Birleşik, sabit aralıklarla
+nt_way_daily	Birleşik, günde bir kez
+nt_way_each	Hemen, her biri ayrı (çok sayıda ileti)
+nt_quiet	Yeni bir şey gelmeyen süre (dakika)
+nt_max	Ama en fazla bekle (dakika)
+nt_every	Aralık (dakika)
+nt_hour	Saat kaçta (0–23)
 err_cert	PC'nin sertifikası QR koduyla eşleşmiyor. PC'deki güncel QR kodu yeniden tarayın.
 conn_cert	PC bu telefonun doğrulayamadığı yeni bir sertifika gösteriyor. PC'yi yeniden eşleştirin (PC ekle).
 fp_title	Parmak izini karşılaştırın
@@ -178,7 +201,6 @@ ios_log_lines	Günlük satırları
 ios_log_size	Günlük yazı boyutu
 ios_confirm_stop	Durdurmadan önce sor
 ios_reset_design	Tasarımı önerilene sıfırla
-ios_notify_kinds	Neler için bildirim
 ios_preview	Önizleme
 ios_done	Bitti
 ios_app_name	SIA: Remote Control

@@ -615,6 +615,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Mesmas configurações em todos os aparelhos: O que este aparelho compartilha com os outros (`note` = Aviso de novas mensagens, `receipts` = Mostrar aos outros o que eu li, `secret` = Cobrir novas mensagens (ultrassecreto), `burn` = Novas mensagens se autodestroem após a leitura, `keep` = Apagar mensagens deste aparelho após, `keys` = Nova chave de cartas após, `groups` = Alterar grupos em qualquer aparelho) |
 | `ping_keep` (2.3.3) | on | Guardar um histórico dos pings |
 | `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
+| `nb_way` (2.9.6) | `calm` | Quando a mensagem deve chegar? `calm` = Agrupada, assim que nada de novo chegar (recomendado), `every` = Agrupada, em intervalos fixos, `daily` = Agrupada, uma vez por dia, `each` = Na hora, um por um (muitas mensagens) |
+| `nb_kinds` | `free, game` | O que é agrupado: `free` = Novos pacotes grátis adicionados, `game` = Um jogo atingiu a meta, `other` = Todo o resto (eventos da Steam, preços, queda da internet…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nada de novo há (minutos) / Mas esperar no máximo (minutos) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalo (minutos) / A que horas (0–23) |
+| `nb_names` | 5 | Quantos pacotes ou jogos citar (0 = só a quantidade) |
 | `push_enabled` (1.8.8) | não | Enviar mensagens para o celular |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos da Steam (promoções, figurinhas, datas), `offline` = Alarme: o PC não está mais acessível, `started` = Algo foi iniciado |
 | `push_topic` | – | Canal privado (mantenha em segredo como uma senha) |

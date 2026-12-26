@@ -615,6 +615,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Te same ustawienia na wszystkich urządzeniach: Co to urządzenie dzieli z pozostałymi (`note` = Powiadomienie o nowych wiadomościach, `receipts` = Pokazuj innym, co przeczytano, `secret` = Zakrywaj nowe wiadomości (ściśle tajne), `burn` = Nowe wiadomości niszczą się po przeczytaniu, `keep` = Usuwaj wiadomości na tym urządzeniu po, `keys` = Nowy klucz do listów po, `groups` = Zmiana grup z każdego urządzenia) |
 | `ping_keep` (2.3.3) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
+| `nb_way` (2.9.6) | `calm` | Kiedy ma przyjść powiadomienie? `calm` = Zbiorczo, gdy nic nowego już nie dochodzi (zalecane), `every` = Zbiorczo, w stałych odstępach, `daily` = Zbiorczo, raz dziennie, `each` = Od razu, każde osobno (dużo powiadomień) |
+| `nb_kinds` | `free, game` | Co jest łączone: `free` = Dodano nowe darmowe pakiety, `game` = Gra osiągnęła cel, `other` = Wszystko inne (wydarzenia Steam, ceny, awaria internetu…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nic nowego od (minut) / Ale czekaj najwyżej (minut) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Odstęp (minuty) / O której godzinie (0–23) |
+| `nb_names` | 5 | Ile pakietów lub gier wymienić z nazwy (0 = tylko liczba) |
 | `push_enabled` (1.8.8) | wył. | Wysyłaj wiadomości na telefon |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `notice` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `offline` = Alarm: komputer jest nieosiągalny, `started` = Coś uruchomiono |
 | `push_topic` | – | Prywatny kanał (trzymaj w tajemnicy jak hasło) |

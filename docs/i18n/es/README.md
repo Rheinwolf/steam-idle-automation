@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 2.9.3 | App del móvil: los valores largos ya no aplastan el texto | ✅ |
 | 2.9.4 | Lista de móviles: ¿de cuándo es la actualización de seguridad de Android? | ✅ |
 | 2.9.5 | Mensajería: los mismos ajustes en todos los dispositivos | ✅ |
+| 2.9.6 | Notificaciones: un mensaje en lugar de 29 y ajustes más ordenados | ✅ |
 
 ## Comunidad
 

@@ -485,6 +485,7 @@ steam-idle serve playtime
 | 2.9.3 | Phone app: long values no longer squash the text | ✅ |
 | 2.9.4 | Phone list: how old is Android's security update? | ✅ |
 | 2.9.5 | Messenger: the same settings on all devices | ✅ |
+| 2.9.6 | Notifications: one message instead of 29, and tidier settings | ✅ |
 
 ## For developers
 

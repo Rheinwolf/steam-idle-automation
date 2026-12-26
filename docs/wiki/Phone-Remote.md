@@ -231,6 +231,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
 - **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
 
+**Notifications: one message instead of 29, and tidier settings (2.9.6)**
+
+- **One message instead of 29:** new free packages and finished games are collected and arrive together, such as “29 new free packages are here 💸”, with the first names below. Packages that the program adds by itself as soon as they appear are now counted too.
+- **First what, then when:** the notification page of the phone app now asks in this order what you want to hear about and when: as soon as things are quiet, at a fixed interval, once a day or at once. The “when” counts for all phones of this PC and can be changed on the phone and on the PC.
+- **For friends of spam:** every package as a message of its own is still there, as “At once, every single one (many messages)”. It is just no longer the default.
+- **ntfy moved to the back:** the extra app is folded away and explained better. On Android nobody needs it, the phone app reports by itself. It only helps on the iPhone if messages have to arrive at once.
+
 ## Push to the phone (1.8.8)
 
 Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.

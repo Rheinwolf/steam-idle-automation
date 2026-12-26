@@ -615,6 +615,11 @@
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 모든 기기에서 같은 설정 사용: 이 기기가 다른 기기와 공유하는 항목 (`note` = 새 메시지 알림, `receipts` = 읽음 표시 보내기, `secret` = 새 메시지 가리기(일급비밀), `burn` = 새 메시지는 읽은 뒤 자동 삭제, `keep` = 이 기기의 메시지 삭제 시점, `keys` = 편지 키 교체 간격, `groups` = 모든 기기에서 그룹 변경) |
 | `ping_keep` (2.3.3) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
+| `nb_way` (2.9.6) | `calm` | 알림을 언제 받을까요? `calm` = 묶어서, 새로운 것이 더 오지 않으면(권장), `every` = 묶어서, 일정한 간격으로, `daily` = 묶어서, 하루에 한 번, `each` = 바로, 하나씩(알림이 많음) |
+| `nb_kinds` | `free, game` | 묶을 내용: `free` = 새 무료 패키지 추가됨, `game` = 게임이 목표에 도달, `other` = 그 밖의 모든 것(Steam 이벤트, 가격, 인터넷 장애 등) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 새로운 것이 없는 시간(분) / 단, 최대 대기 시간(분) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | 간격(분) / 몇 시에(0–23) |
+| `nb_names` | 5 | 이름을 표시할 패키지나 게임 수(0 = 개수만) |
 | `push_enabled` (1.8.8) | 꺼짐 | 휴대폰으로 메시지 보내기 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
 | `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |

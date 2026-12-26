@@ -615,6 +615,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Mismos ajustes en todos los dispositivos: Lo que este dispositivo comparte con los demás (`note` = Aviso de mensajes nuevos, `receipts` = Mostrar a los demás lo que he leído, `secret` = Cubrir los mensajes nuevos (alto secreto), `burn` = Los mensajes nuevos se autodestruyen al leerlos, `keep` = Eliminar mensajes de este dispositivo tras, `keys` = Nueva clave de cartas tras, `groups` = Cambiar los grupos desde cualquier dispositivo) |
 | `ping_keep` (2.3.3) | on | Guardar un historial de los pings |
 | `ping_keep_days` | 365 | Conservar los pings (días). 0 = para siempre. Se guardan como máximo las 4.000 mediciones más recientes. |
+| `nb_way` (2.9.6) | `calm` | ¿Cuándo debe llegar el mensaje? `calm` = Agrupado, en cuanto no llegue nada nuevo (recomendado), `every` = Agrupado, a intervalos fijos, `daily` = Agrupado, una vez al día, `each` = Al momento, cada uno por separado (muchos mensajes) |
+| `nb_kinds` | `free, game` | Qué se agrupa: `free` = Paquetes gratuitos nuevos añadidos, `game` = Un juego ha alcanzado su meta, `other` = Todo lo demás (eventos de Steam, precios, cortes de Internet…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Sin novedades durante (minutos) / Pero esperar como máximo (minutos) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalo (minutos) / A qué hora (0–23) |
+| `nb_names` | 5 | Cuántos paquetes o juegos nombrar (0 = solo la cantidad) |
 | `push_enabled` (1.8.8) | no | Enviar mensajes al móvil |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `notice` = Eventos de Steam (ofertas, pegatinas, fechas), `offline` = Alarma: el PC ya no responde, `started` = Algo se ha iniciado |
 | `push_topic` | – | Canal privado (mantenlo en secreto como una contraseña) |

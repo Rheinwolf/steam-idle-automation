@@ -106,6 +106,7 @@ struct AppPrefs: Codable, Equatable {
     var notifyStandby = true
     var notifyFreeClaimed = true
     var notifyStarted = false
+    var notifyNews = true  // ready-made messages of the PC: Steam events, prices, …
 
     // ---- messenger (v2.5.8) ----
     /// On the lock screen: `off` · `some` (that there is something) · `name` (who writes) · `full` (the text too, never of a secret one)
@@ -172,6 +173,7 @@ struct AppPrefs: Codable, Equatable {
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
         notifyFreeClaimed = v(.notifyFreeClaimed, d.notifyFreeClaimed); notifyStarted = v(.notifyStarted, d.notifyStarted)
+        notifyNews = v(.notifyNews, d.notifyNews)
         chatNote = v(.chatNote, d.chatNote); if !Self.chatNotes.contains(chatNote) { chatNote = "name" }
         chatReceipts = v(.chatReceipts, d.chatReceipts); chatSecret = v(.chatSecret, d.chatSecret); chatShade = v(.chatShade, d.chatShade)
         chatBurn = v(.chatBurn, d.chatBurn); if !ChatClient.burns.contains(chatBurn) { chatBurn = 0 }

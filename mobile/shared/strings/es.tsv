@@ -99,6 +99,29 @@ n_stopped	%1$s detenido con trabajo pendiente
 n_standby	%1$s espera juegos nuevos
 n_game_finished	%1$s alcanzó su objetivo
 n_free_claimed	%1$d paquetes gratis nuevos añadidos
+n_free_many	%1$d paquetes gratuitos nuevos 💸
+n_games_many	%1$d juegos han alcanzado su meta 🎮
+nt_direct	Directo de tu PC a esta app, no necesitas otra.
+nt_what	¿De qué quieres enterarte?
+nt_free	Nuevos paquetes gratis
+nt_game	Un juego ha alcanzado su objetivo
+nt_done	Todo terminado, no queda nada por hacer
+nt_stopped	Detenido aunque aún queda algo
+nt_standby	Esperando juegos nuevos
+nt_started	Se ha iniciado algo
+nt_news	Otras novedades del PC: eventos de Steam, precios, cortes de Internet…
+nt_when_hint	Para nuevos paquetes gratis y juegos terminados. Agrupado significa un solo mensaje, por ejemplo «29 nuevos paquetes gratis 💸». Vale para todos los móviles de este PC; lo demás llega al momento.
+nt_other_android	En Android no lo necesitas: esta app avisa de todo por sí misma. ntfy es solo para quien quiera los mensajes sin esta app.
+nt_other_ios	En el iPhone solo hace falta si los mensajes deben llegar al momento: iOS deja que esta app mire solo de vez en cuando.
+nt_when	¿Cuándo debe llegar el mensaje?
+nt_way_calm	Agrupado, en cuanto no llegue nada nuevo (recomendado)
+nt_way_every	Agrupado, a intervalos fijos
+nt_way_daily	Agrupado, una vez al día
+nt_way_each	Al momento, cada uno por separado (muchos mensajes)
+nt_quiet	Sin novedades durante (minutos)
+nt_max	Pero esperar como máximo (minutos)
+nt_every	Intervalo (minutos)
+nt_hour	A qué hora (0–23)
 err_cert	El certificado del PC no coincide con el código QR. Vuelve a escanear el código QR actual del PC.
 conn_cert	El PC muestra un certificado nuevo que este teléfono no puede verificar. Vuelve a vincular el PC (Añadir PC).
 fp_title	Comparar la huella
@@ -178,7 +201,6 @@ ios_log_lines	Líneas del registro
 ios_log_size	Tamaño del texto del registro
 ios_confirm_stop	Preguntar antes de detener
 ios_reset_design	Restablecer el diseño recomendado
-ios_notify_kinds	De qué avisar
 ios_preview	Vista previa
 ios_done	Listo
 ios_app_name	SIA: Remote Control

@@ -231,6 +231,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Botão de teste:** No PC e no app do celular. O app ntfy continua como outro caminho, mas não é mais necessário.
 - **Se você usa a caixa postal:** Configure-a mais uma vez no PC, e os avisos chegam na hora também na rua. Os celulares continuam pareados.
 
+**Notificações: uma mensagem em vez de 29 e configurações mais arrumadas (2.9.6)**
+
+- **Uma mensagem em vez de 29:** novos pacotes grátis e jogos concluídos são reunidos e chegam juntos, por exemplo “29 novos pacotes grátis 💸”, com os primeiros nomes embaixo. Os pacotes que o programa adiciona sozinho assim que aparecem agora também são contados.
+- **Primeiro o quê, depois quando:** a página de notificações do app do celular agora pergunta nesta ordem sobre o que você quer ser avisado e quando: assim que tudo estiver calmo, em intervalos fixos, uma vez por dia ou na hora. O “quando” vale para todos os celulares deste PC e pode ser mudado no celular e no PC.
+- **Para amigos do spam:** uma mensagem por pacote continua existindo, como “Na hora, um por um (muitas mensagens)”. Só não é mais o padrão.
+- **O ntfy foi para o fundo:** o app extra está recolhido e mais bem explicado. No Android ninguém precisa dele, o app do celular avisa sozinho. Ele só ajuda no iPhone, se as mensagens tiverem de chegar na hora.
+
 ## Push no celular (1.8.8)
 
 Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.

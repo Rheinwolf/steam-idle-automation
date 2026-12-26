@@ -231,6 +231,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Botón de prueba:** En el PC y en la app del móvil. La app ntfy queda como otra vía, pero ya no hace falta.
 - **Si usas el buzón:** Configúralo una vez más en el PC y los avisos llegarán al momento también fuera de casa. Los móviles siguen vinculados.
 
+**Notificaciones: un mensaje en lugar de 29 y ajustes más ordenados (2.9.6)**
+
+- **Un mensaje en lugar de 29:** los nuevos paquetes gratis y los juegos terminados se reúnen y llegan juntos, por ejemplo «29 nuevos paquetes gratis 💸», con los primeros nombres debajo. Los paquetes que el programa añade solo en cuanto aparecen ahora también se cuentan.
+- **Primero qué, luego cuándo:** la página de notificaciones de la app del móvil pregunta ahora en este orden de qué quieres enterarte y cuándo: en cuanto haya calma, a intervalos fijos, una vez al día o al momento. El «cuándo» vale para todos los móviles de este PC y se cambia en el móvil y en el PC.
+- **Para amigos del spam:** un mensaje por cada paquete sigue existiendo, como «Al momento, cada uno por separado (muchos mensajes)». Solo que ya no es lo predeterminado.
+- **ntfy pasa a segundo plano:** la app adicional está plegada y mejor explicada. En Android nadie la necesita, la app del móvil avisa por sí misma. Solo ayuda en el iPhone si los mensajes deben llegar al momento.
+
 ## Push al móvil (1.8.8)
 
 Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.

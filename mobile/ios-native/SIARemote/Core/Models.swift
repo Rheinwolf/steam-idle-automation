@@ -156,11 +156,23 @@ struct PushInfo: Equatable {
     static let appStore = URL(string: "https://apps.apple.com/us/app/ntfy/id1625396347")!
     var enabled = false
     var topic = "", server = "", state = "", error = ""
+    var whenTo: WhenTo? = nil
 
     init() {}
     init(_ j: JSON) {
         enabled = J.b(j["enabled"]); topic = J.s(j["topic"]); server = J.s(j["server"])
         state = J.s(j["state"]); error = J.s(j["error"])
+        if let w = j["when"] as? JSON { whenTo = WhenTo(w) }
+    }
+}
+
+/// One by one or combined: the PC (v2.9.6+) collects for all its phones.
+struct WhenTo: Equatable {
+    var way: String, quiet: Int, most: Int, every: Int, hour: Int
+
+    init(_ j: JSON) {
+        way = J.s(j["way"], "calm"); quiet = J.i(j["quiet_minutes"]); most = J.i(j["max_minutes"])
+        every = J.i(j["every_minutes"]); hour = J.i(j["hour"])
     }
 }
 
@@ -387,14 +399,19 @@ struct RemoteEvent {
     var seq = 0, time = 0, appid = 0, count = 0
     var kind = "", name = "", mode = ""
     var text = ""  // a ready-made message of the PC program (kind "notice"), in its language
+    var names: [String] = []  // several packages or games in one event (PC v2.9.6+)
+    var test = false  // asked for by the user
     init(_ j: JSON) {
         text = J.s(j["text"])
         seq = J.i(j["seq"]); time = J.i(j["time"]); kind = J.s(j["kind"]); appid = J.i(j["appid"])
         name = J.s(j["name"]); mode = J.s(j["mode"]); count = J.i(j["count"])
+        test = J.b(j["test"])
+        names = ((j["names"] as? [Any]) ?? []).map { J.s($0) }.filter { !$0.isEmpty }
     }
 }
 
-struct EventPage { var seq: Int; var events: [RemoteEvent] }
+/// `single`: the user wants every message on its own.
+struct EventPage { var seq: Int; var events: [RemoteEvent]; var single = false }
 
 /// The lists of `GET /api/v1/games` and their filter values.
 enum GameList: String, CaseIterable, Identifiable {

@@ -615,6 +615,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Stesse impostazioni su tutti i dispositivi: Cosa condivide questo dispositivo con gli altri (`note` = Notifica per i nuovi messaggi, `receipts` = Mostra agli altri cosa ho letto, `secret` = Copri i nuovi messaggi (top secret), `burn` = I nuovi messaggi si autodistruggono dopo la lettura, `keep` = Elimina i messaggi su questo dispositivo dopo, `keys` = Nuova chiave delle lettere dopo, `groups` = Modificare i gruppi da ogni dispositivo) |
 | `ping_keep` (2.3.3) | on | Conserva una cronologia dei ping |
 | `ping_keep_days` | 365 | Conserva i ping (giorni). 0 = per sempre. Si conservano al massimo le 4.000 misurazioni più recenti. |
+| `nb_way` (2.9.6) | `calm` | Quando deve arrivare il messaggio? `calm` = Raggruppato, appena non arriva più nulla di nuovo (consigliato), `every` = Raggruppato, a intervalli fissi, `daily` = Raggruppato, una volta al giorno, `each` = Subito, uno per uno (molti messaggi) |
+| `nb_kinds` | `free, game` | Che cosa viene raggruppato: `free` = Nuovi pacchetti gratuiti aggiunti, `game` = Un gioco ha raggiunto l'obiettivo, `other` = Tutto il resto (eventi di Steam, prezzi, interruzioni di Internet…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nulla di nuovo da (minuti) / Ma attendi al massimo (minuti) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervallo (minuti) / A che ora (0–23) |
+| `nb_names` | 5 | Quanti pacchetti o giochi nominare (0 = solo il numero) |
 | `push_enabled` (1.8.8) | no | Invia messaggi al telefono |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `notice` = Eventi di Steam (saldi, adesivi, date), `offline` = Allarme: il PC non è più raggiungibile, `started` = È stato avviato qualcosa |
 | `push_topic` | – | Canale privato (tienilo segreto come una password) |

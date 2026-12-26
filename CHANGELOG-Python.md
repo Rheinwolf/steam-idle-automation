@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.9.6] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_note_bundle.py`)
+
 ## [2.9.5] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

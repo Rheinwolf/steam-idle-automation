@@ -283,6 +283,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def _free_claimed(self, item: FreeItem) -> None:
         """A package was just added: its game goes straight into the lists and the running runs."""
         now = time.monotonic()
+        if self._remote is not None:
+            self.note_bundle.claimed(item.display_name)
         if not item.appid:       # only a SubID is known: Steam's library tells which game it is
             self._reload_at = self._reload_at or now + 12.0
             return

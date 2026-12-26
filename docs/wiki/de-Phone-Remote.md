@@ -231,6 +231,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
 - **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
 
+**Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen (2.9.6)**
+
+- **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.
+- **Erst was, dann wann:** Die Benachrichtigungs-Seite der Handy-App fragt jetzt der Reihe nach, worüber du etwas hören willst und wann: sobald Ruhe ist, in festem Abstand, einmal am Tag oder sofort. Das „Wann“ gilt für alle Handys an diesem PC und lässt sich am Handy und am PC ändern.
+- **Für Freunde von Spam:** Jedes Paket als eigene Meldung gibt es weiterhin, als „Sofort, jedes einzeln (viele Meldungen)“. Es ist nur nicht mehr der Standard.
+- **ntfy ist nach hinten gerückt:** Die Zusatz-App ist eingeklappt und besser erklärt. Auf Android braucht sie niemand, die Handy-App meldet sich selbst. Sie hilft nur auf dem iPhone, wenn Meldungen sofort kommen müssen.
+
 ## Push aufs Handy (1.8.8)
 
 Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.

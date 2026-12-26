@@ -40,6 +40,20 @@ struct PCSettingsView: View {
                             Button { testing = true; Task { await model.testNotify(); testing = false } } label: { Label(t("push_test"), systemImage: "bell.badge") }
                                 .disabled(testing)
                         }
+                    }
+                } header: { Text(t("notifications")) } footer: { Text(t("nt_direct")) }
+                .listRowBackground(rowBackground)
+                .task(id: model.openId) { if model.ping?.canPush == true { await model.loadPush() } }
+
+                if pc.notify {
+                    Section(t("nt_what")) {
+                        kind("nt_free", \.notifyFreeClaimed)
+                        kind("nt_game", \.notifyGameFinished)
+                        kind("nt_done", \.notifyModuleFinished)
+                        kind("nt_stopped", \.notifyStopped)
+                        kind("nt_standby", \.notifyStandby)
+                        kind("nt_started", \.notifyStarted)
+                        kind("nt_news", \.notifyNews)
                         Toggle(t("offline_alarm_text"), isOn: Binding(get: { pc.offlineAlarm }, set: { model.setOfflineAlarm(pc.id, on: $0) }))
                         if pc.offlineAlarm {
                             Picker(t("offline_after"), selection: Binding(get: { [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30 },
@@ -48,8 +62,9 @@ struct PCSettingsView: View {
                             }
                         }
                     }
-                } header: { Text(t("notifications")) }
-                .listRowBackground(rowBackground)
+                    .listRowBackground(rowBackground)
+                    if let at = model.push?.whenTo, model.can("notify_when") { WhenSection(at: at).listRowBackground(rowBackground) }
+                }
 
                 if let me = model.status?.me {
                     Section {
@@ -115,6 +130,7 @@ struct PCSettingsView: View {
             .task { // for the pictures of the simulator
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
+                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
             }
             #endif
@@ -125,6 +141,44 @@ struct PCSettingsView: View {
     }
 
     private var rowBackground: some View { RowBackground() }
+
+    private func kind(_ key: String, _ path: WritableKeyPath<AppPrefs, Bool>) -> some View {
+        Toggle(rec(t(key), AppPrefs.recommended[keyPath: path]),
+               isOn: Binding(get: { model.prefs[keyPath: path] }, set: { v in var p = model.prefs; p[keyPath: path] = v; model.setPrefs(p) }))
+    }
+}
+
+/// One by one or combined (v2.9.6). The PC collects, so this counts for all its phones.
+struct WhenSection: View {
+    @Environment(AppModel.self) private var model
+    let at: WhenTo
+
+    var body: some View {
+        Section {
+            Picker(t("nt_when"), selection: say("way", at.way)) {
+                ForEach(["calm", "every", "daily", "each"], id: \.self) { Text(t("nt_way_\($0)")).tag($0) }
+            }
+            .pickerStyle(.inline).labelsHidden()
+            if at.way == "calm" {
+                minutes("nt_quiet", "quiet_minutes", at.quiet, [1, 5, 10, 15, 30, 60])
+                minutes("nt_max", "max_minutes", at.most, [15, 30, 60, 120, 240])
+            }
+            if at.way == "every" { minutes("nt_every", "every_minutes", at.every, [15, 30, 60, 120, 240, 480]) }
+            if at.way == "daily" {
+                Picker(t("nt_hour"), selection: say("hour", at.hour)) { ForEach(0..<24, id: \.self) { Text("\($0):00").tag($0) } }
+            }
+        } header: { Text(t("nt_when")) } footer: { Text(t("nt_when_hint")) }
+    }
+
+    private func say<V: Hashable>(_ key: String, _ now: V) -> Binding<V> {
+        Binding(get: { now }, set: { v in Task { await model.action("notify_when", [key: v]); await model.loadPush() } })
+    }
+
+    private func minutes(_ title: String, _ key: String, _ now: Int, _ all: [Int]) -> some View {
+        Picker(t(title), selection: say(key, now)) {
+            ForEach(Array(Set(all + [now])).sorted(), id: \.self) { Text(t("minutes_n", $0)).tag($0) }
+        }
+    }
 }
 
 /// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v1.8.8).
@@ -132,33 +186,37 @@ struct PushSection: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var busy = false
+    @State private var open = false
 
     var body: some View {
         let p = model.push ?? PushInfo()
         Section {
-            Toggle(t("push_enable"), isOn: Binding(get: { p.enabled }, set: { run($0 ? "push_on" : "push_off") }))
-                .disabled(busy || model.push == nil)
-                .task(id: model.openId) { await model.loadPush() }
-            if p.enabled {
-                Text([1, 2, 3].map { t("push_step\($0)") }.joined(separator: "\n")).font(.callout)
-                Button { openURL(PushInfo.appStore) } label: { Label(t("push_get"), systemImage: "arrow.down.app") }
-                if p.topic.isEmpty {
-                    Label(t("push_plain"), systemImage: "lock.open.trianglebadge.exclamationmark").foregroundStyle(Sia.warn)
-                } else {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(t("push_topic")).font(.caption).foregroundStyle(.secondary)
-                        Text(p.topic).font(.body.monospaced().bold()).textSelection(.enabled)
-                        if p.server != PushInfo.defaultServer { Text(p.server).font(.callout).textSelection(.enabled) }
+            DisclosureGroup(t("push_title"), isExpanded: $open) {
+                Text(t("nt_other_ios")).font(.callout)
+                Toggle(t("push_enable"), isOn: Binding(get: { p.enabled }, set: { run($0 ? "push_on" : "push_off") }))
+                    .disabled(busy || model.push == nil)
+                if p.enabled {
+                    Text([1, 2, 3].map { t("push_step\($0)") }.joined(separator: "\n")).font(.callout)
+                    Button { openURL(PushInfo.appStore) } label: { Label(t("push_get"), systemImage: "arrow.down.app") }
+                    if p.topic.isEmpty {
+                        Label(t("push_plain"), systemImage: "lock.open.trianglebadge.exclamationmark").foregroundStyle(Sia.warn)
+                    } else {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(t("push_topic")).font(.caption).foregroundStyle(.secondary)
+                            Text(p.topic).font(.body.monospaced().bold()).textSelection(.enabled)
+                            if p.server != PushInfo.defaultServer { Text(p.server).font(.callout).textSelection(.enabled) }
+                        }
+                        Button {
+                            UIPasteboard.general.string = p.topic
+                            model.show(t("push_copied"))
+                        } label: { Label(t("push_copy"), systemImage: "doc.on.doc") }
                     }
-                    Button {
-                        UIPasteboard.general.string = p.topic
-                        model.show(t("push_copied"))
-                    } label: { Label(t("push_copy"), systemImage: "doc.on.doc") }
+                    Button { run("push_test") } label: { Label(t("push_test"), systemImage: "paperplane") }.disabled(busy)
+                    if !p.state.isEmpty { Text(p.state).font(.callout).foregroundStyle(p.error.isEmpty ? Color.secondary : Sia.bad) }
                 }
-                Button { run("push_test") } label: { Label(t("push_test"), systemImage: "paperplane") }.disabled(busy)
-                if !p.state.isEmpty { Text(p.state).font(.callout).foregroundStyle(p.error.isEmpty ? Color.secondary : Sia.bad) }
+                Text(t("push_hint")).font(.footnote).foregroundStyle(.secondary)
             }
-        } header: { Text(t("push_title")) } footer: { Text(t("push_hint")) }
+        }
     }
 
     private func run(_ action: String) {
@@ -276,16 +334,6 @@ struct AppSettingsView: View {
                 } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
                 .listRowBackground(RowBackground())
                 .onChange(of: model.prefs.liveActivity) { LiveKeeper.reset() }
-
-                Section(t("ios_notify_kinds")) {
-                    toggle(t("n_game_finished", "…"), \.notifyGameFinished)
-                    toggle(t("n_finished", "…"), \.notifyModuleFinished)
-                    toggle(t("n_stopped", "…"), \.notifyStopped)
-                    toggle(t("n_standby", "…"), \.notifyStandby)
-                    toggle(t("n_free_claimed", "…"), \.notifyFreeClaimed)
-                    toggle(t("n_started", "…"), \.notifyStarted)
-                }
-                .listRowBackground(RowBackground())
 
                 Section {
                     picker(t("road_title"), \.road, [("auto", t("road_auto")), ("home", t("road_home")), ("only", t("road_only"))], "")

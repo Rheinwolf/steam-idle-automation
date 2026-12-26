@@ -12,6 +12,7 @@ import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Day
+import io.github.rheinwolf.steamidle.remote.core.EventPage
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Letter
@@ -27,6 +28,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.Places
@@ -219,6 +221,27 @@ class CoreTest {
         assertNull(say("playtime_started")); assertNotNull(say("playtime_started", some))
         assertEquals("Hallo", News.wording(RemoteEvent(1, "notice", text = "Hallo")))
         assertNull(say("something_new"))
+    }
+
+    @Test fun oneMessageInsteadOfMany() {
+        fun e(json: String) = RemoteEvent(JSONObject(json))
+        val many = e("""{"seq": 1, "kind": "free_claimed", "count": 29, "names": ["A", "B"]}""")
+        assertEquals("29 neue Gratis-Pakete sind da 💸\nA, B …", News.wording(many))
+        assertEquals("1 neue Gratis-Pakete hinzugefügt", News.wording(e("""{"seq": 1, "kind": "free_claimed", "count": 1}"""))) // an older PC
+        val games = e("""{"seq": 1, "kind": "game_finished", "appid": 5, "name": "A, B", "count": 2, "names": ["A", "B"]}""")
+        assertEquals("2 Spiele haben ihr Ziel erreicht 🎮\nA, B", News.wording(games))
+        val single = { seq: Int, name: String -> RemoteEvent(seq, "game_finished", seq, name) }
+        val got = News.together(listOf(many, single(2, "C"), RemoteEvent(3, "notice", text = "x"), RemoteEvent(4, "free_claimed", count = 1), single(5, "D"), RemoteEvent(6, "notice", text = "y")))
+        assertEquals(listOf(3, 4, 5, 6), got.map { it.seq })
+        assertEquals(listOf(30, 2), listOf(got[1].count, got[2].count)); assertEquals(listOf("C", "D"), got[2].names)
+        assertEquals("C hat sein Ziel erreicht", News.wording(News.together(listOf(single(2, "C"))).single()))
+        assertTrue(Prefs().notifyNews); assertFalse(Prefs.of(Prefs(notifyNews = false).json()).notifyNews)
+        val off = Prefs(notifyNews = false)
+        assertNull(News.wording(e("""{"seq": 1, "kind": "notice", "text": "x"}"""), off))
+        assertEquals("x", News.wording(e("""{"seq": 1, "kind": "notice", "text": "x", "test": true}"""), off)) // whoever asks for a test gets one
+        assertTrue(EventPage(JSONObject("""{"seq": 1, "single": true}""")).single)
+        val at = PushInfo(JSONObject("""{"when": {"way": "daily", "hour": 7}}""")).whenTo!!
+        assertEquals("daily" to 7, at.way to at.hour); assertNull(PushInfo(JSONObject("{}")).whenTo)
     }
 
     @Test fun safe() {

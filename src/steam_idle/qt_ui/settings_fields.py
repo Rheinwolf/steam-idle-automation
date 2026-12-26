@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -277,6 +277,10 @@ def _whole_store(s: Settings) -> bool:
 
 def _spic_hours(s: Settings) -> bool:
     return s.spic_when == "window"
+
+
+def _combined(s: Settings) -> bool:
+    return s.nb_way != note_bundle.EACH
 
 
 def _push_alarm(s: Settings) -> bool:
@@ -1163,11 +1167,21 @@ GROUPS: tuple[Group, ...] = (
     ), hint="ch_hint"),
     Group("push", "pp_title", "MESSAGE", (
         Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
+        Section("nb_title", items=(
+            choice("nb_way", _pairs("nb_way_", note_bundle.WAYS)),
+            Field("nb_kinds", MULTI, choices=(("free", "pp_tell_free"), ("game", "pp_tell_game"), ("other", "nb_kind_other")),
+                  needs=_combined),
+            *(number(f"nb_{key}", *note_bundle.LIMITS[f"nb_{key}"][1:], step,
+                     when=lambda s, way=way: s.nb_way == way)
+              for key, step, way in (("quiet_minutes", 1, note_bundle.CALM), ("max_minutes", 5, note_bundle.CALM),
+                                     ("every_minutes", 5, note_bundle.EVERY), ("hour", 1, note_bundle.DAILY))),
+            number("nb_names", *note_bundle.LIMITS["nb_names"][1:]),
+        ), hint="nb_hint"),
         Section("pp_other_title", items=(
             switch("push_enabled", "pp_enable"),
             Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
             Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),
-        ), hint="pp_hint"),
+        ), hint="pp_hint", advanced=True),
         Section(items=(
             number("push_offline_minutes", *phone_push.LIMITS["push_offline_minutes"][1:], 10, "pp_offline_minutes",
                    needs=_push_alarm),

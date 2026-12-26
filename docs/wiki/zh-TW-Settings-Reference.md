@@ -615,6 +615,11 @@
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 所有裝置使用相同設定: 此裝置與其他裝置共用的內容 (`note` = 新訊息通知, `receipts` = 向他人顯示已讀, `secret` = 遮住新訊息（極機密）, `burn` = 新訊息閱後即焚, `keep` = 此裝置上的訊息保留, `keys` = 信件金鑰更換間隔, `groups` = 可從任一裝置更改群組) |
 | `ping_keep` (2.3.3) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
+| `nb_way` (2.9.6) | `calm` | 訊息何時送達？ `calm` = 合併，不再有新內容時（建議）, `every` = 合併，按固定間隔, `daily` = 合併，每天一次, `each` = 立即，逐則傳送（訊息很多） |
+| `nb_kinds` | `free, game` | 合併哪些內容: `free` = 已新增免費套件, `game` = 某個遊戲達成目標, `other` = 其他所有內容（Steam 活動、價格、斷網等） |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 無新內容持續（分鐘） / 但最多等待（分鐘） |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | 間隔（分鐘） / 幾點（0–23） |
+| `nb_names` | 5 | 列出多少個套件或遊戲的名稱（0 = 只顯示數量） |
 | `push_enabled` (1.8.8) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |

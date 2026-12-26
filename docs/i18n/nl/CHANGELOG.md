@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Nieuw – Meldingen: één bericht in plaats van 29, en opgeruimde instellingen
+- **Eén bericht in plaats van 29:** nieuwe gratis pakketten en voltooide spellen worden verzameld en komen samen, bijvoorbeeld “29 nieuwe gratis pakketten 💸”, met daaronder de eerste namen. Pakketten die het programma vanzelf toevoegt zodra ze verschijnen, tellen nu ook mee.
+- **Eerst wat, dan wanneer:** de meldingenpagina van de telefoonapp vraagt nu in deze volgorde waarover je iets wilt horen en wanneer: zodra het rustig is, met een vaste tussentijd, één keer per dag of meteen. Het “wanneer” geldt voor alle telefoons van deze pc en is op de telefoon en op de pc te wijzigen.
+- **Voor vrienden van spam:** elk pakket als eigen bericht bestaat nog steeds, als “Meteen, elk apart (veel meldingen)”. Het is alleen niet meer de standaard.
+- **ntfy staat nu achteraan:** de extra app is ingeklapt en beter uitgelegd. Op Android heeft niemand hem nodig, de telefoonapp meldt zich zelf. Hij helpt alleen op de iPhone, als berichten meteen moeten komen.
+
 ## [2.9.5] – 2026-12-26
 
 ### Nieuw – Messenger: dezelfde instellingen op alle apparaten

@@ -231,6 +231,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Pulsante di prova:** Sul PC e nell'app del telefono. L'app ntfy resta un'altra via, ma non serve più.
 - **Se usi la casella:** Configurala ancora una volta sul PC, poi i messaggi arrivano subito anche fuori casa. I telefoni restano associati.
 
+**Notifiche: un messaggio invece di 29 e impostazioni più ordinate (2.9.6)**
+
+- **Un messaggio invece di 29:** i nuovi pacchetti gratis e i giochi finiti vengono raccolti e arrivano insieme, per esempio «29 nuovi pacchetti gratis 💸», con i primi nomi sotto. Ora vengono contati anche i pacchetti che il programma aggiunge da solo appena compaiono.
+- **Prima che cosa, poi quando:** la pagina delle notifiche dell'app del telefono ora chiede in quest'ordine di che cosa vuoi essere avvisato e quando: appena c'è calma, a intervalli fissi, una volta al giorno o subito. Il «quando» vale per tutti i telefoni di questo PC e si cambia sul telefono e sul PC.
+- **Per gli amici dello spam:** un messaggio per ogni pacchetto esiste ancora, come «Subito, uno per uno (molti messaggi)». Solo che non è più il valore predefinito.
+- **ntfy passa in secondo piano:** l'app aggiuntiva è ripiegata e spiegata meglio. Su Android non serve a nessuno, l'app del telefono avvisa da sola. Aiuta solo su iPhone, se i messaggi devono arrivare subito.
+
 ## Push sul telefono (1.8.8)
 
 Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita ntfy mostra i messaggi. Passano dal suo server, che può leggerli e vede l'indirizzo Internet di questo PC.

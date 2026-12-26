@@ -99,6 +99,29 @@ n_stopped	%1$s 已停止,仍有工作未完成
 n_standby	%1$s 正在等待新遊戲
 n_game_finished	%1$s 已達成目標
 n_free_claimed	新增 %1$d 個免費套件
+n_free_many	%1$d 個新的免費套件到了 💸
+n_games_many	%1$d 個遊戲達到了目標 🎮
+nt_direct	直接從電腦傳到此應用程式，不需要其他應用程式。
+nt_what	想收到哪些通知？
+nt_free	新的免費套件
+nt_game	某個遊戲達到目標
+nt_done	全部完成，沒有剩餘
+nt_stopped	仍有剩餘卻已停止
+nt_standby	正在等待新遊戲
+nt_started	有工作啟動
+nt_news	電腦的其他消息：Steam 活動、價格、斷網等
+nt_when_hint	適用於新的免費套件和已完成的遊戲。合併即只傳一則訊息，例如「29 個新的免費套件 💸」。對這台電腦的所有手機生效；其他訊息立即送達。
+nt_other_android	在 Android 上不需要它：此應用程式會自行通知一切。ntfy 只適合不想透過此應用程式接收訊息的人。
+nt_other_ios	在 iPhone 上僅當訊息必須立即送達時才需要：iOS 只允許此應用程式偶爾檢查。
+nt_when	訊息何時送達？
+nt_way_calm	合併，不再有新內容時（建議）
+nt_way_every	合併，按固定間隔
+nt_way_daily	合併，每天一次
+nt_way_each	立即，逐則傳送（訊息很多）
+nt_quiet	無新內容持續（分鐘）
+nt_max	但最多等待（分鐘）
+nt_every	間隔（分鐘）
+nt_hour	幾點（0–23）
 err_cert	電腦的憑證與 QR 碼不符。請重新掃描電腦上目前的 QR 碼。
 conn_cert	電腦顯示了一個本手機無法驗證的新憑證。請重新配對電腦（新增電腦）。
 fp_title	比對指紋
@@ -178,7 +201,6 @@ ios_log_lines	日誌行數
 ios_log_size	日誌字型大小
 ios_confirm_stop	停止前詢問
 ios_reset_design	將外觀重設為建議值
-ios_notify_kinds	通知內容
 ios_preview	預覽
 ios_done	完成
 ios_app_name	SIA: Remote Control

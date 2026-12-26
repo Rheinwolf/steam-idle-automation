@@ -231,6 +231,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton de test :** Sur le PC et dans l'application mobile. L'application ntfy reste un autre moyen, mais n'est plus nécessaire.
 - **Si vous utilisez la boîte aux lettres :** Configurez-la une fois de plus sur le PC, et les messages arrivent tout de suite en déplacement aussi. Les téléphones restent associés.
 
+**Notifications : un message au lieu de 29, et des réglages mieux rangés (2.9.6)**
+
+- **Un message au lieu de 29 :** les nouveaux packs gratuits et les jeux terminés sont regroupés et arrivent ensemble, par exemple « 29 nouveaux packs gratuits 💸 », avec les premiers noms en dessous. Les packs que le programme ajoute tout seul dès leur apparition sont désormais comptés aussi.
+- **D'abord quoi, puis quand :** la page des notifications de l'application demande maintenant dans cet ordre de quoi vous voulez être informé et quand : dès que tout est calme, à intervalle fixe, une fois par jour ou tout de suite. Le « quand » vaut pour tous les téléphones de ce PC et se change sur le téléphone comme sur le PC.
+- **Pour les amateurs de spam :** un message pour chaque pack existe toujours, sous « Tout de suite, chacun séparément (beaucoup de messages) ». Ce n'est simplement plus le réglage par défaut.
+- **ntfy passe à l'arrière-plan :** l'application supplémentaire est repliée et mieux expliquée. Sur Android, personne n'en a besoin, l'application du téléphone prévient elle-même. Elle n'aide que sur l'iPhone, si les messages doivent arriver tout de suite.
+
 ## Push vers le téléphone (1.8.8)
 
 Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.

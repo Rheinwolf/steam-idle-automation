@@ -234,6 +234,7 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
     var busy by remember { mutableStateOf(false) }
     var more by remember { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) { spared = Watching.spared(context); allowed = context.mayNotify; onPauseOrDispose { } } // back from Android's own page
+    if (m.has("push")) LaunchedEffect(m.openId) { m.loadPush() }
     fun put(new: Prefs) = m.set(new)
     fun minutes(all: List<Int>) = all.map { it to t("minutes_n", it) }
     if (pc.notify && !allowed) Hint(t("notify_blocked"), t("allow"), side) {
@@ -241,40 +242,59 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
     }
     if (pc.notify && p.live && !spared) Hint(t("push_battery"), t("push_battery_allow"), side) { Watching.askToSpare(context) }
     Rows(t("notifications")) {
-        switch(t("notifications"), pc.notify, t("push_own_text")) { on -> m.edit { it.copy(notify = on) } }
+        switch(t("notifications"), pc.notify, "${t("push_own_text")} ${t("nt_direct")}") { on -> m.edit { it.copy(notify = on) } }
         if (!pc.notify) return@Rows
         if (m.push?.enabled == true) note(t("push_double"), warn = true)
-        if (Build.VERSION.SDK_INT >= 36) switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        if (m.can("notify_test")) row(t("push_test"), icon = R.drawable.ic_notifications, end = 0) { if (!busy) scope.launch { busy = true; m.testNotify(); busy = false } }
+    }
+    if (!pc.notify) return@Column
+    Rows(t("nt_what")) {
+        switch(t("nt_free"), p.notifyFreeClaimed) { put(p.copy(notifyFreeClaimed = it)) }
+        switch(t("nt_game"), p.notifyGameFinished) { put(p.copy(notifyGameFinished = it)) }
+        switch(t("nt_done"), p.notifyModuleFinished) { put(p.copy(notifyModuleFinished = it)) }
+        switch(t("nt_stopped"), p.notifyStopped) { put(p.copy(notifyStopped = it)) }
+        switch(t("nt_standby"), p.notifyStandby) { put(p.copy(notifyStandby = it)) }
+        switch(t("nt_started"), p.notifyStarted) { put(p.copy(notifyStarted = it)) }
+        switch(t("nt_news"), p.notifyNews) { put(p.copy(notifyNews = it)) }
         switch(t("offline_alarm_text"), pc.offlineAlarm) { on -> m.edit { it.copy(offlineAlarm = on) } }
         if (pc.offlineAlarm) choice(t("offline_after"), pc.offlineMinutes, minutes(listOf(15, 30, 60, 120, 240))) { n -> m.edit { it.copy(offlineMinutes = n) } }
-        if (m.can("notify_test")) row(t("push_test"), icon = R.drawable.ic_notifications, end = 0) { if (!busy) scope.launch { busy = true; m.testNotify(); busy = false } }
+    }
+    val at = m.push?.whenTo
+    if (at != null && m.can("notify_when")) Rows(t("nt_when")) { // the PC collects, so this counts for all its phones
+        fun say(key: String, value: Any) { scope.launch { m.command("notify_when", mapOf(key to value), quiet = true); m.loadPush() } }
+        choice(t("nt_when"), at.way, listOf("calm", "every", "daily", "each").map { it to t("nt_way_$it") }) { say("way", it) }
+        if (at.way == "calm") {
+            choice(t("nt_quiet"), at.quiet, minutes(listOf(1, 5, 10, 15, 30, 60))) { say("quiet_minutes", it) }
+            choice(t("nt_max"), at.most, minutes(listOf(15, 30, 60, 120, 240))) { say("max_minutes", it) }
+        }
+        if (at.way == "every") choice(t("nt_every"), at.every, minutes(listOf(15, 30, 60, 120, 240, 480))) { say("every_minutes", it) }
+        if (at.way == "daily") choice(t("nt_hour"), at.hour, (0..23).map { it to "%d:00".format(it) }) { say("hour", it) }
+        note(t("nt_when_hint"))
+    }
+    Rows {
         row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
         if (!more) return@Rows
+        if (Build.VERSION.SDK_INT >= 36) switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
         switch(t("push_live"), p.live, t("push_live_hint")) { put(p.copy(live = it)) }
         if (p.live) {
             switch(t("push_live_road"), p.liveRoad) { put(p.copy(liveRoad = it)) }
             choice(t("push_live_every"), p.roadMinutes, minutes(Prefs.roadChoices)) { put(p.copy(roadMinutes = it)) }
             switch(t("push_live_awake"), p.liveAwake) { put(p.copy(liveAwake = it)) }
         }
-        note(t("ios_notify_kinds"))
-        switch(t("n_game_finished", "…"), p.notifyGameFinished) { put(p.copy(notifyGameFinished = it)) }
-        switch(t("n_finished", "…"), p.notifyModuleFinished) { put(p.copy(notifyModuleFinished = it)) }
-        switch(t("n_stopped", "…"), p.notifyStopped) { put(p.copy(notifyStopped = it)) }
-        switch(t("n_standby", "…"), p.notifyStandby) { put(p.copy(notifyStandby = it)) }
-        switch(t("n_free_claimed", "…"), p.notifyFreeClaimed) { put(p.copy(notifyFreeClaimed = it)) }
-        switch(t("n_started", "…"), p.notifyStarted) { put(p.copy(notifyStarted = it)) }
     }
 }
 
-/** The second way: the PC sends messages through the free app "ntfy". */
+/** The second way: the PC sends messages through the free app "ntfy". Hardly anybody needs it on Android, so it stays folded. */
 @Composable
 private fun Push(m: AppModel) {
     val context = LocalContext.current; val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(m.openId) { m.loadPush() }
+    var open by remember { mutableStateOf(false) }
     val p = m.push
     fun act(name: String) { if (!busy) scope.launch { busy = true; m.pushAction(name); busy = false; delay(3000); m.loadPush() } }
-    Rows(t("push_title")) {
+    Rows {
+        row(t("push_title"), t("nt_other_android"), end = if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { open = !open }
+        if (!open) return@Rows
         if (p == null) return@Rows note("…")
         switch(t("push_enable"), p.enabled, t("push_hint")) { act(if (it) "push_on" else "push_off") }
         if (!p.enabled) return@Rows

@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -165,6 +165,7 @@ class Engine(BoomMixin, RankMixin):
             lambda: cfg.DATA_DIR)
         self.outlets = outlets.Outlets(lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self.log)
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
+        self.note_bundle = note_bundle.Bundle(lambda: self.settings, lambda: cfg.DATA_DIR)
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
         self.chat = ChatDesk(
@@ -1399,7 +1400,7 @@ class Engine(BoomMixin, RankMixin):
                 self._store(remote_token=remote_server.generate_token())
                 self._sync_secrets()
             server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python", phones=self.phones,
-                                                tr=lambda key, **kw: self.t(key, **kw))
+                                                tr=lambda key, **kw: self.t(key, **kw), feed=note_bundle.PhoneFeed(self.note_bundle))
             tls = self._certificate(True)
             try:
                 try:
@@ -1585,7 +1586,7 @@ class Engine(BoomMixin, RankMixin):
         self.phone_log.wait(after, src, seconds, alive)
 
     def remote_push(self, encrypted: bool) -> dict:
-        return self.phone_push.answer(encrypted)
+        return {**self.phone_push.answer(encrypted), "when": self.note_bundle.answer()}
 
     def remote_pings(self) -> ping_history.PingHistory:
         return self.ping_history
@@ -1628,8 +1629,11 @@ class Engine(BoomMixin, RankMixin):
             return boom
         if action == "notify_test":         # v2.3.7: arrives in the phone app itself
             if self._remote is not None:
-                self._remote.feed.emit("notice", title=t("pp_title"), text=t("pp_test_text"))
+                self._remote.feed.at_once("notice", test=True, title=t("pp_title"), text=t("pp_test_text"))
             return {"ok": True, "message": t("pp_own_sent")}
+        if action == "notify_when":         # v2.9.6: one by one or combined
+            self._push_save(**self.note_bundle.wish(body))
+            return {"ok": True, "message": ""}
         if action in ("playtime_start", "achievements_start"):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:

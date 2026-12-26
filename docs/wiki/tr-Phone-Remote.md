@@ -231,6 +231,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Test düğmesi:** PC'de ve telefon uygulamasında. ntfy uygulaması başka bir yol olarak kalır, ama artık gerekli değildir.
 - **Posta kutusunu kullanıyorsanız:** PC'de bir kez daha kurun; bildirimler dışarıda da anında gelir. Telefonlar eşleşmiş kalır.
 
+**Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar (2.9.6)**
+
+- **29 yerine tek ileti:** yeni ücretsiz paketler ve biten oyunlar toplanır ve birlikte gelir; örneğin “29 yeni ücretsiz paket 💸”, altında da ilk adlar. Programın ortaya çıkar çıkmaz kendiliğinden eklediği paketler artık sayılıyor.
+- **Önce ne, sonra ne zaman:** telefon uygulamasının bildirim sayfası artık sırayla neyi duymak istediğini ve ne zaman istediğini sorar: ortalık sakinleşince, sabit aralıklarla, günde bir kez ya da hemen. “Ne zaman” bu PC’nin bütün telefonları için geçerlidir ve hem telefonda hem PC’de değiştirilebilir.
+- **Spam sevenler için:** her paket için ayrı ileti hâlâ var: “Hemen, her biri ayrı (çok sayıda ileti)”. Yalnızca artık varsayılan değil.
+- **ntfy arka plana geçti:** ek uygulama katlandı ve daha iyi açıklandı. Android’de kimsenin ona ihtiyacı yok, telefon uygulaması kendisi bildirir. Yalnızca iPhone’da, iletilerin hemen gelmesi gerekiyorsa işe yarar.
+
 ## Telefona anlık bildirim (1.8.8)
 
 Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.

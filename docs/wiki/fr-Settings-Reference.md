@@ -615,6 +615,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Mêmes réglages sur tous les appareils: Ce que cet appareil partage avec les autres (`note` = Notification des nouveaux messages, `receipts` = Montrer aux autres ce que j'ai lu, `secret` = Masquer les nouveaux messages (top secret), `burn` = Les nouveaux messages s'autodétruisent après lecture, `keep` = Supprimer les messages de cet appareil après, `keys` = Nouvelle clé de lettre après, `groups` = Modifier les groupes depuis chaque appareil) |
 | `ping_keep` (2.3.3) | on | Garder un historique des pings |
 | `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
+| `nb_way` (2.9.6) | `calm` | Quand le message doit-il arriver ? `calm` = Groupé, dès que plus rien n'arrive (recommandé), `every` = Groupé, à intervalle fixe, `daily` = Groupé, une fois par jour, `each` = Tout de suite, chacun séparément (beaucoup de messages) |
+| `nb_kinds` | `free, game` | Ce qui est regroupé: `free` = Nouveaux paquets gratuits ajoutés, `game` = Un jeu a atteint son objectif, `other` = Tout le reste (événements Steam, prix, panne d'Internet…) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Rien de nouveau depuis (minutes) / Mais attendre au plus (minutes) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalle (minutes) / À quelle heure (0–23) |
+| `nb_names` | 5 | Nombre de paquets ou de jeux à nommer (0 = seulement le nombre) |
 | `push_enabled` (1.8.8) | désactivé | Envoyer des messages au téléphone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
 | `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |

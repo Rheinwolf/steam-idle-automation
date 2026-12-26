@@ -99,6 +99,29 @@ n_stopped	%1$s gestoppt, es ist noch etwas übrig
 n_standby	%1$s wartet auf neue Spiele
 n_game_finished	%1$s hat sein Ziel erreicht
 n_free_claimed	%1$d neue Gratis-Pakete hinzugefügt
+n_free_many	%1$d neue Gratis-Pakete sind da 💸
+n_games_many	%1$d Spiele haben ihr Ziel erreicht 🎮
+nt_direct	Direkt von deinem PC in diese App, du brauchst keine weitere.
+nt_what	Worüber willst du etwas hören?
+nt_free	Neue Gratis-Pakete
+nt_game	Ein Spiel hat sein Ziel erreicht
+nt_done	Alles fertig, nichts mehr zu tun
+nt_stopped	Gestoppt, obwohl noch etwas übrig ist
+nt_standby	Wartet auf neue Spiele
+nt_started	Etwas wurde gestartet
+nt_news	Sonstiges vom PC: Steam-Events, Preise, Internet-Ausfälle …
+nt_when_hint	Für neue Gratis-Pakete und fertige Spiele. Gebündelt heißt: eine Meldung, zum Beispiel „29 neue Gratis-Pakete sind da 💸“. Gilt für alle Handys an diesem PC; alles andere kommt sofort.
+nt_other_android	Auf Android brauchst du das nicht: Diese App meldet alles selbst. ntfy ist nur für alle, die die Meldungen ohne diese App haben wollen.
+nt_other_ios	Auf dem iPhone nur nötig, wenn Meldungen sofort kommen müssen: iOS lässt diese App nur ab und zu nachsehen.
+nt_when	Wann soll die Meldung kommen?
+nt_way_calm	Gebündelt, sobald nichts Neues mehr dazukommt (empfohlen)
+nt_way_every	Gebündelt, in festem Abstand
+nt_way_daily	Gebündelt, einmal am Tag
+nt_way_each	Sofort, jedes einzeln (viele Meldungen)
+nt_quiet	Nichts Neues seit (Minuten)
+nt_max	Aber höchstens warten (Minuten)
+nt_every	Abstand (Minuten)
+nt_hour	Um wie viel Uhr (0–23)
 err_cert	Das Zertifikat des PCs passt nicht zum QR-Code. Bitte den aktuellen QR-Code am PC neu scannen.
 conn_cert	Der PC zeigt ein neues Zertifikat, das dieses Handy nicht prüfen kann. Bitte den PC neu koppeln (PC hinzufügen).
 fp_title	Fingerabdruck vergleichen
@@ -178,7 +201,6 @@ ios_log_lines	Protokollzeilen
 ios_log_size	Schriftgröße im Protokoll
 ios_confirm_stop	Vor dem Stoppen fragen
 ios_reset_design	Design auf Empfehlung zurücksetzen
-ios_notify_kinds	Worüber benachrichtigen
 ios_preview	Vorschau
 ios_done	Fertig
 d_store	Store-Seite

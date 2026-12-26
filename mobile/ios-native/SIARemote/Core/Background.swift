@@ -58,7 +58,8 @@ enum Background {
                 if pc.lastSeq < 0 || ev.seq < pc.lastSeq {
                     store.update(pc.id) { $0.lastSeq = ev.seq }
                 } else {
-                    for e in ev.events where e.seq > pc.lastSeq {
+                    let new = ev.events.filter { $0.seq > pc.lastSeq }
+                    for e in ev.single ? new : together(new) {
                         guard let body = text(e, prefs: prefs) else { continue }
                         await notify(title: pc.name, body: body, id: place ?? "\(pc.id)-\(e.seq)", route: route(e))
                         place = nil
@@ -146,6 +147,26 @@ enum Background {
         return (next, t("n_offline", minutes))
     }
 
+    /// What was fetched at once is told at once: one event for all free packages and one for all finished games,
+    /// in the place of the last – the same as in the Android app.
+    static func together(_ all: [RemoteEvent]) -> [RemoteEvent] {
+        all.compactMap { e in
+            guard ["free_claimed", "game_finished"].contains(e.kind) else { return e }
+            let same = all.filter { $0.kind == e.kind }
+            if same.count == 1 { return e }
+            if e.seq != same.last?.seq { return nil }
+            var one = e, names: [String] = []
+            for name in same.flatMap({ $0.names.isEmpty ? [$0.name] : $0.names }) where !name.isEmpty && !names.contains(name) { names.append(name) }
+            one.count = same.reduce(0) { $0 + max(1, $1.count) }
+            one.names = Array(names.prefix(10))
+            return one
+        }
+    }
+
+    private static func named(_ text: String, _ e: RemoteEvent) -> String {
+        e.names.isEmpty ? text : "\(text)\n\(e.names.joined(separator: ", "))\(e.count > e.names.count ? " …" : "")"
+    }
+
     /// The text for one event, or nil when it is not worth a notification (by the user's choice).
     static func text(_ e: RemoteEvent, prefs: AppPrefs = AppPrefs()) -> String? {
         func module(_ m: String) -> String {
@@ -153,9 +174,10 @@ enum Background {
         }
         let k = e.kind
         let m = String(k.split(separator: "_").first ?? "")
-        if k == "notice" { return e.text.isEmpty ? nil : e.text }  // worded by the PC program
+        if k == "notice" { return e.text.isEmpty || !(prefs.notifyNews || e.test) ? nil : e.text }  // worded by the PC program
+        if k == "game_finished", e.count > 1 { return prefs.notifyGameFinished ? named(t("n_games_many", e.count), e) : nil }
         if k == "game_finished" { return prefs.notifyGameFinished ? t("n_game_finished", e.name.isEmpty ? "\(e.appid)" : e.name) : nil }
-        if k == "free_claimed" { return prefs.notifyFreeClaimed ? t("n_free_claimed", e.count) : nil }
+        if k == "free_claimed" { return prefs.notifyFreeClaimed ? named(t(e.count > 1 ? "n_free_many" : "n_free_claimed", e.count), e) : nil }
         if k.hasSuffix("_finished") { return prefs.notifyModuleFinished ? t("n_finished", module(m)) : nil }
         if k.hasSuffix("_stopped") { return prefs.notifyStopped ? t("n_stopped", module(m)) : nil }
         if k.hasSuffix("_standby") { return prefs.notifyStandby ? t("n_standby", module(m)) : nil }
@@ -165,6 +187,7 @@ enum Background {
 
     /// The page a notification opens.
     static func route(_ e: RemoteEvent) -> String {
+        if e.kind == "game_finished", e.count > 1 { return "steamidle://playtime" }
         if e.kind == "game_finished", e.appid > 0 { return "steamidle://game/\(e.appid)" }
         switch e.kind.split(separator: "_").first {
         case "achievements": return "steamidle://achievements"

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Novità – Notifiche: un messaggio invece di 29 e impostazioni più ordinate
+- **Un messaggio invece di 29:** i nuovi pacchetti gratis e i giochi finiti vengono raccolti e arrivano insieme, per esempio «29 nuovi pacchetti gratis 💸», con i primi nomi sotto. Ora vengono contati anche i pacchetti che il programma aggiunge da solo appena compaiono.
+- **Prima che cosa, poi quando:** la pagina delle notifiche dell'app del telefono ora chiede in quest'ordine di che cosa vuoi essere avvisato e quando: appena c'è calma, a intervalli fissi, una volta al giorno o subito. Il «quando» vale per tutti i telefoni di questo PC e si cambia sul telefono e sul PC.
+- **Per gli amici dello spam:** un messaggio per ogni pacchetto esiste ancora, come «Subito, uno per uno (molti messaggi)». Solo che non è più il valore predefinito.
+- **ntfy passa in secondo piano:** l'app aggiuntiva è ripiegata e spiegata meglio. Su Android non serve a nessuno, l'app del telefono avvisa da sola. Aiuta solo su iPhone, se i messaggi devono arrivare subito.
+
 ## [2.9.5] – 2026-12-26
 
 ### Novità – Messenger: le stesse impostazioni su tutti i dispositivi

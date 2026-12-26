@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Nouveau – Notifications : un message au lieu de 29, et des réglages mieux rangés
+- **Un message au lieu de 29 :** les nouveaux packs gratuits et les jeux terminés sont regroupés et arrivent ensemble, par exemple « 29 nouveaux packs gratuits 💸 », avec les premiers noms en dessous. Les packs que le programme ajoute tout seul dès leur apparition sont désormais comptés aussi.
+- **D'abord quoi, puis quand :** la page des notifications de l'application demande maintenant dans cet ordre de quoi vous voulez être informé et quand : dès que tout est calme, à intervalle fixe, une fois par jour ou tout de suite. Le « quand » vaut pour tous les téléphones de ce PC et se change sur le téléphone comme sur le PC.
+- **Pour les amateurs de spam :** un message pour chaque pack existe toujours, sous « Tout de suite, chacun séparément (beaucoup de messages) ». Ce n'est simplement plus le réglage par défaut.
+- **ntfy passe à l'arrière-plan :** l'application supplémentaire est repliée et mieux expliquée. Sur Android, personne n'en a besoin, l'application du téléphone prévient elle-même. Elle n'aide que sur l'iPhone, si les messages doivent arriver tout de suite.
+
 ## [2.9.5] – 2026-12-26
 
 ### Nouveau – Messagerie : les mêmes réglages sur tous les appareils

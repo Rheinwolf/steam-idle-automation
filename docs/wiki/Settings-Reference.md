@@ -615,6 +615,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | Same settings on all devices: What this device shares with the others (`note` = Notification for new messages, `receipts` = Tell the others what I have read, `secret` = Cover new messages (top secret), `burn` = New messages destroy themselves after reading, `keep` = Delete messages on this device after, `keys` = New letter key after, `groups` = Change groups from every device) |
 | `ping_keep` (2.3.3) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
+| `nb_way` (2.9.6) | `calm` | When should the message come? `calm` = Combined, as soon as nothing new comes in (recommended), `every` = Combined, at a fixed interval, `daily` = Combined, once a day, `each` = At once, every single one (many messages) |
+| `nb_kinds` | `free, game` | What is combined: `free` = New free packages added, `game` = A game reached its goal, `other` = Everything else (Steam events, prices, internet outage …) |
+| `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nothing new for (minutes) / But wait no longer than (minutes) |
+| `nb_every_minutes` / `nb_hour` | 60 / 18 | Interval (minutes) / At this hour (0–23) |
+| `nb_names` | 5 | Name so many packages or games (0 = only the number) |
 | `push_enabled` (1.8.8) | off | Send messages to the phone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
 | `push_topic` | – | Private channel (keep it secret like a password) |

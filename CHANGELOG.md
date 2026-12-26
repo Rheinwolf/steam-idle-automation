@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Added – Notifications: one message instead of 29, and tidier settings
+- **One message instead of 29:** new free packages and finished games are collected and arrive together, such as “29 new free packages are here 💸”, with the first names below. Packages that the program adds by itself as soon as they appear are now counted too.
+- **First what, then when:** the notification page of the phone app now asks in this order what you want to hear about and when: as soon as things are quiet, at a fixed interval, once a day or at once. The “when” counts for all phones of this PC and can be changed on the phone and on the PC.
+- **For friends of spam:** every package as a message of its own is still there, as “At once, every single one (many messages)”. It is just no longer the default.
+- **ntfy moved to the back:** the extra app is folded away and explained better. On Android nobody needs it, the phone app reports by itself. It only helps on the iPhone if messages have to arrive at once.
+
 ## [2.9.5] – 2026-12-26
 
 ### Added – Messenger: the same settings on all devices

@@ -99,6 +99,29 @@ n_stopped	%1$s gestopt, er is nog werk over
 n_standby	%1$s wacht op nieuwe spellen
 n_game_finished	%1$s heeft zijn doel bereikt
 n_free_claimed	%1$d nieuwe gratis pakketten toegevoegd
+n_free_many	%1$d nieuwe gratis pakketten 💸
+n_games_many	%1$d spellen hebben hun doel bereikt 🎮
+nt_direct	Rechtstreeks van je pc naar deze app, je hebt geen andere app nodig.
+nt_what	Waarover wil je iets horen?
+nt_free	Nieuwe gratis pakketten
+nt_game	Een spel heeft zijn doel bereikt
+nt_done	Alles klaar, niets meer te doen
+nt_stopped	Gestopt terwijl er nog iets over is
+nt_standby	Wacht op nieuwe spellen
+nt_started	Er is iets gestart
+nt_news	Ander nieuws van de pc: Steam-events, prijzen, internetstoringen …
+nt_when_hint	Voor nieuwe gratis pakketten en voltooide spellen. Gebundeld betekent één melding, bijvoorbeeld “29 nieuwe gratis pakketten 💸”. Geldt voor alle telefoons van deze pc; al het andere komt meteen.
+nt_other_android	Op Android heb je dit niet nodig: deze app meldt alles zelf. ntfy is alleen voor wie de berichten zonder deze app wil.
+nt_other_ios	Op de iPhone alleen nodig als berichten meteen moeten komen: iOS laat deze app maar af en toe kijken.
+nt_when	Wanneer moet de melding komen?
+nt_way_calm	Gebundeld, zodra er niets nieuws meer bijkomt (aanbevolen)
+nt_way_every	Gebundeld, met een vaste tussentijd
+nt_way_daily	Gebundeld, eén keer per dag
+nt_way_each	Meteen, elk apart (veel meldingen)
+nt_quiet	Niets nieuws sinds (minuten)
+nt_max	Maar hooguit wachten (minuten)
+nt_every	Tussentijd (minuten)
+nt_hour	Om hoe laat (0–23)
 err_cert	Het certificaat van de pc past niet bij de QR-code. Scan de huidige QR-code op de pc opnieuw.
 conn_cert	De pc toont een nieuw certificaat dat deze telefoon niet kan controleren. Koppel de pc opnieuw (Pc toevoegen).
 fp_title	Vingerafdruk vergelijken
@@ -178,7 +201,6 @@ ios_log_lines	Logregels
 ios_log_size	Tekstgrootte log
 ios_confirm_stop	Vragen voor het stoppen
 ios_reset_design	Uiterlijk terugzetten naar aanbevolen
-ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
 ios_app_name	SIA: Remote Control

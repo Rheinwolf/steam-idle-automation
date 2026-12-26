@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.6] – 2026-12-27
+
+### Neu – Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen
+- **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.
+- **Erst was, dann wann:** Die Benachrichtigungs-Seite der Handy-App fragt jetzt der Reihe nach, worüber du etwas hören willst und wann: sobald Ruhe ist, in festem Abstand, einmal am Tag oder sofort. Das „Wann“ gilt für alle Handys an diesem PC und lässt sich am Handy und am PC ändern.
+- **Für Freunde von Spam:** Jedes Paket als eigene Meldung gibt es weiterhin, als „Sofort, jedes einzeln (viele Meldungen)“. Es ist nur nicht mehr der Standard.
+- **ntfy ist nach hinten gerückt:** Die Zusatz-App ist eingeklappt und besser erklärt. Auf Android braucht sie niemand, die Handy-App meldet sich selbst. Sie hilft nur auf dem iPhone, wenn Meldungen sofort kommen müssen.
+
 ## [2.9.5] – 2026-12-26
 
 ### Neu – Messenger: gleiche Einstellungen auf allen Geräten

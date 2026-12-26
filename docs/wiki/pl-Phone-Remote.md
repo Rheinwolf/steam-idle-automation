@@ -231,6 +231,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
 - **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
 
+**Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia (2.9.6)**
+
+- **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.
+- **Najpierw co, potem kiedy:** strona powiadomień w aplikacji na telefonie pyta teraz po kolei, o czym chcesz wiedzieć i kiedy: gdy zrobi się spokojnie, w stałych odstępach, raz dziennie albo od razu. „Kiedy” dotyczy wszystkich telefonów tego komputera i można to zmienić na telefonie i na komputerze.
+- **Dla miłośników spamu:** osobna wiadomość o każdym pakiecie nadal istnieje, jako „Od razu, każde osobno (dużo powiadomień)”. Po prostu nie jest już domyślna.
+- **ntfy na dalszym planie:** dodatkowa aplikacja jest zwinięta i lepiej opisana. Na Androidzie nikt jej nie potrzebuje, aplikacja na telefonie powiadamia sama. Pomaga tylko na iPhonie, gdy wiadomości mają przychodzić od razu.
+
 ## Push na telefon (1.8.8)
 
 Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.

@@ -315,11 +315,13 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 | `playtime_finished` / `achievements_finished` / `free_finished` | – (nothing left to do) |
 | `playtime_stopped` / `achievements_stopped` / `free_stopped` | – (stopped with work left) |
 | `playtime_standby` / `achievements_standby` | – (waiting for new games) |
-| `game_finished` | `appid`, `name`, `mode` |
-| `free_claimed` | `count` (new), `total` (this run) |
-| `notice` (1.6.2) | `title`, `text`: a ready-made message in the language of the PC program (Steam events) |
+| `game_finished` | `appid`, `name`, `mode`; several in one (2.9.6): also `count` and `names`, `name` is then "A, B …" |
+| `free_claimed` | `count` (new), `total` (this run), `names` (2.9.6, the first ones) |
+| `notice` (1.6.2) | `title`, `text`: a ready-made message in the language of the PC program (Steam events); `test` (2.9.6) = asked for by the user, show it whatever is switched off |
 
 This feed is what a native app turns into notifications.
+
+**One by one or combined (2.9.6, capability `action:notify_when`):** the PC holds free packages and finished games back and hands them over as one event. `GET push` answers `"when": {"way", "kinds", "quiet_minutes", "max_minutes", "every_minutes", "hour", "names"}`, the action `notify_when` takes any of these fields. `way` is `calm` (nothing new for `quiet_minutes`, at the latest after `max_minutes`), `every`, `daily` or `each`. It counts for all phones. With `each` the answer of `events` holds `"single": true`: then the phone shows every event on its own; otherwise it may combine what it fetches at once.
 
 **`wait` (2.3.7, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
 

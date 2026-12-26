@@ -22,8 +22,15 @@ data class Ping(val app: String, val version: String, val api: Int, val name: St
 }
 
 /** State and channel of the messages through ntfy. [topic] is empty when the line is not encrypted. */
-data class PushInfo(val enabled: Boolean, val topic: String, val server: String, val subscribe: String, val state: String, val error: String) {
-    constructor(j: JSONObject) : this(j.optBoolean("enabled"), j.text("topic"), j.text("server"), j.text("subscribe"), j.text("state"), j.text("error"))
+data class PushInfo(val enabled: Boolean, val topic: String, val server: String, val subscribe: String, val state: String, val error: String, val whenTo: WhenTo? = null) {
+    constructor(j: JSONObject) : this(
+        j.optBoolean("enabled"), j.text("topic"), j.text("server"), j.text("subscribe"), j.text("state"), j.text("error"), j.optJSONObject("when")?.let(::WhenTo),
+    )
+}
+
+/** One by one or combined: the PC (v2.9.6+) collects for all its phones. */
+data class WhenTo(val way: String, val quiet: Int, val most: Int, val every: Int, val hour: Int) {
+    constructor(j: JSONObject) : this(j.text("way"), j.optInt("quiet_minutes", 5), j.optInt("max_minutes", 60), j.optInt("every_minutes", 60), j.optInt("hour", 18))
 }
 
 /** The Steam sign-in the PC hands to this phone. [url] is empty until Steam has answered. */
@@ -35,13 +42,17 @@ data class LoginInfo(val state: String = "idle", val url: String = "", val devic
     private companion object { val steam = Regex("^https://s\\.team/q/\\d{1,4}/\\d{1,20}$") } // only ever Steam's own sign-in
 }
 
-data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0) {
-    constructor(j: JSONObject) : this(j.optInt("seq"), j.text("kind"), j.optInt("appid"), j.text("name"), j.text("text"), j.optInt("count"))
+data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0, val names: List<String> = emptyList(), val test: Boolean = false) {
+    constructor(j: JSONObject) : this(
+        j.optInt("seq"), j.text("kind"), j.optInt("appid"), j.text("name"), j.text("text"), j.optInt("count"),
+        j.optJSONArray("names")?.let { a -> List(a.length()) { a.optString(it) }.filter(String::isNotEmpty) }.orEmpty(), // PC v2.9.6+
+        j.optBoolean("test"),
+    )
 }
 
-/** [wait]: seconds the PC was ready to wait for news, 0 = it answered at once. */
-data class EventPage(val seq: Int, val events: List<RemoteEvent>, val wait: Int) {
-    constructor(j: JSONObject) : this(j.optInt("seq"), j.list("events").map(::RemoteEvent), j.optInt("wait"))
+/** [wait]: seconds the PC was ready to wait for news, 0 = it answered at once. [single]: the user wants every message on its own. */
+data class EventPage(val seq: Int, val events: List<RemoteEvent>, val wait: Int, val single: Boolean = false) {
+    constructor(j: JSONObject) : this(j.optInt("seq"), j.list("events").map(::RemoteEvent), j.optInt("wait"), j.optBoolean("single"))
 }
 
 data class Game(

@@ -99,6 +99,29 @@ n_stopped	%1$s fermato con lavoro rimasto
 n_standby	%1$s attende nuovi giochi
 n_game_finished	%1$s ha raggiunto l'obiettivo
 n_free_claimed	%1$d nuovi pacchetti gratuiti aggiunti
+n_free_many	%1$d nuovi pacchetti gratuiti 💸
+n_games_many	%1$d giochi hanno raggiunto l'obiettivo 🎮
+nt_direct	Direttamente dal tuo PC in questa app, non te ne serve un'altra.
+nt_what	Di che cosa vuoi essere avvisato?
+nt_free	Nuovi pacchetti gratis
+nt_game	Un gioco ha raggiunto l'obiettivo
+nt_done	Tutto finito, non resta nulla da fare
+nt_stopped	Fermato anche se resta qualcosa
+nt_standby	In attesa di nuovi giochi
+nt_started	È stato avviato qualcosa
+nt_news	Altre novità dal PC: eventi di Steam, prezzi, interruzioni di Internet…
+nt_when_hint	Per nuovi pacchetti gratis e giochi finiti. Raggruppato significa un solo messaggio, per esempio «29 nuovi pacchetti gratis 💸». Vale per tutti i telefoni di questo PC; il resto arriva subito.
+nt_other_android	Su Android non ti serve: questa app segnala tutto da sola. ntfy è solo per chi vuole i messaggi senza questa app.
+nt_other_ios	Su iPhone serve solo se i messaggi devono arrivare subito: iOS lascia controllare questa app solo ogni tanto.
+nt_when	Quando deve arrivare il messaggio?
+nt_way_calm	Raggruppato, appena non arriva più nulla di nuovo (consigliato)
+nt_way_every	Raggruppato, a intervalli fissi
+nt_way_daily	Raggruppato, una volta al giorno
+nt_way_each	Subito, uno per uno (molti messaggi)
+nt_quiet	Nulla di nuovo da (minuti)
+nt_max	Ma attendi al massimo (minuti)
+nt_every	Intervallo (minuti)
+nt_hour	A che ora (0–23)
 err_cert	Il certificato del PC non corrisponde al codice QR. Scansiona di nuovo il codice QR attuale del PC.
 conn_cert	Il PC mostra un nuovo certificato che questo telefono non può verificare. Abbina di nuovo il PC (Aggiungi PC).
 fp_title	Confronta l'impronta
@@ -178,7 +201,6 @@ ios_log_lines	Righe del registro
 ios_log_size	Dimensione testo del registro
 ios_confirm_stop	Chiedi prima di fermare
 ios_reset_design	Ripristina l'aspetto consigliato
-ios_notify_kinds	Di cosa avvisare
 ios_preview	Anteprima
 ios_done	Fine
 ios_app_name	SIA: Remote Control

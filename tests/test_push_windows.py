@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import config as cfg, phone_push as pp
-from steam_idle.remote_server import EventFeed
+from steam_idle.note_bundle import PhoneFeed
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get("DISPLAY"))
@@ -72,7 +72,7 @@ class QtTest(Base):
         own = page.parts()["push_own"]
         own.tick()
         self.assertFalse(own.test_button.isEnabled())       # the phone remote is off
-        s.remote_enabled, feed = True, EventFeed()
+        s.remote_enabled, feed = True, PhoneFeed(engine.note_bundle)
         engine._remote = SimpleNamespace(feed=feed)
         own.tick()
         own.test_button.click()
