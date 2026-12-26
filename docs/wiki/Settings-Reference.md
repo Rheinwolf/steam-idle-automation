@@ -118,6 +118,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
 | `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
+| `dice_state` | `any` | What do I play today? – Which games (5.1.8): `any` = all, `new` = never really played, `started` = started, `forgotten` = forgotten |
+| `dice_players` | `any` | What do I play today? – Who plays: `any` = doesn't matter, `solo` = alone, `coop` = together (co-op), `couch` = on one couch, `multi` = multiplayer |
+| `dice_installed` / `dice_genres` | `any` / `[]` | What do I play today? – Installed: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | What do I play today? – Finished in at most … hours [0–500] / Finished in at least … hours [0–500] / At least … % positive reviews [0–100]; 0 = doesn't matter |
+| `dice_count` | 1 | What do I play today? – Games per throw [1–6] |
+| `dice_weight` | `equal` | What do I play today? – Comes up more often: `equal` = all alike, `new` = hardly played, `reviews` = well reviewed, `short` = quickly finished, `forgotten` = long untouched |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
+| `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
+| `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
 | `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC sleep – Keep awake for: `playtime` = Playtime, `achievements` = Achievements, `free` = Free Packages, `cards` = Card farming |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | off / on / off / off | PC sleep – Keep the screen on as well / Also while something only waits (own game, schedule, internet, Steam) / Also while it only waits for new games / Also on battery |

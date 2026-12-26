@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.8] – 2026-12-26
+
+### Eklendi – Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer
+- **Zar karar verir:** Oyun süresi sayfasındaki yeni düğme rastgele bir ila altı oyun çeker; resmi, saatlerinizi, bitirme süresini ve incelemeleri gösterir. Oradan oynar veya yükler, mağaza sayfasını açar, oyunu idle eder ya da listeye eklersiniz. “Bir daha asla” oyunu kalıcı olarak dışarıda tutar.
+- **Yalnızca gerçek oynama sayılır:** bu programın biriktirdiği süre düşülür. Hiç görmediğiniz, 100 saat idle edilmiş bir oyun “hiç doğru dürüst oynanmamış” sayılmaya devam eder.
+- **Zarı siz hileli yaparsınız:** yeni, başlanmış veya unutulmuş oyunlar, tek başına veya birlikte, tür, bitirme süresi, incelemeler, yüklü olup olmadığı. Gelişmiş bölümünde neyin daha sık çıkacağı, bir önerinin ne kadar tekrarlanmayacağı ve koleksiyon kurallarındaki gibi kendi koşullarınız vardır.
+- **Bilmekte fayda var:** bitirme süreleri için kendi ücretsiz IGDB anahtarınız gerekir. Bilgisi eksik oyunlar yalnızca isterseniz katılır. Yalnızca bu programın kaydettiği çalışmalar düşülebilir, başka araçlarınki değil.
+
 ## [5.1.7] – 2026-12-26
 
 ### Eklendi – Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir

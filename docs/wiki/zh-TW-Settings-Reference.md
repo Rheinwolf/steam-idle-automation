@@ -118,6 +118,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 開 / 開 / 開 / 開 | 絆線 – 學習 Steam 平時的延遲，必要時等待更久（建議） / 恢復正常時也提醒 / 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
 | `tripwire_action` | `notify` (`restart`) | 絆線 – 當個別遊戲沒有增加時間時: `notify` = 僅提醒（建議）, `restart` = 提醒並將這些遊戲重新啟動一次 |
 | `tripwire_ignore` | 空 | 絆線 – 從不檢查這些遊戲（AppID，以逗號分隔） |
+| `dice_state` | `any` | 今天玩什麼？ – 哪些遊戲 (5.1.8): `any` = 全部, `new` = 從未真正玩過, `started` = 已開始玩, `forgotten` = 被遺忘的 |
+| `dice_players` | `any` | 今天玩什麼？ – 誰來玩: `any` = 無所謂, `solo` = 單人, `coop` = 合作, `couch` = 同螢幕一起, `multi` = 多人 |
+| `dice_installed` / `dice_genres` | `any` / `[]` | 今天玩什麼？ – 已安裝: `any`, `yes`, `no` / 遊戲類型 |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 今天玩什麼？ – 最多 … 小時通關 [0–500] / 至少 … 小時通關 [0–500] / 好評率至少 … % [0–100]; 0 = 無所謂 |
+| `dice_count` | 1 | 今天玩什麼？ – 每次擲出的遊戲數 [1–6] |
+| `dice_weight` | `equal` | 今天玩什麼？ – 更常出現: `equal` = 一視同仁, `new` = 玩得少的, `reviews` = 評價好的, `short` = 很快通關的, `forgotten` = 很久沒玩的 |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什麼？ – 「從未真正玩過」：不超過 … 小時 [0–100] / 「被遺忘」：… 天沒玩 [1–3650] / 不重複最近 … 個建議 [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | 開 / 開 / 開 | 今天玩什麼？ – 只算真正玩過的時間：扣除本程式掛機的時數 / 包括免費遊戲 / 包括 Steam 家庭的遊戲 |
+| `dice_other` / `dice_unknown` / `dice_animate` | 關 / 關 / 開 | 今天玩什麼？ – 包括試玩版、工具和原聲帶 / 包括資料不全的遊戲 / 顯示骰子滾動動畫 |
+| `dice_conds` / `dice_match` | `[]` / `all` | 今天玩什麼？ – 自訂條件 / 遊戲符合的要求：: `all` = 滿足所有條件, `any` = 至少滿足一個條件 |
+| `dice_never` / `dice_last` | `[]` / `[]` | 今天玩什麼？ – 永不建議 (AppIDs) / 不重複最近 … 個建議 (AppIDs) |
 | `awake_on` | 開 | 電腦睡眠 – 有工作執行時保持電腦喚醒 (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | 電腦睡眠 – 為以下功能保持喚醒: `playtime` = 遊戲時長, `achievements` = 成就, `free` = 免費包, `cards` = 掛卡 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 關 / 開 / 關 / 關 | 電腦睡眠 – 同時保持螢幕開啟 / 僅在等待時也保持喚醒（自己的遊戲、排程、網路、Steam） / 只等待新遊戲時也保持喚醒 / 使用電池時也保持 |

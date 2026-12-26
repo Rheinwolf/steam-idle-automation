@@ -64,6 +64,15 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
   - cel z ustawień
 - **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
 
+## W co dziś zagram? (5.1.8)
+
+Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast tylko nabijać godziny. Ty decydujesz, co może wypaść.
+
+- **Decyduje kostka:** nowy przycisk na stronie Czas gry losuje od jednej do sześciu gier i pokazuje obraz, godziny, czas przejścia i recenzje. Stamtąd grasz lub instalujesz, otwierasz stronę sklepu, idlujesz albo dodajesz grę do playlisty. „Nigdy więcej” wyklucza grę na stałe.
+- **Liczy się tylko prawdziwe granie:** czas nabity przez ten program jest odejmowany. Gra ze 100 godzinami idlowania, której nigdy nie widziano na oczy, nadal jest „nigdy naprawdę niegrana”.
+- **Kostkę fałszujesz ty:** gry nowe, zaczęte lub zapomniane, samemu lub razem, gatunek, czas przejścia, recenzje, zainstalowane lub nie. W „Zaawansowane” jest to, co wypada częściej, jak długo propozycja nie wraca, i własne warunki jak w regułach kolekcji.
+- **Warto wiedzieć:** czasy przejścia wymagają własnego darmowego klucza IGDB. Gry bez pełnych danych biorą udział tylko na życzenie. Odjąć można tylko sesje zapisane przez ten program, nie przez inne narzędzia.
+
 ## Tryb samozniszczenia (5.0.4)
 
 - **Cała biblioteka za jednym razem, i to naprawdę:** *Czas gry → Co działa → Tryb samozniszczenia* albo czerwony przycisk na pierwszej stronie aplikacji na telefon. Ogniście czerwone ostrzeżenie pokazuje, ile to u ciebie gier, a „Start” jest zablokowany przez co najmniej 120 sekund, na komputerze i na telefonie. Czas mierzy sam komputer.

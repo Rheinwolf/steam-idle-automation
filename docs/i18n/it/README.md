@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 5.1.5 | Il riepilogo dell'anno ora c'è anche sul telefono | ✅ |
 | 5.1.6 | Un’estensione del browser mostra sulle pagine di Steam a che punto è un gioco qui | ✅ |
 | 5.1.7 | Il PC resta attivo durante l'idle e può andare a dormire quando tutto è finito | ✅ |
+| 5.1.8 | Un dado sceglie dalla tua libreria a cosa giochi oggi | ✅ |
 
 ## Comunità
 

@@ -64,6 +64,15 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
   - objetivo de los ajustes
 - **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
 
+## ¿A qué juego hoy? (5.1.8)
+
+El dado elige algo de tu propia biblioteca, para que por una vez juegues en lugar de solo acumular horas. Tú decides qué puede salir.
+
+- **El dado decide:** el nuevo botón de la página Tiempo de juego saca al azar de uno a seis juegos y muestra imagen, horas propias, duración y reseñas. Desde ahí juegas o instalas, abres la tienda, haces idle o lo añades a una playlist. «Nunca más» deja un juego fuera para siempre.
+- **Solo cuenta el juego real:** se resta el tiempo que acumuló este programa. Un juego con 100 horas de idle que nunca viste sigue contando como «nunca jugado de verdad».
+- **Tú trucas el dado:** juegos nuevos, empezados u olvidados, en solitario o juntos, género, duración, reseñas, instalado o no. En «Avanzado» está qué sale más a menudo, cuánto tarda en repetirse una sugerencia y condiciones propias como en las reglas de colecciones.
+- **Conviene saberlo:** las duraciones necesitan tu propia clave gratuita de IGDB. Los juegos sin datos solo participan si quieres. Solo se restan las sesiones registradas por este programa, no las de otras herramientas.
+
 ## Modo autodestrucción (5.0.4)
 
 - **Toda la biblioteca de golpe, y de verdad:** *Tiempo de juego → Qué se ejecuta → Modo autodestrucción*, o el botón rojo en la primera página de la app del móvil. Un aviso rojo fuego muestra cuántos juegos son en tu caso, e «Iniciar» queda bloqueado al menos 120 segundos, en el PC y en el móvil. El tiempo lo mide el propio PC.

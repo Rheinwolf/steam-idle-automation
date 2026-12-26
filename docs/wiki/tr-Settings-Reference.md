@@ -118,6 +118,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
 | `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
 | `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
+| `dice_state` | `any` | Bugün ne oynasam? – Hangi oyunlar (5.1.8): `any` = hepsi, `new` = hiç doğru dürüst oynanmamış, `started` = başlanmış, `forgotten` = unutulmuş |
+| `dice_players` | `any` | Bugün ne oynasam? – Kim oynuyor: `any` = fark etmez, `solo` = tek başına, `coop` = birlikte (eşli), `couch` = aynı koltukta, `multi` = çok oyunculu |
+| `dice_installed` / `dice_genres` | `any` / `[]` | Bugün ne oynasam? – Kurulu: `any`, `yes`, `no` / Oyun türü |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | Bugün ne oynasam? – En fazla … saatte biter [0–500] / En az … saatte biter [0–500] / En az % … olumlu inceleme [0–100]; 0 = fark etmez |
+| `dice_count` | 1 | Bugün ne oynasam? – Atış başına oyun [1–6] |
+| `dice_weight` | `equal` | Bugün ne oynasam? – Daha sık çıkar: `equal` = hepsi eşit, `new` = az oynanmış, `reviews` = iyi puanlı, `short` = çabuk biten, `forgotten` = uzun süredir oynanmamış |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
+| `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `dice_conds` / `dice_match` | `[]` / `all` | Bugün ne oynasam? – Kendi koşullarım / Bir oyun şunları karşılarsa uyar:: `all` = tüm koşullar, `any` = en az bir koşul |
+| `dice_never` / `dice_last` | `[]` / `[]` | Bugün ne oynasam? – Asla önerilmeyenler (AppIDs) / Son … öneriyi tekrarlama (AppIDs) |
 | `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar için uyanık tut: `playtime` = Oynama süresi, `achievements` = Başarımlar, `free` = Ücretsiz paketler, `cards` = Kart toplama |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | kapalı / açık / kapalı / kapalı | Bilgisayar uykusu – Ekranı da açık tut / Bir şey yalnızca beklerken de (kendi oyununuz, zamanlama, internet, Steam) / Yalnızca yeni oyun beklerken de / Pilde de |

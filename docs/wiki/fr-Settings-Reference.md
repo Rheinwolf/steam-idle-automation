@@ -118,6 +118,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | activé / activé / activé / activé | Fil d'alerte – Apprendre le retard habituel de Steam et attendre plus si besoin (recommandé) / Me prévenir aussi quand tout est rentré dans l'ordre / Message sur ce PC / Message sur le téléphone |
 | `tripwire_action` | `notify` (`restart`) | Fil d'alerte – Si certains jeux ne reçoivent pas de temps: `notify` = Seulement prévenir (recommandé), `restart` = Prévenir et relancer ces jeux une fois |
 | `tripwire_ignore` | vide | Fil d'alerte – Ne jamais vérifier ces jeux (AppID séparés par des virgules) |
+| `dice_state` | `any` | À quoi je joue aujourd'hui ? – Quels jeux (5.1.8): `any` = tous, `new` = jamais vraiment joués, `started` = commencés, `forgotten` = oubliés |
+| `dice_players` | `any` | À quoi je joue aujourd'hui ? – Qui joue: `any` = peu importe, `solo` = en solo, `coop` = ensemble (coop), `couch` = sur le même canapé, `multi` = multijoueur |
+| `dice_installed` / `dice_genres` | `any` / `[]` | À quoi je joue aujourd'hui ? – Installés: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | À quoi je joue aujourd'hui ? – Terminé en … heures au plus [0–500] / Terminé en … heures au moins [0–500] / Au moins … % d'avis positifs [0–100]; 0 = peu importe |
+| `dice_count` | 1 | À quoi je joue aujourd'hui ? – Jeux par lancer [1–6] |
+| `dice_weight` | `equal` | À quoi je joue aujourd'hui ? – Sort plus souvent: `equal` = tous à égalité, `new` = peu joués, `reviews` = bien notés, `short` = vite terminés, `forgotten` = délaissés depuis longtemps |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | À quoi je joue aujourd'hui ? – « Jamais vraiment joué » jusqu'à … heures [0–100] / « Oublié » après … jours sans jouer [1–3650] / Ne pas répéter les … dernières propositions [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | activé / activé / activé | À quoi je joue aujourd'hui ? – Ne compter que le vrai jeu : retirer le temps généré par cette application / Aussi les jeux gratuits / Aussi les jeux de la famille Steam |
+| `dice_other` / `dice_unknown` / `dice_animate` | désactivé / désactivé / activé | À quoi je joue aujourd'hui ? – Aussi les démos, outils et bandes-son / Aussi les jeux dont les données manquent / Faire rouler le dé |
+| `dice_conds` / `dice_match` | `[]` / `all` | À quoi je joue aujourd'hui ? – Conditions personnelles / Un jeu correspond s'il remplit: `all` = toutes les conditions, `any` = au moins une condition |
+| `dice_never` / `dice_last` | `[]` / `[]` | À quoi je joue aujourd'hui ? – Jamais proposés (AppIDs) / Ne pas répéter les … dernières propositions (AppIDs) |
 | `awake_on` | activé | Veille du PC – Garder le PC éveillé tant que quelque chose tourne (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Veille du PC – Rester éveillé pour: `playtime` = Temps de jeu, `achievements` = Succès, `free` = Paquets gratuits, `cards` = Farm de cartes |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | désactivé / activé / désactivé / désactivé | Veille du PC – Laisser aussi l'écran allumé / Aussi pendant une simple attente (votre jeu, horaire, Internet, Steam) / Aussi en attendant seulement de nouveaux jeux / Aussi sur batterie |

@@ -64,6 +64,15 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
   - ayarlardaki hedef
 - **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
 
+## Bugün ne oynasam? (5.1.8)
+
+Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek yerine bir kez de oynarsınız. Neyin çıkabileceğine siz karar verirsiniz.
+
+- **Zar karar verir:** Oyun süresi sayfasındaki yeni düğme rastgele bir ila altı oyun çeker; resmi, saatlerinizi, bitirme süresini ve incelemeleri gösterir. Oradan oynar veya yükler, mağaza sayfasını açar, oyunu idle eder ya da listeye eklersiniz. “Bir daha asla” oyunu kalıcı olarak dışarıda tutar.
+- **Yalnızca gerçek oynama sayılır:** bu programın biriktirdiği süre düşülür. Hiç görmediğiniz, 100 saat idle edilmiş bir oyun “hiç doğru dürüst oynanmamış” sayılmaya devam eder.
+- **Zarı siz hileli yaparsınız:** yeni, başlanmış veya unutulmuş oyunlar, tek başına veya birlikte, tür, bitirme süresi, incelemeler, yüklü olup olmadığı. Gelişmiş bölümünde neyin daha sık çıkacağı, bir önerinin ne kadar tekrarlanmayacağı ve koleksiyon kurallarındaki gibi kendi koşullarınız vardır.
+- **Bilmekte fayda var:** bitirme süreleri için kendi ücretsiz IGDB anahtarınız gerekir. Bilgisi eksik oyunlar yalnızca isterseniz katılır. Yalnızca bu programın kaydettiği çalışmalar düşülebilir, başka araçlarınki değil.
+
 ## Kendini imha modu (5.0.4)
 
 - **Tüm kütüphane bir seferde, hem de gerçekten:** *Oyun süresi → Ne çalışsın → Kendini imha modu* ya da telefon uygulamasının ilk sayfasındaki kırmızı düğme. Ateş kırmızısı bir uyarı sizde kaç oyun olduğunu gösterir ve “Başlat” hem bilgisayarda hem telefonda en az 120 saniye kilitli kalır. Süreyi bilgisayarın kendisi ölçer.

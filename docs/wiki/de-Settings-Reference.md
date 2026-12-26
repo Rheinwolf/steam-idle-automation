@@ -118,6 +118,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | an / an / an / an | Stolperdraht – Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen) / Auch melden, wenn wieder alles stimmt / Meldung auf diesem PC / Meldung auf dem Handy |
 | `tripwire_action` | `notify` (`restart`) | Stolperdraht – Wenn einzelne Spiele keine Spielzeit bekommen: `notify` = Nur melden (empfohlen), `restart` = Melden und diese Spiele einmal neu starten |
 | `tripwire_ignore` | leer | Stolperdraht – Diese Spiele nie prüfen (AppIDs, mit Komma getrennt) |
+| `dice_state` | `any` | Was spiele ich heute? – Welche Spiele (5.1.8): `any` = alle, `new` = nie richtig gespielt, `started` = angefangen, `forgotten` = vergessen |
+| `dice_players` | `any` | Was spiele ich heute? – Wer spielt: `any` = egal, `solo` = allein, `coop` = zusammen (Koop), `couch` = auf einem Sofa, `multi` = Mehrspieler |
+| `dice_installed` / `dice_genres` | `any` / `[]` | Was spiele ich heute? – Installiert: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | Was spiele ich heute? – Durchgespielt in höchstens … Stunden [0–500] / Durchgespielt in mindestens … Stunden [0–500] / Mindestens … % positive Bewertungen [0–100]; 0 = egal |
+| `dice_count` | 1 | Was spiele ich heute? – Spiele pro Wurf [1–6] |
+| `dice_weight` | `equal` | Was spiele ich heute? – Fällt öfter: `equal` = alle gleich, `new` = wenig gespielt, `reviews` = gut bewertet, `short` = schnell durch, `forgotten` = lange nicht gespielt |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Was spiele ich heute? – „Nie richtig gespielt“ bis … Stunden [0–100] / „Vergessen“ nach … Tagen ohne Spielen [1–3650] / Die letzten … Vorschläge nicht wiederholen [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | an / an / an | Was spiele ich heute? – Nur echtes Spielen zählen: die Idle-Zeit dieser App abziehen / Auch kostenlose Spiele / Auch Spiele der Steam-Familie |
+| `dice_other` / `dice_unknown` / `dice_animate` | aus / aus / an | Was spiele ich heute? – Auch Demos, Werkzeuge und Soundtracks / Auch Spiele, zu denen Angaben fehlen / Würfel rollen lassen |
+| `dice_conds` / `dice_match` | `[]` / `all` | Was spiele ich heute? – Eigene Bedingungen / Ein Spiel passt, wenn es: `all` = alle Bedingungen erfüllt, `any` = mindestens eine Bedingung erfüllt |
+| `dice_never` / `dice_last` | `[]` / `[]` | Was spiele ich heute? – Nie vorschlagen (AppIDs) / Die letzten … Vorschläge nicht wiederholen (AppIDs) |
 | `awake_on` | an | PC-Schlaf – PC wach halten, solange etwas läuft (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC-Schlaf – Wach halten für: `playtime` = Spielzeit, `achievements` = Achievements, `free` = Free Packages, `cards` = Sammelkarten |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | aus / an / aus / aus | PC-Schlaf – Auch den Bildschirm anlassen / Auch wenn etwas nur wartet (eigenes Spiel, Zeitplan, Internet, Steam) / Auch wenn nur noch auf neue Spiele gewartet wird / Auch im Akkubetrieb |

@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Neu – Ein Würfel sucht aus deiner eigenen Bibliothek aus, was du heute spielst
+- **Der Würfel entscheidet:** Der neue Knopf auf der Spielzeit-Seite zieht zufällig ein bis sechs Spiele und zeigt Bild, eigene Stunden, Durchspielzeit und Bewertungen. Von dort aus spielst oder installierst du, öffnest die Shop-Seite, idlest das Spiel oder legst es auf eine Playlist. „Nie wieder“ hält ein Spiel dauerhaft draußen.
+- **Nur echtes Spielen zählt:** Die Zeit, die dieses Programm geidlet hat, wird abgezogen. Ein Spiel mit 100 geidleten Stunden, das du nie gesehen hast, gilt also weiter als „nie richtig gespielt“.
+- **Du zinkst den Würfel:** neue, angefangene oder vergessene Spiele, allein oder zusammen, Genre, Durchspielzeit, Bewertungen, installiert oder nicht. Unter „Erweitert“ stehen dazu, was öfter fällt, wie lange ein Vorschlag nicht wiederkommt, und eigene Bedingungen wie bei den Sammlungs-Regeln.
+- **Gut zu wissen:** Durchspielzeiten brauchen deinen eigenen kostenlosen IGDB-Schlüssel. Spiele, zu denen Angaben fehlen, machen nur auf Wunsch mit. Abziehen lassen sich nur Idle-Läufe, die dieses Programm aufgezeichnet hat, nicht die anderer Werkzeuge.
+
 ## [5.1.7] – 2026-12-26
 
 ### Neu – Der PC bleibt beim Idlen wach und kann schlafen gehen, wenn alles fertig ist

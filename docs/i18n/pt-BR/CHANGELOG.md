@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.1.8] – 2026-12-26
+
+### Adicionado – Um dado escolhe da sua própria biblioteca o que você joga hoje
+- **O dado decide:** o novo botão da página Tempo de jogo sorteia de um a seis jogos e mostra imagem, horas, duração e análises. Dali você joga ou instala, abre a loja, faz idle ou coloca em uma playlist. “Nunca mais” deixa um jogo de fora para sempre.
+- **Só conta jogar de verdade:** o tempo acumulado por este programa é descontado. Um jogo com 100 horas de idle que você nunca viu continua como “nunca jogado de verdade”.
+- **Você vicia o dado:** jogos novos, começados ou esquecidos, sozinho ou juntos, gênero, duração, análises, instalado ou não. Em “Avançado” ficam o que sai mais, por quanto tempo uma sugestão não se repete e condições próprias como nas regras de coleções.
+- **Bom saber:** as durações precisam da sua própria chave gratuita do IGDB. Jogos sem dados só participam se você quiser. Só dá para descontar sessões registradas por este programa, não as de outras ferramentas.
+
 ## [5.1.7] – 2026-12-26
 
 ### Adicionado – O PC fica acordado durante o idle e pode ir dormir quando tudo terminar

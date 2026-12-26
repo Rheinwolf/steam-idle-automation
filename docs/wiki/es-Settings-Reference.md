@@ -118,6 +118,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sí / sí / sí / sí | Alarma – Aprender cuánto suele tardar Steam y esperar más si hace falta (recomendado) / Avisar también cuando vuelva a estar bien / Mensaje en este PC / Mensaje en el teléfono |
 | `tripwire_action` | `notify` (`restart`) | Alarma – Cuando algunos juegos no suman tiempo: `notify` = Solo avisar (recomendado), `restart` = Avisar y reiniciar esos juegos una vez |
 | `tripwire_ignore` | vacío | Alarma – No comprobar nunca estos juegos (AppID separados por comas) |
+| `dice_state` | `any` | ¿A qué juego hoy? – Qué juegos (5.1.8): `any` = todos, `new` = nunca jugados de verdad, `started` = empezados, `forgotten` = olvidados |
+| `dice_players` | `any` | ¿A qué juego hoy? – Quién juega: `any` = da igual, `solo` = en solitario, `coop` = juntos (cooperativo), `couch` = en el mismo sofá, `multi` = multijugador |
+| `dice_installed` / `dice_genres` | `any` / `[]` | ¿A qué juego hoy? – Instalados: `any`, `yes`, `no` / Género |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | ¿A qué juego hoy? – Terminado en … horas como máximo [0–500] / Terminado en … horas como mínimo [0–500] / Al menos … % de reseñas positivas [0–100]; 0 = da igual |
+| `dice_count` | 1 | ¿A qué juego hoy? – Juegos por tirada [1–6] |
+| `dice_weight` | `equal` | ¿A qué juego hoy? – Sale más a menudo: `equal` = todos por igual, `new` = poco jugados, `reviews` = bien valorados, `short` = rápidos de terminar, `forgotten` = abandonados hace tiempo |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | ¿A qué juego hoy? – «Nunca jugado de verdad» hasta … horas [0–100] / «Olvidado» tras … días sin jugar [1–3650] / No repetir las últimas … sugerencias [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | sí / sí / sí | ¿A qué juego hoy? – Contar solo el juego real: restar el tiempo acumulado por esta app / También juegos gratuitos / También juegos de la familia de Steam |
+| `dice_other` / `dice_unknown` / `dice_animate` | no / no / sí | ¿A qué juego hoy? – También demos, herramientas y bandas sonoras / También juegos sin datos / Hacer rodar el dado |
+| `dice_conds` / `dice_match` | `[]` / `all` | ¿A qué juego hoy? – Condiciones propias / Un juego encaja si cumple: `all` = todas las condiciones, `any` = al menos una condición |
+| `dice_never` / `dice_last` | `[]` / `[]` | ¿A qué juego hoy? – Nunca sugeridos (AppIDs) / No repetir las últimas … sugerencias (AppIDs) |
 | `awake_on` | sí | Reposo del PC – Mantener el PC activo mientras algo esté en marcha (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Reposo del PC – Mantener activo para: `playtime` = Tiempo de juego, `achievements` = Logros, `free` = Paquetes gratuitos, `cards` = Farmeo de cromos |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | no / sí / no / no | Reposo del PC – Mantener también la pantalla encendida / También mientras algo solo espera (tu juego, horario, internet, Steam) / También mientras solo espera juegos nuevos / También con batería |
