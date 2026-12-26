@@ -10,24 +10,22 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QSize, Qt, QUrl
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, LineEdit, MessageBoxBase,
-                                PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
-                                TitleLabel, StrongBodyLabel)
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, LineEdit, MessageBoxBase, PasswordLineEdit,
+                                SubtitleLabel, SwitchButton)
 
-from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                rank_hunter, remote_server, remote_tls, pace_templates, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
-                update_auto, update_permission, __version__)
+from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target,
+                rank_hunter, pace_templates, safe_store, secret_box, self_update, transfer_pack, tray,
+                unlock_pacing as up, update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
-from .common import TextDialog, ask, in_background, mnemonic_safe, plain, qr_pixmap, tell
+from .common import TextDialog, ask, in_background, mnemonic_safe, plain, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
@@ -52,7 +50,8 @@ from .part_folders import FoldersPart
 from .part_outlets import OUTLET_PARTS
 from .part_phones import PhonesPart
 from .part_push import OwnPushPart, PhonePushPart
-from .part_relay import RelayPart, TailscalePart
+from .part_pair import CodePart, PairPart
+from .part_relay import RelayPart, RelayTools, TailscalePart
 from .part_net import Net, NetAddresses, NetHistoryPart
 from .part_power import PowerState
 from .part_tripwire import Tripwire
@@ -440,183 +439,7 @@ class OtherDevice(Part):
         return "\n".join(line for line in lines if line)
 
 
-# -- phone remote ------------------------------------------------------------------------------
-class SecretDialog(MessageBoxBase):
-    """The password the one-time codes are made from: generated (128 characters) or typed."""
-
-    def __init__(self, win) -> None:
-        super().__init__(win)
-        t = self.t = win.t
-        self.viewLayout.addWidget(SubtitleLabel(plain(t("remote_otp_password")), self))
-        for text in (t("remote_otp_intro"), t("remote_otp_current", n=len(win.settings.remote_pair_secret))):
-            label = CaptionLabel(text, self)
-            label.setWordWrap(True)
-            label.setMaximumWidth(560)
-            self.viewLayout.addWidget(label)
-        self.edit = PasswordLineEdit(self)   # its eye button shows the text
-        self.edit.setMinimumWidth(560)
-        self.edit.setMaxLength(remote_tls.SECRET_MAX + 20)
-        self.viewLayout.addWidget(self.edit)
-        self.info = CaptionLabel("", self)
-        self.viewLayout.addWidget(self.info)
-        make = PushButton(plain(t("remote_otp_generate")), self)
-        make.clicked.connect(lambda _c=False: self.edit.setText(remote_tls.generate_password()))
-        self.viewLayout.addWidget(make, 0, Qt.AlignmentFlag.AlignLeft)
-        self.yesButton.setText(plain(t("remote_otp_use")))
-        self.cancelButton.setText(plain(t("transfer_cancel")))
-        self.edit.textChanged.connect(self._look)
-        self._look("")
-
-    def _look(self, text: str) -> None:
-        problem = remote_tls.secret_problem(text) if text else "short"
-        self.info.setText(self.t("remote_otp_length", n=len(text))
-                          + (" · " + self.t("remote_otp_bad_" + problem) if problem else ""))
-        self.yesButton.setEnabled(not problem)
-
-
-class Remote(Part):
-    SIZE = 196
-
-    def build(self) -> None:
-        t = self.t
-        self.state = self.note()
-        self.way = BodyLabel("", self)
-        self.lay.addWidget(self.way)
-        self.home = StrongBodyLabel(t("rl_part_home"), self)
-        self.lay.addWidget(self.home)
-        self.body = QWidget(self)
-        lay = QHBoxLayout(self.body)
-        lay.setContentsMargins(0, 4, 0, 0)
-        lay.setSpacing(18)
-        self.qr = QLabel(self.body)
-        self.qr.setFixedSize(QSize(self.SIZE, self.SIZE))
-        self.qr.setAccessibleName("QR")
-        lay.addWidget(self.qr, 0, Qt.AlignmentFlag.AlignTop)
-        side = QVBoxLayout()
-        side.setSpacing(6)
-        lay.addLayout(side, 1)
-        steps = BodyLabel(t("rl_home_steps"), self.body)
-        side.addWidget(steps)
-        code = QHBoxLayout()
-        code.addWidget(BodyLabel(plain(t("remote_code")) + ":", self.body))
-        self.code = TitleLabel("", self.body)
-        self.code.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        code.addWidget(self.code)
-        code.addStretch(1)
-        side.addLayout(code)
-        buttons = QHBoxLayout()
-        buttons.addWidget(self.button("remote_new_code", self._new_code, FIF.SYNC))
-        buttons.addWidget(self.button("remote_otp_password", self._password, FIF.FINGERPRINT))
-        buttons.addStretch(1)
-        side.addLayout(buttons)
-        side.addWidget(CaptionLabel(plain(t("rl_addr_title")), self.body))
-        self.places = QVBoxLayout()
-        side.addLayout(self.places)
-        hint = CaptionLabel(t("rl_pick_hint"), self.body)
-        side.addWidget(hint)
-        for label in (self.way, steps, hint):
-            label.setWordWrap(True)
-        self.group = QButtonGroup(self)
-        self.group.idClicked.connect(self._choose)
-        self.finger = CaptionLabel("", self.body)
-        self.finger.setWordWrap(True)
-        side.addWidget(self.finger)
-        side.addStretch(1)
-        self.lay.addWidget(self.body)
-        self.addresses: list = []
-        self._seen: tuple = ()
-
-    @property
-    def server(self):
-        server = self.win.live.engine._remote
-        return server if server is not None and server.running else None
-
-    def tick(self) -> None:
-        s, server = self.s, self.server
-        for w in (self.way, self.home, self.body):
-            w.setVisible(bool(s.remote_enabled and server is not None))
-        self.say(self.state, "" if not s.remote_enabled else self.t("remote_active" if server else "remote_off"))
-        self.say(self.way, self.win.live.engine.phone_relay.way_line())
-        now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret, s.remote_address,
-               server.tls.fingerprint if server.encrypted and server.tls else "") if server else ()
-        if now != self._seen:
-            self._seen = now
-            if server is not None:
-                self.code.setText(remote_server.pretty_token(s.remote_token))
-                in_background(self, remote_server.local_addresses, self._found)
-
-    sync = tick
-
-    def _found(self, addresses) -> None:
-        self.addresses = [] if isinstance(addresses, Exception) else addresses
-        while self.places.count():
-            w = self.places.takeAt(0).widget()
-            if w is not None:
-                w.deleteLater()
-        for b in self.group.buttons():
-            self.group.removeButton(b)
-        scheme = "https" if self._tls() else "http"
-        for i, (ip, kind) in enumerate(self.addresses):
-            b = RadioButton(f"{scheme}://{ip}:{self.s.remote_port}   ({self.t('remote_kind_' + kind)})", self.body)
-            self.group.addButton(b, i)
-            self.places.addWidget(b)
-            b.setChecked(i == self.used())
-        if not self.addresses:
-            self.places.addWidget(CaptionLabel(self.t("remote_no_address"), self.body))
-        tls = self._tls()
-        self.say(self.finger, f"{self.t('remote_fp')}: {remote_tls.pretty_fingerprint(tls.fingerprint)}" if tls else "")
-        self._draw()
-
-    def _tls(self):
-        server = self.server
-        return server.tls if server is not None and server.encrypted else None
-
-    def used(self) -> int:
-        return remote_server.used_address(self.addresses, self.s.remote_address)
-
-    def _choose(self, new: int) -> None:
-        """The address in the QR code stays until another one is confirmed."""
-        used = self.used()
-        if new == used or not 0 <= new < len(self.addresses):
-            return
-        ip = self.addresses[new][0]
-        if ask(self.win, self.t("rl_addr_ask", old=self.addresses[used][0], new=ip)):
-            self.win.set_option("remote_address", ip)
-        button = self.group.button(self.used())
-        if button is not None:
-            button.setChecked(True)
-        self._draw()
-
-    def link(self) -> str:
-        i = self.used()
-        if i < 0:
-            return ""
-        tls = self._tls()
-        return remote_server.remote_url(self.addresses[i][0], self.s.remote_port, self.s.remote_token,
-                                        tls.fingerprint if tls else "", self.s.remote_pair_secret)
-
-    def _draw(self) -> None:
-        link = self.link()
-        self.qr.setVisible(bool(link))
-        if link:
-            pix = qr_pixmap(link, self.SIZE, self.devicePixelRatioF())
-            if pix is None:
-                self.qr.setWordWrap(True)
-                self.qr.setText(self.t("qr_missing", package=qr.PACKAGE))
-            else:
-                self.qr.setPixmap(pix)
-
-    def _new_code(self) -> None:
-        if ask(self.win, self.t("remote_new_code_confirm")):
-            self.win.live.engine.new_code()
-
-    def _password(self) -> None:
-        dialog = SecretDialog(self.win)
-        if dialog.exec() and not remote_tls.secret_problem(dialog.edit.text()) \
-                and ask(self.win, self.t("remote_otp_confirm")):
-            self.win.live.engine.new_code(dialog.edit.text())
-
-
+# -- the command line --------------------------------------------------------------------------
 class CommandLine(Part):
     def build(self) -> None:
         for key, word in (("cli_try", "status"), ("cli_serve", "serve")):
@@ -757,9 +580,9 @@ PARTS: dict[str, type[Part]] = {
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart, "card_swap": CardSwapPart,
     "pace_friend": PaceFriend, "pace_templates": PaceTemplates, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
-    "remote": Remote, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
+    "remote": PairPart, "remote_code": CodePart, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "releases": Releases, "tripwire": Tripwire, "net": Net, "net_history": NetHistoryPart, "net_ip": NetAddresses, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
-    "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "relay": RelayPart, "tailscale": TailscalePart,
+    "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "relay": RelayPart, "relay_tools": RelayTools, "tailscale": TailscalePart,
     **OUTLET_PARTS,
 }

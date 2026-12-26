@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | Fil d'alerte : combien il manque, pourquoi, et comment réparer | ✅ |
 | 5.2.5 | App mobile : Les téléphones Android affichent leur modèle | ✅ |
 | 5.2.6 | Un téléphone peut en associer un autre | ✅ |
+| 5.2.7 | Télécommande mobile : tout sur une page claire, avec un seul QR code | ✅ |
 | 5.2.8 | App Android : démo sans PC, prête pour Google Play | ✅ |
 
 ## Communauté

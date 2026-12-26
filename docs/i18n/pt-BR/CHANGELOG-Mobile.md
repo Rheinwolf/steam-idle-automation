@@ -10,6 +10,10 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
+## [5.2.7] – 2026-12-26
+
+Sem mudanças próprias. Esta versão muda apenas o app de desktop.
+
 ## [5.2.6] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

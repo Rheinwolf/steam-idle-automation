@@ -575,7 +575,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_address` (4.6.6) | – | Dirección en el código QR; vacío = la primera (red doméstica) |
 | `remote_tls` | sí | cifrado |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovación del certificado |
-| `remote_relay` (4.5.9) | off | Llegar a este PC fuera de casa a través de mi buzón |
+| `remote_relay` (4.5.9) | off | En casa y fuera |
 | `remote_relay_url` | – | Dirección del buzón |
 | `remote_relay_access` / `remote_relay_key` | – | Las dos claves del buzón, guardadas cifradas |
 | `remote_relay_actions` | on | Controlar también fuera de casa (desactivado: solo mirar) |

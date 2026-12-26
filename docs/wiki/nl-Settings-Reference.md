@@ -575,7 +575,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_address` (4.6.6) | – | Adres in de QR-code; leeg = het eerste (thuisnetwerk) |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
-| `remote_relay` (4.5.9) | off | Deze pc onderweg via mijn postbus bereiken |
+| `remote_relay` (4.5.9) | off | Thuis en onderweg |
 | `remote_relay_url` | – | Adres van de postbus |
 | `remote_relay_access` / `remote_relay_key` | – | De twee sleutels van de postbus, versleuteld opgeslagen |
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |

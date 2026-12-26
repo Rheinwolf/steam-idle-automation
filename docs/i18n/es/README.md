@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | Alarma: cuánto falta, por qué y cómo arreglarlo | ✅ |
 | 5.2.5 | App del móvil: Los teléfonos Android muestran su modelo | ✅ |
 | 5.2.6 | Un móvil puede vincular otro móvil | ✅ |
+| 5.2.7 | Control desde el móvil: todo en una página clara, con un solo código QR | ✅ |
 | 5.2.8 | App para Android: demo sin PC, lista para Google Play | ✅ |
 
 ## Comunidad

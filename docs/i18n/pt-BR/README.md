@@ -463,6 +463,7 @@ steam-idle serve playtime
 | 5.2.4 | Alarme: quanto falta, por quê e como resolver | ✅ |
 | 5.2.5 | App de celular: Celulares Android mostram o modelo | ✅ |
 | 5.2.6 | Um celular pode conectar outro celular | ✅ |
+| 5.2.7 | Controle pelo celular: tudo em uma página clara, com um só QR code | ✅ |
 | 5.2.8 | App Android: demonstração sem PC, pronto para o Google Play | ✅ |
 
 ## Comunidade

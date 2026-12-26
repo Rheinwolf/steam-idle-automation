@@ -12,12 +12,32 @@ Controla el programa del PC desde tu móvil – sin nube, sin cuenta. El móvil 
 
 ## Activar (PC)
 
-*Ajustes → Mando desde el móvil → Activar.* Aparecen un **código QR**, un **código de emparejamiento de 8 caracteres** y las direcciones del PC. La primera vez en Windows: permite la pregunta del cortafuegos.
+*Ajustes → Mando desde el móvil* (5.2.7)
+
+**1. Activar**
+
+Mira y controla este programa desde el móvil. Tres pasos y listo.
+
+**2. ¿Dónde quieres usar el móvil?**
+
+- **Solo en casa:** El móvil y el PC están en la misma Wi-Fi. No hay que configurar nada más.
+- **En casa y fuera:** En casa todo sigue yendo por tu Wi-Fi. Fuera se suma tu propio buzón gratuito de Cloudflare. Vinculas el móvil una sola vez y después cambia de camino por sí solo.
 
 ## Emparejar (móvil)
 
-- **Navegador:** escanea el QR con la cámara (misma Wi-Fi).
-- **App:** *Añadir PC → Escanear QR*.
+### Solo en casa
+
+1. El móvil debe estar en la misma Wi-Fi que este PC.  
+2. Abre la app, toca «Añadir PC» y escanea este código QR. Sin la app: escanéalo con la cámara y abre el enlace en el navegador.  
+3. Si Windows pregunta por el cortafuegos, haz clic en «Permitir acceso».  
+Solo hay que hacerlo una vez por móvil.  
+
+### En casa y fuera
+
+1. Abre la app del móvil. Da igual dónde estés, los datos móviles y una VPN no molestan.  
+2. Toca «Añadir PC» y escanea este código QR.  
+Basta una vez por móvil. Después cambia de camino por sí solo: tu Wi-Fi en casa, tu buzón fuera.  
+No enseñes el código a nadie más, porque deja entrar a un móvil.  
 
 ## Instalar la app
 
@@ -258,7 +278,7 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 1. Crea una cuenta gratuita en Cloudflare (o usa la que tienes).
 2. Abre la página del token. Todo está ya rellenado: «Continue to summary», después «Create Token», y cópialo.
 3. Pégalo aquí y configura. El programa usa el token una sola vez y no lo guarda.
-4. Abre la app del móvil una vez en casa. Aprende el camino por sí sola, sin un código QR nuevo. Un móvil nuevo se vincula aquí mismo con un código QR, esté donde esté.
+4. Después vincula tu móvil con el código QR. Basta una vez, para casa y para fuera.
 
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
 - **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
@@ -270,7 +290,7 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 
 ### Vincular un móvil desde cualquier lugar (5.1.0)
 
-- **Sin red doméstica:** *Ajustes → Control remoto → Vincular un móvil desde cualquier lugar* muestra un código QR. Escanéalo con la app, con datos móviles, en otra Wi-Fi o con una VPN activa. Hasta ahora el móvil tenía que estar una vez en la misma Wi-Fi.
+- **Sin red doméstica:** *Ajustes → Control remoto → En casa y fuera* muestra un código QR. Escanéalo con la app, con datos móviles, en otra Wi-Fi o con una VPN activa. Hasta ahora el móvil tenía que estar una vez en la misma Wi-Fi.
 - **Una invitación, no una llave maestra:** el código QR deja entrar a un móvil, durante 10 minutos, y no sirve para nada más. Ambos números se pueden ajustar. El código de vinculación común no está en él. El móvil recibe enseguida su propia clave, así que puedes darle permisos y desconectarlo como a cualquier otro.
 - **La VPN se llama por su nombre:** si el PC no responde y hay una VPN activa, la app lo dice y explica qué ayuda, en lugar de solo «no accesible».
 - **Qué necesita:** el buzón en tu propia cuenta de Cloudflare. Si el tuyo es demasiado antiguo y hay que configurarlo otra vez, el PC te lo dice.

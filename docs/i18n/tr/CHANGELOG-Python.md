@@ -10,6 +10,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
+## [5.2.7] – 2026-12-26
+
+### Değişti – Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla
+- **Yukarıdan aşağıya üç adım:** açın, telefonu nerede kullanmak istediğinizi seçin, eşleştirin. Eşleştirilmiş telefonlarınız hemen altında durur. Nadir gereken her şey “Gelişmiş” altında sıralıdır.
+- **“Yalnızca evde” veya “Evde ve dışarıda”:** Cloudflare artık Wi-Fi ağınızın yanında ikinci bir dünya değil, onun üzerine eklenir. Evde her şey Wi-Fi üzerinden çalışmaya devam eder.
+- **İki yerine tek QR kodu:** sayfa her zaman seçiminize uyan kodu gösterir. “Evde ve dışarıda” seçiliyken bir kez tararsınız, sonra telefon Wi-Fi ile posta kutusu arasında kendisi geçiş yapar.
+
 ## [5.2.6] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

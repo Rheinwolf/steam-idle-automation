@@ -10,6 +10,10 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
+## [5.2.7] – 2026-12-26
+
+Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
+
 ## [5.2.6] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

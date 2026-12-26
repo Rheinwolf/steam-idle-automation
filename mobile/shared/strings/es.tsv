@@ -11,9 +11,9 @@ pair_port	Puerto
 pair_code	Código de vinculación
 pair_connect	Conectar
 pair_checking	Comprobando…
-pair_tailscale	¿Este móvil no está en la Wi-Fi del PC o estorba una VPN? En el PC abre Ajustes → Control remoto → «Vincular un móvil desde cualquier lugar» y escanea ese código QR. Hace falta el buzón en tu cuenta de Cloudflare. Con Tailscale en ambos dispositivos también sirve la dirección 100.x del PC.
+pair_tailscale	¿Este móvil no está en la Wi-Fi del PC o estorba una VPN? En el PC abre Ajustes → Control remoto → «En casa y fuera» y escanea ese código QR. Hace falta el buzón en tu cuenta de Cloudflare. Con Tailscale en ambos dispositivos también sirve la dirección 100.x del PC.
 err_offline	No se puede llegar al PC. ¿Está encendido y en la misma red? Fuera de casa hace falta el buzón o Tailscale.
-err_vpn	El PC no responde y en este móvil hay una VPN activa. Una VPN suele bloquear el camino al PC en tu propia Wi-Fi. Qué ayuda: elige «Vincular un móvil desde cualquier lugar» en el PC y escanea ese código QR, o permite las conexiones de red local (LAN) en la app de VPN, o pausa la VPN mientras vinculas. La causa también puede ser una VPN en el PC.
+err_vpn	El PC no responde y en este móvil hay una VPN activa. Una VPN suele bloquear el camino al PC en tu propia Wi-Fi. Qué ayuda: elige «En casa y fuera» en el PC y escanea ese código QR, o permite las conexiones de red local (LAN) en la app de VPN, o pausa la VPN mientras vinculas. La causa también puede ser una VPN en el PC.
 err_invite	Este código QR ya no es válido. Crea uno nuevo en el PC.
 err_auth	Código de vinculación incorrecto. Vuelve a vincular el PC.
 err_locked	Demasiados códigos erróneos. Espera un minuto e inténtalo de nuevo.
@@ -825,11 +825,11 @@ road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu
 road_auto	Elegir por sí sola (recomendado)
 road_home	Solo directamente (red de casa o VPN)
 road_only	Solo a través del buzón
-road_none	Aún sin configurar en el PC: Ajustes → «Control remoto fuera de casa».
+road_none	Aún sin configurar en el PC: Ajustes → «En casa y fuera».
 road_ready	Este móvil conoce el camino y puede salir de casa.
 road_direct	Conectado directamente.
 road_relay	Conectado a través de tu buzón.
 road_offline	El buzón responde, pero el PC no. Está apagado o no tiene internet.
 road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
 road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
-road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo. O escanea el código QR «Vincular un móvil desde cualquier lugar» en el PC.
+road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo. O escanea el código QR «En casa y fuera» en el PC.

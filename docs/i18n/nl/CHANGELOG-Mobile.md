@@ -10,6 +10,10 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
+## [5.2.7] – 2026-12-26
+
+Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.
+
 ## [5.2.6] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

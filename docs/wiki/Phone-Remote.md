@@ -12,12 +12,32 @@ Control the PC program from your phone – no cloud, no account. The phone talks
 
 ## Turn it on (PC)
 
-*Settings → Phone remote → Turn on.* A **QR code**, an **8-character pairing code** and the PC's addresses appear. First time on Windows: allow the firewall question.
+*Settings → Phone remote* (5.2.7)
+
+**1. Switch on**
+
+See and control this program from your phone. Three steps, then you are done.
+
+**2. Where do you want to use your phone?**
+
+- **Only at home:** Phone and PC are in the same Wi-Fi. There is nothing else to set up.
+- **At home and on the road:** At home everything keeps running over your Wi-Fi. On the road, your own free Cloudflare mailbox comes on top. You pair the phone only once, and it switches between the two by itself.
 
 ## Pair (phone)
 
-- **Browser:** scan the QR code with the camera (same Wi-Fi).
-- **App:** *Add PC → Scan QR code*.
+### Only at home
+
+1. The phone must be in the same Wi-Fi as this PC.  
+2. Open the phone app, tap “Add PC” and scan this QR code. Without the app: scan it with the camera and open the link in the browser.  
+3. If Windows asks about the firewall, click “Allow access”.  
+You only do this once per phone.  
+
+### At home and on the road
+
+1. Open the phone app. It does not matter where you are, mobile data and a VPN are fine.  
+2. Tap “Add PC” and scan this QR code.  
+Once per phone is enough. After that it switches by itself: your Wi-Fi at home, your mailbox on the road.  
+Show the code to nobody else, because it lets a phone in.  
 
 ## Install the app
 
@@ -258,7 +278,7 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 1. Create a free account at Cloudflare (or use the one you have).
 2. Open the token page. Everything is already filled in: "Continue to summary", then "Create Token", and copy it.
 3. Paste it here and set up. The program uses the token once and does not keep it.
-4. Open the phone app once at home. It learns the way by itself, without a new QR code. You can pair a new phone right here with a QR code, wherever it is.
+4. Then pair your phone with the QR code. Once is enough, for at home and on the road.
 
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
 - **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
@@ -270,7 +290,7 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 
 ### Pair a phone from anywhere (5.1.0)
 
-- **No home network needed:** *Settings → Phone remote → Pair a phone from anywhere* shows a QR code. Scan it with the phone app, over mobile data, in another Wi-Fi or with a VPN on. Until now a phone had to be in the same Wi-Fi once.
+- **No home network needed:** *Settings → Phone remote → At home and on the road* shows a QR code. Scan it with the phone app, over mobile data, in another Wi-Fi or with a VPN on. Until now a phone had to be in the same Wi-Fi once.
 - **An invitation, not a master key:** the QR code lets in one phone, for 10 minutes, and can do nothing else. Both numbers can be set. The shared pairing code is not in it. The phone gets a key of its own at once, so you can give it rights and sign it off like any other.
 - **The VPN is called by its name:** when the PC does not answer and a VPN is on, the phone app now says so and tells you what helps, instead of only “not reachable”.
 - **What it needs:** the mailbox in your own Cloudflare account. The PC tells you if yours is too old and has to be set up once more.

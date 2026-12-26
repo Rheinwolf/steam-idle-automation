@@ -12,12 +12,32 @@ Pilotez le programme du PC depuis votre téléphone – pas de cloud, pas de com
 
 ## Activer (PC)
 
-*Réglages → Télécommande mobile → Activer.* Un **QR code**, un **code d'appairage de 8 caractères** et les adresses du PC apparaissent. Première fois sous Windows : autorisez la question du pare-feu.
+*Réglages → Télécommande mobile* (5.2.7)
+
+**1. Activer**
+
+Voyez et commandez ce programme depuis votre téléphone. Trois étapes et c'est prêt.
+
+**2. Où voulez-vous utiliser votre téléphone ?**
+
+- **Seulement à la maison:** Le téléphone et le PC sont sur le même Wi-Fi. Rien d'autre à configurer.
+- **À la maison et en déplacement:** À la maison, tout continue de passer par votre Wi-Fi. En déplacement, votre propre boîte aux lettres Cloudflare gratuite s'y ajoute. Vous n'associez le téléphone qu'une fois, ensuite il change de chemin tout seul.
 
 ## Appairer (téléphone)
 
-- **Navigateur :** scannez le QR code avec l'appareil photo (même Wi-Fi).
-- **Application :** *Ajouter un PC → Scanner le QR code*.
+### Seulement à la maison
+
+1. Le téléphone doit être sur le même Wi-Fi que ce PC.  
+2. Ouvrez l'application, touchez « Ajouter un PC » et scannez ce QR code. Sans l'application : scannez-le avec l'appareil photo et ouvrez le lien dans le navigateur.  
+3. Si Windows pose une question sur le pare-feu, cliquez sur « Autoriser l'accès ».  
+À faire une seule fois par téléphone.  
+
+### À la maison et en déplacement
+
+1. Ouvrez l'application du téléphone. Peu importe où vous êtes, les données mobiles et un VPN ne gênent pas.  
+2. Touchez « Ajouter un PC » et scannez ce QR code.  
+Une seule fois par téléphone suffit. Ensuite il change de chemin tout seul : votre Wi-Fi à la maison, votre boîte aux lettres en déplacement.  
+Ne montrez le code à personne d'autre, car il laisse entrer un téléphone.  
 
 ## Installer l'application
 
@@ -258,7 +278,7 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 1. Créez un compte gratuit chez Cloudflare (ou utilisez le vôtre).
 2. Ouvrez la page du jeton. Tout y est déjà rempli : « Continue to summary », puis « Create Token », et copiez-le.
 3. Collez-le ici et lancez la configuration. Le programme utilise le jeton une seule fois et ne le garde pas.
-4. Ouvrez l'application du téléphone une fois à la maison. Elle apprend le chemin toute seule, sans nouveau QR code. Un nouveau téléphone s'associe ici même avec un QR code, où qu'il soit.
+4. Associez ensuite votre téléphone avec le QR code. Une seule fois suffit, pour la maison et les déplacements.
 
 - **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
 - **Personne ne lit :** chaque message est scellé en AES-256 avant de quitter le PC ou le téléphone. Cloudflare ne transporte que des enveloppes fermées. Aucun port n'est ouvert dans votre box, et vous décidez si le téléphone peut commander, se connecter à Steam et voir le journal en déplacement, ou seulement regarder.
@@ -270,7 +290,7 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 
 ### Associer un téléphone de n'importe où (5.1.0)
 
-- **Pas besoin du réseau domestique :** *Réglages → Télécommande → Associer un téléphone de n'importe où* affiche un QR code. Scannez-le avec l'application, avec les données mobiles, sur un autre Wi-Fi ou avec un VPN actif. Jusqu'ici, un téléphone devait être une fois sur le même Wi-Fi.
+- **Pas besoin du réseau domestique :** *Réglages → Télécommande → À la maison et en déplacement* affiche un QR code. Scannez-le avec l'application, avec les données mobiles, sur un autre Wi-Fi ou avec un VPN actif. Jusqu'ici, un téléphone devait être une fois sur le même Wi-Fi.
 - **Une invitation, pas un passe-partout :** le QR code laisse entrer un téléphone, pendant 10 minutes, et ne permet rien d'autre. Les deux nombres sont réglables. Le code d'association commun n'y figure pas. Le téléphone reçoit aussitôt sa propre clé : vous pouvez lui donner des droits et le déconnecter comme tout autre.
 - **Le VPN est nommé :** si le PC ne répond pas et qu'un VPN est actif, l'application le dit et explique quoi faire, au lieu d'un simple « injoignable ».
 - **Ce qu'il faut :** la boîte aux lettres dans votre propre compte Cloudflare. Si la vôtre est trop ancienne et doit être réinstallée une fois, le PC vous le dit.

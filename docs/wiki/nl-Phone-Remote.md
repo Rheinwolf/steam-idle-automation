@@ -12,12 +12,32 @@ Bedien het pc-programma vanaf je telefoon – geen cloud, geen account. De telef
 
 ## Aanzetten (pc)
 
-*Instellingen → Telefoonbediening → Aanzetten.* Er verschijnen een **QR-code**, een **koppelcode van 8 tekens** en de adressen van de pc. De eerste keer op Windows: sta de firewallvraag toe.
+*Instellingen → Telefoonbediening* (5.2.7)
+
+**1. Aanzetten**
+
+Bekijk en bedien dit programma vanaf je telefoon. Drie stappen en je bent klaar.
+
+**2. Waar wil je je telefoon gebruiken?**
+
+- **Alleen thuis:** Telefoon en pc zitten op dezelfde wifi. Meer hoef je niet in te stellen.
+- **Thuis en onderweg:** Thuis blijft alles via je wifi lopen. Onderweg komt je eigen gratis Cloudflare-postbus erbij. Je koppelt de telefoon maar één keer, daarna wisselt hij vanzelf.
 
 ## Koppelen (telefoon)
 
-- **Browser:** scan de QR-code met de camera (zelfde wifi).
-- **App:** *Pc toevoegen → QR-code scannen*.
+### Alleen thuis
+
+1. De telefoon moet op dezelfde wifi zitten als deze pc.  
+2. Open de app, tik op ‘Pc toevoegen’ en scan deze QR-code. Zonder app: scan hem met de camera en open de link in de browser.  
+3. Vraagt Windows naar de firewall, klik dan op ‘Toegang toestaan’.  
+Dit doe je maar één keer per telefoon.  
+
+### Thuis en onderweg
+
+1. Open de telefoon-app. Waar je bent maakt niet uit, mobiele data en een VPN zijn geen probleem.  
+2. Tik op “Pc toevoegen” en scan deze QR-code.  
+Eén keer per telefoon is genoeg. Daarna wisselt hij vanzelf: thuis je wifi, onderweg je postbus.  
+Laat de code aan niemand anders zien, want hij laat een telefoon binnen.  
 
 ## De app installeren
 
@@ -258,7 +278,7 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 1. Maak een gratis account bij Cloudflare (of gebruik je bestaande).
 2. Open de tokenpagina. Alles is daar al ingevuld: "Continue to summary", dan "Create Token", en kopieer het.
 3. Plak het hier en stel in. Het programma gebruikt het token één keer en bewaart het niet.
-4. Open de telefoon-app één keer thuis. Die leert de weg vanzelf, zonder nieuwe QR-code. Een nieuwe telefoon koppel je hier met een QR-code, waar die ook is.
+4. Koppel daarna je telefoon met de QR-code. Eén keer is genoeg, voor thuis en onderweg.
 
 - **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
 - **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
@@ -270,7 +290,7 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 
 ### Telefoon vanaf elke plek koppelen (5.1.0)
 
-- **Geen thuisnetwerk nodig:** *Instellingen → Afstandsbediening → Telefoon vanaf elke plek koppelen* toont een QR-code. Scan hem met de app, via mobiele data, in een andere wifi of met een VPN aan. Tot nu toe moest een telefoon één keer in dezelfde wifi zijn.
+- **Geen thuisnetwerk nodig:** *Instellingen → Afstandsbediening → Thuis en onderweg* toont een QR-code. Scan hem met de app, via mobiele data, in een andere wifi of met een VPN aan. Tot nu toe moest een telefoon één keer in dezelfde wifi zijn.
 - **Een uitnodiging, geen loper:** de QR-code laat één telefoon binnen, 10 minuten lang, en kan verder niets. Beide getallen zijn in te stellen. De gedeelde koppelcode staat er niet in. De telefoon krijgt meteen een eigen sleutel, dus u kunt hem rechten geven en afmelden zoals elke andere.
 - **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
 - **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.

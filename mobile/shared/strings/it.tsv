@@ -11,9 +11,9 @@ pair_port	Porta
 pair_code	Codice di associazione
 pair_connect	Connetti
 pair_checking	Verifica…
-pair_tailscale	Questo telefono non è nel Wi-Fi del PC o una VPN è d'intralcio? Sul PC apri Impostazioni → Telecomando → «Associa un telefono da ovunque» e scansiona quel codice QR. Serve la cassetta postale nel tuo account Cloudflare. Con Tailscale su entrambi i dispositivi va bene anche l'indirizzo 100.x del PC.
+pair_tailscale	Questo telefono non è nel Wi-Fi del PC o una VPN è d'intralcio? Sul PC apri Impostazioni → Telecomando → «A casa e fuori» e scansiona quel codice QR. Serve la cassetta postale nel tuo account Cloudflare. Con Tailscale su entrambi i dispositivi va bene anche l'indirizzo 100.x del PC.
 err_offline	PC non raggiungibile. È acceso e nella stessa rete? Fuori casa serve la cassetta postale o Tailscale.
-err_vpn	Il PC non risponde e su questo telefono è attiva una VPN. Spesso una VPN blocca la strada verso il PC nel tuo Wi-Fi. Cosa aiuta: scegli «Associa un telefono da ovunque» sul PC e scansiona quel codice QR, oppure consenti le connessioni alla rete locale (LAN) nell'app VPN, oppure sospendi la VPN durante l'associazione. La causa può essere anche una VPN sul PC.
+err_vpn	Il PC non risponde e su questo telefono è attiva una VPN. Spesso una VPN blocca la strada verso il PC nel tuo Wi-Fi. Cosa aiuta: scegli «A casa e fuori» sul PC e scansiona quel codice QR, oppure consenti le connessioni alla rete locale (LAN) nell'app VPN, oppure sospendi la VPN durante l'associazione. La causa può essere anche una VPN sul PC.
 err_invite	Questo codice QR non è più valido. Creane uno nuovo sul PC.
 err_auth	Codice di associazione errato. Associa di nuovo il PC.
 err_locked	Troppi codici errati. Aspetta un minuto e riprova.
@@ -825,11 +825,11 @@ road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta posta
 road_auto	Scegli da sola (consigliato)
 road_home	Solo direttamente (rete di casa o VPN)
 road_only	Solo tramite la cassetta postale
-road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
+road_none	Non ancora configurato sul PC: Impostazioni → «A casa e fuori».
 road_ready	Questo telefono conosce la strada e può uscire di casa.
 road_direct	Connesso direttamente.
 road_relay	Connesso tramite la tua cassetta postale.
 road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
 road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
 road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
-road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova. Oppure scansiona il codice QR «Associa un telefono da ovunque» sul PC.
+road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova. Oppure scansiona il codice QR «A casa e fuori» sul PC.

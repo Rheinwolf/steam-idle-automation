@@ -10,6 +10,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
+## [5.2.7] – 2026-12-26
+
+### Gewijzigd – Telefoonbediening: alles op één overzichtelijke pagina, met één QR-code
+- **Drie stappen van boven naar beneden:** aanzetten, kiezen waar je de telefoon wilt gebruiken, koppelen. Direct daaronder staan je gekoppelde telefoons. Alles wat je zelden nodig hebt, staat gesorteerd onder “Geavanceerd”.
+- **“Alleen thuis” of “Thuis en onderweg”:** Cloudflare is geen tweede wereld meer naast je wifi, maar komt erbovenop. Thuis blijft alles via de wifi lopen.
+- **Eén QR-code in plaats van twee:** de pagina toont altijd de code die bij je keuze past. Bij “Thuis en onderweg” scan je hem één keer, daarna wisselt de telefoon vanzelf tussen wifi en postbus.
+
 ## [5.2.6] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
