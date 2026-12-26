@@ -10,7 +10,6 @@ import collections
 import csv
 import io
 import re
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -55,7 +54,7 @@ def table(rows: list[list[str]]) -> dict[str, set[str]]:
 
 
 def main() -> None:
-    raw = Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else urllib.request.urlopen(URL, timeout=60).read()
+    raw = urllib.request.urlopen(URL, timeout=60).read()
     rows = [r for r in csv.reader(io.StringIO(raw.decode("utf-16"))) if len(r) == 4][1:]
     out = table(rows)
     if len(out) < 5000:
