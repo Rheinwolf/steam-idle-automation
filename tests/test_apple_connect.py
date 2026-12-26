@@ -52,7 +52,7 @@ class FakeApple:
             return 200, json.dumps({"data": {"id": "new"}}).encode()
         if path.startswith("/v1/apps?"):
             return self.ok([{"id": "77", "attributes": {"bundleId": ac.BUNDLE + ".widgets", "name": "x"}},
-                            {"id": "42", "attributes": {"bundleId": ac.BUNDLE, "name": "Idle Remote"}}])
+                            {"id": "42", "attributes": {"bundleId": ac.BUNDLE, "name": "SIA: Remote Control"}}])
         if path.startswith("/v1/builds"):
             if not self.states:
                 return self.ok([])
@@ -219,10 +219,10 @@ class SetupTest(unittest.TestCase):
     def test_app_says_what_it_is(self) -> None:
         import plistlib
         info = plistlib.loads((IOS / "Resources/Info.plist").read_bytes())
-        self.assertEqual(info["CFBundleDisplayName"], "Idle Remote")
+        self.assertEqual(info["CFBundleDisplayName"], "SIA Remote")
         self.assertIs(info["MKSellsDigitalGoods"], False)
         widgets = plistlib.loads((IOS.parent / "Widgets/Info.plist").read_bytes())
-        self.assertEqual(widgets["CFBundleDisplayName"], "Idle Remote")
+        self.assertEqual(widgets["CFBundleDisplayName"], "SIA Remote")
         privacy = plistlib.loads((IOS / "Resources/PrivacyInfo.xcprivacy").read_bytes())
         self.assertIs(privacy["NSPrivacyTracking"], False)
         swift = "\n".join(p.read_text(encoding="utf-8") for p in IOS.rglob("*.swift"))

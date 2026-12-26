@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 2.7.2 | Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN | ✅ |
 | 2.7.3 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
 | 2.7.4 | Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz | ✅ |
+| 2.7.5 | Aplikacja na Androida: powrót do starszej wersji i nowa nazwa | ✅ |
 
 ## Społeczność
 

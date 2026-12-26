@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Je pc's
 pcs_empty	Nog geen pc gekoppeld. Open op je pc Instellingen → Telefoonbediening, zet hem aan en scan de QR-code.
 add_pc	Pc toevoegen
@@ -181,7 +181,7 @@ ios_reset_design	Uiterlijk terugzetten naar aanbevolen
 ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
-ios_app_name	Idle Remote – voor Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Geen officieel product van Valve. Steam is een merk van Valve Corporation.
 ios_what_title	Wat deze app doet
 ios_what_text	Dit is de afstandsbediening voor het gratis programma Steam Idle Automation op je eigen pc. Het programma laat Steam speeltijd tellen zonder dat iemand speelt, kan prestaties ontgrendelen en gratis games ophalen. Deze app toont wat het doet en start of stopt het.
@@ -500,6 +500,29 @@ upd_err_install	Android heeft de update niet geïnstalleerd. %1$s
 upd_iphone	Een iPhone staat niet toe dat een app van de computer zichzelf bijwerkt. Download het bestand op je computer en installeer het zoals de eerste keer, bijvoorbeeld met Sideloadly. Je gekoppelde pc's blijven.
 upd_file	Bestand ophalen
 upd_tell_new	Nieuwe app-versies melden
+back_btn	Terug naar v%1$s …
+back_head	Echt terug van v%1$s naar v%2$s?
+back_looking	v%1$s zoeken op GitHub …
+back_next	Doorgaan
+back_updates	Automatische updates na een downgrade
+back_updates_stay	Uit, maar wel nieuwe versies melden
+back_updates_quiet	Uit, en ook niet naar nieuwe versies zoeken
+back_updates_keep	Laten zoals ze zijn (kan meteen weer de nieuwste halen)
+back_data	Deze oude versie kent nieuwere instellingen misschien niet. Ze kan er een paar negeren, verkeerde waarden tonen of niet goed starten.
+back_swap	De app haalt v%1$s op en vervangt zichzelf ermee. Je gekoppelde pc's, instellingen en berichten blijven. De app sluit daarbij.
+back_note	Daarvoor noteert de app je instellingen. Ga je terug naar v%1$s of nieuwer, dan vult ze aan wat de oude versie kwijtraakte.
+back_gone	Android laat v%1$s deze app niet vervangen: dat kan pas vanaf v%2$s. De app moet eerst verwijderd worden. Dat wist AL haar gegevens op deze telefoon: gekoppelde pc's, instellingen en berichten.
+back_again	Daarna koppel je elke pc opnieuw met zijn QR-code. Op de pc zelf verandert niets: games, speeltijden en instellingen blijven.
+back_climb	v%1$s werkt zichzelf weer bij als je haar apps laat installeren. Wil je erop blijven, zet daar ‘App-updates’ op ‘Uit’.
+back_missing	Op GitHub staat geen afgewerkt Android-bestand van v%1$s.
+back_ready	v%1$s: nog drie stappen
+back_step_file	Het gecontroleerde bestand %1$s staat in de map ‘Downloads’ van deze telefoon. Het blijft daar als de app weg is.
+back_step_web	Je browser haalt het bestand %1$s op. Wacht tot het helemaal binnen is.
+back_step_remove	Verwijder de app met de knop hieronder. Lees eerst stap 3: deze pagina verdwijnt samen met de app.
+back_step_open	Open de bestanden-app van je telefoon, ga naar ‘Downloads’, tik op het bestand en sta de installatie toe. Koppel daarna je pc's opnieuw.
+back_remove	App verwijderen
+back_retry	Opnieuw proberen
+back_done	De app is terug op versie %1$s.
 notify_blocked	Android blokkeert de meldingen van deze app. Sta ze toe in de instellingen van de telefoon.
 live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.

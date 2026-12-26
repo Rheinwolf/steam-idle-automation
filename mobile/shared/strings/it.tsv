@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	I tuoi PC
 pcs_empty	Nessun PC associato. Sul PC apri Impostazioni → Telecomando del telefono, attivalo e scansiona il codice QR.
 add_pc	Aggiungi PC
@@ -181,7 +181,7 @@ ios_reset_design	Ripristina l'aspetto consigliato
 ios_notify_kinds	Di cosa avvisare
 ios_preview	Anteprima
 ios_done	Fine
-ios_app_name	Idle Remote – per Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Non è un prodotto ufficiale di Valve. Steam è un marchio di Valve Corporation.
 ios_what_title	Cosa fa questa app
 ios_what_text	È il telecomando del programma gratuito Steam Idle Automation sul tuo PC. Il programma fa contare a Steam il tempo di gioco senza che nessuno giochi, può sbloccare gli achievement e riscattare giochi gratuiti. Questa app mostra cosa sta facendo e lo avvia o lo ferma.
@@ -500,6 +500,29 @@ upd_err_install	Android non ha installato l'aggiornamento. %1$s
 upd_iphone	Un iPhone non permette a un'app installata dal computer di aggiornarsi da sola. Scarica il file sul computer e installalo come la prima volta, per esempio con Sideloadly. I tuoi PC associati restano.
 upd_file	Scarica il file
 upd_tell_new	Avvisami delle nuove versioni
+back_btn	Torna alla v%1$s …
+back_head	Tornare davvero dalla v%1$s alla v%2$s?
+back_looking	Ricerca della v%1$s su GitHub …
+back_next	Continua
+back_updates	Aggiornamenti automatici dopo un ritorno indietro
+back_updates_stay	Disattivati, ma avvisami delle nuove versioni
+back_updates_quiet	Disattivati, senza cercare nuove versioni
+back_updates_keep	Lasciarli come sono (può tornare subito alla versione nuova)
+back_data	Questa vecchia versione potrebbe non conoscere le impostazioni nuove. Può ignorarne alcune, mostrare valori errati o non avviarsi bene.
+back_swap	L'app scarica la v%1$s e si sostituisce da sola. PC abbinati, impostazioni e messaggi restano. Nel frattempo l'app si chiude.
+back_note	Prima l'app si annota le impostazioni. Quando torni alla v%1$s o successiva, ripristina ciò che la vecchia versione ha perso.
+back_gone	Android non permette alla v%1$s di sostituire questa app: funziona solo dalla v%2$s in poi. Prima l'app va disinstallata. Questo cancella TUTTI i suoi dati su questo telefono: PC abbinati, impostazioni e messaggi.
+back_again	Poi abbini di nuovo ogni PC con il suo codice QR. Sul PC non cambia nulla: giochi, tempi di gioco e impostazioni restano.
+back_climb	La v%1$s si aggiorna di nuovo da sola se le permetti di installare app. Per restarci, imposta lì «Aggiornamenti dell'app» su «Disattivato».
+back_missing	Su GitHub non c'è un file Android finito della v%1$s.
+back_ready	v%1$s: ancora tre passaggi
+back_step_file	Il file verificato %1$s è nella cartella «Download» di questo telefono. Resta lì anche quando l'app non c'è più.
+back_step_web	Il browser sta scaricando il file %1$s. Aspetta che sia completo.
+back_step_remove	Disinstalla l'app con il pulsante qui sotto. Leggi prima il passaggio 3: questa pagina sparisce insieme all'app.
+back_step_open	Apri l'app dei file del telefono, vai in «Download», tocca il file e consenti l'installazione. Poi abbina di nuovo i PC.
+back_remove	Disinstalla l'app
+back_retry	Riprova
+back_done	L'app è tornata alla versione %1$s.
 notify_blocked	Android blocca le notifiche di questa app. Consentile nelle impostazioni del telefono.
 live_update	Avanzamento in diretta
 live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.

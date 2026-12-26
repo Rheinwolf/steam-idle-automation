@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
+import io.github.rheinwolf.steamidle.remote.BuildConfig
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -48,7 +49,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
     companion object {
         @Volatile private var one: Store? = null
         fun of(context: Context): Store = one ?: synchronized(this) {
-            one ?: context.applicationContext.let { Store(it.noBackupFilesDir, ChipLock(), File(it.applicationInfo.dataDir, "shared_prefs/FlutterSecureStorage.xml")) }.also { one = it }
+            one ?: context.applicationContext.let { Store(it.noBackupFilesDir, ChipLock(), File(it.applicationInfo.dataDir, "shared_prefs/FlutterSecureStorage.xml")).apply { runCatching { comeBack(BuildConfig.VERSION_NAME) } } }.also { one = it }
         }
     }
 
@@ -82,6 +83,28 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
 
     @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))
     @Synchronized fun save(p: Prefs) { write("prefs", p.json()); chats.values.forEach { it.tune(p) } }
+
+    /** Last step before the older version [to] starts: write everything down, then keep it from climbing up again. */
+    @Synchronized fun goBack(to: String, own: String) {
+        pcs() // every PC has its own secret now
+        val prefs = prefs()
+        write("back", Back.note(prefs.json(), JSONArray(read("pcs").list("pcs")), to, prefs.updateBack, own, read("back").takeIf { it.length() > 0 }))
+        write("prefs", prefs.copy(updateMode = read("back").text("held")).json())
+    }
+
+    /** The older version this app was sent to, '' = none. */
+    @get:Synchronized val wentBackTo get() = read("back").text("to")
+
+    /** This version or a newer one is here again: fills in what an older one dropped. Also when the way back did not work out. */
+    @Synchronized fun comeBack(own: String): Boolean {
+        val note = read("back")
+        if (note.length() == 0 || !Back.due(note, own)) return false
+        write("prefs", Back.restored(read("prefs"), note))
+        write("pcs", JSONObject().put("pcs", Back.filled(JSONArray(read("pcs").list("pcs")), note.optJSONArray("pcs") ?: JSONArray())))
+        known.remove("back")
+        AtomicFile(File(folder, "back")).delete()
+        return true
+    }
 
     private val chats = HashMap<String, ChatClient>()
 

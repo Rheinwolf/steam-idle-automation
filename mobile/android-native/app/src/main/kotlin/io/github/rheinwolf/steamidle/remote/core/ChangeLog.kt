@@ -1,6 +1,7 @@
 package io.github.rheinwolf.steamidle.remote.core
 
 import android.util.AtomicFile
+import io.github.rheinwolf.steamidle.remote.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -138,7 +139,7 @@ class LogLoader(folder: File, private val fetch: suspend (url: String, tag: Stri
             if (!others && kind != "shared" && kind != "mobile") continue
             for (path in setOf(ChangeLogs.path(kind, language), ChangeLogs.path(kind, "en"))) {
                 val got = try {
-                    fetch("https://raw.githubusercontent.com/$REPO/main/$path", if (path in cache.files) cache.tags[path].orEmpty() else "")
+                    fetch(BuildConfig.LOG_FILES + path, if (path in cache.files) cache.tags[path].orEmpty() else "")
                 } catch (_: IOException) { offline = true; break }
                 if (got.code == 404) { cache.files.remove(path); cache.tags.remove(path); continue } // no translation: the English one
                 if (got.code == 200) { cache.files[path] = String(got.body); cache.tags[path] = got.tag } else if (got.code != 304) offline = true

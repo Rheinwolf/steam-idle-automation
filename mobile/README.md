@@ -1,4 +1,4 @@
-# Steam Idle Remote – the phone apps (Android + iPhone)
+# SIA: Remote Control – the phone apps (Android + iPhone)
 
 Two native apps, one for each phone. Both talk to the PC program through the remote API v1 ([docs/REMOTE_API.md](../docs/REMOTE_API.md)), the same API the built-in web page uses.
 

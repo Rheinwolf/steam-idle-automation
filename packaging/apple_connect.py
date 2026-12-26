@@ -298,11 +298,11 @@ def source(version: str, app_id: str, manifest: str, size: int, developer: str, 
     a, b, c = (int(x) for x in version.split("."))
     icon = f"{SITE}/icon.png"
     return {
-        "name": "Idle Remote", "subtitle": "The remote control for Steam Idle Automation",
+        "name": "SIA: Remote Control", "subtitle": "The remote control for Steam Idle Automation",
         "description": "The iPhone app of the free, open source program Steam Idle Automation. Not an official product of Valve.",
         "iconURL": icon, "website": REPO, "tintColor": "#5AA9FF",
         "apps": [{
-            "name": "Idle Remote – for Steam", "bundleIdentifier": BUNDLE, "marketplaceID": app_id, "developerName": developer,
+            "name": "SIA: Remote Control", "bundleIdentifier": BUNDLE, "marketplaceID": app_id, "developerName": developer,
             "subtitle": "Shows and controls Steam Idle Automation on your PC", "localizedDescription": ABOUT,
             "iconURL": icon, "tintColor": "#5AA9FF", "category": "utilities", "screenshots": shots,
             "versions": [{"version": version, "buildVersion": str(a * 10000 + b * 100 + c), "date": when,
@@ -335,8 +335,8 @@ def site(connect: Connect, version: str, out: Path, developer: str) -> None:
     link = f"https://altstore.io/source/{SITE.removeprefix('https://')}/altstore.json?app={BUNDLE}"
     (out / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-        "<title>Idle Remote</title><body style=\"font:17px system-ui;max-width:34em;margin:3em auto;padding:0 1em\">"
-        '<img src="icon.png" width="96" alt="" style="border-radius:22px"><h1>Idle Remote – for Steam</h1>'
+        "<title>SIA: Remote Control</title><body style=\"font:17px system-ui;max-width:34em;margin:3em auto;padding:0 1em\">"
+        '<img src="icon.png" width="96" alt="" style="border-radius:22px"><h1>SIA: Remote Control</h1>'
         + "".join(f"<p>{p}</p>" for p in ABOUT.split("\n\n"))
         + f'<p><a href="{link}">Add to AltStore PAL</a></p><p>Source address: <code>{SITE}/altstore.json</code></p>'
         + f'<p><a href="{REPO}/blob/main/docs/PRIVACY-iPhone.md">Privacy policy</a> · <a href="{REPO}">Source code</a></p></body></html>\n',

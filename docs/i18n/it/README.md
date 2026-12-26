@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 2.7.2 | Associare un telefono da ovunque, con i dati mobili e con una VPN attiva | ✅ |
 | 2.7.3 | L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque | ✅ |
 | 2.7.4 | Il log sul telefono è dal vivo e lungo quanto vuoi | ✅ |
+| 2.7.5 | App Android: ritorno a una versione precedente, e un nuovo nome | ✅ |
 
 ## Comunità
 

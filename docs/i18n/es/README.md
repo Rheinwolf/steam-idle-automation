@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 2.7.2 | Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa | ✅ |
 | 2.7.3 | El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes | ✅ |
 | 2.7.4 | El registro en el móvil va en directo y es tan largo como quieras | ✅ |
+| 2.7.5 | App de Android: volver a una versión anterior, y un nombre nuevo | ✅ |
 
 ## Comunidad
 

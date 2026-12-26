@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	你的电脑
 pcs_empty	还没有配对的电脑。在电脑上打开“设置 → 手机遥控”,开启后扫描二维码。
 add_pc	添加电脑
@@ -181,7 +181,7 @@ ios_reset_design	将外观重置为推荐值
 ios_notify_kinds	通知内容
 ios_preview	预览
 ios_done	完成
-ios_app_name	Idle Remote – 适用于 Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	非 Valve 官方产品。Steam 是 Valve Corporation 的商标。
 ios_what_title	此应用的功能
 ios_what_text	这是您自己电脑上的免费程序 Steam Idle Automation 的遥控器。该程序会在无人游玩的情况下让 Steam 计算游戏时长，还可以解锁成就、领取免费游戏。此应用显示它正在做什么，并可启动或停止它。
@@ -500,6 +500,29 @@ upd_err_install	Android 未安装此更新。%1$s
 upd_iphone	iPhone 不允许从电脑安装的应用自行更新。请在电脑上下载文件，并像第一次那样安装，例如使用 Sideloadly。已配对的电脑会保留。
 upd_file	获取文件
 upd_tell_new	有新版本时通知我
+back_btn	降级到 v%1$s …
+back_head	确定要从 v%1$s 降级到 v%2$s 吗？
+back_looking	正在 GitHub 上查找 v%1$s …
+back_next	继续
+back_updates	降级后的自动更新
+back_updates_stay	关闭，但仍通知新版本
+back_updates_quiet	关闭，也不查找新版本
+back_updates_keep	保持不变（可能马上又升级回去）
+back_data	这个旧版本可能不认识较新的设置。它可能忽略部分设置、显示错误的数值或无法正常启动。
+back_swap	应用会下载 v%1$s 并用它替换自己。已配对的电脑、设置和消息都会保留。过程中应用会关闭。
+back_note	在此之前，应用会记下你的设置。回到 v%1$s 或更新版本时，会补上旧版本丢掉的内容。
+back_gone	Android 不允许 v%1$s 替换此应用，只有 v%2$s 及以后的版本才可以。必须先卸载应用，这会删除它在这部手机上的【全部】数据：已配对的电脑、设置和消息。
+back_again	之后需要用二维码重新配对每台电脑。电脑上不会有任何变化：游戏、时长和设置都会保留。
+back_climb	如果允许 v%1$s 安装应用，它会再次自动更新。想留在该版本，请在其中把“应用更新”设为“关闭”。
+back_missing	GitHub 上没有 v%1$s 的完整 Android 文件。
+back_ready	v%1$s：还剩三步
+back_step_file	已校验的文件 %1$s 在这部手机的“下载”文件夹中。应用卸载后它仍然在那里。
+back_step_web	浏览器正在下载文件 %1$s。请等待下载完成。
+back_step_remove	用下面的按钮卸载应用。请先阅读第 3 步：此页面会随应用一起消失。
+back_step_open	打开手机的文件应用，进入“下载”，点按该文件并允许安装。然后重新配对你的电脑。
+back_remove	卸载应用
+back_retry	重试
+back_done	应用已回到版本 %1$s。
 notify_blocked	Android 正在阻止此应用的通知。请在手机设置中允许。
 live_update	实时进度
 live_update_hint	游戏运行时，在状态栏和锁屏上显示电脑的进度。

@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [2.7.5] – 2026-12-26
+
+### Añadido – App de Android: volver a una versión anterior, y un nombre nuevo
+- **Volver a una versión anterior:** abre una versión anterior en el registro de cambios de la app de Android y toca el botón para volver. Un aviso dice qué puede salir mal y qué pierdes. «Continuar» queda bloqueado 10 segundos. La app comprueba el archivo de GitHub antes de usarlo.
+- **Desde la v2.7.5 todo se conserva:** estas versiones se sustituyen en ambos sentidos, con tus PC vinculados, ajustes y mensajes. La app anota antes tus ajustes y al volver recupera lo que la versión antigua perdió.
+- **Anteriores a la v2.7.5:** Android solo lo permite tras desinstalar, y eso borra los PC vinculados, ajustes y mensajes del teléfono. La app deja el archivo comprobado en «Descargas» y muestra los tres pasos que faltan. En el PC no cambia nada.
+- **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
+- **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
+
 ## [2.7.4] – 2026-12-26
 
 ### Añadido – El registro en el móvil va en directo y es tan largo como quieras
