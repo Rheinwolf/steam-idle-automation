@@ -525,6 +525,9 @@ class Settings:
     rank_step_rows: int = 5
     rank_clock: str = "seconds"
     rank_titles: bool = True
+    rank_decimals: int = 3
+    rank_split: bool = True
+    rank_live_rate: int = 10
     rank_pace: str = "auto"
     rank_window_days: int = 7
     rank_min_hours: int = 12
@@ -1636,6 +1639,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         old_room = {"limit_watch_action": data.get("limit_watch_action"), limit_watch.ROOM_KEY: False}
     if "mkt_week_default" not in data and data.get("mkt_days") == 30:       # v4.7.6 wrote its default down
         settings.mkt_days = 7
+    if "rank_decimals" not in data and data.get("stats_float_decimals", 2) != 2:     # one setting for both until v5.1.3
+        settings.rank_decimals = data["stats_float_decimals"]
     from .update_auto import mode_from
     settings.update_mode = mode_from(data)      # before v4.2.0: two switches
     if "update_check_every" not in data and "update_check_hours" in data:   # v4.1.4 to v4.1.9: hours only

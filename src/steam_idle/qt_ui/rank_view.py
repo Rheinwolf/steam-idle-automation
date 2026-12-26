@@ -8,7 +8,7 @@ import time
 from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
+from PySide6.QtGui import QColor, QFontDatabase, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -18,7 +18,6 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import rank_hunter as rh
 from ..rank_engine import Views
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
-from ..stats_dashboard import decimals
 from .ach_table import AchTable
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
@@ -202,7 +201,12 @@ class RankCard(SimpleCardWidget):
         self.head.setTextColor(*GREY)
         self.total = TitleLabel("–", self)
         numbers.addWidget(self.head)
+        self.fine = StrongBodyLabel("", self)       # everything below a second, from the fourth decimal on
+        self.fine.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
+        self.fine.setTextColor("#0b7a3b", "#3ddc84")
+        self.fine.hide()
         numbers.addWidget(self.total)
+        numbers.addWidget(self.fine)
         numbers.addStretch(1)
         middle.addLayout(numbers, 0)
         right = QVBoxLayout()
@@ -241,6 +245,8 @@ class RankCard(SimpleCardWidget):
 
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)
+        self.fast = QTimer(self)                    # only for the split total, only while something runs
+        self.fast.timeout.connect(self._count_total)
 
     def _note(self, lay) -> CaptionLabel:
         label = CaptionLabel("", self)
@@ -264,6 +270,7 @@ class RankCard(SimpleCardWidget):
     def hideEvent(self, e) -> None:  # noqa: N802
         super().hideEvent(e)
         self.timer.stop()
+        self.fast.stop()
 
     def refresh(self) -> None:
         if self._loading:
@@ -312,8 +319,13 @@ class RankCard(SimpleCardWidget):
 
     def _count(self, seconds: float) -> None:
         r, total = self.report, live_total(self.report, self._running, seconds)
-        self.words.decimals = decimals(self.win.settings)
-        self.total.setText(self.hours(total, self.words.decimals))
+        opts = rh.options_from(self.win.settings)
+        self.words.decimals, self.words.split = opts["rank_decimals"], opts["rank_split"]
+        self._count_total(seconds)
+        if self.fine.text() and self._running and self.isVisible():
+            self.fast.start(1000 // opts["rank_live_rate"])
+        else:
+            self.fast.stop()
         if self.views is not None:
             self.on_total(live_total(self.views.all.report, self.views.all.running, seconds))
             if self.win.settings.rank_table:
@@ -325,6 +337,11 @@ class RankCard(SimpleCardWidget):
         self.way.set(*self.words.way(r, total))
         if total >= step.goal.hours:
             self.refresh()
+
+    def _count_total(self, seconds: Optional[float] = None) -> None:
+        big, small = self.words.total(self.report, self._running, time.monotonic() - self._read_at if seconds is None else seconds)
+        self.total.setText(big)
+        self._say(self.fine, small)
 
     def show_views(self, views: Views) -> None:
         name = self.win.settings.rank_view

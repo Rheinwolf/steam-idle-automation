@@ -172,7 +172,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
               "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
     "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
   },
-  "rank": {"total_hours": 18420.433333, "decimals": 2,                      // 5.1.1: more digits, and how many of them the PC shows (0 to 6)
+  "rank": {"total_hours": 18420.433333, "decimals": 3, "split": true, "rate": 10,      // 5.1.4: 0 to 20 decimals, split into units, so often a second (5.1.1: 0 to 6)
            "running": 32, "games": 1249,                                    // 4.8.7
            "title": 3, "per_day": 768.0, "source": "measured", "reached": 18000, "limit": null,
            "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
@@ -186,7 +186,8 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
 ```
 
 Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank`, `rank.paid` and `rank.known` alike. Show it with
-`decimals` places, the setting of the PC program (missing before 5.1.1: 2). Ask again
+`decimals` places, the setting of the PC program (missing before 5.1.1: 2; up to 20 since 5.1.4, an older app shows 6 at most). With `split`, four or more are
+shown as hours, minutes, seconds, ms, µs, ns, ps, fs, as (rules: `tests/fixtures/shared/rank_digits.json`), `rate` times a second. Ask again
 once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
 <https://steamladder.com/> (a condition of their API).
 
