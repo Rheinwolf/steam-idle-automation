@@ -13,7 +13,7 @@ struct HomeView: View {
             VStack(spacing: d.spacing) {
                 ConnBanner(conn: model.conn, road: model.roadError)
                 if let st = model.status {
-                    if let net = st.net, let text = net.card() { NetCard(net: net, text: text) }
+                    if let net = st.net, let text = net.card(read: net.report.map { model.isRead($0) } ?? false) { NetCard(net: net, text: text) }
                     if let b = st.boom { BoomNews(boom: b) }
                     Hero(status: st)
                     // v4.4.6: only while the PC is signed out; else it waits on the page of Free Packages

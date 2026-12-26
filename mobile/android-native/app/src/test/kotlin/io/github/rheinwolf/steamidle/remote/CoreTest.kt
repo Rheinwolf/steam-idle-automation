@@ -1,5 +1,11 @@
 package io.github.rheinwolf.steamidle.remote
 
+import io.github.rheinwolf.steamidle.remote.ui.countryName
+import io.github.rheinwolf.steamidle.remote.ui.outageLine
+import io.github.rheinwolf.steamidle.remote.core.Address
+import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.B64
 import io.github.rheinwolf.steamidle.remote.core.Boom
@@ -382,6 +388,33 @@ class CoreTest {
         assertNull(netCard(n, 1821 + 86_400)) // after a day the first page is quiet again
         assertEquals("Seit 2 h 5 min kein Internet. Die Spiele laufen weiter.", netCard(n.copy(state = "offline", seconds = 7530)))
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netSeen = mapOf("a" to 7L)).json()).netSeen)
+        // v5.2.3: marked as read, so it is gone; the next outage is not
+        assertNull(netCard(n, 1900, read = true))
+        assertEquals("Der PC war offline. Vergleich mit Steam läuft …", netCard(n.copy(state = "checking"), 1900, read = true))
+        assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netRead = mapOf("a" to 7L), netIpAsk = false).json()).netRead)
+        assertTrue(Prefs.of(JSONObject()).run { netIpAsk && netIpShare } && !Prefs.of(Prefs(netIpShare = false).json()).netIpShare)
+    }
+
+    /** v5.2.3: the same rules as `own_addresses.py`. */
+    @Test fun addressesOfThisPhone() {
+        val names = mapOf("wlan0" to "wifi", "rmnet_data1" to "mobile", "ccmni0" to "mobile", "tun0" to "vpn", "ap0" to "wifi", "eth0" to "lan", "rndis0" to "other")
+        for ((name, kind) in names) assertEquals(name, kind, Addresses.kind(name, "10.2.0.2"))
+        assertEquals("tailscale", Addresses.kind("tun1", "100.70.1.2")); assertEquals("mobile", Addresses.kind("rmnet_data0", "100.70.1.2"))
+        val found = listOf(Address("10.2.0.2", "vpn", "tun0"), Address("2a01::1", "mobile", "rmnet1"), Address("2a01::2", "mobile", "rmnet1"), Address("192.0.0.4", "mobile", "rmnet1"),
+            Address("2a01::9", "mobile", "rmnet0"), Address("2a01::8", "vpn", "ipsec1"), Address("192.168.1.7", "wifi", "wlan0"), Address("2a02::1", "wifi", "wlan0"), Address("192.0.0.2", "other", "x"))
+        assertEquals(listOf("192.168.1.7", "2a01::1", "10.2.0.2", "192.0.0.2"), Addresses.tidy(found).map { it.ip })
+        assertEquals(PublicAddress("185.1.2.3", "CH"), Addresses.trace("fl=1\nip=185.1.2.3\nts=1\nloc=CH\n"))
+        assertEquals("", Addresses.trace("ip=2a01::5\nloc=XX")!!.country); assertNull(Addresses.trace("<html>ip=1")); assertNull(Addresses.trace("ip=<b>"))
+        assertEquals("Schweiz", countryName("CH")); assertEquals("", countryName(""))
+        val said = Addresses.letter(listOf(Address("10.2.0.2", "vpn", "tun0")), null)
+        assertEquals("""{"do":"addresses","addresses":[{"ip":"10.2.0.2","kind":"vpn"}],"public":"","country":""}""", said.toString())
+    }
+
+    @Test fun whatThePcSaysAboutItsInternet() {
+        val b = NetBook(JSONObject("""{"ok":true,"pc":{"name":"PC","addresses":[{"ip":"192.168.1.5","kind":"lan","net":"Ethernet"},{}],"public_on":true,"public":null},
+            "history":{"keep":true,"total":2,"seconds":880,"longest":820,"outages":[{"start":2000,"end":2060,"seconds":60,"verdict":""},{"start":100,"end":920,"seconds":820,"verdict":"good"},{"start":1,"verdict":"new"}]}}"""))
+        assertEquals(listOf(Address("192.168.1.5", "lan", "Ethernet")), b.addresses); assertNull(b.public); assertTrue(b.asks && b.keep)
+        assertEquals(listOf("1 min", "13 min · alles angekommen", "0 s"), b.outages.map(::outageLine))
     }
 
     /** v5.1.5: the personnel file of the PC. */

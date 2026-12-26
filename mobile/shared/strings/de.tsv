@@ -648,6 +648,36 @@ net_li_free	Free Packages hat gewartet und macht weiter
 net_close	Alles klar
 net_checking	Der PC war offline. Vergleich mit Steam läuft …
 net_title	Internet-Ausfall
+net_group	Internet und IP-Adressen
+net_read	Als gelesen markieren
+net_hist	Bisherige Ausfälle
+net_hist_none	Noch kein Ausfall aufgeschrieben.
+net_hist_count	Ausfälle
+net_hist_total	Zusammen offline
+net_hist_long	Längster Ausfall
+net_hist_off	Der PC schreibt gerade nichts auf. Der Schalter steht im PC-Programm in den Einstellungen unter Cache.
+net_hist_all	Alle zeigen
+net_res_good	alles angekommen
+net_res_partly	etwas hat gefehlt
+net_res_unsure	nicht nachprüfbar
+net_res_checking	wird noch verglichen
+net_ip_title	IP-Adressen
+net_ip_pc	PC
+net_ip_phone	Dieses Handy
+net_ip_wifi	WLAN
+net_ip_lan	Netzwerkkabel
+net_ip_home	Heimnetz
+net_ip_mobile	Mobilfunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Anderer Adapter
+net_ip_public	Im Internet
+net_ip_hint	„Im Internet“ ist die Adresse, die Webseiten sehen. Mit einem VPN gehört sie dem VPN-Server und nicht dem eigenen Anschluss. Die anderen Adressen gelten nur im eigenen Netz. Antippen kopiert eine Adresse.
+net_ip_none	nicht gefunden
+net_ip_copied	Adresse kopiert
+net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
+net_ip_share	Adressen dieses Handys am PC zeigen
+net_old_pc	Dafür braucht das PC-Programm v5.2.3 oder neuer.
 boom_name	Selbstzerstörungsmodus
 boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
 boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.

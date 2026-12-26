@@ -106,6 +106,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.
 
+### Internetstoringen afvinken, later terugkijken en alle IP-adressen zien (5.2.3)
+
+- **Afgevinkt is weg:** de melding over een storing heeft een knop “Markeren als gelezen”. Daarna verdwijnt ze uit het overzicht, op de pc en op elke telefoon. Eerst bleef ze een hele dag staan.
+- **Geschiedenis van de storingen:** de pc schrijft op wanneer het internet weg was, hoelang, en of daarna alles bij Steam aankwam. Pc en telefoon tonen het onder “Internet en IP-adressen”, met het aantal, de totale duur en de langste. Hoelang het bewaard blijft, of korte storingen meetellen en of er iets wordt opgeslagen, bepaal jij (*Instellingen → Cache*).
+- **Welk apparaat heeft welk IP:** dezelfde pagina noemt de adressen van de pc en van je telefoons: thuisnetwerk, mobiel netwerk, VPN en het adres dat het internet ziet, met het land. Tikken kopieert. Het adres op het internet komt van Cloudflare; dat kan uit.
+- **Cloudflare blijft Cloudflare:** de telefoon-app zei soms “thuisnetwerk” terwijl ze via Cloudflare verbonden was. Ze hield “nog niet bekend” voor “thuis”. Nu toont ze de weg die het laatste antwoord echt nam, en niets zolang er geen was.
+
 ## De Android-app werkt zichzelf bij (4.9.0)
 
 - **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.

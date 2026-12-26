@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.2.3] – 2026-12-26
+
+### Dodano – Odhaczanie awarii internetu, ich historia i wszystkie adresy IP
+- **Odhaczone znaczy znika:** komunikat o awarii ma przycisk „Oznacz jako przeczytane”. Potem znika z przeglądu, na komputerze i na każdym telefonie. Wcześniej wisiał przez cały dzień.
+- **Historia awarii:** komputer zapisuje, kiedy nie było internetu, jak długo i czy potem wszystko dotarło do Steam. Komputer i telefon pokazują to w „Internet i adresy IP”, z liczbą, łącznym czasem i najdłuższą awarią. Jak długo ją trzymać, czy liczyć krótkie awarie i czy w ogóle zapisywać, decydujesz ty (*Ustawienia → Pamięć podręczna*).
+- **Które urządzenie ma jaki adres IP:** ta sama strona podaje adresy komputera i telefonów: sieć domowa, sieć komórkowa, VPN i adres widoczny w internecie wraz z krajem. Dotknięcie kopiuje. Adres w internecie podaje Cloudflare; można to wyłączyć.
+
+### Naprawiono – Aplikacja na telefon: Pokazywana jest właściwa droga
+- **Cloudflare pozostaje Cloudflare:** aplikacja na telefonie pokazywała czasem „sieć domowa”, choć była połączona przez Cloudflare. Brała „jeszcze nieznane” za „w domu”. Teraz pokazuje drogę, którą naprawdę przyszła ostatnia odpowiedź, a dopóki żadnej nie było, nie pokazuje nic.
+
 ## [5.2.1] – 2026-12-26
 
 ### Naprawiono – Aplikacja na telefon: Dziennik nie urywa się już podczas wczytywania

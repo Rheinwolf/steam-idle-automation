@@ -648,6 +648,36 @@ net_li_free	Free Packages a attendu et continue
 net_close	D'accord
 net_checking	Le PC était hors ligne. Comparaison avec Steam…
 net_title	Panne d'internet
+net_group	Internet et adresses IP
+net_read	Marquer comme lu
+net_hist	Coupures passées
+net_hist_none	Aucune coupure notée pour l'instant.
+net_hist_count	Coupures
+net_hist_total	Hors ligne au total
+net_hist_long	La plus longue
+net_hist_off	Le PC ne note rien pour l'instant. L'interrupteur se trouve dans les réglages du programme PC, sous Cache.
+net_hist_all	Tout afficher
+net_res_good	tout est arrivé
+net_res_partly	il manquait quelque chose
+net_res_unsure	invérifiable
+net_res_checking	comparaison en cours
+net_ip_title	Adresses IP
+net_ip_pc	PC
+net_ip_phone	Ce téléphone
+net_ip_wifi	Wi-Fi
+net_ip_lan	Câble réseau
+net_ip_home	Réseau domestique
+net_ip_mobile	Réseau mobile
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Autre adaptateur
+net_ip_public	Sur internet
+net_ip_hint	« Sur internet » est l'adresse que voient les sites web. Avec un VPN, elle appartient au serveur VPN et non à la connexion personnelle. Les autres adresses n'existent que dans le réseau local. Toucher une adresse la copie.
+net_ip_none	introuvable
+net_ip_copied	Adresse copiée
+net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
+net_ip_share	Afficher les adresses de ce téléphone sur le PC
+net_old_pc	Le programme PC doit être en v5.2.3 ou plus récent.
 boom_name	Mode autodestruction
 boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
 boom_text	Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer.

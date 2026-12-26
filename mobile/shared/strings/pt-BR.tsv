@@ -648,6 +648,36 @@ net_li_free	O Free Packages esperou e continua
 net_close	Entendi
 net_checking	O PC ficou offline. Comparando com a Steam…
 net_title	Queda da internet
+net_group	Internet e endereços IP
+net_read	Marcar como lido
+net_hist	Quedas anteriores
+net_hist_none	Nenhuma queda anotada ainda.
+net_hist_count	Quedas
+net_hist_total	Offline no total
+net_hist_long	A mais longa
+net_hist_off	O PC não está anotando nada agora. A opção fica nas configurações do programa do PC, em Cache.
+net_hist_all	Mostrar tudo
+net_res_good	tudo chegou
+net_res_partly	faltou algo
+net_res_unsure	não deu para verificar
+net_res_checking	ainda comparando
+net_ip_title	Endereços IP
+net_ip_pc	PC
+net_ip_phone	Este celular
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cabo de rede
+net_ip_home	Rede doméstica
+net_ip_mobile	Rede móvel
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Outro adaptador
+net_ip_public	Na internet
+net_ip_hint	"Na internet" é o endereço que os sites veem. Com uma VPN, ele pertence ao servidor da VPN e não à própria conexão. Os outros endereços só valem na própria rede. Tocar em um endereço copia.
+net_ip_none	não encontrado
+net_ip_copied	Endereço copiado
+net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
+net_ip_share	Mostrar os endereços deste celular no PC
+net_old_pc	Para isso, o programa do PC precisa da v5.2.3 ou mais nova.
 boom_name	Modo autodestruição
 boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
 boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.

@@ -648,6 +648,36 @@ net_li_free	Free Packages esperó y continúa
 net_close	Entendido
 net_checking	El PC estuvo sin conexión. Comparando con Steam…
 net_title	Corte de internet
+net_group	Internet y direcciones IP
+net_read	Marcar como leído
+net_hist	Cortes anteriores
+net_hist_none	Todavía no hay cortes anotados.
+net_hist_count	Cortes
+net_hist_total	Sin conexión en total
+net_hist_long	El más largo
+net_hist_off	El PC no anota nada ahora mismo. El interruptor está en los ajustes del programa del PC, en Caché.
+net_hist_all	Mostrar todo
+net_res_good	llegó todo
+net_res_partly	faltó algo
+net_res_unsure	no se pudo comprobar
+net_res_checking	aún se está comparando
+net_ip_title	Direcciones IP
+net_ip_pc	PC
+net_ip_phone	Este móvil
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cable de red
+net_ip_home	Red doméstica
+net_ip_mobile	Datos móviles
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Otro adaptador
+net_ip_public	En internet
+net_ip_hint	«En internet» es la dirección que ven las páginas web. Con una VPN pertenece al servidor VPN y no a la conexión propia. Las demás direcciones solo valen en la red propia. Al tocar una dirección se copia.
+net_ip_none	no encontrada
+net_ip_copied	Dirección copiada
+net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
+net_ip_share	Mostrar las direcciones de este móvil en el PC
+net_old_pc	Para esto el programa del PC necesita la v5.2.3 o posterior.
 boom_name	Modo autodestrucción
 boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
 boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.

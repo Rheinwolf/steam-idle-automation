@@ -903,5 +903,51 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(model.board?.id, 7) // by hand it opens again
         let p = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
         XCTAssertEqual(p.netSeen, ["a": 7])
+        // v5.2.3: marked as read, so it is gone; a new outage is not
+        model.pcs = [PC(id: "a", host: "192.168.1.5", port: 1, token: "", name: "PC")]
+        model.markRead(r)
+        XCTAssertNil(model.board); XCTAssertTrue(model.isRead(r)); XCTAssertEqual(model.prefs.netRead, ["a": 7])
+        XCTAssertNil(net.card(now: 1900, read: true))
+        var design = model.prefs; design.netIpShare = false; design.resetDesign()
+        XCTAssertEqual(design.netRead, ["a": 7]); XCTAssertFalse(design.netIpShare); XCTAssertTrue(design.netIpAsk)
+    }
+
+    // v5.2.3: the same rules as in `own_addresses.py` and `Addresses.kt`
+    func testAddressesOfThisPhone() async throws {
+        for (name, kind) in [("en0", "wifi"), ("en2", "lan"), ("pdp_ip0", "mobile"), ("utun4", "vpn"), ("ipsec0", "vpn"), ("bridge100", "other")] {
+            XCTAssertEqual(Addresses.kind(name, "10.2.0.2"), kind, name)
+        }
+        XCTAssertEqual(Addresses.kind("utun3", "100.70.1.2"), "tailscale"); XCTAssertEqual(Addresses.kind("pdp_ip0", "100.70.1.2"), "mobile")
+        let found = [("10.2.0.2", "vpn", "utun4"), ("2a01::1", "mobile", "pdp_ip1"), ("2a01::2", "mobile", "pdp_ip1"), ("192.0.0.4", "mobile", "pdp_ip1"), ("2a01::9", "mobile", "pdp_ip0"),
+                     ("2a01::8", "vpn", "ipsec1"), ("192.168.1.7", "wifi", "en0"), ("2a02::1", "wifi", "en0"), ("192.0.0.2", "other", "x")].map { Address(ip: $0.0, kind: $0.1, net: $0.2) }
+        XCTAssertEqual(Addresses.tidy(found).map(\.ip), ["192.168.1.7", "2a01::1", "10.2.0.2", "192.0.0.2"])
+        XCTAssertEqual(["127.0.0.1", "::1", "fe80::1", "169.254.3.4", "", "10.0.0.1", "2a01::1"].map(Addresses.useful), [false, false, false, false, false, true, true])
+        XCTAssertEqual(Addresses.read("fl=1\nip=185.1.2.3\nts=1\nloc=CH\n"), PublicAddress(ip: "185.1.2.3", country: "CH"))
+        XCTAssertEqual(Addresses.read("ip=2a01::5\nloc=XX")?.country, ""); XCTAssertNil(Addresses.read("<html>ip=1")); XCTAssertNil(Addresses.read("ip=<b>"))
+        L10n.setUp(preferred: ["de"])
+        XCTAssertEqual(PublicAddress(ip: "1.1.1.1", country: "CH").countryName, "Schweiz")
+        L10n.setUp(preferred: ["en"])
+        XCTAssertEqual(J.ml(Addresses.letter([found[0]], nil)["addresses"]).map { J.s($0["kind"]) }, ["vpn"])
+        let book = try await API(pc: Demo.pc()).net(limit: 2)
+        XCTAssertEqual(book.outages.map(\.verdict), ["unsure", ""]); XCTAssertEqual(book.total, 6); XCTAssertEqual(book.addresses.map(\.kind), ["lan"]); XCTAssertNotNil(book.seen)
+        XCTAssertEqual(Route(url: Route.internet.url), .internet)
+    }
+
+    // v5.2.3: a doubt about the next call must not turn "Cloudflare" into "home network"
+    func testWayOfTheLastAnswer() throws {
+        let roads = Roads.shared, before = roads.mode
+        defer { roads.mode = before; roads.forgetAnswers() }
+        roads.mode = "auto"; roads.forgetAnswers()
+        var pc = PC(id: "w", host: "192.168.1.5", port: 1, token: "", name: "PC")
+        XCTAssertEqual(roads.last(pc), false) // no letter box: there is only the direct way
+        pc.secret = "way-test"; pc.relay = RelayWay(url: "https://box.example", access: "a", key: "k")
+        XCTAssertNil(roads.last(pc)) // nothing arrived yet: say nothing instead of guessing
+        roads.arrived(pc.sign, far: true); roads.set(pc.sign, far: true)
+        roads.set(pc.sign, far: nil) // another call failed
+        XCTAssertNil(roads.way(pc.sign)); XCTAssertEqual(roads.last(pc), true)
+        roads.arrived(pc.sign, far: false)
+        XCTAssertEqual(roads.last(pc), false)
+        roads.mode = "only"; XCTAssertEqual(roads.last(pc), true)
+        roads.mode = "home"; XCTAssertEqual(roads.last(pc), false)
     }
 }

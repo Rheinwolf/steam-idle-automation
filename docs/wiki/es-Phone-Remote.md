@@ -106,6 +106,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
 
+### Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP (5.2.3)
+
+- **Marcado, y desaparece:** el aviso sobre un corte tiene un botón «Marcar como leído». Después desaparece del resumen, en el PC y en cada móvil. Antes se quedaba un día entero.
+- **Historial de los cortes:** el PC anota cuándo faltó internet, cuánto tiempo y si después llegó todo a Steam. El PC y el móvil lo muestran en «Internet y direcciones IP», con la cantidad, el tiempo total y el más largo. Tú decides cuánto se guarda, si cuentan los cortes breves y si se anota algo (*Ajustes → Caché*).
+- **Qué dispositivo tiene qué IP:** la misma página muestra las direcciones del PC y de tus móviles: red doméstica, red móvil, VPN y la dirección que ve internet, con su país. Un toque la copia. La dirección en internet viene de Cloudflare; se puede desactivar.
+- **Cloudflare sigue siendo Cloudflare:** la app del móvil decía a veces «red doméstica» aunque estaba conectada por Cloudflare. Tomaba «aún no se sabe» por «en casa». Ahora muestra la vía que tomó de verdad la última respuesta, y nada mientras no haya ninguna.
+
 ## La app de Android se actualiza sola (4.9.0)
 
 - **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.

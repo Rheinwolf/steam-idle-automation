@@ -82,6 +82,7 @@ class Api(
         private const val WAY_FOR = 60_000L
         private const val SEARCH_PAUSE = 60_000L
         private val ways = ConcurrentHashMap<String, Way>()
+        private val came = ConcurrentHashMap<String, Boolean>() // the way the last answer really took; a doubt about the next one does not change it
         private val looking = ConcurrentHashMap.newKeySet<String>()
         private val clocks = ConcurrentHashMap<String, Long>()
         private val oldPcs = ConcurrentHashMap.newKeySet<String>() // no one-time codes: they get the pairing code
@@ -90,15 +91,16 @@ class Api(
         private val beside = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val http = OkHttpClient.Builder().retryOnConnectionFailure(false).connectTimeout(6, TimeUnit.SECONDS).build()
 
-        /** true = through the mailbox, false = directly, null = not known yet */
+        /** How the last answer came: true = through the mailbox, false = directly, null = there was none yet */
         fun wayOf(pc: Pc): Boolean? = when {
-            pc.relay == null || pc.sign.isEmpty() || roadMode == "home" -> null
+            pc.relay == null || pc.sign.isEmpty() || roadMode == "home" -> false
             roadMode == "only" -> true
-            else -> ways[pc.sign]?.far
+            else -> came[pc.sign]
         }
 
         /** The phone may be in another network now: look again. */
         fun forgetWays() = ways.clear()
+        internal fun forgetAnswers() = came.clear()
 
         /** Looks at the PC's certificate, only for showing it to the user before pairing. */
         suspend fun probe(host: String, port: Int): String {
@@ -177,6 +179,11 @@ class Api(
     suspend fun steamLogin() = LoginInfo(call("GET", "steam_login"))
     suspend fun road(): RelayWay? = RelayWay.of(call("GET", "relay"))
     suspend fun pairingSecret() = call("GET", "pairing").text("secret")
+    /** The PC's addresses and its outages, the newest [limit] of them (PC v5.2.3+). */
+    suspend fun net(limit: Int) = NetBook(call("GET", "net", mapOf("limit" to "$limit")))
+    /** The report about an outage was read here. */
+    suspend fun readNet(id: Long) { call("POST", "net", body = JSONObject().put("do", "read").put("id", id)) }
+    suspend fun sendAddresses(body: JSONObject) { call("POST", "net", body = body) }
     suspend fun pings(since: Long, limit: Int = 200) = PingHistory(call("GET", "pings", mapOf("since" to "$since", "limit" to "$limit")))
     /** All paired phones and the shared code (null while nobody uses it); only an admin phone gets them. */
     suspend fun phones(): Pair<List<Paired>, Paired?> = call("GET", "phones").let { j -> j.list("phones").map(::Paired) to Paired(j.obj("shared")).takeIf { it.seen > 0 } }
@@ -218,7 +225,7 @@ class Api(
     }
 
     /** The next call goes through the mailbox. */
-    val far get() = wayOf(pc) == true
+    val far get() = pc.relay != null && secret.isNotEmpty() && roadMode != "home" && (roadMode == "only" || ways[secret]?.far == true)
 
     // ---- which way ----
     private fun fresh(w: Way?) = w != null && w.until > System.currentTimeMillis()
@@ -251,7 +258,7 @@ class Api(
             if (e !is Offline && e !is WrongCert) throw e
             ways.remove(secret)
             if (method != "GET") throw e
-            far()
+            far().also { remember(true) }
         }
     }
 
@@ -310,6 +317,7 @@ class Api(
         }
         if (code == 401 && json.optBoolean("signed_out")) signedOut()
         if (code == 401 || code == 408) throw RoadError("key")
+        came[secret] = true
         return checked(code, json)
     }
 
@@ -420,6 +428,7 @@ class Api(
         }
         val json = withContext(Dispatchers.Default) { runCatching { JSONObject(String(got.body)) }.getOrElse { JSONObject() } }
         if (got.code == 401) throw WrongCode(json.num("time")?.toLong(), json.optBoolean("otp", true), json.optBoolean("signed_out"))
+        came[secret] = false
         return checked(got.code, json)
     }
 }

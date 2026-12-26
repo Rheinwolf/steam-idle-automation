@@ -17,6 +17,7 @@
 | `store_pictures.db` (4.5.7) | 游戏图片 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 游戏列表, Steam 家庭, 愿望单, 库存, 市场价格, 交换机器人的库存, 模组最新版本 |
 | `ping_history` / `steam_cache.db` (4.7.2) | Ping 历史. 手机和电脑互相回应所用的时间。手机应用会显示它。它只存在于此：“刷新”不会改变任何内容，删除后无法恢复。 |
+| `net_history` / `steam_cache.db` (5.2.3) | 互联网中断：开始、结束、时长以及与 Steam 比对的结果。只保存在这里，因此删除后无法恢复。 |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |
@@ -71,6 +72,7 @@
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
 - 外出时的手机遥控（4.5.9，仅在你设置后）：封好的消息经过你自己的 Cloudflare 账户。Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
+- 网络和 IP 地址 (5.2.3): 向 Cloudflare 询问这台电脑来自哪个地址，仅在有人在电脑或手机上查看概览时进行。不会发送其他内容。
 - 通知 – 直接来自手机应用 (4.7.5): 通知为可选项。应用会自行向您的电脑询问新消息。只有当您把 Apple 推送密钥放入自己的 Cloudflare 信箱时，该信箱才会保存此 iPhone 的推送地址，并由 Apple 送达一条不含游戏名称的简短通用消息。独立应用 ntfy 是另一种方式，适用其规则。
 - 消息 (4.9.6): 每条消息都在发送设备上加封，只能在接收设备上打开（采用 X25519 和 AES-256 的 HPKE，并以 Ed25519 签名）。Cloudflare 无法读取，两部手机之间的电脑也无法读取。 电脑能看到谁在何时给谁发消息以及大致的长度。Cloudflare 只能看到有东西经过。
 - 发送到 Discord、Telegram、Home Assistant 或自己地址的消息（4.9.8，仅在你设置后）：消息直接从你的电脑发出。Discord 和 Telegram 可以读取内容并看到你的 IP 地址。可以不包含游戏名称。

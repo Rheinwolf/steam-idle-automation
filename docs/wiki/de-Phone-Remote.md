@@ -106,6 +106,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
 
+### Internet-Ausfälle abhaken, später nachsehen und alle IP-Adressen sehen (5.2.3)
+
+- **Abgehakt heißt weg:** Die Meldung über einen Ausfall hat einen Knopf „Als gelesen markieren“. Danach verschwindet sie aus der Übersicht, am PC und auf jedem Handy. Vorher blieb sie einen ganzen Tag stehen.
+- **Verlauf der Ausfälle:** Der PC schreibt auf, wann das Internet weg war, wie lange und ob danach bei Steam alles angekommen ist. PC und Handy zeigen das unter „Internet und IP-Adressen“, mit Anzahl, Gesamtdauer und dem längsten Ausfall. Wie lange er aufbewahrt wird, ob kurze Ausfälle zählen und ob überhaupt etwas gespeichert wird, bestimmst du (*Einstellungen → Cache*).
+- **Welches Gerät hat welche IP:** Dieselbe Seite nennt die Adressen des PCs und deiner Handys: Heimnetz, Mobilfunk, VPN und die Adresse, die das Internet sieht, mit Land. Antippen kopiert. Die Adresse im Internet kommt von Cloudflare; das lässt sich abschalten.
+- **Cloudflare bleibt Cloudflare:** Die Handy-App zeigte manchmal „Heimnetz“, obwohl sie über Cloudflare verbunden war. Sie hielt „noch nicht bekannt“ für „zu Hause“. Jetzt zeigt sie den Weg, den die letzte Antwort wirklich genommen hat, und gar nichts, solange es noch keine gab.
+
 ## Die Android-App aktualisiert sich selbst (4.9.0)
 
 - **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.

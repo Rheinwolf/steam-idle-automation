@@ -124,6 +124,12 @@ O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quand
 - **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.
 - **Alarme falso eliminado:** Durante uma queda, o aplicativo confundia a própria conexão de teste com um jogo iniciado por você (“Spacewar”) e reiniciava outro jogo a cada minuto.
 
+### Marcar as quedas da internet, consultá-las depois e ver todos os endereços IP (5.2.3)
+
+- **Marcou, sumiu:** o aviso de uma queda tem um botão “Marcar como lido”. Depois ele some da visão geral, no PC e em cada celular. Antes ficava lá um dia inteiro.
+- **Histórico das quedas:** o PC anota quando a internet caiu, por quanto tempo e se depois tudo chegou ao Steam. PC e celular mostram isso em “Internet e endereços IP”, com a quantidade, o tempo total e a mais longa. Você decide por quanto tempo guardar, se quedas curtas contam e se algo é gravado (*Configurações → Cache*).
+- **Qual aparelho tem qual IP:** a mesma página lista os endereços do PC e dos seus celulares: rede doméstica, rede móvel, VPN e o endereço que a internet vê, com o país. Um toque copia. O endereço na internet vem da Cloudflare; dá para desligar.
+
 ## Proteção
 
 - **Proteção de reembolso** (3.0.6): jogos comprados há menos de 14 dias **e** jogados menos de 2 horas não são tocados, para você nunca perder o direito ao reembolso.

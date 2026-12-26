@@ -17,6 +17,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `store_pictures.db` (4.5.7) | Imagens dos jogos (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Lista de jogos, Família Steam, Lista de desejos, Inventário, Preços do mercado, Estoque do bot de trocas, Versões mais novas dos mods |
 | `ping_history` / `steam_cache.db` (4.7.2) | Histórico de pings. Quanto tempo o celular e o PC levaram para responder um ao outro. O app do celular mostra isso. Só existe aqui: "Atualizar" não muda nada, e apagar é definitivo. |
+| `net_history` / `steam_cache.db` (5.2.3) | Quedas da internet: início, fim, duração e o resultado da comparação com o Steam. Só existem aqui, portanto apagar é definitivo. |
 | `store_pictures.db` (4.1.7) | Imagens de toda a loja Steam, só se você as ligou |
 | `family.json` (4.1.2) | Família Steam: membros, jogos compartilhados, últimas partidas |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Registro de alterações, carregado do GitHub |
@@ -71,6 +72,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
 - Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
+- Internet e endereços IP (5.2.3): Pergunta à Cloudflare de qual endereço este PC vem, só quando alguém olha o resumo no PC ou no celular. Nada mais é enviado.
 - Notificações – direto do app do celular (4.7.5): As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
 - Mensageiro (4.9.6): Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
 - Avisos no Discord, Telegram, Home Assistant ou em um endereço seu (4.9.8, só se você configurar): a mensagem sai direto do seu PC. O Discord e o Telegram podem lê-la e veem seu endereço IP. Os nomes dos jogos podem ser omitidos.

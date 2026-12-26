@@ -648,6 +648,36 @@ net_li_free	Free Packages ha aspettato e continua
 net_close	Va bene
 net_checking	Il PC era offline. Confronto con Steam…
 net_title	Internet assente
+net_group	Internet e indirizzi IP
+net_read	Segna come letto
+net_hist	Interruzioni passate
+net_hist_none	Nessuna interruzione annotata finora.
+net_hist_count	Interruzioni
+net_hist_total	Offline in totale
+net_hist_long	La più lunga
+net_hist_off	Al momento il PC non annota nulla. L'interruttore è nelle impostazioni del programma per PC, alla voce Cache.
+net_hist_all	Mostra tutto
+net_res_good	è arrivato tutto
+net_res_partly	mancava qualcosa
+net_res_unsure	non verificabile
+net_res_checking	confronto in corso
+net_ip_title	Indirizzi IP
+net_ip_pc	PC
+net_ip_phone	Questo telefono
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cavo di rete
+net_ip_home	Rete domestica
+net_ip_mobile	Rete mobile
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Altra scheda
+net_ip_public	Su internet
+net_ip_hint	«Su internet» è l'indirizzo che vedono i siti web. Con una VPN appartiene al server VPN e non alla propria linea. Gli altri indirizzi valgono solo nella propria rete. Toccando un indirizzo lo si copia.
+net_ip_none	non trovato
+net_ip_copied	Indirizzo copiato
+net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
+net_ip_share	Mostra sul PC gli indirizzi di questo telefono
+net_old_pc	Per questo il programma per PC deve essere v5.2.3 o successivo.
 boom_name	Modalità autodistruzione
 boom_warning	ATTENZIONE! Questa modalità avvia TUTTA LA TUA LIBRERIA CONTEMPORANEAMENTE!! (Per te: %1$s app)
 boom_text	Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare.

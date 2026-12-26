@@ -191,6 +191,8 @@ class Report:
     caught_up: bool = False
     nudged: bool = False            # achievements Steam does not know yet were sent once more
     deadline: float = 0.0
+    seen: bool = False              # marked as read: nobody needs to be told any more (v5.2.3)
+    parts: list[int] = field(default_factory=list)      # starts of its outages in net_history
     games: dict[int, GameLine] = field(default_factory=dict)
     ach: dict[int, AchLine] = field(default_factory=dict)
 
@@ -313,6 +315,7 @@ class Report:
             whole = [report.id, report.start, report.end, report.seconds, report.deadline]
             if report.state not in (OFFLINE, CHECKING, DONE) or not all(math.isfinite(float(n)) for n in whole):
                 return None
+            report.seen, report.parts = report.seen is True, [int(n) for n in report.parts]
             report.numbers()
         except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
             return None

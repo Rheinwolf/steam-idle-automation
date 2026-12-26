@@ -157,6 +157,10 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `net_board` | sí | Corte de internet – Mostrar una vez el resultado en la app del móvil (recomendado) (4.8.9) |
 | `net_desktop` | sí | Corte de internet – Mensaje en este PC (4.8.9) |
 | `net_phone` | sí | Corte de internet – Mensaje en el teléfono (4.8.9) |
+| `net_keep` | sí | Corte de internet – Guardar un historial de los cortes de internet. Cada corte se anota en la base de datos de caché de este PC con su inicio, fin y duración, y con el resultado de la comparación con Steam. PC y móvil lo muestran en «Internet y direcciones IP». (5.2.3) |
+| `net_keep_days` | 365 | Corte de internet – Conservar los cortes (días). 0 = siempre. Se conservan como máximo los 5000 cortes más recientes. (5.2.3) |
+| `net_keep_short` | sí | Corte de internet – Anotar también los cortes breves sin aviso (5.2.3) |
+| `net_public_ip` | sí | Corte de internet – Averiguar la dirección en internet. Pregunta a Cloudflare desde qué dirección llega este PC, solo cuando alguien mira el resumen en el PC o el móvil. No se envía nada más. (5.2.3) |
 
 ## Biblioteca
 | Clave | Defecto | Significado |

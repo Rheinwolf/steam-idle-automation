@@ -59,7 +59,7 @@ class FieldListTest(unittest.TestCase):
         """v4.8.1: they were spread over eight places."""
         here = {i.key for _s, i in sf.group("cache").items() if isinstance(i, sf.Field)}
         wanted = {"beat_cache_days", "proton_cache_days", "proton_pause_ms", "ach_rates_days", "family_refresh_hours",
-                  "ach_pace_keep_days", "rank_ladder_hours", "rank_history_days", "ping_keep", "ping_keep_days", "bundles_auto",
+                  "ach_pace_keep_days", "rank_ladder_hours", "rank_history_days", "ping_keep", "ping_keep_days", "net_keep", "net_keep_days", "net_keep_short", "bundles_auto",
                   "bundles_cache_hours", "bundles_full_days", "bundles_pause_ms", "free_live_catalog",
                   "free_live_keep_days", "free_dlc_days", "free_dlc_pause_ms", "market_price_hours", "market_trade_hours", "qt_row_cache",
                   *(k for k, _kind in inventory.KEEP_OPTIONS + inventory.LOG_OPTIONS)}

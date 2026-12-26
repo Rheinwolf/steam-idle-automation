@@ -648,6 +648,36 @@ net_li_free	Free Packages wachtte en gaat verder
 net_close	Oké
 net_checking	De pc was offline. Vergelijken met Steam…
 net_title	Internetstoring
+net_group	Internet en IP-adressen
+net_read	Markeren als gelezen
+net_hist	Eerdere storingen
+net_hist_none	Nog geen storing opgeschreven.
+net_hist_count	Storingen
+net_hist_total	Samen offline
+net_hist_long	Langste storing
+net_hist_off	De pc schrijft nu niets op. De schakelaar staat in de instellingen van het pc-programma onder Cache.
+net_hist_all	Alles tonen
+net_res_good	alles aangekomen
+net_res_partly	er ontbrak iets
+net_res_unsure	niet te controleren
+net_res_checking	wordt nog vergeleken
+net_ip_title	IP-adressen
+net_ip_pc	Pc
+net_ip_phone	Deze telefoon
+net_ip_wifi	Wifi
+net_ip_lan	Netwerkkabel
+net_ip_home	Thuisnetwerk
+net_ip_mobile	Mobiel netwerk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Andere adapter
+net_ip_public	Op het internet
+net_ip_hint	'Op het internet' is het adres dat websites zien. Met een VPN hoort het bij de VPN-server en niet bij de eigen aansluiting. De andere adressen gelden alleen in het eigen netwerk. Tikken kopieert een adres.
+net_ip_none	niet gevonden
+net_ip_copied	Adres gekopieerd
+net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
+net_ip_share	Adressen van deze telefoon op de pc tonen
+net_old_pc	Hiervoor heeft het pc-programma v5.2.3 of nieuwer nodig.
 boom_name	Zelfvernietigingsmodus
 boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
 boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
