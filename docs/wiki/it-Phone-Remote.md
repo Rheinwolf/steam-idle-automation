@@ -106,6 +106,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
 
+### Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP (5.2.3)
+
+- **Spuntato, quindi sparito:** l'avviso di un'interruzione ha un pulsante «Segna come letto». Poi sparisce dalla panoramica, sul PC e su ogni telefono. Prima restava per un giorno intero.
+- **Cronologia delle interruzioni:** il PC annota quando mancava internet, per quanto tempo e se poi è arrivato tutto a Steam. PC e telefono la mostrano in «Internet e indirizzi IP», con il numero, la durata totale e la più lunga. Quanto conservarla, se contano quelle brevi e se scriverla lo decidi tu (*Impostazioni → Cache*).
+- **Quale dispositivo ha quale IP:** la stessa pagina elenca gli indirizzi del PC e dei tuoi telefoni: rete di casa, rete mobile, VPN e l'indirizzo visto da internet con il suo paese. Un tocco lo copia. L'indirizzo su internet viene da Cloudflare; si può disattivare.
+- **Cloudflare resta Cloudflare:** l'app del telefono diceva a volte «rete di casa» anche se era collegata tramite Cloudflare. Scambiava «non ancora noto» per «a casa». Ora mostra la via presa davvero dall'ultima risposta, e nulla finché non ce n'è una.
+
 ## L'app Android si aggiorna da sola (4.9.0)
 
 - **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.

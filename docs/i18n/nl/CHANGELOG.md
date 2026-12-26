@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.2.3] – 2026-12-26
+
+### Toegevoegd – Internetstoringen afvinken, later terugkijken en alle IP-adressen zien
+- **Afgevinkt is weg:** de melding over een storing heeft een knop “Markeren als gelezen”. Daarna verdwijnt ze uit het overzicht, op de pc en op elke telefoon. Eerst bleef ze een hele dag staan.
+- **Geschiedenis van de storingen:** de pc schrijft op wanneer het internet weg was, hoelang, en of daarna alles bij Steam aankwam. Pc en telefoon tonen het onder “Internet en IP-adressen”, met het aantal, de totale duur en de langste. Hoelang het bewaard blijft, of korte storingen meetellen en of er iets wordt opgeslagen, bepaal jij (*Instellingen → Cache*).
+- **Welk apparaat heeft welk IP:** dezelfde pagina noemt de adressen van de pc en van je telefoons: thuisnetwerk, mobiel netwerk, VPN en het adres dat het internet ziet, met het land. Tikken kopieert. Het adres op het internet komt van Cloudflare; dat kan uit.
+
+### Opgelost – Telefoon-app: De juiste weg wordt getoond
+- **Cloudflare blijft Cloudflare:** de telefoon-app zei soms “thuisnetwerk” terwijl ze via Cloudflare verbonden was. Ze hield “nog niet bekend” voor “thuis”. Nu toont ze de weg die het laatste antwoord echt nam, en niets zolang er geen was.
+
 ## [5.2.1] – 2026-12-26
 
 ### Opgelost – Telefoon-app: Het logboek breekt niet meer af tijdens het laden

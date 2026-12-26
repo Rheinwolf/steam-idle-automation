@@ -14,6 +14,7 @@ from . import config as cfg, library, net_watch as nw, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .eta import format_eta_duration
 from .freepackages import internet_available
+from .net_history import NetHistory
 
 STATE_FILE = "net_watch.json"
 SECOND_LOOK = 10.0          # seconds until a failed look is confirmed
@@ -52,7 +53,7 @@ class NetDesk:
                  changed: Callable[[], None] = lambda: None, desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  phone: Callable[[str, str], None] = lambda _t, _x: None,
                  out: Callable[[str, str], None] = lambda _t, _x: None, blocked: Callable[[], bool] = lambda: False,
-                 probe: Optional[Callable[[], bool]] = None, ask: Callable[..., Any] = ask_steam,
+                 history: Optional[NetHistory] = None, probe: Optional[Callable[[], bool]] = None, ask: Callable[..., Any] = ask_steam,
                  clock: Callable[[], float] = time.time, sleep: Callable[[float], None] = time.sleep) -> None:
         self._settings, self._tr, self.log, self.post = settings, tr, log, post
         self._running, self._unlocks, self._waiting = running, unlocks, waiting
@@ -60,6 +61,7 @@ class NetDesk:
         self.desktop, self.phone, self.out, self.blocked = desktop, phone, out, blocked
         self._probe = probe or (lambda: internet_available())
         self._ask, self.clock, self._sleep = ask, clock, sleep
+        self.history = history
         self.meter = nw.Meter()
         self.report: Optional[nw.Report] = None
         self.offline = False
@@ -96,7 +98,7 @@ class NetDesk:
             return [t("net_state_offline", clock=format_eta_duration(t, self.seconds()))]
         when = time.strftime("%H:%M", time.localtime(self.checked))
         out = [t("net_state_online", time=when) if self.checked else t("net_state_wait")]
-        if self.report is not None:
+        if self.report is not None and not self.report.seen:
             numbers = self.report.numbers()
             out += ["", f"{t(numbers['title'])} ({time.strftime('%d.%m. %H:%M', time.localtime(self.report.start))})",
                     *self._list(numbers)]
@@ -112,7 +114,7 @@ class NetDesk:
         opts, r = self.options(), self.report
         state = "off" if not opts["net_watch"] else "offline" if self.offline else \
             "checking" if self.watching else "online"
-        fresh = r is not None and (r.state != nw.DONE or self.clock() - r.end < SHOW_DAYS * 86400)
+        fresh = r is not None and not r.seen and (r.state != nw.DONE or self.clock() - r.end < SHOW_DAYS * 86400)
         return {"state": state, "seconds": int(self.seconds()) if self.offline else 0, "checked": int(self.checked),
                 "check_minutes": opts["net_check_minutes"], "board": opts["net_board"],
                 "report": r.numbers() if r is not None and fresh and not self.offline else None}
@@ -143,6 +145,25 @@ class NetDesk:
             self.check(now)
         if self.report is not None and self.report.state == nw.CHECKING and not self.offline and now >= self._next_ask:
             self._compare(now)
+
+    @property
+    def unread(self) -> bool:
+        """There is a finished report nobody has marked as read."""
+        return self.report is not None and self.report.state == nw.DONE and not self.report.seen
+
+    def mark_read(self, ident: int = 0) -> bool:
+        """The message about an outage goes away, here and on every phone. ``ident``: the one that was read, 0 = the last."""
+        if self.report is None or not self.unread or ident not in (0, self.report.id):
+            return False
+        self.report.seen = True
+        self._save()
+        self.changed()
+        return True
+
+    def open_parts(self) -> list[int]:
+        """Outages of the history whose comparison is not through."""
+        r = self.report
+        return list(r.parts) if r is not None and r.state != nw.DONE else []
 
     def options_changed(self) -> None:
         self._next = 0.0
@@ -234,8 +255,11 @@ class NetDesk:
                 r.unlocked(appid, name, count - had[1], count)
         clock = format_eta_duration(t, r.seconds)
         self.log(t("net_log_short", clock=clock))
+        short = r.seconds < opts["net_min_minutes"] * 60
+        if self.history is not None and self.history.add(self._gone_at, now, seconds=now - self._gone_at, games=len(r.games), short=short):
+            r.parts.append(int(self._gone_at))
         self._over()
-        if r.seconds < opts["net_min_minutes"] * 60:
+        if short:
             self.report = None
         else:
             compare = opts["net_compare"]
@@ -301,6 +325,7 @@ class NetDesk:
         if opts["net_catch_up"] and (lost or late):
             r.caught_up = bool(self._again(lost, late))
         r.state = nw.DONE
+        self._judged(r)
         dlog_debug("net", "compared: " + ", ".join(
             f"{a}:{g.state}/{g.missing} before={g.before} after={g.after} n={g.moves}" for a, g in r.games.items()))
         t, numbers = self._tr(), r.numbers()
@@ -310,6 +335,10 @@ class NetDesk:
             self._note(t(numbers["title"]), "\n".join(rows), opts)
         self._save()
         self.changed()
+
+    def _judged(self, r: nw.Report) -> None:
+        if self.history is not None and r.parts:
+            self.history.judged(r.parts, r.verdict, r.numbers()["missing_minutes"])
 
     def _note(self, title: str, text: str, opts: Mapping[str, Any]) -> None:
         if opts["net_desktop"]:
@@ -332,6 +361,13 @@ class NetDesk:
             return
         if self.report.state != nw.DONE:
             self.meter.load(data.get("meter"))
+        if self.history is not None and self.report.state != nw.OFFLINE and not self.report.parts and self.report.end:
+            r = self.report                 # from before v5.2.3: the history starts with it
+            if self.history.add(r.start, r.end, seconds=r.seconds, games=len(r.games)):
+                r.parts = [int(r.start)]
+                if r.state == nw.DONE:
+                    self._judged(r)
+                self._save()
         if self.report.state == nw.OFFLINE:     # the program ended meanwhile; the next look tells
             try:
                 self._gone_at = float(data["gone_at"])

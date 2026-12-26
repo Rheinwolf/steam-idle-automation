@@ -648,6 +648,36 @@ net_li_free	Free Packages रुका और अब जारी है
 net_close	ठीक है
 net_checking	पीसी ऑफ़लाइन था। Steam से मिलान जारी…
 net_title	इंटरनेट बंद होना
+net_group	इंटरनेट और IP पते
+net_read	पढ़ा हुआ चिह्नित करें
+net_hist	अब तक की रुकावटें
+net_hist_none	अभी तक कोई रुकावट दर्ज नहीं है।
+net_hist_count	रुकावटें
+net_hist_total	कुल ऑफ़लाइन समय
+net_hist_long	सबसे लंबी
+net_hist_off	पीसी अभी कुछ दर्ज नहीं कर रहा। स्विच पीसी प्रोग्राम की सेटिंग में कैश के अंतर्गत है।
+net_hist_all	सब दिखाएँ
+net_res_good	सब पहुँच गया
+net_res_partly	कुछ छूट गया
+net_res_unsure	जाँच नहीं हो सकी
+net_res_checking	अभी मिलान जारी
+net_ip_title	IP पते
+net_ip_pc	पीसी
+net_ip_phone	यह फ़ोन
+net_ip_wifi	वाई-फ़ाई
+net_ip_lan	नेटवर्क केबल
+net_ip_home	घर का नेटवर्क
+net_ip_mobile	मोबाइल डेटा
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	अन्य अडैप्टर
+net_ip_public	इंटरनेट पर
+net_ip_hint	"इंटरनेट पर" वह पता है जो वेबसाइटें देखती हैं। VPN के साथ यह अपने कनेक्शन का नहीं, VPN सर्वर का होता है। बाकी पते केवल अपने नेटवर्क में चलते हैं। छूने पर पता कॉपी होता है।
+net_ip_none	नहीं मिला
+net_ip_copied	पता कॉपी हुआ
+net_ip_ask	इंटरनेट पर पता जानें (Cloudflare से पूछता है)
+net_ip_share	इस फ़ोन के पते पीसी पर दिखाएँ
+net_old_pc	इसके लिए पीसी प्रोग्राम v5.2.3 या नया चाहिए।
 boom_name	सेल्फ़-डिस्ट्रक्ट मोड
 boom_warning	चेतावनी! यह मोड आपकी पूरी लाइब्रेरी एक साथ शुरू करता है!! (आपके यहाँ: %1$s ऐप)
 boom_text	यह सिमुलेशन नहीं है। आपका प्लेटाइम शायद सेव हो जाए, पर PC फ़्रीज़ हो सकता है या ब्लू स्क्रीन के साथ क्रैश हो सकता है। शुरू करने से पहले सब कुछ सेव करें और बाकी प्रोग्राम बंद करें।

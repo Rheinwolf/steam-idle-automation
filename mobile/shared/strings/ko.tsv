@@ -648,6 +648,36 @@ net_li_free	Free Packages가 기다렸다가 계속합니다
 net_close	확인
 net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
 net_title	인터넷 끊김
+net_group	인터넷과 IP 주소
+net_read	읽음으로 표시
+net_hist	지난 끊김 기록
+net_hist_none	아직 기록된 끊김이 없습니다.
+net_hist_count	끊김 횟수
+net_hist_total	총 오프라인 시간
+net_hist_long	가장 긴 끊김
+net_hist_off	PC가 지금은 아무것도 기록하지 않습니다. 스위치는 PC 프로그램 설정의 캐시에 있습니다.
+net_hist_all	모두 보기
+net_res_good	모두 도착
+net_res_partly	일부 누락
+net_res_unsure	확인 불가
+net_res_checking	비교 중
+net_ip_title	IP 주소
+net_ip_pc	PC
+net_ip_phone	이 휴대폰
+net_ip_wifi	Wi-Fi
+net_ip_lan	유선 네트워크
+net_ip_home	홈 네트워크
+net_ip_mobile	모바일 데이터
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	기타 어댑터
+net_ip_public	인터넷에서
+net_ip_hint	'인터넷에서'는 웹사이트가 보는 주소입니다. VPN을 쓰면 내 회선이 아니라 VPN 서버의 주소입니다. 다른 주소는 내 네트워크 안에서만 유효합니다. 누르면 주소가 복사됩니다.
+net_ip_none	찾을 수 없음
+net_ip_copied	주소를 복사했습니다
+net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
+net_ip_share	이 휴대폰의 주소를 PC에 표시
+net_old_pc	이 기능에는 PC 프로그램 v5.2.3 이상이 필요합니다.
 boom_name	자폭 모드
 boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
 boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.

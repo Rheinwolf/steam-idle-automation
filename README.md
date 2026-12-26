@@ -469,6 +469,7 @@ steam-idle serve playtime
 | 5.2.0 | Phone app: Android 7.0 reaches GitHub again | ✅ |
 | 5.2.1 | Phone app: The log no longer breaks off while loading | ✅ |
 | 5.2.2 | Rank hunter: plain countdowns, a second goal and the total in days | ✅ |
+| 5.2.3 | Tick off internet outages, look them up later, and see all IP addresses | ✅ |
 
 ## For developers
 

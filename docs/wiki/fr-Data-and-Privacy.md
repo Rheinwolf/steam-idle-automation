@@ -17,6 +17,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `store_pictures.db` (4.5.7) | Images des jeux (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Liste des jeux, Famille Steam, Liste de souhaits, Inventaire, Prix du marché, Stock du bot d'échange, Dernières versions des mods |
 | `ping_history` / `steam_cache.db` (4.7.2) | Historique des pings. Le temps que le téléphone et le PC ont mis à se répondre. L'app mobile l'affiche. Il n'existe qu'ici : « Actualiser » ne change rien et le supprimer est définitif. |
+| `net_history` / `steam_cache.db` (5.2.3) | Pannes d'internet : début, fin, durée et résultat de la comparaison avec Steam. Elles n'existent qu'ici, les supprimer est donc définitif. |
 | `store_pictures.db` (4.1.7) | Images de toute la boutique Steam, seulement si vous les avez activées |
 | `family.json` (4.1.2) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Journal des modifications, chargé depuis GitHub |
@@ -71,6 +72,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 - Télécommande en déplacement (4.5.9, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
+- Internet et adresses IP (5.2.3): Demande à Cloudflare de quelle adresse vient ce PC, uniquement quand on regarde l'aperçu sur le PC ou le téléphone. Rien d'autre n'est envoyé.
 - Notifications – directement depuis l'application du téléphone (4.7.5): Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - Messagerie (4.9.6): Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
 - Messages vers Discord, Telegram, Home Assistant ou votre propre adresse (4.9.8, seulement si vous les configurez) : le message part directement de votre PC. Discord et Telegram peuvent le lire et voient votre adresse IP. Les noms de jeux peuvent être omis.

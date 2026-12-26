@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.2.3] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +24 (`tests/test_net_history.py`)
+
 ## [5.2.2] – 2026-12-26
 
 ### Cambiado – Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días

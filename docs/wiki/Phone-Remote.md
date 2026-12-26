@@ -106,6 +106,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
 
+### Tick off internet outages, look them up later, and see all IP addresses (5.2.3)
+
+- **Ticked off means gone:** the note about an outage has a button “Mark as read”. After that it disappears from the overview, on the PC and on every phone. Before, it stayed for a whole day.
+- **History of the outages:** the PC writes down when the internet was gone, for how long, and whether everything arrived at Steam afterwards. PC and phone show it under “Internet and IP addresses”, with the number, the total time and the longest one. How long it is kept, whether short outages count and whether it is written at all is up to you (*Settings → Cache*).
+- **Which device has which IP:** the same page lists the addresses of the PC and of your phones: home network, mobile network, VPN, and the address the internet sees with its country. A tap copies one. The address on the internet comes from Cloudflare; you can switch that off.
+- **Cloudflare stays Cloudflare:** the phone app sometimes said “home network” although it was connected through Cloudflare. It took “not known yet” for “at home”. Now it shows the way the last answer really took, and nothing as long as there was none.
+
 ## The Android app updates itself (4.9.0)
 
 - **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.

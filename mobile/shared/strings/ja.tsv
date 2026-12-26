@@ -648,6 +648,36 @@ net_li_free	Free Packages は待機後に再開しました
 net_close	了解
 net_checking	PC はオフラインでした。Steam と照合中…
 net_title	インターネットの切断
+net_group	インターネットと IP アドレス
+net_read	既読にする
+net_hist	これまでの切断
+net_hist_none	切断の記録はまだありません。
+net_hist_count	切断回数
+net_hist_total	切断時間の合計
+net_hist_long	最長
+net_hist_off	PC は現在何も記録していません。スイッチは PC プログラムの設定の「キャッシュ」にあります。
+net_hist_all	すべて表示
+net_res_good	すべて届いた
+net_res_partly	一部が不足
+net_res_unsure	確認できず
+net_res_checking	照合中
+net_ip_title	IP アドレス
+net_ip_pc	PC
+net_ip_phone	このスマホ
+net_ip_wifi	Wi-Fi
+net_ip_lan	有線 LAN
+net_ip_home	ホームネットワーク
+net_ip_mobile	モバイル通信
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	その他のアダプター
+net_ip_public	インターネット上
+net_ip_hint	「インターネット上」はウェブサイトから見えるアドレスです。VPN を使うと、自分の回線ではなく VPN サーバーのものになります。ほかのアドレスは自分のネットワーク内だけで有効です。タップするとコピーします。
+net_ip_none	見つかりません
+net_ip_copied	アドレスをコピーしました
+net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
+net_ip_share	このスマホのアドレスを PC に表示する
+net_old_pc	これには PC プログラム v5.2.3 以降が必要です。
 boom_name	自爆モード
 boom_warning	警告！このモードはライブラリ全体を同時に起動します！！（あなたの場合：%1$s本）
 boom_text	これはシミュレーションではありません。プレイ時間は記録されるかもしれませんが、PCがフリーズしたりブルースクリーンで落ちたりする可能性があります。開始する前にすべて保存し、他のプログラムを閉じてください。

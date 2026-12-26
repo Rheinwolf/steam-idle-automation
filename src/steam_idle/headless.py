@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -172,6 +172,10 @@ class Engine(BoomMixin, RankMixin):
             feed=lambda: self._remote.feed if self._remote is not None else None,
             changed=lambda news: self._emit("chat", news), desktop=lambda *note: self._emit("event_note", note))
         self.phones.on_out.append(self.chat.signed_out)
+        self.phones.on_out.append(lambda gone: self.net_history.forget_phones(gone))
+        self.net_history = net_history.NetHistory(
+            lambda: self.settings, open_ones=lambda: self.net.open_parts(),
+            read=lambda ident: self.post(lambda: self.net.mark_read(ident)))
         self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
         self.relay_setup = relay_setup.Setup(
             lambda: self.t, lambda got: self.post(lambda: self._push_save(remote_relay=True, **got)))
@@ -189,7 +193,7 @@ class Engine(BoomMixin, RankMixin):
             again=self._net_again, changed=lambda: self._emit("net", self.net.offline),
             desktop=lambda *note: self._emit("event_note", note), phone=self._net_phone,
             out=lambda title, text: self.outlets.send("net", title, text),
-            blocked=lambda: getattr(self, "account_busy", False))
+            blocked=lambda: getattr(self, "account_busy", False), history=self.net_history)
         self._net_failed: dict[str, set[str]] = {}      # could not start while Steam had no connection
         self._net_due = False                           # the line is back, Steam not yet
         self._net_done: set[int] = set()
@@ -1553,6 +1557,9 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_pings(self) -> ping_history.PingHistory:
         return self.ping_history
+
+    def remote_net(self) -> net_history.NetHistory:
+        return self.net_history
 
     def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
         return self.phone_relay.answer(encrypted, phone)

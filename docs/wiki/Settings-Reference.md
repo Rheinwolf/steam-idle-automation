@@ -157,6 +157,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `net_board` | on | Internet outage – Show the result once as a board in the phone app (recommended) (4.8.9) |
 | `net_desktop` | on | Internet outage – Message on this PC (4.8.9) |
 | `net_phone` | on | Internet outage – Message on the phone (4.8.9) |
+| `net_keep` | on | Internet outage – Keep a history of the internet outages. Every outage is written into the cache database of this PC with its start, end and length, and with what the comparison with Steam found. PC and phone show it under "Internet and IP addresses". (5.2.3) |
+| `net_keep_days` | 365 | Internet outage – Keep outages for (days). 0 = forever. At most the newest 5,000 outages are kept. (5.2.3) |
+| `net_keep_short` | on | Internet outage – Also write down short outages without a message (5.2.3) |
+| `net_public_ip` | on | Internet outage – Look up the address on the internet. Asks Cloudflare from which address this PC comes, and only while somebody looks at the overview on the PC or the phone. Nothing else is sent. (5.2.3) |
 
 ## Library
 | Key | Default | Meaning |

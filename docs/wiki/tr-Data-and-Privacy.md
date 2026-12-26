@@ -17,6 +17,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `store_pictures.db` (4.5.7) | Oyun resimleri (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Oyun listesi, Steam Ailesi, İstek listesi, Envanter, Pazar fiyatları, Takas botunun stoku, En yeni mod sürümleri |
 | `ping_history` / `steam_cache.db` (4.7.2) | Ping geçmişi. Telefon ve PC'nin birbirine yanıt vermesi ne kadar sürdü. Telefon uygulaması gösterir. Yalnızca burada bulunur: "Yenile" bir şey değiştirmez, silmek kalıcıdır. |
+| `net_history` / `steam_cache.db` (5.2.3) | İnternet kesintileri: başlangıç, bitiş, süre ve Steam ile karşılaştırmanın sonucu. Yalnızca burada bulunur, bu yüzden silmek kalıcıdır. |
 | `store_pictures.db` (4.1.7) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (4.1.2) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Değişiklik günlüğü, GitHub'dan yüklenir |
@@ -71,6 +72,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 - Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
+- İnternet ve IP adresleri (5.2.3): Bu PC'nin hangi adresten geldiğini Cloudflare'e sorar; yalnızca biri PC'de veya telefonda genel bakışa baktığında. Başka bir şey gönderilmez.
 - Bildirimler – doğrudan telefon uygulamasından (4.7.5): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Mesajlaşma (4.9.6): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
 - Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (4.9.8, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.

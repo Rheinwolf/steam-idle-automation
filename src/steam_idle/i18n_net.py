@@ -5,6 +5,8 @@ One row per text, languages in the order of ``LANGS``. ``packaging/net_l10n.py``
 """
 from __future__ import annotations
 
+from .i18n_net_history import PHONE as _HISTORY_PHONE, ROWS as _HISTORY_ROWS
+
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 _ROWS: dict[str, tuple[str, ...]] = {
@@ -271,6 +273,7 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "Il PC era offline. Confronto con Steam…", "O PC ficou offline. Comparando com a Steam…", "De pc was offline. Vergelijken met Steam…", "Komputer był offline. Porównywanie ze Steam…",
         "ПК был не в сети. Сверка со Steam…", "ПК був не в мережі. Звірка зі Steam…", "Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…", "PC はオフラインでした。Steam と照合中…", "电脑断过网，正在与 Steam 核对…",
         "電腦斷過網，正在與 Steam 核對…", "PC가 오프라인이었습니다. Steam과 비교 중…", "كان الحاسوب دون اتصال. تجري المقارنة مع Steam…", "पीसी ऑफ़लाइन था। Steam से मिलान जारी…"),
+    **_HISTORY_ROWS,        # v5.2.3
 }
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}
@@ -279,4 +282,5 @@ TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumer
 PHONE = ("net_state_offline", "net_good", "net_good_sub", "net_partly", "net_partly_sub", "net_unsure", "net_unsure_sub", "net_off_for",
          "net_li_games", "net_li_time_ok", "net_li_time_wait", "net_li_time_missing", "net_li_time_unsure", "net_li_time_short",
          "net_li_time_nokey", "net_li_ach_ok", "net_li_ach_wait", "net_li_ach_missing", "net_li_ach_unsure", "net_li_catch_up",
-         "net_li_free", "net_close", "net_checking", "net_title")
+         "net_li_free", "net_close", "net_checking", "net_title",
+         *_HISTORY_PHONE)

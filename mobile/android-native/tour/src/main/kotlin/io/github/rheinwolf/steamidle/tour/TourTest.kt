@@ -91,7 +91,7 @@ class TourTest {
         press(By.text("Connect").enabled(true))
         // the PC was offline: its report lies over the app, once
         see(By.text("The PC was offline, but all is well"), 30_000); see(By.text("Playtime arrived at Steam")); shoot("outage")
-        tap("All right")
+        tap("Mark as read")
         // it did not survive the self-destruct mode either: that report stays on top until somebody has read it
         see(By.textContains("last game started: Hades")); shoot("crash"); tap("Got it")
         assertTrue("the report about the crash stays", phone.wait(Until.gone(By.textContains("last game started: Hades")), 15_000))
@@ -137,7 +137,7 @@ class TourTest {
         // the pairing survives a restart: it lies sealed in the phone's key store
         stop("restart") {
             again(); shoot("again")
-            assertTrue("the report about the outage came twice", !phone.hasObject(By.text("All right")))
+            assertTrue("the report about the outage came twice", !phone.hasObject(By.text("Mark as read")))
         }
         assertTrue(missed.joinToString("\n", "missed stops:\n"), missed.isEmpty())
     }

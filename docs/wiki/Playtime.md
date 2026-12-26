@@ -124,6 +124,12 @@ The die picks something from your own library, so that you can play for once ins
 - **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
 - **False alarm gone:** During an outage the app took its own test connection for a game you had started (“Spacewar”) and restarted another game every minute.
 
+### Tick off internet outages, look them up later, and see all IP addresses (5.2.3)
+
+- **Ticked off means gone:** the note about an outage has a button “Mark as read”. After that it disappears from the overview, on the PC and on every phone. Before, it stayed for a whole day.
+- **History of the outages:** the PC writes down when the internet was gone, for how long, and whether everything arrived at Steam afterwards. PC and phone show it under “Internet and IP addresses”, with the number, the total time and the longest one. How long it is kept, whether short outages count and whether it is written at all is up to you (*Settings → Cache*).
+- **Which device has which IP:** the same page lists the addresses of the PC and of your phones: home network, mobile network, VPN, and the address the internet sees with its country. A tap copies one. The address on the internet comes from Cloudflare; you can switch that off.
+
 ## Protection
 
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.

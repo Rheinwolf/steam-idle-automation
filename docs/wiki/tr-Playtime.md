@@ -124,6 +124,12 @@ Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 - **Yanlış alarm yok:** Kesinti sırasında uygulama kendi deneme bağlantısını senin başlattığın bir oyun (“Spacewar”) sanıyor ve her dakika başka bir oyunu yeniden başlatıyordu.
 
+### İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri (5.2.3)
+
+- **İşaretle, kaybolsun:** kesinti bildiriminde bir “Okundu olarak işaretle” düğmesi var. Ardından bildirim genel bakıştan kaybolur, bilgisayarda ve her telefonda. Önceden bütün bir gün duruyordu.
+- **Kesintilerin geçmişi:** bilgisayar internetin ne zaman, ne kadar süre kesildiğini ve sonrasında her şeyin Steam’e ulaşıp ulaşmadığını yazar. Bilgisayar ve telefon bunu “İnternet ve IP adresleri” altında gösterir: sayı, toplam süre ve en uzunu. Ne kadar saklanacağına, kısa kesintilerin sayılıp sayılmayacağına ve kayıt tutulup tutulmayacağına siz karar verirsiniz (*Ayarlar → Önbellek*).
+- **Hangi cihazda hangi IP var:** aynı sayfa bilgisayarın ve telefonlarınızın adreslerini gösterir: ev ağı, mobil ağ, VPN ve internetin gördüğü adres, ülkesiyle. Dokununca kopyalanır. İnternetteki adres Cloudflare’den gelir; bu kapatılabilir.
+
 ## Koruma
 
 - **İade koruması** (3.0.6): 14 günden kısa süre önce satın alınan **ve** 2 saatten az oynanan oyunlara dokunulmaz, böylece idle size asla iade hakkınızı kaybettirmez.

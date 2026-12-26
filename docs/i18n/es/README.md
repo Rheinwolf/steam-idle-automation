@@ -459,6 +459,7 @@ steam-idle serve playtime
 | 5.2.0 | App del móvil: Android 7.0 vuelve a llegar a GitHub | ✅ |
 | 5.2.1 | App del móvil: El registro ya no se corta al cargar | ✅ |
 | 5.2.2 | Cazador de rangos: cuentas atrás sencillas, un segundo objetivo y el total en días | ✅ |
+| 5.2.3 | Marcar los cortes de internet, consultarlos después y ver todas las direcciones IP | ✅ |
 
 ## Comunidad
 

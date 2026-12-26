@@ -39,6 +39,10 @@ data class Prefs(
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
+    /** the last outage of each PC that was marked as read here (v5.2.3) */
+    val netRead: Map<String, Long> = emptyMap(),
+    /** ask Cloudflare which address the internet sees; tell the PC which addresses this phone has */
+    val netIpAsk: Boolean = true, val netIpShare: Boolean = true,
     /** updates of this app (v4.9.0): `off`, `tell`, `load` (and tell) or `auto`; looked for every [updateHours] */
     val updateMode: String = "auto", val updateHours: Int = 6, val updateWifi: Boolean = true,
     /** by itself only when nobody uses the app (`unused`) or also only at `night`, and only on the charger */
@@ -59,7 +63,7 @@ data class Prefs(
         .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots)
-        .put("netSeen", JSONObject(netSeen))
+        .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
 
@@ -92,6 +96,9 @@ data class Prefs(
         private fun lines(n: Int) = if (n <= 0) 0 else logChoices.firstOrNull { it >= n } ?: 5000
         val updateChoices = listOf(1, 6, 12, 24, 168)
 
+        private fun numbers(j: JSONObject, key: String): Map<String, Long> =
+            j.optJSONObject(key)?.let { o -> o.keys().asSequence().associateWith { o.optLong(it) } }.orEmpty()
+
         fun of(j: JSONObject): Prefs {
             val d = Prefs()
             fun <T> one(value: T, of: Collection<T>, other: T) = if (value in of) value else other
@@ -117,7 +124,7 @@ data class Prefs(
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
-                netSeen = j.optJSONObject("netSeen")?.let { o -> o.keys().asSequence().associateWith { o.optLong(it) } }.orEmpty(),
+                netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),

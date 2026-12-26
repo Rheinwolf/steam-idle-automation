@@ -216,6 +216,14 @@ final class API: @unchecked Sendable {
     /// Brings measurements to the PC, gives a mark back or asks for one: docs/REMOTE_API.md, "Pings".
     func sendPings(_ body: JSON) async throws -> JSON { try await call("POST", "pings", body: body) }
 
+    /// The PC's addresses and its outages, the newest `limit` of them (PC v5.2.3+).
+    func net(limit: Int) async throws -> NetBook { NetBook(try await call("GET", "net?limit=\(limit)")) }
+
+    /// The report about an outage was read here.
+    func readNet(_ id: Int) async throws { _ = try await call("POST", "net", body: ["do": "read", "id": id]) }
+
+    func sendAddresses(_ body: JSON) async throws { _ = try await call("POST", "net", body: body) }
+
     // MARK: - the phones of the PC (v4.9.5)
 
     /// Only an admin phone gets them.
@@ -310,7 +318,9 @@ final class API: @unchecked Sendable {
             case .offline, .cert:
                 roads.set(secret, far: nil)
                 if method != "GET" { throw e }
-                return try await far(relay, method, path, body)
+                let got = try await far(relay, method, path, body)
+                roads.set(secret, far: true)
+                return got
             default: throw e
             }
         }
@@ -337,6 +347,7 @@ final class API: @unchecked Sendable {
         let err = J.s(json["error"])
         if code == 429 { throw ApiError.locked }
         if code == 401 || code == 408 { throw ApiError.road("key") }
+        Roads.shared.arrived(secret, far: true)
         if code >= 400 { throw ApiError.server(code: code, text: err.isEmpty ? "HTTP \(code)" : err) }
         if json["ok"] != nil && !J.b(json["ok"], true) { throw ApiError.server(code: code, text: err) }
         return json
@@ -435,6 +446,7 @@ final class API: @unchecked Sendable {
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if code == 401 && J.b(json["signed_out"]) { throw signedOut() }
         if code == 401 { throw ApiError.auth(serverTime: json["time"].map { J.i($0) }, otp: J.b(json["otp"], true)) }
+        if !trustAny { Roads.shared.arrived(secret, far: false) }
         if code == 429 { throw ApiError.locked }
         let err = J.s(json["error"])
         if code >= 400 { throw ApiError.server(code: code, text: err.isEmpty ? "HTTP \(code)" : err) }

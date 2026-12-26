@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.2.3] – 2026-12-26
+
+### Added – Tick off internet outages, look them up later, and see all IP addresses
+- **Ticked off means gone:** the note about an outage has a button “Mark as read”. After that it disappears from the overview, on the PC and on every phone. Before, it stayed for a whole day.
+- **History of the outages:** the PC writes down when the internet was gone, for how long, and whether everything arrived at Steam afterwards. PC and phone show it under “Internet and IP addresses”, with the number, the total time and the longest one. How long it is kept, whether short outages count and whether it is written at all is up to you (*Settings → Cache*).
+- **Which device has which IP:** the same page lists the addresses of the PC and of your phones: home network, mobile network, VPN, and the address the internet sees with its country. A tap copies one. The address on the internet comes from Cloudflare; you can switch that off.
+
+### Fixed – Phone app: The right way is shown
+- **Cloudflare stays Cloudflare:** the phone app sometimes said “home network” although it was connected through Cloudflare. It took “not known yet” for “at home”. Now it shows the way the last answer really took, and nothing as long as there was none.
+
 ## [5.2.1] – 2026-12-26
 
 ### Fixed – Phone app: The log no longer breaks off while loading

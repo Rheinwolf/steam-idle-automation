@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.2.3] – 2026-12-26
+
+### Aggiunto – Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP
+- **Spuntato, quindi sparito:** l'avviso di un'interruzione ha un pulsante «Segna come letto». Poi sparisce dalla panoramica, sul PC e su ogni telefono. Prima restava per un giorno intero.
+- **Cronologia delle interruzioni:** il PC annota quando mancava internet, per quanto tempo e se poi è arrivato tutto a Steam. PC e telefono la mostrano in «Internet e indirizzi IP», con il numero, la durata totale e la più lunga. Quanto conservarla, se contano quelle brevi e se scriverla lo decidi tu (*Impostazioni → Cache*).
+- **Quale dispositivo ha quale IP:** la stessa pagina elenca gli indirizzi del PC e dei tuoi telefoni: rete di casa, rete mobile, VPN e l'indirizzo visto da internet con il suo paese. Un tocco lo copia. L'indirizzo su internet viene da Cloudflare; si può disattivare.
+
+### Corretto – App per telefono: Viene mostrata la via giusta
+- **Cloudflare resta Cloudflare:** l'app del telefono diceva a volte «rete di casa» anche se era collegata tramite Cloudflare. Scambiava «non ancora noto» per «a casa». Ora mostra la via presa davvero dall'ultima risposta, e nulla finché non ce n'è una.
+
 ## [5.2.1] – 2026-12-26
 
 ### Corretto – App per telefono: Il log non si interrompe più durante il caricamento

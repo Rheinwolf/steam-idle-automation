@@ -648,6 +648,36 @@ net_li_free	Free Packages bekledi, devam ediyor
 net_close	Tamam
 net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
 net_title	İnternet kesintisi
+net_group	İnternet ve IP adresleri
+net_read	Okundu olarak işaretle
+net_hist	Geçmiş kesintiler
+net_hist_none	Henüz kayıtlı kesinti yok.
+net_hist_count	Kesintiler
+net_hist_total	Toplam çevrimdışı
+net_hist_long	En uzunu
+net_hist_off	PC şu anda hiçbir şey kaydetmiyor. Anahtar, PC programının ayarlarında Önbellek bölümündedir.
+net_hist_all	Tümünü göster
+net_res_good	her şey ulaştı
+net_res_partly	bir şeyler eksikti
+net_res_unsure	denetlenemedi
+net_res_checking	hâlâ karşılaştırılıyor
+net_ip_title	IP adresleri
+net_ip_pc	PC
+net_ip_phone	Bu telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Ağ kablosu
+net_ip_home	Ev ağı
+net_ip_mobile	Mobil veri
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Diğer bağdaştırıcı
+net_ip_public	İnternette
+net_ip_hint	"İnternette", web sitelerinin gördüğü adrestir. VPN ile bu adres kendi bağlantınıza değil VPN sunucusuna aittir. Diğer adresler yalnızca kendi ağınızda geçerlidir. Dokununca adres kopyalanır.
+net_ip_none	bulunamadı
+net_ip_copied	Adres kopyalandı
+net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
+net_ip_share	Bu telefonun adreslerini PC'de göster
+net_old_pc	Bunun için PC programı v5.2.3 veya daha yeni olmalı.
 boom_name	Kendini imha modu
 boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
 boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.

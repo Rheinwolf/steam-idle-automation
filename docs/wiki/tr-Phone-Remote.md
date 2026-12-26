@@ -106,6 +106,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 
+### İnternet kesintilerini işaretleme, geçmişine bakma ve tüm IP adresleri (5.2.3)
+
+- **İşaretle, kaybolsun:** kesinti bildiriminde bir “Okundu olarak işaretle” düğmesi var. Ardından bildirim genel bakıştan kaybolur, bilgisayarda ve her telefonda. Önceden bütün bir gün duruyordu.
+- **Kesintilerin geçmişi:** bilgisayar internetin ne zaman, ne kadar süre kesildiğini ve sonrasında her şeyin Steam’e ulaşıp ulaşmadığını yazar. Bilgisayar ve telefon bunu “İnternet ve IP adresleri” altında gösterir: sayı, toplam süre ve en uzunu. Ne kadar saklanacağına, kısa kesintilerin sayılıp sayılmayacağına ve kayıt tutulup tutulmayacağına siz karar verirsiniz (*Ayarlar → Önbellek*).
+- **Hangi cihazda hangi IP var:** aynı sayfa bilgisayarın ve telefonlarınızın adreslerini gösterir: ev ağı, mobil ağ, VPN ve internetin gördüğü adres, ülkesiyle. Dokununca kopyalanır. İnternetteki adres Cloudflare’den gelir; bu kapatılabilir.
+- **Cloudflare, Cloudflare olarak kalır:** telefon uygulaması Cloudflare üzerinden bağlıyken bazen “ev ağı” yazıyordu. “Henüz bilinmiyor”u “evde” sanıyordu. Artık son yanıtın gerçekten geldiği yolu gösterir, yanıt yoksa hiçbir şey göstermez.
+
 ## Android uygulaması kendini günceller (4.9.0)
 
 - **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.

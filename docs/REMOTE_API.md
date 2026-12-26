@@ -55,6 +55,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | GET | `/api/v1/review?year=N` (5.1.5) | ✔ | the year in review, with Steam Replay (see below) |
 | GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
+| GET · POST | `/api/v1/net` (5.2.3) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
@@ -135,6 +136,8 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 A client only translates: `title`, `sub` and the second value of each line are names of texts (`mobile/shared/strings/<language>.tsv`), the
 third value fills the text's `%s`. The first value is the mark: `ok`, `waiting`, `missing`, `unsure` or `info`. The report has more numbers
 (`games`, `minutes`, `missing_minutes`, `ach`, …) for clients that word it themselves.
+
+`report` is also `null` as soon as somebody marked it as read, on the PC or on a phone (`POST /api/v1/net`, 5.2.3).
 
 `me` (since 4.9.5; missing in older versions) tells the phone who it is and what it may do. Hide what is not allowed, but
 do not rely on it: the PC checks every request itself. With the shared code `id` is `""`. `login` and `log`: may this phone
@@ -331,6 +334,25 @@ Answer `{"ok": true, "ms": 191.4, "mark": "…"}`: `ms` is what the PC measured 
 ```
 
 `pings` holds the newest `limit` entries, oldest first; `total`, `up` and `down` cover all of them. `keep` is `false` when the user switched the history off: measuring still works, nothing is written down. The PC keeps `ping_keep_days` days and at most 4,000 entries.
+
+### `/api/v1/net` (5.2.3)
+
+Capability `net`. `GET ?limit=100&since=<seconds since 1970>` (both optional) answers
+
+```json
+{"ok": true,
+ "pc": {"name": "GAMING-PC", "public_on": true, "public": {"ip": "203.0.113.20", "country": "DE", "at": 1798081200},
+        "addresses": [{"ip": "192.168.178.20", "kind": "lan", "net": "Ethernet"}, {"ip": "10.2.0.2", "kind": "vpn", "net": "ProtonVPN"}]},
+ "history": {"keep": true, "total": 1, "seconds": 821, "longest": 821,
+             "outages": [{"start": 1798000000, "end": 1798000821, "seconds": 821, "games": 32, "verdict": "good", "missing": 0}]}}
+```
+
+- `kind`: `wifi`, `lan`, `home`, `mobile`, `vpn`, `tailscale` or `other`; the name of the text is `net_ip_` + `kind`. `public` is the address the internet sees, `null` when the PC does not know it or may not ask (`public_on` is `false`).
+- `outages` holds the newest `limit` entries, newest first; `total`, `seconds` and `longest` cover all of them. `verdict` is `good`, `partly`, `unsure`, `checking` or `""` (too short to compare with Steam). `keep` is `false` when the user switched the history off.
+
+`POST {"do": "read", "id": 1798000000}` marks the report with this `id` as read: `net.report` of `/api/v1/status` becomes `null`, for the PC and all phones.
+
+`POST {"do": "addresses", "addresses": [{"ip": "192.168.178.31", "kind": "wifi"}], "public": "203.0.113.20", "country": "DE"}` tells the PC the addresses of this phone, for the overview on the PC. Only a phone with a key of its own can do that. The PC keeps only the last ones, in its cache database; empty values make it forget them, and so does removing the phone. Send them when they change, else at most every 15 minutes.
 
 ### `POST /api/v1/action`
 

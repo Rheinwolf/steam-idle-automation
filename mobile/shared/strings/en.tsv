@@ -648,6 +648,36 @@ net_li_free	Free Packages waited and carries on
 net_close	All right
 net_checking	The PC was offline. Comparing with Steam …
 net_title	Internet outage
+net_group	Internet and IP addresses
+net_read	Mark as read
+net_hist	Outages so far
+net_hist_none	No outage written down yet.
+net_hist_count	Outages
+net_hist_total	Offline in total
+net_hist_long	Longest
+net_hist_off	The PC writes nothing down at the moment. The switch is in the settings of the PC program under Cache.
+net_hist_all	Show all
+net_res_good	everything arrived
+net_res_partly	something was missing
+net_res_unsure	could not be checked
+net_res_checking	still being compared
+net_ip_title	IP addresses
+net_ip_pc	PC
+net_ip_phone	This phone
+net_ip_wifi	Wi-Fi
+net_ip_lan	Network cable
+net_ip_home	Home network
+net_ip_mobile	Mobile data
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Other adapter
+net_ip_public	On the internet
+net_ip_hint	"On the internet" is the address websites see. With a VPN it belongs to the VPN server, not to the own connection. The other addresses only exist inside the own network. A tap copies an address.
+net_ip_none	not found
+net_ip_copied	Address copied
+net_ip_ask	Look up the address on the internet (asks Cloudflare)
+net_ip_share	Show the addresses of this phone on the PC
+net_old_pc	The PC program needs v5.2.3 or newer for this.
 boom_name	Self-destruct mode
 boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
 boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.

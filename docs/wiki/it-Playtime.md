@@ -124,6 +124,12 @@ Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece d
 - **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
 - **Falso allarme eliminato:** Durante un'interruzione l'app scambiava la propria connessione di prova per un gioco avviato da te («Spacewar») e riavviava un altro gioco ogni minuto.
 
+### Spuntare le interruzioni di internet, rivederle dopo e vedere tutti gli indirizzi IP (5.2.3)
+
+- **Spuntato, quindi sparito:** l'avviso di un'interruzione ha un pulsante «Segna come letto». Poi sparisce dalla panoramica, sul PC e su ogni telefono. Prima restava per un giorno intero.
+- **Cronologia delle interruzioni:** il PC annota quando mancava internet, per quanto tempo e se poi è arrivato tutto a Steam. PC e telefono la mostrano in «Internet e indirizzi IP», con il numero, la durata totale e la più lunga. Quanto conservarla, se contano quelle brevi e se scriverla lo decidi tu (*Impostazioni → Cache*).
+- **Quale dispositivo ha quale IP:** la stessa pagina elenca gli indirizzi del PC e dei tuoi telefoni: rete di casa, rete mobile, VPN e l'indirizzo visto da internet con il suo paese. Un tocco lo copia. L'indirizzo su internet viene da Cloudflare; si può disattivare.
+
 ## Protezione
 
 - **Protezione rimborso** (3.0.6): i giochi comprati da meno di 14 giorni **e** giocati meno di 2 ore non vengono toccati, così non perdi mai il diritto al rimborso.

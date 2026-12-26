@@ -648,6 +648,36 @@ net_li_free	Free Packages 已等待并继续
 net_close	知道了
 net_checking	电脑断过网，正在与 Steam 核对…
 net_title	网络中断
+net_group	网络和 IP 地址
+net_read	标为已读
+net_hist	以往的中断
+net_hist_none	还没有中断记录。
+net_hist_count	中断次数
+net_hist_total	离线总时长
+net_hist_long	最长一次
+net_hist_off	电脑目前不做记录。开关在电脑程序设置的“缓存”中。
+net_hist_all	全部显示
+net_res_good	全部送达
+net_res_partly	有部分缺失
+net_res_unsure	无法核对
+net_res_checking	仍在核对
+net_ip_title	IP 地址
+net_ip_pc	电脑
+net_ip_phone	这部手机
+net_ip_wifi	Wi-Fi
+net_ip_lan	网线
+net_ip_home	家庭网络
+net_ip_mobile	移动网络
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	其他适配器
+net_ip_public	在互联网上
+net_ip_hint	“在互联网上”是网站看到的地址。使用 VPN 时，它属于 VPN 服务器，而不是自己的线路。其他地址只在自己的网络内有效。点按即可复制地址。
+net_ip_none	未找到
+net_ip_copied	地址已复制
+net_ip_ask	查询互联网上的地址（询问 Cloudflare）
+net_ip_share	在电脑上显示这部手机的地址
+net_old_pc	此功能需要电脑程序 v5.2.3 或更新版本。
 boom_name	自毁模式
 boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
 boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
