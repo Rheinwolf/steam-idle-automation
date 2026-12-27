@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Nieuw – Wat idlen aan stroom kost
+- **Een gewoon bedrag in plaats van een gevoel:** de statistiekpagina op de pc en de pagina voor speeltijd op de telefoon tonen wat idlen vandaag, in 7 dagen, deze maand, dit jaar en in totaal kost. Al vastgelegde uren tellen mee. Veel games tegelijk blijven één pc, dus zijn stroom telt maar één keer.
+- **Een schatting, en dat staat er ook:** het programma kan het verbruik niet meten. Het begint met typische waarden (60 W, 0,373 € per kWh) en zegt dat erbij tot je je eigen invult. Verander je een waarde, dan wordt het verleden opnieuw berekend.
+- **Als de pc toch al aan staat:** dan tellen alleen de paar extra watts van het idlen, altijd of op de uren en dagen die je kiest. Een tweede prijs voor nachtstroom kan ook, en er zijn 30 valuta's.
+
 ## [3.0.8] – 2026-12-27
 
 ### Nieuw – Inhaalcalculator voor de speeltijdranglijst van een game

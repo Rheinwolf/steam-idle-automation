@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Added – What idling costs in electricity
+- **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.
+- **An estimate, and marked as one:** the program cannot measure the power draw. It starts with typical values (60 W, 0.373 € per kWh) and says so until you enter your own. If you change a value, the past is recalculated.
+- **If the PC is on anyway:** then only the few extra watts of idling count, always or at the hours and days you choose. A second price for the night rate is possible, and 30 currencies.
+
 ## [3.0.8] – 2026-12-27
 
 ### Added – Catch-up calculator for the playtime ranking of a game

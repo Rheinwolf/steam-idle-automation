@@ -228,6 +228,9 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "cards": {/* 3.0.4: every open trading card in one sweep, see below */},
+  "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 3.0.9: see below; null = switched off
+           "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
+           "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
   "review": 2026                                                            // 2.7.7: the year to look back on, only around New Year; else null
 }
 ```
@@ -262,6 +265,11 @@ remembers which goal it has shown.
 ```
 
 The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
+
+`cost` (3.0.9) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
+`main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
+itself. `typical`: nobody has entered own values yet. `extra_watts`: what counts while the PC would be on anyway, `null` = it only runs for idling.
+`since`: the oldest run that is known, 0 = none. `around`: 30 days day and night. `per_thousand`: 1,000 game hours, `null` = too little to tell.
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 

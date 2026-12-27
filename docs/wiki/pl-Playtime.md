@@ -167,6 +167,12 @@ Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, moż
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
 - **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
 
+## Ile prądu kosztuje idlowanie (3.0.9)
+
+- **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.
+- **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
+- **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
+
 ## Jeden przycisk zatrzymuje wszystko (1.9.7)
 
 - **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.

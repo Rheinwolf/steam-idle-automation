@@ -955,6 +955,19 @@ d_chase_passed	追い越し済み
 d_chase_keeps	不可能、差は変わらない
 d_chase_grows	不可能、差が広がる
 d_chase_unknown	ペース不明
+d_cost	電気代
+d_cost_today	今日
+d_cost_week	過去7日間
+d_cost_month	今月
+d_cost_year	今年
+d_cost_all	記録のすべて
+d_cost_estimate	%1$s W、1kWhあたり%2$sで推定。
+d_cost_typical	これは一般的な値で、あなたの値ではありません。設定で自分の値を入力してください。
+d_cost_since	%1$sから記録。
+d_cost_none	まだ稼働時間の記録がありません。
+d_cost_around	昼夜動かすと30日で約%1$sです。
+d_cost_thousand	ゲーム1,000時間で約%1$sです。
+d_cost_extra	PCがどのみち付いている間は%1$s Wだけを数えます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

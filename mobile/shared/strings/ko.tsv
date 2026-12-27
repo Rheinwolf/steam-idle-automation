@@ -955,6 +955,19 @@ d_chase_passed	이미 앞지름
 d_chase_keeps	불가능, 차이가 그대로
 d_chase_grows	불가능, 차이가 커짐
 d_chase_unknown	속도 알 수 없음
+d_cost	전기 요금
+d_cost_today	오늘
+d_cost_week	최근 7일
+d_cost_month	이번 달
+d_cost_year	올해
+d_cost_all	기록 전체
+d_cost_estimate	%1$sW, kWh당 %2$s 기준 추정치입니다.
+d_cost_typical	일반적인 값이며 내 값이 아닙니다. 설정에서 직접 입력하세요.
+d_cost_since	%1$s부터 기록.
+d_cost_none	아직 기록된 실행 시간이 없습니다.
+d_cost_around	밤낮으로 돌리면 30일에 약 %1$s입니다.
+d_cost_thousand	게임 1,000시간에 약 %1$s입니다.
+d_cost_extra	PC가 어차피 켜져 있는 동안은 %1$sW만 계산합니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

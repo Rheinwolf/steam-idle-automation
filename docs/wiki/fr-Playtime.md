@@ -167,6 +167,12 @@ Le PC ne se met pas en veille tout seul tant que quelque chose tourne. Quand tou
 - **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
 - **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
 
+## Ce que l'idle coûte en électricité (3.0.9)
+
+- **Un montant simple au lieu d'une impression :** la page des statistiques sur le PC et la page du temps de jeu sur le téléphone montrent ce que coûte l'idle aujourd'hui, en 7 jours, ce mois-ci, cette année et au total. Les heures déjà enregistrées comptent aussi. Plusieurs jeux à la fois restent un seul PC, son courant n'est donc compté qu'une fois.
+- **Une estimation, et c'est écrit :** le programme ne peut pas mesurer la consommation. Il part de valeurs typiques (60 W, 0,373 € par kWh) et le dit tant que vous n'avez pas saisi les vôtres. Si vous changez une valeur, le passé est recalculé.
+- **Si le PC est allumé de toute façon :** seuls comptent alors les quelques watts en plus de l'idle, toujours ou aux heures et jours choisis. Un second prix pour les heures creuses est possible, ainsi que 30 devises.
+
 ## Un seul bouton arrête tout (1.9.7)
 
 - **Tout arrêter :** met fin en un clic à tout ce qui tourne : jeux, succès, Free Packages, cartes à échanger, recherches et téléchargements. Le programme reste ouvert et les démarrages automatiques sont suspendus jusqu'à ce que tu lances toi-même quelque chose.

@@ -26,7 +26,7 @@ class FakeServer:
         self.channels = [{"id": "10", "name": "Textkanäle", "type": 4}, {"id": "11", "name": "Sprachkanäle", "type": 4},
                          {"id": "12", "name": "allgemein", "type": 0, "parent_id": "10"},
                          {"id": "13", "name": "Allgemein", "type": 2, "parent_id": "11"}]
-        self.posts, self.automod, self.invites, self.calls = {}, [], [], []
+        self.posts, self.automod, self.invites, self.calls, self.hooks = {}, [], [], [], []
         self.onboarding = {"enabled": False, "prompts": [], "default_channel_ids": []}
         self.lock = threading.Lock()
 
@@ -84,6 +84,10 @@ class FakeServer:
                     assert len(body.get("topic", "")) <= 1024 and len(store) < 500
                 store.append(self.new(body))
                 return dict(store[-1])
+        if plain.startswith("/webhooks/"):
+            hook = next(h for h in self.hooks if plain == f"/webhooks/{h['id']}/{h['token']}")
+            assert path.endswith("?wait=true") and len(body["username"]) <= 80
+            return self.post(hook["channel"], body, hook["id"])
         channel, rest = re.fullmatch(r"/channels/(\d+)(.*)", plain).groups()
         if rest == "":
             item = next(c for c in self.channels if c["id"] == channel)
@@ -97,6 +101,12 @@ class FakeServer:
                 return self.invites
             self.invites.append({"code": "abc", **body})
             return self.invites[-1]
+        if rest == "/webhooks":
+            if method == "POST":
+                assert body["avatar"].startswith("data:image/png;base64,")
+                self.hooks.append(self.new({"name": body["name"], "token": "secret", "user": {"id": "99"}, "channel": channel}))
+                return self.hooks[-1]
+            return [h for h in self.hooks if h["channel"] == channel]
         posts = self.posts.setdefault(channel, [])
         if rest == "/messages/bulk-delete":
             assert 2 <= len(body["messages"]) <= 100
@@ -105,20 +115,25 @@ class FakeServer:
         if rest == "/messages" and method == "GET":
             before = re.search(r"before=(\d+)", path)
             older = [p for p in posts if not before or int(p["id"]) < int(before.group(1))]
-            return older[::-1][:100]
+            return [{**p, "embeds": []} if p["webhook_id"] else p for p in older[::-1][:100]]    # cards of others are hidden
         if rest == "/messages":
-            for embed in body["embeds"]:
-                assert len(embed["title"]) <= 256 and 0 < len(embed["description"]) <= 4096
-            assert sum(len(e["title"]) + len(e["description"]) for e in body["embeds"]) <= 6000
-            assert body["allowed_mentions"] == {"parse": []}
-            posts.append(self.new({**body, "author": {"id": "99"}}))
-            return posts[-1]
+            return self.post(channel, body, "99")
         post = next(p for p in posts if p["id"] == rest.rsplit("/", 1)[1])
         if method == "DELETE":
             posts.remove(post)
         else:
             post.update(body)
         return None
+
+    def post(self, channel, body, who):
+        for embed in body["embeds"]:
+            assert len(embed["title"]) <= 256 and 0 < len(embed["description"]) <= 4096
+        assert sum(len(e["title"]) + len(e["description"]) for e in body["embeds"]) <= 6000
+        assert body["allowed_mentions"] == {"parse": []}
+        posts = self.posts.setdefault(channel, [])
+        posts.append(self.new({**body, "author": {"id": who, "username": body.get("username", "SIA")},
+                               "webhook_id": who if who != "99" else None}))
+        return posts[-1]
 
     def check_onboarding(self, body):
         assert "COMMUNITY" in self.guild["features"]
@@ -300,8 +315,24 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn("v0.0.1", self.server.titles("changelog-de", "🇩🇪 Deutsch")[0])
         self.assertFalse(self.quiet(desk.count, [*versions, "3.0.5"]))
         posts = self.server.posts[self.server.room("🇩🇪 Deutsch", "changelog-de")["id"]]
-        posts[1]["embeds"], posts[-1]["embeds"] = posts[-1]["embeds"], posts[1]["embeds"]
+        posts[1]["author"], posts[-1]["author"] = posts[-1]["author"], posts[1]["author"]
         self.assertFalse(self.quiet(desk.count, versions))
+
+    def test_every_version_has_its_own_sender(self):
+        self.quiet(desk.furnish)
+        self.quiet(desk.post_logs, ["3.0.0", "3.0.1", "3.0.2"])
+        posts = self.server.posts[self.server.room("🇩🇪 Deutsch", "changelog-de")["id"]]
+        self.assertEqual([p["username"][-6:] for p in posts], ["v3.0.0", "v3.0.1", "v3.0.2"])
+        hooks = len(self.server.hooks)
+        self.quiet(desk.post_logs, ["3.0.0", "3.0.1", "3.0.2"], redo=True)
+        self.assertEqual((len(posts), len(self.server.hooks)), (3, hooks))
+
+    def test_redo_does_not_trust_what_was_just_deleted(self):
+        self.quiet(desk.furnish)
+        self.quiet(desk.post_logs, ["3.0.1"])
+        with mock.patch.object(desk, "clear"):     # Discord still shows the old ones for a moment
+            self.quiet(desk.post_logs, ["3.0.0", "3.0.1", "3.0.2"], redo=True)
+        self.assertEqual([t[:6] for t in self.server.titles("changelog-de", "🇩🇪 Deutsch")], ["v3.0.1", "v3.0.0", "v3.0.1", "v3.0.2"])
 
     def test_posted_twice_by_two_runs(self):
         self.quiet(desk.furnish)

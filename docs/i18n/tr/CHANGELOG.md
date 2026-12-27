@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.9] – 2026-12-27
+
+### Yeni – Idle'ın elektrik maliyeti
+- **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.
+- **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
+- **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
+
 ## [3.0.8] – 2026-12-27
 
 ### Yeni – Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı

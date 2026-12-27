@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.9] – 2026-12-27
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_power_cost.py`)
+
 ## [3.0.8] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

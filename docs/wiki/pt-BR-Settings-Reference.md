@@ -161,6 +161,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `after_schedule` / `after_respect` / `after_repeat` | não / sim / não | Suspensão do PC – O fim do horário conta como terminado / Esperar enquanto outro programa mantém o PC acordado (filme, download) / Sempre (senão só uma vez, depois continua ligado) |
 | `after_window` / `after_from` / `after_to` | não / 22 / 7 | Suspensão do PC – Só em certos horários / Das (hora) / Até (hora) |
 | `after_desktop` / `after_phone` | sim / sim | Suspensão do PC – Mensagem neste PC / Mensagem no celular |
+| `cost_on` | sim | Custo da eletricidade – Mostrar o custo da eletricidade (3.0.9) |
+| `cost_watts` | 60 | Custo da eletricidade – Consumo do PC durante o idle (watts) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Custo da eletricidade – Preço por kWh [0–10000] / Moeda (3.0.9) |
+| `cost_anyway` | `never` | Custo da eletricidade – O PC estaria ligado de qualquer jeito?: `never` = Não, só fica ligado para o idle, `hours` = Sim, em certos horários, `always` = Sim, sempre (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Custo da eletricidade – Ligado de qualquer jeito a partir de (hora) / Ligado de qualquer jeito até (hora) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Custo da eletricidade – Nestes dias: `0` = Seg, `1` = Ter, `2` = Qua, `3` = Qui, `4` = Sex, `5` = Sáb, `6` = Dom (3.0.9) |
+| `cost_extra_watts` | 5 | Custo da eletricidade – Consumo extra do idle quando o PC já está ligado (watts) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Custo da eletricidade – O que conta: `playtime` = Tempo de jogo, `achievements` = Conquistas (3.0.9) |
+| `cost_main` | `month` | Custo da eletricidade – Número grande: `today` = Hoje, `week` = Últimos 7 dias, `month` = Este mês, `year` = Este ano, `all` = Tudo o que foi registrado (3.0.9) |
+| `cost_night` | não | Custo da eletricidade – Segundo preço em certos horários (tarifa noturna) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Custo da eletricidade – Segundo preço por kWh [0–10000] / Segundo preço a partir de (hora) / Segundo preço até (hora) (3.0.9) |
 | `net_watch` | sim | Queda da internet – Perceber quando a internet cai (recomendado) (2.5.1) |
 | `net_check_minutes` | 1 | Queda da internet – Verificar a internet a cada … minutos (1–60, recomendado 1) (2.5.1) |
 | `net_compare` | sim | Queda da internet – Comparar depois com a Steam (recomendado) (2.5.1) |

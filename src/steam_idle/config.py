@@ -1385,6 +1385,22 @@ class Settings:
     after_repeat: bool = False             # stays set after it has happened once
     after_desktop: bool = True
     after_phone: bool = True
+    # v3.0.9 what idling costs in electricity, always an estimate (see power_cost.py)
+    cost_on: bool = True
+    cost_watts: float = 60.0               # the PC while nothing but idling runs, 1-3000
+    cost_price: float = 0.373              # per kWh, in the currency below
+    cost_currency: str = "EUR"
+    cost_anyway: str = "never"             # would the PC be on anyway? never | hours | always
+    cost_from: int = 8                     # 0-23
+    cost_to: int = 23                      # 0-23
+    cost_days: list[int] = field(default_factory=lambda: [0, 1, 2, 3, 4, 5, 6])     # 0 = Monday
+    cost_extra_watts: float = 5.0          # what idling adds while the PC is on anyway
+    cost_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements"])
+    cost_main: str = "month"               # the large number: today | week | month | year | all
+    cost_night: bool = False               # a second price ...
+    cost_night_price: float = 0.3
+    cost_night_from: int = 22              # ... between these hours, 0-23
+    cost_night_to: int = 6
     # v1.9.6 good-morning report: what happened since yesterday (see morning_report.py)
     morning_enabled: bool = True
     morning_hour: int = 8                  # 0-23
@@ -1966,9 +1982,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import giveaways, net_watch, pc_power, release_calendar, tripwire
+    from . import giveaways, net_watch, pc_power, power_cost, release_calendar, tripwire
     for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
-                       **pc_power.options_from(settings)}.items():
+                       **pc_power.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

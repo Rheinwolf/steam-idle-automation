@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Neu – Was das Idlen an Strom kostet
+- **Ein schlichter Betrag statt Bauchgefühl:** Die Statistik-Seite am PC und die Seite *Spielzeit* am Handy zeigen, was das Idlen heute, in 7 Tagen, diesen Monat, dieses Jahr und insgesamt kostet. Schon erfasste Stunden zählen mit. Viele Spiele gleichzeitig sind trotzdem nur ein PC, sein Strom wird also nur einmal gezählt.
+- **Eine Schätzung, und so steht es auch da:** Das Programm kann den Verbrauch nicht messen. Es beginnt mit typischen Werten (60 W, 0,373 € pro kWh) und sagt das dazu, bis du deine eigenen einträgst. Änderst du einen Wert, wird die Vergangenheit neu gerechnet.
+- **Wenn der PC sowieso an ist:** Dann zählen nur die paar Watt, die das Idlen zusätzlich braucht, immer oder zu den Uhrzeiten und Tagen, die du auswählst. Ein zweiter Preis für Nachtstrom geht auch, dazu 30 Währungen.
+
 ## [3.0.8] – 2026-12-27
 
 ### Neu – Aufholrechner für die Spielzeit-Rangliste eines Spiels

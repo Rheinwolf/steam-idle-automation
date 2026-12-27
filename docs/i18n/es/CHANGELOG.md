@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Nuevo – Lo que cuesta el idle en electricidad
+- **Una cantidad sencilla en vez de una sensación:** la página de estadísticas en el PC y la de tiempo de juego en el móvil muestran lo que cuesta el idle hoy, en 7 días, este mes, este año y en total. Las horas ya registradas también cuentan. Muchos juegos a la vez siguen siendo un solo PC, así que su electricidad se cuenta una sola vez.
+- **Una estimación, y así se indica:** el programa no puede medir el consumo. Empieza con valores típicos (60 W, 0,373 € por kWh) y lo dice hasta que pongas los tuyos. Si cambias un valor, se recalcula el pasado.
+- **Si el PC está encendido de todos modos:** entonces solo cuentan los pocos vatios de más del idle, siempre o a las horas y días que elijas. También puedes poner un segundo precio para la tarifa nocturna, y hay 30 monedas.
+
 ## [3.0.8] – 2026-12-27
 
 ### Nuevo – Calculadora para alcanzar a otros en la clasificación de horas de un juego

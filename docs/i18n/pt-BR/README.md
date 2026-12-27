@@ -500,6 +500,7 @@ steam-idle serve playtime
 | 3.0.6 | Um número para cada mudança e uma página de ajuda e contato | ✅ |
 | 3.0.7 | Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular | ✅ |
 | 3.0.8 | Calculadora para alcançar outros no ranking de tempo de um jogo | ✅ |
+| 3.0.9 | Quanto o idle custa em eletricidade | ✅ |
 
 ## Comunidade
 

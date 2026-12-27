@@ -167,6 +167,12 @@ Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey biti
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
 - **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
 
+## Idle'ın elektrik maliyeti (3.0.9)
+
+- **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.
+- **Bu bir tahmindir ve öyle de yazılır:** program tüketimi ölçemez. Tipik değerlerle başlar (60 W, kWh başına 0,373 €) ve siz kendi değerlerinizi girene kadar bunu belirtir. Bir değeri değiştirirseniz geçmiş yeniden hesaplanır.
+- **PC zaten açıksa:** o zaman yalnızca idle'ın birkaç ek wattı sayılır, her zaman ya da seçtiğiniz saat ve günlerde. Gece tarifesi için ikinci bir fiyat girilebilir ve 30 para birimi vardır.
+
 ## Tek düğme her şeyi durdurur (1.9.7)
 
 - **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.

@@ -161,6 +161,17 @@
 | `after_schedule` / `after_respect` / `after_repeat` | 關 / 開 / 關 | 電腦睡眠 – 排程時段結束視為完成 / 其他程式保持喚醒時等待（影片、下載） / 每次都執行（否則僅一次，之後保持開機） |
 | `after_window` / `after_from` / `after_to` | 關 / 22 / 7 | 電腦睡眠 – 僅在特定時段 / 從（點） / 到（點） |
 | `after_desktop` / `after_phone` | 開 / 開 | 電腦睡眠 – 在這台電腦上顯示訊息 / 在手機上顯示訊息 |
+| `cost_on` | 開 | 電費 – 顯示電費 (3.0.9) |
+| `cost_watts` | 60 | 電費 – 掛機時電腦的功耗（瓦） [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | 電費 – 每度電價 [0–10000] / 貨幣 (3.0.9) |
+| `cost_anyway` | `never` | 電費 – 電腦本來就會開著嗎？: `never` = 不會，只為掛機而開, `hours` = 會，在特定時段, `always` = 會，一直開著 (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | 電費 – 本來就開著：從（點） / 本來就開著：到（點） (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | 電費 – 在這些日子: `0` = 一, `1` = 二, `2` = 三, `3` = 四, `4` = 五, `5` = 六, `6` = 日 (3.0.9) |
+| `cost_extra_watts` | 5 | 電費 – 電腦本來就開著時掛機的額外功耗（瓦） [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | 電費 – 計入內容: `playtime` = 遊戲時長, `achievements` = 成就 (3.0.9) |
+| `cost_main` | `month` | 電費 – 大號數字: `today` = 今天, `week` = 最近 7 天, `month` = 本月, `year` = 今年, `all` = 全部記錄 (3.0.9) |
+| `cost_night` | 關 | 電費 – 特定時段的第二電價（夜間電價） (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | 電費 – 第二電價（每度） [0–10000] / 第二電價：從（點） / 第二電價：到（點） (3.0.9) |
 | `net_watch` | 開 | 網路中斷 – 偵測網路中斷（建議） (2.5.1) |
 | `net_check_minutes` | 1 | 網路中斷 – 每隔幾分鐘檢查網路（1–60，建議 1） (2.5.1) |
 | `net_compare` | 開 | 網路中斷 – 恢復後與 Steam 核對（建議） (2.5.1) |

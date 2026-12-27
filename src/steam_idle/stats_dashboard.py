@@ -180,6 +180,14 @@ def money(value: float, currency: str = "EUR", german: bool = True) -> str:
     return f"{text} €" if currency.upper() == "EUR" else f"{text} {currency}"
 
 
+def plain_number(value: float, german: bool = True, digits: int = 2, trim: bool = False) -> str:
+    """``1234.5`` -> ``1.234,50``; ``trim`` leaves out zeros at the end."""
+    text = f"{value:,.{digits}f}"
+    if trim and "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return _number(text, german)
+
+
 def decimals(settings: object) -> int:
     """Decimal places of the total playtime. Also for a config.json edited by hand."""
     return rank_hunter.options_from(settings)["rank_decimals"]

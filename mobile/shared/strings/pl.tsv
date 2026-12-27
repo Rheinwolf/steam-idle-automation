@@ -955,6 +955,19 @@ d_chase_passed	już wyprzedzony
 d_chase_keeps	nigdy, różnica zostaje
 d_chase_grows	nigdy, różnica rośnie
 d_chase_unknown	tempo nieznane
+d_cost	Koszty prądu
+d_cost_today	Dzisiaj
+d_cost_week	Ostatnie 7 dni
+d_cost_month	Ten miesiąc
+d_cost_year	Ten rok
+d_cost_all	Wszystko zapisane
+d_cost_estimate	Oszacowano dla %1$s W i %2$s za kWh.
+d_cost_typical	To typowe wartości, nie twoje. Wpisz własne w ustawieniach.
+d_cost_since	Zapisywane od %1$s.
+d_cost_none	Nie zapisano jeszcze czasu działania.
+d_cost_around	Dniem i nocą byłoby to około %1$s w 30 dni.
+d_cost_thousand	1000 godzin gier kosztuje około %1$s.
+d_cost_extra	Gdy PC i tak byłby włączony, liczy się tylko %1$s W.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

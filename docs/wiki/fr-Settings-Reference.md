@@ -161,6 +161,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `after_schedule` / `after_respect` / `after_repeat` | désactivé / activé / désactivé | Veille du PC – La fin d'une plage horaire compte comme terminé / Attendre tant qu'un autre programme garde le PC éveillé (film, téléchargement) / À chaque fois (sinon une seule fois, puis il reste allumé) |
 | `after_window` / `after_from` / `after_to` | désactivé / 22 / 7 | Veille du PC – Seulement à certaines heures / De (heure) / À (heure) |
 | `after_desktop` / `after_phone` | activé / activé | Veille du PC – Message sur ce PC / Message sur le téléphone |
+| `cost_on` | activé | Coût de l'électricité – Afficher le coût de l'électricité (3.0.9) |
+| `cost_watts` | 60 | Coût de l'électricité – Consommation du PC pendant l'idle (watts) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Coût de l'électricité – Prix par kWh [0–10000] / Devise (3.0.9) |
+| `cost_anyway` | `never` | Coût de l'électricité – Le PC serait-il allumé de toute façon ?: `never` = Non, il ne tourne que pour l'idle, `hours` = Oui, à certaines heures, `always` = Oui, toujours (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Coût de l'électricité – Allumé de toute façon à partir de (heure) / Allumé de toute façon jusqu'à (heure) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Coût de l'électricité – Ces jours-là: `0` = Lun, `1` = Mar, `2` = Mer, `3` = Jeu, `4` = Ven, `5` = Sam, `6` = Dim (3.0.9) |
+| `cost_extra_watts` | 5 | Coût de l'électricité – Consommation en plus due à l'idle quand le PC est déjà allumé (watts) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Coût de l'électricité – Ce qui compte: `playtime` = Temps de jeu, `achievements` = Succès (3.0.9) |
+| `cost_main` | `month` | Coût de l'électricité – Grand nombre: `today` = Aujourd'hui, `week` = 7 derniers jours, `month` = Ce mois-ci, `year` = Cette année, `all` = Tout ce qui est enregistré (3.0.9) |
+| `cost_night` | désactivé | Coût de l'électricité – Deuxième prix à certaines heures (tarif de nuit) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Coût de l'électricité – Deuxième prix par kWh [0–10000] / Deuxième prix à partir de (heure) / Deuxième prix jusqu'à (heure) (3.0.9) |
 | `net_watch` | activé | Panne d'internet – Détecter la perte d'internet (recommandé) (2.5.1) |
 | `net_check_minutes` | 1 | Panne d'internet – Vérifier internet toutes les … minutes (1–60, conseillé 1) (2.5.1) |
 | `net_compare` | activé | Panne d'internet – Comparer ensuite avec Steam (recommandé) (2.5.1) |

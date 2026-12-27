@@ -167,6 +167,12 @@ El PC no se duerme solo mientras algo esté en marcha. Cuando todo termina, pued
 - **Considerado:** espera mientras juegas, mientras otro programa mantiene activo el PC (película, descarga) y, si quieres, a ciertas horas. Lo que detienes tú no cuenta como terminado. «Detener todo» en el móvil también lo cancela.
 - **Conviene saberlo:** cerrar la tapa o suspender a mano funciona siempre. En Linux el apagado solo va con GNOME y KDE, porque otros escritorios no preguntan antes a los programas abiertos; macOS no tiene hibernación.
 
+## Lo que cuesta el idle en electricidad (3.0.9)
+
+- **Una cantidad sencilla en vez de una sensación:** la página de estadísticas en el PC y la de tiempo de juego en el móvil muestran lo que cuesta el idle hoy, en 7 días, este mes, este año y en total. Las horas ya registradas también cuentan. Muchos juegos a la vez siguen siendo un solo PC, así que su electricidad se cuenta una sola vez.
+- **Una estimación, y así se indica:** el programa no puede medir el consumo. Empieza con valores típicos (60 W, 0,373 € por kWh) y lo dice hasta que pongas los tuyos. Si cambias un valor, se recalcula el pasado.
+- **Si el PC está encendido de todos modos:** entonces solo cuentan los pocos vatios de más del idle, siempre o a las horas y días que elijas. También puedes poner un segundo precio para la tarifa nocturna, y hay 30 monedas.
+
 ## Un solo botón lo detiene todo (1.9.7)
 
 - **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.

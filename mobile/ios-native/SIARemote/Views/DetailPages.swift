@@ -145,11 +145,34 @@ private struct PlaytimePage: View {
                 .onAppear { slots = pt.slots }
             }
             if let s = model.details?.schedule, let m = s.modes["playtime"] { ScheduleCard(mode: m) }
+            if let cost = model.details?.cost { CostCard(cost: cost) }
             if !st.active.isEmpty {
                 DetailCard(title: t("active_title"), trailing: "\(st.active.count)") {}
                 GameRows(games: st.active.filter { $0.mode != "achievements" }, toggle: true)
             }
         }
+    }
+}
+
+/// What idling costs in electricity, always as an estimate.
+private struct CostCard: View {
+    var cost: PowerCost
+    var body: some View {
+        DetailCard(title: t("d_cost"), trailing: cost.first.map { about($0.cost) } ?? "") {
+            ForEach(cost.periods) { p in FactRow(label: t("d_cost_\(p.id)"), value: "\(about(p.cost)) · \(upTo(p.kwh, 2)) kWh") }
+            ForEach(notes, id: \.self) { Text($0).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+        }
+    }
+
+    private func about(_ v: Double) -> String { "≈ " + fmtMoney(v, cost.currency) }
+    /// Without zeros at the end: "60", "0,373".
+    private func upTo(_ v: Double, _ digits: Int) -> String { v.formatted(.number.precision(.fractionLength(0...digits))) }
+    private var notes: [String] {
+        var all = [t("d_cost_estimate", upTo(cost.watts, 1), "\(upTo(cost.price, 4)) \(cost.currency == "EUR" ? "€" : cost.currency)") + (cost.typical ? " " + t("d_cost_typical") : "")]
+        if let extra = cost.extraWatts { all.append(t("d_cost_extra", upTo(extra, 1))) }
+        all.append(t("d_cost_around", fmtMoney(cost.around, cost.currency)) + (cost.perThousand.map { " " + t("d_cost_thousand", fmtMoney($0, cost.currency)) } ?? ""))
+        all.append(cost.since > 0 ? t("d_cost_since", Date(timeIntervalSince1970: Double(cost.since)).formatted(date: .abbreviated, time: .omitted)) : t("d_cost_none"))
+        return all
     }
 }
 

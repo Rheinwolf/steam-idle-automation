@@ -504,6 +504,7 @@ steam-idle serve playtime
 | 3.0.6 | Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt | ✅ |
 | 3.0.7 | Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy | ✅ |
 | 3.0.8 | Aufholrechner für die Spielzeit-Rangliste eines Spiels | ✅ |
+| 3.0.9 | Was das Idlen an Strom kostet | ✅ |
 
 ## Community
 

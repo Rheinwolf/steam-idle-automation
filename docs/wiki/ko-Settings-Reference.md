@@ -161,6 +161,17 @@
 | `after_schedule` / `after_respect` / `after_repeat` | 꺼짐 / 켜짐 / 꺼짐 | PC 절전 – 일정 시간이 끝나면 완료로 간주 / 다른 프로그램이 PC를 깨워 두면 기다리기(영화, 다운로드) / 매번(아니면 한 번만, 이후 다시 켜 둠) |
 | `after_window` / `after_from` / `after_to` | 꺼짐 / 22 / 7 | PC 절전 – 특정 시간대에만 / 시작(시) / 끝(시) |
 | `after_desktop` / `after_phone` | 켜짐 / 켜짐 | PC 절전 – 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `cost_on` | 켜짐 | 전기 요금 – 전기 요금 표시 (3.0.9) |
+| `cost_watts` | 60 | 전기 요금 – 방치 중 PC 소비 전력(와트) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | 전기 요금 – kWh당 요금 [0–10000] / 통화 (3.0.9) |
+| `cost_anyway` | `never` | 전기 요금 – PC가 어차피 켜져 있나요?: `never` = 아니요, 방치 때문에만 켭니다, `hours` = 예, 특정 시간대에, `always` = 예, 항상 (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | 전기 요금 – 어차피 켜진 시간 시작(시) / 어차피 켜진 시간 끝(시) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | 전기 요금 – 해당 요일: `0` = 월, `1` = 화, `2` = 수, `3` = 목, `4` = 금, `5` = 토, `6` = 일 (3.0.9) |
+| `cost_extra_watts` | 5 | 전기 요금 – PC가 어차피 켜져 있을 때 방치의 추가 소비(와트) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | 전기 요금 – 포함할 항목: `playtime` = 플레이 시간, `achievements` = 도전 과제 (3.0.9) |
+| `cost_main` | `month` | 전기 요금 – 크게 표시할 숫자: `today` = 오늘, `week` = 최근 7일, `month` = 이번 달, `year` = 올해, `all` = 기록 전체 (3.0.9) |
+| `cost_night` | 꺼짐 | 전기 요금 – 특정 시간대의 두 번째 요금(심야 요금) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | 전기 요금 – kWh당 두 번째 요금 [0–10000] / 두 번째 요금 시작(시) / 두 번째 요금 끝(시) (3.0.9) |
 | `net_watch` | 켜짐 | 인터넷 끊김 – 인터넷 끊김 감지 (권장) (2.5.1) |
 | `net_check_minutes` | 1 | 인터넷 끊김 – 인터넷 확인 간격(분, 1–60, 권장 1) (2.5.1) |
 | `net_compare` | 켜짐 | 인터넷 끊김 – 이후 Steam과 비교 (권장) (2.5.1) |

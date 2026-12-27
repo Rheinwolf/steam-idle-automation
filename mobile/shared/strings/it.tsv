@@ -955,6 +955,19 @@ d_chase_passed	già superato
 d_chase_keeps	mai, il distacco resta
 d_chase_grows	mai, il distacco cresce
 d_chase_unknown	ritmo sconosciuto
+d_cost	Costi dell'elettricità
+d_cost_today	Oggi
+d_cost_week	Ultimi 7 giorni
+d_cost_month	Questo mese
+d_cost_year	Quest'anno
+d_cost_all	Tutto il registrato
+d_cost_estimate	Stimato con %1$s W e %2$s per kWh.
+d_cost_typical	Sono valori tipici, non i tuoi. Inserisci i tuoi nelle impostazioni.
+d_cost_since	Registrato dal %1$s.
+d_cost_none	Ancora nessun tempo registrato.
+d_cost_around	Giorno e notte sarebbero circa %1$s in 30 giorni.
+d_cost_thousand	1.000 ore di gioco costano circa %1$s.
+d_cost_extra	Finché il PC sarebbe acceso comunque, contano solo %1$s W.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -955,6 +955,19 @@ d_chase_passed	已經超過
 d_chase_keeps	永遠不能，差距不變
 d_chase_grows	永遠不能，差距擴大
 d_chase_unknown	速度未知
+d_cost	電費
+d_cost_today	今天
+d_cost_week	最近 7 天
+d_cost_month	本月
+d_cost_year	今年
+d_cost_all	全部記錄
+d_cost_estimate	按 %1$s W、每度 %2$s 估算。
+d_cost_typical	這些是典型值，不是您的數值。請在設定中填寫您自己的數值。
+d_cost_since	自 %1$s 起記錄。
+d_cost_none	尚無執行時間記錄。
+d_cost_around	若日夜執行，30 天約為 %1$s。
+d_cost_thousand	1,000 遊戲小時約花費 %1$s。
+d_cost_extra	電腦本來就開著的時間只計 %1$s W。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

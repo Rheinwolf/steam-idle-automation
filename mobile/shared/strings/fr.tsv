@@ -955,6 +955,19 @@ d_chase_passed	déjà dépassé
 d_chase_keeps	jamais, l'écart reste
 d_chase_grows	jamais, l'écart grandit
 d_chase_unknown	rythme inconnu
+d_cost	Coût de l'électricité
+d_cost_today	Aujourd'hui
+d_cost_week	7 derniers jours
+d_cost_month	Ce mois-ci
+d_cost_year	Cette année
+d_cost_all	Tout ce qui est enregistré
+d_cost_estimate	Estimé avec %1$s W et %2$s par kWh.
+d_cost_typical	Ce sont des valeurs typiques, pas les vôtres. Saisissez les vôtres dans les réglages.
+d_cost_since	Enregistré depuis le %1$s.
+d_cost_none	Aucune durée enregistrée pour l'instant.
+d_cost_around	Jour et nuit, cela ferait environ %1$s en 30 jours.
+d_cost_thousand	1 000 heures de jeu coûtent environ %1$s.
+d_cost_extra	Tant que le PC serait allumé de toute façon, seuls %1$s W comptent.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

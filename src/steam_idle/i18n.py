@@ -3774,6 +3774,12 @@ from .i18n_chase import TEXTS as _CHASE_TEXTS  # noqa: E402
 for _lang, _texts in _CHASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.0.9: what idling costs in electricity, also in its own file (all 17 languages)
+from .i18n_power_cost import TEXTS as _POWER_COST_TEXTS  # noqa: E402
+
+for _lang, _texts in _POWER_COST_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.0.3: which list a view begins with
 from .i18n_list_start import TEXTS as _LIST_START_TEXTS  # noqa: E402
 

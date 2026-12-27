@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Nowość – Ile prądu kosztuje idlowanie
+- **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.
+- **Szacunek, i tak jest to opisane:** program nie może zmierzyć poboru mocy. Zaczyna od typowych wartości (60 W, 0,373 € za kWh) i mówi o tym, dopóki nie wpiszesz własnych. Po zmianie wartości przeszłość jest przeliczana.
+- **Gdy PC i tak jest włączony:** wtedy liczy się tylko kilka dodatkowych watów idlowania, zawsze albo w wybranych godzinach i dniach. Można też podać drugą cenę dla taryfy nocnej, a walut jest 30.
+
 ## [3.0.8] – 2026-12-27
 
 ### Nowość – Kalkulator doganiania w rankingu czasu gry jednej gry

@@ -161,6 +161,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `after_schedule` / `after_respect` / `after_repeat` | kapalı / açık / kapalı | Bilgisayar uykusu – Zamanlama saatlerinin sonu bitmiş sayılır / Başka bir program bilgisayarı uyanık tutarken bekle (film, indirme) / Her seferinde (yoksa yalnızca bir kez, sonra yine açık kalır) |
 | `after_window` / `after_from` / `after_to` | kapalı / 22 / 7 | Bilgisayar uykusu – Yalnızca belirli saatlerde / Başlangıç (saat) / Bitiş (saat) |
 | `after_desktop` / `after_phone` | açık / açık | Bilgisayar uykusu – Bu bilgisayarda ileti / Telefonda ileti |
+| `cost_on` | açık | Elektrik maliyeti – Elektrik maliyetini göster (3.0.9) |
+| `cost_watts` | 60 | Elektrik maliyeti – Idle sırasında bilgisayarın tüketimi (watt) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Elektrik maliyeti – kWh başına fiyat [0–10000] / Para birimi (3.0.9) |
+| `cost_anyway` | `never` | Elektrik maliyeti – Bilgisayar zaten açık olur muydu?: `never` = Hayır, yalnızca idle için çalışıyor, `hours` = Evet, belirli saatlerde, `always` = Evet, her zaman (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Elektrik maliyeti – Zaten açık, başlangıç (saat) / Zaten açık, bitiş (saat) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Elektrik maliyeti – Şu günlerde: `0` = Pzt, `1` = Sal, `2` = Çar, `3` = Per, `4` = Cum, `5` = Cmt, `6` = Paz (3.0.9) |
+| `cost_extra_watts` | 5 | Elektrik maliyeti – Bilgisayar zaten açıkken idle'ın ek tüketimi (watt) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Elektrik maliyeti – Neler sayılır: `playtime` = Oynama süresi, `achievements` = Başarımlar (3.0.9) |
+| `cost_main` | `month` | Elektrik maliyeti – Büyük sayı: `today` = Bugün, `week` = Son 7 gün, `month` = Bu ay, `year` = Bu yıl, `all` = Kaydedilenlerin tümü (3.0.9) |
+| `cost_night` | kapalı | Elektrik maliyeti – Belirli saatlerde ikinci fiyat (gece tarifesi) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Elektrik maliyeti – kWh başına ikinci fiyat [0–10000] / İkinci fiyat başlangıcı (saat) / İkinci fiyat bitişi (saat) (3.0.9) |
 | `net_watch` | açık | İnternet kesintisi – İnternetin kesildiğini fark et (önerilir) (2.5.1) |
 | `net_check_minutes` | 1 | İnternet kesintisi – İnterneti her … dakikada bir denetle (1–60, önerilen 1) (2.5.1) |
 | `net_compare` | açık | İnternet kesintisi – Sonra Steam ile karşılaştır (önerilir) (2.5.1) |

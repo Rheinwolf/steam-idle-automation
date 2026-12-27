@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Nouveau – Ce que l'idle coûte en électricité
+- **Un montant simple au lieu d'une impression :** la page des statistiques sur le PC et la page du temps de jeu sur le téléphone montrent ce que coûte l'idle aujourd'hui, en 7 jours, ce mois-ci, cette année et au total. Les heures déjà enregistrées comptent aussi. Plusieurs jeux à la fois restent un seul PC, son courant n'est donc compté qu'une fois.
+- **Une estimation, et c'est écrit :** le programme ne peut pas mesurer la consommation. Il part de valeurs typiques (60 W, 0,373 € par kWh) et le dit tant que vous n'avez pas saisi les vôtres. Si vous changez une valeur, le passé est recalculé.
+- **Si le PC est allumé de toute façon :** seuls comptent alors les quelques watts en plus de l'idle, toujours ou aux heures et jours choisis. Un second prix pour les heures creuses est possible, ainsi que 30 devises.
+
 ## [3.0.8] – 2026-12-27
 
 ### Nouveau – Calculateur de rattrapage pour le classement du temps de jeu d'un jeu

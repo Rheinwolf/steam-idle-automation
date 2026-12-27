@@ -161,6 +161,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `after_schedule` / `after_respect` / `after_repeat` | aus / an / aus | PC-Schlaf – Das Ende der Zeitplan-Stunden zählt als fertig / Warten, solange ein anderes Programm den PC wach hält (Film, Download) / Jedes Mal (sonst nur einmal, danach bleibt er wieder an) |
 | `after_window` / `after_from` / `after_to` | aus / 22 / 7 | PC-Schlaf – Nur zu bestimmten Uhrzeiten / Von (Uhr) / Bis (Uhr) |
 | `after_desktop` / `after_phone` | an / an | PC-Schlaf – Meldung auf diesem PC / Meldung auf dem Handy |
+| `cost_on` | an | Stromkosten – Stromkosten anzeigen (3.0.9) |
+| `cost_watts` | 60 | Stromkosten – Verbrauch des PCs beim Idlen (Watt) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Stromkosten – Preis pro kWh [0–10000] / Währung (3.0.9) |
+| `cost_anyway` | `never` | Stromkosten – Wäre der PC sowieso an?: `never` = Nein, er läuft nur fürs Idlen, `hours` = Ja, zu bestimmten Uhrzeiten, `always` = Ja, immer (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Stromkosten – Sowieso an ab (Uhr) / Sowieso an bis (Uhr) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Stromkosten – An diesen Tagen: `0` = Mo, `1` = Di, `2` = Mi, `3` = Do, `4` = Fr, `5` = Sa, `6` = So (3.0.9) |
+| `cost_extra_watts` | 5 | Stromkosten – Mehrverbrauch durchs Idlen, wenn der PC sowieso an ist (Watt) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Stromkosten – Was mitzählt: `playtime` = Spielzeit, `achievements` = Achievements (3.0.9) |
+| `cost_main` | `month` | Stromkosten – Große Zahl: `today` = Heute, `week` = Letzte 7 Tage, `month` = Dieser Monat, `year` = Dieses Jahr, `all` = Alles Erfasste (3.0.9) |
+| `cost_night` | aus | Stromkosten – Zweiter Preis zu bestimmten Uhrzeiten (Nachtstrom) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Stromkosten – Zweiter Preis pro kWh [0–10000] / Zweiter Preis ab (Uhr) / Zweiter Preis bis (Uhr) (3.0.9) |
 | `net_watch` | an | Internet-Ausfall – Erkennen, wenn das Internet weg ist (empfohlen) (2.5.1) |
 | `net_check_minutes` | 1 | Internet-Ausfall – Alle … Minuten prüfen, ob das Internet da ist (1–60, empfohlen 1) (2.5.1) |
 | `net_compare` | an | Internet-Ausfall – Danach mit Steam vergleichen (empfohlen) (2.5.1) |

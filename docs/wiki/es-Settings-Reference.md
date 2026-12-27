@@ -161,6 +161,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `after_schedule` / `after_respect` / `after_repeat` | no / sí / no | Reposo del PC – El fin del horario cuenta como terminado / Esperar mientras otro programa mantenga activo el PC (película, descarga) / Cada vez (si no, solo una vez y luego sigue encendido) |
 | `after_window` / `after_from` / `after_to` | no / 22 / 7 | Reposo del PC – Solo a ciertas horas / Desde (hora) / Hasta (hora) |
 | `after_desktop` / `after_phone` | sí / sí | Reposo del PC – Mensaje en este PC / Mensaje en el teléfono |
+| `cost_on` | sí | Coste de la electricidad – Mostrar el coste de la electricidad (3.0.9) |
+| `cost_watts` | 60 | Coste de la electricidad – Consumo del PC durante el idle (vatios) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Coste de la electricidad – Precio por kWh [0–10000] / Moneda (3.0.9) |
+| `cost_anyway` | `never` | Coste de la electricidad – ¿Estaría el PC encendido de todos modos?: `never` = No, solo funciona para el idle, `hours` = Sí, a ciertas horas, `always` = Sí, siempre (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Coste de la electricidad – Encendido de todos modos desde (hora) / Encendido de todos modos hasta (hora) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Coste de la electricidad – En estos días: `0` = Lun, `1` = Mar, `2` = Mié, `3` = Jue, `4` = Vie, `5` = Sáb, `6` = Dom (3.0.9) |
+| `cost_extra_watts` | 5 | Coste de la electricidad – Consumo extra del idle cuando el PC ya está encendido (vatios) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Coste de la electricidad – Qué cuenta: `playtime` = Tiempo de juego, `achievements` = Logros (3.0.9) |
+| `cost_main` | `month` | Coste de la electricidad – Número grande: `today` = Hoy, `week` = Últimos 7 días, `month` = Este mes, `year` = Este año, `all` = Todo lo registrado (3.0.9) |
+| `cost_night` | no | Coste de la electricidad – Segundo precio a ciertas horas (tarifa nocturna) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Coste de la electricidad – Segundo precio por kWh [0–10000] / Segundo precio desde (hora) / Segundo precio hasta (hora) (3.0.9) |
 | `net_watch` | sí | Corte de internet – Detectar cuando no hay internet (recomendado) (2.5.1) |
 | `net_check_minutes` | 1 | Corte de internet – Comprobar internet cada … minutos (1–60, recomendado 1) (2.5.1) |
 | `net_compare` | sí | Corte de internet – Comparar después con Steam (recomendado) (2.5.1) |

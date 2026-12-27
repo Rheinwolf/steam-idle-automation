@@ -380,7 +380,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "animate" to true, "humor" to true, "picture" to j("form" to "square", "look" to "auto", "name" to "", "date" to true, "days" to true, "games" to true),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
-            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(),
+            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "cost" to cost(),
         )
     }
 
@@ -400,6 +400,16 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "on" to on, "stopping" to false, "paused" to false, "loading" to false, "loaded" to true, "error" to "", "ready" to true, "mode" to "sweep", "hold" to true, "held" to on,
             "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
             "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
+        )
+    }
+
+    /** 60 W for 14 hours a day since 40 days. */
+    private fun cost(): JSONObject {
+        val days = linkedMapOf("today" to 0.5, "week" to 6.5, "month" to 20.0, "year" to 40.0, "all" to 40.0); val perDay = 0.06 * 14
+        return j(
+            "currency" to "EUR", "main" to "month", "typical" to true, "since" to clock() / 1000 - 40 * 86_400L, "watts" to 60, "price" to 0.373, "extra_watts" to null,
+            "around" to 0.06 * 24 * 30 * 0.373, "per_thousand" to 1.6,
+            "periods" to JSONObject(days.mapValues { (_, n) -> j("cost" to n * perDay * 0.373, "kwh" to n * perDay, "seconds" to (n * 14 * 3600).toInt(), "game_seconds" to (n * 14 * 3600 * 14).toInt()) }),
         )
     }
 

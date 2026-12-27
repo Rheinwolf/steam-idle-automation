@@ -16,7 +16,8 @@ from .. import bundles, release_calendar, card_swap, engine_market_history, free
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
-from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES
+from .. import power_cost, stats_dashboard
+from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma
 
 SWITCH, NUMBER, CHOICE, TEXT, SECRET, IDS, WORDS, MULTI = (
     "switch", "number", "choice", "text", "secret", "ids", "words", "multi")
@@ -236,6 +237,24 @@ TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal"
 # -- conditions --------------------------------------------------------------------------
 def _after(s: Settings) -> bool:
     return s.after_action != pc_power.NONE
+
+
+def _cost(key: str, step: float = 1, needs: When = None, digits: int = 1, hint: str = "") -> Field:
+    return number(key, *power_cost.NUMBERS[key][1:], step, hint=hint, digits=digits, needs=needs or on("cost_on"))
+
+
+def _cost_hours(s: Settings) -> bool:
+    return s.cost_on and s.cost_anyway == power_cost.HOURS
+
+
+def _cost_night(s: Settings) -> bool:
+    return s.cost_on and s.cost_night
+
+
+def cost_note(t: Tr, s: Settings) -> str:
+    opts = power_cost.options_from(s)
+    around = stats_dashboard.money(power_cost.around_the_clock(opts), opts["cost_currency"], decimal_comma(t.language))
+    return t("cost_around", cost=around) if s.cost_on else ""
 
 
 def _prices(s: Settings) -> bool:
@@ -531,6 +550,30 @@ GROUPS: tuple[Group, ...] = (
             switch("after_phone", "ev_phone", needs=_after),
         )),
     ), hint="pw_hint"),
+    Group("cost", "cost_title", "CALORIES", (
+        Section(items=(
+            switch("cost_on"),
+            _cost("cost_watts", hint="cost_watts_hint"),
+            _cost("cost_price", 0.01, digits=4, hint="cost_price_hint"),
+            choice("cost_currency", tuple((c, "=" + c) for c in power_cost.CURRENCIES), needs=on("cost_on")),
+            Note(cost_note),
+        )),
+        Section(items=(
+            choice("cost_anyway", _pairs("cost_anyway_", power_cost.ANYWAY), hint="cost_anyway_hint", needs=on("cost_on")),
+            number("cost_from", 0, 23, needs=_cost_hours),
+            number("cost_to", 0, 23, needs=_cost_hours),
+            Field("cost_days", MULTI, choices=tuple((d, f"mr_day_{d}") for d in power_cost.DAYS), needs=_cost_hours),
+            _cost("cost_extra_watts", needs=lambda s: s.cost_on and s.cost_anyway != power_cost.NEVER),
+        )),
+        Section(advanced=True, items=(
+            choice("cost_main", _pairs("cost_p_", power_cost.PERIODS), needs=on("cost_on")),
+            Field("cost_parts", MULTI, choices=_pairs("schedule_mode_", power_cost.PARTS), needs=on("cost_on")),
+            switch("cost_night", needs=on("cost_on")),
+            _cost("cost_night_price", 0.01, digits=4, needs=_cost_night),
+            number("cost_night_from", 0, 23, needs=_cost_night),
+            number("cost_night_to", 0, 23, needs=_cost_night),
+        )),
+    ), hint="cost_hint"),
     Group("watch", "mw_title", "TAG", (
         Section(items=(
             switch("mw_on"),
@@ -1607,7 +1650,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "cost", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

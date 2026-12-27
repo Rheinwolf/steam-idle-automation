@@ -167,6 +167,12 @@ De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat
 - **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.
 - **Goed om te weten:** het deksel dichtdoen of zelf de slaapstand kiezen werkt altijd. Op Linux werkt afsluiten alleen met GNOME en KDE, omdat andere bureaubladen open programma’s niet eerst vragen; macOS kent geen sluimerstand.
 
+## Wat idlen aan stroom kost (3.0.9)
+
+- **Een gewoon bedrag in plaats van een gevoel:** de statistiekpagina op de pc en de pagina voor speeltijd op de telefoon tonen wat idlen vandaag, in 7 dagen, deze maand, dit jaar en in totaal kost. Al vastgelegde uren tellen mee. Veel games tegelijk blijven één pc, dus zijn stroom telt maar één keer.
+- **Een schatting, en dat staat er ook:** het programma kan het verbruik niet meten. Het begint met typische waarden (60 W, 0,373 € per kWh) en zegt dat erbij tot je je eigen invult. Verander je een waarde, dan wordt het verleden opnieuw berekend.
+- **Als de pc toch al aan staat:** dan tellen alleen de paar extra watts van het idlen, altijd of op de uren en dagen die je kiest. Een tweede prijs voor nachtstroom kan ook, en er zijn 30 valuta's.
+
 ## Eén knop stopt alles (1.9.7)
 
 - **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.

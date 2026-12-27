@@ -500,6 +500,7 @@ steam-idle serve playtime
 | 3.0.6 | Eén nummer voor elke wijziging en een pagina voor hulp en contact | ✅ |
 | 3.0.7 | Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon | ✅ |
 | 3.0.8 | Inhaalcalculator voor de speeltijdranglijst van een game | ✅ |
+| 3.0.9 | Wat idlen aan stroom kost | ✅ |
 
 ## Community
 

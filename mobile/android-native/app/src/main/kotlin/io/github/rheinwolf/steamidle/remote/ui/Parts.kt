@@ -214,6 +214,8 @@ fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT
 fun clock(unix: Long): String = DateFormat.getTimeInstance(DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
 fun day(unix: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Texts.locale).format(Date(unix * 1000))
 fun percent(p: Float) = "${Math.round(p * 100)} %"
+/** A number without zeros at the end: "60", "0,373". */
+fun upTo(v: Double, digits: Int): String = NumberFormat.getNumberInstance(Texts.locale).apply { maximumFractionDigits = digits }.format(v)
 fun money(v: Double, currency: String): String =
     NumberFormat.getCurrencyInstance(Texts.locale).apply { runCatching { this.currency = Currency.getInstance(currency) } }.format(v)
 

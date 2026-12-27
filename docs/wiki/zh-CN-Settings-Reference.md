@@ -161,6 +161,17 @@
 | `after_schedule` / `after_respect` / `after_repeat` | 关 / 开 / 关 | 电脑睡眠 – 计划时段结束视为完成 / 其他程序保持唤醒时等待（影片、下载） / 每次都执行（否则仅一次，之后保持开机） |
 | `after_window` / `after_from` / `after_to` | 关 / 22 / 7 | 电脑睡眠 – 仅在特定时段 / 从（点） / 到（点） |
 | `after_desktop` / `after_phone` | 开 / 开 | 电脑睡眠 – 在这台电脑上显示消息 / 在手机上显示消息 |
+| `cost_on` | 开 | 电费 – 显示电费 (3.0.9) |
+| `cost_watts` | 60 | 电费 – 挂机时电脑的功耗（瓦） [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | 电费 – 每千瓦时电价 [0–10000] / 货币 (3.0.9) |
+| `cost_anyway` | `never` | 电费 – 电脑本来就会开着吗？: `never` = 不会，只为挂机而开, `hours` = 会，在特定时段, `always` = 会，一直开着 (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | 电费 – 本来就开着：从（点） / 本来就开着：到（点） (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | 电费 – 在这些日子: `0` = 一, `1` = 二, `2` = 三, `3` = 四, `4` = 五, `5` = 六, `6` = 日 (3.0.9) |
+| `cost_extra_watts` | 5 | 电费 – 电脑本来就开着时挂机的额外功耗（瓦） [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | 电费 – 计入内容: `playtime` = 游戏时长, `achievements` = 成就 (3.0.9) |
+| `cost_main` | `month` | 电费 – 大号数字: `today` = 今天, `week` = 最近 7 天, `month` = 本月, `year` = 今年, `all` = 全部记录 (3.0.9) |
+| `cost_night` | 关 | 电费 – 特定时段的第二电价（夜间电价） (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | 电费 – 第二电价（每千瓦时） [0–10000] / 第二电价：从（点） / 第二电价：到（点） (3.0.9) |
 | `net_watch` | 开 | 网络中断 – 检测网络中断（推荐） (2.5.1) |
 | `net_check_minutes` | 1 | 网络中断 – 每隔几分钟检查网络（1–60，推荐 1） (2.5.1) |
 | `net_compare` | 开 | 网络中断 – 恢复后与 Steam 核对（推荐） (2.5.1) |

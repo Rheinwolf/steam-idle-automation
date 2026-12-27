@@ -161,6 +161,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `after_schedule` / `after_respect` / `after_repeat` | off / on / off | PC sleep – The end of a schedule's hours counts as finished / Wait while another program keeps the PC awake (film, download) / Every time (otherwise only once, then it stays on again) |
 | `after_window` / `after_from` / `after_to` | off / 22 / 7 | PC sleep – Only at certain hours / From (hour) / To (hour) |
 | `after_desktop` / `after_phone` | on / on | PC sleep – Message on this PC / Message on the phone |
+| `cost_on` | on | Electricity costs – Show the electricity costs (3.0.9) |
+| `cost_watts` | 60 | Electricity costs – Power draw of the PC while idling (watts) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Electricity costs – Price per kWh [0–10000] / Currency (3.0.9) |
+| `cost_anyway` | `never` | Electricity costs – Would the PC be on anyway?: `never` = No, it only runs for idling, `hours` = Yes, at certain hours, `always` = Yes, always (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Electricity costs – On anyway from (hour) / On anyway until (hour) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Electricity costs – On these days: `0` = Mon, `1` = Tue, `2` = Wed, `3` = Thu, `4` = Fri, `5` = Sat, `6` = Sun (3.0.9) |
+| `cost_extra_watts` | 5 | Electricity costs – Extra draw of idling while the PC is on anyway (watts) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Electricity costs – What counts: `playtime` = Playtime, `achievements` = Achievements (3.0.9) |
+| `cost_main` | `month` | Electricity costs – Large number: `today` = Today, `week` = Last 7 days, `month` = This month, `year` = This year, `all` = All recorded (3.0.9) |
+| `cost_night` | off | Electricity costs – Second price at certain hours (night rate) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Electricity costs – Second price per kWh [0–10000] / Second price from (hour) / Second price until (hour) (3.0.9) |
 | `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (2.5.1) |
 | `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (2.5.1) |
 | `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (2.5.1) |

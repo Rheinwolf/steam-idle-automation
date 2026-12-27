@@ -244,7 +244,30 @@ struct LadderAsk: Equatable {
     func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }
 }
 
+/// What idling costs in electricity (PC v3.0.9+). The PC estimates it, the phone only shows it.
+struct PowerCost: Equatable {
+    struct Period: Identifiable, Equatable { var id = "", cost = 0.0, kwh = 0.0 }
+    static let keys = ["today", "week", "month", "year", "all"]
+    /// `main`: the period its owner wants to see first. `around`: 30 days day and night.
+    var currency = "EUR", main = "", typical = false, since = 0, watts = 0.0, price = 0.0, around = 0.0
+    /// What counts while the PC would be on anyway; nil = never the case.
+    var extraWatts: Double?
+    /// 1,000 game hours.
+    var perThousand: Double?
+    var periods: [Period] = []
+    init(_ j: JSON) {
+        currency = J.s(j["currency"], "EUR"); main = J.s(j["main"]); typical = J.b(j["typical"]); since = J.i(j["since"])
+        watts = J.d(j["watts"]); price = J.d(j["price"]); around = J.d(j["around"]); extraWatts = J.dn(j["extra_watts"]); perThousand = J.dn(j["per_thousand"])
+        let all = J.m(j["periods"])
+        periods = Self.keys.compactMap { key in (all[key] as? JSON).map { Period(id: key, cost: J.d($0["cost"]), kwh: J.d($0["kwh"])) } }
+    }
+    /// The amount for the headline.
+    var first: Period? { periods.first { $0.id == main } ?? periods.first }
+}
+
 struct Details: Equatable {
+    /// What idling costs in electricity; nil = switched off on the PC, or a PC older than v3.0.9.
+    var cost: PowerCost?
     var stats: LibraryStats?
     var rank: RankInfo?
     /// The same for the games that cost money; nil = the PC has no prices or is older than v2.4.9.
@@ -282,6 +305,7 @@ struct Details: Equatable {
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
         party = (j["party"] as? JSON).map { Party($0) }.flatMap { $0.reached.isEmpty ? nil : $0 }
         cards = (j["cards"] as? JSON).map(TradingCards.init)
+        cost = (j["cost"] as? JSON).map(PowerCost.init)
     }
 }
 

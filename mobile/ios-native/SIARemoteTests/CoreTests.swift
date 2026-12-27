@@ -388,6 +388,10 @@ final class CoreTests: XCTestCase {
         let details = try await api.details()
         XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
         XCTAssertEqual(details.rank?.steps.count, 3)
+        let cost = try XCTUnwrap(details.cost)          // v3.0.9
+        XCTAssertEqual(cost.periods.map(\.id), PowerCost.keys); XCTAssertEqual(cost.first?.id, "month"); XCTAssertNil(cost.extraWatts); XCTAssertTrue(cost.typical)
+        XCTAssertNil(Details(["cost": NSNull()]).cost); XCTAssertNil(Details([:]).cost)
+        XCTAssertEqual(PowerCost(["main": "week", "periods": ["all": ["cost": 2.5] as JSON] as JSON]).first?.cost, 2.5)
         let first = try XCTUnwrap(status.active.first)
         let game = try await api.game(first.appid)
         XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price); XCTAssertEqual(game.rivals.map(\.cases.count), [3, 3])

@@ -37,6 +37,7 @@ import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
+import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -356,6 +357,17 @@ class CoreTest {
         for (form in Party.Form.entries) for (dark in listOf(true, false)) io.github.rheinwolf.steamidle.remote.ui.partyPicture(words, form, dark).let { assertEquals(form.wide to form.high, it.width to it.height) }
         assertNull(Party(JSONObject("{}")).newest) // a PC that says nothing useful
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(partySeen = mapOf("a" to 7L)).json()).partySeen)
+    }
+
+    @Test fun electricityCosts() { // v3.0.9
+        val c = Cost(JSONObject("""{"currency":"CHF","main":"month","typical":false,"since":5,"watts":80.5,"price":0.31,"extra_watts":null,"around":17.86,"per_thousand":null,
+            "periods":{"all":{"cost":9,"kwh":30},"month":{"cost":2.5,"kwh":8.1},"today":{"cost":0.1,"kwh":0.3}}}"""))
+        assertEquals(listOf("today", "month", "all"), c.periods.map { it.key })
+        assertEquals(2.5, c.first!!.cost, 1e-9)
+        assertEquals(listOf(null, null), listOf(c.extraWatts, c.perThousand))
+        assertEquals("today", c.copy(main = "week").first!!.key) // a period this app does not know, or the PC left out
+        assertNull(Cost(JSONObject()).first)
+        assertEquals(listOf("80,5", "0,31", "60"), listOf(io.github.rheinwolf.steamidle.remote.ui.upTo(c.watts, 1), io.github.rheinwolf.steamidle.remote.ui.upTo(c.price, 4), io.github.rheinwolf.steamidle.remote.ui.upTo(60.0, 1)))
     }
 
     @Test fun signInLinkOnlyFromSteam() {

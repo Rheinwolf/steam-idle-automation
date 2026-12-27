@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.9] – 2026-12-27
+
+### Novità – Quanto costa l'idle in elettricità
+- **Un importo semplice invece di una sensazione:** la pagina delle statistiche sul PC e quella del tempo di gioco sul telefono mostrano quanto costa l'idle oggi, in 7 giorni, questo mese, quest'anno e in totale. Contano anche le ore già registrate. Molti giochi insieme restano un solo PC, quindi la sua corrente si conta una volta sola.
+- **Una stima, e c'è scritto:** il programma non può misurare il consumo. Parte da valori tipici (60 W, 0,373 € per kWh) e lo dice finché non inserisci i tuoi. Se cambi un valore, il passato viene ricalcolato.
+- **Se il PC è acceso comunque:** allora contano solo i pochi watt in più dell'idle, sempre o nelle ore e nei giorni che scegli. È possibile un secondo prezzo per la tariffa notturna, e ci sono 30 valute.
+
 ## [3.0.8] – 2026-12-27
 
 ### Novità – Calcolatore di rimonta per la classifica del tempo di gioco di un gioco

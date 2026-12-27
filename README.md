@@ -510,6 +510,7 @@ steam-idle serve playtime
 | 3.0.6 | One number for every change, and a page for help and contact | ✅ |
 | 3.0.7 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
 | 3.0.8 | Catch-up calculator for the playtime ranking of a game | ✅ |
+| 3.0.9 | What idling costs in electricity | ✅ |
 
 ## For developers
 

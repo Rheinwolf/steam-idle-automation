@@ -167,6 +167,12 @@ Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto �
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
 - **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
 
+## Quanto costa l'idle in elettricità (3.0.9)
+
+- **Un importo semplice invece di una sensazione:** la pagina delle statistiche sul PC e quella del tempo di gioco sul telefono mostrano quanto costa l'idle oggi, in 7 giorni, questo mese, quest'anno e in totale. Contano anche le ore già registrate. Molti giochi insieme restano un solo PC, quindi la sua corrente si conta una volta sola.
+- **Una stima, e c'è scritto:** il programma non può misurare il consumo. Parte da valori tipici (60 W, 0,373 € per kWh) e lo dice finché non inserisci i tuoi. Se cambi un valore, il passato viene ricalcolato.
+- **Se il PC è acceso comunque:** allora contano solo i pochi watt in più dell'idle, sempre o nelle ore e nei giorni che scegli. È possibile un secondo prezzo per la tariffa notturna, e ci sono 30 valute.
+
 ## Un solo pulsante ferma tutto (1.9.7)
 
 - **Ferma tutto:** termina con un clic tutto ciò che è in corso: giochi, achievement, Free Packages, carte collezionabili, ricerche e download. Il programma resta aperto e gli avvii automatici restano fermi finché non avvii qualcosa tu.

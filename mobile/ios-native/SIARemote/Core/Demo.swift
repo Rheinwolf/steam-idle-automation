@@ -271,7 +271,7 @@ final class Demo: @unchecked Sendable {
                           "animate": true, "humor": true,
                           "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
-                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards()]
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "cost": cost()]
     }
 
     // MARK: the trading cards: one every 30 seconds, which are minutes by the demo clock
@@ -296,6 +296,15 @@ final class Demo: @unchecked Sendable {
         return ["on": on, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "", "ready": true, "mode": "sweep", "hold": true, "held": on,
                 "games": open, "count": open.count, "drops": left.count, "minutes": left.isEmpty ? NSNull() : minutes as Any, "pace": 30, "arrived": came, "today": came,
                 "came": Array(arrived.reversed())]
+    }
+
+    /// 60 W for 14 hours a day since 40 days.
+    private func cost() -> JSON {
+        let perDay = 0.06 * 14, days: [(String, Double)] = [("today", 0.5), ("week", 6.5), ("month", 20), ("year", 40), ("all", 40)]
+        var periods = JSON()
+        for (key, n) in days { periods[key] = ["cost": n * perDay * 0.373, "kwh": n * perDay, "seconds": Int(n * 50_400), "game_seconds": Int(n * 705_600)] as JSON }
+        return ["currency": "EUR", "main": "month", "typical": true, "since": Int(Date().timeIntervalSince1970) - 40 * 86_400, "watts": 60, "price": 0.373,
+                "extra_watts": NSNull(), "around": 0.06 * 24 * 30 * 0.373, "per_thousand": 1.6, "periods": periods]
     }
 
     /// A made-up year that always looks the same: 200 nights with a break in spring.

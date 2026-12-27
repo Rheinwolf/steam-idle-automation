@@ -21,6 +21,7 @@ from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
+from .cost_view import CostCard
 from .extras_view import UnlockHistory, open_quickest
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
@@ -179,6 +180,8 @@ class StatsPage(ScrollArea):
         self.party_line.hide()
         root.addWidget(self.party_line, 0, Qt.AlignmentFlag.AlignLeft)
         win.live.milestones.connect(lambda _none: self._show_party())
+        self.cost = CostCard(win, body)
+        root.addWidget(self.cost)
         self.cards: dict[str, NumberCard] = {}
         for r, keys in enumerate(stats_dashboard.CARD_ROWS):
             for c, key in enumerate(keys):
@@ -245,6 +248,7 @@ class StatsPage(ScrollArea):
     def showEvent(self, e) -> None:  # noqa: N802
         super().showEvent(e)
         self.rank.setVisible(self.win.settings.rank_card)
+        self.cost.setVisible(self.win.settings.cost_on)
         first, second = (self.numbers, self.rank) if self.win.settings.rank_cards_first else (self.rank, self.numbers)
         if self.root.indexOf(first) > self.root.indexOf(second):
             at = self.root.indexOf(second)

@@ -955,6 +955,19 @@ d_chase_passed	já ultrapassado
 d_chase_keeps	nunca, diferença igual
 d_chase_grows	nunca, a diferença cresce
 d_chase_unknown	ritmo desconhecido
+d_cost	Custo da eletricidade
+d_cost_today	Hoje
+d_cost_week	Últimos 7 dias
+d_cost_month	Este mês
+d_cost_year	Este ano
+d_cost_all	Tudo o que foi registrado
+d_cost_estimate	Estimado com %1$s W e %2$s por kWh.
+d_cost_typical	São valores típicos, não os seus. Informe os seus nas configurações.
+d_cost_since	Registrado desde %1$s.
+d_cost_none	Nenhum tempo registrado ainda.
+d_cost_around	Dia e noite, seriam cerca de %1$s em 30 dias.
+d_cost_thousand	1.000 horas de jogo custam cerca de %1$s.
+d_cost_extra	Enquanto o PC estaria ligado de qualquer jeito, só contam %1$s W.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

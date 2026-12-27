@@ -955,6 +955,19 @@ d_chase_passed	zaten geçildi
 d_chase_keeps	asla, fark aynı kalır
 d_chase_grows	asla, fark büyür
 d_chase_unknown	hız bilinmiyor
+d_cost	Elektrik maliyeti
+d_cost_today	Bugün
+d_cost_week	Son 7 gün
+d_cost_month	Bu ay
+d_cost_year	Bu yıl
+d_cost_all	Kaydedilenlerin tümü
+d_cost_estimate	%1$s W ve kWh başına %2$s ile tahmin edildi.
+d_cost_typical	Bunlar tipik değerler, sizinkiler değil. Kendi değerlerinizi ayarlara girin.
+d_cost_since	%1$s tarihinden beri kaydediliyor.
+d_cost_none	Henüz çalışma süresi kaydedilmedi.
+d_cost_around	Gece gündüz çalışsa 30 günde yaklaşık %1$s olurdu.
+d_cost_thousand	1.000 oyun saati yaklaşık %1$s tutar.
+d_cost_extra	Bilgisayarın zaten açık olacağı sürede yalnızca %1$s W sayılır.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

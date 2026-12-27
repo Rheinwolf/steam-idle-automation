@@ -161,6 +161,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `after_schedule` / `after_respect` / `after_repeat` | wył. / wł. / wył. | Uśpienie komputera – Koniec godzin harmonogramu liczy się jako skończone / Czekaj, gdy inny program nie pozwala zasnąć (film, pobieranie) / Za każdym razem (inaczej tylko raz, potem znów zostaje włączony) |
 | `after_window` / `after_from` / `after_to` | wył. / 22 / 7 | Uśpienie komputera – Tylko w określonych godzinach / Od (godzina) / Do (godzina) |
 | `after_desktop` / `after_phone` | wł. / wł. | Uśpienie komputera – Wiadomość na tym komputerze / Wiadomość na telefonie |
+| `cost_on` | wł. | Koszty prądu – Pokazuj koszty prądu (3.0.9) |
+| `cost_watts` | 60 | Koszty prądu – Pobór mocy PC podczas idlowania (waty) [1–3000] (3.0.9) |
+| `cost_price` / `cost_currency` | 0.373 / `EUR` | Koszty prądu – Cena za kWh [0–10000] / Waluta (3.0.9) |
+| `cost_anyway` | `never` | Koszty prądu – Czy PC i tak byłby włączony?: `never` = Nie, działa tylko dla idlowania, `hours` = Tak, w określonych godzinach, `always` = Tak, zawsze (3.0.9) |
+| `cost_from` / `cost_to` | 8 / 23 | Koszty prądu – I tak włączony od (godzina) / I tak włączony do (godzina) (3.0.9) |
+| `cost_days` | `0, 1, 2, 3, 4, 5, 6` | Koszty prądu – W te dni: `0` = Pn, `1` = Wt, `2` = Śr, `3` = Cz, `4` = Pt, `5` = So, `6` = Nd (3.0.9) |
+| `cost_extra_watts` | 5 | Koszty prądu – Dodatkowy pobór przez idlowanie, gdy PC i tak działa (waty) [0–1000] (3.0.9) |
+| `cost_parts` | `playtime, achievements` | Koszty prądu – Co się liczy: `playtime` = Czas gry, `achievements` = Osiągnięcia (3.0.9) |
+| `cost_main` | `month` | Koszty prądu – Duża liczba: `today` = Dzisiaj, `week` = Ostatnie 7 dni, `month` = Ten miesiąc, `year` = Ten rok, `all` = Wszystko zapisane (3.0.9) |
+| `cost_night` | wył. | Koszty prądu – Druga cena w określonych godzinach (taryfa nocna) (3.0.9) |
+| `cost_night_price` / `cost_night_from` / `cost_night_to` | 0.3 / 22 / 6 | Koszty prądu – Druga cena za kWh [0–10000] / Druga cena od (godzina) / Druga cena do (godzina) (3.0.9) |
 | `net_watch` | wł. | Awaria internetu – Wykrywaj brak internetu (zalecane) (2.5.1) |
 | `net_check_minutes` | 1 | Awaria internetu – Sprawdzaj internet co … minut (1–60, zalecane 1) (2.5.1) |
 | `net_compare` | wł. | Awaria internetu – Potem porównaj ze Steam (zalecane) (2.5.1) |

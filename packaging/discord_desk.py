@@ -53,7 +53,7 @@ SILENT = 1 << 12            # no sound and no push for a message
 NO_PREVIEW = 1 << 2
 LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Flutter.md", "🪟 Desktop (Flutter)"),
         ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
-GAP = 450                   # seconds between two announcements: Discord puts closer ones under one name
+SENDER = "Steam Idle Automation"
 BLUE = 0x3B82F6
 KIND = re.compile(r"(added|new|fixed|changed|improved|security|docs)(?: & \w+)?(?= – |$)", re.I)
 ICONS = {"added": "✨", "new": "✨", "fixed": "🔧", "changed": "🔄", "improved": "⚡", "security": "🔒", "docs": "📖"}
@@ -137,7 +137,7 @@ class Discord:
                 if method == "POST":    # it may have arrived: posting again would show it twice
                     raise
                 self.sleep(2.0 ** attempt)
-        raise DiscordError(429, f"no answer to {method} {path} after 8 attempts")
+        raise DiscordError(429, f"no answer to {method} {path.split('/webhooks/')[0]} after 8 attempts")
 
     def guild(self, wait: int = 0) -> dict:
         """``wait``: how many minutes somebody has to let the bot in."""
@@ -547,10 +547,9 @@ def sample(discord: Discord, versions: list[str], root: Path = ROOT) -> None:
     channels = discord("GET", f"/guilds/{discord.guild()['id']}/channels")
     hidden = {c["id"] for c in channels if c["type"] == CATEGORY and c["name"] == TEAM}
     room = next(c["id"] for c in channels if c["name"] == "team" and c.get("parent_id") in hidden)
+    hook = mailbox(discord, room, discord("GET", "/users/@me")["id"])
     for version in versions:
-        for embed in embeds(version, GERMAN.folder, discord.repo, root):
-            discord("POST", f"/channels/{room}/messages",
-                    {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
+        deliver(discord, hook, version, embeds(version, GERMAN.folder, discord.repo, root))
 
 
 def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT,
@@ -572,11 +571,20 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
             count = post_log(discord, language, channel, me, versions, last, redo, root)
         channel = news_rooms.get((language.category, same(language.announcements)))
         if channel and only != "changelog":
-            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement, GAP)
+            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement)
         return count
 
     with ThreadPoolExecutor(len(LANGUAGES)) as pool:
         return sum(pool.map(run, LANGUAGES))
+
+
+def version_of(message: dict) -> str:
+    """Which version a message is about. Discord hides the cards of webhook messages from the bot (it may not read what others
+    write), but not the name of the sender."""
+    match = message.get("webhook_id") and re.fullmatch(rf"{SENDER} v(\d+\.\d+\.\d+)", message["author"].get("username") or "")
+    match = match or message["embeds"] and re.search(
+        r"/releases/tag/v(\d+\.\d+\.\d+)$", message["embeds"][0].get("url") or "")
+    return match.group(1) if match else ""
 
 
 def count(discord: Discord, versions: list[str]) -> bool:
@@ -588,11 +596,7 @@ def count(discord: Discord, versions: list[str]) -> bool:
     fine = True
     for language in LANGUAGES:
         for name, wanted in ((language.news, versions), (language.announcements, [v for v in versions if v in BIG])):
-            found = []
-            for message in reversed(discord.messages(rooms[language.category, same(name)])):
-                match = message["embeds"] and re.search(r"/tag/v([\d.]+)$", message["embeds"][0].get("url") or "")
-                if match and match.group(1) not in found[-1:]:    # a long one has several parts
-                    found.append(match.group(1))
+            found = [version_of(m) for m in reversed(discord.messages(rooms[language.category, same(name)])) if version_of(m)]
             right = found == wanted
             fine = fine and right
             missing = [v for v in wanted if v not in found]
@@ -601,11 +605,28 @@ def count(discord: Discord, versions: list[str]) -> bool:
     return fine
 
 
-def clear(discord: Discord, channel: str, me: str) -> None:
+def mailbox(discord: Discord, channel: str, me: str) -> dict:
+    """The bot's webhook in a channel. Through it every version has its own sender name, and Discord shows it as a message of its
+    own instead of putting everything under one name."""
+    for hook in discord("GET", f"/channels/{channel}/webhooks"):
+        if hook.get("token") and (hook.get("user") or {}).get("id") == me:
+            return hook
+    icon = base64.b64encode((ROOT / "assets/icon.png").read_bytes()).decode("ascii")
+    return discord("POST", f"/channels/{channel}/webhooks", {"name": SENDER, "avatar": f"data:image/png;base64,{icon}"})
+
+
+def deliver(discord: Discord, hook: dict, version: str, cards: list[dict]) -> None:
+    """One message per version."""
+    if sum(len(card["title"]) + len(card["description"]) for card in cards) > 6000:    # Discord's limit for a message
+        cards = cards[:1]
+    discord("POST", f"/webhooks/{hook['id']}/{hook['token']}?wait=true",
+            {"username": f"{SENDER} v{version}", "embeds": cards, "flags": SILENT, "allowed_mentions": {"parse": []}})
+
+
+def clear(discord: Discord, channel: str, me: tuple[str, ...]) -> None:
     """Takes away the bot's versions, a hundred at once if Discord allows it (nothing older than two weeks, and only for an
     administrator)."""
-    mine = [m["id"] for m in discord.messages(channel) if m["author"]["id"] == me and m["embeds"]
-            and "/releases/tag/v" in (m["embeds"][0].get("url") or "")]
+    mine = [m["id"] for m in discord.messages(channel) if m["author"]["id"] in me and version_of(m)]
     for i in range(0, len(mine), 100):
         some = mine[i:i + 100]
         try:
@@ -618,20 +639,20 @@ def clear(discord: Discord, channel: str, me: str) -> None:
 
 
 def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
-             root: Path, make=embeds, gap: int = 0) -> int:
-    there, seen, total, folder = set(), {}, 0, language.folder
+             root: Path, make=embeds) -> int:
+    there, total, folder = {}, 0, language.folder
+    hook = mailbox(discord, channel, me)
+    mine = (me, hook["id"])
     if redo:
-        clear(discord, channel, me)
-    for message in discord.messages(channel):
-        match = message["author"]["id"] == me and message["embeds"] and re.search(
-            r"/releases/tag/v(\d+\.\d+\.\d+)$", message["embeds"][0].get("url") or "")
-        if match:
-            there.add(match.group(1))
-            title = message["embeds"][0]["title"]
-            if title in seen:    # two releases finished in the same moment and both posted it: the later one goes
-                twice = seen[title]
-                optional(f"took away a second {title}", lambda: discord("DELETE", f"/channels/{channel}/messages/{twice}"))
-            seen[title] = message["id"]
+        clear(discord, channel, mine)
+    # Discord may still name what was deleted a moment ago, so nothing is asked then
+    for message in [] if redo else discord.messages(channel):
+        version = message["author"]["id"] in mine and version_of(message)
+        if version:
+            if version in there:    # two releases finished in the same moment and both posted it: the later one goes
+                twice = there[version]
+                optional(f"took away a second v{version}", lambda: discord("DELETE", f"/channels/{channel}/messages/{twice}"))
+            there[version] = message["id"]
     if there:
         oldest = min(map(number, there))
         missing = [v for v in versions if v not in there and number(v) > oldest]
@@ -643,11 +664,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
         if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
-        if gap and total:
-            discord.sleep(gap)
-        for embed in make(version, folder, discord.repo, root):
-            discord("POST", f"/channels/{channel}/messages",
-                    {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
+        deliver(discord, hook, version, make(version, folder, discord.repo, root))
         total += 1
         print(f"{language.name}: v{version}")
     return total

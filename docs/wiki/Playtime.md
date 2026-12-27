@@ -167,6 +167,12 @@ The PC does not fall asleep by itself while something runs. When everything is f
 - **Considerate:** it waits while you play, while another program keeps the PC awake (film, download) and, if you like, for certain hours. Runs you stopped yourself do not count as finished. “Stop everything” on the phone cancels it as well.
 - **Good to know:** closing the lid or choosing sleep yourself always works. On Linux, shutting down works on GNOME and KDE only, because other desktops do not ask open programs first; macOS has no hibernation.
 
+## What idling costs in electricity (3.0.9)
+
+- **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.
+- **An estimate, and marked as one:** the program cannot measure the power draw. It starts with typical values (60 W, 0.373 € per kWh) and says so until you enter your own. If you change a value, the past is recalculated.
+- **If the PC is on anyway:** then only the few extra watts of idling count, always or at the hours and days you choose. A second price for the night rate is possible, and 30 currencies.
+
 ## One button stops everything (1.9.7)
 
 - **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
