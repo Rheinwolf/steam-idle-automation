@@ -144,6 +144,7 @@ class Selection:
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
+        settings = playlists.still(settings)
         durations = [run_seconds(g, settings) for g in self.todo]
         return estimate_remaining([], durations, slot_share.playtime_slots(settings)) / 3600
 
@@ -317,6 +318,7 @@ class SteamSlotPool:
 
 def select_games(games: Iterable[Game], done: set[int], settings: Settings,
                  *, random_seed: Optional[int] = None) -> Selection:
+    settings = playlists.still(settings)
     selection = Selection()
     excluded = set(settings.excluded)
     only = playlists.pool(settings)
@@ -473,6 +475,7 @@ def select_achievement_games(
     random_seed: Optional[int] = None,
 ) -> Selection:
     """Achievements mode: every game with open achievements that is not excluded or already done."""
+    settings = playlists.still(settings)
     selection = Selection()
     excluded = set(settings.excluded)
     for game in games:
@@ -880,6 +883,7 @@ class Scheduler:
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._owed: set[int] = set()      # v2.5.1: ran without counting, so its time is not over when the worker ends
         self._second_on = False           # v3.0.3: the second table (free / paid) has begun
+        self._anew: set[int] = set()      # v3.1.6: stopped by a saved setting; nothing starts before all of them are back
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v1.6.9)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v1.6.6)
         self._swapped: dict[int, int] = {}  # v2.2.7: stopped game -> the one closer to its target that starts instead
@@ -1372,8 +1376,9 @@ class Scheduler:
         """Sort waiting Playtime games by the chosen order (caller holds the lock)."""
         if self.fixed_seconds is not None:
             return
-        ranks = playlists.ranks(self.settings)
-        self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, self.settings,
+        settings = playlists.still(self.settings)
+        ranks = playlists.ranks(settings)
+        self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
                                                           random_seed=self.playtime_seed, ranks=ranks))
         self._sort_tables()
 
@@ -1420,7 +1425,7 @@ class Scheduler:
         free = max(0, self.parallel_limit - len(self.jobs))
         return jobs[-max(0, need - free):] if need > free else []
 
-    def retarget(self, games: Iterable[Game]) -> tuple[int, int]:
+    def retarget(self, games: Iterable[Game], fresh: bool = False) -> tuple[int, int]:
         """Apply a target change (mode, hours, price goal) to a running Playtime run.
 
         The waiting queue is rebuilt from the whole library with the new settings, so
@@ -1431,21 +1436,35 @@ class Scheduler:
         the new time left, or count as finished when they already reached the new
         target. Running games that a playlist chosen meanwhile does not contain just leave
         the run, unless they were started by hand. Returns ``(restarted, waiting)``.
+
+        ``fresh`` (v3.1.6, the Save button): every running game stops, with its time credited, and once
+        all of them have ended the run begins again from the top of the new list.
         """
         if self.mode != MODE_IDLE or self.fixed_seconds is not None or playlists.waits_for_prices(self.settings):
             return 0, len(self.pending)
         by_id = {g.appid: g for g in games}
         restart: list[Job] = []
-        only = playlists.pool(self.settings)
+        settings = playlists.still(self.settings)
+        only = playlists.pool(settings)
+
+        def ran(job: Job) -> Game:
+            minutes = 0 if job.state == "starting" else int(job.elapsed() // 60)
+            return replace(job.game, playtime_minutes=job.game.playtime_minutes + minutes)
+
         with self._lock:
             leaving = [j for j in self.jobs
                        if only is not None and j.game.appid not in only and j.game.appid not in self._by_hand]
+            if fresh:       # what the new settings leave out, for another reason than a target it has reached
+                others = [j for j in self.jobs if j not in leaving and j.game.appid in by_id and j.game.appid not in self._by_hand]
+                wanted = {g.appid for g in select_games([ran(j) for j in others], self.done, settings).todo}
+                leaving += [j for j in others if j.game.appid not in wanted
+                            and not at_target(ran(j), settings) and not lacks_price(ran(j), settings)]
             running_ids = {j.game.appid for j in self.jobs}
             candidates = [g for g in by_id.values() if g.appid not in running_ids]
             for g in self.pending:  # keep extra AppIDs and other titles queued outside the library
                 if g.appid not in by_id and g.appid not in running_ids:
                     candidates.append(g)
-            sel = select_games(candidates, self.done, self.settings, random_seed=self.playtime_seed)
+            sel = select_games(candidates, self.done, settings, random_seed=self.playtime_seed)
             chosen = {g.appid for g in sel.todo}
             self.pending = [g for g in self.pending if g.appid in self._by_hand and g.appid not in chosen
                             and (family.held(g.appid) or (only is not None and g.appid not in only))] + sel.todo
@@ -1454,22 +1473,23 @@ class Scheduler:
             self._requeue -= gone
             self._seen_appids -= gone
             for job in self.jobs:
-                if job.state == "starting" or job.game.appid in gone:
+                if job.game.appid in gone or (job.state == "starting" and not fresh):
                     continue
-                credited = replace(job.game, playtime_minutes=job.game.playtime_minutes + int(job.elapsed() // 60))
-                new_seconds = run_seconds(job.game, self.settings)
+                new_seconds = run_seconds(job.game, settings)
                 endless_changed = (new_seconds <= 0) != (job.seconds <= 0)
-                if endless_changed or abs(new_seconds - job.seconds) > 60 or at_target(credited, self.settings) \
-                        or lacks_price(credited, self.settings):
+                if fresh or endless_changed or abs(new_seconds - job.seconds) > 60 or at_target(ran(job), settings) \
+                        or lacks_price(ran(job), settings):
                     restart.append(job)
             restart += [j for j in self._wrong_table() if j not in restart and j.game.appid not in gone]
             self._requeue.update(j.game.appid for j in restart)
+            if fresh:
+                self._anew.update(j.game.appid for j in self.jobs)
             self.total = self.finished + len(self.jobs) - len(leaving) + len(self.pending)
             self._sort_playtime_pending()
         for job in (*restart, *leaving):
             job.request_stop()
         dlog_info("sched", f"Retarget mode={getattr(self.settings, 'target_mode', 'hours')} "
-                           f"restart={len(restart)} leaving={len(leaving)} waiting={len(self.pending)}")
+                           f"fresh={fresh} restart={len(restart)} leaving={len(leaving)} waiting={len(self.pending)}")
         self._wake.set()
         self._notify()
         return len(restart), len(self.pending)
@@ -1529,9 +1549,9 @@ class Scheduler:
         with self._lock:
             if games_by_id:
                 self.pending = [games_by_id.get(g.appid, g) for g in self.pending]
-            keep = []
+            keep, settings = [], playlists.still(self.settings)
             for g in self.pending:
-                (dropped if (at_target(g, self.settings) or lacks_price(g, self.settings)) else keep).append(g)
+                (dropped if (at_target(g, settings) or lacks_price(g, settings)) else keep).append(g)
             self.pending = keep
             self._sort_playtime_pending()
             if dropped:
@@ -1797,6 +1817,12 @@ class Scheduler:
         if self._paused.is_set():
             return
         with self._lock:
+            if self._anew:
+                self._anew &= {j.game.appid for j in self.jobs}
+                if self._anew:
+                    return      # stop first, then begin again (v3.1.6)
+                self._sort_playtime_pending()
+                self.pending.sort(key=lambda g: g.appid not in self._by_hand)
             started = False
             idx = 0
             share = self._share()

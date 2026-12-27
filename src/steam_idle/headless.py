@@ -116,6 +116,7 @@ class Engine(BoomMixin, RankMixin):
         self._account = account_switch.ProfileStore(cfg.DATA_DIR).active()
         self._session_totals: dict[int, int] = {}
         self._after_load: list[Callable[[list[Game]], None]] = []
+        self._anew = False                  # v3.1.6, see begin_anew
         self.stop_wait = 15.0             # seconds a game may take to end by itself
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
         self._steam_down = False
@@ -860,8 +861,8 @@ class Engine(BoomMixin, RankMixin):
             return self.boom.settings
         return self.settings if self.options.only else playlists.view(self.settings)
 
-    def _playlist_changed(self) -> None:
-        """Another playlist was chosen or one was changed: the running games follow at once."""
+    def _playlist_changed(self, loaded: bool = False) -> None:
+        """Another playlist was chosen or one was changed: the running games follow at once. ``loaded``: with fresh prices."""
         def go(_games: Optional[list[Game]] = None) -> None:
             self._retarget()
             runner = self.runners.get(PLAYTIME)
@@ -874,7 +875,7 @@ class Engine(BoomMixin, RankMixin):
                 self.log(playlists.start_text(self.t, self.settings, len(snap.running) + len(snap.pending),
                                               slot_share.playtime_slots(self.run_settings)))
 
-        if playlists.needs_prices(self.settings) and self.games is not None:
+        if playlists.needs_prices(self.settings) and self.games is not None and not loaded:
             self._load_library(go, silent=True)
         else:
             go()
@@ -1071,10 +1072,19 @@ class Engine(BoomMixin, RankMixin):
                 self.log(self.t("auto_refresh_enqueued_ach", count=len(added)))
 
     def _retarget(self) -> None:
-        if PLAYTIME in self.runners and self.games:
-            restarted, waiting = self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
+        if PLAYTIME not in self.runners:
+            self._anew = False
+        elif self.games:
+            fresh = self._anew
+            if not playlists.waits_for_prices(self.run_settings):       # else it comes back here with the prices
+                self._anew = False
+            restarted, waiting = self.runners[PLAYTIME].retarget(self._wanted_games(self.games), fresh)
             if restarted:
-                self.log(self.t("retarget_done", restarted=restarted, waiting=waiting))
+                self.log(self.t("save_done" if fresh else "retarget_done", restarted=restarted, waiting=waiting))
+
+    def begin_anew(self) -> None:
+        """v3.1.6: settings were saved with the button, so the next :meth:`_retarget` stops all games and begins again."""
+        self._anew = self.settings.run_save_restart == "all" and self.playtime_running()
 
     # -- runs ----------------------------------------------------------------------------------
     def _handed_over(self, _mode: str) -> int:
@@ -1645,7 +1655,7 @@ class Engine(BoomMixin, RankMixin):
     # v2.9.8: the settings of the program on the phone. Any thread: they are only read, a change is waited for.
     def remote_settings(self, language: str) -> remote_settings.Desk:
         return remote_settings.Desk(self.settings, language, store=self.remote_set, playing=self.playtime_running,
-                                    log=self.log, log_language=self.t.language, presses=self.presses())
+                                    log=self.log, log_language=self.t.language, presses=self.presses(), save=self.remote_save)
 
     def presses(self) -> dict[str, Callable[[], None]]:
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
@@ -1667,11 +1677,24 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
         """A phone has changed this setting: save it and wait until it counts."""
+        self._remote_wait(lambda: self._take_setting(key, value), patience)
+
+    def remote_save(self, values: dict[str, Any], patience: float = 8.0) -> None:
+        """v3.1.6: "Save" on a phone, all changes in one go."""
+        def work() -> None:
+            for key in values:
+                self.options.overrides.pop(key, None)
+            self._store(**values)
+            self.begin_anew()
+            self.reload_settings()
+        self._remote_wait(work, patience)
+
+    def _remote_wait(self, change: Callable[[], None], patience: float) -> None:
         done = threading.Event()
 
         def work() -> None:
             try:
-                self._take_setting(key, value)
+                change()
             finally:
                 done.set()
 

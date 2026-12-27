@@ -381,8 +381,17 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         """v2.9.8: a phone changes a setting. The window does it, the same way as its own settings page."""
         if self.account_busy:
             raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
+        self._to_window({key: value}, False, patience)
+
+    def remote_save(self, values: dict[str, Any], patience: float = 8.0) -> None:
+        """v3.1.6: "Save" on a phone, all changes in one go."""
+        if self.account_busy:
+            raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
+        self._to_window(dict(values), True, patience)
+
+    def _to_window(self, values: dict[str, Any], fresh: bool, patience: float) -> None:
         done = threading.Event()
-        self._emit("setting", (key, value, done))
+        self._emit("setting", (values, fresh, done))
         if not done.wait(patience):
             raise TimeoutError("the app is busy, try again")
 
@@ -453,8 +462,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.store_pictures.refresh()
 
     # -- settings ---------------------------------------------------------------
-    def options_changed(self, keys: set[str]) -> None:
-        """The window has changed (and saved) these settings."""
+    def options_changed(self, keys: set[str], fresh: bool = False) -> None:
+        """The window has changed (and saved) these settings. ``fresh``: with the Save button, see :meth:`begin_anew`."""
         if "language" in keys:
             self.t = Translator(self.settings.language)
         if "qt_demo_rows" in keys:
@@ -498,17 +507,22 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
             self._refund_guard(self.games, True)
-        if keys & LOAD_KEYS and self.games is not None:
-            self._load_library(lambda _games: self._retarget(), silent=True)
-        elif keys & TARGET_KEYS:
-            self._retarget()
-        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_", "dlc_")) for k in keys):
-            self._family_rules(True)
-            self._retarget()
-        if keys & set(playlists.KEYS):
-            self._playlist_changed()
+        if fresh:
+            self.begin_anew()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
+        # v3.1.6: the list is built once, however many of these settings have changed
+        rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
+        lists = bool(keys & set(playlists.KEYS))
+        if keys & LOAD_KEYS and self.games is not None:
+            self._load_library(lambda _games: self._playlist_changed(True) if lists else self._retarget(), silent=True)
+        else:
+            if rules:
+                self._family_rules(True)
+            if lists:
+                self._playlist_changed()
+            elif rules or fresh or keys & TARGET_KEYS:
+                self._retarget()
         if any(k.startswith("other_device_") for k in keys):
             self._other_next_check = 0.0
             self._apply_pauses()
@@ -845,7 +859,7 @@ class Live(QObject):
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
     power = Signal(object)            # pc_power.View: awake, waiting or counting down
-    setting = Signal(object)          # a phone changes a setting: key, value, threading.Event for "done"
+    setting = Signal(object)          # a phone changes settings: {key: value}, with its Save button?, threading.Event for "done"
     boom = Signal(object)             # self-destruct mode: its new phase
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -1032,7 +1046,7 @@ class Live(QObject):
         """What the missing DLCs cost, right now; ``then`` runs on the engine's thread."""
         self.post(lambda: None if self.engine.dlc_offers(True, then) else then(0))
 
-    def options_changed(self, keys: Iterable[str]) -> None:
+    def options_changed(self, keys: Iterable[str], fresh: bool = False) -> None:
         changed = set(keys)
         if changed:
-            self.post(lambda: self.engine.options_changed(changed))
+            self.post(lambda: self.engine.options_changed(changed, fresh))

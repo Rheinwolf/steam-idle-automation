@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Nieuw – Een knop Opslaan in plaats van alles meteen te wijzigen
+- **Knop Opslaan:** instellingen die de lopende lijst opnieuw opbouwen (minuten per game, doel, volgorde, uitsluitingen en meer) wachten nu tot je op ‘Opslaan’ drukt. Opslaan stopt alle draaiende games en begint opnieuw met de nieuwe instellingen. De gedraaide tijd telt mee.
+- **Geen vastlopen meer:** met zo'n 5.000 games telde elke klik op de minuten en elke melding van de draaiende games de hele bibliotheek opnieuw en kon het venster meer dan een minuut stilstaan. Nu wordt maar één keer geteld, en ongeveer 20 keer zo snel.
+- **Android en iPhone:** dezelfde instellingen hebben daar dezelfde knop. Meerdere wijzigingen gaan samen naar de pc.
+- **Nieuwe optie:** Als je opslaat terwijl games draaien: Alle games stoppen, dan opnieuw beginnen / Alleen games herstarten waarvan de tijd verandert (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Nieuw – Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk

@@ -736,6 +736,9 @@ pcset_more	Advanced
 pcset_old	The PC needs version 2.9.8 or newer for this.
 pcset_range	From %1$s to %2$s
 pcset_save	Save
+pcset_open	Not saved yet: %1$s
+pcset_open_hint	Nothing changes on the PC before you save.
+pcset_drop	Discard
 pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
 fleet_role_read	Look only

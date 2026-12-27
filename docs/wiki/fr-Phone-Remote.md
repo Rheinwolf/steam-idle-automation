@@ -189,6 +189,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **iPhone :** les listes se chargent toutes seules quand vous arrivez à la fin. Si iOS bloque l'appareil photo ou les notifications, l'app le dit maintenant et mène au bon réglage au lieu de montrer une image noire ou rien.
 - **Au même pas :** ces réglages passent maintenant entre Android et iPhone, y compris les heures prises en compte par le classement. Les couleurs et le design restent propres à chaque appareil. Ce qu'un seul système permet y reste, par exemple la mise à jour automatique sur Android.
 
+## Un bouton Enregistrer au lieu de tout changer aussitôt (3.1.6)
+
+- **Bouton Enregistrer :** les réglages qui reconstruisent la liste en cours (minutes par jeu, objectif, ordre, exclusions et autres) attendent maintenant que vous appuyiez sur « Enregistrer ». L'enregistrement arrête tous les jeux en cours et recommence avec les nouveaux réglages. Le temps déjà passé compte.
+- **Android et iPhone :** les mêmes réglages y ont le même bouton. Plusieurs modifications partent ensemble vers le PC.
+
 ## App Android : l'essayer sans PC (2.9.0)
 
 - **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.

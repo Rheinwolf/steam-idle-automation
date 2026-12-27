@@ -39,19 +39,22 @@ struct PcOption: Identifiable {
     let lock: String
     /// false: another option makes this one do nothing right now.
     let on: Bool
-    let value: OptionValue, normal: OptionValue, normalText: String
+    var value: OptionValue
+    let normal: OptionValue, normalText: String
     let low: Double, high: Double, digits: Int
     let choices: [Choice]
     /// Of something secret, only this ever arrives: is there one?
     let stored: Bool
     let warn: Bool
+    /// v3.1.6: builds the running list anew, so it waits here until "Save" is pressed.
+    let save: Bool
 
     init(_ j: JSON) {
         key = J.s(j["key"]); kind = J.s(j["kind"]); name = J.s(j["name"] ?? j["text"]); hint = J.s(j[J.s(j["kind"]) == "pc" ? "text" : "hint"]); lock = J.s(j["lock"]); on = J.b(j["on"], true)
         value = OptionValue(j["value"]); normal = OptionValue(j["default"]); normalText = J.s(j["default_text"])
         low = J.d(j["low"]); high = J.d(j["high"]); digits = J.i(j["digits"])
         choices = J.ml(j["choices"]).map { Choice(value: OptionValue($0["v"]), text: J.s($0["text"])) }
-        stored = J.b(j["set"]); warn = J.b(j["warn"])
+        stored = J.b(j["set"]); warn = J.b(j["warn"]); save = J.b(j["save"])
     }
 
     var id: String { key.isEmpty ? name : key }
@@ -60,6 +63,9 @@ struct PcOption: Identifiable {
     /// Not a setting: a button of the PC's window ("action", v3.1.5). "pc" names what of the page exists only there.
     var button: Bool { kind == "action" }
     var recommended: Bool { normalText.isEmpty || value == normal }
+
+    /// The same option with what was chosen here.
+    func with(_ v: OptionValue?) -> PcOption { var o = self; if let v { o.value = v }; return o }
 
     /// The number that somebody typed, nil when it does not fit. A comma and a point both count as the decimal sign,
     /// so a whole number has neither.

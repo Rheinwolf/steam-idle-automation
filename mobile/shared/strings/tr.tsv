@@ -736,6 +736,9 @@ pcset_more	Gelişmiş
 pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
 pcset_range	%1$s ile %2$s arası
 pcset_save	Kaydet
+pcset_open	Henüz kaydedilmedi: %1$s
+pcset_open_hint	Kaydedene kadar bilgisayarda hiçbir şey değişmez.
+pcset_drop	Vazgeç
 pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 fleet_role_read	Yalnızca bakma

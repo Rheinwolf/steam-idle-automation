@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone: widget Android'e yetişiyor | ✅ |
 | 3.1.4 | Android ve iPhone uygulamaları aynı seviyede | ✅ |
 | 3.1.5 | Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı | ✅ |
+| 3.1.6 | Her şeyi anında değiştirmek yerine bir Kaydet düğmesi | ✅ |
 
 ## Topluluk
 

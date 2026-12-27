@@ -18,8 +18,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
+import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.Option
+import io.github.rheinwolf.steamidle.remote.core.OptionPage
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -27,8 +29,10 @@ import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.OptionGroupPage
 import io.github.rheinwolf.steamidle.remote.ui.OptionMenuPage
 import io.github.rheinwolf.steamidle.remote.ui.Page
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -90,6 +94,48 @@ class OptionsTest {
             }
         }
         assertEquals(emptyList<String>(), bad.distinct())
+    }
+
+    /** v3.1.6: what builds the list anew waits here for "Save"; then all of it goes out in one go. */
+    @Test fun theSaveButton() {
+        val m = model()
+        Texts.load(rule.activity, Locale.ENGLISH)
+        fun on(page: OptionPage) = page.sections.flatMap { it.options }.associateBy { it.key }
+        fun here() = on(m.optionPages.getValue("run"))
+        fun onPc() = runBlocking { on(Api(m.current!!).optionPage("run")) }
+        fun number(v: Any?) = (v as Number).toDouble()
+        rule.setContent { AppTheme(false) { OptionGroupPage(m, "run", PaddingValues()) } }
+        wait { m.optionPages["run"] != null }
+        val before = onPc()
+        val minutes = number(before.getValue("touch_minutes").value); val new = minutes + 3
+        assertTrue(before.getValue("touch_minutes").save && !before.getValue("max_parallel").save)
+        rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
+
+        listOf(new + 2, new + 1, new).forEach { v -> m.viewModelScope.launch { m.setOption("touch_minutes", v.toLong()) } } // three quick taps
+        val goal = if (before.getValue("target_mode").value == "price") "hours" else "price"
+        m.viewModelScope.launch { m.setOption("target_mode", goal) }
+        wait { m.optionDrafts.size == 2 && here().getValue("target_mode").value == goal && number(here().getValue("touch_minutes").value) == new }
+        assertEquals(goal == "price", "price_goal" in here()) // appears before anything is saved
+        assertEquals(minutes, number(onPc().getValue("touch_minutes").value), 0.0)
+        rule.onNodeWithText(t("pcset_open", "2")).assertExists()
+
+        rule.onNodeWithText(t("pcset_drop")).performClick()
+        wait { m.optionDrafts.isEmpty() && number(here().getValue("touch_minutes").value) == minutes }
+        rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
+
+        m.viewModelScope.launch { m.setOption("touch_minutes", new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue("touch_minutes").value) == new }
+        m.viewModelScope.launch { m.setOption("touch_minutes", minutes.toLong()) } // back by hand: nothing waits
+        wait { m.optionDrafts.isEmpty() }
+        m.viewModelScope.launch { m.setOption("touch_minutes", -4L) } // the PC refuses it
+        wait { m.message != null && m.optionDrafts.isEmpty() }
+
+        m.viewModelScope.launch { m.setOption("touch_minutes", new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue("touch_minutes").value) == new }
+        rule.onNodeWithText(t("pcset_save")).performClick()
+        wait { m.optionDrafts.isEmpty() }
+        assertEquals(new, number(onPc().getValue("touch_minutes").value), 0.0)
+        assertEquals(new, number(here().getValue("touch_minutes").value), 0.0)
     }
 
     /** From the menu over the search to a changed value: a switch, a number that is too large, and the question of the PC. */

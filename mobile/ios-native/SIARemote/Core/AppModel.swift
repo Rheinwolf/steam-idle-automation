@@ -170,7 +170,7 @@ final class AppModel {
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
-        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
         await refresh()
         await loadPing()
@@ -267,6 +267,9 @@ final class AppModel {
     var optionError = ""
     /// What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox.
     var setting: [String: OptionValue] = [:]
+    /// v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save".
+    var optionDrafts: [String: OptionValue] = [:]
+    @ObservationIgnored private var searched = ""
     /// The change before this one: they go out one after another, so that an older answer never comes last.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
     /// Changes when this phone gets other rights: then the PC shows it other settings.
@@ -285,11 +288,33 @@ final class AppModel {
     }
 
     func loadOptionMenu() async { let id = openId; await options { let got = try await $0.optionMenu(); if openId == id { optionMenu = got } } }
-    func loadOptions(_ key: String) async { let id = openId; await options { let got = try await $0.optionPage(key); if openId == id { optionPages[key] = got } } }
+    func loadOptions(_ key: String) async {
+        let id = openId
+        await options { api in
+            let waiting = optionDrafts
+            var page: OptionPage?, open: [String] = []
+            if !waiting.isEmpty {
+                do {
+                    let j = try await api.sendOptions(waiting, key, save: false)
+                    page = OptionPage(j); open = j["open"] as? [String] ?? []
+                } catch ApiError.server(let code, _) where code < 500 {} // the PC would not take them any more
+            }
+            if page == nil { page = try await api.optionPage(key) }
+            guard openId == id else { return }
+            optionPages[key] = page
+            optionDrafts = Self.still(optionDrafts, sent: waiting, open: open)
+        }
+    }
+
+    /// What waits after an answer: what the PC still calls open, and what was changed here in the meantime.
+    nonisolated static func still(_ now: [String: OptionValue], sent: [String: OptionValue], open: [String]) -> [String: OptionValue] {
+        now.filter { open.contains($0.key) || sent[$0.key] != $0.value }
+    }
 
     /// An empty search shows the menu again.
     func findOptions(_ words: String) async {
         let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
+        searched = words
         if words.isEmpty { optionHits = nil; optionError = ""; return }
         await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
     }
@@ -311,9 +336,81 @@ final class AppModel {
         }
     }
 
+    /// The page of an option that waits for the Save button, nil for all others.
+    private func waitsOn(_ key: String) -> String? {
+        func has(_ all: [PcOption]) -> Bool { all.contains { $0.key == key && $0.save } }
+        if let page = optionPages.values.first(where: { has($0.parts.flatMap(\.options)) }) { return page.key }
+        return optionHits?.groups.first { has($0.options) }?.id
+    }
+
+    /// One after another, like the single changes.
+    private func inTurn(_ work: @escaping @MainActor () async -> String) async -> String {
+        let before = lastChange
+        let mine = Task { () -> String in await before?.value; return await work() }
+        lastChange = Task { _ = await mine.value }
+        return await mine.value
+    }
+
+    /// Keeps the change here, and shows what the page would look like with it: other options appear or go.
+    private func draft(_ group: String, _ key: String, _ value: OptionValue) async -> String {
+        guard let pc = current else { return "" }
+        optionDrafts[key] = value
+        return await inTurn { [self] in
+            let sent = optionDrafts
+            guard openId == pc.id, sent[key] == value else { return "" } // changed again meanwhile: that one asks
+            do {
+                let j = try await api(pc).sendOptions(sent, group, save: false)
+                guard openId == pc.id else { return "" }
+                let page = OptionPage(j)
+                optionPages[page.key] = page
+                optionHits?.take(page)
+                optionDrafts = Self.still(optionDrafts, sent: sent, open: j["open"] as? [String] ?? [])
+                return ""
+            } catch {
+                guard openId == pc.id else { return "" }
+                Haptics.error(prefs)
+                if case ApiError.server(let code, _) = error, code < 500, optionDrafts[key] == value { optionDrafts[key] = nil } // the PC would not take it
+                if case ApiError.signedOut = error { out() }
+                return Self.reason(error)
+            }
+        }
+    }
+
+    /// The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once.
+    func saveOptions(_ group: String) async -> String {
+        guard let pc = current else { return "" }
+        let said = await inTurn { [self] in
+            let sent = optionDrafts
+            guard openId == pc.id, !sent.isEmpty else { return "" }
+            do {
+                let j = try await api(pc).sendOptions(sent, group, save: true)
+                guard openId == pc.id else { return "" }
+                let page = OptionPage(j)
+                optionPages[page.key] = page
+                optionDrafts = Self.still(optionDrafts, sent: sent, open: j["open"] as? [String] ?? [])
+                Haptics.success(prefs)
+                return J.s(j["message"])
+            } catch {
+                guard openId == pc.id else { return "" }
+                Haptics.error(prefs)
+                if case ApiError.signedOut = error { out() }
+                return Self.reason(error)
+            }
+        }
+        if !searched.isEmpty { await findOptions(searched) }
+        return said
+    }
+
+    func dropOptions(_ group: String) async {
+        optionDrafts = [:]
+        if !group.isEmpty { await loadOptions(group) }
+        if !searched.isEmpty { await findOptions(searched) }
+    }
+
     /// Changes one setting on the PC. `ask` is a question that the PC wants answered first, `say` something for the person.
     func setOption(_ key: String, _ value: OptionValue, sure: Bool = false) async -> (ask: String, say: String) {
         guard let pc = current else { return ("", "") }
+        if let group = waitsOn(key) { return ("", await draft(group, key, value)) }
         setting[key] = value
         let before = lastChange
         let work = Task { () -> (ask: String, say: String) in

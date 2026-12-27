@@ -241,6 +241,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `touch_games` | `all` | Welke games: `all` = Alle games door elkaar / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
 | `touch_extra_minutes` | `1` | Extra minuten, 0–30. Steam telt hele minuten en iets vertraagd. Met een kleine reserve wordt het doel zeker gehaald. (3.0.3) |
 | `touch_parallel` | `0` | Elke game kort spelen: Games tegelijk (0 = automatisch), 0–32 (3.0.3) |
+| `run_save_restart` | `all` | Als je opslaat terwijl games draaien: `all` = Alle games stoppen, dan opnieuw beginnen / `needed` = Alleen games herstarten waarvan de tijd verandert. Voor de instellingen met een knop Opslaan. De gedraaide tijd telt hoe dan ook mee. (3.1.6) |
 | `list_start_tab` | `all` | Eerste lijst van een weergave: `all` = Alle / `open` = Open / `done` = Klaar / `skipped` = Overgeslagen (3.0.3) |
 | `list_start_when` | `switch` | Wanneer selecteren: `switch` = Elke keer dat je van weergave wisselt / `start` = Alleen bij het starten, daarna onthoudt elke weergave haar lijst (3.0.3) |
 | `list_start_playtime` | `""` | Eerste lijst van een weergave – Speeltijd: `""` = Zoals voor alle weergaven (3.0.3) |

@@ -189,6 +189,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **iPhone:** as listas continuam carregando sozinhas quando você chega ao fim. Se o iOS bloquear a câmera ou as notificações, o app agora avisa e leva ao ajuste certo em vez de mostrar uma imagem preta ou nada.
 - **No mesmo passo:** esses ajustes agora viajam entre Android e iPhone, inclusive quais horas contam para o ranking. Cores e design continuam próprios de cada aparelho. O que só um sistema permite fica nele, por exemplo a atualização automática no Android.
 
+## Um botão Salvar em vez de mudar tudo na hora (3.1.6)
+
+- **Botão Salvar:** as configurações que refazem a lista em execução (minutos por jogo, meta, ordem, exclusões e mais) agora esperam até você tocar em “Salvar”. Salvar para todos os jogos em execução e recomeça com as novas configurações. O tempo já rodado conta.
+- **Android e iPhone:** as mesmas configurações têm lá o mesmo botão. Várias alterações vão juntas para o PC.
+
 ## App Android: experimente sem PC (2.9.0)
 
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.

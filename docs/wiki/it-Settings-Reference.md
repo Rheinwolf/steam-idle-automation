@@ -241,6 +241,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `touch_games` | `all` | Quali giochi: `all` = Tutti i giochi insieme / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
 | `touch_extra_minutes` | `1` | Minuti in più, 0–30. Steam conta minuti interi e con un po' di ritardo. Una piccola riserva garantisce l'obiettivo. (3.0.3) |
 | `touch_parallel` | `0` | Avviare ogni gioco per pochi minuti: Giochi insieme (0 = automatico), 0–32 (3.0.3) |
+| `run_save_restart` | `all` | Quando salvi mentre i giochi girano: `all` = Ferma tutti i giochi, poi riparti / `needed` = Riavvia solo i giochi il cui tempo cambia. Per le impostazioni con il pulsante Salva. Il tempo trascorso conta in ogni caso. (3.1.6) |
 | `list_start_tab` | `all` | Primo elenco di una vista: `all` = Tutti / `open` = Aperti / `done` = Completati / `skipped` = Saltati (3.0.3) |
 | `list_start_when` | `switch` | Quando selezionarlo: `switch` = A ogni cambio di vista / `start` = Solo all'avvio, poi ogni vista ricorda il suo elenco (3.0.3) |
 | `list_start_playtime` | `""` | Primo elenco di una vista – Tempo di gioco: `""` = Come per tutte le viste (3.0.3) |

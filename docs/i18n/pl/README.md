@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone: widżet dogania Androida | ✅ |
 | 3.1.4 | Aplikacje na Androida i iPhone'a na równym poziomie | ✅ |
 | 3.1.5 | Ustawienia telefonu w nowym układzie, od początku wszędzie takie same | ✅ |
+| 3.1.6 | Przycisk Zapisz zamiast natychmiastowych zmian | ✅ |
 
 ## Społeczność
 

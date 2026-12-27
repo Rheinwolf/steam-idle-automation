@@ -736,6 +736,9 @@ pcset_more	Avancé
 pcset_old	Le PC a besoin de la version 2.9.8 ou plus récente.
 pcset_range	De %1$s à %2$s
 pcset_save	Enregistrer
+pcset_open	Pas encore enregistré : %1$s
+pcset_open_hint	Rien ne change sur le PC avant l'enregistrement.
+pcset_drop	Annuler les modifications
 pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
 fleet_role_read	Lecture seule

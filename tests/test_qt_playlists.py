@@ -156,6 +156,8 @@ class QtPlaylistTests(unittest.TestCase):
         self.assertTrue(page.start_btn.isEnabled() and page.both.isHidden() and not page.fill.isHidden())
         page.fill.box.setChecked(True)
         page.unknown.setCurrentIndex(pl.GROUPS.index("skip"))
+        self.assertFalse(self.s.playlist_split["fill"])         # v3.1.6: waits for "Save"
+        page.save_btn.click()
         self.assertEqual((self.s.playlist_split["fill"], self.s.playlist_split["unknown"]), (True, "skip"))
         page.shown = pl.FREE
         page.refresh()
@@ -171,13 +173,50 @@ class QtPlaylistTests(unittest.TestCase):
         self.assertTrue(dialog.goal_pair.isHidden() and not dialog.touch_pairs[0].isHidden())
         dialog.minutes.setValue(7)
         dialog.extra.setValue(2)
+        self.assertEqual((self.s.touch_minutes, dialog.save_btn.isEnabled()), (5, True))
+        dialog.save_btn.click()
+        self.assertFalse(dialog.save_btn.isEnabled())
         self.assertEqual((self.s.touch_minutes, self.s.touch_extra_minutes, self.s.touch_games), (7, 2, "all"))
         self.assertTrue(dialog.groups_pair.isHidden())
         dialog.touched.setCurrentIndex(list(pl.TOUCH_GAMES).index("free_first"))
+        self.assertFalse(dialog.groups_pair.isHidden())         # follows what is chosen, saved or not
+        dialog.save_btn.click()
         self.assertEqual(self.s.touch_games, "free_first")
-        self.assertFalse(dialog.groups_pair.isHidden())
         row = Row(1, "X", "game", ROW_OPEN, 2 / 60, 0.4, target=5 / 60)
         self.assertEqual(rows.progress_text(row, achievements=False), "2 / 5 min")
+
+    def test_a_click_counts_nothing_and_saving_begins_anew(self) -> None:
+        """v3.1.6: with 5,000 games every click on the minutes froze the window, and so did all news of the engine."""
+        from steam_idle.qt_ui import playlists_dialog as pd
+        self.s.excluded, self.s.touch_minutes = [], 600
+        self.choose(pl.TOUCH)
+        page = pd.open_playlists(self.win)
+        page.start_btn.click()
+        self.wait_for({480, 400})                       # the others have ten hours already
+        run = self.engine.runners["playtime"]
+        first = {j.game.appid: j for j in run.jobs}
+        with mock.patch.object(pd, "select_games", wraps=pd.select_games) as count:
+            for minutes in range(599, 589, -1):
+                page.minutes.setValue(minutes)
+            self.pump(1.5, lambda: False)
+            for _ in range(5):
+                page._news(None)
+            self.assertEqual((count.call_count, self.s.touch_minutes), (0, 600))
+            self.assertEqual({j.game.appid: j for j in run.jobs}, first)
+            self.assertIn("stops all running games", page.status.text())
+            with mock.patch.object(run, "retarget", wraps=run.retarget) as retarget:
+                page.save_btn.click()
+                self.assertEqual(self.s.touch_minutes, 590)
+                self.assertTrue(self.pump(25, lambda: self.running() == {480, 400} and not {id(j) for j in run.jobs} & {id(j) for j in first.values()}))
+                self.assertEqual(retarget.call_count, 1)
+        with mock.patch.object(pd, "ask", return_value=False) as ask:
+            page.minutes.setValue(1)
+            page.which.setCurrentIndex(page.which.findData(pl.PAID))        # asks, and "no" forgets it
+            self.assertEqual((ask.call_count, self.s.touch_minutes, page.dirty), (1, 590, False))
+            page.done(0)
+            self.assertEqual(ask.call_count, 1)
+        self.win.live.stop_mode("playtime")
+        self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
 
     def test_a_view_begins_with_the_chosen_list(self) -> None:
         win, page = self.win, self.win.overview
@@ -226,6 +265,7 @@ class QtPlaylistTests(unittest.TestCase):
         page.goal.setCurrentIndex(pl.GOALS.index("each"))
         page.hours.setValue(2.5)
         page.order.setCurrentIndex(1)
+        page.save_btn.click()
         p = self.s.playlists[0]
         self.assertEqual((p["goal"], p["hours"], p["order"], p["games"]), ("each", 2.5, "app", []))
         page._fill()

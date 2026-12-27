@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Nuevo – Un botón Guardar en lugar de cambiarlo todo al instante
+- **Botón Guardar:** los ajustes que rehacen la lista en marcha (minutos por juego, objetivo, orden, exclusiones y más) ahora esperan hasta que pulses «Guardar». Al guardar se detienen todos los juegos en marcha y se empieza de nuevo con los nuevos ajustes. El tiempo transcurrido cuenta.
+- **Se acabaron los bloqueos:** con unos 5.000 juegos, cada clic en los minutos y cada aviso de los juegos en marcha volvía a contar toda la biblioteca y podía congelar la ventana más de un minuto. Ahora se cuenta una sola vez y unas 20 veces más rápido.
+- **Android y iPhone:** los mismos ajustes tienen allí el mismo botón. Varios cambios van juntos al PC.
+- **Nueva opción:** Al guardar mientras hay juegos en marcha: Detener todos los juegos y empezar de nuevo / Reiniciar solo los juegos cuyo tiempo cambia (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Nuevo – Ajustes del móvil reordenados, iguales en todas partes desde el principio

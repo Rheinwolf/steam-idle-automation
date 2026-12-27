@@ -4,6 +4,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from steam_idle import price_target as pt
 from steam_idle import scheduler
@@ -29,6 +30,7 @@ class _FakeJob:
         self.achievements_remaining = None
         self.unlocked_now = 0
         self.stopped = False
+        self.process = mock.Mock(returncode=0)
 
     def running(self):
         return not self.stopped
@@ -73,6 +75,33 @@ class LiveRetargetTests(unittest.TestCase):
         self.assertEqual(restarted, 0)  # the free game keeps its 2 h target
         self.assertEqual({g.appid for g in sched.pending}, {1, 3, 4})
         self.assertFalse(job.stopped)
+
+    def test_saving_stops_everything_and_begins_again(self):
+        """v3.1.6: with the Save button all games stop, and nothing starts before the last one has ended."""
+        s = Settings()
+        s.skip_above_hours, s.hours_per_game, s.playtime_order, s.max_parallel = 10.0, 0, "name_asc", 3
+        games = [_game(i, i) for i in range(1, 6)]
+        sched = self._sched(s, games)
+        jobs = [_FakeJob(g, scheduler.run_seconds(g, s), ran_seconds=3 * 3600) for g in games[1:4]]      # 2, 3 and 4 h
+        jobs[2].state = "starting"
+        sched.jobs, sched.pending = list(jobs), [games[0], games[4]]
+        self.assertEqual(sched.retarget(games), (0, 2))         # the same settings: nothing to do
+        s.excluded = [3]
+        self.assertEqual(sched.retarget(games, fresh=True), (2, 2))
+        self.assertTrue(all(j.stopped for j in jobs))
+        jobs[0].stopped = False                                 # this one takes longer to end
+        started = []
+        with mock.patch.object(scheduler, "Job", side_effect=lambda g, *a, **k: started.append(g.appid) or _FakeJob(g, 1, 0)):
+            sched._reap()
+            sched._fill()
+            self.assertEqual(started, [])
+            jobs[0].stopped = True
+            sched._reap()
+            sched._fill()
+        self.assertEqual(started, [1, 2, 4])                    # from the top, without the excluded one
+        self.assertEqual([g.appid for g in sched.pending], [5])
+        self.assertEqual({j.game.appid: j.game.playtime_hours for j in sched.jobs}, {1: 1, 2: 5, 4: 4})    # what ran counts
+        self.assertEqual(sched.total, sched.finished + 4)
 
     def test_running_game_restarts_with_new_time_and_finishes_at_target(self):
         s = Settings()

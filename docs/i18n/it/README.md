@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone: il widget raggiunge Android | ✅ |
 | 3.1.4 | Le app per Android e iPhone allo stesso livello | ✅ |
 | 3.1.5 | Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio | ✅ |
+| 3.1.6 | Un pulsante Salva invece di cambiare tutto subito | ✅ |
 
 ## Comunità
 

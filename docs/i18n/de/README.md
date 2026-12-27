@@ -511,6 +511,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone: Das Widget zieht mit Android gleich | ✅ |
 | 3.1.4 | Android- und iPhone-App auf demselben Stand | ✅ |
 | 3.1.5 | Handy-Einstellungen neu geordnet, ab Werk überall gleich | ✅ |
+| 3.1.6 | Ein Speichern-Knopf, statt alles sofort zu ändern | ✅ |
 
 ## Community
 

@@ -736,6 +736,9 @@ pcset_more	متقدم
 pcset_old	يحتاج الكمبيوتر إلى الإصدار 2.9.8 أو أحدث.
 pcset_range	من %1$s إلى %2$s
 pcset_save	حفظ
+pcset_open	لم يُحفظ بعد: %1$s
+pcset_open_hint	لا يتغير شيء على الكمبيوتر قبل الحفظ.
+pcset_drop	تجاهل
 pcset_sure	تغيير
 pcset_many	هناك المزيد. أضف كلمة إلى البحث.
 fleet_role_read	عرض فقط

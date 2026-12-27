@@ -189,6 +189,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **iPhone:** listeler sona gelince kendiliğinden yüklenmeye devam eder. iOS kamerayı veya bildirimleri engellerse uygulama artık bunu söyler ve siyah bir görüntü ya da hiçbir şey göstermek yerine doğru ayara götürür.
 - **Aynı adımda:** bu ayarlar artık Android ile iPhone arasında dolaşır, sıralamada hangi saatlerin sayıldığı da. Renkler ve tasarım her cihazda ayrı kalır. Yalnızca bir sistemin izin verdiği şeyler orada kalır, örneğin Android'de kendini güncelleme.
 
+## Her şeyi anında değiştirmek yerine bir Kaydet düğmesi (3.1.6)
+
+- **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
+- **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
+
 ## Android uygulaması: PC olmadan deneyin (2.9.0)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

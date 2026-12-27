@@ -736,6 +736,9 @@ pcset_more	उन्नत
 pcset_old	इसके लिए PC पर संस्करण 2.9.8 या नया चाहिए।
 pcset_range	%1$s से %2$s तक
 pcset_save	सहेजें
+pcset_open	अभी सहेजा नहीं गया: %1$s
+pcset_open_hint	सहेजने से पहले PC पर कुछ नहीं बदलता।
+pcset_drop	छोड़ दें
 pcset_sure	बदलें
 pcset_many	और भी हैं। खोज में एक शब्द जोड़ें।
 fleet_role_read	केवल देखना

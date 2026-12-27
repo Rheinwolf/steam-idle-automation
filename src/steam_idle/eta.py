@@ -424,6 +424,7 @@ def estimate_playtime_eta(
     if (active and snapshot is not None and snapshot.endless) or (not active and is_endless_mode(settings)):
         return EtaEstimate(endless=True, confidence=CONF_EXACT)
 
+    settings = playlists.still(settings)
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
     slots = max(1, effective_parallel if effective_parallel is not None else slot_share.playtime_slots(settings))
     rhythm = _activity_rhythm(stats, now)
@@ -980,6 +981,7 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
                   snapshot: Optional[Snapshot] = None, active: bool = False,
                   stats: Optional[EtaStats] = None, slots: Optional[int] = None) -> ModeLoad:
     """Playtime's remaining work in the shape :func:`estimate_total_eta` needs."""
+    settings = playlists.still(settings)
     ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
     n_slots = max(1, slots if slots is not None else slot_share.playtime_slots(settings))
     endless = ((active and snapshot is not None and snapshot.endless)

@@ -790,6 +790,8 @@ class Settings:
     touch_games: str = "all"              # all | free_first | paid_first | free | paid
     touch_extra_minutes: int = 1          # runs this much longer, Steam counts whole minutes and a little late
     touch_parallel: int = 0               # games at the same time, 0 = as many as the settings say
+    # v3.1.6: what "Save" does to a running Playtime run
+    run_save_restart: str = "all"         # all (stop every game, then begin again) | needed (only games whose time changes)
     # v3.0.3: the list a view begins with (list_start.py explains the values)
     list_start_tab: str = "all"           # all | open | done | skipped
     list_start_when: str = "switch"       # switch (every time a view is opened) | start (only when the program starts)

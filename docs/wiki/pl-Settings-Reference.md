@@ -241,6 +241,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `touch_games` | `all` | Które gry: `all` = Wszystkie gry razem / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
 | `touch_extra_minutes` | `1` | Dodatkowe minuty, 0–30. Steam liczy pełne minuty i z lekkim opóźnieniem. Mały zapas daje pewność osiągnięcia celu. (3.0.3) |
 | `touch_parallel` | `0` | Każda gra przez kilka minut: Gry jednocześnie (0 = automatycznie), 0–32 (3.0.3) |
+| `run_save_restart` | `all` | Gdy zapisujesz, a gry działają: `all` = Zatrzymaj wszystkie gry i zacznij od nowa / `needed` = Uruchom ponownie tylko gry, których czas się zmienia. Dotyczy ustawień z przyciskiem Zapisz. Czas działania liczy się tak czy inaczej. (3.1.6) |
 | `list_start_tab` | `all` | Pierwsza lista widoku: `all` = Wszystkie / `open` = Otwarte / `done` = Gotowe / `skipped` = Pominięte (3.0.3) |
 | `list_start_when` | `switch` | Kiedy ją wybrać: `switch` = Przy każdym przełączeniu widoku / `start` = Tylko przy starcie programu, potem każdy widok pamięta swoją listę (3.0.3) |
 | `list_start_playtime` | `""` | Pierwsza lista widoku – Czas gry: `""` = Jak dla wszystkich widoków (3.0.3) |

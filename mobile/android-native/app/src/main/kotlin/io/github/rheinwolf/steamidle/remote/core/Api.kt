@@ -195,14 +195,18 @@ class Api(
     suspend fun phones() = Fleet(call("GET", "phones"))
 
     // the settings of the program (v2.9.8), in the language of this phone
-    private suspend fun options(vararg more: Pair<String, String>) = call("GET", "settings", mapOf("lang" to Texts.language, "parts" to "1", *more)) // this app knows buttons and what is only on the PC (v3.1.5)
+    private suspend fun options(vararg more: Pair<String, String>) = call("GET", "settings", mapOf("lang" to Texts.language, "parts" to "1", "saves" to "1", *more)) // this app knows buttons and what is only on the PC (v3.1.5), and the Save button (v3.1.6)
     suspend fun optionMenu() = OptionMenu(options())
     suspend fun optionPage(key: String) = OptionPage(options("group" to key))
     suspend fun findOptions(words: String) = OptionHits(options("q" to words))
     suspend fun setOption(key: String, value: Any, sure: Boolean) = OptionAnswer(call("POST", "settings", body = JSONObject()
-        .put("key", key).put("value", if (value is List<*>) JSONArray(value) else value).put("lang", Texts.language).put("sure", sure).put("parts", true)))
+        .put("key", key).put("value", if (value is List<*>) JSONArray(value) else value).put("lang", Texts.language).put("sure", sure).put("parts", true).put("saves", true)))
+    /** v3.1.6: the page as it would look with these values ([save] = false: the PC keeps nothing), or all of them saved in one go. */
+    suspend fun sendOptions(values: Map<String, Any>, group: String, save: Boolean) = OptionAnswer(call("POST", "settings", body = JSONObject()
+        .put(if (save) "values" else "try", JSONObject().apply { values.forEach { (k, v) -> put(k, if (v is List<*>) JSONArray(v) else v) } })
+        .put("group", group).put("lang", Texts.language).put("parts", true).put("saves", true)))
     /** Presses a button of the settings on the PC (v3.1.5). */
-    suspend fun pressOption(key: String) = OptionAnswer(call("POST", "settings", body = JSONObject().put("action", key).put("lang", Texts.language).put("parts", true)))
+    suspend fun pressOption(key: String) = OptionAnswer(call("POST", "settings", body = JSONObject().put("action", key).put("lang", Texts.language).put("parts", true).put("saves", true)))
     /** A QR code that lets another phone in, only for an admin phone (PC v2.8.8+). The one before is void. */
     suspend fun invite(role: String, minutes: Int, count: Int) =
         Invitation(call("POST", "phones", body = JSONObject().put("do", "invite").put("role", role).put("minutes", minutes).put("count", count)).obj("invite"))

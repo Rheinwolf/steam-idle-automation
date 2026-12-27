@@ -201,7 +201,11 @@ class SettingsPageTest(unittest.TestCase):
         rows["target_mode"].control.setCurrentIndex(1)
         self.assertFalse(rows["price_goal"].isHidden(), "price options appear with the price target")
         rows["price_goal"].control.setValue(0.25)
-        self.assertEqual(self.s.price_goal, 0.25)
+        self.assertEqual((self.s.price_goal, self.s.target_mode), (0.0, "hours"))       # v3.1.6: these wait for "Save"
+        self.assertFalse(self.page.bar.isHidden())
+        self.page.save_btn.click()
+        self.assertEqual((self.s.price_goal, self.s.target_mode), (0.25, "price"))
+        self.assertTrue(self.page.bar.isHidden())
         self.pump(2, lambda: self.saved)
         self.assertTrue(self.saved)
 
@@ -219,6 +223,7 @@ class SettingsPageTest(unittest.TestCase):
         row = self.page.pages["library"].rows()["extra_appids"]
         row.control.setText("440, 730")
         row.control.editingFinished.emit()
+        self.page.save()
         self.assertEqual(sorted(self.s.extra_appids), [440, 730])
 
     def test_search(self):
@@ -226,6 +231,8 @@ class SettingsPageTest(unittest.TestCase):
         self.pump(1, lambda: self.page.results is not None)
         self.assertIn("price_goal", self.page.results.rows())
         self.page.results.rows()["target_mode"].control.setCurrentIndex(1)
+        self.assertEqual((self.s.target_mode, self.page.shown().target_mode), ("hours", "price"))
+        self.page.save()
         self.assertEqual(self.s.target_mode, "price")
         self.page.search.setText("qwertzuiop")
         self.pump(0.4)
@@ -234,18 +241,57 @@ class SettingsPageTest(unittest.TestCase):
         self.assertEqual(self.page.search.text(), "")
         self.assertIs(self.page.stack.currentWidget(), self.page.pages["run"])
 
-    def test_ai_control_and_running_target_ask_first(self):
+    def test_ai_control_asks_first(self):
         from steam_idle.qt_ui import settings_page as sp
         with mock.patch.object(sp, "ask", return_value=False) as ask:
             self.page.change("ai_control", True)
             self.assertFalse(self.s.ai_control)
-            with mock.patch.object(self.win.live, "playtime_running", return_value=True):
-                before = self.s.skip_above_hours
-                self.page.change("skip_above_hours", 7.0)
-                self.assertEqual(self.s.skip_above_hours, before)
-            self.assertEqual(ask.call_count, 2)
-        self.page.change("skip_above_hours", 7.0)   # nothing runs: no question
-        self.assertEqual(self.s.skip_above_hours, 7.0)
+            self.assertEqual(ask.call_count, 1)
+
+    def test_what_builds_the_list_waits_for_the_save_button(self):
+        """v3.1.6: all changes go to the engine in one go, and the run begins again once."""
+        self.page.open("run")
+        rows = self.page.pages["run"].rows()
+        with mock.patch.object(self.win.live, "options_changed") as told, \
+                mock.patch.object(self.win.live, "playtime_running", return_value=True):
+            for minutes in (4, 3, 2, 1):
+                rows["touch_minutes"].control.setValue(minutes)
+            rows["skip_above_hours"].control.setValue(7.0)
+            self.pump(0.8)                                              # longer than the timer that saves
+            self.assertEqual((self.s.touch_minutes, self.s.skip_above_hours, told.call_count), (5, Settings().skip_above_hours, 0))
+            self.assertIn("2", self.page.bar_count.text())
+            self.assertIn("stops all running games", self.page.bar_text.text())
+            self.win.set_option("max_parallel", 3)                      # another setting does not take them along
+            self.pump(2, lambda: told.call_count)
+            told.assert_called_once_with({"max_parallel"}, False)
+            self.assertEqual(rows["touch_minutes"].control.value(), 1)
+            self.page.save_btn.click()
+            self.assertEqual((self.s.touch_minutes, self.s.skip_above_hours), (1, 7.0))
+            self.assertEqual(told.call_args_list[1:], [mock.call({"touch_minutes", "skip_above_hours"}, True)])
+            rows["touch_minutes"].control.setValue(9)
+            self.page.drop_btn.click()
+            self.assertEqual((self.s.touch_minutes, rows["touch_minutes"].control.value(), self.page.drafts), (1, 1, {}))
+            rows["touch_minutes"].control.setValue(9)
+            rows["touch_minutes"].control.setValue(1)                   # put back by hand: nothing waits any more
+            self.assertTrue(self.page.bar.isHidden())
+            rows["touch_minutes"].control.setValue(9)
+            from steam_idle.qt_ui import settings_page as sp
+            with mock.patch.object(sp, "tell") as tell:
+                self.win.switchTo(self.win.overview)
+                self.pump(1, lambda: tell.called)
+                self.assertTrue(tell.called)
+            self.win.switchTo(self.page)
+            self.assertEqual(rows["touch_minutes"].control.value(), 9)  # it waits there
+
+    def test_every_page_follows_what_is_not_saved(self):
+        self.page.drafts = {"target_mode": "combo", "family_enabled": not self.s.family_enabled, "beat_factor": 90}
+        for g in sf.GROUPS:
+            if any(getattr(i, "key", "") in sf.SAVE_KEYS for _s, i in g.items()):
+                self.page.open(g.key)
+                self.page.pages[g.key].rows()
+        self.assertEqual(self.s.target_mode, "hours")
+        fields = {i.key for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Field)}
+        self.assertEqual(sf.SAVE_KEYS - fields, set())
 
     def from_the_phone(self, **body):
         """A phone changes a setting: its answer. The server asks from a thread of its own, the window works in this one."""
@@ -273,6 +319,12 @@ class SettingsPageTest(unittest.TestCase):
         self.assertEqual(self.s.inventory_autoprice, not Settings().inventory_autoprice)
         self.pump(2, lambda: self.saved)
         self.assertTrue(self.saved)
+
+    def test_the_save_button_of_the_phone(self):
+        with mock.patch.object(self.win.live, "options_changed") as told:
+            page = self.from_the_phone(values={"touch_minutes": 1, "touch_extra_minutes": 0}, group="run", saves=True)
+            self.assertEqual((self.s.touch_minutes, self.s.touch_extra_minutes, page["open"]), (1, 0, []))
+            told.assert_called_once_with({"touch_minutes", "touch_extra_minutes"}, True)
 
     def test_no_change_from_the_phone_while_the_account_changes(self):
         with mock.patch.object(self.win.live.engine, "account_busy", True, create=True):

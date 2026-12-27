@@ -21,6 +21,7 @@ import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.OptionHits
 import io.github.rheinwolf.steamidle.remote.core.OptionMenu
 import io.github.rheinwolf.steamidle.remote.core.OptionPage
@@ -201,7 +202,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); optionDrafts = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         forget(); voiceHints = emptyList()
         termJob?.cancel(); terminal.reset()
@@ -342,6 +343,9 @@ class AppModel(
     var optionError by mutableStateOf(""); private set
     /** What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox. */
     var setting by mutableStateOf<Map<String, Any>>(emptyMap()); private set
+    /** v3.1.6: changed here, but not saved yet. The PC knows nothing of it before "Save". */
+    var optionDrafts by mutableStateOf<Map<String, Any>>(emptyMap()); private set
+    private var searched = ""
     private val oneByOne = Mutex()
     /** Changes when this phone gets other rights: then the PC shows it other settings. */
     val rights get() = current?.phone to status?.me?.role
@@ -357,11 +361,22 @@ class AppModel(
     }
 
     suspend fun loadOptionMenu() { val id = openId; options { api -> val got = api.optionMenu(); if (openId == id) optionMenu = got } }
-    suspend fun loadOptions(key: String) { val id = openId; options { api -> val got = api.optionPage(key); if (openId == id) optionPages += key to got } }
+    suspend fun loadOptions(key: String) { val id = openId; options { api ->
+        val waiting = optionDrafts
+        val got = if (waiting.isEmpty()) null else try { api.sendOptions(waiting, key, false) } catch (_: Refused) { null }
+        val page = got?.page ?: api.optionPage(key)
+        if (openId != id) return@options
+        optionPages += key to page
+        optionDrafts = still(waiting, got?.open.orEmpty())
+    } }
+
+    /** What waits after an answer: what the PC still calls open, and what was changed here in the meantime. */
+    private fun still(sent: Map<String, Any>, open: Set<String>) = optionDrafts.filter { (k, v) -> k in open || !Option.same(sent[k], v) }
 
     /** An empty search shows the menu again. */
     suspend fun findOptions(words: String) {
         val id = openId
+        searched = words.trim()
         if (words.isBlank()) { optionHits = null; optionError = ""; return }
         options { api -> val got = api.findOptions(words.trim()); if (openId == id) optionHits = got }
     }
@@ -369,6 +384,9 @@ class AppModel(
     /** Changes one setting on the PC. Returns the question that the PC wants answered first, or an empty text. */
     suspend fun setOption(key: String, value: Any, sure: Boolean = false): String {
         val pc = current ?: return ""
+        val group = optionPages.values.firstOrNull { p -> p.sections.any { s -> s.options.any { it.key == key && it.save } } }?.key
+            ?: optionHits?.pages?.firstOrNull { p -> p.third.any { it.key == key && it.save } }?.first
+        if (group != null) { draft(pc, group, key, value); return "" }
         setting += key to value
         try {
             return oneByOne.withLock {
@@ -384,6 +402,51 @@ class AppModel(
         } finally {
             if (openId == pc.id && setting[key] === value) setting -= key
         }
+    }
+
+    /** Keeps the change here, and shows what the page would look like with it: other options appear or go. */
+    private suspend fun draft(pc: Pc, group: String, key: String, value: Any) {
+        optionDrafts += key to value
+        try {
+            oneByOne.withLock {
+                val sent = optionDrafts
+                if (openId != pc.id || sent[key] !== value) return // changed again meanwhile: that one asks
+                val got = api(pc).sendOptions(sent, group, false)
+                if (openId != pc.id) return
+                got.page?.let { optionPages += it.key to it; optionHits = optionHits?.with(it) }
+                optionDrafts = still(sent, got.open)
+            }
+        } catch (e: ApiError) {
+            if (openId != pc.id) return
+            message = reason(e)
+            if (e is Refused && optionDrafts[key] === value) optionDrafts -= key // the PC would not take it
+            if (e is SignedOut) failed(e)
+        }
+    }
+
+    /** The Save button (v3.1.6): all changes in one go. The PC then stops the games and begins again once. */
+    suspend fun saveOptions(group: String) {
+        val pc = current ?: return
+        try {
+            oneByOne.withLock {
+                val sent = optionDrafts
+                if (sent.isEmpty()) return
+                val got = api(pc).sendOptions(sent, group, true)
+                if (openId != pc.id) return
+                got.page?.let { optionPages += it.key to it }
+                optionDrafts = still(sent, got.open)
+                if (got.message.isNotEmpty()) message = got.message
+            }
+            if (searched.isNotEmpty()) findOptions(searched)
+        } catch (e: ApiError) {
+            if (openId == pc.id) { message = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    suspend fun dropOptions(group: String) {
+        optionDrafts = emptyMap()
+        if (group.isNotEmpty()) loadOptions(group)
+        if (searched.isNotEmpty()) findOptions(searched)
     }
 
     /** Presses a button of the PC's settings page (v3.1.5). */

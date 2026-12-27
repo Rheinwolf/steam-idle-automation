@@ -189,6 +189,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **iPhone:** gli elenchi continuano a caricarsi da soli quando arrivi in fondo. Se iOS blocca la fotocamera o le notifiche, l'app ora lo dice e porta all'impostazione giusta invece di mostrare un'immagine nera o niente.
 - **Di pari passo:** queste impostazioni ora viaggiano tra Android e iPhone, anche quali ore contano per la classifica. Colori e design restano propri di ogni dispositivo. Ciò che permette un solo sistema resta lì, per esempio l'aggiornamento automatico su Android.
 
+## Un pulsante Salva invece di cambiare tutto subito (3.1.6)
+
+- **Pulsante Salva:** le impostazioni che ricostruiscono l'elenco in corso (minuti per gioco, obiettivo, ordine, esclusioni e altro) ora aspettano finché non premi «Salva». Salvando, tutti i giochi in corso si fermano e si riparte con le nuove impostazioni. Il tempo trascorso conta.
+- **Android e iPhone:** le stesse impostazioni hanno lì lo stesso pulsante. Più modifiche arrivano insieme al PC.
+
 ## App Android: provarla senza PC (2.9.0)
 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.

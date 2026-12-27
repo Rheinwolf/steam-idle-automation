@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.1.6] – 2026-12-27
+
+### Yeni – Her şeyi anında değiştirmek yerine bir Kaydet düğmesi
+- **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
+- **Artık donma yok:** yaklaşık 5.000 oyunda dakikalara yapılan her tıklama ve çalışan oyunların her bildirimi tüm kütüphaneyi yeniden sayıyor ve pencereyi bir dakikadan uzun durdurabiliyordu. Artık yalnızca bir kez ve yaklaşık 20 kat hızlı sayılır.
+- **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
+- **Yeni seçenek:** Oyunlar çalışırken kaydedince: Tüm oyunları durdur, sonra yeniden başla / Yalnızca süresi değişen oyunları yeniden başlat (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Yeni – Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı

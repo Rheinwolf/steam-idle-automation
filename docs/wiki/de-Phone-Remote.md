@@ -189,6 +189,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **iPhone:** Listen laden am Ende von selbst weiter. Sperrt iOS die Kamera oder die Mitteilungen, sagt die App das jetzt und führt zur richtigen Einstellung, statt ein schwarzes Bild oder gar nichts zu zeigen.
 - **Im Gleichschritt:** Diese Einstellungen wandern jetzt zwischen Android und iPhone, auch die Wahl, welche Stunden für die Rangliste zählen. Farben und Design bleiben auf jedem Gerät eigen. Was nur ein System erlaubt, bleibt dort, zum Beispiel das Selbst-Update auf Android.
 
+## Ein Speichern-Knopf, statt alles sofort zu ändern (3.1.6)
+
+- **Speichern-Knopf:** Einstellungen, die die laufende Liste neu aufbauen (Minuten je Spiel, Ziel, Reihenfolge, Ausschlüsse und mehr), warten jetzt, bis du „Speichern“ drückst. Speichern stoppt alle laufenden Spiele und fängt mit den neuen Einstellungen neu an. Die gelaufene Zeit zählt.
+- **Android und iPhone:** Dieselben Einstellungen haben dort denselben Knopf. Mehrere Änderungen gehen zusammen an den PC.
+
 ## Android-App: ohne PC ausprobieren (2.9.0)
 
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.

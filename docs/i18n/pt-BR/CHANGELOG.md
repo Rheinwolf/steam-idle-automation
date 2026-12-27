@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Novo – Um botão Salvar em vez de mudar tudo na hora
+- **Botão Salvar:** as configurações que refazem a lista em execução (minutos por jogo, meta, ordem, exclusões e mais) agora esperam até você tocar em “Salvar”. Salvar para todos os jogos em execução e recomeça com as novas configurações. O tempo já rodado conta.
+- **Sem travar:** com cerca de 5.000 jogos, cada clique nos minutos e cada aviso dos jogos em execução recontava a biblioteca inteira e podia parar a janela por mais de um minuto. Agora a conta é feita uma só vez, e umas 20 vezes mais rápido.
+- **Android e iPhone:** as mesmas configurações têm lá o mesmo botão. Várias alterações vão juntas para o PC.
+- **Nova opção:** Ao salvar com jogos em execução: Parar todos os jogos e recomeçar / Reiniciar só os jogos cujo tempo muda (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Novo – Configurações do celular reorganizadas, iguais em todo lugar desde o início

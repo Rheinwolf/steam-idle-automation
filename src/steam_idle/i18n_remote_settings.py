@@ -360,6 +360,22 @@ _PHONE: dict[str, tuple[str, ...]] = {
     "pcset_save": (
         "Save", "Speichern", "Enregistrer", "Guardar", "Salva", "Salvar", "Opslaan", "Zapisz", "Сохранить", "Зберегти", "Kaydet", "保存", "保存", "儲存", "저장", "حفظ", "सहेजें",
     ),
+    "pcset_open": (     # v3.1.6
+        "Not saved yet: {a}", "Noch nicht gespeichert: {a}", "Pas encore enregistré : {a}", "Sin guardar: {a}", "Non ancora salvate: {a}", "Ainda não salvo: {a}",
+        "Nog niet opgeslagen: {a}", "Jeszcze niezapisane: {a}", "Ещё не сохранено: {a}", "Ще не збережено: {a}", "Henüz kaydedilmedi: {a}", "未保存: {a}",
+        "尚未保存：{a}", "尚未儲存：{a}", "아직 저장 안 됨: {a}", "لم يُحفظ بعد: {a}", "अभी सहेजा नहीं गया: {a}",
+    ),
+    "pcset_open_hint": (
+        "Nothing changes on the PC before you save.", "Bis zum Speichern ändert sich am PC nichts.", "Rien ne change sur le PC avant l'enregistrement.",
+        "Nada cambia en el PC hasta que guardes.", "Sul PC non cambia nulla finché non salvi.", "Nada muda no PC até você salvar.", "Op de pc verandert niets tot je opslaat.",
+        "Na komputerze nic się nie zmieni, dopóki nie zapiszesz.", "До сохранения на ПК ничего не изменится.", "До збереження на ПК нічого не зміниться.",
+        "Kaydedene kadar bilgisayarda hiçbir şey değişmez.", "保存するまで PC では何も変わりません。", "保存之前，电脑上不会有任何变化。", "儲存之前，電腦上不會有任何變化。",
+        "저장하기 전에는 PC에서 아무것도 바뀌지 않습니다.", "لا يتغير شيء على الكمبيوتر قبل الحفظ.", "सहेजने से पहले PC पर कुछ नहीं बदलता।",
+    ),
+    "pcset_drop": (
+        "Discard", "Verwerfen", "Annuler les modifications", "Descartar", "Scarta", "Descartar", "Verwerpen", "Odrzuć", "Отменить изменения", "Скасувати зміни",
+        "Vazgeç", "破棄", "放弃", "捨棄", "취소", "تجاهل", "छोड़ दें",
+    ),
     "pcset_sure": (
         "Change it", "Ändern", "Modifier", "Cambiar", "Cambia", "Mudar", "Wijzigen", "Zmień", "Изменить", "Змінити", "Değiştir", "変更する", "更改", "更改", "변경", "تغيير", "बदलें",
     ),

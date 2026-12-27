@@ -408,6 +408,7 @@ class MainWindow(FluentWindow):
         self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
+        self._fresh = False         # v3.1.6: they were saved with the button, see save_options
         self.live = Live(settings, self)
         self.pictures = Pictures(settings, self.live.engine.log, self, archive=self.live.engine.store_pictures)
         self.steam_login = SteamLogin(self)
@@ -867,16 +868,29 @@ class MainWindow(FluentWindow):
         self._changed.add(attr)
         self._save_timer.start()
 
+    def save_options(self, values: dict, fresh: bool = True) -> None:
+        """v3.1.6: a Save button. All values count at once, and a running Playtime run begins again with them."""
+        for key, value in values.items():
+            self.set_option(key, value)
+        if values:
+            self._fresh = self._fresh or fresh
+            self._save_timer.stop()
+            self._save()
+
     def _set_from_phone(self, order: tuple) -> None:
         """v2.9.8: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
-        key, value, done = order
+        values, fresh, done = order
         try:
-            if key.startswith("inventory_"):
-                self.inventory.panel.put(key, value)
-            elif key == "qt_design":
-                self.set_design(value)
-            else:
-                self.set_option(key, value)
+            for key, value in values.items():
+                if key.startswith("inventory_"):
+                    self.inventory.panel.put(key, value)
+                elif key == "qt_design":
+                    self.set_design(value)
+                elif not fresh:
+                    self.set_option(key, value)
+            if fresh:
+                self.save_options(values)
+                self.overview.sync_playlists()
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
                 self.look.sync()
@@ -892,7 +906,8 @@ class MainWindow(FluentWindow):
         except Exception as exc:  # noqa: BLE001
             InfoBar.error("config.json", str(exc), duration=6000, parent=self)
         changed, self._changed = self._changed, set()
-        self.live.options_changed(changed)
+        fresh, self._fresh = self._fresh, False
+        self.live.options_changed(changed, fresh)
         if "qt_demo_rows" in changed:
             self.overview.refresh()
 

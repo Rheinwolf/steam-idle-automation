@@ -302,9 +302,12 @@ class RunView:
     def __setattr__(self, name: str, value: Any) -> None:
         setattr(self._base, name, value)
 
+    def chosen(self) -> Optional[Mapping[str, Any]]:
+        return active(self._base)
+
     def __getattr__(self, name: str) -> Any:      # only for names the class itself does not have
         base = object.__getattribute__(self, "_base")
-        chosen = active(base)
+        chosen = self.chosen()
         if chosen is None:
             return getattr(base, name)
         goal = chosen["goal"]
@@ -332,6 +335,29 @@ class RunView:
 
 def view(settings: Any) -> RunView:
     return RunView(settings)
+
+
+class _StillView(RunView):
+    """:class:`RunView` for one walk over the library (v3.1.6): every value is worked out once.
+
+    With a playlist or a mode chosen, a single value costs a look at all of its options. Asked a dozen times for each of
+    5,000 games, that kept the window from answering for up to a minute. Never keep one: it does not see later changes."""
+    __slots__ = ("__dict__",)
+
+    def __getattr__(self, name: str) -> Any:
+        value = self.__dict__[name] = super().__getattr__(name)
+        return value
+
+    def chosen(self) -> Optional[Mapping[str, Any]]:
+        found = self.__dict__.get(" chosen", self)
+        if found is self:
+            found = self.__dict__[" chosen"] = active(self._base)
+        return found
+
+
+def still(settings: Any) -> Any:
+    """The settings for one pass over many games; the plain settings are quick as they are."""
+    return _StillView(settings) if type(settings) is RunView else settings
 
 
 class _AllBut:
@@ -363,7 +389,7 @@ def _allowed(chosen: Optional[Mapping[str, Any]]) -> Optional[Container[int]]:
 
 def pool(settings: Any) -> Optional[Container[int]]:
     """The only games this run may take, None = every game. The plain settings know no such limit."""
-    return _allowed(active(settings._base) if isinstance(settings, RunView) else None)
+    return _allowed(settings.chosen() if isinstance(settings, RunView) else None)
 
 
 def shown_pool(settings: Any) -> Optional[Container[int]]:
@@ -417,18 +443,18 @@ def extra_hours(settings: Any, usual: float) -> float:
 def table_view(settings: Any) -> Any:
     """The settings the table is drawn with: a mode with a target of its own shows that one (v3.0.3)."""
     chosen = active(settings) if getattr(settings, "playlist_active", "") in MODES else None
-    return RunView(settings) if chosen is not None and chosen["goal"] == GOAL_TOTAL else settings
+    return still(RunView(settings)) if chosen is not None and chosen["goal"] == GOAL_TOTAL else settings
 
 
 def ignores_done(settings: Any) -> bool:
     """A list with its own goal neither asks nor writes the list of finished games."""
-    chosen = active(settings._base) if isinstance(settings, RunView) else None
+    chosen = settings.chosen() if isinstance(settings, RunView) else None
     return chosen is not None and chosen["goal"] != GOAL_APP
 
 
 def ranks(settings: Any) -> Optional[dict[int, int]]:
     """AppID -> place, when the run follows the order of the playlist."""
-    chosen = active(settings._base) if isinstance(settings, RunView) else None
+    chosen = settings.chosen() if isinstance(settings, RunView) else None
     if chosen is None or chosen.get("order") != ORDER_LIST:
         return None
     return {appid: i for i, appid in enumerate(chosen["games"])}

@@ -736,6 +736,9 @@ pcset_more	고급
 pcset_old	PC에 버전 2.9.8 이상이 필요합니다.
 pcset_range	%1$s~%2$s
 pcset_save	저장
+pcset_open	아직 저장 안 됨: %1$s
+pcset_open_hint	저장하기 전에는 PC에서 아무것도 바뀌지 않습니다.
+pcset_drop	취소
 pcset_sure	변경
 pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
 fleet_role_read	보기 전용

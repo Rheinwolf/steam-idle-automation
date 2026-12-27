@@ -56,6 +56,30 @@ class DeskTest(unittest.TestCase):
                 for item in (i for s in page["sections"] for i in s["items"]):
                     self.assertTrue(item.get("name") or item.get("text"), (lang, p["key"], item))
 
+    def test_save_button(self):
+        """v3.1.6: what builds the list anew waits in the app; the PC shows it, checks it and stores all of it at once."""
+        who = rs.Asker("control", True, "Pixel", True, True)
+        self.assertNotIn("save", self.row("touch_minutes"))             # an older app changes it right away
+        self.assertTrue(self.row("touch_minutes", who)["save"])
+        self.assertNotIn("save", self.row("max_parallel", who))
+        page = self.desk().change({"try": {"target_mode": "price", "touch_minutes": 5}, "group": "run"}, who)
+        rows = {i["key"]: i for s in page["sections"] for i in s["items"] if i.get("key")}
+        self.assertEqual((page["open"], rows["target_mode"]["value"]), (["target_mode"], "price"))
+        self.assertIn("price_goal", rows)                               # appears before anything is saved
+        self.assertEqual((self.s.target_mode, self.stored), ("hours", []))
+        for wrong in ({"touch_minutes": 0}, {"max_parallel": 3}, {"touch_minutes": 3, "nonsense": 1}, [1]):
+            with self.assertRaises(rs.Refused):
+                self.desk().change({"values": {"touch_games": "free", **wrong} if isinstance(wrong, dict) else wrong, "group": "run"}, who)
+        with self.assertRaises(rs.Refused):
+            self.desk().change({"values": {"touch_minutes": 3}, "group": "run"}, LOOK)
+        self.assertEqual(self.stored, [])
+        self.playing = True
+        page = self.desk().change({"values": {"touch_minutes": 1, "skip_above_hours": 7}, "group": "run"}, who)
+        self.assertEqual((page["open"], self.s.touch_minutes, self.s.skip_above_hours), ([], 1, 7))
+        self.assertIn("start again", page["message"])
+        self.assertEqual(len(self.lines), 2)
+        self.assertEqual(self.desk().change({"values": {}, "group": "run"}, who)["message"], "")
+
     def test_every_page_of_the_window_is_in_the_menu(self):
         menu = {key for _title, keys in sf.AREAS for key in keys}
         self.assertEqual({g.key for g in sf.GROUPS} - menu, set())
@@ -239,6 +263,37 @@ class ServerModeTest(unittest.TestCase):
         self.assertEqual((self.disk.max_parallel, self.engine.settings.max_parallel), (7, 7))
         self.assertEqual(self.engine.options.overrides, {})     # beats what this run was started with
         self.again.assert_called_once()
+
+    def test_the_save_button_begins_the_run_anew(self) -> None:
+        """v3.1.6: all changes are stored at once, then the run is told once to stop everything and begin again."""
+        from steam_idle.headless import PLAYTIME
+        e, run = self.engine, mock.Mock()
+        run.retarget.return_value = (2, 5)
+        e.runners, e.games, e._anew = {PLAYTIME: run}, [mock.Mock()], False
+        self.again.side_effect = e._retarget
+        for patcher in (mock.patch.object(e, "playtime_running", return_value=True), mock.patch.object(e, "_wanted_games", side_effect=list),
+                        mock.patch.object(type(e), "run_settings", new_callable=mock.PropertyMock, side_effect=lambda: e.settings)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        for restart, fresh in (("all", True), ("needed", False)):
+            self.disk.run_save_restart = e.settings.run_save_restart = restart
+            run.retarget.reset_mock()
+            worker = threading.Thread(target=lambda: e.events.get(timeout=5)())
+            worker.start()
+            e.remote_save({"touch_minutes": 1 if fresh else 2, "max_parallel": 9})
+            worker.join()
+            self.assertEqual((self.disk.touch_minutes, self.disk.max_parallel), (1 if fresh else 2, 9))
+            run.retarget.assert_called_once_with(e.games, fresh)
+            self.assertFalse(e._anew)       # the next change in passing stops nothing
+        self.assertEqual(e.options.overrides, {})
+        e.settings.run_save_restart = "all"
+        with mock.patch("steam_idle.headless.playlists.waits_for_prices", return_value=True):
+            e.begin_anew()
+            e._retarget()
+            self.assertTrue(e._anew)        # nothing can be sorted yet: it counts when the prices are there
+        e.runners = {}
+        e._retarget()
+        self.assertFalse(e._anew)
 
     def test_a_busy_program_says_so(self) -> None:
         with self.assertRaises(TimeoutError):

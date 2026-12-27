@@ -5,10 +5,11 @@ control for it. A new option therefore needs one line here, not a new piece of w
 """
 from __future__ import annotations
 
+import copy
 import re
 import sys
 from dataclasses import dataclass, field
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
@@ -234,6 +235,22 @@ def target_summary(t: Tr, sig: dict) -> str:
 TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
                "price_max_hours", "price_country",
                *(k for k in bt.DEFAULTS if k not in ("beat_column", "beat_cache_days")))
+
+# v3.1.6: every one of these builds the list of a run anew. They wait for the Save button, all of them together, and the
+# run then stops and begins again. Nothing else on the pages has to be saved.
+SAVE_KEYS = frozenset({*TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "extra_appids", "family_enabled",
+                       "include_family", "family_show_all", "family_idle", "family_achievements", "family_quiet_days", "family_max_parallel",
+                       "family_min_copies", "family_skip_members", "family_guard_own_days", "family_playtime"})
+
+
+def drafted(s: Settings, drafts: Mapping[str, Any]) -> Settings:
+    """The settings as they will be once these changes are saved; a copy, so nothing runs with them."""
+    if not drafts:
+        return s
+    out = copy.copy(s)
+    for key, value in drafts.items():
+        setattr(out, key, value)
+    return out
 
 
 # -- conditions --------------------------------------------------------------------------
@@ -716,6 +733,9 @@ GROUPS: tuple[Group, ...] = (
             number("touch_extra_minutes", *playlists.TOUCH_LIMITS["touch_extra_minutes"], hint="touch_extra_hint"),
             number("touch_parallel", *playlists.TOUCH_LIMITS["touch_parallel"], label="pl_parallel"),
         ), title="pl_touch", advanced=True),
+        Section("save_title", (
+            choice("run_save_restart", _pairs("run_save_restart_", ("all", "needed")), hint="run_save_restart_hint"),
+        ), advanced=True),
         Section("group_price", (
             choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
             choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",

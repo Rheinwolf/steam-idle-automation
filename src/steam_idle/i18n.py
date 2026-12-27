@@ -3732,6 +3732,12 @@ from .i18n_playlists import TEXTS as _PLAYLIST_TEXTS  # noqa: E402
 for _lang, _texts in _PLAYLIST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.1.6: the Save button of settings that build the list anew, also in its own file (all 17 languages)
+from .i18n_run_save import TEXTS as _RUN_SAVE_TEXTS  # noqa: E402
+
+for _lang, _texts in _RUN_SAVE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.3.5: updates in plain sight, also in their own file (all 17 languages)
 from .i18n_update_seen import TEXTS as _UPDATE_SEEN_TEXTS  # noqa: E402
 

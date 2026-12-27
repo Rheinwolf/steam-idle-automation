@@ -163,6 +163,30 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(s.playlist_active, "")
 
 
+class StillTests(unittest.TestCase):
+    """v3.1.6: a list is built with settings that stand still, so that 5,000 games do not read them 60,000 times."""
+
+    def test_the_same_list_as_before(self) -> None:
+        library = [_game(i) for i in range(1, 40)]
+        pl.set_paid(g.appid for g in library if g.appid % 3)
+        self.addCleanup(pl.set_paid, None)
+        for active in ("", "a", pl.TOUCH, pl.FREE, pl.PAID, pl.FREE_FIRST, pl.PAID_FIRST):
+            s = _settings([2, 3, 30, 5], active=active)
+            slow = pl.view(s)
+            with mock.patch.object(pl, "still", side_effect=lambda x: x):
+                old = sch.select_games(library, set(), slow)
+                hours = old.estimated_hours(slow)
+            new = sch.select_games(library, set(), pl.view(s))
+            self.assertEqual([g.appid for g in new.todo], [g.appid for g in old.todo], active)
+            self.assertEqual(new.estimated_hours(pl.view(s)), hours, active)
+
+    def test_the_lists_are_read_once(self) -> None:
+        s = Settings(excluded=[], playlist_active=pl.TOUCH)
+        with mock.patch.object(pl, "active", wraps=pl.active) as asked:
+            sch.select_games([_game(i) for i in range(1, 500)], set(), pl.view(s))
+        self.assertLess(asked.call_count, 10)
+
+
 class LiveTests(unittest.TestCase):
     def _sched(self, settings, pending):
         folder = Path(tempfile.mkdtemp())

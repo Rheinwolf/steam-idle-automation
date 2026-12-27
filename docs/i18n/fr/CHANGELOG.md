@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Nouveau – Un bouton Enregistrer au lieu de tout changer aussitôt
+- **Bouton Enregistrer :** les réglages qui reconstruisent la liste en cours (minutes par jeu, objectif, ordre, exclusions et autres) attendent maintenant que vous appuyiez sur « Enregistrer ». L'enregistrement arrête tous les jeux en cours et recommence avec les nouveaux réglages. Le temps déjà passé compte.
+- **Plus de blocage :** avec environ 5 000 jeux, chaque clic sur les minutes et chaque message des jeux en cours recomptait toute la bibliothèque et pouvait figer la fenêtre plus d'une minute. Le calcul ne se fait plus qu'une fois, et environ 20 fois plus vite.
+- **Android et iPhone :** les mêmes réglages y ont le même bouton. Plusieurs modifications partent ensemble vers le PC.
+- **Nouvelle option :** Si vous enregistrez pendant que des jeux tournent : Arrêter tous les jeux, puis recommencer / Relancer seulement les jeux dont la durée change (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Nouveau – Réglages du téléphone réorganisés, identiques partout dès le départ

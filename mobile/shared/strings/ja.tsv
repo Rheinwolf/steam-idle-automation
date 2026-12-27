@@ -736,6 +736,9 @@ pcset_more	詳細設定
 pcset_old	これには PC のバージョン 2.9.8 以降が必要です。
 pcset_range	%1$s~%2$s
 pcset_save	保存
+pcset_open	未保存: %1$s
+pcset_open_hint	保存するまで PC では何も変わりません。
+pcset_drop	破棄
 pcset_sure	変更する
 pcset_many	ほかにもあります。検索に言葉を足してください。
 fleet_role_read	閲覧のみ

@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,10 +18,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,7 +63,7 @@ fun OptionMenuPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val change = changer(m)
     val menu = m.optionMenu ?: return Waiting(m.optionError, padding)
     val hits = m.optionHits.takeIf { words.isNotBlank() }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
+    WithSave(m, "", padding) { pad -> LazyColumn(Modifier.fillMaxSize(), contentPadding = pad, verticalArrangement = gap) {
         item(key = "search") { Box(Modifier.padding(horizontal = 16.dp)) { Search(words, t("pcset_search")) { words = it } } }
         if (m.optionError.isNotEmpty()) item { Rows { note(m.optionError, warn = true) } }
         if (!menu.change) item { Rows { note(t("pcset_look")) } }
@@ -75,6 +79,27 @@ fun OptionMenuPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             if (hits.pages.isEmpty()) item { Rows { note(t("pcset_none")) } }
             if (hits.more) item { Rows { note(t("pcset_many")) } }
         }
+    } }
+}
+
+/** v3.1.6: below the page, as long as something is changed but not saved. */
+@Composable
+private fun WithSave(m: AppModel, group: String, padding: PaddingValues, page: @Composable (PaddingValues) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    val waiting = m.optionDrafts.size
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f)) { page(if (waiting == 0) padding else PaddingValues(top = padding.calculateTopPadding(), bottom = 16.dp)) }
+        if (waiting > 0) Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = padding.calculateBottomPadding()), Arrangement.spacedBy(4.dp)) {
+                Text(t("pcset_open", number(waiting)), style = MaterialTheme.typography.titleMedium)
+                Note(t("pcset_open_hint"))
+                FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.End)) {
+                    TextButton({ scope.launch { m.dropOptions(group) } }, enabled = !busy) { Text(t("pcset_drop")) }
+                    Button({ scope.launch { busy = true; try { m.saveOptions(group) } finally { busy = false } } }, enabled = !busy) { Text(t("pcset_save")) }
+                }
+            }
+        }
     }
 }
 
@@ -86,7 +111,7 @@ fun OptionGroupPage(m: AppModel, key: String, padding: PaddingValues) {
     val change = changer(m)
     val page = m.optionPages[key] ?: return Waiting(m.optionError, padding)
     val (more, plain) = page.sections.partition { it.advanced }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
+    WithSave(m, key, padding) { pad -> LazyColumn(Modifier.fillMaxSize(), contentPadding = pad, verticalArrangement = gap) {
         if (m.optionError.isNotEmpty()) item { Rows { note(m.optionError, warn = true) } }
         if (!page.change) item { Rows { note(t("pcset_look")) } }
         if (page.hint.isNotEmpty()) item { Note(page.hint, modifier = Modifier.padding(horizontal = 32.dp)) }
@@ -96,7 +121,7 @@ fun OptionGroupPage(m: AppModel, key: String, padding: PaddingValues) {
         }
         if (advanced) more.forEach { s -> item { Rows(s.title) { if (s.hint.isNotEmpty()) note(s.hint); s.options.forEach { option(m, it, change) } } } }
         if (page.more) item { Rows { note(t("pcset_rest")) } }
-    }
+    } }
 }
 
 @Composable
@@ -179,11 +204,12 @@ private fun words(o: Option, v: Any?): String = loose(when (o.kind) {
 })
 
 /** One setting as a row. What cannot be changed from here shows its value and why. */
-private fun RowsScope.option(m: AppModel, o: Option, change: Change) {
+private fun RowsScope.option(m: AppModel, from: Option, change: Change) {
+    val o = from.copy(value = m.optionDrafts[from.key] ?: m.setting[from.key] ?: from.value)
     if (o.kind == "note") return note(o.name, o.warn)
     if (o.kind == "pc") return about(loose(o.name), loose(o.hint))
     if (o.button) return if (o.lock.isEmpty()) row(loose(o.name), icon = R.drawable.ic_play_arrow, end = 0) { change.press(o) } else fact(loose(o.name), "–")
-    val v = m.setting[o.key] ?: o.value; val name = loose(o.name)
+    val v = o.value; val name = loose(o.name)
     if (!o.open) return free {
         Column(Modifier.alpha(if (o.on) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
             Fact(name, words(o, v))

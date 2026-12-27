@@ -189,6 +189,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **iPhone:** lijsten laden vanzelf verder als je het einde bereikt. Blokkeert iOS de camera of de meldingen, dan zegt de app dat nu en brengt je naar de juiste instelling in plaats van een zwart beeld of niets te tonen.
 - **In de pas:** deze instellingen reizen nu tussen Android en iPhone, ook welke uren voor de ranglijst tellen. Kleuren en vormgeving blijven op elk apparaat eigen. Wat maar één systeem toestaat, blijft daar, zoals zichzelf bijwerken op Android.
 
+## Een knop Opslaan in plaats van alles meteen te wijzigen (3.1.6)
+
+- **Knop Opslaan:** instellingen die de lopende lijst opnieuw opbouwen (minuten per game, doel, volgorde, uitsluitingen en meer) wachten nu tot je op ‘Opslaan’ drukt. Opslaan stopt alle draaiende games en begint opnieuw met de nieuwe instellingen. De gedraaide tijd telt mee.
+- **Android en iPhone:** dezelfde instellingen hebben daar dezelfde knop. Meerdere wijzigingen gaan samen naar de pc.
+
 ## Android-app: uitproberen zonder pc (2.9.0)
 
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Nowość – Przycisk Zapisz zamiast natychmiastowych zmian
+- **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
+- **Koniec zacięć:** przy około 5000 gier każde kliknięcie minut i każdy komunikat działających gier przeliczał całą bibliotekę i mógł zatrzymać okno na ponad minutę. Teraz liczenie odbywa się tylko raz i około 20 razy szybciej.
+- **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
+- **Nowa opcja:** Gdy zapisujesz, a gry działają: Zatrzymaj wszystkie gry i zacznij od nowa / Uruchom ponownie tylko gry, których czas się zmienia (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Nowość – Ustawienia telefonu w nowym układzie, od początku wszędzie takie same

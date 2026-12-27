@@ -736,6 +736,9 @@ pcset_more	Zaawansowane
 pcset_old	Komputer potrzebuje do tego wersji 2.9.8 lub nowszej.
 pcset_range	Od %1$s do %2$s
 pcset_save	Zapisz
+pcset_open	Jeszcze niezapisane: %1$s
+pcset_open_hint	Na komputerze nic się nie zmieni, dopóki nie zapiszesz.
+pcset_drop	Odrzuć
 pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
 fleet_role_read	Tylko podgląd

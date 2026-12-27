@@ -189,6 +189,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **iPhone:** las listas siguen cargando solas al llegar al final. Si iOS bloquea la cámara o las notificaciones, la app ahora lo dice y lleva al ajuste correcto en lugar de mostrar una imagen negra o nada.
 - **Al mismo paso:** estos ajustes viajan ahora entre Android y iPhone, también qué horas cuentan para la clasificación. Los colores y el diseño siguen siendo propios de cada dispositivo. Lo que solo permite un sistema se queda allí, por ejemplo la actualización automática en Android.
 
+## Un botón Guardar en lugar de cambiarlo todo al instante (3.1.6)
+
+- **Botón Guardar:** los ajustes que rehacen la lista en marcha (minutos por juego, objetivo, orden, exclusiones y más) ahora esperan hasta que pulses «Guardar». Al guardar se detienen todos los juegos en marcha y se empieza de nuevo con los nuevos ajustes. El tiempo transcurrido cuenta.
+- **Android y iPhone:** los mismos ajustes tienen allí el mismo botón. Varios cambios van juntos al PC.
+
 ## App para Android: probarla sin PC (2.9.0)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.

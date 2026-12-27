@@ -575,6 +575,12 @@ The menu then lists pages without a single option too, and `rest` is always `fal
 the button and answers with the page and a `message`; `404 unknown` for anything that is not offered, and the same rights as for a change.
 Keys, sign-ins, deleting and exporting are never buttons here. The page `look` is the design of the PC; it can be managed, but it is never shared.
 
+**Save button** (3.1.6): an app that has one adds `saves=1` (in a `POST`: `"saves": true`). An option that builds the running list anew then carries
+`"save": true`, and the app keeps such a change to itself until the person saves. `POST /settings {"try": {key: value}, "group": page, "lang"}` answers
+with the page as it would look, stores nothing, and names in `open` which of the values differ from the PC. `{"values": {key: value}, "group": page}`
+stores all of them in one go or, if one is refused, none; the running games then stop once and begin again (`run_save_restart`: `all` or `needed`), and
+`message` says so. Only options with `save` are taken here (400 otherwise). An app without `saves` changes them one by one, as before.
+
 **Change one:** `POST /settings {"key", "value", "lang"}` answers with the page as it is now, sometimes with a `message`. If the
 PC wants to be sure first, it answers `{"ok": true, "ask": "question"}` and nothing has changed: ask the person, then send the same with `"sure": true`.
 Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` and `no_settings` (403), `unknown` (404), `only_pc` and `busy` (409).

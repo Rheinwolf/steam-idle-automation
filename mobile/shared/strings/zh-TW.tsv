@@ -736,6 +736,9 @@ pcset_more	進階
 pcset_old	電腦需要 2.9.8 或更新版本。
 pcset_range	%1$s 到 %2$s
 pcset_save	儲存
+pcset_open	尚未儲存：%1$s
+pcset_open_hint	儲存之前，電腦上不會有任何變化。
+pcset_drop	捨棄
 pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
 fleet_role_read	僅檢視

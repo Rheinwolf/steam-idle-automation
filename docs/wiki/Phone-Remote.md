@@ -189,6 +189,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **iPhone:** lists load on by themselves when you reach the end. If iOS blocks the camera or the notifications, the app now says so and leads to the right setting instead of showing a black picture or nothing.
 - **In step:** these settings now travel between Android and iPhone, including which hours the ranking counts. Colours and design stay separate on every device. What only one system allows stays there, for example updating itself on Android.
 
+## A Save button instead of changing everything at once (3.1.6)
+
+- **Save button:** settings that build the running list anew (minutes per game, target, order, exclusions and more) now wait until you press “Save”. Saving stops all running games and starts again with the new settings. The time they ran counts.
+- **Android and iPhone:** the same settings have the same button there. Several changes go to the PC together.
+
 ## Android app: try it without a PC (2.9.0)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.

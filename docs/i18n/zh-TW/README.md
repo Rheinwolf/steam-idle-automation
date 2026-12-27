@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone：小工具追上 Android | ✅ |
 | 3.1.4 | Android 與 iPhone 應用程式看齊 | ✅ |
 | 3.1.5 | 手機設定重新整理，從一開始就處處相同 | ✅ |
+| 3.1.6 | 用「儲存」按鈕取代立即變更 | ✅ |
 
 ## 社群
 

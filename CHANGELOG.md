@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Added – A Save button instead of changing everything at once
+- **Save button:** settings that build the running list anew (minutes per game, target, order, exclusions and more) now wait until you press “Save”. Saving stops all running games and starts again with the new settings. The time they ran counts.
+- **No more freezing:** with about 5,000 games every click on the minutes, and every message of the running games, counted the whole library again and could stop the window for more than a minute. Now it is counted only once, and about 20 times faster.
+- **Android and iPhone:** the same settings have the same button there. Several changes go to the PC together.
+- **New option:** When you save while games are running: Stop all games, then start again / Restart only games whose time changes (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Added – Phone settings in a new order, the same everywhere from the start

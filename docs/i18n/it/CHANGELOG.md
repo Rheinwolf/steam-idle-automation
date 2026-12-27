@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Novità – Un pulsante Salva invece di cambiare tutto subito
+- **Pulsante Salva:** le impostazioni che ricostruiscono l'elenco in corso (minuti per gioco, obiettivo, ordine, esclusioni e altro) ora aspettano finché non premi «Salva». Salvando, tutti i giochi in corso si fermano e si riparte con le nuove impostazioni. Il tempo trascorso conta.
+- **Niente più blocchi:** con circa 5.000 giochi ogni clic sui minuti e ogni messaggio dei giochi in corso ricontava tutta la libreria e poteva fermare la finestra per più di un minuto. Ora si conta una volta sola, e circa 20 volte più in fretta.
+- **Android e iPhone:** le stesse impostazioni hanno lì lo stesso pulsante. Più modifiche arrivano insieme al PC.
+- **Nuova opzione:** Quando salvi mentre i giochi girano: Ferma tutti i giochi, poi riparti / Riavvia solo i giochi il cui tempo cambia (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Novità – Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio

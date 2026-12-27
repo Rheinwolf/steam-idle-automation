@@ -25,6 +25,7 @@ struct OptionsView: View {
             .searchable(text: $words, placement: .navigationBarDrawer(displayMode: .always), prompt: t("pcset_search"))
             .autocorrectionDisabled()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { dismiss() } } }
+            .modifier(OptionSaveBar(desk: desk, group: ""))
             .navigationDestination(for: OptionMenu.Entry.self) { OptionPageView(page: $0, desk: desk) }
             .modifier(OptionDialogs(desk: desk, active: path.isEmpty))
         }
@@ -103,6 +104,7 @@ private struct OptionPageView: View {
         .scrollContentBackground(.hidden)
         .navigationTitle(model.optionPages[page.key]?.title ?? page.title)
         .navigationBarTitleDisplayMode(.inline)
+        .modifier(OptionSaveBar(desk: desk, group: page.key))
         .task(id: model.rights) { await model.loadOptions(page.key) }
         .modifier(OptionDialogs(desk: desk, active: true))
     }
@@ -113,6 +115,34 @@ private struct OptionPageView: View {
                 ForEach(part.options) { OptionRow(option: $0, desk: desk) }
             } header: { if !part.title.isEmpty { Text(part.title) } } footer: { if !part.hint.isEmpty { Text(part.hint) } }
             .listRowBackground(RowBackground())
+        }
+    }
+}
+
+/// v3.1.6: below the page, as long as something is changed but not saved.
+private struct OptionSaveBar: ViewModifier {
+    @Environment(AppModel.self) private var model
+    let desk: OptionDesk
+    let group: String
+    @State private var busy = false
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom) {
+            if !model.optionDrafts.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(t("pcset_open", model.optionDrafts.count)).font(.headline)
+                    Text(t("pcset_open_hint")).font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        Button(t("pcset_drop"), role: .destructive) { Task { await model.dropOptions(group) } }.buttonStyle(.bordered)
+                        Spacer()
+                        Button(t("pcset_save")) { Task { busy = true; desk.said = await model.saveOptions(group); busy = false } }.buttonStyle(.borderedProminent)
+                    }
+                    .disabled(busy)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity)
+                .background(.regularMaterial)
+            }
         }
     }
 }
@@ -129,7 +159,7 @@ private struct OptionRow: View {
     let desk: OptionDesk
 
     var body: some View {
-        let o = option, now = model.setting[o.key] ?? o.value
+        let o = shown, now = o.value
         VStack(alignment: .leading, spacing: 4) {
             if o.kind == "note" {
                 Text(o.name).font(.footnote).foregroundStyle(o.warn ? Sia.warn : Color.secondary)
@@ -158,6 +188,9 @@ private struct OptionRow: View {
         .opacity(o.on ? 1 : 0.5)
     }
 
+    /// With what was chosen here and is not on the PC yet.
+    private var shown: PcOption { option.with(model.optionDrafts[option.key] ?? model.setting[option.key]) }
+
     private func small(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(.secondary) }
 
     /// A long value goes below its name.
@@ -168,7 +201,7 @@ private struct OptionRow: View {
         }
     }
 
-    private func send(_ value: OptionValue) { if value != option.value { desk.send(model, option.key, value) } }
+    private func send(_ value: OptionValue) { if value != shown.value { desk.send(model, option.key, value) } }
 }
 
 /// What belongs to a change: the question of the PC, a refusal, and the field for a number or a text.

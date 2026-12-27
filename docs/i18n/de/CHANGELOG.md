@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.1.6] – 2026-12-27
+
+### Neu – Ein Speichern-Knopf, statt alles sofort zu ändern
+- **Speichern-Knopf:** Einstellungen, die die laufende Liste neu aufbauen (Minuten je Spiel, Ziel, Reihenfolge, Ausschlüsse und mehr), warten jetzt, bis du „Speichern“ drückst. Speichern stoppt alle laufenden Spiele und fängt mit den neuen Einstellungen neu an. Die gelaufene Zeit zählt.
+- **Kein Hängen mehr:** Bei rund 5.000 Spielen zählte jeder Klick auf die Minuten und jede Meldung der laufenden Spiele die ganze Bibliothek neu durch und konnte das Fenster über eine Minute anhalten. Jetzt wird nur noch einmal gezählt, und das etwa 20-mal so schnell.
+- **Android und iPhone:** Dieselben Einstellungen haben dort denselben Knopf. Mehrere Änderungen gehen zusammen an den PC.
+- **Neue Option:** Wenn du speicherst, während Spiele laufen: Alle Spiele stoppen, dann neu anfangen / Nur Spiele neu starten, deren Zeit sich ändert (`run_save_restart`).
+
 ## [3.1.5] – 2026-12-27
 
 ### Neu – Handy-Einstellungen neu geordnet, ab Werk überall gleich

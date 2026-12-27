@@ -14,6 +14,8 @@ What a phone sends back is checked here as strictly as the window's own controls
   or test something, none of them deletes, signs in, shows a key or costs anything. What is left on a page is named, so
   that nobody looks for it in vain (:data:`HERE_ONLY`).
 * Where the window asks first, the phone gets the same question and has to say yes (``sure``).
+* What builds the list of a run anew (``settings_fields.SAVE_KEYS``, v3.1.6) waits for the Save button of the app. Until then
+  ``try`` shows the page as it would be, and nothing is stored; ``values`` stores all of it at once, or nothing if one is wrong.
 """
 from __future__ import annotations
 
@@ -78,6 +80,7 @@ class Asker(NamedTuple):
     may: bool = True            # may it change settings at all?
     name: str = ""
     parts: bool = False         # does its app know "action" and "pc" (v3.1.5)? An older one would show an empty line
+    saves: bool = False         # does its app have a Save button (v3.1.6)? An older one changes everything at once
 
 
 def _fields() -> Any:
@@ -90,8 +93,10 @@ class Desk:
 
     def __init__(self, settings: Settings, language: str, *, store: Callable[[str, Any], None],
                  playing: Callable[[], bool] = lambda: False, log: Callable[[str], None] = lambda _line: None,
-                 log_language: str = "", presses: Optional[Mapping[str, Callable[[], Any]]] = None) -> None:
+                 log_language: str = "", presses: Optional[Mapping[str, Callable[[], Any]]] = None,
+                 save: Optional[Callable[[dict[str, Any]], None]] = None) -> None:
         self.s, self.store, self.playing, self.log, self.presses = settings, store, playing, log, presses or {}
+        self.save = save or (lambda values: [store(key, value) for key, value in values.items()] and None)
         self.t = Translator(language if language in LANGUAGE_NAMES else settings.language)
         self.t_log = Translator(log_language or settings.language)
         self.sf = _fields()
@@ -120,6 +125,8 @@ class Desk:
         lock = self._lock(group, f, who)
         out: dict[str, Any] = {"key": f.key, "kind": f.kind, "name": title(t(f.text)), "hint": plain(t(f.hint)) if f.hint else "",
                                "lock": lock, "on": f.needs is None or bool(f.needs(self.s))}
+        if who.saves and not lock and f.key in sf.SAVE_KEYS:
+            out["save"] = True
         if f.kind == sf.SECRET or f.key in HIDDEN:
             return {**out, "kind": sf.SECRET, "set": bool(value)}
         if f.kind in (sf.TEXT, sf.IDS, sf.WORDS):
@@ -276,7 +283,53 @@ class Desk:
         """``{"key": …, "value": …, "sure": true}``; the answer is the page as it is now, or a question (``ask``)."""
         if "action" in body:
             return self.press(str(body["action"]), who)
-        sf, t, key = self.sf, self.t, body.get("key")
+        if "try" in body or "values" in body:
+            return self._several(body, who)
+        sf, t = self.sf, self.t
+        group, f, value = self._checked(body.get("key"), body.get("value"), who)
+        old, out = getattr(self.s, f.key), {}
+        if value != old:
+            ask = self._question(f, value)
+            if ask and body.get("sure") is not True:
+                return {"ok": True, "ask": plain(ask)}
+            if f.key in sf.TARGET_KEYS and self.playing():
+                self.log(self.t_log("retarget_accepted", new=self._targets(self.t_log, f.key, value)[1]))
+            self.store(f.key, value)
+            self._note(f, value, who)
+            if f.key == "language" and Translator(value).language != self.t_log.language:
+                out["message"] = plain(t("language_restart"))
+        return {**self.page(group.key, who), **out}
+
+    def _several(self, body: dict[str, Any], who: Asker) -> dict[str, Any]:
+        """``{"try": {key: value}, "group": page}`` or ``{"values": …}``. ``open`` in the answer: what still waits to be saved."""
+        raw, saving = body.get("values", body.get("try")), "values" in body
+        if not isinstance(raw, dict) or not all(key in self.sf.SAVE_KEYS for key in raw):
+            raise Refused(400, "invalid", "only settings with a Save button")
+        checked = [self._checked(key, value, who) for key, value in raw.items()]
+        new = {f.key: (f, value) for _g, f, value in checked if value != getattr(self.s, f.key)}
+        values = {key: value for key, (_f, value) in new.items()}
+        shown = str(body.get("group") or (checked[0][0].key if checked else ""))
+        self._group(shown, who)
+        if saving:
+            if values:
+                self.save(values)
+                for f, value in new.values():
+                    self._note(f, value, who)
+            return {**self.page(shown, who), "open": [], "message": self.t("save_done_phone" if self.playing() and self.s.run_save_restart == "all" else "save_done_idle") if values else ""}
+        real, self.s = self.s, self.sf.drafted(self.s, values)
+        try:
+            return {**self.page(shown, who), "open": list(values)}
+        finally:
+            self.s = real
+
+    def _note(self, f: Any, value: Any, who: Asker) -> None:
+        shown = self.sf.value_text(self.t_log, f, value)
+        self.log(self.t_log("rs_log", phone=who.name or self.t_log("ph_shared"), name=title(self.t_log(f.text)),
+                            value=shown if len(shown) <= 80 else shown[:80] + " …"))
+
+    def _checked(self, key: Any, raw: Any, who: Asker) -> tuple[Any, Any, Any]:
+        """(page, field, value) of a change, or :class:`Refused`."""
+        sf, t = self.sf, self.t
         group, f = next(((g, i) for g in self.groups for _s, i in g.items() if isinstance(i, sf.Field) and i.key == key), (None, None))
         if f is None:
             raise Refused(404, "unknown", "unknown setting")
@@ -290,23 +343,9 @@ class Desk:
         if lock:
             raise Refused(409, "only_pc", t("rs_only_pc", name=name))
         try:
-            value = self._read(f, body.get("value"))
+            return group, f, self._read(f, raw)
         except (ValueError, TypeError, OverflowError):
             raise Refused(400, "invalid", t("rs_invalid", name=name)) from None
-        old, out = getattr(self.s, f.key), {}
-        if value != old:
-            ask = self._question(f, value)
-            if ask and body.get("sure") is not True:
-                return {"ok": True, "ask": plain(ask)}
-            if f.key in sf.TARGET_KEYS and self.playing():
-                self.log(self.t_log("retarget_accepted", new=self._targets(self.t_log, f.key, value)[1]))
-            self.store(f.key, value)
-            shown = sf.value_text(self.t_log, f, value)
-            self.log(self.t_log("rs_log", phone=who.name or self.t_log("ph_shared"), name=title(self.t_log(f.text)),
-                                value=shown if len(shown) <= 80 else shown[:80] + " …"))
-            if f.key == "language" and Translator(value).language != self.t_log.language:
-                out["message"] = plain(t("language_restart"))
-        return {**self.page(group.key, who), **out}
 
     def press(self, action: str, who: Asker) -> dict[str, Any]:
         """``{"action": "net:net_check"}``: the button of that page, with the page as it is now in the answer."""

@@ -733,7 +733,9 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
             only: Optional[Container[int]] = None) -> tuple[Optional[float], list[float]]:
     """(how far the queue gets or None for endless, playtime of the games a target decides about).
     ``only``: the games this total is about, None = all."""
+    from . import playlists
     from .scheduler import SKIP_PLAYTIME, buffer_hours, game_target, select_games
+    settings = playlists.still(settings)
     opts = options_from(settings)
     chosen = select_games(games, done, settings)
     left = 0.0

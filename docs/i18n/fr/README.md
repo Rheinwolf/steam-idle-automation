@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.1.3 | iPhone : le widget rattrape Android | ✅ |
 | 3.1.4 | Les apps Android et iPhone au même niveau | ✅ |
 | 3.1.5 | Réglages du téléphone réorganisés, identiques partout dès le départ | ✅ |
+| 3.1.6 | Un bouton Enregistrer au lieu de tout changer aussitôt | ✅ |
 
 ## Communauté
 

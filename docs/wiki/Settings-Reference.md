@@ -241,6 +241,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `touch_games` | `all` | Which games: `all` = All games together / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
 | `touch_extra_minutes` | `1` | Extra minutes, 0–30. Steam counts whole minutes and a little late. With a small reserve the goal is surely reached. (3.0.3) |
 | `touch_parallel` | `0` | Play every game for a few minutes: Games at the same time (0 = automatic), 0–32 (3.0.3) |
+| `run_save_restart` | `all` | When you save while games are running: `all` = Stop all games, then start again / `needed` = Restart only games whose time changes. For the settings with a Save button. The time the games ran counts either way. (3.1.6) |
 | `list_start_tab` | `all` | First list of a view: `all` = All / `open` = Open / `done` = Done / `skipped` = Skipped (3.0.3) |
 | `list_start_when` | `switch` | When to select it: `switch` = Every time you switch to a view / `start` = Only at program start, then each view remembers its list (3.0.3) |
 | `list_start_playtime` | `""` | First list of a view – Playtime: `""` = Same as for all views (3.0.3) |

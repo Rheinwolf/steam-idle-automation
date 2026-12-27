@@ -1352,6 +1352,12 @@ final class CoreTests: XCTestCase {
         let back = String(decoding: try JSONSerialization.data(withJSONObject: ["n": OptionValue.number(7).json, "b": OptionValue.flag(true).json, "m": days.value.json], options: .sortedKeys), as: UTF8.self)
         XCTAssertEqual(back, #"{"b":true,"m":[1,2],"n":7}"#)
 
+        XCTAssertFalse(slots.save); XCTAssertTrue(PcOption(["key": "touch_minutes", "kind": "number", "save": true]).save) // v3.1.6
+        XCTAssertEqual([slots.with(nil).value, slots.with(.number(4)).value], [.number(1), .number(4)])
+        // changed again while the first change was on its way: only that one still waits, besides what the PC calls open
+        XCTAssertEqual(AppModel.still(["a": .number(3), "b": .flag(true), "c": .number(1)], sent: ["a": .number(2), "b": .flag(true), "c": .number(1)], open: ["c"]),
+                       ["a": .number(3), "c": .number(1)])
+
         var hits = OptionHits(["found": [["key": "run", "title": "Playtime", "items": [["key": "a", "kind": "number", "name": "Slots", "value": 5]]]], "more": false])
         hits.take(page)
         XCTAssertEqual(hits.groups[0].options.map(\.value), [.number(1)])

@@ -241,6 +241,7 @@
 | `touch_games` | `all` | 哪些游戏: `all` = 所有游戏一起 / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
 | `touch_extra_minutes` | `1` | 额外分钟数, 0–30. Steam 按整分钟计算且略有延迟。留一点余量就能确保达到目标。 (3.0.3) |
 | `touch_parallel` | `0` | 每款游戏运行几分钟: 同时运行数（0 = 自动）, 0–32 (3.0.3) |
+| `run_save_restart` | `all` | 游戏运行时保存: `all` = 停止所有游戏，然后重新开始 / `needed` = 仅重启时间有变化的游戏. 适用于带“保存”按钮的设置。无论哪种方式，已运行的时间都会计入。 (3.1.6) |
 | `list_start_tab` | `all` | 视图的首个列表: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已跳过 (3.0.3) |
 | `list_start_when` | `switch` | 何时选中: `switch` = 每次切换视图时 / `start` = 仅在程序启动时，之后每个视图记住自己的列表 (3.0.3) |
 | `list_start_playtime` | `""` | 视图的首个列表 – 游戏时长: `""` = 与所有视图相同 (3.0.3) |

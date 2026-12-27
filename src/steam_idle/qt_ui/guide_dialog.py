@@ -408,6 +408,10 @@ class GuideDialog(MessageBoxBase):
                 self.win.set_option(key, value)
         self.sync()
 
+    def shown(self) -> Any:
+        """What a :class:`Row` shows: here every change counts at once, only the settings page has a Save button."""
+        return self.s
+
     def change(self, key: str, value: Any) -> None:
         """A row from the settings was used."""
         if key == "language":

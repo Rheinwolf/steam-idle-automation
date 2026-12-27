@@ -11,6 +11,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.lifecycle.viewModelScope
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.decode.BitmapFactoryDecoder
@@ -30,6 +31,7 @@ import io.github.rheinwolf.steamidle.remote.watch.BackView
 import io.github.rheinwolf.steamidle.remote.watch.Step
 import io.github.rheinwolf.steamidle.remote.watch.UpdateView
 import io.github.rheinwolf.steamidle.remote.watch.Updater
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -88,6 +90,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (name == "invite" && it == 40) runBlocking { m.invite("control", 10, 1) }
             if (it == 25) spoken[name]?.let(m::understand)
             if (name == "pcsettings-end" && it == 50) rule.onNode(hasScrollToNodeAction()).performSemanticsAction(SemanticsActions.ScrollBy) { by -> by(0f, 100_000f) } // all the way down
+            if (name == "options-save" && it == 30) m.viewModelScope.launch { m.setOption("touch_minutes", 1L); m.setOption("skip_above_hours", 7L) }
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
@@ -101,6 +104,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         if (m.pcs.isNotEmpty() && name != "signedoff") assertNotNull(m.status)
         val file = File(folder, "$name-${if (dark) "dark" else "light"}.png").apply { parentFile!!.mkdirs() }
         file.outputStream().use { (if (m.board != null || name in backs) rule.onNode(isDialog()) else rule.onRoot()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        if (joined) runBlocking { Api(m.current!!).manage("leave") } // a PC takes 32 phones, and every picture is a new one
     }
 }
 
@@ -140,4 +144,5 @@ private val pages = listOf(
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe), arrayOf("same", Page.Same),
     arrayOf("voice", Page.Voice), arrayOf("voice-game", Page.Voice), arrayOf("voice-doubt", Page.Voice), arrayOf("voice-ach", Page.Voice), arrayOf("voice-status", Page.Voice),
     *options.zip(listOf("options", "options-run", "options-remote", "options-net", "options-look")) { page, name -> arrayOf<Any>(name, page) }.toTypedArray(),
+    arrayOf("options-save", Page.OptionGroup("run", "Spielzeit")),
 )
