@@ -1,0 +1,16 @@
+<resources>
+    <!-- the widgets: wg_ follows the wallpaper from Android 12 on, wp_ never does -->
+    <color name="wg_ground">#F3F4F9</color>
+    <color name="wg_text">#191C20</color>
+    <color name="wg_soft">#43474E</color>
+    <color name="wg_accent">#36618E</color>
+    <color name="wg_track">#D1E4FF</color>
+    <color name="wg_error">#BA1A1A</color>
+    <color name="wp_ground">#F3F4F9</color>
+    <color name="wp_text">#191C20</color>
+    <color name="wp_soft">#43474E</color>
+    <color name="wp_accent">#36618E</color>
+    <color name="wp_track">#D1E4FF</color>
+    <color name="wp_error">#BA1A1A</color>
+    <dimen name="wg_corner">20dp</dimen>
+</resources>

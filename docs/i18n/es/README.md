@@ -501,6 +501,7 @@ steam-idle serve playtime
 | 3.0.7 | Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil | ✅ |
 | 3.0.8 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
 | 3.0.9 | Lo que cuesta el idle en electricidad | ✅ |
+| 3.1.0 | Android: un widget para la pantalla de inicio | ✅ |
 
 ## Comunidad
 

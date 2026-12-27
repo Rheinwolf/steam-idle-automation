@@ -968,6 +968,41 @@ d_cost_none	Aún no hay tiempo registrado.
 d_cost_around	Día y noche serían unos %1$s en 30 días.
 d_cost_thousand	1.000 horas de juego cuestan unos %1$s.
 d_cost_extra	Mientras el PC estaría encendido de todos modos, solo cuentan %1$s W.
+wg_title	Widget de la pantalla de inicio
+wg_hint	Muestra en la pantalla de inicio qué hace tu PC, sin abrir la app. También puedes mantener pulsado un sitio libre, tocar Widgets y buscar SIA Remote.
+wg_add	Añadir un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Todo de un vistazo
+wg_main	PC principal
+wg_button	Botón para iniciar y detener
+wg_button_ach	El widget solo puede detener los logros. Se inician en la app, porque allí se pregunta antes.
+wg_clear	Transparencia
+wg_size	Tamaño del texto
+wg_games	Número máximo de juegos
+wg_order	Orden de los juegos
+wg_order_soon	Casi terminados primero
+wg_order_far	Menos avanzados primero
+wg_order_pc	Como en el PC
+wg_value	Número junto a cada juego
+wg_value_share	Porcentaje
+wg_value_hours	Horas y objetivo
+wg_value_left	Horas restantes
+wg_fill	Las portadas se llenan con el progreso
+wg_name	Nombre del PC
+wg_time	Hora de los datos
+wg_refresh	Botón para actualizar
+wg_now	Actualizar ahora
+wg_tap	Al tocar se abre
+wg_tap_page	La página correspondiente
+wg_tap_home	La página de inicio
+wg_every	Obtener datos nuevos
+wg_every_hint	Android a veces lo retrasa un poco para ahorrar batería. Con los avisos inmediatos activados, también ellos mantienen el widget al día.
+wg_never	Solo al tocar
+wg_spare	Pausa con batería baja
+wg_off	PC no accesible
+wg_as_of	Datos de: %1$s
+wg_loading	Cargando …
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

@@ -25,11 +25,8 @@ class PlayTile : TileService() {
 
     private suspend fun api(): Pair<Pc, Api>? = withContext(Dispatchers.IO) {
         val store = Store.of(this@PlayTile)
-        val prefs = store.prefs()
-        Api.use(prefs)
-        val pcs = store.inView()
-        val pc = pcs.firstOrNull { it.id == prefs.startPc(pcs.map { p -> p.id }) } ?: pcs.firstOrNull { it.id == prefs.lastOpen } ?: pcs.firstOrNull()
-        pc?.let { it to news(this@PlayTile, store).api(it) }
+        Api.use(store.prefs())
+        store.mainPc()?.let { it to news(this@PlayTile, store).api(it) }
     }
 
     override fun onStartListening() { job?.cancel(); job = scope.launch { look() } }

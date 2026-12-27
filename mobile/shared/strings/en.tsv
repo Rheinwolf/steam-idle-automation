@@ -968,6 +968,41 @@ d_cost_none	No running time recorded yet.
 d_cost_around	Day and night, that would be about %1$s in 30 days.
 d_cost_thousand	1,000 game hours cost about %1$s.
 d_cost_extra	While the PC would be on anyway, only %1$s W count.
+wg_title	Home screen widget
+wg_hint	Shows on your home screen what your PC is doing, without opening the app. You can also press and hold a free spot there, tap Widgets and look for SIA Remote.
+wg_add	Add a widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Everything at a glance
+wg_main	Main PC
+wg_button	Button to start and stop
+wg_button_ach	The widget only stops achievements. Starting them stays in the app, because it asks first there.
+wg_clear	Transparency
+wg_size	Text size
+wg_games	Number of games at most
+wg_order	Order of the games
+wg_order_soon	Nearly finished first
+wg_order_far	Least progress first
+wg_order_pc	As on the PC
+wg_value	Number beside each game
+wg_value_share	Percent
+wg_value_hours	Hours and goal
+wg_value_left	Hours left
+wg_fill	Covers fill with progress
+wg_name	Name of the PC
+wg_time	Time of the numbers
+wg_refresh	Button to refresh
+wg_now	Refresh now
+wg_tap	A tap opens
+wg_tap_page	The matching page
+wg_tap_home	The start page
+wg_every	Fetch new numbers
+wg_every_hint	Android may shift this a little to save battery. With instant notifications on, the widget is kept up to date by them as well.
+wg_never	Only by tapping
+wg_spare	Pause while the battery is low
+wg_off	PC not reachable
+wg_as_of	As of %1$s
+wg_loading	Loading …
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

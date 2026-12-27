@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.0] – 2026-12-27
+
+### Novità – Android: un widget per la schermata iniziale
+- **Il tuo PC sulla schermata iniziale:** il widget mostra avanzamento, tempo rimanente e i giochi in corso con la copertina, che si riempie di colore man mano che l'obiettivo si avvicina. Si adatta alle sue dimensioni, dalla striscia sottile all'elenco intero. Un tocco apre la pagina giusta o il gioco, un pulsante chiede di nuovo, un altro avvia o ferma. Il widget può solo fermare gli obiettivi, perché l'app chiede conferma prima di sbloccarli.
+- **Ogni widget con le proprie impostazioni:** quale PC, tempo di gioco, obiettivi, pacchetti gratuiti o tutto a colpo d'occhio, chiaro o scuro, trasparenza, dimensione del testo, numero e ordine dei giochi e molto altro. Aggiungilo nelle impostazioni dell'app o tenendo premuto un punto libero della schermata iniziale; da Android 12 tieni premuto il widget per modificarlo.
+- **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
+- **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
+
 ## [3.0.9] – 2026-12-27
 
 ### Novità – Quanto costa l'idle in elettricità

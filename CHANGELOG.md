@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.1.0] – 2026-12-27
+
+### Added – Android: a widget for the home screen
+- **Your PC on the home screen:** the widget shows progress, remaining time and the running games with their covers, which fill with colour as they get closer to the goal. It adapts to its size, from a narrow strip to a whole list. A tap opens the matching page or the game, one button asks again, another starts or stops. The widget can only stop achievements, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** which PC, playtime, achievements, Free Packages or everything at a glance, light or dark, transparency, text size, number and order of the games and much more. Add it in the app settings or by holding a free spot on the home screen; from Android 12 on, hold the widget to change it.
+- **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
+- **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
+
 ## [3.0.9] – 2026-12-27
 
 ### Added – What idling costs in electricity

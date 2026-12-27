@@ -154,6 +154,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
 - **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
 
+## Android: een widget voor het startscherm (3.1.0)
+
+- **Je pc op het startscherm:** de widget toont voortgang, resterende tijd en de lopende spellen met hun cover, die zich met kleur vult naarmate het doel dichterbij komt. Hij past zich aan zijn grootte aan, van een smalle strook tot een hele lijst. Een tik opent de juiste pagina of het spel, één knop vraagt opnieuw, een andere start of stopt. Prestaties kan de widget alleen stoppen, omdat de app vóór het ontgrendelen om bevestiging vraagt.
+- **Elke widget met eigen instellingen:** welke pc, speeltijd, prestaties, gratis pakketten of alles in één oogopslag, licht of donker, doorzichtigheid, tekstgrootte, aantal en volgorde van de spellen en nog veel meer. Voeg hem toe in de app-instellingen of door een vrije plek op het startscherm ingedrukt te houden; vanaf Android 12 houd je de widget ingedrukt om hem te wijzigen.
+- **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
+- **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
+
 ## Android-app: uitproberen zonder pc (2.9.0)
 
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.

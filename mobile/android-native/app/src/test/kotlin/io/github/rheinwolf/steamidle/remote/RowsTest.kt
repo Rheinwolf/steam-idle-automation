@@ -18,8 +18,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import io.github.rheinwolf.steamidle.remote.core.Back
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
+import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.WidgetLook
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.ChatSettingsPage
@@ -28,6 +32,7 @@ import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.Rows
 import io.github.rheinwolf.steamidle.remote.ui.SamePage
 import io.github.rheinwolf.steamidle.remote.ui.SettingsPage
+import io.github.rheinwolf.steamidle.remote.ui.WidgetPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -78,6 +83,44 @@ class RowsTest {
             }
         }
         assertEquals(emptyList<String>(), bad.distinct())
+    }
+
+    /** The settings of one widget, the same way. */
+    @Test @Config(application = android.app.Application::class) fun everyWidgetSettingInEveryLanguage() {
+        Store.pretend(store(temp.root))
+        val pcs = listOf(Pc("a", "10.0.0.2", 1, name = "DESKTOP-WOHNEN"), Pc("b", "10.0.0.3", 1, name = "LAPTOP"))
+        var look by mutableStateOf(WidgetLook()); var now by mutableStateOf("")
+        rule.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.3f)) {
+                AppTheme(false) { key(now) { WidgetPage(1, look, pcs, { }) { look = it } } }
+            }
+        }
+        val bad = ArrayList<String>()
+        for (language in rule.activity.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }) {
+            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language }
+            rule.onNodeWithText(t("ios_advanced")).performClick()
+            for (i in 0..5) {
+                fun <T> List<T>.at() = this[i % size]
+                rule.runOnIdle {
+                    look = WidgetLook(pc = listOf("auto", "a", "b").at(), part = WidgetLook.parts.at(), scheme = listOf("system", "light", "dark").at(), clear = i * 20, size = 80 + i * 10,
+                        order = WidgetLook.orders.at(), value = WidgetLook.values.at(), tap = listOf("page", "home").at(), every = WidgetLook.paces.at())
+                }
+                rule.crushed().mapTo(bad) { "$language: $it" }
+            }
+        }
+        Store.pretend(null)
+        assertEquals(emptyList<String>(), bad.distinct())
+    }
+
+    /** SIA_SHOTS=folder: the settings of a widget. */
+    @Test @Config(application = android.app.Application::class, qualifiers = "w412dp-h2000dp-420dpi") fun widgetPicture() {
+        val folder = System.getenv("SIA_SHOTS") ?: return
+        Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de")); Store.pretend(store(temp.root).apply { change { listOf(Demo.pc()) }; demo(true) })
+        rule.setContent { AppTheme(true) { WidgetPage(1, WidgetLook(), listOf(Demo.pc()), { }) { } } }
+        rule.onNodeWithText(t("ios_advanced")).performClick()
+        repeat(20) { Thread.sleep(100); rule.waitForIdle() } // the picture is painted beside the screen
+        File(folder, "widget-settings.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        Store.pretend(null)
     }
 
     @Test fun aShortValueStaysBesideAndALongOneGoesBelow() {

@@ -154,6 +154,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
+## Android: ana ekran için widget (3.1.0)
+
+- **Bilgisayarın ana ekranda:** widget ilerlemeyi, kalan süreyi ve çalışan oyunları kapaklarıyla gösterir; kapaklar hedefe yaklaştıkça renkle dolar. İnce bir şeritten tam bir listeye kadar boyutuna uyum sağlar. Dokununca ilgili sayfa ya da oyun açılır, bir düğme yeniden sorar, bir diğeri başlatır veya durdurur. Widget başarımları yalnızca durdurabilir, çünkü uygulama açmadan önce onay ister.
+- **Her widget'ın kendi ayarları var:** hangi bilgisayar, oyun süresi, başarımlar, ücretsiz paketler ya da hepsi bir arada, açık veya koyu, saydamlık, yazı boyutu, oyunların sayısı ve sırası ve çok daha fazlası. Uygulama ayarlarından ya da ana ekranda boş bir yere basılı tutarak ekleyebilirsin; Android 12'den itibaren değiştirmek için widget'a basılı tut.
+- **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
+- **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
+
 ## Android uygulaması: PC olmadan deneyin (2.9.0)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

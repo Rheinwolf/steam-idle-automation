@@ -501,6 +501,7 @@ steam-idle serve playtime
 | 3.0.7 | Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono | ✅ |
 | 3.0.8 | Calcolatore di rimonta per la classifica del tempo di gioco di un gioco | ✅ |
 | 3.0.9 | Quanto costa l'idle in elettricità | ✅ |
+| 3.1.0 | Android: un widget per la schermata iniziale | ✅ |
 
 ## Comunità
 

@@ -1,0 +1,7 @@
+<!-- the widget while there is no PC -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/wg_ground" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_ground" android:tint="@color/wg_ground" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp">
+        <TextView android:id="@+id/wg_note" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:textColor="@color/wg_text" android:textSize="14sp" />
+    </LinearLayout>
+</FrameLayout>

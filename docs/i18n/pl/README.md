@@ -501,6 +501,7 @@ steam-idle serve playtime
 | 3.0.7 | Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie | ✅ |
 | 3.0.8 | Kalkulator doganiania w rankingu czasu gry jednej gry | ✅ |
 | 3.0.9 | Ile prądu kosztuje idlowanie | ✅ |
+| 3.1.0 | Android: widżet na ekran główny | ✅ |
 
 ## Społeczność
 

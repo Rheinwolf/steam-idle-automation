@@ -968,6 +968,41 @@ d_cost_none	Henüz çalışma süresi kaydedilmedi.
 d_cost_around	Gece gündüz çalışsa 30 günde yaklaşık %1$s olurdu.
 d_cost_thousand	1.000 oyun saati yaklaşık %1$s tutar.
 d_cost_extra	Bilgisayarın zaten açık olacağı sürede yalnızca %1$s W sayılır.
+wg_title	Ana ekran araç takımı
+wg_hint	Uygulamayı açmadan bilgisayarının ne yaptığını ana ekranda gösterir. Orada boş bir yere basılı tutup Widget’lar’a dokunarak SIA Remote’u da arayabilirsin.
+wg_add	Araç takımı ekle
+wg_one	Araç takımı %1$d
+wg_pc	Bilgisayar
+wg_all	Her şey bir bakışta
+wg_main	Ana bilgisayar
+wg_button	Başlatma ve durdurma düğmesi
+wg_button_ach	Araç takımı başarımları yalnızca durdurabilir. Uygulama önce sorduğu için orada başlatılırlar.
+wg_clear	Saydamlık
+wg_size	Yazı boyutu
+wg_games	En fazla oyun sayısı
+wg_order	Oyunların sırası
+wg_order_soon	Önce bitmek üzere olanlar
+wg_order_far	Önce en az ilerleyenler
+wg_order_pc	Bilgisayardaki gibi
+wg_value	Her oyunun yanındaki sayı
+wg_value_share	Yüzde
+wg_value_hours	Saat ve hedef
+wg_value_left	Kalan saat
+wg_fill	Kapaklar ilerlemeyle dolar
+wg_name	Bilgisayarın adı
+wg_time	Sayıların saati
+wg_refresh	Yenileme düğmesi
+wg_now	Şimdi yenile
+wg_tap	Dokununca açılır
+wg_tap_page	İlgili sayfa
+wg_tap_home	Başlangıç sayfası
+wg_every	Yeni sayıları getir
+wg_every_hint	Android pil tasarrufu için bunu bazen biraz kaydırır. Anında bildirimler açıksa onlar da araç takımını güncel tutar.
+wg_never	Yalnızca dokununca
+wg_spare	Pil azken duraklat
+wg_off	Bilgisayara ulaşılamıyor
+wg_as_of	Durum: %1$s
+wg_loading	Yükleniyor …
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -968,6 +968,41 @@ d_cost_none	Nie zapisano jeszcze czasu działania.
 d_cost_around	Dniem i nocą byłoby to około %1$s w 30 dni.
 d_cost_thousand	1000 godzin gier kosztuje około %1$s.
 d_cost_extra	Gdy PC i tak byłby włączony, liczy się tylko %1$s W.
+wg_title	Widżet na ekran główny
+wg_hint	Pokazuje na ekranie głównym, co robi twój komputer, bez otwierania aplikacji. Możesz też przytrzymać tam wolne miejsce, dotknąć Widżety i poszukać SIA Remote.
+wg_add	Dodaj widżet
+wg_one	Widżet %1$d
+wg_pc	Komputer
+wg_all	Wszystko na pierwszy rzut oka
+wg_main	Główny komputer
+wg_button	Przycisk uruchamiania i zatrzymywania
+wg_button_ach	Widżet może tylko zatrzymać osiągnięcia. Uruchamia się je w aplikacji, bo ona najpierw pyta.
+wg_clear	Przezroczystość
+wg_size	Rozmiar tekstu
+wg_games	Najwyżej tyle gier
+wg_order	Kolejność gier
+wg_order_soon	Najpierw prawie ukończone
+wg_order_far	Najpierw najmniej zaawansowane
+wg_order_pc	Jak na komputerze
+wg_value	Liczba obok każdej gry
+wg_value_share	Procent
+wg_value_hours	Godziny i cel
+wg_value_left	Pozostałe godziny
+wg_fill	Okładki wypełniają się wraz z postępem
+wg_name	Nazwa komputera
+wg_time	Godzina danych
+wg_refresh	Przycisk odświeżania
+wg_now	Odśwież teraz
+wg_tap	Dotknięcie otwiera
+wg_tap_page	Odpowiednią stronę
+wg_tap_home	Stronę startową
+wg_every	Pobieranie nowych danych
+wg_every_hint	Android czasem trochę to przesuwa, aby oszczędzać baterię. Gdy włączone są natychmiastowe powiadomienia, one także odświeżają widżet.
+wg_never	Tylko po dotknięciu
+wg_spare	Pauza przy słabej baterii
+wg_off	Komputer nieosiągalny
+wg_as_of	Stan: %1$s
+wg_loading	Ładowanie …
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -26,6 +26,7 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -72,7 +73,10 @@ fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = nu
 fun Badge(@DrawableRes icon: Int, shape: RoundedPolygon, color: Color, on: Color, size: Dp = 44.dp) =
     Box(Modifier.size(size).clip(shape.toShape()).background(color), Alignment.Center) { Sym(icon, Modifier.size(size * 0.55f), tint = on) }
 
-private fun pictures(appid: Int, vararg files: String) = if (Demo.isDemo(appid)) emptyList() else files.map { "https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/$it" }
+/** Off ([io.github.rheinwolf.steamidle.remote.core.Prefs.covers]): nothing is asked of Steam's picture server, every game shows its initials. */
+object Pictures { var on by mutableStateOf(true) }
+
+private fun pictures(appid: Int, vararg files: String) = if (!Pictures.on || Demo.isDemo(appid)) emptyList() else files.map { "https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/$it" }
 fun portrait(appid: Int) = pictures(appid, "library_600x900.jpg", "header.jpg")
 fun wide(appid: Int) = pictures(appid, "library_hero.jpg", "header.jpg")
 fun small(appid: Int) = pictures(appid, "header.jpg", "capsule_184x69.jpg")
@@ -91,12 +95,16 @@ fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter:
     }
 }
 
+/** Every name has a colour of its own, always the same. */
+fun hue(seed: String): Float = seed.fold(0) { sum, c -> (sum * 31 + c.code) and 0xFFFF } % 360f
+fun initials(name: String) = name.split(' ').filter { it.isNotEmpty() }.take(2).joinToString("") { it.take(1) }.uppercase()
+
 @Composable
 private fun Tile(seed: String, name: String, modifier: Modifier, grey: Boolean) {
-    val hue = remember(seed) { seed.fold(0) { sum, c -> (sum * 31 + c.code) and 0xFFFF } % 360f }
+    val hue = remember(seed) { hue(seed) }
     val rich = if (grey) 0f else 1f
     Box(modifier.background(Brush.verticalGradient(listOf(Color.hsv(hue, 0.55f * rich, 0.62f), Color.hsv(hue, 0.65f * rich, 0.3f)))), Alignment.Center) {
-        Text(name.split(' ').filter { it.isNotEmpty() }.take(2).joinToString("") { it.take(1) }.uppercase(), color = Color.White, style = MaterialTheme.typography.titleLarge)
+        Text(initials(name), color = Color.White, style = MaterialTheme.typography.titleLarge)
     }
 }
 

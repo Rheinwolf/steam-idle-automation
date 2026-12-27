@@ -48,6 +48,8 @@ data class Watch(val lastSeq: Int = -1, val lastOkMs: Long = 0, val alerted: Boo
 class Store(private val folder: File, private val lock: Lock, private val old: File? = null) {
     companion object {
         @Volatile private var one: Store? = null
+        /** Only for the tests: they have no security chip. */
+        fun pretend(store: Store?) { one = store }
         fun of(context: Context): Store = one ?: synchronized(this) {
             one ?: context.applicationContext.let { Store(it.noBackupFilesDir, ChipLock(), File(it.applicationInfo.dataDir, "shared_prefs/FlutterSecureStorage.xml")).apply { runCatching { comeBack(BuildConfig.VERSION_NAME) } } }.also { one = it }
         }
@@ -88,6 +90,36 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
 
     /** The PCs that count right now. While the demo lies open nobody hears of the real ones, and otherwise they hear nothing of the demo. */
     fun inView(): List<Pc> = pcs().partition { it.demo }.let { (demo, real) -> if (demoOpen || real.isEmpty()) demo else real }
+
+    /** The PC that a tile or a widget is about when nobody chose one. */
+    fun mainPc(): Pc? {
+        val pcs = inView(); val prefs = prefs()
+        return pcs.firstOrNull { it.id == prefs.startPc(pcs.map { p -> p.id }) } ?: pcs.firstOrNull { it.id == prefs.lastOpen } ?: pcs.firstOrNull()
+    }
+
+    // ---- the widgets on the home screen (v3.1.0) ----
+    @Synchronized fun glance(pc: String): Glance? = read("glance").optJSONObject(pc)?.let(::Glance)
+    @Synchronized fun save(pc: String, g: Glance) { if (pcs().any { it.id == pc }) write("glance", read("glance").put(pc, g.json())) }
+    @Synchronized fun look(widget: Int): WidgetLook = WidgetLook.of(read("widgets").obj("$widget"))
+    @Synchronized fun save(widget: Int, look: WidgetLook) = write("widgets", read("widgets").put("$widget", look.json()))
+    /** Forgets the numbers of PCs that are gone and the settings of widgets that are gone. */
+    @Synchronized fun tidy(widgets: Collection<Int>) {
+        val pcs = if (widgets.isEmpty()) emptySet() else pcs().map { it.id }.toSet()
+        for ((name, stay) in listOf("glance" to pcs, "widgets" to widgets.map { "$it" }.toSet())) {
+            val all = read(name); val gone = all.keys().asSequence().filter { it !in stay }.toList()
+            if (gone.isNotEmpty()) { gone.forEach(all::remove); write(name, all) }
+        }
+    }
+    /** The home screen gave its widgets new numbers, after a move to a new launcher or a backup. */
+    @Synchronized fun renumber(old: IntArray, new: IntArray) {
+        val all = read("widgets"); val looks = old.map { all.optJSONObject("$it") }
+        old.forEach { all.remove("$it") }
+        looks.zip(new.toList()).forEach { (look, id) -> if (look != null) all.put("$id", look) }
+        write("widgets", all)
+    }
+
+    /** The PC [look] wants, as long as it is one that counts right now (in the demo: none but the invented one). */
+    fun pcOf(look: WidgetLook): Pc? = inView().firstOrNull { it.id == look.pc } ?: mainPc()
 
     /** The demo was opened, seen again or left; true = that is new. The real PCs were not asked meanwhile, so their offline alarm starts afresh. */
     @Synchronized fun demo(open: Boolean, now: Long = System.currentTimeMillis()): Boolean {

@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.0.7 | Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy | ✅ |
 | 3.0.8 | Aufholrechner für die Spielzeit-Rangliste eines Spiels | ✅ |
 | 3.0.9 | Was das Idlen an Strom kostet | ✅ |
+| 3.1.0 | Android: Widget für den Startbildschirm | ✅ |
 
 ## Community
 

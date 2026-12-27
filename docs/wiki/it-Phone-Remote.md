@@ -154,6 +154,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
 - **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
 
+## Android: un widget per la schermata iniziale (3.1.0)
+
+- **Il tuo PC sulla schermata iniziale:** il widget mostra avanzamento, tempo rimanente e i giochi in corso con la copertina, che si riempie di colore man mano che l'obiettivo si avvicina. Si adatta alle sue dimensioni, dalla striscia sottile all'elenco intero. Un tocco apre la pagina giusta o il gioco, un pulsante chiede di nuovo, un altro avvia o ferma. Il widget può solo fermare gli obiettivi, perché l'app chiede conferma prima di sbloccarli.
+- **Ogni widget con le proprie impostazioni:** quale PC, tempo di gioco, obiettivi, pacchetti gratuiti o tutto a colpo d'occhio, chiaro o scuro, trasparenza, dimensione del testo, numero e ordine dei giochi e molto altro. Aggiungilo nelle impostazioni dell'app o tenendo premuto un punto libero della schermata iniziale; da Android 12 tieni premuto il widget per modificarlo.
+- **Risparmia la batteria, anche fuori casa:** chiede ogni 30 minuti (regolabile, o solo al tocco), si mette in pausa con la batteria scarica e funziona anche tramite la tua casella Cloudflare. Finché l'app o «Avvisa subito» è attiva, si limita ad ascoltare. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora. Nella demo mostra solo il PC inventato.
+- **Android: «Mostra copertine dei giochi» si può disattivare:** allora né l'app né il widget caricano immagini da Steam. L'informativa sulla privacy prometteva già questo interruttore, ma finora lo aveva solo l'app per iPhone.
+
 ## App Android: provarla senza PC (2.9.0)
 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.

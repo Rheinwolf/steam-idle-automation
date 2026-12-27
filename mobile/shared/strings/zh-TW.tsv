@@ -968,6 +968,41 @@ d_cost_none	尚無執行時間記錄。
 d_cost_around	若日夜執行，30 天約為 %1$s。
 d_cost_thousand	1,000 遊戲小時約花費 %1$s。
 d_cost_extra	電腦本來就開著的時間只計 %1$s W。
+wg_title	主畫面小工具
+wg_hint	不必開啟應用程式，就能在主畫面看到電腦正在做什麼。也可以長按主畫面的空白處，點選「小工具」，再尋找 SIA Remote。
+wg_add	新增小工具
+wg_one	小工具 %1$d
+wg_pc	電腦
+wg_all	一覽全部
+wg_main	主要電腦
+wg_button	開始與停止按鈕
+wg_button_ach	小工具只能停止成就。開始要在應用程式裡進行，因為那裡會先詢問。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多顯示的遊戲數
+wg_order	遊戲順序
+wg_order_soon	快完成的在前
+wg_order_far	進度最少的在前
+wg_order_pc	與電腦相同
+wg_value	每個遊戲旁的數字
+wg_value_share	百分比
+wg_value_hours	時數與目標
+wg_value_left	剩餘時數
+wg_fill	封面隨進度填滿顏色
+wg_name	電腦名稱
+wg_time	資料的時間
+wg_refresh	重新整理按鈕
+wg_now	立即重新整理
+wg_tap	點按後開啟
+wg_tap_page	對應的頁面
+wg_tap_home	起始頁面
+wg_every	取得新資料
+wg_every_hint	為了省電，Android 有時會稍微延後。開啟即時通知後，通知也會讓小工具保持最新。
+wg_never	僅在點按時
+wg_spare	電量低時暫停
+wg_off	無法連線到電腦
+wg_as_of	截至 %1$s
+wg_loading	載入中…
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

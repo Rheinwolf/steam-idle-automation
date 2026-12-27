@@ -968,6 +968,41 @@ d_cost_none	まだ稼働時間の記録がありません。
 d_cost_around	昼夜動かすと30日で約%1$sです。
 d_cost_thousand	ゲーム1,000時間で約%1$sです。
 d_cost_extra	PCがどのみち付いている間は%1$s Wだけを数えます。
+wg_title	ホーム画面のウィジェット
+wg_hint	アプリを開かずに、PC の今の様子をホーム画面に表示します。ホーム画面の空いた場所を長押しし、「ウィジェット」から SIA Remote を探すこともできます。
+wg_add	ウィジェットを追加
+wg_one	ウィジェット %1$d
+wg_pc	PC
+wg_all	すべてを一目で
+wg_main	メイン PC
+wg_button	開始と停止のボタン
+wg_button_ach	ウィジェットでは実績の停止だけができます。開始は先に確認があるアプリで行います。
+wg_clear	透明度
+wg_size	文字の大きさ
+wg_games	表示するゲームの上限
+wg_order	ゲームの順番
+wg_order_soon	完了間近を先に
+wg_order_far	進みの少ない順
+wg_order_pc	PC と同じ
+wg_value	ゲームの横の数字
+wg_value_share	パーセント
+wg_value_hours	時間と目標
+wg_value_left	残り時間数
+wg_fill	カバーが進み具合で色づく
+wg_name	PC の名前
+wg_time	数字の時刻
+wg_refresh	更新ボタン
+wg_now	今すぐ更新
+wg_tap	タップで開く
+wg_tap_page	対応するページ
+wg_tap_home	最初のページ
+wg_every	新しい数字を取得
+wg_every_hint	電池節約のため、Android が時刻を少しずらすことがあります。すぐに届く通知がオンなら、それもウィジェットを最新に保ちます。
+wg_never	タップしたときだけ
+wg_spare	電池残量が少ないときは休止
+wg_off	PC に接続できません
+wg_as_of	%1$s 時点
+wg_loading	読み込み中…
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

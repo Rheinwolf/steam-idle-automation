@@ -968,6 +968,41 @@ d_cost_none	Nog geen looptijd vastgelegd.
 d_cost_around	Dag en nacht zou dat ongeveer %1$s in 30 dagen zijn.
 d_cost_thousand	1.000 speeluren kosten ongeveer %1$s.
 d_cost_extra	Zolang de pc toch al aan zou staan, tellen alleen %1$s W.
+wg_title	Widget voor het startscherm
+wg_hint	Laat op het startscherm zien wat je pc doet, zonder de app te openen. Je kunt daar ook een vrije plek ingedrukt houden, op Widgets tikken en SIA Remote zoeken.
+wg_add	Widget toevoegen
+wg_one	Widget %1$d
+wg_pc	Pc
+wg_all	Alles in één oogopslag
+wg_main	Hoofd-pc
+wg_button	Knop om te starten en te stoppen
+wg_button_ach	De widget kan prestaties alleen stoppen. Starten doe je in de app, omdat die eerst om bevestiging vraagt.
+wg_clear	Doorzichtigheid
+wg_size	Tekstgrootte
+wg_games	Hoogstens zoveel games
+wg_order	Volgorde van de games
+wg_order_soon	Bijna klaar eerst
+wg_order_far	Minste voortgang eerst
+wg_order_pc	Zoals op de pc
+wg_value	Getal naast elke game
+wg_value_share	Procent
+wg_value_hours	Uren en doel
+wg_value_left	Resterende uren
+wg_fill	Covers vullen zich met de voortgang
+wg_name	Naam van de pc
+wg_time	Tijd van de cijfers
+wg_refresh	Knop om te vernieuwen
+wg_now	Nu vernieuwen
+wg_tap	Een tik opent
+wg_tap_page	De bijbehorende pagina
+wg_tap_home	De startpagina
+wg_every	Nieuwe cijfers ophalen
+wg_every_hint	Android schuift dit soms iets op om de batterij te sparen. Staan directe meldingen aan, dan houden ook die de widget actueel.
+wg_never	Alleen door te tikken
+wg_spare	Pauze bij een bijna lege batterij
+wg_off	Pc niet bereikbaar
+wg_as_of	Stand: %1$s
+wg_loading	Laden …
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

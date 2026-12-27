@@ -968,6 +968,41 @@ d_cost_none	尚无运行时间记录。
 d_cost_around	若日夜运行，30 天约为 %1$s。
 d_cost_thousand	1,000 游戏小时约花费 %1$s。
 d_cost_extra	电脑本来就开着的时间只计 %1$s W。
+wg_title	主屏幕小组件
+wg_hint	无需打开应用，就能在主屏幕上看到电脑正在做什么。也可以长按主屏幕的空白处，点按“小组件”，然后查找 SIA Remote。
+wg_add	添加小组件
+wg_one	小组件 %1$d
+wg_pc	电脑
+wg_all	一览全部
+wg_main	主电脑
+wg_button	开始和停止按钮
+wg_button_ach	小组件只能停止成就。开始要在应用里进行，因为应用会先询问。
+wg_clear	透明度
+wg_size	文字大小
+wg_games	最多显示的游戏数
+wg_order	游戏顺序
+wg_order_soon	快完成的在前
+wg_order_far	进度最少的在前
+wg_order_pc	与电脑相同
+wg_value	每个游戏旁的数字
+wg_value_share	百分比
+wg_value_hours	小时数和目标
+wg_value_left	剩余小时数
+wg_fill	封面随进度填满颜色
+wg_name	电脑名称
+wg_time	数据的时间
+wg_refresh	刷新按钮
+wg_now	立即刷新
+wg_tap	点按后打开
+wg_tap_page	对应的页面
+wg_tap_home	起始页面
+wg_every	获取新数据
+wg_every_hint	为了省电，Android 有时会稍微推迟。开启即时通知后，通知也会让小组件保持最新。
+wg_never	仅在点按时
+wg_spare	电量低时暂停
+wg_off	无法连接电脑
+wg_as_of	截至 %1$s
+wg_loading	正在加载…
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

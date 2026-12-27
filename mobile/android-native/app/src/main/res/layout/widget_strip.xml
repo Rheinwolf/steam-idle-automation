@@ -1,0 +1,19 @@
+<!-- the widget: one row high -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/wg_ground" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_ground" android:tint="@color/wg_ground" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="8dp">
+        <ImageView android:id="@+id/wg_dot" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no" android:src="@drawable/wg_dot" android:tint="@color/wg_soft" />
+        <TextView android:id="@+id/wg_big" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_text" android:textSize="24sp" android:fontFamily="sans-serif-medium" android:layout_marginEnd="12dp" />
+        <LinearLayout android:id="@+id/wg_words" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/wg_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="4dp" android:layout_marginBottom="4dp">
+                <ImageView android:id="@+id/wg_track" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_track" />
+                <ImageView android:id="@+id/wg_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_fill" android:tint="@color/wg_accent" />
+            </FrameLayout>
+            <TextView android:id="@+id/wg_line" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="12sp" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/wg_wait" android:layout_width="40dp" android:layout_height="40dp" android:indeterminateTint="@color/wg_accent" android:padding="10dp" android:visibility="gone" />
+        <ImageView android:id="@+id/wg_look" android:layout_width="40dp" android:layout_height="40dp" android:padding="10dp" android:scaleType="fitCenter" android:src="@drawable/ic_refresh" android:tint="@color/wg_soft" />
+        <ImageView android:id="@+id/wg_play" android:layout_width="40dp" android:layout_height="40dp" android:padding="8dp" android:scaleType="fitCenter" android:src="@drawable/ic_play_arrow" android:tint="@color/wg_accent" />
+    </LinearLayout>
+</FrameLayout>

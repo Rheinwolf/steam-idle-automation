@@ -28,7 +28,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class Line(
     private val store: Store, private val news: News, private val id: String,
     private val hold: Int = 240, private val pauses: List<Int> = listOf(5, 15, 30, 60, 120, 300), private val second: Long = 1000,
-    private val onChange: (Line) -> Unit = {},
+    private val glances: Glances? = null, private val onChange: (Line) -> Unit = {},
 ) {
     var name = ""; private set
     /** null = not known yet */
@@ -85,7 +85,10 @@ class Line(
             fails = 0
             tell(true)
             news.settle(pc, api)
-            val seen = if (prefs.liveUpdate) try { api.status() } catch (_: ApiError) { status } else null
+            val asks = glances?.wants(id) == true
+            val fresh = if (prefs.liveUpdate || asks) try { api.status() } catch (_: ApiError) { null } else null
+            if (asks && fresh != null) glances.seen(id, fresh)
+            val seen = if (prefs.liveUpdate) fresh ?: status else null
             if (seen != status) { status = seen; onChange(this) }
             if (!api.far) {
                 hangUp()
@@ -94,11 +97,13 @@ class Line(
                 if (asked && page.wait == 0) sleep(60)
                 return
             }
-        } catch (_: Offline) {
+        } catch (e: Offline) {
             fine = false
             tell(false)
-        } catch (_: ApiError) {
+            glances?.lost(id, e)
+        } catch (e: ApiError) {
             tell(false)
+            glances?.lost(id, e)
             return sleep(300) // wrong code, locked, …: only the user can help
         }
         mayWait = false
@@ -155,14 +160,21 @@ class Line(
     private companion object { const val ANYWAY = 600 }
 }
 
+/** Whoever else wants to know how far a PC is: the widgets. */
+interface Glances {
+    fun wants(pc: String): Boolean
+    suspend fun seen(pc: String, status: Status)
+    suspend fun lost(pc: String, why: ApiError)
+}
+
 /** One [Line] per PC that may notify. */
-class Desk(private val store: Store, private val news: News, private val scope: CoroutineScope, private val onChange: (List<Line>) -> Unit) {
+class Desk(private val store: Store, private val news: News, private val scope: CoroutineScope, private val glances: Glances? = null, private val onChange: (List<Line>) -> Unit) {
     private val lines = LinkedHashMap<String, Pair<Line, Job>>()
 
     @Synchronized fun sync() {
         val ids = store.inView().filter { it.watched }.map { it.id }.toSet()
         lines.keys.minus(ids).forEach { lines.remove(it)?.second?.cancel() }
-        for (id in ids) lines[id]?.first?.poke() ?: Line(store, news, id) { tell() }.let { lines[id] = it to scope.launch { it.run() } }
+        for (id in ids) lines[id]?.first?.poke() ?: Line(store, news, id, glances = glances) { tell() }.let { lines[id] = it to scope.launch { it.run() } }
         tell()
     }
     @Synchronized private fun tell() = onChange(lines.values.map { it.first })

@@ -1,0 +1,71 @@
+<!-- what the list of widgets shows: made-up numbers, no words to translate -->
+<FrameLayout xmlns:tools="http://schemas.android.com/tools" tools:ignore="HardcodedText" xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_ground" android:tint="@color/wg_ground" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="16dp" android:paddingTop="6dp" android:paddingEnd="8dp" android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="5" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no" android:src="@drawable/wg_dot" android:tint="@color/wg_accent" />
+                <TextView android:text="PC" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" android:layout_weight="1" android:fontFamily="sans-serif-medium" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:text="73 %" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_text" android:textSize="34sp" android:layout_weight="1" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" />
+                <ImageView android:layout_width="40dp" android:layout_height="40dp" android:padding="8dp" android:scaleType="fitCenter" android:src="@drawable/ic_stop" android:tint="@color/wg_accent" />
+            </LinearLayout>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="6dp" android:layout_marginBottom="4dp">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_track" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+                    <ImageView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="73" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_accent" />
+                    <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="27" />
+                </LinearLayout>
+            </FrameLayout>
+            <TextView android:text="1100 / 1510" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="12dp" android:layout_marginEnd="8dp" android:layout_weight="6" android:gravity="center_vertical" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:text="Portal 2" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_text" android:textSize="13sp" android:layout_weight="1" />
+                        <TextView android:text="80 %" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="3dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_track" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+                            <ImageView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="80" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_accent" />
+                            <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="20" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:text="Terraria" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_text" android:textSize="13sp" android:layout_weight="1" />
+                        <TextView android:text="55 %" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="3dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_track" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+                            <ImageView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="55" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_accent" />
+                            <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="45" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="5dp" android:paddingBottom="5dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <TextView android:text="Hades" android:layout_width="0dp" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_text" android:textSize="13sp" android:layout_weight="1" />
+                        <TextView android:text="30 %" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAlignment="viewStart" android:textColor="@color/wg_soft" android:textSize="13sp" android:layout_marginStart="8dp" />
+                    </LinearLayout>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="3dp">
+                        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_track" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+                            <ImageView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="30" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/wg_bar" android:tint="@color/wg_accent" />
+                            <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="70" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

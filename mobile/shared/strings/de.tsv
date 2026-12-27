@@ -968,6 +968,41 @@ d_cost_none	Noch keine Laufzeit erfasst.
 d_cost_around	Tag und Nacht wären das etwa %1$s in 30 Tagen.
 d_cost_thousand	1.000 Spielstunden kosten etwa %1$s.
 d_cost_extra	Solange der PC sowieso an wäre, zählen nur %1$s W.
+wg_title	Widget für den Startbildschirm
+wg_hint	Zeigt auf dem Startbildschirm, was dein PC gerade macht, ohne die App zu öffnen. Du kannst dort auch eine freie Stelle gedrückt halten, auf Widgets tippen und nach SIA Remote suchen.
+wg_add	Widget hinzufügen
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Alles auf einen Blick
+wg_main	Haupt-PC
+wg_button	Knopf zum Starten und Stoppen
+wg_button_ach	Erfolge kann das Widget nur stoppen. Gestartet werden sie in der App, weil sie vorher nachfragt.
+wg_clear	Durchsichtigkeit
+wg_size	Schriftgröße
+wg_games	Höchstens so viele Spiele
+wg_order	Reihenfolge der Spiele
+wg_order_soon	Fast fertige zuerst
+wg_order_far	Wenig Fortschritt zuerst
+wg_order_pc	Wie am PC
+wg_value	Zahl neben jedem Spiel
+wg_value_share	Prozent
+wg_value_hours	Stunden und Ziel
+wg_value_left	Stunden übrig
+wg_fill	Cover füllen sich mit dem Fortschritt
+wg_name	Name des PCs
+wg_time	Uhrzeit der Zahlen
+wg_refresh	Knopf zum Aktualisieren
+wg_now	Jetzt aktualisieren
+wg_tap	Antippen öffnet
+wg_tap_page	Die passende Seite
+wg_tap_home	Die Startseite
+wg_every	Neue Zahlen holen
+wg_every_hint	Android verschiebt das manchmal etwas, um Akku zu sparen. Sind Sofort-Meldungen an, halten auch sie das Widget aktuell.
+wg_never	Nur beim Antippen
+wg_spare	Pause bei schwachem Akku
+wg_off	PC nicht erreichbar
+wg_as_of	Stand: %1$s
+wg_loading	Wird geladen …
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

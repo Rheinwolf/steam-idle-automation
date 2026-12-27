@@ -1,0 +1,9 @@
+<resources>
+    <!-- the widgets: wg_ follows the wallpaper from Android 12 on, wp_ never does -->
+    <color name="wg_ground">@android:color/system_neutral1_900</color>
+    <color name="wg_text">@android:color/system_neutral1_50</color>
+    <color name="wg_soft">@android:color/system_neutral2_200</color>
+    <color name="wg_accent">@android:color/system_accent1_200</color>
+    <color name="wg_track">@android:color/system_neutral2_700</color>
+    <color name="wg_error">#FFB4AB</color>
+</resources>

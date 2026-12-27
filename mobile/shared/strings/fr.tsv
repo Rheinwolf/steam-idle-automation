@@ -968,6 +968,41 @@ d_cost_none	Aucune durée enregistrée pour l'instant.
 d_cost_around	Jour et nuit, cela ferait environ %1$s en 30 jours.
 d_cost_thousand	1 000 heures de jeu coûtent environ %1$s.
 d_cost_extra	Tant que le PC serait allumé de toute façon, seuls %1$s W comptent.
+wg_title	Widget de l’écran d’accueil
+wg_hint	Montre sur l’écran d’accueil ce que fait votre PC, sans ouvrir l’app. Vous pouvez aussi y maintenir le doigt sur un endroit libre, toucher Widgets et chercher SIA Remote.
+wg_add	Ajouter un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Tout en un coup d’œil
+wg_main	PC principal
+wg_button	Bouton pour démarrer et arrêter
+wg_button_ach	Le widget peut seulement arrêter les succès. Ils se lancent dans l’app, car elle demande d’abord confirmation.
+wg_clear	Transparence
+wg_size	Taille du texte
+wg_games	Nombre maximal de jeux
+wg_order	Ordre des jeux
+wg_order_soon	Presque terminés d’abord
+wg_order_far	Moins avancés d’abord
+wg_order_pc	Comme sur le PC
+wg_value	Nombre à côté de chaque jeu
+wg_value_share	Pourcentage
+wg_value_hours	Heures et objectif
+wg_value_left	Heures restantes
+wg_fill	Les jaquettes se remplissent avec la progression
+wg_name	Nom du PC
+wg_time	Heure des chiffres
+wg_refresh	Bouton pour actualiser
+wg_now	Actualiser maintenant
+wg_tap	Un appui ouvre
+wg_tap_page	La page correspondante
+wg_tap_home	La page d’accueil
+wg_every	Récupérer les nouveaux chiffres
+wg_every_hint	Android décale parfois un peu ce moment pour économiser la batterie. Si les notifications immédiates sont activées, elles tiennent aussi le widget à jour.
+wg_never	Seulement en appuyant
+wg_spare	Pause quand la batterie est faible
+wg_off	PC injoignable
+wg_as_of	État : %1$s
+wg_loading	Chargement …
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

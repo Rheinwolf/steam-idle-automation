@@ -496,7 +496,7 @@ class PcTest {
         val line = Line(store, News(store) { _, _, body, _ -> got += body }, pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
         try {
-            withTimeout(15_000) { while (store.watch(pc.id).lastSeq < 0) delay(20) }
+            withTimeout(15_000) { while (store.watch(pc.id).lastSeq < 0 || line.ok == null) delay(20) } // the line says so a moment after it has saved the news
             assertTrue(got.isEmpty()) // old news stay old
             assertEquals(true, line.ok)
             delay(1000)

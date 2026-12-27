@@ -65,6 +65,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import io.github.rheinwolf.steamidle.remote.ui.Pictures
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
@@ -91,6 +92,8 @@ interface Phone {
     /** A VPN is on. */
     val vpn: Boolean get() = false
     suspend fun check() {}
+    /** Fresh numbers of a PC, for the widgets. */
+    suspend fun seen(pc: String, status: Status) {}
     /** The user reads this chat: its notification can go. */
     fun readChat(pc: String, chat: String) {}
     object None : Phone
@@ -169,7 +172,7 @@ class AppModel(
         val old = prefs
         if (p.road != old.road) Api.forgetWays()
         Api.use(p)
-        prefs = p
+        prefs = p; Pictures.on = p.covers
         val chats = p.shared() != old.shared() || p.kept() != old.kept() || p.chatSyncWhat != old.chatSyncWhat
         viewModelScope.launch { withContext(disk) { store.save(p, old); if (sync) phone.sync() }; if (chats) syncChat() }
     }
@@ -254,6 +257,7 @@ class AppModel(
             val s = api(pc).status()
             if (openId != pc.id) return
             status = s; conn = Conn.Online; roadError = ""; fails = 0
+            viewModelScope.launch(disk) { phone.seen(pc.id, s) }
             if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
                 edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
             val fresh = ping?.version != s.version // first contact, or the PC program was updated
@@ -707,6 +711,16 @@ class AppModel(
         }
     }
 
+    /** A tap on a widget: its PC and the page it shows, null = the first page of the PC. */
+    fun goTo(pc: String, page: Page?) {
+        viewModelScope.launch {
+            snapshotFlow { loaded }.first { it }
+            if (pcs.none { it.id == pc }) return@launch
+            if (openId != pc) open(pc)
+            jump = page
+        }
+    }
+
     /** Changes something in the messenger, then the letters go out. */
     fun talk(work: (ChatClient) -> Unit) {
         val c = chat ?: return
@@ -861,7 +875,7 @@ class AppModel(
     // Stays at the very end: a quick phone runs this at once, and everything it touches must exist by then.
     init {
         viewModelScope.launch {
-            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
+            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; Pictures.on = p.covers; oldApp = old }
             Api.use(prefs)
             loaded = true
             startPc?.let { open(it) }

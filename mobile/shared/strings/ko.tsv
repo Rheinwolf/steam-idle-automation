@@ -968,6 +968,41 @@ d_cost_none	아직 기록된 실행 시간이 없습니다.
 d_cost_around	밤낮으로 돌리면 30일에 약 %1$s입니다.
 d_cost_thousand	게임 1,000시간에 약 %1$s입니다.
 d_cost_extra	PC가 어차피 켜져 있는 동안은 %1$sW만 계산합니다.
+wg_title	홈 화면 위젯
+wg_hint	앱을 열지 않고도 PC가 지금 무엇을 하는지 홈 화면에 보여 줍니다. 홈 화면의 빈 곳을 길게 누르고 위젯에서 SIA Remote를 찾아도 됩니다.
+wg_add	위젯 추가
+wg_one	위젯 %1$d
+wg_pc	PC
+wg_all	한눈에 모두 보기
+wg_main	기본 PC
+wg_button	시작 및 중지 버튼
+wg_button_ach	위젯에서는 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 묻는 앱에서 합니다.
+wg_clear	투명도
+wg_size	글자 크기
+wg_games	최대 게임 수
+wg_order	게임 순서
+wg_order_soon	거의 끝난 것부터
+wg_order_far	진행이 적은 것부터
+wg_order_pc	PC와 같게
+wg_value	게임 옆의 숫자
+wg_value_share	퍼센트
+wg_value_hours	시간과 목표
+wg_value_left	남은 시간 수
+wg_fill	진행에 따라 커버가 채워짐
+wg_name	PC 이름
+wg_time	숫자의 시각
+wg_refresh	새로고침 버튼
+wg_now	지금 새로고침
+wg_tap	누르면 열기
+wg_tap_page	해당 페이지
+wg_tap_home	시작 페이지
+wg_every	새 숫자 가져오기
+wg_every_hint	배터리를 아끼려고 Android가 시점을 조금 옮길 때가 있습니다. 즉시 알림이 켜져 있으면 알림도 위젯을 최신으로 유지합니다.
+wg_never	누를 때만
+wg_spare	배터리가 부족하면 멈춤
+wg_off	PC에 연결할 수 없음
+wg_as_of	%1$s 기준
+wg_loading	불러오는 중…
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

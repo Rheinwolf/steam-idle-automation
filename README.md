@@ -511,6 +511,7 @@ steam-idle serve playtime
 | 3.0.7 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
 | 3.0.8 | Catch-up calculator for the playtime ranking of a game | ✅ |
 | 3.0.9 | What idling costs in electricity | ✅ |
+| 3.1.0 | Android: a widget for the home screen | ✅ |
 
 ## For developers
 
