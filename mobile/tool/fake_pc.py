@@ -52,6 +52,7 @@ class FakeBridge:
         self.login = "idle"
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
+        self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
@@ -221,7 +222,7 @@ class FakeBridge:
     def _boom(self) -> dict:
         """v2.6.6: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
         out = {"phase": "running" if self.boom else "", "count": 1284, "ready": True, "timer": 120, "need_mb": 1284 * 45,
-               "ram_free_mb": 9216, "ram_total_mb": 16384, "cpu": 12}
+               "ram_free_mb": 9216, "ram_total_mb": 16384, "cpu": 12, "what": "idle", "real": 0, "phone": self.boom_phone != "no"}
         if self.boom:
             on = min(1284, int((time.time() - self.boom) * 4))
             out.update(running=on, starting=0, failed=0, waiting=1284 - on, ram_free_mb=max(120, 9216 - on * 45))
@@ -324,9 +325,11 @@ class FakeBridge:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
+        if action in ("boom_arm", "boom_start") and self.boom_phone == "no":
+            return {"ok": False, "error": "Phew, lucky you!", "denied": "boom_phone"}
         if action == "boom_arm":
             return {"ok": True, "token": self.gate.arm(), "seconds": 120, "open": 600, **{
-                k: v for k, v in self._boom().items() if k in ("count", "need_mb", "ram_free_mb", "ram_total_mb")}}
+                k: v for k, v in self._boom().items() if k in ("count", "need_mb", "ram_free_mb", "ram_total_mb", "what", "real")}}
         if action == "boom_start":
             no = self.gate.use(body.get("token"))
             if no:
@@ -334,6 +337,7 @@ class FakeBridge:
             self.boom = time.time()
         elif action == "boom_cancel":
             self.gate.cancel(body.get("token") or "")
+            self.boom_phone = "no" if self.boom_phone == "once" else self.boom_phone
         elif action == "boom_stop":
             self.boom = 0.0
         elif action == "ladder_ask":
@@ -446,12 +450,13 @@ def main() -> None:
     ap.add_argument("--signed-in", action="store_true", help="the PC is signed in to Steam")
     ap.add_argument("--tripwire", choices=("ok", "bad"), default="ok", help="does Steam count the games?")
     ap.add_argument("--outage", choices=("none", "now", "good", "partly"), default="none", help="the PC was offline, and how that ended")
+    ap.add_argument("--boom", choices=("yes", "no", "once"), default="yes", help="may a phone start the self-destruct mode? once = no after the first cancel")
     ap.add_argument("--admin", action="store_true", help="every new phone is an admin, and there are made-up phones to manage")
     ap.add_argument("--relay", default="", help="address of a letter box (tests/fake_relay.py) for the way on the road")
     ap.add_argument("--relay-access", default="", help="the PC's key to that letter box")
     a = ap.parse_args()
     bridge = FakeBridge()
-    bridge.signed_in, bridge.outage = a.signed_in, a.outage
+    bridge.signed_in, bridge.outage, bridge.boom_phone = a.signed_in, a.outage, a.boom
     if a.tripwire == "bad":
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
     from types import SimpleNamespace

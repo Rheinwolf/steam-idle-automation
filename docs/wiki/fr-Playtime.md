@@ -80,6 +80,13 @@ Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seul
 - **Le filet de sécurité :** avant le départ, l’appli copie les réglages, les listes et les bases de données. « Tout arrêter » marche toujours, aussi depuis le téléphone. Le mode ne démarre et ne reprend jamais seul après un plantage, un redémarrage ou une mise à jour, et il ne débloque aucun succès.
 - Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer. On sait que Steam compte 32 jeux à la fois. Rien ne prouve qu'il en compte plus. Les jeux exclus, empruntés ou encore remboursables restent à l'écart.
 
+### Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer (3.0.2)
+
+- **Désormais aussi pour de vrai :** sous « Type d'autodestruction », vous choisissez ce qui démarre : « Toute la bibliothèque en idle » (comme avant), « Tous les jeux installés, pour de vrai » ou « Les deux : installés pour de vrai, le reste en idle ». Les vrais jeux s'ouvrent avec fenêtres, graphismes et son. L'arrêt les ferme, de force s'il le faut : la progression non enregistrée est perdue.
+- **Aucun téléphone ne peut le lancer, pas même un téléphone admin :** c'est le réglage d'origine. Au lieu de l'avertissement rouge, le téléphone affiche une page verte : « Ouf, quelle chance ! Vous ne pouvez pas lancer ce mode à distance. Votre PC reste en vie. » Seul le PC peut l'autoriser, avec « Les téléphones peuvent lancer ce mode ». L'arrêt marche toujours.
+- **Si vous l'autorisez, les deux avertissent :** l'avertissement rouge du téléphone reste tel quel. Le PC l'affiche aussi, avec le nom du téléphone, le minuteur et un bouton « Désamorcer ».
+- « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main.
+
 ## Tu lances toi-même un 33e jeu (1.9.9)
 
 - **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.

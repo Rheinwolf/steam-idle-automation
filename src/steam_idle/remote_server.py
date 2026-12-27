@@ -950,6 +950,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 if action.startswith("steam_login"):
                     body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
+                if action.startswith("boom_"):
+                    body = {**body, "phone": who.name}                  # the window says who wants to press the button
                 res = bridge.remote_action(action, body)
                 self._json(400 if res.get("ok") is False else 200, res)
             else:

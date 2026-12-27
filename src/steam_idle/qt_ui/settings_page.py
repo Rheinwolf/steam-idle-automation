@@ -571,6 +571,9 @@ class SettingsPage(QWidget):
         if key == "ai_control" and value and not ask(win, t("ai_control_confirm")):
             self.sync()
             return
+        if key == "boom_phone" and value and not ask(win, t("boom_phone_ask")):
+            self.sync()
+            return
         if key == "mkt_days" and value == 1 and old != 1 and not ask(win, market_daily_ask(t)):
             self.sync()
             return

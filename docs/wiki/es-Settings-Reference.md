@@ -541,6 +541,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_people` | [] | Cambiar cromos – Añadir persona (2.6.5) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (2.6.5) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (2.6.6) |
+| `boom_what` | `idle` | Modo autodestrucción – Tipo de autodestrucción. «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú. `idle` = Toda la biblioteca en idle / `real` = Todos los juegos instalados, de verdad / `both` = Ambos: los instalados de verdad, el resto en idle (3.0.2) |
+| `boom_phone` | off | Modo autodestrucción – Los móviles pueden iniciar este modo. Desactivado (recomendado): ningún móvil puede iniciarlo, ni siquiera uno de administrador. Parar siempre funciona. Solo se cambia aquí, en el PC. (3.0.2) |
+| `boom_real_pause` | 5.0 | Modo autodestrucción – Juegos reales: pausa entre dos (segundos) (3.0.2) |
+| `boom_real_max` | 0 | Modo autodestrucción – Juegos reales: como máximo (0 = todos) (3.0.2) |
+| `boom_real_grace` | 10 | Modo autodestrucción – Juegos reales: tiempo para cerrarse solos (segundos) (3.0.2) |
 | `boom_kinds` | game, free, app, extra, family | Modo autodestrucción – Qué se inicia (2.6.6) |
 | `boom_excluded` | off | Modo autodestrucción – Iniciar también los juegos excluidos (2.6.6) |
 | `boom_wave` | 10 | Modo autodestrucción – Juegos por oleada (2.6.6) |

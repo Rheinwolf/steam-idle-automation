@@ -30,14 +30,15 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import family, licence, refund_guard
+from . import family, licence, real_games, refund_guard
 from .debug_log import dlog_error, dlog_warn
 from .library import Game
 from .safe_store import inside
-from .scheduler import MODE_IDLE, Job, Scheduler, Snapshot, SteamSlotPool
+from .scheduler import MODE_IDLE, Job, JobView, Scheduler, Snapshot, SteamSlotPool
 
 MIN_TIMER = 120                 # seconds nobody can get around
 OPEN_SECONDS = 600              # so long may "Start" be clicked afterwards, then the timer has to run again
+WHATS = ("idle", "real", "both")   # the whole library idles | the installed games really start | both (v3.0.2)
 KINDS = ("game", "free", "app", "extra", "family")
 WORKER_MB = 42                  # memory one worker asks for, measured on a real Windows PC (38 to 45 MB)
 
@@ -45,11 +46,12 @@ DEFAULTS: dict[str, Any] = {
     "boom_timer_seconds": MIN_TIMER, "boom_kinds": list(KINDS), "boom_excluded": False,
     "boom_wave": 10, "boom_wave_pause": 1.0, "boom_minutes": 0, "boom_min_free_mb": 0,
     "boom_low_priority": True, "boom_resume": True, "boom_backup": True,
-    "boom_beat_seconds": 1.0, "boom_keep_logs": 10}
+    "boom_beat_seconds": 1.0, "boom_keep_logs": 10,
+    "boom_what": "idle", "boom_phone": False, "boom_real_pause": 5.0, "boom_real_max": 0, "boom_real_grace": 10}
 LIMITS: dict[str, tuple[float, float]] = {
     "boom_timer_seconds": (MIN_TIMER, 3600), "boom_wave": (1, 200), "boom_wave_pause": (0.0, 60.0),
     "boom_minutes": (0, 43200), "boom_min_free_mb": (0, 65536), "boom_beat_seconds": (0.5, 30.0),
-    "boom_keep_logs": (1, 200)}
+    "boom_keep_logs": (1, 200), "boom_real_pause": (0.0, 120.0), "boom_real_max": (0, 1000), "boom_real_grace": (0, 60)}
 
 
 def options_from(settings: Any) -> dict[str, Any]:
@@ -61,6 +63,8 @@ def options_from(settings: Any) -> dict[str, Any]:
         if key == "boom_kinds":
             kinds = [k for k in KINDS if k in value] if isinstance(value, (list, tuple)) else []
             out[key] = kinds or list(default)
+        elif key == "boom_what":
+            out[key] = value if value in WHATS else default
         elif isinstance(default, bool):
             out[key] = value if isinstance(value, bool) else default
         else:
@@ -84,11 +88,23 @@ def pick(games: Iterable[Game], settings: Any) -> list[Game]:
             and not family.held(g.appid) and not refund_guard.is_held(g.appid)]
 
 
+def split(games: Iterable[Game], settings: Any, ready: Callable[[], Mapping[int, Path]]) -> tuple[list[Game], list[Game]]:
+    """(what idles, what really starts); no game is in both. ``ready`` = :func:`real_games.installed`."""
+    opts, games = options_from(settings), pick(games, settings)
+    if opts["boom_what"] == "idle":
+        return games, []
+    real = real_games.pick(games, ready())
+    real = real[:opts["boom_real_max"]] if opts["boom_real_max"] else real
+    taken = {g.appid for g in real}
+    return [g for g in games if g.appid not in taken] if opts["boom_what"] == "both" else [], real
+
+
 # -- the two keys ---------------------------------------------------------------------------------------
 @dataclass
 class _Key:
     since: float
     wait: float
+    what: str = ""      # the warning the person has read
 
 
 class Gate:
@@ -99,7 +115,7 @@ class Gate:
         self._clock, self._lock = clock, threading.Lock()
         self._keys: dict[str, _Key] = {}
 
-    def arm(self, seconds: float = MIN_TIMER) -> str:
+    def arm(self, seconds: float = MIN_TIMER, what: str = "") -> str:
         with self._lock:
             now = self._clock()
             for token in [t for t, k in self._keys.items() if now - k.since > k.wait + OPEN_SECONDS]:
@@ -107,7 +123,7 @@ class Gate:
             while len(self._keys) >= self.MOST:
                 del self._keys[next(iter(self._keys))]
             token = secrets.token_urlsafe(18)
-            self._keys[token] = _Key(now, max(float(MIN_TIMER), float(seconds)))
+            self._keys[token] = _Key(now, max(float(MIN_TIMER), float(seconds)), what)
             return token
 
     def left(self, token: str) -> Optional[float]:
@@ -118,6 +134,12 @@ class Gate:
                 return None
             gone = self._clock() - key.since
             return None if gone > key.wait + OPEN_SECONDS else max(0.0, key.wait - gone)
+
+    def fits(self, token: str, what: str) -> bool:
+        """Is this still what the warning said? A key for idling must not start real games."""
+        with self._lock:
+            key = self._keys.get(token) if isinstance(token, str) else None
+            return key is None or key.what == what
 
     def use(self, token: str) -> str:
         """"" = go (the key is used up), else ``wait`` or ``unknown``."""
@@ -505,16 +527,24 @@ class SelfDestructRun(Scheduler):
 
     def __init__(self, games: list[Game], settings: Any, box: BlackBox, *,
                  dll: Optional[str], slot_pool: SteamSlotPool, on_cleanup: Any = None,
+                 real: Iterable[Game] = (), folders: Mapping[int, Path] = {}, steam: Optional[Path] = None,
                  on_low: Callable[[], None] = lambda: None, on_time: Callable[[], None] = lambda: None) -> None:
         # what a normal run would tell the window about every single game goes into the black box
         super().__init__(games, _RunSettings(settings, len(games)), set(), log=lambda text: box.note("WORKER", text), on_change=lambda *_a: None, dll=dll,
                          seconds=0.0, remember=False, mode=MODE_IDLE, on_cleanup=on_cleanup, slot_pool=slot_pool,
                          allow_achievements=False)
         self.opts, self.box = options_from(settings), box
-        self.all_ids = frozenset(g.appid for g in games)
+        real = list(real)
+        self.total += len(real)
+        self.all_ids = frozenset(g.appid for g in (*games, *real))
+        self.real_ids = frozenset(g.appid for g in real)
+        self.real = real_games.RealGames(
+            real, folders, steam, self._stop, pause=self.opts["boom_real_pause"], grace=self.opts["boom_real_grace"],
+            on_launch=self._note_real, note=box.note, claim=lambda appid: slot_pool.try_acquire(appid, self.mode),
+            release=slot_pool.release) if real else None
         self._ending = False
         self.reason = ""                # why it ends; the first reason counts
-        self.launched = self.failed = self.peak = 0
+        self.launched = self._broken = self.peak = 0
         self.last = ""
         self.vitals: dict[str, int] = {}
         self.began = time.monotonic()
@@ -528,9 +558,30 @@ class SelfDestructRun(Scheduler):
         o = self.opts
         self.box.note("SYSTEM", f"{platform.platform()} cores={os.cpu_count() or 0} pid={os.getpid()}")
         self.box.note("START", f"total={self.total} wave={o['boom_wave']} pause={o['boom_wave_pause']:g}s "
-                               f"minutes={o['boom_minutes']} brake_mb={o['boom_min_free_mb']} low={int(o['boom_low_priority'])}")
+                               f"minutes={o['boom_minutes']} brake_mb={o['boom_min_free_mb']} low={int(o['boom_low_priority'])} "
+                               f"real={len(self.real.waiting) if self.real else 0}")
         self._beats.start()
         super().start()
+        if self.real is not None:
+            self.real.start()
+
+    @property
+    def failed(self) -> int:
+        return self._broken + (self.real.failed if self.real is not None else 0)
+
+    @property
+    def waiting(self) -> int:
+        return len(self.pending) + (len(self.real.waiting) if self.real is not None else 0)
+
+    def is_alive(self) -> bool:
+        return super().is_alive() or self.real is not None and self.real.is_alive()
+
+    def _note_real(self, game: Game) -> None:
+        with self._lock:
+            self.launched += 1
+            number = self.launched
+        self.last = game.name
+        self.box.note(LAUNCH, f"{number}/{self.total} {game.appid} {game.name} (real)")
 
     def end(self, reason: str) -> None:
         """Any thread, returns at once: nothing starts any more, every worker is asked to go."""
@@ -551,11 +602,15 @@ class SelfDestructRun(Scheduler):
 
     def stop(self, wait: float = 15.0) -> None:
         self.reason = self.reason or "stopped"
+        if self.real is not None and self.reason == "stopped":
+            self.real.hurry(wait)
         super().stop(wait)
         for _ in range(5):              # a game that was just starting when the order came
             if not self.jobs:
                 break
             super().stop(5.0)
+        if self.real is not None:
+            self.real.join(self.opts["boom_real_grace"] + real_games.LATE_SECONDS + real_games.STRAGGLER_SECONDS)
 
     def pause(self) -> int:
         """There is no pause: coming back from one would start the whole library again without any warning."""
@@ -590,7 +645,12 @@ class SelfDestructRun(Scheduler):
         return {}, {}
 
     def snapshot(self) -> Snapshot:
-        return replace(super().snapshot(), endless=True, completed={}, completed_unlocked={}, known_totals={})
+        snap = super().snapshot()
+        if self.real is not None:
+            snap.running += [JobView(g.appid, g.name, state, seconds, 0.0, 0.0, start_hours=g.playtime_hours)
+                             for g, state, seconds in self.real.rows()]
+            snap.pending += list(self.real.waiting)
+        return replace(snap, endless=True, completed={}, completed_unlocked={}, known_totals={})
 
     # -- launching ----------------------------------------------------------------------------------------------
     def _fill(self) -> None:
@@ -624,7 +684,7 @@ class SelfDestructRun(Scheduler):
         except (OSError, MemoryError) as exc:
             self.slot_pool.release(game.appid)
             with self._lock:
-                self.failed += 1
+                self._broken += 1
                 self.finished += 1
                 self.history.append((game.name, "error", ""))
             self.box.note("FAILED", f"{game.appid} could not be started: {exc}")
@@ -640,7 +700,7 @@ class SelfDestructRun(Scheduler):
     def _reap(self) -> None:
         super()._reap()
         with self._lock:
-            self.failed = sum(1 for _name, state, _detail in self.history if state in ("error", licence.NO_LICENCE))
+            self._broken = sum(1 for _name, state, _detail in self.history if state in ("error", licence.NO_LICENCE))
 
     def _on_line(self, job: Job, line: str) -> None:
         """Hundreds of games talk at the same time: only failures are worth a line."""
@@ -653,13 +713,15 @@ class SelfDestructRun(Scheduler):
     def count(self) -> tuple[int, int]:
         """Games that run and games that are just starting."""
         states = [j.state for j in list(self.jobs)]
+        if self.real is not None:
+            states += [state for _g, state, _s in self.real.rows()]
         running = sum(1 for s in states if s == "running")
         return running, len(states) - running
 
     def _numbers(self) -> str:
         running, starting = self.count()
         self.peak = max(self.peak, running)
-        parts = {"running": running, "starting": starting, "failed": self.failed, "waiting": len(self.pending), **self.vitals}
+        parts = {"running": running, "starting": starting, "failed": self.failed, "waiting": self.waiting, **self.vitals}
         return " ".join(f"{k}={v}" for k, v in parts.items())
 
     def _beat(self) -> None:

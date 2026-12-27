@@ -56,6 +56,7 @@ import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.boomLine
+import io.github.rheinwolf.steamidle.remote.ui.boomWarning
 import io.github.rheinwolf.steamidle.remote.ui.crashFacts
 import io.github.rheinwolf.steamidle.remote.ui.lasted
 import io.github.rheinwolf.steamidle.remote.ui.netCard
@@ -462,6 +463,11 @@ class CoreTest {
         val b = Boom(JSONObject("""{"phase": "running", "count": 900, "running": 417, "failed": 3, "ram_free_mb": 512,
             "before": {"crashed": true, "began": "25.12. 11:46", "seconds": 47, "peak": 417, "total": 900, "last": "Hades"}}"""))
         assertTrue(b.on)
+        assertTrue(b.phone) // a PC before v3.0.2 lets every phone that may control it
+        assertFalse(Boom(JSONObject("""{"phone": false}""")).phone)
+        assertTrue("GESAMTE BIBLIOTHEK" in boomWarning(key))
+        assertTrue(boomWarning(key.copy(what = "real")).let { "INSTALLIERTEN" in it && "900" in it })
+        assertTrue(boomWarning(key.copy(what = "both", real = 41)).let { "900" in it && "41" in it })
         assertEquals("417 von 900 laufen, 3 gescheitert, 0,5 GB Arbeitsspeicher frei", boomLine(b))
         assertTrue(crashFacts(b.before!!).let { "47 s" in it && "Hades" in it && "–" in it })
         assertEquals(listOf("2:00", "0:09"), listOf(120L, 9L).map(::timer))

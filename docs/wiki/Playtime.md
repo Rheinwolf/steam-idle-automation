@@ -80,6 +80,13 @@ The die picks something from your own library, so that you can play for once ins
 - **The safety net:** Before the start the app copies settings, lists and databases. “Stop everything” always works, also from the phone. The mode never starts or carries on by itself after a crash, a restart or an update, and it unlocks no achievements.
 - This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start. Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
 
+### Self-destruct mode: installed games for real, and no phone may start it (3.0.2)
+
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
+- "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself.
+
 ## You start a 33rd game yourself (1.9.9)
 
 - **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.

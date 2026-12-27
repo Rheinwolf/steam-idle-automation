@@ -80,6 +80,13 @@ De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in 
 - **Het vangnet:** vóór de start kopieert de app instellingen, lijsten en databases. “Alles stoppen” werkt altijd, ook vanaf de telefoon. De modus start nooit vanzelf en gaat nooit vanzelf verder na een crash, herstart of update, en ontgrendelt geen achievements.
 - Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start. Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
 
+### Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten (3.0.2)
+
+- **Nu ook echt:** bij “Soort zelfvernietiging” kies je wat er start: “De hele bibliotheek in idle” (zoals voorheen), “Alle geïnstalleerde games, echt” of “Allebei: geïnstalleerde echt, de rest in idle”. Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+- **Geen telefoon mag hem starten, ook geen beheerderstelefoon:** zo staat het standaard. In plaats van de rode waarschuwing toont de telefoon een groene pagina: “Oef, geluk gehad! Je kunt deze modus niet op afstand starten. Je pc leeft verder.” Alleen de pc kan het toestaan, met “Telefoons mogen deze modus starten”. Stoppen werkt altijd.
+- **Sta je het toe, dan waarschuwen beide:** de rode waarschuwing op de telefoon blijft zoals hij was. Ook de pc toont hem, met de naam van de telefoon, de timer en een knop “Onschadelijk maken”.
+- "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten.
+
 ## Je start zelf een 33e spel (1.9.9)
 
 - **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.

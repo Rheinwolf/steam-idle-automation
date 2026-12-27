@@ -552,22 +552,6 @@ live_update	실시간 진행 상황
 live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다. 끄면 “바로 알리기”의 작은 무음 메시지만 남습니다.
 wallpaper	배경화면 색상 사용
 scheme_system	휴대폰 설정과 동일
-boom_name	자폭 모드
-boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
-boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.
-boom_unproven	Steam이 동시에 32개까지 계산한다는 것은 알려져 있습니다. 그 이상은 입증되지 않았습니다. 제외한 게임, 빌린 게임, 아직 환불 가능한 게임은 빠집니다.
-boom_ram	필요한 메모리: 약 %1$s GB. 현재 여유: %2$s / %3$s GB.
-boom_wait	%1$s 후에 “시작”이 열립니다. 그동안 모든 것을 저장하세요.
-boom_open	“시작”이 열렸습니다. 모두 저장했나요?
-boom_go	모두 시작
-boom_stop	자폭 중지
-boom_live	%2$s개 중 %1$s개 실행 중, 실패 %3$s개, 여유 메모리 %4$s GB
-boom_clearing	준비 중: 실행 중인 게임을 끝내고 설정을 백업합니다…
-boom_stopping	자폭을 끝내는 중입니다. 모든 게임이 닫힙니다…
-boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
-boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
-boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
-boom_seen	알겠습니다
 d_rank_known	Steam이 세는 수
 d_rank_learning	Steam이 아직 알아가는 중인 게임 %1$d개는 여기서 세지 않습니다.
 name_title	이 기기의 이름
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
 d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
 d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
 d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
+boom_name	자폭 모드
+boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
+boom_warning_real	경고! 이 모드는 설치된 모든 게임을 진짜로, 한꺼번에 실행합니다!! (현재 게임 %1$s개)
+boom_warning_both	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개, 그중 %2$s개는 진짜로 실행)
+boom_real_note	진짜 게임은 창, 그래픽, 소리와 함께 열립니다. 멈추면 닫히고 필요하면 강제로 종료됩니다. 저장하지 않은 진행 상황은 사라집니다.
+boom_safe_title	휴, 다행이다!
+boom_safe_text	이 모드는 원격으로 시작할 수 없습니다. PC는 계속 살아 있습니다.
+boom_safe_how	정말 원한다면 PC에서 허용해야 합니다: 설정 → 플레이 시간 → 자폭 모드.
+boom_safe_ok	살려 두기
+boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.
+boom_unproven	Steam이 동시에 32개까지 계산한다는 것은 알려져 있습니다. 그 이상은 입증되지 않았습니다. 제외한 게임, 빌린 게임, 아직 환불 가능한 게임은 빠집니다.
+boom_ram	필요한 메모리: 약 %1$s GB. 현재 여유: %2$s / %3$s GB.
+boom_wait	%1$s 후에 “시작”이 열립니다. 그동안 모든 것을 저장하세요.
+boom_open	“시작”이 열렸습니다. 모두 저장했나요?
+boom_go	모두 시작
+boom_stop	자폭 중지
+boom_live	%2$s개 중 %1$s개 실행 중, 실패 %3$s개, 여유 메모리 %4$s GB
+boom_clearing	준비 중: 실행 중인 게임을 끝내고 설정을 백업합니다…
+boom_stopping	자폭을 끝내는 중입니다. 모든 게임이 닫힙니다…
+boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
+boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
+boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
+boom_seen	알겠습니다
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

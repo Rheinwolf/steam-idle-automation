@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.2] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
+
 ## [3.0.1] – 2026-12-27
 
 ### Cambiado – Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba

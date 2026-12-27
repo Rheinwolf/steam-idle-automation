@@ -552,22 +552,6 @@ live_update	实时进度
 live_update_hint	游戏运行时，在状态栏和锁屏上显示电脑的进度。关闭后只剩下“立即通知”的小型静音消息。
 wallpaper	使用壁纸颜色
 scheme_system	跟随手机
-boom_name	自毁模式
-boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
-boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
-boom_unproven	已知 Steam 可同时计算 32 款游戏，能否计算更多尚无证据。已排除、借来的以及仍可退款的游戏不会启动。
-boom_ram	所需内存：约 %1$s GB。当前可用：%2$s / %3$s GB。
-boom_wait	“开始”将在 %1$s 后解锁。请趁此时间保存所有内容。
-boom_open	“开始”已解锁。一切都保存了吗？
-boom_go	全部启动
-boom_stop	停止自毁
-boom_live	运行中 %1$s / %2$s，失败 %3$s，可用内存 %4$s GB
-boom_clearing	准备中：正在结束运行中的游戏并备份设置…
-boom_stopping	自毁正在结束，所有游戏正在关闭…
-boom_crash_pc	上次电脑没能撑住。
-boom_crash_app	上次程序没能撑住。
-boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
-boom_seen	知道了
 d_rank_known	Steam 计入
 d_rank_learning	Steam 仍在了解的 %1$d 款游戏不计入此处。
 name_title	此设备的名称
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder 不接受该密钥。
 d_ladder_unknown	Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
 d_ladder_throttled	Steam Ladder 要求休息一下。应用稍后会再试。
 d_ladder_network	目前无法连接 Steam Ladder。
+boom_name	自毁模式
+boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
+boom_warning_real	警告！此模式会真正启动所有已安装的游戏，而且是同时启动！！（您共有 %1$s 款游戏）
+boom_warning_both	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用，其中 %2$s 个会真正启动）
+boom_real_note	真正的游戏会带着窗口、画面和声音打开。停止时会关闭它们，必要时强制结束：未保存的进度将丢失。
+boom_safe_title	呼，真走运！
+boom_safe_text	您无法远程启动此模式。您的电脑继续活着。
+boom_safe_how	真想用的话，必须在电脑上允许：设置 → 游戏时间 → 自毁模式。
+boom_safe_ok	放它一条生路
+boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
+boom_unproven	已知 Steam 可同时计算 32 款游戏，能否计算更多尚无证据。已排除、借来的以及仍可退款的游戏不会启动。
+boom_ram	所需内存：约 %1$s GB。当前可用：%2$s / %3$s GB。
+boom_wait	“开始”将在 %1$s 后解锁。请趁此时间保存所有内容。
+boom_open	“开始”已解锁。一切都保存了吗？
+boom_go	全部启动
+boom_stop	停止自毁
+boom_live	运行中 %1$s / %2$s，失败 %3$s，可用内存 %4$s GB
+boom_clearing	准备中：正在结束运行中的游戏并备份设置…
+boom_stopping	自毁正在结束，所有游戏正在关闭…
+boom_crash_pc	上次电脑没能撑住。
+boom_crash_app	上次程序没能撑住。
+boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
+boom_seen	知道了
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

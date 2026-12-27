@@ -552,22 +552,6 @@ live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running. Off: only the small silent message of “Report at once” is left.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
-boom_name	Self-destruct mode
-boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
-boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
-boom_unproven	Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
-boom_ram	Memory needed: about %1$s GB. Free right now: %2$s of %3$s GB.
-boom_wait	“Start” unlocks in %1$s. Use the time to save everything.
-boom_open	“Start” is unlocked. Is everything saved?
-boom_go	Start everything
-boom_stop	End self-destruct
-boom_live	%1$s of %2$s running, %3$s failed, %4$s GB of memory free
-boom_clearing	Getting ready: running games end, settings are backed up …
-boom_stopping	Self-destruct is ending. All games are closing …
-boom_crash_pc	Last time the PC did not survive.
-boom_crash_app	Last time the program did not survive.
-boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
-boom_seen	Got it
 d_rank_known	Steam counts
 d_rank_learning	%1$d games Steam is still learning about are left out.
 name_title	Name of this device
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder does not accept the key.
 d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
 d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
 d_ladder_network	Steam Ladder cannot be reached right now.
+boom_name	Self-destruct mode
+boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
+boom_warning_real	WARNING! This mode REALLY STARTS ALL INSTALLED GAMES, ALL AT ONCE!! (For you: %1$s games)
+boom_warning_both	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps, %2$s of them FOR REAL)
+boom_real_note	Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+boom_safe_title	Phew, lucky you!
+boom_safe_text	You cannot start this mode from afar. Your PC lives on.
+boom_safe_how	Anyone who really wants it must allow it at the PC: Settings → Playtime → Self-destruct mode.
+boom_safe_ok	Let it live
+boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
+boom_unproven	Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+boom_ram	Memory needed: about %1$s GB. Free right now: %2$s of %3$s GB.
+boom_wait	“Start” unlocks in %1$s. Use the time to save everything.
+boom_open	“Start” is unlocked. Is everything saved?
+boom_go	Start everything
+boom_stop	End self-destruct
+boom_live	%1$s of %2$s running, %3$s failed, %4$s GB of memory free
+boom_clearing	Getting ready: running games end, settings are backed up …
+boom_stopping	Self-destruct is ending. All games are closing …
+boom_crash_pc	Last time the PC did not survive.
+boom_crash_app	Last time the program did not survive.
+boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
+boom_seen	Got it
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

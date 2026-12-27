@@ -541,6 +541,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (2.6.5) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (2.6.5) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (2.6.6) |
+| `boom_what` | `idle` | Mode autodestruction – Type d'autodestruction. « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main. `idle` = Toute la bibliothèque en idle / `real` = Tous les jeux installés, pour de vrai / `both` = Les deux : installés pour de vrai, le reste en idle (3.0.2) |
+| `boom_phone` | off | Mode autodestruction – Les téléphones peuvent lancer ce mode. Désactivé (recommandé) : aucun téléphone ne peut le lancer, pas même un téléphone admin. L'arrêt marche toujours. Ce réglage ne se change qu'ici, sur le PC. (3.0.2) |
+| `boom_real_pause` | 5.0 | Mode autodestruction – Vrais jeux : pause entre deux (secondes) (3.0.2) |
+| `boom_real_max` | 0 | Mode autodestruction – Vrais jeux : au maximum (0 = tous) (3.0.2) |
+| `boom_real_grace` | 10 | Mode autodestruction – Vrais jeux : délai pour se fermer seuls (secondes) (3.0.2) |
 | `boom_kinds` | game, free, app, extra, family | Mode autodestruction – Ce qui démarre (2.6.6) |
 | `boom_excluded` | off | Mode autodestruction – Lancer aussi les jeux exclus (2.6.6) |
 | `boom_wave` | 10 | Mode autodestruction – Jeux par vague (2.6.6) |

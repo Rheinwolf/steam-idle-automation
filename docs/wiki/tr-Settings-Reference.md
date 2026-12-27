@@ -541,6 +541,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (2.6.6) |
+| `boom_what` | `idle` | Kendini imha modu – İmha türü. "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir. `idle` = Tüm kütüphane boşta çalışır / `real` = Yüklü tüm oyunlar, gerçekten / `both` = İkisi de: yüklüler gerçekten, kalanı boşta (3.0.2) |
+| `boom_phone` | off | Kendini imha modu – Telefonlar bu modu başlatabilir. Kapalı (önerilir): hiçbir telefon başlatamaz, yönetici telefonu bile. Durdurmak her zaman çalışır. Yalnızca burada, bilgisayarda değiştirilebilir. (3.0.2) |
+| `boom_real_pause` | 5.0 | Kendini imha modu – Gerçek oyunlar: iki oyun arası (saniye) (3.0.2) |
+| `boom_real_max` | 0 | Kendini imha modu – Gerçek oyunlar: en fazla (0 = hepsi) (3.0.2) |
+| `boom_real_grace` | 10 | Kendini imha modu – Gerçek oyunlar: kendiliğinden kapanma süresi (saniye) (3.0.2) |
 | `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (2.6.6) |
 | `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (2.6.6) |
 | `boom_wave` | 10 | Kendini imha modu – Dalga başına oyun (2.6.6) |

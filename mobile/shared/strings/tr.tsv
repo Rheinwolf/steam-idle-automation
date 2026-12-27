@@ -552,22 +552,6 @@ live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir. Kapalıyken yalnızca “Hemen haber ver” seçeneğinin küçük sessiz mesajı kalır.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
-boom_name	Kendini imha modu
-boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
-boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
-boom_unproven	Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
-boom_ram	Gereken bellek: yaklaşık %1$s GB. Şu an boş: %2$s / %3$s GB.
-boom_wait	“Başlat” %1$s sonra açılır. Bu sürede her şeyi kaydedin.
-boom_open	“Başlat” açıldı. Her şey kaydedildi mi?
-boom_go	Hepsini başlat
-boom_stop	İmhayı durdur
-boom_live	%1$s / %2$s çalışıyor, %3$s başarısız, %4$s GB bellek boş
-boom_clearing	Hazırlanıyor: çalışan oyunlar kapanıyor, ayarlar yedekleniyor …
-boom_stopping	İmha sona eriyor. Tüm oyunlar kapanıyor …
-boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
-boom_crash_app	Geçen sefer program hayatta kalamadı.
-boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
-boom_seen	Anladım
 d_rank_known	Steam'in saydığı
 d_rank_learning	Steam'in henüz tanımakta olduğu %1$d oyun burada sayılmaz.
 name_title	Bu cihazın adı
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
 d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
 d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
 d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.
+boom_name	Kendini imha modu
+boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
+boom_warning_real	DİKKAT! Bu mod YÜKLÜ TÜM OYUNLARI GERÇEKTEN, HEPSİNİ AYNI ANDA başlatır!! (Sizde: %1$s oyun)
+boom_warning_both	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama, %2$s tanesi GERÇEKTEN)
+boom_real_note	Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+boom_safe_title	Oh be, şanslısın!
+boom_safe_text	Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.
+boom_safe_how	Gerçekten isteyen bilgisayarda izin vermeli: Ayarlar → Oynama süresi → Kendini imha modu.
+boom_safe_ok	Yaşasın
+boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
+boom_unproven	Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
+boom_ram	Gereken bellek: yaklaşık %1$s GB. Şu an boş: %2$s / %3$s GB.
+boom_wait	“Başlat” %1$s sonra açılır. Bu sürede her şeyi kaydedin.
+boom_open	“Başlat” açıldı. Her şey kaydedildi mi?
+boom_go	Hepsini başlat
+boom_stop	İmhayı durdur
+boom_live	%1$s / %2$s çalışıyor, %3$s başarısız, %4$s GB bellek boş
+boom_clearing	Hazırlanıyor: çalışan oyunlar kapanıyor, ayarlar yedekleniyor …
+boom_stopping	İmha sona eriyor. Tüm oyunlar kapanıyor …
+boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
+boom_crash_app	Geçen sefer program hayatta kalamadı.
+boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
+boom_seen	Anladım
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -541,6 +541,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (2.6.5) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (2.6.5) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (2.6.6) |
+| `boom_what` | `idle` | Zelfvernietigingsmodus – Soort zelfvernietiging. "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten. `idle` = De hele bibliotheek in idle / `real` = Alle geïnstalleerde games, echt / `both` = Allebei: geïnstalleerde echt, de rest in idle (3.0.2) |
+| `boom_phone` | off | Zelfvernietigingsmodus – Telefoons mogen deze modus starten. Uit (aanbevolen): geen enkele telefoon kan hem starten, ook geen beheerderstelefoon. Stoppen werkt altijd. Alleen hier op de pc te wijzigen. (3.0.2) |
+| `boom_real_pause` | 5.0 | Zelfvernietigingsmodus – Echte games: pauze ertussen (seconden) (3.0.2) |
+| `boom_real_max` | 0 | Zelfvernietigingsmodus – Echte games: hoogstens (0 = alle) (3.0.2) |
+| `boom_real_grace` | 10 | Zelfvernietigingsmodus – Echte games: tijd om zelf te sluiten (seconden) (3.0.2) |
 | `boom_kinds` | game, free, app, extra, family | Zelfvernietigingsmodus – Wat start (2.6.6) |
 | `boom_excluded` | off | Zelfvernietigingsmodus – Ook uitgesloten games starten (2.6.6) |
 | `boom_wave` | 10 | Zelfvernietigingsmodus – Games per golf (2.6.6) |

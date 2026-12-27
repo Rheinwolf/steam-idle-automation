@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.2] – 2026-12-27
+
+### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+
 ## [3.0.0] – 2026-12-27
 
 ### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC

@@ -120,6 +120,10 @@ class TourTest {
             tap("Self-destruct mode"); see(By.textContains("ENTIRE LIBRARY AT ONCE")); see(By.textContains("unlocks in")); shoot("self-destruct")
             tap("Start everything"); Thread.sleep(3000); see(By.textContains("unlocks in"))
             tap("Cancel"); assertTrue("the warning stays", phone.wait(Until.gone(By.textContains("unlocks in")), 15_000))
+            // v3.0.2: after that this pretend PC lets no phone start it any more; the app hears of it with the next status
+            Thread.sleep(10_000)
+            tap("Self-destruct mode"); see(By.textContains("lucky you")); see(By.textContains("Your PC lives on")); shoot("self-destruct-locked")
+            tap("Let it live"); assertTrue("the green page stays", phone.wait(Until.gone(By.textContains("lucky you")), 15_000))
             again()
         }
         // the seal of the messenger works in the finished app too, on this Android: the pretend PC repeats every message

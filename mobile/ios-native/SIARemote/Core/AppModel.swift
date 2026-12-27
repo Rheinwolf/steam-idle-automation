@@ -598,8 +598,12 @@ final class AppModel {
     /// Set while the timer runs and the red page lies over the app.
     private(set) var armed: Armed?
 
+    /// v3.0.2: the PC lets no phone start it. The green page lies over the app.
+    var spared = false
+
     func arm() async {
         guard let pc = current else { return }
+        if status?.boom?.phone == false { spared = true; Haptics.success(prefs); return }
         do {
             let key = try await api(pc).arm()
             guard openId == pc.id else { return }

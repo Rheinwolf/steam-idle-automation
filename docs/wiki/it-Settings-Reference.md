@@ -541,6 +541,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_people` | [] | Scambia carte – Aggiungi persona (2.6.5) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (2.6.5) |
 | `boom_timer_seconds` | 120 | Modalità autodistruzione – Timer di sicurezza (secondi, almeno 120) (2.6.6) |
+| `boom_what` | `idle` | Modalità autodistruzione – Tipo di autodistruzione. "Davvero" significa: Steam avvia il gioco come se avessi cliccato Gioca. Restano fuori programmi, strumenti, giochi da aggiornare e tutto ciò che le protezioni escludono. I giochi che usano un altro launcher potresti doverli chiudere tu. `idle` = Tutta la libreria in idle / `real` = Tutti i giochi installati, davvero / `both` = Entrambi: installati davvero, il resto in idle (3.0.2) |
+| `boom_phone` | off | Modalità autodistruzione – I telefoni possono avviare questa modalità. Spento (consigliato): nessun telefono può avviarla, nemmeno uno admin. Fermare funziona sempre. Si cambia solo qui sul PC. (3.0.2) |
+| `boom_real_pause` | 5.0 | Modalità autodistruzione – Giochi veri: pausa tra due (secondi) (3.0.2) |
+| `boom_real_max` | 0 | Modalità autodistruzione – Giochi veri: al massimo (0 = tutti) (3.0.2) |
+| `boom_real_grace` | 10 | Modalità autodistruzione – Giochi veri: tempo per chiudersi da soli (secondi) (3.0.2) |
 | `boom_kinds` | game, free, app, extra, family | Modalità autodistruzione – Cosa parte (2.6.6) |
 | `boom_excluded` | off | Modalità autodistruzione – Avvia anche i giochi esclusi (2.6.6) |
 | `boom_wave` | 10 | Modalità autodistruzione – Giochi per ondata (2.6.6) |

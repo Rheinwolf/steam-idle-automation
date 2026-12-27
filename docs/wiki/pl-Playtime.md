@@ -80,6 +80,13 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 - **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
 - To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
 
+### Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi (3.0.2)
+
+- **Teraz także naprawdę:** w „Rodzaj samozniszczenia” wybierasz, co się uruchamia: „Cała biblioteka w idle” (jak dotąd), „Wszystkie zainstalowane gry, naprawdę” albo „Oba: zainstalowane naprawdę, reszta w idle”. Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+- **Żaden telefon nie może go uruchomić, nawet telefon administratora:** tak jest domyślnie. Zamiast czerwonego ostrzeżenia telefon pokazuje zieloną stronę: „Uff, masz szczęście! Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.” Zezwolić może tylko komputer, opcją „Telefony mogą uruchamiać ten tryb”. Zatrzymanie działa zawsze.
+- **Jeśli zezwolisz, ostrzegają oba:** czerwone ostrzeżenie na telefonie zostaje bez zmian. Komputer też je pokazuje, z nazwą telefonu, licznikiem i przyciskiem „Rozbrój”.
+- „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu.
+
 ## Sam uruchamiasz 33. grę (1.9.9)
 
 - **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.

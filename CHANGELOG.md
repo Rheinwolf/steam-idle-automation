@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.2] – 2026-12-27
+
+### Added – Self-destruct mode: installed games for real, and no phone may start it
+- **Now also for real:** under “Kind of self-destruct” you choose what starts: “The whole library idles” (as before), “All installed games for real” or “Both: installed ones for real, the rest idles”. Real games open with windows, graphics and sound. Stopping closes them, by force if need be: progress that is not saved is gone.
+- **No phone may start it, not even an admin phone:** that is how it comes. Instead of the red warning the phone shows a green page: “Phew, lucky you! You cannot start this mode from afar. Your PC lives on.” Only the PC can allow it, with “Phones may start this mode”. Stopping always works.
+- **If you allow it, both warn:** the red warning on the phone stays as it was. The PC shows it too, with the name of the phone, the timer and a “Defuse” button.
+
 ## [3.0.0] – 2026-12-27
 
 ### Added – Ask Steam Ladder again with one tap, on the phone and on the PC

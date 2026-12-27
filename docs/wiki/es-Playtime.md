@@ -80,6 +80,13 @@ El dado elige algo de tu propia biblioteca, para que por una vez juegues en luga
 - **La red de seguridad:** antes de empezar, la app copia ajustes, listas y bases de datos. «Detener todo» funciona siempre, también desde el móvil. El modo nunca se inicia ni continúa solo tras un fallo, un reinicio o una actualización, y no desbloquea logros.
 - Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar. Se sabe que Steam cuenta 32 juegos a la vez. No está demostrado que cuente más. Los juegos excluidos, prestados o aún reembolsables quedan fuera.
 
+### Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo (3.0.2)
+
+- **Ahora también de verdad:** en «Tipo de autodestrucción» eliges qué se inicia: «Toda la biblioteca en idle» (como antes), «Todos los juegos instalados, de verdad» o «Ambos: los instalados de verdad, el resto en idle». Los juegos reales se abren con ventanas, gráficos y sonido. Al parar se cierran, a la fuerza si hace falta: el progreso no guardado se pierde.
+- **Ningún móvil puede iniciarlo, ni siquiera uno de administrador:** así viene de fábrica. En lugar del aviso rojo, el móvil muestra una página verde: «¡Uf, qué suerte! No puedes iniciar este modo a distancia. Tu PC sigue vivo.» Solo el PC puede permitirlo, con «Los móviles pueden iniciar este modo». Parar siempre funciona.
+- **Si lo permites, avisan los dos:** el aviso rojo del móvil sigue igual. El PC también lo muestra, con el nombre del móvil, el temporizador y un botón «Desactivar».
+- «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú.
+
 ## Inicias tú mismo un juego número 33 (1.9.9)
 
 - **Inicias tú mismo un juego número 33:** Steam cuenta como máximo 32 juegos a la vez. Si el idle los ocupa todos e inicias uno más, ahora te avisan una notificación de Windows, la app del móvil y el registro, porque tu propio juego podría no sumar tiempo.

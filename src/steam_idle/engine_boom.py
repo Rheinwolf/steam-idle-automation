@@ -17,9 +17,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import autostart, config as cfg, self_destruct as sd, steam_state
+from . import autostart, config as cfg, real_games, self_destruct as sd, steam_state
 from .cleanup import steam_is_running
 from .debug_log import LVL_WARN, dlog_info, dlog_warn
+from .library import Game, find_steam_folder
 from .scheduler import STEAM_PARALLEL_LIMIT
 from .worker import parent_alive
 
@@ -27,6 +28,7 @@ PLAYTIME, ACHIEVEMENTS = "playtime", "achievements"
 CLEAR_SECONDS = 90.0            # the running games must be gone and Steam must have answered by then
 STEAM_SECONDS = 10.0
 STEAM_MISSES = 3
+INSTALLED_SECONDS = 60.0        # so long the list of installed games is good enough for showing a number
 RELOAD_SECONDS = 45.0           # Steam needs a moment until it tells the new playtime
 BACK = ("button", "time", "memory", "steam", "empty")      # these ends let the runs from before carry on
 
@@ -63,6 +65,8 @@ class BoomMixin:
         self._boom_before: list[str] = []
         self._boom_watch = _Watch()
         self._boom_reload = 0.0
+        self._boom_phones: dict[str, str] = {}      # v3.0.2: keys that phones have made -> name of the phone
+        self._boom_found: tuple[float, str, dict[int, Path]] = (0.0, "", {})
 
     # -- questions ----------------------------------------------------------------------------------------
     @property
@@ -76,21 +80,58 @@ class BoomMixin:
     def boom_folder(self) -> Path:
         return Path(cfg.LOG_FILE).parent
 
+    def _boom_installed(self, fresh: bool = False) -> dict[int, Path]:
+        """The games that could really start, asked anew at most once a minute."""
+        now, configured = time.monotonic(), self.settings.steam_path
+        until, asked_for, found = self._boom_found
+        if fresh or now >= until or asked_for != configured:
+            found = real_games.installed(find_steam_folder(configured))
+            self._boom_found = (now + INSTALLED_SECONDS, configured, found)
+        return found
+
+    def boom_games(self, fresh: bool = False) -> tuple[list[Game], list[Game]]:
+        """(what would idle, what would really start)."""
+        return sd.split(self.games or [], self.settings, lambda: self._boom_installed(fresh))
+
     def boom_count(self) -> int:
-        return len(sd.pick(self.games or [], self.settings))
+        return sum(map(len, self.boom_games()))
+
+    def boom_warning(self, status: dict) -> str:
+        """The red sentence, for what is set right now."""
+        key = {"real": "boom_warning_real", "both": "boom_warning_both"}.get(status["what"], "boom_warning")
+        return self.t(key, count=status["count"], real=status["real"])
+
+    def boom_phone_waits(self) -> Optional[tuple[str, float, str]]:
+        """A phone has armed the mode: (its name, seconds until it may start, key). The window warns about it."""
+        for token, name in reversed(list(self._boom_phones.items())):
+            left = self.boom_gate.left(token)
+            if left is not None:
+                return name, left, token
+            self._boom_phones.pop(token, None)
+        return None
+
+    def boom_defuse(self) -> None:
+        """The person at the PC says no: every key a phone holds is worthless now."""
+        for token in list(self._boom_phones):
+            self.boom_gate.cancel(token)
+        self._boom_phones.clear()
+        self.log(self.t("boom_msg_cancelled"))
+        self._emit("boom", self.boom_phase)
 
     def boom_status(self) -> dict[str, Any]:
         """For the window and the phone; numbers only, the words are theirs."""
         run, opts = self.boom, sd.options_from(self.settings)
-        count = run.total if run is not None else self.boom_count()
+        idle, real = (run.total - len(run.real_ids), len(run.real_ids)) if run is not None else map(len, self.boom_games())
+        count = idle + real
         vitals = dict(run.vitals) if run is not None else sd.memory()
         out: dict[str, Any] = {"phase": self.boom_phase, "count": count, "ready": self.games is not None,
-                               "timer": opts["boom_timer_seconds"], "need_mb": count * sd.WORKER_MB,
+                               "timer": opts["boom_timer_seconds"], "need_mb": idle * sd.WORKER_MB + real * real_games.REAL_MB,
+                               "what": opts["boom_what"] if run is None else run.opts["boom_what"], "real": real, "phone": opts["boom_phone"],
                                "ram_free_mb": vitals.get("ram_free", -1), "ram_total_mb": vitals.get("ram_total", -1),
                                "cpu": vitals.get("cpu", -1)}
         if run is not None:
             running, starting = run.count()
-            out.update(running=running, starting=starting, failed=run.failed, waiting=len(run.pending),
+            out.update(running=running, starting=starting, failed=run.failed, waiting=run.waiting,
                        peak=max(run.peak, running), last=run.last, seconds=int(time.monotonic() - run.began),
                        log=run.box.path.name)
         last = self.boom_last
@@ -115,26 +156,30 @@ class BoomMixin:
     # -- arming and starting --------------------------------------------------------------------------------
     def boom_arm(self) -> dict[str, Any]:
         """The first key: from now on the timer runs, here on the PC."""
+        self.boom_games(fresh=True)
         blocked = self.boom_blocked()
         if blocked:
             return {"ok": False, "error": blocked}
-        seconds = sd.options_from(self.settings)["boom_timer_seconds"]
-        token, status = self.boom_gate.arm(seconds), self.boom_status()
+        seconds, status = sd.options_from(self.settings)["boom_timer_seconds"], self.boom_status()
+        token = self.boom_gate.arm(seconds, status["what"])
         self.log(self.t("boom_log_armed", seconds=seconds))
         return {"ok": True, "token": token, "seconds": seconds, "open": sd.OPEN_SECONDS,
-                **{k: status[k] for k in ("count", "need_mb", "ram_free_mb", "ram_total_mb")}}
+                **{k: status[k] for k in ("count", "need_mb", "ram_free_mb", "ram_total_mb", "what", "real")}}
 
     def boom_start(self, token: Any) -> dict[str, Any]:
         """The second key. Refused before the timer is over, whoever asks."""
         t, blocked = self.t, self.boom_blocked()
         if blocked:
             return {"ok": False, "error": blocked}
+        if not self.boom_gate.fits(token, sd.options_from(self.settings)["boom_what"]):
+            self.boom_gate.cancel(token)        # somebody has changed the setting since the warning
         why = self.boom_gate.use(token)
         if why == "wait":
             return {"ok": False, "error": t("boom_err_wait", n=int(self.boom_gate.left(token) or 0) + 1)}
         if why:
             return {"ok": False, "error": t("boom_err_old")}
         self.boom_gate.clear()
+        self._boom_phones.clear()
         self.by_hand(PLAYTIME)
         waiting = [*self._want, *getattr(self, "_resume", [])]
         self._want = []
@@ -171,13 +216,24 @@ class BoomMixin:
             self._emit("boom", self.boom_phase)
 
     def boom_action(self, action: str, body: dict) -> Optional[dict]:
-        """Orders from the phone; None = not about this mode."""
+        """Orders from the phone; None = not about this mode. ``phone`` in the body is what the server calls it."""
+        if action in ("boom_arm", "boom_start") and not sd.options_from(self.settings)["boom_phone"]:
+            # v3.0.2: no matter who asks. The new apps show a green page instead, older ones show this text.
+            return {"ok": False, "error": f"{self.t('boom_safe_title')} {self.t('boom_safe_text')}", "denied": "boom_phone"}
         if action == "boom_arm":
-            return self.boom_arm()
+            answer = self.boom_arm()
+            if answer["ok"]:
+                name = str(body.get("phone") or "") or self.t("ph_shared")
+                self._boom_phones[answer["token"]] = name
+                self.log("💥 " + self.t("boom_phone_armed", name=name), LVL_WARN)
+                self._emit("boom", self.boom_phase)
+            return answer
         if action == "boom_start":
             return self.boom_start(body.get("token"))
         if action == "boom_cancel":
             self.boom_gate.cancel(body.get("token") or "")
+            self._boom_phones.pop(str(body.get("token") or ""), None)
+            self._emit("boom", self.boom_phase)
             return {"ok": True, "message": self.t("boom_msg_cancelled")}
         if action == "boom_stop":
             self.boom_stop()
@@ -238,9 +294,10 @@ class BoomMixin:
         if error:
             self._boom_failed(t("boom_err_backup", error=error))
             return
-        games, library = sd.pick(self.games or [], self.settings), self._library_file()
-        if not games or library is None:
-            self._boom_failed(t("boom_err_none") if library else t("dll_missing"))
+        idle, real = self.boom_games(fresh=True)
+        games, library = [*idle, *real], self._library_file()
+        if not games or idle and library is None:
+            self._boom_failed(t("dll_missing") if games else t("boom_err_none"))
             return
         try:
             box = sd.BlackBox(self.boom_folder(), sd.options_from(self.settings)["boom_keep_logs"])
@@ -248,7 +305,8 @@ class BoomMixin:
             self._boom_failed(t("boom_err_log", error=exc))
             return
         self.slot_pool.max_slots = len(games) + STEAM_PARALLEL_LIMIT
-        run = sd.SelfDestructRun(games, self.settings, box, dll=library, slot_pool=self.slot_pool, on_cleanup=self._cleanup(),
+        run = sd.SelfDestructRun(idle, self.settings, box, dll=library, slot_pool=self.slot_pool, on_cleanup=self._cleanup(),
+                                 real=real, folders=self._boom_installed(), steam=find_steam_folder(self.settings.steam_path),
                                  on_low=lambda: self.log("⚠ " + self.t("boom_log_memory"), LVL_WARN),
                                  on_time=lambda: self.log(self.t("boom_log_time")))
         self._boom_before, self._boom_plan, self._boom_watch = plan.modes, None, _Watch(time.monotonic() + STEAM_SECONDS)

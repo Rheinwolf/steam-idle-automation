@@ -2,6 +2,7 @@ import SwiftUI
 
 /// v2.6.6: the self-destruct mode, everything in one red that no other card uses.
 private let fire = Color(hex: 0xC40000), ember = Color(hex: 0x7F0000)
+private let meadow = Color(hex: 0x1B7A35), forest = Color(hex: 0x0B4A1D) // v3.0.2: nothing can happen
 
 func fmtGB(_ mb: Int) -> String { mb < 0 ? "–" : (Double(mb) / 1024).formatted(.number.precision(.fractionLength(1))) }
 func fmtTimer(_ seconds: Int) -> String { "\(seconds / 60):" + String(format: "%02d", seconds % 60) }
@@ -12,6 +13,16 @@ extension Boom {
         case "clearing": return t("boom_clearing")
         case "stopping": return t("boom_stopping")
         default: return t("boom_live", running.formatted(), count.formatted(), failed.formatted(), fmtGB(freeMB))
+        }
+    }
+}
+
+extension Armed {
+    var warning: String {
+        switch what {
+        case "real": return t("boom_warning_real", count.formatted())
+        case "both": return t("boom_warning_both", count.formatted(), real.formatted())
+        default: return t("boom_warning", count.formatted())
         }
     }
 }
@@ -53,10 +64,10 @@ struct BoomNews: View {
     }
 }
 
-@MainActor private func white(_ text: String, enabled: Bool = true, _ act: @escaping () -> Void) -> some View {
+@MainActor private func white(_ text: String, enabled: Bool = true, ink: Color = ember, _ act: @escaping () -> Void) -> some View {
     Button(action: act) {
         Text(text).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
-            .foregroundStyle(enabled ? ember : Color.white.opacity(0.6))
+            .foregroundStyle(enabled ? ink : Color.white.opacity(0.6))
             .background(enabled ? Color.white : ember, in: .capsule)
     }
     .buttonStyle(.plain)
@@ -108,9 +119,10 @@ struct BoomAlarm: View {
             ScrollView {
                 VStack(spacing: 16) {
                     Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 60)).accessibilityHidden(true)
-                    Text(t("boom_warning", armed.count.formatted())).font(.title2.weight(.heavy)).accessibilityAddTraits(.isHeader)
+                    Text(armed.warning).font(.title2.weight(.heavy)).accessibilityAddTraits(.isHeader)
                     Text(fmtTimer(left)).font(.figure(72)).contentTransition(.numericText())
                     Text(t("boom_text")).font(.headline)
+                    if armed.real > 0 { Text(t("boom_real_note")).font(.headline) }
                     if armed.freeMB >= 0 { Text(t("boom_ram", fmtGB(armed.needMB), fmtGB(armed.freeMB), fmtGB(armed.totalMB))) }
                     Text(t("boom_unproven")).font(.footnote)
                 }
@@ -123,5 +135,36 @@ struct BoomAlarm: View {
             Button(t("cancel")) { model.disarm() }.padding(.vertical, 6)
         }
         .padding(.horizontal, 24).padding(.bottom, 12)
+    }
+}
+
+/// v3.0.2: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back.
+struct BoomSpared: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 14) {
+            ScrollView {
+                VStack(spacing: 20) {
+                    ZStack {
+                        Image(systemName: "desktopcomputer").font(.system(size: 120))
+                        Image(systemName: "heart.fill").font(.system(size: 34)).offset(y: -20)
+                    }
+                    .accessibilityHidden(true)
+                    Text(t("boom_safe_title")).font(.largeTitle.weight(.heavy)).accessibilityAddTraits(.isHeader)
+                    Text(t("boom_safe_text")).font(.title3.weight(.semibold))
+                    Text(t("boom_safe_how")).font(.footnote)
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 24)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .defaultScrollAnchor(.center)
+            white(t("boom_safe_ok"), ink: forest) { dismiss() }
+        }
+        .padding(.horizontal, 24).padding(.bottom, 12)
+        .background(meadow.ignoresSafeArea())
+        .foregroundStyle(.white)
     }
 }

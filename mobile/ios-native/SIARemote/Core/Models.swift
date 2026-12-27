@@ -370,24 +370,27 @@ struct Boom: Equatable {
     }
 
     var phase = "", ready = false, count = 0, running = 0, failed = 0, freeMB = -1
+    var phone = true             // may a phone start it? PC v3.0.2+, before that it always could
     var before: Crash?
     var on: Bool { !phase.isEmpty }
 
     init(_ j: JSON) {
         phase = J.s(j["phase"]); ready = J.b(j["ready"]); count = J.i(j["count"]); running = J.i(j["running"]); failed = J.i(j["failed"])
-        freeMB = J.i(j["ram_free_mb"], -1); before = (j["before"] as? JSON).map(Crash.init)
+        freeMB = J.i(j["ram_free_mb"], -1); phone = j["phone"] == nil || J.b(j["phone"]); before = (j["before"] as? JSON).map(Crash.init)
     }
 }
 
 /// The PC's answer to "arm": a key that works only after `seconds` and is forgotten `open` seconds later.
 struct Armed: Identifiable, Equatable {
     var token = "", seconds = 120, open = 600, count = 0, needMB = 0, freeMB = -1, totalMB = -1
+    var what = "", real = 0         // PC v3.0.2+: idle, real or both; so many games really start
     var at: ContinuousClock.Instant // this phone's own clock, it also runs while the phone sleeps
     var id: String { token }
 
     init(_ j: JSON, at: ContinuousClock.Instant = .now) {
         token = J.s(j["token"]); seconds = max(120, J.i(j["seconds"], 120)); open = J.i(j["open"], 600); count = J.i(j["count"])
-        needMB = J.i(j["need_mb"]); freeMB = J.i(j["ram_free_mb"], -1); totalMB = J.i(j["ram_total_mb"], -1); self.at = at
+        needMB = J.i(j["need_mb"]); freeMB = J.i(j["ram_free_mb"], -1); totalMB = J.i(j["ram_total_mb"], -1)
+        what = J.s(j["what"]); real = J.i(j["real"]); self.at = at
     }
 
     /// Seconds until "Start" works, rounded up.

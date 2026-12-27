@@ -481,6 +481,7 @@ steam-idle serve playtime
 | 2.9.9 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
 | 3.0.0 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 3.0.1 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
+| 3.0.2 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
 
 ## Community
 

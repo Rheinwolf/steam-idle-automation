@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import autostart, config as cfg, self_destruct as sd, steam_state  # noqa: E402
+from steam_idle import autostart, config as cfg, real_games, self_destruct as sd, steam_state  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
@@ -57,7 +57,7 @@ class QtBoomTests(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
         self.s = Settings(language="en", steam_path="/nope", catalog_cache=False, check_updates=False, update_mode="off",
-                          max_parallel=8, boom_wave=20, boom_wave_pause=0.0, excluded=[1000])
+                          max_parallel=8, boom_wave=20, boom_wave_pause=0.0, excluded=[1000], boom_phone=True)
         self.now = 5000.0
 
     def window(self):
@@ -176,6 +176,71 @@ class QtBoomTests(unittest.TestCase):
         self.now += 500
         self.assertFalse(self.order("boom_start", token=armed["token"])["ok"])
         self.assertEqual((self.engine.boom_phase, self.engine.runners), ("", {}))
+
+    def test_no_phone_may_start_it_unless_the_pc_says_so(self) -> None:
+        self.s.boom_phone = Settings().boom_phone           # as it comes: off, and that goes for admin phones too
+        win = self.window()
+        self.assertFalse(self.order_status()["phone"])
+        for action in ("boom_arm", "boom_start"):
+            got = self.order(action, phone="Admin phone", admin=True, role="admin", token="x")
+            self.assertEqual((got["ok"], got["denied"]), (False, "boom_phone"))
+            self.assertIn("Your PC lives on", got["error"])
+        self.assertIsNone(self.engine.boom_phone_waits())
+        self.assertTrue(self.on_engine(self.engine.boom_arm)["ok"])         # at the PC it works as before
+        self.assertFalse(win.boom.holder.isVisible())
+        for action in ("boom_cancel", "boom_stop"):
+            self.assertTrue(self.order(action, token="x")["ok"], action)
+
+    def test_the_pc_warns_when_a_phone_arms_it_and_can_say_no(self) -> None:
+        win = self.window()
+        win.background.system_note = note = mock.Mock()
+        armed = self.order("boom_arm", phone="Pixel 8")
+        self.assertTrue(self.pump(10, lambda: win.boom.holder.isVisible()))
+        for part in ("ENTIRE LIBRARY AT ONCE", f"{COUNT} apps", "Pixel 8", "2:00"):
+            self.assertIn(part, win.boom.text.text())
+        if os.environ.get("BOOM_SHOTS"):
+            win.grab().save(os.environ["BOOM_SHOTS"] + "/phone.png")
+        self.now += 121
+        self.assertTrue(self.pump(5, lambda: "any moment" in win.boom.text.text()))
+        self.assertEqual(note.call_count, 1)
+        win.boom.buttons["boom_defuse"].click()
+        self.assertTrue(self.pump(5, lambda: not win.boom.holder.isVisible()))
+        self.assertFalse(self.order("boom_start", token=armed["token"])["ok"])
+        self.assertEqual(self.engine.boom_phase, "")
+
+    def test_a_key_only_starts_what_its_warning_said(self) -> None:
+        self.window()
+        armed = self.order("boom_arm")
+        self.assertEqual((armed["what"], armed["real"]), ("idle", 0))
+        self.now += 121
+        self.s.boom_what = "real"
+        with mock.patch("steam_idle.real_games.installed", return_value={1001: self.tmp, 1002: self.tmp}):
+            self.assertFalse(self.order("boom_start", token=armed["token"])["ok"])
+            real = self.order("boom_arm")
+            self.assertEqual((real["what"], real["count"], real["real"]), ("real", 2, 2))
+            self.assertIn("ALL INSTALLED GAMES", self.engine.boom_warning(real))
+        self.assertEqual(self.engine.boom_phase, "")
+
+    def test_installed_games_go_to_steam_and_the_rest_idles(self) -> None:
+        self.s.boom_what, self.s.boom_real_pause = "both", 0.0
+        win, asked = self.window(), []
+        dialog = win.boom.open()
+        self.assertTrue(self.pump(10, dialog.real.isVisible))
+        dialog.done(0)
+        with mock.patch("steam_idle.real_games.installed", return_value={1001: self.tmp, 1002: self.tmp}), \
+                mock.patch.multiple("steam_idle.real_games", LATE_SECONDS=0.0), \
+                mock.patch.object(real_games.RealGames.__init__, "__kwdefaults__", {
+                    **real_games.RealGames.__init__.__kwdefaults__, "start": lambda appid, _s: asked.append(appid),
+                    "read": list, "flags": lambda: set(asked)}):
+            armed = self.order("boom_arm")
+            self.assertEqual((armed["count"], armed["real"]), (COUNT, 2))
+            self.now += 121
+            self.assertTrue(self.order("boom_start", token=armed["token"])["ok"])
+            self.assertTrue(self.pump(60, lambda: self.engine.boom is not None and self.engine.boom.count()[0] == COUNT),
+                            self.engine.boom_status())
+            self.assertEqual((sorted(asked), len(self.engine.boom.jobs)), ([1001, 1002], COUNT - 2))
+            self.order("boom_stop")
+            self.over()
 
     def test_what_ran_before_ends_first_and_carries_on_afterwards(self) -> None:
         self.window()

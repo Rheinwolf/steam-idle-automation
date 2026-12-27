@@ -146,6 +146,7 @@ fun App(m: AppModel, start: Page = Page.Home) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { if (m.loaded) key(m.openId) { Pages(m, if (m.openId == null && start !in alone) Page.Pcs else start, notes) } }
     m.board?.let { r -> NetBoard(r, { m.markRead(r) }, m::closeBoard) }
     m.armed?.let { BoomAlarm(m, it) }
+    if (m.spared) BoomSpared { m.spared = false }
     val scope = rememberCoroutineScope()
     AskForNotifications(m.pcs.any { it.notify }) { scope.launch { m.resume() } }
 }

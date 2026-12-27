@@ -49,6 +49,8 @@ import kotlinx.coroutines.delay
 /** The one colour of this mode, in the light and the dark look: nobody should take it for another card. */
 private val Fire = Color(0xFFC40000)
 private val Ember = Color(0xFF7F0000)
+private val Meadow = Color(0xFF1B7A35) // v3.0.2: nothing can happen
+private val Forest = Color(0xFF0B4A1D)
 
 fun gb(mb: Long): String = if (mb < 0) "–" else String.format(Texts.locale, "%.1f", mb / 1024.0)
 fun timer(seconds: Long): String = "%d:%02d".format(seconds / 60, seconds % 60)
@@ -61,6 +63,12 @@ fun boomLine(b: Boom): String = when (b.phase) {
 
 fun crashFacts(c: Crash): String =
     t("boom_crash_facts", c.began, lasted(c.seconds), number(c.peak), number(c.total), if (c.freeMb < 0) "–" else "${gb(c.freeMb)} GB", c.last.ifEmpty { "–" })
+
+fun boomWarning(a: Armed): String = when (a.what) {
+    "real" -> t("boom_warning_real", number(a.count))
+    "both" -> t("boom_warning_both", number(a.count), number(a.real))
+    else -> t("boom_warning", number(a.count))
+}
 
 /** While it runs: numbers and the way out. After a crash: what the PC still managed to write down. */
 @Composable
@@ -111,9 +119,10 @@ fun BoomAlarm(m: AppModel, a: Armed) = Dialog({ m.disarm() }, DialogProperties(u
         Column(Modifier.safeDrawingPadding().padding(24.dp)) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
                 Sym(R.drawable.ic_warning, Modifier.size(64.dp))
-                Text(t("boom_warning", number(a.count)), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = TextAlign.Center)
+                Text(boomWarning(a), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmallEmphasized, textAlign = TextAlign.Center)
                 Text(timer(left), style = figure(72))
                 Text(t("boom_text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                if (a.real > 0) Text(t("boom_real_note"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
                 if (a.freeMb >= 0) Text(t("boom_ram", gb(a.needMb), gb(a.freeMb), gb(a.totalMb)), textAlign = TextAlign.Center)
                 Text(t("boom_unproven"), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
             }
@@ -126,6 +135,22 @@ fun BoomAlarm(m: AppModel, a: Armed) = Dialog({ m.disarm() }, DialogProperties(u
     }
 }
 
+/** v3.0.2: the same screen in green, when the PC lets no phone start it. There is nothing to press but the way back. */
+@Composable
+fun BoomSpared(close: () -> Unit) = Dialog(close, DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false)) {
+    Surface(Modifier.fillMaxSize(), color = Meadow, contentColor = Color.White) {
+        Column(Modifier.safeDrawingPadding().padding(24.dp)) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(20.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+                Sym(R.drawable.ic_verified_user, Modifier.size(112.dp))
+                Text(t("boom_safe_title"), Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmallEmphasized, textAlign = TextAlign.Center)
+                Text(t("boom_safe_text"), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                Text(t("boom_safe_how"), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            }
+            White(t("boom_safe_ok"), ink = Forest, click = close)
+        }
+    }
+}
+
 @Composable
 private fun Card(content: @Composable () -> Unit) =
     Surface(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), MaterialTheme.shapes.extraLarge, Fire, Color.White) {
@@ -133,7 +158,7 @@ private fun Card(content: @Composable () -> Unit) =
     }
 
 @Composable
-private fun White(text: String, enabled: Boolean = true, click: () -> Unit) = Button(
+private fun White(text: String, enabled: Boolean = true, ink: Color = Ember, click: () -> Unit) = Button(
     click, Modifier.fillMaxWidth().height(56.dp), enabled,
-    colors = ButtonDefaults.buttonColors(Color.White, Ember, Ember, Color.White.copy(alpha = 0.6f)),
+    colors = ButtonDefaults.buttonColors(Color.White, ink, ink, Color.White.copy(alpha = 0.6f)),
 ) { Text(text, style = MaterialTheme.typography.titleMedium) }

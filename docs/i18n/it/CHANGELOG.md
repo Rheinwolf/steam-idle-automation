@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.2] – 2026-12-27
+
+### Novità – Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla
+- **Ora anche davvero:** in «Tipo di autodistruzione» scegli cosa parte: «Tutta la libreria in idle» (come prima), «Tutti i giochi installati, davvero» o «Entrambi: installati davvero, il resto in idle». I giochi veri si aprono con finestre, grafica e audio. Fermando vengono chiusi, se serve con la forza: i progressi non salvati vanno persi.
+- **Nessun telefono può avviarla, nemmeno uno admin:** è così di fabbrica. Al posto dell'avviso rosso il telefono mostra una pagina verde: «Fiuu, che fortuna! Non puoi avviare questa modalità da lontano. Il tuo PC vive ancora.» Solo il PC può consentirlo, con «I telefoni possono avviare questa modalità». Fermare funziona sempre.
+- **Se lo consenti, avvisano entrambi:** l'avviso rosso sul telefono resta com'era. Anche il PC lo mostra, con il nome del telefono, il timer e un pulsante «Disinnesca».
+
 ## [3.0.0] – 2026-12-27
 
 ### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC

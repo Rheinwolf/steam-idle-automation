@@ -552,22 +552,6 @@ live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien. Uit: alleen het kleine stille bericht van ‘Meteen melden’ blijft over.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
-boom_name	Zelfvernietigingsmodus
-boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
-boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
-boom_unproven	Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
-boom_ram	Benodigd geheugen: ongeveer %1$s GB. Nu vrij: %2$s van %3$s GB.
-boom_wait	‘Starten’ komt vrij over %1$s. Gebruik de tijd om alles op te slaan.
-boom_open	‘Starten’ is vrijgegeven. Is alles opgeslagen?
-boom_go	Alles starten
-boom_stop	Zelfvernietiging stoppen
-boom_live	%1$s van %2$s draaien, %3$s mislukt, %4$s GB geheugen vrij
-boom_clearing	Voorbereiden: lopende games stoppen, instellingen worden veiliggesteld …
-boom_stopping	De zelfvernietiging stopt. Alle games sluiten …
-boom_crash_pc	De vorige keer overleefde de pc het niet.
-boom_crash_app	De vorige keer overleefde het programma het niet.
-boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
-boom_seen	Begrepen
 d_rank_known	Telt voor Steam
 d_rank_learning	%1$d spellen die Steam nog leert kennen, tellen hier niet mee.
 name_title	Naam van dit apparaat
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder accepteert de sleutel niet.
 d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
 d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
 d_ladder_network	Steam Ladder is nu niet bereikbaar.
+boom_name	Zelfvernietigingsmodus
+boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
+boom_warning_real	LET OP! Deze modus start ALLE GEÏNSTALLEERDE GAMES ECHT, ALLEMAAL TEGELIJK!! (Bij jou: %1$s games)
+boom_warning_both	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps, waarvan %2$s ECHT)
+boom_real_note	Echte games openen met vensters, beeld en geluid. Bij het stoppen worden ze gesloten, zo nodig met geweld: niet-opgeslagen voortgang is weg.
+boom_safe_title	Oef, geluk gehad!
+boom_safe_text	Je kunt deze modus niet op afstand starten. Je pc leeft verder.
+boom_safe_how	Wie het echt wil, moet het op de pc toestaan: Instellingen → Speeltijd → Zelfvernietigingsmodus.
+boom_safe_ok	Laat hem leven
+boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
+boom_unproven	Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
+boom_ram	Benodigd geheugen: ongeveer %1$s GB. Nu vrij: %2$s van %3$s GB.
+boom_wait	‘Starten’ komt vrij over %1$s. Gebruik de tijd om alles op te slaan.
+boom_open	‘Starten’ is vrijgegeven. Is alles opgeslagen?
+boom_go	Alles starten
+boom_stop	Zelfvernietiging stoppen
+boom_live	%1$s van %2$s draaien, %3$s mislukt, %4$s GB geheugen vrij
+boom_clearing	Voorbereiden: lopende games stoppen, instellingen worden veiliggesteld …
+boom_stopping	De zelfvernietiging stopt. Alle games sluiten …
+boom_crash_pc	De vorige keer overleefde de pc het niet.
+boom_crash_app	De vorige keer overleefde het programma het niet.
+boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
+boom_seen	Begrepen
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

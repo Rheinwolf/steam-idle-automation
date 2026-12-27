@@ -407,8 +407,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 
 Starts the entire library at the same time. Offered when `capabilities` contains `boom`; phones that may only look get `403` as usual.
 
-1. `{"action": "boom_arm"}` → `{"ok": true, "token": "…", "seconds": 120, "open": 600, "count": 1284, "need_mb": 57780, "ram_free_mb": 9216, "ram_total_mb": 16384}`.
-   The PC's timer runs from now on, never less than 120 seconds. Show the warning (`boom_warning` with `count`) and keep "Start" locked for `seconds`.
+1. `{"action": "boom_arm"}` → `{"ok": true, "token": "…", "seconds": 120, "open": 600, "count": 1284, "need_mb": 57780, "ram_free_mb": 9216, "ram_total_mb": 16384, "what": "idle", "real": 0}`.
+   The PC's timer runs from now on, never less than 120 seconds. Show the warning and keep "Start" locked for `seconds`.
 2. `{"action": "boom_start", "token": "…"}` works once, from `seconds` to `seconds + open` after arming. Too early, unknown, used up or
    without a token: `400` with `error`. The PC measures the time itself and forgets every token when the program restarts.
 3. `{"action": "boom_cancel", "token": "…"}` when the person leaves the page. `{"action": "boom_stop"}` ends the mode at any time.
@@ -416,8 +416,18 @@ Starts the entire library at the same time. Offered when `capabilities` contains
 
 While it is on, `playtime_start`, `achievements_start` and `game_toggle` are refused.
 
+**May a phone start it? (3.0.2)** `boom.phone` in the status says so; when it is missing (an older PC), it may. It is `false` until somebody
+switches on `boom_phone` at the PC, and that goes for admin phones too: `/api/v1/settings` shows the switch, but locked (`only_pc`). `boom_arm` and `boom_start` then
+answer `400` with `"denied": "boom_phone"` and a calming `error`. Do not even ask: show a green page (`boom_safe_title`, `boom_safe_text`) instead of the
+warning. Stopping always works. Once a phone has armed the mode, the window of the PC shows the warning too, with the name of the phone and a
+button that throws the key away.
+
+**What starts (3.0.2):** `what` is `idle` (the library idles, `boom_warning` with `count`), `real` (all installed games really start, `boom_warning_real`
+with `count`) or `both` (`boom_warning_both` with `count` and `real`). `real` counts the games that really start. A key only works for the `what` it was
+made for: if the setting changes in between, `boom_start` is refused.
+
 `GET /api/v1/status` has a `boom` object: `phase` (`""` = off, `clearing`, `running`, `stopping`), `count`, `ready` (the library is loaded),
-`timer`, `need_mb`, `ram_free_mb`, `ram_total_mb`, `cpu` (`-1` = unknown); while it is on also `running`, `starting`, `failed`, `waiting`, `peak`,
+`timer`, `what`, `real`, `phone`, `need_mb`, `ram_free_mb`, `ram_total_mb`, `cpu` (`-1` = unknown); while it is on also `running`, `starting`, `failed`, `waiting`, `peak`,
 `last`, `seconds` and `log`. After a run there is `before`: `crashed`, `rebooted` (the whole PC went down, not only the program), `began`, `seconds`,
 `peak`, `launched`, `total`, `last`, `ram_free_mb`, `end`, `log`. Show it when `crashed` is true.
 

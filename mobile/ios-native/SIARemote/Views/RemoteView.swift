@@ -26,6 +26,7 @@ struct RemoteView: View {
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
         .sheet(item: Binding(get: { model.board }, set: { if $0 == nil { model.closeBoard() } })) { NetBoard(report: $0) }
         .fullScreenCover(item: Binding(get: { model.armed }, set: { if $0 == nil { model.disarm() } })) { BoomAlarm(armed: $0) }
+        .fullScreenCover(isPresented: Binding(get: { model.spared }, set: { model.spared = $0 })) { BoomSpared() }
         .task(id: model.openId) { await poll() }
         .task(id: model.openId) { await model.followChat() }
         .task(id: LogWatch(pc: model.openId, on: tab == 2 && phase == .active, every: model.prefs.logEvery)) {
@@ -68,6 +69,7 @@ struct RemoteView: View {
         #if DEBUG
         switch ProcessInfo.processInfo.environment["SIA_TAB"] { // for the pictures of the simulator
         case "log": tab = 2
+        case "boom": model.spared = true // v3.0.2
         case "phones", "invite", "options", "options-run": tab = 3
         default: break
         }

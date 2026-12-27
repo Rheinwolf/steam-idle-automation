@@ -97,6 +97,7 @@ class LiveRowsTest(WindowCase):
         shot = table.viewport().grab().toImage()
         ratio = shot.devicePixelRatio()          # 1.5 on a screen set to 150 %
         c = shot.pixelColor(int((box.right() - 3) * ratio), int((box.top() + 4) * ratio))
+        self.color = f"{c.name()} on {table.ground().name()}"
         return c.green() > c.red() + 4 and c.green() > c.blue() + 4
 
     def check(self):
@@ -104,13 +105,25 @@ class LiveRowsTest(WindowCase):
         first, last = table.rowAt(1) + 1, table.rowAt(table.viewport().height() - 1) - 1
         self.assertGreater(last - first, 3)        # the screen of the Windows machines at GitHub is small
         for row in range(first, last):
-            self.assertEqual(self.is_green(row), rows[row].state == "running", (row, rows[row].state))
+            self.assertEqual(self.is_green(row), rows[row].state == "running", (row, rows[row].state, self.color))
+
+    def faded(self):
+        """The new theme fades in, on a busy test machine for longer: a colour in between says nothing."""
+        seen, still = None, 0
+        for _ in range(200):
+            self.pump(0.05)
+            now = self.page.table.ground().rgba()
+            still = still + 1 if now == seen else 0
+            seen = now
+            if still == 6:
+                return
+        self.fail(f"the theme never stopped changing: {seen:x}")
 
     def test_all_running_games_are_green(self):
         from PySide6.QtCore import Qt
         for look in ("dark", "light"):
             self.win.set_option("qt_theme", look)
-            self.pump(0.3)
+            self.faded()
             self.fill(200)
             self.check()
             self.page.table.verticalScrollBar().setValue(70 * 34)

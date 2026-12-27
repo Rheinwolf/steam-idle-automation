@@ -552,22 +552,6 @@ live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry. Wyłączone: zostaje tylko mały cichy komunikat funkcji „Powiadamiaj od razu”.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
-boom_name	Tryb samozniszczenia
-boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
-boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
-boom_unproven	Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
-boom_ram	Potrzebna pamięć: około %1$s GB. Teraz wolne: %2$s z %3$s GB.
-boom_wait	„Start” odblokuje się za %1$s. Wykorzystaj ten czas i zapisz wszystko.
-boom_open	„Start” jest odblokowany. Wszystko zapisane?
-boom_go	Uruchom wszystko
-boom_stop	Zakończ samozniszczenie
-boom_live	Działa %1$s z %2$s, błędy: %3$s, wolna pamięć: %4$s GB
-boom_clearing	Przygotowanie: gry się zamykają, ustawienia są zabezpieczane …
-boom_stopping	Samozniszczenie się kończy. Wszystkie gry się zamykają …
-boom_crash_pc	Ostatnim razem komputer nie przeżył.
-boom_crash_app	Ostatnim razem program nie przeżył.
-boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
-boom_seen	Rozumiem
 d_rank_known	Liczy się dla Steam
 d_rank_learning	Gry pominięte tutaj, bo Steam dopiero je poznaje: %1$d.
 name_title	Nazwa tego urządzenia
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder nie przyjmuje klucza.
 d_ladder_unknown	Steam Ladder nie zna tego profilu. Otwórz go raz na steamladder.com.
 d_ladder_throttled	Steam Ladder prosi o przerwę. Aplikacja spróbuje później.
 d_ladder_network	Steam Ladder jest teraz nieosiągalny.
+boom_name	Tryb samozniszczenia
+boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
+boom_warning_real	UWAGA! Ten tryb NAPRAWDĘ URUCHAMIA WSZYSTKIE ZAINSTALOWANE GRY, WSZYSTKIE NARAZ!! (U ciebie: %1$s gier)
+boom_warning_both	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji, w tym %2$s NAPRAWDĘ)
+boom_real_note	Prawdziwe gry otwierają się z oknami, grafiką i dźwiękiem. Zatrzymanie je zamyka, w razie potrzeby siłą: niezapisany postęp przepada.
+boom_safe_title	Uff, masz szczęście!
+boom_safe_text	Nie możesz uruchomić tego trybu zdalnie. Twój komputer żyje dalej.
+boom_safe_how	Kto naprawdę chce, musi zezwolić na komputerze: Ustawienia → Czas gry → Tryb samozniszczenia.
+boom_safe_ok	Niech żyje
+boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
+boom_unproven	Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+boom_ram	Potrzebna pamięć: około %1$s GB. Teraz wolne: %2$s z %3$s GB.
+boom_wait	„Start” odblokuje się za %1$s. Wykorzystaj ten czas i zapisz wszystko.
+boom_open	„Start” jest odblokowany. Wszystko zapisane?
+boom_go	Uruchom wszystko
+boom_stop	Zakończ samozniszczenie
+boom_live	Działa %1$s z %2$s, błędy: %3$s, wolna pamięć: %4$s GB
+boom_clearing	Przygotowanie: gry się zamykają, ustawienia są zabezpieczane …
+boom_stopping	Samozniszczenie się kończy. Wszystkie gry się zamykają …
+boom_crash_pc	Ostatnim razem komputer nie przeżył.
+boom_crash_app	Ostatnim razem program nie przeżył.
+boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
+boom_seen	Rozumiem
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

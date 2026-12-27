@@ -31,7 +31,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite options options-run; do
+  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite options options-run boom; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v2.0.6: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -44,6 +44,7 @@ for lang in $langs; do
       outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v2.2.4: no arrow to the overview
       options*) export SIMCTL_CHILD_SIA_PAIR="https://127.0.0.1:18763/?t=TESTTEST&fp=$tls" SIMCTL_CHILD_SIA_TAB="$page" ;; # v2.9.8
+      boom) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=boom ;; # v3.0.2: the green page
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/phones|demo/invite) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB="${page#demo/}" ;; # v2.8.8
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;

@@ -80,6 +80,13 @@ Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek
 - **Güvenlik ağı:** başlamadan önce uygulama ayarları, listeleri ve veritabanlarını kopyalar. “Her şeyi durdur” telefondan da her zaman çalışır. Mod bir çökme, yeniden başlatma veya güncellemeden sonra asla kendiliğinden başlamaz ya da devam etmez ve başarım açmaz.
 - Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın. Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
 
+### Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz (3.0.2)
+
+- **Artık gerçekten de:** “İmha türü” altında neyin başlayacağını seçersin: “Tüm kütüphane boşta çalışır” (eskisi gibi), “Yüklü tüm oyunlar, gerçekten” veya “İkisi de: yüklüler gerçekten, kalanı boşta”. Gerçek oyunlar pencere, grafik ve sesle açılır. Durdurunca kapatılırlar, gerekirse zorla: kaydedilmemiş ilerleme kaybolur.
+- **Hiçbir telefon başlatamaz, yönetici telefonu bile:** varsayılan böyledir. Telefon kırmızı uyarı yerine yeşil bir sayfa gösterir: “Oh be, şanslısın! Bu modu uzaktan başlatamazsınız. Bilgisayarınız yaşamaya devam ediyor.” Yalnızca PC izin verebilir, “Telefonlar bu modu başlatabilir” ile. Durdurmak her zaman çalışır.
+- **İzin verirsen ikisi de uyarır:** telefondaki kırmızı uyarı olduğu gibi kalır. PC de onu telefonun adı, sayaç ve “Etkisizleştir” düğmesiyle gösterir.
+- "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir.
+
 ## 33. oyunu kendin başlatıyorsun (1.9.9)
 
 - **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.

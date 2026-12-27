@@ -351,6 +351,10 @@ def _boom(key: str, step: float = 1, **kw) -> Field:
     return number(key, *self_destruct.LIMITS[key], step, **kw)
 
 
+def _boom_real(s: Settings) -> bool:
+    return s.boom_what != "idle"
+
+
 def _rank(key: str, step: float = 1, **kw) -> Field:
     return number(key, *rh.LIMITS[key], step, **kw)
 
@@ -703,6 +707,8 @@ GROUPS: tuple[Group, ...] = (
             switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
         ), title="lw_title", advanced=True),
         Section("boom_name", (
+            choice("boom_what", _pairs("boom_what_", self_destruct.WHATS), hint="boom_what_hint"),
+            switch("boom_phone", hint="boom_phone_hint"),
             _boom("boom_timer_seconds", 30),
             Field("boom_kinds", MULTI, choices=_pairs("boom_kind_", self_destruct.KINDS)),
             switch("boom_excluded", hint="boom_excluded_hint"),
@@ -710,6 +716,9 @@ GROUPS: tuple[Group, ...] = (
             _boom("boom_min_free_mb", 256),
             _boom("boom_wave"),
             _boom("boom_wave_pause", 0.5, digits=1),
+            _boom("boom_real_pause", 0.5, digits=1, needs=_boom_real),
+            _boom("boom_real_max", needs=_boom_real),
+            _boom("boom_real_grace", 5, needs=_boom_real),
             switch("boom_low_priority"),
             switch("boom_resume"),
             switch("boom_backup"),

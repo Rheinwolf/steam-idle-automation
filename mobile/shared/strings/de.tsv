@@ -552,22 +552,6 @@ live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen. Aus: Es bleibt nur die kleine stumme Meldung von „Sofort melden“.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
-boom_name	Selbstzerstörungsmodus
-boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
-boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
-boom_unproven	Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
-boom_ram	Benötigter Arbeitsspeicher: ungefähr %1$s GB. Gerade frei: %2$s von %3$s GB.
-boom_wait	„Starten“ wird in %1$s freigegeben. Nutze die Zeit und speichere alles.
-boom_open	„Starten“ ist freigegeben. Ist wirklich alles gespeichert?
-boom_go	Alles starten
-boom_stop	Selbstzerstörung beenden
-boom_live	%1$s von %2$s laufen, %3$s gescheitert, %4$s GB Arbeitsspeicher frei
-boom_clearing	Vorbereitung: Laufende Spiele enden, Einstellungen werden gesichert …
-boom_stopping	Die Selbstzerstörung endet. Alle Spiele schließen …
-boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
-boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
-boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
-boom_seen	Verstanden
 d_rank_known	Zählt für Steam
 d_rank_learning	%1$d Spiele, die Steam noch kennenlernt, zählen hier nicht mit.
 name_title	Name dieses Geräts
@@ -898,6 +882,29 @@ d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
 d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
 d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
 d_ladder_network	Steam Ladder ist gerade nicht erreichbar.
+boom_name	Selbstzerstörungsmodus
+boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
+boom_warning_real	ACHTUNG! Dieser Modus startet ALLE INSTALLIERTEN SPIELE IN ECHT, ALLE GLEICHZEITIG!! (Bei dir: %1$s Spiele)
+boom_warning_both	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps, davon %2$s IN ECHT)
+boom_real_note	Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
+boom_safe_title	Puh, Glück gehabt!
+boom_safe_text	Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.
+boom_safe_how	Wer es wirklich will, muss es am PC erlauben: Einstellungen → Spielzeit → Selbstzerstörungsmodus.
+boom_safe_ok	Leben lassen
+boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
+boom_unproven	Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
+boom_ram	Benötigter Arbeitsspeicher: ungefähr %1$s GB. Gerade frei: %2$s von %3$s GB.
+boom_wait	„Starten“ wird in %1$s freigegeben. Nutze die Zeit und speichere alles.
+boom_open	„Starten“ ist freigegeben. Ist wirklich alles gespeichert?
+boom_go	Alles starten
+boom_stop	Selbstzerstörung beenden
+boom_live	%1$s von %2$s laufen, %3$s gescheitert, %4$s GB Arbeitsspeicher frei
+boom_clearing	Vorbereitung: Laufende Spiele enden, Einstellungen werden gesichert …
+boom_stopping	Die Selbstzerstörung endet. Alle Spiele schließen …
+boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
+boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
+boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
+boom_seen	Verstanden
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

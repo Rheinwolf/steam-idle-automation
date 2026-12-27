@@ -377,13 +377,14 @@ class Background(QObject):
         if self.icon is not None and (self.hidden or always):
             self.icon.showMessage(title, text, QGuiApplication.windowIcon(), 10_000)
 
-    def system_note(self, title: str, text: str) -> None:
+    def system_note(self, title: str, text: str, instead: bool = True) -> None:
         """A notification of the system even while the window is open; it needs an icon to come from."""
         if self.icon is not None:
             self.icon.showMessage(title, text, QGuiApplication.windowIcon(), 15_000)
             return
         if not QSystemTrayIcon.isSystemTrayAvailable():
-            tell(self.win, text, title=title)
+            if instead:         # not wanted when the window shows it already
+                tell(self.win, text, title=title)
             return
         icon = QSystemTrayIcon(QGuiApplication.windowIcon(), self.win)
         icon.setToolTip(plain(self.t("title")))

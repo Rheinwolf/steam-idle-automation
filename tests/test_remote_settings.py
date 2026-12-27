@@ -85,7 +85,7 @@ class DeskTest(unittest.TestCase):
             self.assertEqual(self.refused(key, "x"), "only_pc")
 
     def test_what_would_cut_the_phone_off_is_changed_on_the_pc(self):
-        for key, value in (("remote_enabled", False), ("remote_port", 9000), ("remote_tls", False), ("mh_on", True)):
+        for key, value in (("remote_enabled", False), ("remote_port", 9000), ("remote_tls", False), ("mh_on", True), ("boom_phone", True)):
             self.assertEqual(self.refused(key, value), "only_pc", key)
         self.s.mh_on = True
         self.assertEqual(self.row("mh_on")["lock"], "")

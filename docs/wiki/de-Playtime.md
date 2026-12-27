@@ -80,6 +80,13 @@ Der Würfel sucht etwas aus deiner eigenen Bibliothek aus, damit du auch mal spi
 - **Das Sicherheitsnetz:** Vor dem Start kopiert die App Einstellungen, Listen und Datenbanken. „Alles stoppen“ geht immer, auch vom Handy. Nach einem Absturz, Neustart oder Update startet der Modus nie von selbst und macht auch nicht weiter. Achievements schaltet er keine frei.
 - Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest. Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
 
+### Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten (3.0.2)
+
+- **Jetzt auch in echt:** Unter „Art der Selbstzerstörung“ wählst du, was startet: „Die ganze Bibliothek im Idle“ (wie bisher), „Alle installierten Spiele in echt“ oder „Beides: Installierte in echt, der Rest im Idle“. Echte Spiele öffnen sich mit Fenster, Grafik und Ton. Beim Stoppen werden sie geschlossen, notfalls mit Gewalt: Nicht gespeicherter Fortschritt ist weg.
+- **Kein Handy darf ihn starten, auch kein Admin-Handy:** So ist es ab Werk. Statt der roten Warnung zeigt das Handy eine grüne Seite: „Puh, Glück gehabt! Du kannst diesen Modus nicht aus der Ferne starten. Dein PC lebt weiter.“ Erlauben kann es nur der PC, mit „Handys dürfen diesen Modus starten“. Stoppen geht immer.
+- **Wenn du es erlaubst, warnen beide:** Die rote Warnung am Handy bleibt, wie sie war. Auch der PC zeigt sie, mit dem Namen des Handys, dem Timer und dem Knopf „Entschärfen“.
+- „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen.
+
 ## Du startest selbst ein 33. Spiel (1.9.9)
 
 - **Du startest selbst ein 33. Spiel:** Steam zählt höchstens 32 Spiele gleichzeitig. Belegt das Idlen alle und du startest noch eins, sagen dir das jetzt eine Windows-Benachrichtigung, die Handy-App und das Protokoll, denn dein eigenes Spiel bekommt dann womöglich keine Spielzeit.

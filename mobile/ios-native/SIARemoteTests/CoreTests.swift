@@ -208,6 +208,11 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual([720.0, 721].map { key.over(at + .seconds($0)) }, [false, true])
         let b = Boom(["phase": "running", "count": 900, "running": 417, "before": ["crashed": true, "seconds": 47, "peak": 417, "last": "Hades"] as JSON])
         XCTAssertTrue(b.on)
+        XCTAssertTrue(b.phone) // a PC before v3.0.2 lets every phone that may control it
+        XCTAssertFalse(Boom(["phone": false]).phone)
+        XCTAssertEqual(key.warning, t("boom_warning", 900.formatted()))
+        XCTAssertEqual(Armed(["count": 41, "what": "real", "real": 41]).warning, t("boom_warning_real", "41"))
+        XCTAssertEqual(Armed(["count": 900, "what": "both", "real": 41]).warning, t("boom_warning_both", 900.formatted(), "41"))
         XCTAssertTrue(b.before?.facts.contains("47 s") == true)
         XCTAssertEqual([120, 9].map(fmtTimer), ["2:00", "0:09"])
 

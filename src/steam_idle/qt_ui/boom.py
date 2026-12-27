@@ -52,7 +52,7 @@ class BoomDialog(ToolDialog):
         t = self.t
         self.engine, self.token, self.wait = win.live.engine, "", 0
         self._asking = False
-        self.warning = QLabel(t("boom_warning", count="…"), self)
+        self.warning = QLabel(self.engine.boom_warning({**self.engine.boom_status(), "count": "…"}), self)
         self.warning.setWordWrap(True)
         self.warning.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.warning.setTextFormat(Qt.TextFormat.PlainText)
@@ -61,12 +61,13 @@ class BoomDialog(ToolDialog):
         self.viewLayout.addWidget(self.warning)
         self.text = BodyLabel(t("boom_text"), self)
         self.ram = StrongBodyLabel("", self)
+        self.real = StrongBodyLabel(t("boom_real_note"), self)
         self.note = CaptionLabel(t("boom_unproven"), self)
         self.last = CaptionLabel("", self)
         self.state = StrongBodyLabel("", self)
         self.bar = ProgressBar(self)
         self.bar.setRange(0, 1000)
-        for w in (self.text, self.ram, self.note, self.state, self.bar, self.last):
+        for w in (self.text, self.real, self.ram, self.note, self.state, self.bar, self.last):
             if w is not self.bar:
                 w.setWordWrap(True)
             self.viewLayout.addWidget(w)
@@ -119,7 +120,7 @@ class BoomDialog(ToolDialog):
         self._timer.setInterval(200)
         self.status.setText("")
         self.token, self.wait = answer["token"], answer["seconds"]
-        self.warning.setText(self.t("boom_warning", count=answer["count"]))
+        self.warning.setText(self.engine.boom_warning(answer))
         self.ram.setText(self.t("boom_ram", need=gb(answer["need_mb"]), free=gb(answer["ram_free_mb"]), total=gb(answer["ram_total_mb"])))
         self.refresh()
 
@@ -130,6 +131,7 @@ class BoomDialog(ToolDialog):
         self.end.setVisible(on)
         self.end.setEnabled(status["phase"] != "stopping")
         self.text.setVisible(not on)
+        self.real.setVisible(status["what"] != "idle")
         self.ram.setVisible(not on and bool(self.token))
         last = self.engine.boom_last
         self.log_btn.setVisible(last is not None and not on)
@@ -139,7 +141,7 @@ class BoomDialog(ToolDialog):
         if on:
             self.token = ""
             self.big.setText(str(status.get("running", "")))
-            self.warning.setText(t("boom_warning", count=status["count"]))
+            self.warning.setText(self.engine.boom_warning(status))
             self.state.setText(live_text(t, status) + (f"\n{clock(status['seconds'])} · {status['last']}" if status.get("last") else ""))
             self.bar.setValue(int(1000 * status.get("running", 0) / max(1, status["count"])))
             return
@@ -172,13 +174,16 @@ class BoomDialog(ToolDialog):
 
 
 class BoomBar(QObject):
-    """One red line above the page while the mode is on, or after it took the PC with it."""
+    """One red line above the page while the mode is on, or after it took the PC with it.
+
+    v3.0.2: also the whole warning, with a way to say no, while a phone holds a key."""
 
     def __init__(self, win) -> None:
         super().__init__(win)
         self.win, self.t = win, win.t
         self.engine = win.live.engine
         self.dialog: Optional[BoomDialog] = None
+        self._told = ""                 # the key the system notification was about
         self.holder = QWidget(win)
         lay = QHBoxLayout(self.holder)
         lay.setContentsMargins(28, 8, 28, 0)
@@ -192,10 +197,10 @@ class BoomBar(QObject):
         self.text = QLabel("", self.card)
         self.text.setWordWrap(True)
         self.text.setTextFormat(Qt.TextFormat.PlainText)
-        self.text.setStyleSheet("color:white;font-weight:600")
         row.addWidget(self.text, 1)
         self.buttons: dict[str, PushButton] = {}
-        for key, icon, fn in (("boom_log_btn", FIF.DOCUMENT, lambda: show_path(win, self.engine.boom_last.path)),
+        for key, icon, fn in (("boom_defuse", FIF.CLOSE, lambda: win.live.post(self.engine.boom_defuse)),
+                              ("boom_log_btn", FIF.DOCUMENT, lambda: show_path(win, self.engine.boom_last.path)),
                               ("boom_seen", FIF.ACCEPT, lambda: win.live.post(self.engine.boom_seen)),
                               ("boom_stop", FIF.CLOSE, lambda: self.engine.boom_stop())):
             btn = self.buttons[key] = PushButton(icon, mnemonic_safe(plain(self.t(key))), self.card)
@@ -210,17 +215,31 @@ class BoomBar(QObject):
     def refresh(self) -> None:
         phase, last = self.engine.boom_phase, self.engine.boom_last
         crashed = not phase and last is not None and last.crashed and not last.noted
-        if phase:
+        waits = None if phase else self.engine.boom_phone_waits()
+        self.text.setStyleSheet("color:white;font-weight:%s" % ("800;font-size:17px" if waits else "600"))
+        if waits is not None:
+            self._phone(*waits)
+        elif phase:
             self.text.setText("💥 " + live_text(self.t, self.engine.boom_status()))
         elif crashed:
             self.text.setText("💥 " + self.engine.boom_report_text(last))
         self.buttons["boom_stop"].setVisible(bool(phase))
         self.buttons["boom_stop"].setEnabled(phase != "stopping")
+        self.buttons["boom_defuse"].setVisible(waits is not None)
         for key in ("boom_log_btn", "boom_seen"):
-            self.buttons[key].setVisible(crashed)
-        self.holder.setVisible(bool(phase) or crashed)
-        if bool(phase) != self._timer.isActive():
-            self._timer.start() if phase else self._timer.stop()
+            self.buttons[key].setVisible(crashed and waits is None)
+        self.holder.setVisible(bool(phase) or crashed or waits is not None)
+        live = bool(phase) or waits is not None
+        if live != self._timer.isActive():
+            self._timer.start() if live else self._timer.stop()
+
+    def _phone(self, name: str, left: float, token: str) -> None:
+        t, warning = self.t, self.engine.boom_warning(self.engine.boom_status())
+        armed = t("boom_phone_armed", name=name)
+        self.text.setText(f"💥 {warning}\n{armed} " + (t("boom_phone_open") if left <= 0 else t("boom_phone_left", time=clock(left + 0.999))))
+        if token != self._told:
+            self._told = token          # the window may be hidden: say it once where it is seen
+            self.win.background.system_note("💥 " + t("boom_name"), f"{armed}\n{warning}", instead=False)
 
     def open(self) -> BoomDialog:
         if self.dialog is None or self.dialog.closed:

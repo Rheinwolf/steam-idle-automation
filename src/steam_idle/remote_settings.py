@@ -28,7 +28,8 @@ ADMIN_GROUPS = frozenset({"account", "accounts", "remote", "push", "outlets", "p
 ADMIN_KEYS = frozenset({"chat_on", "chat_read_only", "chat_road", "steam_path", "rgb_host", "rgb_port", "ach_guide_custom"})
 # Would cut the phone off, or asks in the window about data that would be lost.
 PC_ONLY = frozenset({"remote_enabled", "remote_port", "remote_tls", "remote_relay_url", "cli_enabled",
-                     "inventory_log_keep", "inventory_log_own_days"})
+                     "inventory_log_keep", "inventory_log_own_days",
+                     "boom_phone"})     # v3.0.2: or an admin phone would give itself the permission
 HIDDEN = frozenset({"push_topic"})      # stored as text, but whoever knows it reads the messages
 ROAD_KEYS = frozenset({"remote_relay_actions", "remote_relay_admin"})
 TEXT_MAX = 2000                         # a longer list is edited on the PC
