@@ -597,6 +597,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (2.6.5) |
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (2.6.5) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (2.6.5) |
+| `fc_by` | `total` | Mit Freunden vergleichen – Die Plätze zählen: `total` = alle Stunden / `recent` = die letzten zwei Wochen (3.1.2) |
+| `fc_view` | `friends` | Mit Freunden vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (3.1.2) |
+| `fc_open` | an | Mit Freunden vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (3.1.2) |
+| `fc_free` | an | Mit Freunden vergleichen – Gespielte Gratis-Spiele mitzählen (3.1.2) |
+| `fc_private` | an | Mit Freunden vergleichen – Auch Freunde ohne sichtbare Stunden zeigen (3.1.2) |
+| `fc_played` | aus | Mit Freunden vergleichen – Nur Spiele, die beide gespielt haben (3.1.2) |
+| `fc_min_hours` | 0 | Mit Freunden vergleichen – Spiele: erst ab so vielen Stunden (0 = alle) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Mit Freunden vergleichen – Diese Spiele auslassen (AppIDs) (3.1.2) |
+| `fc_most` | 0 | Mit Freunden vergleichen – Höchstens so viele Freunde auf einmal (0 = alle) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Mit Freunden vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Mit Freunden vergleichen – Stunden von Freunden gelten so viele Stunden als aktuell [1–720] (3.1.2) |
+| `fc_hidden` | [] | Mit Freunden vergleichen – Diese Person nie fragen (3.1.2) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (2.6.6) |
 | `boom_what` | `idle` | Selbstzerstörungsmodus – Art der Selbstzerstörung. „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen. `idle` = Die ganze Bibliothek im Idle / `real` = Alle installierten Spiele in echt / `both` = Beides: Installierte in echt, der Rest im Idle (3.0.2) |
 | `boom_phone` | off | Selbstzerstörungsmodus – Handys dürfen diesen Modus starten. Aus (empfohlen): Kein Handy kann ihn starten, auch kein Admin-Handy. Stoppen geht immer. Diesen Schalter kann man nur hier am PC ändern. (3.0.2) |

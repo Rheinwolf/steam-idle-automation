@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Nowość – Porównaj swój czas gry ze znajomymi ze Steam
+- Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
+- **Trzy widoki:** „Znajomi” układa wszystkich według godzin, z twoim miejscem oraz osobami tuż przed tobą i za tobą. „Jeden znajomy” zestawia cię z jedną osobą, gra po grze. „Gra po grze” pokazuje twoje miejsce wśród wszystkich znajomych, którzy mają tę samą grę.
+- **Ta sama reguła dla wszystkich:** twoje godziny są pobierane tak samo jak godziny znajomych, więc nikt nie ma forów. Dopóki gry działają, twoje godziny na liście rosną.
+- **Gdzie to znaleźć:** przycisk „Porównaj ze znajomymi” na stronie *Statystyki*. Aplikacja pyta o znajomych po kolei, najwyżej raz dziennie, chyba że chcesz wcześniej. Pojedyncze osoby i gry można pominąć.
+
 ## [3.1.1] – 2026-12-27
 
 ### Nowość – Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon

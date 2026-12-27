@@ -397,6 +397,7 @@ class MainWindow(FluentWindow):
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
+        self.friend_desk = None      # reads the hours of the friends (friends_dialog)
         self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)

@@ -150,6 +150,13 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Niets geschat:** Steam telt van 1 januari tot en met 14 december op al je apparaten, de app alleen wat hij op deze pc heeft gestart. Dat staat ook op de pagina. Geeft Steam geen cijfers, dan staat er waarom, en een knop opent de Replay op de pagina van Steam.
 - **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
 
+## 👥 Vergelijken met vrienden (3.1.2)
+Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
+
+- **Drie weergaven:** “Vrienden” sorteert iedereen op uren, met jouw plaats en wie er vlak voor en achter je staat. “Eén vriend” zet je naast één persoon, spel voor spel. “Spel voor spel” toont jouw plaats onder alle vrienden die hetzelfde spel hebben.
+- **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
+- **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
+
 ## 🔎 Store zoeken (1.4.9)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

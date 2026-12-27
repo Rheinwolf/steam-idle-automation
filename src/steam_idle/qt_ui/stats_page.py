@@ -23,6 +23,7 @@ from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
 from .cost_view import CostCard
 from .extras_view import UnlockHistory, open_quickest
+from .friends_dialog import open_friends
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
 from .review_dialog import open_review, reminder
@@ -156,6 +157,9 @@ class StatsPage(ScrollArea):
         self.fast_btn = PushButton(FIF.CERTIFICATE, mnemonic_safe(plain(t("xt_fast_btn"))), body)
         self.fast_btn.clicked.connect(lambda: open_quickest(self.win))
         top.addWidget(self.fast_btn)
+        self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
+        self.friends_btn.clicked.connect(lambda: open_friends(self.win))
+        top.addWidget(self.friends_btn)
         top.addWidget(refresh)
         top.addWidget(self.price_btn)
         root.addLayout(top)

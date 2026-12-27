@@ -27,6 +27,7 @@
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam 市集: Steam 市集的每件物品，帶價格和上架數量。重新整理會重新走一遍市集，不刪除任何東西。 |
 | `market_history.db` (2.4.4) | 市場的價格歷史: Steam 市場上每件物品過去的價格，儲存在單獨的檔案中（market_history.db）。重新整理會繼續載入缺少的部分。 |
 | `card_swaps` / `steam_cache.db` (2.6.5) | 你的好友清單，以及你比較過的使用者的交換卡片。 |
+| `friend_hours` / `steam_cache.db` (3.1.2) | 你的好友名單以及好友在各自遊戲中的時數，僅限 Steam 對所有人公開的內容。 |
 | `market_watch.json` (2.6.1) | 關注清單 / 價格提醒 |
 | `own_games.json` (1.7.2) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |

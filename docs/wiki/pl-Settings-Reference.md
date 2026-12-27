@@ -597,6 +597,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (2.6.5) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (2.6.5) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (2.6.5) |
+| `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (3.1.2) |
+| `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (3.1.2) |
+| `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (3.1.2) |
+| `fc_free` | wł. | Porównaj ze znajomymi – Licz darmowe gry, w które grano (3.1.2) |
+| `fc_private` | wł. | Porównaj ze znajomymi – Pokazuj też znajomych bez widocznych godzin (3.1.2) |
+| `fc_played` | wył. | Porównaj ze znajomymi – Tylko gry, w które grały obie osoby (3.1.2) |
+| `fc_min_hours` | 0 | Porównaj ze znajomymi – Gry: dopiero od tylu godzin (0 = wszystkie) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Porównaj ze znajomymi – Pomijaj te gry (AppID) (3.1.2) |
+| `fc_most` | 0 | Porównaj ze znajomymi – Najwyżej tylu znajomych naraz (0 = wszyscy) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Porównaj ze znajomymi – Przerwa między pytaniami (sekundy) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Porównaj ze znajomymi – Godziny znajomych są aktualne przez tyle godzin [1–720] (3.1.2) |
+| `fc_hidden` | [] | Porównaj ze znajomymi – Nigdy nie pytaj tej osoby (3.1.2) |
 | `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (2.6.6) |
 | `boom_what` | `idle` | Tryb samozniszczenia – Rodzaj samozniszczenia. „Naprawdę” oznacza: Steam uruchamia grę, jakbyś kliknął Graj. Programy, narzędzia, gry wymagające aktualizacji i wszystko, co wykluczają zabezpieczenia, nie biorą udziału. Gry z innym launcherem być może trzeba zamknąć samemu. `idle` = Cała biblioteka w idle / `real` = Wszystkie zainstalowane gry, naprawdę / `both` = Oba: zainstalowane naprawdę, reszta w idle (3.0.2) |
 | `boom_phone` | off | Tryb samozniszczenia – Telefony mogą uruchamiać ten tryb. Wyłączone (zalecane): żaden telefon go nie uruchomi, nawet telefon administratora. Zatrzymanie działa zawsze. Zmienisz to tylko tutaj, na komputerze. (3.0.2) |

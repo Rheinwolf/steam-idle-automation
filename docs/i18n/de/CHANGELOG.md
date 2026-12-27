@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Neu – Deine Spielzeit mit der deiner Steam-Freunde vergleichen
+- Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC.
+- **Drei Ansichten:** „Freunde“ sortiert alle nach Stunden, mit deinem Platz und den Leuten direkt vor und hinter dir. „Ein Freund“ stellt dich Spiel für Spiel neben eine Person. „Spiel für Spiel“ zeigt deinen Platz unter allen Freunden, die dasselbe Spiel besitzen.
+- **Gleiches Maß für alle:** Deine eigenen Stunden werden genauso abgefragt wie die deiner Freunde, niemand bekommt einen Vorsprung geschenkt. Solange Spiele laufen, wachsen deine Stunden in der Liste mit.
+- **Wo du es findest:** Knopf „Mit Freunden vergleichen“ auf der Seite *Statistik*. Die App fragt einen Freund nach dem anderen ab, höchstens einmal am Tag, außer du willst es früher. Einzelne Leute und einzelne Spiele lassen sich ausnehmen.
+
 ## [3.1.1] – 2026-12-27
 
 ### Neu – Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App

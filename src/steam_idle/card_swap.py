@@ -144,8 +144,8 @@ class FriendClient:
     def __init__(self, key: str, opener: Optional[Callable[..., Any]] = None) -> None:
         self._key, self._open = key.strip(), opener or urllib.request.urlopen
 
-    def _get(self, method: str, **query: str) -> Any:
-        url = API + method + "?" + urllib.parse.urlencode({"key": self._key, **query})
+    def _get(self, method: str, service: str = API, **query: str) -> Any:
+        url = service + method + "?" + urllib.parse.urlencode({"key": self._key, **query})
         try:
             with self._open(urllib.request.Request(url, headers={"User-Agent": "SteamIdleAutomation"}), timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8", errors="replace"))
@@ -158,17 +158,21 @@ class FriendClient:
         except ValueError:
             raise mk.MarketError("unknown") from None
 
+    def players(self, ids: Iterable[str]) -> list[Mapping[str, Any]]:
+        """What Steam shows of these profiles to everybody."""
+        wanted = list(ids)
+        return [p for start in range(0, len(wanted), 100) for p in _rows(
+            self._get("GetPlayerSummaries/v2/", steamids=",".join(wanted[start:start + 100])), "response", "players")]
+
     def names(self, ids: Iterable[str]) -> dict[str, str]:
-        wanted, out = list(ids), {}
-        for start in range(0, len(wanted), 100):
-            data = self._get("GetPlayerSummaries/v2/", steamids=",".join(wanted[start:start + 100]))
-            for p in _rows(data, "response", "players"):
-                out[str(p.get("steamid"))] = str(p.get("personaname") or "")
-        return out
+        return {str(p.get("steamid")): str(p.get("personaname") or "") for p in self.players(ids)}
+
+    def friend_ids(self, steam_id: str) -> list[str]:
+        data = self._get("GetFriendList/v1/", steamid=steam_id, relationship="friend")
+        return [i for p in _rows(data, "friendslist", "friends") if valid_id(i := str(p.get("steamid")))]
 
     def friends(self, steam_id: str) -> list[Person]:
-        data = self._get("GetFriendList/v1/", steamid=steam_id, relationship="friend")
-        ids = [i for p in _rows(data, "friendslist", "friends") if valid_id(i := str(p.get("steamid")))]
+        ids = self.friend_ids(steam_id)
         names = self.names(ids)
         return [Person(i, names.get(i, "")) for i in ids]
 

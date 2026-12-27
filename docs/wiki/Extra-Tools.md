@@ -150,6 +150,13 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Nothing estimated:** Steam counts from 1 January to 14 December on all your devices, the app only what it started on this PC. The page says so. If Steam gives no numbers, it tells you why, and a button opens the Replay on Steam's own page.
 - **Honest note:** Reading was tested with real public Replays. A private Replay needs your Steam sign-in or your Web API key; that has only been tested with a simulated Steam so far.
 
+## 👥 Compare with friends (3.1.2)
+Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC.
+
+- **Three views:** “Friends” lists everybody by hours, with your place and who is right ahead of and behind you. “One friend” puts you next to one person, game by game. “Game by game” shows your place among all friends who own the same game.
+- **The same rule for everybody:** your own hours are asked the same way as those of your friends, so nobody gets a head start. While games run, your hours keep growing in the list.
+- **Where to find it:** the button “Compare with friends” on the page *Statistics*. The app asks for one friend after the other, once a day at most unless you want it sooner. Single people can be left out, single games as well.
+
 ## 🔎 Store search (1.4.9)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

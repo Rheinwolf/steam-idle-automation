@@ -27,6 +27,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
 | `market_history.db` (2.4.4) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Your friend list and the trading cards of the people you compared with. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | Your friend list and the hours of your friends in their games, as Steam shows them to everybody. |
 | `market_watch.json` (2.6.1) | Watch list / Price alarm |
 | `own_games.json` (1.7.2) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |

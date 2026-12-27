@@ -503,6 +503,7 @@ steam-idle serve playtime
 | 3.0.9 | Idle'ın elektrik maliyeti | ✅ |
 | 3.1.0 | Android: ana ekran için widget | ✅ |
 | 3.1.1 | Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar | ✅ |
+| 3.1.2 | Oyun süreni Steam arkadaşlarınınkiyle karşılaştır | ✅ |
 
 ## Topluluk
 

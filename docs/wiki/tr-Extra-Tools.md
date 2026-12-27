@@ -150,6 +150,13 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Tahmin yok:** Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar, uygulama yalnızca bu bilgisayarda başlattıklarını. Sayfada bu yazar. Steam sayı vermezse nedeni görünür ve bir düğme Replay’i Steam’in sayfasında açar.
 - **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
 
+## 👥 Arkadaşlarla karşılaştır (3.1.2)
+Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
+
+- **Üç görünüm:** “Arkadaşlar” herkesi saatlere göre sıralar; senin sıranı ve hemen önündekiyle arkandakini gösterir. “Bir arkadaş” seni tek bir kişiyle oyun oyun yan yana koyar. “Oyun oyun” aynı oyuna sahip tüm arkadaşların arasındaki sıranı gösterir.
+- **Herkes için aynı kural:** kendi saatlerin de arkadaşlarınınkiyle aynı şekilde sorulur, kimse önde başlamaz. Oyunlar çalıştıkça listedeki saatlerin artmaya devam eder.
+- **Nerede:** *İstatistikler* sayfasındaki “Arkadaşlarla karşılaştır” düğmesi. Uygulama arkadaşları tek tek sorar; sen daha erken istemedikçe günde en fazla bir kez. Tek tek kişiler ve oyunlar dışarıda bırakılabilir.
+
 ## 🔎 Mağaza araması (1.4.9)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

@@ -597,6 +597,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_hours` | 12 | Cambiar cromos – Los cromos de amigos valen como actuales tantas horas (2.6.5) |
 | `swap_people` | [] | Cambiar cromos – Añadir persona (2.6.5) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (2.6.5) |
+| `fc_by` | `total` | Comparar con amigos – Los puestos cuentan: `total` = todas las horas / `recent` = las dos últimas semanas (3.1.2) |
+| `fc_view` | `friends` | Comparar con amigos – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (3.1.2) |
+| `fc_open` | sí | Comparar con amigos – Leer lo que esté anticuado al abrir la página (3.1.2) |
+| `fc_free` | sí | Comparar con amigos – Contar los juegos gratuitos jugados (3.1.2) |
+| `fc_private` | sí | Comparar con amigos – Mostrar también amigos sin horas visibles (3.1.2) |
+| `fc_played` | no | Comparar con amigos – Solo juegos que ambos han jugado (3.1.2) |
+| `fc_min_hours` | 0 | Comparar con amigos – Juegos: solo a partir de estas horas (0 = todos) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Comparar con amigos – Omitir estos juegos (AppID) (3.1.2) |
+| `fc_most` | 0 | Comparar con amigos – Como máximo estos amigos de una vez (0 = todos) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Comparar con amigos – Pausa entre dos preguntas (segundos) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Comparar con amigos – Las horas de los amigos valen como actuales durante estas horas [1–720] (3.1.2) |
+| `fc_hidden` | [] | Comparar con amigos – No preguntar nunca a esta persona (3.1.2) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (2.6.6) |
 | `boom_what` | `idle` | Modo autodestrucción – Tipo de autodestrucción. «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú. `idle` = Toda la biblioteca en idle / `real` = Todos los juegos instalados, de verdad / `both` = Ambos: los instalados de verdad, el resto en idle (3.0.2) |
 | `boom_phone` | off | Modo autodestrucción – Los móviles pueden iniciar este modo. Desactivado (recomendado): ningún móvil puede iniciarlo, ni siquiera uno de administrador. Parar siempre funciona. Solo se cambia aquí, en el PC. (3.0.2) |

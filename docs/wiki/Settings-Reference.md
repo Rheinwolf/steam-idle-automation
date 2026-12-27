@@ -597,6 +597,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (2.6.5) |
 | `swap_people` | [] | Swap cards – Add person (2.6.5) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (2.6.5) |
+| `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (3.1.2) |
+| `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.1.2) |
+| `fc_open` | on | Compare with friends – Read what is too old when the page opens (3.1.2) |
+| `fc_free` | on | Compare with friends – Count free games that were played (3.1.2) |
+| `fc_private` | on | Compare with friends – Also list friends without visible hours (3.1.2) |
+| `fc_played` | off | Compare with friends – Only games both have played (3.1.2) |
+| `fc_min_hours` | 0 | Compare with friends – Games: only from so many hours (0 = all) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Compare with friends – Skip these games (AppIDs) (3.1.2) |
+| `fc_most` | 0 | Compare with friends – At most this many friends in one go (0 = all) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (3.1.2) |
+| `fc_hidden` | [] | Compare with friends – Never ask this person (3.1.2) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (2.6.6) |
 | `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (3.0.2) |
 | `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (3.0.2) |

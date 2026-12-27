@@ -34,7 +34,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1171,6 +1171,19 @@ class Settings:
     swap_only: bool = False
     swap_people: list[dict] = field(default_factory=list)
     swap_hidden: list[str] = field(default_factory=list)
+    # v3.1.2 playtime compared with friends (see friend_hours.py)
+    fc_by: str = "total"                   # places by: total | recent (last two weeks)
+    fc_view: str = "friends"               # opens with: friends | together | games
+    fc_open: bool = True                   # opening the page reads what is too old
+    fc_free: bool = True                   # free games that were played count too
+    fc_private: bool = True                # also list friends whose hours Steam does not show
+    fc_played: bool = False                # only games both have played
+    fc_min_hours: int = 0                  # games from so many hours, 0-10000
+    fc_skip_games: str = ""                # AppIDs that never count
+    fc_most: int = 0                       # friends read in one go, 0-2000, 0 = all
+    fc_pause: int = 1                      # seconds between two friends, 0-60
+    fc_hours: int = 24                     # their hours count this long, 1-720
+    fc_hidden: list[str] = field(default_factory=list)     # SteamIDs that are never asked
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)
@@ -1966,8 +1979,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_swap, inventory
-    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings)).items():
+    from . import card_swap, friend_hours, inventory
+    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

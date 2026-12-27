@@ -150,6 +150,13 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Nic nie jest szacowane:** Steam liczy od 1 stycznia do 14 grudnia na wszystkich twoich urządzeniach, aplikacja tylko to, co uruchomiła na tym komputerze. Strona o tym mówi. Jeśli Steam nie poda liczb, zobaczysz dlaczego, a przycisk otworzy Replay na stronie Steam.
 - **Uczciwa uwaga:** odczyt sprawdzono na prawdziwych publicznych Replay. Prywatny Replay wymaga logowania do Steam lub klucza Web API; to sprawdzono dotąd tylko na symulowanym Steam.
 
+## 👥 Porównaj ze znajomymi (3.1.2)
+Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
+
+- **Trzy widoki:** „Znajomi” układa wszystkich według godzin, z twoim miejscem oraz osobami tuż przed tobą i za tobą. „Jeden znajomy” zestawia cię z jedną osobą, gra po grze. „Gra po grze” pokazuje twoje miejsce wśród wszystkich znajomych, którzy mają tę samą grę.
+- **Ta sama reguła dla wszystkich:** twoje godziny są pobierane tak samo jak godziny znajomych, więc nikt nie ma forów. Dopóki gry działają, twoje godziny na liście rosną.
+- **Gdzie to znaleźć:** przycisk „Porównaj ze znajomymi” na stronie *Statystyki*. Aplikacja pyta o znajomych po kolei, najwyżej raz dziennie, chyba że chcesz wcześniej. Pojedyncze osoby i gry można pominąć.
+
 ## 🔎 Wyszukiwarka sklepu (1.4.9)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

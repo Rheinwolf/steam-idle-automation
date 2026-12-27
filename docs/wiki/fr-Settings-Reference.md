@@ -597,6 +597,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (2.6.5) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (2.6.5) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (2.6.5) |
+| `fc_by` | `total` | Comparer avec les amis – Les places comptent: `total` = toutes les heures / `recent` = les deux dernières semaines (3.1.2) |
+| `fc_view` | `friends` | Comparer avec les amis – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (3.1.2) |
+| `fc_open` | activé | Comparer avec les amis – Lire ce qui est trop ancien à l'ouverture de la page (3.1.2) |
+| `fc_free` | activé | Comparer avec les amis – Compter les jeux gratuits joués (3.1.2) |
+| `fc_private` | activé | Comparer avec les amis – Afficher aussi les amis sans heures visibles (3.1.2) |
+| `fc_played` | désactivé | Comparer avec les amis – Seulement les jeux joués par les deux (3.1.2) |
+| `fc_min_hours` | 0 | Comparer avec les amis – Jeux : seulement à partir de ce nombre d'heures (0 = tous) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Comparer avec les amis – Ignorer ces jeux (AppID) (3.1.2) |
+| `fc_most` | 0 | Comparer avec les amis – Au plus ce nombre d'amis à la fois (0 = tous) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Comparer avec les amis – Pause entre deux questions (secondes) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Comparer avec les amis – Les heures des amis restent valables ce nombre d'heures [1–720] (3.1.2) |
+| `fc_hidden` | [] | Comparer avec les amis – Ne jamais demander à cette personne (3.1.2) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (2.6.6) |
 | `boom_what` | `idle` | Mode autodestruction – Type d'autodestruction. « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main. `idle` = Toute la bibliothèque en idle / `real` = Tous les jeux installés, pour de vrai / `both` = Les deux : installés pour de vrai, le reste en idle (3.0.2) |
 | `boom_phone` | off | Mode autodestruction – Les téléphones peuvent lancer ce mode. Désactivé (recommandé) : aucun téléphone ne peut le lancer, pas même un téléphone admin. L'arrêt marche toujours. Ce réglage ne se change qu'ici, sur le PC. (3.0.2) |

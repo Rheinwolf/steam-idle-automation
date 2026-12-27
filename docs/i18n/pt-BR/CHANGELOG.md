@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Novo – Compare seu tempo de jogo com o dos seus amigos do Steam
+- Seu tempo de jogo ao lado do tempo dos seus amigos do Steam: todas as horas, as últimas duas semanas e cada jogo em comum. O app só vê o que o Steam mostra a todos; perfis fechados aparecem como privados. O que ele lê fica neste PC.
+- **Três visões:** “Amigos” ordena todos por horas, com sua posição e quem está logo à frente e atrás de você. “Um amigo” coloca você ao lado de uma pessoa, jogo a jogo. “Jogo a jogo” mostra sua posição entre todos os amigos que têm o mesmo jogo.
+- **A mesma regra para todos:** suas próprias horas são consultadas do mesmo jeito que as dos seus amigos, então ninguém sai na frente. Enquanto jogos estão rodando, suas horas continuam crescendo na lista.
+- **Onde fica:** o botão “Comparar com amigos” na página *Estatísticas*. O app consulta um amigo após o outro, no máximo uma vez por dia, a não ser que você queira antes. Dá para deixar de fora pessoas e jogos específicos.
+
 ## [3.1.1] – 2026-12-27
 
 ### Novo – Diga ao seu PC o que fazer: comandos de voz no app do celular

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Novità – Confronta il tuo tempo di gioco con quello dei tuoi amici di Steam
+- Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC.
+- **Tre viste:** «Amici» ordina tutti per ore, con il tuo posto e chi è subito davanti e dietro di te. «Un amico» ti mette accanto a una persona, gioco per gioco. «Gioco per gioco» mostra il tuo posto tra tutti gli amici che possiedono lo stesso gioco.
+- **La stessa regola per tutti:** le tue ore vengono chieste nello stesso modo di quelle dei tuoi amici, così nessuno parte in vantaggio. Mentre i giochi sono in esecuzione, le tue ore continuano a crescere nell'elenco.
+- **Dove si trova:** il pulsante «Confronta con gli amici» nella pagina *Statistiche*. L'app interroga un amico dopo l'altro, al massimo una volta al giorno, a meno che tu non lo voglia prima. Si possono escludere singole persone e singoli giochi.
+
 ## [3.1.1] – 2026-12-27
 
 ### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono

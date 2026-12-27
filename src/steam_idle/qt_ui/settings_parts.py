@@ -41,6 +41,7 @@ from .part_cache import CachePlace, CacheTable
 from .part_chat import ChatPart, ChatSyncPart
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
+from .part_friends import FriendHours
 from .part_giveaways import Giveaways
 from .milestone_dialog import Milestones
 from .part_releases import Releases
@@ -594,7 +595,7 @@ PARTS: dict[str, type[Part]] = {
     "autostart": Autostart, "setup_guide": SetupGuide, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": PairPart, "remote_code": CodePart, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "giveaways": Giveaways, "releases": Releases, "milestones": Milestones, "tripwire": Tripwire, "net": Net, "net_history": NetHistoryPart, "net_ip": NetAddresses, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "friends": FriendHours, "giveaways": Giveaways, "releases": Releases, "milestones": Milestones, "tripwire": Tripwire, "net": Net, "net_history": NetHistoryPart, "net_ip": NetAddresses, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
     "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "chat_sync": ChatSyncPart, "relay": RelayPart, "relay_tools": RelayTools, "tailscale": TailscalePart,
     **OUTLET_PARTS,
 }

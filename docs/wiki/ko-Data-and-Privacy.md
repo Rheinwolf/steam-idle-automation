@@ -27,6 +27,7 @@
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam 장터: Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터를 다시 훑으며 아무것도 삭제하지 않습니다. |
 | `market_history.db` (2.4.4) | 시장의 가격 기록: Steam 시장의 모든 아이템이 예전에 얼마였는지, 별도 파일(market_history.db)에 보관합니다. 새로 고치면 없는 것을 이어서 불러옵니다. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | 내 친구 목록과 비교한 사람들의 트레이딩 카드. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | 친구 목록과 친구들의 게임별 시간입니다. Steam이 모두에게 공개하는 내용만 담깁니다. |
 | `market_watch.json` (2.6.1) | 관심 목록 / 가격 알림 |
 | `own_games.json` (1.7.2) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |

@@ -27,6 +27,7 @@
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam 市场: Steam 市场的每件物品，带价格和出售数量。刷新会重新走一遍市场，不删除任何东西。 |
 | `market_history.db` (2.4.4) | 市场的价格历史: Steam 市场上每件物品过去的价格，保存在单独的文件中（market_history.db）。刷新会继续加载缺少的部分。 |
 | `card_swaps` / `steam_cache.db` (2.6.5) | 你的好友列表，以及你比较过的用户的集换式卡牌。 |
+| `friend_hours` / `steam_cache.db` (3.1.2) | 你的好友列表以及好友在各自游戏中的时长，仅限 Steam 对所有人公开的内容。 |
 | `market_watch.json` (2.6.1) | 关注列表 / 价格提醒 |
 | `own_games.json` (1.7.2) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |

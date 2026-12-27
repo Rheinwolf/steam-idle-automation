@@ -150,6 +150,13 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Nada estimado:** a Steam conta de 1º de janeiro a 14 de dezembro em todos os seus dispositivos, o app só o que ele iniciou neste PC. A página diz isso. Se a Steam não der números, ela explica por quê, e um botão abre o Replay na página da Steam.
 - **Nota sincera:** a leitura foi testada com Replays públicos reais. Um Replay privado precisa do seu login na Steam ou da sua chave Web API; isso só foi testado com uma Steam simulada até agora.
 
+## 👥 Comparar com amigos (3.1.2)
+Seu tempo de jogo ao lado do tempo dos seus amigos do Steam: todas as horas, as últimas duas semanas e cada jogo em comum. O app só vê o que o Steam mostra a todos; perfis fechados aparecem como privados. O que ele lê fica neste PC.
+
+- **Três visões:** “Amigos” ordena todos por horas, com sua posição e quem está logo à frente e atrás de você. “Um amigo” coloca você ao lado de uma pessoa, jogo a jogo. “Jogo a jogo” mostra sua posição entre todos os amigos que têm o mesmo jogo.
+- **A mesma regra para todos:** suas próprias horas são consultadas do mesmo jeito que as dos seus amigos, então ninguém sai na frente. Enquanto jogos estão rodando, suas horas continuam crescendo na lista.
+- **Onde fica:** o botão “Comparar com amigos” na página *Estatísticas*. O app consulta um amigo após o outro, no máximo uma vez por dia, a não ser que você queira antes. Dá para deixar de fora pessoas e jogos específicos.
+
 ## 🔎 Busca na loja (1.4.9)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
 

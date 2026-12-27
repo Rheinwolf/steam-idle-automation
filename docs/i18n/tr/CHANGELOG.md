@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.1.2] – 2026-12-27
+
+### Yeni – Oyun süreni Steam arkadaşlarınınkiyle karşılaştır
+- Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
+- **Üç görünüm:** “Arkadaşlar” herkesi saatlere göre sıralar; senin sıranı ve hemen önündekiyle arkandakini gösterir. “Bir arkadaş” seni tek bir kişiyle oyun oyun yan yana koyar. “Oyun oyun” aynı oyuna sahip tüm arkadaşların arasındaki sıranı gösterir.
+- **Herkes için aynı kural:** kendi saatlerin de arkadaşlarınınkiyle aynı şekilde sorulur, kimse önde başlamaz. Oyunlar çalıştıkça listedeki saatlerin artmaya devam eder.
+- **Nerede:** *İstatistikler* sayfasındaki “Arkadaşlarla karşılaştır” düğmesi. Uygulama arkadaşları tek tek sorar; sen daha erken istemedikçe günde en fazla bir kez. Tek tek kişiler ve oyunlar dışarıda bırakılabilir.
+
 ## [3.1.1] – 2026-12-27
 
 ### Yeni – Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar

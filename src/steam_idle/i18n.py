@@ -3558,6 +3558,12 @@ from .i18n_giveaways import TEXTS as _GIVEAWAY_TEXTS  # noqa: E402
 for _lang, _texts in _GIVEAWAY_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.1.2: playtime compared with friends, also in its own file (all 17 languages)
+from .i18n_friend_hours import TEXTS as _FRIEND_HOURS_TEXTS  # noqa: E402
+
+for _lang, _texts in _FRIEND_HOURS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.8.1: the release calendar of the wishlist, also in its own file (all 17 languages)
 from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 

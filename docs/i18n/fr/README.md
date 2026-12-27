@@ -503,6 +503,7 @@ steam-idle serve playtime
 | 3.0.9 | Ce que l'idle coûte en électricité | ✅ |
 | 3.1.0 | Android : un widget pour l'écran d'accueil | ✅ |
 | 3.1.1 | Dites à votre PC quoi faire : commandes vocales dans l'app mobile | ✅ |
+| 3.1.2 | Comparer votre temps de jeu avec celui de vos amis Steam | ✅ |
 
 ## Communauté
 

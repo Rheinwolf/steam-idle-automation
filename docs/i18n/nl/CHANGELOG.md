@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Nieuw – Je speeltijd vergelijken met die van je Steam-vrienden
+- Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
+- **Drie weergaven:** “Vrienden” sorteert iedereen op uren, met jouw plaats en wie er vlak voor en achter je staat. “Eén vriend” zet je naast één persoon, spel voor spel. “Spel voor spel” toont jouw plaats onder alle vrienden die hetzelfde spel hebben.
+- **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
+- **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
+
 ## [3.1.1] – 2026-12-27
 
 ### Nieuw – Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app

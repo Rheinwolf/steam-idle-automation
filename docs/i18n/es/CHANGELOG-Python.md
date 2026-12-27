@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.2] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
+
 ## [3.1.1] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

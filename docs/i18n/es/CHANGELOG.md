@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.1.2] – 2026-12-27
+
+### Nuevo – Compara tu tiempo de juego con el de tus amigos de Steam
+- Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC.
+- **Tres vistas:** «Amigos» ordena a todos por horas, con tu puesto y quién va justo delante y detrás de ti. «Un amigo» te pone junto a una persona, juego por juego. «Juego por juego» muestra tu puesto entre todos los amigos que tienen el mismo juego.
+- **La misma regla para todos:** tus propias horas se consultan igual que las de tus amigos, así nadie parte con ventaja. Mientras hay juegos en marcha, tus horas siguen creciendo en la lista.
+- **Dónde está:** el botón «Comparar con amigos» de la página *Estadísticas*. La aplicación consulta a un amigo tras otro, como mucho una vez al día salvo que lo quieras antes. Se pueden excluir personas y juegos concretos.
+
 ## [3.1.1] – 2026-12-27
 
 ### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil

@@ -507,6 +507,7 @@ steam-idle serve playtime
 | 3.0.9 | Was das Idlen an Strom kostet | ✅ |
 | 3.1.0 | Android: Widget für den Startbildschirm | ✅ |
 | 3.1.1 | Sag deinem PC, was er tun soll: Sprachbefehle in der Handy-App | ✅ |
+| 3.1.2 | Deine Spielzeit mit der deiner Steam-Freunde vergleichen | ✅ |
 
 ## Community
 

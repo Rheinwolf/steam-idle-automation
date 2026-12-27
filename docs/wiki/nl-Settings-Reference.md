@@ -597,6 +597,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (2.6.5) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (2.6.5) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (2.6.5) |
+| `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (3.1.2) |
+| `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (3.1.2) |
+| `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (3.1.2) |
+| `fc_free` | aan | Vergelijken met vrienden – Gespeelde gratis spellen meetellen (3.1.2) |
+| `fc_private` | aan | Vergelijken met vrienden – Ook vrienden zonder zichtbare uren tonen (3.1.2) |
+| `fc_played` | uit | Vergelijken met vrienden – Alleen spellen die beiden hebben gespeeld (3.1.2) |
+| `fc_min_hours` | 0 | Vergelijken met vrienden – Spellen: pas vanaf zoveel uren (0 = alle) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Vergelijken met vrienden – Deze spellen overslaan (AppID's) (3.1.2) |
+| `fc_most` | 0 | Vergelijken met vrienden – Hoogstens zoveel vrienden per keer (0 = alle) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (3.1.2) |
+| `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (3.1.2) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (2.6.6) |
 | `boom_what` | `idle` | Zelfvernietigingsmodus – Soort zelfvernietiging. "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten. `idle` = De hele bibliotheek in idle / `real` = Alle geïnstalleerde games, echt / `both` = Allebei: geïnstalleerde echt, de rest in idle (3.0.2) |
 | `boom_phone` | off | Zelfvernietigingsmodus – Telefoons mogen deze modus starten. Uit (aanbevolen): geen enkele telefoon kan hem starten, ook geen beheerderstelefoon. Stoppen werkt altijd. Alleen hier op de pc te wijzigen. (3.0.2) |

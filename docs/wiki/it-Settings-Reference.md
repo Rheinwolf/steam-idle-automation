@@ -597,6 +597,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (2.6.5) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (2.6.5) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (2.6.5) |
+| `fc_by` | `total` | Confronta con gli amici – I posti contano: `total` = tutte le ore / `recent` = le ultime due settimane (3.1.2) |
+| `fc_view` | `friends` | Confronta con gli amici – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (3.1.2) |
+| `fc_open` | sì | Confronta con gli amici – All'apertura della pagina leggi ciò che è troppo vecchio (3.1.2) |
+| `fc_free` | sì | Confronta con gli amici – Conta i giochi gratuiti giocati (3.1.2) |
+| `fc_private` | sì | Confronta con gli amici – Mostra anche gli amici senza ore visibili (3.1.2) |
+| `fc_played` | no | Confronta con gli amici – Solo giochi giocati da entrambi (3.1.2) |
+| `fc_min_hours` | 0 | Confronta con gli amici – Giochi: solo da queste ore in su (0 = tutti) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Confronta con gli amici – Salta questi giochi (AppID) (3.1.2) |
+| `fc_most` | 0 | Confronta con gli amici – Al massimo questi amici alla volta (0 = tutti) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Confronta con gli amici – Pausa tra due domande (secondi) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Confronta con gli amici – Le ore degli amici valgono come attuali per queste ore [1–720] (3.1.2) |
+| `fc_hidden` | [] | Confronta con gli amici – Non chiedere mai a questa persona (3.1.2) |
 | `boom_timer_seconds` | 120 | Modalità autodistruzione – Timer di sicurezza (secondi, almeno 120) (2.6.6) |
 | `boom_what` | `idle` | Modalità autodistruzione – Tipo di autodistruzione. "Davvero" significa: Steam avvia il gioco come se avessi cliccato Gioca. Restano fuori programmi, strumenti, giochi da aggiornare e tutto ciò che le protezioni escludono. I giochi che usano un altro launcher potresti doverli chiudere tu. `idle` = Tutta la libreria in idle / `real` = Tutti i giochi installati, davvero / `both` = Entrambi: installati davvero, il resto in idle (3.0.2) |
 | `boom_phone` | off | Modalità autodistruzione – I telefoni possono avviare questa modalità. Spento (consigliato): nessun telefono può avviarla, nemmeno uno admin. Fermare funziona sempre. Si cambia solo qui sul PC. (3.0.2) |

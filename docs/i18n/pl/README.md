@@ -503,6 +503,7 @@ steam-idle serve playtime
 | 3.0.9 | Ile prądu kosztuje idlowanie | ✅ |
 | 3.1.0 | Android: widżet na ekran główny | ✅ |
 | 3.1.1 | Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon | ✅ |
+| 3.1.2 | Porównaj swój czas gry ze znajomymi ze Steam | ✅ |
 
 ## Społeczność
 

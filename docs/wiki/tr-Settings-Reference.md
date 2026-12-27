@@ -597,6 +597,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (2.6.5) |
 | `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
+| `fc_by` | `total` | Arkadaşlarla karşılaştır – Sıralama ölçüsü: `total` = tüm saatler / `recent` = son iki hafta (3.1.2) |
+| `fc_view` | `friends` | Arkadaşlarla karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (3.1.2) |
+| `fc_open` | açık | Arkadaşlarla karşılaştır – Sayfa açılınca eskimiş olanları oku (3.1.2) |
+| `fc_free` | açık | Arkadaşlarla karşılaştır – Oynanmış ücretsiz oyunları da say (3.1.2) |
+| `fc_private` | açık | Arkadaşlarla karşılaştır – Saatleri görünmeyen arkadaşları da göster (3.1.2) |
+| `fc_played` | kapalı | Arkadaşlarla karşılaştır – Yalnızca ikisinin de oynadığı oyunlar (3.1.2) |
+| `fc_min_hours` | 0 | Arkadaşlarla karşılaştır – Oyunlar: yalnızca şu saatten itibaren (0 = hepsi) [0–10000] (3.1.2) |
+| `fc_skip_games` | – | Arkadaşlarla karşılaştır – Bu oyunları atla (AppID) (3.1.2) |
+| `fc_most` | 0 | Arkadaşlarla karşılaştır – Bir seferde en fazla bu kadar arkadaş (0 = hepsi) [0–2000] (3.1.2) |
+| `fc_pause` | 1 | Arkadaşlarla karşılaştır – İki soru arasındaki ara (saniye) [0–60] (3.1.2) |
+| `fc_hours` | 24 | Arkadaşlarla karşılaştır – Arkadaşların saatleri şu kadar saat güncel sayılır [1–720] (3.1.2) |
+| `fc_hidden` | [] | Arkadaşlarla karşılaştır – Bu kişiye hiç sorma (3.1.2) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (2.6.6) |
 | `boom_what` | `idle` | Kendini imha modu – İmha türü. "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir. `idle` = Tüm kütüphane boşta çalışır / `real` = Yüklü tüm oyunlar, gerçekten / `both` = İkisi de: yüklüler gerçekten, kalanı boşta (3.0.2) |
 | `boom_phone` | off | Kendini imha modu – Telefonlar bu modu başlatabilir. Kapalı (önerilir): hiçbir telefon başlatamaz, yönetici telefonu bile. Durdurmak her zaman çalışır. Yalnızca burada, bilgisayarda değiştirilebilir. (3.0.2) |
