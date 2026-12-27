@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.1.1 | Dites à votre PC quoi faire : commandes vocales dans l'app mobile | ✅ |
 | 3.1.2 | Comparer votre temps de jeu avec celui de vos amis Steam | ✅ |
 | 3.1.3 | iPhone : le widget rattrape Android | ✅ |
+| 3.1.4 | Les apps Android et iPhone au même niveau | ✅ |
 
 ## Communauté
 

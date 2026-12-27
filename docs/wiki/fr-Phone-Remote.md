@@ -175,6 +175,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Il interroge lui-même le PC :** toutes les 30 minutes ou selon votre choix, aussi par votre boîte aux lettres Cloudflare. En mode économie d'énergie, il fait une pause. Si le PC est injoignable, les derniers chiffres restent avec leur heure.
 - **Un widget vide dit pourquoi :** un toucher mène à une nouvelle page de l'app avec la raison, un mode d'emploi et un aperçu. Le fichier iPhone indique désormais l'espace commun à l'app et aux widgets, pour qu'AltStore et SideStore puissent le créer. Avec Sideloadly et un identifiant Apple gratuit, le widget restera probablement vide.
 
+## Les apps Android et iPhone au même niveau (3.1.4)
+
+- **Android, sans ouvrir l'app :** la progression en direct peut se limiter au temps de jeu, aux succès ou aux packs gratuits, arrête tout avec un bouton et affiche un compte à rebours jusqu'au prochain jeu terminé. Un appui long sur l'icône propose l'état, le temps de jeu, les packs gratuits et l'arrêt.
+- **Android, dans l'app :** démarrez et arrêtez un jeu depuis la liste, partagez sa page de la boutique, filtrez ses succès et voyez quand vous les avez débloqués. Nouveaux réglages : fréquence d'actualisation, question avant l'arrêt, vibration et aperçu masqué dans le sélecteur d'apps (à partir d'Android 13).
+- **iPhone :** les listes se chargent toutes seules quand vous arrivez à la fin. Si iOS bloque l'appareil photo ou les notifications, l'app le dit maintenant et mène au bon réglage au lieu de montrer une image noire ou rien.
+- **Au même pas :** ces réglages passent maintenant entre Android et iPhone, y compris les heures prises en compte par le classement. Les couleurs et le design restent propres à chaque appareil. Ce qu'un seul système permet y reste, par exemple la mise à jour automatique sur Android.
+
 ## App Android : l'essayer sans PC (2.9.0)
 
 - **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.

@@ -231,6 +231,8 @@ login_done	完成，「%1$s」已重新登入 Steam。
 login_offline	電腦目前無法連線到 Steam，正在繼續嘗試。
 login_noapp	Steam 應用程式未開啟。請安裝並在其中登入，然後再點一次。
 d_store	商店頁面
+d_share	分享商店連結
+notify_blocked_ios	iOS 封鎖了此 App 的通知。請在「設定」中允許。
 d_old_pc	你的電腦仍在使用版本 %1$s。更新後即可在這裡看到所有詳細資料。
 d_done_of	已完成 %1$d / %2$d
 d_of_n	/ %1$s

@@ -231,6 +231,8 @@ login_done	Klaar, ‘%1$s’ is weer bij Steam aangemeld.
 login_offline	De pc kan Steam nu niet bereiken en blijft het proberen.
 login_noapp	De Steam-app ging niet open. Installeer hem, meld je daar aan en tik opnieuw.
 d_store	Winkelpagina
+d_share	Winkellink delen
+notify_blocked_ios	iOS blokkeert de meldingen van deze app. Sta ze toe in Instellingen.
 d_old_pc	Je pc draait nog versie %1$s. Werk hem bij om hier alle details te zien.
 d_done_of	%1$d van %2$d klaar
 d_of_n	van %1$s

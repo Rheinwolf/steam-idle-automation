@@ -315,13 +315,15 @@ fun EventsPage(m: AppModel, padding: PaddingValues) {
     }
 }
 
-/** A top ten; a tap opens the game. */
+/** The first five, on request all of them; a tap opens the game. */
 @Composable
 private fun Ranked(title: String, games: List<JSONObject>, open: (Page) -> Unit, value: (JSONObject) -> String) {
+    var all by rememberSaveable(title) { mutableStateOf(false) }
     if (games.isNotEmpty()) Rows(title) {
-        games.take(10).forEach { g ->
+        (if (all) games else games.take(5)).forEach { g ->
             row(g.text("name"), value(g)) { open(Page.GameInfo(g.optInt("appid"), g.text("name"))) }
         }
+        if (games.size > 5) row(t(if (all) "d_less" else "d_more"), end = if (all) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { all = !all }
     }
 }
 
@@ -358,6 +360,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                         Text(label, Modifier.weight(1f), textAlign = TextAlign.Center, maxLines = 1, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
                     }
                 }
+                Text(t("d_buckets_unit"), Modifier.fillMaxWidth().padding(top = 4.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
         }
         item {

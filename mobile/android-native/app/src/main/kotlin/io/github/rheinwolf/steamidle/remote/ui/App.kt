@@ -136,7 +136,7 @@ fun App(m: AppModel, start: Page = Page.Home) {
     LaunchedEffect(m.loaded) {
         if (m.loaded) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             m.resume()
-            while (true) { m.refresh(); delay(3000) } // like the remote in the browser
+            while (true) { m.refresh(); delay(m.prefs.refreshSeconds * 1000L) }
         }
     }
     LaunchedEffect(m.openId, m.chatOn, m.chat) {

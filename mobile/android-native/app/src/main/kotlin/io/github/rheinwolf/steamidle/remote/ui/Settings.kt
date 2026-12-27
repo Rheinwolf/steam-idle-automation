@@ -115,6 +115,13 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         item { WidgetRows() }
         item { val shares = shares(m); Rows { same(shares, open) } }
         item {
+            Rows(t("ios_advanced")) {
+                slider(t("ios_refresh"), p.refreshSeconds.toFloat(), 1f..60f, 1f, { t("ios_seconds_n", it.toInt()) }) { put(p.copy(refreshSeconds = it.toInt())) }
+                switch(t("ios_confirm_stop"), p.confirmStop) { put(p.copy(confirmStop = it)) }
+                switch(t("ios_haptics"), p.haptics) { put(p.copy(haptics = it)) }
+            }
+        }
+        item {
             Rows(t("start_title")) {
                 switch(t("ov_show"), p.overview, t("ov_hint"), m::setOverview)
                 note(t(if (p.overview) "start_hint" else "main_pc"))
@@ -164,7 +171,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         item { if (BuildConfig.UPDATER) UpdateSettings(m, open) else Rows { version(open) } }
         item {
             Rows(t("about")) {
-                note(t("ios_what_text")); note(t("ios_terms_text")); note(t("ios_not_valve"))
+                about(t("ios_what_title"), t("ios_what_text")); note(t("ios_terms_text")); note(t("ios_not_valve"))
                 row(t("ios_demo_start"), t("ios_demo_hint"), R.drawable.ic_play_arrow) { m.openDemo() }
                 row(t("ios_privacy"), icon = R.drawable.ic_verified_user) { context.go(PRIVACY) }
                 row(t("ios_source"), icon = R.drawable.ic_terminal) { context.go(SOURCE) }
@@ -280,7 +287,14 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
     Rows {
         row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
         if (!more) return@Rows
-        if (Build.VERSION.SDK_INT >= 36) switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        if (p.liveUpdate) {
+            switch(t("sec_playtime"), p.livePlaytime) { put(p.copy(livePlaytime = it)) }
+            switch(t("sec_achievements"), p.liveAchievements) { put(p.copy(liveAchievements = it)) }
+            switch(t("sec_free"), p.liveFree) { put(p.copy(liveFree = it)) }
+            switch(t("lv_button"), p.liveButton) { put(p.copy(liveButton = it)) }
+            switch(t("lv_clock"), p.liveClock) { put(p.copy(liveClock = it)) }
+        }
         switch(t("push_live"), p.live, t("push_live_hint")) { put(p.copy(live = it)) }
         if (p.live) {
             switch(t("push_live_road"), p.liveRoad) { put(p.copy(liveRoad = it)) }

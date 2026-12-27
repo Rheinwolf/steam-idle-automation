@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.1.1 | PC에게 할 일을 말하세요: 휴대폰 앱의 음성 명령 | ✅ |
 | 3.1.2 | 내 플레이 시간을 Steam 친구들과 비교 | ✅ |
 | 3.1.3 | iPhone: 위젯이 Android를 따라잡았습니다 | ✅ |
+| 3.1.4 | Android와 iPhone 앱이 같은 수준으로 | ✅ |
 
 ## 커뮤니티
 

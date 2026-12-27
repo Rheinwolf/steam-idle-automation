@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.1.4] – 2026-12-27
+
+### Neu – Android- und iPhone-App auf demselben Stand
+- **Android, ohne die App zu öffnen:** Der Live-Fortschritt lässt sich auf Spielzeit, Erfolge oder Gratis-Pakete eingrenzen, stoppt alles mit einem Knopf und zeigt einen Countdown bis zum nächsten fertigen Spiel. Langes Drücken auf das App-Symbol bietet Status, Spielzeit, Gratis-Pakete und Stoppen an.
+- **Android, in der App:** ein Spiel direkt aus der Liste starten und stoppen, seine Shop-Seite teilen, seine Erfolge filtern und sehen, wann du sie freigeschaltet hast. Neue Einstellungen: wie oft sich die Zahlen erneuern, Rückfrage vor dem Stoppen, Vibration und eine verdeckte Vorschau in der App-Übersicht (ab Android 13).
+- **iPhone:** Listen laden am Ende von selbst weiter. Sperrt iOS die Kamera oder die Mitteilungen, sagt die App das jetzt und führt zur richtigen Einstellung, statt ein schwarzes Bild oder gar nichts zu zeigen.
+- **Im Gleichschritt:** Diese Einstellungen wandern jetzt zwischen Android und iPhone, auch die Wahl, welche Stunden für die Rangliste zählen. Farben und Design bleiben auf jedem Gerät eigen. Was nur ein System erlaubt, bleibt dort, zum Beispiel das Selbst-Update auf Android.
+
 ## [3.1.3] – 2026-12-27
 
 ### Neu – iPhone: Das Widget zieht mit Android gleich

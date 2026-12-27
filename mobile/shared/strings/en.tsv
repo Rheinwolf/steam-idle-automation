@@ -204,6 +204,8 @@ ios_reset_design	Reset design to recommended
 ios_preview	Preview
 ios_done	Done
 d_store	Store page
+d_share	Share the store link
+notify_blocked_ios	iOS blocks the notifications of this app. Please allow them in Settings.
 d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
 d_done_of	%1$d of %2$d finished
 d_of_n	of %1$s

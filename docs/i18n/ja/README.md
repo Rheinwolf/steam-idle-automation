@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.1.1 | PC に声で指示:スマホアプリの音声コマンド | ✅ |
 | 3.1.2 | プレイ時間を Steam フレンドと比較 | ✅ |
 | 3.1.3 | iPhone：ウィジェットが Android に追いつきました | ✅ |
+| 3.1.4 | Android と iPhone のアプリが同じ水準に | ✅ |
 
 ## コミュニティ
 

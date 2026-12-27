@@ -231,6 +231,8 @@ login_done	完了しました。「%1$s」は再び Steam にサインインし�
 login_offline	PC は現在 Steam に接続できず、再試行を続けています。
 login_noapp	Steam アプリが開きませんでした。インストールしてサインインし、もう一度タップしてください。
 d_store	ストアページ
+d_share	ストアのリンクを共有
+notify_blocked_ios	iOSがこのアプリの通知をブロックしています。「設定」で許可してください。
 d_old_pc	PCはまだバージョン %1$s です。更新すると、ここにすべての詳細が表示されます。
 d_done_of	%2$d 本中 %1$d 本完了
 d_of_n	/ %1$s

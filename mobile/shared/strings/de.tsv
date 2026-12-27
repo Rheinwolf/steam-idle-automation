@@ -204,6 +204,8 @@ ios_reset_design	Design auf Empfehlung zurücksetzen
 ios_preview	Vorschau
 ios_done	Fertig
 d_store	Store-Seite
+d_share	Store-Link teilen
+notify_blocked_ios	iOS blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen.
 d_old_pc	Dein PC läuft noch mit Version %1$s. Nach einem Update siehst du hier alle Details.
 d_done_of	%1$d von %2$d fertig
 d_of_n	von %1$s

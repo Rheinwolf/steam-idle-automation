@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.4] – 2026-12-27
+
+### Nowość – Aplikacje na Androida i iPhone'a na równym poziomie
+- **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.
+- **Android, w aplikacji:** uruchamiaj i zatrzymuj grę prosto z listy, udostępniaj jej stronę w sklepie, filtruj osiągnięcia i sprawdzaj, kiedy je odblokowano. Nowe ustawienia: jak często odświeżają się liczby, pytanie przed zatrzymaniem, wibracje i ukryty podgląd na liście aplikacji (od Androida 13).
+- **iPhone:** listy same wczytują się dalej po dojściu do końca. Jeśli iOS blokuje aparat lub powiadomienia, aplikacja teraz o tym mówi i prowadzi do właściwego ustawienia zamiast pokazywać czarny obraz albo nic.
+- **Równym krokiem:** te ustawienia wędrują teraz między Androidem a iPhone'em, także to, które godziny liczą się w rankingu. Kolory i wygląd pozostają osobne na każdym urządzeniu. To, na co pozwala tylko jeden system, zostaje tam, na przykład samodzielna aktualizacja na Androidzie.
+
 ## [3.1.3] – 2026-12-27
 
 ### Nowość – iPhone: widżet dogania Androida

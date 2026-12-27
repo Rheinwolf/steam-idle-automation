@@ -368,6 +368,8 @@ final class ChatTests: XCTestCase {
             XCTAssertTrue(q.take(n, x), n); XCTAssertEqual(q, AppPrefs(), n)
         }
         XCTAssertEqual(Set(AppPrefs().shared.keys.filter { $0.contains("_") }.map { String($0.prefix { $0 != "_" }) }), Set(AppPrefs.topics))
+        // the same names as in Prefs.kt: what the phones share has to arrive on both (v3.1.4)
+        for name in ["island_on", "island_play", "island_ach", "island_free", "island_stop", "island_clock", "app_refresh", "app_confirm", "app_rank", "shade"] { XCTAssertNotNil(AppPrefs().shared[name], name) }
         var log = AppPrefs(); log.chatSyncMore.remove("log")
         XCTAssertEqual(log.kept, ["log_lines", "log_source", "log_every", "log_replay", "log_speed"])
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(log)), log)

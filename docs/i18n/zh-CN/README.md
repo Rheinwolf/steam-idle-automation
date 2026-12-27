@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.1.1 | 告诉电脑该做什么:手机应用中的语音命令 | ✅ |
 | 3.1.2 | 把你的游戏时长与 Steam 好友比较 | ✅ |
 | 3.1.3 | iPhone：小组件追上 Android | ✅ |
+| 3.1.4 | Android 与 iPhone 应用看齐 | ✅ |
 
 ## 社区
 

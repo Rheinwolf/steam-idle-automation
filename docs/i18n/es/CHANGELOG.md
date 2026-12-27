@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.1.4] – 2026-12-27
+
+### Nuevo – Las apps de Android y iPhone al mismo nivel
+- **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.
+- **Android, en la app:** inicia y detén un juego desde la lista, comparte su página de la tienda, filtra sus logros y mira cuándo los desbloqueaste. Ajustes nuevos: cada cuánto se renuevan los números, pregunta antes de detener, vibración y vista previa oculta en el selector de apps (desde Android 13).
+- **iPhone:** las listas siguen cargando solas al llegar al final. Si iOS bloquea la cámara o las notificaciones, la app ahora lo dice y lleva al ajuste correcto en lugar de mostrar una imagen negra o nada.
+- **Al mismo paso:** estos ajustes viajan ahora entre Android y iPhone, también qué horas cuentan para la clasificación. Los colores y el diseño siguen siendo propios de cada dispositivo. Lo que solo permite un sistema se queda allí, por ejemplo la actualización automática en Android.
+
 ## [3.1.3] – 2026-12-27
 
 ### Nuevo – iPhone: el widget alcanza a Android

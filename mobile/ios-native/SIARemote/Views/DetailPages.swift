@@ -413,7 +413,7 @@ private struct AskLadder: View {
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
     @AppStorage("rank_area") private var area = ""
-    @AppStorage("rank_view") private var view = UserDefaults.standard.bool(forKey: "rank_paid") ? "paid" : "all"
+    private var view: String { model.prefs.rankView }
 
     var body: some View {
         if let details = model.details, let all = details.rank {
@@ -504,7 +504,7 @@ private struct RankPage: View {
 
     /// One view with its hours; a tap makes the countdown and the goals below about it.
     private func line(_ name: String, _ title: String, _ rank: RankInfo, _ read: Date, on: Bool) -> some View {
-        Button { view = name } label: {
+        Button { var p = model.prefs; p.rankView = name; model.setPrefs(p) } label: {
             HStack {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
                 Text(title).multilineTextAlignment(.leading)

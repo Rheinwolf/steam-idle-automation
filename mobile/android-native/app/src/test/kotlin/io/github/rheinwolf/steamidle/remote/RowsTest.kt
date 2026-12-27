@@ -12,7 +12,8 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -69,7 +70,7 @@ class RowsTest {
         for (language in languages) for (page in listOf(Page.Settings, Page.ChatSettings, Page.Same)) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language to page }
             assertEquals(language, Texts.language)
-            if (page == Page.Settings) for (n in 0..1) rule.onAllNodesWithText(t("ios_advanced"))[n].performClick() // the voice commands and the updates
+            if (page == Page.Settings) for (n in 0..1) rule.onAllNodes(hasText(t("ios_advanced")) and hasClickAction())[n].performClick() // the voice commands and the updates
             for (i in 0..6) { // every value of every choice
                 fun <T> List<T>.at() = this[i % size]
                 rule.runOnIdle {
@@ -142,7 +143,7 @@ class RowsTest {
         Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de"))
         val m = AppModel(store(temp.root))
         rule.setContent { AppTheme(true) { SettingsPage(m, PaddingValues()) { } } }
-        for (n in 0..1) rule.onAllNodesWithText(t("ios_advanced"))[n].performClick()
+        for (n in 0..1) rule.onAllNodes(hasText(t("ios_advanced")) and hasClickAction())[n].performClick()
         rule.waitForIdle()
         File(folder, "settings-long.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

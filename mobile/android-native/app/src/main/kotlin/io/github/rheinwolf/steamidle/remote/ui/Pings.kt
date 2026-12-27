@@ -89,6 +89,7 @@ fun PingCard(m: AppModel, open: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text(listOfNotNull(t("ping_title"), m.pings.shots.lastOrNull()?.reach?.label.takeIf { m.pinging == null }).joinToString(" · "), style = MaterialTheme.typography.titleMedium)
                     if (m.pings.run > 0 || m.pinging != null) Time(m, 28)
+                    m.pings.down?.takeIf { m.pinging == null }?.let { Text("${t("ping_down")}: ${ms(it)}", style = MaterialTheme.typography.labelLarge) }
                 }
                 Go(m)
             }

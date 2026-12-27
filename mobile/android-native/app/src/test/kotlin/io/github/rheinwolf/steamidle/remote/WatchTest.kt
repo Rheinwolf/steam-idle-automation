@@ -6,14 +6,17 @@ import android.content.Intent
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.watch.Command
 import io.github.rheinwolf.steamidle.remote.watch.Desk
 import io.github.rheinwolf.steamidle.remote.watch.Line
 import io.github.rheinwolf.steamidle.remote.watch.News
 import io.github.rheinwolf.steamidle.remote.watch.Notes
+import io.github.rheinwolf.steamidle.remote.watch.Shortcuts
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +36,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
+import org.json.JSONObject
+import androidx.core.content.pm.ShortcutManagerCompat
 
 /** What goes on outside the app: the line, its note, and whom they are about (v2.9.9). */
 @RunWith(RobolectricTestRunner::class)
@@ -95,7 +100,7 @@ class WatchTest {
         val s = store(temp.root); s.change { listOf(demo) }; s.demo(true)
         var lines = emptyList<Line>()
         fun desk() = Desk(s, News(s) { _, _, _, _ -> }, scope) { lines = it }.apply { sync() }
-        fun title(progress: Boolean = s.prefs().liveUpdate) = Notes.line(app, lines, progress).extras.getCharSequence("android.title").toString()
+        fun title(progress: Boolean = s.prefs().liveUpdate) = Notes.line(app, lines, s.prefs().copy(liveUpdate = progress)).extras.getCharSequence("android.title").toString()
         val desk = desk()
         wait { lines.singleOrNull()?.status?.playtime?.running == true }
         assertTrue(title().startsWith(t("ios_demo_pc")))
@@ -111,5 +116,45 @@ class WatchTest {
         // and back
         s.save(s.prefs().copy(liveUpdate = true)); desk.sync()
         wait { lines.single().status != null }
+    }
+
+    private fun status(play: Boolean, ach: Boolean, free: Boolean, paused: String = "") = Status(JSONObject("""{"playtime":{"running":$play,"paused":"$paused","active":2,"done":3,"total":9,"progress":0.5,"eta":"12 h"},
+        "achievements":{"running":$ach,"unlocked":4,"total":8},"free":{"running":$free,"claimed":1,"waiting":3},
+        "active":[{"appid":10,"name":"Late","mode":"playtime","state":"running","hours":1,"target_hours":5},{"appid":20,"name":"Soon","mode":"playtime","state":"running","hours":4.5,"target_hours":5},
+        {"appid":30,"name":"Done","mode":"playtime","state":"running","hours":6,"target_hours":5}]}"""))
+
+    /** The same choices as on the lock screen of the iPhone (v3.1.4). */
+    @Test fun whatTheLiveProgressIsAbout() {
+        val p = Prefs()
+        assertEquals("playtime", Notes.part(status(true, true, true), p))
+        assertEquals("achievements", Notes.part(status(true, true, true), p.copy(livePlaytime = false)))
+        assertNull(Notes.part(status(false, false, true), p)) // free packages only when wished
+        assertEquals("free", Notes.part(status(false, false, true), p.copy(liveFree = true)))
+        assertNull(Notes.part(status(true, true, true), p.copy(liveUpdate = false))); assertNull(Notes.part(null, p))
+        assertEquals("Soon" to 1_000L + 1_800_000, Notes.next(status(true, false, false), 1_000)?.let { it.first.name to it.second })
+        assertNull(Notes.next(status(true, false, false, paused = "own_play"), 1_000)) // waiting: the clock would lie
+    }
+
+    @Test fun commandsWithoutOpeningTheApp() {
+        assertEquals(listOf("playtime_stop", "free_stop"), Command.actions(Command.STOP, status(true, false, true)))
+        assertEquals(listOf("playtime_start"), Command.actions(Command.PLAYTIME, status(false, true, false)))
+        assertEquals(listOf("free_stop"), Command.actions(Command.FREE, status(false, false, true)))
+        assertTrue(Command.actions(Command.STATUS, status(true, true, true)).isEmpty())
+        assertEquals(t("lv_nothing"), Command.sentence("PC", status(false, false, false)))
+        assertTrue("50" in Command.sentence("PC", status(true, false, false)))
+        Shortcuts.offer(app)
+        assertTrue(t("in_stop_all") in ShortcutManagerCompat.getDynamicShortcuts(app).map { it.shortLabel.toString() })
+    }
+
+    @Test fun aCommandReachesThePc() {
+        val s = store(temp.root); Store.pretend(s); s.change { listOf(demo) }; s.demo(true)
+        fun say(name: String) = kotlinx.coroutines.runBlocking { Command.run(app, name) }
+        try {
+            assertTrue(say(Command.STATUS).startsWith(t("ios_demo_pc")))
+            assertTrue(say(Command.STOP).startsWith(t("ios_demo_pc")))
+            assertEquals(t("lv_nothing"), say(Command.STOP)) // there is nothing left to stop
+            s.demo(false); s.change { emptyList() }
+            assertEquals(t("in_no_pc"), say(Command.STATUS))
+        } finally { Store.pretend(null) }
     }
 }

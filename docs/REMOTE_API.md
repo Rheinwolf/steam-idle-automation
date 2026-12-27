@@ -619,14 +619,15 @@ letter is sealed like a message. Two more kinds of content, both with the time `
 | `gset` | `c`, `name`, `ids` | asks the founder of the group `c` to change it |
 
 - `v` holds the values as texts, `w` for each of them the Unix time of the last change. Names: `note`, `receipts`, `secret`, `burn`, `keep`,
-  `keys` everywhere, `shots` only on Android and `shade` only on the iPhone. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
+  `keys` everywhere, `shade` on both phones and `shots` only on Android. A name is `[a-z]{1,16}(_[a-z]{1,16})?`, a value `[a-z0-9_-]{0,16}`, and there are at
   most 72 (before 2.9.7: no underscore, 24). What a client does not know it keeps and passes on; what is malformed it leaves out.
 - **Names with an underscore** (2.9.7) are the settings beyond the messenger: a topic the user can leave out, and the setting. All devices:
   `news_others`, `news_tests`, `net_ask`. PC and Android: `update_told`, `update_back`. Phones: `note_game`, `note_done`, `note_stop`,
   `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
   `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`, `voice_button`, `voice_ask`, `voice_lang`
-  (lower case: `pt-br`), `voice_auto`, `voice_local` (3.1.1). Android: `line_*`, the other `update_*`.
-  iPhone: `island_*`, `app_refresh`, `app_confirm`, `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
+  (lower case: `pt-br`), `voice_auto`, `voice_local` (3.1.1), and since 3.1.4 also
+  `island_*` (what the live progress shows), `app_refresh`, `app_confirm`, `app_rank`. Android: `line_*`, the other `update_*`.
+  iPhone: `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
   one PC, folders, and anything secret.
 - **Asked once more** (2.9.7): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
   to itself (it still stores them and passes them on) until the user says yes to them too. It asks as soon as the circle has such a value.

@@ -66,6 +66,9 @@ struct AppPrefs: Codable, Equatable {
     var termColor = "green"
     var termWrap = true
     var confirmStop = false
+    /// Which hours the page of the total is about: `all`, `paid` or `known` (v3.1.4; before that it was kept outside of here)
+    var rankView = "all"
+    static let rankViews = ["all", "paid", "known"]
 
     // ---- ping and change log (v2.2.6) ----
     /// Round trips per press: 1 · 3 · 5 · 10
@@ -175,6 +178,8 @@ struct AppPrefs: Codable, Equatable {
         termColor = v(.termColor, d.termColor); if !["amber", "white", "app"].contains(termColor) { termColor = "green" }
         termWrap = v(.termWrap, d.termWrap)
         confirmStop = v(.confirmStop, d.confirmStop)
+        let old = UserDefaults.standard
+        rankView = v(.rankView, old.string(forKey: "rank_view") ?? (old.bool(forKey: "rank_paid") ? "paid" : "all")); if !Self.rankViews.contains(rankView) { rankView = "all" }
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
         pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
         pingJokes = v(.pingJokes, d.pingJokes); logOthers = v(.logOthers, d.logOthers); logTests = v(.logTests, d.logTests)
@@ -251,7 +256,7 @@ struct AppPrefs: Codable, Equatable {
         all += [.pick("ping_count", \.pingCount, [1, 3, 5, 10]), .flag("ping_jokes", \.pingJokes), .flag("ping_both", \.pingBoth)]
         all += [.pick("ping_dir", \.pingDir, ["both", "up", "down"]), .pick("ping_period", \.pingPeriod, ["day", "week", "all"])]
         all += [.flag("net_ask", \.netIpAsk), .flag("net_share", \.netIpShare), .flag("news_others", \.logOthers), .flag("news_tests", \.logTests)]
-        all += [.pick("app_refresh", \.refreshSeconds, Array(1...60)), .flag("app_confirm", \.confirmStop), .flag("app_tell", \.updateTell), .flag("app_maker", \.nameMaker)]
+        all += [.pick("app_refresh", \.refreshSeconds, Array(1...60)), .flag("app_confirm", \.confirmStop), .pick("app_rank", \.rankView, rankViews), .flag("app_tell", \.updateTell), .flag("app_maker", \.nameMaker)]
         all += [.flag("voice_button", \.voiceButton), .pick("voice_ask", \.voiceAsk, Voice.asks), .flag("voice_auto", \.voiceAuto), .flag("voice_local", \.voiceLocal)]
         all.append(Common(name: "voice_lang", get: { $0.voiceLang.lowercased() }, set: { p, text in // no capitals on the way
             guard let lang = (["app"] + Voice.languages.map(\.app)).first(where: { $0.lowercased() == text }) else { return false }

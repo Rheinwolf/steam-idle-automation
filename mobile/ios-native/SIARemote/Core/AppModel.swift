@@ -69,6 +69,8 @@ final class AppModel {
     var items: [Game] = []
     var total = 0
     var listLoading = false
+    /// The last page did not come, or nothing was on it: the list does not ask again by itself.
+    var listFailed = false
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
     private var placed = false // the first list of this PC got its filter
@@ -747,13 +749,14 @@ final class AppModel {
         listToken += 1
         let token = listToken
         let (l, f, q) = (list, filter, query)
-        listLoading = true
+        listLoading = true; listFailed = false
         do {
             let page = try await api(pc).games(l, filter: f, query: q.trimmingCharacters(in: .whitespaces), offset: offset)
             guard token == listToken else { return }
             items = offset == 0 ? page.items : items + page.items
             total = page.total
-        } catch {}
+            listFailed = page.items.isEmpty
+        } catch { if token == listToken { listFailed = true } }
         if token == listToken { listLoading = false }
     }
 

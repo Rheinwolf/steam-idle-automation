@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.1.4] – 2026-12-27
+
+### Yeni – Android ve iPhone uygulamaları aynı seviyede
+- **Android, uygulamayı açmadan:** canlı ilerleme oynama süresi, başarımlar veya ücretsiz paketlerle sınırlanabilir, tek düğmeyle her şeyi durdurur ve bir sonraki biten oyuna kadar geri sayım gösterir. Uygulama simgesine basılı tutunca durum, oynama süresi, ücretsiz paketler ve durdurma çıkar.
+- **Android, uygulamada:** bir oyunu doğrudan listeden başlatıp durdurun, mağaza sayfasını paylaşın, başarımlarını süzün ve ne zaman açtığınızı görün. Yeni ayarlar: sayıların ne sıklıkla yenileneceği, durdurmadan önce soru, titreşim ve uygulama geçişinde gizli önizleme (Android 13 ve sonrası).
+- **iPhone:** listeler sona gelince kendiliğinden yüklenmeye devam eder. iOS kamerayı veya bildirimleri engellerse uygulama artık bunu söyler ve siyah bir görüntü ya da hiçbir şey göstermek yerine doğru ayara götürür.
+- **Aynı adımda:** bu ayarlar artık Android ile iPhone arasında dolaşır, sıralamada hangi saatlerin sayıldığı da. Renkler ve tasarım her cihazda ayrı kalır. Yalnızca bir sistemin izin verdiği şeyler orada kalır, örneğin Android'de kendini güncelleme.
+
 ## [3.1.3] – 2026-12-27
 
 ### Yeni – iPhone: widget Android'e yetişiyor

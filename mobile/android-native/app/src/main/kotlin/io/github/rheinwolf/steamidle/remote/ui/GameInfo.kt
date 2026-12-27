@@ -3,6 +3,8 @@
 package io.github.rheinwolf.steamidle.remote.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,11 +19,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
@@ -34,12 +38,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -55,22 +61,25 @@ import org.json.JSONObject
 @Composable
 fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit) {
     var info by remember { mutableStateOf<JSONObject?>(null) }
-    var list by remember { mutableStateOf(emptyList<JSONObject>()) }
+    var list by remember { mutableStateOf<List<JSONObject>?>(null) }
+    var show by rememberSaveable { mutableStateOf("all") }
     val live = m.status?.active?.firstOrNull { it.appid == page.appid && it.mode != "achievements" }
     LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it }; m.achievements(page.appid)?.let { list = it } }
     val row = live ?: info?.optJSONObject("playtime")?.let(::Game) ?: Game(page.appid, page.name)
     val c = MaterialTheme.colorScheme
-    val links = LocalUriHandler.current
+    val links = LocalUriHandler.current; val context = LocalContext.current
+    val store = "https://store.steampowered.com/app/${page.appid}/"
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Box(Modifier.fillMaxWidth().height(320.dp)) {
                 Art(wide(page.appid), "", Modifier.fillMaxSize(), seed = page.name)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.35f), 0.3f to Color.Transparent, 0.45f to Color.Transparent, 1f to c.surface)))
                 FilledTonalIconButton(back, modifier = Modifier.statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
+                if (!m.demo) FilledTonalIconButton({ context.share(store) }, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_share, label = t("d_share")) }
                 if (m.demo) DemoBanner(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp))
                 Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
                     Text(page.name, style = MaterialTheme.typography.displaySmall)
-                    Text(stateLabel(row.state), style = MaterialTheme.typography.titleMedium, color = c.primary)
+                    Text(listOf(stateLabel(row.state), kind(info)).filter { it.isNotEmpty() }.joinToString(" · "), style = MaterialTheme.typography.titleMedium, color = c.primary)
                 }
             }
         }
@@ -85,7 +94,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                     Spacer(Modifier.width(8.dp))
                     Text(t(if (row.running) "stop" else "start"), style = MaterialTheme.typography.titleMedium)
                 }
-                if (!m.demo) FilledTonalButton({ links.openUri("https://store.steampowered.com/app/${page.appid}/") }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
+                if (!m.demo) FilledTonalButton({ links.openUri(store) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
                     Sym(R.drawable.ic_shopping_cart)
                     Spacer(Modifier.width(8.dp))
                     Text(t("d_store"), style = MaterialTheme.typography.titleMedium)
@@ -102,8 +111,13 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                             Text(" h", style = MaterialTheme.typography.titleLarge)
                         }
                         LinearWavyProgressIndicator({ row.progress }, Modifier.fillMaxWidth(), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))
-                        row.targetHours?.let { Fact(t("d_goal"), shortTime(it)) }
-                        info?.num("recent_hours")?.let { Fact(t("d_two_weeks"), "${hours(it)} h") }
+                        row.targetHours?.let { goal ->
+                            Fact(t("d_goal"), shortTime(goal))
+                            val left = goal - (row.hours ?: 0.0)
+                            if (left > 0) Fact(t("d_left"), lasted((left * 3600).toLong()))
+                        }
+                        info?.num("recent_hours")?.takeIf { it > 0 }?.let { Fact(t("d_two_weeks"), "${hours(it)} h") }
+                        info?.optJSONObject("playtime")?.optJSONObject("run")?.let { Fact(t("k_session"), lasted(it.optLong("elapsed"))) }
                     }
                 }
             }
@@ -133,14 +147,31 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
         if (tier in setOf("native", "platinum", "gold", "silver", "bronze", "borked")) item {
             Block("ProtonDB", Modifier.padding(horizontal = 16.dp), t("d_proton_$tier")) { Note(t("d_reports", number(proton!!.optInt("reports")))) }
         }
-        if (list.isNotEmpty()) item {
-            Block(t("sec_achievements"), Modifier.padding(horizontal = 16.dp), "${list.count { it.optBoolean("unlocked") }} / ${list.size}") {
-                LinearWavyProgressIndicator({ list.count { it.optBoolean("unlocked") }.toFloat() / list.size }, Modifier.fillMaxWidth())
-                list.forEach { key(it.text("name")) { Achievement(it) } }
+        val sum = info?.optJSONObject("achievements"); val kept = sum?.optInt("protected") ?: 0
+        val all = list
+        if (!all.isNullOrEmpty()) item {
+            val got = all.count { it.optBoolean("unlocked") }
+            val known = all.any { !it.isNull("unlocked") } // without a sign-in the PC only knows what there is to get
+            Block(t("sec_achievements"), Modifier.padding(horizontal = 16.dp), if (known) "$got / ${all.size}" else "${all.size}") {
+                if (known) {
+                    LinearWavyProgressIndicator({ got.toFloat() / all.size }, Modifier.fillMaxWidth())
+                    Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                        for (what in listOf("all", "got", "open")) FilterChip(show == what, { show = what }, { Text(t("d_ach_$what")) })
+                    }
+                }
+                if (kept > 0) Note(t("d_protected", kept))
+                all.filter { !known || show == "all" || (show == "got") == it.optBoolean("unlocked") }.forEach { key(it.text("name")) { Achievement(it) } }
+            }
+        } else if (sum != null && sum.optInt("ach_total") > 0) item {
+            Block(t("sec_achievements"), Modifier.padding(horizontal = 16.dp), "${sum.optInt("ach_unlocked")} / ${sum.optInt("ach_total")}") {
+                LinearWavyProgressIndicator({ sum.optInt("ach_unlocked").toFloat() / sum.optInt("ach_total") }, Modifier.fillMaxWidth())
+                if (all != null) Note(t("d_ach_none"))
             }
         }
     }
 }
+
+private fun kind(info: JSONObject?) = info?.text("kind").let { if (it in setOf("free", "app", "family")) t("d_kind_$it") else "" }
 
 /** One player of the catch-up calculator (v3.0.8): name, hours, and when he is passed in each case the PC sends. */
 @Composable
@@ -161,19 +192,21 @@ private fun Rival(p: JSONObject) = Column(verticalArrangement = Arrangement.spac
 private fun Achievement(a: JSONObject) {
     val c = MaterialTheme.colorScheme
     val done = a.optBoolean("unlocked")
+    val rare = done && (a.num("percent") ?: 100.0) < 10 // worldwide
     var seen by remember { mutableStateOf(false) }
     val covered = a.optBoolean("hidden") && !done && !seen
     Surface({ if (covered) seen = true }, color = Color.Transparent) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             val icon = a.text(if (done) "icon" else "icon_locked").ifEmpty { a.text("icon") }
-            if (icon.startsWith("https://") && !covered && Pictures.on) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium))
+            if (icon.startsWith("https://") && !covered && Pictures.on) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium).then(if (rare) Modifier.border(2.dp, c.tertiary, MaterialTheme.shapes.medium) else Modifier))
             else if (done) Badge(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, c.tertiaryContainer, c.onTertiaryContainer)
             else Badge(R.drawable.ic_lock, MaterialShapes.Circle, c.surfaceContainerHighest, c.onSurfaceVariant)
             Column(Modifier.weight(1f)) {
                 Text(if (covered) t("d_ach_hidden") else a.text("display").ifEmpty { a.text("name") }, style = MaterialTheme.typography.titleMedium)
-                Text(if (covered) t("d_tap_reveal") else a.text("desc"), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                Text(if (covered) t("d_tap_reveal") else a.text("desc").ifEmpty { if (a.optBoolean("hidden")) t("d_ach_hidden") else "" }, color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                if (done && a.optLong("time") > 0) Text(moment(a.optLong("time")), color = c.primary, style = MaterialTheme.typography.labelMedium)
             }
-            a.num("percent")?.let { Text("${hours(it)} %", color = c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge) }
+            a.num("percent")?.let { Text("${hours(it)} %", color = if (rare) c.tertiary else c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge) }
         }
     }
 }

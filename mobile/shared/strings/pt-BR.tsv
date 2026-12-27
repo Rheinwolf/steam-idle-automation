@@ -231,6 +231,8 @@ login_done	Pronto, “%1$s” está conectado à Steam de novo.
 login_offline	O PC não consegue acessar a Steam agora e continua tentando.
 login_noapp	O app da Steam não abriu. Instale-o, entre nele e toque de novo.
 d_store	Página da loja
+d_share	Compartilhar o link da loja
+notify_blocked_ios	O iOS bloqueia as notificações deste app. Permita-as nos Ajustes.
 d_old_pc	Seu PC ainda usa a versão %1$s. Atualize para ver todos os detalhes aqui.
 d_done_of	%1$d de %2$d concluídos
 d_of_n	de %1$s

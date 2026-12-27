@@ -175,6 +175,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
 - **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
 
+## Le app per Android e iPhone allo stesso livello (3.1.4)
+
+- **Android, senza aprire l'app:** l'avanzamento dal vivo si può limitare a tempo di gioco, obiettivi o pacchetti gratuiti, ferma tutto con un pulsante e mostra un conto alla rovescia fino al prossimo gioco finito. Tenendo premuta l'icona compaiono stato, tempo di gioco, pacchetti gratuiti e stop.
+- **Android, nell'app:** avvia e ferma un gioco direttamente dall'elenco, condividi la sua pagina del negozio, filtra gli obiettivi e guarda quando li hai sbloccati. Nuove impostazioni: ogni quanto si aggiornano i numeri, domanda prima di fermare, vibrazione e anteprima nascosta nel selettore delle app (da Android 13).
+- **iPhone:** gli elenchi continuano a caricarsi da soli quando arrivi in fondo. Se iOS blocca la fotocamera o le notifiche, l'app ora lo dice e porta all'impostazione giusta invece di mostrare un'immagine nera o niente.
+- **Di pari passo:** queste impostazioni ora viaggiano tra Android e iPhone, anche quali ore contano per la classifica. Colori e design restano propri di ogni dispositivo. Ciò che permette un solo sistema resta lì, per esempio l'aggiornamento automatico su Android.
+
 ## App Android: provarla senza PC (2.9.0)
 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.

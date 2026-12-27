@@ -103,13 +103,22 @@ struct QRScannerView: View {
     var onCode: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.design) private var d
+    @State private var blocked = false
 
     var body: some View {
         ZStack {
             ScannerRepresentable(onCode: onCode).ignoresSafeArea()
-            RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .strokeBorder(.white.opacity(0.9), style: StrokeStyle(lineWidth: 4, dash: [24, 14]))
-                .frame(width: 250, height: 250)
+            if blocked { // without this it would only be a black screen (v3.1.4, like on Android)
+                VStack(spacing: 16) {
+                    Text(t("err_scan")).multilineTextAlignment(.center).foregroundStyle(.white)
+                    if let url = URL(string: UIApplication.openSettingsURLString) { Link(t("allow"), destination: url).buttonStyle(.borderedProminent) }
+                }
+                .padding(32)
+            } else {
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .strokeBorder(.white.opacity(0.9), style: StrokeStyle(lineWidth: 4, dash: [24, 14]))
+                    .frame(width: 250, height: 250)
+            }
             VStack {
                 Spacer()
                 Button(t("cancel")) { dismiss() }
@@ -117,6 +126,7 @@ struct QRScannerView: View {
             }
         }
         .background(.black)
+        .task { blocked = AVCaptureDevice.default(for: .video) == nil ? true : !(await AVCaptureDevice.requestAccess(for: .video)) } // asks only the first time
     }
 }
 

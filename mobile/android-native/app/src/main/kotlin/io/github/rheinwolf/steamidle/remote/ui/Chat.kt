@@ -7,6 +7,7 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.PersistableBundle
+import android.os.Build
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import androidx.activity.compose.LocalActivity
@@ -110,8 +111,12 @@ private fun Context.copySecretly(text: String) = getSystemService(ClipboardManag
 
 /** While chats are on the screen, Android takes no picture of it, if the user wants that. */
 @Composable
-private fun NoShots(on: Boolean) {
-    val window = LocalActivity.current?.window ?: return
+private fun NoShots(on: Boolean, shade: Boolean) {
+    val activity = LocalActivity.current ?: return; val window = activity.window
+    if (Build.VERSION.SDK_INT >= 33) DisposableEffect(shade) { // the list of recent apps shows an empty card instead
+        activity.setRecentsScreenshotEnabled(!shade)
+        onDispose { activity.setRecentsScreenshotEnabled(true) }
+    }
     DisposableEffect(on) {
         if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
@@ -121,7 +126,7 @@ private fun NoShots(on: Boolean) {
 /** All chats, and everybody one could write to. */
 @Composable
 fun ChatsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
-    NoShots(m.prefs.chatShots)
+    NoShots(m.prefs.chatShots, m.prefs.chatShade)
     val chat = m.chat ?: return Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
     val s by chat.state.collectAsState()
     var making by remember { mutableStateOf(false) }
@@ -183,7 +188,7 @@ private class Sure(val title: String, val text: String, val yes: () -> Unit)
 /** One chat. It brings its own bar at the top, and the keyboard pushes the box at the bottom up. */
 @Composable
 fun TalkPage(m: AppModel, id: String, back: () -> Unit, banner: @Composable () -> Unit) {
-    NoShots(m.prefs.chatShots)
+    NoShots(m.prefs.chatShots, m.prefs.chatShade)
     val chat = m.chat ?: return Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
     val s by chat.state.collectAsState()
     val talk = s.chats[id]; val person = s.people[id]
@@ -467,13 +472,13 @@ private fun Same(m: AppModel, chat: ChatClient) {
 }
 
 private val TOPIC_NAMES = mapOf(
-    "note" to "ios_notify_kinds", "line" to "push_live", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
-    "update" to "upd_title", "app" to "name_maker", "voice" to "vo_title",
+    "note" to "ios_notify_kinds", "line" to "push_live", "island" to "live_update", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
+    "update" to "upd_title", "app" to "settings_title", "voice" to "vo_title",
 )
 
 private val SYNC_NAMES = mapOf(
     "note" to "chat_note", "receipts" to "chat_receipts", "secret" to "chat_secret", "burn" to "chat_burn", "keep" to "chat_keep_days", "keys" to "chat_key_days",
-    "shots" to "chat_shots", Circle.GROUPS to "ch_sync_groups",
+    "shots" to "chat_shots", "shade" to "chat_shade", Circle.GROUPS to "ch_sync_groups",
 )
 
 /** What is protected, and what is not. */
@@ -502,6 +507,7 @@ fun ChatSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
                 choice(t("chat_keep_days"), p.chatKeepDays, Prefs.chatKeeps.map { it to t(if (it == 0) "ch_burn_0" else "ch_day_$it") }) { put(p.copy(chatKeepDays = it)) }
                 choice(t("chat_key_days"), p.chatKeyDays, ChatClient.KEY_DAYS.map { it to t("ch_day_$it") }) { put(p.copy(chatKeyDays = it)) }
                 switch(t("chat_shots"), p.chatShots) { put(p.copy(chatShots = it)) }
+                if (Build.VERSION.SDK_INT >= 33) switch(t("chat_shade"), p.chatShade) { put(p.copy(chatShade = it)) }
             }
         }
         item {

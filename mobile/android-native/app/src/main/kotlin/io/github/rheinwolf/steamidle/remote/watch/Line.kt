@@ -26,7 +26,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  * Every round reads the PC and the settings afresh, so a change needs no restart. Cancelling hangs up.
  */
 class Line(
-    private val store: Store, private val news: News, private val id: String,
+    private val store: Store, private val news: News, val id: String,
     private val hold: Int = 240, private val pauses: List<Int> = listOf(5, 15, 30, 60, 120, 300), private val second: Long = 1000,
     private val glances: Glances? = null, private val onChange: (Line) -> Unit = {},
 ) {

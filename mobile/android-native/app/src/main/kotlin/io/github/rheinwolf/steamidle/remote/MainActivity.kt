@@ -7,6 +7,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -14,9 +18,11 @@ import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.LocalAsksToStop
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.watch.LineService
 import io.github.rheinwolf.steamidle.remote.watch.Notes
+import io.github.rheinwolf.steamidle.remote.watch.Shortcuts
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.Widgets
@@ -24,6 +30,9 @@ import io.github.rheinwolf.steamidle.remote.watch.news
 import io.github.rheinwolf.steamidle.remote.watch.vpn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+/** The user wants no vibration. */
+private object Still : HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) { } }
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels {
@@ -46,10 +55,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) follow(intent)
-        lifecycleScope.launch(Dispatchers.IO) { Updater.sync(applicationContext) }
+        lifecycleScope.launch(Dispatchers.IO) { Updater.sync(applicationContext); Shortcuts.offer(applicationContext) }
         setContent {
             val dark = when (model.prefs.scheme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
-            AppTheme(dark, wallpaper = model.prefs.wallpaper) { App(model) }
+            val feel = if (model.prefs.haptics) LocalHapticFeedback.current else Still
+            CompositionLocalProvider(LocalHapticFeedback provides feel, LocalAsksToStop provides model.prefs.confirmStop) {
+                AppTheme(dark, wallpaper = model.prefs.wallpaper) { App(model) }
+            }
         }
     }
 

@@ -206,8 +206,8 @@ struct ListsView: View {
                     }
                     if model.listLoading {
                         ProgressView().padding()
-                    } else if model.items.count < model.total {
-                        Button(t("load_more")) { model.loadMore() }.siaButton(d).padding()
+                    } else if model.items.count < model.total { // seen = the end is near; the button stays for when the PC did not answer
+                        Button(t("load_more")) { model.loadMore() }.siaButton(d).padding().onAppear { if !model.items.isEmpty && !model.listFailed { model.loadMore() } }
                     }
                 }
             }

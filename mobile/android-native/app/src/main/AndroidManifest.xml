@@ -45,6 +45,9 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <!-- the button on the live progress, and the shortcuts of the app's icon; closed to other apps -->
+        <receiver android:name=".watch.StopAll" android:exported="false" />
+        <activity android:name=".watch.ShortcutActivity" android:exported="false" android:theme="@android:style/Theme.NoDisplay" android:taskAffinity="" android:excludeFromRecents="true" />
         <!-- the widget on the home screen; only Android and the app itself reach it -->
         <receiver android:name=".watch.Widget" android:exported="false" android:label="SIA Remote">
             <intent-filter>

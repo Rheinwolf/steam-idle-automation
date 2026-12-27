@@ -16,7 +16,10 @@ import androidx.core.content.ContextCompat
 import io.github.rheinwolf.steamidle.remote.BuildConfig
 import io.github.rheinwolf.steamidle.remote.MainActivity
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
@@ -100,19 +103,47 @@ object Notes {
     }
     fun updateGone(context: Context) = NotificationManagerCompat.from(context).cancel(UPDATE_NOTE)
 
-    /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress, when the user wants that ([progress]). */
-    fun line(context: Context, lines: List<Line>, progress: Boolean): Notification {
+    /** What the live progress is about: the first thing that runs and that the user wants to see, null = nothing. */
+    fun part(s: Status?, p: Prefs): String? = when {
+        s == null || !p.liveUpdate -> null
+        s.playtime.running && p.livePlaytime -> "playtime"
+        s.achievements.running && p.liveAchievements -> "achievements"
+        s.free.running && p.liveFree -> "free"
+        else -> null
+    }
+
+    /** The running game that reaches its goal first, and when. */
+    fun next(s: Status, now: Long): Pair<Game, Long>? = if (s.playtime.standby || s.playtime.paused.isNotEmpty()) null else s.active.filter { it.mode == "playtime" }.mapNotNull { g ->
+        val left = (g.targetHours ?: return@mapNotNull null) - (g.hours ?: return@mapNotNull null)
+        // the hours of the demo pass in a minute
+        if (left <= 0 || left > 100_000) null else g to now + (left * if (Demo.isDemo(g.appid)) 60_000 else 3_600_000).toLong()
+    }.minByOrNull { it.second }
+
+    /** The note Android demands for the open line. While the PC works it becomes a Live Update with its progress, the way the user wants it. */
+    fun line(context: Context, lines: List<Line>, prefs: Prefs, now: Long = System.currentTimeMillis()): Notification {
         channels(context)
         val names = { ok: Boolean -> lines.filter { it.ok == ok && it.name.isNotEmpty() }.joinToString { it.name } }
         val text = listOfNotNull(names(true).ifEmpty { null }?.let { t("push_line_on", it) }, names(false).ifEmpty { null }?.let { t("push_line_wait", it) }).joinToString("\n").ifEmpty { "…" }
         val b = NotificationCompat.Builder(context, LINE).setSmallIcon(R.drawable.ic_notification).setContentIntent(open(context))
             .setOngoing(true).setOnlyAlertOnce(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
-        val busy = if (!progress) null else lines.firstOrNull { it.status?.playtime?.running == true }
+        val busy = lines.firstOrNull { part(it.status, prefs) != null }
         val st: Status = busy?.status ?: return b.setContentTitle(t("push_line")).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text)).build()
-        val p = st.playtime
-        val part = Math.round(p.progress * 100)
-        return b.setContentTitle("${busy.name} · ${t("d_rate", p.active)}")
-            .setContentText(listOf(t("d_done_of", p.done, p.total), p.eta).filter { it.isNotEmpty() }.joinToString(" · "))
+        val p = st.playtime; val a = st.achievements; val f = st.free
+        val achievements = "${t("sec_achievements")} ${a.unlocked} / ${a.total}"; val free = "${t("sec_free")} ${f.claimed} / ${f.claimed + f.waiting}"
+        val also = listOfNotNull(achievements.takeIf { a.running && prefs.liveAchievements }, free.takeIf { f.running && prefs.liveFree })
+        val (title, words, share) = when (part(st, prefs)) {
+            "playtime" -> Triple(t("d_rate", p.active), listOf(t("d_done_of", p.done, p.total), p.eta) + also, p.progress)
+            "achievements" -> Triple(achievements, listOf(a.eta) + also.drop(1), a.progress)
+            else -> Triple(free, emptyList(), if (f.claimed + f.waiting > 0) f.claimed.toFloat() / (f.claimed + f.waiting) else 0f)
+        }
+        val part = Math.round(share * 100)
+        if (prefs.liveClock && prefs.livePlaytime && p.running) next(st, now)?.let { (game, at) ->
+            b.setSubText(game.name).setWhen(at).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
+        }
+        if (prefs.liveButton && st.me?.may("playtime_stop") != false)
+            b.addAction(NotificationCompat.Action.Builder(R.drawable.ic_stop, t("lv_stop"), Command.stopButton(context, busy.id)).setAuthenticationRequired(true).build())
+        return b.setContentTitle("${busy.name} · $title")
+            .setContentText(words.filter { it.isNotEmpty() }.joinToString(" · "))
             .setStyle(NotificationCompat.ProgressStyle().setProgress(part).setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(100))))
             .setShortCriticalText("$part %").setRequestPromotedOngoing(true).build()
     }

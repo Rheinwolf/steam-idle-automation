@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.1.4] – 2026-12-27
+
+### Nouveau – Les apps Android et iPhone au même niveau
+- **Android, sans ouvrir l'app :** la progression en direct peut se limiter au temps de jeu, aux succès ou aux packs gratuits, arrête tout avec un bouton et affiche un compte à rebours jusqu'au prochain jeu terminé. Un appui long sur l'icône propose l'état, le temps de jeu, les packs gratuits et l'arrêt.
+- **Android, dans l'app :** démarrez et arrêtez un jeu depuis la liste, partagez sa page de la boutique, filtrez ses succès et voyez quand vous les avez débloqués. Nouveaux réglages : fréquence d'actualisation, question avant l'arrêt, vibration et aperçu masqué dans le sélecteur d'apps (à partir d'Android 13).
+- **iPhone :** les listes se chargent toutes seules quand vous arrivez à la fin. Si iOS bloque l'appareil photo ou les notifications, l'app le dit maintenant et mène au bon réglage au lieu de montrer une image noire ou rien.
+- **Au même pas :** ces réglages passent maintenant entre Android et iPhone, y compris les heures prises en compte par le classement. Les couleurs et le design restent propres à chaque appareil. Ce qu'un seul système permet y reste, par exemple la mise à jour automatique sur Android.
+
 ## [3.1.3] – 2026-12-27
 
 ### Nouveau – iPhone : le widget rattrape Android

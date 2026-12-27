@@ -22,6 +22,7 @@ import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -35,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.rheinwolf.steamidle.remote.AppModel
@@ -69,7 +72,8 @@ fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         itemsIndexed(m.games, key = { _, g -> "${g.appid}-${g.mode}" }) { i, g ->
-            GameRow(g, i, m.games.size, Modifier.padding(horizontal = 16.dp).animateItem()) { open(Page.GameInfo(g.appid, g.name)) }
+            GameRow(g, i, m.games.size, Modifier.padding(horizontal = 16.dp).animateItem(),
+                toggle = if (m.list == GameList.Playtime && m.can("game_toggle")) ({ m.act("game_toggle", mapOf("appid" to g.appid)) }) else null) { open(Page.GameInfo(g.appid, g.name)) }
             if (i >= m.games.size - 5) LaunchedEffect(m.games.size) { m.more() } // the next page comes before the end is reached
         }
     }
@@ -85,10 +89,10 @@ fun Search(value: String, hint: String, change: (String) -> Unit) = TextField(
     ),
 )
 
-/** A game as one part of a segmented list; the ring shows how far it is. */
+/** A game as one part of a segmented list; the ring shows how far it is. With [toggle] the ring is a button that starts or stops the game. */
 @Composable
-fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, open: () -> Unit) {
-    val c = MaterialTheme.colorScheme
+fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, toggle: (() -> Unit)? = null, open: () -> Unit) {
+    val c = MaterialTheme.colorScheme; val feel = LocalHapticFeedback.current
     SegmentedListItem(
         onClick = open, shapes = ListItemDefaults.segmentedShapes(index, count), modifier = modifier,
         colors = ListItemDefaults.segmentedColors(containerColor = if (g.running) c.secondaryContainer else c.surfaceContainer, contentColor = if (g.running) c.onSecondaryContainer else c.onSurface,
@@ -97,7 +101,13 @@ fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, open
         supportingContent = { Text(gameLine(g), maxLines = 2, overflow = TextOverflow.Ellipsis) },
         trailingContent = {
             if (g.state == "done" || g.state == "claimed") Sym(R.drawable.ic_check_circle, Modifier.size(32.dp), tint = c.primary)
-            else if (g.targetHours != null) Box(contentAlignment = Alignment.Center) {
+            else if (toggle != null) Box(contentAlignment = Alignment.Center) {
+                val word = "${t(if (g.running) "stop" else "start")} ${g.name}"
+                CircularWavyProgressIndicator({ g.progress }, Modifier.size(48.dp), trackColor = c.onSurface.copy(alpha = 0.16f))
+                IconButton({ feel.performHapticFeedback(if (g.running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); toggle() }, Modifier.size(48.dp)) {
+                    Sym(if (g.running) R.drawable.ic_stop else R.drawable.ic_play_arrow, label = word)
+                }
+            } else if (g.targetHours != null) Box(contentAlignment = Alignment.Center) {
                 CircularWavyProgressIndicator({ g.progress }, Modifier.size(44.dp), trackColor = c.onSurface.copy(alpha = 0.16f))
                 Text("${Math.round(g.progress * 100)}", style = MaterialTheme.typography.labelMedium)
             }

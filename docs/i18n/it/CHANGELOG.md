@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.4] – 2026-12-27
+
+### Novità – Le app per Android e iPhone allo stesso livello
+- **Android, senza aprire l'app:** l'avanzamento dal vivo si può limitare a tempo di gioco, obiettivi o pacchetti gratuiti, ferma tutto con un pulsante e mostra un conto alla rovescia fino al prossimo gioco finito. Tenendo premuta l'icona compaiono stato, tempo di gioco, pacchetti gratuiti e stop.
+- **Android, nell'app:** avvia e ferma un gioco direttamente dall'elenco, condividi la sua pagina del negozio, filtra gli obiettivi e guarda quando li hai sbloccati. Nuove impostazioni: ogni quanto si aggiornano i numeri, domanda prima di fermare, vibrazione e anteprima nascosta nel selettore delle app (da Android 13).
+- **iPhone:** gli elenchi continuano a caricarsi da soli quando arrivi in fondo. Se iOS blocca la fotocamera o le notifiche, l'app ora lo dice e porta all'impostazione giusta invece di mostrare un'immagine nera o niente.
+- **Di pari passo:** queste impostazioni ora viaggiano tra Android e iPhone, anche quali ore contano per la classifica. Colori e design restano propri di ogni dispositivo. Ciò che permette un solo sistema resta lì, per esempio l'aggiornamento automatico su Android.
+
 ## [3.1.3] – 2026-12-27
 
 ### Novità – iPhone: il widget raggiunge Android

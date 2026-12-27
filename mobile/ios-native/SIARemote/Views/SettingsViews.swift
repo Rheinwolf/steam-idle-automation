@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// "Name (recommended)" for the default choice – nothing is forced, the default is only marked.
 func rec(_ label: String, _ isDefault: Bool) -> String { isDefault ? "\(label) \(t("ios_recommended"))" : label }
@@ -15,6 +16,8 @@ struct PCSettingsView: View {
     @State private var fleet = false
     @State private var options = false
     @State private var chat = false
+    @State private var blocked = false
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         if let pc = model.current {
@@ -42,6 +45,10 @@ struct PCSettingsView: View {
                 Section {
                     Toggle(t("push_own_ios"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
                     if pc.notify {
+                        if blocked {
+                            Text(t("notify_blocked_ios")).font(.callout).foregroundStyle(Sia.warn)
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { Link(t("allow"), destination: url) }
+                        }
                         if model.push?.enabled == true { Text(t("push_double")).font(.callout).foregroundStyle(Sia.warn) }
                         if model.ping?.canNotifyTest == true {
                             Button { testing = true; Task { await model.testNotify(); testing = false } } label: { Label(t("push_test"), systemImage: "bell.badge") }
@@ -51,6 +58,7 @@ struct PCSettingsView: View {
                 } header: { Text(t("notifications")) } footer: { Text(t("nt_direct")) }
                 .listRowBackground(rowBackground)
                 .task(id: model.openId) { if model.ping?.canPush == true { await model.loadPush() } }
+                .task(id: "\(pc.notify) \(phase)") { blocked = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied } // also back from Settings
 
                 if pc.notify {
                     Section(t("nt_what")) {

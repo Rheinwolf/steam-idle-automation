@@ -231,6 +231,8 @@ login_done	Tamam, “%1$s” yeniden Steam'e giriş yaptı.
 login_offline	Bilgisayar şu anda Steam'e ulaşamıyor ve denemeye devam ediyor.
 login_noapp	Steam uygulaması açılmadı. Yükleyin, orada giriş yapın ve yeniden dokunun.
 d_store	Mağaza sayfası
+d_share	Mağaza bağlantısını paylaş
+notify_blocked_ios	iOS bu uygulamanın bildirimlerini engelliyor. Lütfen Ayarlar’dan izin ver.
 d_old_pc	Bilgisayarında hâlâ %1$s sürümü var. Tüm ayrıntıları burada görmek için güncelle.
 d_done_of	%1$d / %2$d tamamlandı
 d_of_n	/ %1$s

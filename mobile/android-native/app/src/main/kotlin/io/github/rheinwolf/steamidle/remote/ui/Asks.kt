@@ -75,6 +75,9 @@ fun Context.go(intent: Intent): Boolean = try {
     true
 } catch (_: ActivityNotFoundException) { false } catch (_: SecurityException) { false }
 
+/** Android's own sheet: to another app, or into the clipboard. */
+fun Context.share(link: String) = go(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link), null))
+
 fun Context.copy(text: String) = getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Steam Idle", text))
 
 /** Android 17 keeps apps out of the home network until the user agrees; says why and asks. */
