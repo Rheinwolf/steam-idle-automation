@@ -946,6 +946,15 @@ pty_form_square	square
 pty_form_story	upright
 pty_day	1 day
 pty_days	%1$s days
+d_chase	Catch-up calculator
+d_chase_pace	My hours a day
+d_chase_still	If they stop
+d_chase_same	If they go on as before
+d_chase_nonstop	If they run it 24/7
+d_chase_passed	already passed
+d_chase_keeps	never, the gap stays
+d_chase_grows	never, the gap grows
+d_chase_unknown	pace unknown
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

@@ -946,6 +946,15 @@ pty_form_square	方形
 pty_form_story	竖幅
 pty_day	1 天
 pty_days	%1$s 天
+d_chase	追赶计算器
+d_chase_pace	我每天的小时数
+d_chase_still	如果对方停下
+d_chase_same	如果对方照旧
+d_chase_nonstop	如果对方全天运行
+d_chase_passed	已经超过
+d_chase_keeps	永远不能，差距不变
+d_chase_grows	永远不能，差距扩大
+d_chase_unknown	速度未知
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

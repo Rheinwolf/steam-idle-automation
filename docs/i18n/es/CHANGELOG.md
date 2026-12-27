@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Nuevo – Calculadora para alcanzar a otros en la clasificación de horas de un juego
+- **Cuándo adelantas a quién:** escribe las horas de otros jugadores, varias a la vez si quieres. La aplicación muestra cuánto tardas y qué día te pones delante: si el otro se detiene, si sigue igual y si juega las 24 horas. Tus propias horas ya están puestas.
+- **Un enlace en vez de escribir:** pega el enlace a un perfil público de Steam y el PC obtiene las horas y el ritmo de las últimas dos semanas directamente de Steam. Con horas escritas a mano, la aplicación calcula el ritmo en cuanto las escribas otra vez un día después.
+- **También dice «nunca»:** un juego cuenta como máximo 24 horas al día, así que no se puede alcanzar a quien lo tiene en marcha sin parar. La aplicación avisa además si tu tiempo de juego objetivo detendría el juego antes.
+- **Dónde está:** clic derecho en un juego de la lista de tiempo de juego → «Alcanzar en la clasificación …», o el botón «Calculadora de alcance» en la página de estadísticas. El móvil muestra el resultado en la página del juego. La aplicación no lee las clasificaciones de cada juego en steamladder.com; un enlace las abre.
+
 ## [3.0.7] – 2026-12-27
 
 ### Nuevo – Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil

@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Novo – Calculadora para alcançar outros no ranking de tempo de um jogo
+- **Quando você passa quem:** digite as horas de outros jogadores, várias de uma vez se quiser. O app mostra quanto tempo leva e em que dia você fica na frente: se o outro parar, se continuar assim e se jogar 24 horas por dia. Suas próprias horas já estão lá.
+- **Um link em vez de digitar:** cole o link de um perfil público do Steam, e o PC busca as horas e o ritmo das últimas duas semanas direto no Steam. Para horas digitadas, o app calcula o ritmo assim que você as digitar de novo um dia depois.
+- **Ele também diz “nunca”:** um jogo conta no máximo 24 horas por dia, então quem o deixa rodando sem parar não pode ser alcançado. O app também avisa quando o seu tempo de jogo alvo pararia o jogo antes disso.
+- **Onde fica:** clique com o botão direito em um jogo na lista de tempo de jogo → “Alcançar no ranking …”, ou o botão “Calculadora de ultrapassagem” na página de estatísticas. O celular mostra o resultado na página do jogo. O app não lê os rankings de cada jogo no steamladder.com; um link os abre.
+
 ## [3.0.7] – 2026-12-27
 
 ### Novo – Uma pequena festa quando seu tempo total de jogo atinge uma meta, no PC e no celular

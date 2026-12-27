@@ -20,7 +20,7 @@ concurrency:
 jobs:
   discord:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - name: Check out (SHA-256 repository)
         env:

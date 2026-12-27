@@ -8,6 +8,32 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
+# the versions that are worth an announcement, in every language; a new one only needs a line here
+BIG = {
+    "0.1.9": "🎁", "0.3.8": "🐧", "0.5.7": "📱", "0.6.5": "📲", "0.7.1": "🃏", "0.7.8": "💾", "1.1.0": "🤖", "1.4.0": "🌍",
+    "1.4.2": "🍏", "1.5.8": "🪟", "1.9.2": "🎮", "1.9.5": "🏆", "2.1.6": "🛰️", "2.3.2": "🧩", "2.5.0": "🤳", "2.5.8": "💬",
+    "2.6.6": "💥", "2.7.8": "🧭", "3.0.6": "🔢",
+}
+# v0.0.1 has no change log
+MORE = {
+    "": "Read everything",
+    "de": "Alles lesen",
+    "fr": "Tout lire",
+    "es": "Leer todo",
+    "it": "Leggi tutto",
+    "pt-BR": "Ler tudo",
+    "nl": "Alles lezen",
+    "pl": "Czytaj całość",
+    "ru": "Читать полностью",
+    "uk": "Читати повністю",
+    "tr": "Tamamını oku",
+    "ja": "全文を読む",
+    "ko": "전체 읽기",
+    "zh-CN": "阅读全文",
+    "zh-TW": "閱讀全文",
+    "ar": "اقرأ الكل",
+    "hi": "पूरा पढ़ें",
+}
 MAIN = "📌 Start"
 
 

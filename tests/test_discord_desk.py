@@ -13,7 +13,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "packaging"))
 import discord_desk as desk  # noqa: E402
-from discord_texts import ENGLISH, LANGUAGES  # noqa: E402
+from discord_texts import BIG, ENGLISH, LANGUAGES  # noqa: E402
 
 
 class FakeServer:
@@ -98,6 +98,10 @@ class FakeServer:
             self.invites.append({"code": "abc", **body})
             return self.invites[-1]
         posts = self.posts.setdefault(channel, [])
+        if rest == "/messages/bulk-delete":
+            assert 2 <= len(body["messages"]) <= 100
+            posts[:] = [p for p in posts if p["id"] not in body["messages"]]
+            return None
         if rest == "/messages" and method == "GET":
             before = re.search(r"before=(\d+)", path)
             older = [p for p in posts if not before or int(p["id"]) < int(before.group(1))]
@@ -274,6 +278,30 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertIn("Sammelkarten", self.server.titles("changelog-de", "🇩🇪 Deutsch")[-1])
         self.quiet(desk.post_logs, versions, redo=True)
         self.assertEqual(len(self.server.titles("changelog", desk.MAIN)), 5)
+        self.assertTrue([c for c in self.server.calls if c[1].endswith("bulk-delete")])
+        self.assertFalse([c for c in self.server.calls if c[0] == "DELETE" and "/messages/" in c[1]])
+
+    def test_big_versions_are_announced_in_every_language(self):
+        self.quiet(desk.furnish)
+        versions = ["3.0.2", "3.0.3", "3.0.4"]
+        with mock.patch.dict(BIG, dict(zip(versions[::2], "🎉🏆"))):
+            for _ in range(2):
+                self.quiet(desk.post_logs, versions, last=1)
+        for language in LANGUAGES:
+            titles = self.server.titles(language.announcements, language.category)
+            self.assertEqual([title[0] for title in titles], ["🎉", "🏆"])
+        self.assertIn("Sammelkarten", self.server.titles("ankündigungen", "🇩🇪 Deutsch")[-1])
+
+    def test_counting_finds_gaps_and_a_wrong_order(self):
+        self.quiet(desk.furnish)
+        versions = ["0.0.1", "3.0.2", "3.0.3", "3.0.4"]
+        self.quiet(desk.post_logs, versions)
+        self.assertTrue(self.quiet(desk.count, versions))
+        self.assertIn("v0.0.1", self.server.titles("changelog-de", "🇩🇪 Deutsch")[0])
+        self.assertFalse(self.quiet(desk.count, [*versions, "3.0.5"]))
+        posts = self.server.posts[self.server.room("🇩🇪 Deutsch", "changelog-de")["id"]]
+        posts[1]["embeds"], posts[-1]["embeds"] = posts[-1]["embeds"], posts[1]["embeds"]
+        self.assertFalse(self.quiet(desk.count, versions))
 
     def test_posted_twice_by_two_runs(self):
         self.quiet(desk.furnish)
@@ -286,7 +314,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual([p["id"] for p in self.server.posts[channel]], first)
 
     def test_every_change_log_of_the_project_fits(self):
-        text = "".join((ROOT / n).read_text(encoding="utf-8") for n in ("CHANGELOG.md", "CHANGELOG-Python.md", "CHANGELOG-Mobile.md"))
+        text = "".join((ROOT / n).read_text(encoding="utf-8") for n, _ in desk.LOGS)
         versions = set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
         self.assertGreater(len(versions), 200)
         for version in versions:
@@ -295,7 +323,7 @@ class DiscordDeskTest(unittest.TestCase):
                     text = embed["title"] + embed["description"]
                     self.assertLessEqual(len(embed["title"]), 256)
                     self.assertTrue(0 < len(embed["description"]) <= 4096, version)
-                    self.assertIsNone(re.search(r"cheat|triche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|- \*\*Tests? ?:|"
+                    self.assertIsNone(re.search(r"cheat|\btriche|チート|치트|\bчит(?:ы|ов|а|и|ів)?\b|作弊|- \*\*Tests? ?:|"
                                                 r"- \*\*(Тесты|Тести|テスト|테스트|测试|測試|Testy|Testler)[:：]", text, re.I),
                                       f"{language.name} {version}: {text}")
 
@@ -319,7 +347,34 @@ class DiscordDeskTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "CHANGELOG.md").write_text("## [1.2.3] – x\n\n### Added – Thing\n- **A:** [b](docs/b.md)\n", "utf-8")
             self.assertEqual(desk.news("1.2.3", "", "o/r", Path(tmp)),
-                             ("Thing", "- **A:** [b](https://github.com/o/r/blob/main/docs/b.md)"))
+                             ("Thing", "✨ **Added**\n- **A:** [b](https://github.com/o/r/blob/main/docs/b.md)"))
+
+    def test_points_are_short_and_whole(self):
+        self.assertEqual(desk.short("One sentence that is long enough to stand here alone, really. Another one."),
+                         "One sentence that is long enough to stand here alone, really.")
+        self.assertEqual(desk.short("Die Taste ... und viele andere Tasten auch, z. B. hier, dort ist Schluss. Mehr."),
+                         "Die Taste ... und viele andere Tasten auch, z. B. hier, dort ist Schluss.")
+        self.assertEqual(desk.short("Dark title bar (`src/app.py`)"), "Dark title bar")
+        self.assertTrue(desk.whole(desk.short("word **bold " + "b " * 400 + "**")))
+        text = desk.airy("\n".join(["✨ **New**"] + [f"- **P{i}:** Text {i}" for i in range(8)]))
+        self.assertIn("**P0**\nText 0\n\n**P1**", text)
+        self.assertTrue(text.endswith("Text 5\n\n• P6\n• P7"))    # nothing is missing
+
+    def test_every_word_is_from_the_change_log(self):
+        def bare(text):
+            return re.sub(r"\]\([^)]*\)", "]", re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", text))
+
+        for language in LANGUAGES:
+            source = {}
+            for name, _ in desk.LOGS:
+                for part in (ROOT / language.folder / name).read_text(encoding="utf-8").split("\n## [")[1:]:
+                    source[part.split("]")[0]] = source.get(part.split("]")[0], "") + bare(part)
+            for version, original in source.items():
+                text = re.sub(r"\]\([^)]*\)", "]", desk.airy(desk.news(version, language.folder, "o/r")[1]))
+                for line in text.split("\n"):
+                    for words in re.sub(r"^\W* (?=\*\*)|^• |\*\* – \*\*", "\n", line).split("\n"):
+                        if not line.startswith("__"):
+                            self.assertIn(words.strip("*"), original, f"{language.name} {version}")
 
     def test_waits_when_discord_says_so(self):
         waits, answers = [], [urllib.error.HTTPError("u", 429, "", {}, io.BytesIO(b'{"retry_after": 3}')), {"ok": 1}]
@@ -335,8 +390,8 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_pre_releases_wait(self):
         releases = [{"tag_name": t, "draft": False, "prerelease": p} for t, p in
-                    (("v10.0.0", False), ("v9.9.9", False), ("v10.0.1", True), ("last-flutter-pc-app", False))]
-        self.assertEqual(desk.finished_versions("o/r", send=lambda *a: releases), ["9.9.9", "10.0.0"])
+                    (("v10.0.0", False), ("v9.9.9", False), ("v10.0.1", True), ("v9.9.8", True), ("last-flutter-pc-app", False))]
+        self.assertEqual(desk.finished_versions("o/r", send=lambda *a: releases), ["9.9.8", "9.9.9", "10.0.0"])
 
     def test_without_the_secret_nothing_happens(self):
         with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "o/r", "DISCORD_BOT_TOKEN": ""}), \

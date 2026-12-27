@@ -946,6 +946,15 @@ pty_form_square	vierkant
 pty_form_story	staand
 pty_day	1 dag
 pty_days	%1$s dagen
+d_chase	Inhaalcalculator
+d_chase_pace	Mijn uren per dag
+d_chase_still	Als hij stopt
+d_chase_same	Als hij zo doorgaat
+d_chase_nonstop	Als hij 24/7 draait
+d_chase_passed	al ingehaald
+d_chase_keeps	nooit, het verschil blijft
+d_chase_grows	nooit, het verschil groeit
+d_chase_unknown	tempo onbekend
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

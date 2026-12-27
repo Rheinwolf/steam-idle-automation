@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.8] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
 ## [3.0.7] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
@@ -1319,6 +1325,19 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Analyse du Store :** une coupure n'épuise plus les tentatives de l'analyse – elle se met en pause et reprend là où elle s'était arrêtée.
 - **Tests :** 10 nouveaux tests (`test_offline_resume.py`), 406 au total.
 
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki retiré pour l'instant
+- **Arrivé trop tôt :** le wiki de la v0.8.7 est provisoirement retiré pour que la v0.8.9 puisse passer d'abord. Il revient au complet dans la v0.9.0.
+- **Rien ne change dans le programme lui-même.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Wiki complet
+- **12 pages de wiki en 17 langues :** installation, premiers pas, temps de jeu, succès, Free Packages, outils supplémentaires, télécommande mobile, référence des réglages (chaque réglage avec sa valeur par défaut), données et confidentialité, FAQ et dépannage, guide du développeur.
+- **Toujours à jour :** chaque modification d'une fonction ou d'un réglage met à jour le wiki dans la même pull request ; un nouveau test (`tests/test_wiki.py`) vérifie que chaque page existe dans toutes les langues et que les liens du wiki fonctionnent.
+- **Rien ne change dans le programme lui-même.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Docs – Standards communautaires et wiki
@@ -1943,3 +1962,8 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - Workflow automatique de publication et de paquet (GitHub Actions).
 - Guide d'installation et feuille de route.
 - Traductions du README et du journal des modifications en 16 langues (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Ajouté
+- Premier commit : le dépôt avec son README.

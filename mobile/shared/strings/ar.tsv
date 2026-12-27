@@ -946,6 +946,15 @@ pty_form_square	مربع
 pty_form_story	طولي
 pty_day	يوم واحد
 pty_days	%1$s يوم
+d_chase	حاسبة اللحاق
+d_chase_pace	ساعاتي في اليوم
+d_chase_still	إذا توقف
+d_chase_same	إذا استمر كما هو
+d_chase_nonstop	إذا لعب على مدار الساعة
+d_chase_passed	تم تجاوزه
+d_chase_keeps	أبدًا، يبقى الفارق
+d_chase_grows	أبدًا، يكبر الفارق
+d_chase_unknown	السرعة غير معروفة
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

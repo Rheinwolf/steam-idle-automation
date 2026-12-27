@@ -31,12 +31,13 @@ import unicodedata
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from discord_texts import ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
+from discord_texts import BIG, ENGLISH, LANGUAGES, MAIN, MORE, Language  # noqa: E402
 from release_notes import section  # noqa: E402
 
 REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
@@ -50,8 +51,14 @@ WRITING = SEND | PUBLIC_THREADS | PRIVATE_THREADS | SEND_IN_THREADS
 TEXT, VOICE, CATEGORY, NEWS, FORUM = 0, 2, 4, 5, 15
 SILENT = 1 << 12            # no sound and no push for a message
 NO_PREVIEW = 1 << 2
+LOGS = (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Flutter.md", "🪟 Desktop (Flutter)"),
+        ("CHANGELOG-Mobile.md", "📱 Android + iPhone"))
+GAP = 450                   # seconds between two announcements: Discord puts closer ones under one name
 BLUE = 0x3B82F6
-ROOM = 3900                 # an embed takes 4096 characters
+KIND = re.compile(r"(added|new|fixed|changed|improved|security|docs)(?: & \w+)?(?= – |$)", re.I)
+ICONS = {"added": "✨", "new": "✨", "fixed": "🔧", "changed": "🔄", "improved": "⚡", "security": "🔒", "docs": "📖"}
+COLORS = {"✨": 0x22C55E, "🔒": 0xEF4444, "🔧": 0xF59E0B}    # the first of these that a version has; else blue
+ROOM = 3700                 # an embed takes 4096 characters
 
 # name, colour, shown separately
 ROLES = (("Tester", 0x22C55E, True), ("Desktop", 0x3B82F6, False), ("Android", 0x84CC16, False), ("iPhone", 0x94A3B8, False))
@@ -320,7 +327,7 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
 
 
 def check(discord: Discord) -> None:
-    """Changes nothing: what the server really looks like, and whether the bot still has all rights."""
+    """Changes nothing: what the server looks like, and whether the bot still has all rights."""
     gid = discord.guild()["id"]
     channels = sorted(discord("GET", f"/guilds/{gid}/channels"), key=lambda c: c.get("position", 0))
     kinds = {TEXT: "#", NEWS: "📢", FORUM: "🗂", VOICE: "🔊"}
@@ -371,25 +378,28 @@ def number(version: str) -> tuple[int, ...]:
 
 
 def finished_versions(repo: str, token: str = "", send=http) -> list[str]:
-    """Versions whose release is finished (no pre-release), ascending."""
+    """Versions whose release is finished, ascending. A pre-release is still being built, unless a newer one is
+    finished: then it stays one because some file could not be built for it."""
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "discord-desk"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     found, page = [], 1
     while True:
         releases = send("GET", f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}", headers)
-        found += [r["tag_name"][1:] for r in releases
-                  if not r["draft"] and not r["prerelease"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
+        found += [(number(r["tag_name"][1:]), r["prerelease"]) for r in releases
+                  if not r["draft"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
         if len(releases) < 100:
-            return sorted(found, key=number)
+            newest = max((version for version, building in found if not building), default=())
+            return [".".join(map(str, version)) for version, _ in sorted(found) if version <= newest]
         page += 1
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=100)
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
+@lru_cache(maxsize=None)
 def told(path: Path, version: str) -> list[str]:
     return [line for line in section(read(path), version).splitlines() if line.startswith(("### ", "- ", "  "))]
 
@@ -399,23 +409,87 @@ def unwanted(line: str) -> bool:
     return line.startswith("- **Tests:**") or "cheat" in line.lower()
 
 
+def heading(line: str, original: str) -> tuple[str, str, str]:
+    """"### Neu – Messenger" -> icon, "Neu", "Messenger"."""
+    kind, dash, rest = line[4:].partition(" – ")
+    if not dash and not KIND.match(original[4:]) or len(kind) > 25:
+        return "🔹", "", line[4:]
+    found = KIND.match(original[4:])
+    return ICONS[found.group(1).lower()] if found else "🔹", kind.strip(), rest.strip()
+
+
 def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, str]:
     """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
-    parts = []
-    for name, label in (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Mobile.md", "📱 Android + iPhone")):
+    headline, parts, before = "", [], []
+    for name, label in LOGS:
         lines, english = told(root / folder / name, version), told(root / name, version)
         if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v0.3.9)
-            english = lines
-        lines = [line for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
-        if any(not line.startswith("### ") for line in lines):
-            parts.append((label, lines))
-    headline = ""
-    if parts and parts[0][1][0].startswith("### "):
-        headline = re.sub(r"^### (?:[^–]{1,20} – )?", "", parts[0][1].pop(0))
-    text = "\n\n".join("\n".join(([f"**{label}**"] if label else []) + lines) for label, lines in parts)
+            heads = [line for line in english if line.startswith("### ")]
+            mine = sum(line.startswith("### ") for line in lines)
+            heads = iter(heads if len(heads) == mine else [""] * mine)
+            english = [next(heads) if line.startswith("### ") else line for line in lines]
+        pairs = [(line, original) for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
+        if not any(not line.startswith("### ") for line, _ in pairs):
+            continue
+        if pairs == before:    # both desktop programs got the same: once is enough
+            parts[-1] = parts[-1].replace("__\n", f" + {label}__\n", 1)
+            continue
+        before = pairs
+        found = [f"__{label}__"] if label else []
+        for line, original in pairs:
+            if line.startswith("### "):
+                icon, kind, rest = heading(line, original)
+                if not parts and not headline and rest and line == pairs[0][0]:
+                    headline, rest = rest, ""
+                line = f"{icon} " + " – ".join(f"**{word}**" for word in (kind, rest) if word) if kind or rest else ""
+            if line:
+                found.append(line)
+        parts.append("\n".join(found))
     # links inside the repository
     base = f"https://github.com/{repo}/blob/main/{folder}"
-    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", text)
+    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", "\n".join(parts))
+
+
+def short(text: str, room: int = 600) -> str:
+    """The first sentence word for word, without the names of files. Only something endless is cut."""
+    text = re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", text).strip()
+    for end in re.finditer(r"(?<=[^\s.]{3})[.!?](?=\s)|[。！？।]", text):
+        if end.end() >= 60 and whole(text[:end.end()]):
+            text = text[:end.end()]
+            break
+    if len(text) <= room:
+        return text
+    cut = text[:room]
+    cut = cut[:cut.rfind(" ")] if " " in cut[room // 2:] else cut
+    while cut and not whole(cut):    # not in the middle of bold text, code or a link
+        cut = cut[:max(cut.rfind(mark) for mark in "*`[")].rstrip("*`[ ")
+    return cut.rstrip(" ,;:–-(") + " …"
+
+
+def whole(text: str) -> bool:
+    return not (text.count("**") % 2 or text.replace("**", "").count("*") % 2 or text.count("`") % 2
+                or text.count("[") != text.count("]") or text.count("(") != text.count(")"))
+
+
+def airy(text: str, most: int = 0) -> str:
+    """Short points with room between them. After the first six only what they are about; ``most`` leaves out the rest."""
+    found, points = [], 0
+    for line in text.split("\n"):
+        if line.startswith("- "):
+            points += 1
+            if most and points > most:
+                break
+            lead = re.match(r"- \*\*(.+?)\*\*[:：]?\s*(.*)", line)
+            if not lead:
+                found.append(("\n" if points <= 6 else "") + "• " + short(line[2:]))
+                continue
+            name = re.sub(r"\s*[(（][^()（）]*`[^()（）]*[)）]", "", lead.group(1)).rstrip(":： ")
+            rest = short(lead.group(2).lstrip(":： "))
+            found.append(f"\n**{name}**\n{rest}" if points <= 6 and rest else ("\n" if points == 7 else "") + f"• {name}")
+        elif not line.startswith("  "):    # the details of a point are in the whole text
+            if not most:
+                found.append("\n" + line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(found)).strip("\n")
 
 
 def pieces(text: str, room: int = ROOM) -> list[str]:
@@ -431,19 +505,57 @@ def pieces(text: str, room: int = ROOM) -> list[str]:
     return [piece.strip("\n") for piece in found if piece.strip()]
 
 
-def embeds(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
+def embeds(version: str, folder: str, repo: str, root: Path = ROOT, big: bool = False) -> list[dict]:
+    """A card: headline, day, short points, and a link to the whole text in the same language."""
     headline, text = news(version, folder, repo, root)
+    language = next(language for language in LANGUAGES if language.folder == folder)
     url = f"https://github.com/{repo}/releases/tag/v{version}"
-    title = f"v{version}" + (f" – {headline}" if headline else "")
+    title = f"{BIG[version]} {headline or 'v' + version}" if big else f"v{version}" + (f" – {headline}" if headline else "")
     if len(title) > 256:
         title = title[:255] + "…"
-    parts = pieces(text) or [next(language.small for language in LANGUAGES if language.folder == folder)]
-    return [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
-             "color": BLUE} for i, part in enumerate(parts)]
+    body = airy(text, 3 if big else 0) or language.small
+    top = bottom = ""
+    for name, _ in LOGS:
+        found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / folder / name), re.M)
+        if found:    # Discord writes the day in the reader's own language
+            top = f"<t:{int(datetime(*map(int, found.groups()[1:]), 12, tzinfo=timezone.utc).timestamp())}:D>"
+        if found and told(root / folder / name, version):
+            anchor = f"{version.replace('.', '')}--{found.group(1)}"
+            bottom = f"[{MORE[folder[10:-1]]}](https://github.com/{repo}/blob/main/{folder}{name}#{anchor})"
+            break
+    parts = pieces(body)
+    color = next((color for icon, color in COLORS.items() if icon in text), BLUE)
+    cards = [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
+              "color": color} for i, part in enumerate(parts)]
+    if top:
+        cards[0]["description"] = f"{top}\n\n{cards[0]['description']}"
+    if bottom:
+        cards[-1]["description"] += f"\n\n{bottom}"
+    if big:
+        cards = cards[:1]
+        cards[0]["footer"] = {"text": f"v{version}"}
+    return cards
 
 
-def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT) -> int:
-    """How many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
+def announcement(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
+    """The headline and the first three points of a big version."""
+    return embeds(version, folder, repo, root, True)
+
+
+def sample(discord: Discord, versions: list[str], root: Path = ROOT) -> None:
+    """Shows in the hidden team channel what versions look like, in German."""
+    channels = discord("GET", f"/guilds/{discord.guild()['id']}/channels")
+    hidden = {c["id"] for c in channels if c["type"] == CATEGORY and c["name"] == TEAM}
+    room = next(c["id"] for c in channels if c["name"] == "team" and c.get("parent_id") in hidden)
+    for version in versions:
+        for embed in embeds(version, GERMAN.folder, discord.repo, root):
+            discord("POST", f"/channels/{room}/messages",
+                    {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
+
+
+def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT,
+              only: str = "") -> int:
+    """The change logs, and announcements for the big versions. Returns how many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
     that whatever is newer than the oldest one there. Discord limits every channel by itself, so they run side by side."""
     gid, me = discord.guild()["id"], discord("GET", "/users/@me")["id"]
     channels = discord("GET", f"/guilds/{gid}/channels")
@@ -455,21 +567,65 @@ def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool =
         if channel is None:
             print(f"::notice::no channel {language.news} for {language.name}, run setup first")
             return 0
-        return post_log(discord, language, channel, me, versions, last, redo, root)
+        count = 0
+        if only != "announcements":
+            count = post_log(discord, language, channel, me, versions, last, redo, root)
+        channel = news_rooms.get((language.category, same(language.announcements)))
+        if channel and only != "changelog":
+            post_log(discord, language, channel, me, [v for v in versions if v in BIG], 0, redo, root, announcement, GAP)
+        return count
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(len(LANGUAGES)) as pool:
         return sum(pool.map(run, LANGUAGES))
 
 
+def count(discord: Discord, versions: list[str]) -> bool:
+    """Changes nothing: is every version there once, from old to new, in every language?"""
+    gid = discord.guild()["id"]
+    channels = discord("GET", f"/guilds/{gid}/channels")
+    categories = {c["id"]: c["name"] for c in channels if c["type"] == CATEGORY}
+    rooms = {(categories.get(c.get("parent_id")), same(c["name"])): c["id"] for c in channels if c["type"] == NEWS}
+    fine = True
+    for language in LANGUAGES:
+        for name, wanted in ((language.news, versions), (language.announcements, [v for v in versions if v in BIG])):
+            found = []
+            for message in reversed(discord.messages(rooms[language.category, same(name)])):
+                match = message["embeds"] and re.search(r"/tag/v([\d.]+)$", message["embeds"][0].get("url") or "")
+                if match and match.group(1) not in found[-1:]:    # a long one has several parts
+                    found.append(match.group(1))
+            right = found == wanted
+            fine = fine and right
+            missing = [v for v in wanted if v not in found]
+            print(f"{language.name}, {name}: {len(found)} of {len(wanted)}, " + (
+                "complete and in order" if right else f"NOT RIGHT, missing: {' '.join(missing) or 'nothing'}"))
+    return fine
+
+
+def clear(discord: Discord, channel: str, me: str) -> None:
+    """Takes away the bot's versions, a hundred at once if Discord allows it (nothing older than two weeks, and only for an
+    administrator)."""
+    mine = [m["id"] for m in discord.messages(channel) if m["author"]["id"] == me and m["embeds"]
+            and "/releases/tag/v" in (m["embeds"][0].get("url") or "")]
+    for i in range(0, len(mine), 100):
+        some = mine[i:i + 100]
+        try:
+            if len(some) < 2:
+                raise DiscordError(400, "at least two")
+            discord("POST", f"/channels/{channel}/messages/bulk-delete", {"messages": some})
+        except DiscordError:
+            for message in some:
+                discord("DELETE", f"/channels/{channel}/messages/{message}")
+
+
 def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
-             root: Path) -> int:
+             root: Path, make=embeds, gap: int = 0) -> int:
     there, seen, total, folder = set(), {}, 0, language.folder
+    if redo:
+        clear(discord, channel, me)
     for message in discord.messages(channel):
         match = message["author"]["id"] == me and message["embeds"] and re.search(
             r"/releases/tag/v(\d+\.\d+\.\d+)$", message["embeds"][0].get("url") or "")
-        if match and redo:
-            discord("DELETE", f"/channels/{channel}/messages/{message['id']}")
-        elif match:
+        if match:
             there.add(match.group(1))
             title = message["embeds"][0]["title"]
             if title in seen:    # two releases finished in the same moment and both posted it: the later one goes
@@ -482,12 +638,14 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
     else:
         missing = versions[-last:]
     # the log of a version that is not in this checkout yet waits for the next run
-    known = "".join(read(root / folder / name) for name in ("CHANGELOG-Python.md", "CHANGELOG.md"))
+    known = "".join(read(root / folder / name) for name, _ in LOGS)
     for version in sorted(missing, key=number):
         if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")
             continue
-        for embed in embeds(version, folder, discord.repo, root):
+        if gap and total:
+            discord.sleep(gap)
+        for embed in make(version, folder, discord.repo, root):
             discord("POST", f"/channels/{channel}/messages",
                     {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
         total += 1
@@ -497,10 +655,12 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Looks after the project's Discord server.")
-    parser.add_argument("job", choices=("invite", "setup", "check", "changelog"))
+    parser.add_argument("job", choices=("invite", "setup", "check", "changelog", "sample"))
+    parser.add_argument("versions", nargs="*", help="sample: which versions")
     parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
     parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
     parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
+    parser.add_argument("--only", choices=("changelog", "announcements"), default="", help="changelog: only one of the two")
     args = parser.parse_args(argv)
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
     if not token:
@@ -512,10 +672,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"After setup, make it a postman: {discord.invite(POSTMAN)}")
     elif args.job == "check":
         check(discord)
+        count(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")))
+    elif args.job == "sample":
+        sample(discord, args.versions)
     elif args.job == "setup":
         furnish(discord, max(0, args.wait))
     else:
-        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
+        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo,
+                  only=args.only)
     return 0
 
 

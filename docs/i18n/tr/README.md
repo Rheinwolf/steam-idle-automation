@@ -192,6 +192,7 @@ steam-idle serve playtime
 
 | Sürüm | İçerik | Durum |
 |---|---|---|
+| 0.0.1 | İlk commit: README dosyasıyla birlikte depo | ✅ |
 | 0.0.2 | Proje iskeleti, lisans, belgeler, çeviriler | ✅ |
 | 0.0.3 | Düzeltme: SHA-256 deposu için sürüm iş akışı | ✅ |
 | 0.0.4 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ✅ |
@@ -277,6 +278,8 @@ steam-idle serve playtime
 | 0.8.4 | Doğrulanmış güncellemeler, daha güvenli kumanda, kod taraması incelendi | ✅ |
 | 0.8.5 | Hesap değeriyle istatistik paneli | ✅ |
 | 0.8.6 | Topluluk standartları, şablonlar ve 17 dilde wiki | ✅ |
+| 0.8.7 | Tam wiki: 17 dilde 12 sayfa | ✅ |
+| 0.8.8 | Wiki şimdilik geri çekildi | ✅ |
 | 0.8.9 | Free Packages internet kesintisinden sonra devam eder | ✅ |
 | 0.9.0 | Tam wiki: 17 dilde 12 sayfa | ✅ |
 | 0.9.1 | Bilgisayarla otomatik başlatma, yeniden başlatmadan sonra devam, telefonda çevrimdışı alarmı | ✅ |
@@ -496,6 +499,7 @@ steam-idle serve playtime
 | 3.0.5 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
 | 3.0.6 | Her değişiklik için bir numara ve bir yardım ve iletişim sayfası | ✅ |
 | 3.0.7 | Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda | ✅ |
+| 3.0.8 | Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı | ✅ |
 
 ## Topluluk
 

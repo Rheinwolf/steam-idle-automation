@@ -706,6 +706,19 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Vroeger** zette een storing het pakket op "overgeslagen – Netzwerkfehler" en werd het in die ronde niet opnieuw geprobeerd.
 - **Tests:** 2 nieuwe tests (`offline_resume_test.dart`), 166 in totaal.
 
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki voorlopig teruggetrokken
+- **Kwam te vroeg:** de wiki uit v0.8.7 is er voorlopig weer uit, zodat v0.8.9 eerst kan komen. In v0.9.0 komt hij compleet terug.
+- **Aan het programma zelf verandert niets.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Volledige wiki
+- **12 wikipagina's in 17 talen:** installatie, aan de slag, speeltijd, prestaties, Free Packages, extra hulpmiddelen, telefoonbediening, instellingenoverzicht (elke instelling met standaardwaarde), gegevens en privacy, FAQ en probleemoplossing, ontwikkelaarsgids.
+- **Altijd actueel:** elke wijziging aan een functie of instelling werkt de wiki bij in dezelfde pull request; een nieuwe test (`tests/test_wiki.py`) controleert dat elke pagina in alle talen bestaat en dat de wikilinks werken.
+- **Aan het programma zelf verandert niets.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Documentatie – Communitystandaarden en wiki

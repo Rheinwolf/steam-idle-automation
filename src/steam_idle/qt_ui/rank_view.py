@@ -19,6 +19,7 @@ from .. import rank_hunter as rh
 from ..rank_engine import Views, asking as rank_asking
 from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .ach_table import AchTable
+from .chase_dialog import open_chase
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
@@ -324,6 +325,9 @@ class RankCard(SimpleCardWidget):
         self.board = RankBoard(self)
         lay.addWidget(self.board)
         self.places_note = self._note(lay)
+        self.chase_btn = PushButton(FIF.SPEED_HIGH, mnemonic_safe(plain(t("chase_title"))), self)     # the ranking of one game (v3.0.8)
+        self.chase_btn.clicked.connect(lambda _c=False: open_chase(win))
+        lay.addWidget(self.chase_btn, 0, Qt.AlignmentFlag.AlignLeading)
 
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)

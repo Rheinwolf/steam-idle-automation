@@ -80,6 +80,17 @@ class DemoTest {
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
     }
 
+    /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */
+    @Test fun playersToCatchUpWith() {
+        val players = ask("game", "appid" to "900000001").obj("chase").list("players")
+        assertEquals(2, players.size)
+        for (p in players) {
+            assertEquals(listOf("still", "same", "nonstop"), p.list("cases").map { it.text("case") })
+            for (case in p.list("cases")) assertEquals(case.text("kind") == "reached", case.num("days") != null)
+        }
+        assertEquals(40.0, players[1].list("cases")[1].num("days")!!, 1e-6) // 720 hours at 24 against 6 a day
+    }
+
     @Test fun nothingAsksSteamForInventedGames() {
         for (pictures in listOf(portrait(900_000_001), wide(900_000_005), small(900_000_012))) assertTrue(pictures.isEmpty())
         assertEquals(2, portrait(440).size)

@@ -946,6 +946,15 @@ pty_form_square	carré
 pty_form_story	vertical
 pty_day	1 jour
 pty_days	%1$s jours
+d_chase	Calculateur de rattrapage
+d_chase_pace	Mes heures par jour
+d_chase_still	S'il s'arrête
+d_chase_same	S'il continue ainsi
+d_chase_nonstop	S'il tourne 24 h/24
+d_chase_passed	déjà dépassé
+d_chase_keeps	jamais, l'écart reste
+d_chase_grows	jamais, l'écart grandit
+d_chase_unknown	rythme inconnu
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -946,6 +946,15 @@ pty_form_square	kwadratowy
 pty_form_story	pionowy
 pty_day	1 dzień
 pty_days	%1$s dni
+d_chase	Kalkulator pościgu
+d_chase_pace	Moje godziny dziennie
+d_chase_still	Jeśli przestanie
+d_chase_same	Jeśli gra jak dotąd
+d_chase_nonstop	Jeśli gra całą dobę
+d_chase_passed	już wyprzedzony
+d_chase_keeps	nigdy, różnica zostaje
+d_chase_grows	nigdy, różnica rośnie
+d_chase_unknown	tempo nieznane
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

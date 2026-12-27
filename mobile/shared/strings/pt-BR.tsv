@@ -946,6 +946,15 @@ pty_form_square	quadrado
 pty_form_story	vertical
 pty_day	1 dia
 pty_days	%1$s dias
+d_chase	Calculadora de ultrapassagem
+d_chase_pace	Minhas horas por dia
+d_chase_still	Se ele parar
+d_chase_same	Se continuar assim
+d_chase_nonstop	Se jogar 24 h por dia
+d_chase_passed	já ultrapassado
+d_chase_keeps	nunca, diferença igual
+d_chase_grows	nunca, a diferença cresce
+d_chase_unknown	ritmo desconhecido
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

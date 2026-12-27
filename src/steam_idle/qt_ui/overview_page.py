@@ -25,7 +25,7 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, cards_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -818,6 +818,7 @@ class OverviewPage(QWidget):
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
+                add(FIF.SPEED_HIGH, "chase_open", lambda: chase_dialog.open_chase(self.win, row.appid))
                 menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:

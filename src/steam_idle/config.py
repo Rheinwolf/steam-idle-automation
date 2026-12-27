@@ -819,6 +819,17 @@ class Settings:
     dice_never: list = field(default_factory=list)      # AppIDs that never come up
     dice_last: list = field(default_factory=list)       # what came up, latest first
     dice_animate: bool = True
+    # v3.0.8: the catch-up calculator for the ranking of one game (chase.py explains the values)
+    chase_pace: str = "nonstop"           # my own hours a day: nonstop | weeks (the last two) | own
+    chase_pace_hours: int = 12            # ... typed in, 1-24
+    chase_lead: int = 1                   # so many hours ahead counts as passed, 0-10000
+    chase_still: bool = True              # columns: the other one stops, goes on as before, runs around the clock
+    chase_same: bool = True
+    chase_nonstop: bool = True
+    chase_sort: str = "hours"             # hours | soon (who is passed first)
+    chase_refresh_hours: int = 12         # read public profiles again after so long, 0-720 (0 = only with the button)
+    chase_game: int = 0                   # the game looked at last
+    chase_rivals: dict = field(default_factory=dict)    # AppID -> players with their readings
     # v2.6.6: self-destruct mode, the whole library at once (self_destruct.py). That it runs is never saved.
     boom_timer_seconds: int = 120         # wait before "Start" can be clicked, never less than 120
     boom_kinds: list = field(default_factory=lambda: list(_BOOM_KINDS))
@@ -1996,8 +2007,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, chase, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*chase.options_from(settings).items(), *game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

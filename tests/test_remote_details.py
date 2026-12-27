@@ -2,6 +2,7 @@
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -120,6 +121,17 @@ class DetailsTest(unittest.TestCase):
         self.assertIsNone(g["achievements"])
         self.assertIsNone(rd.game(snap, 20)["price"])
         self.assertIsNone(rd.game(snap, 99))
+
+    def test_players_to_catch_up_with(self):
+        self.assertIsNone(rd.game(self.snap(), 10)["chase"])
+        self.settings.chase_rivals = {"10": [{"name": "Place 1", "id": "", "day": 6.0, "weeks": None, "log": [[int(time.time()), 1000.0]]}]}
+        self.settings.chase_nonstop, self.settings.chase_lead = False, 0
+        snap = self.snap()
+        snap.rows["playtime"] = {"hours": 100.0, "state": "running"}
+        got = rd.game(snap, 10)["chase"]
+        player, = got["players"]
+        self.assertEqual((got["pace"], player["name"], player["hours"], player["gap"], player["pace"]), (24.0, "Place 1", 1000.0, 900.0, 6.0))
+        self.assertEqual(player["cases"], [{"case": "still", "kind": "reached", "days": 37.5}, {"case": "same", "kind": "reached", "days": 50.0}])
 
     def test_schema(self):
         win, lose = rd.parse_schema(SCHEMA, 10, "german")

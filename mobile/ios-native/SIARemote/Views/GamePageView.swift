@@ -141,10 +141,38 @@ struct GamePageView: View {
                 if let v = b.own { FactRow(label: t("d_own"), value: "\(fmtH(v)) h") }
             }
         }
+        if !g.rivals.isEmpty {
+            DetailCard(title: t("d_chase")) {
+                if let h = g.pace { FactRow(label: t("d_chase_pace"), value: "\(fmtH(h)) h") }
+                ForEach(Array(g.rivals.enumerated()), id: \.offset) { _, r in
+                    Divider()
+                    HStack {
+                        Text(r.name.isEmpty ? "–" : r.name)
+                        Spacer(minLength: 12)
+                        Text("\(fmtH(r.hours)) h").monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.semibold)).padding(.top, 7)
+                    ForEach(r.cases, id: \.id) { c in FactRow(label: t("d_chase_\(c.id)"), value: when(c), color: tint(c.kind)) }
+                }
+            }
+        }
         if ["native", "platinum", "gold", "silver", "bronze", "borked"].contains(g.proton) {
             DetailCard(title: "ProtonDB", trailing: t("d_proton_\(g.proton)")) {
                 Text(t("d_reports", g.protonReports)).font(.footnote).foregroundStyle(.secondary)
             }
+        }
+    }
+
+    private func when(_ c: GameDetails.Rival.Case) -> String {
+        guard let days = c.days else { return t("d_chase_\(c.kind)") }
+        return "≈ " + (days < 1 ? fmtSpan(Int(days * 86400)) : t("d_days_n", Int(days.rounded(.up)).formatted()))
+    }
+
+    private func tint(_ kind: String) -> Color? {
+        switch kind {
+        case "passed": return Sia.ok
+        case "keeps", "grows": return Sia.warn
+        default: return nil
         }
     }
 

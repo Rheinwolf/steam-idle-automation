@@ -143,6 +143,12 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 오늘 뭐 하지? – ‘제대로 안 해 본 게임’ 기준: … 시간까지 [0–100] / ‘잊힌 게임’ 기준: … 일 동안 안 함 [1–3650] / 최근 제안 … 개는 반복하지 않기 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 켜짐 / 켜짐 / 켜짐 | 오늘 뭐 하지? – 실제 플레이만 계산: 이 앱이 쌓은 시간 빼기 / 무료 게임도 포함 / Steam 가족의 게임도 포함 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 꺼짐 / 꺼짐 / 켜짐 | 오늘 뭐 하지? – 데모, 도구, 사운드트랙도 포함 / 정보가 없는 게임도 포함 / 주사위 굴러가는 효과 |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 따라잡기 계산기 – 나의 하루 시간 (3.0.8): `nonstop` = 24시간 내내, `weeks` = 최근 2주와 같이, `own` = 직접 입력 [1–24] |
+| `chase_lead` | 1 | 따라잡기 계산기 – 몇 시간 앞서야 앞지른 것으로 볼지 |
+| `chase_still` / `chase_same` / `chase_nonstop` | 켜짐 / 켜짐 / 켜짐 | 따라잡기 계산기 – 표시할 경우: 상대가 멈추면 / 상대가 지금처럼 하면 / 상대가 24시간 내내 하면 |
+| `chase_sort` | `hours` | 따라잡기 계산기 – 정렬: `hours` = 시간이 많은 순, `soon` = 빨리 앞지르는 순 |
+| `chase_refresh_hours` | 12 | 따라잡기 계산기 – 공개 프로필을 … 시간 뒤 다시 읽기 (0 = 버튼으로만) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | 따라잡기 계산기 – 게임 찾기 (AppID) / 플레이어 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 오늘 뭐 하지? – 직접 정한 조건 / 게임이 맞는 기준:: `all` = 모든 조건 충족, `any` = 조건 하나 이상 충족 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 오늘 뭐 하지? – 제안하지 않을 게임 (AppIDs) / 최근 제안 … 개는 반복하지 않기 (AppIDs) |
 | `awake_on` | 켜짐 | PC 절전 – 실행 중에는 PC를 깨어 있게 하기 (2.7.9) |

@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Added – Catch-up calculator for the playtime ranking of a game
+- **When do you pass whom:** type in the hours of other players, several at once if you like. The app shows how long it takes and on which day you are in front: if they stop, if they go on as before, and if they run it 24/7. Your own hours are already there.
+- **A link instead of typing:** paste the link to a public Steam profile, then the PC gets the hours and the pace of the last two weeks from Steam itself. For typed hours the app works out the pace as soon as you type them in again a day later.
+- **It also says “never”:** a game counts at most 24 hours a day, so nobody who runs it around the clock can be caught. The app also warns you when your target playtime would stop the game before that.
+- **Where to find it:** right-click a game in the playtime list → “Catch up in the ranking …”, or the button “Catch-up calculator” on the statistics page. The phone shows the result on the page of the game. The app does not read the rankings of single games on steamladder.com; a link opens them.
+
 ## [3.0.7] – 2026-12-27
 
 ### Added – A small party when your total playtime reaches a goal, on the PC and on the phone

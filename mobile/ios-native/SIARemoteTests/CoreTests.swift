@@ -390,12 +390,22 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(details.rank?.steps.count, 3)
         let first = try XCTUnwrap(status.active.first)
         let game = try await api.game(first.appid)
-        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price)
+        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price); XCTAssertEqual(game.rivals.map(\.cases.count), [3, 3])
         let ach = try await api.achievements(first.appid)
         XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
         let events = try await api.events(since: 0)
         XCTAssertTrue(events.events.isEmpty)
         _ = try await api.logPage()
+    }
+
+    func testPlayersToCatchUpWith() {
+        let cases: [JSON] = [["case": "still", "kind": "reached", "days": 669.5], ["case": "nonstop", "kind": "keeps", "days": NSNull()],
+                             ["case": "backwards", "kind": "passed"], ["case": "same", "kind": "someday"]]      // the last two: a newer PC
+        let g = GameDetails(["chase": ["pace": 24.0, "players": [["name": "Place 1", "hours": 17268.0, "cases": cases] as JSON]] as JSON])
+        XCTAssertEqual(g.pace, 24)
+        XCTAssertEqual(g.rivals, [.init(name: "Place 1", hours: 17268, cases: [.init(id: "still", kind: "reached", days: 669.5), .init(id: "nonstop", kind: "keeps")])])
+        XCTAssertTrue(GameDetails(["chase": NSNull()]).rivals.isEmpty)
+        XCTAssertTrue(GameDetails([:]).rivals.isEmpty)       // an older PC
     }
 
     /// v3.0.4: every open trading card in one sweep.

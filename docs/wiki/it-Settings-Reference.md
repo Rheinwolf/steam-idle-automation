@@ -143,6 +143,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | A cosa gioco oggi? – “Mai giocato davvero” fino a … ore [0–100] / “Dimenticato” dopo … giorni senza giocare [1–3650] / Non ripetere le ultime … proposte [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sì / sì / sì | A cosa gioco oggi? – Contare solo il gioco vero: togliere il tempo accumulato da questa app / Anche giochi gratuiti / Anche giochi della famiglia di Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | no / no / sì | A cosa gioco oggi? – Anche demo, strumenti e colonne sonore / Anche giochi di cui mancano i dati / Far rotolare il dado |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calcolatore di rimonta – Le mie ore al giorno (3.0.8): `nonstop` = 24 ore su 24, `weeks` = come nelle ultime due settimane, `own` = numero personale [1–24] |
+| `chase_lead` | 1 | Calcolatore di rimonta – Ore di vantaggio che valgono come sorpasso |
+| `chase_still` / `chase_same` / `chase_nonstop` | sì / sì / sì | Calcolatore di rimonta – Mostra questi casi: Se si ferma / Se continua così / Se gioca 24 ore su 24 |
+| `chase_sort` | `hours` | Calcolatore di rimonta – Ordine: `hours` = prima chi ha più ore, `soon` = prima chi superi prima |
+| `chase_refresh_hours` | 12 | Calcolatore di rimonta – Rileggi i profili pubblici dopo … ore (0 = solo con il pulsante) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calcolatore di rimonta – Cerca un gioco (AppID) / Giocatore |
 | `dice_conds` / `dice_match` | `[]` / `all` | A cosa gioco oggi? – Condizioni personali / Un gioco corrisponde se soddisfa: `all` = tutte le condizioni, `any` = almeno una condizione |
 | `dice_never` / `dice_last` | `[]` / `[]` | A cosa gioco oggi? – Mai proposti (AppIDs) / Non ripetere le ultime … proposte (AppIDs) |
 | `awake_on` | sì | Sospensione del PC – Tieni il PC attivo finché qualcosa è in corso (2.7.9) |

@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.8] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +31 (`tests`)
+
 ## [3.0.7] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
@@ -1319,6 +1325,19 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Mağaza taraması:** kesinti artık taramanın deneme hakkını tüketmez – tarama duraklar ve kaldığı yerden devam eder.
 - **Testler:** 10 yeni test (`test_offline_resume.py`), toplam 406.
 
+## [0.8.8] – 2026-12-19
+
+### Belgeler – Wiki şimdilik geri çekildi
+- **Fazla erken geldi:** v0.8.7 ile gelen wiki, önce v0.8.9 çıkabilsin diye şimdilik kaldırıldı. v0.9.0 ile eksiksiz olarak geri geliyor.
+- **Programın kendisinde hiçbir şey değişmez.**
+
+## [0.8.7] – 2026-12-19
+
+### Belgeler – Eksiksiz wiki
+- **17 dilde 12 wiki sayfası:** kurulum, başlarken, oyun süresi, başarımlar, Free Packages, ek araçlar, telefon kumandası, ayarlar başvurusu (her ayar varsayılan değeriyle), veri ve gizlilik, SSS ve sorun giderme, geliştirici kılavuzu.
+- **Her zaman güncel:** bir özellik veya ayardaki her değişiklik wiki'yi aynı pull request'te günceller; yeni bir test (`tests/test_wiki.py`) her sayfanın tüm dillerde var olduğunu ve wiki bağlantılarının çalıştığını kontrol eder.
+- **Programın kendisinde hiçbir şey değişmez.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Belgeler – Topluluk standartları ve wiki
@@ -1943,3 +1962,8 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - Otomatik sürüm ve paket iş akışı (GitHub Actions).
 - Kurulum kılavuzu ve yol haritası.
 - README ve değişiklik günlüğünün 16 dile çevirileri (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Eklendi
+- İlk commit: README dosyasıyla birlikte depo.

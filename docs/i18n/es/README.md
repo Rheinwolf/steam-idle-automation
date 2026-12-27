@@ -192,6 +192,7 @@ steam-idle serve playtime
 
 | Versión | Contenido | Estado |
 |---|---|---|
+| 0.0.1 | Primer commit: el repositorio con su README | ✅ |
 | 0.0.2 | Estructura del proyecto, licencia, documentación, traducciones | ✅ |
 | 0.0.3 | Corrección: flujo de publicación para el repositorio SHA-256 | ✅ |
 | 0.0.4 | Proceso en segundo plano (`steam_api64.dll` mediante `ctypes`, varias versiones del SDK, logros opcionales) | ✅ |
@@ -277,6 +278,8 @@ steam-idle serve playtime
 | 0.8.4 | Actualizaciones verificadas, control remoto más seguro, análisis de código revisado | ✅ |
 | 0.8.5 | Panel de estadísticas con el valor de la cuenta | ✅ |
 | 0.8.6 | Normas de la comunidad, plantillas y una wiki en 17 idiomas | ✅ |
+| 0.8.7 | Wiki completa: 12 páginas en 17 idiomas | ✅ |
+| 0.8.8 | Wiki retirado por ahora | ✅ |
 | 0.8.9 | Free Packages siguen tras un corte de Internet | ✅ |
 | 0.9.0 | Wiki completa: 12 páginas en 17 idiomas | ✅ |
 | 0.9.1 | Inicio automático con el PC, continuar tras reiniciar, alarma sin conexión en el móvil | ✅ |
@@ -496,6 +499,7 @@ steam-idle serve playtime
 | 3.0.5 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
 | 3.0.6 | Un número para cada cambio y una página de ayuda y contacto | ✅ |
 | 3.0.7 | Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil | ✅ |
+| 3.0.8 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
 
 ## Comunidad
 

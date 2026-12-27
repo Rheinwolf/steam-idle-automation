@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.8] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
 ## [3.0.7] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
@@ -1319,6 +1325,19 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Skan sklepu:** awaria nie zużywa już prób ponowienia skanu – skan się wstrzymuje i wznawia w tym samym miejscu.
 - **Testy:** 10 nowych testów (`test_offline_resume.py`), łącznie 406.
 
+## [0.8.8] – 2026-12-19
+
+### Dokumentacja – Wiki na razie wycofane
+- **Pojawiło się za wcześnie:** wiki z v0.8.7 zostało tymczasowo usunięte, aby najpierw mogła wyjść v0.8.9. Wraca w całości w v0.9.0.
+- **W samym programie nic się nie zmienia.**
+
+## [0.8.7] – 2026-12-19
+
+### Dokumentacja – Pełna wiki
+- **12 stron wiki w 17 językach:** instalacja, pierwsze kroki, czas gry, osiągnięcia, Free Packages, dodatkowe narzędzia, pilot w telefonie, opis ustawień (każde ustawienie z wartością domyślną), dane i prywatność, FAQ i rozwiązywanie problemów, przewodnik dla programistów.
+- **Zawsze aktualna:** każda zmiana funkcji lub ustawienia aktualizuje wiki w tym samym pull requeście; nowy test (`tests/test_wiki.py`) sprawdza, czy każda strona istnieje we wszystkich językach i czy linki wiki działają.
+- **W samym programie nic się nie zmienia.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Dokumentacja – Standardy społeczności i wiki
@@ -1943,3 +1962,8 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - Automatyczny proces wydań i pakietów (GitHub Actions).
 - Instrukcja instalacji i plan rozwoju.
 - Tłumaczenia README i dziennika zmian na 16 języków (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Dodano
+- Pierwszy commit: repozytorium z plikiem README.

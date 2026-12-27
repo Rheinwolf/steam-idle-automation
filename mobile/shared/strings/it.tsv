@@ -946,6 +946,15 @@ pty_form_square	quadrato
 pty_form_story	verticale
 pty_day	1 giorno
 pty_days	%1$s giorni
+d_chase	Calcolatore di rimonta
+d_chase_pace	Le mie ore al giorno
+d_chase_still	Se si ferma
+d_chase_same	Se continua così
+d_chase_nonstop	Se gioca 24 ore su 24
+d_chase_passed	già superato
+d_chase_keeps	mai, il distacco resta
+d_chase_grows	mai, il distacco cresce
+d_chase_unknown	ritmo sconosciuto
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Nieuw – Inhaalcalculator voor de speeltijdranglijst van een game
+- **Wanneer haal je wie in:** vul de uren van andere spelers in, gerust meerdere tegelijk. De app toont hoelang het duurt en op welke dag je voor ligt: als de ander stopt, als hij zo doorgaat en als hij 24/7 draait. Je eigen uren staan er al.
+- **Een link in plaats van typen:** plak de link naar een openbaar Steam-profiel, dan haalt de pc de uren en het tempo van de laatste twee weken rechtstreeks bij Steam op. Bij getypte uren berekent de app het tempo zodra je ze een dag later nog eens invult.
+- **Hij zegt ook “nooit”:** een game telt hoogstens 24 uur per dag, dus wie dag en nacht draait, is niet in te halen. De app waarschuwt ook als je doelspeeltijd de game eerder zou stoppen.
+- **Waar je hem vindt:** klik met rechts op een game in de speeltijdlijst → “Inhalen op de ranglijst …”, of de knop “Inhaalcalculator” op de statistiekpagina. De telefoon toont het resultaat op de pagina van de game. De app leest de ranglijsten per game op steamladder.com niet uit; een link opent ze.
+
 ## [3.0.7] – 2026-12-27
 
 ### Nieuw – Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon

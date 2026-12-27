@@ -143,6 +143,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | O que eu jogo hoje? – “Nunca jogado de verdade” até … horas [0–100] / “Esquecido” após … dias sem jogar [1–3650] / Não repetir as últimas … sugestões [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sim / sim / sim | O que eu jogo hoje? – Contar só o jogo de verdade: descontar o tempo acumulado por este app / Também jogos gratuitos / Também jogos da família Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | não / não / sim | O que eu jogo hoje? – Também demos, ferramentas e trilhas sonoras / Também jogos sem dados / Fazer o dado girar |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculadora de ultrapassagem – Minhas horas por dia (3.0.8): `nonstop` = 24 horas por dia, `weeks` = como nas últimas duas semanas, `own` = número próprio [1–24] |
+| `chase_lead` | 1 | Calculadora de ultrapassagem – Horas de vantagem que contam como ultrapassado |
+| `chase_still` / `chase_same` / `chase_nonstop` | sim / sim / sim | Calculadora de ultrapassagem – Mostrar estes casos: Se ele parar / Se continuar assim / Se jogar 24 h por dia |
+| `chase_sort` | `hours` | Calculadora de ultrapassagem – Ordem: `hours` = mais horas primeiro, `soon` = ultrapassado antes primeiro |
+| `chase_refresh_hours` | 12 | Calculadora de ultrapassagem – Ler os perfis públicos de novo após … horas (0 = só com o botão) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculadora de ultrapassagem – Procurar um jogo (AppID) / Jogador |
 | `dice_conds` / `dice_match` | `[]` / `all` | O que eu jogo hoje? – Condições próprias / Um jogo se encaixa se cumprir: `all` = todas as condições, `any` = pelo menos uma condição |
 | `dice_never` / `dice_last` | `[]` / `[]` | O que eu jogo hoje? – Nunca sugeridos (AppIDs) / Não repetir as últimas … sugestões (AppIDs) |
 | `awake_on` | sim | Suspensão do PC – Manter o PC acordado enquanto algo estiver rodando (2.7.9) |

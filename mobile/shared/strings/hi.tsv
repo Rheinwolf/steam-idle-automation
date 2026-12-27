@@ -946,6 +946,15 @@ pty_form_square	वर्गाकार
 pty_form_story	खड़ा
 pty_day	1 दिन
 pty_days	%1$s दिन
+d_chase	पीछा कैलकुलेटर
+d_chase_pace	मेरे रोज़ के घंटे
+d_chase_still	अगर वह रुक जाए
+d_chase_same	अगर वह ऐसे ही चले
+d_chase_nonstop	अगर वह चौबीसों घंटे चलाए
+d_chase_passed	पहले ही पीछे छोड़ा
+d_chase_keeps	कभी नहीं, अंतर बना रहेगा
+d_chase_grows	कभी नहीं, अंतर बढ़ेगा
+d_chase_unknown	रफ़्तार पता नहीं
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)
 road_hint	घर पर ऐप सीधे PC से बात करता है। बाहर वह आपके अपने Cloudflare खाते की डाक पेटी इस्तेमाल करता है; वहाँ से गुज़रने वाली बातें केवल यह फ़ोन और PC पढ़ सकते हैं।
 road_auto	खुद चुने (अनुशंसित)

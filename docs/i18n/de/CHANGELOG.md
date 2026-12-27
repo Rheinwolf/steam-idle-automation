@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Neu – Aufholrechner für die Spielzeit-Rangliste eines Spiels
+- **Wann überholst du wen:** Trag die Stunden anderer Spieler ein, gern mehrere auf einmal. Die App zeigt, wie lange es dauert und an welchem Tag du vorn liegst: wenn der andere aufhört, wenn er so weitermacht und wenn er 24/7 läuft. Deine eigenen Stunden stehen schon da.
+- **Link statt Tippen:** Füg den Link zu einem öffentlichen Steam-Profil ein, dann holt der PC die Stunden und das Tempo der letzten zwei Wochen direkt von Steam. Bei eingetippten Stunden rechnet die App das Tempo aus, sobald du sie einen Tag später noch einmal einträgst.
+- **Sie sagt auch „nie“:** Ein Spiel zählt höchstens 24 Stunden am Tag, wer rund um die Uhr läuft, ist also nicht einzuholen. Die App warnt auch, wenn deine Ziel-Spielzeit das Spiel vorher stoppen würde.
+- **Wo du ihn findest:** Rechtsklick auf ein Spiel in der Spielzeit-Liste → „In der Rangliste aufholen …“, oder der Knopf „Aufholrechner“ auf der Statistikseite. Das Handy zeigt das Ergebnis auf der Seite des Spiels. Die Ranglisten einzelner Spiele auf steamladder.com liest die App nicht aus, ein Link öffnet sie.
+
 ## [3.0.7] – 2026-12-27
 
 ### Neu – Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy

@@ -946,6 +946,15 @@ pty_form_square	kare
 pty_form_story	dikey
 pty_day	1 gün
 pty_days	%1$s gün
+d_chase	Yakalama hesaplayıcısı
+d_chase_pace	Günlük saatlerim
+d_chase_still	Durursa
+d_chase_same	Böyle devam ederse
+d_chase_nonstop	7/24 çalıştırırsa
+d_chase_passed	zaten geçildi
+d_chase_keeps	asla, fark aynı kalır
+d_chase_grows	asla, fark büyür
+d_chase_unknown	hız bilinmiyor
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

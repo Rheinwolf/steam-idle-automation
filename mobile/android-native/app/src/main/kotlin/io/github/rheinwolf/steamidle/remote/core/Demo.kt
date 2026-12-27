@@ -165,9 +165,25 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return j(
             "ok" to true, "appid" to appid, "name" to r.name, "kind" to "game", "hours" to r.hours, "recent_hours" to r.hours / 2, "playtime" to play,
             "price" to j("currency" to "EUR", "free" to false, "regular" to 19.99, "current" to 9.99, "lowest" to 4.99, "chosen" to 9.99, "per_hour" to 9.99 / maxOf(1.0, r.hours), "target_hours" to GOAL),
-            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42),
+            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42), "chase" to chase(r.hours),
         ).apply { if (r.total > 0) put("achievements", json(r, on).put("mode", "achievements").put("state", if (r.ach >= r.total) "done" else "open").put("protected", 0)) }
     }
+
+    /** Two players to catch up with: the first one stopped, the second one goes on with six hours a day. */
+    private fun chase(mine: Double) = j(
+        "pace" to 24.0,
+        "players" to listOf(Triple("1", mine + 2400, null), Triple("2", mine + 720, 6.0)).map { (name, hours, pace) ->
+            fun case(id: String, kind: String, days: Double?) = j("case" to id, "kind" to kind, "days" to days)
+            val gap = hours - mine
+            j(
+                "name" to "Player $name", "hours" to hours, "gap" to gap, "pace" to pace,
+                "cases" to listOf(
+                    case("still", "reached", gap / 24), if (pace == null) case("same", "unknown", null) else case("same", "reached", gap / (24 - pace)),
+                    case("nonstop", "keeps", null),
+                ),
+            )
+        },
+    )
 
     private fun achievements(appid: Int): JSONObject {
         val r = row(appid)

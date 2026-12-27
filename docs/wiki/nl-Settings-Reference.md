@@ -143,6 +143,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Wat speel ik vandaag? – “Nooit echt gespeeld” tot … uur [0–100] / “Vergeten” na … dagen niet spelen [1–3650] / De laatste … voorstellen niet herhalen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | aan / aan / aan | Wat speel ik vandaag? – Alleen echt spelen tellen: de idle-tijd van deze app aftrekken / Ook gratis games / Ook games van de Steam-familie |
 | `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / aan | Wat speel ik vandaag? – Ook demo's, tools en soundtracks / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Inhaalcalculator – Mijn uren per dag (3.0.8): `nonstop` = de klok rond, `weeks` = zoals in de laatste twee weken, `own` = eigen getal [1–24] |
+| `chase_lead` | 1 | Inhaalcalculator – Zoveel uren voorsprong gelden als ingehaald |
+| `chase_still` / `chase_same` / `chase_nonstop` | aan / aan / aan | Inhaalcalculator – Deze gevallen tonen: Als hij stopt / Als hij zo doorgaat / Als hij 24/7 draait |
+| `chase_sort` | `hours` | Inhaalcalculator – Volgorde: `hours` = meeste uren eerst, `soon` = snelst ingehaald eerst |
+| `chase_refresh_hours` | 12 | Inhaalcalculator – Openbare profielen opnieuw lezen na … uur (0 = alleen met de knop) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Inhaalcalculator – Game zoeken (AppID) / Speler |
 | `dice_conds` / `dice_match` | `[]` / `all` | Wat speel ik vandaag? – Eigen voorwaarden / Een game past als die voldoet aan: `all` = alle voorwaarden, `any` = minstens één voorwaarde |
 | `dice_never` / `dice_last` | `[]` / `[]` | Wat speel ik vandaag? – Nooit voorstellen (AppIDs) / De laatste … voorstellen niet herhalen (AppIDs) |
 | `awake_on` | aan | Slaapstand pc – Pc wakker houden zolang er iets draait (2.7.9) |

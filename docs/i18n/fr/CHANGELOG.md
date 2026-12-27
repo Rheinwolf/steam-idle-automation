@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.8] – 2026-12-27
+
+### Nouveau – Calculateur de rattrapage pour le classement du temps de jeu d'un jeu
+- **Quand dépassez-vous qui :** saisissez les heures d'autres joueurs, plusieurs à la fois si vous voulez. L'application montre combien de temps il faut et quel jour vous passez devant : si l'autre s'arrête, s'il continue ainsi et s'il tourne 24 h/24. Vos propres heures y sont déjà.
+- **Un lien au lieu de la saisie :** collez le lien d'un profil Steam public, et le PC récupère les heures et le rythme des deux dernières semaines directement chez Steam. Pour les heures saisies, l'application calcule le rythme dès que vous les saisissez à nouveau un jour plus tard.
+- **Elle dit aussi « jamais » :** un jeu compte au plus 24 heures par jour, celui qui tourne sans arrêt ne peut donc pas être rattrapé. L'application prévient aussi quand votre temps de jeu cible arrêterait le jeu avant.
+- **Où le trouver :** clic droit sur un jeu dans la liste du temps de jeu → « Rattraper au classement … », ou le bouton « Calculateur de rattrapage » sur la page des statistiques. Le téléphone affiche le résultat sur la page du jeu. L'application ne lit pas les classements par jeu sur steamladder.com ; un lien les ouvre.
+
 ## [3.0.7] – 2026-12-27
 
 ### Nouveau – Une petite fête quand votre temps de jeu total atteint un objectif, sur le PC et le téléphone

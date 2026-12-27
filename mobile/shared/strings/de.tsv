@@ -946,6 +946,15 @@ pty_form_square	quadratisch
 pty_form_story	hochkant
 pty_day	1 Tag
 pty_days	%1$s Tage
+d_chase	Aufholrechner
+d_chase_pace	Meine Stunden am Tag
+d_chase_still	Wenn er aufhört
+d_chase_same	Wenn er so weitermacht
+d_chase_nonstop	Wenn er 24/7 läuft
+d_chase_passed	schon überholt
+d_chase_keeps	nie, der Abstand bleibt
+d_chase_grows	nie, der Abstand wächst
+d_chase_unknown	Tempo unbekannt
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

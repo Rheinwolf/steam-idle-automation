@@ -287,7 +287,12 @@ Since 2.8.6 the tripwire explains itself. `missing` is the sum of all missing mi
   "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
              "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
   "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
-  "proton": {"tier": "platinum", "reports": 1893}
+  "proton": {"tier": "platinum", "reports": 1893},
+  "chase":  {"pace": 24.0,                             // catch-up calculator (3.0.8): the own hours a day; null = nobody typed in on the PC
+             "players": [{"name": "Place 1", "hours": 17268.0, "gap": 16068.0, "pace": 6.0,      // pace: null = unknown
+                          "cases": [{"case": "still", "kind": "reached", "days": 669.5},         // still: the other one stops
+                                    {"case": "same", "kind": "reached", "days": 892.7},          // same: goes on as before
+                                    {"case": "nonstop", "kind": "keeps", "days": null}]}]}       // kind: "passed" already, "reached" in so many days, "keeps"/"grows" never, "unknown"
 }
 ```
 

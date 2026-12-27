@@ -143,6 +143,12 @@
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什麼？ – 「從未真正玩過」：不超過 … 小時 [0–100] / 「被遺忘」：… 天沒玩 [1–3650] / 不重複最近 … 個建議 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 開 / 開 / 開 | 今天玩什麼？ – 只算真正玩過的時間：扣除本程式掛機的時數 / 包括免費遊戲 / 包括 Steam 家庭的遊戲 |
 | `dice_other` / `dice_unknown` / `dice_animate` | 關 / 關 / 開 | 今天玩什麼？ – 包括試玩版、工具和原聲帶 / 包括資料不全的遊戲 / 顯示骰子滾動動畫 |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追趕計算器 – 我每天的時數 (3.0.8): `nonstop` = 全天不停, `weeks` = 與最近兩週相同, `own` = 自訂數值 [1–24] |
+| `chase_lead` | 1 | 追趕計算器 – 領先多少小時算超過 |
+| `chase_still` / `chase_same` / `chase_nonstop` | 開 / 開 / 開 | 追趕計算器 – 顯示這些情況: 如果對方停下 / 如果對方照舊 / 如果對方全天執行 |
+| `chase_sort` | `hours` | 追趕計算器 – 排序: `hours` = 時數最多的在前, `soon` = 最快超過的在前 |
+| `chase_refresh_hours` | 12 | 追趕計算器 – … 小時後重新讀取公開的個人檔案（0 = 僅用按鈕） |
+| `chase_game` / `chase_rivals` | 0 / `{}` | 追趕計算器 – 尋找遊戲 (AppID) / 玩家 |
 | `dice_conds` / `dice_match` | `[]` / `all` | 今天玩什麼？ – 自訂條件 / 遊戲符合的要求：: `all` = 滿足所有條件, `any` = 至少滿足一個條件 |
 | `dice_never` / `dice_last` | `[]` / `[]` | 今天玩什麼？ – 永不建議 (AppIDs) / 不重複最近 … 個建議 (AppIDs) |
 | `awake_on` | 開 | 電腦睡眠 – 有工作執行時保持電腦喚醒 (2.7.9) |

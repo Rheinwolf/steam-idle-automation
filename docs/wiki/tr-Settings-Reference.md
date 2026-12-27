@@ -143,6 +143,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
 | `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Yakalama hesaplayıcısı – Günlük saatlerim (3.0.8): `nonstop` = gece gündüz, `weeks` = son iki haftadaki gibi, `own` = kendi sayım [1–24] |
+| `chase_lead` | 1 | Yakalama hesaplayıcısı – Geçilmiş sayılmak için gereken fark (saat) |
+| `chase_still` / `chase_same` / `chase_nonstop` | açık / açık / açık | Yakalama hesaplayıcısı – Bu durumları göster: Durursa / Böyle devam ederse / 7/24 çalıştırırsa |
+| `chase_sort` | `hours` | Yakalama hesaplayıcısı – Sıra: `hours` = önce en çok saat, `soon` = önce en erken geçilecek |
+| `chase_refresh_hours` | 12 | Yakalama hesaplayıcısı – Herkese açık profilleri … saat sonra yeniden oku (0 = yalnızca düğmeyle) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Yakalama hesaplayıcısı – Oyun ara (AppID) / Oyuncu |
 | `dice_conds` / `dice_match` | `[]` / `all` | Bugün ne oynasam? – Kendi koşullarım / Bir oyun şunları karşılarsa uyar:: `all` = tüm koşullar, `any` = en az bir koşul |
 | `dice_never` / `dice_last` | `[]` / `[]` | Bugün ne oynasam? – Asla önerilmeyenler (AppIDs) / Son … öneriyi tekrarlama (AppIDs) |
 | `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (2.7.9) |

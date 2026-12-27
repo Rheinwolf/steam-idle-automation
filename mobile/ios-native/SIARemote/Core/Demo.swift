@@ -333,6 +333,16 @@ final class Demo: @unchecked Sendable {
         return i
     }
 
+    /// Two players to catch up with: the first one stopped, the second one goes on with six hours a day.
+    private func chase(_ mine: Double) -> JSON {
+        func player(_ name: String, _ gap: Double, _ same: JSON) -> JSON {
+            let cases: [JSON] = [["case": "still", "kind": "reached", "days": gap / 24], same, ["case": "nonstop", "kind": "keeps"]]
+            return ["name": name, "hours": mine + gap, "gap": gap, "cases": cases]
+        }
+        let players = [player("Player 1", 2400, ["case": "same", "kind": "unknown"]), player("Player 2", 720, ["case": "same", "kind": "reached", "days": 40.0])]
+        return ["pace": 24.0, "players": players]
+    }
+
     private func game(_ appid: Int) throws -> JSON {
         let i = try row(appid), r = rows[i], set = Set(running())
         var play = json(i, set), ach = json(i, set)
@@ -341,7 +351,8 @@ final class Demo: @unchecked Sendable {
         var out: JSON = ["ok": true, "appid": appid, "name": r.name, "kind": "game", "hours": r.hours, "recent_hours": r.hours / 2, "playtime": play,
                          "price": ["currency": "EUR", "free": false, "regular": 19.99, "current": 9.99, "lowest": 4.99, "chosen": 9.99,
                                    "per_hour": 9.99 / max(1, r.hours), "target_hours": r.target] as JSON,
-                         "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON]
+                         "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON,
+                         "chase": chase(r.hours)]
         if r.achTotal > 0 { out["achievements"] = ach }
         return out
     }

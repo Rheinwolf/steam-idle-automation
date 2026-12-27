@@ -143,6 +143,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | W co dziś zagram? – „Nigdy naprawdę niegrane” do … godzin [0–100] / „Zapomniane” po … dniach bez grania [1–3650] / Nie powtarzaj ostatnich … propozycji [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | wł. / wł. / wł. | W co dziś zagram? – Licz tylko prawdziwe granie: odejmij czas nabity przez tę aplikację / Także darmowe gry / Także gry z rodziny Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wł. | W co dziś zagram? – Także dema, narzędzia i ścieżki dźwiękowe / Także gry bez pełnych danych / Animuj toczenie kostki |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator pościgu – Moje godziny dziennie (3.0.8): `nonstop` = całą dobę, `weeks` = jak w ostatnich dwóch tygodniach, `own` = własna liczba [1–24] |
+| `chase_lead` | 1 | Kalkulator pościgu – Tyle godzin przewagi liczy się jako wyprzedzenie |
+| `chase_still` / `chase_same` / `chase_nonstop` | wł. / wł. / wł. | Kalkulator pościgu – Pokaż te przypadki: Jeśli przestanie / Jeśli gra jak dotąd / Jeśli gra całą dobę |
+| `chase_sort` | `hours` | Kalkulator pościgu – Kolejność: `hours` = najpierw najwięcej godzin, `soon` = najpierw najszybciej wyprzedzeni |
+| `chase_refresh_hours` | 12 | Kalkulator pościgu – Czytaj publiczne profile ponownie po … godzinach (0 = tylko przyciskiem) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Kalkulator pościgu – Szukaj gry (AppID) / Gracz |
 | `dice_conds` / `dice_match` | `[]` / `all` | W co dziś zagram? – Własne warunki / Gra pasuje, jeśli spełnia: `all` = wszystkie warunki, `any` = co najmniej jeden warunek |
 | `dice_never` / `dice_last` | `[]` / `[]` | W co dziś zagram? – Nigdy nie proponuj (AppIDs) / Nie powtarzaj ostatnich … propozycji (AppIDs) |
 | `awake_on` | wł. | Uśpienie komputera – Nie usypiaj komputera, dopóki coś działa (2.7.9) |

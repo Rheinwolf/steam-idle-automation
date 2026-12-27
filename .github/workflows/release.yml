@@ -535,7 +535,7 @@ jobs:
           git checkout -q FETCH_HEAD
           # several releases may be built at the same time: the change logs of all of them
           git fetch -q --depth 1 origin main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Mobile.md docs/i18n
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
       - name: Post every finished version that is not there yet
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}

@@ -192,6 +192,7 @@ steam-idle serve playtime
 
 | Versie | Inhoud | Status |
 |---|---|---|
+| 0.0.1 | Eerste commit: de repository met de README | ✅ |
 | 0.0.2 | Projectgeraamte, licentie, documentatie, vertalingen | ✅ |
 | 0.0.3 | Fix: releaseworkflow voor de SHA-256-repository | ✅ |
 | 0.0.4 | Achtergrondproces (`steam_api64.dll` via `ctypes`, meerdere SDK-versies, optionele prestaties) | ✅ |
@@ -277,6 +278,8 @@ steam-idle serve playtime
 | 0.8.4 | Gecontroleerde updates, veiligere afstandsbediening, codescan nagekeken | ✅ |
 | 0.8.5 | Statistiekendashboard met accountwaarde | ✅ |
 | 0.8.6 | Communitynormen, sjablonen en een wiki in 17 talen | ✅ |
+| 0.8.7 | Volledige wiki: 12 pagina's in 17 talen | ✅ |
+| 0.8.8 | Wiki voorlopig teruggetrokken | ✅ |
 | 0.8.9 | Free Packages gaan door na een internetstoring | ✅ |
 | 0.9.0 | Volledige wiki: 12 pagina's in 17 talen | ✅ |
 | 0.9.1 | Automatisch starten met de pc, hervatten na herstart, offline-alarm op de telefoon | ✅ |
@@ -496,6 +499,7 @@ steam-idle serve playtime
 | 3.0.5 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
 | 3.0.6 | Eén nummer voor elke wijziging en een pagina voor hulp en contact | ✅ |
 | 3.0.7 | Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon | ✅ |
+| 3.0.8 | Inhaalcalculator voor de speeltijdranglijst van een game | ✅ |
 
 ## Community
 

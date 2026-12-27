@@ -143,6 +143,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | ¿A qué juego hoy? – «Nunca jugado de verdad» hasta … horas [0–100] / «Olvidado» tras … días sin jugar [1–3650] / No repetir las últimas … sugerencias [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sí / sí / sí | ¿A qué juego hoy? – Contar solo el juego real: restar el tiempo acumulado por esta app / También juegos gratuitos / También juegos de la familia de Steam |
 | `dice_other` / `dice_unknown` / `dice_animate` | no / no / sí | ¿A qué juego hoy? – También demos, herramientas y bandas sonoras / También juegos sin datos / Hacer rodar el dado |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculadora de alcance – Mis horas al día (3.0.8): `nonstop` = las 24 horas, `weeks` = como en las últimas dos semanas, `own` = número propio [1–24] |
+| `chase_lead` | 1 | Calculadora de alcance – Horas de ventaja que cuentan como superado |
+| `chase_still` / `chase_same` / `chase_nonstop` | sí / sí / sí | Calculadora de alcance – Mostrar estos casos: Si se detiene / Si sigue igual / Si juega las 24 horas |
+| `chase_sort` | `hours` | Calculadora de alcance – Orden: `hours` = más horas primero, `soon` = antes superado primero |
+| `chase_refresh_hours` | 12 | Calculadora de alcance – Volver a leer los perfiles públicos tras … horas (0 = solo con el botón) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Calculadora de alcance – Buscar un juego (AppID) / Jugador |
 | `dice_conds` / `dice_match` | `[]` / `all` | ¿A qué juego hoy? – Condiciones propias / Un juego encaja si cumple: `all` = todas las condiciones, `any` = al menos una condición |
 | `dice_never` / `dice_last` | `[]` / `[]` | ¿A qué juego hoy? – Nunca sugeridos (AppIDs) / No repetir las últimas … sugerencias (AppIDs) |
 | `awake_on` | sí | Reposo del PC – Mantener el PC activo mientras algo esté en marcha (2.7.9) |

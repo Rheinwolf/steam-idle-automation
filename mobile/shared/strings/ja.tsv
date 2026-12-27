@@ -946,6 +946,15 @@ pty_form_square	正方形
 pty_form_story	縦長
 pty_day	1 日
 pty_days	%1$s 日
+d_chase	追い越し計算機
+d_chase_pace	自分の1日の時間
+d_chase_still	相手がやめたら
+d_chase_same	相手が今のペースなら
+d_chase_nonstop	相手が24時間なら
+d_chase_passed	追い越し済み
+d_chase_keeps	不可能、差は変わらない
+d_chase_grows	不可能、差が広がる
+d_chase_unknown	ペース不明
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

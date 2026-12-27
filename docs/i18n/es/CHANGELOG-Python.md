@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.8] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
 ## [3.0.7] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
@@ -1319,6 +1325,19 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Escaneo de la tienda:** un corte ya no agota los reintentos del escaneo: se pausa y continúa donde se quedó.
 - **Pruebas:** 10 pruebas nuevas (`test_offline_resume.py`), 406 en total.
 
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki retirado por ahora
+- **Llegó demasiado pronto:** el wiki de la v0.8.7 se retira por el momento para que la v0.8.9 pueda salir antes. Vuelve completo en la v0.9.0.
+- **El programa en sí no cambia.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Wiki completa
+- **12 páginas de wiki en 17 idiomas:** instalación, primeros pasos, tiempo de juego, logros, Free Packages, herramientas extra, control remoto móvil, referencia de ajustes (cada ajuste con su valor por defecto), datos y privacidad, preguntas frecuentes y solución de problemas, guía para desarrolladores.
+- **Siempre al día:** cada cambio en una función o ajuste actualiza la wiki en la misma pull request; una nueva prueba (`tests/test_wiki.py`) comprueba que cada página existe en todos los idiomas y que los enlaces de la wiki funcionan.
+- **El programa en sí no cambia.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Documentación – Estándares de comunidad y wiki
@@ -1943,3 +1962,8 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - Flujo automático de publicación y paquete (GitHub Actions).
 - Guía de instalación y hoja de ruta.
 - Traducciones del README y del registro de cambios a 16 idiomas (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Añadido
+- Primer commit: el repositorio con su README.

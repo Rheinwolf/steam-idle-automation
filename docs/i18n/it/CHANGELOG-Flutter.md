@@ -706,6 +706,19 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Prima**, un'interruzione impostava il pacchetto su «saltato – Netzwerkfehler» e in quella sessione non veniva più provato.
 - **Test:** 2 nuovi test (`offline_resume_test.dart`), 166 in totale.
 
+## [0.8.8] – 2026-12-19
+
+### Documentazione – Wiki ritirato per ora
+- **Arrivato troppo presto:** il wiki della v0.8.7 è stato tolto per il momento, così la v0.8.9 può uscire prima. Torna completo nella v0.9.0.
+- **Nel programma stesso non cambia nulla.**
+
+## [0.8.7] – 2026-12-19
+
+### Documentazione – Wiki completo
+- **12 pagine wiki in 17 lingue:** installazione, primi passi, tempo di gioco, obiettivi, Free Packages, strumenti extra, telecomando da telefono, riferimento impostazioni (ogni impostazione con il suo valore predefinito), dati e privacy, FAQ e risoluzione problemi, guida per sviluppatori.
+- **Sempre aggiornato:** ogni modifica a una funzione o impostazione aggiorna il wiki nella stessa pull request; un nuovo test (`tests/test_wiki.py`) verifica che ogni pagina esista in tutte le lingue e che i link del wiki funzionino.
+- **Nel programma stesso non cambia nulla.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Documentazione – Standard della comunità e wiki

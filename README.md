@@ -202,6 +202,7 @@ steam-idle serve playtime
 
 | Version | Content | Status |
 |---|---|---|
+| 0.0.1 | Initial commit: the repository with its README | ✅ |
 | 0.0.2 | Project skeleton, license, documentation, translations | ✅ |
 | 0.0.3 | Fix: release workflow for the SHA-256 repository | ✅ |
 | 0.0.4 | Background worker (`steam_api64.dll` via `ctypes`, multiple SDK versions, optional achievements) | ✅ |
@@ -287,6 +288,8 @@ steam-idle serve playtime
 | 0.8.4 | Verified updates, safer phone remote, code scan reviewed | ✅ |
 | 0.8.5 | Statistics dashboard with account value | ✅ |
 | 0.8.6 | Community standards, templates and a wiki in 17 languages | ✅ |
+| 0.8.7 | Complete wiki: 12 pages in 17 languages | ✅ |
+| 0.8.8 | Wiki taken back for now | ✅ |
 | 0.8.9 | Free Packages keep going after an internet outage | ✅ |
 | 0.9.0 | Complete wiki: 12 pages in 17 languages | ✅ |
 | 0.9.1 | Autostart with the PC, resume after a restart, phone offline alarm | ✅ |
@@ -506,6 +509,7 @@ steam-idle serve playtime
 | 3.0.5 | Lists of the same size in every mode, and only whole rows | ✅ |
 | 3.0.6 | One number for every change, and a page for help and contact | ✅ |
 | 3.0.7 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
+| 3.0.8 | Catch-up calculator for the playtime ranking of a game | ✅ |
 
 ## For developers
 

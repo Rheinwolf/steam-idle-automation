@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.8] – 2026-12-27
+
+### Yeni – Bir oyunun oynama süresi sıralaması için yetişme hesaplayıcısı
+- **Kimi ne zaman geçersin:** diğer oyuncuların saatlerini yaz, istersen birkaçını birden. Uygulama ne kadar süreceğini ve hangi gün öne geçeceğini gösterir: diğeri durursa, böyle devam ederse ve 7/24 çalıştırırsa. Kendi saatlerin zaten yazılı.
+- **Yazmak yerine bağlantı:** herkese açık bir Steam profilinin bağlantısını yapıştır, PC saatleri ve son iki haftanın temposunu doğrudan Steam'den alır. Elle yazılan saatlerde uygulama, bir gün sonra yeniden yazdığında tempoyu hesaplar.
+- **“Asla” da der:** bir oyun günde en fazla 24 saat sayar, bu yüzden durmadan çalıştırana yetişilemez. Hedef oynama süren oyunu daha önce durduracaksa uygulama seni uyarır.
+- **Nerede:** oynama süresi listesinde bir oyuna sağ tıkla → “Sıralamada yakala …” ya da istatistik sayfasındaki “Yakalama hesaplayıcısı” düğmesi. Telefon sonucu oyunun sayfasında gösterir. Uygulama steamladder.com'daki tek tek oyun sıralamalarını okumaz; bir bağlantı onları açar.
+
 ## [3.0.7] – 2026-12-27
 
 ### Yeni – Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda

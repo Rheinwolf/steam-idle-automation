@@ -143,6 +143,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
 | `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (3.0.8): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
+| `chase_lead` | 1 | Catch-up calculator – So many hours ahead count as passed |
+| `chase_still` / `chase_same` / `chase_nonstop` | on / on / on | Catch-up calculator – Show these cases: If they stop / If they go on as before / If they run it 24/7 |
+| `chase_sort` | `hours` | Catch-up calculator – Order: `hours` = most hours first, `soon` = passed soonest first |
+| `chase_refresh_hours` | 12 | Catch-up calculator – Read public profiles again after … hours (0 = only with the button) |
+| `chase_game` / `chase_rivals` | 0 / `{}` | Catch-up calculator – Find a game (AppID) / Player |
 | `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
 | `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
 | `awake_on` | on | PC sleep – Keep the PC awake while something runs (2.7.9) |

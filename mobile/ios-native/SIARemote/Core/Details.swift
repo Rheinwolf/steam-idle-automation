@@ -294,6 +294,11 @@ struct GameDetails: Equatable {
         var regular: Double?, current: Double?, lowest: Double?, own: Double?, chosen: Double?, perHour: Double?, targetHours: Double?
     }
     struct Beat: Equatable { var main: Double?, extra: Double?, full: Double?, own: Double? }
+    /// One player of the catch-up calculator (v3.0.8), and when they are passed in each case the PC sends.
+    struct Rival: Equatable {
+        struct Case: Equatable { var id = "", kind = "", days: Double? }
+        var name = "", hours = 0.0, cases: [Case] = []
+    }
 
     var appid = 0, name = "", kind = ""
     var hours = 0.0, recentHours = 0.0
@@ -302,6 +307,7 @@ struct GameDetails: Equatable {
     var playRun: Run?, achRun: Run?
     var price: Price?, beat: Beat?
     var proton = "", protonReports = 0
+    var pace: Double?, rivals: [Rival] = []
 
     init() {}
     init(_ j: JSON) {
@@ -318,6 +324,13 @@ struct GameDetails: Equatable {
         }
         if let b = j["beat"] as? JSON { beat = Beat(main: J.dn(b["main"]), extra: J.dn(b["extra"]), full: J.dn(b["full"]), own: J.dn(b["own"])) }
         let pr = J.m(j["proton"]); proton = J.s(pr["tier"]); protonReports = J.i(pr["reports"])
+        let race = J.m(j["chase"]); pace = J.dn(race["pace"])
+        rivals = (race["players"] as? [JSON] ?? []).map { p in
+            let cases = (p["cases"] as? [JSON] ?? []).map { Rival.Case(id: J.s($0["case"]), kind: J.s($0["kind"]), days: J.dn($0["days"])) }
+            return Rival(name: J.s(p["name"]), hours: J.d(p["hours"]), cases: cases.filter {     // the rest comes from a newer PC
+                ["still", "same", "nonstop"].contains($0.id) && ($0.days != nil || ["passed", "keeps", "grows", "unknown"].contains($0.kind))
+            })
+        }
     }
 }
 

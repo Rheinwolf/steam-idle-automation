@@ -706,6 +706,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **Before**, an outage set the package to "skipped – Netzwerkfehler" and it was not tried again in that run.
 - **Tests:** 2 new tests (`offline_resume_test.dart`), 166 in total.
 
+## [0.8.8] – 2026-12-19
+
+### Docs – Wiki taken back for now
+- **Came too early:** the wiki from v0.8.7 is out again for the moment, so that v0.8.9 can come first. It returns complete in v0.9.0.
+- **Nothing changes in the program itself.**
+
+## [0.8.7] – 2026-12-19
+
+### Docs – Complete wiki
+- **12 wiki pages in 17 languages:** installation, getting started, playtime, achievements, Free Packages, extra tools, phone remote, settings reference (every setting with its default), data and privacy, FAQ and troubleshooting, developer guide.
+- **Always current:** every change to a feature or setting updates the wiki in the same pull request; a new test (`tests/test_wiki.py`) checks that every page exists in all languages and that wiki links work.
+- **Nothing changes in the program itself.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Docs – Community standards and wiki

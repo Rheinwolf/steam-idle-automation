@@ -122,6 +122,13 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                 for ((key, label) in listOf("main" to "d_beat_main", "extra" to "d_beat_extra", "full" to "d_beat_full", "own" to "d_own")) b.num(key)?.let { Fact(t(label), "${hours(it)} h") }
             }
         }
+        val race = info?.obj("chase"); val players = race?.optJSONArray("players")
+        if (players != null && players.length() > 0) item {
+            Block(t("d_chase"), Modifier.padding(horizontal = 16.dp)) {
+                race.num("pace")?.let { Fact(t("d_chase_pace"), "${hours(it)} h") }
+                for (i in 0 until players.length()) players.optJSONObject(i)?.let { Rival(it) }
+            }
+        }
         val proton = info?.obj("proton"); val tier = proton?.text("tier")
         if (tier in setOf("native", "platinum", "gold", "silver", "bronze", "borked")) item {
             Block("ProtonDB", Modifier.padding(horizontal = 16.dp), t("d_proton_$tier")) { Note(t("d_reports", number(proton!!.optInt("reports")))) }
@@ -132,6 +139,21 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                 list.forEach { key(it.text("name")) { Achievement(it) } }
             }
         }
+    }
+}
+
+/** One player of the catch-up calculator (v3.0.8): name, hours, and when he is passed in each case the PC sends. */
+@Composable
+private fun Rival(p: JSONObject) = Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val c = MaterialTheme.colorScheme
+    Beside({ Text(p.text("name").ifEmpty { "–" }, style = MaterialTheme.typography.titleMedium) }) { Text("${hours(p.num("hours") ?: 0.0)} h", style = MaterialTheme.typography.titleMedium) }
+    val cases = p.optJSONArray("cases")
+    for (i in 0 until (cases?.length() ?: 0)) {
+        val case = cases!!.optJSONObject(i) ?: continue
+        val name = case.text("case"); val kind = case.text("kind"); val days = case.num("days")
+        if (name !in setOf("still", "same", "nonstop")) continue // of a newer PC
+        val value = if (days != null) "≈ ${span(days)}" else if (kind in setOf("passed", "keeps", "grows", "unknown")) t("d_chase_$kind") else continue
+        Fact(t("d_chase_$name"), value, if (kind == "passed") c.primary else if (kind == "keeps" || kind == "grows") c.error else Color.Unspecified)
     }
 }
 

@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.8] – 2026-12-27
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +31 (`tests`)
+
 ## [3.0.7] – 2026-12-27
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
@@ -1319,6 +1325,19 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Store-Scan:** Ein Ausfall verbraucht nicht mehr die Wiederholungsversuche des Scans – er pausiert und läuft an derselben Stelle weiter.
 - **Tests:** 10 neue Tests (`test_offline_resume.py`), insgesamt 406.
 
+## [0.8.8] – 2026-12-19
+
+### Doku – Wiki vorerst zurückgenommen
+- **Kam zu früh:** Das Wiki aus v0.8.7 ist vorübergehend wieder draußen, damit v0.8.9 zuerst kommen kann. In v0.9.0 kehrt es vollständig zurück.
+- **Am Programm selbst ändert sich nichts.**
+
+## [0.8.7] – 2026-12-19
+
+### Doku – Vollständiges Wiki
+- **12 Wiki-Seiten in 17 Sprachen:** Installation, Erste Schritte, Spielzeit, Erfolge, Free Packages, Extra-Werkzeuge, Handy-Fernbedienung, Einstellungs-Referenz (jede Einstellung mit Standardwert), Daten und Datenschutz, FAQ und Fehlerhilfe, Entwickler-Leitfaden.
+- **Immer aktuell:** jede Änderung an einer Funktion oder Einstellung aktualisiert das Wiki im selben Pull Request; ein neuer Test (`tests/test_wiki.py`) prüft, dass jede Seite in allen Sprachen existiert und die Wiki-Links funktionieren.
+- **Am Programm selbst ändert sich nichts.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Doku – Community-Standards und Wiki
@@ -1972,3 +1991,8 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - Automatischer Release- und Paket-Workflow (GitHub Actions).
 - Installationsanleitung und Fahrplan.
 - Übersetzungen von README und Änderungsprotokoll in 16 Sprachen (`docs/i18n/`).
+
+## [0.0.1] – 2026-12-13
+
+### Hinzugefügt
+- Erster Commit: das Repository mit seiner README.

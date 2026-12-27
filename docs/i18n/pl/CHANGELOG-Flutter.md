@@ -706,6 +706,19 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Wcześniej** awaria ustawiała pakiet na „pominięty – Netzwerkfehler” i w tym przebiegu nie był ponawiany.
 - **Testy:** 2 nowych testów (`offline_resume_test.dart`), łącznie 166.
 
+## [0.8.8] – 2026-12-19
+
+### Dokumentacja – Wiki na razie wycofane
+- **Pojawiło się za wcześnie:** wiki z v0.8.7 zostało tymczasowo usunięte, aby najpierw mogła wyjść v0.8.9. Wraca w całości w v0.9.0.
+- **W samym programie nic się nie zmienia.**
+
+## [0.8.7] – 2026-12-19
+
+### Dokumentacja – Pełna wiki
+- **12 stron wiki w 17 językach:** instalacja, pierwsze kroki, czas gry, osiągnięcia, Free Packages, dodatkowe narzędzia, pilot w telefonie, opis ustawień (każde ustawienie z wartością domyślną), dane i prywatność, FAQ i rozwiązywanie problemów, przewodnik dla programistów.
+- **Zawsze aktualna:** każda zmiana funkcji lub ustawienia aktualizuje wiki w tym samym pull requeście; nowy test (`tests/test_wiki.py`) sprawdza, czy każda strona istnieje we wszystkich językach i czy linki wiki działają.
+- **W samym programie nic się nie zmienia.**
+
 ## [0.8.6] – 2026-12-19
 
 ### Dokumentacja – Standardy społeczności i wiki
