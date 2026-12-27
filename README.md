@@ -512,6 +512,7 @@ steam-idle serve playtime
 | 3.0.8 | Catch-up calculator for the playtime ranking of a game | ✅ |
 | 3.0.9 | What idling costs in electricity | ✅ |
 | 3.1.0 | Android: a widget for the home screen | ✅ |
+| 3.1.1 | Tell your PC what to do: voice commands in the phone app | ✅ |
 
 ## For developers
 

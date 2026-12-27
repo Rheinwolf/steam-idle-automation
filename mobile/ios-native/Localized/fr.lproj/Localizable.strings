@@ -37,3 +37,8 @@
 "in_name_text" = "Reprend le nom de cet appareil de l'action précédente, pour que le PC n'affiche pas seulement « iPhone ».";
 "in_name_is" = "Nom";
 "in_name_sum ${name}" = "Nommer cet appareil ${name}";
+"in_voice" = "Commande vocale";
+"in_voice_text" = "Dis ou écris ce que le PC doit faire, par exemple « Lance Portal 2 ». Une confirmation est demandée avant.";
+"in_voice_say" = "Commande";
+"in_voice_ask" = "Que doit faire le PC ?";
+"in_voice_no" = "Je n'ai pas compris « ${part} ».";

@@ -7,6 +7,7 @@
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
 - Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
+- Voice commands: The speech recognition of your phone does the listening. This app has no access to the microphone: it only gets the text and sends it to your PC. Depending on the phone, its speech recognition may send your voice to its maker, for example Google. A switch in the app asks it to stay on the phone.
 - Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
 - Notifications are optional. The app keeps its own line to your PC for them, without Google's push service. The separate app ntfy is another way, with its own rules.
 - The widget on the home screen asks your own PC for new numbers by itself and keeps the last ones encrypted on this phone. Whoever sees your home screen sees them too; the name of the PC can be hidden.
@@ -24,6 +25,7 @@ Questions: <support@rheinwolf.net>
 - Wir sammeln nichts. Es gibt keinen Server von uns, kein Konto, keine Werbung und kein Tracking.
 - Die App spricht direkt mit deinem eigenen PC, verschlüsselt, solange du das am PC nicht abschaltest. Kopplungsdaten, Einstellungen und Nachrichten bleiben auf diesem Handy, verschlüsselt mit einem Schlüssel aus dem Android-Schlüsselspeicher, und kommen in keine Sicherung.
 - Kamera: nur zum Scannen des QR-Codes deines PCs. Bilder werden nicht gespeichert. Lokales Netzwerk: nur, um deinen PC zu erreichen.
+- Sprachbefehle: Zuhören tut die Spracherkennung deines Handys. Diese App hat keinen Zugriff auf das Mikrofon: Sie bekommt nur den Text und schickt ihn an deinen PC. Je nach Handy kann dessen Spracherkennung deine Stimme an ihren Hersteller schicken, zum Beispiel Google. Ein Schalter in der App bittet sie, auf dem Handy zu bleiben.
 - Spielbilder kommen vom Bilder-Server von Steam. Er sieht deine IP-Adresse und welches Bild angefragt wurde. Du kannst Bilder in den Design-Einstellungen abschalten.
 - Benachrichtigungen sind freiwillig. Die App hält dafür eine eigene Leitung zu deinem PC, ohne Googles Push-Dienst. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 - Das Widget auf dem Startbildschirm fragt von selbst deinen eigenen PC nach neuen Zahlen und bewahrt die letzten verschlüsselt auf diesem Handy auf. Wer deinen Startbildschirm sieht, sieht auch sie; der Name des PCs lässt sich ausblenden.
@@ -41,6 +43,7 @@ Fragen: <support@rheinwolf.net>
 - Nous ne collectons rien. Pas de serveur à nous, pas de compte, pas de publicité, pas de suivi.
 - L'app parle directement à votre propre PC, de façon chiffrée tant que vous ne désactivez pas le chiffrement sur le PC. Les données d'association, les réglages et les messages restent sur ce téléphone, chiffrés avec une clé de l'Android Keystore, et ne sont pas sauvegardés ailleurs.
 - Appareil photo : seulement pour scanner le code QR de votre PC, sans enregistrer d'image. Réseau local : seulement pour joindre votre PC.
+- Commandes vocales : C'est la reconnaissance vocale de votre téléphone qui écoute. Cette app n'a pas accès au micro : elle reçoit seulement le texte et l'envoie à votre PC. Selon le téléphone, sa reconnaissance vocale peut envoyer votre voix à son fabricant, par exemple Google. Un réglage de l'app lui demande de rester sur le téléphone.
 - Les images des jeux viennent du serveur d'images de Steam, qui voit votre adresse IP et l'image demandée. Vous pouvez les désactiver dans les réglages d'apparence.
 - Les notifications sont facultatives. L'app garde pour cela sa propre liaison avec votre PC, sans le service push de Google. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - Le widget de l'écran d'accueil demande lui-même de nouveaux chiffres à votre propre PC et garde les derniers chiffrés sur ce téléphone. Qui voit votre écran d'accueil les voit aussi ; le nom du PC peut être masqué.
@@ -58,6 +61,7 @@ Questions: <support@rheinwolf.net>
 - No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
 - La app habla directamente con tu propio PC, de forma cifrada mientras no lo desactives en el PC. Los datos de emparejamiento, los ajustes y los mensajes quedan en este teléfono, cifrados con una clave del almacén de claves de Android, y no entran en copias de seguridad.
 - Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
+- Comandos de voz: Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC. Según el teléfono, su reconocimiento de voz puede enviar tu voz a su fabricante, por ejemplo Google. Un ajuste de la app le pide que se quede en el teléfono.
 - Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
 - Los avisos son opcionales. La app mantiene para ello su propia conexión con tu PC, sin el servicio push de Google. La app aparte ntfy es otra vía, con sus propias normas.
 - El widget de la pantalla de inicio pide por sí solo números nuevos a tu propio PC y guarda los últimos cifrados en este teléfono. Quien vea tu pantalla de inicio también los verá; el nombre del PC se puede ocultar.
@@ -75,6 +79,7 @@ Preguntas: <support@rheinwolf.net>
 - Non raccogliamo nulla. Nessun nostro server, nessun account, nessuna pubblicità, nessun tracciamento.
 - L'app parla direttamente con il tuo PC, in modo cifrato finché non lo disattivi sul PC. I dati di abbinamento, le impostazioni e i messaggi restano su questo telefono, cifrati con una chiave dell'Android Keystore, e sono esclusi dai backup.
 - Fotocamera: solo per leggere il codice QR del PC, senza salvare immagini. Rete locale: solo per raggiungere il PC.
+- Comandi vocali: Ad ascoltare è il riconoscimento vocale del tuo telefono. Questa app non ha accesso al microfono: riceve solo il testo e lo invia al tuo PC. A seconda del telefono, il suo riconoscimento vocale può inviare la tua voce al produttore, per esempio Google. Un'opzione dell'app gli chiede di restare sul telefono.
 - Le immagini dei giochi arrivano dal server di immagini di Steam, che vede il tuo indirizzo IP e l'immagine richiesta. Puoi disattivarle nelle impostazioni dell'aspetto.
 - Le notifiche sono facoltative. L'app mantiene per questo un proprio collegamento con il tuo PC, senza il servizio push di Google. L'app separata ntfy è un'altra via, con le sue regole.
 - Il widget sulla schermata iniziale chiede da solo nuovi numeri al tuo PC e conserva gli ultimi cifrati su questo telefono. Chi vede la tua schermata iniziale vede anche quelli; il nome del PC si può nascondere.
@@ -92,6 +97,7 @@ Domande: <support@rheinwolf.net>
 - Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreamento.
 - O app fala diretamente com o seu próprio PC, de forma criptografada enquanto você não desativar isso no PC. Os dados de pareamento, os ajustes e as mensagens ficam neste celular, criptografados com uma chave do Android Keystore, e não entram em backups.
 - Câmera: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
+- Comandos de voz: Quem ouve é o reconhecimento de voz do seu celular. Este app não tem acesso ao microfone: recebe só o texto e o envia ao seu PC. Dependendo do celular, o reconhecimento de fala pode enviar sua voz ao fabricante, por exemplo o Google. Uma opção do app pede que ele fique no celular.
 - As imagens dos jogos vêm do servidor de imagens da Steam, que vê seu endereço IP e a imagem pedida. Você pode desativá-las nos ajustes de aparência.
 - As notificações são opcionais. O app mantém para isso a sua própria conexão com o seu PC, sem o serviço push do Google. O app separado ntfy é outro caminho, com regras próprias.
 - O widget na tela inicial pede sozinho novos números ao seu próprio PC e guarda os últimos criptografados neste celular. Quem vê a sua tela inicial também os vê; o nome do PC pode ser ocultado.
@@ -109,6 +115,7 @@ Perguntas: <support@rheinwolf.net>
 - We verzamelen niets. Er is geen server van ons, geen account, geen reclame en geen tracking.
 - De app praat rechtstreeks met je eigen pc, versleuteld zolang je dat op de pc niet uitzet. Koppelgegevens, instellingen en berichten blijven op deze telefoon, versleuteld met een sleutel uit de Android Keystore, en komen niet in back-ups.
 - Camera: alleen om de QR-code van je pc te scannen, zonder beelden te bewaren. Lokaal netwerk: alleen om je pc te bereiken.
+- Spraakopdrachten: De spraakherkenning van je telefoon luistert. Deze app heeft geen toegang tot de microfoon: hij krijgt alleen de tekst en stuurt die naar je pc. Afhankelijk van de telefoon kan de spraakherkenning je stem naar de maker ervan sturen, bijvoorbeeld Google. Een schakelaar in de app vraagt haar op de telefoon te blijven.
 - Spelafbeeldingen komen van de afbeeldingsserver van Steam, die je IP-adres en de gevraagde afbeelding ziet. Je kunt ze uitzetten in de uiterlijkinstellingen.
 - Meldingen zijn optioneel. De app houdt daarvoor een eigen verbinding met je pc open, zonder de pushdienst van Google. De aparte app ntfy is een andere weg, met eigen regels.
 - De widget op het startscherm vraagt je eigen pc vanzelf om nieuwe getallen en bewaart de laatste versleuteld op deze telefoon. Wie je startscherm ziet, ziet ze ook; de naam van de pc kan worden verborgen.
@@ -126,6 +133,7 @@ Vragen: <support@rheinwolf.net>
 - Niczego nie zbieramy. Nie ma naszego serwera, konta, reklam ani śledzenia.
 - Aplikacja łączy się bezpośrednio z twoim komputerem, w sposób szyfrowany, dopóki nie wyłączysz tego na komputerze. Dane parowania, ustawienia i wiadomości pozostają na tym telefonie, zaszyfrowane kluczem z magazynu kluczy Androida, i nie trafiają do kopii zapasowych.
 - Aparat: tylko do zeskanowania kodu QR komputera, bez zapisywania zdjęć. Sieć lokalna: tylko do połączenia z komputerem.
+- Polecenia głosowe: Słucha rozpoznawanie mowy twojego telefonu. Ta aplikacja nie ma dostępu do mikrofonu: dostaje tylko tekst i wysyła go do twojego komputera. Zależnie od telefonu rozpoznawanie mowy może wysłać twój głos do swojego producenta, na przykład Google. Przełącznik w aplikacji prosi, aby zostało na telefonie.
 - Obrazy gier pochodzą z serwera obrazów Steam, który widzi twój adres IP i żądany obraz. Możesz je wyłączyć w ustawieniach wyglądu.
 - Powiadomienia są dobrowolne. Aplikacja utrzymuje w tym celu własne połączenie z twoim komputerem, bez usługi push Google. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Widżet na ekranie głównym sam pyta twój własny komputer o nowe liczby i przechowuje ostatnie zaszyfrowane na tym telefonie. Kto widzi twój ekran główny, widzi je także; nazwę komputera można ukryć.
@@ -143,6 +151,7 @@ Pytania: <support@rheinwolf.net>
 - Мы ничего не собираем. Нет нашего сервера, аккаунта, рекламы и слежки.
 - Приложение связывается напрямую с вашим ПК, в зашифрованном виде, пока вы не отключите это на ПК. Данные сопряжения, настройки и сообщения остаются на этом телефоне, зашифрованы ключом из хранилища ключей Android и не попадают в резервные копии.
 - Камера: только для сканирования QR-кода ПК, снимки не сохраняются. Локальная сеть: только для связи с ПК.
+- Голосовые команды: Слушает распознавание речи вашего телефона. У этого приложения нет доступа к микрофону: оно получает только текст и отправляет его на ваш ПК. В зависимости от телефона распознавание речи может отправлять ваш голос своему производителю, например Google. Переключатель в приложении просит его оставаться на телефоне.
 - Картинки игр приходят с сервера изображений Steam, который видит ваш IP-адрес и запрошенную картинку. Их можно отключить в настройках оформления.
 - Уведомления необязательны. Для них приложение держит собственную связь с вашим ПК, без push-службы Google. Отдельное приложение ntfy: другой способ, по его правилам.
 - Виджет на главном экране сам запрашивает новые числа у вашего собственного ПК и хранит последние в зашифрованном виде на этом телефоне. Кто видит ваш главный экран, видит и их; имя ПК можно скрыть.
@@ -160,6 +169,7 @@ Pytania: <support@rheinwolf.net>
 - Ми нічого не збираємо. Немає нашого сервера, акаунта, реклами та стеження.
 - Застосунок зв'язується напряму з вашим ПК, у зашифрованому вигляді, доки ви не вимкнете це на ПК. Дані сполучення, налаштування та повідомлення залишаються на цьому телефоні, зашифровані ключем зі сховища ключів Android, і не потрапляють до резервних копій.
 - Камера: лише для сканування QR-коду ПК, знімки не зберігаються. Локальна мережа: лише для зв'язку з ПК.
+- Голосові команди: Слухає розпізнавання мовлення вашого телефона. Цей застосунок не має доступу до мікрофона: він отримує лише текст і надсилає його на ваш ПК. Залежно від телефона розпізнавання мовлення може надсилати ваш голос своєму виробнику, наприклад Google. Перемикач у застосунку просить його залишатися на телефоні.
 - Зображення ігор надходять із сервера зображень Steam, який бачить вашу IP-адресу та запитане зображення. Їх можна вимкнути в налаштуваннях оформлення.
 - Сповіщення необов'язкові. Для них застосунок тримає власний зв'язок із вашим ПК, без push-служби Google. Окремий застосунок ntfy: інший спосіб, за його правилами.
 - Віджет на головному екрані сам запитує нові числа у вашого власного ПК і зберігає останні зашифрованими на цьому телефоні. Хто бачить ваш головний екран, бачить і їх; назву ПК можна приховати.
@@ -177,6 +187,7 @@ Pytania: <support@rheinwolf.net>
 - Hiçbir şey toplamıyoruz. Bize ait sunucu, hesap, reklam veya izleme yoktur.
 - Uygulama doğrudan kendi bilgisayarınızla konuşur; bilgisayarda kapatmadığınız sürece şifrelidir. Eşleştirme verileri, ayarlar ve mesajlar Android anahtar deposundaki bir anahtarla şifrelenmiş olarak bu telefonda kalır ve yedeklere girmez.
 - Kamera: yalnızca bilgisayarınızın QR kodunu taramak için; görüntü saklanmaz. Yerel ağ: yalnızca bilgisayarınıza ulaşmak için.
+- Sesli komutlar: Dinleyen, telefonunun konuşma tanımasıdır. Bu uygulamanın mikrofona erişimi yok: yalnızca metni alır ve bilgisayarına gönderir. Telefona göre konuşma tanıma, sesini üreticisine, örneğin Google'a gönderebilir. Uygulamadaki bir anahtar telefonda kalmasını ister.
 - Oyun görselleri Steam'in görsel sunucusundan gelir; sunucu IP adresinizi ve istenen görseli görür. Görselleri tasarım ayarlarından kapatabilirsiniz.
 - Bildirimler isteğe bağlıdır. Uygulama bunun için bilgisayarınızla kendi bağlantısını açık tutar, Google'ın push hizmetini kullanmaz. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Ana ekrandaki widget yeni sayıları kendiliğinden kendi bilgisayarınızdan ister ve sonuncuları bu telefonda şifreli olarak saklar. Ana ekranınızı gören onları da görür; bilgisayarın adı gizlenebilir.
@@ -194,6 +205,7 @@ Sorular: <support@rheinwolf.net>
 - 何も収集しません。当方のサーバー、アカウント、広告、追跡はありません。
 - アプリはご自分のPCと直接通信します。PC側でオフにしない限り、通信は暗号化されます。ペアリング情報、設定、メッセージはAndroidキーストアの鍵で暗号化してこのスマートフォンに保存され、バックアップには含まれません。
 - カメラ：PCのQRコードを読み取るためだけに使い、画像は保存しません。ローカルネットワーク：PCに接続するためだけに使います。
+- 音声コマンド:聞き取るのは電話の音声認識です。このアプリはマイクにアクセスできず、文字だけを受け取ってあなたのPCに送ります。スマホによっては、音声認識が声をその提供元(Google など)に送ることがあります。アプリのスイッチで、スマホ内で処理するよう求められます。
 - ゲーム画像はSteamの画像サーバーから取得され、サーバーにはIPアドレスと要求された画像が伝わります。画像はデザイン設定でオフにできます。
 - 通知は任意です。そのためにアプリはPCとの独自の接続を保ち、Googleのプッシュサービスは使いません。別アプリntfyは別の方法で、その規約に従います。
 - ホーム画面のウィジェットは、ご自身のPCに自動で新しい数値を問い合わせ、最後の数値をこのスマートフォンに暗号化して保存します。ホーム画面を見た人にはその数値も見えます。PCの名前は非表示にできます。
@@ -211,6 +223,7 @@ Sorular: <support@rheinwolf.net>
 - 我们不收集任何数据。没有我们的服务器，没有账户、广告或跟踪。
 - 应用直接与您自己的电脑通信，除非您在电脑上关闭加密，否则通信都是加密的。配对数据、设置和消息保存在这部手机上，用 Android 密钥库中的密钥加密，且不会进入备份。
 - 相机：仅用于扫描电脑的二维码，不保存图像。本地网络：仅用于连接您的电脑。
+- 语音命令:负责听的是手机自带的语音识别。本应用无法访问麦克风，只会收到文字并发送到你的电脑。视手机而定,语音识别可能会把你的声音发送给其提供商,例如 Google。应用中的开关会要求它留在手机上处理。
 - 游戏图片来自 Steam 的图片服务器，它会看到您的 IP 地址和所请求的图片。可在外观设置中关闭图片。
 - 通知为可选项。应用为此与您的电脑保持自己的连接，不使用 Google 的推送服务。独立应用 ntfy 是另一种方式，适用其规则。
 - 主屏幕上的小组件会自行向您自己的电脑查询新数字，并将最后的数字加密保存在此手机上。看到您主屏幕的人也能看到这些数字；电脑名称可以隐藏。
@@ -228,6 +241,7 @@ Sorular: <support@rheinwolf.net>
 - 我們不蒐集任何資料。沒有我們的伺服器，沒有帳號、廣告或追蹤。
 - App 直接與您自己的電腦通訊，除非您在電腦上關閉加密，否則通訊都是加密的。配對資料、設定和訊息保存在這支手機上，以 Android 金鑰儲存區中的金鑰加密，且不會進入備份。
 - 相機：僅用於掃描電腦的 QR 碼，不儲存影像。區域網路：僅用於連接您的電腦。
+- 語音指令:負責聆聽的是手機內建的語音辨識。這個應用程式無法使用麥克風，只會收到文字並傳送到你的電腦。視手機而定,語音辨識可能會把你的聲音傳送給其提供者,例如 Google。應用程式中的開關會要求它留在手機上處理。
 - 遊戲圖片來自 Steam 的圖片伺服器，它會看到您的 IP 位址和所要求的圖片。可在外觀設定中關閉圖片。
 - 通知為選用功能。App 為此與您的電腦保持自己的連線，不使用 Google 的推播服務。獨立的 ntfy App 是另一種方式，適用其規則。
 - 主畫面上的小工具會自行向您自己的電腦查詢新數字，並將最後的數字加密儲存在此手機上。看到您主畫面的人也能看到這些數字；電腦名稱可以隱藏。
@@ -245,6 +259,7 @@ Sorular: <support@rheinwolf.net>
 - 아무것도 수집하지 않습니다. 자체 서버, 계정, 광고, 추적이 없습니다.
 - 앱은 사용자의 PC와 직접 통신하며, PC에서 끄지 않는 한 암호화됩니다. 페어링 정보, 설정, 메시지는 Android 키 저장소의 키로 암호화되어 이 휴대전화에만 저장되고 백업에 포함되지 않습니다.
 - 카메라: PC의 QR 코드를 스캔할 때만 사용하며 이미지를 저장하지 않습니다. 로컬 네트워크: PC에 연결할 때만 사용합니다.
+- 음성 명령: 듣는 것은 휴대폰의 음성 인식입니다. 이 앱은 마이크에 접근할 수 없으며, 글자만 받아 내 PC로 보냅니다. 휴대폰에 따라 음성 인식이 목소리를 제공업체(예: Google)로 보낼 수 있습니다. 앱의 스위치로 휴대폰 안에서 처리하도록 요청할 수 있습니다.
 - 게임 이미지는 Steam 이미지 서버에서 가져오며, 서버는 IP 주소와 요청한 이미지를 볼 수 있습니다. 디자인 설정에서 끌 수 있습니다.
 - 알림은 선택 사항입니다. 앱은 이를 위해 PC와 자체 연결을 유지하며 Google 푸시 서비스를 사용하지 않습니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
 - 홈 화면의 위젯은 사용자의 PC에 스스로 새 숫자를 요청하고 마지막 숫자를 이 휴대폰에 암호화하여 보관합니다. 홈 화면을 보는 사람은 그 숫자도 볼 수 있으며, PC 이름은 숨길 수 있습니다.
@@ -262,6 +277,7 @@ Sorular: <support@rheinwolf.net>
 - لا نجمع أي شيء. لا يوجد خادم لنا ولا حساب ولا إعلانات ولا تتبّع.
 - يتواصل التطبيق مباشرة مع حاسوبك، وبشكل مشفّر ما لم توقف ذلك على الحاسوب. تبقى بيانات الاقتران والإعدادات والرسائل على هذا الهاتف، مشفّرة بمفتاح من مخزن مفاتيح Android، ولا تدخل في النسخ الاحتياطية.
 - الكاميرا: لمسح رمز QR الخاص بحاسوبك فقط، دون حفظ صور. الشبكة المحلية: للوصول إلى حاسوبك فقط.
+- الأوامر الصوتية: من يستمع هو نظام التعرف على الكلام في هاتفك. لا يملك هذا التطبيق وصولًا إلى الميكروفون: يحصل على النص فقط ويرسله إلى حاسوبك. حسب الهاتف، قد يرسل التعرّف على الكلام صوتك إلى الشركة المزوّدة له، مثل Google. مفتاح في التطبيق يطلب منه البقاء على الهاتف.
 - تأتي صور الألعاب من خادم صور Steam الذي يرى عنوان IP الخاص بك والصورة المطلوبة. يمكنك إيقافها من إعدادات التصميم.
 - الإشعارات اختيارية. يُبقي التطبيق من أجلها اتصالًا خاصًا به مع حاسوبك، دون خدمة الإشعارات من Google. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
 - تطلب الأداة على الشاشة الرئيسية أرقامًا جديدة من حاسوبك الخاص من تلقاء نفسها وتحفظ آخرها مشفّرة على هذا الهاتف. من يرى شاشتك الرئيسية يراها أيضًا؛ ويمكن إخفاء اسم الحاسوب.
@@ -279,6 +295,7 @@ Sorular: <support@rheinwolf.net>
 - हम कुछ भी इकट्ठा नहीं करते। हमारा कोई सर्वर, खाता, विज्ञापन या ट्रैकिंग नहीं है।
 - ऐप सीधे आपके अपने PC से बात करता है, और जब तक आप PC पर इसे बंद न करें, एन्क्रिप्टेड तरीके से। पेयरिंग डेटा, सेटिंग्स और संदेश इसी फ़ोन पर रहते हैं, Android Keystore की कुंजी से एन्क्रिप्टेड, और बैकअप में नहीं जाते।
 - कैमरा: केवल आपके PC का QR कोड स्कैन करने के लिए, तस्वीरें सहेजी नहीं जातीं। स्थानीय नेटवर्क: केवल आपके PC तक पहुँचने के लिए।
+- वॉइस कमांड: आपके फ़ोन की वाक् पहचान सुनती है। इस ऐप की माइक्रोफ़ोन तक पहुँच नहीं है: इसे केवल टेक्स्ट मिलता है, जिसे यह आपके पीसी को भेजता है। फ़ोन के अनुसार उसकी स्पीच रिकग्निशन आपकी आवाज़ अपने निर्माता को, जैसे Google को, भेज सकती है। ऐप का एक स्विच उसे फ़ोन पर ही रहने को कहता है।
 - गेम की तस्वीरें Steam के इमेज सर्वर से आती हैं, जो आपका IP पता और माँगी गई तस्वीर देखता है। इन्हें डिज़ाइन सेटिंग्स में बंद किया जा सकता है।
 - सूचनाएँ वैकल्पिक हैं। ऐप इनके लिए आपके PC से अपना कनेक्शन बनाए रखता है, Google की पुश सेवा के बिना। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।
 - होम स्क्रीन का विजेट आपके अपने PC से खुद नई संख्याएँ पूछता है और आखिरी संख्याएँ इस फ़ोन पर एन्क्रिप्ट करके रखता है। जो आपकी होम स्क्रीन देखता है, वह उन्हें भी देखता है; PC का नाम छिपाया जा सकता है।

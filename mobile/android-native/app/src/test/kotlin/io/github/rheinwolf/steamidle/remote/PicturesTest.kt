@@ -67,7 +67,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
                 val fp = if (joined) runBlocking { Api.probe(host, port.toInt()) } else ""
                 listOf(Pc("a", host, port.toInt(), "TESTTEST", fp = fp, secret = if (fp.isEmpty()) "" else "test-pair-secret", gone = name == "signedoff"))
             }
-            save(Prefs(termSpeed = 0))
+            save(Prefs(termSpeed = 0, voiceAuto = false))
         }
         val m = AppModel(safe)
         if (name.startsWith("update")) Updater.pretend(UpdateView(Update("99.0.1", "https://github.com/", 3_400_000, "0".repeat(64)), step = if (name == "update-loading") Step.Loading else Step.Rest, part = 0.42f, checked = 1_766_600_000_000))
@@ -83,6 +83,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (name == "talk" && it == 60) talks.forEachIndexed { i, text -> m.talk { chat -> chat.write("pc", text, i == 1, if (i == 1) 60 else 0) } }
             if (group.isEmpty() && name == "group") m.chat?.now?.chats?.keys?.firstOrNull { id -> id.startsWith("g:") }?.let { id -> group = id; m.wantedChat = id }
             if (name == "invite" && it == 40) runBlocking { m.invite("control", 10, 1) }
+            if (it == 25) spoken[name]?.let(m::understand)
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
@@ -105,6 +106,9 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
     companion object { @JvmStatic @Parameters(name = "{0}") fun all() = pages }
 }
 
+/** What is said to the phone in the pictures. */
+private val spoken = mapOf("voice-game" to "Starte Hollow Knight", "voice-doubt" to "Starte Witcher Hollow", "voice-ach" to "Erfolge freischalten", "voice-status" to "Wie lange noch?")
+
 /** Back to an older version: the warnings and the way there. */
 private val backs = mapOf(
     "back" to BackView("2.8.1", Step.Rest), "back-gone" to BackView("2.7.2", Step.Rest), "back-loading" to BackView("2.8.1", Step.Loading, 0.42f),
@@ -125,5 +129,6 @@ private val pages = listOf(
     *backs.keys.map { arrayOf<Any>(it, Page.ChangeLog) }.toTypedArray(),
     arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("invite", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe), arrayOf("same", Page.Same),
+    arrayOf("voice", Page.Voice), arrayOf("voice-game", Page.Voice), arrayOf("voice-doubt", Page.Voice), arrayOf("voice-ach", Page.Voice), arrayOf("voice-status", Page.Voice),
     *options.zip(listOf("options", "options-run", "options-remote")) { page, name -> arrayOf<Any>(name, page) }.toTypedArray(),
 )

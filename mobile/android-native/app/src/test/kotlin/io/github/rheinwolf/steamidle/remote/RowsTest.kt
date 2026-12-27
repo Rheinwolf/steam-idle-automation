@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -23,6 +24,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.Voice
 import io.github.rheinwolf.steamidle.remote.core.WidgetLook
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
@@ -67,7 +69,7 @@ class RowsTest {
         for (language in languages) for (page in listOf(Page.Settings, Page.ChatSettings, Page.Same)) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language to page }
             assertEquals(language, Texts.language)
-            if (page == Page.Settings) rule.onNodeWithText(t("ios_advanced")).performClick()
+            if (page == Page.Settings) for (n in 0..1) rule.onAllNodesWithText(t("ios_advanced"))[n].performClick() // the voice commands and the updates
             for (i in 0..6) { // every value of every choice
                 fun <T> List<T>.at() = this[i % size]
                 rule.runOnIdle {
@@ -76,6 +78,7 @@ class RowsTest {
                         termColor = listOf("green", "amber", "white", "app").at(), logLines = Prefs.logChoices.at(), logSource = listOf("file", "app").at(), logEvery = Prefs.logPaces.at(),
                         updateBack = Back.choices.at(), updateHours = Prefs.updateChoices.at(), updateWhen = listOf("unused", "night").at(),
                         chatNote = Prefs.chatNotes.at(), chatBurn = ChatClient.BURN.at(), chatKeepDays = Prefs.chatKeeps.at(), chatKeyDays = ChatClient.KEY_DAYS.at(),
+                        voiceAsk = Voice.asks.at(), voiceLang = Voice.languages.keys.toList().at(),
                     ))
                 }
                 if (page == Page.Settings) rule.onNodeWithText(t("back_updates_${Back.choices.at()}"), substring = true).assertExists()
@@ -139,7 +142,7 @@ class RowsTest {
         Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de"))
         val m = AppModel(store(temp.root))
         rule.setContent { AppTheme(true) { SettingsPage(m, PaddingValues()) { } } }
-        rule.onNodeWithText(t("ios_advanced")).performClick()
+        for (n in 0..1) rule.onAllNodesWithText(t("ios_advanced"))[n].performClick()
         rule.waitForIdle()
         File(folder, "settings-long.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

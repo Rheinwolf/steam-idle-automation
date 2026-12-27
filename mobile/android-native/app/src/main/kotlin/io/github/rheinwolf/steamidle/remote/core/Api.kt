@@ -177,6 +177,10 @@ class Api(
             if (wait > 0) put("wait", "$wait")
         }, wait = wait),
     )
+    /** What the PC makes of a spoken sentence (v3.1.1). It only answers, nothing happens yet. */
+    suspend fun voice(heard: String, lang: String) = Heard(call("GET", "voice", mapOf("q" to heard, "lang" to lang)))
+    /** Names of games, so that the speech recognition expects them. */
+    suspend fun voiceHints() = call("GET", "voice").strings("hints")
     suspend fun push() = PushInfo(call("GET", "push"))
     suspend fun steamLogin() = LoginInfo(call("GET", "steam_login"))
     suspend fun road(): RelayWay? = RelayWay.of(call("GET", "relay"))

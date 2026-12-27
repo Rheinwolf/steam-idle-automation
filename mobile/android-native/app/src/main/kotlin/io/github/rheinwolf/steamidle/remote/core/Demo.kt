@@ -92,6 +92,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "game" -> game(n("appid"))
             "review" -> review(n("year"))
             "achievements" -> achievements(n("appid"))
+            "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
             "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
             "net" -> if (post) j("ok" to true) else net(n("limit", 100))
@@ -103,8 +104,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards") + listOf(
-        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle",
+    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice") + listOf(
+        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load",
     ).map { "action:$it" }
 
@@ -196,6 +197,29 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         })
     }
 
+    // ---- voice commands ----
+    /** The demo only knows the example sentences and the names of its games; the understanding itself is the work of a PC. */
+    private fun voice(said: String): JSONObject {
+        if (said.isBlank()) return j("ok" to true, "hints" to rows.map { it.name })
+        fun plain(s: String) = s.lowercase(Locale.ROOT).map { if (it.isLetterOrDigit()) it else ' ' }.joinToString("").split(' ').filter { it.isNotEmpty() }
+        fun rest(key: String) = plain(t(key).replace("%1\$s", " "))
+        val words = plain(said); val all = words.joinToString(" "); val on = running()
+        fun same(key: String) = all == rest(key).joinToString(" ")
+        fun has(key: String) = rest(key).let { r -> r.isNotEmpty() && r.all { w -> w in words || (w.length > 3 || w.any { it.code > 0x2E80 }) && w in all } }
+        fun answer(kind: String, sure: Boolean, vararg more: Pair<String, Any?>) = j("ok" to true, "heard" to said.trim(), "kind" to kind, "sure" to sure, "note" to "", "games" to emptyList<JSONObject>(), *more)
+        when {
+            same("vo_ex_all") -> return answer("stop_all", true)
+            same("vo_ex_part") -> return answer("start", true, "part" to "playtime")
+            same("vo_ex_status") -> return answer("status", true)
+        }
+        words.firstNotNullOfOrNull { w -> Regex("\\d+").find(w)?.value?.toIntOrNull()?.takeIf { it in 1..32 } }?.let { if (rows.none { r -> r.name.lowercase(Locale.ROOT) in said.lowercase(Locale.ROOT) }) return answer("slots", true, "value" to it) }
+        val full = rows.filter { plain(it.name).joinToString(" ") in all }
+        val hits = full.ifEmpty { rows.filter { r -> plain(r.name).any { it.length > 3 && it in all } } }
+        if (hits.isEmpty()) return answer("unknown", false)
+        val kind = if (has("vo_ex_stop")) "game_stop" else if (has("vo_ex_open")) "open" else "game_start"
+        return answer(kind, full.size == 1, "games" to hits.take(5).map { j("appid" to it.appid, "name" to it.name, "state" to if (it in on) "running" else if (it.done) "done" else "") })
+    }
+
     // ---- commands ----
     private val news = ArrayList<JSONObject>()
 
@@ -210,7 +234,11 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             }
             "free_start", "free_stop" -> freeOn = start
             "set_playtime_slots" -> slots = body.optInt("value", slots).coerceIn(1, 32)
-            "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach { it.picked = !it.picked }
+            "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach {
+                it.picked = when (body.text("want")) { "start" -> true; "stop" -> false; else -> !it.picked }
+                if (body.text("want") == "start") playtimeOn = true
+            }
+            "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0 }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
             "library_reload", "boom_seen", "cards_load" -> { }
             "cards_start" -> if (cardsAt == 0L) cardsAt = clock()

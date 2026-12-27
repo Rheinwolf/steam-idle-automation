@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.1.1] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.1.0] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

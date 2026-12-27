@@ -19,8 +19,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, note_bundle, play_history, remote_review, steam_replay  # noqa: E402
+from steam_idle import idle_review, note_bundle, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
+from steam_idle.library import Game  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.net_history import NetHistory  # noqa: E402
 from steam_idle.own_addresses import Address  # noqa: E402
@@ -45,6 +46,7 @@ class FakeBridge:
         self.ach = False
         self.free = False
         self.slots = 4
+        self.picked: dict[int, bool] = {}       # games started or stopped one by one
         self.start = time.time()
         self.push = False
         self.nb: dict = {}
@@ -71,13 +73,21 @@ class FakeBridge:
     def _row(self, i: int, appid: int, name: str) -> dict:
         target = 26.0
         hours = round(min(target, 3.0 + i * 1.9 + (time.time() - self.start) / 60), 1)
-        state = "done" if hours >= target else ("running" if i < self.slots and self.playtime else "queued")
+        runs = self.picked.get(appid, i < self.slots and self.playtime)
+        state = "running" if runs else "done" if hours >= target else "queued"
         return {"appid": appid, "name": name, "mode": "playtime", "state": state, "hours": hours,
                 "target_hours": target, "progress": hours / target, "ach_unlocked": i * 3, "ach_total": 40 if i % 3 else -1,
                 "ach_tab": "open"}
 
     def rows(self) -> list[dict]:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
+
+    def remote_voice(self, heard: str, lang: str) -> dict:
+        """v3.1.1: the real understanding, with the made-up library."""
+        rows = self.rows()
+        games = [Game(r["appid"], r["name"], playtime_minutes=int(r["hours"] * 60)) for r in rows]
+        return voice.answer(remote_details.snapshot(self.settings, "en", games, {r["appid"] for r in rows if r["state"] == "done"},
+                                                    playing=frozenset(r["appid"] for r in rows if r["state"] == "running")), heard, lang)
 
     def remote_pings(self) -> PingHistory:
         return self.history
@@ -360,7 +370,18 @@ class FakeBridge:
         elif action == "boom_seen":
             self.crashed = False
         elif action in ("playtime_start", "playtime_stop"):
-            self.playtime = action.endswith("start")
+            self.playtime, self.picked = action.endswith("start"), {}
+        elif action == "stop_all":
+            self.playtime = self.ach = self.free = False
+            self.boom, self.picked = 0.0, {}
+        elif action == "game_toggle":
+            row = next((r for r in self.rows() if r["appid"] == body.get("appid")), None)
+            if row is None:
+                return {"ok": False, "error": "unknown game"}
+            runs = row["state"] == "running"
+            if body.get("want") == ("start" if runs else "stop"):
+                return {"ok": True, "message": "", "already": True}
+            self.picked[row["appid"]] = not runs
         elif action in ("achievements_start", "achievements_stop"):
             self.ach = action.endswith("start")
         elif action in ("free_start", "free_stop"):
@@ -391,7 +412,7 @@ class FakeBridge:
             self.server.phones.set_role(body.get("value"), "admin")
         elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show
             return {"ok": True, "message": self.road.invite()}
-        elif action not in ("library_reload", "game_toggle", "push_test", "tripwire_check"):
+        elif action not in ("library_reload", "push_test", "tripwire_check"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
 

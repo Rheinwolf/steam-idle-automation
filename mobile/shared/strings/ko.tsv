@@ -688,6 +688,54 @@ pcset_range	%1$s~%2$s
 pcset_save	저장
 pcset_sure	변경
 pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
+vo_title	음성 명령
+vo_say	PC가 할 일을 말하세요
+vo_examples	예시
+vo_ex_start	%1$s 시작해 줘
+vo_ex_stop	%1$s 중지해 줘
+vo_ex_all	전부 중지해 줘
+vo_ex_part	플레이 시간 시작해 줘
+vo_ex_slots	동시에 게임 12개
+vo_ex_open	%1$s 보여 줘
+vo_ex_status	얼마나 남았어
+vo_speak	말하기
+vo_again	다시 말하기
+vo_type	또는 입력
+vo_heard	들은 내용
+vo_listening	듣고 있어요…
+vo_slots	동시에 실행하는 게임: %1$s
+vo_open	%1$s 보기
+vo_unknown	이해하지 못했습니다.
+vo_else	혹시 이걸 말씀하셨나요
+vo_running	이미 실행 중입니다.
+vo_idle	지금은 실행 중이 아닙니다.
+vo_excluded	이 게임은 제외되어 있습니다. PC에서 다시 허용해야 시작됩니다.
+vo_go	실행
+vo_in	%1$s초 후 실행
+vo_none	이 휴대폰에는 음성 인식이 없습니다. 명령을 입력할 수 있습니다.
+vo_nothing	아무 소리도 듣지 못했습니다. 다시 시도하세요.
+vo_denied	앱이 마이크나 음성 인식을 사용할 수 없습니다. iPhone 설정에서 둘 다 허용하거나 명령을 입력하세요.
+vo_button	개요에 마이크 버튼 표시
+vo_ask	명령을 실행하기 전에
+vo_ask_always	항상 묻기
+vo_ask_soon	3초 기다린 후 실행
+vo_ask_unsure	확실하지 않을 때만 묻기
+vo_ask_hint	도전 과제 해제는 되돌릴 수 없으므로 항상 묻습니다.
+vo_auto	열면 바로 듣기
+vo_lang	말하는 언어
+vo_lang_app	앱과 같게
+vo_local	가능하면 휴대폰에서 인식
+vo_local_hint	그러면 목소리가 휴대폰에만 남습니다. 인식률이 조금 낮을 수 있고, 해당 언어를 내려받아야 합니다.
+vo_privacy	듣는 것은 휴대폰의 음성 인식입니다. 이 앱은 마이크에 접근할 수 없으며, 글자만 받아 내 PC로 보냅니다.
+vo_privacy_ios	Apple의 음성 인식이 iPhone이나 Apple에서 목소리를 글자로 바꿉니다. 이 앱은 녹음을 보관하지 않고 글자만 내 PC로 보냅니다.
+vo_mic	PC에 내릴 명령을 말하는 동안 앱이 듣습니다. 녹음은 보관하지 않습니다.
+vo_speech	PC가 이해할 수 있도록 말한 명령을 글자로 바꿉니다.
+in_voice	음성 명령
+in_voice_text	PC가 할 일을 말하거나 입력하세요. 예: “Portal 2 시작해 줘”. 실행하기 전에 묻습니다.
+in_voice_say	명령
+in_voice_ask	PC가 무엇을 할까요?
+in_voice_no	“%1$s”을(를) 이해하지 못했습니다.
+say_voice	%1$s 명령
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자

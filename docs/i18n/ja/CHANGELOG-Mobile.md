@@ -4,6 +4,12 @@
 
 スマホアプリは PC 版と同じバージョン番号を持ち、リリースごとにビルドし直されます。ここにないバージョンでは、アプリに変更はありません。
 
+## [3.1.1] – 2026-12-27
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.1.0] – 2026-12-27
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

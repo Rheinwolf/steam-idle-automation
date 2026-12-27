@@ -108,6 +108,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Gerçekten her şey geliyor:** “Tümü” seçiliyken günlük birkaç bin satırdan sonra durabiliyordu, çünkü kaybolan tek bir yanıt bütün yüklemeyi bitiriyordu. Mobil veride, VPN üzerinden ya da Cloudflare posta kutunuzla bu kolayca olur. Artık uygulama kendiliğinden yeniden soruyor ve tam aynı satırdan, eksiksiz ve tekrarsız devam ediyor.
 - **Bağlantıya uyum sağlıyor:** parçalar hızlı bağlantıda büyür, kötü bağlantıda küçülür. Bağlantı daha uzun süre gelmezse yüklenen her şey kalır ve bağlantı döner dönmez ya da “Yüklemeye devam et” ile sürer. Bunun için yalnızca telefon uygulamasının yeni olması gerekir.
 
+## Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar (3.1.1)
+
+- **Söyle veya yaz:** genel bakıştaki mikrofon düğmesi sayfayı açar. “Portal 2 başlat”, “Her şeyi durdur” ve “Aynı anda 12 oyun” çalışır; ad yarım anlaşılsa bile PC oyunu bulur.
+- **Önce göster, sonra uygula:** ne duyulduğunu ve PC'nin ne yapacağını görürsün, yalnızca senin dokunuşun uygular. İstersen 3 saniye sonra çalışır ya da yalnızca emin değilse sorar. Başarım açmak her zaman ayrı bir dokunuş ister.
+- **Yeni hizmet yok, masraf yok:** telefonun konuşma tanıması dinler, cümleyi PC'n anlar, 17 dilde. Android uygulaması mikrofona erişmez; iPhone bir kez sorar.
+- **iPhone: Siri ve Kestirmeler ile de:** “GAMING-PC için komut” cümleyi sorar, ne anladığını tekrarlar ve sonra uygular.
+
 ## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (2.5.0)
 
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.

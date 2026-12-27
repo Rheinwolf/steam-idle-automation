@@ -475,7 +475,7 @@ private struct SyncSettings: View {
 
     private static let names = ["note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn", "keep": "chat_keep_days", "keys": "chat_key_days",
                                 "shade": "chat_shade", "groups": "ch_sync_groups"]
-    private static let topics = ["note": "ios_notify_kinds", "island": "lv_title", "road": "road_title", "log": "term_title", "ping": "ping_title", "net": "net_group", "news": "cl_title", "app": "settings_title"]
+    private static let topics = ["note": "ios_notify_kinds", "island": "lv_title", "road": "road_title", "log": "term_title", "ping": "ping_title", "net": "net_group", "news": "cl_title", "app": "settings_title", "voice": "vo_title"]
 
     var body: some View {
         let s = chat.state

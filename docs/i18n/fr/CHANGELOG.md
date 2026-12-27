@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.1.1] – 2026-12-27
+
+### Nouveau – Dites à votre PC quoi faire : commandes vocales dans l'app mobile
+- **Dire ou taper :** un bouton micro dans l'aperçu ouvre la page. « Lance Portal 2 », « Arrête tout » et « 12 jeux en même temps » fonctionnent, et le PC trouve le jeu même si le nom n'a été compris qu'à moitié.
+- **Montrer d'abord, exécuter ensuite :** vous voyez ce qui a été entendu et ce que le PC ferait, et seul votre appui l'exécute. Au choix, la commande part après 3 secondes ou ne demande qu'en cas de doute. Débloquer des succès exige toujours un appui à part.
+- **Aucun nouveau service, aucun coût :** la reconnaissance vocale du téléphone écoute, votre PC comprend la phrase, en 17 langues. L'app Android n'a pas accès au micro ; l'iPhone demande une fois.
+- **iPhone : aussi avec Siri et Raccourcis :** « Commande pour GAMING-PC » demande la phrase, répète ce qui a été compris, puis l'exécute.
+
 ## [3.1.0] – 2026-12-27
 
 ### Nouveau – Android : un widget pour l'écran d'accueil

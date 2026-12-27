@@ -446,6 +446,75 @@ final class CoreTests: XCTestCase {
         try await api.action("set_playtime_slots", ["value": 4])
     }
 
+    // MARK: - voice commands (v3.1.1)
+
+    private func heard(_ kind: String, sure: Bool = true, _ more: JSON = [:]) -> Heard { Heard(["heard": "x", "kind": kind, "sure": sure].merging(more) { $1 }) }
+
+    func testTheDemoKnowsItsExamplesInEveryLanguage() async throws {
+        defer { L10n.setUp(preferred: ["en"]) }
+        let api = API(pc: Demo.pc())
+        for (lang, _) in Voice.languages {
+            L10n.setUp(preferred: [lang])
+            XCTAssertEqual(L10n.language, lang)
+            let hints = try await api.voiceHints()
+            XCTAssertEqual(hints.count, 12)
+            var kinds: [String] = []
+            for text in Voice.examples(hints) {
+                let got = try await api.voice(text, lang)
+                XCTAssertTrue(got.sure, "\(lang) \(text)")
+                XCTAssertEqual(got.text, text)
+                kinds.append(got.kind)
+            }
+            XCTAssertEqual(kinds, ["game_start", "game_stop", "stop_all", "start", "slots", "open", "status"], lang)
+        }
+        XCTAssertEqual(Set(Voice.languages.map(\.app)), Set(L10n.languages))
+    }
+
+    func testVoiceOrders() async throws {
+        L10n.setUp(preferred: ["de"]); defer { L10n.setUp(preferred: ["en"]) }
+        let s = try await API(pc: Demo.pc()).status()
+        let games: JSON = ["games": [["appid": 7, "name": "Hades", "state": ""], ["appid": 8, "name": "Hades II", "state": "running"], ["appid": 9, "name": "Hade", "state": "excluded"]]]
+        let start = heard("game_start", games), order = try XCTUnwrap(start.order(s))
+        XCTAssertEqual(order.title, "Hades starten"); XCTAssertEqual(order.action, "game_toggle"); XCTAssertEqual(order.note, "")
+        XCTAssertEqual(J.i(order.extra["appid"]), 7); XCTAssertEqual(J.s(order.extra["want"]), "start")
+        XCTAssertEqual(start.others.map(\.note), [t("vo_running"), t("vo_excluded")])
+        XCTAssertEqual(heard("game_stop", games).order(s)?.note, t("vo_idle"))
+        XCTAssertEqual(heard("slots", ["value": 12]).order(s)?.title, "Spiele gleichzeitig: 12")
+        XCTAssertEqual(heard("open", games).order(s)?.action, "")
+        for kind in ["status", "unknown", "something_new", ""] { XCTAssertNil(heard(kind).order(s)) }
+        // only a tap runs what the PC doubts and what cannot be undone
+        let stop = heard("stop_all"), doubt = heard("stop_all", sure: false), unlock = heard("start", ["part": "achievements"])
+        func wait(_ ask: String, _ h: Heard) throws -> Int? { var p = AppPrefs(); p.voiceAsk = ask; return Voice.wait(p, h, try XCTUnwrap(h.order(s))) }
+        XCTAssertEqual(try Voice.asks.map { try wait($0, stop) }, [nil, 3, 0])
+        for ask in Voice.asks { XCTAssertNil(try wait(ask, doubt)); XCTAssertNil(try wait(ask, unlock)) }
+        XCTAssertTrue(J.b(unlock.order(s)?.extra["confirm"]))
+        XCTAssertEqual(AppPrefs().voiceAsk, "always")
+    }
+
+    func testVoiceLanguagesAndSettings() throws {
+        L10n.setUp(preferred: ["de"]); defer { L10n.setUp(preferred: ["en"]) }
+        var p = AppPrefs()
+        XCTAssertEqual(Voice.spoken(p, phone: "de-AT"), "de-AT"); XCTAssertEqual(Voice.spoken(p, phone: "en-US"), "de-DE")
+        p.voiceLang = "zh-TW"; p.voiceAsk = "soon"; p.voiceButton = false; p.voiceAuto = false; p.voiceLocal = true
+        XCTAssertEqual(Voice.spoken(p, phone: "zh-Hans-CN"), "zh-TW")
+        XCTAssertEqual(p.shared["voice_lang"], "zh-tw")
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        var q = AppPrefs()
+        for (name, text) in p.shared { XCTAssertTrue(q.take(name, text), name) }
+        XCTAssertEqual(q, p)
+        // who shared everything before v3.1.1 also shares this topic, who chose does not
+        func old(_ topics: Set<String>) throws -> Set<String> {
+            var before = AppPrefs(); before.chatSyncMore = topics
+            var j = try JSONSerialization.jsonObject(with: JSONEncoder().encode(before)) as? JSON ?? [:]
+            j["chatSyncKnown"] = nil
+            return try JSONDecoder().decode(AppPrefs.self, from: JSONSerialization.data(withJSONObject: j)).chatSyncMore
+        }
+        let all = Set(AppPrefs.topics)
+        XCTAssertEqual(try old(all.subtracting(["voice"])), all)
+        XCTAssertFalse(try old(all.subtracting(["voice", "log"])).contains("voice"))
+        XCTAssertEqual(Route(url: URL(string: "steamidle://voice")!), .voice)
+    }
+
     func testOnlyTheDemoAddressIsTheDemo() {
         XCTAssertTrue(Demo.handles(Demo.pc().baseURL))
         XCTAssertFalse(Demo.handles("https://192.168.1.5:8765"))

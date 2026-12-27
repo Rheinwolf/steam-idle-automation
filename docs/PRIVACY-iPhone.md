@@ -7,6 +7,7 @@
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
 - Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
+- Voice commands: Apple's speech recognition turns your voice into text, on the iPhone or at Apple. This app keeps no recording and only sends the text to your PC.
 - Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
 - Widgets and the Live Activity keep the last status and small game pictures only on this iPhone, until you delete the app.
 - Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
@@ -21,6 +22,7 @@ Questions: <support@rheinwolf.net>
 - Wir sammeln nichts. Es gibt keinen Server von uns, kein Konto, keine Werbung und kein Tracking.
 - Die App spricht direkt mit deinem eigenen PC. Kopplungsdaten und Einstellungen bleiben im Schlüsselbund deines iPhones und verschwinden, wenn du den PC in der App entfernst.
 - Kamera: nur zum Scannen des QR-Codes deines PCs. Bilder werden nicht gespeichert. Lokales Netzwerk: nur, um deinen PC zu erreichen.
+- Sprachbefehle: Apples Spracherkennung macht aus deiner Stimme Text, auf dem iPhone oder bei Apple. Diese App behält keine Aufnahme und schickt nur den Text an deinen PC.
 - Spielbilder kommen vom Bilder-Server von Steam. Er sieht deine IP-Adresse und welches Bild angefragt wurde. Du kannst Bilder in den Design-Einstellungen abschalten.
 - Widgets und Live-Aktivität speichern den letzten Stand und kleine Spielbilder nur auf diesem iPhone, bis du die App löschst.
 - Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
@@ -35,6 +37,7 @@ Fragen: <support@rheinwolf.net>
 - Nous ne collectons rien. Pas de serveur à nous, pas de compte, pas de publicité, pas de suivi.
 - L'app parle directement à votre propre PC. Les données d'association et les réglages restent dans le trousseau de votre iPhone et disparaissent quand vous retirez le PC dans l'app.
 - Appareil photo : seulement pour scanner le code QR de votre PC, sans enregistrer d'image. Réseau local : seulement pour joindre votre PC.
+- Commandes vocales : La reconnaissance vocale d'Apple transforme votre voix en texte, sur l'iPhone ou chez Apple. Cette app ne garde aucun enregistrement et envoie seulement le texte à votre PC.
 - Les images des jeux viennent du serveur d'images de Steam, qui voit votre adresse IP et l'image demandée. Vous pouvez les désactiver dans les réglages d'apparence.
 - Les widgets et l'activité en direct gardent le dernier état et de petites images de jeux uniquement sur cet iPhone, jusqu'à la suppression de l'app.
 - Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
@@ -49,6 +52,7 @@ Questions: <support@rheinwolf.net>
 - No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
 - La app habla directamente con tu propio PC. Los datos de emparejamiento y los ajustes quedan en el llavero de tu iPhone y desaparecen al quitar el PC en la app.
 - Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
+- Comandos de voz: El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
 - Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
 - Los widgets y la actividad en vivo guardan el último estado y pequeñas imágenes de juegos solo en este iPhone, hasta que borres la app.
 - Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
@@ -63,6 +67,7 @@ Preguntas: <support@rheinwolf.net>
 - Non raccogliamo nulla. Nessun nostro server, nessun account, nessuna pubblicità, nessun tracciamento.
 - L'app parla direttamente con il tuo PC. I dati di abbinamento e le impostazioni restano nel portachiavi dell'iPhone e spariscono quando rimuovi il PC nell'app.
 - Fotocamera: solo per leggere il codice QR del PC, senza salvare immagini. Rete locale: solo per raggiungere il PC.
+- Comandi vocali: Il riconoscimento vocale di Apple trasforma la tua voce in testo, sull'iPhone o da Apple. Questa app non conserva registrazioni e invia solo il testo al tuo PC.
 - Le immagini dei giochi arrivano dal server di immagini di Steam, che vede il tuo indirizzo IP e l'immagine richiesta. Puoi disattivarle nelle impostazioni dell'aspetto.
 - I widget e l'attività in tempo reale conservano l'ultimo stato e piccole immagini dei giochi solo su questo iPhone, finché non elimini l'app.
 - Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
@@ -77,6 +82,7 @@ Domande: <support@rheinwolf.net>
 - Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreamento.
 - O app fala diretamente com o seu próprio PC. Os dados de pareamento e os ajustes ficam nas Chaves do seu iPhone e somem quando você remove o PC no app.
 - Câmera: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
+- Comandos de voz: O reconhecimento de voz da Apple transforma sua voz em texto, no iPhone ou na Apple. Este app não guarda gravação e envia só o texto ao seu PC.
 - As imagens dos jogos vêm do servidor de imagens da Steam, que vê seu endereço IP e a imagem pedida. Você pode desativá-las nos ajustes de aparência.
 - Os widgets e a atividade ao vivo guardam o último estado e pequenas imagens de jogos só neste iPhone, até você apagar o app.
 - As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
@@ -91,6 +97,7 @@ Perguntas: <support@rheinwolf.net>
 - We verzamelen niets. Er is geen server van ons, geen account, geen reclame en geen tracking.
 - De app praat rechtstreeks met je eigen pc. Koppelgegevens en instellingen blijven in de sleutelhanger van je iPhone en verdwijnen als je de pc in de app verwijdert.
 - Camera: alleen om de QR-code van je pc te scannen, zonder beelden te bewaren. Lokaal netwerk: alleen om je pc te bereiken.
+- Spraakopdrachten: De spraakherkenning van Apple maakt tekst van je stem, op de iPhone of bij Apple. Deze app bewaart geen opname en stuurt alleen de tekst naar je pc.
 - Spelafbeeldingen komen van de afbeeldingsserver van Steam, die je IP-adres en de gevraagde afbeelding ziet. Je kunt ze uitzetten in de uiterlijkinstellingen.
 - Widgets en de live-activiteit bewaren de laatste stand en kleine spelafbeeldingen alleen op deze iPhone, tot je de app verwijdert.
 - Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
@@ -105,6 +112,7 @@ Vragen: <support@rheinwolf.net>
 - Niczego nie zbieramy. Nie ma naszego serwera, konta, reklam ani śledzenia.
 - Aplikacja łączy się bezpośrednio z twoim komputerem. Dane parowania i ustawienia pozostają w pęku kluczy iPhone'a i znikają po usunięciu komputera w aplikacji.
 - Aparat: tylko do zeskanowania kodu QR komputera, bez zapisywania zdjęć. Sieć lokalna: tylko do połączenia z komputerem.
+- Polecenia głosowe: Rozpoznawanie mowy Apple zamienia twój głos w tekst, na iPhonie albo w Apple. Ta aplikacja nie zachowuje nagrań i wysyła do komputera tylko tekst.
 - Obrazy gier pochodzą z serwera obrazów Steam, który widzi twój adres IP i żądany obraz. Możesz je wyłączyć w ustawieniach wyglądu.
 - Widżety i aktywność na żywo przechowują ostatni stan i małe obrazki gier tylko na tym iPhonie, do usunięcia aplikacji.
 - Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
@@ -119,6 +127,7 @@ Pytania: <support@rheinwolf.net>
 - Мы ничего не собираем. Нет нашего сервера, аккаунта, рекламы и слежки.
 - Приложение связывается напрямую с вашим ПК. Данные сопряжения и настройки хранятся в связке ключей iPhone и исчезают, когда вы удаляете ПК в приложении.
 - Камера: только для сканирования QR-кода ПК, снимки не сохраняются. Локальная сеть: только для связи с ПК.
+- Голосовые команды: Распознавание речи Apple превращает голос в текст, на iPhone или в Apple. Это приложение не хранит записей и отправляет на ваш ПК только текст.
 - Картинки игр приходят с сервера изображений Steam, который видит ваш IP-адрес и запрошенную картинку. Их можно отключить в настройках оформления.
 - Виджеты и Live Activity хранят последнее состояние и маленькие картинки игр только на этом iPhone, пока вы не удалите приложение.
 - Уведомления необязательны. Приложение само спрашивает новости у вашего ПК. Только если вы поместите push-ключ Apple в свой собственный ящик Cloudflare, этот ящик хранит push-адрес этого iPhone, а Apple доставляет короткое общее сообщение без названий игр. Отдельное приложение ntfy: другой способ, по его правилам.
@@ -133,6 +142,7 @@ Pytania: <support@rheinwolf.net>
 - Ми нічого не збираємо. Немає нашого сервера, акаунта, реклами та стеження.
 - Застосунок зв'язується напряму з вашим ПК. Дані сполучення та налаштування зберігаються у в'язці ключів iPhone і зникають, коли ви видаляєте ПК у застосунку.
 - Камера: лише для сканування QR-коду ПК, знімки не зберігаються. Локальна мережа: лише для зв'язку з ПК.
+- Голосові команди: Розпізнавання мовлення Apple перетворює голос на текст, на iPhone або в Apple. Цей застосунок не зберігає записів і надсилає на ваш ПК лише текст.
 - Зображення ігор надходять із сервера зображень Steam, який бачить вашу IP-адресу та запитане зображення. Їх можна вимкнути в налаштуваннях оформлення.
 - Віджети та Live Activity зберігають останній стан і маленькі зображення ігор лише на цьому iPhone, доки ви не видалите застосунок.
 - Сповіщення необов'язкові. Застосунок сам питає новини у вашого ПК. Лише якщо ви покладете push-ключ Apple у власну скриньку Cloudflare, ця скринька зберігає push-адресу цього iPhone, а Apple доставляє коротке загальне повідомлення без назв ігор. Окремий застосунок ntfy: інший спосіб, за його правилами.
@@ -147,6 +157,7 @@ Pytania: <support@rheinwolf.net>
 - Hiçbir şey toplamıyoruz. Bize ait sunucu, hesap, reklam veya izleme yoktur.
 - Uygulama doğrudan kendi bilgisayarınızla konuşur. Eşleştirme verileri ve ayarlar iPhone'unuzun anahtar zincirinde kalır ve bilgisayarı uygulamadan kaldırınca silinir.
 - Kamera: yalnızca bilgisayarınızın QR kodunu taramak için; görüntü saklanmaz. Yerel ağ: yalnızca bilgisayarınıza ulaşmak için.
+- Sesli komutlar: Apple'ın konuşma tanıması sesini iPhone'da veya Apple'da metne çevirir. Bu uygulama kayıt tutmaz ve bilgisayarına yalnızca metni gönderir.
 - Oyun görselleri Steam'in görsel sunucusundan gelir; sunucu IP adresinizi ve istenen görseli görür. Görselleri tasarım ayarlarından kapatabilirsiniz.
 - Araç takımları ve Canlı Etkinlik, son durumu ve küçük oyun resimlerini uygulamayı silene kadar yalnızca bu iPhone'da saklar.
 - Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
@@ -161,6 +172,7 @@ Sorular: <support@rheinwolf.net>
 - 何も収集しません。当方のサーバー、アカウント、広告、追跡はありません。
 - アプリはご自分のPCと直接通信します。ペアリング情報と設定はiPhoneのキーチェーンに保存され、アプリでPCを削除すると消えます。
 - カメラ：PCのQRコードを読み取るためだけに使い、画像は保存しません。ローカルネットワーク：PCに接続するためだけに使います。
+- 音声コマンド:Appleの音声認識が、iPhone上またはAppleで声を文字に変えます。このアプリは録音を保存せず、文字だけをあなたのPCに送ります。
 - ゲーム画像はSteamの画像サーバーから取得され、サーバーにはIPアドレスと要求された画像が伝わります。画像はデザイン設定でオフにできます。
 - ウィジェットとライブアクティビティは、最後の状態と小さなゲーム画像をこのiPhoneにのみ保存し、アプリを削除すると消えます。
 - 通知は任意です。アプリが自分でPCに新着を確認します。Appleのプッシュ鍵をご自分のCloudflare郵便受けに入れた場合に限り、その郵便受けがこのiPhoneのプッシュ用アドレスを保存し、Appleがゲーム名を含まない短い一般的なメッセージを届けます。別アプリntfyは別の方法で、その規約に従います。
@@ -175,6 +187,7 @@ Sorular: <support@rheinwolf.net>
 - 我们不收集任何数据。没有我们的服务器，没有账户、广告或跟踪。
 - 应用直接与您自己的电脑通信。配对数据和设置保存在 iPhone 的钥匙串中，在应用中移除电脑后即删除。
 - 相机：仅用于扫描电脑的二维码，不保存图像。本地网络：仅用于连接您的电脑。
+- 语音命令:Apple 的语音识别会在 iPhone 上或在 Apple 把你的声音变成文字。本应用不保存录音，只把文字发送到你的电脑。
 - 游戏图片来自 Steam 的图片服务器，它会看到您的 IP 地址和所请求的图片。可在外观设置中关闭图片。
 - 小组件和实时活动仅在此 iPhone 上保存最近状态和小幅游戏图片，删除应用后即消失。
 - 通知为可选项。应用会自行向您的电脑询问新消息。只有当您把 Apple 推送密钥放入自己的 Cloudflare 信箱时，该信箱才会保存此 iPhone 的推送地址，并由 Apple 送达一条不含游戏名称的简短通用消息。独立应用 ntfy 是另一种方式，适用其规则。
@@ -189,6 +202,7 @@ Sorular: <support@rheinwolf.net>
 - 我們不蒐集任何資料。沒有我們的伺服器，沒有帳號、廣告或追蹤。
 - App 直接與您自己的電腦通訊。配對資料與設定保存在 iPhone 的鑰匙圈中，在 App 中移除電腦後即刪除。
 - 相機：僅用於掃描電腦的 QR 碼，不儲存影像。區域網路：僅用於連接您的電腦。
+- 語音指令:Apple 的語音辨識會在 iPhone 上或在 Apple 把你的聲音變成文字。這個應用程式不保存錄音，只把文字傳送到你的電腦。
 - 遊戲圖片來自 Steam 的圖片伺服器，它會看到您的 IP 位址和所要求的圖片。可在外觀設定中關閉圖片。
 - 小工具和即時動態只在這部 iPhone 上儲存最近狀態和小型遊戲圖片，刪除 App 後即消失。
 - 通知為選用功能。App 會自行向您的電腦詢問新消息。只有當您把 Apple 推播金鑰放入自己的 Cloudflare 信箱時，該信箱才會儲存此 iPhone 的推播位址，並由 Apple 送達一則不含遊戲名稱的簡短通用訊息。獨立的 ntfy App 是另一種方式，適用其規則。
@@ -203,6 +217,7 @@ Sorular: <support@rheinwolf.net>
 - 아무것도 수집하지 않습니다. 자체 서버, 계정, 광고, 추적이 없습니다.
 - 앱은 사용자의 PC와 직접 통신합니다. 페어링 정보와 설정은 iPhone의 키체인에 저장되며 앱에서 PC를 제거하면 삭제됩니다.
 - 카메라: PC의 QR 코드를 스캔할 때만 사용하며 이미지를 저장하지 않습니다. 로컬 네트워크: PC에 연결할 때만 사용합니다.
+- 음성 명령: Apple의 음성 인식이 iPhone이나 Apple에서 목소리를 글자로 바꿉니다. 이 앱은 녹음을 보관하지 않고 글자만 내 PC로 보냅니다.
 - 게임 이미지는 Steam 이미지 서버에서 가져오며, 서버는 IP 주소와 요청한 이미지를 볼 수 있습니다. 디자인 설정에서 끌 수 있습니다.
 - 위젯과 실시간 현황은 마지막 상태와 작은 게임 그림을 이 iPhone에만 저장하며, 앱을 삭제하면 사라집니다.
 - 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
@@ -217,6 +232,7 @@ Sorular: <support@rheinwolf.net>
 - لا نجمع أي شيء. لا يوجد خادم لنا ولا حساب ولا إعلانات ولا تتبّع.
 - يتواصل التطبيق مباشرة مع حاسوبك. تبقى بيانات الاقتران والإعدادات في سلسلة مفاتيح iPhone وتُحذف عند إزالة الحاسوب من التطبيق.
 - الكاميرا: لمسح رمز QR الخاص بحاسوبك فقط، دون حفظ صور. الشبكة المحلية: للوصول إلى حاسوبك فقط.
+- الأوامر الصوتية: يحوّل نظام Apple للتعرف على الكلام صوتك إلى نص، على iPhone أو لدى Apple. لا يحتفظ هذا التطبيق بأي تسجيل ويرسل النص فقط إلى حاسوبك.
 - تأتي صور الألعاب من خادم صور Steam الذي يرى عنوان IP الخاص بك والصورة المطلوبة. يمكنك إيقافها من إعدادات التصميم.
 - تحفظ الأدوات والنشاط المباشر آخر حالة وصور ألعاب صغيرة على هذا الـ iPhone فقط، حتى تحذف التطبيق.
 - الإشعارات اختيارية. يسأل التطبيق جهاز الكمبيوتر بنفسه عن الجديد. فقط إذا وضعت مفتاح إشعارات من Apple في صندوق بريد Cloudflare الخاص بك، يحفظ هذا الصندوق عنوان الإشعارات لهذا الـ iPhone وتسلّم Apple رسالة عامة قصيرة لا تحتوي على أسماء ألعاب. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
@@ -231,6 +247,7 @@ Sorular: <support@rheinwolf.net>
 - हम कुछ भी इकट्ठा नहीं करते। हमारा कोई सर्वर, खाता, विज्ञापन या ट्रैकिंग नहीं है।
 - ऐप सीधे आपके अपने PC से बात करता है। पेयरिंग डेटा और सेटिंग्स आपके iPhone के कीचेन में रहती हैं और ऐप में PC हटाने पर मिट जाती हैं।
 - कैमरा: केवल आपके PC का QR कोड स्कैन करने के लिए, तस्वीरें सहेजी नहीं जातीं। स्थानीय नेटवर्क: केवल आपके PC तक पहुँचने के लिए।
+- वॉइस कमांड: Apple की वाक् पहचान आपकी आवाज़ को iPhone पर या Apple में टेक्स्ट में बदलती है। यह ऐप कोई रिकॉर्डिंग नहीं रखता और आपके पीसी को केवल टेक्स्ट भेजता है।
 - गेम की तस्वीरें Steam के इमेज सर्वर से आती हैं, जो आपका IP पता और माँगी गई तस्वीर देखता है। इन्हें डिज़ाइन सेटिंग्स में बंद किया जा सकता है।
 - विजेट और लाइव ऐक्टिविटी आख़िरी स्थिति और छोटे गेम चित्र केवल इसी iPhone पर रखते हैं, जब तक आप ऐप नहीं हटाते।
 - सूचनाएँ वैकल्पिक हैं। ऐप खुद आपके PC से नई खबरें पूछता है। केवल यदि आप अपने Cloudflare मेलबॉक्स में Apple की पुश कुंजी रखते हैं, तो वह मेलबॉक्स इस iPhone का पुश पता रखता है और Apple एक छोटा सामान्य संदेश पहुँचाता है, जिसमें गेम के नाम नहीं होते। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।

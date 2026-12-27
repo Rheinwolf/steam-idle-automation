@@ -37,3 +37,8 @@
 "in_name_text" = "앞 동작에서 이 기기의 이름을 받아 PC에 \"iPhone\"만 표시되지 않게 합니다.";
 "in_name_is" = "이름";
 "in_name_sum ${name}" = "이 기기를 ${name}(으)로 부르기";
+"in_voice" = "음성 명령";
+"in_voice_text" = "PC가 할 일을 말하거나 입력하세요. 예: “Portal 2 시작해 줘”. 실행하기 전에 묻습니다.";
+"in_voice_say" = "명령";
+"in_voice_ask" = "PC가 무엇을 할까요?";
+"in_voice_no" = "“${part}”을(를) 이해하지 못했습니다.";

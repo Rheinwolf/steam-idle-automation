@@ -7,3 +7,4 @@
 "Stop everything with ${applicationName}" = "Зупини все в ${applicationName}";
 "Stop ${applicationName}" = "Зупини ${applicationName}";
 "Open a game in ${applicationName}" = "Відкрий гру в ${applicationName}";
+"Command for ${applicationName}" = "Команда для ${applicationName}";

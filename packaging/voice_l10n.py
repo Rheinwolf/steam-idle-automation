@@ -1,0 +1,890 @@
+"""Write the texts of the voice commands into the phone apps (v3.1.1).
+
+    python packaging/voice_l10n.py && python packaging/gen_mobile_strings.py
+
+The lines that start with vo_, in_voice or say_voice are replaced and stand before the fleet_ lines. The examples (vo_ex_…) have to be
+sentences the PC understands: ``tests/test_voice_texts.py`` says each of them to :mod:`steam_idle.voice`.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+PHONE = Path(__file__).resolve().parent.parent / "mobile" / "shared" / "strings"
+MINE = ("vo_", "in_voice", "say_voice")
+KEYS = """vo_title vo_say vo_examples vo_ex_start vo_ex_stop vo_ex_all vo_ex_part vo_ex_slots vo_ex_open vo_ex_status vo_speak vo_again vo_type vo_heard
+vo_listening vo_slots vo_open vo_unknown vo_else vo_running vo_idle vo_excluded vo_go vo_in vo_none vo_nothing vo_denied vo_button vo_ask vo_ask_always
+vo_ask_soon vo_ask_unsure vo_ask_hint vo_auto vo_lang vo_lang_app vo_local vo_local_hint vo_privacy vo_privacy_ios vo_mic vo_speech
+in_voice in_voice_text in_voice_say in_voice_ask in_voice_no say_voice""".split()
+
+_TEXTS = {
+    "en": """
+Voice command
+Say what the PC should do
+For example
+Start {0}
+Stop {0}
+Stop everything
+Start playtime
+12 games at once
+Show {0}
+How much longer?
+Speak
+Speak again
+Or type it
+Heard
+I am listening …
+Games at once: {0}
+Show {0}
+I did not understand that.
+Or did you mean
+Is already running.
+Is not running right now.
+This game is excluded. It will not start until you allow it again on the PC.
+Do it
+Runs in {0} s
+This phone has no speech recognition. You can type the command instead.
+I heard nothing. Please try again.
+The app may not use the microphone or the speech recognition. You can allow both in the settings of the iPhone, or type the command.
+Microphone button on the overview
+Before a command runs
+Always ask
+Wait 3 seconds, then run
+Only ask when unsure
+Unlocking achievements always asks, because it cannot be undone.
+Listen at once when the page opens
+Language you speak
+Like the app
+Recognise on the phone if possible
+Then your voice stays on the phone. It may understand a little less, and the language has to be downloaded there.
+The speech recognition of your phone does the listening. This app has no access to the microphone: it only gets the text and sends it to your PC.
+Apple's speech recognition turns your voice into text, on the iPhone or at Apple. This app keeps no recording and only sends the text to your PC.
+The app listens while you say a command for your PC. It keeps no recording.
+Your spoken command becomes text, so that your PC can understand it.
+Voice command
+Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs.
+Command
+What should the PC do?
+I did not understand “{0}”.
+Command for {0}
+""",
+    "de": """
+Sprachbefehl
+Sag, was der PC tun soll
+Zum Beispiel
+Starte {0}
+Stoppe {0}
+Stopp alles
+Starte die Spielzeit
+12 Spiele gleichzeitig
+Zeig mir {0}
+Wie lange noch?
+Sprechen
+Noch mal sprechen
+Oder eintippen
+Gehört
+Ich höre zu …
+Spiele gleichzeitig: {0}
+{0} anzeigen
+Das habe ich nicht verstanden.
+Oder meintest du
+Läuft schon.
+Läuft gerade nicht.
+Dieses Spiel ist ausgeschlossen. Es startet erst, wenn du es am PC wieder erlaubst.
+Ausführen
+Startet in {0} s
+Dieses Handy hat keine Spracherkennung. Du kannst den Befehl eintippen.
+Ich habe nichts gehört. Versuch es noch mal.
+Die App darf das Mikrofon oder die Spracherkennung nicht benutzen. Beides kannst du in den iPhone-Einstellungen erlauben, oder du tippst den Befehl ein.
+Mikrofon-Knopf in der Übersicht
+Bevor ein Befehl läuft
+Immer fragen
+3 Sekunden warten, dann ausführen
+Nur fragen, wenn unsicher
+Beim Freischalten von Erfolgen wird immer gefragt, denn das lässt sich nicht rückgängig machen.
+Beim Öffnen sofort zuhören
+Sprache, die du sprichst
+Wie die App
+Wenn möglich auf dem Handy erkennen
+Dann bleibt deine Stimme auf dem Handy. Es versteht vielleicht etwas weniger, und die Sprache muss dort geladen sein.
+Zuhören tut die Spracherkennung deines Handys. Diese App hat keinen Zugriff auf das Mikrofon: Sie bekommt nur den Text und schickt ihn an deinen PC.
+Apples Spracherkennung macht aus deiner Stimme Text, auf dem iPhone oder bei Apple. Diese App behält keine Aufnahme und schickt nur den Text an deinen PC.
+Die App hört zu, während du einen Befehl für deinen PC sagst. Sie behält keine Aufnahme.
+Dein gesprochener Befehl wird zu Text, damit dein PC ihn versteht.
+Sprachbefehl
+Sag oder tippe, was der PC tun soll, zum Beispiel „Starte Portal 2“. Vor dem Ausführen wird gefragt.
+Befehl
+Was soll der PC tun?
+„{0}“ habe ich nicht verstanden.
+Befehl für {0}
+""",
+    "fr": """
+Commande vocale
+Dis ce que le PC doit faire
+Par exemple
+Lance {0}
+Arrête {0}
+Arrête tout
+Lance le temps de jeu
+12 jeux en même temps
+Montre-moi {0}
+Combien de temps encore ?
+Parler
+Parler à nouveau
+Ou écris-la
+Entendu
+J'écoute …
+Jeux en même temps : {0}
+Afficher {0}
+Je n'ai pas compris.
+Ou voulais-tu dire
+Tourne déjà.
+Ne tourne pas en ce moment.
+Ce jeu est exclu. Il ne démarrera que si tu l'autorises à nouveau sur le PC.
+Exécuter
+Exécution dans {0} s
+Ce téléphone n'a pas de reconnaissance vocale. Tu peux écrire la commande.
+Je n'ai rien entendu. Réessaie.
+L'app n'a pas accès au micro ou à la reconnaissance vocale. Tu peux autoriser les deux dans les réglages de l'iPhone, ou écrire la commande.
+Bouton micro dans l'aperçu
+Avant d'exécuter une commande
+Toujours demander
+Attendre 3 secondes, puis exécuter
+Demander seulement en cas de doute
+Le déblocage des succès demande toujours, car il est irréversible.
+Écouter dès l'ouverture
+Langue que tu parles
+Comme l'app
+Reconnaître sur le téléphone si possible
+Ta voix reste alors sur le téléphone. Il comprend peut-être un peu moins bien, et la langue doit y être téléchargée.
+C'est la reconnaissance vocale de ton téléphone qui écoute. Cette app n'a pas accès au micro : elle reçoit seulement le texte et l'envoie à ton PC.
+La reconnaissance vocale d'Apple transforme ta voix en texte, sur l'iPhone ou chez Apple. Cette app ne garde aucun enregistrement et envoie seulement le texte à ton PC.
+L'app écoute pendant que tu dis une commande pour ton PC. Elle ne garde aucun enregistrement.
+Ta commande parlée devient du texte pour que ton PC la comprenne.
+Commande vocale
+Dis ou écris ce que le PC doit faire, par exemple « Lance Portal 2 ». Une confirmation est demandée avant.
+Commande
+Que doit faire le PC ?
+Je n'ai pas compris « {0} ».
+Commande pour {0}
+""",
+    "es": """
+Comando de voz
+Di qué debe hacer el PC
+Por ejemplo
+Inicia {0}
+Detén {0}
+Detén todo
+Inicia el tiempo de juego
+12 juegos a la vez
+Muéstrame {0}
+¿Cuánto falta?
+Hablar
+Hablar otra vez
+O escríbelo
+He oído
+Te escucho …
+Juegos a la vez: {0}
+Mostrar {0}
+No lo he entendido.
+O querías decir
+Ya está en marcha.
+Ahora mismo no está en marcha.
+Este juego está excluido. No se iniciará hasta que lo permitas de nuevo en el PC.
+Ejecutar
+Se ejecuta en {0} s
+Este teléfono no tiene reconocimiento de voz. Puedes escribir el comando.
+No he oído nada. Inténtalo otra vez.
+La app no puede usar el micrófono o el reconocimiento de voz. Puedes permitir ambos en los ajustes del iPhone o escribir el comando.
+Botón de micrófono en el resumen
+Antes de ejecutar un comando
+Preguntar siempre
+Esperar 3 segundos y ejecutar
+Preguntar solo si hay dudas
+Al desbloquear logros siempre se pregunta, porque no se puede deshacer.
+Escuchar nada más abrir
+Idioma que hablas
+Como la app
+Reconocer en el teléfono si es posible
+Así tu voz se queda en el teléfono. Puede que entienda un poco menos, y el idioma tiene que estar descargado.
+Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC.
+El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
+La app escucha mientras dices un comando para tu PC. No guarda ninguna grabación.
+Tu comando hablado se convierte en texto para que tu PC lo entienda.
+Comando de voz
+Di o escribe qué debe hacer el PC, por ejemplo «Inicia Portal 2». Pregunta antes de ejecutarlo.
+Comando
+¿Qué debe hacer el PC?
+No he entendido «{0}».
+Comando para {0}
+""",
+    "it": """
+Comando vocale
+Di' cosa deve fare il PC
+Per esempio
+Avvia {0}
+Ferma {0}
+Ferma tutto
+Avvia il tempo di gioco
+12 giochi contemporaneamente
+Mostrami {0}
+Quanto manca?
+Parla
+Parla di nuovo
+Oppure scrivilo
+Ho sentito
+Ti ascolto …
+Giochi contemporaneamente: {0}
+Mostra {0}
+Non ho capito.
+Oppure intendevi
+È già in esecuzione.
+Al momento non è in esecuzione.
+Questo gioco è escluso. Partirà solo quando lo permetterai di nuovo sul PC.
+Esegui
+Parte tra {0} s
+Questo telefono non ha il riconoscimento vocale. Puoi scrivere il comando.
+Non ho sentito nulla. Riprova.
+L'app non può usare il microfono o il riconoscimento vocale. Puoi consentire entrambi nelle impostazioni dell'iPhone oppure scrivere il comando.
+Pulsante microfono nella panoramica
+Prima di eseguire un comando
+Chiedi sempre
+Aspetta 3 secondi, poi esegui
+Chiedi solo in caso di dubbio
+Per sbloccare gli obiettivi chiede sempre, perché non si può annullare.
+Ascolta subito all'apertura
+Lingua che parli
+Come l'app
+Riconosci sul telefono se possibile
+Così la tua voce resta sul telefono. Potrebbe capire un po' meno, e la lingua deve essere scaricata lì.
+Ad ascoltare è il riconoscimento vocale del tuo telefono. Questa app non ha accesso al microfono: riceve solo il testo e lo invia al tuo PC.
+Il riconoscimento vocale di Apple trasforma la tua voce in testo, sull'iPhone o da Apple. Questa app non conserva registrazioni e invia solo il testo al tuo PC.
+L'app ascolta mentre dici un comando per il tuo PC. Non conserva registrazioni.
+Il comando che pronunci diventa testo, così il tuo PC lo capisce.
+Comando vocale
+Di' o scrivi cosa deve fare il PC, per esempio «Avvia Portal 2». Prima di eseguire chiede conferma.
+Comando
+Cosa deve fare il PC?
+Non ho capito «{0}».
+Comando per {0}
+""",
+    "pt-BR": """
+Comando de voz
+Diga o que o PC deve fazer
+Por exemplo
+Inicie {0}
+Pare {0}
+Pare tudo
+Inicie o tempo de jogo
+12 jogos ao mesmo tempo
+Mostre {0}
+Quanto falta?
+Falar
+Falar de novo
+Ou digite
+Ouvi
+Estou ouvindo …
+Jogos ao mesmo tempo: {0}
+Mostrar {0}
+Não entendi.
+Ou você quis dizer
+Já está rodando.
+Não está rodando agora.
+Este jogo está excluído. Ele só inicia quando você permitir de novo no PC.
+Executar
+Executa em {0} s
+Este celular não tem reconhecimento de voz. Você pode digitar o comando.
+Não ouvi nada. Tente de novo.
+O app não pode usar o microfone ou o reconhecimento de voz. Você pode permitir os dois nos ajustes do iPhone ou digitar o comando.
+Botão de microfone na visão geral
+Antes de executar um comando
+Sempre perguntar
+Esperar 3 segundos e executar
+Perguntar só em caso de dúvida
+Ao desbloquear conquistas, sempre pergunta, porque não dá para desfazer.
+Ouvir assim que abrir
+Idioma que você fala
+Como o app
+Reconhecer no celular se possível
+Assim sua voz fica no celular. Ele pode entender um pouco menos, e o idioma precisa estar baixado nele.
+Quem ouve é o reconhecimento de voz do seu celular. Este app não tem acesso ao microfone: recebe só o texto e o envia ao seu PC.
+O reconhecimento de voz da Apple transforma sua voz em texto, no iPhone ou na Apple. Este app não guarda gravação e envia só o texto ao seu PC.
+O app ouve enquanto você diz um comando para o seu PC. Ele não guarda gravação.
+Seu comando falado vira texto para que o seu PC o entenda.
+Comando de voz
+Diga ou digite o que o PC deve fazer, por exemplo “Inicie Portal 2”. Ele pergunta antes de executar.
+Comando
+O que o PC deve fazer?
+Não entendi “{0}”.
+Comando para {0}
+""",
+    "nl": """
+Spraakopdracht
+Zeg wat de pc moet doen
+Bijvoorbeeld
+Start {0}
+Stop {0}
+Stop alles
+Start speeltijd
+12 spellen tegelijk
+Toon {0}
+Hoe lang nog?
+Spreken
+Opnieuw spreken
+Of typ het
+Gehoord
+Ik luister …
+Spellen tegelijk: {0}
+{0} tonen
+Dat heb ik niet begrepen.
+Of bedoelde je
+Draait al.
+Draait nu niet.
+Dit spel is uitgesloten. Het start pas als je het op de pc weer toestaat.
+Uitvoeren
+Start over {0} s
+Deze telefoon heeft geen spraakherkenning. Je kunt de opdracht typen.
+Ik heb niets gehoord. Probeer het nog eens.
+De app mag de microfoon of de spraakherkenning niet gebruiken. Je kunt beide toestaan in de instellingen van de iPhone, of de opdracht typen.
+Microfoonknop in het overzicht
+Voordat een opdracht loopt
+Altijd vragen
+3 seconden wachten, dan uitvoeren
+Alleen vragen bij twijfel
+Bij het ontgrendelen van prestaties wordt altijd gevraagd, want dat kan niet ongedaan worden gemaakt.
+Meteen luisteren bij het openen
+Taal die je spreekt
+Zoals de app
+Indien mogelijk op de telefoon herkennen
+Dan blijft je stem op de telefoon. Hij verstaat misschien iets minder, en de taal moet daar gedownload zijn.
+De spraakherkenning van je telefoon luistert. Deze app heeft geen toegang tot de microfoon: hij krijgt alleen de tekst en stuurt die naar je pc.
+De spraakherkenning van Apple maakt tekst van je stem, op de iPhone of bij Apple. Deze app bewaart geen opname en stuurt alleen de tekst naar je pc.
+De app luistert terwijl je een opdracht voor je pc zegt. Hij bewaart geen opname.
+Je gesproken opdracht wordt tekst, zodat je pc hem begrijpt.
+Spraakopdracht
+Zeg of typ wat de pc moet doen, bijvoorbeeld ‘Start Portal 2’. Er wordt eerst om bevestiging gevraagd.
+Opdracht
+Wat moet de pc doen?
+‘{0}’ heb ik niet begrepen.
+Opdracht voor {0}
+""",
+    "pl": """
+Polecenie głosowe
+Powiedz, co ma zrobić komputer
+Na przykład
+Uruchom {0}
+Zatrzymaj {0}
+Zatrzymaj wszystko
+Uruchom czas gry
+12 gier jednocześnie
+Pokaż {0}
+Ile jeszcze?
+Mów
+Powiedz jeszcze raz
+Albo wpisz
+Usłyszano
+Słucham …
+Gry jednocześnie: {0}
+Pokaż {0}
+Nie rozumiem.
+A może chodziło o
+Już działa.
+Teraz nie działa.
+Ta gra jest wykluczona. Uruchomi się dopiero, gdy znów na to pozwolisz na komputerze.
+Wykonaj
+Start za {0} s
+Ten telefon nie ma rozpoznawania mowy. Możesz wpisać polecenie.
+Nic nie słychać. Spróbuj jeszcze raz.
+Aplikacja nie może używać mikrofonu lub rozpoznawania mowy. Możesz zezwolić na oba w ustawieniach iPhone'a albo wpisać polecenie.
+Przycisk mikrofonu w przeglądzie
+Zanim polecenie się wykona
+Zawsze pytaj
+Poczekaj 3 sekundy i wykonaj
+Pytaj tylko w razie wątpliwości
+Przy odblokowywaniu osiągnięć zawsze pada pytanie, bo nie da się tego cofnąć.
+Słuchaj od razu po otwarciu
+Język, w którym mówisz
+Jak aplikacja
+Rozpoznawaj w telefonie, jeśli się da
+Wtedy twój głos zostaje w telefonie. Może rozumieć trochę mniej, a język musi być tam pobrany.
+Słucha rozpoznawanie mowy twojego telefonu. Ta aplikacja nie ma dostępu do mikrofonu: dostaje tylko tekst i wysyła go do twojego komputera.
+Rozpoznawanie mowy Apple zamienia twój głos w tekst, na iPhonie albo w Apple. Ta aplikacja nie zachowuje nagrań i wysyła do komputera tylko tekst.
+Aplikacja słucha, gdy mówisz polecenie dla komputera. Nie zachowuje nagrań.
+Wypowiedziane polecenie staje się tekstem, żeby komputer je zrozumiał.
+Polecenie głosowe
+Powiedz lub wpisz, co ma zrobić komputer, na przykład „Uruchom Portal 2”. Przed wykonaniem pada pytanie.
+Polecenie
+Co ma zrobić komputer?
+Nie rozumiem „{0}”.
+Polecenie dla {0}
+""",
+    "ru": """
+Голосовая команда
+Скажите, что должен сделать ПК
+Например
+Запусти {0}
+Останови {0}
+Останови всё
+Запусти игровое время
+12 игр одновременно
+Покажи {0}
+Сколько осталось?
+Говорить
+Сказать ещё раз
+Или введите текст
+Услышано
+Слушаю …
+Игр одновременно: {0}
+Показать {0}
+Не удалось понять.
+Или вы имели в виду
+Уже запущено.
+Сейчас не запущено.
+Эта игра исключена. Она запустится, только когда вы снова разрешите её на ПК.
+Выполнить
+Запуск через {0} с
+На этом телефоне нет распознавания речи. Команду можно ввести текстом.
+Ничего не слышно. Попробуйте ещё раз.
+Приложению нельзя использовать микрофон или распознавание речи. Разрешите их в настройках iPhone или введите команду текстом.
+Кнопка микрофона в обзоре
+Перед выполнением команды
+Всегда спрашивать
+Подождать 3 секунды и выполнить
+Спрашивать только при сомнении
+Перед открытием достижений вопрос задаётся всегда, потому что это нельзя отменить.
+Слушать сразу при открытии
+Язык, на котором вы говорите
+Как в приложении
+Распознавать на телефоне, если возможно
+Тогда голос остаётся на телефоне. Он может понимать чуть хуже, и язык должен быть загружен.
+Слушает распознавание речи вашего телефона. У этого приложения нет доступа к микрофону: оно получает только текст и отправляет его на ваш ПК.
+Распознавание речи Apple превращает голос в текст, на iPhone или в Apple. Это приложение не хранит записей и отправляет на ваш ПК только текст.
+Приложение слушает, пока вы говорите команду для ПК. Записи не хранятся.
+Сказанная команда становится текстом, чтобы ПК её понял.
+Голосовая команда
+Скажите или введите, что должен сделать ПК, например «Запусти Portal 2». Перед выполнением будет вопрос.
+Команда
+Что должен сделать ПК?
+Не удалось понять «{0}».
+Команда для {0}
+""",
+    "uk": """
+Голосова команда
+Скажіть, що має зробити ПК
+Наприклад
+Запусти {0}
+Зупини {0}
+Зупини все
+Запусти ігровий час
+12 ігор одночасно
+Покажи {0}
+Скільки залишилося?
+Говорити
+Сказати ще раз
+Або введіть текст
+Почуто
+Слухаю …
+Ігор одночасно: {0}
+Показати {0}
+Не вдалося зрозуміти.
+Або ви мали на увазі
+Уже запущено.
+Зараз не запущено.
+Цю гру виключено. Вона запуститься, лише коли ви знову дозволите її на ПК.
+Виконати
+Запуск через {0} с
+На цьому телефоні немає розпізнавання мовлення. Команду можна ввести текстом.
+Нічого не чути. Спробуйте ще раз.
+Застосунку не можна використовувати мікрофон або розпізнавання мовлення. Дозвольте їх у налаштуваннях iPhone або введіть команду текстом.
+Кнопка мікрофона в огляді
+Перед виконанням команди
+Завжди запитувати
+Зачекати 3 секунди й виконати
+Запитувати лише в разі сумніву
+Перед відкриттям досягнень запитання буде завжди, бо це не можна скасувати.
+Слухати одразу після відкриття
+Мова, якою ви говорите
+Як у застосунку
+Розпізнавати на телефоні, якщо можливо
+Тоді голос залишається на телефоні. Він може розуміти трохи гірше, і мову треба завантажити.
+Слухає розпізнавання мовлення вашого телефона. Цей застосунок не має доступу до мікрофона: він отримує лише текст і надсилає його на ваш ПК.
+Розпізнавання мовлення Apple перетворює голос на текст, на iPhone або в Apple. Цей застосунок не зберігає записів і надсилає на ваш ПК лише текст.
+Застосунок слухає, поки ви говорите команду для ПК. Записи не зберігаються.
+Сказана команда стає текстом, щоб ПК її зрозумів.
+Голосова команда
+Скажіть або введіть, що має зробити ПК, наприклад «Запусти Portal 2». Перед виконанням буде запитання.
+Команда
+Що має зробити ПК?
+Не вдалося зрозуміти «{0}».
+Команда для {0}
+""",
+    "tr": """
+Sesli komut
+Bilgisayarın ne yapacağını söyle
+Örneğin
+{0} başlat
+{0} durdur
+Her şeyi durdur
+Oyun süresini başlat
+Aynı anda 12 oyun
+{0} göster
+Ne kadar kaldı?
+Konuş
+Yeniden konuş
+Ya da yaz
+Duyulan
+Dinliyorum …
+Aynı anda oyun: {0}
+{0} göster
+Bunu anlamadım.
+Yoksa şunu mu demek istedin
+Zaten çalışıyor.
+Şu anda çalışmıyor.
+Bu oyun hariç tutulmuş. Bilgisayarda yeniden izin verene kadar başlamaz.
+Uygula
+{0} sn içinde başlar
+Bu telefonda konuşma tanıma yok. Komutu yazabilirsin.
+Hiçbir şey duymadım. Tekrar dene.
+Uygulama mikrofonu veya konuşma tanımayı kullanamıyor. İkisine de iPhone ayarlarından izin verebilir ya da komutu yazabilirsin.
+Genel bakışta mikrofon düğmesi
+Bir komut uygulanmadan önce
+Her zaman sor
+3 saniye bekle, sonra uygula
+Yalnızca emin değilse sor
+Başarım açarken her zaman sorulur, çünkü geri alınamaz.
+Açılınca hemen dinle
+Konuştuğun dil
+Uygulama gibi
+Mümkünse telefonda tanı
+Böylece sesin telefonda kalır. Biraz daha az anlayabilir ve dilin telefona indirilmiş olması gerekir.
+Dinleyen, telefonunun konuşma tanımasıdır. Bu uygulamanın mikrofona erişimi yok: yalnızca metni alır ve bilgisayarına gönderir.
+Apple'ın konuşma tanıması sesini iPhone'da veya Apple'da metne çevirir. Bu uygulama kayıt tutmaz ve bilgisayarına yalnızca metni gönderir.
+Uygulama, bilgisayarın için bir komut söylerken dinler. Kayıt tutmaz.
+Söylediğin komut metne çevrilir, böylece bilgisayarın onu anlar.
+Sesli komut
+Bilgisayarın ne yapacağını söyle ya da yaz, örneğin “Portal 2 başlat”. Uygulamadan önce sorar.
+Komut
+Bilgisayar ne yapsın?
+“{0}” anlaşılamadı.
+{0} için komut
+""",
+    "ja": """
+音声コマンド
+PCにしてほしいことを話してください
+例
+{0}を開始して
+{0}を停止して
+全部停止して
+プレイ時間を開始して
+同時に12ゲーム
+{0}を見せて
+あとどれくらい
+話す
+もう一度話す
+または入力
+聞き取った内容
+聞いています…
+同時に動かすゲーム数：{0}
+{0}を表示
+わかりませんでした。
+もしかして
+すでに動いています。
+今は動いていません。
+このゲームは除外されています。PCで再び許可するまで開始しません。
+実行
+{0}秒後に実行
+この電話には音声認識がありません。コマンドを入力できます。
+何も聞こえませんでした。もう一度お試しください。
+アプリはマイクまたは音声認識を使用できません。iPhoneの設定で両方を許可するか、コマンドを入力してください。
+概要にマイクボタンを表示
+コマンドを実行する前に
+常に確認する
+3秒待ってから実行
+確信がないときだけ確認
+実績の解除は元に戻せないため、常に確認します。
+開いたらすぐに聞く
+話す言語
+アプリと同じ
+できれば電話の中で認識する
+声は電話の外に出ません。認識の精度が少し下がることがあり、その言語のダウンロードが必要です。
+聞き取るのは電話の音声認識です。このアプリはマイクにアクセスできず、文字だけを受け取ってあなたのPCに送ります。
+Appleの音声認識が、iPhone上またはAppleで声を文字に変えます。このアプリは録音を保存せず、文字だけをあなたのPCに送ります。
+PCへのコマンドを話している間、アプリが聞き取ります。録音は保存しません。
+PCが理解できるように、話したコマンドを文字に変えます。
+音声コマンド
+PCにしてほしいことを話すか入力します。例：「Portal 2を開始して」。実行前に確認します。
+コマンド
+PCに何をさせますか？
+「{0}」はわかりませんでした。
+{0}にコマンド
+""",
+    "zh-CN": """
+语音命令
+说出电脑要做什么
+例如
+启动{0}
+停止{0}
+全部停止
+开始游戏时间
+同时12个游戏
+查看{0}
+还要多久
+说话
+再说一次
+或者输入
+听到的内容
+正在听……
+同时运行的游戏：{0}
+查看{0}
+没有听懂。
+或者你是想说
+已经在运行。
+现在没有运行。
+这个游戏已被排除。在电脑上重新允许后才会启动。
+执行
+{0} 秒后执行
+这部手机没有语音识别。你可以输入命令。
+什么也没听到。请再试一次。
+应用不能使用麦克风或语音识别。你可以在 iPhone 设置中允许这两项，或者输入命令。
+在概览中显示麦克风按钮
+执行命令之前
+总是询问
+等待 3 秒后执行
+不确定时才询问
+解锁成就无法撤销，所以总会询问。
+打开后立即开始听
+你说的语言
+与应用相同
+尽量在手机上识别
+这样你的声音会留在手机上。识别可能稍差一些，并且需要先下载该语言。
+负责听的是手机自带的语音识别。本应用无法访问麦克风，只会收到文字并发送到你的电脑。
+Apple 的语音识别会在 iPhone 上或在 Apple 把你的声音变成文字。本应用不保存录音，只把文字发送到你的电脑。
+在你对电脑说命令时，应用会聆听。不保存录音。
+你说的命令会变成文字，让电脑能够理解。
+语音命令
+说出或输入电脑要做什么，例如“启动Portal 2”。执行前会先询问。
+命令
+电脑要做什么？
+没有听懂“{0}”。
+给{0}的命令
+""",
+    "zh-TW": """
+語音指令
+說出電腦要做什麼
+例如
+啟動{0}
+停止{0}
+全部停止
+開始遊戲時間
+同時12個遊戲
+查看{0}
+還要多久
+說話
+再說一次
+或者輸入
+聽到的內容
+正在聆聽……
+同時執行的遊戲：{0}
+查看{0}
+沒有聽懂。
+或者你是想說
+已經在執行。
+現在沒有執行。
+這個遊戲已被排除。在電腦上重新允許後才會啟動。
+執行
+{0} 秒後執行
+這支手機沒有語音辨識。你可以輸入指令。
+什麼也沒聽到。請再試一次。
+應用程式不能使用麥克風或語音辨識。你可以在 iPhone 設定中允許這兩項，或者輸入指令。
+在總覽中顯示麥克風按鈕
+執行指令之前
+一律詢問
+等待 3 秒後執行
+不確定時才詢問
+解鎖成就無法復原，所以一律會詢問。
+開啟後立即聆聽
+你說的語言
+與應用程式相同
+盡量在手機上辨識
+這樣你的聲音會留在手機上。辨識可能稍差一些，而且需要先下載該語言。
+負責聆聽的是手機內建的語音辨識。這個應用程式無法使用麥克風，只會收到文字並傳送到你的電腦。
+Apple 的語音辨識會在 iPhone 上或在 Apple 把你的聲音變成文字。這個應用程式不保存錄音，只把文字傳送到你的電腦。
+在你對電腦說指令時，應用程式會聆聽。不保存錄音。
+你說的指令會變成文字，讓電腦能夠理解。
+語音指令
+說出或輸入電腦要做什麼，例如「啟動Portal 2」。執行前會先詢問。
+指令
+電腦要做什麼？
+沒有聽懂「{0}」。
+給{0}的指令
+""",
+    "ko": """
+음성 명령
+PC가 할 일을 말하세요
+예시
+{0} 시작해 줘
+{0} 중지해 줘
+전부 중지해 줘
+플레이 시간 시작해 줘
+동시에 게임 12개
+{0} 보여 줘
+얼마나 남았어
+말하기
+다시 말하기
+또는 입력
+들은 내용
+듣고 있어요…
+동시에 실행하는 게임: {0}
+{0} 보기
+이해하지 못했습니다.
+혹시 이걸 말씀하셨나요
+이미 실행 중입니다.
+지금은 실행 중이 아닙니다.
+이 게임은 제외되어 있습니다. PC에서 다시 허용해야 시작됩니다.
+실행
+{0}초 후 실행
+이 휴대폰에는 음성 인식이 없습니다. 명령을 입력할 수 있습니다.
+아무 소리도 듣지 못했습니다. 다시 시도하세요.
+앱이 마이크나 음성 인식을 사용할 수 없습니다. iPhone 설정에서 둘 다 허용하거나 명령을 입력하세요.
+개요에 마이크 버튼 표시
+명령을 실행하기 전에
+항상 묻기
+3초 기다린 후 실행
+확실하지 않을 때만 묻기
+도전 과제 해제는 되돌릴 수 없으므로 항상 묻습니다.
+열면 바로 듣기
+말하는 언어
+앱과 같게
+가능하면 휴대폰에서 인식
+그러면 목소리가 휴대폰에만 남습니다. 인식률이 조금 낮을 수 있고, 해당 언어를 내려받아야 합니다.
+듣는 것은 휴대폰의 음성 인식입니다. 이 앱은 마이크에 접근할 수 없으며, 글자만 받아 내 PC로 보냅니다.
+Apple의 음성 인식이 iPhone이나 Apple에서 목소리를 글자로 바꿉니다. 이 앱은 녹음을 보관하지 않고 글자만 내 PC로 보냅니다.
+PC에 내릴 명령을 말하는 동안 앱이 듣습니다. 녹음은 보관하지 않습니다.
+PC가 이해할 수 있도록 말한 명령을 글자로 바꿉니다.
+음성 명령
+PC가 할 일을 말하거나 입력하세요. 예: “Portal 2 시작해 줘”. 실행하기 전에 묻습니다.
+명령
+PC가 무엇을 할까요?
+“{0}”을(를) 이해하지 못했습니다.
+{0} 명령
+""",
+    "ar": """
+أمر صوتي
+قل ما يجب أن يفعله الحاسوب
+على سبيل المثال
+شغل {0}
+أوقف {0}
+أوقف كل شيء
+شغل وقت اللعب
+12 لعبة في وقت واحد
+اعرض {0}
+كم بقي؟
+تحدث
+تحدث مرة أخرى
+أو اكتبه
+ما سُمع
+أنا أستمع …
+الألعاب في وقت واحد: {0}
+عرض {0}
+لم أفهم ذلك.
+أو هل تقصد
+يعمل بالفعل.
+لا يعمل الآن.
+هذه اللعبة مستبعدة. لن تعمل حتى تسمح بها مجددًا على الحاسوب.
+تنفيذ
+التنفيذ خلال {0} ث
+لا يوجد في هذا الهاتف تعرف على الكلام. يمكنك كتابة الأمر.
+لم أسمع شيئًا. حاول مرة أخرى.
+لا يُسمح للتطبيق باستخدام الميكروفون أو التعرف على الكلام. يمكنك السماح بهما في إعدادات iPhone أو كتابة الأمر.
+زر الميكروفون في النظرة العامة
+قبل تنفيذ الأمر
+السؤال دائمًا
+الانتظار 3 ثوانٍ ثم التنفيذ
+السؤال عند الشك فقط
+عند فتح الإنجازات يُطرح السؤال دائمًا لأنه لا يمكن التراجع عن ذلك.
+الاستماع فور الفتح
+اللغة التي تتحدثها
+مثل التطبيق
+التعرف على الهاتف إن أمكن
+عندها يبقى صوتك على الهاتف. قد يكون الفهم أقل قليلًا، ويجب تنزيل اللغة عليه.
+من يستمع هو نظام التعرف على الكلام في هاتفك. لا يملك هذا التطبيق وصولًا إلى الميكروفون: يحصل على النص فقط ويرسله إلى حاسوبك.
+يحوّل نظام Apple للتعرف على الكلام صوتك إلى نص، على iPhone أو لدى Apple. لا يحتفظ هذا التطبيق بأي تسجيل ويرسل النص فقط إلى حاسوبك.
+يستمع التطبيق أثناء قولك أمرًا لحاسوبك. لا يحتفظ بأي تسجيل.
+يتحول أمرك المنطوق إلى نص ليفهمه حاسوبك.
+أمر صوتي
+قل أو اكتب ما يجب أن يفعله الحاسوب، مثل «شغل Portal 2». يسأل قبل التنفيذ.
+الأمر
+ماذا يجب أن يفعل الحاسوب؟
+لم أفهم «{0}».
+أمر إلى {0}
+""",
+    "hi": """
+वॉइस कमांड
+बोलिए कि पीसी क्या करे
+उदाहरण
+{0} शुरू करो
+{0} बंद करो
+सब कुछ बंद करो
+खेल का समय शुरू करो
+एक साथ 12 गेम
+{0} दिखाओ
+कितना समय बाकी है?
+बोलें
+फिर से बोलें
+या टाइप करें
+सुना गया
+मैं सुन रहा हूँ …
+एक साथ गेम: {0}
+{0} दिखाएँ
+यह समझ में नहीं आया।
+या आपका मतलब था
+पहले से चल रहा है।
+अभी नहीं चल रहा है।
+यह गेम बाहर रखा गया है। पीसी पर दोबारा अनुमति देने पर ही यह शुरू होगा।
+चलाएँ
+{0} से. में चलेगा
+इस फ़ोन में वाक् पहचान नहीं है। आप कमांड टाइप कर सकते हैं।
+कुछ सुनाई नहीं दिया। फिर से कोशिश करें।
+ऐप माइक्रोफ़ोन या वाक् पहचान का उपयोग नहीं कर सकता। iPhone की सेटिंग में दोनों की अनुमति दें या कमांड टाइप करें।
+अवलोकन में माइक्रोफ़ोन बटन
+कमांड चलने से पहले
+हमेशा पूछें
+3 सेकंड रुकें, फिर चलाएँ
+केवल संदेह होने पर पूछें
+उपलब्धियाँ अनलॉक करने से पहले हमेशा पूछा जाता है, क्योंकि इसे वापस नहीं लिया जा सकता।
+खुलते ही सुनना शुरू करें
+आप जो भाषा बोलते हैं
+ऐप जैसी
+संभव हो तो फ़ोन पर ही पहचानें
+तब आपकी आवाज़ फ़ोन पर ही रहती है। समझ थोड़ी कम हो सकती है, और भाषा वहाँ डाउनलोड होनी चाहिए।
+आपके फ़ोन की वाक् पहचान सुनती है। इस ऐप की माइक्रोफ़ोन तक पहुँच नहीं है: इसे केवल टेक्स्ट मिलता है, जिसे यह आपके पीसी को भेजता है।
+Apple की वाक् पहचान आपकी आवाज़ को iPhone पर या Apple में टेक्स्ट में बदलती है। यह ऐप कोई रिकॉर्डिंग नहीं रखता और आपके पीसी को केवल टेक्स्ट भेजता है।
+जब आप अपने पीसी के लिए कमांड बोलते हैं, तब ऐप सुनता है। यह कोई रिकॉर्डिंग नहीं रखता।
+आपका बोला हुआ कमांड टेक्स्ट बन जाता है, ताकि आपका पीसी उसे समझ सके।
+वॉइस कमांड
+बोलें या टाइप करें कि पीसी क्या करे, जैसे “Portal 2 शुरू करो”। चलाने से पहले पूछा जाता है।
+कमांड
+पीसी क्या करे?
+“{0}” समझ में नहीं आया।
+{0} के लिए कमांड
+""",
+}
+
+
+def texts(lang: str) -> dict[str, str]:
+    rows = _TEXTS[lang].strip().split("\n")
+    if len(rows) != len(KEYS):
+        raise SystemExit(f"{lang}: {len(rows)} texts for {len(KEYS)} names")
+    return dict(zip(KEYS, (row.replace("{0}", "%1$s") for row in rows)))
+
+
+def phone() -> None:
+    for lang in _TEXTS:
+        path = PHONE / f"{lang}.tsv"
+        keep = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith(MINE)]
+        at = next(i for i, line in enumerate(keep) if line.startswith("fleet_"))
+        mine = [f"{name}\t{text}" for name, text in texts(lang).items()]
+        path.write_text("\n".join([*keep[:at], *mine, *keep[at:]]) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    phone()

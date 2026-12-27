@@ -688,6 +688,54 @@ pcset_range	Od %1$s do %2$s
 pcset_save	Zapisz
 pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
+vo_title	Polecenie głosowe
+vo_say	Powiedz, co ma zrobić komputer
+vo_examples	Na przykład
+vo_ex_start	Uruchom %1$s
+vo_ex_stop	Zatrzymaj %1$s
+vo_ex_all	Zatrzymaj wszystko
+vo_ex_part	Uruchom czas gry
+vo_ex_slots	12 gier jednocześnie
+vo_ex_open	Pokaż %1$s
+vo_ex_status	Ile jeszcze?
+vo_speak	Mów
+vo_again	Powiedz jeszcze raz
+vo_type	Albo wpisz
+vo_heard	Usłyszano
+vo_listening	Słucham …
+vo_slots	Gry jednocześnie: %1$s
+vo_open	Pokaż %1$s
+vo_unknown	Nie rozumiem.
+vo_else	A może chodziło o
+vo_running	Już działa.
+vo_idle	Teraz nie działa.
+vo_excluded	Ta gra jest wykluczona. Uruchomi się dopiero, gdy znów na to pozwolisz na komputerze.
+vo_go	Wykonaj
+vo_in	Start za %1$s s
+vo_none	Ten telefon nie ma rozpoznawania mowy. Możesz wpisać polecenie.
+vo_nothing	Nic nie słychać. Spróbuj jeszcze raz.
+vo_denied	Aplikacja nie może używać mikrofonu lub rozpoznawania mowy. Możesz zezwolić na oba w ustawieniach iPhone'a albo wpisać polecenie.
+vo_button	Przycisk mikrofonu w przeglądzie
+vo_ask	Zanim polecenie się wykona
+vo_ask_always	Zawsze pytaj
+vo_ask_soon	Poczekaj 3 sekundy i wykonaj
+vo_ask_unsure	Pytaj tylko w razie wątpliwości
+vo_ask_hint	Przy odblokowywaniu osiągnięć zawsze pada pytanie, bo nie da się tego cofnąć.
+vo_auto	Słuchaj od razu po otwarciu
+vo_lang	Język, w którym mówisz
+vo_lang_app	Jak aplikacja
+vo_local	Rozpoznawaj w telefonie, jeśli się da
+vo_local_hint	Wtedy twój głos zostaje w telefonie. Może rozumieć trochę mniej, a język musi być tam pobrany.
+vo_privacy	Słucha rozpoznawanie mowy twojego telefonu. Ta aplikacja nie ma dostępu do mikrofonu: dostaje tylko tekst i wysyła go do twojego komputera.
+vo_privacy_ios	Rozpoznawanie mowy Apple zamienia twój głos w tekst, na iPhonie albo w Apple. Ta aplikacja nie zachowuje nagrań i wysyła do komputera tylko tekst.
+vo_mic	Aplikacja słucha, gdy mówisz polecenie dla komputera. Nie zachowuje nagrań.
+vo_speech	Wypowiedziane polecenie staje się tekstem, żeby komputer je zrozumiał.
+in_voice	Polecenie głosowe
+in_voice_text	Powiedz lub wpisz, co ma zrobić komputer, na przykład „Uruchom Portal 2”. Przed wykonaniem pada pytanie.
+in_voice_say	Polecenie
+in_voice_ask	Co ma zrobić komputer?
+in_voice_no	Nie rozumiem „%1$s”.
+say_voice	Polecenie dla %1$s
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin

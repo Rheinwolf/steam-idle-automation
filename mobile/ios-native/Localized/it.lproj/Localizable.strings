@@ -37,3 +37,8 @@
 "in_name_text" = "Prende il nome di questo dispositivo dall'azione precedente, così il PC non mostra solo \"iPhone\".";
 "in_name_is" = "Nome";
 "in_name_sum ${name}" = "Chiama questo dispositivo ${name}";
+"in_voice" = "Comando vocale";
+"in_voice_text" = "Di' o scrivi cosa deve fare il PC, per esempio «Avvia Portal 2». Prima di eseguire chiede conferma.";
+"in_voice_say" = "Comando";
+"in_voice_ask" = "Cosa deve fare il PC?";
+"in_voice_no" = "Non ho capito «${part}».";

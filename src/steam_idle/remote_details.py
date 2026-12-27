@@ -39,6 +39,7 @@ class Snapshot:
     done: set = field(default_factory=set)
     keeper: Any = None                              # rank_hunter.Keeper
     playing: frozenset[int] = frozenset()           # AppIDs that collect playtime right now
+    busy: frozenset[int] = frozenset()              # AppIDs with a job, also while everything is paused (v3.1.1)
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events
@@ -47,7 +48,7 @@ class Snapshot:
 
 def snapshot(settings: cfg.Settings, language: str, games: Optional[list], done: set, keeper: Any = None,
              playing: frozenset[int] = frozenset(), **blocks: dict) -> Snapshot:
-    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, playing, blocks=blocks)
+    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, playing, playing, blocks=blocks)
 
 
 def run_of(snap: Any, appid: int) -> Optional[dict]:

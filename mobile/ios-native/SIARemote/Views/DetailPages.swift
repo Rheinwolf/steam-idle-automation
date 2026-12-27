@@ -21,6 +21,7 @@ struct RoutePage: View {
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
+        case .voice: VoiceView()
         case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
         case .talk(let id): TalkView(id: id)

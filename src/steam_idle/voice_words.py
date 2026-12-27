@@ -1,0 +1,339 @@
+"""What people say to the phone (v3.1.1), in all 17 languages; :mod:`steam_idle.voice` does the understanding.
+
+Per language one block, per line one meaning and its phrases, separated by commas. Case, accents and punctuation do not matter.
+``on`` and ``off`` are verbs that stand around the name ("mach … an"); ``fill`` is what may be left out at both ends;
+``unlock`` starts the achievements and nothing else.
+``not`` only makes the program ask again. English is understood everywhere.
+"""
+from __future__ import annotations
+
+_BLOCKS = {
+    "en": """
+start: start, launch, run, play, begin, resume, turn on, switch on, idle, fire up, start up
+stop: stop, end, quit, close, halt, pause, kill, turn off, switch off, shut down, cancel
+open: open, show, show me, tell me about, details of, how far is, look at
+on: turn|on, switch|on, fire|up
+off: turn|off, switch|off, shut|down
+all: everything, all, all games, every game, the lot, all of them
+playtime: playtime, play time, playtimes, hours, idling, collecting hours, farming hours, hour boosting
+achievements: achievements, achievement, trophies, unlocking, unlocking achievements
+unlock: unlock, unlocking
+free: free packages, free games, free package, free stuff, freebies, free licenses, claiming
+slots: at once, at the same time, in parallel, parallel, simultaneously, slots, places
+around: games, game, set, to, change, use, run, start, make it, play, number of, idle
+status: status, whats running, what is running, whats going on, how far are you, how long, how long to go, whats up, how is it going, how much longer
+reload: reload library, refresh library, reload my games, reload games, update library, reload the library, library reload
+fill: please, hey, ok, okay, now, the, the game, game, my, can you, could you, would you, for me, just, a, and, pc, on the pc, it, collecting, with
+not: not, dont, do not, never
+numbers: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve
+""",
+    "de": """
+start: starte, start, starten, startest, beginne, spiele, spiel, spielen, anmachen, einschalten, anschalten, fang an mit, leg los mit, idle, idlen, lass laufen, weiter mit, setze fort
+stop: stopp, stoppe, stop, stoppen, beende, beenden, halte an, anhalten, ausmachen, ausschalten, abschalten, schließe, schließen, abbrechen, hör auf mit, schluss mit, pausiere, pause, pausieren
+open: öffne, öffnen, zeige, zeig, zeig mir, zeige mir, anzeigen, wie weit ist, details zu, infos zu
+on: mach|an, mache|an, schalte|ein, schalte|an, schalt|ein, schalt|an, wirf|an, lass|laufen, fang|an, starte|jetzt
+off: mach|aus, mache|aus, schalte|aus, schalt|aus, schalte|ab, halte|an, halt|an, brich|ab, hör|auf
+all: alles, alle, alle spiele, sämtliche spiele, jedes spiel, das ganze, komplett alles
+playtime: spielzeit, spielzeiten, stunden, stunden sammeln, idlen, idling, das idlen, zeit sammeln, spielstunden, spielzeit sammeln
+achievements: erfolge, erfolg, achievements, achievement, errungenschaften, trophäen, erfolge freischalten, freischalten
+unlock: freischalten, schalte|frei, schalt|frei, freischaltung
+free: gratis pakete, gratispakete, gratis spiele, gratisspiele, kostenlose pakete, kostenlose spiele, gratis lizenzen, gratis sachen, freie pakete, gratis
+slots: gleichzeitig, parallel, auf einmal, zugleich, plätze, slots, parallele, gleichzeitige
+around: spiele, spiel, spielen, setze, setz, stelle, stell, auf, lass, laufen, nimm, mach, starte, anzahl, zahl, die, der, idle
+status: status, wie weit bist du, was läuft, was läuft gerade, wie lange noch, wie lange dauert es noch, wie ist der stand, stand, wie läufts, wie läuft es, wie weit ist es, was machst du, zwischenstand
+reload: bibliothek neu laden, lade bibliothek neu, bibliothek aktualisieren, aktualisiere bibliothek, spiele neu laden, lade spiele neu, bibliothek laden, spieleliste neu laden, neu laden
+fill: bitte, mal, jetzt, hey, ok, okay, das, die, der, den, dem, das spiel, dem spiel, spiel, mein, meine, meinen, mir, kannst du, könntest du, würdest du, für mich, sofort, gleich, einfach, doch, und, es, pc, am pc, auf dem pc, das sammeln, sammeln, mit, von, wieder, noch, ein, eine
+not: nicht, kein, keine, niemals, nie
+numbers: eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf
+""",
+    "fr": """
+start: lance, lancer, lancez, démarre, démarrer, démarrez, commence, commencer, joue à, jouer à, joue, active, activer, allume, allumer, mets en route, reprends, reprendre
+stop: arrête, arrêter, arrêtez, stop, stoppe, stopper, termine, terminer, ferme, fermer, désactive, désactiver, éteins, éteindre, coupe, couper, pause, mets en pause, quitte
+open: ouvre, ouvrir, montre, montre moi, affiche, afficher, où en est, détails de
+on: mets|en route, mets|en marche
+off: mets|en pause, mets|à l'arrêt
+all: tout, tous, tous les jeux, toutes, chaque jeu, l'ensemble
+playtime: temps de jeu, heures, heures de jeu, le temps, idle, collecte d'heures
+achievements: succès, les succès, trophées, déblocage, déblocage des succès
+unlock: débloque, débloquer, débloquez
+free: paquets gratuits, jeux gratuits, packs gratuits, licences gratuites, gratuits
+slots: en même temps, à la fois, en parallèle, simultanément, simultanés, emplacements, places
+around: jeux, jeu, mets, mettre, règle, à, sur, passe, lance, fais tourner, joue, nombre de, les, de
+status: statut, état, où en es tu, qu'est ce qui tourne, combien de temps, combien de temps encore, ça avance, comment ça va, qu'est ce qui est en cours
+reload: recharge bibliothèque, recharger bibliothèque, actualise bibliothèque, actualiser bibliothèque, recharge jeux, mets à jour bibliothèque
+fill: s'il te plaît, s'il vous plaît, stp, le, la, les, l, le jeu, jeu, du, de, des, d, mon, ma, mes, peux tu, pourrais tu, maintenant, un, une, et, moi, pour moi, sur le pc, pc, à, ok, la collecte
+not: ne, pas, jamais
+numbers: un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze
+""",
+    "es": """
+start: inicia, iniciar, empieza, empezar, comienza, comenzar, arranca, arrancar, lanza, lanzar, juega a, jugar a, juega, activa, activar, enciende, encender, pon, reanuda, ejecuta, abre el juego
+stop: para, parar, detén, detener, deten, termina, terminar, cierra, cerrar, desactiva, desactivar, apaga, apagar, pausa, pausar, stop, quita
+open: abre, abrir, muestra, muéstrame, mostrar, enséñame, cómo va, detalles de
+on: pon|en marcha
+off: pon|en pausa
+all: todo, todos, todos los juegos, todas, cada juego
+playtime: tiempo de juego, horas, horas de juego, acumular horas, idle
+achievements: logros, los logros, trofeos, desbloqueo de logros, desbloquear logros
+unlock: desbloquea, desbloquear
+free: paquetes gratis, paquetes gratuitos, juegos gratis, juegos gratuitos, licencias gratuitas, gratis
+slots: a la vez, al mismo tiempo, en paralelo, simultáneamente, simultáneos, plazas, ranuras
+around: juegos, juego, pon, poner, ajusta, a, en, cambia, usa, inicia, juega, número de, los, de
+status: estado, cómo vas, qué está en marcha, qué se está ejecutando, cuánto falta, cuánto queda, cómo va, qué haces, qué pasa
+reload: recarga biblioteca, recargar biblioteca, actualiza biblioteca, actualizar biblioteca, recarga juegos, volver a cargar biblioteca
+fill: por favor, el, la, los, las, el juego, juego, mi, mis, puedes, podrías, ahora, ya, un, una, y, de, del, a, en el pc, pc, oye, ok, me
+not: no, nunca, jamás
+numbers: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce
+""",
+    "it": """
+start: avvia, avviare, inizia, iniziare, lancia, lanciare, fai partire, gioca a, giocare a, gioca, attiva, attivare, accendi, accendere, comincia, riprendi, esegui
+stop: ferma, fermare, arresta, arrestare, stop, termina, terminare, chiudi, chiudere, disattiva, disattivare, spegni, spegnere, interrompi, interrompere, pausa, metti in pausa, smetti
+open: apri, aprire, mostra, mostrami, fammi vedere, a che punto è, dettagli di
+on: metti|in funzione, fai|partire
+off: metti|in pausa
+all: tutto, tutti, tutti i giochi, tutte, ogni gioco
+playtime: tempo di gioco, ore, ore di gioco, accumulare ore, idle
+achievements: obiettivi, gli obiettivi, trofei, achievement, sblocco obiettivi, sbloccare obiettivi
+unlock: sblocca, sbloccare
+free: pacchetti gratuiti, pacchetti gratis, giochi gratuiti, giochi gratis, licenze gratuite, gratis
+slots: insieme, contemporaneamente, alla volta, in parallelo, paralleli, simultaneamente, posti
+around: giochi, gioco, imposta, metti, a, su, usa, avvia, gioca, numero di, i, di
+status: stato, a che punto sei, cosa sta girando, cosa è in esecuzione, quanto manca, come va, cosa fai, che succede
+reload: ricarica libreria, ricaricare libreria, aggiorna libreria, aggiornare libreria, ricarica giochi
+fill: per favore, per piacere, il, lo, la, i, gli, le, l, il gioco, gioco, mio, mia, miei, puoi, potresti, adesso, ora, un, una, e, di, del, a, sul pc, pc, ehi, ok, mi
+not: non, mai
+numbers: uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici
+""",
+    "pt-BR": """
+start: inicie, inicia, iniciar, comece, começa, começar, abra o jogo, rode, roda, rodar, jogue, joga, jogar, ligue, liga, ligar, ative, ativa, ativar, execute, lance, retome, continue
+stop: pare, para, parar, encerre, encerra, encerrar, termine, terminar, feche, fecha, fechar, desligue, desliga, desligar, desative, desativar, interrompa, pause, pausar, pausa, stop
+open: abra, abre, abrir, mostre, mostra, mostrar, me mostra, como está, detalhes de
+on: coloque|para rodar, bota|para rodar
+off: coloque|em pausa
+all: tudo, todos, todos os jogos, todas, cada jogo
+playtime: tempo de jogo, horas, horas de jogo, acumular horas, idle
+achievements: conquistas, as conquistas, troféus, desbloqueio de conquistas, desbloquear conquistas
+unlock: desbloqueie, desbloqueia, desbloquear
+free: pacotes grátis, pacotes gratuitos, jogos grátis, jogos gratuitos, licenças gratuitas, grátis
+slots: ao mesmo tempo, de uma vez, em paralelo, paralelos, simultaneamente, simultâneos, vagas
+around: jogos, jogo, defina, coloque, ajuste, para, em, use, rode, inicie, jogue, número de, os, de
+status: status, estado, como você está, o que está rodando, quanto falta, como está indo, o que está acontecendo, quanto tempo falta
+reload: recarregue biblioteca, recarregar biblioteca, atualize biblioteca, atualizar biblioteca, recarregue jogos, recarrega biblioteca
+fill: por favor, o, a, os, as, o jogo, jogo, meu, minha, meus, você pode, pode, poderia, agora, já, um, uma, e, de, do, no pc, pc, ei, ok, me
+not: não, nunca, jamais
+numbers: um, dois, três, quatro, cinco, seis, sete, oito, nove, dez, onze, doze
+""",
+    "nl": """
+start: start, starten, begin, beginnen, speel, spelen, draai, activeer, inschakelen, aanzetten, ga verder met, hervat, open het spel
+stop: stop, stoppen, beëindig, beëindigen, sluit, sluiten, uitschakelen, uitzetten, afsluiten, pauzeer, pauzeren, pauze, annuleer
+open: open, openen, toon, laat zien, laat me zien, bekijk, hoe ver is, details van
+on: zet|aan, schakel|in, doe|aan
+off: zet|uit, schakel|uit, doe|uit, zet|stop, laat|stoppen
+all: alles, alle, alle spellen, alle games, elk spel, allemaal
+playtime: speeltijd, uren, uren verzamelen, speeluren, idlen
+achievements: prestaties, prestatie, achievements, trofeeën, prestaties ontgrendelen
+unlock: ontgrendel, ontgrendelen
+free: gratis pakketten, gratis spellen, gratis games, gratis licenties, gratis
+slots: tegelijk, tegelijkertijd, parallel, gelijktijdig, plaatsen, slots
+around: spellen, spel, games, game, zet, stel, op, in, gebruik, start, speel, aantal, laat, draaien
+status: status, hoe ver ben je, wat draait er, wat loopt er, hoe lang nog, hoe gaat het, wat doe je, hoe staat het ervoor
+reload: bibliotheek opnieuw laden, laad bibliotheek opnieuw, bibliotheek vernieuwen, vernieuw bibliotheek, spellen opnieuw laden, ververs bibliotheek
+fill: alsjeblieft, alstublieft, de, het, een, het spel, spel, de game, game, mijn, kun je, kan je, zou je, nu, even, maar, voor mij, en, op de pc, pc, hé, ok, oké, van, met
+not: niet, geen, nooit
+numbers: een, twee, drie, vier, vijf, zes, zeven, acht, negen, tien, elf, twaalf
+""",
+    "pl": """
+start: uruchom, uruchomić, włącz, włączyć, zacznij, zacząć, graj w, zagraj w, graj, rozpocznij, rozpocząć, startuj, start, odpal, wznów
+stop: zatrzymaj, zatrzymać, wyłącz, wyłączyć, zakończ, zakończyć, stop, przerwij, przerwać, zamknij, zamknąć, wstrzymaj, pauza, skończ
+open: otwórz, otworzyć, pokaż, pokaż mi, jak daleko jest, szczegóły
+all: wszystko, wszystkie, wszystkie gry, wszystkich, każdą grę, całość
+playtime: czas gry, czas w grze, godziny, nabijanie godzin, zbieranie godzin, idle
+achievements: osiągnięcia, osiągnięć, osiągnięcie, trofea, odblokowywanie osiągnięć
+unlock: odblokuj, odblokować
+free: darmowe pakiety, darmowe gry, darmowych pakietów, bezpłatne pakiety, bezpłatne gry, darmowe licencje, darmowe
+slots: naraz, jednocześnie, równocześnie, równolegle, miejsc, miejsca, sloty, slotów
+around: gier, gry, gra, ustaw, na, zmień, użyj, uruchom, włącz, graj w, liczbę, liczba
+status: status, stan, co działa, co jest uruchomione, jak daleko jesteś, ile jeszcze, jak idzie, co robisz, ile zostało
+reload: odśwież bibliotekę, wczytaj bibliotekę ponownie, przeładuj bibliotekę, załaduj bibliotekę ponownie, odśwież gry, zaktualizuj bibliotekę
+fill: proszę, teraz, grę, gra, gry, w grę, moją, moje, możesz, czy możesz, mi, dla mnie, i, na pc, na komputerze, pc, hej, ok, już, w, zbieranie
+not: nie, nigdy
+numbers: jeden, dwa, trzy, cztery, pięć, sześć, siedem, osiem, dziewięć, dziesięć, jedenaście, dwanaście
+""",
+    "ru": """
+start: запусти, запустить, запускай, включи, включить, начни, начать, играй в, поиграй в, играть в, старт, стартуй, открой игру, продолжи, возобнови
+stop: останови, остановить, стоп, выключи, выключить, закончи, закончить, заверши, завершить, закрой, закрыть, прекрати, прекратить, прерви, поставь на паузу, пауза, хватит
+open: открой, открыть, покажи, покажи мне, показать, подробности
+on: поставь|запускаться
+off: поставь|на паузу
+all: всё, все, все игры, всех, каждую игру, всё сразу, вообще всё
+playtime: игровое время, время в игре, время игры, часы, накрутку часов, набор часов, сбор часов
+achievements: достижения, достижений, ачивки, трофеи, открытие достижений
+unlock: открой, открыть, разблокируй, разблокировать
+free: бесплатные пакеты, бесплатные игры, бесплатных пакетов, бесплатные лицензии, бесплатные, халяву
+slots: одновременно, сразу, параллельно, за раз, мест, слотов, слоты
+around: игр, игры, игру, поставь, установи, на, сделай, запусти, включи, количество, число
+status: статус, состояние, что запущено, что работает, как дела, сколько осталось, как далеко, что делаешь, как идёт, сколько ещё
+reload: обнови библиотеку, перезагрузи библиотеку, загрузи библиотеку заново, обновить библиотеку, обнови игры, перезагрузить библиотеку
+fill: пожалуйста, сейчас, игру, игра, мою, мои, мне, можешь, ты можешь, можно, и, на пк, на компьютере, пк, эй, ок, давай, а, ну, в, сбор
+not: не, никогда
+numbers: один, два, три, четыре, пять, шесть, семь, восемь, девять, десять, одиннадцать, двенадцать
+""",
+    "uk": """
+start: запусти, запустити, запускай, увімкни, увімкнути, ввімкни, почни, почати, грай у, грай в, пограй у, грати в, старт, стартуй, продовж, віднови
+stop: зупини, зупинити, стоп, вимкни, вимкнути, закінчи, закінчити, заверши, завершити, закрий, закрити, припини, припинити, перерви, постав на паузу, пауза, досить
+open: відкрий, відкрити, покажи, покажи мені, показати, подробиці
+off: постав|на паузу
+all: все, усе, всі, усі, всі ігри, усі ігри, кожну гру, все одразу
+playtime: ігровий час, час у грі, час гри, години, набір годин, збір годин
+achievements: досягнення, досягнень, ачівки, трофеї, відкриття досягнень
+unlock: відкрий, відкрити, розблокуй, розблокувати
+free: безкоштовні пакети, безкоштовні ігри, безкоштовних пакетів, безкоштовні ліцензії, безкоштовні
+slots: одночасно, одразу, відразу, паралельно, за раз, місць, слотів, слоти
+around: ігор, ігри, гру, постав, встанови, на, зроби, запусти, увімкни, кількість, число
+status: статус, стан, що запущено, що працює, як справи, скільки залишилося, як далеко, що робиш, як іде, скільки ще
+reload: онови бібліотеку, перезавантаж бібліотеку, завантаж бібліотеку знову, оновити бібліотеку, онови ігри, перезавантажити бібліотеку
+fill: будь ласка, зараз, гру, гра, мою, мої, мені, можеш, ти можеш, можна, і, та, на пк, на комп'ютері, пк, гей, ок, давай, а, ну, у, в, збір
+not: не, ніколи
+numbers: один, два, три, чотири, п'ять, шість, сім, вісім, дев'ять, десять, одинадцять, дванадцять
+""",
+    "tr": """
+start: başlat, başla, başlatır mısın, çalıştır, oyna, aç oyunu, devam et, devam ettir, başlatsana
+stop: durdur, dur, durdurur musun, kapat, bitir, sonlandır, duraklat, kes, stop, iptal et
+open: aç, göster, bana göster, ne durumda, ayrıntıları
+all: hepsini, her şeyi, tümünü, bütün oyunları, tüm oyunları, her şey, hepsi, tamamını
+playtime: oyun süresi, oyun süresini, oyun zamanı, saatleri, saat, saat kasmayı, saat toplamayı, saat kasma
+achievements: başarımlar, başarımları, başarım, kupaları, başarım açmayı
+unlock: aç, kilidini aç
+free: ücretsiz paketler, ücretsiz paketleri, ücretsiz oyunlar, ücretsiz oyunları, bedava oyunları, bedava paketleri, ücretsiz
+slots: aynı anda, birden, paralel, eş zamanlı, yuva
+around: oyun, oyunu, ayarla, yap, olsun, kullan, çalıştır, başlat, oyna, sayısını, sayısı
+status: durum, durum ne, ne çalışıyor, ne kadar kaldı, nasıl gidiyor, ne yapıyorsun, neler oluyor
+reload: kitaplığı yenile, kütüphaneyi yenile, kitaplığı yeniden yükle, kütüphaneyi yeniden yükle, oyunları yenile, kütüphaneyi güncelle
+fill: lütfen, şimdi, oyununu, oyunu, oyun, benim, bana, bir, ve, hadi, pc, bilgisayarda, hey, tamam, hemen, toplamayı
+not: değil, başlatma, durdurma, asla, sakın
+numbers: bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on, on bir, on iki
+""",
+    "ja": """
+start: 開始, 開始して, 開始する, を開始, 始めて, 始める, スタート, スタートして, 起動, 起動して, 起動する, 再生, プレイして, プレイ, 動かして, オンにして, つけて, 再開して, 再開
+stop: 停止, 停止して, 停止する, 止めて, 止める, やめて, ストップ, ストップして, 終了, 終了して, 終了する, オフにして, 消して, 閉じて, 中止, 中止して, 一時停止, 一時停止して
+open: 開いて, 開く, 見せて, 表示, 表示して, の詳細
+all: 全部, すべて, 全て, 全ゲーム, すべてのゲーム, 全てのゲーム, 全部のゲーム, みんな
+playtime: プレイ時間, 時間稼ぎ, 時間, プレイタイム, アイドル
+achievements: 実績, 実績解除, トロフィー, 実績の解除
+unlock: 解除, 解除して, 解除する
+free: 無料パッケージ, 無料ゲーム, 無料のゲーム, 無料のパッケージ, 無料
+slots: 同時に, 同時, 並行して, 並行, 一度に
+around: 本, 個, つ, ゲーム, に, を, で, して, 設定, 設定して, 変更, 変更して, 起動, 起動して, プレイ, 実行, 数, の
+status: 状態, ステータス, 今どう, 何が動いてる, 何が動いている, あとどれくらい, 進み具合, 状況, どこまで進んだ, 調子はどう
+reload: ライブラリを再読み込み, ライブラリを更新, ライブラリ再読み込み, ライブラリ更新, ゲームを再読み込み, ライブラリを再読み込みして, ライブラリを更新して
+fill: お願い, お願いします, ください, 今すぐ, ゲームの, というゲーム, ゲーム, を, は, が, の, ね, よ, で, パソコンの, pcの, ねえ, オーケー, 収集
+not: しないで, ないで, しない
+numbers: 一, 二, 三, 四, 五, 六, 七, 八, 九, 十, 十一, 十二
+""",
+    "zh-CN": """
+start: 启动, 开始, 打开游戏, 运行, 玩, 开启, 继续, 开始玩, 挂, 挂机, 开始挂
+stop: 停止, 停下, 停, 停掉, 关闭, 关掉, 结束, 暂停, 退出, 终止, 取消, 别玩
+open: 打开, 显示, 查看, 看看, 看一下
+on: 把|打开, 把|启动, 把|开启
+off: 把|关掉, 把|关闭, 把|停掉, 把|停止
+all: 全部, 所有, 所有游戏, 全部游戏, 一切, 所有的游戏, 全都, 都
+playtime: 游戏时间, 时长, 游戏时长, 挂时长, 刷时长, 时间
+achievements: 成就, 解锁成就, 奖杯, 成就解锁
+unlock: 解锁
+free: 免费包, 免费游戏, 免费礼包, 免费游戏包, 免费许可, 免费
+slots: 同时, 并行, 一起, 一次, 位置
+around: 个, 款, 游戏, 设为, 设置, 设置为, 设成, 改成, 改为, 运行, 启动, 开始, 玩, 挂, 数量, 到, 的, 把
+status: 状态, 现在怎么样, 什么在运行, 在运行什么, 还要多久, 进度, 进度如何, 情况怎么样, 怎么样了, 还有多久
+reload: 重新加载游戏库, 刷新游戏库, 更新游戏库, 重新载入游戏库, 刷新库, 重新加载库, 刷新游戏
+fill: 请, 请帮我, 帮我, 现在, 游戏, 我的, 一下, 吧, 的, 在电脑上, 电脑上, 把, 给我, 你好, 可以, 能不能, 了
+not: 不要, 别, 不
+numbers: 一, 二, 三, 四, 五, 六, 七, 八, 九, 十, 十一, 十二
+""",
+    "zh-TW": """
+start: 啟動, 開始, 打開遊戲, 執行, 玩, 開啟, 繼續, 開始玩, 掛, 掛機, 開始掛
+stop: 停止, 停下, 停, 停掉, 關閉, 關掉, 結束, 暫停, 退出, 終止, 取消, 別玩
+open: 打開, 顯示, 查看, 看看, 看一下
+on: 把|打開, 把|啟動, 把|開啟
+off: 把|關掉, 把|關閉, 把|停掉, 把|停止
+all: 全部, 所有, 所有遊戲, 全部遊戲, 一切, 所有的遊戲, 全都, 都
+playtime: 遊戲時間, 時數, 遊戲時數, 掛時數, 刷時數, 時間, 遊玩時間
+achievements: 成就, 解鎖成就, 獎盃, 成就解鎖
+unlock: 解鎖
+free: 免費包, 免費遊戲, 免費套件, 免費禮包, 免費授權, 免費
+slots: 同時, 並行, 一起, 一次, 位置
+around: 個, 款, 遊戲, 設為, 設定, 設定為, 設成, 改成, 改為, 執行, 啟動, 開始, 玩, 掛, 數量, 到, 的, 把
+status: 狀態, 現在怎麼樣, 什麼在執行, 在執行什麼, 還要多久, 進度, 進度如何, 情況怎麼樣, 怎麼樣了, 還有多久
+reload: 重新載入遊戲庫, 重新整理遊戲庫, 更新遊戲庫, 重新載入收藏庫, 重新整理收藏庫, 更新收藏庫, 重新載入遊戲
+fill: 請, 請幫我, 幫我, 現在, 遊戲, 我的, 一下, 吧, 的, 在電腦上, 電腦上, 把, 給我, 你好, 可以, 能不能, 了
+not: 不要, 別, 不
+numbers: 一, 二, 三, 四, 五, 六, 七, 八, 九, 十, 十一, 十二
+""",
+    "ko": """
+start: 시작, 시작해, 시작해 줘, 시작해줘, 시작하기, 실행, 실행해, 실행해 줘, 실행해줘, 켜, 켜 줘, 켜줘, 플레이해 줘, 플레이해줘, 플레이, 돌려 줘, 돌려줘, 계속해 줘, 계속해줘, 스타트
+stop: 중지, 중지해, 중지해 줘, 중지해줘, 정지, 정지해 줘, 정지해줘, 멈춰, 멈춰 줘, 멈춰줘, 종료, 종료해, 종료해 줘, 종료해줘, 꺼, 꺼 줘, 꺼줘, 그만, 그만해, 스톱, 중단, 중단해 줘, 중단해줘, 닫아 줘, 닫아줘, 일시정지
+open: 열어, 열어 줘, 열어줘, 보여 줘, 보여줘, 표시해 줘, 표시해줘
+all: 모두, 전부, 다, 모든 게임, 모든 것, 모든 걸, 전체, 전부 다
+playtime: 플레이 시간, 플레이시간, 플레이타임, 게임 시간, 시간 쌓기, 시간
+achievements: 도전 과제, 도전과제, 업적, 트로피, 도전 과제 해제
+unlock: 해제, 해제해 줘, 해제해줘, 달성해 줘
+free: 무료 패키지, 무료 게임, 무료 라이선스, 무료
+slots: 동시에, 동시, 한꺼번에, 한 번에, 병렬로, 병렬, 자리
+around: 개, 게임, 를, 을, 로, 으로, 의, 씩, 설정, 설정해 줘, 설정해줘, 바꿔 줘, 바꿔줘, 실행, 실행해 줘, 실행해줘, 돌려 줘, 돌려줘, 해 줘, 해줘, 플레이, 수
+status: 상태, 지금 어때, 뭐가 실행 중이야, 뭐가 돌아가, 얼마나 남았어, 진행 상황, 어떻게 돼 가, 현황
+reload: 라이브러리 새로 고침, 라이브러리 새로고침, 라이브러리 다시 불러오기, 라이브러리 다시 불러와, 라이브러리 새로고침해 줘, 라이브러리 새로고침해줘, 라이브러리 업데이트
+fill: 제발, 지금, 게임, 이 게임, 내, 좀, 를, 을, 은, 는, 이, 가, 의, 컴퓨터에서, pc에서, 저기, 오케이, 바로, 모으기
+not: 하지 마, 하지마, 말고
+numbers: 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열, 열하나, 열둘
+""",
+    "ar": """
+start: ابدأ, ابدا, شغل, شغّل, تشغيل, بدء, العب, افتح لعبة, تابع, استأنف, فعل, فعّل, ابدأ تشغيل, قم بتشغيل
+stop: أوقف, اوقف, توقف, إيقاف, وقف, أنه, أنهِ, إنهاء, أغلق, اغلق, إغلاق, عطل, عطّل, أوقف تشغيل, قم بإيقاف, ستوب, إيقاف مؤقت
+open: افتح, اعرض, أظهر, أرني, عرض, تفاصيل
+all: كل شيء, كل شي, الكل, جميع الألعاب, كل الألعاب, كلها, جميعها
+playtime: وقت اللعب, الساعات, ساعات اللعب, جمع الساعات, الوقت
+achievements: الإنجازات, إنجازات, الجوائز, فتح الإنجازات, الانجازات
+unlock: افتح, فتح
+free: الحزم المجانية, الألعاب المجانية, حزم مجانية, ألعاب مجانية, التراخيص المجانية, المجانية
+slots: في وقت واحد, في نفس الوقت, معا, معًا, بالتوازي, دفعة واحدة, خانات
+around: ألعاب, لعبة, الألعاب, اضبط, اجعل, على, إلى, شغل, استخدم, عدد
+status: الحالة, ما الحالة, ماذا يعمل الآن, ما الذي يعمل, كم بقي, كم تبقى, كيف الوضع, ما الوضع, كيف الحال
+reload: أعد تحميل المكتبة, حدث المكتبة, تحديث المكتبة, إعادة تحميل المكتبة, أعد تحميل الألعاب
+fill: من فضلك, لو سمحت, رجاء, الآن, لعبة, اللعبة, لي, هل يمكنك, و, على الحاسوب, على الكمبيوتر, الحاسوب, يا, حسنا, جمع
+not: لا, ليس, عدم
+numbers: واحد, اثنان, ثلاث, أربع, خمس, ست, سبع, ثماني, تسع, عشر, أحد عشر, اثنا عشر
+""",
+    "hi": """
+start: शुरू करो, शुरू करें, शुरू कर दो, शुरू, चालू करो, चालू करें, चालू कर दो, चालू, चलाओ, चलाएँ, चलाएं, चला दो, खेलो, स्टार्ट करो, स्टार्ट करें, स्टार्ट, प्ले करो, जारी रखो
+stop: रोको, रोकें, रोक दो, बंद करो, बंद करें, बंद कर दो, बंद, खत्म करो, खत्म करें, समाप्त करो, स्टॉप, स्टॉप करो, रुको, पॉज़ करो
+open: खोलो, खोलें, दिखाओ, दिखाएँ, दिखाएं, मुझे दिखाओ
+all: सब कुछ, सब, सभी, सभी गेम, सारे गेम, सब गेम, सारा, पूरा
+playtime: खेल का समय, खेलने का समय, प्लेटाइम, प्ले टाइम, घंटे, समय, घंटे जमा करना
+achievements: उपलब्धियाँ, उपलब्धियां, उपलब्धि, अचीवमेंट, अचीवमेंट्स, ट्रॉफी
+unlock: अनलॉक करो, अनलॉक करें, अनलॉक
+free: मुफ़्त पैकेज, मुफ्त पैकेज, फ्री पैकेज, मुफ़्त गेम, मुफ्त गेम, फ्री गेम, मुफ़्त, मुफ्त
+slots: एक साथ, साथ में, साथ साथ, समानांतर, स्लॉट
+around: गेम, खेल, को, पर, सेट करो, सेट करें, रखो, करो, करें, चलाओ, चलाएँ, चलाएं, की संख्या
+status: स्थिति, स्टेटस, क्या चल रहा है, कितना समय बाकी है, कितना बाकी है, कैसा चल रहा है, क्या हाल है
+reload: लाइब्रेरी फिर से लोड करो, लाइब्रेरी फिर से लोड करें, लाइब्रेरी रीलोड करो, लाइब्रेरी रीफ्रेश करो, लाइब्रेरी अपडेट करो, लाइब्रेरी अपडेट करें
+fill: कृपया, प्लीज़, प्लीज, अभी, गेम, खेल, मेरा, मेरे, मेरी, को, का, की, के, ज़रा, जरा, और, पीसी पर, कंप्यूटर पर, अरे, ठीक है, जमा करना
+not: मत, नहीं, ना
+numbers: एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस, ग्यारह, बारह
+""",
+}
+
+
+def _read(block: str) -> dict[str, tuple[str, ...]]:
+    lines = (line.partition(":") for line in block.strip().split("\n"))
+    return {name: tuple(p.strip() for p in phrases.split(",") if p.strip()) for name, _colon, phrases in lines}
+
+
+WORDS = {lang: _read(block) for lang, block in _BLOCKS.items()}
+LANGS = tuple(WORDS)
+
+
+def language(code: str) -> str:
+    """The table for what a phone calls its language: ``de-DE``, ``pt``, ``zh-Hant-HK``."""
+    code = (code or "").replace("_", "-").lower()
+    if code.startswith("zh"):
+        return "zh-TW" if any(x in code.split("-") for x in ("tw", "hk", "mo", "hant")) else "zh-CN"
+    short = code.split("-")[0]
+    return "pt-BR" if short == "pt" else short if short in WORDS else "en"

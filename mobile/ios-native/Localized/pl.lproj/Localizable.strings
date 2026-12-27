@@ -37,3 +37,8 @@
 "in_name_text" = "Przejmuje nazwę tego urządzenia z poprzedniej czynności, aby komputer nie pokazywał tylko „iPhone”.";
 "in_name_is" = "Nazwa";
 "in_name_sum ${name}" = "Nazwij to urządzenie ${name}";
+"in_voice" = "Polecenie głosowe";
+"in_voice_text" = "Powiedz lub wpisz, co ma zrobić komputer, na przykład „Uruchom Portal 2”. Przed wykonaniem pada pytanie.";
+"in_voice_say" = "Polecenie";
+"in_voice_ask" = "Co ma zrobić komputer?";
+"in_voice_no" = "Nie rozumiem „${part}”.";

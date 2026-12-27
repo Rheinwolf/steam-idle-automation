@@ -108,6 +108,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Alles komt echt aan:** bij “Alles” kon het logboek na een paar duizend regels stoppen, omdat één enkel verloren antwoord het hele laden beëindigde. Via mobiele data, een VPN of je Cloudflare-postbus gebeurt dat snel. Nu vraagt de app vanzelf opnieuw en gaat ze op precies dezelfde regel verder, zonder gaten en zonder dubbele regels.
 - **Het past zich aan de verbinding aan:** de stukken groeien bij een snelle verbinding en krimpen bij een slechte. Blijft de verbinding langer weg, dan blijft alles wat al geladen is staan, en gaat het vanzelf verder zodra ze terug is, of met “Verder laden”. Alleen de telefoon-app moet hiervoor nieuw zijn.
 
+## Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app (3.1.1)
+
+- **Zeggen of typen:** een microfoonknop in het overzicht opent de pagina. “Start Portal 2”, “Stop alles” en “12 spellen tegelijk” werken, en de pc vindt het spel ook als de naam maar half is verstaan.
+- **Eerst tonen, dan uitvoeren:** je ziet wat er is gehoord en wat de pc zou doen, en pas jouw tik voert het uit. Als je wilt gebeurt het na 3 seconden of wordt alleen bij twijfel gevraagd. Prestaties ontgrendelen vraagt altijd een eigen tik.
+- **Geen nieuwe dienst, geen kosten:** de spraakherkenning van de telefoon luistert, je pc begrijpt de zin, in 17 talen. De Android-app krijgt geen toegang tot de microfoon; de iPhone vraagt het één keer.
+- **iPhone: ook met Siri en Opdrachten:** “Opdracht voor GAMING-PC” vraagt om de zin, herhaalt wat is begrepen en voert het dan uit.
+
 ## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (2.5.0)
 
 - **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.

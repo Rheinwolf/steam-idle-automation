@@ -502,6 +502,7 @@ steam-idle serve playtime
 | 3.0.8 | Calculateur de rattrapage pour le classement du temps de jeu d'un jeu | ✅ |
 | 3.0.9 | Ce que l'idle coûte en électricité | ✅ |
 | 3.1.0 | Android : un widget pour l'écran d'accueil | ✅ |
+| 3.1.1 | Dites à votre PC quoi faire : commandes vocales dans l'app mobile | ✅ |
 
 ## Communauté
 

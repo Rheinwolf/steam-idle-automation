@@ -2,6 +2,7 @@ package io.github.rheinwolf.steamidle.remote.core
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 
 /** Settings of this app. A value nobody knows falls back to the recommended one. */
 data class Prefs(
@@ -62,6 +63,8 @@ data class Prefs(
     val updateBack: String = "stay",
     /** what the PC calls this phone (v2.8.7): the `model` ([nameMaker]: with its maker), the name of the `system` or an `own` one */
     val nameFrom: String = "model", val nameOwn: String = "", val nameMaker: Boolean = false,
+    /** voice commands (v3.1.1): see [Voice.asks]; [voiceLang] is `app` or one of [Voice.languages]; [voiceLocal] keeps the voice on the phone if it can */
+    val voiceButton: Boolean = true, val voiceAsk: String = "always", val voiceLang: String = "app", val voiceAuto: Boolean = true, val voiceLocal: Boolean = false,
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -73,11 +76,12 @@ data class Prefs(
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
         .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
-        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted()))
+        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted())).put("chatSyncKnown", JSONArray(topics.sorted()))
         .put("netSeen", JSONObject(netSeen)).put("partySeen", JSONObject(partySeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
+        .put("voiceButton", voiceButton).put("voiceAsk", voiceAsk).put("voiceLang", voiceLang).put("voiceAuto", voiceAuto).put("voiceLocal", voiceLocal)
 
     /** The settings as they travel to the other devices, see [Circle]. */
     fun shared(): Map<String, String> = common.associate { it.name to it.get(this) }
@@ -165,10 +169,21 @@ data class Prefs(
                 flag("update_told", { it.updateTellAfter }) { copy(updateTellAfter = it) },
                 pick("update_back", Back.choices, { it.updateBack }) { copy(updateBack = it) },
                 flag("app_maker", { it.nameMaker }) { copy(nameMaker = it) },
+                flag("voice_button", { it.voiceButton }) { copy(voiceButton = it) },
+                pick("voice_ask", Voice.asks, { it.voiceAsk }) { copy(voiceAsk = it) },
+                Common("voice_lang", { it.voiceLang.lowercase(Locale.ROOT) }) { p, text -> (Voice.languages.keys + "app").firstOrNull { it.lowercase(Locale.ROOT) == text }?.let { p.copy(voiceLang = it) } }, // no capitals on the way
+                flag("voice_auto", { it.voiceAuto }) { copy(voiceAuto = it) },
+                flag("voice_local", { it.voiceLocal }) { copy(voiceLocal = it) },
             )
         }
         /** What stands before the underscore, in the order of the settings. */
-        val topics = linkedSetOf("note", "line", "road", "log", "ping", "net", "news", "update", "app")
+        val topics = linkedSetOf("note", "line", "road", "log", "ping", "net", "news", "update", "app", "voice")
+        /** Who shares everything also shares a topic that came with an update; before v3.1.1 nobody noted which ones there were. */
+        private fun more(j: JSONObject): Set<String> {
+            val chosen = topics.intersect(j.strings("chatSyncMore").toSet())
+            val known = if (j.has("chatSyncKnown")) j.strings("chatSyncKnown").toSet() else topics - "voice"
+            return if (chosen.containsAll(topics.intersect(known))) chosen + (topics - known) else chosen
+        }
         val roadChoices = listOf(5, 15, 30, 60)
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
@@ -210,13 +225,15 @@ data class Prefs(
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
                 chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()) else chatShared,
-                chatSyncMore = if (j.has("chatSyncMore")) topics.intersect(j.strings("chatSyncMore").toSet()) else topics,
+                chatSyncMore = if (j.has("chatSyncMore")) more(j) else topics,
                 netSeen = numbers(j, "netSeen"), partySeen = numbers(j, "partySeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
                 updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
                 updateBack = one(j.text("updateBack"), Back.choices, "stay"),
                 nameFrom = one(j.text("nameFrom"), ThisPhone.ways, "model"), nameOwn = ThisPhone.clean(j.text("nameOwn")), nameMaker = j.optBoolean("nameMaker"),
+                voiceButton = j.optBoolean("voiceButton", true), voiceAsk = one(j.text("voiceAsk"), Voice.asks, "always"), voiceLang = one(j.text("voiceLang"), Voice.languages.keys, "app"),
+                voiceAuto = j.optBoolean("voiceAuto", true), voiceLocal = j.optBoolean("voiceLocal"),
             )
         }
     }

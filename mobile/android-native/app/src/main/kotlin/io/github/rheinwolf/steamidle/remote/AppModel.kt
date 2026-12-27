@@ -31,6 +31,9 @@ import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Heard
+import io.github.rheinwolf.steamidle.remote.core.Order
+import io.github.rheinwolf.steamidle.remote.core.Voice
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
 import io.github.rheinwolf.steamidle.remote.core.PingLog
@@ -200,6 +203,7 @@ class AppModel(
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
         placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
+        forget(); voiceHints = emptyList()
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
@@ -441,12 +445,38 @@ class AppModel(
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
+    // ---- voice commands (v3.1.1) ----
+    /** The PC understands sentences, and this phone may do more than look. */
+    val voiceOn get() = has("voice") && can("game_toggle")
+    var heard by mutableStateOf<Heard?>(null); private set
+    var understanding by mutableStateOf(false); private set
+    var voiceHints by mutableStateOf<List<String>>(emptyList()); private set
+    private var voiceJob: Job? = null
+
+    suspend fun loadVoiceHints() { if (voiceHints.isEmpty()) ask { it.voiceHints() }?.let { voiceHints = it } }
+
+    /** Asks the PC what the [text] means. Nothing happens on the PC before [obey]. */
+    fun understand(text: String) {
+        forget()
+        if (text.isBlank()) return
+        understanding = true
+        voiceJob = viewModelScope.launch {
+            heard = ask { it.voice(text.trim().take(200), Voice.language(prefs)) }
+            understanding = false
+            if (heard == null && message == null) message = t("err_offline")
+        }
+    }
+
+    fun forget() { voiceJob?.cancel(); heard = null; understanding = false }
+
+    fun obey(order: Order) { forget(); act(order.action, order.extra, order.title) }
+
     // ---- commands ----
-    suspend fun command(name: String, extra: Map<String, Any> = emptyMap(), quiet: Boolean = false): Boolean {
+    suspend fun command(name: String, extra: Map<String, Any> = emptyMap(), quiet: Boolean = false, title: String = ""): Boolean {
         val pc = current ?: return false
         return try {
             val said = api(pc).action(name, extra)
-            if (!quiet) message = said.ifEmpty { t("sent") }
+            if (!quiet) message = listOf(title, said.ifEmpty { t("sent") }).filter { it.isNotEmpty() }.joinToString(": ")
             true
         } catch (e: ApiError) { sorry(e); false }
     }
@@ -480,9 +510,9 @@ class AppModel(
         else viewModelScope.launch { command("boom_cancel", mapOf("token" to key.token), quiet = true) }
     }
 
-    fun act(name: String, extra: Map<String, Any> = emptyMap()) {
+    fun act(name: String, extra: Map<String, Any> = emptyMap(), title: String = "") {
         viewModelScope.launch {
-            command(name, extra)
+            command(name, extra, title = title)
             delay(600) // by then the PC shows it
             refresh()
             if (items.isNotEmpty()) load(0)

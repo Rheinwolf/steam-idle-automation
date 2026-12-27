@@ -688,6 +688,54 @@ pcset_range	From %1$s to %2$s
 pcset_save	Save
 pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
+vo_title	Voice command
+vo_say	Say what the PC should do
+vo_examples	For example
+vo_ex_start	Start %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop everything
+vo_ex_part	Start playtime
+vo_ex_slots	12 games at once
+vo_ex_open	Show %1$s
+vo_ex_status	How much longer?
+vo_speak	Speak
+vo_again	Speak again
+vo_type	Or type it
+vo_heard	Heard
+vo_listening	I am listening …
+vo_slots	Games at once: %1$s
+vo_open	Show %1$s
+vo_unknown	I did not understand that.
+vo_else	Or did you mean
+vo_running	Is already running.
+vo_idle	Is not running right now.
+vo_excluded	This game is excluded. It will not start until you allow it again on the PC.
+vo_go	Do it
+vo_in	Runs in %1$s s
+vo_none	This phone has no speech recognition. You can type the command instead.
+vo_nothing	I heard nothing. Please try again.
+vo_denied	The app may not use the microphone or the speech recognition. You can allow both in the settings of the iPhone, or type the command.
+vo_button	Microphone button on the overview
+vo_ask	Before a command runs
+vo_ask_always	Always ask
+vo_ask_soon	Wait 3 seconds, then run
+vo_ask_unsure	Only ask when unsure
+vo_ask_hint	Unlocking achievements always asks, because it cannot be undone.
+vo_auto	Listen at once when the page opens
+vo_lang	Language you speak
+vo_lang_app	Like the app
+vo_local	Recognise on the phone if possible
+vo_local_hint	Then your voice stays on the phone. It may understand a little less, and the language has to be downloaded there.
+vo_privacy	The speech recognition of your phone does the listening. This app has no access to the microphone: it only gets the text and sends it to your PC.
+vo_privacy_ios	Apple's speech recognition turns your voice into text, on the iPhone or at Apple. This app keeps no recording and only sends the text to your PC.
+vo_mic	The app listens while you say a command for your PC. It keeps no recording.
+vo_speech	Your spoken command becomes text, so that your PC can understand it.
+in_voice	Voice command
+in_voice_text	Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs.
+in_voice_say	Command
+in_voice_ask	What should the PC do?
+in_voice_no	I did not understand “%1$s”.
+say_voice	Command for %1$s
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin

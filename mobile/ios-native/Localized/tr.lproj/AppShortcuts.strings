@@ -7,3 +7,4 @@
 "Stop everything with ${applicationName}" = "${applicationName} ile her şeyi durdur";
 "Stop ${applicationName}" = "${applicationName} durdur";
 "Open a game in ${applicationName}" = "${applicationName} içinde bir oyun aç";
+"Command for ${applicationName}" = "${applicationName} için komut";

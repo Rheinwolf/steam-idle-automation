@@ -37,3 +37,8 @@
 "in_name_text" = "Takes the name of this device from the action before it, so that the PC does not only show \"iPhone\".";
 "in_name_is" = "Name";
 "in_name_sum ${name}" = "Name this device ${name}";
+"in_voice" = "Voice command";
+"in_voice_text" = "Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs.";
+"in_voice_say" = "Command";
+"in_voice_ask" = "What should the PC do?";
+"in_voice_no" = "I did not understand “${part}”.";

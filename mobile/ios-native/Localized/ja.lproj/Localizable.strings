@@ -37,3 +37,8 @@
 "in_name_text" = "前のアクションからこのデバイスの名前を受け取り、PCに「iPhone」とだけ表示されないようにします。";
 "in_name_is" = "名前";
 "in_name_sum ${name}" = "このデバイスを${name}と呼ぶ";
+"in_voice" = "音声コマンド";
+"in_voice_text" = "PCにしてほしいことを話すか入力します。例：「Portal 2を開始して」。実行前に確認します。";
+"in_voice_say" = "コマンド";
+"in_voice_ask" = "PCに何をさせますか？";
+"in_voice_no" = "「${part}」はわかりませんでした。";

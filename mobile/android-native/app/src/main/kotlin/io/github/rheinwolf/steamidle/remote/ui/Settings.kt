@@ -154,6 +154,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 switch(t("name_maker"), p.nameMaker, if (named) t("name_maker_off") else ThisPhone.full) { put(p.copy(nameMaker = it)) }
             }
         }
+        item { VoiceSettings(p, ::put) }
         if (m.pcs.size > 1 && p.overview) item {
             Rows(t("shown_title")) {
                 note(t("shown_hint"))

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.1] – 2026-12-27
+
+### Novità – Di' al tuo PC cosa fare: comandi vocali nell'app del telefono
+- **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
+- **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 17 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
+
 ## [3.1.0] – 2026-12-27
 
 ### Novità – Android: un widget per la schermata iniziale

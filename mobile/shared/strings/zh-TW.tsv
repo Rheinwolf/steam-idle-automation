@@ -688,6 +688,54 @@ pcset_range	%1$s 到 %2$s
 pcset_save	儲存
 pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
+vo_title	語音指令
+vo_say	說出電腦要做什麼
+vo_examples	例如
+vo_ex_start	啟動%1$s
+vo_ex_stop	停止%1$s
+vo_ex_all	全部停止
+vo_ex_part	開始遊戲時間
+vo_ex_slots	同時12個遊戲
+vo_ex_open	查看%1$s
+vo_ex_status	還要多久
+vo_speak	說話
+vo_again	再說一次
+vo_type	或者輸入
+vo_heard	聽到的內容
+vo_listening	正在聆聽……
+vo_slots	同時執行的遊戲：%1$s
+vo_open	查看%1$s
+vo_unknown	沒有聽懂。
+vo_else	或者你是想說
+vo_running	已經在執行。
+vo_idle	現在沒有執行。
+vo_excluded	這個遊戲已被排除。在電腦上重新允許後才會啟動。
+vo_go	執行
+vo_in	%1$s 秒後執行
+vo_none	這支手機沒有語音辨識。你可以輸入指令。
+vo_nothing	什麼也沒聽到。請再試一次。
+vo_denied	應用程式不能使用麥克風或語音辨識。你可以在 iPhone 設定中允許這兩項，或者輸入指令。
+vo_button	在總覽中顯示麥克風按鈕
+vo_ask	執行指令之前
+vo_ask_always	一律詢問
+vo_ask_soon	等待 3 秒後執行
+vo_ask_unsure	不確定時才詢問
+vo_ask_hint	解鎖成就無法復原，所以一律會詢問。
+vo_auto	開啟後立即聆聽
+vo_lang	你說的語言
+vo_lang_app	與應用程式相同
+vo_local	盡量在手機上辨識
+vo_local_hint	這樣你的聲音會留在手機上。辨識可能稍差一些，而且需要先下載該語言。
+vo_privacy	負責聆聽的是手機內建的語音辨識。這個應用程式無法使用麥克風，只會收到文字並傳送到你的電腦。
+vo_privacy_ios	Apple 的語音辨識會在 iPhone 上或在 Apple 把你的聲音變成文字。這個應用程式不保存錄音，只把文字傳送到你的電腦。
+vo_mic	在你對電腦說指令時，應用程式會聆聽。不保存錄音。
+vo_speech	你說的指令會變成文字，讓電腦能夠理解。
+in_voice	語音指令
+in_voice_text	說出或輸入電腦要做什麼，例如「啟動Portal 2」。執行前會先詢問。
+in_voice_say	指令
+in_voice_ask	電腦要做什麼？
+in_voice_no	沒有聽懂「%1$s」。
+say_voice	給%1$s的指令
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員

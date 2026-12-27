@@ -688,6 +688,54 @@ pcset_range	De %1$s a %2$s
 pcset_save	Salvar
 pcset_sure	Mudar
 pcset_many	Há mais. Acrescente uma palavra à busca.
+vo_title	Comando de voz
+vo_say	Diga o que o PC deve fazer
+vo_examples	Por exemplo
+vo_ex_start	Inicie %1$s
+vo_ex_stop	Pare %1$s
+vo_ex_all	Pare tudo
+vo_ex_part	Inicie o tempo de jogo
+vo_ex_slots	12 jogos ao mesmo tempo
+vo_ex_open	Mostre %1$s
+vo_ex_status	Quanto falta?
+vo_speak	Falar
+vo_again	Falar de novo
+vo_type	Ou digite
+vo_heard	Ouvi
+vo_listening	Estou ouvindo …
+vo_slots	Jogos ao mesmo tempo: %1$s
+vo_open	Mostrar %1$s
+vo_unknown	Não entendi.
+vo_else	Ou você quis dizer
+vo_running	Já está rodando.
+vo_idle	Não está rodando agora.
+vo_excluded	Este jogo está excluído. Ele só inicia quando você permitir de novo no PC.
+vo_go	Executar
+vo_in	Executa em %1$s s
+vo_none	Este celular não tem reconhecimento de voz. Você pode digitar o comando.
+vo_nothing	Não ouvi nada. Tente de novo.
+vo_denied	O app não pode usar o microfone ou o reconhecimento de voz. Você pode permitir os dois nos ajustes do iPhone ou digitar o comando.
+vo_button	Botão de microfone na visão geral
+vo_ask	Antes de executar um comando
+vo_ask_always	Sempre perguntar
+vo_ask_soon	Esperar 3 segundos e executar
+vo_ask_unsure	Perguntar só em caso de dúvida
+vo_ask_hint	Ao desbloquear conquistas, sempre pergunta, porque não dá para desfazer.
+vo_auto	Ouvir assim que abrir
+vo_lang	Idioma que você fala
+vo_lang_app	Como o app
+vo_local	Reconhecer no celular se possível
+vo_local_hint	Assim sua voz fica no celular. Ele pode entender um pouco menos, e o idioma precisa estar baixado nele.
+vo_privacy	Quem ouve é o reconhecimento de voz do seu celular. Este app não tem acesso ao microfone: recebe só o texto e o envia ao seu PC.
+vo_privacy_ios	O reconhecimento de voz da Apple transforma sua voz em texto, no iPhone ou na Apple. Este app não guarda gravação e envia só o texto ao seu PC.
+vo_mic	O app ouve enquanto você diz um comando para o seu PC. Ele não guarda gravação.
+vo_speech	Seu comando falado vira texto para que o seu PC o entenda.
+in_voice	Comando de voz
+in_voice_text	Diga ou digite o que o PC deve fazer, por exemplo “Inicie Portal 2”. Ele pergunta antes de executar.
+in_voice_say	Comando
+in_voice_ask	O que o PC deve fazer?
+in_voice_no	Não entendi “%1$s”.
+say_voice	Comando para %1$s
 fleet_role_read	Só ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

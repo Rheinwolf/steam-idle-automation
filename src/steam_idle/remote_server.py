@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls
+from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls, voice
 from . import phones as ph
 
 API_VERSION = 1
@@ -48,6 +48,7 @@ CAPABILITIES = (
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
     "action:ladder_ask",
+    "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
 )
 EVENT_POLL_SECONDS = 5.0
@@ -878,6 +879,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 appid = _int(q("appid"), 0)
                 found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
                 self._json(200 if found is not None else 404, found or {"error": "unknown game"})
+            elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
+                self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v3.1.1: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
                 self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
             elif method == "GET" and endpoint == "steam_login" and hasattr(bridge, "remote_steam_login"):
@@ -1017,6 +1020,8 @@ class UiThreadBridge:
     def remote_action(self, action: str, body: dict) -> dict:
         if action == "boom_stop" and hasattr(self.inner, "boom_action"):
             return self.inner.boom_action(action, body)     # any thread: must work while the engine gasps for air
+        if action == "stop_all" and getattr(self.inner, "boom_phase", ""):
+            self.inner.boom_stop("stopped")     # type: ignore[attr-defined]    # the same; the rest follows on its turn
         return self._call(lambda: self.inner.remote_action(action, body))
 
     def remote_push(self, encrypted: bool) -> dict:
@@ -1065,6 +1070,9 @@ class UiThreadBridge:
 
     def remote_achievements(self, appid: int) -> Optional[dict]:
         return remote_details.achievements(self._snapshot(appid), appid)
+
+    def remote_voice(self, heard: str, lang: str) -> dict:
+        return voice.answer(self._snapshot(), heard, lang)
 
     def remote_steam_login(self, encrypted: bool) -> dict:
         return self._call(lambda: self.inner.remote_steam_login(encrypted))

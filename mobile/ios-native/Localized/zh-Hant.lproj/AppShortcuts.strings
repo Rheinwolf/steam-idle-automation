@@ -7,3 +7,4 @@
 "Stop everything with ${applicationName}" = "用${applicationName}全部停止";
 "Stop ${applicationName}" = "停止${applicationName}";
 "Open a game in ${applicationName}" = "在${applicationName}中打開遊戲";
+"Command for ${applicationName}" = "給${applicationName}的指令";

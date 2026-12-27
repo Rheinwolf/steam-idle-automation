@@ -239,6 +239,13 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
+    /// What the PC makes of a spoken sentence (v3.1.1). It only answers, nothing happens yet.
+    func voice(_ text: String, _ lang: String) async throws -> Heard {
+        Heard(try await call("GET", "voice?q=\(text.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")&lang=\(lang)"))
+    }
+    /// Names of games, so that the speech recognition expects them.
+    func voiceHints() async throws -> [String] { try await call("GET", "voice")["hints"] as? [String] ?? [] }
+
     // MARK: - the settings of the program (v2.9.8), in the language of this phone
 
     private func options(_ name: String = "", _ value: String = "") async throws -> JSON {

@@ -688,6 +688,54 @@ pcset_range	De %1$s à %2$s
 pcset_save	Enregistrer
 pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
+vo_title	Commande vocale
+vo_say	Dis ce que le PC doit faire
+vo_examples	Par exemple
+vo_ex_start	Lance %1$s
+vo_ex_stop	Arrête %1$s
+vo_ex_all	Arrête tout
+vo_ex_part	Lance le temps de jeu
+vo_ex_slots	12 jeux en même temps
+vo_ex_open	Montre-moi %1$s
+vo_ex_status	Combien de temps encore ?
+vo_speak	Parler
+vo_again	Parler à nouveau
+vo_type	Ou écris-la
+vo_heard	Entendu
+vo_listening	J'écoute …
+vo_slots	Jeux en même temps : %1$s
+vo_open	Afficher %1$s
+vo_unknown	Je n'ai pas compris.
+vo_else	Ou voulais-tu dire
+vo_running	Tourne déjà.
+vo_idle	Ne tourne pas en ce moment.
+vo_excluded	Ce jeu est exclu. Il ne démarrera que si tu l'autorises à nouveau sur le PC.
+vo_go	Exécuter
+vo_in	Exécution dans %1$s s
+vo_none	Ce téléphone n'a pas de reconnaissance vocale. Tu peux écrire la commande.
+vo_nothing	Je n'ai rien entendu. Réessaie.
+vo_denied	L'app n'a pas accès au micro ou à la reconnaissance vocale. Tu peux autoriser les deux dans les réglages de l'iPhone, ou écrire la commande.
+vo_button	Bouton micro dans l'aperçu
+vo_ask	Avant d'exécuter une commande
+vo_ask_always	Toujours demander
+vo_ask_soon	Attendre 3 secondes, puis exécuter
+vo_ask_unsure	Demander seulement en cas de doute
+vo_ask_hint	Le déblocage des succès demande toujours, car il est irréversible.
+vo_auto	Écouter dès l'ouverture
+vo_lang	Langue que tu parles
+vo_lang_app	Comme l'app
+vo_local	Reconnaître sur le téléphone si possible
+vo_local_hint	Ta voix reste alors sur le téléphone. Il comprend peut-être un peu moins bien, et la langue doit y être téléchargée.
+vo_privacy	C'est la reconnaissance vocale de ton téléphone qui écoute. Cette app n'a pas accès au micro : elle reçoit seulement le texte et l'envoie à ton PC.
+vo_privacy_ios	La reconnaissance vocale d'Apple transforme ta voix en texte, sur l'iPhone ou chez Apple. Cette app ne garde aucun enregistrement et envoie seulement le texte à ton PC.
+vo_mic	L'app écoute pendant que tu dis une commande pour ton PC. Elle ne garde aucun enregistrement.
+vo_speech	Ta commande parlée devient du texte pour que ton PC la comprenne.
+in_voice	Commande vocale
+in_voice_text	Dis ou écris ce que le PC doit faire, par exemple « Lance Portal 2 ». Une confirmation est demandée avant.
+in_voice_say	Commande
+in_voice_ask	Que doit faire le PC ?
+in_voice_no	Je n'ai pas compris « %1$s ».
+say_voice	Commande pour %1$s
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin

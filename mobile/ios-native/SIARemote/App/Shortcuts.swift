@@ -58,6 +58,32 @@ struct SetSlots: AppIntent {
     }
 }
 
+/// A sentence for the PC (v3.1.1): Siri asks for it, says what the PC understood and waits for a yes, like the page in the app.
+struct SayCommand: AppIntent {
+    static let title = LocalizedStringResource("in_voice", defaultValue: "Voice command")
+    static let description = IntentDescription(LocalizedStringResource("in_voice_text", defaultValue: "Say or type what the PC should do, for example “Start Portal 2”. It asks before it runs."))
+    @Parameter(title: LocalizedStringResource("in_voice_say", defaultValue: "Command"),
+               requestValueDialog: IntentDialog(LocalizedStringResource("in_voice_ask", defaultValue: "What should the PC do?"))) var command: String
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let heard = try await Remote.voice(command), (pc, status) = try await Remote.status()
+        guard let order = heard.order(status) else {
+            return .result(dialog: "\(heard.kind == "status" ? Voice.sentence(pc.name, status) : t("in_voice_no", command))")
+        }
+        if !order.note.isEmpty { return .result(dialog: "\(order.title): \(order.note)") }
+        if order.action.isEmpty { // the page of a game: here its number is enough
+            let game = try await Remote.games("\(order.game?.appid ?? 0)").first { $0.appid == order.game?.appid }
+            return .result(dialog: "\(game.map { "\($0.name): \(GameEntity($0).percent) %" } ?? order.title)")
+        }
+        let prefs = Store.shared.loadPrefs()
+        if Voice.wait(prefs, heard, order) != 0 {
+            try await requestConfirmation(result: .result(dialog: "\(order.careful ? "\(order.title). \(t("ach_confirm_text"))" : "\(order.title)?")"))
+        }
+        let answer = try await Remote.send(order.action, order.extra)
+        return .result(dialog: "\(answer.isEmpty ? t("sent") : answer)")
+    }
+}
+
 /// Brings the name from Settings into the app (v2.7.3): Apple tells it to the Shortcuts app, but not to other apps.
 struct NamePhone: AppIntent {
     static let title = LocalizedStringResource("in_name", defaultValue: "Set the name of this device")
@@ -126,6 +152,8 @@ struct Phrases: AppShortcutsProvider {
                     shortTitle: LocalizedStringResource("in_stop_playtime", defaultValue: "Stop playtime"), systemImageName: "pause.fill")
         AppShortcut(intent: StopEverything(), phrases: ["Stop everything with \(.applicationName)", "Stop \(.applicationName)"],
                     shortTitle: LocalizedStringResource("in_stop_all", defaultValue: "Stop everything"), systemImageName: "stop.fill")
+        AppShortcut(intent: SayCommand(), phrases: ["Command for \(.applicationName)"],
+                    shortTitle: LocalizedStringResource("in_voice", defaultValue: "Voice command"), systemImageName: "mic.fill")
         AppShortcut(intent: OpenGame(), phrases: ["Open a game in \(.applicationName)"],
                     shortTitle: LocalizedStringResource("in_open_game", defaultValue: "Open game"), systemImageName: "gamecontroller.fill")
     }

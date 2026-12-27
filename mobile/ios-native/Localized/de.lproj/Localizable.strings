@@ -37,3 +37,8 @@
 "in_name_text" = "Übernimmt den Namen dieses Geräts aus der Aktion davor, damit am PC nicht nur „iPhone“ steht.";
 "in_name_is" = "Name";
 "in_name_sum ${name}" = "Dieses Gerät ${name} nennen";
+"in_voice" = "Sprachbefehl";
+"in_voice_text" = "Sag oder tippe, was der PC tun soll, zum Beispiel „Starte Portal 2“. Vor dem Ausführen wird gefragt.";
+"in_voice_say" = "Befehl";
+"in_voice_ask" = "Was soll der PC tun?";
+"in_voice_no" = "„${part}“ habe ich nicht verstanden.";

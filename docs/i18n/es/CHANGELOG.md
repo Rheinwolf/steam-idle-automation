@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.1.1] – 2026-12-27
+
+### Nuevo – Dile a tu PC qué hacer: comandos de voz en la app del móvil
+- **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. «Inicia Portal 2», «Detén todo» y «12 juegos a la vez» funcionan, y el PC encuentra el juego aunque el nombre se haya entendido a medias.
+- **Primero se muestra, luego se ejecuta:** ves lo que se ha oído y lo que haría el PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.
+- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 17 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
+- **iPhone: también con Siri y Atajos:** «Comando para GAMING-PC» pide la frase, repite lo que ha entendido y luego lo hace.
+
 ## [3.1.0] – 2026-12-27
 
 ### Nuevo – Android: un widget para la pantalla de inicio

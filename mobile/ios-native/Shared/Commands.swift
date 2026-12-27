@@ -78,6 +78,11 @@ enum Remote {
         for part in [Part.playtime, .achievements, .free] where part.running(s) { try await turn(part, on: false) }
     }
 
+    /// What the PC makes of a sentence (v3.1.1); an older PC does not know the question.
+    static func voice(_ text: String) async throws -> Heard {
+        do { return try await api(pc()).voice(String(text.prefix(200)), Voice.language(Store.shared.loadPrefs())) } catch { throw plain(error) }
+    }
+
     static func games(_ query: String, limit: Int = 30) async throws -> [Game] {
         do { return try await api(pc()).games(.playtime, filter: "all", query: query, offset: 0, limit: limit).items } catch { throw plain(error) }
     }

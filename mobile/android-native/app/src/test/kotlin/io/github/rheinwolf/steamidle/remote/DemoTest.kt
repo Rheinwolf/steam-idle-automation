@@ -76,6 +76,7 @@ class DemoTest {
         val (ms, far) = api.timedPing(); assertTrue(ms >= 0); assertFalse(far)
         assertEquals(3, api.phones().phones.size); assertNotNull(api.phones().invite)
         assertEquals(0, refused { runBlocking { api.settle(ping, s) } })
+        assertEquals(12, api.voiceHints().size); assertEquals("stop_all", api.voice(t("vo_ex_all"), "de").kind)
         for (action in listOf("steam_login", "push", "relay")) assertFalse(ping.has(action))
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
     }

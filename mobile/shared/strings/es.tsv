@@ -688,6 +688,54 @@ pcset_range	De %1$s a %2$s
 pcset_save	Guardar
 pcset_sure	Cambiar
 pcset_many	Hay más. Añade una palabra a la búsqueda.
+vo_title	Comando de voz
+vo_say	Di qué debe hacer el PC
+vo_examples	Por ejemplo
+vo_ex_start	Inicia %1$s
+vo_ex_stop	Detén %1$s
+vo_ex_all	Detén todo
+vo_ex_part	Inicia el tiempo de juego
+vo_ex_slots	12 juegos a la vez
+vo_ex_open	Muéstrame %1$s
+vo_ex_status	¿Cuánto falta?
+vo_speak	Hablar
+vo_again	Hablar otra vez
+vo_type	O escríbelo
+vo_heard	He oído
+vo_listening	Te escucho …
+vo_slots	Juegos a la vez: %1$s
+vo_open	Mostrar %1$s
+vo_unknown	No lo he entendido.
+vo_else	O querías decir
+vo_running	Ya está en marcha.
+vo_idle	Ahora mismo no está en marcha.
+vo_excluded	Este juego está excluido. No se iniciará hasta que lo permitas de nuevo en el PC.
+vo_go	Ejecutar
+vo_in	Se ejecuta en %1$s s
+vo_none	Este teléfono no tiene reconocimiento de voz. Puedes escribir el comando.
+vo_nothing	No he oído nada. Inténtalo otra vez.
+vo_denied	La app no puede usar el micrófono o el reconocimiento de voz. Puedes permitir ambos en los ajustes del iPhone o escribir el comando.
+vo_button	Botón de micrófono en el resumen
+vo_ask	Antes de ejecutar un comando
+vo_ask_always	Preguntar siempre
+vo_ask_soon	Esperar 3 segundos y ejecutar
+vo_ask_unsure	Preguntar solo si hay dudas
+vo_ask_hint	Al desbloquear logros siempre se pregunta, porque no se puede deshacer.
+vo_auto	Escuchar nada más abrir
+vo_lang	Idioma que hablas
+vo_lang_app	Como la app
+vo_local	Reconocer en el teléfono si es posible
+vo_local_hint	Así tu voz se queda en el teléfono. Puede que entienda un poco menos, y el idioma tiene que estar descargado.
+vo_privacy	Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC.
+vo_privacy_ios	El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
+vo_mic	La app escucha mientras dices un comando para tu PC. No guarda ninguna grabación.
+vo_speech	Tu comando hablado se convierte en texto para que tu PC lo entienda.
+in_voice	Comando de voz
+in_voice_text	Di o escribe qué debe hacer el PC, por ejemplo «Inicia Portal 2». Pregunta antes de ejecutarlo.
+in_voice_say	Comando
+in_voice_ask	¿Qué debe hacer el PC?
+in_voice_no	No he entendido «%1$s».
+say_voice	Comando para %1$s
 fleet_role_read	Solo ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

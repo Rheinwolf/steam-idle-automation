@@ -1570,6 +1570,9 @@ class Engine(BoomMixin, RankMixin):
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
                                        self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone())
         snap.extras = getattr(self, "extras", None)
+        runner = self.runners.get(PLAYTIME)
+        if runner is not None:
+            snap.busy = snap.playing | {j.game.appid for j in list(runner.jobs)}
         if appid and self.games is not None:
             pt_view, ach_view, snap_p, snap_a = self._views()
             for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
@@ -1717,6 +1720,10 @@ class Engine(BoomMixin, RankMixin):
             return self.ladder_action()
         if action == "game_toggle":
             return self._toggle(body)
+        if action == "stop_all":                # v3.1.1; the window has more to stop
+            for mode in (PLAYTIME, ACHIEVEMENTS):
+                self._stop_mode(mode)
+            return {"ok": True, "message": t("stopall_btn")}
         if action in ("free_start", "free_stop"):
             return {"ok": False, "error": "free packages need the window (Steam web login)"}
         return {"ok": False, "error": "unknown action"}
@@ -1731,6 +1738,9 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": False, "error": "unknown game"}
         runner = self.runners.get(PLAYTIME)
         job = next((j for j in list(runner.jobs) if j.game.appid == appid), None) if runner else None
+        want = body.get("want")             # v3.1.1: "start" or "stop"; without it the game changes over
+        if want in ("start", "stop") and (job is not None) == (want == "start"):
+            return {"ok": True, "message": "", "already": True}
         if job is not None:
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}

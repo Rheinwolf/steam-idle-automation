@@ -37,3 +37,8 @@
 "in_name_text" = "Neemt de naam van dit apparaat over uit de actie ervoor, zodat de pc niet alleen \"iPhone\" toont.";
 "in_name_is" = "Naam";
 "in_name_sum ${name}" = "Noem dit apparaat ${name}";
+"in_voice" = "Spraakopdracht";
+"in_voice_text" = "Zeg of typ wat de pc moet doen, bijvoorbeeld ‘Start Portal 2’. Er wordt eerst om bevestiging gevraagd.";
+"in_voice_say" = "Opdracht";
+"in_voice_ask" = "Wat moet de pc doen?";
+"in_voice_no" = "‘${part}’ heb ik niet begrepen.";

@@ -688,6 +688,54 @@ pcset_range	Van %1$s tot %2$s
 pcset_save	Opslaan
 pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
+vo_title	Spraakopdracht
+vo_say	Zeg wat de pc moet doen
+vo_examples	Bijvoorbeeld
+vo_ex_start	Start %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop alles
+vo_ex_part	Start speeltijd
+vo_ex_slots	12 spellen tegelijk
+vo_ex_open	Toon %1$s
+vo_ex_status	Hoe lang nog?
+vo_speak	Spreken
+vo_again	Opnieuw spreken
+vo_type	Of typ het
+vo_heard	Gehoord
+vo_listening	Ik luister …
+vo_slots	Spellen tegelijk: %1$s
+vo_open	%1$s tonen
+vo_unknown	Dat heb ik niet begrepen.
+vo_else	Of bedoelde je
+vo_running	Draait al.
+vo_idle	Draait nu niet.
+vo_excluded	Dit spel is uitgesloten. Het start pas als je het op de pc weer toestaat.
+vo_go	Uitvoeren
+vo_in	Start over %1$s s
+vo_none	Deze telefoon heeft geen spraakherkenning. Je kunt de opdracht typen.
+vo_nothing	Ik heb niets gehoord. Probeer het nog eens.
+vo_denied	De app mag de microfoon of de spraakherkenning niet gebruiken. Je kunt beide toestaan in de instellingen van de iPhone, of de opdracht typen.
+vo_button	Microfoonknop in het overzicht
+vo_ask	Voordat een opdracht loopt
+vo_ask_always	Altijd vragen
+vo_ask_soon	3 seconden wachten, dan uitvoeren
+vo_ask_unsure	Alleen vragen bij twijfel
+vo_ask_hint	Bij het ontgrendelen van prestaties wordt altijd gevraagd, want dat kan niet ongedaan worden gemaakt.
+vo_auto	Meteen luisteren bij het openen
+vo_lang	Taal die je spreekt
+vo_lang_app	Zoals de app
+vo_local	Indien mogelijk op de telefoon herkennen
+vo_local_hint	Dan blijft je stem op de telefoon. Hij verstaat misschien iets minder, en de taal moet daar gedownload zijn.
+vo_privacy	De spraakherkenning van je telefoon luistert. Deze app heeft geen toegang tot de microfoon: hij krijgt alleen de tekst en stuurt die naar je pc.
+vo_privacy_ios	De spraakherkenning van Apple maakt tekst van je stem, op de iPhone of bij Apple. Deze app bewaart geen opname en stuurt alleen de tekst naar je pc.
+vo_mic	De app luistert terwijl je een opdracht voor je pc zegt. Hij bewaart geen opname.
+vo_speech	Je gesproken opdracht wordt tekst, zodat je pc hem begrijpt.
+in_voice	Spraakopdracht
+in_voice_text	Zeg of typ wat de pc moet doen, bijvoorbeeld ‘Start Portal 2’. Er wordt eerst om bevestiging gevraagd.
+in_voice_say	Opdracht
+in_voice_ask	Wat moet de pc doen?
+in_voice_no	‘%1$s’ heb ik niet begrepen.
+say_voice	Opdracht voor %1$s
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder

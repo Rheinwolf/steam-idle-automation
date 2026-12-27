@@ -37,3 +37,8 @@
 "in_name_text" = "从前一个操作获取此设备的名称，让电脑不再只显示“iPhone”。";
 "in_name_is" = "名称";
 "in_name_sum ${name}" = "将此设备命名为${name}";
+"in_voice" = "语音命令";
+"in_voice_text" = "说出或输入电脑要做什么，例如“启动Portal 2”。执行前会先询问。";
+"in_voice_say" = "命令";
+"in_voice_ask" = "电脑要做什么？";
+"in_voice_no" = "没有听懂“${part}”。";

@@ -70,6 +70,10 @@
 	<string>The camera scans the QR code your PC shows to pair it with this phone.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>The app talks to the Steam Idle Automation program on your PC in your home network.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The app listens while you say a command for your PC. It keeps no recording.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Your spoken command becomes text, so that your PC can understand it.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

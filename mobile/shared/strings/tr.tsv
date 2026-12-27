@@ -688,6 +688,54 @@ pcset_range	%1$s ile %2$s arası
 pcset_save	Kaydet
 pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
+vo_title	Sesli komut
+vo_say	Bilgisayarın ne yapacağını söyle
+vo_examples	Örneğin
+vo_ex_start	%1$s başlat
+vo_ex_stop	%1$s durdur
+vo_ex_all	Her şeyi durdur
+vo_ex_part	Oyun süresini başlat
+vo_ex_slots	Aynı anda 12 oyun
+vo_ex_open	%1$s göster
+vo_ex_status	Ne kadar kaldı?
+vo_speak	Konuş
+vo_again	Yeniden konuş
+vo_type	Ya da yaz
+vo_heard	Duyulan
+vo_listening	Dinliyorum …
+vo_slots	Aynı anda oyun: %1$s
+vo_open	%1$s göster
+vo_unknown	Bunu anlamadım.
+vo_else	Yoksa şunu mu demek istedin
+vo_running	Zaten çalışıyor.
+vo_idle	Şu anda çalışmıyor.
+vo_excluded	Bu oyun hariç tutulmuş. Bilgisayarda yeniden izin verene kadar başlamaz.
+vo_go	Uygula
+vo_in	%1$s sn içinde başlar
+vo_none	Bu telefonda konuşma tanıma yok. Komutu yazabilirsin.
+vo_nothing	Hiçbir şey duymadım. Tekrar dene.
+vo_denied	Uygulama mikrofonu veya konuşma tanımayı kullanamıyor. İkisine de iPhone ayarlarından izin verebilir ya da komutu yazabilirsin.
+vo_button	Genel bakışta mikrofon düğmesi
+vo_ask	Bir komut uygulanmadan önce
+vo_ask_always	Her zaman sor
+vo_ask_soon	3 saniye bekle, sonra uygula
+vo_ask_unsure	Yalnızca emin değilse sor
+vo_ask_hint	Başarım açarken her zaman sorulur, çünkü geri alınamaz.
+vo_auto	Açılınca hemen dinle
+vo_lang	Konuştuğun dil
+vo_lang_app	Uygulama gibi
+vo_local	Mümkünse telefonda tanı
+vo_local_hint	Böylece sesin telefonda kalır. Biraz daha az anlayabilir ve dilin telefona indirilmiş olması gerekir.
+vo_privacy	Dinleyen, telefonunun konuşma tanımasıdır. Bu uygulamanın mikrofona erişimi yok: yalnızca metni alır ve bilgisayarına gönderir.
+vo_privacy_ios	Apple'ın konuşma tanıması sesini iPhone'da veya Apple'da metne çevirir. Bu uygulama kayıt tutmaz ve bilgisayarına yalnızca metni gönderir.
+vo_mic	Uygulama, bilgisayarın için bir komut söylerken dinler. Kayıt tutmaz.
+vo_speech	Söylediğin komut metne çevrilir, böylece bilgisayarın onu anlar.
+in_voice	Sesli komut
+in_voice_text	Bilgisayarın ne yapacağını söyle ya da yaz, örneğin “Portal 2 başlat”. Uygulamadan önce sorar.
+in_voice_say	Komut
+in_voice_ask	Bilgisayar ne yapsın?
+in_voice_no	“%1$s” anlaşılamadı.
+say_voice	%1$s için komut
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici

@@ -37,3 +37,8 @@
 "in_name_text" = "Bu cihazın adını önceki eylemden alır; böylece bilgisayarda yalnızca \"iPhone\" yazmaz.";
 "in_name_is" = "Ad";
 "in_name_sum ${name}" = "Bu cihaza ${name} adını ver";
+"in_voice" = "Sesli komut";
+"in_voice_text" = "Bilgisayarın ne yapacağını söyle ya da yaz, örneğin “Portal 2 başlat”. Uygulamadan önce sorar.";
+"in_voice_say" = "Komut";
+"in_voice_ask" = "Bilgisayar ne yapsın?";
+"in_voice_no" = "“${part}” anlaşılamadı.";

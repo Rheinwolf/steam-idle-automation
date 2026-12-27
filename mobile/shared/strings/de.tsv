@@ -688,6 +688,54 @@ pcset_range	Von %1$s bis %2$s
 pcset_save	Speichern
 pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
+vo_title	Sprachbefehl
+vo_say	Sag, was der PC tun soll
+vo_examples	Zum Beispiel
+vo_ex_start	Starte %1$s
+vo_ex_stop	Stoppe %1$s
+vo_ex_all	Stopp alles
+vo_ex_part	Starte die Spielzeit
+vo_ex_slots	12 Spiele gleichzeitig
+vo_ex_open	Zeig mir %1$s
+vo_ex_status	Wie lange noch?
+vo_speak	Sprechen
+vo_again	Noch mal sprechen
+vo_type	Oder eintippen
+vo_heard	Gehört
+vo_listening	Ich höre zu …
+vo_slots	Spiele gleichzeitig: %1$s
+vo_open	%1$s anzeigen
+vo_unknown	Das habe ich nicht verstanden.
+vo_else	Oder meintest du
+vo_running	Läuft schon.
+vo_idle	Läuft gerade nicht.
+vo_excluded	Dieses Spiel ist ausgeschlossen. Es startet erst, wenn du es am PC wieder erlaubst.
+vo_go	Ausführen
+vo_in	Startet in %1$s s
+vo_none	Dieses Handy hat keine Spracherkennung. Du kannst den Befehl eintippen.
+vo_nothing	Ich habe nichts gehört. Versuch es noch mal.
+vo_denied	Die App darf das Mikrofon oder die Spracherkennung nicht benutzen. Beides kannst du in den iPhone-Einstellungen erlauben, oder du tippst den Befehl ein.
+vo_button	Mikrofon-Knopf in der Übersicht
+vo_ask	Bevor ein Befehl läuft
+vo_ask_always	Immer fragen
+vo_ask_soon	3 Sekunden warten, dann ausführen
+vo_ask_unsure	Nur fragen, wenn unsicher
+vo_ask_hint	Beim Freischalten von Erfolgen wird immer gefragt, denn das lässt sich nicht rückgängig machen.
+vo_auto	Beim Öffnen sofort zuhören
+vo_lang	Sprache, die du sprichst
+vo_lang_app	Wie die App
+vo_local	Wenn möglich auf dem Handy erkennen
+vo_local_hint	Dann bleibt deine Stimme auf dem Handy. Es versteht vielleicht etwas weniger, und die Sprache muss dort geladen sein.
+vo_privacy	Zuhören tut die Spracherkennung deines Handys. Diese App hat keinen Zugriff auf das Mikrofon: Sie bekommt nur den Text und schickt ihn an deinen PC.
+vo_privacy_ios	Apples Spracherkennung macht aus deiner Stimme Text, auf dem iPhone oder bei Apple. Diese App behält keine Aufnahme und schickt nur den Text an deinen PC.
+vo_mic	Die App hört zu, während du einen Befehl für deinen PC sagst. Sie behält keine Aufnahme.
+vo_speech	Dein gesprochener Befehl wird zu Text, damit dein PC ihn versteht.
+in_voice	Sprachbefehl
+in_voice_text	Sag oder tippe, was der PC tun soll, zum Beispiel „Starte Portal 2“. Vor dem Ausführen wird gefragt.
+in_voice_say	Befehl
+in_voice_ask	Was soll der PC tun?
+in_voice_no	„%1$s“ habe ich nicht verstanden.
+say_voice	Befehl für %1$s
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin

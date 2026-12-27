@@ -7,3 +7,4 @@
 "Stop everything with ${applicationName}" = "${applicationName} से सब रोको";
 "Stop ${applicationName}" = "${applicationName} रोको";
 "Open a game in ${applicationName}" = "${applicationName} में गेम खोलो";
+"Command for ${applicationName}" = "${applicationName} के लिए कमांड";

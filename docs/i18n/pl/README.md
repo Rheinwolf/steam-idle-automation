@@ -502,6 +502,7 @@ steam-idle serve playtime
 | 3.0.8 | Kalkulator doganiania w rankingu czasu gry jednej gry | ✅ |
 | 3.0.9 | Ile prądu kosztuje idlowanie | ✅ |
 | 3.1.0 | Android: widżet na ekran główny | ✅ |
+| 3.1.1 | Powiedz komputerowi, co ma robić: polecenia głosowe w aplikacji na telefon | ✅ |
 
 ## Społeczność
 

@@ -7,3 +7,4 @@
 "Stop everything with ${applicationName}" = "${applicationName}에서 모두 중지";
 "Stop ${applicationName}" = "${applicationName} 중지";
 "Open a game in ${applicationName}" = "${applicationName}에서 게임 열기";
+"Command for ${applicationName}" = "${applicationName} 명령";

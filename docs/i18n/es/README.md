@@ -502,6 +502,7 @@ steam-idle serve playtime
 | 3.0.8 | Calculadora para alcanzar a otros en la clasificación de horas de un juego | ✅ |
 | 3.0.9 | Lo que cuesta el idle en electricidad | ✅ |
 | 3.1.0 | Android: un widget para la pantalla de inicio | ✅ |
+| 3.1.1 | Dile a tu PC qué hacer: comandos de voz en la app del móvil | ✅ |
 
 ## Comunidad
 
