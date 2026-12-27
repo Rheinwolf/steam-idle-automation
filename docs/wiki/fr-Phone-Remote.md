@@ -159,6 +159,8 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.
 - **Ce que fait l'app, au même endroit:** Tout en bas des réglages de l'app se trouvent maintenant l'utilité de l'app, ce qu'en disent les règles de Steam, la politique de confidentialité et le code source.
 - **Prête pour Google Play:** Chaque version contient désormais aussi le fichier pour la boutique (`Google-Play.aab`). L'app qu'il contient n'a pas de mise à jour intégrée, car Google Play s'en charge. L'app de GitHub continue à se mettre à jour elle-même.
+- **Dans la démo, vous ne voyez que la démo :** tant qu'elle est ouverte, les notifications, le message permanent, la tuile et les widgets ne concernent que le PC inventé. Votre vrai PC continue de tourner, mais le téléphone n'en dit rien. Quand vous quittez la démo, il revient tout seul, et le temps passé dans la démo ne compte pas comme une panne. Si vous laissez la démo ouverte et posez le téléphone, votre PC se manifeste de nouveau après environ une heure. (2.9.9)
+- **Android : « Progression en direct » s'arrête aussitôt :** la progression dans la barre d'état restait jusqu'à quatre minutes après la désactivation, car le téléphone attendait encore une réponse du PC. Elle disparaît maintenant tout de suite et ne revient pas, même si vous désactivez puis réactivez les notifications. Le petit message silencieux appartient à « Prévenir aussitôt » ; Android l'exige tant que la liaison est ouverte. (2.9.9)
 
 ## Gérer les téléphones : chacun avec sa clé et ses droits (2.5.7)
 

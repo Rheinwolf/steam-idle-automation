@@ -81,6 +81,25 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
     private fun write(pcs: List<Pc>) = pcs.map { if (it.key.isEmpty()) it.copy(key = random(32).b64()) else it }.also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
     fun update(id: String, work: (Pc) -> Pc): List<Pc> = change { l -> l.map { if (it.id == id) work(it) else it } }
 
+    // ---- the demo (v2.9.9) ----
+    /** When the user was last seen in the demo, 0 = it is not open. Never written down: a restart of the app always ends it. */
+    @Volatile private var demoAt = 0L
+    val demoOpen get() = demoAt > 0
+
+    /** The PCs that count right now. While the demo lies open nobody hears of the real ones, and otherwise they hear nothing of the demo. */
+    fun inView(): List<Pc> = pcs().partition { it.demo }.let { (demo, real) -> if (demoOpen || real.isEmpty()) demo else real }
+
+    /** The demo was opened, seen again or left; true = that is new. The real PCs were not asked meanwhile, so their offline alarm starts afresh. */
+    @Synchronized fun demo(open: Boolean, now: Long = System.currentTimeMillis()): Boolean {
+        val new = open != demoOpen
+        demoAt = if (open) now else 0
+        if (new && !open) for (pc in pcs()) if (!pc.demo) watch(pc.id).let { if (it.lastOkMs > 0 && !it.alerted) save(pc.id, it.copy(lastOkMs = now)) }
+        return new
+    }
+
+    /** The app went out of sight long ago with the demo open: the real PCs must not stay silent for ever because of that. */
+    fun demoForgotten(now: Long = System.currentTimeMillis()) = demoOpen && now - demoAt > 3_600_000
+
     @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))
     @Synchronized fun save(p: Prefs) { write("prefs", p.json()); chats.values.forEach { it.tune(p) } }
 

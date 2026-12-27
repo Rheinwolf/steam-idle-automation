@@ -14,7 +14,9 @@ final class AppModel {
     var showHidden = false
 
     // the open PC
-    var openId: String?
+    /// With the demo in front, everything outside the app is about the demo too: notifications, widgets and Shortcuts.
+    var openId: String? { didSet { seeDemo() } }
+    func seeDemo() { store.demo(openId == Demo.id) }
     var status: Status?
     var ping: Ping?
     var push: PushInfo?

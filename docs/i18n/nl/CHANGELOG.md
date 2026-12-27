@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Opgelost – Telefoon-app: de demo loopt niet meer door je echte pc heen
+- **In de demo zie je alleen de demo:** zolang die open is, gaan de meldingen, het vaste bericht, de tegel en de widgets alleen over de verzonnen pc. Je echte pc draait gewoon door, maar de telefoon meldt er niets over. Verlaat je de demo, dan is hij vanzelf terug, en de tijd in de demo telt niet als storing. Laat je de demo open en leg je de telefoon weg, dan meldt je pc zich na ongeveer een uur weer.
+- **Android: ‘Voortgang live’ gaat meteen uit:** de voortgang in de statusbalk bleef na het uitschakelen tot vier minuten staan, omdat de telefoon nog op een antwoord van de pc wachtte. Nu verdwijnt hij direct en blijft hij weg, ook als je de meldingen uit- en weer inschakelt. Het kleine stille bericht hoort bij ‘Meteen melden’; Android eist het zolang de lijn open is.
+
 ## [2.9.8] – 2026-12-27
 
 ### Nieuw – De instellingen van het programma op de telefoon

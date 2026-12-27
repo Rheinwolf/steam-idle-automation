@@ -159,6 +159,8 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.
 - **O que o app faz, em um só lugar:** No fim das configurações do app você encontra agora para que ele serve, o que dizem as regras da Steam, a política de privacidade e o código-fonte.
 - **Pronto para o Google Play:** Cada versão agora também traz o arquivo para a loja (`Google-Play.aab`). O app dentro dele não tem atualização própria, porque lá o Google Play cuida disso. O app do GitHub continua se atualizando sozinho.
+- **Na demonstração você só vê a demonstração:** enquanto ela está aberta, as notificações, a mensagem permanente, o bloco e os widgets tratam só do PC inventado. O seu PC de verdade continua trabalhando, mas o celular não fala dele. Ao sair da demonstração ele volta sozinho, e o tempo nela não conta como queda. Se você deixar a demonstração aberta e guardar o celular, o seu PC volta a avisar depois de cerca de uma hora. (2.9.9)
+- **Android: “Progresso ao vivo” desliga na hora:** o progresso na barra de status ficava até quatro minutos depois de desativado, porque o celular ainda esperava uma resposta do PC. Agora ele some logo e não volta, nem ao desativar e ativar as notificações. A pequena mensagem silenciosa pertence a “Avisar na hora”; o Android a exige enquanto a linha está aberta. (2.9.9)
 
 ## Gerenciar celulares: cada um com chave e permissões próprias (2.5.7)
 

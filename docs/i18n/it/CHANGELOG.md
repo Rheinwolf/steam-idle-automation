@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Corretto – App per telefono: la demo non si mescola più con il tuo vero PC
+- **Nella demo vedi solo la demo:** finché è aperta, le notifiche, il messaggio permanente, il riquadro e i widget riguardano solo il PC inventato. Il tuo vero PC continua a lavorare, ma il telefono non ne parla. Quando esci dalla demo torna da solo, e il tempo nella demo non conta come un'interruzione. Se lasci la demo aperta e metti via il telefono, il tuo PC torna a farsi sentire dopo circa un'ora.
+- **Android: «Avanzamento in diretta» si spegne subito:** l'avanzamento nella barra di stato restava fino a quattro minuti dopo averlo disattivato, perché il telefono aspettava ancora una risposta del PC. Ora sparisce subito e non torna, nemmeno disattivando e riattivando le notifiche. Il piccolo messaggio silenzioso appartiene a «Avvisa subito»; Android lo richiede finché la linea è aperta.
+
 ## [2.9.8] – 2026-12-27
 
 ### Novità – Le impostazioni del programma sul telefono

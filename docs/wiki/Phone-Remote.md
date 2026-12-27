@@ -159,6 +159,8 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.
 - **What the app does, in one place:** At the bottom of the app settings you now find what the app is for, what Steam's rules say about it, the privacy policy and the source code.
 - **Ready for Google Play:** Every release now also contains the file for the store (`Google-Play.aab`). The app inside has no updater of its own, because Google Play does that there. The app from GitHub keeps updating itself as before.
+- **In the demo you see only the demo:** while it is open, the notifications, the permanent message, the tile and the widgets are about the invented PC only. Your real PC keeps idling, but the phone does not report on it. When you leave the demo it is back by itself, and the time in the demo does not count as an outage. If you leave the demo open and put the phone away, your PC reports again after about an hour. (2.9.9)
+- **Android: “Live progress” goes off at once:** the progress in the status bar used to stay for up to four minutes after you switched it off, because the phone was still waiting for an answer of the PC. Now it disappears right away and stays away, also after switching the notifications off and on. The small silent message belongs to “Report at once”; Android requires it while the line is open. (2.9.9)
 
 ## Manage phones: every phone with a key and rights of its own (2.5.7)
 

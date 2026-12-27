@@ -550,7 +550,7 @@ back_retry	重試
 back_done	App 已回到版本 %1$s。
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
-live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
+live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。關閉後只剩下「立即通知」的小型靜音訊息。
 wallpaper	使用桌布顏色
 scheme_system	跟隨手機
 boom_name	自毀模式

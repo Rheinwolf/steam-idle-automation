@@ -46,7 +46,8 @@ enum Background {
     private static func check(pushed: String?) async {
         let store = Store.shared
         let prefs = store.loadPrefs()
-        let watched = store.loadPCs().filter(\.watched)
+        if await MainActor.run(body: { UIApplication.shared.applicationState != .active }) { store.endForgottenDemo() }
+        let watched = store.inView().filter(\.watched)
         _ = try? await Remote.status() // also refreshes the Live Activity and the widgets
         for pc in watched {
             let api = API(pc: pc) { store.update(pc.id, $0) }

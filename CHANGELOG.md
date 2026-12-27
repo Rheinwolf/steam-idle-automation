@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Fixed – Phone app: the demo no longer mixes with your real PC
+- **In the demo you see only the demo:** while it is open, the notifications, the permanent message, the tile and the widgets are about the invented PC only. Your real PC keeps idling, but the phone does not report on it. When you leave the demo it is back by itself, and the time in the demo does not count as an outage. If you leave the demo open and put the phone away, your PC reports again after about an hour.
+- **Android: “Live progress” goes off at once:** the progress in the status bar used to stay for up to four minutes after you switched it off, because the phone was still waiting for an answer of the PC. Now it disappears right away and stays away, also after switching the notifications off and on. The small silent message belongs to “Report at once”; Android requires it while the line is open.
+
 ## [2.9.8] – 2026-12-27
 
 ### Added – The settings of the program on the phone

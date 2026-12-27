@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Corregido – App del móvil: la demo ya no se mezcla con tu PC de verdad
+- **En la demo solo ves la demo:** mientras está abierta, las notificaciones, el mensaje permanente, el mosaico y los widgets tratan solo del PC inventado. Tu PC de verdad sigue funcionando, pero el teléfono no informa de él. Al salir de la demo vuelve por sí solo, y el tiempo en la demo no cuenta como una caída. Si dejas la demo abierta y guardas el teléfono, tu PC vuelve a avisar al cabo de una hora aproximadamente.
+- **Android: «Progreso en directo» se apaga al momento:** el progreso en la barra de estado seguía hasta cuatro minutos después de desactivarlo, porque el teléfono aún esperaba una respuesta del PC. Ahora desaparece enseguida y no vuelve, tampoco al desactivar y activar las notificaciones. El pequeño mensaje silencioso pertenece a «Avisar al instante»; Android lo exige mientras la línea está abierta.
+
 ## [2.9.8] – 2026-12-27
 
 ### Nuevo – Los ajustes del programa en el móvil

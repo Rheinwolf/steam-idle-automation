@@ -162,6 +162,22 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)), pc)
     }
 
+    // v2.9.9
+    func testTheDemoAndTheRealPCsStayApart() {
+        var real = PC(id: "a", host: "h", port: 1, token: "CODE"), demo = Demo.pc()
+        XCTAssertEqual(Store.inView([real, demo], demo: true).map(\.id), [Demo.id])
+        XCTAssertEqual(Store.inView([real, demo], demo: false).map(\.id), ["a"])
+        XCTAssertEqual(Store.inView([demo], demo: false).map(\.id), [Demo.id]) // nothing else is there
+        // hours in the demo are no outage of the real PC
+        let now = Date(timeIntervalSince1970: 100_000)
+        real.lastOkMs = 5; demo.lastOkMs = 5
+        Store.afresh(&real, now); Store.afresh(&demo, now)
+        XCTAssertEqual([real.lastOkMs, demo.lastOkMs], [100_000_000, 5])
+        real.lastOkMs = 5; real.offlineAlerted = true
+        Store.afresh(&real, now)
+        XCTAssertEqual(real.lastOkMs, 5)
+    }
+
     func testRightsOfThisPhone() {
         XCTAssertNil(Status([:]).me) // an older PC says nothing, then everything stays visible
         let reader = Me(["id": "x", "role": "read"]), hand = Me(["role": "control", "login": false]), admin = Me(["role": "admin", "road": "r"])

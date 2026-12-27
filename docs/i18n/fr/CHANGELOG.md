@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Corrigé – App mobile : la démo ne se mélange plus avec votre vrai PC
+- **Dans la démo, vous ne voyez que la démo :** tant qu'elle est ouverte, les notifications, le message permanent, la tuile et les widgets ne concernent que le PC inventé. Votre vrai PC continue de tourner, mais le téléphone n'en dit rien. Quand vous quittez la démo, il revient tout seul, et le temps passé dans la démo ne compte pas comme une panne. Si vous laissez la démo ouverte et posez le téléphone, votre PC se manifeste de nouveau après environ une heure.
+- **Android : « Progression en direct » s'arrête aussitôt :** la progression dans la barre d'état restait jusqu'à quatre minutes après la désactivation, car le téléphone attendait encore une réponse du PC. Elle disparaît maintenant tout de suite et ne revient pas, même si vous désactivez puis réactivez les notifications. Le petit message silencieux appartient à « Prévenir aussitôt » ; Android l'exige tant que la liaison est ouverte.
+
 ## [2.9.8] – 2026-12-27
 
 ### Nouveau – Les réglages du programme sur le téléphone

@@ -550,7 +550,7 @@ back_retry	Spróbuj ponownie
 back_done	Aplikacja wróciła do wersji %1$s.
 notify_blocked	Android blokuje powiadomienia tej aplikacji. Zezwól na nie w ustawieniach telefonu.
 live_update	Postęp na żywo
-live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
+live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry. Wyłączone: zostaje tylko mały cichy komunikat funkcji „Powiadamiaj od razu”.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
 boom_name	Tryb samozniszczenia

@@ -159,6 +159,8 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.
 - **Was die App tut, an einem Ort:** Ganz unten in den App-Einstellungen steht jetzt, wofür die App da ist, was Steams Regeln dazu sagen, dazu die Datenschutzerklärung und der Quellcode.
 - **Bereit für Google Play:** Jedes Release enthält jetzt auch die Datei für den Store (`Google-Play.aab`). Die App darin hat keine eigene Update-Funktion, weil das dort Google Play übernimmt. Die App von GitHub aktualisiert sich weiter selbst.
+- **In der Demo siehst du nur die Demo:** Solange sie offen ist, drehen sich Benachrichtigungen, die dauerhafte Meldung, die Kachel und die Widgets nur um den erfundenen PC. Dein echter PC idlet weiter, das Handy meldet nur nichts von ihm. Verlässt du die Demo, ist er von selbst wieder da, und die Zeit in der Demo zählt nicht als Ausfall. Lässt du die Demo offen und legst das Handy weg, meldet sich dein PC nach etwa einer Stunde wieder. (2.9.9)
+- **Android: „Fortschritt live“ geht sofort aus:** Der Fortschritt in der Statusleiste blieb nach dem Ausschalten bis zu vier Minuten stehen, weil das Handy noch auf eine Antwort des PCs wartete. Jetzt verschwindet er gleich und bleibt weg, auch wenn du die Benachrichtigungen aus- und wieder einschaltest. Die kleine stumme Meldung gehört zu „Sofort melden“; Android verlangt sie, solange die Leitung offen ist. (2.9.9)
 
 ## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (2.5.7)
 

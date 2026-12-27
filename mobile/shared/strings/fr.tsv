@@ -550,7 +550,7 @@ back_retry	Réessayer
 back_done	L'app est revenue à la version %1$s.
 notify_blocked	Android bloque les notifications de cette application. Autorise-les dans les paramètres du téléphone.
 live_update	Progression en direct
-live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
+live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent. Désactivé : il ne reste que le petit message silencieux de « Prévenir aussitôt ».
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
 boom_name	Mode autodestruction

@@ -550,7 +550,7 @@ back_retry	重试
 back_done	应用已回到版本 %1$s。
 notify_blocked	Android 正在阻止此应用的通知。请在手机设置中允许。
 live_update	实时进度
-live_update_hint	游戏运行时，在状态栏和锁屏上显示电脑的进度。
+live_update_hint	游戏运行时，在状态栏和锁屏上显示电脑的进度。关闭后只剩下“立即通知”的小型静音消息。
 wallpaper	使用壁纸颜色
 scheme_system	跟随手机
 boom_name	自毁模式

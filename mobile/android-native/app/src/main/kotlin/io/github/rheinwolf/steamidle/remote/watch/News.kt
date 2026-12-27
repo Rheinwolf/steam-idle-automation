@@ -49,14 +49,14 @@ class News(
     suspend fun checkAll() {
         val prefs = store.prefs()
         Api.use(prefs)
-        for (pc in store.pcs().filter { it.watched }) try { val api = api(pc); check(pc, prefs, api); settle(pc, api) } catch (_: IOException) { } // [check] has seen to the offline alarm
+        for (pc in store.inView().filter { it.watched }) try { val api = api(pc); check(pc, prefs, api); settle(pc, api) } catch (_: IOException) { } // [check] has seen to the offline alarm
     }
 
-    /** Fetches the news of one PC, shows them and keeps the offline alarm up to date. The error goes on to the caller. */
-    suspend fun check(pc: Pc, prefs: Prefs, api: Api = api(pc), wait: Int = 0): EventPage {
+    /** Fetches the news of one PC, shows them and keeps the offline alarm up to date. The error goes on to the caller. [hold] may break off the waiting, but nothing after it. */
+    suspend fun check(pc: Pc, prefs: Prefs, api: Api = api(pc), wait: Int = 0, hold: suspend (suspend () -> EventPage) -> EventPage = { it() }): EventPage {
         val seen = store.watch(pc.id)
         try {
-            val page = api.events(seen.lastSeq, wait)
+            val page = hold { api.events(seen.lastSeq, wait) }
             // First contact, or the PC program was restarted (lower number): remember, don't report old news.
             if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events.filter { it.seq > seen.lastSeq }.let { if (page.single) it else together(it) }) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
             if (seen.lastSeq < 0 || page.seq < seen.lastSeq || page.events.any { it.kind == "chat" && it.seq > seen.lastSeq }) unread += pc.id

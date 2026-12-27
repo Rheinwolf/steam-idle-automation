@@ -550,7 +550,7 @@ back_retry	Opnieuw proberen
 back_done	De app is terug op versie %1$s.
 notify_blocked	Android blokkeert de meldingen van deze app. Sta ze toe in de instellingen van de telefoon.
 live_update	Voortgang live
-live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
+live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien. Uit: alleen het kleine stille bericht van ‘Meteen melden’ blijft over.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
 boom_name	Zelfvernietigingsmodus

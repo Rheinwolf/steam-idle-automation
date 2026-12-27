@@ -550,7 +550,7 @@ back_retry	Riprova
 back_done	L'app è tornata alla versione %1$s.
 notify_blocked	Android blocca le notifiche di questa app. Consentile nelle impostazioni del telefono.
 live_update	Avanzamento in diretta
-live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
+live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione. Se disattivato, resta solo il piccolo messaggio silenzioso di «Avvisa subito».
 wallpaper	Colori dallo sfondo
 scheme_system	Come il telefono
 boom_name	Modalità autodistruzione

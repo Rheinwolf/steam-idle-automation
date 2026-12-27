@@ -550,7 +550,7 @@ back_retry	もう一度試す
 back_done	アプリはバージョン %1$s に戻りました。
 notify_blocked	Androidがこのアプリの通知をブロックしています。スマホの設定で許可してください。
 live_update	進み具合をライブ表示
-live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
+live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。オフにすると、「すぐに知らせる」の小さな無音の通知だけが残ります。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
 boom_name	自爆モード

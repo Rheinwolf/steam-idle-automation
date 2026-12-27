@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
-/** Playtime on the main PC from Android's quick settings: shows whether it runs, a tap starts or stops it. */
+/** Playtime on the main PC (in the demo: on the invented one) from Android's quick settings: shows whether it runs, a tap starts or stops it. */
 class PlayTile : TileService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
@@ -27,7 +27,7 @@ class PlayTile : TileService() {
         val store = Store.of(this@PlayTile)
         val prefs = store.prefs()
         Api.use(prefs)
-        val pcs = store.pcs()
+        val pcs = store.inView()
         val pc = pcs.firstOrNull { it.id == prefs.startPc(pcs.map { p -> p.id }) } ?: pcs.firstOrNull { it.id == prefs.lastOpen } ?: pcs.firstOrNull()
         pc?.let { it to news(this@PlayTile, store).api(it) }
     }

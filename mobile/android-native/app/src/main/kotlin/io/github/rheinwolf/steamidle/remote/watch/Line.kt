@@ -3,6 +3,7 @@ package io.github.rheinwolf.steamidle.remote.watch
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Offline
+import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadLine
@@ -17,6 +18,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -66,7 +68,7 @@ class Line(
 
     private suspend fun round() {
         val prefs = store.prefs()
-        val pc = store.pcs().firstOrNull { it.id == id }
+        val pc = store.inView().firstOrNull { it.id == id }
         if (pc == null || !pc.watched) return sleep(60)
         name = pc.name
         Api.use(prefs)
@@ -74,7 +76,12 @@ class Line(
         val asked = mayWait && store.watch(id).lastSeq >= 0
         var fine = true
         try {
-            val page = news.check(pc, prefs, api, if (asked) hold else 0)
+            val page = try {
+                news.check(pc, prefs, api, if (asked) hold else 0) { ask -> unlessChanged(prefs, ask) }
+            } catch (_: Changed) {
+                mayWait = false // the next round looks at once, with the new settings
+                return
+            }
             fails = 0
             tell(true)
             news.settle(pc, api)
@@ -117,6 +124,21 @@ class Line(
         }
     }
 
+    /** A PC at home holds the question for minutes. Settings the user changes meanwhile count at once, not only after that. */
+    private suspend fun <T> unlessChanged(prefs: Prefs, ask: suspend () -> T): T = supervisorScope {
+        val answer = async { ask() }
+        val watch = launch { do pokes.receive() while (store.prefs().shared() == prefs.shared()); answer.cancel() }
+        try {
+            answer.await()
+        } catch (_: CancellationException) {
+            currentCoroutineContext().ensureActive()
+            throw Changed()
+        } finally {
+            watch.cancel()
+        }
+    }
+    private class Changed : Exception()
+
     private suspend fun listen(line: RoadLine, patience: Long): String? = coroutineScope {
         val word = async { line.next(patience) }
         val poke = launch { pokes.receive(); word.cancel() }
@@ -138,7 +160,7 @@ class Desk(private val store: Store, private val news: News, private val scope: 
     private val lines = LinkedHashMap<String, Pair<Line, Job>>()
 
     @Synchronized fun sync() {
-        val ids = store.pcs().filter { it.watched }.map { it.id }.toSet()
+        val ids = store.inView().filter { it.watched }.map { it.id }.toSet()
         lines.keys.minus(ids).forEach { lines.remove(it)?.second?.cancel() }
         for (id in ids) lines[id]?.first?.poke() ?: Line(store, news, id) { tell() }.let { lines[id] = it to scope.launch { it.run() } }
         tell()

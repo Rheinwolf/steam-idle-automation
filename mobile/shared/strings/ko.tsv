@@ -550,7 +550,7 @@ back_retry	다시 시도
 back_done	앱이 버전 %1$s(으)로 돌아왔습니다.
 notify_blocked	Android가 이 앱의 알림을 차단하고 있습니다. 휴대폰 설정에서 허용해 주세요.
 live_update	실시간 진행 상황
-live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다.
+live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다. 끄면 “바로 알리기”의 작은 무음 메시지만 남습니다.
 wallpaper	배경화면 색상 사용
 scheme_system	휴대폰 설정과 동일
 boom_name	자폭 모드

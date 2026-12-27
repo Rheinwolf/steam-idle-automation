@@ -159,6 +159,8 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.
 - **Co robi aplikacja, w jednym miejscu:** Na samym dole ustawień aplikacji jest teraz informacja, do czego służy, co mówią o tym zasady Steam, polityka prywatności i kod źródłowy.
 - **Gotowa na Google Play:** Każde wydanie zawiera teraz także plik dla sklepu (`Google-Play.aab`). Aplikacja w nim nie aktualizuje się sama, bo tam robi to Google Play. Aplikacja z GitHuba nadal aktualizuje się sama.
+- **W demo widać tylko demo:** dopóki jest otwarte, powiadomienia, stały komunikat, kafelek i widżety dotyczą tylko wymyślonego komputera. Prawdziwy komputer działa dalej, ale telefon nic o nim nie mówi. Po wyjściu z demo wraca sam, a czas spędzony w demo nie liczy się jako awaria. Jeśli zostawisz demo otwarte i odłożysz telefon, twój komputer odezwie się znów po około godzinie. (2.9.9)
+- **Android: „Postęp na żywo” wyłącza się od razu:** postęp na pasku stanu zostawał nawet cztery minuty po wyłączeniu, bo telefon czekał jeszcze na odpowiedź komputera. Teraz znika od razu i nie wraca, także po wyłączeniu i włączeniu powiadomień. Mały cichy komunikat należy do funkcji „Powiadamiaj od razu”; Android wymaga go, dopóki połączenie jest otwarte. (2.9.9)
 
 ## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (2.5.7)
 

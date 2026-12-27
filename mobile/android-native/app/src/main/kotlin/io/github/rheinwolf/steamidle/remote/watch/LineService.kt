@@ -38,6 +38,7 @@ import java.util.concurrent.TimeUnit
 class LineService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private lateinit var desk: Desk
+    private var alive = true
     private var awake: PowerManager.WakeLock? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -45,19 +46,23 @@ class LineService : Service() {
     override fun onCreate() {
         super.onCreate()
         val store = Store.of(this)
-        ServiceCompat.startForeground(this, NOTE, Notes.line(this, emptyList()), if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0)
+        ServiceCompat.startForeground(this, NOTE, Notes.line(this, emptyList(), false), if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0)
         running = true
         desk = Desk(store, news(this, store), scope) { lines ->
-            if (running) try { NotificationManagerCompat.from(this).notify(NOTE, Notes.line(this, lines)) } catch (_: SecurityException) { }
+            val note = Notes.line(this, lines, store.prefs().liveUpdate)
+            // never after the end: that would bring back a note nobody can get rid of
+            synchronized(this) { if (alive) try { NotificationManagerCompat.from(this).notify(NOTE, note) } catch (_: SecurityException) { } }
         }
     }
 
     @SuppressLint("WakelockTimeout") // the user's own choice, held as long as the line is
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         scope.launch {
-            val want = Store.of(this@LineService).prefs().liveAwake
+            val store = Store.of(this@LineService)
+            if (!Watching.lineWanted(store)) { stopSelf(startId); return@launch } // Android starts the service again by itself, and the settings may have changed
+            val want = store.prefs().liveAwake
             synchronized(this@LineService) {
-                if (want && running && awake == null) awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sia:line").apply { acquire() }
+                if (want && alive && awake == null) awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sia:line").apply { acquire() }
                 if (!want) { awake?.release(); awake = null }
             }
             desk.sync()
@@ -68,7 +73,7 @@ class LineService : Service() {
     override fun onDestroy() {
         running = false
         scope.cancel()
-        synchronized(this) { awake?.release(); awake = null }
+        synchronized(this) { alive = false; awake?.release(); awake = null }
         super.onDestroy()
     }
 
@@ -90,16 +95,18 @@ object Watching {
         runCatching { context.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))) }
     }
 
+    fun lineWanted(store: Store) = store.prefs().live && store.inView().any { it.watched }
+
     fun sync(context: Context) {
         val store = Store.of(context)
-        val any = store.pcs().any { it.watched }
+        val any = store.pcs().any { it.watched } // also while the demo is open: this round is what finds a forgotten one
         val work = WorkManager.getInstance(context)
         if (any) work.enqueueUniquePeriodicWork(
             "news", ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<Check>(15, TimeUnit.MINUTES).setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build(),
         ) else work.cancelUniqueWork("news")
         val service = Intent(context, LineService::class.java)
-        if (any && store.prefs().live) try {
+        if (lineWanted(store)) try {
             ContextCompat.startForegroundService(context, service)
         } catch (_: IllegalStateException) { // not allowed from the background right now: the check every 15 minutes goes on
         } else context.stopService(service)
@@ -109,6 +116,8 @@ object Watching {
 /** Looks at every PC once; does nothing while the open line tells everything anyway. */
 class Check(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        val store = Store.of(applicationContext)
+        if (!Updater.visible && store.demoForgotten()) { store.demo(false); Watching.sync(applicationContext) }
         if (!LineService.running) {
             news(applicationContext).checkAll()
             Watching.sync(applicationContext)

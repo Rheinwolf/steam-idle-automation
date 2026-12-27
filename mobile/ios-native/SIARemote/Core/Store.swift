@@ -64,6 +64,42 @@ final class Store: @unchecked Sendable {
         self.change { list in for i in list.indices where list[i].id == id { change(&list[i]) } }
     }
 
+    // MARK: - the demo (v2.9.9), the same rules as in Store.kt
+
+    /// When the user was last seen in the demo, nil = it is not open. Never written down: a restart of the app always ends it.
+    private var demoAt: Date?
+
+    /// The PCs that count right now. While the demo lies open nobody hears of the real ones, and otherwise they hear nothing of the demo.
+    static func inView(_ pcs: [PC], demo: Bool) -> [PC] {
+        let real = pcs.filter { $0.id != Demo.id }
+        return demo || real.isEmpty ? pcs.filter { $0.id == Demo.id } : real
+    }
+    func inView() -> [PC] {
+        let all = loadPCs()
+        lock.lock(); defer { lock.unlock() }
+        return Self.inView(all, demo: demoAt != nil)
+    }
+
+    /// The demo was opened, seen again or left. The real PCs were not asked meanwhile, so their offline alarm starts afresh.
+    func demo(_ open: Bool, now: Date = Date()) {
+        lock.lock()
+        let left = demoAt != nil && !open
+        demoAt = open ? now : nil
+        lock.unlock()
+        if left { change { list in for i in list.indices { Self.afresh(&list[i], now) } } }
+    }
+    static func afresh(_ pc: inout PC, _ now: Date) {
+        if pc.id != Demo.id, pc.lastOkMs > 0, !pc.offlineAlerted { pc.lastOkMs = Int(now.timeIntervalSince1970 * 1000) }
+    }
+
+    /// The app went out of sight long ago with the demo open: the real PCs must not stay silent for ever because of that.
+    func endForgottenDemo(now: Date = Date()) {
+        lock.lock()
+        let forgotten = demoAt.map { now.timeIntervalSince($0) > 3600 } ?? false
+        lock.unlock()
+        if forgotten { demo(false, now: now) }
+    }
+
     func loadPrefs() -> AppPrefs {
         lock.lock(); defer { lock.unlock() }
         if let d = Keychain.read(Self.prefsKey), let p = try? JSONDecoder().decode(AppPrefs.self, from: d) { return p }

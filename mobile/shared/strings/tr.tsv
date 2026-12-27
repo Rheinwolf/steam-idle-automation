@@ -550,7 +550,7 @@ back_retry	Yeniden dene
 back_done	Uygulama %1$s sürümüne döndü.
 notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
 live_update	Canlı ilerleme
-live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
+live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir. Kapalıyken yalnızca “Hemen haber ver” seçeneğinin küçük sessiz mesajı kalır.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
 boom_name	Kendini imha modu

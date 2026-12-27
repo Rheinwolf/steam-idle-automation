@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Corrigido – App de celular: a demonstração não se mistura mais com o seu PC de verdade
+- **Na demonstração você só vê a demonstração:** enquanto ela está aberta, as notificações, a mensagem permanente, o bloco e os widgets tratam só do PC inventado. O seu PC de verdade continua trabalhando, mas o celular não fala dele. Ao sair da demonstração ele volta sozinho, e o tempo nela não conta como queda. Se você deixar a demonstração aberta e guardar o celular, o seu PC volta a avisar depois de cerca de uma hora.
+- **Android: “Progresso ao vivo” desliga na hora:** o progresso na barra de status ficava até quatro minutos depois de desativado, porque o celular ainda esperava uma resposta do PC. Agora ele some logo e não volta, nem ao desativar e ativar as notificações. A pequena mensagem silenciosa pertence a “Avisar na hora”; o Android a exige enquanto a linha está aberta.
+
 ## [2.9.8] – 2026-12-27
 
 ### Novo – As configurações do programa no celular

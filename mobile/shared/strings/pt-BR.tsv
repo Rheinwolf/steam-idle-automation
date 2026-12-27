@@ -550,7 +550,7 @@ back_retry	Tentar de novo
 back_done	O app voltou à versão %1$s.
 notify_blocked	O Android está bloqueando as notificações deste app. Permita-as nas configurações do celular.
 live_update	Progresso ao vivo
-live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução.
+live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução. Desativado: resta só a pequena mensagem silenciosa de “Avisar na hora”.
 wallpaper	Cores do papel de parede
 scheme_system	Igual ao celular
 boom_name	Modo autodestruição

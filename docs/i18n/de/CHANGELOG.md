@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Behoben – Handy-App: Die Demo mischt sich nicht mehr mit deinem echten PC
+- **In der Demo siehst du nur die Demo:** Solange sie offen ist, drehen sich Benachrichtigungen, die dauerhafte Meldung, die Kachel und die Widgets nur um den erfundenen PC. Dein echter PC idlet weiter, das Handy meldet nur nichts von ihm. Verlässt du die Demo, ist er von selbst wieder da, und die Zeit in der Demo zählt nicht als Ausfall. Lässt du die Demo offen und legst das Handy weg, meldet sich dein PC nach etwa einer Stunde wieder.
+- **Android: „Fortschritt live“ geht sofort aus:** Der Fortschritt in der Statusleiste blieb nach dem Ausschalten bis zu vier Minuten stehen, weil das Handy noch auf eine Antwort des PCs wartete. Jetzt verschwindet er gleich und bleibt weg, auch wenn du die Benachrichtigungen aus- und wieder einschaltest. Die kleine stumme Meldung gehört zu „Sofort melden“; Android verlangt sie, solange die Leitung offen ist.
+
 ## [2.9.8] – 2026-12-27
 
 ### Neu – Die Einstellungen des Programms auf dem Handy

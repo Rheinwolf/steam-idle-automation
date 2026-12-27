@@ -64,6 +64,7 @@ import io.github.rheinwolf.steamidle.remote.ui.gameLine
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -152,8 +153,11 @@ class AppModel(
     /** The app came to the front again. */
     suspend fun resume() {
         if (pcs.isEmpty()) return
-        pcs = withContext(disk) { phone.sync(); store.pcs() } // the service may have learned something meanwhile
+        pcs = withContext(disk) { store.demo(demo); phone.sync(); store.pcs() } // the service may have learned something meanwhile
     }
+
+    /** Out of sight: from now on it counts how long a demo stays open unseen. */
+    fun away() { if (demo) store.demo(true) }
 
     // ---- settings of the app ----
     fun set(p: Prefs, sync: Boolean = true) {
@@ -185,7 +189,7 @@ class AppModel(
 
     fun open(id: String) {
         if (pcs.none { it.id == id }) return
-        openId = id
+        show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
         again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
@@ -196,7 +200,16 @@ class AppModel(
         viewModelScope.launch { refresh(); loadDetails() }
     }
 
-    fun close() { openId = null }
+    fun close() { show(null) }
+
+    /** With the demo in front, everything outside the app is about the demo too: line, notifications and tile. */
+    private fun show(id: String?) {
+        openId = id
+        viewModelScope.launch { withContext(disk) { if (store.demo(demo)) phone.sync() } }
+    }
+
+    /** Swiped away: with it the demo is over. */
+    override fun onCleared() { if (demo) CoroutineScope(disk).launch { if (store.demo(false)) phone.sync() } }
 
     /** A PC that only exists in the app. */
     val demo get() = current?.demo == true
@@ -219,7 +232,7 @@ class AppModel(
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
             set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
-            openId = null
+            show(null)
             if (!prefs.overview) startPc?.let(::open)
         }
     }
@@ -788,7 +801,7 @@ class AppModel(
             Api.use(prefs)
             loaded = true
             startPc?.let { open(it) }
-            if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+            if (pcs.isNotEmpty()) withContext(disk) { store.demo(demo); phone.sync() }
         }
     }
 }

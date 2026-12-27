@@ -100,14 +100,14 @@ object Notes {
     }
     fun updateGone(context: Context) = NotificationManagerCompat.from(context).cancel(UPDATE_NOTE)
 
-    /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress. */
-    fun line(context: Context, lines: List<Line>): Notification {
+    /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress, when the user wants that ([progress]). */
+    fun line(context: Context, lines: List<Line>, progress: Boolean): Notification {
         channels(context)
         val names = { ok: Boolean -> lines.filter { it.ok == ok && it.name.isNotEmpty() }.joinToString { it.name } }
         val text = listOfNotNull(names(true).ifEmpty { null }?.let { t("push_line_on", it) }, names(false).ifEmpty { null }?.let { t("push_line_wait", it) }).joinToString("\n").ifEmpty { "…" }
         val b = NotificationCompat.Builder(context, LINE).setSmallIcon(R.drawable.ic_notification).setContentIntent(open(context))
             .setOngoing(true).setOnlyAlertOnce(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
-        val busy = lines.firstOrNull { it.status?.playtime?.running == true }
+        val busy = if (!progress) null else lines.firstOrNull { it.status?.playtime?.running == true }
         val st: Status = busy?.status ?: return b.setContentTitle(t("push_line")).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text)).build()
         val p = st.playtime
         val part = Math.round(p.progress * 100)

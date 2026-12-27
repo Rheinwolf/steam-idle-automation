@@ -550,7 +550,7 @@ back_retry	Try again
 back_done	The app is back on version %1$s.
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
-live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
+live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running. Off: only the small silent message of “Report at once” is left.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
 boom_name	Self-destruct mode

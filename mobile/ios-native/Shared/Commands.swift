@@ -40,7 +40,7 @@ enum Remote {
 
     static func pc() throws -> PC {
         let store = Store.shared
-        let list = store.loadPCs()
+        let list = store.inView()
         guard let pc = list.first(where: { $0.id == store.loadPrefs().lastOpen }) ?? list.first else { throw RemoteError.noPC }
         return pc
     }

@@ -159,6 +159,8 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.
 - **Qué hace la app, en un solo lugar:** Al final de los ajustes de la app encuentras ahora para qué sirve, qué dicen las normas de Steam, la política de privacidad y el código fuente.
 - **Lista para Google Play:** Cada versión incluye ahora también el archivo para la tienda (`Google-Play.aab`). La app que contiene no se actualiza por su cuenta, porque allí lo hace Google Play. La app de GitHub se sigue actualizando sola.
+- **En la demo solo ves la demo:** mientras está abierta, las notificaciones, el mensaje permanente, el mosaico y los widgets tratan solo del PC inventado. Tu PC de verdad sigue funcionando, pero el teléfono no informa de él. Al salir de la demo vuelve por sí solo, y el tiempo en la demo no cuenta como una caída. Si dejas la demo abierta y guardas el teléfono, tu PC vuelve a avisar al cabo de una hora aproximadamente. (2.9.9)
+- **Android: «Progreso en directo» se apaga al momento:** el progreso en la barra de estado seguía hasta cuatro minutos después de desactivarlo, porque el teléfono aún esperaba una respuesta del PC. Ahora desaparece enseguida y no vuelve, tampoco al desactivar y activar las notificaciones. El pequeño mensaje silencioso pertenece a «Avisar al instante»; Android lo exige mientras la línea está abierta. (2.9.9)
 
 ## Gestionar móviles: cada uno con su llave y sus permisos (2.5.7)
 

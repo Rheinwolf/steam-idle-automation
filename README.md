@@ -488,6 +488,7 @@ steam-idle serve playtime
 | 2.9.6 | Notifications: one message instead of 29, and tidier settings | ✅ |
 | 2.9.7 | The same settings on all devices, not only in the messenger | ✅ |
 | 2.9.8 | The settings of the program on the phone | ✅ |
+| 2.9.9 | Phone app: the demo no longer mixes with your real PC | ✅ |
 
 ## For developers
 

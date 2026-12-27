@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 2.9.6 | Notificações: uma mensagem em vez de 29 e configurações mais arrumadas | ✅ |
 | 2.9.7 | As mesmas configurações em todos os aparelhos, não só no mensageiro | ✅ |
 | 2.9.8 | As configurações do programa no celular | ✅ |
+| 2.9.9 | App de celular: a demonstração não se mistura mais com o seu PC de verdade | ✅ |
 
 ## Comunidade
 

@@ -550,7 +550,7 @@ back_retry	Noch einmal versuchen
 back_done	Die App ist zurück auf Version %1$s.
 notify_blocked	Android blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen des Handys.
 live_update	Fortschritt live
-live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
+live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen. Aus: Es bleibt nur die kleine stumme Meldung von „Sofort melden“.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
 boom_name	Selbstzerstörungsmodus

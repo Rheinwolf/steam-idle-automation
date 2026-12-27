@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
 
     // an update by itself waits until nobody looks at the app
     override fun onStart() { super.onStart(); Updater.visible = true }
-    override fun onStop() { Updater.visible = false; super.onStop() }
+    override fun onStop() { Updater.visible = false; model.away(); super.onStop() }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); follow(intent) }
     /** A tap on the message about a new version leads to its page, one about a letter to its chat. */

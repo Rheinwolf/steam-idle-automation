@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.9] – 2026-12-27
+
+### Naprawiono – Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem
+- **W demo widać tylko demo:** dopóki jest otwarte, powiadomienia, stały komunikat, kafelek i widżety dotyczą tylko wymyślonego komputera. Prawdziwy komputer działa dalej, ale telefon nic o nim nie mówi. Po wyjściu z demo wraca sam, a czas spędzony w demo nie liczy się jako awaria. Jeśli zostawisz demo otwarte i odłożysz telefon, twój komputer odezwie się znów po około godzinie.
+- **Android: „Postęp na żywo” wyłącza się od razu:** postęp na pasku stanu zostawał nawet cztery minuty po wyłączeniu, bo telefon czekał jeszcze na odpowiedź komputera. Teraz znika od razu i nie wraca, także po wyłączeniu i włączeniu powiadomień. Mały cichy komunikat należy do funkcji „Powiadamiaj od razu”; Android wymaga go, dopóki połączenie jest otwarte.
+
 ## [2.9.8] – 2026-12-27
 
 ### Nowość – Ustawienia programu na telefonie

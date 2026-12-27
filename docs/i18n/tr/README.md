@@ -478,6 +478,7 @@ steam-idle serve playtime
 | 2.9.6 | Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar | ✅ |
 | 2.9.7 | Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar | ✅ |
 | 2.9.8 | Programın ayarları telefonda | ✅ |
+| 2.9.9 | Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor | ✅ |
 
 ## Topluluk
 

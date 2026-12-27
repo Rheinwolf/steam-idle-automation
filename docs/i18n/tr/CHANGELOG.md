@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.9] – 2026-12-27
+
+### Düzeltildi – Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor
+- **Demoda yalnızca demoyu görürsün:** demo açıkken bildirimler, kalıcı mesaj, kutucuk ve widget'lar yalnızca uydurma bilgisayarla ilgilidir. Gerçek bilgisayarın çalışmaya devam eder, ama telefon onun hakkında bir şey bildirmez. Demodan çıkınca kendiliğinden geri gelir ve demoda geçen süre kesinti sayılmaz. Demoyu açık bırakıp telefonu kenara koyarsan bilgisayarın yaklaşık bir saat sonra yeniden haber verir.
+- **Android: “Canlı ilerleme” hemen kapanır:** durum çubuğundaki ilerleme, kapattıktan sonra dört dakikaya kadar kalıyordu, çünkü telefon hâlâ bilgisayarın yanıtını bekliyordu. Artık hemen kayboluyor ve bildirimleri kapatıp açsan da geri gelmiyor. Küçük sessiz mesaj “Hemen haber ver” seçeneğine aittir; hat açık olduğu sürece Android bunu zorunlu tutar.
+
 ## [2.9.8] – 2026-12-27
 
 ### Yeni – Programın ayarları telefonda

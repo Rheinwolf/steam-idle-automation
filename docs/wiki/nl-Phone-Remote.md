@@ -159,6 +159,8 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.
 - **Wat de app doet, op één plek:** Helemaal onderaan de app-instellingen staat nu waar de app voor is, wat de regels van Steam erover zeggen, het privacybeleid en de broncode.
 - **Klaar voor Google Play:** Elke release bevat nu ook het bestand voor de winkel (`Google-Play.aab`). De app daarin werkt zichzelf niet bij, omdat Google Play dat daar doet. De app van GitHub blijft zichzelf bijwerken.
+- **In de demo zie je alleen de demo:** zolang die open is, gaan de meldingen, het vaste bericht, de tegel en de widgets alleen over de verzonnen pc. Je echte pc draait gewoon door, maar de telefoon meldt er niets over. Verlaat je de demo, dan is hij vanzelf terug, en de tijd in de demo telt niet als storing. Laat je de demo open en leg je de telefoon weg, dan meldt je pc zich na ongeveer een uur weer. (2.9.9)
+- **Android: ‘Voortgang live’ gaat meteen uit:** de voortgang in de statusbalk bleef na het uitschakelen tot vier minuten staan, omdat de telefoon nog op een antwoord van de pc wachtte. Nu verdwijnt hij direct en blijft hij weg, ook als je de meldingen uit- en weer inschakelt. Het kleine stille bericht hoort bij ‘Meteen melden’; Android eist het zolang de lijn open is. (2.9.9)
 
 ## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (2.5.7)
 

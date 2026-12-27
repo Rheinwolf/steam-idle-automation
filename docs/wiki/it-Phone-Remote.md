@@ -159,6 +159,8 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.
 - **Cosa fa l'app, in un solo posto:** In fondo alle impostazioni dell'app trovi ora a cosa serve, cosa dicono le regole di Steam, l'informativa sulla privacy e il codice sorgente.
 - **Pronta per Google Play:** Ogni versione contiene ora anche il file per lo store (`Google-Play.aab`). L'app al suo interno non ha un aggiornamento proprio, perché lì ci pensa Google Play. L'app da GitHub continua ad aggiornarsi da sola.
+- **Nella demo vedi solo la demo:** finché è aperta, le notifiche, il messaggio permanente, il riquadro e i widget riguardano solo il PC inventato. Il tuo vero PC continua a lavorare, ma il telefono non ne parla. Quando esci dalla demo torna da solo, e il tempo nella demo non conta come un'interruzione. Se lasci la demo aperta e metti via il telefono, il tuo PC torna a farsi sentire dopo circa un'ora. (2.9.9)
+- **Android: «Avanzamento in diretta» si spegne subito:** l'avanzamento nella barra di stato restava fino a quattro minuti dopo averlo disattivato, perché il telefono aspettava ancora una risposta del PC. Ora sparisce subito e non torna, nemmeno disattivando e riattivando le notifiche. Il piccolo messaggio silenzioso appartiene a «Avvisa subito»; Android lo richiede finché la linea è aperta. (2.9.9)
 
 ## Gestire i telefoni: ognuno con chiave e permessi propri (2.5.7)
 

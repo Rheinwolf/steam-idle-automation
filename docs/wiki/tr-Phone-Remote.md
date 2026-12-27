@@ -159,6 +159,8 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.
 - **Uygulamanın ne yaptığı tek yerde:** Uygulama ayarlarının en altında artık uygulamanın ne işe yaradığı, Steam kurallarının ne dediği, gizlilik politikası ve kaynak kodu var.
 - **Google Play'e hazır:** Her sürüm artık mağaza dosyasını da içeriyor (`Google-Play.aab`). İçindeki uygulamanın kendi güncelleyicisi yoktur, çünkü orada bunu Google Play yapar. GitHub'daki uygulama kendini güncellemeye devam eder.
+- **Demoda yalnızca demoyu görürsün:** demo açıkken bildirimler, kalıcı mesaj, kutucuk ve widget'lar yalnızca uydurma bilgisayarla ilgilidir. Gerçek bilgisayarın çalışmaya devam eder, ama telefon onun hakkında bir şey bildirmez. Demodan çıkınca kendiliğinden geri gelir ve demoda geçen süre kesinti sayılmaz. Demoyu açık bırakıp telefonu kenara koyarsan bilgisayarın yaklaşık bir saat sonra yeniden haber verir. (2.9.9)
+- **Android: “Canlı ilerleme” hemen kapanır:** durum çubuğundaki ilerleme, kapattıktan sonra dört dakikaya kadar kalıyordu, çünkü telefon hâlâ bilgisayarın yanıtını bekliyordu. Artık hemen kayboluyor ve bildirimleri kapatıp açsan da geri gelmiyor. Küçük sessiz mesaj “Hemen haber ver” seçeneğine aittir; hat açık olduğu sürece Android bunu zorunlu tutar. (2.9.9)
 
 ## Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var (2.5.7)
 
