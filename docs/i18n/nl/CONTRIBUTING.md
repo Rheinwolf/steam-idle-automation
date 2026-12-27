@@ -7,12 +7,11 @@
 Bedankt dat je wilt helpen! Elke foutmelding, elk idee, elke vertaling en elke pull request is welkom.
 
 ## Een fout melden of een functie vragen
-1. Zoek eerst in de [bestaande issues](https://github.com/Rheinwolf/steam-idle-automation/issues).
-2. Open een nieuwe issue met het formulier **Bug report** of **Feature request**.
-3. Vermeld het programma (Python of telefoon-app), de versie en je systeem.
-4. Voeg als het kan `steam_idle.log` uit `Documenten/Steam Idle Automation` toe – **haal eerst API-sleutels, cookies en wachtwoorden weg.**
+1. Schrijf naar [support@rheinwolf.net](mailto:support@rheinwolf.net) wat er gebeurde of wat je graag wilt.
+2. Vermeld het programma (Python of telefoon-app), de versie en je systeem.
+3. Voeg als het kan `steam_idle.log` uit `Documenten/Steam Idle Automation` toe – **haal eerst API-sleutels, cookies en wachtwoorden weg.**
 
-Beveiligingsproblemen horen nooit in een openbare issue: zie [SECURITY.md](SECURITY.md).
+Beveiligingsproblemen horen nooit in een gewoon bericht of een openbare pull request: zie [SECURITY.md](SECURITY.md).
 
 ## Een wijziging maken
 1. Fork de repository en maak een branch vanaf `main`.
@@ -24,7 +23,7 @@ Beveiligingsproblemen horen nooit in een openbare issue: zie [SECURITY.md](SECUR
 
 ## Regels van het project
 - **Taal:** code, commentaar en documentatie in het Engels. Teksten en documentatie bestaan ook in 16 vertalingen (`docs/i18n/<taal>/`); werk ze bij of zeg in de pull request dat ze nog ontbreken.
-- **Versienummers:** één gedeeld nummer voor alle programma's, geen delen van twee cijfers (na 0.8.5 komt 0.8.6). Kleine fixes verhogen alleen het laatste deel.
+- **Versienummers:** elke wijziging op `main` is één versie en het nummer is de telling: de 306e is 3.0.6, de 1648e is 16.4.8. De pull request heeft hetzelfde nummer, dus open hem pas als hij de volgende is.
 - **Alleen je eigen account:** geen functies voor accounts van anderen, valsspelen in multiplayer of omzeilen van anti-cheat.
 - **Achievements blijven standaard uit.**
 - **Geen geheimen in de repository:** commit nooit sleutels, cookies, wachtwoorden of ondertekeningsbestanden.

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.0.6] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
 ## [3.0.5] – 2026-12-27
 
 ### Added – Lists of the same size in every mode, and only whole rows

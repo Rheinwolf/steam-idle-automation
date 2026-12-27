@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Cómo se hace esta aplicación**
+>
+> Todo el código lo ha escrito una IA (Claude). Yo no he escrito ni una sola línea. Las ideas, las funciones y el diseño son míos.
+>
+> No sé programar, pero me divierto muchísimo desarrollando y probando esta aplicación.
+>
+> ¿Por qué existe? Muchas herramientas parecidas son sobre todo texto, terminal y archivos de configuración. Yo quería una interfaz de verdad que cualquiera entienda, con control remoto desde el móvil y todos los extras.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
 | 3.0.4 | Todos los cromos pendientes de una tirada, con un aviso cuando llega uno | ✅ |
 | 3.0.5 | Listas del mismo tamaño en todos los modos, y solo filas completas | ✅ |
+| 3.0.6 | Un número para cada cambio y una página de ayuda y contacto | ✅ |
 
 ## Comunidad
 

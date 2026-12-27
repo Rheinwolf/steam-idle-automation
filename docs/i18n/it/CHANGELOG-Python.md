@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.6] – 2026-12-27
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
 ## [3.0.5] – 2026-12-27
 
 ### Novità – Elenchi della stessa dimensione in ogni modalità, e solo righe intere

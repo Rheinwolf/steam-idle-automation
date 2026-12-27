@@ -27,7 +27,7 @@ Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/st
 *Pencere X düğmesi: saatin yanında çalışmaya devam* ile idle'a devam eder ve görev çubuğunun sağ altındaki bildirim alanında küçük bir simge olarak durur (belki ^ okunun arkasında). Genel bakış için tıklayın; menüden pencereyi yeniden açın veya *Çık*. *Ayarlar → Ekstralar* altında değiştirilir.
 
 **Bir hata / güvenlik sorunu buldum.**
-Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) aç. Güvenlik sorunlarını gizli olarak bildir, bkz. [güvenlik politikası](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SECURITY.md).
+Hatalar: bize yaz, bkz. [Yardım ve iletişim](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SUPPORT.md). Güvenlik sorunlarını gizli olarak bildir, bkz. [güvenlik politikası](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SECURITY.md).
 
 **Durumu Claude'a, ChatGPT'ye veya başka bir yapay zekâya sorabilir miyim?**
 Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanları](tr-AI-Assistants).
@@ -58,4 +58,4 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 
 ## Günlükler
 
-📜 Günlük sekmesi → *Günlük dosyasını aç*. Her adımı görmek için seviyeyi *Her şey* (`debug_log_level: all`) yapın. Gizli bilgiler otomatik gizlenir, böylece günlük alıntılarını bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) içinde paylaşabilirsiniz.
+📜 Günlük sekmesi → *Günlük dosyasını aç*. Her adımı görmek için seviyeyi *Her şey* (`debug_log_level: all`) yapın. Gizli bilgiler otomatik gizlenir, böylece günlük alıntılarını gönderebilirsiniz, bkz. [Yardım ve iletişim](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SUPPORT.md).

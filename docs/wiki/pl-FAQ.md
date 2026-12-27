@@ -27,7 +27,7 @@ Jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https:
 Przy *Przycisk X okna: działaj dalej przy zegarze* dalej idluje i siedzi jako mała ikona w obszarze powiadomień w prawym dolnym rogu paska zadań (może za strzałką ^). Kliknij ją, aby zobaczyć przegląd; menu ponownie otwiera okno lub *Zakończ*. Zmiana w *Ustawienia → Dodatki*.
 
 **Znalazłem błąd / problem z bezpieczeństwem.**
-Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemy z bezpieczeństwem zgłaszaj prywatnie, zobacz [politykę bezpieczeństwa](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SECURITY.md).
+Błędy: napisz do nas, zobacz [Pomoc i kontakt](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SUPPORT.md). Problemy z bezpieczeństwem zgłaszaj prywatnie, zobacz [politykę bezpieczeństwa](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SECURITY.md).
 
 **Czy mogę zapytać Claude, ChatGPT lub inną AI o stan?**
 Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants).
@@ -58,4 +58,4 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 
 ## Dzienniki
 
-Zakładka 📜 Dziennik → *Otwórz plik dziennika*. Ustaw poziom na *Wszystko* (`debug_log_level: all`), aby zobaczyć każdy krok. Sekrety są ukrywane automatycznie, więc możesz udostępniać fragmenty w [zgłoszeniu](https://github.com/Rheinwolf/steam-idle-automation/issues).
+Zakładka 📜 Dziennik → *Otwórz plik dziennika*. Ustaw poziom na *Wszystko* (`debug_log_level: all`), aby zobaczyć każdy krok. Sekrety są ukrywane automatycznie, więc możesz przesłać fragmenty, zobacz [Pomoc i kontakt](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SUPPORT.md).

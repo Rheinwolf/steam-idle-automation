@@ -32,29 +32,40 @@ permissions:
 
 jobs:
   # v2.1.7: the version is on the release page right after the merge, as a pre-release that says its programs
-  # are still being built. Nothing waits for the tests here and nothing fails with it: job "release" does the
-  # same again if this did not work.
+  # are still being built. Nothing waits for the tests here. Only a wrong version number stops the run: job
+  # "release" puts the version on the page again if that did not work here.
   announce:
     name: put the version on the release page (pre-release)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      deployments: write
     steps:
-      - name: Check out (SHA-256 repository)
+      - name: Check out (SHA-256 repository) with the list of all commits
         env:
           TOKEN: ${{ github.token }}
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git fetch -q --filter=blob:none origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
+      # v3.0.6: commit 306 is version 3.0.6. A wrong number must not get a tag, everything else waits for this job.
+      - name: Is this the right number?
+        run: python3 packaging/count_versions.py check HEAD
       - name: Pre-release with its text
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: bash packaging/announce_release.sh
+      # v3.0.6: the one deployment of this version. Job "deploy" only writes down how it ended.
+      - name: Deployment (in progress)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash packaging/record_deployment.sh "$(tr -d '[:space:]' < VERSION)" in_progress
 
   # Gate: no release gets files or is finished unless the core checks pass on this exact commit
   # (the full matrix runs in tests.yml; this is the minimum that must be green).
@@ -84,7 +95,7 @@ jobs:
           python3 -m unittest discover -s tests
 
   release:
-    needs: verify
+    needs: [announce, verify]
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -779,9 +790,10 @@ jobs:
   # job key `environment:` always showed "main" and no description). If a build
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v1.2.2 and v1.2.4 had none). Older versions: deploy.yml.
+  # Since v3.0.6 job "announce" creates it at the start, so failed tests are written down here as well.
   deploy:
-    needs: [release, build-windows, build-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    needs: [announce, release, build-windows, build-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
+    if: ${{ !cancelled() && needs.announce.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -795,13 +807,13 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: Record the deployment (releases/tag/v${{ needs.release.outputs.version }})
+      - name: Write down how the deployment ended
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.release.outputs.version }}
           ALL_OK: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
           if [ "$ALL_OK" = "true" ]; then
             bash packaging/record_deployment.sh "$VERSION" success
           else

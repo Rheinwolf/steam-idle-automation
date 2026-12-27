@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Como este app é feito**
+>
+> Todo o código foi escrito por uma IA (Claude). Eu não escrevi uma única linha. As ideias, os recursos e o design são meus.
+>
+> Não sei programar, mas me divirto muito desenvolvendo e testando este app.
+>
+> Por que ele existe? Muitas ferramentas parecidas são basicamente texto, terminal e arquivos de configuração. Eu queria uma interface de verdade, que qualquer pessoa entenda, com controle remoto pelo celular e tudo mais.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista | ✅ |
 | 3.0.4 | Todas as cartas restantes de uma vez, com uma mensagem quando uma chega | ✅ |
 | 3.0.5 | Listas do mesmo tamanho em todos os modos, e só linhas inteiras | ✅ |
+| 3.0.6 | Um número para cada mudança e uma página de ajuda e contato | ✅ |
 
 ## Comunidade
 

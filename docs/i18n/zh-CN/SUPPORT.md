@@ -1,4 +1,4 @@
-# 支持
+# 帮助与联系
 
 > 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · [Русский](../ru/SUPPORT.md) · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · **简体中文** · [繁體中文](../zh-TW/SUPPORT.md) · [한국어](../ko/SUPPORT.md) · [العربية](../ar/SUPPORT.md) · [हिन्दी](../hi/SUPPORT.md)
 
@@ -6,7 +6,7 @@
 
 ## 在哪里获得帮助
 - **说明：** 先看 [README](README.md) – 里面讲了安装、首次启动和所有功能。
-- **问题和故障：** 创建一个 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)。
+- **问题、故障和想法：** 请写信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)。
 - **安全问题：** 请私下报告，见 [SECURITY.md](SECURITY.md)。
 
 ## 提问之前
@@ -14,4 +14,4 @@
 - 查看 `文档/Steam Idle Automation` 中的 `steam_idle.log`。
 - 分享日志或截图前，删除 API 密钥、Cookie 和密码。
 
-这是一个业余项目，没有保证的回复时间，但每个 issue 都会被阅读。
+这是一个业余项目，没有保证的回复时间，但每条消息都会被阅读。

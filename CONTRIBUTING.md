@@ -5,12 +5,11 @@
 Thanks for wanting to help! Every bug report, idea, translation and pull request is welcome.
 
 ## Report a bug or ask for a feature
-1. Search the [existing issues](https://github.com/Rheinwolf/steam-idle-automation/issues) first.
-2. Open a new issue with the **Bug report** or **Feature request** form.
-3. Tell us which program (Python or phone app), the version and your system.
-4. Attach `steam_idle.log` from `Documents/Steam Idle Automation` if you can – **remove API keys, cookies and passwords first.**
+1. Write to [support@rheinwolf.net](mailto:support@rheinwolf.net) and say what happened or what you wish for.
+2. Tell us which program (Python or phone app), the version and your system.
+3. Attach `steam_idle.log` from `Documents/Steam Idle Automation` if you can – **remove API keys, cookies and passwords first.**
 
-Security problems never go into a public issue: see [SECURITY.md](SECURITY.md).
+Security problems never go into a normal message or a public pull request: see [SECURITY.md](SECURITY.md).
 
 ## Make a change
 1. Fork the repository and create a branch from `main`.
@@ -22,7 +21,7 @@ Security problems never go into a public issue: see [SECURITY.md](SECURITY.md).
 
 ## Rules of the project
 - **Language:** code, comments and docs in English. User-facing texts and docs also exist in 16 translations (`docs/i18n/<lang>/`); please update them or say in the pull request that they still need it.
-- **Version numbers:** one shared number for all programs, no two-digit parts (0.8.5 is followed by 0.8.6). Small fixes raise only the last part.
+- **Version numbers:** every change on `main` is one version, and its number is the count: the 306th is 3.0.6, the 1648th is 16.4.8. The pull request has the same number, so open it only when it is the next one.
 - **Your own account only:** no features for other people's accounts, multiplayer cheating or getting around anti-cheat.
 - **Achievements stay off by default.**
 - **No secrets in the repository:** never commit keys, cookies, passwords or signing files.

@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **這個 App 是怎麼做出來的**
+>
+> 全部程式碼都由 AI（Claude）撰寫，我自己一行也沒寫。創意、功能和設計都是我的。
+>
+> 我不會寫程式，但開發和測試這個 App 讓我樂在其中。
+>
+> 為什麼會有它？許多類似的工具主要是文字、終端機和設定檔。我想要一個人人都能看懂的真正介面，還能用手機遠端控制，各種功能一應俱全。
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | 免費和付費遊戲依序掛機,第一個清單由你選擇 | ✅ |
 | 3.0.4 | 一次收齊所有剩餘的交換卡片，卡片到手即通知 | ✅ |
 | 3.0.5 | 每種模式的清單大小相同，而且只顯示整列 | ✅ |
+| 3.0.6 | 每次變更一個編號，以及協助與聯絡頁面 | ✅ |
 
 ## 社群
 

@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Hoe deze app wordt gemaakt**
+>
+> Alle code is geschreven door een AI (Claude). Ik heb zelf geen enkele regel geschreven. De ideeën, de functies en het ontwerp zijn van mij.
+>
+> Ik kan niet programmeren, maar ik heb enorm veel plezier in het ontwikkelen en testen van deze app.
+>
+> Waarom bestaat hij? Veel vergelijkbare tools bestaan vooral uit tekst, terminal en configuratiebestanden. Ik wilde een echte interface die iedereen begrijpt, met bediening op afstand via de telefoon en alles erop en eraan.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
 | 3.0.4 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 3.0.5 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
+| 3.0.6 | Eén nummer voor elke wijziging en een pagina voor hulp en contact | ✅ |
 
 ## Community
 

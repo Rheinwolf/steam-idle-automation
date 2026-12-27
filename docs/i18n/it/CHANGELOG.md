@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Modificato – Un numero per ogni modifica e una pagina per aiuto e contatti
+- **Contate dall'inizio:** ogni modifica è ora una versione a sé, senza buchi. 3.0.6 è la numero 306. Le versioni precedenti hanno numeri nuovi, il contenuto è rimasto uguale.
+- **Niente va perso:** ogni notte GitHub conta se ogni versione ha la sua release, il suo deployment e il suo pacchetto.
+- **Aiuto e contatti:** domande, problemi e idee vanno a [support@rheinwolf.net](mailto:support@rheinwolf.net). I pulsanti del programma che prima portavano a GitHub aprono questa pagina.
+
 ## [3.0.4] – 2026-12-27
 
 ### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una

@@ -7,12 +7,11 @@
 Merci de vouloir aider ! Chaque rapport de bug, idée, traduction et pull request est bienvenu.
 
 ## Signaler un bug ou demander une fonction
-1. Cherche d'abord dans les [issues existantes](https://github.com/Rheinwolf/steam-idle-automation/issues).
-2. Ouvre une nouvelle issue avec le formulaire **Bug report** ou **Feature request**.
-3. Indique le programme (Python ou application mobile), la version et ton système.
-4. Joins si possible `steam_idle.log` depuis `Documents/Steam Idle Automation` – **retire d'abord les clés API, cookies et mots de passe.**
+1. Écris à [support@rheinwolf.net](mailto:support@rheinwolf.net) ce qui s'est passé ou ce que tu souhaites.
+2. Indique le programme (Python ou application mobile), la version et ton système.
+3. Joins si possible `steam_idle.log` depuis `Documents/Steam Idle Automation` – **retire d'abord les clés API, cookies et mots de passe.**
 
-Les problèmes de sécurité ne vont jamais dans une issue publique : voir [SECURITY.md](SECURITY.md).
+Les problèmes de sécurité ne vont jamais dans un message ordinaire ni dans une pull request publique : voir [SECURITY.md](SECURITY.md).
 
 ## Proposer une modification
 1. Fais un fork du dépôt et crée une branche depuis `main`.
@@ -24,7 +23,7 @@ Les problèmes de sécurité ne vont jamais dans une issue publique : voir [SECU
 
 ## Règles du projet
 - **Langue :** code, commentaires et docs en anglais. Les textes et docs existent aussi en 16 traductions (`docs/i18n/<langue>/`) ; mets-les à jour ou indique dans la pull request qu'elles restent à faire.
-- **Numéros de version :** un seul numéro pour tous les programmes, sans partie à deux chiffres (après 0.8.5 vient 0.8.6). Les petits correctifs n'augmentent que la dernière partie.
+- **Numéros de version :** chaque changement sur `main` est une version et son numéro est son rang : la 306e est 3.0.6, la 1648e est 16.4.8. La pull request porte le même numéro, ouvre-la donc seulement quand c'est son tour.
 - **Ton propre compte uniquement :** pas de fonctions pour les comptes d'autrui, la triche en multijoueur ou le contournement d'anti-triche.
 - **Les succès restent désactivés par défaut.**
 - **Aucun secret dans le dépôt :** ne commite jamais de clés, cookies, mots de passe ou fichiers de signature.

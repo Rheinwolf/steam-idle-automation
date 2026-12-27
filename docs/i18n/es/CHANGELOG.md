@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Cambiado – Un número para cada cambio y una página de ayuda y contacto
+- **Contado desde el principio:** cada cambio es ahora una versión propia, sin huecos. 3.0.6 es la número 306. Las versiones antiguas tienen números nuevos, su contenido sigue igual.
+- **No se pierde nada:** cada noche GitHub cuenta si cada versión tiene su release, su despliegue y su paquete.
+- **Ayuda y contacto:** preguntas, problemas e ideas van a [support@rheinwolf.net](mailto:support@rheinwolf.net). Los botones del programa que antes llevaban a GitHub abren esta página.
+
 ## [3.0.4] – 2026-12-27
 
 ### Nuevo – Todos los cromos pendientes de una tirada, con un aviso cuando llega uno

@@ -1,5 +1,5 @@
 ## What does this change?
-<!-- Short description. Link the issue: "Closes #123" -->
+<!-- Short description. One pull request is one version, and it carries the same number (306 = v3.0.6) -->
 
 ## Programs affected
 - [ ] PC program
@@ -12,7 +12,7 @@
 - [ ] New tests added where it makes sense (Python tests as `unittest.TestCase`)
 - [ ] Change log entry added (`CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`)
 - [ ] Translations in `docs/i18n/` updated, or marked as still needed
-- [ ] Version number raised if this is a release (no two-digit parts)
+- [ ] VERSION is the next number (`python3 packaging/count_versions.py check origin/main`)
 - [ ] No keys, cookies, passwords or signing files committed
 - [ ] I follow the [Code of Conduct](../CODE_OF_CONDUCT.md)
 

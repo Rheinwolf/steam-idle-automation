@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Changed – One number for every change, and a page for help and contact
+- **Counted from the start:** every change is a version of its own now, without a gap. 3.0.6 is the 306th. Older versions got new numbers, what they can do stayed the same.
+- **Nothing goes missing:** every night GitHub counts whether each version has its release, its deployment and its package.
+- **Help and contact:** questions, problems and ideas go to [support@rheinwolf.net](mailto:support@rheinwolf.net). The buttons in the program that led to GitHub before open this page.
+
 ## [3.0.4] – 2026-12-27
 
 ### Added – Every open trading card in one sweep, with a message when a card has arrived

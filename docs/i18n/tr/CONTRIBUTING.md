@@ -7,12 +7,11 @@
 Yardım etmek istediğin için teşekkürler! Her hata bildirimi, fikir, çeviri ve pull request memnuniyetle karşılanır.
 
 ## Hata bildir veya özellik iste
-1. Önce [mevcut issue'larda](https://github.com/Rheinwolf/steam-idle-automation/issues) ara.
-2. **Bug report** veya **Feature request** formuyla yeni bir issue aç.
-3. Programı (Python veya telefon uygulaması), sürümü ve sistemini belirt.
-4. Mümkünse `Belgeler/Steam Idle Automation` içindeki `steam_idle.log` dosyasını ekle – **önce API anahtarlarını, çerezleri ve şifreleri sil.**
+1. [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine ne olduğunu veya ne istediğini yaz.
+2. Programı (Python veya telefon uygulaması), sürümü ve sistemini belirt.
+3. Mümkünse `Belgeler/Steam Idle Automation` içindeki `steam_idle.log` dosyasını ekle – **önce API anahtarlarını, çerezleri ve şifreleri sil.**
 
-Güvenlik sorunları asla herkese açık bir issue'ya yazılmaz: bkz. [SECURITY.md](SECURITY.md).
+Güvenlik sorunları asla normal bir mesaja veya herkese açık bir pull request'e yazılmaz: bkz. [SECURITY.md](SECURITY.md).
 
 ## Değişiklik yap
 1. Depoyu fork'la ve `main`'den bir dal oluştur.
@@ -24,7 +23,7 @@ Güvenlik sorunları asla herkese açık bir issue'ya yazılmaz: bkz. [SECURITY.
 
 ## Proje kuralları
 - **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 16 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya pull request'te eksik olduklarını yaz.
-- **Sürüm numaraları:** tüm programlar için tek ortak numara, iki haneli kısım yok (0.8.5'dan sonra 0.8.6 gelir). Küçük düzeltmeler yalnızca son kısmı artırır.
+- **Sürüm numaraları:** `main` üzerindeki her değişiklik bir sürümdür ve numarası sırasıdır: 306. sürüm 3.0.6, 1648. sürüm 16.4.8. Pull request aynı numarayı taşır, bu yüzden onu yalnızca sırası gelince aç.
 - **Yalnızca kendi hesabın:** başkalarının hesapları, çok oyunculu hile veya anti-cheat atlatma için özellik yok.
 - **Başarımlar varsayılan olarak kapalı kalır.**
 - **Depoda sır yok:** anahtarları, çerezleri, şifreleri veya imza dosyalarını asla commit'leme.

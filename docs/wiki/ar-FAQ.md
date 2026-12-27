@@ -27,7 +27,7 @@
 مع *زر X في النافذة: يواصل العمل بجانب الساعة* يستمر في التشغيل ويبقى أيقونة صغيرة في منطقة الإشعارات أسفل يمين شريط المهام (ربما خلف السهم ^). انقر عليها لرؤية النظرة العامة؛ ومن القائمة تفتح النافذة مجددًا أو *إنهاء*. يُغيَّر من *الإعدادات ← إضافات*.
 
 **وجدت خطأ / مشكلة أمنية.**
-الأخطاء: افتح [بلاغًا](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). أبلغ عن مشكلات الأمان بشكل خاص، راجع [سياسة الأمان](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SECURITY.md).
+الأخطاء: اكتب إلينا، راجع [المساعدة والتواصل](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SUPPORT.md). أبلغ عن مشكلات الأمان بشكل خاص، راجع [سياسة الأمان](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SECURITY.md).
 
 **هل أستطيع سؤال Claude أو ChatGPT أو ذكاء اصطناعي آخر عن الحالة؟**
 نعم: *الإعدادات ← مساعدو الذكاء الاصطناعي (MCP)*، انظر [مساعدو الذكاء الاصطناعي](ar-AI-Assistants).
@@ -58,4 +58,4 @@
 
 ## السجلات
 
-تبويب 📜 السجل ← *فتح ملف السجل*. اضبط المستوى على *كل شيء* (`debug_log_level: all`) لترى كل خطوة. تُخفى الأسرار تلقائيًا، فيمكنك مشاركة مقتطفات من السجل في [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
+تبويب 📜 السجل ← *فتح ملف السجل*. اضبط المستوى على *كل شيء* (`debug_log_level: all`) لترى كل خطوة. تُخفى الأسرار تلقائيًا، فيمكنك إرسال مقتطفات من السجل، راجع [المساعدة والتواصل](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SUPPORT.md).

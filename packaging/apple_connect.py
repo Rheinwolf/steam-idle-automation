@@ -191,7 +191,7 @@ class Connect:
     def _texts(self, version: str, news: str) -> None:
         for loc in self.call("GET", f"/v1/appStoreVersions/{version}/appStoreVersionLocalizations")["data"]:
             german = loc["attributes"]["locale"].startswith("de")
-            texts = {"description": ABOUT_DE if german else ABOUT, "supportUrl": REPO + "/issues"}
+            texts = {"description": ABOUT_DE if german else ABOUT, "supportUrl": REPO + "/blob/main/SUPPORT.md"}
             entry = {"type": "appStoreVersionLocalizations", "id": loc["id"]}
             path = f"/v1/appStoreVersionLocalizations/{loc['id']}"
             try:

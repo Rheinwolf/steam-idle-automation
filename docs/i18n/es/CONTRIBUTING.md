@@ -7,12 +7,11 @@
 ¡Gracias por querer ayudar! Cada informe de error, idea, traducción y pull request es bienvenido.
 
 ## Informar de un error o pedir una función
-1. Busca primero en los [issues existentes](https://github.com/Rheinwolf/steam-idle-automation/issues).
-2. Abre un issue nuevo con el formulario **Bug report** o **Feature request**.
-3. Indica el programa (Python o app móvil), la versión y tu sistema.
-4. Adjunta si puedes `steam_idle.log` de `Documentos/Steam Idle Automation` – **quita antes claves API, cookies y contraseñas.**
+1. Escribe a [support@rheinwolf.net](mailto:support@rheinwolf.net) qué ha pasado o qué te gustaría.
+2. Indica el programa (Python o app móvil), la versión y tu sistema.
+3. Adjunta si puedes `steam_idle.log` de `Documentos/Steam Idle Automation` – **quita antes claves API, cookies y contraseñas.**
 
-Los problemas de seguridad nunca van en un issue público: ver [SECURITY.md](SECURITY.md).
+Los problemas de seguridad nunca van en un mensaje normal ni en una pull request pública: ver [SECURITY.md](SECURITY.md).
 
 ## Hacer un cambio
 1. Haz un fork del repositorio y crea una rama desde `main`.
@@ -24,7 +23,7 @@ Los problemas de seguridad nunca van en un issue público: ver [SECURITY.md](SEC
 
 ## Reglas del proyecto
 - **Idioma:** código, comentarios y documentación en inglés. Los textos y la documentación existen también en 16 traducciones (`docs/i18n/<idioma>/`); actualízalas o indica en el pull request que faltan.
-- **Números de versión:** un único número para todos los programas, sin partes de dos cifras (después de 0.8.5 viene 0.8.6). Las correcciones pequeñas solo suben la última parte.
+- **Números de versión:** cada cambio en `main` es una versión y su número es la cuenta: la 306 es 3.0.6, la 1648 es 16.4.8. La pull request lleva el mismo número, así que ábrela solo cuando sea la siguiente.
 - **Solo tu propia cuenta:** nada de funciones para cuentas ajenas, trampas en multijugador ni para saltarse antitrampas.
 - **Los logros siguen desactivados por defecto.**
 - **Ningún secreto en el repositorio:** nunca subas claves, cookies, contraseñas ni archivos de firma.

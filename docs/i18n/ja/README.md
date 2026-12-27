@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **このアプリの作られ方**
+>
+> コードはすべて AI（Claude）が書きました。私自身は 1 行も書いていません。アイデア、機能、デザインは私のものです。
+>
+> 私はプログラミングができませんが、このアプリを開発してテストするのが楽しくて仕方ありません。
+>
+> なぜ作ったのか？似たツールの多くは、テキストとターミナルと設定ファイルが中心です。私は、誰にでもわかる本物の画面と、スマホからのリモート操作など、あれこれ全部そろったものが欲しかったのです。
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | 無料ゲームと有料ゲームを順番に放置、最初のリストも選べます | ✅ |
 | 3.0.4 | 残っているトレーディングカードを一気に回収、届いたらお知らせ | ✅ |
 | 3.0.5 | どのモードでも同じ大きさのリスト、行は途中で切れない | ✅ |
+| 3.0.6 | 変更ごとに 1 つの番号、そしてヘルプとお問い合わせのページ | ✅ |
 
 ## コミュニティ
 

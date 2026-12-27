@@ -14,7 +14,7 @@
 - The overview of the IP addresses asks Cloudflare at which address the internet sees this iPhone; nothing else is sent along. Your own PC receives the addresses of this iPhone so that it can show them. Both can be switched off there.
 - The demo uses invented data and sends nothing.
 
-Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Questions: <support@rheinwolf.net>
 
 ## Datenschutzerklärung der iPhone-App „SIA: Remote Control“
 
@@ -28,7 +28,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Die Übersicht der IP-Adressen fragt Cloudflare, unter welcher Adresse das Internet dieses iPhone sieht; sonst wird nichts mitgeschickt. Dein eigener PC bekommt die Adressen dieses iPhones, damit er sie anzeigen kann. Beides lässt sich dort abschalten.
 - Die Demo benutzt erfundene Daten und sendet nichts.
 
-Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Fragen: <support@rheinwolf.net>
 
 ## Politique de confidentialité de l'app iPhone « SIA: Remote Control »
 
@@ -42,7 +42,7 @@ Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - L'aperçu des adresses IP demande à Cloudflare sous quelle adresse internet voit cet iPhone ; rien d'autre n'est envoyé. Votre propre PC reçoit les adresses de cet iPhone pour pouvoir les afficher. Les deux peuvent y être désactivés.
 - La démo utilise des données inventées et n'envoie rien.
 
-Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Questions: <support@rheinwolf.net>
 
 ## Política de privacidad de la app para iPhone «SIA: Remote Control»
 
@@ -56,7 +56,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este iPhone; no se envía nada más. Tu propio PC recibe las direcciones de este iPhone para poder mostrarlas. Ambas cosas se pueden desactivar allí.
 - La demo usa datos inventados y no envía nada.
 
-Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Preguntas: <support@rheinwolf.net>
 
 ## Informativa sulla privacy dell'app per iPhone «SIA: Remote Control»
 
@@ -70,7 +70,7 @@ Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - La panoramica degli indirizzi IP chiede a Cloudflare con quale indirizzo internet vede questo iPhone; non viene inviato altro. Il tuo PC riceve gli indirizzi di questo iPhone per poterli mostrare. Entrambe le cose si possono disattivare lì.
 - La demo usa dati inventati e non invia nulla.
 
-Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Domande: <support@rheinwolf.net>
 
 ## Política de privacidade do app para iPhone “SIA: Remote Control”
 
@@ -84,7 +84,7 @@ Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este iPhone; nada mais é enviado. O seu próprio PC recebe os endereços deste iPhone para poder mostrá-los. As duas coisas podem ser desligadas ali.
 - A demonstração usa dados inventados e não envia nada.
 
-Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Perguntas: <support@rheinwolf.net>
 
 ## Privacybeleid van de iPhone-app “SIA: Remote Control”
 
@@ -98,7 +98,7 @@ Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Het overzicht van de IP-adressen vraagt Cloudflare onder welk adres het internet deze iPhone ziet; verder wordt niets meegestuurd. Je eigen pc krijgt de adressen van deze iPhone om ze te kunnen tonen. Beide kun je daar uitzetten.
 - De demo gebruikt verzonnen gegevens en verstuurt niets.
 
-Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Vragen: <support@rheinwolf.net>
 
 ## Polityka prywatności aplikacji na iPhone'a „SIA: Remote Control”
 
@@ -112,7 +112,7 @@ Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Przegląd adresów IP pyta Cloudflare, pod jakim adresem internet widzi tego iPhone’a; nic więcej nie jest wysyłane. Twój własny komputer dostaje adresy tego iPhone’a, aby móc je pokazać. Jedno i drugie można tam wyłączyć.
 - Demo używa zmyślonych danych i niczego nie wysyła.
 
-Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Pytania: <support@rheinwolf.net>
 
 ## Политика конфиденциальности приложения для iPhone «SIA: Remote Control»
 
@@ -126,7 +126,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Обзор IP-адресов спрашивает у Cloudflare, под каким адресом интернет видит этот iPhone; больше ничего не отправляется. Ваш собственный ПК получает адреса этого iPhone, чтобы их показать. И то и другое можно там выключить.
 - Демо использует вымышленные данные и ничего не отправляет.
 
-Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Вопросы: <support@rheinwolf.net>
 
 ## Політика конфіденційності застосунку для iPhone «SIA: Remote Control»
 
@@ -140,7 +140,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Огляд IP-адрес запитує в Cloudflare, під якою адресою інтернет бачить цей iPhone; більше нічого не надсилається. Ваш власний ПК отримує адреси цього iPhone, щоб їх показати. І те, і те можна там вимкнути.
 - Демо використовує вигадані дані й нічого не надсилає.
 
-Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Запитання: <support@rheinwolf.net>
 
 ## iPhone uygulaması “SIA: Remote Control” gizlilik politikası
 
@@ -154,7 +154,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP adresleri özeti, internetin bu iPhone’u hangi adresle gördüğünü Cloudflare’e sorar; başka bir şey gönderilmez. Kendi bilgisayarınız, gösterebilmek için bu iPhone’un adreslerini alır. İkisi de orada kapatılabilir.
 - Demo uydurma veriler kullanır ve hiçbir şey göndermez.
 
-Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Sorular: <support@rheinwolf.net>
 
 ## iPhoneアプリ「SIA: Remote Control」プライバシーポリシー
 
@@ -168,7 +168,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP アドレスの概要では、インターネットからこの iPhone がどのアドレスに見えるかを Cloudflare に照会します。ほかには何も送りません。表示のため、この iPhone のアドレスはあなた自身の PC に送られます。どちらもその画面でオフにできます。
 - デモは架空のデータを使い、何も送信しません。
 
-お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
+お問い合わせ: <support@rheinwolf.net>
 
 ## iPhone 应用“SIA: Remote Control”隐私政策
 
@@ -182,7 +182,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP 地址概览会向 Cloudflare 查询互联网看到的这部 iPhone 的地址；不会发送其他内容。你自己的电脑会收到这部 iPhone 的地址以便显示。两者都可以在那里关闭。
 - 演示使用虚构数据，不发送任何内容。
 
-问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
+问题: <support@rheinwolf.net>
 
 ## iPhone App「SIA: Remote Control」隱私權政策
 
@@ -196,7 +196,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP 位址總覽會向 Cloudflare 查詢網際網路看到的這支 iPhone 的位址；不會傳送其他內容。你自己的電腦會收到這支 iPhone 的位址以便顯示。兩者都可以在那裡關閉。
 - 示範使用虛構資料，不傳送任何內容。
 
-問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
+問題: <support@rheinwolf.net>
 
 ## iPhone 앱 “SIA: Remote Control” 개인정보 처리방침
 
@@ -210,7 +210,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP 주소 개요는 인터넷이 이 iPhone을 어떤 주소로 보는지 Cloudflare에 묻습니다. 그 밖에는 아무것도 보내지 않습니다. 표시할 수 있도록 본인의 PC가 이 iPhone의 주소를 받습니다. 둘 다 그곳에서 끌 수 있습니다.
 - 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
 
-문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
+문의: <support@rheinwolf.net>
 
 ## سياسة خصوصية تطبيق iPhone ‏«SIA: Remote Control»
 
@@ -224,7 +224,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - تسأل نظرة عناوين IP خدمة Cloudflare عن العنوان الذي يرى به الإنترنت هذا الـ iPhone، ولا يُرسل شيء آخر. ويتلقى الكمبيوتر الخاص بك عناوين هذا الـ iPhone ليعرضها. ويمكن إيقاف الأمرين هناك.
 - يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
 
-أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
+أسئلة: <support@rheinwolf.net>
 
 ## iPhone ऐप “SIA: Remote Control” की गोपनीयता नीति
 
@@ -238,4 +238,4 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - IP पतों का अवलोकन Cloudflare से पूछता है कि इंटरनेट इस iPhone को किस पते से देखता है; और कुछ नहीं भेजा जाता। आपका अपना PC इस iPhone के पते पाता है ताकि उन्हें दिखा सके। दोनों वहीं बंद किए जा सकते हैं।
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 
-प्रश्न: <https://github.com/rheinwolf/steam-idle-automation/issues>
+प्रश्न: <support@rheinwolf.net>

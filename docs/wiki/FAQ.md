@@ -27,7 +27,7 @@ Its last version is v2.2.8 and stays available on [a page of its own](https://gi
 With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.
 
 **I found a bug / a security problem.**
-Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
+Bugs: write to us, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
 
 **Can I ask Claude, ChatGPT or another AI about the progress?**
 Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
@@ -58,4 +58,4 @@ The Python program speaks 17: English, German, French, Spanish, Italian, Portugu
 
 ## Logs
 
-📜 Log tab → *Open log file*. Set the level to *Everything* (`debug_log_level: all`) to see every step. Secrets are hidden automatically, so you can share log excerpts in an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
+📜 Log tab → *Open log file*. Set the level to *Everything* (`debug_log_level: all`) to see every step. Secrets are hidden automatically, so you can send log excerpts along, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md).

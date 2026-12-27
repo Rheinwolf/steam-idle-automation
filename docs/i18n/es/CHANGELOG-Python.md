@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.6] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
 ## [3.0.5] – 2026-12-27
 
 ### Nuevo – Listas del mismo tamaño en todos los modos, y solo filas completas

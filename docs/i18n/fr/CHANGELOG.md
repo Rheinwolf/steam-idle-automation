@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Modifié – Un numéro pour chaque changement et une page d'aide et de contact
+- **Compté depuis le début :** chaque changement est désormais une version à part, sans trou. 3.0.6 est la 306e. Les anciennes versions ont reçu de nouveaux numéros, leur contenu n'a pas changé.
+- **Rien ne se perd :** chaque nuit, GitHub vérifie que chaque version a sa release, son déploiement et son paquet.
+- **Aide et contact :** questions, problèmes et idées vont à [support@rheinwolf.net](mailto:support@rheinwolf.net). Les boutons du programme qui menaient à GitHub ouvrent cette page.
+
 ## [3.0.4] – 2026-12-27
 
 ### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive

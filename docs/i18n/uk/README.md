@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Як створюється цей застосунок**
+>
+> Увесь код написав ШІ (Claude). Сам я не написав жодного рядка. Ідеї, функції та дизайн мої.
+>
+> Я не вмію програмувати, але отримую величезне задоволення від розробки й тестування цього застосунку.
+>
+> Навіщо він потрібен? Багато схожих інструментів складаються переважно з тексту, термінала та файлів налаштувань. Я хотів справжній інтерфейс, зрозумілий кожному, з керуванням з телефона та всім, що до цього додається.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Безкоштовні та платні ігри по черзі, а перший список вибираєте ви | ✅ |
 | 3.0.4 | Усі картки, що лишилися, за один прохід, із повідомленням про кожну нову | ✅ |
 | 3.0.5 | Списки одного розміру в кожному режимі та лише цілі рядки | ✅ |
+| 3.0.6 | Один номер для кожної зміни та сторінка допомоги й контактів | ✅ |
 
 ## Спільнота
 

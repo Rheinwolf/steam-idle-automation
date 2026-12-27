@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Jak powstaje ta aplikacja**
+>
+> Cały kod napisała sztuczna inteligencja (Claude). Sam nie napisałem ani jednej linijki. Pomysły, funkcje i wygląd są moje.
+>
+> Nie umiem programować, ale tworzenie i testowanie tej aplikacji sprawia mi ogromną frajdę.
+>
+> Dlaczego istnieje? Wiele podobnych narzędzi to głównie tekst, terminal i pliki konfiguracyjne. Chciałem prawdziwego interfejsu zrozumiałego dla każdego, ze zdalnym sterowaniem z telefonu i wszystkimi dodatkami.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
 | 3.0.4 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
 | 3.0.5 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
+| 3.0.6 | Jeden numer dla każdej zmiany oraz strona pomocy i kontaktu | ✅ |
 
 ## Społeczność
 

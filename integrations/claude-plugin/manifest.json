@@ -10,7 +10,7 @@
   "repository": { "type": "git", "url": "https://github.com/Rheinwolf/steam-idle-automation" },
   "homepage": "https://github.com/Rheinwolf/steam-idle-automation",
   "documentation": "https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants",
-  "support": "https://github.com/Rheinwolf/steam-idle-automation/issues",
+  "support": "https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md",
   "icon": "icon.png",
   "server": {
     "type": "node",

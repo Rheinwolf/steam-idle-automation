@@ -16,7 +16,7 @@
 - The demo uses invented data and sends nothing.
 - Deleting: remove the PC in the app and its data on this phone is gone. Uninstalling the app deletes everything it stored here.
 
-Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Questions: <support@rheinwolf.net>
 
 ## Datenschutzerklärung der Android-App „SIA: Remote Control“
 
@@ -32,7 +32,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Die Demo benutzt erfundene Daten und sendet nichts.
 - Löschen: Entferne den PC in der App, dann sind seine Daten auf diesem Handy weg. Beim Deinstallieren der App verschwindet alles, was sie hier gespeichert hat.
 
-Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Fragen: <support@rheinwolf.net>
 
 ## Politique de confidentialité de l'app Android « SIA: Remote Control »
 
@@ -48,7 +48,7 @@ Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - La démo utilise des données inventées et n'envoie rien.
 - Suppression : retirez le PC dans l'app et ses données disparaissent de ce téléphone. Désinstaller l'app supprime tout ce qu'elle y a enregistré.
 
-Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Questions: <support@rheinwolf.net>
 
 ## Política de privacidad de la app para Android «SIA: Remote Control»
 
@@ -64,7 +64,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - La demo usa datos inventados y no envía nada.
 - Borrar: quita el PC en la app y sus datos desaparecen de este teléfono. Al desinstalar la app se borra todo lo que guardó aquí.
 
-Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Preguntas: <support@rheinwolf.net>
 
 ## Informativa sulla privacy dell'app per Android «SIA: Remote Control»
 
@@ -80,7 +80,7 @@ Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - La demo usa dati inventati e non invia nulla.
 - Eliminazione: rimuovi il PC nell'app e i suoi dati spariscono da questo telefono. Disinstallando l'app si cancella tutto ciò che ha salvato qui.
 
-Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Domande: <support@rheinwolf.net>
 
 ## Política de privacidade do app para Android “SIA: Remote Control”
 
@@ -96,7 +96,7 @@ Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - A demonstração usa dados inventados e não envia nada.
 - Excluir: remova o PC no app e os dados dele somem deste celular. Desinstalar o app apaga tudo o que ele guardou aqui.
 
-Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Perguntas: <support@rheinwolf.net>
 
 ## Privacybeleid van de Android-app “SIA: Remote Control”
 
@@ -112,7 +112,7 @@ Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - De demo gebruikt verzonnen gegevens en verstuurt niets.
 - Verwijderen: verwijder de pc in de app en zijn gegevens zijn van deze telefoon weg. Als je de app verwijdert, verdwijnt alles wat hij hier heeft opgeslagen.
 
-Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Vragen: <support@rheinwolf.net>
 
 ## Polityka prywatności aplikacji na Androida „SIA: Remote Control”
 
@@ -128,7 +128,7 @@ Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Demo używa zmyślonych danych i niczego nie wysyła.
 - Usuwanie: usuń komputer w aplikacji, a jego dane znikną z tego telefonu. Odinstalowanie aplikacji usuwa wszystko, co tu zapisała.
 
-Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Pytania: <support@rheinwolf.net>
 
 ## Политика конфиденциальности приложения для Android «SIA: Remote Control»
 
@@ -144,7 +144,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Демо использует вымышленные данные и ничего не отправляет.
 - Удаление: удалите ПК в приложении, и его данные исчезнут с этого телефона. При удалении приложения стирается всё, что оно здесь сохранило.
 
-Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Вопросы: <support@rheinwolf.net>
 
 ## Політика конфіденційності застосунку для Android «SIA: Remote Control»
 
@@ -160,7 +160,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Демо використовує вигадані дані й нічого не надсилає.
 - Видалення: видаліть ПК у застосунку, і його дані зникнуть із цього телефона. Якщо видалити застосунок, зникне все, що він тут зберіг.
 
-Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Запитання: <support@rheinwolf.net>
 
 ## Android uygulaması “SIA: Remote Control” gizlilik politikası
 
@@ -176,7 +176,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Demo uydurma veriler kullanır ve hiçbir şey göndermez.
 - Silme: Bilgisayarı uygulamadan kaldırın, verileri bu telefondan silinir. Uygulamayı kaldırmak burada sakladığı her şeyi siler.
 
-Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
+Sorular: <support@rheinwolf.net>
 
 ## Androidアプリ「SIA: Remote Control」プライバシーポリシー
 
@@ -192,7 +192,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - デモは架空のデータを使い、何も送信しません。
 - 削除：アプリでPCを削除すると、そのデータはこのスマートフォンから消えます。アプリをアンインストールすると、ここに保存したものはすべて消えます。
 
-お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
+お問い合わせ: <support@rheinwolf.net>
 
 ## Android 应用“SIA: Remote Control”隐私政策
 
@@ -208,7 +208,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 演示使用虚构数据，不发送任何内容。
 - 删除：在应用中移除电脑，其数据就会从这部手机上消失。卸载应用会删除它在这里保存的一切。
 
-问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
+问题: <support@rheinwolf.net>
 
 ## Android App「SIA: Remote Control」隱私權政策
 
@@ -224,7 +224,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 示範使用虛構資料，不傳送任何內容。
 - 刪除：在 App 中移除電腦，其資料就會從這支手機上消失。解除安裝 App 會刪除它在這裡保存的一切。
 
-問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
+問題: <support@rheinwolf.net>
 
 ## Android 앱 “SIA: Remote Control” 개인정보 처리방침
 
@@ -240,7 +240,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
 - 삭제: 앱에서 PC를 제거하면 그 데이터가 이 휴대전화에서 사라집니다. 앱을 제거하면 여기에 저장된 모든 것이 삭제됩니다.
 
-문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
+문의: <support@rheinwolf.net>
 
 ## سياسة خصوصية تطبيق Android ‏«SIA: Remote Control»
 
@@ -256,7 +256,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
 - الحذف: أزل الحاسوب من التطبيق فتختفي بياناته من هذا الهاتف. وإلغاء تثبيت التطبيق يحذف كل ما حفظه هنا.
 
-أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
+أسئلة: <support@rheinwolf.net>
 
 ## Android ऐप “SIA: Remote Control” की गोपनीयता नीति
 
@@ -272,4 +272,4 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 - हटाना: ऐप में PC हटाएँ, तो उसका डेटा इस फ़ोन से मिट जाता है। ऐप अनइंस्टॉल करने पर यहाँ सहेजा गया सब कुछ मिट जाता है।
 
-प्रश्न: <https://github.com/rheinwolf/steam-idle-automation/issues>
+प्रश्न: <support@rheinwolf.net>

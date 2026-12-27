@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.6] – 2026-12-27
+
+### Değiştirildi – Her değişiklik için bir numara ve bir yardım ve iletişim sayfası
+- **Baştan sayıldı:** her değişiklik artık boşluk olmadan ayrı bir sürüm. 3.0.6, 306. sürümdür. Eski sürümler yeni numaralar aldı, içerikleri aynı kaldı.
+- **Hiçbir şey kaybolmaz:** GitHub her gece her sürümün yayını, dağıtımı ve paketi olup olmadığını sayar.
+- **Yardım ve iletişim:** sorular, sorunlar ve fikirler [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine gider. Programda önceden GitHub'a giden düğmeler bu sayfayı açar.
+
 ## [3.0.4] – 2026-12-27
 
 ### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim

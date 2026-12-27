@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **Bu uygulama nasıl yapılıyor**
+>
+> Kodun tamamını bir yapay zekâ (Claude) yazdı. Ben tek bir satır bile yazmadım. Fikirler, işlevler ve tasarım bana ait.
+>
+> Programlama bilmiyorum ama bu uygulamayı geliştirmek ve denemek bana inanılmaz keyif veriyor.
+>
+> Neden var? Benzer araçların çoğu ağırlıklı olarak metin, terminal ve ayar dosyalarından oluşuyor. Ben herkesin anlayabileceği gerçek bir arayüz istedim; telefondan uzaktan kumanda ve diğer her şeyle birlikte.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin | ✅ |
 | 3.0.4 | Kalan tüm kartlar tek seferde, kart gelince de bildirim | ✅ |
 | 3.0.5 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
+| 3.0.6 | Her değişiklik için bir numara ve bir yardım ve iletişim sayfası | ✅ |
 
 ## Topluluk
 

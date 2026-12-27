@@ -7,12 +7,11 @@
 Grazie per voler aiutare! Ogni segnalazione di bug, idea, traduzione e pull request è benvenuta.
 
 ## Segnalare un bug o chiedere una funzione
-1. Cerca prima tra le [issue esistenti](https://github.com/Rheinwolf/steam-idle-automation/issues).
-2. Apri una nuova issue con il modulo **Bug report** o **Feature request**.
-3. Indica il programma (Python o app per telefono), la versione e il tuo sistema.
-4. Allega se puoi `steam_idle.log` da `Documenti/Steam Idle Automation` – **rimuovi prima chiavi API, cookie e password.**
+1. Scrivi a [support@rheinwolf.net](mailto:support@rheinwolf.net) cosa è successo o cosa desideri.
+2. Indica il programma (Python o app per telefono), la versione e il tuo sistema.
+3. Allega se puoi `steam_idle.log` da `Documenti/Steam Idle Automation` – **rimuovi prima chiavi API, cookie e password.**
 
-I problemi di sicurezza non vanno mai in una issue pubblica: vedi [SECURITY.md](SECURITY.md).
+I problemi di sicurezza non vanno mai in un messaggio normale o in una pull request pubblica: vedi [SECURITY.md](SECURITY.md).
 
 ## Proporre una modifica
 1. Fai un fork del repository e crea un branch da `main`.
@@ -24,7 +23,7 @@ I problemi di sicurezza non vanno mai in una issue pubblica: vedi [SECURITY.md](
 
 ## Regole del progetto
 - **Lingua:** codice, commenti e documentazione in inglese. Testi e documentazione esistono anche in 16 traduzioni (`docs/i18n/<lingua>/`); aggiornale o scrivi nella pull request che mancano ancora.
-- **Numeri di versione:** un unico numero per tutti i programmi, nessuna parte a due cifre (dopo 0.8.5 viene 0.8.6). Le piccole correzioni aumentano solo l'ultima parte.
+- **Numeri di versione:** ogni modifica su `main` è una versione e il suo numero è il conteggio: la 306 è 3.0.6, la 1648 è 16.4.8. La pull request ha lo stesso numero, quindi aprila solo quando è la prossima.
 - **Solo il tuo account:** niente funzioni per account altrui, imbrogli nel multigiocatore o per aggirare l'anti-cheat.
 - **Gli obiettivi restano disattivati per impostazione predefinita.**
 - **Nessun segreto nel repository:** non fare mai commit di chiavi, cookie, password o file di firma.

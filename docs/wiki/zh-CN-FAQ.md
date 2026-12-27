@@ -27,7 +27,7 @@ Steam 每个账户最多同时 32 款。30 款给你留出余地。
 选择 *窗口 X 按钮：在时钟旁继续运行* 时，它会继续挂机，并以小图标留在任务栏右下角的通知区域（可能在 ^ 箭头里）。点击查看概览；通过菜单重新打开窗口或 *退出*。在 *设置 → 附加* 中更改。
 
 **我发现了一个错误 / 安全问题。**
-错误：创建一个 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)。安全问题请私下报告，见[安全策略](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SECURITY.md)。
+错误：请写信告诉我们，见[帮助与联系](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SUPPORT.md)。安全问题请私下报告，见[安全策略](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SECURITY.md)。
 
 **可以问 Claude、ChatGPT 或其他 AI 当前进度吗？**
 可以：*设置 → AI 助手（MCP）*，见 [AI 助手](zh-CN-AI-Assistants)。
@@ -58,4 +58,4 @@ Python 程序支持 17 种：英语、德语、法语、西班牙语、意大利
 
 ## 日志
 
-📜 日志 选项卡 → *打开日志文件*。把级别设为 *全部*（`debug_log_level: all`）即可看到每一步。机密信息会自动隐藏，所以你可以在 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) 中分享日志片段。
+📜 日志 选项卡 → *打开日志文件*。把级别设为 *全部*（`debug_log_level: all`）即可看到每一步。机密信息会自动隐藏，所以你可以附上日志片段，见[帮助与联系](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SUPPORT.md)。

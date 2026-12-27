@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.6] – 2026-12-27
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_count_versions.py`)
+
 ## [3.0.5] – 2026-12-27
 
 ### Nieuw – Lijsten in elke modus even groot, en alleen hele rijen

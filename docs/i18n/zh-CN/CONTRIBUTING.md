@@ -7,12 +7,11 @@
 感谢你愿意帮忙！欢迎每一份错误报告、想法、翻译和拉取请求。
 
 ## 报告错误或请求功能
-1. 先搜索[已有的 issue](https://github.com/Rheinwolf/steam-idle-automation/issues)。
-2. 用 **Bug report** 或 **Feature request** 表单新建 issue。
-3. 说明程序（Python 或手机应用）、版本和你的系统。
-4. 如果可以，请附上 `文档/Steam Idle Automation` 中的 `steam_idle.log` – **先删除 API 密钥、Cookie 和密码。**
+1. 请写信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)，说明发生了什么或你想要什么。
+2. 说明程序（Python 或手机应用）、版本和你的系统。
+3. 如果可以，请附上 `文档/Steam Idle Automation` 中的 `steam_idle.log` – **先删除 API 密钥、Cookie 和密码。**
 
-安全问题绝不要发在公开 issue 中：见 [SECURITY.md](SECURITY.md)。
+安全问题绝不要写在普通消息或公开的 pull request 中：见 [SECURITY.md](SECURITY.md)。
 
 ## 提交修改
 1. Fork 仓库并从 `main` 创建分支。
@@ -24,7 +23,7 @@
 
 ## 项目规则
 - **语言：** 代码、注释和文档使用英语。文本和文档另有 16 种翻译（`docs/i18n/<语言>/`）；请更新它们，或在拉取请求中注明仍需翻译。
-- **版本号：** 所有程序共用一个版本号，不使用两位数的部分（0.8.5 之后是 0.8.6）。小修复只增加最后一位。
+- **版本号：** `main` 上的每次更改就是一个版本，编号就是它的序号：第 306 个是 3.0.6，第 1648 个是 16.4.8。Pull request 使用相同的编号，所以请在轮到它时再打开。
 - **只限自己的账号：** 不做用于他人账号、多人游戏作弊或绕过反作弊的功能。
 - **成就默认保持关闭。**
 - **仓库中不放任何机密：** 绝不提交密钥、Cookie、密码或签名文件。

@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Zmieniono – Jeden numer dla każdej zmiany oraz strona pomocy i kontaktu
+- **Liczone od początku:** każda zmiana jest teraz osobną wersją, bez luk. 3.0.6 to wersja numer 306. Starsze wersje dostały nowe numery, ich zawartość się nie zmieniła.
+- **Nic nie ginie:** co noc GitHub sprawdza, czy każda wersja ma swoje wydanie, wdrożenie i pakiet.
+- **Pomoc i kontakt:** pytania, problemy i pomysły trafiają na [support@rheinwolf.net](mailto:support@rheinwolf.net). Przyciski w programie, które wcześniej prowadziły do GitHuba, otwierają tę stronę.
+
 ## [3.0.4] – 2026-12-27
 
 ### Nowość – Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej

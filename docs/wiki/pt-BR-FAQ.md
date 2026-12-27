@@ -27,7 +27,7 @@ A última versão é a v2.2.8 e continua disponível em [uma página própria](h
 Com *Botão X da janela: continuar ao lado do relógio* ele continua o idle e fica como um pequeno ícone na área de notificação, no canto inferior direito da barra de tarefas (talvez atrás da seta ^). Clique para ver o resumo; o menu reabre a janela ou *Sair*. Altere em *Configurações → Extras*.
 
 **Encontrei um bug / um problema de segurança.**
-Bugs: abra uma [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemas de segurança: relate em particular, veja a [política de segurança](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SECURITY.md).
+Bugs: escreva para nós, veja [Ajuda e contato](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SUPPORT.md). Problemas de segurança: relate em particular, veja a [política de segurança](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SECURITY.md).
 
 **Posso perguntar o estado ao Claude, ChatGPT ou outra IA?**
 Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-BR-AI-Assistants).
@@ -58,4 +58,4 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 ## Logs
 
-Aba 📜 Registro → *Abrir arquivo de log*. Coloque o nível em *Tudo* (`debug_log_level: all`) para ver cada passo. Segredos são escondidos automaticamente, então você pode compartilhar trechos numa [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
+Aba 📜 Registro → *Abrir arquivo de log*. Coloque o nível em *Tudo* (`debug_log_level: all`) para ver cada passo. Segredos são escondidos automaticamente, então você pode enviar trechos, veja [Ajuda e contato](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SUPPORT.md).

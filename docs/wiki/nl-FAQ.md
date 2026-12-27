@@ -27,7 +27,7 @@ De laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://
 Met *X-knop van het venster: naast de klok doorlopen* blijft het idlen en zit het als klein pictogram in het meldingsgebied rechtsonder op de taakbalk (misschien achter het ^-pijltje). Klik erop voor het overzicht; via het menu open je het venster weer of kies je *Afsluiten*. Te wijzigen onder *Instellingen → Extra's*.
 
 **Ik heb een fout / beveiligingsprobleem gevonden.**
-Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Beveiligingsproblemen: meld ze vertrouwelijk, zie het [beveiligingsbeleid](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SECURITY.md).
+Fouten: schrijf ons, zie [Hulp en contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SUPPORT.md). Beveiligingsproblemen: meld ze vertrouwelijk, zie het [beveiligingsbeleid](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SECURITY.md).
 
 **Kan ik Claude, ChatGPT of een andere AI naar de stand vragen?**
 Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistants).
@@ -58,4 +58,4 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 
 ## Logs
 
-📜 Logboek → *Logbestand openen*. Zet het niveau op *Alles* (`debug_log_level: all`) om elke stap te zien. Geheimen worden automatisch verborgen, dus je kunt logfragmenten delen in een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
+📜 Logboek → *Logbestand openen*. Zet het niveau op *Alles* (`debug_log_level: all`) om elke stap te zien. Geheimen worden automatisch verborgen, dus je kunt logfragmenten meesturen, zie [Hulp en contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SUPPORT.md).

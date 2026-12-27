@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **यह ऐप कैसे बनता है**
+>
+> पूरा कोड एक AI (Claude) ने लिखा है। मैंने ख़ुद एक भी पंक्ति नहीं लिखी। विचार, फ़ीचर और डिज़ाइन मेरे हैं।
+>
+> मुझे प्रोग्रामिंग नहीं आती, लेकिन इस ऐप को बनाने और परखने में मुझे बहुत मज़ा आता है।
+>
+> यह क्यों है? ऐसे कई टूल ज़्यादातर टेक्स्ट, टर्मिनल और कॉन्फ़िग फ़ाइलों से बने होते हैं। मुझे एक असली इंटरफ़ेस चाहिए था जिसे हर कोई समझ सके, फ़ोन से रिमोट कंट्रोल और बाक़ी सब कुछ के साथ।
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | मुफ़्त और पेड गेम एक के बाद एक, और पहली सूची आप चुनते हैं | ✅ |
 | 3.0.4 | बचे हुए सभी ट्रेडिंग कार्ड एक ही बार में, कार्ड आते ही सूचना | ✅ |
 | 3.0.5 | हर मोड में एक ही आकार की सूचियाँ, और केवल पूरी पंक्तियाँ | ✅ |
+| 3.0.6 | हर बदलाव का एक नंबर, और सहायता और संपर्क का पेज | ✅ |
 
 ## समुदाय
 

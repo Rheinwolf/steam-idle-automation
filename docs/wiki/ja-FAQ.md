@@ -27,7 +27,7 @@ Steam はアカウントごとに同時 32 本まで。30 本ならあなたの�
 *ウィンドウの X ボタン：時計の横で動作を続ける* の場合、アイドルを続け、タスクバー右下の通知領域に小さなアイコンとして残ります（^ 矢印の中かもしれません）。クリックで概要、メニューからウィンドウを開くか *終了*。*設定 → その他* で変更できます。
 
 **バグ / セキュリティ問題を見つけた。**
-バグ：[issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) を作ってください。セキュリティ問題は非公開で報告してください。[セキュリティポリシー](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SECURITY.md)を参照。
+バグ：ご連絡ください。[ヘルプとお問い合わせ](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SUPPORT.md)を参照。セキュリティ問題は非公開で報告してください。[セキュリティポリシー](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SECURITY.md)を参照。
 
 **Claude、ChatGPTなどのAIに状況を聞けますか？**
 はい：*設定 → AIアシスタント（MCP）*、[AIアシスタント](ja-AI-Assistants) を参照。
@@ -58,4 +58,4 @@ Python 版は 17 言語に対応しています: 英語、ドイツ語、フラ�
 
 ## ログ
 
-📜 ログ タブ → *ログファイルを開く*。すべての手順を見るにはレベルを *すべて*（`debug_log_level: all`）に。秘密情報は自動で隠されるので、ログの抜粋を [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) で共有できます。
+📜 ログ タブ → *ログファイルを開く*。すべての手順を見るにはレベルを *すべて*（`debug_log_level: all`）に。秘密情報は自動で隠されるので、ログの抜粋を送っても大丈夫です。[ヘルプとお問い合わせ](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SUPPORT.md)を参照。

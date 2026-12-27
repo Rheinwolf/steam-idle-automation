@@ -2,6 +2,15 @@
 
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **كيف يُصنع هذا التطبيق**
+>
+> كتب الذكاء الاصطناعي (Claude) الشيفرة بالكامل. لم أكتب بنفسي سطرًا واحدًا. أما الأفكار والميزات والتصميم فهي لي.
+>
+> لا أجيد البرمجة، لكنني أستمتع كثيرًا بتطوير هذا التطبيق وتجربته.
+>
+> لماذا وُجد؟ كثير من الأدوات المشابهة يعتمد أساسًا على النصوص والطرفية وملفات الإعداد. أردت واجهة حقيقية يفهمها الجميع، مع التحكم عن بُعد من الهاتف وكل ما يلزم.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -487,6 +496,7 @@ steam-idle serve playtime
 | 3.0.3 | الألعاب المجانية والمدفوعة واحدة تلو الأخرى، وأنت تختار القائمة الأولى | ✅ |
 | 3.0.4 | كل البطاقات المتبقية دفعة واحدة، مع رسالة عند وصول أي بطاقة | ✅ |
 | 3.0.5 | قوائم بالحجم نفسه في كل وضع، وصفوف كاملة فقط | ✅ |
+| 3.0.6 | رقم لكل تغيير وصفحة للمساعدة والتواصل | ✅ |
 
 ## المجتمع
 

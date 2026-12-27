@@ -1,4 +1,4 @@
-# Поддержка
+# Помощь и контакты
 
 > 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · **Русский** · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · [简体中文](../zh-CN/SUPPORT.md) · [繁體中文](../zh-TW/SUPPORT.md) · [한국어](../ko/SUPPORT.md) · [العربية](../ar/SUPPORT.md) · [हिन्दी](../hi/SUPPORT.md)
 
@@ -6,7 +6,7 @@
 
 ## Где получить помощь
 - **Инструкция:** начните с [README](README.md) – там описаны установка, первый запуск и все функции.
-- **Вопросы и проблемы:** откройте [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose).
+- **Вопросы, проблемы и идеи:** пишите на [support@rheinwolf.net](mailto:support@rheinwolf.net).
 - **Проблемы безопасности:** сообщайте о них закрыто, см. [SECURITY.md](SECURITY.md).
 
 ## Прежде чем спросить
@@ -14,4 +14,4 @@
 - Посмотрите `steam_idle.log` в `Документы/Steam Idle Automation`.
 - Удалите ключи API, cookie и пароли, прежде чем делиться логом или скриншотом.
 
-Это хобби-проект без гарантированного времени ответа, но каждый issue читается.
+Это хобби-проект без гарантированного времени ответа, но каждое сообщение читается.

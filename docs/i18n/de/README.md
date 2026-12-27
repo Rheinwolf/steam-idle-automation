@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **So ist diese App entstanden**
+>
+> Der Code stammt komplett von einer KI (Claude), ich habe keine einzige Zeile selbst geschrieben. Die Ideen, die Funktionen und das Design kommen von mir.
+>
+> Ich kann nicht programmieren, habe aber riesigen Spaß daran, diese App zu entwickeln und zu testen.
+>
+> Warum es sie gibt? Viele ähnliche Tools bestehen vor allem aus Text, Terminal und Konfigurationsdateien. Ich wollte eine richtige Oberfläche, die jeder versteht, mit Fernsteuerung per Handy und allem Drum und Dran.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -489,6 +498,7 @@ steam-idle serve playtime
 | 3.0.3 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
 | 3.0.4 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
 | 3.0.5 | Listen in jedem Modus gleich groß, und nur noch ganze Zeilen | ✅ |
+| 3.0.6 | Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt | ✅ |
 
 ## Community
 

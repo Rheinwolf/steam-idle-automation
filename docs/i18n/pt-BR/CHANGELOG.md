@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Alterado – Um número para cada mudança e uma página de ajuda e contato
+- **Contado desde o início:** cada mudança agora é uma versão própria, sem lacunas. 3.0.6 é a de número 306. As versões antigas ganharam números novos, o conteúdo continua igual.
+- **Nada se perde:** toda noite o GitHub conta se cada versão tem sua release, seu deployment e seu pacote.
+- **Ajuda e contato:** dúvidas, problemas e ideias vão para [support@rheinwolf.net](mailto:support@rheinwolf.net). Os botões do programa que antes levavam ao GitHub abrem esta página.
+
 ## [3.0.4] – 2026-12-27
 
 ### Novo – Todas as cartas restantes de uma vez, com uma mensagem quando uma chega

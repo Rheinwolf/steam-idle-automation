@@ -28,7 +28,7 @@ from . import save_editor
 from .save_editor import EditorError
 
 DEFINITIONS = Path(__file__).with_name("game_cheats.json")
-SUGGEST_URL = "https://github.com/rheinwolf/steam-idle-automation/discussions"
+SUGGEST_URL = "https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md"
 
 DEFAULTS = {
     "cheats_prefer": True,         # „Edit save" opens the plain view first when the game supports it

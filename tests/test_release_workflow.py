@@ -111,13 +111,15 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn('--target "$sha"', ANNOUNCE.read_text(encoding="utf-8"))
 
     def test_release_waits_for_tests(self):
-        self.assertRegex(self.text, r"\n  release:\n(?:    .*\n)*?    needs: verify\n")
+        self.assertRegex(self.text, r"\n  release:\n(?:    .*\n)*?    needs: \[announce, verify\]\n")
 
     def test_version_is_on_the_page_before_the_tests(self):
         """v2.1.7: a pre-release with a note right after the merge; "publish" takes the note away."""
         announce = self.text.split("\n  announce:\n")[1].split("\n  verify:\n")[0]
         self.assertNotIn("needs:", announce)
         self.assertIn("continue-on-error: true", announce)
+        # v3.0.6: the wrong number stops the run before anything gets a tag
+        self.assertLess(announce.index("count_versions.py check HEAD"), announce.index("announce_release.sh"))
         self.assertEqual(self.text.count("run: bash packaging/announce_release.sh\n"), 1)
         self.assertIn("          bash packaging/announce_release.sh\n", self.text.split("\n  release:\n")[1])
         publish = self.text.split("\n  publish:\n")[1].split("\n  ring:\n")[0]
@@ -165,16 +167,16 @@ esac
         self.assertIsNotNone(m, "release.yml needs a deploy job")
         job = m.group(1)
         self.assertIn("bash packaging/record_deployment.sh", job)
-        self.assertIn("VERSION: ${{ needs.release.outputs.version }}", job)
         self.assertIn("deployments: write", job)
-        # v1.3.0: a failed build still records the version (as "failure"), no gap
-        self.assertIn("needs.release.result == 'success'", job)
+        # v1.3.0: a failed build still records the version (as "failure"), no gap; v3.0.6: failed tests as well
+        self.assertIn("needs.announce.result == 'success'", job)
+        self.assertIn('"$(tr -d \'[:space:]\' < VERSION)" in_progress', self.text)
         # the job key `environment:` would add a second, unnamed deployment on "main"
         self.assertNotIn("environment:", job)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         self.assertGreaterEqual(len(builds), 6)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
-        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "publish", "pack-all-files"} | PORTABLES)
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"announce", "release", "publish", "pack-all-files"} | PORTABLES)
 
     def test_all_files_zip_waits_for_every_build(self):
         """v1.2.4: the single files are packed into ONE All-Files ZIP only when

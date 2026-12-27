@@ -9,7 +9,7 @@
 | `tests/` | Python テスト（`unittest`）、C で書いた偽の Steam ライブラリ |
 | `packaging/` | PyInstaller/Inno Setup スクリプト、ビルド補助 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` の翻訳、**この Wiki は `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`audit.yml`、`wiki.yml` |
 
 ## 実行とテスト
 

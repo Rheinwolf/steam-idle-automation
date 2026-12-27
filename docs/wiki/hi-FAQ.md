@@ -27,7 +27,7 @@ Steam हर खाते में एक साथ 32 की अनुमत�
 *विंडो का X बटन: घड़ी के पास चलता रहे* चुनने पर यह आइडल करता रहता है और टास्कबार के नीचे दाईं ओर नोटिफ़िकेशन एरिया में छोटे आइकन के रूप में रहता है (शायद ^ तीर के पीछे)। ओवरव्यू के लिए उस पर क्लिक करें; मेनू से विंडो फिर खोलें या *बंद करें*। *सेटिंग्स → अतिरिक्त* में बदलें।
 
 **मुझे बग / सुरक्षा समस्या मिली।**
-बग: एक [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) खोलें। सुरक्षा समस्याएँ निजी रूप से रिपोर्ट करें, देखें [सुरक्षा नीति](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SECURITY.md)।
+बग: हमें लिखें, देखें [सहायता और संपर्क](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SUPPORT.md)। सुरक्षा समस्याएँ निजी रूप से रिपोर्ट करें, देखें [सुरक्षा नीति](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SECURITY.md)।
 
 **क्या मैं Claude, ChatGPT या किसी और AI से स्थिति पूछ सकता/सकती हूँ?**
 हाँ: *सेटिंग्स → AI असिस्टेंट (MCP)*, देखें [AI असिस्टेंट](hi-AI-Assistants)।
@@ -58,4 +58,4 @@ Python प्रोग्राम 17 भाषाएँ बोलता है:
 
 ## लॉग
 
-📜 लॉग टैब → *लॉग फ़ाइल खोलें*। हर कदम देखने के लिए स्तर *सब कुछ* (`debug_log_level: all`) करें। गोपनीय जानकारी अपने-आप छिपती है, इसलिए आप लॉग के अंश किसी [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) में साझा कर सकते हैं।
+📜 लॉग टैब → *लॉग फ़ाइल खोलें*। हर कदम देखने के लिए स्तर *सब कुछ* (`debug_log_level: all`) करें। गोपनीय जानकारी अपने-आप छिपती है, इसलिए आप लॉग के अंश भेज सकते हैं, देखें [सहायता और संपर्क](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SUPPORT.md)।

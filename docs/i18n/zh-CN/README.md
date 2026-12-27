@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **这个应用是怎么做出来的**
+>
+> 全部代码都由 AI（Claude）编写，我自己一行也没写。创意、功能和设计都是我的。
+>
+> 我不会编程，但开发和测试这个应用让我乐在其中。
+>
+> 为什么会有它？许多类似的工具主要是文字、终端和配置文件。我想要一个人人都能看懂的真正界面，还能用手机远程控制，各种功能一应俱全。
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | 免费和付费游戏依次挂机,首个列表由你选择 | ✅ |
 | 3.0.4 | 一次收齐所有剩余的集换式卡牌，卡牌到手即通知 | ✅ |
 | 3.0.5 | 每种模式的列表大小相同，并且只显示整行 | ✅ |
+| 3.0.6 | 每次更改一个编号，以及帮助与联系页面 | ✅ |
 
 ## 社区
 

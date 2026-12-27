@@ -9,7 +9,7 @@
 | `tests/` | اختبارات Python ‏(`unittest`)، مكتبات Steam وهمية بلغة C |
 | `packaging/` | سكربتات PyInstaller/Inno Setup، أدوات مساعدة للبناء |
 | `docs/` | ‏`REMOTE_API.md`، الترجمات في `docs/i18n/<lang>/`، **هذا الويكي في `docs/wiki/`** |
-| `.github/workflows/` | ‏`tests.yml`، `mac-files.yml`، `retry-macs.yml`، `release.yml`، `deploy.yml`، `wiki.yml` |
+| `.github/workflows/` | ‏`tests.yml`، `mac-files.yml`، `retry-macs.yml`، `release.yml`، `deploy.yml`، `audit.yml`، `wiki.yml` |
 
 ## التشغيل والاختبار
 

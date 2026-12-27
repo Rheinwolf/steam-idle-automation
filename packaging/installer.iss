@@ -48,7 +48,7 @@ AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
-AppSupportURL={#AppURL}/issues
+AppSupportURL={#AppURL}/blob/main/SUPPORT.md
 AppUpdatesURL={#AppURL}/releases
 ; Only for a new installation (v2.7.1); an update stays in its folder (UsePreviousAppDir).
 DefaultDirName={code:NewProgramDir}

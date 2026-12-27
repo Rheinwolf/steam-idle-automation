@@ -1,0 +1,41 @@
+name: Count the versions
+
+# v3.0.6: every commit on main is ONE version with one release, one deployment and one package, without a gap.
+# This counts them every night (packaging/count_versions.py). A missing or double deployment is put right; a
+# missing release or package turns the run red, and GitHub sends a mail about it.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deployments
+  cancel-in-progress: false
+
+jobs:
+  count:
+    name: one release, deployment and package per commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
+      packages: read
+    steps:
+      - name: Check out (SHA-256 repository) with the list of all commits
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --filter=blob:none origin main
+          git checkout -q FETCH_HEAD
+      - name: Count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 packaging/count_versions.py audit HEAD | tee -a "$GITHUB_STEP_SUMMARY"

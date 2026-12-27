@@ -27,7 +27,7 @@ Sa dernière version est la v2.2.8 et reste disponible sur [sa propre page](http
 Avec *Bouton X de la fenêtre : continuer près de l'horloge*, il continue l'idle et reste sous forme de petite icône dans la zone de notification en bas à droite de la barre des tâches (peut-être derrière la flèche ^). Cliquez dessus pour l'aperçu ; le menu rouvre la fenêtre ou *Quitter*. À changer sous *Paramètres → Extras*.
 
 **J'ai trouvé un bug / un problème de sécurité.**
-Bugs : ouvre une [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problèmes de sécurité : signale-les en privé, voir la [politique de sécurité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SECURITY.md).
+Bugs : écris-nous, voir [Aide et contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SUPPORT.md). Problèmes de sécurité : signale-les en privé, voir la [politique de sécurité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SECURITY.md).
 
 **Puis-je demander l'état à Claude, ChatGPT ou une autre IA ?**
 Oui : *Paramètres → Assistants IA (MCP)*, voir [Assistants IA](fr-AI-Assistants).
@@ -58,4 +58,4 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 
 ## Journaux
 
-Onglet 📜 Journal → *Ouvrir le fichier journal*. Réglez le niveau sur *Tout* (`debug_log_level: all`) pour voir chaque étape. Les secrets sont masqués automatiquement, vous pouvez donc partager des extraits dans un [ticket](https://github.com/Rheinwolf/steam-idle-automation/issues).
+Onglet 📜 Journal → *Ouvrir le fichier journal*. Réglez le niveau sur *Tout* (`debug_log_level: all`) pour voir chaque étape. Les secrets sont masqués automatiquement, vous pouvez donc envoyer des extraits, voir [Aide et contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SUPPORT.md).

@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Geändert – Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt
+- **Von Anfang an gezählt:** Jede Änderung ist jetzt eine eigene Version, ohne Lücke. 3.0.6 ist die 306. Ältere Versionen haben neue Nummern bekommen, ihr Inhalt ist gleich geblieben.
+- **Nichts geht verloren:** GitHub zählt jede Nacht nach, ob jede Version ihr Release, ihr Deployment und ihr Paket hat.
+- **Hilfe und Kontakt:** Fragen, Probleme und Ideen gehen an [support@rheinwolf.net](mailto:support@rheinwolf.net). Die Knöpfe im Programm, die bisher zu GitHub führten, öffnen diese Seite.
+
 ## [3.0.4] – 2026-12-27
 
 ### Neu – Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist

@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.6] – 2026-12-27
+
+### Gewijzigd – Eén nummer voor elke wijziging en een pagina voor hulp en contact
+- **Vanaf het begin geteld:** elke wijziging is nu een eigen versie, zonder gat. 3.0.6 is de 306e. Oudere versies kregen nieuwe nummers, hun inhoud bleef gelijk.
+- **Er gaat niets verloren:** GitHub telt elke nacht of elke versie haar release, deployment en pakket heeft.
+- **Hulp en contact:** vragen, problemen en ideeën gaan naar [support@rheinwolf.net](mailto:support@rheinwolf.net). De knoppen in het programma die eerst naar GitHub leidden, openen deze pagina.
+
 ## [3.0.4] – 2026-12-27
 
 ### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is

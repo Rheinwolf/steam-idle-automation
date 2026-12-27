@@ -63,6 +63,15 @@ jobs:
             python -m pip install "cryptography>=47" qrcodegen==1.8.0
           fi
 
+      # v3.0.6: commit 306 on main is version 3.0.6 and pull request 306 (packaging/count_versions.py)
+      - name: Is this the right version number?
+        if: matrix.label == 'linux-x86_64' && github.event_name == 'pull_request'
+        env:
+          PULL: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch -q --unshallow --filter=blob:none origin main:refs/remotes/origin/main || git fetch -q --filter=blob:none origin main:refs/remotes/origin/main
+          python3 packaging/count_versions.py check origin/main "$PULL"
+
       - name: Compile
         shell: bash
         run: |

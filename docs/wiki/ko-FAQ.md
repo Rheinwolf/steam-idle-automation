@@ -27,7 +27,7 @@ Steam은 계정당 동시에 32개를 허용합니다. 30개면 직접 쓸 여�
 *창 X 버튼: 시계 옆에서 계속 실행*이면 아이들을 계속하며 작업 표시줄 오른쪽 아래 알림 영역에 작은 아이콘으로 남습니다(^ 화살표 안에 있을 수 있음). 클릭하면 개요가 보이고, 메뉴에서 창을 다시 열거나 *종료*합니다. *설정 → 기타*에서 바꿀 수 있습니다.
 
 **버그 / 보안 문제를 찾았어요.**
-버그: [이슈](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)를 여세요. 보안 문제는 비공개로 신고하세요. [보안 정책](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SECURITY.md) 참고.
+버그: 문의해 주세요. [도움말 및 문의](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SUPPORT.md) 참고. 보안 문제는 비공개로 신고하세요. [보안 정책](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SECURITY.md) 참고.
 
 **Claude, ChatGPT 등 AI에게 진행 상황을 물어볼 수 있나요?**
 네: *설정 → AI 어시스턴트(MCP)*, [AI 어시스턴트](ko-AI-Assistants) 참고.
@@ -58,4 +58,4 @@ Python 프로그램은 17개 언어를 지원합니다: 영어, 독일어, 프�
 
 ## 로그
 
-📜 로그 탭 → *로그 파일 열기*. 모든 단계를 보려면 수준을 *전부*(`debug_log_level: all`)로 설정하세요. 비밀 정보는 자동으로 숨겨지므로 로그 일부를 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues)에 공유해도 됩니다.
+📜 로그 탭 → *로그 파일 열기*. 모든 단계를 보려면 수준을 *전부*(`debug_log_level: all`)로 설정하세요. 비밀 정보는 자동으로 숨겨지므로 로그 일부를 보내도 됩니다. [도움말 및 문의](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SUPPORT.md) 참고.

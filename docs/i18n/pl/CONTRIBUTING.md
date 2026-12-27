@@ -7,12 +7,11 @@
 Dziękujemy, że chcesz pomóc! Każde zgłoszenie błędu, pomysł, tłumaczenie i pull request są mile widziane.
 
 ## Zgłoś błąd lub poproś o funkcję
-1. Najpierw przeszukaj [istniejące issues](https://github.com/Rheinwolf/steam-idle-automation/issues).
-2. Otwórz nowe issue formularzem **Bug report** lub **Feature request**.
-3. Podaj program (Python lub aplikacja na telefon), wersję i swój system.
-4. Jeśli możesz, dołącz `steam_idle.log` z `Dokumenty/Steam Idle Automation` – **najpierw usuń klucze API, ciasteczka i hasła.**
+1. Napisz na [support@rheinwolf.net](mailto:support@rheinwolf.net), co się stało lub czego sobie życzysz.
+2. Podaj program (Python lub aplikacja na telefon), wersję i swój system.
+3. Jeśli możesz, dołącz `steam_idle.log` z `Dokumenty/Steam Idle Automation` – **najpierw usuń klucze API, ciasteczka i hasła.**
 
-Problemy z bezpieczeństwem nigdy nie trafiają do publicznego issue: zobacz [SECURITY.md](SECURITY.md).
+Problemy z bezpieczeństwem nigdy nie trafiają do zwykłej wiadomości ani do publicznego pull requesta: zobacz [SECURITY.md](SECURITY.md).
 
 ## Wprowadź zmianę
 1. Zrób fork repozytorium i utwórz gałąź z `main`.
@@ -24,7 +23,7 @@ Problemy z bezpieczeństwem nigdy nie trafiają do publicznego issue: zobacz [SE
 
 ## Zasady projektu
 - **Język:** kod, komentarze i dokumentacja po angielsku. Teksty i dokumentacja istnieją też w 16 tłumaczeniach (`docs/i18n/<język>/`); zaktualizuj je albo napisz w pull requeście, że jeszcze ich brakuje.
-- **Numery wersji:** jeden wspólny numer dla wszystkich programów, bez części dwucyfrowych (po 0.8.5 jest 0.8.6). Małe poprawki zwiększają tylko ostatnią część.
+- **Numery wersji:** każda zmiana na `main` to jedna wersja, a jej numer to kolejność: 306. to 3.0.6, 1648. to 16.4.8. Pull request ma ten sam numer, więc otwórz go dopiero, gdy będzie następny.
 - **Tylko własne konto:** żadnych funkcji dla cudzych kont, oszukiwania w trybie wieloosobowym ani obchodzenia anty-cheatów.
 - **Osiągnięcia domyślnie pozostają wyłączone.**
 - **Żadnych sekretów w repozytorium:** nigdy nie commituj kluczy, ciasteczek, haseł ani plików podpisu.

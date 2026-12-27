@@ -1,5 +1,14 @@
 # <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **이 앱이 만들어지는 방식**
+>
+> 모든 코드는 AI(Claude)가 작성했습니다. 저는 단 한 줄도 직접 쓰지 않았습니다. 아이디어, 기능, 디자인은 제 것입니다.
+>
+> 저는 프로그래밍을 할 줄 모르지만, 이 앱을 개발하고 테스트하는 일이 정말 즐겁습니다.
+>
+> 왜 만들었을까요? 비슷한 도구는 대부분 텍스트, 터미널, 설정 파일 위주입니다. 저는 누구나 이해할 수 있는 제대로 된 화면과 휴대폰 원격 제어까지 모두 갖춘 앱을 원했습니다.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -485,6 +494,7 @@ steam-idle serve playtime
 | 3.0.3 | 무료 게임과 유료 게임을 차례로 실행하고, 첫 목록도 직접 선택 | ✅ |
 | 3.0.4 | 남은 트레이딩 카드를 한 번에, 카드가 도착하면 알림 | ✅ |
 | 3.0.5 | 모든 모드에서 같은 크기의 목록, 그리고 온전한 행만 | ✅ |
+| 3.0.6 | 변경마다 번호 하나, 그리고 도움말 및 문의 페이지 | ✅ |
 
 ## 커뮤니티
 

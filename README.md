@@ -1,5 +1,14 @@
 # <img src="assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
+> [!IMPORTANT]
+> **How this app is made**
+>
+> All of the code was written by an AI (Claude). I haven't written a single line myself. The ideas, the features and the design are mine.
+>
+> I can't program, but I have a huge amount of fun developing and testing this app.
+>
+> Why does it exist? Many similar tools are mostly text, terminal and config files. I wanted a real interface that anyone can understand, with remote control from your phone and all the extras.
+
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
@@ -495,6 +504,7 @@ steam-idle serve playtime
 | 3.0.3 | Free and paid games idle one after the other, and you choose the first list | ✅ |
 | 3.0.4 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
 | 3.0.5 | Lists of the same size in every mode, and only whole rows | ✅ |
+| 3.0.6 | One number for every change, and a page for help and contact | ✅ |
 
 ## For developers
 
