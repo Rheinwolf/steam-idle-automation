@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 3.0.2 | Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi | ✅ |
 | 3.0.3 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
 | 3.0.4 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
+| 3.0.5 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
 
 ## Społeczność
 

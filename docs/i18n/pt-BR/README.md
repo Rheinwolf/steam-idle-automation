@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 3.0.2 | Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo | ✅ |
 | 3.0.3 | Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista | ✅ |
 | 3.0.4 | Todas as cartas restantes de uma vez, com uma mensagem quando uma chega | ✅ |
+| 3.0.5 | Listas do mesmo tamanho em todos os modos, e só linhas inteiras | ✅ |
 
 ## Comunidade
 

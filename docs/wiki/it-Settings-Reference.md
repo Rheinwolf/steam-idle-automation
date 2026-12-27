@@ -71,6 +71,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
+| `qt_list_same` | `true` | Elenchi della stessa altezza in ogni modalità (consigliato) (3.0.5) |
+| `qt_list_where` | `modes` | Quali elenchi condividono l'altezza: `modes` = Tempo di gioco, achievement, pacchetti gratuiti / `all` = Tutte le pagine con un elenco grande (3.0.5) |
+| `qt_list_rows` | `0` | Righe mostrate al massimo (0 = quante ne entrano), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | Gli scatti dello zoom si allineano a righe intere (consigliato) (3.0.5) |
+| `qt_zoom_rows` | `1` | Righe in più o in meno per scatto di zoom (1 consigliato), 1–5 (3.0.5) |
 | `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 1.9.8) |
 | `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 1.9.8) |

@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `qt_list_same` | `true` | 모든 모드에서 목록 높이 동일(권장) (3.0.5) |
+| `qt_list_where` | `modes` | 높이를 맞출 목록: `modes` = 플레이 시간, 도전 과제, 무료 패키지 / `all` = 큰 목록이 있는 모든 페이지 (3.0.5) |
+| `qt_list_rows` | `0` | 최대 표시 행 수(0 = 들어가는 만큼), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | 확대/축소 단계를 온전한 행에 맞춤(권장) (3.0.5) |
+| `qt_zoom_rows` | `1` | 확대/축소 단계당 증감 행 수(1 권장), 1–5 (3.0.5) |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 1.9.8) |
 | `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 1.9.8) |

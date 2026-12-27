@@ -430,6 +430,8 @@ class MediaPage(QWidget):
         self.workshop.menu.connect(lambda i, pos: self._item_menu(i).exec(pos))
         root.addWidget(self.split, 1)
         root.addWidget(self.workshop, 1)
+        for made in (self.games, self.workshop):
+            win.sizes.add("media", self, made.room, made.table)
 
         self.bars = {SHOTS: QWidget(self), WORKSHOP: QWidget(self)}
         for tab, parts in {

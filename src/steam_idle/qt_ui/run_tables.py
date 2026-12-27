@@ -19,6 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
+from .list_size import Room
 from .models import COL_NAME, COL_PROGRESS, LibraryModel
 from .tables import ListDelegate
 
@@ -94,7 +95,7 @@ class LowerTable(QWidget):
         box.addWidget(self.head)
         self.model = LibraryModel(tr, self)
         self.table, self.visible_rows = make_table(self, self.model, pictures, scrolling)
-        box.addWidget(self.table, 1)
+        box.addWidget(Room(self, self.table, self.table), 1)
         self.setMinimumHeight(LEAST_HEIGHT + 24)
         self.follow = Follow(upper, self.table)
 
@@ -108,7 +109,7 @@ class TableStack(QSplitter):
         self.setChildrenCollapsible(False)
         self.setHandleWidth(8)
         self.percent = max(LOW, min(HIGH, percent))
-        self.addWidget(table)
+        self.addWidget(Room(self, table, table))
         self._save = QTimer(self, singleShot=True, interval=400)
         self._save.timeout.connect(lambda: self.moved.emit(self.percent))
         self.splitterMoved.connect(self._dragged)

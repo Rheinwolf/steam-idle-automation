@@ -81,6 +81,11 @@ def list_zoom(s: Settings) -> int:
     return clamp(s.qt_list_zoom, *LIST_ZOOM)
 
 
+def list_row(s: Settings, zoom: int) -> int:
+    """Height of a row in pixels at this zoom."""
+    return round(clamp(s.qt_row_height, 20, 60, 30) * zoom / 100)
+
+
 def list_text_percent(s: Settings) -> int:
     """Text size of the lists: the general text size times the zoom of the lists."""
     return round(clamp(s.qt_font_scale, 80, 150, 100) * list_zoom(s) / 100)
@@ -89,7 +94,7 @@ def list_text_percent(s: Settings) -> int:
 def size_rows(s: Settings, table) -> int:
     """Row height of a list for the current zoom; the game at the top stays at the top."""
     head, bar = table.verticalHeader(), table.verticalScrollBar()
-    old, new = head.defaultSectionSize(), round(clamp(s.qt_row_height, 20, 60, 30) * list_zoom(s) / 100)
+    old, new = head.defaultSectionSize(), list_row(s, list_zoom(s))
     if old != new:
         value = bar.value()
         head.setDefaultSectionSize(new)

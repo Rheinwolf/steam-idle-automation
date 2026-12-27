@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.0.5] – 2026-12-27
+
+### Added – Lists of the same size in every mode, and only whole rows
+- **One size:** the lists of Playtime, Achievements and Free Packages now have exactly the same height, so nothing jumps when you switch. If you like, this counts for all pages with a large list.
+- **Zoom that snaps:** every step shows exactly one row more or one row fewer, and the rows fill the list. No row is cut in half at the bottom any more, whatever the size of the window.
+- **Row by row:** scrolling always stops on a whole row, now also after dragging the scroll bar. The end of a list is a whole row too.
+- **Set in one place:** *Settings → Look → Size of the lists and whole rows*. There you also choose a fixed number of rows for all modes, the rows per zoom step and the rows per wheel notch.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
 ## [3.0.4] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

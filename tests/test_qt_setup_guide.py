@@ -59,7 +59,7 @@ class GuideTest(unittest.TestCase):
             time.sleep(0.005)
 
     def values(self):
-        return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen")}
+        return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen", "qt_list_seen")}     # measured, not chosen
 
     def test_only_next_changes_nothing(self):
         before, guide = dict(self.values()), self.gd.open_guide(self.win)

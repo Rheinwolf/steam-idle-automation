@@ -71,6 +71,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (3.0.5) |
+| `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (3.0.5) |
+| `qt_list_rows` | `0` | En fazla gösterilen satır (0 = sığdığı kadar), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | Yakınlaştırma adımları tam satırlara oturur (önerilir) (3.0.5) |
+| `qt_zoom_rows` | `1` | Yakınlaştırma adımı başına satır farkı (1 önerilir), 1–5 (3.0.5) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 1.9.8) |
 | `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 1.9.8) |

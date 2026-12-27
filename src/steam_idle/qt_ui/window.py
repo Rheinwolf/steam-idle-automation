@@ -32,6 +32,7 @@ from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, gu
 from .glow import GlowOverlay
 from .late_pages import LatePages, Slot
 from .list_pictures import Pictures
+from .list_size import MOST_ROWS, SCOPES, ListSizes
 from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
 from .overview_page import OverviewPage
@@ -143,6 +144,15 @@ class LookSettingsPage(ScrollArea):
         card.hBoxLayout.addSpacing(16)
         zoom.addSettingCard(card)
         lay.addWidget(zoom)
+        size = ExpandGroupSettingCard(FIF.ALIGNMENT, t("qt_list_size"), t("qt_list_size_hint"), body)
+        size.addGroupWidget(self._switch_row(size, "qt_list_same", "qt_list_same"))
+        size.addGroupWidget(self._combo_row(size, "qt_list_where", "qt_list_where", SCOPES))
+        size.addGroupWidget(self._spin_row(size, "qt_list_rows", "qt_list_rows", 0, MOST_ROWS, 0))
+        size.addGroupWidget(self._switch_row(size, "qt_zoom_snap", "qt_zoom_snap"))
+        size.addGroupWidget(self._spin_row(size, "qt_zoom_rows", "qt_zoom_rows", 1, 5, 1))
+        size.addGroupWidget(self._switch_row(size, "qt_scroll_snap", "qt_scroll_snap", on_value="row", off_value="pixel"))
+        size.addGroupWidget(self._spin_row(size, "qt_scroll_rows", "qt_scroll_rows", 1, 10, 3))
+        lay.addWidget(size)
 
         # designs
         lay.addWidget(StrongBodyLabel(t("qt_design"), body))
@@ -213,9 +223,6 @@ class LookSettingsPage(ScrollArea):
         apply_scrolling(s, self.scrollDelagate, self)
         adv = ExpandGroupSettingCard(FIF.DEVELOPER_TOOLS, t("qt_group_advanced"), t("qt_group_advanced_hint"), body)
         adv.addGroupWidget(self._switch_row(adv, "qt_smooth_scroll", "qt_smooth_scroll"))
-        adv.addGroupWidget(self._switch_row(adv, "qt_scroll_snap", "qt_scroll_snap",
-                                            on_value="row", off_value="pixel"))
-        adv.addGroupWidget(self._spin_row(adv, "qt_scroll_rows", "qt_scroll_rows", 1, 10, 3))
         adv.addGroupWidget(self._combo_row(adv, "qt_scroll_style", "qt_scroll_style", scrolling.STYLES))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_ms", "qt_scroll_ms", 0, 600, scrolling.DEFAULT_MS, step=20))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_fps", "qt_scroll_fps", 0, 360, 0, step=1))
@@ -397,6 +404,7 @@ class MainWindow(FluentWindow):
         self.live.account.connect(self._account_news)
         self.live.login_wanted.connect(lambda _x: self.steam_login.restore())
 
+        self.sizes = ListSizes(self)
         self.overview = OverviewPage(self)
         self.log = LogPage(self)            # collects the lines from the start on
         self._catalog_news = None
@@ -577,7 +585,8 @@ class MainWindow(FluentWindow):
     def zoom_lists(self, step: int) -> None:
         """One step larger or smaller, 0 = as recommended."""
         now = list_zoom(self.settings)
-        new = LIST_ZOOM[2] if not step else (now // 10 + 1) * 10 if step > 0 else (now - 1) // 10 * 10
+        fits = self.sizes.next_zoom(step) if step and self.settings.qt_zoom_snap else None
+        new = LIST_ZOOM[2] if not step else fits if fits is not None else (now // 10 + 1) * 10 if step > 0 else (now - 1) // 10 * 10
         new = max(LIST_ZOOM[0], min(LIST_ZOOM[1], new))
         if new != now:
             self.set_option("qt_list_zoom", new)
@@ -802,7 +811,9 @@ class MainWindow(FluentWindow):
                 page.apply_look()
             if self.pages.made("settings") is not None:
                 apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
-        elif attr == "qt_list_zoom":
+        elif attr in ("qt_list_same", "qt_list_where", "qt_list_rows"):
+            self.sizes.apply()
+        elif attr in ("qt_list_zoom", "qt_zoom_snap"):
             self.overview.apply_look()
             for name in ("stats", "chat"):
                 if self.pages.made(name) is not None:

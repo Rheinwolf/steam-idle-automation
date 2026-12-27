@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `qt_list_same` | `true` | どのモードでもリストを同じ高さにする（推奨） (3.0.5) |
+| `qt_list_where` | `modes` | 高さをそろえるリスト: `modes` = プレイ時間・実績・無料パッケージ / `all` = 大きなリストのある全ページ (3.0.5) |
+| `qt_list_rows` | `0` | 表示する最大行数（0 = 入るだけ）, 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | 拡大・縮小を行単位に合わせる（推奨） (3.0.5) |
+| `qt_zoom_rows` | `1` | 拡大・縮小1段階で増減する行数（1を推奨）, 1–5 (3.0.5) |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 1.9.8) |
 | `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 1.9.8) |

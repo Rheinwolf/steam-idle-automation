@@ -71,6 +71,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom of the lists and of the whole window in percent, menu with its names |
+| `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (3.0.5) |
+| `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (3.0.5) |
+| `qt_list_rows` | `0` | Rows shown at most (0 = as many as fit), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | Zoom steps snap to whole rows (recommended) (3.0.5) |
+| `qt_zoom_rows` | `1` | Rows more or fewer per zoom step (1 recommended), 1–5 (3.0.5) |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 1.9.8) |
 | `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 1.9.8) |

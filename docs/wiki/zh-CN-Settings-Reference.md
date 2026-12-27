@@ -71,6 +71,11 @@
 | `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `qt_list_same` | `true` | 所有模式的列表高度相同（推荐） (3.0.5) |
+| `qt_list_where` | `modes` | 哪些列表共用高度: `modes` = 游戏时间、成就、免费包 / `all` = 所有带大列表的页面 (3.0.5) |
+| `qt_list_rows` | `0` | 最多显示的行数（0 = 能放多少放多少）, 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | 缩放步进对齐整行（推荐） (3.0.5) |
+| `qt_zoom_rows` | `1` | 每级缩放增减的行数（推荐 1）, 1–5 (3.0.5) |
 | `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | 开 | 年度回顾: 计入仅解锁成就的运行 (Python, 1.9.8) |
 | `review_names` | 开 | 年度回顾: 显示游戏名称（保存的图片中也显示） (Python, 1.9.8) |

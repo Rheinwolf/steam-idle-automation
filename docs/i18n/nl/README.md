@@ -484,6 +484,7 @@ steam-idle serve playtime
 | 3.0.2 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
 | 3.0.3 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
 | 3.0.4 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
+| 3.0.5 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
 
 ## Community
 

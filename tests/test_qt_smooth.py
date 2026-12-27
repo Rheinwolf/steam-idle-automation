@@ -388,6 +388,7 @@ class WindowTest(QtCase):
         from PySide6.QtCore import QPoint, QPointF, Qt
         from PySide6.QtGui import QWheelEvent
         page, table = self.page, self.page.table
+        self.win.set_option("qt_zoom_snap", False)                 # even steps; the fitting ones: test_list_size
         page.model.set_rows(self.rows)
         self.pump(0.05)
         head = table.verticalHeader()

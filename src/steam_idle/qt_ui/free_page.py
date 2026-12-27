@@ -177,6 +177,7 @@ class FreePage(QWidget):
         self.list.activated.connect(self.open_store)
         self.list.menu.connect(lambda entry, pos: self._context_menu(entry, pos))
         root.addWidget(self.list, 1)
+        win.sizes.add("free", self, self.list.room, self.list.table)
 
         outer.addLayout(root, 1)
         self.panel = FilterPanel(self, win)

@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.5] – 2026-12-27
+
+### Yeni – Her modda aynı boyutta listeler ve yalnızca tam satırlar
+- **Tek boyut:** oynama süresi, başarımlar ve ücretsiz paketler listeleri artık tam olarak aynı yükseklikte, mod değiştirirken hiçbir şey zıplamaz. İstersen bu, büyük listesi olan tüm sayfalar için geçerli olur.
+- **Oturan yakınlaştırma:** her adım tam olarak bir satır fazla ya da eksik gösterir ve satırlar listeyi doldurur. Pencere ne kadar büyük olursa olsun altta yarım satır kalmaz.
+- **Satır satır:** kaydırma her zaman tam bir satırda durur, artık çubuğu sürükledikten sonra da. Listenin sonu da tam bir satırdır.
+- **Tek yerden ayarlanır:** *Ayarlar → Görünüm → Liste boyutu ve tam satırlar*. Orada tüm modlar için sabit satır sayısını, yakınlaştırma adımı başına satırı ve tekerlek tıkı başına satırı da seçersin.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
 ## [3.0.4] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

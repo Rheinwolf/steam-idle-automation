@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.5] – 2026-12-27
+
+### Nowość – Listy tej samej wielkości w każdym trybie i tylko całe wiersze
+- **Jedna wielkość:** listy czasu gry, osiągnięć i darmowych pakietów mają teraz dokładnie tę samą wysokość, więc przy przełączaniu nic nie skacze. Na życzenie dotyczy to wszystkich stron z dużą listą.
+- **Powiększenie, które się dopasowuje:** każdy krok pokazuje dokładnie jeden wiersz więcej lub mniej, a wiersze wypełniają listę. Na dole żaden wiersz nie jest już ucięty, niezależnie od wielkości okna.
+- **Wiersz po wierszu:** przewijanie zawsze zatrzymuje się na całym wierszu, teraz także po przeciągnięciu paska. Koniec listy też jest całym wierszem.
+- **W jednym miejscu:** *Ustawienia → Wygląd → Rozmiar list i całe wiersze*. Wybierzesz tam też stałą liczbę wierszy dla wszystkich trybów, wiersze na krok powiększenia i wiersze na ząbek kółka.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
 ## [3.0.4] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

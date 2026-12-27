@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.5] – 2026-12-27
+
+### Novità – Elenchi della stessa dimensione in ogni modalità, e solo righe intere
+- **Una sola dimensione:** gli elenchi di tempo di gioco, achievement e pacchetti gratuiti hanno ora esattamente la stessa altezza, e nulla salta quando cambi modalità. Se vuoi, vale per tutte le pagine con un elenco grande.
+- **Zoom che si allinea:** ogni scatto mostra esattamente una riga in più o in meno, e le righe riempiono l'elenco. In basso nessuna riga viene più tagliata, qualunque sia la dimensione della finestra.
+- **Riga per riga:** lo scorrimento si ferma sempre su una riga intera, ora anche dopo aver trascinato la barra. Anche la fine dell'elenco è una riga intera.
+- **In un solo posto:** *Impostazioni → Aspetto → Dimensione degli elenchi e righe intere*. Lì scegli anche un numero fisso di righe per tutte le modalità, le righe per scatto di zoom e le righe per scatto della rotella.
+- **Tests:** +8 (`tests/test_list_size.py`)
+
 ## [3.0.4] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

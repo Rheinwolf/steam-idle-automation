@@ -488,6 +488,7 @@ steam-idle serve playtime
 | 3.0.2 | Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten | ✅ |
 | 3.0.3 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
 | 3.0.4 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
+| 3.0.5 | Listen in jedem Modus gleich groß, und nur noch ganze Zeilen | ✅ |
 
 ## Community
 

@@ -71,6 +71,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rgb_skip` | [] | Geräte, die mitmachen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
+| `qt_list_same` | `true` | Listen in jedem Modus gleich hoch (empfohlen) (3.0.5) |
+| `qt_list_where` | `modes` | Welche Listen sich die Höhe teilen: `modes` = Spielzeit, Achievements, Free Packages / `all` = Alle Seiten mit großer Liste (3.0.5) |
+| `qt_list_rows` | `0` | Höchstens so viele Zeilen zeigen (0 = so viele passen), 0–200 (3.0.5) |
+| `qt_zoom_snap` | `true` | Zoomstufen rasten auf ganze Zeilen ein (empfohlen) (3.0.5) |
+| `qt_zoom_rows` | `1` | Zeilen mehr oder weniger je Zoomstufe (1 empfohlen), 1–5 (3.0.5) |
 | `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 1.9.8) |
 | `review_ach_runs` | an | Jahresrückblick: Läufe mitzählen, die nur Achievements freischalten (Python, 1.9.8) |
 | `review_names` | an | Jahresrückblick: Spielnamen zeigen (auch in gespeicherten Bildern) (Python, 1.9.8) |
