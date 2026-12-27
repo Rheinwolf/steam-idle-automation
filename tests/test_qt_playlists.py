@@ -15,6 +15,11 @@ from steam_idle import playlists as pl, price_target, steam_state  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 
 
+def window_order():
+    from PySide6.QtCore import Qt
+    return Qt.SortOrder.DescendingOrder
+
+
 @unittest.skipUnless(window.HAVE_QT and window.CC and sys.platform != "win32", "needs PySide6 and a C compiler")
 class QtPlaylistTests(unittest.TestCase):
     setUpClass = classmethod(window.QtStopTests.setUpClass.__func__)
@@ -22,7 +27,7 @@ class QtPlaylistTests(unittest.TestCase):
     pump, on_engine, _close = window.QtStopTests.pump, window.QtStopTests.on_engine, window.QtStopTests._close
 
     def setUp(self) -> None:
-        library = [Game(480, "Space", 540), Game(570, "Free one", 5400, "free"), Game(730, "Shooter", 30000, "free"),
+        library = [Game(480, "Space", 540), Game(570, "Free one", 5400, kind="free"), Game(730, "Shooter", 30000, kind="free"),
                    Game(620, "Portal", 1200), Game(400, "Gone from the store", 180)]
         store = {480: price_target.StorePrice(999, 999), 620: price_target.StorePrice(999, 1999), 400: price_target.StorePrice()}
         for name, value in (("steam_idle.headless.fetch_library", lambda *a, **k: list(library)),
@@ -31,6 +36,7 @@ class QtPlaylistTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         self.addCleanup(pl.set_paid, None)
+        self.addCleanup(pl.set_groups, None)
         window.QtStopTests.setUp(self)
         self.s.excluded, self.s.watch_for_new_games = [730], False
         self.s.hours_per_game = self.s.skip_above_hours = 0.0
@@ -87,6 +93,112 @@ class QtPlaylistTests(unittest.TestCase):
         self.wait_for({480, 620, 400, 570})
         self.win.live.stop_mode("playtime")
         self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
+
+    def choose(self, ident: str) -> None:
+        box = self.win.overview.what
+        box.setCurrentIndex(box.findData(ident))
+        self.win.flush()
+
+    def shown(self) -> list[list[int]]:
+        return [[r.appid for r in m.rows()] for m in self.win.overview.models()]
+
+    def test_two_tables_one_above_the_other(self) -> None:
+        page = self.win.overview
+        self.win.resize(1280, 900)
+        self.win.show()
+        self.assertIsNone(page.lower)
+        self.choose(pl.FREE_FIRST)
+        self.assertTrue(self.pump(10, lambda: page.lower is not None and page.lower.isVisible()))
+        self.assertEqual([set(ids) for ids in self.shown()], [{570, 730}, {480, 620, 400}])
+        self.assertIn("(2)", page.upper_head.text())
+        self.assertIn("(3)", page.lower.head.text())
+        top, low = page.tables()
+        self.pump(1, lambda: False)
+        self.assertGreater(low.mapToGlobal(low.rect().topLeft()).y(), top.mapToGlobal(top.rect().bottomLeft()).y())
+        self.assertEqual([top.columnWidth(c) for c in range(top.model().columnCount())],
+                         [low.columnWidth(c) for c in range(low.model().columnCount())])
+        page.search.setText("space")                    # one search, one sorting, one mark for both
+        page.apply_search()
+        self.assertEqual(self.shown(), [[], [480]])
+        page.search.setText("")
+        page.apply_search()
+        top.horizontalHeader().setSortIndicator(1, window_order())
+        self.assertEqual(self.shown(), [[730, 570], [480, 620, 400]])
+        top.horizontalHeader().setSortIndicator(-1, window_order())
+        top.selectRow(0)
+        low.selectRow(1)
+        self.assertEqual((top.selectionModel().hasSelection(), low.selectionModel().hasSelection()), (False, True))
+        self.choose(pl.PAID_FIRST)
+        self.assertTrue(self.pump(10, lambda: set(self.shown()[0]) == {480, 620, 400}))
+        page.set_mode("achievements")
+        self.pump(2, lambda: not page.lower.isVisible())
+        self.assertFalse(page.lower.isVisible() or page.upper_head.isVisible())
+        page.set_mode("playtime")
+        self.assertTrue(self.pump(5, lambda: page.lower.isVisible()))
+        self.choose("")
+        self.assertTrue(self.pump(10, lambda: not page.lower.isVisible() and len(self.shown()[0]) == 5))
+
+    def test_first_the_free_games_then_the_others(self) -> None:
+        self.s.hours_per_game = 0.001                   # 3.6 seconds each
+        self.s.excluded = []
+        self.choose(pl.FREE_FIRST)
+        self.win.overview.toggle_run("playtime")
+        self.wait_for({570, 730})
+        self.wait_for({480, 620, 400})
+        self.win.live.stop_mode("playtime")
+        self.assertTrue(self.pump(25, lambda: "playtime" not in self.engine.runners))
+
+    def test_options_of_the_two_tables(self) -> None:
+        from steam_idle.qt_ui import playlists_dialog as pd
+        page = pd.open_playlists(self.win)
+        page.shown = pl.PAID_FIRST
+        page.refresh()
+        self.assertTrue(page.start_btn.isEnabled() and page.both.isHidden() and not page.fill.isHidden())
+        page.fill.box.setChecked(True)
+        page.unknown.setCurrentIndex(pl.GROUPS.index("skip"))
+        self.assertEqual((self.s.playlist_split["fill"], self.s.playlist_split["unknown"]), (True, "skip"))
+        page.shown = pl.FREE
+        page.refresh()
+        self.assertTrue(page.fill.isHidden() and not page.groups_pair.isHidden())
+        page.close()
+
+    def test_every_game_for_a_few_minutes(self) -> None:
+        from steam_idle.progress import ROW_OPEN, Row
+        from steam_idle.qt_ui import playlists_dialog, rows
+        dialog = playlists_dialog.open_playlists(self.win)
+        self.addCleanup(dialog.done, 0)
+        dialog.which.setCurrentIndex(dialog.which.findData(pl.TOUCH))
+        self.assertTrue(dialog.goal_pair.isHidden() and not dialog.touch_pairs[0].isHidden())
+        dialog.minutes.setValue(7)
+        dialog.extra.setValue(2)
+        self.assertEqual((self.s.touch_minutes, self.s.touch_extra_minutes, self.s.touch_games), (7, 2, "all"))
+        self.assertTrue(dialog.groups_pair.isHidden())
+        dialog.touched.setCurrentIndex(list(pl.TOUCH_GAMES).index("free_first"))
+        self.assertEqual(self.s.touch_games, "free_first")
+        self.assertFalse(dialog.groups_pair.isHidden())
+        row = Row(1, "X", "game", ROW_OPEN, 2 / 60, 0.4, target=5 / 60)
+        self.assertEqual(rows.progress_text(row, achievements=False), "2 / 5 min")
+
+    def test_a_view_begins_with_the_chosen_list(self) -> None:
+        win, page = self.win, self.win.overview
+        self.assertEqual(page.model.tab, "all")
+        win.set_option("list_start_tab", "open")
+        win.show_mode("achievements")
+        self.assertEqual((page.model.tab, page.tabs.currentRouteKey()), ("open", "open"))
+        win.show_mode("playtime")
+        self.assertEqual((page.model.tab, page.tabs.currentRouteKey()), ("open", "open"))
+        page.set_tab("done")
+        win.show_mode("playtime")                       # already there: what was clicked stays
+        self.assertEqual(page.model.tab, "done")
+        win.open_page("free")
+        self.assertEqual(win.pages.made("free").tab, "waiting")
+        win.show_mode("playtime")
+        self.assertEqual(page.model.tab, "open")
+        win.set_option("list_start_when", "start")
+        page.set_tab("done")
+        win.show_mode("achievements")
+        win.show_mode("playtime")
+        self.assertEqual(page.model.tab, "done")
 
     def test_deleting_the_running_list_stops_it(self) -> None:
         from steam_idle.qt_ui import playlists_dialog as pd

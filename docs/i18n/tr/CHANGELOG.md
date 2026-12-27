@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.3] – 2026-12-27
+
+### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin
+- **Üst üste iki tablo:** “Ne çalışsın” altında artık “Önce ücretsiz, sonra ücretli oyunlar” ve “Önce ücretli, sonra ücretsiz oyunlar” var. Her türün kendi tablosu vardır, asla karışmazlar. Alttaki ancak üstteki bitince başlar. Seçtiğin sıra, örneğin hedefe en yakın olan önce, her tablonun içinde geçerlidir.
+- **Yalnızca tek tür:** “Yalnızca ücretsiz oyunlar” yeni, “Yalnızca ücretli oyunlar” seçeneğinin yanında.
+- **Her oyunu birkaç dakika oyna:** hiçbir oyun “hiç oynanmadı” olarak kalmaz. Her oyun 5 dakikaya ulaşana kadar çalışır, sonra sıradaki başlar. Dakikaları Ayarlar → Oynama süresi altında kendin belirlersin (1-600); yalnızca ücretsiz ya da ücretli oyunlar için veya türler art arda da çalışır.
+- **Hemen doğru liste:** Ayarlar → Genel → “Bir görünümün ilk listesi”, oynama süresine, başarımlara veya ücretsiz paketlere geçince hangi sekmenin seçili olduğunu belirler. Başlangıçta “Tümü”; “Açık” seçersen bir daha değiştirmen gerekmez. Her görünüm farklı olabilir, telefon uygulaması da uyar.
+- **Kendi kuralların:** fiyatı olmayan ve aileden ödünç alınan oyunların nereye ait olduğunu ve alttaki tablonun üsttekinin boş bıraktığı yerleri kullanıp kullanamayacağını seç. Tablolar arasındaki çizgi sürüklenebilir.
+
 ## [3.0.2] – 2026-12-27
 
 ### Yeni – Kendini imha modu: yüklü oyunlar gerçekten açılır ve hiçbir telefon başlatamaz

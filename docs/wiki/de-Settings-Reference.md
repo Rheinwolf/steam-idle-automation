@@ -211,9 +211,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `slot_share_total` | 32 | Plätze für beide Modi zusammen (1–32) |
 | `slot_share_pick` | `most_left` | Welches Spiel Platz macht: `most_left` = Am weitesten vom Ziel entfernt / `least_left` = Am nächsten am Ziel / `newest` = Zuletzt gestartet / `longest_run` = Läuft am längsten |
 | `slot_share_same_game` | an | Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz |
-| `playlist_active` | `""` | Was läuft (2.0.8): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `id` = Playlists |
+| `playlist_active` | `""` | Was läuft (2.0.8): `""` = Ganze Bibliothek / `@paid` = Nur bezahlte Spiele / `@free` = Nur kostenlose Spiele / `@free_first` = Erst kostenlose, dann bezahlte Spiele / `@paid_first` = Erst bezahlte, dann kostenlose Spiele / `@touch` = Jedes Spiel kurz anspielen (3.0.3) / `id` = Playlists |
 | `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (bis du stoppst) / `total` (bis jedes Spiel X h hat) / `each` (X h je Spiel, dann Schluss) / `app` (Ziel aus den Einstellungen), `hours`, `parallel` (Spiele gleichzeitig (0 = automatisch)), `order` = `list` (wie in dieser Liste) / `app` (wie über der Bibliothek gewählt), `excluded` (Auch Spiele von der Ausschlussliste laufen lassen) |
 | `playlist_paid` | `goal: app` | Nur bezahlte Spiele: `goal`, `hours`, `parallel`, `unsold` (Auch Spiele, die Steam nicht mehr verkauft (Preis unbekannt)) |
+| `playlist_split` | `goal: app` | Erst kostenlose, dann bezahlte Spiele / Erst bezahlte, dann kostenlose Spiele / Nur kostenlose Spiele: `goal`, `hours`, `parallel`, `fill` (Die untere Tabelle darf Plätze nutzen, die die obere frei lässt), `unknown` (Spiele ohne Preis), `family` (Aus der Familie geliehene Spiele) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | Jedes Spiel kurz anspielen: Minuten je Spiel, 1–600 (3.0.3) |
+| `touch_games` | `all` | Welche Spiele: `all` = Alle Spiele gemischt / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | Minuten extra, 0–30. Steam zählt in ganzen Minuten und etwas verspätet. Mit etwas Reserve ist das Ziel sicher erreicht. (3.0.3) |
+| `touch_parallel` | `0` | Jedes Spiel kurz anspielen: Spiele gleichzeitig (0 = automatisch), 0–32 (3.0.3) |
+| `list_start_tab` | `all` | Welche Liste zuerst: `all` = Alle / `open` = Offen / `done` = Fertig / `skipped` = Übersprungen (3.0.3) |
+| `list_start_when` | `switch` | Wann sie ausgewählt wird: `switch` = Bei jedem Wechsel in eine Ansicht / `start` = Nur beim Programmstart, danach merkt sich jede Ansicht ihre Liste (3.0.3) |
+| `list_start_playtime` | `""` | Welche Liste zuerst – Spielzeit: `""` = Wie für alle Ansichten (3.0.3) |
+| `list_start_achievements` | `""` | Welche Liste zuerst – Achievements: `""` = Wie für alle Ansichten / `checked` = Geprüft (3.0.3) |
+| `list_start_free` | `""` | Welche Liste zuerst – Free Packages: `""` = Wie für alle Ansichten (3.0.3) |
 | `slot_share_resume` | `first` | Pausierte Spiele laufen weiter: `first` = als Erstes, vor allen anderen / `queue` = in der normalen Reihenfolge |
 | `slot_share_batch` | 1 | Platz machen, sobald so viele Spiele warten |
 | `slot_share_wait_minutes` | 60 | … oder nach so vielen Minuten Wartezeit (0 = nie) |

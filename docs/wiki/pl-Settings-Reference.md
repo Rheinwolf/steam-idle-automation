@@ -211,9 +211,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `slot_share_total` | 32 | Miejsca dla obu trybów razem (1–32) |
 | `slot_share_pick` | `most_left` | Która gra zwalnia miejsce: `most_left` = Najdalej od celu / `least_left` = Najbliżej celu / `newest` = Uruchomiona ostatnio / `longest_run` = Działa najdłużej |
 | `slot_share_same_game` | wł. | Jeśli czekająca gra sama właśnie działa, używa własnego miejsca |
-| `playlist_active` | `""` | Co działa (2.0.8): `""` = Cała biblioteka / `@paid` = Tylko płatne gry / `id` = Playlisty |
+| `playlist_active` | `""` | Co działa (2.0.8): `""` = Cała biblioteka / `@paid` = Tylko płatne gry / `@free` = Tylko darmowe gry / `@free_first` = Najpierw darmowe, potem płatne gry / `@paid_first` = Najpierw płatne, potem darmowe gry / `@touch` = Każda gra przez kilka minut (3.0.3) / `id` = Playlisty |
 | `playlists` | `[]` | Playlisty: `name`, `games` (≤ 32), `goal` = `endless` (aż zatrzymasz) / `total` (aż każda gra będzie mieć X h) / `each` (X h na grę, potem koniec) / `app` (cel z ustawień), `hours`, `parallel` (Gry jednocześnie (0 = automatycznie)), `order` = `list` (jak na tej liście) / `app` (jak wybrano nad biblioteką), `excluded` (Uruchamiaj też gry z listy wykluczeń) |
 | `playlist_paid` | `goal: app` | Tylko płatne gry: `goal`, `hours`, `parallel`, `unsold` (Także gry, których Steam już nie sprzedaje (cena nieznana)) |
+| `playlist_split` | `goal: app` | Najpierw darmowe, potem płatne gry / Najpierw płatne, potem darmowe gry / Tylko darmowe gry: `goal`, `hours`, `parallel`, `fill` (Dolna tabela może używać miejsc wolnych w górnej), `unknown` (Gry bez ceny), `family` (Gry pożyczone od rodziny) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | Każda gra przez kilka minut: Minuty na grę, 1–600 (3.0.3) |
+| `touch_games` | `all` | Które gry: `all` = Wszystkie gry razem / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | Dodatkowe minuty, 0–30. Steam liczy pełne minuty i z lekkim opóźnieniem. Mały zapas daje pewność osiągnięcia celu. (3.0.3) |
+| `touch_parallel` | `0` | Każda gra przez kilka minut: Gry jednocześnie (0 = automatycznie), 0–32 (3.0.3) |
+| `list_start_tab` | `all` | Pierwsza lista widoku: `all` = Wszystkie / `open` = Otwarte / `done` = Gotowe / `skipped` = Pominięte (3.0.3) |
+| `list_start_when` | `switch` | Kiedy ją wybrać: `switch` = Przy każdym przełączeniu widoku / `start` = Tylko przy starcie programu, potem każdy widok pamięta swoją listę (3.0.3) |
+| `list_start_playtime` | `""` | Pierwsza lista widoku – Czas gry: `""` = Jak dla wszystkich widoków (3.0.3) |
+| `list_start_achievements` | `""` | Pierwsza lista widoku – Osiągnięcia: `""` = Jak dla wszystkich widoków / `checked` = Sprawdzone (3.0.3) |
+| `list_start_free` | `""` | Pierwsza lista widoku – Darmowe pakiety: `""` = Jak dla wszystkich widoków (3.0.3) |
 | `slot_share_resume` | `first` | Wstrzymane gry są wznawiane: `first` = jako pierwsze, przed wszystkimi innymi / `queue` = w zwykłej kolejności |
 | `slot_share_batch` | 1 | Zwolnij miejsce, gdy czeka tyle gier |
 | `slot_share_wait_minutes` | 60 | … lub po tylu minutach czekania (0 = nigdy) |

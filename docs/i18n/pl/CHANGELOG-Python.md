@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.3] – 2026-12-27
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
 ## [3.0.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

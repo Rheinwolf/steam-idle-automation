@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Added – Free and paid games idle one after the other, and you choose the first list
+- **Two tables, one above the other:** under “What runs” there is now “Free games first, then paid games” and “Paid games first, then free games”. Each kind has a table of its own, they are never mixed. The lower one starts only when the upper one is through. The order you chose, for example closest to the target first, counts inside each table.
+- **Only one kind:** “Free games only” is new, next to “Paid games only”.
+- **Play every game for a few minutes:** no game stays “never played”. Each one runs until it has 5 minutes, then the next one starts. You set the minutes yourself (1 to 600) under Settings → Playtime, and it works for free or paid games alone or one kind after the other.
+- **The list you want right away:** Settings → General → “First list of a view” decides which tab is selected when you switch to Playtime, Achievements or Free Packages. It starts with “All”, pick “Open” and you never click over again. Each view can differ, and the phone app follows.
+- **Your own rules:** choose where games without a price and games borrowed from the family belong, and whether the lower table may use places the upper one leaves empty. The line between the tables can be dragged.
+
 ## [3.0.2] – 2026-12-27
 
 ### Added – Self-destruct mode: installed games for real, and no phone may start it

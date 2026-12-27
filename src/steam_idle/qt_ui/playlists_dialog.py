@@ -1,4 +1,4 @@
-"""Playlists and "paid games only" (v2.0.8) in the Qt window: the page to edit them and what the overview needs.
+"""Playlists, "paid games only" (v2.0.8) and free and paid games apart (v3.0.3) in the Qt window: the page to edit them and what the overview needs.
 
 The rules live in :mod:`steam_idle.playlists`; a change goes through ``win.set_option`` like every setting,
 so the engine hears of it and a running list follows at once.
@@ -36,6 +36,13 @@ def edit(win, ident: str, **values: Any) -> None:
     s = win.settings
     if ident == pl.PAID:
         win.set_option("playlist_paid", pl.normalize_paid({**s.playlist_paid, **values}))
+    elif ident == pl.TOUCH:
+        fresh = pl.touch_options({**{k: getattr(s, k) for k in pl.TOUCH_DEFAULTS}, **values})
+        for key, value in fresh.items():
+            if value != getattr(s, key):
+                win.set_option(key, value)
+    elif ident in pl.MODES:
+        win.set_option("playlist_split", pl.normalize_split({**s.playlist_split, **values}))
     else:
         win.set_option("playlists", pl.normalize_playlists([{**p, **values} if p["id"] == ident else p for p in s.playlists]))
     win.overview.sync_playlists()
@@ -137,12 +144,18 @@ class PlaylistsDialog(ToolDialog):
 
         line = flow_row(12)
         self.goal = self._combo([t("pl_goal_" + g, hours="X") for g in pl.GOALS])
-        line.addWidget(self._pair("pl_goal", self.goal))
+        self.goal_pair = self._pair("pl_goal", self.goal)
+        line.addWidget(self.goal_pair)
         self.hours = DecimalBox(self, 1)
         self.hours.setRange(0.1, 100000)
         self.hours.setFixedWidth(150)
         self.hours_pair = self._pair("pl_hours", self.hours)
         line.addWidget(self.hours_pair)
+        self.minutes = self._number("touch_minutes")
+        self.touched = self._combo([t("pl_" + ident[1:] if ident else "touch_all") for ident in pl.TOUCH_GAMES.values()])
+        self.touch_pairs = [self._pair("touch_minutes", self.minutes), self._pair("touch_games", self.touched)]
+        for pair in self.touch_pairs:
+            line.addWidget(pair)
         self.more = PushButton(plain(t("pace_advanced")) + " ▸", self)
         self.more.clicked.connect(lambda _c=False: self._fold(self.advanced.isHidden()))
         line.addWidget(self.more)
@@ -157,6 +170,10 @@ class PlaylistsDialog(ToolDialog):
         self.parallel.setRange(0, pl.MAX_GAMES)
         self.parallel.setFixedWidth(130)
         extra.addWidget(self._pair("pl_parallel", self.parallel))
+        self.extra = self._number("touch_extra_minutes")
+        self.extra.setToolTip(t("touch_extra_hint"))
+        self.touch_pairs.append(self._pair("touch_extra_minutes", self.extra))
+        extra.addWidget(self.touch_pairs[-1])
         self.order = self._combo([t("pl_order_" + o) for o in pl.ORDERS])
         self.order_pair = self._pair("pl_order", self.order)
         extra.addWidget(self.order_pair)
@@ -165,11 +182,21 @@ class PlaylistsDialog(ToolDialog):
         self.unsold = CheckLine(t("pl_unsold"), self)
         self.excluded_hint = CaptionLabel(t("pl_excluded_hint"), self)
         self.excluded_hint.setWordWrap(True)
-        for w in (self.excluded, self.excluded_hint, self.unsold):
+        self.fill = CheckLine(t("pl_fill"), self)
+        for w in (self.excluded, self.excluded_hint, self.unsold, self.fill):
             box.addWidget(w)
+        groups = [t("pl_group_" + g) for g in pl.GROUPS]
+        self.unknown, self.family = self._combo(groups), self._combo(groups)
+        self.unknown.setToolTip(t("pl_unknown_hint"))
+        self.groups_pair = QWidget(self)
+        sorts = flow_row(12)
+        sorts.addWidget(self._pair("pl_unknown", self.unknown))
+        sorts.addWidget(self._pair("pl_family", self.family))
+        self.groups_pair.setLayout(sorts)
+        box.addWidget(self.groups_pair)
         self.viewLayout.addWidget(self.advanced)
         self.advanced.hide()
-        self.paid_hint = BodyLabel(t("pl_paid_hint"), self)
+        self.paid_hint = BodyLabel("", self)
         self.paid_hint.setWordWrap(True)
         self.viewLayout.addWidget(self.paid_hint)
 
@@ -222,7 +249,9 @@ class PlaylistsDialog(ToolDialog):
         self.stop_btn = self.button("stop", lambda: win.live.stop_mode(PLAYTIME))
 
         for signal in (self.goal.currentIndexChanged, self.order.currentIndexChanged, self.hours.valueChanged,
-                       self.parallel.valueChanged, self.excluded.changed, self.unsold.changed):
+                       self.parallel.valueChanged, self.excluded.changed, self.unsold.changed, self.fill.changed,
+                       self.unknown.currentIndexChanged, self.family.currentIndexChanged, self.minutes.valueChanged,
+                       self.touched.currentIndexChanged, self.extra.valueChanged):
             signal.connect(lambda _v: self._keep())
         win.live.snapshot.connect(self._news)
         self.refresh()
@@ -235,6 +264,12 @@ class PlaylistsDialog(ToolDialog):
         box.addItems([plain(x) for x in texts])
         box.setMinimumWidth(260)
         guard_wheel(box)
+        return box
+
+    def _number(self, key: str) -> IntBox:
+        box = IntBox(self)
+        box.setRange(*pl.TOUCH_LIMITS[key])
+        box.setFixedWidth(130)
         return box
 
     def _pair(self, key: str, box: QWidget) -> QWidget:
@@ -264,38 +299,70 @@ class PlaylistsDialog(ToolDialog):
 
     def refresh(self) -> None:
         s, t, engine = self.s, self.t, self.win.live.engine
-        if self.shown != pl.PAID and self.playlist() is None:
+        if self.shown not in pl.MODES and self.playlist() is None:
             self.shown = s.playlists[0]["id"] if s.playlists else pl.PAID
-        paid, known = self.shown == pl.PAID, pl.paid()
+        whole = self.shown in pl.MODES          # no list of single games, but a part of the library
+        paid, touch = self.shown == pl.PAID, self.shown == pl.TOUCH
         self.filling = True
         try:
             self.which.clear()
             for ident, text in pl.choices(t, s)[1:]:
                 self.which.addItem(("▶ " if ident == s.playlist_active else "") + text, userData=ident)
             self.which.setCurrentIndex(self.which.findData(self.shown))
-            options = pl.normalize_paid(s.playlist_paid) if paid else self.playlist()
+            own = pl.touch_options(s)
+            options = (pl.active(pl.Preview(s, pl.TOUCH)) if touch else pl.normalize_paid(s.playlist_paid) if paid else pl.normalize_split(s.playlist_split) if whole
+                       else self.playlist())
             self.goal.setCurrentIndex(pl.GOALS.index(options["goal"]))
             self.hours.setValue(options["hours"])
+            self.minutes.setValue(own["touch_minutes"])
+            self.extra.setValue(own["touch_extra_minutes"])
+            self.touched.setCurrentIndex(list(pl.TOUCH_GAMES).index(own["touch_games"]))
             self.parallel.setValue(options["parallel"])
             self.order.setCurrentIndex(pl.ORDERS.index(options.get("order", pl.ORDER_LIST)))
             self.excluded.box.setChecked(bool(options.get("excluded")))
             self.unsold.box.setChecked(bool(options.get("unsold")))
+            self.fill.box.setChecked(bool(options.get("fill")))
+            for key, box in (("unknown", self.unknown), ("family", self.family)):
+                box.setCurrentIndex(pl.GROUPS.index(options.get(key, pl.SPLIT_DEFAULTS[key])))
         finally:
             self.filling = False
-        self.hours_pair.setVisible(options["goal"] in (pl.GOAL_TOTAL, pl.GOAL_EACH))
+        self.goal_pair.setVisible(not touch)
+        self.hours_pair.setVisible(not touch and options["goal"] in (pl.GOAL_TOTAL, pl.GOAL_EACH))
+        for w in self.touch_pairs:
+            w.setVisible(touch)
         for w in (self.order_pair, self.excluded, self.excluded_hint, self.both):
-            w.setVisible(not paid)
-        for w in (self.unsold, self.paid_hint, self.filler):
-            w.setVisible(paid)
+            w.setVisible(not whole)
+        for w in (self.paid_hint, self.filler):
+            w.setVisible(whole)
+        self.paid_hint.setText(t("pl_touch_hint" if touch else "pl_paid_hint" if paid else "pl_free_hint" if self.shown == pl.FREE else "pl_split_hint"))
+        self.unsold.setVisible(paid)
+        kinds = pl.games_of(pl.Preview(s, self.shown))
+        self.groups_pair.setVisible(kinds in pl.SPLITS or kinds == pl.FREE)
+        self.fill.setVisible(kinds in pl.SPLITS)
         for key in ("pl_rename", "pl_copy", "pl_delete"):
-            self.list_buttons[key].setEnabled(not paid)
-        self.start_btn.setEnabled(paid or bool(options["games"]))
+            self.list_buttons[key].setEnabled(not whole)
+        self.start_btn.setEnabled(whole or bool(options["games"]))
         self.stop_btn.setEnabled(runs(self.win))
-        self.status.setText(t("pl_empty") if not s.playlists else "" if not paid else
-                            t("pl_paid_unknown") if known is None else t("pl_paid_count", n=len(known)))
-        if not paid:
+        self.status.setText(self._count_text() if whole else "" if s.playlists else t("pl_empty"))
+        if not whole:
             self._show_mine(engine)
             self._search()
+
+    def _count_text(self) -> str:
+        """How many games of each kind there are, as soon as the prices are known."""
+        if self.shown == pl.TOUCH:
+            games = self.win.live.engine.games
+            if games is None:
+                return ""
+            run = select_games(games, self.win.live.engine.done, pl.view(pl.Preview(self.s, pl.TOUCH)))
+            return self.t("pl_touch_count", n=len(run.todo), never=sum(1 for g in run.todo if g.playtime_minutes <= 0))
+        t, known = self.t, pl.paid() if self.shown == pl.PAID else pl.groups()
+        if known is None:
+            return t("pl_paid_unknown")
+        if self.shown == pl.PAID:
+            return t("pl_paid_count", n=len(known))
+        kinds = list(known.values())
+        return t("pl_split_count", free=kinds.count(pl.GROUP_FREE), paid=kinds.count(pl.GROUP_PAID))
 
     def _show_mine(self, engine) -> None:
         p, games = self.playlist(), list(engine.games or [])
@@ -317,7 +384,9 @@ class PlaylistsDialog(ToolDialog):
         if self.closed:
             return
         self.stop_btn.setEnabled(runs(self.win))
-        if self.shown != pl.PAID and (self._playing() != self._running or (
+        if self.shown in pl.MODES:
+            self.status.setText(self._count_text())
+        elif (self._playing() != self._running or (
                 not self.found.model.all_rows() and not self.query.text() and self.win.live.engine.games)):
             self._show_mine(self.win.live.engine)
             self._search()
@@ -342,9 +411,18 @@ class PlaylistsDialog(ToolDialog):
     def _keep(self) -> None:
         if self.filling:
             return
+        if self.shown == pl.TOUCH:
+            if pl.games_of(pl.Preview(self.s, pl.TOUCH)):
+                edit(self.win, pl.FREE_FIRST, fill=self.fill.box.isChecked(), unknown=pl.GROUPS[self.unknown.currentIndex()],
+                     family=pl.GROUPS[self.family.currentIndex()])
+            edit(self.win, pl.TOUCH, touch_minutes=self.minutes.value(), touch_extra_minutes=self.extra.value(),
+                 touch_parallel=self.parallel.value(), touch_games=list(pl.TOUCH_GAMES)[self.touched.currentIndex()])
+            self.refresh()
+            return
         edit(self.win, self.shown, goal=pl.GOALS[self.goal.currentIndex()], order=pl.ORDERS[self.order.currentIndex()],
              hours=self.hours.value(), parallel=self.parallel.value(), excluded=self.excluded.box.isChecked(),
-             unsold=self.unsold.box.isChecked())
+             unsold=self.unsold.box.isChecked(), fill=self.fill.box.isChecked(),
+             unknown=pl.GROUPS[self.unknown.currentIndex()], family=pl.GROUPS[self.family.currentIndex()])
         self.refresh()
 
     def _start(self) -> None:

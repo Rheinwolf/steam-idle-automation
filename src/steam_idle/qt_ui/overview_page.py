@@ -15,10 +15,10 @@ from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayou
 with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, InfoBar,
                                 InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
-                                RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
+                                RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel,
                                 TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, playlists, slot_share
+from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, list_start, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -34,10 +34,10 @@ from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
-from .list_pictures import VisibleRows
 from .rows import FIRST_DEMO_APPID
+from .run_tables import LowerTable, TableStack, make_table
 from .storage_dialog import open_preview
-from .tables import (ColumnSearch, ListDelegate, StatCard, WideColumn, ZoomBar, apply_list_look, counter_header,
+from .tables import (ColumnSearch, StatCard, WideColumn, ZoomBar, apply_list_look, counter_header,
                      zoom_from)
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
@@ -106,7 +106,7 @@ class OverviewPage(QWidget):
         self._ach_loaded = False
         self._not_before = self._next_gpu = 0.0
         self._mode_of_boxes = ""
-        self._linked = False
+        self._linked: list[FastTable] = []         # tables whose glide this page listens to
 
         root = QVBoxLayout(self)
         root.setContentsMargins(28, 20, 28, 16)
@@ -212,8 +212,7 @@ class OverviewPage(QWidget):
         bar = QHBoxLayout()
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((tab, t("ach_tab_" + tab, n=0)) for tab in ACH_TABS), self.set_tab)
-        self.tabs.setCurrentItem(ACH_TAB_ALL)
-        self._tab_of = {PLAYTIME: ACH_TAB_ALL, ACHIEVEMENTS: ACH_TAB_ALL}
+        self._tab_of = {mode: list_start.tab(s, mode) for mode in (PLAYTIME, ACHIEVEMENTS)}
         bar.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
@@ -235,18 +234,7 @@ class OverviewPage(QWidget):
 
         # the table
         self.model = LibraryModel(t, self)
-        self.table = FastTable(self)
-        self.table.delegate = ListDelegate(self.table, COL_PROGRESS)
-        self.table.delegate.picture_column = COL_NAME
-        self.table.delegate.pictures = self.model.pictures = win.pictures
-        self.table.setItemDelegate(self.table.delegate)
-        self.table.setModel(self.model)
-        self.table.setBorderVisible(True)
-        self.table.setBorderRadius(8)
-        self.table.setWordWrap(False)
-        self.table.verticalHeader().hide()
-        self.table.setEditTriggers(TableView.EditTrigger.NoEditTriggers)
-        self.table.setSelectionBehavior(TableView.SelectionBehavior.SelectRows)
+        self.table, self.visible_rows = make_table(self, self.model, win.pictures, self._scrolling)
         hh = self.table.horizontalHeader()
         WideColumn(self.table, COL_NAME)
         for col, width in ((COL_PLACE, 64), (COL_APPID, 100), (COL_KIND, 150), (COL_OWNER, 130), (COL_PLAYED, 90), (COL_BEAT, 130), (COL_PROGRESS, 230),
@@ -258,19 +246,21 @@ class OverviewPage(QWidget):
         self.table.setSortingEnabled(True)
         counter_header(hh, self.model, (COL_PLACE,))
         self.table.doubleClicked.connect(lambda ix: self._open_store(ix.data(ROW_ROLE)))
-        self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.table.customContextMenuRequested.connect(self._context_menu)
+        self.table.customContextMenuRequested.connect(lambda pos: self._context_menu(self.table, pos))
         self.table.setColumnHidden(COL_BEAT, True)   # until a time is known
         self.table.setColumnHidden(COL_OWNER, True)  # until something is borrowed
         self.kind_boxes[KIND_FAMILY].hide()
-        rows = self.model.rows
-        self.visible_rows = VisibleRows(self.table, win.pictures, lambda i: rows()[i].appid if i < len(rows()) else None,
-                                        self._scrolling)
-        self.table.delegate.no_picture = self.visible_rows.painted_without
         self.column_search = ColumnSearch(self, self.table, (c for c in COLUMNS if c != COL_PLACE), t)
         self.column_search.changed.connect(self.apply_search)
+        self.upper_head = StrongBodyLabel("", self)     # v3.0.3: free and paid games in two tables
+        self.upper_head.hide()
+        root.addWidget(self.upper_head)
         root.addWidget(self.column_search)
-        root.addWidget(self.table, 1)
+        self.stack = TableStack(self, self.table, int(s.qt_run_split))
+        self.stack.moved.connect(lambda percent: win.set_option("qt_run_split", percent))
+        root.addWidget(self.stack, 1)
+        self.lower: Optional[LowerTable] = None         # made when it is needed for the first time
+        self._order: tuple[str, ...] = ()               # the groups of the two tables, () = one table
 
         bottom = QHBoxLayout()
         self.count_label = CaptionLabel("", self)
@@ -306,17 +296,75 @@ class OverviewPage(QWidget):
     # -- look -------------------------------------------------------------------
     def apply_look(self) -> None:
         s = self.win.settings
-        apply_list_look(s, self.table)
-        engine = scrolling.engine_of(self.table.scrollDelagate)
-        if engine is not None and not self._linked:
-            self._linked = True
-            engine.stopped.connect(self._rested)
-            engine.zoom = lambda notches: zoom_from(self, notches)
-        self.table.row_cache = bool(s.qt_row_cache)
-        self.table.setColumnHidden(COL_PLACE, not s.row_numbers)
+        for table in self.tables():
+            apply_list_look(s, table)
+            engine = scrolling.engine_of(table.scrollDelagate)
+            if engine is not None and table not in self._linked:
+                self._linked.append(table)
+                engine.stopped.connect(self._rested)
+                engine.zoom = lambda notches: zoom_from(self, notches)
+            table.row_cache = bool(s.qt_row_cache)
+            table.setColumnHidden(COL_PLACE, not s.row_numbers)
+            table.forget_rows()
+            table.viewport().update()
+        if self.lower is not None:
+            self.lower.follow.columns()
         self.column_search.place()
-        self.table.forget_rows()
-        self.table.viewport().update()
+
+    # -- one or two tables (v3.0.3) ------------------------------------------------
+    def tables(self) -> list[FastTable]:
+        """Those that exist; the lower one can be hidden."""
+        return [self.table] if self.lower is None else [self.table, self.lower.table]
+
+    def models(self) -> list[LibraryModel]:
+        return [self.model] if self.lower is None else [self.model, self.lower.model]
+
+    def _all_rows(self) -> list[Row]:
+        return [r for model in self.models() for r in model.all_rows()]
+
+    def _make_lower(self) -> LowerTable:
+        win = self.win
+        low = self.lower = LowerTable(self, self.table, win.t, win.pictures, self._scrolling)
+        upper = self.visible_rows
+        upper.mates, low.visible_rows.mates = (low.visible_rows,), (upper,)
+        low.table.doubleClicked.connect(lambda ix: self._open_store(ix.data(ROW_ROLE)))
+        low.table.customContextMenuRequested.connect(lambda pos: self._context_menu(low.table, pos))
+        for a, b in ((self.table, low.table), (low.table, self.table)):     # one marked game, not one in each table
+            a.selectionModel().selectionChanged.connect(
+                lambda new, _old, other=b: other.clearSelection() if not new.isEmpty() else None)
+        low.model.tab, low.model.needle, low.model.kinds = self.model.tab, self.model.needle, self.model.kinds
+        low.model.queries = self.model.queries
+        low.follow.sort()
+        self.stack.addWidget(low)
+        self.apply_look()
+        return low
+
+    def _show_split(self, rows: list[Row], achievements: bool) -> tuple[list[Row], list[Row]]:
+        """Decides whether there are two tables now; the rows of the upper and of the lower one."""
+        order = playlists.split(self.win.settings) if not achievements else ()
+        if not any(r.group for r in rows):      # numbers from before the choice, or no prices yet
+            order = ()
+        if order != self._order:
+            self._stand_still()
+            self._order = order
+            low = self.lower if self.lower is not None else self._make_lower() if order else None
+            if low is not None:
+                low.setVisible(bool(order))
+            self.upper_head.setVisible(bool(order))
+            self.stack.share()
+            for table in self.tables():
+                table.verticalScrollBar().setValue(0)
+            self.column_search.place()
+        if not order:
+            return rows, []
+        return [r for r in rows if r.group == order[0]], [r for r in rows if r.group != order[0]]
+
+    def _show_heads(self) -> None:
+        if self._order:
+            t = self.win.t
+            for head, key, group, model in ((self.upper_head, "pl_head_first", self._order[0], self.model),
+                                            (self.lower.head, "pl_head_then", self._order[1], self.lower.model)):
+                head.setText(t(key, name=t("pl_group_" + group), n=number(model.rowCount())))
 
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
@@ -363,7 +411,7 @@ class OverviewPage(QWidget):
         self.win.live.ask(self.mode)
 
     def _scrolling(self) -> bool:
-        return scrolling.is_moving(self.table.scrollDelagate)
+        return any(scrolling.is_moving(table.scrollDelagate) for table in self.tables())
 
     def _rested(self) -> None:
         """The list stands still: show what arrived meanwhile."""
@@ -405,8 +453,10 @@ class OverviewPage(QWidget):
         self._not_before = time.monotonic() + 10 * snap.cost
         state = self._state(self.mode)
         achievements = self.mode == ACHIEVEMENTS
-        self.model.set_rows(snap.view.rows, achievements=achievements, loading=snap.loading,
-                            endless=self.win.t("endless_label") if state.endless else "")
+        endless = self.win.t("endless_label") if state.endless else ""
+        parts = self._show_split(snap.view.rows, achievements)
+        for model, rows in zip(self.models(), parts):
+            model.set_rows(rows, achievements=achievements, loading=snap.loading, endless=endless)
         self.win.pictures.library(r.appid for r in snap.view.rows)
         self._show_extra_columns()
         self._update_numbers()
@@ -418,7 +468,8 @@ class OverviewPage(QWidget):
             if self.table.isColumnHidden(col) == bool(wanted):
                 if not wanted:
                     self.column_search.box(col).clear()
-                self.table.setColumnHidden(col, not wanted)
+                for table in self.tables():
+                    table.setColumnHidden(col, not wanted)
                 self.column_search.place()
         self.kind_boxes[KIND_FAMILY].setVisible(family.borrowed_count(family.current()) > 0)
 
@@ -494,17 +545,19 @@ class OverviewPage(QWidget):
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)
         self._show_ach_table()
-        counts = count_achievement_tabs(self.model.all_rows())
+        every = self._all_rows()
+        counts = count_achievement_tabs(every)
         for tab, n in counts.items():
             self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
         if achievements:
             self.retry_btn.setText(t("ach_retry_menu_all", n=number(counts[ACH_TAB_CHECKED])))
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
-        missing = sum(1 for r in self.model.all_rows() if r.blocked) if achievements and self.win.settings.dlc_button else 0
+        missing = sum(1 for r in every if r.blocked) if achievements and self.win.settings.dlc_button else 0
         self.dlc_btn.setText(t("dlcs_btn", n=number(missing)))
         self.dlc_btn.setVisible(missing > 0)
-        self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
-                                   total=number(len(self.model.all_rows()))))
+        self.count_label.setText(t("qt_rows_shown", shown=number(sum(m.rowCount() for m in self.models())),
+                                   total=number(len(every))))
+        self._show_heads()
         total = snap.total if snap else None
         self.total_text.setVisible(bool(total and total.why))
         if total and total.why:
@@ -553,7 +606,7 @@ class OverviewPage(QWidget):
         return self._ask(plain(t("start_ach")), t("confirm_ach_only", pacing=pacing_summary(self.win.settings, t)))
 
     def retry_protected(self) -> None:
-        ids = [r.appid for r in self.model.all_rows() if r.state == "checked"]
+        ids = [r.appid for r in self._all_rows() if r.state == "checked"]
         t = self.win.t
         if ids and self._ask(plain(t("ach_retry_protected_btn")).rstrip(" ▾"),
                              t("ach_retry_protected_confirm", n=number(len(ids)))):
@@ -622,7 +675,8 @@ class OverviewPage(QWidget):
         self.shuffle_btn.setVisible(value == random_order)
         for tab in ACH_TABS:
             self.tabs.widget(tab).setVisible(self.mode == ACHIEVEMENTS or tab in PT_TABS)
-        self.model.tab = self._tab_of[self.mode]     # the rows follow in _show()
+        for model in self.models():
+            model.tab = self._tab_of[self.mode]     # the rows follow in _show()
         self.tabs.setCurrentItem(self.model.tab)
         self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
         self.test_btn.setVisible(self.mode == PLAYTIME)
@@ -648,7 +702,7 @@ class OverviewPage(QWidget):
         """A playlist brings its own number of games at once; then the box only shows it."""
         s, value, own = self.win.settings, getattr(self.win.settings, self._slots_key()), False
         chosen = playlists.active(s) if self.mode == PLAYTIME else None
-        if chosen is not None and (chosen["id"] != playlists.PAID or chosen["parallel"] > 0):
+        if chosen is not None and (chosen["id"] not in playlists.MODES or chosen["parallel"] > 0):
             value, own = slot_share.playtime_slots(playlists.view(s)), True
         self.slots.blockSignals(True)
         self.slots.setValue(value)
@@ -672,16 +726,30 @@ class OverviewPage(QWidget):
 
     def _stand_still(self) -> None:
         """Another list is about to be shown: a glide of the old one ends here."""
-        engine = scrolling.engine_of(self.table.scrollDelagate)
-        if engine is not None:
-            engine.stop()
+        for table in self.tables():
+            engine = scrolling.engine_of(table.scrollDelagate)
+            if engine is not None:
+                engine.stop()
 
     def set_tab(self, tab: str) -> None:
         self._stand_still()
         self._tab_of[self.mode] = tab
-        self.model.set_filter(tab=tab)
-        self.table.verticalScrollBar().setValue(0)
+        for model, table in zip(self.models(), self.tables()):
+            model.set_filter(tab=tab)
+            table.verticalScrollBar().setValue(0)
         self._update_numbers()
+
+    def start_tab(self, mode: str) -> None:
+        """The view is about to be opened: with the list the settings name (v3.0.3)."""
+        tab = list_start.tab(self.win.settings, mode)
+        if not list_start.every_time(self.win.settings) or tab == self._tab_of[mode]:
+            return
+        self._places[mode] = 0
+        if mode == self.mode:
+            self.tabs.setCurrentItem(tab)
+            self.set_tab(tab)
+        else:
+            self._tab_of[mode] = tab
 
     def _kind_changed(self, key: str, on: bool) -> None:
         self.win.set_option(key, on)
@@ -695,8 +763,9 @@ class OverviewPage(QWidget):
         if name != self.win.settings.name_filter:
             self.win.set_option("name_filter", name)
             self.refresh()
-        self.model.set_filter(needle=text, kinds={k for k, b in self.kind_boxes.items() if b.isChecked()},
-                              queries=self.column_search.queries())
+        for model in self.models():
+            model.set_filter(needle=text, kinds={k for k, b in self.kind_boxes.items() if b.isChecked()},
+                             queries=self.column_search.queries())
         self._update_numbers()
 
     # -- one game -----------------------------------------------------------------
@@ -780,7 +849,7 @@ class OverviewPage(QWidget):
         if self._ask(plain(t("lib_ctx_start_ach")), f"{row.name}\n\n{t('tray_confirm_achievements')}"):
             self.win.live.start_single(ACHIEVEMENTS, row.appid)
 
-    def _context_menu(self, pos: QPoint) -> None:
-        row = self.table.indexAt(pos).data(ROW_ROLE)
+    def _context_menu(self, table: FastTable, pos: QPoint) -> None:
+        row = table.indexAt(pos).data(ROW_ROLE)
         if row is not None:
-            self.game_menu(row).exec(self.table.viewport().mapToGlobal(pos))
+            self.game_menu(row).exec(table.viewport().mapToGlobal(pos))

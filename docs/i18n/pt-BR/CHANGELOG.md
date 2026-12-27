@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Novo – Jogos gratuitos e pagos um após o outro, e você escolhe a primeira lista
+- **Duas tabelas, uma acima da outra:** em “O que roda” agora há “Primeiro os gratuitos, depois os pagos” e “Primeiro os pagos, depois os gratuitos”. Cada tipo tem a própria tabela e eles nunca se misturam. A de baixo só começa quando a de cima termina. A ordem escolhida, por exemplo o mais perto da meta primeiro, vale dentro de cada tabela.
+- **Só um tipo:** “Só jogos gratuitos” é novo, ao lado de “Só jogos pagos”.
+- **Rodar cada jogo por alguns minutos:** nenhum jogo fica como “nunca jogado”. Cada um roda até ter 5 minutos e então vem o próximo. Você define os minutos (1 a 600) em Configurações → Tempo de jogo, e também funciona só para gratuitos ou pagos, ou um tipo após o outro.
+- **A lista certa logo de cara:** Configurações → Geral → “Primeira lista de uma tela” decide qual aba fica selecionada ao trocar para tempo de jogo, conquistas ou pacotes grátis. De fábrica é “Todos”; com “Pendentes” você não precisa mais trocar. Cada tela pode ser diferente, e o app do celular acompanha.
+- **Suas próprias regras:** escolha para onde vão os jogos sem preço e os emprestados da família, e se a tabela de baixo pode usar as vagas que a de cima deixar livres. A linha entre as tabelas pode ser arrastada.
+
 ## [3.0.2] – 2026-12-27
 
 ### Novo – Modo autodestruição: os jogos instalados de verdade, e nenhum celular pode iniciá-lo

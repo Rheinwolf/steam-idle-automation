@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
-| `playlist_active` | `""` | 実行する対象 (2.0.8): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlist_active` | `""` | 実行する対象 (2.0.8): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `@free` = 無料ゲームのみ / `@free_first` = 無料ゲームが先、次に有料ゲーム / `@paid_first` = 有料ゲームが先、次に無料ゲーム / `@touch` = すべてのゲームを数分ずつ (3.0.3) / `id` = プレイリスト |
 | `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
 | `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
+| `playlist_split` | `goal: app` | 無料ゲームが先、次に有料ゲーム / 有料ゲームが先、次に無料ゲーム / 無料ゲームのみ: `goal`, `hours`, `parallel`, `fill` (上の表で空いた枠を下の表が使ってもよい), `unknown` (価格のないゲーム), `family` (ファミリーから借りたゲーム) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | すべてのゲームを数分ずつ: 1 本あたりの分数, 1–600 (3.0.3) |
+| `touch_games` | `all` | 対象のゲーム: `all` = すべてのゲームをまとめて / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | 追加の分数, 0–30. Steam は 1 分単位で少し遅れて数えます。少し余裕を持たせると確実に目標に届きます。 (3.0.3) |
+| `touch_parallel` | `0` | すべてのゲームを数分ずつ: 同時に動かす数（0 = 自動）, 0–32 (3.0.3) |
+| `list_start_tab` | `all` | 最初に表示するリスト: `all` = すべて / `open` = 未完了 / `done` = 完了 / `skipped` = スキップ (3.0.3) |
+| `list_start_when` | `switch` | 選択するタイミング: `switch` = 表示を切り替えるたび / `start` = 起動時のみ、その後は表示ごとに記憶 (3.0.3) |
+| `list_start_playtime` | `""` | 最初に表示するリスト – プレイ時間: `""` = すべての表示と同じ (3.0.3) |
+| `list_start_achievements` | `""` | 最初に表示するリスト – 実績: `""` = すべての表示と同じ / `checked` = 確認済み (3.0.3) |
+| `list_start_free` | `""` | 最初に表示するリスト – 無料パッケージ: `""` = すべての表示と同じ (3.0.3) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |

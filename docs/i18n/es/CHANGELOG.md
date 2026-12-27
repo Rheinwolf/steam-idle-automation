@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Nuevo – Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista
+- **Dos tablas, una encima de otra:** en «Qué se ejecuta» ahora hay «Primero los gratuitos, luego los de pago» y «Primero los de pago, luego los gratuitos». Cada tipo tiene su propia tabla y nunca se mezclan. La de abajo empieza solo cuando la de arriba ha terminado. El orden elegido, por ejemplo primero lo más cercano al objetivo, vale dentro de cada tabla.
+- **Solo un tipo:** «Solo juegos gratuitos» es nuevo, junto a «Solo juegos de pago».
+- **Jugar unos minutos a cada juego:** ningún juego queda como «nunca jugado». Cada uno funciona hasta tener 5 minutos y luego sigue el siguiente. Tú ajustas los minutos (de 1 a 600) en Ajustes → Tiempo de juego, y también vale solo para gratuitos o de pago, o un tipo tras otro.
+- **La lista correcta desde el principio:** Ajustes → General → «Primera lista de una vista» decide qué pestaña está seleccionada al cambiar a tiempo de juego, logros o paquetes gratis. De fábrica es «Todos»; con «Pendientes» ya no tienes que cambiar. Cada vista puede ser distinta y la aplicación móvil lo sigue.
+- **Tus propias reglas:** decide a dónde van los juegos sin precio y los prestados por la familia, y si la tabla de abajo puede usar los puestos que deje libres la de arriba. La línea entre las tablas se puede arrastrar.
+
 ## [3.0.2] – 2026-12-27
 
 ### Nuevo – Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo

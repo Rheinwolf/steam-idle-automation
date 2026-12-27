@@ -3767,3 +3767,9 @@ from .i18n_setup_guide import TEXTS as _SETUP_GUIDE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_GUIDE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.0.3: which list a view begins with
+from .i18n_list_start import TEXTS as _LIST_START_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIST_START_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

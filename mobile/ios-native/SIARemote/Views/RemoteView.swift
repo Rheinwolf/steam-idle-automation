@@ -46,7 +46,7 @@ struct RemoteView: View {
         }
         .onChange(of: tab) { _, newTab in
             Haptics.tap(model.prefs)
-            if newTab == 1 && model.items.isEmpty { model.reloadList() }
+            if newTab == 1 && model.items.isEmpty { model.openLists() }
             if newTab == 2 { Task { await model.openLog() } }
         }
     }
@@ -216,6 +216,6 @@ struct ListsView: View {
         .siaSwipeContainer()
         .searchable(text: Binding(get: { model.query }, set: { model.setQuery($0) }), prompt: t("search_hint"))
         .refreshable { model.reloadList() }
-        .onAppear { if model.items.isEmpty { model.reloadList() } }
+        .onAppear { if model.items.isEmpty { model.openLists() } }
     }
 }

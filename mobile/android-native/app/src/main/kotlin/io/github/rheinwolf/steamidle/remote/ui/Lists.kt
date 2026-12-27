@@ -45,7 +45,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 
 @Composable
 fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
-    LaunchedEffect(Unit) { m.show() }
+    LaunchedEffect(Unit) { m.openLists() }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         item {
             Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp), Arrangement.spacedBy(8.dp)) {

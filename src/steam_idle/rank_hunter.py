@@ -733,7 +733,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
             only: Optional[Container[int]] = None) -> tuple[Optional[float], list[float]]:
     """(how far the queue gets or None for endless, playtime of the games a target decides about).
     ``only``: the games this total is about, None = all."""
-    from .scheduler import SKIP_PLAYTIME, TARGET_BUFFER_HOURS, game_target, select_games
+    from .scheduler import SKIP_PLAYTIME, buffer_hours, game_target, select_games
     opts = options_from(settings)
     chosen = select_games(games, done, settings)
     left = 0.0
@@ -745,7 +745,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
         if only is not None and not mine(g):
             continue
         target = game_target(g.appid, settings)
-        hours = target - g.playtime_hours + TARGET_BUFFER_HOURS if target > 0 else float(settings.hours_per_game or 0)
+        hours = target - g.playtime_hours + buffer_hours(settings) if target > 0 else float(settings.hours_per_game or 0)
         if hours <= 0:
             return None, []
         if mine(g):

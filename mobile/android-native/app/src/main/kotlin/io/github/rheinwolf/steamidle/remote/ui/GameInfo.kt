@@ -102,7 +102,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                             Text(" h", style = MaterialTheme.typography.titleLarge)
                         }
                         LinearWavyProgressIndicator({ row.progress }, Modifier.fillMaxWidth(), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))
-                        row.targetHours?.let { Fact(t("d_goal"), "${hours(it)} h") }
+                        row.targetHours?.let { Fact(t("d_goal"), shortTime(it)) }
                         info?.num("recent_hours")?.let { Fact(t("d_two_weeks"), "${hours(it)} h") }
                     }
                 }

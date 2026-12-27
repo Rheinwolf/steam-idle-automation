@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -105,6 +105,9 @@ def number(key: str, low: float, high: float, step: float = 1, label: str = "", 
 
 def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> Field:
     return Field(key, CHOICE, label, hint, choices=choices, **kw)
+
+
+_TOUCH_GAMES = tuple((word, "pl_" + ident[1:] if ident else "touch_all") for word, ident in playlists.TOUCH_GAMES.items())
 
 
 # -- explaining lines --------------------------------------------------------------------
@@ -656,6 +659,14 @@ GROUPS: tuple[Group, ...] = (
             choice("slot_share_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick", needs=on("slot_share")),
             Note(share_note, share_warn),
         ), "share_on_hint"),
+        Section("pl_touch", (
+            number("touch_minutes", *playlists.TOUCH_LIMITS["touch_minutes"]),
+            choice("touch_games", _TOUCH_GAMES),
+        ), "pl_touch_where"),
+        Section(items=(
+            number("touch_extra_minutes", *playlists.TOUCH_LIMITS["touch_extra_minutes"], hint="touch_extra_hint"),
+            number("touch_parallel", *playlists.TOUCH_LIMITS["touch_parallel"], label="pl_parallel"),
+        ), title="pl_touch", advanced=True),
         Section("group_price", (
             choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
             choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",
@@ -941,6 +952,14 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("ls_title", (
+            choice("list_start_tab", _pairs("ls_tab_", list_start.TABS), hint="ls_hint"),
+        )),
+        Section("ls_title", (
+            choice("list_start_when", _pairs("ls_when_", list_start.WHENS)),
+            *(choice(f"list_start_{view}", tuple((tab, "ls_tab_" + tab if tab else "ls_like") for tab in tabs), "view_" + view)
+              for view, tabs in list_start.VIEW_TABS.items()),
+        ), advanced=True),
         Section("sto_title", (
             choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
             choice("start_pages", _pairs("stp_", start_order.PAGES), "stp_title", "stp_hint"),

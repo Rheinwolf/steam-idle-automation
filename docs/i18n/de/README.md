@@ -486,6 +486,7 @@ steam-idle serve playtime
 | 3.0.0 | Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC | ✅ |
 | 3.0.1 | Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben | ✅ |
 | 3.0.2 | Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten | ✅ |
+| 3.0.3 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
 
 ## Community
 

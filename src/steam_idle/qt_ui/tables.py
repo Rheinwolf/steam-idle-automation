@@ -349,8 +349,9 @@ class ColumnSearch(QWidget):
         return self.boxes[self.columns.index(column)]
 
     def place(self) -> None:
-        header, table = self.table.horizontalHeader(), self.table
-        shift = header.mapTo(table, QPoint(0, 0)).x() + table.x() - self.x()
+        header = self.table.horizontalHeader()
+        # the table need not have the same parent (it can stand in a splitter)
+        shift = self.mapFromGlobal(header.mapToGlobal(QPoint(0, 0))).x()
         for col, box in zip(self.columns, self.boxes):
             box.setVisible(not header.isSectionHidden(col))
             box.setGeometry(shift + header.sectionViewportPosition(col) + 2, 2, max(20, header.sectionSize(col) - 4), 28)

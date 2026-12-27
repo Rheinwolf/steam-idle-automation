@@ -627,17 +627,18 @@ def _serve_overrides(args) -> dict:
 
 
 def _playlist_id(wanted: str) -> str:
-    """``--playlist``: the name of a list, "paid" or "library"; an unknown name ends the command."""
+    """``--playlist``: the name of a list, a word of :data:`playlists.WORDS` or "library"; an unknown name ends the command."""
     key, lists = wanted.strip().casefold(), cfg.load_settings().playlists
     for p in lists:
         if key in (p["name"].casefold(), p["id"].casefold()):
             return p["id"]
-    if key in ("paid", playlists.PAID):
-        return playlists.PAID
+    for ident, word in playlists.WORDS.items():
+        if key in (word, ident):
+            return ident
     if key in ("", "library"):
         return ""
     names = ", ".join(p["name"] for p in lists) or "none"
-    err(f"No playlist is called {wanted!r}. Known: {names}; also: paid, library.")
+    err(f"No playlist is called {wanted!r}. Known: {names}; also: {', '.join(playlists.WORDS.values())}, library.")
     raise SystemExit(EXIT_USAGE)
 
 
@@ -816,7 +817,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--target", type=_positive, help="idle each game up to this playtime in hours, 0 = no target")
     p.add_argument("--only", type=_appids, metavar="APPIDS", help="only these games, e.g. 440,570")
     p.add_argument("--playlist", metavar="NAME",
-                   help='what Playtime takes: the name of a playlist, "paid" or "library"')
+                   help='what Playtime takes: the name of a playlist, "paid", "free", "paid-first", "free-first", "touch" or "library"')
     p.add_argument("--duration", type=_positive, metavar="HOURS", help="end the server after so many hours")
     p.add_argument("--exit-when-done", action="store_true", help="end when nothing is left to do")
     p.add_argument("--wait-steam", type=_positive, metavar="MINUTES", help="wait so long for Steam, 0 = forever")

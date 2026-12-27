@@ -470,7 +470,10 @@ class MainWindow(FluentWindow):
     def switchTo(self, interface: QWidget) -> None:  # noqa: N802 (name of QFluentWidgets)
         """The menu still knows the empty place of a page, so it is looked up by its name."""
         name = interface.name if isinstance(interface, Slot) else ""
-        super().switchTo(self.pages.get(name) if name else interface)
+        page = self.pages.get(name) if name else interface
+        if page.objectName() == "free" and page is not self.stackedWidget.currentWidget():
+            page.start_tab()
+        super().switchTo(page)
 
     def _show_stats(self, _games=None) -> None:
         page = self.pages.made("stats")
@@ -542,6 +545,8 @@ class MainWindow(FluentWindow):
             self.switchTo(page)
 
     def show_mode(self, mode: str) -> None:
+        if self.page_key() != mode:
+            self.overview.start_tab(mode)
         self.overview.set_mode(mode)
         self.switchTo(self.overview)
 
@@ -742,14 +747,15 @@ class MainWindow(FluentWindow):
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
             if where in ("table", "all"):
-                widgets.append((page.table, 4.0))
+                shown = page.tables() if page is self.overview else [page.table]
+                widgets += [(table, 4.0) for table in shown if table.isVisible()]
             out += [(QRect(w.mapTo(self, QPoint(0, 0)), w.size()), r, False) for w, r in widgets]
         return out
 
     def _scrolling(self) -> bool:
         page = self.stackedWidget.currentWidget()       # the others cannot move
         if page is self.overview:
-            moving = [page.table.scrollDelagate]
+            moving = [table.scrollDelagate for table in page.tables()]
         elif isinstance(page, Slot) or page is self.log or page is None:
             moving = []
         elif hasattr(page, "delegates"):

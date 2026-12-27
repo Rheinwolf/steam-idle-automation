@@ -482,6 +482,7 @@ steam-idle serve playtime
 | 3.0.0 | Volver a consultar Steam Ladder con un toque, en el móvil y en el PC | ✅ |
 | 3.0.1 | Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba | ✅ |
 | 3.0.2 | Modo autodestrucción: los juegos instalados de verdad, y ningún móvil puede iniciarlo | ✅ |
+| 3.0.3 | Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista | ✅ |
 
 ## Comunidad
 

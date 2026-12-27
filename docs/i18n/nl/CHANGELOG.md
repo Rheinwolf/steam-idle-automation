@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Nieuw – Gratis en betaalde games na elkaar, en jij kiest de eerste lijst
+- **Twee tabellen boven elkaar:** onder “Wat draait” staan nu “Eerst gratis games, daarna betaalde” en “Eerst betaalde games, daarna gratis”. Elke soort heeft een eigen tabel, ze worden nooit gemengd. De onderste begint pas als de bovenste klaar is. De gekozen volgorde, bijvoorbeeld het dichtst bij het doel eerst, geldt binnen elke tabel.
+- **Maar één soort:** “Alleen gratis games” is nieuw, naast “Alleen betaalde games”.
+- **Elke game kort spelen:** geen game blijft “nooit gespeeld”. Elke game draait tot ze 5 minuten heeft, dan is de volgende aan de beurt. De minuten stel je zelf in (1 tot 600) onder Instellingen → Speeltijd, en het kan ook alleen voor gratis of betaalde games of de ene soort na de andere.
+- **Meteen de juiste lijst:** Instellingen → Algemeen → “Eerste lijst van een weergave” bepaalt welk tabblad geselecteerd is als je naar speeltijd, prestaties of gratis pakketten gaat. Standaard is dat “Alle”, met “Open” hoef je nooit meer te wisselen. Elke weergave mag afwijken en de telefoonapp doet mee.
+- **Je eigen regels:** kies waar games zonder prijs en uit de familie geleende games horen, en of de onderste tabel plekken mag gebruiken die de bovenste vrijlaat. De lijn tussen de tabellen kun je verslepen.
+
 ## [3.0.2] – 2026-12-27
 
 ### Nieuw – Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten

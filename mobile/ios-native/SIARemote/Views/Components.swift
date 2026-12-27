@@ -147,6 +147,13 @@ struct StartStop: View {
 
 func fmtH(_ h: Double) -> String { h.formatted(.number.precision(.fractionLength(h >= 100 ? 0 : 1))) }
 
+/// Hours, and minutes below one hour.
+func shortTime(_ h: Double) -> String { h < 1 ? t("minutes_n", Int((h * 60).rounded())) : t("hours", fmtH(h)) }
+/// Played time and goal; with a goal below one hour in minutes.
+func hoursOf(_ h: Double, _ goal: Double) -> String {
+    goal < 1 ? "\(shortTime(h)) / \(shortTime(goal))" : t("hours_of", fmtH(h), fmtH(goal))
+}
+
 func stateLabel(_ s: String) -> String {
     switch s {
     case "running": return t("st_running"); case "queued": return t("st_queued"); case "done": return t("st_done")
@@ -160,7 +167,7 @@ func gameLine(_ g: Game) -> String {
     var parts: [String] = []
     if !g.state.isEmpty { parts.append(stateLabel(g.state)) }
     if let h = g.hours {
-        parts.append((g.targetHours ?? 0) > 0 ? t("hours_of", fmtH(h), fmtH(g.targetHours!)) : t("hours", fmtH(h)))
+        parts.append((g.targetHours ?? 0) > 0 ? hoursOf(h, g.targetHours!) : t("hours", fmtH(h)))
     }
     if g.achTotal > 0 { parts.append(t("ach_of", g.achUnlocked, g.achTotal)) }
     if !g.detail.isEmpty { parts.append(g.detail) }

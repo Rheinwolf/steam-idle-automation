@@ -64,6 +64,7 @@ final class AppModel {
     var listLoading = false
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
+    private var placed = false // the first list of this PC got its filter
 
     // ping (v2.2.6)
     var pings = PingLog()
@@ -161,7 +162,7 @@ final class AppModel {
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
-        list = .playtime; filter = "all"; query = ""; items = []; total = 0
+        list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
         await refresh()
         await loadPing()
     }
@@ -563,7 +564,7 @@ final class AppModel {
     }
 
     /// Opens a list with a filter already set (the numbers of the cards lead there).
-    func showList(_ l: GameList, _ f: String) { list = l; filter = f; query = ""; items = []; reloadList() }
+    func showList(_ l: GameList, _ f: String) { list = l; filter = f; query = ""; items = []; placed = true; reloadList() }
 
     /// The PC offers it and this phone may do it. The PC checks that once more itself.
     func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
@@ -667,7 +668,13 @@ final class AppModel {
 
     // MARK: - lists
 
-    func setList(_ l: GameList) { list = l; filter = "all"; query = ""; items = []; reloadList() }
+    func setList(_ l: GameList) { list = l; filter = status?.startFilter(l) ?? "all"; query = ""; items = []; placed = status != nil; reloadList() }
+
+    /// The page with the lists comes up and shows nothing yet.
+    func openLists() {
+        if !placed, let s = status { filter = s.startFilter(list); placed = true }
+        reloadList()
+    }
     func setFilter(_ f: String) { filter = f; reloadList() }
     func setQuery(_ q: String) {
         query = q

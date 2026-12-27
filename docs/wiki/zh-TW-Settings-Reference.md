@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 兩種模式合計的位置數（1–32） |
 | `slot_share_pick` | `most_left` | 由哪個遊戲讓出位置：`most_left` = 離目標最遠的 / `least_left` = 離目標最近的 / `newest` = 最後啟動的 / `longest_run` = 執行時間最長的 |
 | `slot_share_same_game` | 開 | 如果等待的遊戲本身正在掛機，則使用它自己的位置 |
-| `playlist_active` | `""` | 執行內容 (2.0.8): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `id` = 播放清單 |
+| `playlist_active` | `""` | 執行內容 (2.0.8): `""` = 整個收藏庫 / `@paid` = 僅付費遊戲 / `@free` = 僅免費遊戲 / `@free_first` = 先免費遊戲，後付費遊戲 / `@paid_first` = 先付費遊戲，後免費遊戲 / `@touch` = 每款遊戲執行幾分鐘 (3.0.3) / `id` = 播放清單 |
 | `playlists` | `[]` | 播放清單: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款遊戲達到 X 小時) / `each` (每款遊戲 X 小時後停止) / `app` (設定中的目標), `hours`, `parallel` (同時執行數（0 = 自動）), `order` = `list` (按此清單) / `app` (按收藏庫上方所選), `excluded` (也執行排除清單中的遊戲) |
 | `playlist_paid` | `goal: app` | 僅付費遊戲: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的遊戲（價格未知）) |
+| `playlist_split` | `goal: app` | 先免費遊戲，後付費遊戲 / 先付費遊戲，後免費遊戲 / 僅免費遊戲: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (沒有價格的遊戲), `family` (從家庭借來的遊戲) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | 每款遊戲執行幾分鐘: 每款遊戲的分鐘數, 1–600 (3.0.3) |
+| `touch_games` | `all` | 哪些遊戲: `all` = 所有遊戲一起 / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | 額外分鐘數, 0–30. Steam 按整分鐘計算且略有延遲。留一點餘量就能確保達到目標。 (3.0.3) |
+| `touch_parallel` | `0` | 每款遊戲執行幾分鐘: 同時執行數（0 = 自動）, 0–32 (3.0.3) |
+| `list_start_tab` | `all` | 檢視的第一個清單: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已略過 (3.0.3) |
+| `list_start_when` | `switch` | 何時選取: `switch` = 每次切換檢視時 / `start` = 僅在程式啟動時，之後每個檢視記住自己的清單 (3.0.3) |
+| `list_start_playtime` | `""` | 檢視的第一個清單 – 遊戲時長: `""` = 與所有檢視相同 (3.0.3) |
+| `list_start_achievements` | `""` | 檢視的第一個清單 – 成就: `""` = 與所有檢視相同 / `checked` = 已檢查 (3.0.3) |
+| `list_start_free` | `""` | 檢視的第一個清單 – 免費包: `""` = 與所有檢視相同 (3.0.3) |
 | `slot_share_resume` | `first` | 暫停的遊戲如何繼續：`first` = 最先，優先於其他遊戲 / `queue` = 依正常順序 |
 | `slot_share_batch` | 1 | 等待的遊戲達到此數量時讓出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待這麼多分鐘後（0 = 從不） |

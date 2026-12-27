@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Nowość – Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam
+- **Dwie tabele jedna nad drugą:** w „Co działa” są teraz „Najpierw darmowe, potem płatne gry” i „Najpierw płatne, potem darmowe gry”. Każdy rodzaj ma własną tabelę i nigdy się nie mieszają. Dolna rusza dopiero, gdy górna się skończy. Wybrana kolejność, na przykład najpierw najbliżej celu, obowiązuje w każdej tabeli.
+- **Tylko jeden rodzaj:** „Tylko darmowe gry” to nowość, obok „Tylko płatne gry”.
+- **Każda gra przez kilka minut:** żadna gra nie zostaje „nigdy nieuruchomiona”. Każda działa, aż będzie mieć 5 minut, potem rusza następna. Minuty ustawiasz sam (od 1 do 600) w Ustawienia → Czas gry; działa też tylko dla darmowych lub płatnych gier albo jeden rodzaj po drugim.
+- **Od razu właściwa lista:** Ustawienia → Ogólne → „Pierwsza lista widoku” określa, która karta jest wybrana po przejściu do czasu gry, osiągnięć lub darmowych pakietów. Domyślnie „Wszystkie”, a z „Otwarte” nie trzeba już przełączać. Każdy widok może mieć własną, a aplikacja na telefon robi to samo.
+- **Własne zasady:** wybierz, gdzie trafiają gry bez ceny i pożyczone od rodziny oraz czy dolna tabela może używać miejsc wolnych w górnej. Linię między tabelami można przesuwać.
+
 ## [3.0.2] – 2026-12-27
 
 ### Nowość – Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi

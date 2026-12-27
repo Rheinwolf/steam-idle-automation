@@ -492,6 +492,7 @@ steam-idle serve playtime
 | 3.0.0 | Ask Steam Ladder again with one tap, on the phone and on the PC | ✅ |
 | 3.0.1 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
 | 3.0.2 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
+| 3.0.3 | Free and paid games idle one after the other, and you choose the first list | ✅ |
 
 ## For developers
 

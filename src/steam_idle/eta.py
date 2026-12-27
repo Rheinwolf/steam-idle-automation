@@ -16,14 +16,14 @@ from collections import deque
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable, Optional
+from typing import Callable, Iterable, Optional
 
 from .config import Settings
 from .give_way import breathe
 from .library import Game
-from .scheduler import (Snapshot, estimate_remaining, is_endless_mode, run_seconds,
+from .scheduler import (Snapshot, estimate_remaining, estimate_two_tables, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
-from . import safe_store, slot_share, unlock_pacing
+from . import playlists, safe_store, slot_share, unlock_pacing
 
 # Keep hourly buckets for three weeks: enough to learn the daily rhythm, short
 # enough that old habits fade out.
@@ -438,7 +438,12 @@ def estimate_playtime_eta(
                 return _finish(now, work, rhythm, True, confidence=CONF_LEARNING,
                                inflow_seconds=calendar_seconds(work, now, rhythm, True))
             return EtaEstimate(done=True, confidence=CONF_EXACT)
-        rem = estimate_remaining(running_rem, pending_dur, slots)
+        later = snapshot.later      # v3.0.3: the second table waits for the first one
+        rem = estimate_remaining(running_rem, pending_dur, slots) if not later else estimate_two_tables(
+            [j.remaining for j in snapshot.running if j.appid not in later],
+            [d for g, d in zip(snapshot.pending, pending_dur) if g.appid not in later],
+            [j.remaining for j in snapshot.running if j.appid in later],
+            [d for g, d in zip(snapshot.pending, pending_dur) if g.appid in later], slots)
         total_work = sum(running_rem) + sum(pending_dur)
         est = _finish(now, rem, rhythm, True, confidence=CONF_EXACT)
     else:
@@ -448,7 +453,10 @@ def estimate_playtime_eta(
         if not sel.todo:
             return EtaEstimate(done=True, confidence=CONF_EXACT)
         pending_dur = [run_seconds(g, settings) * ratio for g in sel.todo]
-        rem = estimate_remaining([], pending_dur, slots)
+        phase = playlists.phase(settings) if playlists.strict(settings) else None
+        rem = estimate_remaining([], pending_dur, slots) if phase is None else estimate_two_tables(
+            [], [d for g, d in zip(sel.todo, pending_dur) if phase(g.appid) == 0],
+            [], [d for g, d in zip(sel.todo, pending_dur) if phase(g.appid)], slots)
         total_work = sum(pending_dur)
         est = _finish(now, rem, rhythm, False, confidence=CONF_EXACT)
     if rhythm is not None and (est.uptime or 1.0) < 0.97:
@@ -749,10 +757,11 @@ class ModeLoad:
     per_new: float = 0.0                                 # seconds for one game Free Packages adds
     share: float = 1.0                                   # share of claimed packages that become a job here
     endless: bool = False                                # Playtime without any limit: never finishes
+    later: list[float] = field(default_factory=list)     # v3.0.3: begins when everything above is through
 
     @property
     def games(self) -> int:
-        return len(self.running) + len(self.pending)
+        return len(self.running) + len(self.pending) + len(self.later)
 
 
 @dataclass
@@ -838,6 +847,7 @@ def simulate_total(free: Optional[FreeLoad], ach: Optional[ModeLoad], pt: Option
             run[name] += 1
     qa: deque = deque((d, False) for d in (ach.pending if use_ach else []))
     qp: deque = deque(pt.pending if use_pt else [])
+    later: list[float] = list(pt.later) if use_pt else []
     end = {"free": work if claims > 0 else 0.0,
            "achievements": max([0.0] + list(ach.running)) if use_ach else 0.0,
            "playtime": max([0.0] + list(pt.running)) if use_pt else 0.0}
@@ -851,6 +861,9 @@ def simulate_total(free: Optional[FreeLoad], ach: Optional[ModeLoad], pt: Option
             heapq.heappush(heap, (now + dur, seq, "achievements", release))
             seq += 1
             run["achievements"] += 1
+        if later and not qp and not run["playtime"]:
+            qp.extend(later)
+            later.clear()
         while qp and run["playtime"] < pt_slots and run["achievements"] + run["playtime"] < pool:
             dur = qp.popleft()
             heapq.heappush(heap, (now + dur, seq, "playtime", False))
@@ -972,16 +985,23 @@ def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Set
     endless = ((active and snapshot is not None and snapshot.endless)
                or (not (active and snapshot is not None) and is_endless_mode(settings)))
     per_new = run_seconds(Game(0, "", 0), settings) * ratio
+    running: list[float] = []
+    waiting: list[Game] = []
+    second: Callable[[int], object] = lambda _appid: False      # v3.0.3: free and paid games one after the other
     if active and snapshot is not None:
         running = [max(0.0, j.remaining) for j in snapshot.running]
-        pending = [run_seconds(g, settings) * ratio for g in snapshot.pending]
+        waiting, second = list(snapshot.pending), snapshot.later.__contains__
     elif games is not None:
-        sel = select_games(games, done, settings)
-        running, pending = [], [run_seconds(g, settings) * ratio for g in sel.todo]
-    else:
-        running, pending = [], []
-    return ModeLoad(running=running, pending=[p for p in pending if p > 0], slots=n_slots,
-                    per_new=per_new, endless=endless)
+        waiting = select_games(games, done, settings).todo
+        if playlists.strict(settings):
+            second = playlists.phase(settings) or second
+    first, later = [], []
+    for g in waiting:
+        seconds = run_seconds(g, settings) * ratio
+        if seconds > 0:
+            (later if second(g.appid) else first).append(seconds)
+    return ModeLoad(running=running, pending=first, slots=n_slots,
+                    per_new=per_new, endless=endless, later=later)
 
 
 def achievements_load(games: Optional[Iterable[Game]], ach_done: set[int], settings: Settings,

@@ -64,6 +64,14 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
   - objectif des paramètres
 - **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
 
+## Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste (3.0.3)
+
+- **Deux tableaux superposés :** sous « Ce qui tourne », il y a maintenant « D'abord les jeux gratuits, puis les payants » et « D'abord les jeux payants, puis les gratuits ». Chaque type a son propre tableau, ils ne sont jamais mélangés. Celui du bas ne démarre que lorsque celui du haut est terminé. L'ordre choisi, par exemple le plus proche de l'objectif d'abord, vaut dans chaque tableau.
+- **Un seul type :** « Jeux gratuits uniquement » est nouveau, à côté de « Jeux payants uniquement ».
+- **Lancer chaque jeu quelques minutes:** aucun jeu ne reste « jamais joué ». Chacun tourne jusqu'à avoir 5 minutes, puis vient le suivant. Vous réglez les minutes (1 à 600) sous Paramètres → Temps de jeu, et cela marche aussi pour les jeux gratuits ou payants seuls, ou un type après l'autre.
+- **Tout de suite la bonne liste :** Paramètres → Général → « Première liste d'une vue » décide quel onglet est sélectionné quand vous passez au temps de jeu, aux succès ou aux packs gratuits. Au départ c'est « Tout », avec « En attente » vous n'avez plus à changer. Chaque vue peut différer, et l'application mobile suit.
+- **Vos propres règles :** choisissez où vont les jeux sans prix et ceux empruntés à la famille, et si le tableau du bas peut utiliser les places laissées libres par celui du haut. La ligne entre les tableaux se déplace.
+
 ## À quoi je joue aujourd'hui ? (2.8.0)
 
 Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seulement laisser tourner. Vous décidez de ce qui peut sortir.

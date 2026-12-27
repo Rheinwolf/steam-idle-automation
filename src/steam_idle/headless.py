@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -798,9 +798,10 @@ class Engine(BoomMixin, RankMixin):
                 self.post(lambda: answer(games, targets, paid))
                 kept.save_library(s, games)
 
-        def answer(games: list[Game], targets: Optional[dict], paid: Optional[frozenset[int]]) -> None:
+        def answer(games: list[Game], targets: Optional[dict], paid: Optional[tuple]) -> None:
             if paid is not None:
-                playlists.set_paid(paid)
+                playlists.set_paid(paid[0])
+                playlists.set_groups(paid[1])
             if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS) \
                     and (paid is not None or not playlists.needs_prices(self.settings)):
                 self._loaded(games, targets, silent)
@@ -830,13 +831,15 @@ class Engine(BoomMixin, RankMixin):
         self._show(text)
         return targets
 
-    def _paid_games(self, games: list[Game], s: cfg.Settings) -> frozenset[int]:
-        """v2.0.8: the games that cost money, for "paid games only" (asks Steam for missing prices)."""
+    def _paid_games(self, games: list[Game], s: cfg.Settings) -> tuple[frozenset[int], dict[int, str]]:
+        """v2.0.8: the games that cost money, for "paid games only" (asks Steam for missing prices).
+        v3.0.3: also the side of every game, for free and paid games one after the other."""
         own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
         ids = [g.appid for g in games if g.kind not in ("free", "family")]
         store = price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
                                             itad_key=s.itad_key, log=self._show, max_age=price_target.CACHE_MAX_AGE)
-        return playlists.paid_ids(games, store, own, playlists.normalize_paid(s.playlist_paid)["unsold"])
+        return (playlists.paid_ids(games, store, own, playlists.normalize_paid(s.playlist_paid)["unsold"]),
+                playlists.group_all(games, store, own, playlists.normalize_split(s.playlist_split)))
 
     @property
     def run_settings(self) -> Any:
@@ -1537,6 +1540,7 @@ class Engine(BoomMixin, RankMixin):
             "tripwire": self.tripwire.status(),
             "net": self.net.status(),
             "boom": self.boom_status(),
+            "lists": list_start.for_phone(s),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),

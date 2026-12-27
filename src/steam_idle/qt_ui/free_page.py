@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, ProgressBar, PushButton, RoundMenu, SegmentedWidget, TitleLabel,
                                 ToggleButton)
 
-from .. import claim_reason, dlc_sets
+from .. import claim_reason, dlc_sets, list_start
 from ..free_engine import WAITING, Entry, FreeStatus, FreeView
 from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                             CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, RETRY_ALL_CATEGORIES, SKIP_CAT_BASE_GAME,
@@ -71,7 +71,7 @@ class FreePage(QWidget):
         self.free = win.live.engine.free
         self.view: FreeView = self.free.view
         self.status: FreeStatus = self.free.status
-        self.tab = TAB_ALL
+        self.tab = list_start.tab(win.settings, "free")
         self._drawn: Optional[FreeView] = None      # what the list shows; other pages do not pay for it
         t = self.t
         self.sources = {"import": "SteamDB", "live": t("fl_source")}
@@ -194,7 +194,7 @@ class FreePage(QWidget):
         self.apply_look()
         self.sync()
         self.on_status(self.status)
-        self._numbers()
+        self.set_tab(self.tab)
 
     # -- building blocks -----------------------------------------------------------------------------
     def _button(self, icon, key: str, fn: Callable[[], Any]) -> PushButton:
@@ -314,6 +314,12 @@ class FreePage(QWidget):
         self.retry_btn.setVisible(self.tab == TAB_SKIPPED or st.skipped > 0)
 
     # -- list ----------------------------------------------------------------------------------------------
+    def start_tab(self) -> None:
+        """The page is about to be opened: with the list the settings name (v3.0.3)."""
+        tab = list_start.tab(self.win.settings, "free")
+        if list_start.every_time(self.win.settings) and tab != self.tab:
+            self.set_tab(tab)
+
     def set_tab(self, tab: str) -> None:
         self.tab = tab
         self.tabs.setCurrentItem(tab)

@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Nouveau – Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste
+- **Deux tableaux superposés :** sous « Ce qui tourne », il y a maintenant « D'abord les jeux gratuits, puis les payants » et « D'abord les jeux payants, puis les gratuits ». Chaque type a son propre tableau, ils ne sont jamais mélangés. Celui du bas ne démarre que lorsque celui du haut est terminé. L'ordre choisi, par exemple le plus proche de l'objectif d'abord, vaut dans chaque tableau.
+- **Un seul type :** « Jeux gratuits uniquement » est nouveau, à côté de « Jeux payants uniquement ».
+- **Lancer chaque jeu quelques minutes:** aucun jeu ne reste « jamais joué ». Chacun tourne jusqu'à avoir 5 minutes, puis vient le suivant. Vous réglez les minutes (1 à 600) sous Paramètres → Temps de jeu, et cela marche aussi pour les jeux gratuits ou payants seuls, ou un type après l'autre.
+- **Tout de suite la bonne liste :** Paramètres → Général → « Première liste d'une vue » décide quel onglet est sélectionné quand vous passez au temps de jeu, aux succès ou aux packs gratuits. Au départ c'est « Tout », avec « En attente » vous n'avez plus à changer. Chaque vue peut différer, et l'application mobile suit.
+- **Vos propres règles :** choisissez où vont les jeux sans prix et ceux empruntés à la famille, et si le tableau du bas peut utiliser les places laissées libres par celui du haut. La ligne entre les tableaux se déplace.
+
 ## [3.0.2] – 2026-12-27
 
 ### Nouveau – Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer

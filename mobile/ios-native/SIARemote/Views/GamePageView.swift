@@ -112,7 +112,7 @@ struct GamePageView: View {
                     Text("h").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
                 }
                 if target > 0 {
-                    FactRow(label: t("d_goal"), value: "\(fmtH(target)) h")
+                    FactRow(label: t("d_goal"), value: shortTime(target))
                     if hours < target { FactRow(label: t("d_left"), value: fmtSpan(Int((target - hours) * 3600))) }
                 }
                 if let g = game, g.recentHours > 0 { FactRow(label: t("d_two_weeks"), value: "\(fmtH(g.recentHours)) h") }

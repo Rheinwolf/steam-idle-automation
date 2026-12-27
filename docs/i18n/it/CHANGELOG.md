@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.3] – 2026-12-27
+
+### Novità – Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco
+- **Due tabelle, una sopra l'altra:** in «Cosa gira» ora ci sono «Prima i gratuiti, poi quelli a pagamento» e «Prima quelli a pagamento, poi i gratuiti». Ogni tipo ha la propria tabella e non si mescolano mai. Quella in basso parte solo quando quella in alto ha finito. L'ordine scelto, per esempio prima il più vicino all'obiettivo, vale in ogni tabella.
+- **Un solo tipo:** «Solo giochi gratuiti» è nuovo, accanto a «Solo giochi a pagamento».
+- **Avviare ogni gioco per pochi minuti:** nessun gioco resta «mai giocato». Ognuno gira finché ha 5 minuti, poi tocca al successivo. I minuti li imposti tu (da 1 a 600) in Impostazioni → Tempo di gioco, e funziona anche solo per i gratuiti o quelli a pagamento, o un tipo dopo l'altro.
+- **Subito l'elenco giusto:** Impostazioni → Generale → «Primo elenco di una vista» decide quale scheda è selezionata quando passi a tempo di gioco, achievement o pacchetti gratuiti. All'inizio è «Tutti», con «Aperti» non devi più cambiare. Ogni vista può essere diversa e l'app del telefono la segue.
+- **Le tue regole:** scegli dove vanno i giochi senza prezzo e quelli presi in prestito dalla famiglia, e se la tabella in basso può usare i posti lasciati liberi da quella in alto. La linea tra le tabelle si può trascinare.
+
 ## [3.0.2] – 2026-12-27
 
 ### Novità – Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla

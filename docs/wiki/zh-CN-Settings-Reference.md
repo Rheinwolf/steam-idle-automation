@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 两种模式合计的位置数（1–32） |
 | `slot_share_pick` | `most_left` | 由哪个游戏让出位置：`most_left` = 离目标最远的 / `least_left` = 离目标最近的 / `newest` = 最后启动的 / `longest_run` = 运行时间最长的 |
 | `slot_share_same_game` | 开 | 如果等待的游戏本身正在挂机，则使用它自己的位置 |
-| `playlist_active` | `""` | 运行内容 (2.0.8): `""` = 整个库 / `@paid` = 仅付费游戏 / `id` = 播放列表 |
+| `playlist_active` | `""` | 运行内容 (2.0.8): `""` = 整个库 / `@paid` = 仅付费游戏 / `@free` = 仅免费游戏 / `@free_first` = 先免费游戏，后付费游戏 / `@paid_first` = 先付费游戏，后免费游戏 / `@touch` = 每款游戏运行几分钟 (3.0.3) / `id` = 播放列表 |
 | `playlists` | `[]` | 播放列表: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款游戏达到 X 小时) / `each` (每款游戏 X 小时后停止) / `app` (设置中的目标), `hours`, `parallel` (同时运行数（0 = 自动）), `order` = `list` (按此列表) / `app` (按库上方所选), `excluded` (也运行排除列表中的游戏) |
 | `playlist_paid` | `goal: app` | 仅付费游戏: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的游戏（价格未知）) |
+| `playlist_split` | `goal: app` | 先免费游戏，后付费游戏 / 先付费游戏，后免费游戏 / 仅免费游戏: `goal`, `hours`, `parallel`, `fill` (下方表格可使用上方表格空出的位置), `unknown` (没有价格的游戏), `family` (从家庭借来的游戏) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | 每款游戏运行几分钟: 每款游戏的分钟数, 1–600 (3.0.3) |
+| `touch_games` | `all` | 哪些游戏: `all` = 所有游戏一起 / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | 额外分钟数, 0–30. Steam 按整分钟计算且略有延迟。留一点余量就能确保达到目标。 (3.0.3) |
+| `touch_parallel` | `0` | 每款游戏运行几分钟: 同时运行数（0 = 自动）, 0–32 (3.0.3) |
+| `list_start_tab` | `all` | 视图的首个列表: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已跳过 (3.0.3) |
+| `list_start_when` | `switch` | 何时选中: `switch` = 每次切换视图时 / `start` = 仅在程序启动时，之后每个视图记住自己的列表 (3.0.3) |
+| `list_start_playtime` | `""` | 视图的首个列表 – 游戏时长: `""` = 与所有视图相同 (3.0.3) |
+| `list_start_achievements` | `""` | 视图的首个列表 – 成就: `""` = 与所有视图相同 / `checked` = 已检查 (3.0.3) |
+| `list_start_free` | `""` | 视图的首个列表 – 免费包: `""` = 与所有视图相同 (3.0.3) |
 | `slot_share_resume` | `first` | 暂停的游戏如何继续：`first` = 最先，优先于其他游戏 / `queue` = 按正常顺序 |
 | `slot_share_batch` | 1 | 等待的游戏达到此数量时让出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待这么多分钟后（0 = 从不） |

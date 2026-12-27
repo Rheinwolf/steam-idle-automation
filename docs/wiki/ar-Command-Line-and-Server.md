@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 كل ما عدا ذلك يأتي من الإعدادات؛ ويسرد `steam-idle serve --help` خيارات التشغيل لمرة واحدة. إذا أُغلق Steam أو سُجّل الخروج منه، يتوقف الخادم مؤقتًا ثم يتابع من تلقاء نفسه. ينهيه *Ctrl+C* أو `steam-idle quit` بشكل سليم.
 
-`steam-idle serve playtime --playlist "Name"` يشغّل قائمة باسمها. `paid` يأخذ الألعاب المدفوعة فقط و`library` المكتبة كلها. (2.0.8)
+`steam-idle serve playtime --playlist "Name"` يشغّل قائمة باسمها. `paid` يأخذ الألعاب المدفوعة فقط و`library` المكتبة كلها. (2.0.8) `free` يأخذ الألعاب المجانية فقط، و`free-first` و`paid-first` نوعًا بعد الآخر. `touch` يشغّل كل لعبة بضع دقائق. (3.0.3)
 
 التشغيل التلقائي على Linux: احفظ هذا باسم `~/.config/systemd/user/steam-idle.service` ثم نفّذ `systemctl --user enable --now steam-idle`.
 

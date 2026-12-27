@@ -482,6 +482,7 @@ steam-idle serve playtime
 | 3.0.0 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 | 3.0.1 | Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan | ✅ |
 | 3.0.2 | Zelfvernietigingsmodus: geïnstalleerde games echt, en geen telefoon mag hem starten | ✅ |
+| 3.0.3 | Gratis en betaalde games na elkaar, en jij kiest de eerste lijst | ✅ |
 
 ## Community
 

@@ -64,6 +64,14 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
   - Ziel aus den Einstellungen
 - **Auch Spiele von der Ausschlussliste laufen lassen:** Vorsicht: Auf dieser Liste stehen Online-Spiele mit Cheat-Schutz, zum Beispiel Counter-Strike 2. Sie bleiben draußen, solange du es nicht anders willst.
 
+## Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste (3.0.3)
+
+- **Zwei Tabellen übereinander:** Unter „Was läuft“ gibt es jetzt „Erst kostenlose, dann bezahlte Spiele“ und „Erst bezahlte, dann kostenlose Spiele“. Jede Sorte hat ihre eigene Tabelle, gemischt wird nie. Die untere startet erst, wenn die obere durch ist. Die gewählte Reihenfolge, zum Beispiel am nächsten am Ziel zuerst, gilt in jeder Tabelle.
+- **Nur eine Sorte:** „Nur kostenlose Spiele“ ist neu, neben „Nur bezahlte Spiele“.
+- **Jedes Spiel kurz anspielen:** Kein Spiel bleibt „nie gespielt“. Jedes läuft, bis es 5 Minuten hat, dann ist das nächste dran. Die Minuten stellst du selbst ein (1 bis 600) unter Einstellungen → Spielzeit, und es geht auch nur für kostenlose oder bezahlte Spiele oder eine Sorte nach der anderen.
+- **Gleich die richtige Liste:** Einstellungen → Allgemein → „Welche Liste zuerst“ legt fest, welcher Reiter beim Wechsel zu Spielzeit, Achievements oder Gratis-Paketen ausgewählt ist. Ab Werk ist es „Alle“, mit „Offen“ entfällt das ewige Umschalten. Jede Ansicht darf abweichen, und die Handy-App macht mit.
+- **Eigene Regeln:** Du bestimmst, wohin Spiele ohne Preis und aus der Familie geliehene Spiele gehören und ob die untere Tabelle Plätze nutzen darf, die die obere frei lässt. Die Linie zwischen den Tabellen lässt sich ziehen.
+
 ## Was spiele ich heute? (2.8.0)
 
 Der Würfel sucht etwas aus deiner eigenen Bibliothek aus, damit du auch mal spielst statt nur zu idlen. Was fallen darf, bestimmst du.

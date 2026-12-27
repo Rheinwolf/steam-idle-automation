@@ -148,6 +148,10 @@ class Selection:
         return estimate_remaining([], durations, slot_share.playtime_slots(settings)) / 3600
 
 
+def buffer_hours(settings: Settings) -> float:
+    return playlists.extra_hours(settings, TARGET_BUFFER_HOURS)
+
+
 def run_seconds(game: Game, settings: Settings) -> float:
     """How long one game runs (``0.0`` means endless until stopped).
 
@@ -161,7 +165,7 @@ def run_seconds(game: Game, settings: Settings) -> float:
     limit = settings.hours_per_game
     target = game_target(game.appid, settings)
     if target > 0:
-        needed = target - game.playtime_hours + TARGET_BUFFER_HOURS
+        needed = target - game.playtime_hours + buffer_hours(settings)
         hours = min(limit, needed) if limit > 0 else needed
         return max(60.0, hours * 3600)
     if limit > 0:
@@ -179,7 +183,7 @@ def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
     minutes = max(0, int(rec.playtime_minutes))
     target = game_target(rec.appid, settings)
     if target > 0 and settings.hours_per_game <= 0 and rec.seconds > 60:
-        planned = round((target + TARGET_BUFFER_HOURS) * 60 - rec.seconds / 60)
+        planned = round((target + buffer_hours(settings)) * 60 - rec.seconds / 60)
         if 0 <= planned < minutes - 5:
             return planned
     return minutes
@@ -199,7 +203,7 @@ def reaches_target(game: Game, settings: Settings) -> bool:
         return settings.hours_per_game > 0
     if settings.hours_per_game <= 0:
         return True
-    return target - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
+    return target - game.playtime_hours + buffer_hours(settings) <= settings.hours_per_game
 
 
 def is_endless_mode(settings: Settings) -> bool:
@@ -336,6 +340,9 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     # (least played first in endless mode). The user can pick another order.
     selection.todo.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
                                                         random_seed=random_seed, ranks=ranks))
+    phase = playlists.phase(settings)
+    if phase is not None:           # v3.0.3: free and paid games one after the other, each in the order above
+        selection.todo.sort(key=lambda g: phase(g.appid))
     return selection
 
 
@@ -575,6 +582,7 @@ class Snapshot:
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
     endless: bool = False
     waiting_for_games: bool = False
+    later: frozenset[int] = frozenset()     # v3.0.3: games of the second table that wait until the first is through
 
     @property
     def fraction(self) -> float:
@@ -600,6 +608,14 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
         heapq.heappush(free_at, start + seconds)
         end = max(end, start + seconds)
     return end
+
+
+def estimate_two_tables(first: Iterable[float], first_pending: Iterable[float], second: Iterable[float],
+                        second_pending: Iterable[float], slots: int) -> float:
+    """Like :func:`estimate_remaining`, but the second table only begins when the first is through (v3.0.3)."""
+    end = estimate_remaining(first, first_pending, slots)
+    rest = [r - end for r in second if r > end]
+    return end + estimate_remaining(rest, second_pending, slots)
 
 
 ACHIEVEMENT_LINE = re.compile(
@@ -859,6 +875,7 @@ class Scheduler:
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._owed: set[int] = set()      # v2.5.1: ran without counting, so its time is not over when the worker ends
+        self._second_on = False           # v3.0.3: the second table (free / paid) has begun
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v1.6.9)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v1.6.6)
         self._swapped: dict[int, int] = {}  # v2.2.7: stopped game -> the one closer to its target that starts instead
@@ -1155,9 +1172,11 @@ class Scheduler:
                 or playlists.ranks(self.settings) is not None):
             return None
         full = family.is_full(self.slot_pool.active_appids(), self.settings)
+        phase = self._phase()       # v3.0.3: a game of the second table never takes the place of one of the first
+        first = phase is not None and any(phase(j.game.appid) == 0 for j in active)
         # the queue is in order, so the closest ones are at its front (behind games that were paused)
         waiting = [(g.appid, self.seconds_for(g)) for g in self.pending[:2 * slot_share.STEAM_LIMIT]
-                   if g.appid not in self._swapped_in and self.slot_pool.owner_of(g.appid) is None
+                   if not (first and phase(g.appid)) and g.appid not in self._swapped_in and self.slot_pool.owner_of(g.appid) is None
                    and not licence.held(g.appid) and not (full and family.is_borrowed(g.appid))
                    and not at_target(g, self.settings) and not lacks_price(g, self.settings)]
         return slot_share.pick_swap(
@@ -1352,6 +1371,50 @@ class Scheduler:
         ranks = playlists.ranks(self.settings)
         self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, self.settings,
                                                           random_seed=self.playtime_seed, ranks=ranks))
+        self._sort_tables()
+
+    # -- free and paid games one after the other (v3.0.3; the caller holds the lock) ------------------------
+    def _phase(self) -> Optional[Callable[[int], int]]:
+        """AppID -> 0 (first table) or 1 (second table), None = the run knows only one table."""
+        return playlists.phase(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
+
+    def _sort_tables(self) -> None:
+        """Waiting games of the first table in front of the second, those started by hand before both."""
+        phase = self._phase()
+        if phase is not None:
+            self.pending.sort(key=lambda g: -1 if g.appid in self._by_hand else phase(g.appid))
+
+    def _second_waits(self, phase: Callable[[int], int]) -> bool:
+        """True while the first table still has something to do. Once the second one has begun, it is not
+        interrupted by games that come in later: they just get the next free place."""
+        if self._second_on or not playlists.strict(self.settings):
+            return False
+        # a game without a target never ends, so it cannot hold up the others either
+        return (any(self._counts_first(phase, j.game.appid) and j.seconds > 0 for j in self.jobs)
+                or any(self._counts_first(phase, g.appid) for g in self.pending))
+
+    def _counts_first(self, phase: Callable[[int], int], appid: int) -> bool:
+        """The second table waits for this game. Not for games started by hand, for those the achievements run
+        has right now, nor for borrowed ones that may only run a few at a time."""
+        if phase(appid) or appid in self._by_hand:
+            return False
+        if self.slot_pool is not None and self.slot_pool.owner_of(appid) not in (None, self.mode):
+            return False
+        return not (int(getattr(self.settings, "family_max_parallel", 0) or 0) and family.is_borrowed(appid))
+
+    def _wrong_table(self) -> list[Job]:
+        """Running games of the second table whose places the first one needs now, after a change of the settings."""
+        phase = self._phase()
+        self._second_on = False
+        if phase is None:
+            return []
+        need = sum(1 for g in self.pending if self._counts_first(phase, g.appid))
+        jobs = [j for j in self.jobs if phase(j.game.appid) and j.game.appid not in self._by_hand
+                and j.game.appid not in self._requeue]
+        if playlists.strict(self.settings):
+            return jobs if need else []
+        free = max(0, self.parallel_limit - len(self.jobs))
+        return jobs[-max(0, need - free):] if need > free else []
 
     def retarget(self, games: Iterable[Game]) -> tuple[int, int]:
         """Apply a target change (mode, hours, price goal) to a running Playtime run.
@@ -1395,6 +1458,7 @@ class Scheduler:
                 if endless_changed or abs(new_seconds - job.seconds) > 60 or at_target(credited, self.settings) \
                         or lacks_price(credited, self.settings):
                     restart.append(job)
+            restart += [j for j in self._wrong_table() if j not in restart and j.game.appid not in gone]
             self._requeue.update(j.game.appid for j in restart)
             self.total = self.finished + len(self.jobs) - len(leaving) + len(self.pending)
             self._sort_playtime_pending()
@@ -1546,14 +1610,26 @@ class Scheduler:
             completed = dict(self.completed)
             completed_unlocked = dict(self.completed_unlocked)
             known_totals = dict(self.known_totals)
+            phase = self._phase()
+            later = frozenset(appid for appid in (*(j.game.appid for j in self.jobs), *(g.appid for g in pending))
+                              if phase(appid)) if phase is not None and self._second_waits(phase) else frozenset()
             waiting = bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
         endless = (self.fixed_seconds is None and self.mode != MODE_ACHIEVEMENTS and is_endless_mode(self.settings))
         pace = unlock_pacing.options_from(self.settings) if self.mode == MODE_ACHIEVEMENTS else None  # once, not per game
-        remaining = 0.0 if endless else estimate_remaining([j.remaining for j in running],
-                                                           [self.seconds_for(g, pace) for g in pending], self.parallel_limit)
+        if endless:
+            remaining = 0.0
+        elif later:
+            remaining = estimate_two_tables(
+                [j.remaining for j in running if j.appid not in later],
+                [self.seconds_for(g) for g in pending if g.appid not in later],
+                [j.remaining for j in running if j.appid in later],
+                [self.seconds_for(g) for g in pending if g.appid in later], self.parallel_limit)
+        else:
+            remaining = estimate_remaining([j.remaining for j in running],
+                                           [self.seconds_for(g, pace) for g in pending], self.parallel_limit)
         return Snapshot(running, pending, history, finished, self.total, remaining,
                         completed, completed_unlocked, known_totals, endless=endless,
-                        waiting_for_games=waiting)
+                        waiting_for_games=waiting, later=later)
 
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
@@ -1722,10 +1798,16 @@ class Scheduler:
             share = self._share()
             slow = self._slow_test(share) if share is not None else None
             reserved = 0  # places kept for games that Playtime is just letting go
+            phase = self._phase()
+            if phase is not None and self.pending:
+                self._sort_tables()     # paused games come back to the front, also those of the second table
             while idx < len(self.pending) and not self._stop.is_set():
                 if len(self.jobs) + reserved >= self._places_now(share):
                     break
                 game = self.pending[idx]
+                second = phase is not None and game.appid not in self._by_hand and phase(game.appid) == 1
+                if second and self._second_waits(phase):
+                    break       # everything behind it belongs to the second table too
                 if (self.fixed_seconds is None and game.appid not in self._by_hand and licence.held(game.appid)):
                     # the other run has just learned that Steam refuses it
                     self.pending.pop(idx)
@@ -1794,6 +1876,8 @@ class Scheduler:
                                          else "",
                                          pacing_dir=str(pace_templates.folder()) if friend_mode else ""))
                     started = True
+                    if second:
+                        self._second_on = True
                 except OSError as exc:
                     if self.slot_pool is not None:
                         self.slot_pool.release(game.appid)

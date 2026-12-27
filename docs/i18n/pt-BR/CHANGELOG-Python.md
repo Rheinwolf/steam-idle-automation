@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.0.3] – 2026-12-27
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +35 (`tests`)
+
 ## [3.0.2] – 2026-12-27
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

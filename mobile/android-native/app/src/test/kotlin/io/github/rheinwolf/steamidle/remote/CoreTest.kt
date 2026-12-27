@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Day
 import io.github.rheinwolf.steamidle.remote.core.EventPage
 import io.github.rheinwolf.steamidle.remote.core.Fleet
+import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Letter
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
@@ -456,6 +457,9 @@ class CoreTest {
 
     @Test fun selfDestruct() {
         assertNull(Status(JSONObject()).boom) // an older PC
+        assertEquals("all", Status(JSONObject()).startFilter(GameList.Playtime))
+        val s = Status(JSONObject("""{"lists":{"playtime":"open","free":"waiting","achievements":"unheard of"}}"""))
+        assertEquals(listOf("open", "all", "waiting"), GameList.entries.map { s.startFilter(it) })
         val key = Armed(JSONObject("""{"token": "k", "seconds": 5, "open": 600, "count": 900, "need_mb": 40500}"""), 1_000)
         assertEquals(120L, key.seconds) // whatever the PC says, never shorter
         assertEquals(listOf(120L, 120L, 1L, 0L, 0L), listOf(1_000L, 1_001L, 120_999L, 121_000L, 500_000L).map(key::left))

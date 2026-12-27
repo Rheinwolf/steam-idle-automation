@@ -47,6 +47,9 @@ def progress_text(row: Row, *, achievements: bool, loading: bool = False, endles
         return text
     if endless and row.state == ROW_RUNNING:
         return endless
+    if 0 < row.target < 1:          # every game for a few minutes
+        played = f"{row.played_hours * 60:.0f}" if row.played_hours < 1 else f"{row.played_hours:.1f} h"
+        return f"{played} / {row.target * 60:.0f} min"
     if row.target > 0:
         return f"{row.played_hours:.1f} / {row.target:.1f}".removesuffix(".0") + " h"
     return f"{row.played_hours:.1f} h"

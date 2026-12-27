@@ -211,9 +211,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `slot_share_total` | 32 | İki mod için toplam yer (1–32) |
 | `slot_share_pick` | `most_left` | Hangi oyun yer açar: `most_left` = Hedefine en uzak olan / `least_left` = Hedefine en yakın olan / `newest` = En son başlatılan / `longest_run` = En uzun süredir çalışan |
 | `slot_share_same_game` | açık | Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır |
-| `playlist_active` | `""` | Ne çalışsın (2.0.8): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `id` = Oynatma listeleri |
+| `playlist_active` | `""` | Ne çalışsın (2.0.8): `""` = Tüm kütüphane / `@paid` = Yalnızca ücretli oyunlar / `@free` = Yalnızca ücretsiz oyunlar / `@free_first` = Önce ücretsiz, sonra ücretli oyunlar / `@paid_first` = Önce ücretli, sonra ücretsiz oyunlar / `@touch` = Her oyunu birkaç dakika oyna (3.0.3) / `id` = Oynatma listeleri |
 | `playlists` | `[]` | Oynatma listeleri: `name`, `games` (≤ 32), `goal` = `endless` (siz durdurana kadar) / `total` (her oyun X saate ulaşana kadar) / `each` (oyun başına X saat, sonra dur) / `app` (ayarlardaki hedef), `hours`, `parallel` (Aynı anda oyun (0 = otomatik)), `order` = `list` (bu listedeki gibi) / `app` (kütüphanenin üstünde seçildiği gibi), `excluded` (Hariç tutulan oyunları da çalıştır) |
 | `playlist_paid` | `goal: app` | Yalnızca ücretli oyunlar: `goal`, `hours`, `parallel`, `unsold` (Steam'in artık satmadığı oyunlar da (fiyatı bilinmiyor)) |
+| `playlist_split` | `goal: app` | Önce ücretsiz, sonra ücretli oyunlar / Önce ücretli, sonra ücretsiz oyunlar / Yalnızca ücretsiz oyunlar: `goal`, `hours`, `parallel`, `fill` (Alttaki tablo üsttekinin boş bıraktığı yerleri kullanabilir), `unknown` (Fiyatı olmayan oyunlar), `family` (Aileden ödünç alınan oyunlar) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | Her oyunu birkaç dakika oyna: Oyun başına dakika, 1–600 (3.0.3) |
+| `touch_games` | `all` | Hangi oyunlar: `all` = Tüm oyunlar birlikte / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | Ek dakika, 0–30. Steam tam dakikaları ve biraz gecikmeyle sayar. Küçük bir payla hedefe kesin ulaşılır. (3.0.3) |
+| `touch_parallel` | `0` | Her oyunu birkaç dakika oyna: Aynı anda oyun (0 = otomatik), 0–32 (3.0.3) |
+| `list_start_tab` | `all` | Bir görünümün ilk listesi: `all` = Tümü / `open` = Açık / `done` = Bitti / `skipped` = Atlananlar (3.0.3) |
+| `list_start_when` | `switch` | Ne zaman seçilsin: `switch` = Bir görünüme her geçişte / `start` = Yalnızca program açılışında, sonra her görünüm listesini hatırlar (3.0.3) |
+| `list_start_playtime` | `""` | Bir görünümün ilk listesi – Oynama süresi: `""` = Tüm görünümlerle aynı (3.0.3) |
+| `list_start_achievements` | `""` | Bir görünümün ilk listesi – Başarımlar: `""` = Tüm görünümlerle aynı / `checked` = Denetlenen (3.0.3) |
+| `list_start_free` | `""` | Bir görünümün ilk listesi – Ücretsiz paketler: `""` = Tüm görünümlerle aynı (3.0.3) |
 | `slot_share_resume` | `first` | Duraklatılan oyunların devamı: `first` = önce, diğerlerinden önce / `queue` = normal sırayla |
 | `slot_share_batch` | 1 | Bu kadar oyun beklediğinde yer aç |
 | `slot_share_wait_minutes` | 60 | … veya bu kadar dakika bekledikten sonra (0 = asla) |

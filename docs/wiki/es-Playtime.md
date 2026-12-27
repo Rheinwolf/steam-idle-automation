@@ -64,6 +64,14 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
   - objetivo de los ajustes
 - **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
 
+## Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista (3.0.3)
+
+- **Dos tablas, una encima de otra:** en «Qué se ejecuta» ahora hay «Primero los gratuitos, luego los de pago» y «Primero los de pago, luego los gratuitos». Cada tipo tiene su propia tabla y nunca se mezclan. La de abajo empieza solo cuando la de arriba ha terminado. El orden elegido, por ejemplo primero lo más cercano al objetivo, vale dentro de cada tabla.
+- **Solo un tipo:** «Solo juegos gratuitos» es nuevo, junto a «Solo juegos de pago».
+- **Jugar unos minutos a cada juego:** ningún juego queda como «nunca jugado». Cada uno funciona hasta tener 5 minutos y luego sigue el siguiente. Tú ajustas los minutos (de 1 a 600) en Ajustes → Tiempo de juego, y también vale solo para gratuitos o de pago, o un tipo tras otro.
+- **La lista correcta desde el principio:** Ajustes → General → «Primera lista de una vista» decide qué pestaña está seleccionada al cambiar a tiempo de juego, logros o paquetes gratis. De fábrica es «Todos»; con «Pendientes» ya no tienes que cambiar. Cada vista puede ser distinta y la aplicación móvil lo sigue.
+- **Tus propias reglas:** decide a dónde van los juegos sin precio y los prestados por la familia, y si la tabla de abajo puede usar los puestos que deje libres la de arriba. La línea entre las tablas se puede arrastrar.
+
 ## ¿A qué juego hoy? (2.8.0)
 
 El dado elige algo de tu propia biblioteca, para que por una vez juegues en lugar de solo acumular horas. Tú decides qué puede salir.

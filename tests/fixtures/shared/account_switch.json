@@ -133,7 +133,12 @@
    "slot_share_slow_max",
    "playlists",
    "playlist_active",
-   "playlist_paid"
+   "playlist_paid",
+   "playlist_split",
+   "touch_minutes",
+   "touch_games",
+   "touch_extra_minutes",
+   "touch_parallel"
   ],
   "library": [
    "excluded",

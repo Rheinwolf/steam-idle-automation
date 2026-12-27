@@ -211,9 +211,19 @@
 | `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
 | `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
 | `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
-| `playlist_active` | `""` | 실행 대상 (2.0.8): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `id` = 플레이리스트 |
+| `playlist_active` | `""` | 실행 대상 (2.0.8): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `@free` = 무료 게임만 / `@free_first` = 무료 게임 먼저, 그다음 유료 게임 / `@paid_first` = 유료 게임 먼저, 그다음 무료 게임 / `@touch` = 모든 게임을 몇 분씩 (3.0.3) / `id` = 플레이리스트 |
 | `playlists` | `[]` | 플레이리스트: `name`, `games` (≤ 32), `goal` = `endless` (중지할 때까지) / `total` (각 게임이 X시간이 될 때까지) / `each` (게임당 X시간 후 중지) / `app` (설정의 목표), `hours`, `parallel` (동시 실행 수(0 = 자동)), `order` = `list` (이 목록 순서대로) / `app` (라이브러리 위에서 고른 순서), `excluded` (제외 목록의 게임도 실행) |
 | `playlist_paid` | `goal: app` | 유료 게임만: `goal`, `hours`, `parallel`, `unsold` (Steam에서 더 이상 팔지 않는 게임도 포함(가격 알 수 없음)) |
+| `playlist_split` | `goal: app` | 무료 게임 먼저, 그다음 유료 게임 / 유료 게임 먼저, 그다음 무료 게임 / 무료 게임만: `goal`, `hours`, `parallel`, `fill` (위쪽 표가 비워 둔 자리를 아래쪽 표가 사용), `unknown` (가격이 없는 게임), `family` (가족에게 빌린 게임) = `free` / `paid` / `skip` (3.0.3) |
+| `touch_minutes` | `5` | 모든 게임을 몇 분씩: 게임당 분, 1–600 (3.0.3) |
+| `touch_games` | `all` | 대상 게임: `all` = 모든 게임 함께 / `free_first` / `paid_first` / `free` / `paid` (3.0.3) |
+| `touch_extra_minutes` | `1` | 추가 분, 0–30. Steam은 분 단위로 조금 늦게 집계합니다. 약간의 여유를 두면 목표에 확실히 도달합니다. (3.0.3) |
+| `touch_parallel` | `0` | 모든 게임을 몇 분씩: 동시 실행 수(0 = 자동), 0–32 (3.0.3) |
+| `list_start_tab` | `all` | 보기의 첫 목록: `all` = 전체 / `open` = 미완료 / `done` = 완료 / `skipped` = 건너뜀 (3.0.3) |
+| `list_start_when` | `switch` | 선택 시점: `switch` = 보기를 전환할 때마다 / `start` = 프로그램 시작 시에만, 이후 보기마다 목록을 기억 (3.0.3) |
+| `list_start_playtime` | `""` | 보기의 첫 목록 – 플레이타임: `""` = 모든 보기와 동일 (3.0.3) |
+| `list_start_achievements` | `""` | 보기의 첫 목록 – 도전 과제: `""` = 모든 보기와 동일 / `checked` = 확인됨 (3.0.3) |
+| `list_start_free` | `""` | 보기의 첫 목록 – 무료 패키지: `""` = 모든 보기와 동일 (3.0.3) |
 | `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
 | `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
 | `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |

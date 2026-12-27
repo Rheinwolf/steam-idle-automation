@@ -142,15 +142,18 @@ data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
-    val net: Net?, val me: Me?, val boom: Boom?,
+    val net: Net?, val me: Me?, val boom: Boom?, val lists: JSONObject?,
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
         j.optJSONObject("net")?.let(::Net), j.optJSONObject("me")?.let(::Me),
-        j.optJSONObject("boom")?.let(::Boom),
+        j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"),
     )
+
+    /** v3.0.3: the filter this list begins with, as set on the PC. A PC before that does not say. */
+    fun startFilter(l: GameList) = lists?.text(l.api)?.takeIf { it in l.filters } ?: "all"
 }
 
 /** v2.6.6: the self-destruct mode of the PC. [phase] is "", clearing, running or stopping. [phone]: may a phone start it? (PC v3.0.2; before that it always could) */

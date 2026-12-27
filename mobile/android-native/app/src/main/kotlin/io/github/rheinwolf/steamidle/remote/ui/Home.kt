@@ -155,7 +155,7 @@ private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalAr
             // only the wide item has room for words
             Column(Modifier.align(Alignment.BottomStart).padding(16.dp).graphicsLayer { alpha = ((carouselItemDrawInfo.size / carouselItemDrawInfo.maxSize - 0.7f) / 0.3f).coerceIn(0f, 1f) }) {
                 Text(g.name, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${hours(g.hours ?: 0.0)} / ${hours(g.targetHours ?: 0.0)} h", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                Text((g.targetHours ?: 0.0).let { if (it > 0) hoursOf(g.hours ?: 0.0, it) else t("hours", hours(g.hours ?: 0.0)) }, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
             }
         }
     }

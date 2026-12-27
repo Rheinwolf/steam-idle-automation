@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import dlc_sets, family, licence
+from . import dlc_sets, family, licence, playlists
 from .config import Settings
 from .give_way import breathe
 from .library import Game
@@ -111,6 +111,7 @@ class Row:
     protected: int = 0  # server-only achievements a client cannot unlock
     blocked: int = 0    # locked ones that need a missing DLC or are archived (dlc_sets.py)
     target: float = 0.0  # target hours of this game (per game in price-per-hour mode)
+    group: str = ""      # v3.0.3: its table when free and paid games run one after the other (playlists.GROUPS)
 
     @property
     def counts(self) -> bool:
@@ -165,6 +166,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     up: a library loaded during the run already contains part of it (v1.8.2).
     ``other``: the achievements run. Steam counts the time of its games too (v2.1.8).
     """
+    settings = playlists.table_view(settings)
     session = dict(session_hours or {})
     running = {}
     pending: dict[int, int] = {}  # appid -> position in the live queue
@@ -178,6 +180,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         note_hours(session, {j.appid: j.start_hours + j.elapsed / 3600 for j in other.running
                              if j.start_hours >= 0 and j.state != "starting"})
     excluded = set(settings.excluded)
+    only, phase = playlists.shown_pool(settings), playlists.phase(settings)     # v3.0.3
     rows = []
     for count, game in enumerate(games):
         if count % 64 == 0:
@@ -196,7 +199,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         why = family.held(game.appid) if job is None and game.appid not in pending else ""
         if why == licence.NO_LICENCE and fraction >= 1.0:
             why = ""  # already done: the missing licence changes nothing
-        if why or not passes_filter(game, settings) or (job is None and lacks_price(game, settings)):
+        if why or not passes_filter(game, settings) or (job is None and only is not None and game.appid not in only) \
+                or (job is None and lacks_price(game, settings)):
             state = ROW_FILTERED
         elif game.appid in excluded:
             state = ROW_EXCLUDED
@@ -209,7 +213,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         else:
             state = ROW_OPEN
         rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else why,
-                        target=target))
+                        target=target, group=playlists.group_of(settings, game.appid) if phase is not None else ""))
+
     def order_key(r: Row) -> tuple:
         # One list for running, waiting and open games, sorted live by the chosen order
         # (default: least time left first). The queue uses the same order, so the games
@@ -220,6 +225,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         return (ORDER[r.state], r.name.lower(), r.appid)
 
     rows.sort(key=order_key)
+    if phase is not None:       # the phone shows one list, so its games stand there in the same order as here
+        rows.sort(key=lambda r: phase(r.appid))
     counted = [r for r in rows if r.counts]
     overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
     return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE))

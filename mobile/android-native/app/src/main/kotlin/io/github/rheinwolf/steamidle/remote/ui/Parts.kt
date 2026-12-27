@@ -216,10 +216,15 @@ fun percent(p: Float) = "${Math.round(p * 100)} %"
 fun money(v: Double, currency: String): String =
     NumberFormat.getCurrencyInstance(Texts.locale).apply { runCatching { this.currency = Currency.getInstance(currency) } }.format(v)
 
+/** hours, and minutes below one hour */
+fun shortTime(h: Double): String = if (h < 1) t("minutes_n", Math.round(h * 60).toInt()) else t("hours", hours(h))
+/** played time and goal; with a goal below one hour in minutes */
+fun hoursOf(h: Double, goal: Double): String = if (goal < 1) "${shortTime(h)} / ${shortTime(goal)}" else t("hours_of", hours(h), hours(goal))
+
 /** state, hours and achievements of a game in one line */
 fun gameLine(g: Game): String = listOfNotNull(
     stateLabel(g.state).ifEmpty { null },
-    g.hours?.let { h -> if ((g.targetHours ?: 0.0) > 0) t("hours_of", hours(h), hours(g.targetHours!!)) else t("hours", hours(h)) },
+    g.hours?.let { h -> if ((g.targetHours ?: 0.0) > 0) hoursOf(h, g.targetHours!!) else t("hours", hours(h)) },
     if (g.achTotal > 0) t("ach_of", g.achUnlocked, g.achTotal) else null,
     g.detail.ifEmpty { null },
 ).joinToString(" · ")

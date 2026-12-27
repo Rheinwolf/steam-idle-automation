@@ -202,6 +202,9 @@ final class CoreTests: XCTestCase {
 
     func testSelfDestruct() async throws {
         XCTAssertNil(Status([:]).boom) // an older PC
+        XCTAssertEqual(Status([:]).startFilter(.playtime), "all")
+        let s = Status(["lists": ["playtime": "open", "free": "waiting", "achievements": "unheard of"] as JSON])
+        XCTAssertEqual(GameList.allCases.map { s.startFilter($0) }, ["open", "all", "waiting"])
         let at = ContinuousClock.now, key = Armed(["token": "k", "seconds": 5, "count": 900], at: at)
         XCTAssertEqual(key.seconds, 120) // whatever the PC says, never shorter
         XCTAssertEqual([0.0, 119.5, 120, 400].map { key.left(at + .seconds($0)) }, [120, 1, 0, 0])

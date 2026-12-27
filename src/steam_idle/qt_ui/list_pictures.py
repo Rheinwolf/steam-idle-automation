@@ -350,6 +350,7 @@ class VisibleRows(QObject):
     def __init__(self, table, pictures: Pictures, appid_of: Callable[[int], Optional[int]],
                  scrolling: Callable[[], bool]) -> None:
         super().__init__(table)
+        self.mates: tuple["VisibleRows", ...] = ()      # other tables on the same page: a wish replaces the one before
         self.table, self.pictures, self._appid_of, self._scrolling = table, pictures, appid_of, scrolling
         self._timer = QTimer(self, singleShot=True, interval=15)       # from the disk
         self._timer.timeout.connect(lambda: self._tell(False))
@@ -369,9 +370,17 @@ class VisibleRows(QObject):
         if look and self._scrolling():
             self._rest.start()
             look = False
+        wanted = [a for table in (self, *self.mates) for a in table.on_screen()]
+        if wanted:
+            self.pictures.want(wanted, look)
+
+    def on_screen(self) -> list[int]:
+        """The games of the rows that can be seen."""
+        if not self.table.isVisible():
+            return []
         top, bottom = self.table.rowAt(0), self.table.rowAt(self.table.viewport().height() - 1)
         count = self.table.model().rowCount()
         if top < 0 or not count:
-            return
+            return []
         rows = range(top, (bottom if bottom >= 0 else count - 1) + 1)
-        self.pictures.want((a for a in map(self._appid_of, rows) if a), look)
+        return [a for a in map(self._appid_of, rows) if a]

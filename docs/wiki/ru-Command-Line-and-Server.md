@@ -63,7 +63,7 @@ steam-idle serve playtime
 
 Всё остальное берётся из настроек; `steam-idle serve --help` показывает параметры для одного запуска. Если Steam закроется или выйдет из аккаунта, сервер встанет на паузу, а потом продолжит сам. *Ctrl+C* или `steam-idle quit` аккуратно завершает его.
 
-`steam-idle serve playtime --playlist "Name"` запускает плейлист по названию. `paid` берёт только платные игры, `library` всю библиотеку. (2.0.8)
+`steam-idle serve playtime --playlist "Name"` запускает плейлист по названию. `paid` берёт только платные игры, `library` всю библиотеку. (2.0.8) `free` берёт только бесплатные игры, `free-first` и `paid-first` — один вид за другим. `touch` запускает каждую игру на несколько минут. (3.0.3)
 
 Автозапуск в Linux: сохраните это как `~/.config/systemd/user/steam-idle.service` и выполните `systemctl --user enable --now steam-idle`.
 

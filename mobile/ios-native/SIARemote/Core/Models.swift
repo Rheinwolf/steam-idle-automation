@@ -333,6 +333,13 @@ struct Status {
     var net: Net?                // PC v2.5.1+
     var me: Me?                  // PC v2.5.7+
     var boom: Boom?              // PC v2.6.6+
+    var lists: JSON = [:]        // PC v3.0.3+: the filter each list begins with
+
+    /// The filter this list begins with, as set on the PC.
+    func startFilter(_ l: GameList) -> String {
+        let f = J.s(lists[l.rawValue])
+        return l.filters.contains(f) ? f : "all"
+    }
 
     init() {}
     init(_ j: JSON) {
@@ -350,6 +357,7 @@ struct Status {
                     claimedSession: J.i(fr["claimed_session"]), pauseReason: J.s(fr["pause_reason"]),
                     pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue, login: J.s(fr["login"]))
         active = J.ml(j["active"]).map(Game.init)
+        lists = J.m(j["lists"])
         tripwire = (j["tripwire"] as? JSON).map(Tripwire.init)
         events = (j["steam_events"] as? JSON).map(SteamEvents.init)
         net = (j["net"] as? JSON).map(Net.init)
