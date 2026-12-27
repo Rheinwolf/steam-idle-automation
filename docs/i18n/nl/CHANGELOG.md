@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.7] – 2026-12-27
+
+### Nieuw – Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.
+- **Jouw doelen:** 20.000 uur is pas het begin. Onder *Instellingen → Ranglijstjager → Feestje bij een doel* vul je er zoveel in als je wilt, ook met naam, of vier je de etappes van het aftellen. Confetti, stille uren, kleuren en de inhoud van de afbeelding zijn ook instelbaar.
+
 ## [3.0.6] – 2026-12-27
 
 ### Gewijzigd – Eén nummer voor elke wijziging en een pagina voor hulp en contact
@@ -373,7 +381,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 ## [2.3.2] – 2026-12-24
 
 ### Gewijzigd – Eén programma voor de pc
-- **Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
+- **Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 - **Eenvoudigere Setups:** de Setups voor Windows, Linux en Mac bevatten één programma en vragen niet meer welk je wilt. Een geïnstalleerd Flutter-programma blijft ongemoeid; je kunt het verwijderen zoals elk ander programma.
 
 ### Opgelost – Linux start weer

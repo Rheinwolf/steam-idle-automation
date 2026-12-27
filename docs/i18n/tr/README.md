@@ -94,7 +94,7 @@ Steam Idle Automation, Windows, macOS ve Linux için **tek bir programdır** ve 
 
 Program güncellemeleri kendisi arar. 1.2.5'den beri Setup olmadan saniyeler içinde güncellenir: `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now**, oyunlar çalışmaya devam ederken dosyaları değiştirir.
 
-**PC için Flutter programı sona erdi:** Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
+**PC için Flutter programı sona erdi:** Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 
 ## Neler yapar
 
@@ -495,6 +495,7 @@ steam-idle serve playtime
 | 3.0.4 | Kalan tüm kartlar tek seferde, kart gelince de bildirim | ✅ |
 | 3.0.5 | Her modda aynı boyutta listeler ve yalnızca tam satırlar | ✅ |
 | 3.0.6 | Her değişiklik için bir numara ve bir yardım ve iletişim sayfası | ✅ |
+| 3.0.7 | Toplam oyun süren bir hedefe ulaşınca küçük bir kutlama, PC'de ve telefonda | ✅ |
 
 ## Topluluk
 

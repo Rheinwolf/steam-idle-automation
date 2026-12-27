@@ -344,3 +344,9 @@ Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj
 **Proton VPN i podobne tu nie pomogą:** prowadzą telefon do internetu, a nie do Twoich urządzeń, a Android pozwala na jeden VPN naraz. Tailscale (darmowy do użytku prywatnego) łączy Twoje urządzenia bezpośrednio i szyfrowanie.
 
 Programiści: API jest opisane w [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie (3.0.7)
+
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.

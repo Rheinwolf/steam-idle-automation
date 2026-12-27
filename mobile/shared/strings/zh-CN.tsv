@@ -927,6 +927,25 @@ cards_none	没有剩余卡牌。
 cards_paused	收集卡牌期间已暂停
 cards_login	电脑尚未在网页端登录 Steam。可在免费礼包中登录。
 cards_col_drops	剩余卡牌
+pty_title	已达成 %1$s！
+pty_joke_0	干活的是电脑，荣耀归你。
+pty_joke_1	没有人问过电费单的感受。
+pty_joke_2	某处有一块显卡正在申请休假。
+pty_line	%2$s 达成 %1$s
+pty_line_old	已达成 %1$s
+pty_show	查看图片
+pty_window	已达成的目标
+pty_hint	每个目标只庆祝一次。在你保存或分享之前，图片只留在这台设备上。
+pty_share	分享图片
+pty_none	还没有达成任何目标，第一次庆祝还在后面。
+pty_pic_total	Steam 总游戏时间
+pty_pic_days	不间断的 %1$s
+pty_pic_games	玩过 %1$s 款游戏
+pty_form_wide	宽幅
+pty_form_square	方形
+pty_form_story	竖幅
+pty_day	1 天
+pty_days	%1$s 天
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

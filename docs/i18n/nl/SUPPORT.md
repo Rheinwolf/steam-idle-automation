@@ -7,6 +7,7 @@
 ## Waar je hulp krijgt
 - **Handleiding:** begin met de [README](README.md) – daar staan installatie, eerste start en alle functies.
 - **Vragen, problemen en ideeën:** schrijf naar [support@rheinwolf.net](mailto:support@rheinwolf.net).
+- **Chat:** op de [Discord-server](https://discord.gg/tMVYPW7TgJ) is er een forum voor vragen, voor fouten en voor wensen.
 - **Beveiligingsproblemen:** meld ze vertrouwelijk, zie [SECURITY.md](SECURITY.md).
 
 ## Voordat je iets vraagt

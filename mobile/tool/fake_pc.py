@@ -159,6 +159,10 @@ class FakeBridge:
                                                                   ("region", 72765, 0.2, (72500, 72000, 71500, 71000, 70500)),
                                                                   ("world", 202410, 0.07, (202000, 201000, 200000, 199000, 198000)))}},
                      "ladder_ask": self._ladder_ask()},
+            "party": {"reached": [{"hours": h, "name": n, "at": now - d * 86400, "total": h + 0.2, "games": g, "view": "all"}
+                                  for h, n, d, g in ((18000, "", 0.1, 902), (15000, "", 9, 871), (10000, "", 40, 640))],
+                      "animate": True, "humor": True,
+                      "picture": {"form": "square", "look": "auto", "name": "", "date": True, "days": True, "games": True}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }

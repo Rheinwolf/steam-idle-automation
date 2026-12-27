@@ -267,6 +267,9 @@ final class Demo: @unchecked Sendable {
                                     "chosen": value, "unplayed": 9.99, "per_hour": value / max(1, hours)] as JSON] as JSON,
                 "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
                          "running": active, "paid": paid, "known": known, "ladder": NSNull()] as JSON,
+                "party": ["reached": [["hours": next - 100, "name": "", "at": began - 7200, "total": next - 99.8, "games": rows.count, "view": "all"] as JSON],
+                          "animate": true, "humor": true,
+                          "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
                 "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards()]
     }

@@ -310,6 +310,25 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_place_rows` | 5 | Zoveel volgende plaatsen tonen (2.9.2) |
 | `rank_place_step` | 0 | Stappen tussen de plaatsen. 1 = elke plaats. 0 = automatisch: ronde getallen die bij je plaats passen. (2.9.2) |
 | `rank_place_since` | `day` | Mijn plaats vergelijken met: `day` = de dag ervoor, `week` = een week geleden, `month` = een maand geleden, `start` = de allereerste keer (2.9.2) |
+| `party_on` | aan | Vieren wanneer de totale speeltijd een doel bereikt (3.0.7) |
+| `party_goals` | `20000` | Doelen om te vieren. Scheid ze met ; en geef ze een naam als je wilt: 20k; Halverwege = 50000 (3.0.7) |
+| `party_source` | `own` | Vieren: `own` = alleen deze doelen / `countdown` = de doelen van het aftellen / `both` = allebei (3.0.7) |
+| `party_view` | `all` | Het totaal dat telt: `all` = Alles / `paid` = Alleen betaalde games / `known` = Telt voor Steam (3.0.7) |
+| `party_late_days` | 7 | Een feestje tot … dagen later inhalen. Voor doelen die bereikt zijn voordat de app ze kon vieren. 0 = nooit. (3.0.7) |
+| `party_show` | `note` | Op de pc: `note` = een kleine melding met een knop / `open` = meteen de afbeelding, als het venster vooraan staat / `off` = niets, alleen een regel in de statistieken (3.0.7) |
+| `party_animate` | aan | Een beetje confetti laten vallen (3.0.7) |
+| `party_wait_play` | aan | Wachten zolang ik zelf speel (3.0.7) |
+| `party_quiet` | aan | Wachten tijdens de stille uren (3.0.7) |
+| `party_quiet_from` | 22 | Stil vanaf (uur) (3.0.7) |
+| `party_quiet_to` | 8 | Stil tot (uur) (3.0.7) |
+| `party_phone` | aan | Ook de telefoon-app laten weten (3.0.7) |
+| `party_humor` | aan | Eén droge zin onder het getal (3.0.7) |
+| `party_pic_form` | `wide` | Formaat: `wide` = breed (1920 × 1080) / `square` = vierkant (1080 × 1080) / `story` = staand (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Kleuren: `auto` = zoals het venster / `dark` = donker / `light` = licht (3.0.7) |
+| `party_pic_name` | – | Naam op de afbeelding. Laat leeg voor een afbeelding zonder naam. (3.0.7) |
+| `party_pic_date` | aan | Datum op de afbeelding (3.0.7) |
+| `party_pic_days` | aan | Dagen aan één stuk op de afbeelding (3.0.7) |
+| `party_pic_games` | aan | Aantal games op de afbeelding (3.0.7) |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |

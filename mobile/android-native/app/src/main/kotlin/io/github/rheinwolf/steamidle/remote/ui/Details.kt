@@ -125,7 +125,7 @@ private fun Schedule(m: AppModel, mode: String) {
 
 /** An old PC program does not send the details. */
 @Composable
-private fun OldPc(m: AppModel) { if (m.ping != null && !m.has("details")) Note(t("d_old_pc", m.status?.version.orEmpty()), modifier = side) }
+fun OldPc(m: AppModel) { if (m.ping != null && !m.has("details")) Note(t("d_old_pc", m.status?.version.orEmpty()), modifier = side) }
 
 @Composable
 fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
@@ -179,7 +179,7 @@ private fun clock(rank: Rank, read: Long, beat: Long = rank.beat): Long {
 }
 
 @Composable
-fun RankPage(m: AppModel, padding: PaddingValues) {
+fun RankPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val all = m.rank; val c = MaterialTheme.colorScheme; val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { OldPc(m) }
@@ -216,6 +216,11 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
                 r.steps.forEach { x -> Fact(listOf(x.name, "${number(x.hours.toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.days?.let(::span) ?: "–", if (x.beyond) c.error else Color.Unspecified) }
             }
         }
+        m.party?.newest?.let { goal -> item {
+            Column(side.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                TextButton({ open(Page.Party) }, shapes = ButtonDefaults.shapes()) { Text(reachedLine(goal), textAlign = TextAlign.Center) }
+            }
+        } }
         val places = m.details?.obj("rank")?.optJSONObject("ladder")?.let(::Places)
         if (places != null && places.own.isNotEmpty()) item {
             Block("", side) {

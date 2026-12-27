@@ -344,3 +344,9 @@ Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het 
 **Proton VPN en co. helpen hier niet:** ze leiden de telefoon naar internet, niet naar je eigen apparaten, en Android draait maar één VPN tegelijk. Tailscale (gratis voor privégebruik) verbindt je eigen apparaten direct en versleuteld.
 
 Ontwikkelaars: de API staat beschreven in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon (3.0.7)
+
+- **20.000 uur bereik je maar één keer:** als je totale speeltijd een doel bereikt, melden de pc en de telefoon-app het. Elk doel wordt precies één keer gevierd, ook na een herstart. Was het tot 7 dagen voor deze update al bereikt, dan wordt het feestje ingehaald.
+- **Het stoort niet:** een kleine melding met de knop “Afbeelding tonen”, meer niet. Ze wacht zolang je zelf speelt, en 's nachts tot de ochtend.
+- **Een afbeelding om te delen:** je uren, de dagen achter elkaar, de datum en het aantal games, breed, vierkant of staand. Op de pc bewaar of kopieer je haar, op de telefoon deel je haar. Tot dan blijft ze op je apparaat. Alle bereikte doelen staan onder *Bereikte doelen*.

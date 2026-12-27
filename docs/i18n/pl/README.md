@@ -94,7 +94,7 @@ Tylko dwa pliki aktualizacji `…-Python-Tkinter-…-Update.zip` mają jeszcze s
 
 Program sam szuka aktualizacji. Od 1.2.5 aktualizuje się w kilka sekund bez instalatora: pobiera `…-Update.zip` w tle, a **⟳ Update now** podmienia pliki, podczas gdy gry działają dalej.
 
-**Program Flutter na PC został zakończony:** jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
+**Program Flutter na PC został zakończony:** jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
 
 ## Co robi
 
@@ -495,6 +495,7 @@ steam-idle serve playtime
 | 3.0.4 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
 | 3.0.5 | Listy tej samej wielkości w każdym trybie i tylko całe wiersze | ✅ |
 | 3.0.6 | Jeden numer dla każdej zmiany oraz strona pomocy i kontaktu | ✅ |
+| 3.0.7 | Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie | ✅ |
 
 ## Społeczność
 

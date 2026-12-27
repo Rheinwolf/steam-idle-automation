@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INTRO = ("Two parts: the **desktop app** (Windows, Linux, macOS) and the **phone app** (Android, iPhone). The second "
          "PC program (Flutter) ended with v2.2.8; its last version stays online as a "
-         "[release of its own](https://github.com/{repo}/releases/tag/last-flutter-pc-app).")
+         "[release of its own](https://github.com/{repo}/releases/tag/v2.2.8).")
 # heading of the section, change log; installed updaters look for the words in the comments (GitHub hides them)
 SHARED = ("## ✨ Desktop app + phone app <!-- in both programs -->", "CHANGELOG.md")
 OWN = (("## 🖥️ Desktop app <!-- python -->", "CHANGELOG-Python.md"),

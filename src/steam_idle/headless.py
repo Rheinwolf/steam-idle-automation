@@ -36,6 +36,7 @@ from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .release_desk import ReleaseDesk
+from .milestone_desk import MilestoneDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -216,6 +217,12 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("releases", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._release_phone, out=lambda *note: self.outlets.send("release", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.milestones = MilestoneDesk(
+            lambda: self.settings, lambda: self.t, keeper=self.rank, games=self.rank_games, running=self.rank_playing,
+            ready=lambda: bool(self.games) and not self.loading and not getattr(self, "account_busy", False),
+            playing=self._power_playing, log=self.log, post=self.post, party=lambda row: self._emit("party", row),
+            changed=lambda: self._emit("milestones", None), phone=self._phone_note,
+            out=lambda title, text: self.outlets.send("party", title, text))
         self.power = pc_power.PowerDesk(
             lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
             log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
@@ -246,6 +253,7 @@ class Engine(BoomMixin, RankMixin):
         self.net.options_changed()
         self.giveaways.options_changed()
         self.releases.options_changed()
+        self.milestones.options_changed()
         self.power.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
@@ -513,6 +521,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat.close()
         self.giveaways.stop()
         self.releases.stop()
+        self.milestones.close()
         for th in threads:
             th.start()
         for th in threads:
@@ -557,6 +566,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat.tick(now)
         self.phone_relay.tick(now)
         self._rank_tick(now)
+        self.milestones.tick(now)
         self.morning.tick(now)
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
@@ -1558,7 +1568,7 @@ class Engine(BoomMixin, RankMixin):
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         """v2.0.5: for the detail views of the phone, see ``remote_details``."""
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
-                                       self.rank_playing(), tripwire=self.tripwire.status())
+                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone())
         snap.extras = getattr(self, "extras", None)
         if appid and self.games is not None:
             pt_view, ach_view, snap_p, snap_a = self._views()

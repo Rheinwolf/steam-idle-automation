@@ -927,6 +927,25 @@ cards_none	沒有剩餘卡片。
 cards_paused	收集卡片期間已暫停
 cards_login	電腦尚未在網頁端登入 Steam。可在免費套件中登入。
 cards_col_drops	剩餘卡牌
+pty_title	已達成 %1$s！
+pty_joke_0	做事的是電腦，榮耀歸你。
+pty_joke_1	沒有人問過電費單的感受。
+pty_joke_2	某處有一張顯示卡正在申請休假。
+pty_line	%2$s 達成 %1$s
+pty_line_old	已達成 %1$s
+pty_show	查看圖片
+pty_window	已達成的目標
+pty_hint	每個目標只慶祝一次。在你儲存或分享之前，圖片只留在這台裝置上。
+pty_share	分享圖片
+pty_none	還沒有達成任何目標，第一次慶祝還在後面。
+pty_pic_total	Steam 總遊戲時間
+pty_pic_days	不間斷的 %1$s
+pty_pic_games	玩過 %1$s 款遊戲
+pty_form_wide	寬幅
+pty_form_square	方形
+pty_form_story	直幅
+pty_day	1 天
+pty_days	%1$s 天
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

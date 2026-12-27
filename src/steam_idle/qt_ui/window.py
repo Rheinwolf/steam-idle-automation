@@ -393,6 +393,7 @@ class MainWindow(FluentWindow):
         self.live.event_note.connect(self._event_note)
         self.live.desktop_note.connect(self.background.system_note)
         self.live.setting.connect(self._set_from_phone)
+        self.live.party.connect(self._party)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
@@ -612,6 +613,11 @@ class MainWindow(FluentWindow):
             self.background.notify(title, text, always=True)
         else:
             tell(self, text, title=title)
+
+    def _party(self, row) -> None:
+        """v3.0.7: the total playtime has reached a goal."""
+        from .milestone_dialog import celebrate
+        celebrate(self, row)
 
     def _begin(self) -> None:
         dlog_debug("start", f"window there after {handoff.process_age():.1f} s")

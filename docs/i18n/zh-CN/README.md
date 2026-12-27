@@ -94,7 +94,7 @@ Steam Idle Automation 是适用于 Windows、macOS 和 Linux 的 **一个程序*
 
 程序会自行检查更新。从 1.2.5 起无需安装程序，几秒即可更新：在后台下载 `…-Update.zip`，点击 **⟳ Update now** 即可替换，正在运行的游戏不会中断。
 
-**电脑版 Flutter 程序已停止：** 它的最后版本是 v2.2.8，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。
+**电脑版 Flutter 程序已停止：** 它的最后版本是 v2.2.8，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。
 
 ## 功能
 
@@ -495,6 +495,7 @@ steam-idle serve playtime
 | 3.0.4 | 一次收齐所有剩余的集换式卡牌，卡牌到手即通知 | ✅ |
 | 3.0.5 | 每种模式的列表大小相同，并且只显示整行 | ✅ |
 | 3.0.6 | 每次更改一个编号，以及帮助与联系页面 | ✅ |
+| 3.0.7 | 总游戏时长达成目标时小小庆祝一下,电脑和手机都有 | ✅ |
 
 ## 社区
 

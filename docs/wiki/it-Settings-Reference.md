@@ -310,6 +310,25 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_place_rows` | 5 | Quante prossime posizioni mostrare (2.9.2) |
 | `rank_place_step` | 0 | Passi tra le posizioni. 1 = ogni singola posizione. 0 = automatico: numeri tondi adatti alla tua posizione. (2.9.2) |
 | `rank_place_since` | `day` | Confronta la mia posizione con: `day` = il giorno prima, `week` = una settimana fa, `month` = un mese fa, `start` = la primissima lettura (2.9.2) |
+| `party_on` | sì | Festeggia quando il tempo di gioco totale raggiunge un traguardo (3.0.7) |
+| `party_goals` | `20000` | Traguardi da festeggiare. Separali con ; e dai loro un nome se vuoi: 20k; Metà strada = 50000 (3.0.7) |
+| `party_source` | `own` | Festeggia: `own` = solo questi traguardi / `countdown` = i traguardi del conto alla rovescia / `both` = entrambi (3.0.7) |
+| `party_view` | `all` | Il totale che conta: `all` = Tutto / `paid` = Solo giochi a pagamento / `known` = Conta per Steam (3.0.7) |
+| `party_late_days` | 7 | Recupera una festa fino a … giorni dopo. Per i traguardi raggiunti prima che l'app potesse festeggiarli. 0 = mai. (3.0.7) |
+| `party_show` | `note` | Sul PC: `note` = un piccolo avviso con un pulsante / `open` = subito l'immagine, se la finestra è in primo piano / `off` = niente, solo una riga nelle statistiche (3.0.7) |
+| `party_animate` | sì | Lascia cadere un po' di coriandoli (3.0.7) |
+| `party_wait_play` | sì | Aspetta mentre gioco (3.0.7) |
+| `party_quiet` | sì | Aspetta durante le ore di silenzio (3.0.7) |
+| `party_quiet_from` | 22 | Silenzio dalle (ora) (3.0.7) |
+| `party_quiet_to` | 8 | Silenzio fino alle (ora) (3.0.7) |
+| `party_phone` | sì | Avvisa anche l'app per telefono (3.0.7) |
+| `party_humor` | sì | Una frase ironica sotto il numero (3.0.7) |
+| `party_pic_form` | `wide` | Formato: `wide` = largo (1920 × 1080) / `square` = quadrato (1080 × 1080) / `story` = verticale (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Colori: `auto` = come la finestra / `dark` = scuro / `light` = chiaro (3.0.7) |
+| `party_pic_name` | – | Nome sull'immagine. Lascia vuoto per un'immagine senza nome. (3.0.7) |
+| `party_pic_date` | sì | Data sull'immagine (3.0.7) |
+| `party_pic_days` | sì | Giorni senza sosta sull'immagine (3.0.7) |
+| `party_pic_games` | sì | Numero di giochi sull'immagine (3.0.7) |
 
 ## Obiettivi
 | Chiave | Predefinito | Significato |

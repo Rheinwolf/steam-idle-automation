@@ -7,6 +7,7 @@
 ## 助けを得る方法
 - **説明書:** まず [README](README.md) を読んでください – インストール、初回起動、すべての機能を説明しています。
 - **質問、問題、アイデア：** [support@rheinwolf.net](mailto:support@rheinwolf.net) までご連絡ください。
+- **チャット：** [Discord サーバー](https://discord.gg/tMVYPW7TgJ) に、質問用、不具合用、要望用のフォーラムがあります。
 - **セキュリティ問題:** 非公開で報告してください。[SECURITY.md](SECURITY.md) を参照。
 
 ## 質問する前に

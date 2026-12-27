@@ -101,6 +101,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         }
     }
 
+    private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
     private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle",
@@ -357,6 +358,10 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "running" to active, "ladder" to null,
                 "paid" to j("total_hours" to part, "running" to active / 2, "per_day" to 48, "reached" to above(part) - 100, "steps" to listOf(step(above(part), part, 48))),
                 "known" to j("total_hours" to counted, "running" to active, "per_day" to 72, "reached" to above(counted) - 100, "steps" to listOf(step(above(counted), counted, 72)), "left_out" to 3),
+            ),
+            "party" to j(
+                "reached" to listOf(j("hours" to next - 100, "name" to "", "at" to reachedAt, "total" to next - 99.8, "games" to rows.size, "view" to "all")),
+                "animate" to true, "humor" to true, "picture" to j("form" to "square", "look" to "auto", "name" to "", "date" to true, "days" to true, "games" to true),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
             "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(),

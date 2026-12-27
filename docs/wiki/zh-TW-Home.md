@@ -29,7 +29,7 @@ Steam Idle Automation 會遍歷**你自己的** Steam 收藏庫：累積遊戲�
 
 Steam Idle Automation 是適用於 Windows、macOS 與 Linux 的 **一個程式**，各處視窗相同。
 
-**電腦版 Flutter 程式已停止：** 它的最後版本是 v2.2.8，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。
+**電腦版 Flutter 程式已停止：** 它的最後版本是 v2.2.8，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。
 
 ## 重要
 

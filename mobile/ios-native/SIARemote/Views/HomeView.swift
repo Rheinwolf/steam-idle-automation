@@ -91,6 +91,9 @@ struct HomeView: View {
                     }
                 }
             }
+            if let goal = model.freshGoal { // until the person has seen the picture on this phone
+                Strip(route: .party, icon: "flag.checkered", color: d.accent, title: t("pty_title", goal.title), text: t("pty_show"))
+            }
             if let year = model.details?.review, year > 0, model.ping?.canReview == true { // only around New Year
                 Strip(route: .review(.cover), icon: "folder.fill", color: d.accent, title: t("rv_title", String(year)), text: t("rv_button"))
             }

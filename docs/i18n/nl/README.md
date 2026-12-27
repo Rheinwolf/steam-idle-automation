@@ -94,7 +94,7 @@ Alleen de twee updatebestanden `…-Python-Tkinter-…-Update.zip` hebben intern
 
 Het programma zoekt zelf naar updates. Sinds 1.2.5 werkt het zichzelf in seconden bij zonder Setup: het downloadt `…-Update.zip` op de achtergrond en **⟳ Update now** wisselt die in terwijl draaiende spellen doorgaan.
 
-**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
+**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 
 ## Wat het doet
 
@@ -495,6 +495,7 @@ steam-idle serve playtime
 | 3.0.4 | Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is | ✅ |
 | 3.0.5 | Lijsten in elke modus even groot, en alleen hele rijen | ✅ |
 | 3.0.6 | Eén nummer voor elke wijziging en een pagina voor hulp en contact | ✅ |
+| 3.0.7 | Een klein feestje als je totale speeltijd een doel bereikt, op de pc en op de telefoon | ✅ |
 
 ## Community
 

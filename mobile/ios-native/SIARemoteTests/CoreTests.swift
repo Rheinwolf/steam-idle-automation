@@ -1,5 +1,6 @@
 import CoreImage
 import CryptoKit
+import UIKit
 import XCTest
 @testable import SIARemote
 
@@ -1002,6 +1003,37 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Details(["review": 2026]).review, 2026); XCTAssertEqual(Details(["review": NSNull()]).review, 0)
         let demo = try await API(pc: Demo.pc()).review(0)
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
+    }
+
+    // v3.0.7: the party at a goal
+    @MainActor func testPartyAtAGoal() async throws {
+        XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)
+        let now = Int(Date().timeIntervalSince1970)
+        let rows: [JSON] = [["hours": 20000, "name": "", "at": now - 60, "games": 902, "view": "all"], ["hours": 15000, "at": now - 86_400 * 20], ["hours": 25000, "name": "Bob", "at": 0]]
+        let j: JSON = ["party": ["reached": rows, "animate": false, "picture": ["form": "story", "name": "Me", "games": false] as JSON] as JSON]
+        let details = Details(j), p = try XCTUnwrap(details.party), last = try XCTUnwrap(p.newest)
+        XCTAssertEqual(last.hours, 20000); XCTAssertEqual(p.form, .story); XCTAssertFalse(p.animate); XCTAssertTrue(p.humor && p.date && p.days); XCTAssertFalse(p.games)
+        XCTAssertEqual(last.days, t("pty_days", 833.3.formatted(.number.precision(.fractionLength(1)))))
+        XCTAssertEqual(Reached(["hours": 24]).days, t("pty_day"))
+        let words = p.words(last)
+        XCTAssertEqual(words.who, "Me"); XCTAssertFalse(words.facts.contains("902")); XCTAssertTrue(words.spoken.contains(last.number))
+        XCTAssertEqual(p.reached[2].line, t("pty_line_old", p.reached[2].title))
+        XCTAssertNil(p.fresh(seen: 0, now: Date().addingTimeInterval(15 * 86_400)))
+        // on the first page until the picture was looked at
+        let model = AppModel()
+        model.openId = "a"; model.details = details
+        XCTAssertEqual(model.freshGoal, last)
+        model.sawParty()
+        XCTAssertNil(model.freshGoal)
+        let kept = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
+        XCTAssertEqual(kept.partySeen, ["a": now - 60])
+        for form in Party.Form.allCases {
+            let image = try XCTUnwrap(UIImage(data: PartyFile(words: words, size: form.size, dark: true, name: "x").png()))
+            XCTAssertEqual(image.size, form.size)
+        }
+        XCTAssertEqual(Route(url: Route.party.url), .party)
+        let demo = try await API(pc: Demo.pc()).details()
+        XCTAssertNotNil(demo.party)
     }
 
     // v2.5.1: the report about an outage lies over the app exactly once

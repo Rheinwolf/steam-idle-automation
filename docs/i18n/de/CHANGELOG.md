@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.7] – 2026-12-27
+
+### Neu – Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.
+- **Deine Ziele:** 20.000 Stunden sind nur der Anfang. Unter *Einstellungen → Ranglisten-Jäger → Feier bei einem Ziel* trägst du beliebig viele ein, auch mit Namen, oder feierst die Etappen des Countdowns. Konfetti, Ruhezeit, Farben und der Inhalt des Bildes sind ebenfalls einstellbar.
+
 ## [3.0.6] – 2026-12-27
 
 ### Geändert – Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt
@@ -373,7 +381,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ## [2.3.2] – 2026-12-24
 
 ### Geändert – Ein Programm für den PC
-- **Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v2.2.8 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
+- **Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v2.2.8 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
 - **Einfachere Setups:** Die Setups für Windows, Linux und Mac enthalten ein Programm und fragen nicht mehr, welches du willst. Ein installiertes Flutter-Programm bleibt unangetastet; du kannst es wie jedes andere Programm deinstallieren.
 
 ### Behoben – Linux startet wieder

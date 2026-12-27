@@ -29,7 +29,7 @@ Zie het als een beleefde plaatsvervanger: hij bezet de stoel van de game zodat d
 
 Steam Idle Automation is **één programma** voor Windows, macOS en Linux, overal met hetzelfde venster.
 
-**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
+**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 
 ## Belangrijk
 

@@ -118,7 +118,7 @@ private val options = setOf(Page.Options, Page.OptionGroup("run", "Spielzeit"), 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
-    arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
+    arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank), arrayOf("party", Page.Party),
     *Sheet.entries.map { arrayOf<Any>("review-${it.name.lowercase()}", Page.Review(it)) }.toTypedArray(),
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
     arrayOf("update", Page.ChangeLog), arrayOf("update-loading", Page.ChangeLog), arrayOf("update-settings", Page.Settings),

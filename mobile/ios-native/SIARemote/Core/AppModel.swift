@@ -55,6 +55,13 @@ final class AppModel {
         var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
     }
 
+    /// A goal of the last two weeks whose picture was not looked at yet (v3.0.7).
+    var freshGoal: Reached? { details?.party?.fresh(seen: openId.flatMap { prefs.partySeen[$0] } ?? 0) }
+    func sawParty() {
+        guard let id = openId, let goal = details?.party?.newest, goal.at > (prefs.partySeen[id] ?? 0) else { return }
+        var p = prefs; p.partySeen[id] = goal.at; setPrefs(p)
+    }
+
     // lists
     var list: GameList = .playtime
     var filter = "all"
@@ -930,7 +937,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
-        p.netSeen[id] = nil; p.netRead[id] = nil
+        p.netSeen[id] = nil; p.netRead[id] = nil; p.partySeen[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

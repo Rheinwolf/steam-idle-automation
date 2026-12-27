@@ -344,3 +344,9 @@ Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la direcc
 **Proton VPN y similares no sirven aquí:** llevan el teléfono a internet, no a tus propios dispositivos, y Android solo permite una VPN a la vez. Tailscale (gratis para uso privado) conecta tus dispositivos directamente y cifrado.
 
 Desarrolladores: la API está descrita en [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).
+
+## Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil (3.0.7)
+
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.

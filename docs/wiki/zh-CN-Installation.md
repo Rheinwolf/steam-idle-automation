@@ -51,9 +51,9 @@
 
 **2.3.7 – 通知 – 直接来自手机应用:** **Android：无需第二个应用，立即送达：** 手机应用与电脑保持自己的连接，在家直接连接，外出时通过您自己的信箱。为此 Android 会显示一条小的静音通知，可以隐藏。您可以选择要通知的内容。 **iPhone：已准备好，尚未完成：** 真正的推送需要付费的 Apple 开发者账户，以及放在您自己的 Cloudflare 信箱中的密钥。在此之前由 iOS 决定应用何时可以查看，因此消息可能会晚到。 **测试按钮：** 电脑和手机应用中都有。应用 ntfy 仍可作为另一种方式，但不再需要。 **如果您使用信箱：** 请在电脑上重新设置一次，外出时消息也会立即送达。手机保持配对。
 
-**2.3.2 – 电脑上只有一个程序:** **电脑版 Flutter 程序已停止：** 它的最后版本是 v2.2.8，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。 **更简单的安装程序：** Windows、Linux 和 Mac 的安装程序只包含一个程序，不再询问要安装哪个。已安装的 Flutter 程序不会被改动；你可以像其他程序一样卸载它。
+**2.3.2 – 电脑上只有一个程序:** **电脑版 Flutter 程序已停止：** 它的最后版本是 v2.2.8，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。 **更简单的安装程序：** Windows、Linux 和 Mac 的安装程序只包含一个程序，不再询问要安装哪个。已安装的 Flutter 程序不会被改动；你可以像其他程序一样卸载它。
 
-**2.2.8 – 只有一个窗口:** **经典窗口已移除：** 它用 Tkinter 绘制，会卡顿。之前使用它的人更新后无需任何操作就会得到新窗口（Qt）；设置和正在运行的游戏都会保留。可以通过更新窗口中的旧版本或告别版本返回。 最后的经典窗口（v2.2.7）和最后的电脑版 Flutter 程序（v2.2.8）会各自作为单独的版本再发布一次，并明确标为最后版本。任何程序都不会把它们当作更新提供。 ([v2.2.7](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
+**2.2.8 – 只有一个窗口:** **经典窗口已移除：** 它用 Tkinter 绘制，会卡顿。之前使用它的人更新后无需任何操作就会得到新窗口（Qt）；设置和正在运行的游戏都会保留。可以通过更新窗口中的旧版本或告别版本返回。 最后的经典窗口（v2.2.7）和最后的电脑版 Flutter 程序（v2.2.8）会各自作为单独的版本再发布一次，并明确标为最后版本。任何程序都不会把它们当作更新提供。 ([v2.2.7](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.9) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8))
 
 **2.0.6 – iPhone 应用：名称、演示和 AltStore：** **iPhone 上的新名称：** 应用现在叫 *Idle Remote*。它不是 Valve 的官方产品。电脑程序和 Android 应用名称不变，已配对的电脑会保留。 **没有电脑也能试用：** 开始屏幕或关于页面中的演示会用虚构的电脑和游戏打开所有页面。横幅会注明，不向 Steam 发送任何内容，一秒算作一分钟。 **TestFlight 和 AltStore PAL 已准备好，但尚未开放。** 需要付费的 Apple 账户，且每个版本都要由 Apple 检查。在此之前请照旧用 Sideloadly 安装。AltStore PAL 仅在欧盟、日本和巴西提供。
 

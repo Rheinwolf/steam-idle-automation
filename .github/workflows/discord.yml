@@ -1,0 +1,43 @@
+name: Discord
+
+# Looks after the project's Discord server (packaging/discord_desk.py). release.yml calls "changelog" by itself
+# after every release; this one is for the first setup and for repairs.
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: What to do
+        type: choice
+        options: [changelog, setup, check, invite, changelog-redo]
+        default: changelog
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord
+
+jobs:
+  discord:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Discord
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ inputs.job }}
+        run: |
+          case "$JOB" in
+            changelog-redo) python3 packaging/discord_desk.py changelog --redo ;;
+            changelog) python3 packaging/discord_desk.py changelog --last 10 ;;
+            setup|check|invite) python3 packaging/discord_desk.py "$JOB" ;;
+          esac

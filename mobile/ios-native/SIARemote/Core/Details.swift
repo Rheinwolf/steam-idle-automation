@@ -266,6 +266,8 @@ struct Details: Equatable {
     var cards: TradingCards?
     /// The year the PC looks back on, only around New Year (v2.7.7); else 0.
     var review = 0
+    /// The goals that are behind (PC v3.0.7+), nil = none yet.
+    var party: Party?
     init() {}
     init(_ j: JSON) {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
@@ -278,6 +280,7 @@ struct Details: Equatable {
         ladderAsk = (J.m(j["rank"])["ladder_ask"] as? JSON).map(LadderAsk.init)
         places = LadderPlaces(J.m(J.m(j["rank"])["ladder"]))
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
+        party = (j["party"] as? JSON).map { Party($0) }.flatMap { $0.reached.isEmpty ? nil : $0 }
         cards = (j["cards"] as? JSON).map(TradingCards.init)
     }
 }
@@ -345,7 +348,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, tripwire, events, cards, ping, internet, changelog
+    case playtime, achievements, free, library, rank, party, tripwire, events, cards, ping, internet, changelog
     case game(appid: Int, name: String)
     /// The messenger (v2.5.8): all chats, and one of them.
     case chats, talk(id: String)
@@ -361,6 +364,7 @@ enum Route: Hashable {
         case "free": self = .free
         case "library": self = .library
         case "rank": self = .rank
+        case "party": self = .party
         case "tripwire": self = .tripwire
         case "events": self = .events
         case "cards": self = .cards

@@ -3564,6 +3564,12 @@ from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 for _lang, _texts in _RELEASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.0.7: a party when the total playtime reaches a goal, also in its own file (all 17 languages)
+from .i18n_milestones import TEXTS as _MILESTONE_TEXTS  # noqa: E402
+
+for _lang, _texts in _MILESTONE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.7.8: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 

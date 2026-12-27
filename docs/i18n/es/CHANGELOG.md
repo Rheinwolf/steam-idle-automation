@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.7] – 2026-12-27
+
+### Nuevo – Una pequeña fiesta cuando tu tiempo total de juego llega a una meta, en el PC y en el móvil
+- **20.000 horas solo se cumplen una vez:** cuando tu tiempo total de juego llega a una meta, el PC y la aplicación móvil te avisan. Cada meta se celebra exactamente una vez, también tras un reinicio. Si la superaste hasta 7 días antes de esta actualización, la fiesta se recupera.
+- **No molesta:** un pequeño aviso con el botón «Ver imagen», nada más. Espera mientras juegas tú mismo, y por la noche hasta la mañana.
+- **Una imagen para compartir:** tus horas, los días seguidos, la fecha y el número de juegos, en formato ancho, cuadrado o vertical. En el PC la guardas o la copias, en el móvil la compartes. Hasta entonces se queda en tu dispositivo. Todas las metas alcanzadas están en *Metas alcanzadas*.
+- **Tus metas:** 20.000 horas son solo el principio. En *Ajustes → Cazador de puestos → Fiesta al llegar a una meta* escribes todas las que quieras, también con nombre, o celebras las etapas de la cuenta atrás. El confeti, las horas de silencio, los colores y el contenido de la imagen también se pueden ajustar.
+
 ## [3.0.6] – 2026-12-27
 
 ### Cambiado – Un número para cada cambio y una página de ayuda y contacto
@@ -373,7 +381,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 ## [2.3.2] – 2026-12-24
 
 ### Cambiado – Un solo programa para el PC
-- **El programa Flutter para PC ha terminado:** su última versión es la v2.2.8 y sigue disponible en [su propia página](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia instalada sigue funcionando, pero ya no recibe actualizaciones. Los ajustes y el progreso son compartidos: instala el programa de esta versión y continúa. Las aplicaciones móviles siguen y vienen con cada versión.
+- **El programa Flutter para PC ha terminado:** su última versión es la v2.2.8 y sigue disponible en [su propia página](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Una copia instalada sigue funcionando, pero ya no recibe actualizaciones. Los ajustes y el progreso son compartidos: instala el programa de esta versión y continúa. Las aplicaciones móviles siguen y vienen con cada versión.
 - **Setups más sencillos:** los Setups para Windows, Linux y Mac contienen un solo programa y ya no preguntan cuál quieres. Un programa Flutter instalado no se toca; puedes desinstalarlo como cualquier otro programa.
 
 ### Corregido – Linux vuelve a arrancar

@@ -21,7 +21,7 @@ Steam staat 32 tegelijk per account toe. 30 laat ruimte voor jou.
 Ja, speeltijd telt alleen zolang het programma draait. Stop en ga verder wanneer je wilt – de voortgang wordt bewaard.
 
 **Het Flutter-programma voor de pc is gestopt**
-De laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
+De laatste versie is v2.2.8 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 
 **Waar is het programma gebleven toen ik het sloot?**
 Met *X-knop van het venster: naast de klok doorlopen* blijft het idlen en zit het als klein pictogram in het meldingsgebied rechtsonder op de taakbalk (misschien achter het ^-pijltje). Klik erop voor het overzicht; via het menu open je het venster weer of kies je *Afsluiten*. Te wijzigen onder *Instellingen → Extra's*.

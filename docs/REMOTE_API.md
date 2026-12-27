@@ -219,6 +219,9 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                       "areas": {"region": {"measured": 0, "next": []}}},    // 3.0.0: `measured` and `next` of country, region and world
            "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 3.0.0: see below; null = off, or no key
                           "requests": 26, "most": 1000}},
+  "party": {"reached": [{"hours": 20000, "name": "", "at": 1798500000, "total": 20000.4, "games": 902, "view": "all"}],   // 3.0.7: see below; null = none yet, or off
+            "animate": true, "humor": true,
+            "picture": {"form": "wide", "look": "auto", "name": "", "date": true, "days": true, "games": true}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
                /* 2.8.6: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
@@ -239,6 +242,11 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
+
+`party` (3.0.7): the goals of the total playtime that are behind, the biggest first. The PC decides when a goal is celebrated and does it exactly once; the
+note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
+person wants the picture to share, `form` is `wide`, `square` or `story`, `look` is `auto`, `dark` or `light`. Each phone draws the picture itself and
+remembers which goal it has shown.
 
 `cards` (3.0.4, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
 

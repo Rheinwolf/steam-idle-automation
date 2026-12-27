@@ -94,7 +94,7 @@ Nur die zwei Update-Dateien `…-Python-Tkinter-…-Update.zip` tragen intern no
 
 Das Programm sucht selbst nach Updates. Seit 1.2.5 aktualisiert es sich in Sekunden ohne Setup: Es lädt `…-Update.zip` im Hintergrund, und **⟳ Jetzt aktualisieren** tauscht sie ein, während laufende Spiele weiterlaufen.
 
-**Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v2.2.8 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
+**Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v2.2.8 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
 
 ## Was es kann
 
@@ -499,6 +499,7 @@ steam-idle serve playtime
 | 3.0.4 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
 | 3.0.5 | Listen in jedem Modus gleich groß, und nur noch ganze Zeilen | ✅ |
 | 3.0.6 | Eine Nummer für jede Änderung und eine Seite für Hilfe und Kontakt | ✅ |
+| 3.0.7 | Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy | ✅ |
 
 ## Community
 

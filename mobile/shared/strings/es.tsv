@@ -927,6 +927,25 @@ cards_none	No hay cromos pendientes.
 cards_paused	En pausa mientras se consiguen cromos
 cards_login	El PC aún no ha iniciado sesión en la web de Steam. Puedes hacerlo en Paquetes gratis.
 cards_col_drops	Cromos restantes
+pty_title	¡%1$s alcanzadas!
+pty_joke_0	El PC hizo el trabajo. La gloria es tuya.
+pty_joke_1	Nadie le preguntó a la factura de la luz qué opina.
+pty_joke_2	En algún lugar, una tarjeta gráfica está pidiendo un día libre.
+pty_line	%1$s alcanzadas el %2$s
+pty_line_old	%1$s alcanzadas
+pty_show	Ver imagen
+pty_window	Metas alcanzadas
+pty_hint	Cada meta se celebra una sola vez. La imagen se queda en este dispositivo hasta que la guardes o la compartas.
+pty_share	Compartir imagen
+pty_none	Aún no has alcanzado ninguna meta. La primera fiesta está por llegar.
+pty_pic_total	Tiempo de juego total en Steam
+pty_pic_days	%1$s sin parar
+pty_pic_games	%1$s juegos jugados
+pty_form_wide	ancho
+pty_form_square	cuadrado
+pty_form_story	vertical
+pty_day	1 día
+pty_days	%1$s días
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

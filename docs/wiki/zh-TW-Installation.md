@@ -51,9 +51,9 @@
 
 **2.3.7 – 通知 – 直接來自手機應用程式:** **Android：不需第二個應用程式，立即送達：** 手機應用程式與電腦保持自己的連線，在家直接連線，外出時透過您自己的信箱。為此 Android 會顯示一則小的靜音通知，可以隱藏。您可以選擇要通知的內容。 **iPhone：已準備好，尚未完成：** 真正的推播需要付費的 Apple 開發者帳號，以及放在您自己的 Cloudflare 信箱中的金鑰。在此之前由 iOS 決定應用程式何時可以查看，因此訊息可能會晚到。 **測試按鈕：** 電腦和手機應用程式中都有。應用程式 ntfy 仍可作為另一種方式，但不再需要。 **如果您使用信箱：** 請在電腦上重新設定一次，外出時訊息也會立即送達。手機保持配對。
 
-**2.3.2 – 電腦上只有一個程式:** **電腦版 Flutter 程式已停止：** 它的最後版本是 v2.2.8，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。 **更簡單的安裝程式：** Windows、Linux 與 Mac 的安裝程式只包含一個程式，不再詢問要安裝哪個。已安裝的 Flutter 程式不會被更動；你可以像其他程式一樣解除安裝它。
+**2.3.2 – 電腦上只有一個程式:** **電腦版 Flutter 程式已停止：** 它的最後版本是 v2.2.8，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。 **更簡單的安裝程式：** Windows、Linux 與 Mac 的安裝程式只包含一個程式，不再詢問要安裝哪個。已安裝的 Flutter 程式不會被更動；你可以像其他程式一樣解除安裝它。
 
-**2.2.8 – 只有一個視窗:** **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。 最後的經典視窗（v2.2.7）和最後的電腦版 Flutter 程式（v2.2.8）會各自作為單獨的版本再發布一次，並明確標為最後版本。任何程式都不會把它們當作更新提供。 ([v2.2.7](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
+**2.2.8 – 只有一個視窗:** **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。 最後的經典視窗（v2.2.7）和最後的電腦版 Flutter 程式（v2.2.8）會各自作為單獨的版本再發布一次，並明確標為最後版本。任何程式都不會把它們當作更新提供。 ([v2.2.7](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.9) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8))
 
 **2.0.6 – iPhone App：名稱、示範與 AltStore：** **iPhone 上的新名稱：** App 現在叫 *Idle Remote*。它不是 Valve 的官方產品。電腦程式和 Android App 名稱不變，已配對的電腦會保留。 **沒有電腦也能試用：** 開始畫面或關於頁面中的示範會用虛構的電腦和遊戲開啟所有頁面。橫幅會註明，不會傳送任何內容給 Steam，一秒算作一分鐘。 **TestFlight 和 AltStore PAL 已準備好，但尚未開放。** 需要付費的 Apple 帳號，且每個版本都要由 Apple 檢查。在此之前請照舊用 Sideloadly 安裝。AltStore PAL 僅在歐盟、日本和巴西提供。
 

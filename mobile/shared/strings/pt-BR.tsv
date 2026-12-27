@@ -927,6 +927,25 @@ cards_none	Nenhuma carta pendente.
 cards_paused	Em pausa enquanto as cartas são coletadas
 cards_login	O PC ainda não entrou no Steam pela web. Faça isso em Pacotes grátis.
 cards_col_drops	Cartas restantes
+pty_title	%1$s alcançadas!
+pty_joke_0	O PC fez o trabalho. A glória é sua.
+pty_joke_1	Ninguém perguntou à conta de luz o que ela acha disso.
+pty_joke_2	Em algum lugar, uma placa de vídeo está pedindo folga.
+pty_line	%1$s alcançadas em %2$s
+pty_line_old	%1$s alcançadas
+pty_show	Mostrar imagem
+pty_window	Metas alcançadas
+pty_hint	Cada meta é comemorada uma única vez. A imagem fica neste dispositivo até você salvar ou compartilhar.
+pty_share	Compartilhar imagem
+pty_none	Nenhuma meta alcançada ainda. A primeira festa ainda está por vir.
+pty_pic_total	Tempo de jogo total na Steam
+pty_pic_days	%1$s sem parar
+pty_pic_games	%1$s jogos jogados
+pty_form_wide	largo
+pty_form_square	quadrado
+pty_form_story	vertical
+pty_day	1 dia
+pty_days	%1$s dias
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

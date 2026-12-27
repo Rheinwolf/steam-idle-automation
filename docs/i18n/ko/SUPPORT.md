@@ -7,6 +7,7 @@
 ## 도움 받는 곳
 - **안내서:** [README](README.md)부터 보세요 – 설치, 첫 실행, 모든 기능을 설명합니다.
 - **질문, 문제, 아이디어:** [support@rheinwolf.net](mailto:support@rheinwolf.net) 로 보내 주세요.
+- **채팅:** [Discord 서버](https://discord.gg/tMVYPW7TgJ)에 질문, 오류, 요청 포럼이 있습니다.
 - **보안 문제:** 비공개로 신고하세요. [SECURITY.md](SECURITY.md) 참고.
 
 ## 묻기 전에

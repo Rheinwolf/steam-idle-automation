@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.7] – 2026-12-27
+
+### Nowość – Małe świętowanie, gdy łączny czas gry osiągnie cel, na PC i na telefonie
+- **20 000 godzin zdarza się tylko raz:** gdy łączny czas gry osiągnie cel, PC i aplikacja na telefonie dają znać. Każdy cel jest świętowany dokładnie raz, także po ponownym uruchomieniu. Jeśli minął do 7 dni przed tą aktualizacją, świętowanie zostanie nadrobione.
+- **Nie przeszkadza:** mała wiadomość z przyciskiem „Pokaż obraz”, nic więcej. Czeka, dopóki sam grasz, a w nocy do rana.
+- **Obraz do udostępnienia:** twoje godziny, dni bez przerwy, data i liczba gier, szeroki, kwadratowy lub pionowy. Na PC go zapisujesz lub kopiujesz, na telefonie udostępniasz. Do tego czasu zostaje na twoim urządzeniu. Wszystkie osiągnięte cele są w *Osiągnięte cele*.
+- **Twoje cele:** 20 000 godzin to dopiero początek. W *Ustawienia → Łowca rankingów → Świętowanie celu* wpiszesz ich dowolnie wiele, także z nazwami, albo świętujesz etapy odliczania. Konfetti, ciszę nocną, kolory i zawartość obrazu też można ustawić.
+
 ## [3.0.6] – 2026-12-27
 
 ### Zmieniono – Jeden numer dla każdej zmiany oraz strona pomocy i kontaktu
@@ -373,7 +381,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 ## [2.3.2] – 2026-12-24
 
 ### Zmieniono – Jeden program na PC
-- **Program Flutter na PC został zakończony:** jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
+- **Program Flutter na PC został zakończony:** jego ostatnia wersja to v2.2.8 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
 - **Prostsze instalatory:** instalatory dla Windows, Linux i Mac zawierają jeden program i nie pytają już, który chcesz. Zainstalowany program Flutter pozostaje nietknięty; możesz go odinstalować jak każdy inny program.
 
 ### Naprawiono – Linux znów się uruchamia

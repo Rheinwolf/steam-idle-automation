@@ -927,6 +927,25 @@ cards_none	Keine Sammelkarten offen.
 cards_paused	Pausiert, solange Sammelkarten geholt werden
 cards_login	Der PC ist noch nicht bei Steam im Web angemeldet. Das geht unter Gratis-Pakete.
 cards_col_drops	Drops übrig
+pty_title	%1$s geschafft!
+pty_joke_0	Der PC hat gearbeitet. Den Ruhm bekommst du.
+pty_joke_1	Die Stromrechnung wurde dazu nicht befragt.
+pty_joke_2	Irgendwo beantragt gerade eine Grafikkarte Urlaub.
+pty_line	%1$s erreicht am %2$s
+pty_line_old	%1$s erreicht
+pty_show	Bild zeigen
+pty_window	Erreichte Ziele
+pty_hint	Jedes Ziel wird genau einmal gefeiert. Das Bild bleibt auf diesem Gerät, bis du es speicherst oder teilst.
+pty_share	Bild teilen
+pty_none	Noch kein Ziel erreicht. Die erste Feier steht noch bevor.
+pty_pic_total	Gesamtspielzeit auf Steam
+pty_pic_days	%1$s am Stück
+pty_pic_games	%1$s Spiele gespielt
+pty_form_wide	breit
+pty_form_square	quadratisch
+pty_form_story	hochkant
+pty_day	1 Tag
+pty_days	%1$s Tage
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

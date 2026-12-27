@@ -29,7 +29,7 @@ Kibar bir dublör gibi düşünün: saat işlesin diye oyunun koltuğunda oturur
 
 Steam Idle Automation, Windows, macOS ve Linux için **tek bir programdır** ve her yerde aynı pencereyi kullanır.
 
-**PC için Flutter programı sona erdi:** Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
+**PC için Flutter programı sona erdi:** Son sürümü v2.2.8'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 
 ## Önemli
 

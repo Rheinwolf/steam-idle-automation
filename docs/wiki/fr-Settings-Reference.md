@@ -310,6 +310,25 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_place_rows` | 5 | Nombre de prochaines places à afficher (2.9.2) |
 | `rank_place_step` | 0 | Écart entre les places. 1 = chaque place. 0 = automatique : des nombres ronds adaptés à votre place. (2.9.2) |
 | `rank_place_since` | `day` | Comparer ma place avec: `day` = la veille, `week` = il y a une semaine, `month` = il y a un mois, `start` = le tout premier relevé (2.9.2) |
+| `party_on` | activé | Fêter quand le temps de jeu total atteint un objectif (3.0.7) |
+| `party_goals` | `20000` | Objectifs à fêter. Séparez-les par ; et nommez-les si vous le souhaitez : 20k; Mi-chemin = 50000 (3.0.7) |
+| `party_source` | `own` | Fêter: `own` = seulement ces objectifs / `countdown` = les objectifs du compte à rebours / `both` = les deux (3.0.7) |
+| `party_view` | `all` | Le total qui compte: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (3.0.7) |
+| `party_late_days` | 7 | Rattraper une fête jusqu'à … jours plus tard. Pour les objectifs atteints avant que l'app puisse les fêter. 0 = jamais. (3.0.7) |
+| `party_show` | `note` | Sur le PC: `note` = un petit message avec un bouton / `open` = l'image tout de suite, si la fenêtre est au premier plan / `off` = rien, seulement une ligne dans les statistiques (3.0.7) |
+| `party_animate` | activé | Laisser tomber quelques confettis (3.0.7) |
+| `party_wait_play` | activé | Attendre pendant que je joue (3.0.7) |
+| `party_quiet` | activé | Attendre pendant les heures calmes (3.0.7) |
+| `party_quiet_from` | 22 | Calme à partir de (heure) (3.0.7) |
+| `party_quiet_to` | 8 | Calme jusqu'à (heure) (3.0.7) |
+| `party_phone` | activé | Prévenir aussi l'app mobile (3.0.7) |
+| `party_humor` | activé | Une phrase pince-sans-rire sous le nombre (3.0.7) |
+| `party_pic_form` | `wide` | Format: `wide` = large (1920 × 1080) / `square` = carré (1080 × 1080) / `story` = vertical (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Couleurs: `auto` = comme la fenêtre / `dark` = sombre / `light` = clair (3.0.7) |
+| `party_pic_name` | – | Nom sur l'image. Laissez vide pour une image sans nom. (3.0.7) |
+| `party_pic_date` | activé | Date sur l'image (3.0.7) |
+| `party_pic_days` | activé | Jours sans interruption sur l'image (3.0.7) |
+| `party_pic_games` | activé | Nombre de jeux sur l'image (3.0.7) |
 
 ## Succès
 | Clé | Défaut | Signification |

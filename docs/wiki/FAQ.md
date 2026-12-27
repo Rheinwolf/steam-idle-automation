@@ -21,7 +21,7 @@ Steam allows 32 at once per account. 30 leaves room for you.
 Yes, playtime only counts while the program runs. Stop and continue any time – progress is saved.
 
 **The Flutter program for the PC has ended**
-Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
+Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 **Where did the program go when I closed it?**
 With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.

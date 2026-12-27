@@ -344,3 +344,9 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 **Proton VPN & Co. helfen hier nicht:** Sie führen das Handy ins Internet, nicht zu deinen eigenen Geräten, und Android erlaubt nur ein VPN gleichzeitig. Tailscale (privat kostenlos) verbindet deine eigenen Geräte direkt und verschlüsselt.
 
 Entwickler: Die API ist in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) beschrieben.
+
+## Kleine Feier, wenn deine Gesamtspielzeit ein Ziel erreicht, am PC und am Handy (3.0.7)
+
+- **20.000 Stunden gibt es nur einmal:** Erreicht deine Gesamtspielzeit ein Ziel, sagen PC und Handy-App Bescheid. Jedes Ziel wird genau einmal gefeiert, auch nach einem Neustart. Lag es bis zu 7 Tage vor diesem Update, wird die Feier nachgeholt.
+- **Sie stört nicht:** ein kleiner Hinweis mit dem Knopf „Bild zeigen“, mehr nicht. Er wartet, solange du selbst spielst, und nachts bis zum Morgen.
+- **Ein Bild zum Teilen:** deine Stunden, die Tage am Stück, das Datum und die Zahl der Spiele, breit, quadratisch oder hochkant. Am PC speicherst oder kopierst du es, am Handy teilst du es. Bis dahin bleibt es auf deinem Gerät. Alle geschafften Ziele stehen unter *Erreichte Ziele*.

@@ -7,6 +7,7 @@
 ## Nereden yardım alınır
 - **Talimatlar:** [README](README.md) ile başla – kurulumu, ilk başlatmayı ve tüm özellikleri anlatır.
 - **Sorular, sorunlar ve fikirler:** [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine yaz.
+- **Sohbet:** [Discord sunucusunda](https://discord.gg/tMVYPW7TgJ) sorular, hatalar ve istekler için birer forum var.
 - **Güvenlik sorunları:** gizli olarak bildir, bkz. [SECURITY.md](SECURITY.md).
 
 ## Sormadan önce

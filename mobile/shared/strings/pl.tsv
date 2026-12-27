@@ -927,6 +927,25 @@ cards_none	Brak kart do zdobycia.
 cards_paused	Wstrzymane na czas zbierania kart
 cards_login	Komputer nie jest jeszcze zalogowany do Steam w sieci. Zrobisz to w Darmowych pakietach.
 cards_col_drops	Pozostałe karty
+pty_title	%1$s osiągnięte!
+pty_joke_0	Pracował komputer. Chwała należy się tobie.
+pty_joke_1	Nikt nie zapytał rachunku za prąd, co o tym sądzi.
+pty_joke_2	Gdzieś karta graficzna właśnie prosi o dzień wolny.
+pty_line	%1$s osiągnięte %2$s
+pty_line_old	%1$s osiągnięte
+pty_show	Pokaż obraz
+pty_window	Osiągnięte cele
+pty_hint	Każdy cel jest świętowany tylko raz. Obraz zostaje na tym urządzeniu, dopóki go nie zapiszesz lub nie udostępnisz.
+pty_share	Udostępnij obraz
+pty_none	Nie osiągnięto jeszcze żadnego celu. Pierwsze świętowanie dopiero nadejdzie.
+pty_pic_total	Łączny czas gry na Steam
+pty_pic_days	%1$s bez przerwy
+pty_pic_games	Zagrane gry: %1$s
+pty_form_wide	szeroki
+pty_form_square	kwadratowy
+pty_form_story	pionowy
+pty_day	1 dzień
+pty_days	%1$s dni
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

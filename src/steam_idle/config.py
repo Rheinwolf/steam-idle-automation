@@ -551,6 +551,26 @@ class Settings:
     rank_place_rows: int = 5
     rank_place_since: str = "day"
     ladder_key: str = ""                   # own Steam Ladder key
+    # v3.0.7 a party when the total reaches a goal (milestones.DEFAULTS explains every key)
+    party_on: bool = True
+    party_goals: str = "20000"
+    party_source: str = "own"
+    party_view: str = "all"
+    party_late_days: int = 7
+    party_show: str = "note"
+    party_animate: bool = True
+    party_wait_play: bool = True
+    party_quiet: bool = True
+    party_quiet_from: int = 22
+    party_quiet_to: int = 8
+    party_phone: bool = True
+    party_humor: bool = True
+    party_pic_form: str = "wide"
+    party_pic_look: str = "auto"
+    party_pic_name: str = ""
+    party_pic_date: bool = True
+    party_pic_days: bool = True
+    party_pic_games: bool = True
     # v1.6.9 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -1244,7 +1264,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1252,7 +1272,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1263,7 +1283,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1272,7 +1292,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1976,8 +1996,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

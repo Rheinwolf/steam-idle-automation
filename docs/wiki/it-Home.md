@@ -29,7 +29,7 @@ Pensalo come un sostituto educato: occupa il posto del gioco perché l'orologio 
 
 Steam Idle Automation è **un solo programma** per Windows, macOS e Linux, con la stessa finestra ovunque.
 
-**Il programma Flutter per PC è terminato:** la sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
+**Il programma Flutter per PC è terminato:** la sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
 
 ## Importante
 

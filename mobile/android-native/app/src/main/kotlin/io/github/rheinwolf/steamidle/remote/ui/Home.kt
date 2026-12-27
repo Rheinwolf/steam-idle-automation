@@ -205,6 +205,8 @@ private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
     val rows = listOfNotNull(
         if (!m.chatOn && talks?.chats.isNullOrEmpty()) null else Strip(Page.Chats, R.drawable.ic_chat, MaterialShapes.Cookie4Sided, t("ch_title"),
             (talks?.unread ?: 0).let { if (it > 1) t("ch_note_many", it) else if (it == 1) t("ch_note_one") else t("ch_hint") }, c.secondaryContainer, c.onSecondaryContainer),
+        // a goal was reached, until the person has seen the picture on this phone
+        m.freshGoal?.let { Strip(Page.Party, R.drawable.ic_flag, MaterialShapes.Sunny, t("pty_title", goalText(it)), t("pty_show"), c.tertiaryContainer, c.onTertiaryContainer) },
         // only around New Year, the PC says when and for which year
         m.details?.optInt("review")?.takeIf { it > 0 && m.has("review") }?.let { year ->
             Strip(Page.Review(), R.drawable.ic_history, MaterialShapes.Cookie12Sided, t("rv_title", year), t("rv_button"), c.tertiaryContainer, c.onTertiaryContainer)

@@ -513,6 +513,35 @@ jobs:
           done
           echo "::warning::ntfy did not take the message, the programs will find v$VERSION with their daily look"
 
+  discord:
+    # Posts the change log on the project's Discord server, without a sound. Without the secret nothing happens,
+    # and a failure never harms the release: the next version makes up for it.
+    # Off until the repository variable DISCORD_CHANGELOG says "on".
+    if: vars.DISCORD_CHANGELOG == 'on'
+    needs: [release, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          # several releases may be built at the same time: the change logs of all of them
+          git fetch -q --depth 1 origin main
+          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Mobile.md docs/i18n
+      - name: Post every finished version that is not there yet
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 packaging/discord_desk.py changelog --last 10
+
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release

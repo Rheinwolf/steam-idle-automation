@@ -14,6 +14,7 @@ struct RoutePage: View {
         case .free: DetailScroll(title: t("sec_free")) { FreePage(openList: openList) }
         case .library: DetailScroll(title: t("sec_library")) { LibraryPage() }
         case .rank: DetailScroll(title: t("d_hours")) { RankPage() }
+        case .party: DetailScroll(title: t("pty_window")) { PartyPage() }
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .cards: DetailScroll(title: t("cards_open")) { CardsPage() }
@@ -418,6 +419,9 @@ private struct RankPage: View {
                                 icon: s.place > 0 ? "person.fill" : "flag", color: s.beyond ? Sia.warn : nil)
                     }
                 }
+            }
+            if let goal = details.party?.newest {
+                NavigationLink(value: Route.party) { Text(goal.line).font(.footnote).multilineTextAlignment(.center) }
             }
             let places = details.places
             if !places.own.isEmpty {

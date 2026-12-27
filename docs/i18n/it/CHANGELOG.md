@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.7] – 2026-12-27
+
+### Novità – Una piccola festa quando il tuo tempo di gioco totale raggiunge un traguardo, sul PC e sul telefono
+- **20.000 ore capitano una volta sola:** quando il tuo tempo di gioco totale raggiunge un traguardo, il PC e l'app per telefono te lo dicono. Ogni traguardo si festeggia esattamente una volta, anche dopo un riavvio. Se l'hai superato fino a 7 giorni prima di questo aggiornamento, la festa viene recuperata.
+- **Non disturba:** un piccolo avviso con il pulsante «Mostra immagine», nient'altro. Aspetta mentre giochi tu, e di notte fino al mattino.
+- **Un'immagine da condividere:** le tue ore, i giorni di fila, la data e il numero di giochi, in formato largo, quadrato o verticale. Sul PC la salvi o la copi, sul telefono la condividi. Fino ad allora resta sul tuo dispositivo. Tutti i traguardi raggiunti sono in *Traguardi raggiunti*.
+- **I tuoi traguardi:** 20.000 ore sono solo l'inizio. In *Impostazioni → Cacciatore di classifica → Festa per un traguardo* ne inserisci quanti vuoi, anche con un nome, oppure festeggi le tappe del conto alla rovescia. Anche coriandoli, ore di silenzio, colori e contenuto dell'immagine sono regolabili.
+
 ## [3.0.6] – 2026-12-27
 
 ### Modificato – Un numero per ogni modifica e una pagina per aiuto e contatti
@@ -373,7 +381,7 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 ## [2.3.2] – 2026-12-24
 
 ### Modificato – Un solo programma per il PC
-- **Il programma Flutter per PC è terminato:** la sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
+- **Il programma Flutter per PC è terminato:** la sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
 - **Setup più semplici:** i Setup per Windows, Linux e Mac contengono un solo programma e non chiedono più quale vuoi. Un programma Flutter installato non viene toccato; puoi disinstallarlo come qualsiasi altro programma.
 
 ### Corretto – Linux si avvia di nuovo

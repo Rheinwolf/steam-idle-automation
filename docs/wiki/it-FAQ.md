@@ -21,7 +21,7 @@ Steam ne consente 32 contemporanei per account. 30 ti lascia margine.
 Sì, le ore contano solo mentre il programma è in esecuzione. Fermati e riprendi quando vuoi – i progressi sono salvati.
 
 **Il programma Flutter per PC è terminato**
-La sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
+La sua ultima versione è la v2.2.8 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
 
 **Dov'è finito il programma quando l'ho chiuso?**
 Con *Pulsante X della finestra: continua accanto all'orologio* continua a fare idle e resta come piccola icona nell'area di notifica in basso a destra della barra delle applicazioni (forse dietro la freccia ^). Cliccala per la panoramica; il menu riapre la finestra o *Esci*. Si cambia in *Impostazioni → Extra*.

@@ -29,7 +29,7 @@ Think of it as a polite stand-in: it sits in the game's seat so the clock keeps 
 
 Steam Idle Automation is **one program** for Windows, macOS and Linux, with the same window everywhere.
 
-**The Flutter program for the PC has ended:** Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
+**The Flutter program for the PC has ended:** Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 ## Important
 

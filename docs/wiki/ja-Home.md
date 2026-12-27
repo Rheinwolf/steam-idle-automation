@@ -29,7 +29,7 @@ Steam Idle Automation は**あなた自身の** Steam ライブラリを巡回�
 
 Steam Idle Automation は Windows、macOS、Linux 用の **1 つのプログラム** で、どこでも同じウィンドウです。
 
-**PC 用 Flutter プログラムは終了しました：** 最終版は v2.2.8 で、[専用ページ](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)から引き続き入手できます。インストール済みのものは動き続けますが、更新はもう届きません。設定と進捗は共通なので、このリリースのプログラムをインストールすればそのまま続けられます。スマートフォンアプリは続き、各リリースに含まれます。
+**PC 用 Flutter プログラムは終了しました：** 最終版は v2.2.8 で、[専用ページ](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8)から引き続き入手できます。インストール済みのものは動き続けますが、更新はもう届きません。設定と進捗は共通なので、このリリースのプログラムをインストールすればそのまま続けられます。スマートフォンアプリは続き、各リリースに含まれます。
 
 ## 重要
 

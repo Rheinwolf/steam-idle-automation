@@ -92,7 +92,7 @@ Only the two update files `…-Python-Tkinter-…-Update.zip` still have the old
 
 The program looks for updates by itself. Since 1.2.5 it updates itself in seconds without a Setup: it downloads `…-Update.zip` in the background, and **⟳ Update now** swaps it in while running games keep going.
 
-**The Flutter program for the PC has ended:** Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
+**The Flutter program for the PC has ended:** Its last version is v2.2.8 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 ## What it does
 
@@ -505,6 +505,7 @@ steam-idle serve playtime
 | 3.0.4 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
 | 3.0.5 | Lists of the same size in every mode, and only whole rows | ✅ |
 | 3.0.6 | One number for every change, and a page for help and contact | ✅ |
+| 3.0.7 | A small party when your total playtime reaches a goal, on the PC and on the phone | ✅ |
 
 ## For developers
 

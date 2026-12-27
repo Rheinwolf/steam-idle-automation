@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -891,6 +891,24 @@ GROUPS: tuple[Group, ...] = (
             _rank("rank_place_step", hint="rk_place_step_hint", needs=_places),
             choice("rank_place_since", _pairs("rank_place_since_", rank_places.SINCE), needs=on("rank_ladder")),
         ), "rk_ladder_hint"),
+        Section("pty_section", (
+            switch("party_on"),
+            Part("milestones", ("pty_window",)),
+            Field("party_goals", TEXT, hint="party_goals_hint", clean=str.strip, check=rh.goals_ok,
+                  needs=lambda s: s.party_on and s.party_source != "countdown"),
+            choice("party_show", _pairs("party_show_", milestones.SHOWS), needs=on("party_on")),
+            switch("party_phone", needs=on("party_on")),
+            switch("party_animate"),
+            switch("party_humor"),
+        )),
+        Section("pty_section_pic", (
+            choice("party_pic_form", _pairs("party_pic_form_", milestones.FORMS)),
+            choice("party_pic_look", _pairs("party_pic_look_", milestones.LOOKS)),
+            Field("party_pic_name", TEXT, hint="party_pic_name_hint", clean=lambda text: " ".join(text.split())[:milestones.NAME_MAX]),
+            switch("party_pic_date"),
+            switch("party_pic_days"),
+            switch("party_pic_games"),
+        )),
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
@@ -899,6 +917,13 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_family"),
             switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
+            choice("party_source", _pairs("party_source_", milestones.SOURCES), needs=on("party_on")),
+            choice("party_view", _pairs("rank_view_", rh.VIEWS), needs=on("party_on")),
+            number("party_late_days", *milestones.LIMITS["party_late_days"], hint="party_late_hint", needs=on("party_on")),
+            switch("party_wait_play", needs=on("party_on")),
+            switch("party_quiet", needs=on("party_on")),
+            *(number(f"party_quiet_{side}", 0, 23, label=f"pp_quiet_{side}", when=on("party_quiet"), needs=on("party_on"))
+              for side in ("from", "to")),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (

@@ -310,6 +310,25 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_place_rows` | 5 | Ile następnych miejsc pokazywać (2.9.2) |
 | `rank_place_step` | 0 | Odstęp między miejscami. 1 = każde miejsce. 0 = automatycznie: okrągłe liczby pasujące do twojego miejsca. (2.9.2) |
 | `rank_place_since` | `day` | Porównuj moje miejsce z: `day` = poprzednim dniem, `week` = stanem sprzed tygodnia, `month` = stanem sprzed miesiąca, `start` = pierwszym odczytem (2.9.2) |
+| `party_on` | wł. | Świętuj, gdy łączny czas gry osiągnie cel (3.0.7) |
+| `party_goals` | `20000` | Cele do świętowania. Oddziel je znakiem ; i nadaj im nazwę, jeśli chcesz: 20k; Połowa = 50000 (3.0.7) |
+| `party_source` | `own` | Świętuj: `own` = tylko te cele / `countdown` = cele odliczania / `both` = jedne i drugie (3.0.7) |
+| `party_view` | `all` | Liczony czas łączny: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (3.0.7) |
+| `party_late_days` | 7 | Nadrób świętowanie do … dni później. Dla celów osiągniętych, zanim aplikacja mogła je świętować. 0 = nigdy. (3.0.7) |
+| `party_show` | `note` | Na komputerze: `note` = mały komunikat z przyciskiem / `open` = od razu obraz, jeśli okno jest na wierzchu / `off` = nic, tylko wiersz w statystykach (3.0.7) |
+| `party_animate` | wł. | Rozsyp trochę konfetti (3.0.7) |
+| `party_wait_play` | wł. | Czekaj, gdy sam gram (3.0.7) |
+| `party_quiet` | wł. | Czekaj w czasie ciszy nocnej (3.0.7) |
+| `party_quiet_from` | 22 | Cisza od (godzina) (3.0.7) |
+| `party_quiet_to` | 8 | Cisza do (godzina) (3.0.7) |
+| `party_phone` | wł. | Powiadom też aplikację na telefonie (3.0.7) |
+| `party_humor` | wł. | Jedno zdanie z przekąsem pod liczbą (3.0.7) |
+| `party_pic_form` | `wide` | Format: `wide` = szeroki (1920 × 1080) / `square` = kwadratowy (1080 × 1080) / `story` = pionowy (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Kolory: `auto` = jak okno / `dark` = ciemne / `light` = jasne (3.0.7) |
+| `party_pic_name` | – | Nazwa na obrazie. Zostaw puste, aby obraz był bez nazwy. (3.0.7) |
+| `party_pic_date` | wł. | Data na obrazie (3.0.7) |
+| `party_pic_days` | wł. | Dni bez przerwy na obrazie (3.0.7) |
+| `party_pic_games` | wł. | Liczba gier na obrazie (3.0.7) |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |

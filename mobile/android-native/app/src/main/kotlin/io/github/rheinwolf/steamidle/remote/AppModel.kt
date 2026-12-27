@@ -29,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
+import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
@@ -38,6 +39,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
@@ -232,7 +234,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null); store.forgetChat(id) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, netRead = prefs.netRead - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id, partySeen = prefs.partySeen - id, netRead = prefs.netRead - id))
             withContext(disk) { phone.sync() }
             show(null)
             if (!prefs.overview) startPc?.let(::open)
@@ -374,6 +376,16 @@ class AppModel(
         } finally {
             if (openId == pc.id && setting[key] === value) setting -= key
         }
+    }
+
+    /** The goals of the total playtime that are behind, and how their picture looks (PC v3.0.7+). */
+    val party: Party? get() = details?.optJSONObject("party")?.let(::Party)?.takeIf { it.reached.isNotEmpty() }
+    /** A goal of the last two weeks whose picture was not looked at yet. */
+    val freshGoal: Reached? get() = party?.fresh(prefs.partySeen[openId] ?: 0)
+
+    fun sawParty() {
+        val id = openId ?: return; val goal = party?.newest ?: return
+        if (goal.at > (prefs.partySeen[id] ?: 0)) set(prefs.copy(partySeen = prefs.partySeen + (id to goal.at)), sync = false)
     }
 
     suspend fun loadDetails() { 

@@ -927,6 +927,25 @@ cards_none	No open trading cards.
 cards_paused	Paused while trading cards are being collected
 cards_login	The PC is not signed in to Steam in the browser part yet. You can do that under Free Packages.
 cards_col_drops	Drops left
+pty_title	%1$s reached!
+pty_joke_0	The PC did the work. You get the credit.
+pty_joke_1	Nobody asked the electricity bill how it feels about this.
+pty_joke_2	Somewhere a graphics card is asking for a day off.
+pty_line	%1$s reached on %2$s
+pty_line_old	%1$s reached
+pty_show	Show picture
+pty_window	Reached goals
+pty_hint	Every goal is celebrated once. The picture stays on this device until you save or share it.
+pty_share	Share picture
+pty_none	No goal reached yet. The first party is still to come.
+pty_pic_total	Total playtime on Steam
+pty_pic_days	%1$s without a break
+pty_pic_games	%1$s games played
+pty_form_wide	wide
+pty_form_square	square
+pty_form_story	upright
+pty_day	1 day
+pty_days	%1$s days
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

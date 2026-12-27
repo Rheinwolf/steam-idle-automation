@@ -7,6 +7,7 @@
 ## 在哪里获得帮助
 - **说明：** 先看 [README](README.md) – 里面讲了安装、首次启动和所有功能。
 - **问题、故障和想法：** 请写信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)。
+- **聊天：** [Discord 服务器](https://discord.gg/tMVYPW7TgJ) 设有提问、错误和建议论坛。
 - **安全问题：** 请私下报告，见 [SECURITY.md](SECURITY.md)。
 
 ## 提问之前

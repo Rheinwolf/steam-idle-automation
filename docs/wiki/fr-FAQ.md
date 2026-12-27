@@ -21,7 +21,7 @@ Steam en autorise 32 simultanés par compte. 30 vous laisse de la marge.
 Oui, le temps ne compte que pendant que le programme tourne. Arrêtez et reprenez quand vous voulez – la progression est sauvegardée.
 
 **Le programme Flutter pour PC est arrêté**
-Sa dernière version est la v2.2.8 et reste disponible sur [sa propre page](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Une copie installée continue de fonctionner, mais ne reçoit plus de mises à jour. Les réglages et la progression sont communs : installez le programme de cette version et continuez. Les applications mobiles restent et sont livrées avec chaque version.
+Sa dernière version est la v2.2.8 et reste disponible sur [sa propre page](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Une copie installée continue de fonctionner, mais ne reçoit plus de mises à jour. Les réglages et la progression sont communs : installez le programme de cette version et continuez. Les applications mobiles restent et sont livrées avec chaque version.
 
 **Où est passé le programme quand je l'ai fermé ?**
 Avec *Bouton X de la fenêtre : continuer près de l'horloge*, il continue l'idle et reste sous forme de petite icône dans la zone de notification en bas à droite de la barre des tâches (peut-être derrière la flèche ^). Cliquez dessus pour l'aperçu ; le menu rouvre la fenêtre ou *Quitter*. À changer sous *Paramètres → Extras*.

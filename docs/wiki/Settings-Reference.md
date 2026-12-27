@@ -310,6 +310,25 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_place_rows` | 5 | How many next places to show (2.9.2) |
 | `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (2.9.2) |
 | `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (2.9.2) |
+| `party_on` | on | Celebrate when the total playtime reaches a goal (3.0.7) |
+| `party_goals` | `20000` | Goals to celebrate. Separate them with ; and give them a name if you like: 20k; Halfway = 50000 (3.0.7) |
+| `party_source` | `own` | Celebrate: `own` = only these goals / `countdown` = the goals of the countdown / `both` = both (3.0.7) |
+| `party_view` | `all` | The total that counts: `all` = Everything / `paid` = Paid games only / `known` = Steam counts (3.0.7) |
+| `party_late_days` | 7 | Make up for a party up to … days later. For goals that were passed before the app could celebrate them. 0 = never. (3.0.7) |
+| `party_show` | `note` | On the PC: `note` = a small note with a button / `open` = the picture at once, if the window is in front / `off` = nothing, only a line in the statistics (3.0.7) |
+| `party_animate` | on | Let a little confetti fall (3.0.7) |
+| `party_wait_play` | on | Wait while I am playing (3.0.7) |
+| `party_quiet` | on | Wait during the quiet hours (3.0.7) |
+| `party_quiet_from` | 22 | Quiet from (hour) (3.0.7) |
+| `party_quiet_to` | 8 | Quiet until (hour) (3.0.7) |
+| `party_phone` | on | Also tell the phone app (3.0.7) |
+| `party_humor` | on | One dry sentence below the number (3.0.7) |
+| `party_pic_form` | `wide` | Format: `wide` = wide (1920 × 1080) / `square` = square (1080 × 1080) / `story` = upright (1080 × 1920) (3.0.7) |
+| `party_pic_look` | `auto` | Colours: `auto` = like the window / `dark` = dark / `light` = light (3.0.7) |
+| `party_pic_name` | – | Name on the picture. Leave it empty for a picture without a name. (3.0.7) |
+| `party_pic_date` | on | Date on the picture (3.0.7) |
+| `party_pic_days` | on | Days without a break on the picture (3.0.7) |
+| `party_pic_games` | on | Number of games on the picture (3.0.7) |
 
 ## Achievements
 | Key | Default | Meaning |

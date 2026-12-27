@@ -927,6 +927,25 @@ cards_none	Açık kart yok.
 cards_paused	Kartlar toplanırken duraklatıldı
 cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
 cards_col_drops	Kalan kart
+pty_title	%1$s tamamlandı!
+pty_joke_0	İşi bilgisayar yaptı. Şan şöhret senin.
+pty_joke_1	Elektrik faturasına ne düşündüğünü soran olmadı.
+pty_joke_2	Bir yerlerde bir ekran kartı izin istiyor.
+pty_line	%1$s tamamlandı: %2$s
+pty_line_old	%1$s tamamlandı
+pty_show	Resmi göster
+pty_window	Ulaşılan hedefler
+pty_hint	Her hedef yalnızca bir kez kutlanır. Resim, sen kaydedene veya paylaşana kadar bu cihazda kalır.
+pty_share	Resmi paylaş
+pty_none	Henüz ulaşılan hedef yok. İlk kutlama daha gelmedi.
+pty_pic_total	Steam'de toplam oynama süresi
+pty_pic_days	Aralıksız %1$s
+pty_pic_games	%1$s oyun oynandı
+pty_form_wide	geniş
+pty_form_square	kare
+pty_form_story	dikey
+pty_day	1 gün
+pty_days	%1$s gün
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -927,6 +927,25 @@ cards_none	Geen openstaande ruilkaarten.
 cards_paused	Gepauzeerd zolang er ruilkaarten worden gehaald
 cards_login	De pc is nog niet via het web bij Steam aangemeld. Dat kan onder Gratis pakketten.
 cards_col_drops	Drops over
+pty_title	%1$s gehaald!
+pty_joke_0	De pc deed het werk. Jij krijgt de eer.
+pty_joke_1	Niemand vroeg de energierekening wat die ervan vindt.
+pty_joke_2	Ergens vraagt een videokaart een vrije dag aan.
+pty_line	%1$s bereikt op %2$s
+pty_line_old	%1$s bereikt
+pty_show	Afbeelding tonen
+pty_window	Bereikte doelen
+pty_hint	Elk doel wordt één keer gevierd. De afbeelding blijft op dit apparaat tot je haar opslaat of deelt.
+pty_share	Afbeelding delen
+pty_none	Nog geen doel bereikt. Het eerste feestje moet nog komen.
+pty_pic_total	Totale speeltijd op Steam
+pty_pic_days	%1$s aan één stuk
+pty_pic_games	%1$s games gespeeld
+pty_form_wide	breed
+pty_form_square	vierkant
+pty_form_story	staand
+pty_day	1 dag
+pty_days	%1$s dagen
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

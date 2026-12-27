@@ -927,6 +927,25 @@ cards_none	残っているカードはありません。
 cards_paused	カード収集中のため一時停止
 cards_login	PCはまだSteamのWebにログインしていません。無料パッケージからログインできます。
 cards_col_drops	残りのカード
+pty_title	%1$s 達成！
+pty_joke_0	働いたのは PC。栄光はあなたのもの。
+pty_joke_1	電気代の気持ちは、誰も聞いていません。
+pty_joke_2	どこかでグラフィックボードが休暇を申請しています。
+pty_line	%2$s に %1$s 達成
+pty_line_old	%1$s 達成
+pty_show	画像を表示
+pty_window	達成した目標
+pty_hint	どの目標もお祝いは一度だけです。画像は、保存または共有するまでこの端末から出ません。
+pty_share	画像を共有
+pty_none	まだ達成した目標はありません。最初のお祝いはこれからです。
+pty_pic_total	Steam の合計プレイ時間
+pty_pic_days	休みなしで %1$s
+pty_pic_games	プレイしたゲーム：%1$s 本
+pty_form_wide	横長
+pty_form_square	正方形
+pty_form_story	縦長
+pty_day	1 日
+pty_days	%1$s 日
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

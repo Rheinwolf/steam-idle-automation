@@ -1,0 +1,524 @@
+"""Looks after the project's Discord server: furnishes it once, then posts every change log.
+
+One shared area on top that is also the English one, below it one group for each other language, each with its own change log, of the app (packaging/discord_texts.py). Who joins picks a
+language and sees the shared area and that group.
+
+    python3 packaging/discord_desk.py invite               links: bot as administrator for setup, then as a postman
+    python3 packaging/discord_desk.py setup                channels, roles, rules, spam protection (repeatable)
+    python3 packaging/discord_desk.py check                shows what is there, changes nothing
+    python3 packaging/discord_desk.py changelog [--last N] post finished versions that are not there yet
+    python3 packaging/discord_desk.py changelog --redo     delete the bot's change logs and post all of them again
+
+Needs DISCORD_BOT_TOKEN (a repository secret, never in a log); without the token it does
+nothing. ``setup`` needs an administrator (Discord asks for that to switch on a community); after it the second link
+takes everything away except reading and posting, which is all the change logs need. The bot is on exactly one server.
+``setup`` only adds what is missing and never deletes a channel, only empty categories, so it may run again.
+
+A version counts as posted if one of the bot's messages in the channel carries its link. Whatever is missing is
+posted in ascending order, so a failed run is made up for by the next one.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from discord_texts import ENGLISH, LANGUAGES, MAIN, Language  # noqa: E402
+from release_notes import section  # noqa: E402
+
+REPO = "Rheinwolf/steam-idle-automation"     # fixed: nothing from outside ends up in an address
+API = "https://discord.com/api/v10"
+ADMINISTRATOR = 1 << 3
+VIEW, SEND, HISTORY = 1 << 10, 1 << 11, 1 << 16
+PUBLIC_THREADS, PRIVATE_THREADS, SEND_IN_THREADS = 1 << 35, 1 << 36, 1 << 38
+EMBED = 1 << 14
+POSTMAN = VIEW | SEND | EMBED | HISTORY
+WRITING = SEND | PUBLIC_THREADS | PRIVATE_THREADS | SEND_IN_THREADS
+TEXT, VOICE, CATEGORY, NEWS, FORUM = 0, 2, 4, 5, 15
+SILENT = 1 << 12            # no sound and no push for a message
+NO_PREVIEW = 1 << 2
+BLUE = 0x3B82F6
+ROOM = 3900                 # an embed takes 4096 characters
+
+# name, colour, shown separately
+ROLES = (("Tester", 0x22C55E, True), ("Desktop", 0x3B82F6, False), ("Android", 0x84CC16, False), ("iPhone", 0x94A3B8, False))
+TEAM = "🔒 Team"
+SYSTEMS = ("Desktop", "Android", "iPhone")
+
+
+def group(language: Language) -> tuple:
+    """The rooms of a language. English is the shared area on top, so it has a few more."""
+    english = language is ENGLISH
+    done = ("Solved", "Fixed", "Done") if english else (language.done,) * 3
+    return ((language.rules, TEXT, "bot", language.rules_topic, ()),
+            (language.news, NEWS, "bot", language.news_topic, ()),
+            (language.announcements, NEWS, "bot", language.announcements_topic, ()),
+            # picked by hand in Discord's settings under Community, so an ordinary text channel
+            *((("community-updates", TEXT, "bot", "Notices from Discord for community servers.", ()),) if english else ()),
+            (language.chat, TEXT, "all", language.chat_topic, ()),
+            (language.help, FORUM, "all", language.help_topic, (*SYSTEMS, done[0])),
+            (language.bugs, FORUM, "all", language.bugs_topic, (*SYSTEMS, done[1])),
+            (language.ideas, FORUM, "all", language.ideas_topic, (*SYSTEMS, done[2])),
+            *((("screenshots", TEXT, "all", "Show your hours, ranks and designs, in any language.", ()),
+               ("testers", TEXT, "all", "Test versions of the phone app.", ())) if english else ()))
+
+
+# category, [(name, kind, who writes, topic, tags)]; who: "all", "bot" or "team" (hidden)
+ROOMS = (
+    *((language.category, group(language)) for language in LANGUAGES),
+    (TEAM, (("team", TEXT, "team", "Notices from Discord and the spam protection.", ()),)),
+)
+GERMAN = next(language for language in LANGUAGES if language.name == "Deutsch")
+# how the server looked before: categories that are gone, and channels that were elsewhere or had another name
+OLD_CATEGORIES = {"💬 Talk", "🛠️ Help", "🧪 Testing", "🇬🇧 English"}
+OLD_NAMES = {(GERMAN.category, GERMAN.chat): "chat-deutsch", (GERMAN.category, GERMAN.news): "changelog-deutsch"}
+# what a fresh server comes with, in English and German
+STOCK_TEXT = {"general", "allgemein"}
+STOCK_CATEGORIES = {"text channels", "voice channels", "textkanäle", "sprachkanäle"}
+
+
+class DiscordError(Exception):
+    def __init__(self, status: int, text: str):
+        super().__init__(f"Discord answered {status}: {text}")
+        self.status = status
+
+
+def http(method: str, url: str, headers: dict, body=None):
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(url, data=data, method=method, headers=headers)
+    if data is not None:
+        request.add_header("Content-Type", "application/json")
+    with urllib.request.urlopen(request, timeout=30) as answer:
+        text = answer.read()
+    return json.loads(text) if text else None
+
+
+class Discord:
+    """The few calls needed here; waits when Discord asks for it."""
+
+    def __init__(self, token: str, repo: str, send=http, sleep=time.sleep):
+        self.repo, self.send, self.sleep = repo, send, sleep
+        self.headers = {"Authorization": f"Bot {token}", "User-Agent": f"DiscordBot (https://github.com/{repo}, 1)"}
+
+    def __call__(self, method: str, path: str, body=None):
+        for attempt in range(8):
+            try:
+                return self.send(method, API + path, self.headers, body)
+            except urllib.error.HTTPError as error:
+                text = error.read().decode("utf-8", "replace")
+                if error.code != 429 and error.code < 500:
+                    raise DiscordError(error.code, text[:600]) from None
+                try:
+                    wait = float(json.loads(text)["retry_after"])
+                except (ValueError, KeyError, TypeError):
+                    wait = 2.0 ** attempt
+                self.sleep(min(wait, 60) + 0.3)
+            except (urllib.error.URLError, TimeoutError):
+                if method == "POST":    # it may have arrived: posting again would show it twice
+                    raise
+                self.sleep(2.0 ** attempt)
+        raise DiscordError(429, f"no answer to {method} {path} after 8 attempts")
+
+    def guild(self, wait: int = 0) -> dict:
+        """``wait``: how many minutes somebody has to let the bot in."""
+        guilds = self("GET", "/users/@me/guilds")
+        for _ in range(wait * 6):
+            if guilds:
+                break
+            self.sleep(10)
+            guilds = self("GET", "/users/@me/guilds")
+        if len(guilds) != 1:
+            raise SystemExit(f"The bot must be on exactly one server, it is on {len(guilds)}. "
+                             f"This link brings it there: {self.invite()}")
+        return self("GET", f"/guilds/{guilds[0]['id']}")
+
+    def invite(self, permissions: int = ADMINISTRATOR) -> str:
+        app = self("GET", "/applications/@me")
+        return f"https://discord.com/oauth2/authorize?client_id={app['id']}&scope=bot&permissions={permissions}"
+
+    def messages(self, channel: str) -> list[dict]:
+        found, before = [], ""
+        while True:
+            page = self("GET", f"/channels/{channel}/messages?limit=100{before}")
+            found += page
+            if len(page) < 100:
+                return found
+            before = f"&before={page[-1]['id']}"
+
+
+# ---------------------------------------------------------------- setup
+
+def rights(who: str, guild: str, me: str) -> list[dict]:
+    """The bot keeps its place in the read-only channels, also when it is no administrator any more."""
+    if who == "all":
+        return []
+    allow, deny = (0, VIEW) if who == "team" else (VIEW | HISTORY, WRITING)
+    return [{"id": guild, "type": 0, "allow": str(allow), "deny": str(deny)},
+            {"id": me, "type": 1, "allow": str(POSTMAN), "deny": "0"}]
+
+
+def optional(what: str, step) -> None:
+    """Nice to have: a refusal is reported, and the rest goes on."""
+    try:
+        step()
+        print(f"done: {what}")
+    except DiscordError as error:
+        print(f"::warning::{what}: {error}")
+
+
+def same(name: str) -> str:
+    """Discord may write a name a little differently."""
+    return unicodedata.normalize("NFKC", name).casefold().replace(" ", "-")
+
+
+def furnish(discord: Discord, wait: int = 0) -> None:
+    guild = discord.guild(wait)
+    gid = guild["id"]
+    me = discord("GET", "/users/@me")["id"]
+    there = {role["name"] for role in discord("GET", f"/guilds/{gid}/roles")}
+    for name, color, apart in (*ROLES, *((language.name, 0, False) for language in LANGUAGES)):
+        if name not in there:
+            discord("POST", f"/guilds/{gid}/roles", {"name": name, "color": color, "hoist": apart, "permissions": "0"})
+
+    channels = discord("GET", f"/guilds/{gid}/channels")
+    if not any(c["name"] == ENGLISH.chat for c in channels):    # the channel every new server comes with
+        for channel in channels:
+            if channel["type"] == TEXT and channel["name"].lower() in STOCK_TEXT:
+                channel.update(discord("PATCH", f"/channels/{channel['id']}", {"name": ENGLISH.chat}))
+                break
+    categories = {c["name"]: c["id"] for c in channels if c["type"] == CATEGORY}
+    places = {}     # (category, name) -> id
+
+    def find(category: str, name: str) -> dict | None:
+        """In its category, or where it was before the groups (or on a fresh server)."""
+        rooms = [c for c in channels if c["type"] not in (CATEGORY, VOICE)]
+        for channel in rooms:
+            if channel.get("parent_id") == categories[category] and same(channel["name"]) == same(name):
+                return channel
+        settled = {categories[c] for c, _ in ROOMS if c in categories}
+        old = OLD_NAMES.get((category, name), name)
+        return next((c for c in rooms if c["name"] == old and c.get("parent_id") not in settled), None) or next(
+            (c for c in rooms if c["name"] == old and old != name), None)
+
+    def place(category: str, name: str, kind: int, who: str, topic: str, tags: tuple) -> None:
+        channel = find(category, name)
+        if channel is None:
+            body = {"name": name, "type": kind, "topic": topic, "parent_id": categories[category],
+                    "permission_overwrites": rights(who, gid, me)}
+            if tags:
+                body["available_tags"] = [{"name": tag} for tag in tags]
+                body["default_reaction_emoji"] = {"emoji_name": "👍"}
+            channel = discord("POST", f"/guilds/{gid}/channels", body)
+            channels.append(channel)
+            if channel["name"] != name:
+                print(f"::notice::Discord calls {name} {channel['name']}")
+        elif channel.get("parent_id") != categories[category] or same(channel["name"]) != same(name):
+            channel.update(discord("PATCH", f"/channels/{channel['id']}",
+                                   {"name": name, "topic": topic, "parent_id": categories[category]}))
+        places[category, name] = channel["id"]
+
+    for category, rooms in ROOMS:
+        if category not in categories:
+            made = discord("POST", f"/guilds/{gid}/channels", {
+                "name": category, "type": CATEGORY,
+                "permission_overwrites": rights("team", gid, me) if category == TEAM else []})
+            categories[category] = made["id"]
+            channels.append(made)
+        for room in rooms:
+            if room[1] == TEXT:
+                place(category, *room)
+    rules, team = places[MAIN, ENGLISH.rules], places[TEAM, "team"]
+
+    # forums and announcement channels only exist on community servers
+    if "COMMUNITY" not in guild["features"]:
+        discord("PATCH", f"/guilds/{gid}", {
+            "features": [*guild["features"], "COMMUNITY"], "verification_level": max(1, guild["verification_level"]),
+            "explicit_content_filter": 2, "default_message_notifications": 1,
+            "rules_channel_id": rules, "public_updates_channel_id": team})
+    for category, rooms in ROOMS:
+        for room in rooms:
+            if room[1] != TEXT:
+                place(category, *room)
+
+    ours = {categories[c] for c, _ in ROOMS}
+    for channel in channels:
+        if channel["type"] == VOICE and channel.get("parent_id") not in ours:
+            discord("PATCH", f"/channels/{channel['id']}", {"parent_id": categories[MAIN]})
+            channel["parent_id"] = categories[MAIN]
+    channels = discord("GET", f"/guilds/{gid}/channels")
+    for channel in list(channels):
+        if (channel["type"] == CATEGORY and (channel["name"] in OLD_CATEGORIES or channel["name"].lower() in STOCK_CATEGORIES)
+                and not any(c.get("parent_id") == channel["id"] for c in channels)):
+            discord("DELETE", f"/channels/{channel['id']}")
+            channels.remove(channel)
+    now = {c["id"]: c.get("position") for c in channels}
+    order = [{"id": room, "position": i} for rooms in (
+        [categories[c] for c, _ in ROOMS], [places[c, room[0]] for c, rooms in ROOMS for room in rooms])
+        for i, room in enumerate(rooms)]
+    if any(now[o["id"]] != o["position"] for o in order):
+        discord("PATCH", f"/guilds/{gid}/channels", order)
+
+    for language in LANGUAGES:
+        channel = places[language.category, language.rules]
+        post_rules(discord, channel, me, language, {name: f"<#{places[language.category, getattr(language, name)]}>"
+                                                    for name in ("help", "bugs", "ideas")})
+    optional("spam protection", lambda: protect(discord, gid, team))
+    optional("welcome screen", lambda: discord("PATCH", f"/guilds/{gid}/welcome-screen", {
+        "enabled": True, "description": "Steam Idle Automation: help, ideas and every new version, in 17 languages.",
+        "welcome_channels": [{"channel_id": places[MAIN, name], "description": text, "emoji_name": emoji}
+                             for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), (ENGLISH.news, "What is new", "🚀"),
+                                                       ("screenshots", "Show your hours", "📸"))]}))
+    optional("choice of the language", lambda: welcome(discord, gid, places))
+    if not guild.get("icon"):
+        icon = base64.b64encode((ROOT / "assets" / "icon.png").read_bytes()).decode("ascii")
+        optional("server icon", lambda: discord("PATCH", f"/guilds/{gid}", {"icon": f"data:image/png;base64,{icon}"}))
+    invites = [i for i in discord("GET", f"/channels/{rules}/invites") if i.get("max_age") == 0]
+    code = (invites or [discord("POST", f"/channels/{rules}/invites", {"max_age": 0, "max_uses": 0})])[0]
+    print(f"Now make the bot a postman: {discord.invite(POSTMAN)}")
+    print(f"Server ready: https://discord.gg/{code['code']}")
+
+
+def welcome(discord: Discord, gid: str, places: dict) -> None:
+    """Who joins picks languages and devices; channels of other languages stay out of the way."""
+    roles = {role["name"]: role["id"] for role in discord("GET", f"/guilds/{gid}/roles")}
+    there = {prompt["title"]: prompt for prompt in discord("GET", f"/guilds/{gid}/onboarding")["prompts"]}
+
+    def prompt(number: int, title: str, kind: int, required: bool, options: list[dict]) -> dict:
+        old = there.get(title, {"id": str(number), "options": []})
+        ids = {option["title"]: option["id"] for option in old["options"]}
+        return {"id": old["id"], "title": title, "type": kind, "single_select": False, "required": required,
+                "in_onboarding": True, "options": [{**({"id": ids[o["title"]]} if o["title"] in ids else {}), **o}
+                                                   for o in options]}
+
+    languages = [{"title": language.name, "description": None, "emoji_name": language.flag,
+                  "role_ids": [roles[language.name]],
+                  # everybody sees the English ones anyway
+                  "channel_ids": [] if language is ENGLISH else [places[language.category, room[0]] for room in group(language)]}
+                 for language in LANGUAGES]
+    devices = [{"title": title, "description": text, "emoji_name": emoji, "role_ids": [roles[role]], "channel_ids": []}
+               for role, title, text, emoji in (
+                   ("Desktop", "Desktop", "Windows, macOS, Linux", "🖥️"), ("Android", "Android", None, "🤖"),
+                   ("iPhone", "iPhone", None, "🍏"), ("Tester", "Tester", "I want to try new versions first", "🧪"))]
+    discord("PUT", f"/guilds/{gid}/onboarding", {
+        "enabled": True, "mode": 1,     # the channels behind the questions count towards what Discord demands
+        "default_channel_ids": [channel for (category, _), channel in places.items() if category == MAIN],
+        "prompts": [prompt(1, "🌍 Your language?", 1, True, languages),     # a list, more than 12 do not fit as buttons
+                    prompt(2, "What do you use?", 0, False, devices)]})
+
+
+def check(discord: Discord) -> None:
+    """Changes nothing: what the server really looks like, and whether the bot still has all rights."""
+    gid = discord.guild()["id"]
+    channels = sorted(discord("GET", f"/guilds/{gid}/channels"), key=lambda c: c.get("position", 0))
+    kinds = {TEXT: "#", NEWS: "📢", FORUM: "🗂", VOICE: "🔊"}
+    for category in [c for c in channels if c["type"] == CATEGORY]:
+        rooms = [kinds.get(c["type"], "?") + c["name"] for c in channels if c.get("parent_id") == category["id"]]
+        print(f"{category['name']}: {' '.join(rooms)}")
+    names = {c["id"]: c["name"] for c in channels}
+    there = {(names.get(c.get("parent_id")), same(c["name"])) for c in channels}
+    missing = [f"{category}/{room[0]}" for category, rooms in ROOMS for room in rooms if (category, same(room[0])) not in there]
+    print(f"missing: {', '.join(missing) or 'nothing'}; channels: {len(channels)}")
+    onboarding = discord("GET", f"/guilds/{gid}/onboarding")
+    print(f"questions on joining: {'on' if onboarding['enabled'] else 'off'}, "
+          + ", ".join(f"{p['title']} ({len(p['options'])})" for p in onboarding["prompts"])
+          + f"; for everybody: {' '.join(names.get(i, i) for i in onboarding['default_channel_ids'])}")
+    mine = int(discord("GET", "/users/@me/guilds")[0]["permissions"])
+    print(f"administrator: {'yes' if mine & ADMINISTRATOR else 'no'} ({mine})")
+
+
+def post_rules(discord: Discord, channel: str, me: str, language: Language, links: dict[str, str]) -> None:
+    text = "\n".join(language.law).format(**links) + f"\nhttps://github.com/{discord.repo}/releases"
+    title = f"📜 {language.rules.capitalize()}"
+    body = {"embeds": [{"title": title, "description": text, "color": BLUE}], "allowed_mentions": {"parse": []}}
+    mine = [m for m in discord.messages(channel) if m["author"]["id"] == me and m["embeds"]]
+    if not mine:
+        discord("POST", f"/channels/{channel}/messages", body)
+    elif [(e.get("title"), e.get("description")) for e in mine[-1]["embeds"]] != [(title, text)]:
+        discord("PATCH", f"/channels/{channel}/messages/{mine[-1]['id']}", body)
+
+
+def protect(discord: Discord, gid: str, team: str) -> None:
+    """AutoMod: Discord itself blocks these, day and night."""
+    alert = [{"type": 1, "metadata": {}}, {"type": 2, "metadata": {"channel_id": team}}]
+    rules = (
+        {"name": "Spam", "trigger_type": 3},
+        {"name": "Mention spam", "trigger_type": 5, "trigger_metadata": {"mention_total_limit": 5}},
+        {"name": "Slurs and sexual content", "trigger_type": 4, "trigger_metadata": {"presets": [2, 3]}})
+    there = {rule["trigger_type"] for rule in discord("GET", f"/guilds/{gid}/auto-moderation/rules")}
+    for rule in rules:
+        if rule["trigger_type"] not in there:
+            discord("POST", f"/guilds/{gid}/auto-moderation/rules",
+                    {**rule, "event_type": 1, "enabled": True, "actions": alert})
+
+
+# ---------------------------------------------------------------- change logs
+
+def number(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
+def finished_versions(repo: str, token: str = "", send=http) -> list[str]:
+    """Versions whose release is finished (no pre-release), ascending."""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "discord-desk"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    found, page = [], 1
+    while True:
+        releases = send("GET", f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}", headers)
+        found += [r["tag_name"][1:] for r in releases
+                  if not r["draft"] and not r["prerelease"] and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
+        if len(releases) < 100:
+            return sorted(found, key=number)
+        page += 1
+
+
+@lru_cache(maxsize=None)
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def told(path: Path, version: str) -> list[str]:
+    return [line for line in section(read(path), version).splitlines() if line.startswith(("### ", "- ", "  "))]
+
+
+def unwanted(line: str) -> bool:
+    """Tests, and everything about cheats (Discord's rule 24)."""
+    return line.startswith("- **Tests:**") or "cheat" in line.lower()
+
+
+def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, str]:
+    """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
+    parts = []
+    for name, label in (("CHANGELOG.md", ""), ("CHANGELOG-Python.md", "🖥️ Desktop"), ("CHANGELOG-Mobile.md", "📱 Android + iPhone")):
+        lines, english = told(root / folder / name, version), told(root / name, version)
+        if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v0.3.9)
+            english = lines
+        lines = [line for line, original in zip(lines, english) if not unwanted(original) and not unwanted(line)]
+        if any(not line.startswith("### ") for line in lines):
+            parts.append((label, lines))
+    headline = ""
+    if parts and parts[0][1][0].startswith("### "):
+        headline = re.sub(r"^### (?:[^–]{1,20} – )?", "", parts[0][1].pop(0))
+    text = "\n\n".join("\n".join(([f"**{label}**"] if label else []) + lines) for label, lines in parts)
+    # links inside the repository
+    base = f"https://github.com/{repo}/blob/main/{folder}"
+    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", text)
+
+
+def pieces(text: str, room: int = ROOM) -> list[str]:
+    """Cut between lines so that every piece fits; a single line that is too long is cut hard."""
+    found = [""]
+    for line in text.split("\n"):
+        while len(line) > room:
+            found.append(line[:room])
+            line = line[room:]
+        if len(found[-1]) + len(line) + 1 > room:
+            found.append("")
+        found[-1] += ("\n" if found[-1] else "") + line
+    return [piece.strip("\n") for piece in found if piece.strip()]
+
+
+def embeds(version: str, folder: str, repo: str, root: Path = ROOT) -> list[dict]:
+    headline, text = news(version, folder, repo, root)
+    url = f"https://github.com/{repo}/releases/tag/v{version}"
+    title = f"v{version}" + (f" – {headline}" if headline else "")
+    if len(title) > 256:
+        title = title[:255] + "…"
+    parts = pieces(text) or [next(language.small for language in LANGUAGES if language.folder == folder)]
+    return [{"title": title if i == 0 else f"v{version} ({i + 1}/{len(parts)})", "url": url, "description": part,
+             "color": BLUE} for i, part in enumerate(parts)]
+
+
+def post_logs(discord: Discord, versions: list[str], last: int = 0, redo: bool = False, root: Path = ROOT) -> int:
+    """How many change logs were posted, in all languages. An empty channel gets the newest ``last`` (0 = all); after
+    that whatever is newer than the oldest one there. Discord limits every channel by itself, so they run side by side."""
+    gid, me = discord.guild()["id"], discord("GET", "/users/@me")["id"]
+    channels = discord("GET", f"/guilds/{gid}/channels")
+    categories = {c["id"]: c["name"] for c in channels if c["type"] == CATEGORY}
+    news_rooms = {(categories.get(c.get("parent_id")), same(c["name"])): c["id"] for c in channels if c["type"] == NEWS}
+
+    def run(language: Language) -> int:
+        channel = news_rooms.get((language.category, same(language.news)))
+        if channel is None:
+            print(f"::notice::no channel {language.news} for {language.name}, run setup first")
+            return 0
+        return post_log(discord, language, channel, me, versions, last, redo, root)
+
+    with ThreadPoolExecutor(6) as pool:
+        return sum(pool.map(run, LANGUAGES))
+
+
+def post_log(discord: Discord, language: Language, channel: str, me: str, versions: list[str], last: int, redo: bool,
+             root: Path) -> int:
+    there, seen, total, folder = set(), {}, 0, language.folder
+    for message in discord.messages(channel):
+        match = message["author"]["id"] == me and message["embeds"] and re.search(
+            r"/releases/tag/v(\d+\.\d+\.\d+)$", message["embeds"][0].get("url") or "")
+        if match and redo:
+            discord("DELETE", f"/channels/{channel}/messages/{message['id']}")
+        elif match:
+            there.add(match.group(1))
+            title = message["embeds"][0]["title"]
+            if title in seen:    # two releases finished in the same moment and both posted it: the later one goes
+                twice = seen[title]
+                optional(f"took away a second {title}", lambda: discord("DELETE", f"/channels/{channel}/messages/{twice}"))
+            seen[title] = message["id"]
+    if there:
+        oldest = min(map(number, there))
+        missing = [v for v in versions if v not in there and number(v) > oldest]
+    else:
+        missing = versions[-last:]
+    # the log of a version that is not in this checkout yet waits for the next run
+    known = "".join(read(root / folder / name) for name in ("CHANGELOG-Python.md", "CHANGELOG.md"))
+    for version in sorted(missing, key=number):
+        if f"## [{version}]" not in known:
+            print(f"::notice::{language.name}: no change log for v{version}")
+            continue
+        for embed in embeds(version, folder, discord.repo, root):
+            discord("POST", f"/channels/{channel}/messages",
+                    {"embeds": [embed], "flags": SILENT, "allowed_mentions": {"parse": []}})
+        total += 1
+        print(f"{language.name}: v{version}")
+    return total
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Looks after the project's Discord server.")
+    parser.add_argument("job", choices=("invite", "setup", "check", "changelog"))
+    parser.add_argument("--last", type=int, default=0, help="only the newest N versions if the channel is empty")
+    parser.add_argument("--wait", type=int, default=0, help="setup: minutes to wait until the bot is on the server")
+    parser.add_argument("--redo", action="store_true", help="delete the bot's change logs and post them again")
+    args = parser.parse_args(argv)
+    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    if not token:
+        print("::notice::no secret DISCORD_BOT_TOKEN, nothing to do")
+        return 0
+    discord = Discord(token, REPO)
+    if args.job == "invite":
+        print(f"Bring the bot onto the server, for setup: {discord.invite()}")
+        print(f"After setup, make it a postman: {discord.invite(POSTMAN)}")
+    elif args.job == "check":
+        check(discord)
+    elif args.job == "setup":
+        furnish(discord, max(0, args.wait))
+    else:
+        post_logs(discord, finished_versions(REPO, os.environ.get("GH_TOKEN", "")), max(0, args.last), args.redo)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())
