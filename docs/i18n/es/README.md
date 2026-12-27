@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 2.9.5 | Mensajería: los mismos ajustes en todos los dispositivos | ✅ |
 | 2.9.6 | Notificaciones: un mensaje en lugar de 29 y ajustes más ordenados | ✅ |
 | 2.9.7 | Los mismos ajustes en todos los dispositivos, no solo en la mensajería | ✅ |
+| 2.9.8 | Los ajustes del programa en el móvil | ✅ |
 
 ## Comunidad
 

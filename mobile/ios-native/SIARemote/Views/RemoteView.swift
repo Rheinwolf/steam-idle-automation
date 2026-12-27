@@ -68,7 +68,7 @@ struct RemoteView: View {
         #if DEBUG
         switch ProcessInfo.processInfo.environment["SIA_TAB"] { // for the pictures of the simulator
         case "log": tab = 2
-        case "phones", "invite": tab = 3
+        case "phones", "invite", "options", "options-run": tab = 3
         default: break
         }
         #endif

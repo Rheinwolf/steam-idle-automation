@@ -23,6 +23,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from ..i18n import Translator
 from ..engine_market_history import market_daily_ask
+from ..plain_text import title as plain_title
 from . import settings_fields as sf, settings_parts
 from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
 from .part_base import Part
@@ -49,8 +50,7 @@ class Row(QWidget):
         lay.setSpacing(12)
         words = QVBoxLayout()
         words.setSpacing(1)
-        self.name = plain(t(f.text)).rstrip(":")
-        self.name = self.name[:1].upper() + self.name[1:]
+        self.name = plain_title(t(f.text))
         self.title = BodyLabel(self.name, self)
         self.title.setWordWrap(True)
         words.addWidget(self.title)

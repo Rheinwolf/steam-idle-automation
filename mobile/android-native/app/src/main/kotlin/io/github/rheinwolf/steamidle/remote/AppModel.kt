@@ -19,6 +19,9 @@ import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.OptionHits
+import io.github.rheinwolf.steamidle.remote.core.OptionMenu
+import io.github.rheinwolf.steamidle.remote.core.OptionPage
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
@@ -66,6 +69,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -182,7 +187,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
@@ -303,6 +308,57 @@ class AppModel(
             if (openId == pc.id) message = reason(e)
         }
         loadFleet()
+    }
+
+    // ---- the settings of the program (v2.9.8) ----
+    var optionMenu by mutableStateOf<OptionMenu?>(null); private set
+    var optionPages by mutableStateOf<Map<String, OptionPage>>(emptyMap()); private set
+    var optionHits by mutableStateOf<OptionHits?>(null); private set
+    var optionError by mutableStateOf(""); private set
+    /** What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox. */
+    var setting by mutableStateOf<Map<String, Any>>(emptyMap()); private set
+    private val oneByOne = Mutex()
+    /** Changes when this phone gets other rights: then the PC shows it other settings. */
+    val rights get() = current?.phone to status?.me?.role
+
+    private suspend fun options(work: suspend (Api) -> Unit) {
+        val pc = current ?: return
+        try {
+            work(api(pc))
+            if (openId == pc.id) optionError = ""
+        } catch (e: ApiError) {
+            if (openId == pc.id) { optionError = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    suspend fun loadOptionMenu() { val id = openId; options { api -> val got = api.optionMenu(); if (openId == id) optionMenu = got } }
+    suspend fun loadOptions(key: String) { val id = openId; options { api -> val got = api.optionPage(key); if (openId == id) optionPages += key to got } }
+
+    /** An empty search shows the menu again. */
+    suspend fun findOptions(words: String) {
+        val id = openId
+        if (words.isBlank()) { optionHits = null; optionError = ""; return }
+        options { api -> val got = api.findOptions(words.trim()); if (openId == id) optionHits = got }
+    }
+
+    /** Changes one setting on the PC. Returns the question that the PC wants answered first, or an empty text. */
+    suspend fun setOption(key: String, value: Any, sure: Boolean = false): String {
+        val pc = current ?: return ""
+        setting += key to value
+        try {
+            return oneByOne.withLock {
+                val got = api(pc).setOption(key, value, sure)
+                if (openId != pc.id) return@withLock ""
+                got.page?.let { page -> optionPages += page.key to page; optionHits = optionHits?.with(page) }
+                if (got.message.isNotEmpty()) message = got.message
+                got.ask
+            }
+        } catch (e: ApiError) {
+            if (openId == pc.id) { message = reason(e); if (e is SignedOut) failed(e) }
+            return ""
+        } finally {
+            if (openId == pc.id && setting[key] === value) setting -= key
+        }
     }
 
     suspend fun loadDetails() { 

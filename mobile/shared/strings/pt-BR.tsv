@@ -685,6 +685,26 @@ tw_fixed_wait	aguardando a Steam
 tw_unknown	Não dá para verificar, a Steam não informa números: %s
 tw_wait_hint	A Steam atualiza com atraso e aos saltos. Por isso o alarme só vem após %s sem um novo minuto.
 tw_check	Verificar agora
+pcset_title	Configurações do programa
+pcset_sub	Mude daqui as configurações do programa no PC
+pcset_search	Buscar configurações
+pcset_none	Nenhuma configuração encontrada.
+pcset_only_pc	Só muda no PC
+pcset_only_admin	Só celulares admin podem mudar isto
+pcset_look	Este celular só pode ver aqui. Os direitos dele são definidos no PC ou por um celular admin.
+pcset_hidden	Páginas só para celulares admin: %1$s
+pcset_rest	Tabelas, logins e botões desta página ainda estão só no PC.
+pcset_long	Longo demais para o celular, mude no PC
+pcset_set	Salvo
+pcset_unset	Vazio
+pcset_default	Recomendado: %1$s
+pcset_back	Usar o recomendado
+pcset_more	Avançado
+pcset_old	Para isso o PC precisa da versão 2.9.8 ou mais nova.
+pcset_range	De %1$s a %2$s
+pcset_save	Salvar
+pcset_sure	Mudar
+pcset_many	Há mais. Acrescente uma palavra à busca.
 fleet_role_read	Só ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

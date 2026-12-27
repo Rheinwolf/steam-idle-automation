@@ -57,6 +57,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/net` (2.8.5) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
 | GET · POST | `/api/v1/phones` (2.5.7) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
+| GET · POST | `/api/v1/settings` (2.9.8) | ✔ | read, search and change the settings of the program (see below) |
 | GET · POST | `/api/v1/chat/…` (2.5.8) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
@@ -470,6 +471,31 @@ everybody else gets the usual `401`. It should say so kindly, stop asking and of
 `{"ok": false, "error": "<text>", "role": "read", "denied": "only_read"}`. Other errors carry a `code`: `invalid`, `unknown`
 (`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute), `invite` (`410`, the invitation
 is used up, expired or was replaced by a new one).
+
+## Settings of the program (2.9.8)
+
+Announced as `settings` in `capabilities`, only on an encrypted line. The PC describes its settings completely, in the language
+the phone asks for (`lang`), so the app only draws them and a new setting needs no new app. `me.settings` in the status says
+whether this phone may change them. That takes the right `control` while `remote_control_settings` is on, otherwise `admin`.
+
+| Question | Answer |
+|---|---|
+| `GET /settings?lang=de` | `{"ok", "change", "admin", "hidden", "areas": [{"title", "groups": [{"key", "title"}]}]}`; `hidden` counts the pages only admin phones see |
+| `GET /settings?group=run&lang=de` | `{"ok", "key", "title", "hint", "change", "sections": [{"title", "hint", "advanced", "items"}], "rest"}`; `rest`: the window has tables, sign-ins or buttons there as well |
+| `GET /settings?q=words&lang=de` | `{"ok", "found": [{"key", "title", "items"}], "more"}` |
+
+```jsonc
+{"key": "tripwire_minutes", "kind": "number", "name": "…", "hint": "…", "lock": "", "on": true,
+ "value": 60, "default": 120, "default_text": "120", "low": 30, "high": 1440, "step": 1, "digits": 0}
+```
+
+- `kind`: `switch`, `number`, `choice` and `multi` (with `choices: [{"v", "text"}]`), `text`, `ids` and `words` (one string),
+  `secret` (only `set: true/false`, never the value) and `note` (`text`, `warn`). Show an unknown kind, but do not let it be changed.
+- `lock`: why it cannot be changed from here, `pc`, `admin`, `look` or `long`; empty when it can. `on: false`: another setting makes it do nothing.
+
+**Change one:** `POST /settings {"key", "value", "lang"}` answers with the page as it is now, sometimes with a `message`. If the
+PC wants to be sure first, it answers `{"ok": true, "ask": "question"}` and nothing has changed: ask the person, then send the same with `"sure": true`.
+Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` and `no_settings` (403), `unknown` (404), `only_pc` and `busy` (409).
 
 ## Messenger (2.5.8)
 

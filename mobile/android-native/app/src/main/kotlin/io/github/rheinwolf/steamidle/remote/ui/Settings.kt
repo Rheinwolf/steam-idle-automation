@@ -190,6 +190,8 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         if (st != null && m.can("set_playtime_slots")) item {
             Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
         }
+        if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
+        else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }
         item { Notify(m, pc) }
         st?.me?.let { me ->
             item {

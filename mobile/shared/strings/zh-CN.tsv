@@ -685,6 +685,26 @@ tw_fixed_wait	正在等待 Steam
 tw_unknown	无法检查，Steam 未提供数字：%s
 tw_wait_hint	Steam 的更新有延迟且成批出现，因此只有在 %s 没有新增分钟后才会报警。
 tw_check	立即检查
+pcset_title	程序设置
+pcset_sub	在这里更改电脑程序的设置
+pcset_search	搜索设置
+pcset_none	未找到设置。
+pcset_only_pc	只能在电脑上更改
+pcset_only_admin	只有管理员手机可以更改
+pcset_look	这部手机在此只能查看。其权限在电脑上或由管理员手机设置。
+pcset_hidden	仅限管理员手机的页面：%1$s
+pcset_rest	此页面的表格、登录和按钮目前仅在电脑上提供。
+pcset_long	对手机来说太长，请在电脑上更改
+pcset_set	已保存
+pcset_unset	空
+pcset_default	推荐：%1$s
+pcset_back	使用推荐值
+pcset_more	高级
+pcset_old	电脑需要 2.9.8 或更高版本。
+pcset_range	%1$s 到 %2$s
+pcset_save	保存
+pcset_sure	更改
+pcset_many	还有更多，请在搜索中再加一个词。
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员

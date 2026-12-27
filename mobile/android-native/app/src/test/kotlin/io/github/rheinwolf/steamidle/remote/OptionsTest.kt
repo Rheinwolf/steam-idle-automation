@@ -1,0 +1,120 @@
+package io.github.rheinwolf.steamidle.remote
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.Density
+import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.Option
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.OptionGroupPage
+import io.github.rheinwolf.steamidle.remote.ui.OptionMenuPage
+import io.github.rheinwolf.steamidle.remote.ui.Page
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeNotNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+import java.util.Locale
+
+/** The settings of the program (v2.9.8) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w360dp-h30000dp-420dpi")
+class OptionsTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    @get:Rule val temp = TemporaryFolder()
+
+    /** The network needs real time, and what it brings arrives on the main thread. */
+    private fun wait(done: () -> Boolean) {
+        val end = System.currentTimeMillis() + 15_000
+        while (!done()) { check(System.currentTimeMillis() < end) { "nothing came" }; Thread.sleep(20); ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(100) }
+        draw()
+    }
+
+    private fun draw() = repeat(4) { ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(200) }
+
+    private fun model(): AppModel {
+        val at = System.getenv("SIA_FAKE_PC_ADMIN")
+        assumeNotNull(at)
+        rule.mainClock.autoAdvance = false // the sign for loading never stands still
+        val (host, port) = at.split(':')
+        val pc = Pc("a", host, port.toInt(), "TESTTEST", fp = runBlocking { Api.probe(host, port.toInt()) }, secret = "test-pair-secret")
+        val m = AppModel(store(temp.root).apply { change { listOf(pc) } })
+        wait { m.loaded }
+        m.open("a")
+        wait { m.current?.phone?.isNotEmpty() == true } // the phone has introduced itself, and every new phone is an admin there
+        return m
+    }
+
+    /** Long names and long values of every page must stay readable: large writing, in languages with long words and without spaces. */
+    @Test fun everyPageIsReadable() {
+        val m = model()
+        val bad = ArrayList<String>()
+        var now by mutableStateOf("")
+        Texts.load(rule.activity, Locale.ENGLISH)
+        rule.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.3f)) { AppTheme(false) { key(now) { if (now.isNotEmpty()) OptionGroupPage(m, now.substringAfter(' '), PaddingValues()) } } }
+        }
+        for (language in listOf("de", "ru", "ja", "ar")) {
+            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)) }
+            runBlocking { m.loadOptionMenu() }
+            for ((group, _) in m.optionMenu!!.areas.flatMap { it.second }) {
+                runBlocking { m.loadOptions(group) }
+                rule.runOnIdle { now = "$language $group" }
+                draw()
+                if (m.optionPages.getValue(group).sections.any { it.advanced }) rule.onNodeWithText(t("pcset_more")).performClick().also { draw() }
+                rule.crushed().mapTo(bad) { "$language $group: $it" }
+            }
+        }
+        assertEquals(emptyList<String>(), bad.distinct())
+    }
+
+    /** From the menu over the search to a changed value: a switch, a number that is too large, and the question of the PC. */
+    @Test fun searchAndChange() {
+        val m = model()
+        Texts.load(rule.activity, Locale.ENGLISH)
+        fun now(key: String) = m.optionPages.values.flatMap { it.sections }.flatMap { it.options }.firstOrNull { it.key == key }?.value
+        fun shows(text: String) = wait { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        var opened: Page? = null
+        rule.setContent { AppTheme(false) { OptionMenuPage(m, PaddingValues()) { opened = it } } }
+        wait { m.optionMenu != null }
+        val (first, name) = m.optionMenu!!.areas.first().second.first()
+        rule.onAllNodesWithText(name).onFirst().performClick()
+        assertEquals(Page.OptionGroup(first, name), opened)
+
+        val slots = runBlocking { m.loadOptions("run"); m.optionPages.getValue("run") }.sections.flatMap { it.options }.single { it.key == "max_parallel" }
+        rule.onNode(hasSetTextAction()).performTextReplacement(slots.name)
+        shows(slots.name)
+        wait { m.optionHits != null }
+        rule.onAllNodesWithText(slots.name)[1].performClick() // the first one is in the search field
+        draw()
+        rule.onNodeWithText(t("pcset_range", "1", "${slots.high.toInt()}")).assertExists()
+        rule.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performTextReplacement("5")
+        rule.onNodeWithText(t("pcset_save")).performClick()
+        wait { Option.same(now("max_parallel"), 5) }
+        assertEquals(5.0, (m.optionHits!!.pages.flatMap { it.third }.single { it.key == "max_parallel" }.value as Number).toDouble(), 0.0)
+    }
+}

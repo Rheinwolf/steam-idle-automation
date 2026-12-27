@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -88,11 +89,11 @@ class RowsScope {
     }
 
     /** One of several values; a tap opens the menu. */
-    fun <T> choice(title: String, value: T, all: List<Pair<T, String>>, set: (T) -> Unit) {
+    fun <T> choice(title: String, value: T, all: List<Pair<T, String>>, sub: String = "", set: (T) -> Unit) {
         rows += { s ->
             var open by remember { mutableStateOf(false) }
             SegmentedListItem(
-                onClick = { open = true }, shapes = s, colors = colors,
+                onClick = { open = true }, shapes = s, colors = colors, supportingContent = words(sub),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Beside({ Text(title) }, Modifier.weight(1f)) {
@@ -106,6 +107,18 @@ class RowsScope {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    /** A value that a tap opens for editing. */
+    fun value(title: String, value: String, sub: String = "", act: () -> Unit) {
+        rows += { s ->
+            SegmentedListItem(onClick = act, shapes = s, colors = colors, supportingContent = words(sub)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Beside({ Text(title) }, Modifier.weight(1f)) { Text(value, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary) }
+                    Sym(R.drawable.ic_edit, Modifier.padding(start = 8.dp).size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

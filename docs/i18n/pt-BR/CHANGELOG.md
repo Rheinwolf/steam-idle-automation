@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Novo – As configurações do programa no celular
+- **Quase todo botão, número e opção do programa do PC agora está no celular:** em *Configurações → Configurações do programa*, com as mesmas páginas da janela. O que você muda vale na hora no PC, em casa e fora.
+- **Buscar em vez de rolar:** uma busca passa por todas as páginas. Cada configuração diz o que faz e o que é recomendado, e um toque traz a recomendação de volta.
+- **Você decide quem pode:** celulares somente leitura apenas olham. *Celulares com “Controlar” podem mudar as configurações do programa* pode ser desligado. As páginas de acesso, logins e outros serviços sempre precisam de um celular admin.
+- **Ainda só no PC:** tabelas, logins, botões, o visual e algumas coisas que poderiam trancar você do lado de fora. Senhas e chaves nunca viajam, o celular só vê se há uma guardada. O resto vem aos poucos.
+
 ## [2.9.7] – 2026-12-27
 
 ### Novo – As mesmas configurações em todos os aparelhos, não só no mensageiro

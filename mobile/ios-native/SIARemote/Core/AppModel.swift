@@ -158,7 +158,7 @@ final class AppModel {
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
-        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -238,6 +238,71 @@ final class AppModel {
     }
 
     func endInvite() async { await inviting { try await $0.manage("invite_end") } }
+
+    // MARK: - the settings of the program (v2.9.8)
+
+    var optionMenu: OptionMenu?
+    var optionPages: [String: OptionPage] = [:]
+    var optionHits: OptionHits?
+    var optionError = ""
+    /// What is on its way to the PC: shown at once, because the answer takes a moment through the mailbox.
+    var setting: [String: OptionValue] = [:]
+    /// The change before this one: they go out one after another, so that an older answer never comes last.
+    @ObservationIgnored private var lastChange: Task<Void, Never>?
+    /// Changes when this phone gets other rights: then the PC shows it other settings.
+    var rights: String { "\(openId ?? "") \(status?.me?.id ?? "") \(status?.me?.role ?? "")" }
+
+    private func options(_ work: (API) async throws -> Void) async {
+        guard let pc = current else { return }
+        do {
+            try await work(api(pc))
+            if openId == pc.id { optionError = "" }
+        } catch {
+            guard openId == pc.id, !Task.isCancelled else { return }
+            optionError = Self.reason(error)
+            if case ApiError.signedOut = error { out() }
+        }
+    }
+
+    func loadOptionMenu() async { let id = openId; await options { let got = try await $0.optionMenu(); if openId == id { optionMenu = got } } }
+    func loadOptions(_ key: String) async { let id = openId; await options { let got = try await $0.optionPage(key); if openId == id { optionPages[key] = got } } }
+
+    /// An empty search shows the menu again.
+    func findOptions(_ words: String) async {
+        let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
+        if words.isEmpty { optionHits = nil; optionError = ""; return }
+        await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
+    }
+
+    /// Changes one setting on the PC. `ask` is a question that the PC wants answered first, `say` something for the person.
+    func setOption(_ key: String, _ value: OptionValue, sure: Bool = false) async -> (ask: String, say: String) {
+        guard let pc = current else { return ("", "") }
+        setting[key] = value
+        let before = lastChange
+        let work = Task { () -> (ask: String, say: String) in
+            await before?.value
+            do {
+                let j = try await api(pc).setOption(key, value, sure: sure)
+                guard openId == pc.id else { return ("", "") }
+                if j["sections"] != nil {
+                    let page = OptionPage(j)
+                    optionPages[page.key] = page
+                    optionHits?.take(page)
+                    Haptics.success(prefs)
+                }
+                return (J.s(j["ask"]), J.s(j["message"]))
+            } catch {
+                guard openId == pc.id else { return ("", "") }
+                Haptics.error(prefs)
+                if case ApiError.signedOut = error { out() }
+                return ("", Self.reason(error))
+            }
+        }
+        lastChange = Task { _ = await work.value }
+        let answer = await work.value
+        if openId == pc.id && setting[key] == value { setting[key] = nil }
+        return answer
+    }
 
     private func inviting(_ work: (API) async throws -> Void) async {
         guard let pc = current else { return }

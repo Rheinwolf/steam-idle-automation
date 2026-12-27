@@ -685,6 +685,26 @@ tw_fixed_wait	esperando a Steam
 tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
 tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
 tw_check	Comprobar ahora
+pcset_title	Ajustes del programa
+pcset_sub	Cambia desde aquí los ajustes del programa del PC
+pcset_search	Buscar ajustes
+pcset_none	No se encontró ningún ajuste.
+pcset_only_pc	Solo se cambia en el PC
+pcset_only_admin	Solo los móviles administradores pueden cambiarlo
+pcset_look	Este móvil solo puede mirar aquí. Sus permisos se fijan en el PC o desde un móvil administrador.
+pcset_hidden	Páginas solo para móviles administradores: %1$s
+pcset_rest	Las tablas, inicios de sesión y botones de esta página aún están solo en el PC.
+pcset_long	Demasiado largo para el móvil, cámbialo en el PC
+pcset_set	Guardado
+pcset_unset	Vacío
+pcset_default	Recomendado: %1$s
+pcset_back	Usar lo recomendado
+pcset_more	Avanzado
+pcset_old	Para esto el PC necesita la versión 2.9.8 o posterior.
+pcset_range	De %1$s a %2$s
+pcset_save	Guardar
+pcset_sure	Cambiar
+pcset_many	Hay más. Añade una palabra a la búsqueda.
 fleet_role_read	Solo ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

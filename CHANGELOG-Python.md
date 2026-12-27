@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.9.8] – 2026-12-27
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
+
 ## [2.9.7] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -1108,6 +1108,7 @@ GROUPS: tuple[Group, ...] = (
         Section("rl_sec_rights", items=(
             choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
             switch("remote_control_login", "ph_control_login"),
+            switch("remote_control_settings", "ph_control_settings", "ph_control_settings_hint"),
             switch("remote_read_log", "ph_read_log"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),

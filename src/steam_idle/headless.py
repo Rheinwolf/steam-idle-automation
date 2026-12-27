@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -1616,6 +1616,35 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_road(self, phone: str) -> str:
         return self.phone_relay.road(phone)
+
+    # v2.9.8: the settings of the program on the phone. Any thread: they are only read, a change is waited for.
+    def remote_settings(self, language: str) -> remote_settings.Desk:
+        return remote_settings.Desk(self.settings, language, store=self.remote_set, playing=self.playtime_running,
+                                    log=self.log, log_language=self.t.language)
+
+    def playtime_running(self) -> bool:
+        """A real playtime run (not the two-minute test) that a new target would change."""
+        runner = self.runners.get(PLAYTIME)
+        return runner is not None and runner.is_alive() and not runner.fixed_seconds and runner is not self.boom
+
+    def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
+        """A phone has changed this setting: save it and wait until it counts."""
+        done = threading.Event()
+
+        def work() -> None:
+            try:
+                self._take_setting(key, value)
+            finally:
+                done.set()
+
+        self.post(work)
+        if not done.wait(patience):
+            raise TimeoutError("the app is busy, try again")
+
+    def _take_setting(self, key: str, value: Any) -> None:
+        self.options.overrides.pop(key, None)       # asked for by hand, so it beats what this run was started with
+        self._store(**{key: value, **({"update_auto_download": value != "off"} if key == "update_mode" else {})})
+        self.reload_settings()
 
     def remote_action(self, action: str, body: dict) -> dict:
         t = self.t

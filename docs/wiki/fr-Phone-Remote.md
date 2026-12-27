@@ -168,6 +168,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
 - **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
 
+## Les réglages du programme sur le téléphone (2.9.8)
+
+- **Presque chaque interrupteur, nombre et choix du programme PC est maintenant sur le téléphone :** sous *Réglages → Réglages du programme*, avec les mêmes pages que dans la fenêtre. Ce que vous changez s'applique aussitôt sur le PC, à la maison comme en déplacement.
+- **Chercher au lieu de faire défiler :** une recherche parcourt toutes les pages. Chaque réglage dit ce qu'il fait et ce qui est recommandé, et une touche rétablit la recommandation.
+- **Vous décidez qui a le droit :** les téléphones en lecture seule ne font que regarder. *Les téléphones avec « Commande » peuvent modifier les réglages du programme* peut être désactivé. Les pages sur l'accès, les connexions et les autres services exigent toujours un téléphone admin.
+- **Encore réservé au PC :** les tableaux, les connexions, les boutons, l'apparence et quelques points qui pourraient vous bloquer l'accès. Les mots de passe et les clés ne voyagent jamais, le téléphone voit seulement s'il y en a un. La suite viendra peu à peu.
+
 ## Nom de cet appareil (2.7.3)
 
 - **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.

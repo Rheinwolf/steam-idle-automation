@@ -168,6 +168,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
 - **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
 
+## Le impostazioni del programma sul telefono (2.9.8)
+
+- **Quasi ogni interruttore, numero e scelta del programma per PC è ora sul telefono:** in *Impostazioni → Impostazioni del programma*, con le stesse pagine della finestra. Ciò che cambi vale subito sul PC, a casa e fuori.
+- **Cercare invece di scorrere:** una ricerca passa per tutte le pagine. Ogni impostazione dice cosa fa e cosa è consigliato, e un tocco ripristina il valore consigliato.
+- **Decidi tu chi può:** i telefoni in sola lettura guardano soltanto. *I telefoni con «Controllo» possono cambiare le impostazioni del programma* si può disattivare. Le pagine su accesso, login e altri servizi richiedono sempre un telefono admin.
+- **Ancora solo sul PC:** tabelle, login, pulsanti, l'aspetto e alcune cose che potrebbero chiuderti fuori. Password e chiavi non viaggiano mai, il telefono vede solo se ce n'è una salvata. Il resto arriverà poco a poco.
+
 ## Nome di questo dispositivo (2.7.3)
 
 - **Basta con l'«iPhone» senza nome:** il PC ora mostra da solo il modello esatto, per esempio «iPhone 17 Pro». I telefoni già associati lo comunicano al prossimo contatto con il PC, senza associarli di nuovo.

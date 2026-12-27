@@ -168,6 +168,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
 - **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
 
+## Los ajustes del programa en el móvil (2.9.8)
+
+- **Casi todos los interruptores, números y opciones del programa del PC están ahora en el móvil:** en *Ajustes → Ajustes del programa*, con las mismas páginas que en la ventana. Lo que cambias se aplica al momento en el PC, en casa y fuera.
+- **Buscar en vez de desplazarse:** una búsqueda recorre todas las páginas. Cada ajuste dice qué hace y qué se recomienda, y un toque recupera la recomendación.
+- **Tú decides quién puede:** los móviles de solo lectura solo miran. *Los móviles con «Controlar» pueden cambiar los ajustes del programa* se puede desactivar. Las páginas sobre acceso, inicios de sesión y otros servicios siempre necesitan un móvil administrador.
+- **Todavía solo en el PC:** tablas, inicios de sesión, botones, el diseño y algunas cosas que podrían dejarte fuera. Las contraseñas y claves nunca viajan, el móvil solo ve si hay una guardada. El resto llegará poco a poco.
+
 ## Nombre de este dispositivo (2.7.3)
 
 - **Se acabó el «iPhone» sin nombre:** el PC muestra ahora por sí solo el modelo exacto, por ejemplo «iPhone 17 Pro». Los móviles ya vinculados lo comunican la próxima vez que contacten con el PC, sin volver a vincular.

@@ -685,6 +685,26 @@ tw_fixed_wait	Steam 대기 중
 tw_unknown	확인 불가, Steam이 숫자를 제공하지 않음: %s
 tw_wait_hint	Steam은 늦게 한꺼번에 보고합니다. 그래서 %s 동안 새로운 분이 없을 때만 알립니다.
 tw_check	지금 확인
+pcset_title	프로그램 설정
+pcset_sub	PC 프로그램의 설정을 여기서 변경
+pcset_search	설정 검색
+pcset_none	설정을 찾을 수 없습니다.
+pcset_only_pc	PC에서만 변경 가능
+pcset_only_admin	관리자 휴대폰만 바꿀 수 있음
+pcset_look	이 휴대폰은 여기서 보기만 할 수 있습니다. 권한은 PC나 관리자 휴대폰에서 정합니다.
+pcset_hidden	관리자 휴대폰 전용 페이지: %1$s
+pcset_rest	이 페이지의 표, 로그인, 버튼은 아직 PC에만 있습니다.
+pcset_long	휴대폰에는 너무 깁니다. PC에서 바꾸세요
+pcset_set	저장됨
+pcset_unset	비어 있음
+pcset_default	권장: %1$s
+pcset_back	권장값 사용
+pcset_more	고급
+pcset_old	PC에 버전 2.9.8 이상이 필요합니다.
+pcset_range	%1$s~%2$s
+pcset_save	저장
+pcset_sure	변경
+pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자

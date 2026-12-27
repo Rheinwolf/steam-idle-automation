@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_tls
+from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls
 from . import phones as ph
 
 API_VERSION = 1
@@ -202,11 +202,11 @@ def app_label() -> str:
     return f"{APP_NAME} ({system})" if system else APP_NAME
 
 
-def ping_info(app_kind: str, version: str, tls: bool = False, phones: bool = False, chat: bool = False) -> dict:
+def ping_info(app_kind: str, version: str, tls: bool = False, phones: bool = False, chat: bool = False, settings: bool = False) -> dict:
     """Unauthenticated hello: lets a client recognise the PC before pairing.
     ``time`` lets a phone correct its clock for the one-time codes."""
     caps = list(CAPABILITIES) + (["tls"] if tls else []) + (["phones"] if tls and phones else []) \
-        + (["chat"] if tls and phones and chat else [])
+        + (["chat"] if tls and phones and chat else []) + (["settings"] if tls and settings else [])
     return {"app": app_kind, "version": version, "api": API_VERSION, "name": socket.gethostname(),
             "tls": tls, "capabilities": caps, "time": int(time.time())}
 
@@ -548,6 +548,9 @@ class RemoteServer:
     def may_login(self, who: ph.Who) -> bool:
         return ph.may(who.role, ph.CONTROL if self._option("remote_control_login") else ph.ADMIN)
 
+    def may_set(self, who: ph.Who) -> bool:
+        return ph.may(who.role, ph.CONTROL if self._option("remote_control_settings") else ph.ADMIN)
+
     def may_log(self, who: ph.Who) -> bool:
         return ph.may(who.role, ph.CONTROL) or self._option("remote_read_log")
 
@@ -555,7 +558,7 @@ class RemoteServer:
         """What this phone may do, so the app can show only that. ``road`` changes with its key to the mailbox."""
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
-                "road": road(who.id) if road is not None else ""}
+                "settings": self.may_set(who),                 "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -683,7 +686,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     self._send(204, b"", "text/plain")
                 elif method == "GET" and path == "/api/v1/ping":
                     self._json(200, ping_info(server.app_kind, server.version, server.encrypted,
-                                              server.phones is not None, server.chat_on()))
+                                              server.phones is not None, server.chat_on(),
+                                              hasattr(server.bridge, "remote_settings")))
                 elif method == "GET" and path == "/api/v1/cert":
                     # No code needed: the phone checks the proof before it sends its code.
                     phone = (parse_qs(url.query).get("phone") or [""])[0]
@@ -769,6 +773,30 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             except ph.PhoneError as exc:
                 self._json(exc.status, {"ok": False, "error": server.say("ph_err_" + exc.code, exc.code), "code": exc.code})
 
+        def _settings(self, method: str, query: dict, who: ph.Who, way: str) -> None:
+            """v2.9.8: the settings of the program, described by ``remote_settings``."""
+            length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
+            if not 0 <= length <= remote_settings.BODY_MAX:
+                if 0 < length <= 4 * remote_settings.BODY_MAX:
+                    self.rfile.read(length)     # else the phone may see a broken line instead of the answer
+                self.ends = True
+                self._json(413, {"error": "too large"})
+                return
+            body = self._body(length) if method == "POST" else None
+            if not server.encrypted:
+                self._json(403, {"ok": False, "error": "encrypted line only", "denied": "settings"})
+                return
+            lang, group, words = ((query.get(k) or [""])[0] for k in ("lang", "group", "q"))
+            if way and not server._option("remote_relay_admin"):
+                who = who._replace(role=min(who.role, ph.CONTROL, key=ph.ROLES.index))     # no admin on the road
+            asker = remote_settings.Asker(who.role, server.may_set(who), who.name)
+            try:
+                desk = server.bridge.remote_settings(str(body.get("lang") or "") if body is not None else lang)
+                self._json(200, desk.answer(group, words, asker) if body is None else desk.change(body, asker))
+            except remote_settings.Refused as exc:
+                self._json(exc.status, {"ok": False, "error": str(exc), "code": exc.code,
+                                        **({"role": who.role, "denied": exc.code} if exc.status == 403 else {})})
+
         def _chat(self, method: str, what: str, who: ph.Who) -> None:
             """v2.5.8: sealed letters. Who may write is decided by the post office (``chat_post``)."""
             length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
@@ -803,6 +831,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 return
             if endpoint.startswith(CHAT) and hasattr(bridge, "remote_chat"):
                 self._chat(method, endpoint[len(CHAT):], who)
+                return
+            if endpoint == "settings" and method in ("GET", "POST") and hasattr(bridge, "remote_settings"):
+                self._settings(method, query, who, way)      # checks the rights of every single option
                 return
             if method == "POST" and endpoint not in READ_POSTS and not ph.may(who.role, ph.CONTROL):
                 self._denied(who, "ph_only_read", "this phone may only look")
@@ -996,6 +1027,9 @@ class UiThreadBridge:
 
     def remote_road(self, phone: str) -> str:
         return self.inner.remote_road(phone)  # type: ignore[attr-defined]    # only reads
+
+    def remote_settings(self, language: str) -> "remote_settings.Desk":
+        return self.inner.remote_settings(language)  # type: ignore[attr-defined]    # only reads; a change waits by itself
 
     def remote_chat_on(self) -> bool:
         on = getattr(self.inner, "remote_chat_on", None)

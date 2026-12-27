@@ -685,6 +685,26 @@ tw_fixed_wait	正在等待 Steam
 tw_unknown	無法檢查，Steam 未提供數字：%s
 tw_wait_hint	Steam 的更新有延遲且成批出現，因此只有在 %s 沒有新增分鐘後才會示警。
 tw_check	立即檢查
+pcset_title	程式設定
+pcset_sub	在這裡更改電腦程式的設定
+pcset_search	搜尋設定
+pcset_none	找不到設定。
+pcset_only_pc	只能在電腦上更改
+pcset_only_admin	只有管理員手機可以更改
+pcset_look	這支手機在此只能檢視。其權限在電腦上或由管理員手機設定。
+pcset_hidden	僅限管理員手機的頁面：%1$s
+pcset_rest	此頁面的表格、登入和按鈕目前僅在電腦上提供。
+pcset_long	對手機來說太長，請在電腦上更改
+pcset_set	已儲存
+pcset_unset	空白
+pcset_default	建議：%1$s
+pcset_back	使用建議值
+pcset_more	進階
+pcset_old	電腦需要 2.9.8 或更新版本。
+pcset_range	%1$s 到 %2$s
+pcset_save	儲存
+pcset_sure	更改
+pcset_many	還有更多，請在搜尋中再加一個詞。
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員

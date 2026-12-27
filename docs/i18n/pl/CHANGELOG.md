@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Nowość – Ustawienia programu na telefonie
+- **Prawie każdy przełącznik, liczba i wybór z programu na PC jest teraz na telefonie:** w *Ustawienia → Ustawienia programu*, z tymi samymi stronami co w oknie. Zmiana od razu działa na komputerze, w domu i poza nim.
+- **Szukaj zamiast przewijać:** jedno wyszukiwanie obejmuje wszystkie strony. Każde ustawienie mówi, co robi i co jest zalecane, a jedno dotknięcie przywraca zalecenie.
+- **Ty decydujesz, kto może:** telefony tylko do odczytu jedynie patrzą. *Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu* można wyłączyć. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora.
+- **Na razie tylko na PC:** tabele, logowanie, przyciski, wygląd i kilka rzeczy, którymi można odciąć sobie dostęp. Hasła i klucze nigdy nie podróżują, telefon widzi tylko, czy jakiś jest zapisany. Reszta będzie dochodzić stopniowo.
+
 ## [2.9.7] – 2026-12-27
 
 ### Nowość – Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze

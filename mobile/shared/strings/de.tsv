@@ -685,6 +685,26 @@ tw_fixed_wait	wartet auf Steam
 tw_unknown	Nicht prüfbar, Steam nennt keine Zahl: %s
 tw_wait_hint	Steam meldet verspätet und in Schüben. Darum kommt ein Alarm erst nach %s ohne neue Minute.
 tw_check	Jetzt prüfen
+pcset_title	Einstellungen des Programms
+pcset_sub	Die Einstellungen des PC-Programms von hier aus ändern
+pcset_search	Einstellungen durchsuchen
+pcset_none	Keine Einstellung gefunden.
+pcset_only_pc	Nur am PC änderbar
+pcset_only_admin	Nur Admin-Handys dürfen das ändern
+pcset_look	Dieses Handy darf hier nur lesen. Seine Rechte legt der PC oder ein Admin-Handy fest.
+pcset_hidden	Seiten nur für Admin-Handys: %1$s
+pcset_rest	Tabellen, Anmeldungen und Knöpfe dieser Seite gibt es noch nur am PC.
+pcset_long	Zu lang fürs Handy, bitte am PC ändern
+pcset_set	Hinterlegt
+pcset_unset	Leer
+pcset_default	Empfohlen: %1$s
+pcset_back	Empfehlung nehmen
+pcset_more	Erweitert
+pcset_old	Dafür braucht der PC Version 2.9.8 oder neuer.
+pcset_range	Von %1$s bis %2$s
+pcset_save	Speichern
+pcset_sure	Ändern
+pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin

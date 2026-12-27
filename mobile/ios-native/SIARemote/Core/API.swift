@@ -239,6 +239,20 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
+    // MARK: - the settings of the program (v2.9.8), in the language of this phone
+
+    private func options(_ name: String = "", _ value: String = "") async throws -> JSON {
+        let more = name.isEmpty ? "" : "&\(name)=\(value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")"
+        return try await call("GET", "settings?lang=\(L10n.language)\(more)")
+    }
+    func optionMenu() async throws -> OptionMenu { OptionMenu(try await options()) }
+    func optionPage(_ key: String) async throws -> OptionPage { OptionPage(try await options("group", key)) }
+    func findOptions(_ words: String) async throws -> OptionHits { OptionHits(try await options("q", words)) }
+    /// The page as it is after the change, or the question that the PC wants answered first (`ask`).
+    func setOption(_ key: String, _ value: OptionValue, sure: Bool) async throws -> JSON {
+        try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure])
+    }
+
     /// The post office of the messenger (v2.5.8); what goes through is sealed already.
     func chat(_ method: String, _ what: String, _ body: JSON? = nil) async throws -> JSON { try await call(method, "chat/\(what)", body: body) }
 

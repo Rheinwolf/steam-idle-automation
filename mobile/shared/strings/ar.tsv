@@ -685,6 +685,26 @@ tw_fixed_wait	بانتظار Steam
 tw_unknown	لا يمكن الفحص، لا يعطي Steam رقمًا: %s
 tw_wait_hint	يحدّث Steam متأخرًا وعلى دفعات. لذلك لا يأتي الإنذار إلا بعد %s دون دقيقة جديدة.
 tw_check	افحص الآن
+pcset_title	إعدادات البرنامج
+pcset_sub	غيّر إعدادات برنامج الكمبيوتر من هنا
+pcset_search	البحث في الإعدادات
+pcset_none	لم يُعثر على إعداد.
+pcset_only_pc	يتغير على الكمبيوتر فقط
+pcset_only_admin	لا يغيّره إلا هاتف مدير
+pcset_look	يمكن لهذا الهاتف العرض فقط هنا. تُضبط صلاحياته على الكمبيوتر أو من هاتف مدير.
+pcset_hidden	صفحات لهواتف المدير فقط: %1$s
+pcset_rest	الجداول وتسجيلات الدخول والأزرار في هذه الصفحة ما زالت على الكمبيوتر فقط.
+pcset_long	طويل جدًا للهاتف، غيّره على الكمبيوتر
+pcset_set	محفوظ
+pcset_unset	فارغ
+pcset_default	الموصى به: %1$s
+pcset_back	استخدام الموصى به
+pcset_more	متقدم
+pcset_old	يحتاج الكمبيوتر إلى الإصدار 2.9.8 أو أحدث.
+pcset_range	من %1$s إلى %2$s
+pcset_save	حفظ
+pcset_sure	تغيير
+pcset_many	هناك المزيد. أضف كلمة إلى البحث.
 fleet_role_read	عرض فقط
 fleet_role_control	تحكم
 fleet_role_admin	مشرف

@@ -591,6 +591,7 @@
 | `remote_new_role` | `control` | 新しくペアリングしたスマホの権限 (`read`, `control`) |
 | `remote_relay_admin` | オン | 管理者のスマホは外出先でもスマホを管理できる |
 | `remote_control_login` | オン | 「操作」のスマホに Steam へのサインインも許可 |
+| `remote_control_settings` (2.9.8) | オン | 「操作」のスマホにプログラムの設定変更を許可. アクセス、サインイン、他のサービスのページには常に管理者のスマホが必要です。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |

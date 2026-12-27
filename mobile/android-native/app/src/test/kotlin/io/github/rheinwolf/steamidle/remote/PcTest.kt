@@ -12,6 +12,7 @@ import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
+import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
@@ -297,6 +298,50 @@ class PcTest {
         refuses<SignedOut> { other.api.status() }
         assertTrue(boss.api.phones().phones.none { it.id == other.pc.phone })
         boss.api.manage("leave")
+    }
+
+    /** v2.9.8: the PC describes its settings, the phone changes them, and the PC checks every change once more. */
+    @Test fun settingsOfTheProgram() = runBlocking {
+        val boss = joined("SIA_FAKE_PC_ADMIN"); val kid = joined("SIA_FAKE_PC_ADMIN")
+        boss.api.manage("role", kid.pc.phone, "role" to "control")
+        assertTrue(boss.api.ping().has("settings"))
+        val all = boss.api.optionMenu(); val some = kid.api.optionMenu()
+        assertTrue(all.change && some.change)
+        assertEquals(0, all.hidden); assertTrue(some.hidden > 0)
+        assertEquals(all.areas.sumOf { it.second.size }, some.areas.sumOf { it.second.size } + some.hidden)
+        suspend fun option(key: String, from: Kept = boss) = from.api.findOptions(key.replace('_', ' ')).pages.flatMap { it.third }.singleOrNull { it.key == key }
+            ?: from.api.optionPage("run").sections.flatMap { it.options }.single { it.key == key }
+        val slots = option("max_parallel")
+        assertTrue(slots.open && slots.low == 1.0)
+        val seven = kid.api.setOption("max_parallel", 7L, false)
+        assertEquals("", seven.ask)
+        assertTrue(Option.same(7, seven.page!!.sections.flatMap { it.options }.single { it.key == "max_parallel" }.value))
+        assertEquals(400, refuses<Refused> { kid.api.setOption("max_parallel", 100_000L, false) }.code)
+        // a playtime run is on: the PC asks before it gets another target, and nothing changes without a yes
+        val before = option("skip_above_hours")
+        val ask = boss.api.setOption("skip_above_hours", 9.0, false)
+        assertTrue(ask.ask.isNotEmpty() && ask.page == null)
+        assertTrue(Option.same(before.value, option("skip_above_hours").value))
+        assertEquals("", boss.api.setOption("skip_above_hours", 9.0, true).ask)
+        assertTrue(Option.same(9, option("skip_above_hours").value))
+        // rights: the page about the phones is for admins, and a phone that may only read changes nothing
+        assertEquals(403, refuses<Refused> { kid.api.optionPage("remote") }.code)
+        assertTrue(boss.api.optionPage("remote").sections.flatMap { it.options }.single { it.key == "remote_port" }.lock == "pc")
+        assertEquals(409, refuses<Refused> { boss.api.setOption("remote_port", 8080L, false) }.code)
+        boss.api.manage("role", kid.pc.phone, "role" to "read")
+        assertFalse(kid.api.optionMenu().change)
+        assertEquals("look", option("max_parallel", kid).lock)
+        assertEquals(403, refuses<Refused> { kid.api.setOption("max_parallel", 3L, false) }.code)
+        listOf(kid, boss).forEach { it.api.manage("leave") }
+    }
+
+    /** The same from anywhere: the answers are the longest that go through the mailbox, so every page is read once. */
+    @Test fun settingsOnTheRoad() = runBlocking {
+        val home = sealed("SIA_FAKE_PC_ROAD"); val far = Api(home.copy(port = 1, relay = Api(home).road()!!))
+        far.optionMenu().areas.flatMap { it.second }.forEach { (key, title) -> assertEquals(title, far.optionPage(key).title) }
+        assertTrue(far.findOptions("e").more)
+        assertEquals("", far.setOption("max_parallel", 6L, false).ask)
+        assertTrue(far.far)
     }
 
     private suspend fun ChatClient.until(post: ChatPost, done: (ChatState) -> Boolean) = withTimeout(15_000) { while (!done(now)) { delay(100); sync(post) } }

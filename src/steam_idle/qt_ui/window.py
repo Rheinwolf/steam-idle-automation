@@ -385,6 +385,7 @@ class MainWindow(FluentWindow):
         self.background = Background(self)
         self.live.event_note.connect(self._event_note)
         self.live.desktop_note.connect(self.background.system_note)
+        self.live.setting.connect(self._set_from_phone)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
@@ -819,6 +820,19 @@ class MainWindow(FluentWindow):
                 self.chat.refresh()
         self._changed.add(attr)
         self._save_timer.start()
+
+    def _set_from_phone(self, order: tuple) -> None:
+        """v2.9.8: a phone has changed a setting (checked and confirmed there, see ``remote_settings``)."""
+        key, value, done = order
+        try:
+            if key.startswith("inventory_"):
+                self.inventory.panel.put(key, value)
+            else:
+                self.set_option(key, value)
+            if self.pages.made("settings") is not None:
+                self.settings_page.sync()
+        finally:
+            done.set()
 
     def _save(self) -> None:
         if self.live.engine.account_moved():      # config.json belongs to another account right now

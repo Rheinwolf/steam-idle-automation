@@ -189,6 +189,14 @@ class Api(
     suspend fun pings(since: Long, limit: Int = 200) = PingHistory(call("GET", "pings", mapOf("since" to "$since", "limit" to "$limit")))
     /** All paired phones and the shared code (null while nobody uses it); only an admin phone gets them. */
     suspend fun phones() = Fleet(call("GET", "phones"))
+
+    // the settings of the program (v2.9.8), in the language of this phone
+    private suspend fun options(vararg more: Pair<String, String>) = call("GET", "settings", mapOf("lang" to Texts.language, *more))
+    suspend fun optionMenu() = OptionMenu(options())
+    suspend fun optionPage(key: String) = OptionPage(options("group" to key))
+    suspend fun findOptions(words: String) = OptionHits(options("q" to words))
+    suspend fun setOption(key: String, value: Any, sure: Boolean) = OptionAnswer(call("POST", "settings", body = JSONObject()
+        .put("key", key).put("value", if (value is List<*>) JSONArray(value) else value).put("lang", Texts.language).put("sure", sure)))
     /** A QR code that lets another phone in, only for an admin phone (PC v2.8.8+). The one before is void. */
     suspend fun invite(role: String, minutes: Int, count: Int) =
         Invitation(call("POST", "phones", body = JSONObject().put("do", "invite").put("role", role).put("minutes", minutes).put("count", count)).obj("invite"))

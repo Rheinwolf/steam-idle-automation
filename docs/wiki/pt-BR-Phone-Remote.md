@@ -168,6 +168,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
 - **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
 
+## As configurações do programa no celular (2.9.8)
+
+- **Quase todo botão, número e opção do programa do PC agora está no celular:** em *Configurações → Configurações do programa*, com as mesmas páginas da janela. O que você muda vale na hora no PC, em casa e fora.
+- **Buscar em vez de rolar:** uma busca passa por todas as páginas. Cada configuração diz o que faz e o que é recomendado, e um toque traz a recomendação de volta.
+- **Você decide quem pode:** celulares somente leitura apenas olham. *Celulares com “Controlar” podem mudar as configurações do programa* pode ser desligado. As páginas de acesso, logins e outros serviços sempre precisam de um celular admin.
+- **Ainda só no PC:** tabelas, logins, botões, o visual e algumas coisas que poderiam trancar você do lado de fora. Senhas e chaves nunca viajam, o celular só vê se há uma guardada. O resto vem aos poucos.
+
 ## Nome deste aparelho (2.7.3)
 
 - **Chega de “iPhone” sem nome:** o PC agora mostra sozinho o modelo exato, por exemplo “iPhone 17 Pro”. Celulares já pareados informam isso no próximo contato com o PC, sem parear de novo.

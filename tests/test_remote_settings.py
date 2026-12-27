@@ -1,0 +1,239 @@
+"""The settings of the program on the phone (v2.9.8): what a phone sees, what it may change and what stays on the PC."""
+from __future__ import annotations
+
+import json
+import queue
+import sys
+import threading
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
+
+import pcset_l10n  # noqa: E402
+from steam_idle import remote_settings as rs  # noqa: E402
+from steam_idle.config import Settings  # noqa: E402
+from steam_idle.i18n import LANGUAGE_NAMES, TEXTS  # noqa: E402
+from steam_idle.qt_ui import settings_fields as sf  # noqa: E402
+from test_phones import Phone, Program  # noqa: E402
+
+ADMIN, CONTROL, LOOK = rs.Asker("admin"), rs.Asker("control", True, "Pixel"), rs.Asker("read", False)
+SECRETS = [f.key for g in sf.GROUPS for _s, f in g.items() if isinstance(f, sf.Field) and (f.kind == sf.SECRET or f.key in rs.HIDDEN)]
+
+
+class DeskTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.s, self.lines, self.stored, self.playing = Settings(language="en"), [], [], False
+
+    def desk(self, language: str = "en") -> rs.Desk:
+        def store(key, value):
+            self.stored.append(key)
+            setattr(self.s, key, value)
+        return rs.Desk(self.s, language, store=store, playing=lambda: self.playing, log=self.lines.append)
+
+    def row(self, key: str, who: rs.Asker = ADMIN) -> dict:
+        group = next(g.key for g in sf.GROUPS for _s, f in g.items() if getattr(f, "key", "") == key)
+        return next(i for s in self.desk().page(group, who)["sections"] for i in s["items"] if i.get("key") == key)
+
+    def refused(self, key: str, value, who: rs.Asker = ADMIN) -> str:
+        with self.assertRaises(rs.Refused) as caught:
+            self.desk().change({"key": key, "value": value}, who)
+        self.assertNotIn(key, self.stored)
+        return caught.exception.code
+
+    def test_every_page_in_every_language(self):
+        for lang in LANGUAGE_NAMES:
+            desk = self.desk(lang)
+            pages = [g for a in desk.overview(ADMIN)["areas"] for g in a["groups"]]
+            self.assertGreater(len(pages), 28)
+            self.assertEqual(len({p["key"] for p in pages}), len(pages))
+            for p in pages:
+                page = json.loads(json.dumps(desk.page(p["key"], ADMIN)))       # goes over the line as it is
+                self.assertTrue(page["title"] and page["sections"], (lang, p))
+                self.assertLess(len(json.dumps(page)), 200_000)
+                for item in (i for s in page["sections"] for i in s["items"]):
+                    self.assertTrue(item.get("name") or item.get("text"), (lang, p["key"], item))
+
+    def test_every_page_of_the_window_is_in_the_menu(self):
+        menu = {key for _title, keys in sf.AREAS for key in keys}
+        self.assertEqual({g.key for g in sf.GROUPS} - menu, set())
+        self.assertLessEqual(rs.ADMIN_GROUPS, menu)
+
+    def test_what_the_phone_got_it_can_send_back(self):
+        """Every value the page shows passes the check, so no control can stand on something the PC refuses."""
+        for g in sf.GROUPS:
+            for _s, f in g.items():
+                if isinstance(f, sf.Field) and f.kind not in (sf.SECRET,) and f.key not in rs.HIDDEN:
+                    row = self.desk()._field(g.key, f, ADMIN)
+                    if f.check is not None and not f.check(row["value"]):
+                        continue            # empty at the start, the window says the same
+                    self.assertEqual(self.desk()._read(f, json.loads(json.dumps(row["value"]))), getattr(self.s, f.key), f.key)
+
+    def test_secrets_stay_here(self):
+        self.assertIn("api_key", SECRETS)
+        for key in SECRETS:
+            setattr(self.s, key, "geheim-" + key)
+        desk = self.desk()
+        everything = json.dumps([desk.page(g["key"], ADMIN) for a in desk.overview(ADMIN)["areas"] for g in a["groups"]]
+                                + [desk.search(w, ADMIN) for w in ("e", "a", "key")])
+        self.assertNotIn("geheim", everything)
+        row = self.row("api_key")
+        self.assertEqual((row["set"], row["lock"], "value" in row), (True, "pc", False))
+        for key in SECRETS:
+            self.assertEqual(self.refused(key, "x"), "only_pc")
+
+    def test_what_would_cut_the_phone_off_is_changed_on_the_pc(self):
+        for key, value in (("remote_enabled", False), ("remote_port", 9000), ("remote_tls", False), ("mh_on", True)):
+            self.assertEqual(self.refused(key, value), "only_pc", key)
+        self.s.mh_on = True
+        self.assertEqual(self.row("mh_on")["lock"], "")
+        for key in rs.PC_ONLY | rs.ADMIN_KEYS | rs.ROAD_KEYS | rs.HIDDEN:
+            self.assertTrue(any(getattr(f, "key", "") == key for g in sf.GROUPS for _s, f in g.items()), key)
+
+    def test_rights(self):
+        desk = self.desk()
+        keys = {g["key"] for a in desk.overview(CONTROL)["areas"] for g in a["groups"]}
+        self.assertFalse(keys & rs.ADMIN_GROUPS)
+        self.assertEqual(desk.overview(ADMIN)["hidden"], 0)
+        self.assertGreater(desk.overview(CONTROL)["hidden"], 5)
+        self.assertEqual(self.refused("ai_enabled", True, CONTROL), "only_admin")
+        self.assertEqual(self.refused("steam_path", "C:\\", CONTROL), "only_admin")
+        self.assertEqual(self.refused("watch_for_new_games", False, LOOK), "no_settings")
+        with self.assertRaises(rs.Refused):
+            desk.page("remote", CONTROL)
+        self.assertFalse([p for p in desk.search("e", CONTROL)["found"] if p["key"] in rs.ADMIN_GROUPS])
+        self.assertEqual(self.row("watch_for_new_games", LOOK)["lock"], "look")
+        self.assertEqual(self.row("steam_path", CONTROL)["lock"], "admin")
+
+    def test_a_change(self):
+        got = self.desk("de").change({"key": "auto_refresh_minutes", "value": 30}, CONTROL)
+        self.assertEqual((self.s.auto_refresh_minutes, got["key"], self.stored), (30, "run", ["auto_refresh_minutes"]))
+        self.assertIn("Pixel", self.lines[-1])
+        self.desk().change({"key": "auto_refresh_minutes", "value": 30}, CONTROL)
+        self.assertEqual(len(self.stored), 1)                   # nothing new, nothing saved
+        self.desk().change({"key": "excluded", "value": "440, 730"}, CONTROL)
+        self.assertEqual(sorted(self.s.excluded), [440, 730])
+        self.desk().change({"key": "morning_days", "value": []}, CONTROL)
+        self.assertEqual(list(self.s.morning_days), [])
+        self.assertIn("message", self.desk().change({"key": "language", "value": "de"}, CONTROL))
+
+    def test_wrong_values(self):
+        for key, value in (("auto_refresh_minutes", 1e9), ("auto_refresh_minutes", -1), ("auto_refresh_minutes", 1.5), ("auto_refresh_minutes", True),
+                           ("auto_refresh_minutes", float("nan")), ("auto_refresh_minutes", "5"), ("watch_for_new_games", 1),
+                           ("watch_for_new_games", None), ("playtime_order", "sideways"), ("playtime_order", ["random"]),
+                           ("morning_days", ["never"]), ("morning_days", "0"), ("rank_goals", "x" * 3000), ("swap_skip_games", "a\nb"),
+                           ("price_country", "nowhere")):
+            self.assertEqual(self.refused(key, value), "invalid", (key, value))
+        self.assertEqual(self.refused("remote_phones", ""), "unknown")
+        self.assertEqual(self.refused(None, ""), "unknown")
+        self.assertEqual(self.refused(["a"], ""), "unknown")
+
+    def test_it_asks_like_the_window(self):
+        def ask(key, value, **more):
+            return self.desk().change({"key": key, "value": value, **more}, ADMIN).get("ask", "")
+        for key, value in (("ai_control", True), ("mkt_days", 1), ("remote_relay_actions", False), ("remote_relay_admin", False)):
+            if getattr(self.s, key) == value:
+                setattr(self.s, key, not value if isinstance(value, bool) else 30)
+            before = getattr(self.s, key)
+            self.assertTrue(ask(key, value), key)
+            self.assertEqual(getattr(self.s, key), before)
+            self.assertFalse(ask(key, value, sure=True))
+            self.assertEqual(getattr(self.s, key), value)
+        self.assertFalse(ask("skip_above_hours", 40))
+        self.playing = True
+        self.assertIn("50", ask("skip_above_hours", 50))
+        self.assertEqual(self.s.skip_above_hours, 40)
+        ask("skip_above_hours", 50, sure=True)
+        self.assertEqual(self.s.skip_above_hours, 50)
+
+    def test_search(self):
+        got = self.desk("de").search("neue spiele", CONTROL)
+        self.assertIn("watch_for_new_games", [i["key"] for p in got["found"] for i in p["items"]])
+        self.assertEqual(self.desk().search("xyzzy", ADMIN)["found"], [])
+        got = self.desk().search("e", ADMIN)
+        self.assertTrue(got["more"])
+        self.assertLessEqual(sum(len(p["items"]) for p in got["found"]), rs.FOUND_MAX)
+
+    def test_a_long_list_is_not_cut_by_accident(self):
+        self.s.excluded = list(range(100_000, 100_900))
+        self.assertEqual(self.row("excluded")["lock"], "long")
+        self.assertEqual(self.refused("excluded", "440"), "only_pc")
+
+    def test_texts(self):
+        for lang in LANGUAGE_NAMES:
+            there = (pcset_l10n.PHONE / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()
+            self.assertEqual([x for x in there if x.startswith("pcset_")], pcset_l10n.lines(lang), "run packaging/pcset_l10n.py")
+            for key in ("rs_only_pc", "rs_invalid", "rs_log"):
+                self.assertIn("{name}", TEXTS[lang][key])
+
+
+class ServerModeTest(unittest.TestCase):
+    """The program without a window saves a change in its own thread, and the phone waits for that."""
+    def setUp(self) -> None:
+        from steam_idle import headless
+        self.engine = e = headless.Engine.__new__(headless.Engine)
+        e.settings, e.runners, e.events, e.boom, e.log = Settings(), {}, queue.Queue(), None, lambda *_a: None
+        e.t, e.options = mock.Mock(language="en"), mock.Mock(overrides={"max_parallel": 3})
+        self.disk = Settings()
+        for name, answer in (("load_settings", lambda: self.disk), ("save_settings", lambda s: setattr(self, "disk", s))):
+            patcher = mock.patch.object(headless.cfg, name, answer)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = mock.patch.object(e, "reload_settings")
+        self.again = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_the_change_counts_when_the_phone_gets_its_answer(self) -> None:
+        worker = threading.Thread(target=lambda: self.engine.events.get(timeout=5)())
+        worker.start()
+        page = self.engine.remote_settings("en").change({"key": "max_parallel", "value": 7}, ADMIN)
+        worker.join()
+        self.assertTrue(page["ok"], page)
+        self.assertEqual((self.disk.max_parallel, self.engine.settings.max_parallel), (7, 7))
+        self.assertEqual(self.engine.options.overrides, {})     # beats what this run was started with
+        self.again.assert_called_once()
+
+    def test_a_busy_program_says_so(self) -> None:
+        with self.assertRaises(TimeoutError):
+            self.engine.remote_set("max_parallel", 7, patience=0.05)
+
+
+class LineTest(unittest.TestCase):
+    """Over the real server, with the rights of real phones."""
+
+    def setUp(self) -> None:
+        self.p = Program(self)
+        self.s = Settings(language="en")
+        self.p.bridge.remote_settings = lambda language: rs.Desk(self.s, language, store=lambda k, v: setattr(self.s, k, v))
+
+    def test_over_the_line(self):
+        boss, steer, look = Phone(self.p, "Boss", "admin"), Phone(self.p, "Steer"), Phone(self.p, "Look", "read")
+        self.assertIn("settings", self.p.ask("", "GET", "ping")[1]["capabilities"])
+        self.assertEqual(self.p.ask("", "GET", "settings")[0], 401)
+        self.assertEqual([p.ask("GET", "settings")[1]["change"] for p in (boss, steer, look)], [True, True, False])
+        body = {"key": "auto_refresh_minutes", "value": 45, "lang": "de"}
+        status, got = look.ask("POST", "settings", body)
+        self.assertEqual((status, got["denied"], got["error"]), (403, "no_settings", TEXTS["de"]["ph_no_settings"]))
+        self.assertEqual(steer.ask("POST", "settings", body)[0], 200)
+        self.assertEqual(self.s.auto_refresh_minutes, 45)
+        self.assertEqual(steer.ask("GET", "settings?group=remote")[1]["denied"], "only_admin")
+        self.assertEqual(steer.ask("GET", "settings?group=nowhere")[0], 404)
+        self.assertEqual(boss.ask("GET", "settings?group=remote")[0], 200)
+        self.assertEqual(boss.ask("POST", "settings", {"key": "auto_refresh_minutes", "value": "x" * 9000})[0], 413)
+        self.assertEqual(boss.ask("POST", "settings", {"key": "auto_refresh_minutes", "value": -1})[1]["code"], "invalid")
+        self.p.s.remote_control_settings = False
+        self.assertFalse(steer.ask("GET", "status")[1]["me"]["settings"])
+        self.assertEqual(steer.ask("POST", "settings", body)[0], 403)
+        self.assertEqual(boss.ask("POST", "settings", {**body, "value": 50})[0], 200)
+
+    def test_without_encryption_there_is_nothing(self):
+        p = Program(self, tls=False)
+        p.bridge.remote_settings = self.p.bridge.remote_settings
+        self.assertNotIn("settings", p.ask("", "GET", "ping")[1]["capabilities"])
+        self.assertEqual(p.ask("Bearer ABCD2345", "GET", "settings")[0], 403)
+
+
+if __name__ == "__main__":
+    unittest.main()

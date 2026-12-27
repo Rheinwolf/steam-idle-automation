@@ -685,6 +685,26 @@ tw_fixed_wait	czeka na Steam
 tw_unknown	Nie da się sprawdzić, Steam nie podaje liczby: %s
 tw_wait_hint	Steam podaje dane z opóźnieniem i skokami. Dlatego alarm pojawia się dopiero po %s bez nowej minuty.
 tw_check	Sprawdź teraz
+pcset_title	Ustawienia programu
+pcset_sub	Zmieniaj stąd ustawienia programu na komputerze
+pcset_search	Szukaj ustawień
+pcset_none	Nie znaleziono ustawienia.
+pcset_only_pc	Zmiana tylko na komputerze
+pcset_only_admin	Tylko telefony administratora mogą to zmienić
+pcset_look	Ten telefon może tu tylko patrzeć. Jego prawa ustawia się na komputerze lub telefonem administratora.
+pcset_hidden	Strony tylko dla telefonów administratora: %1$s
+pcset_rest	Tabele, logowania i przyciski tej strony są na razie tylko na komputerze.
+pcset_long	Za długie na telefon, zmień na komputerze
+pcset_set	Zapisane
+pcset_unset	Puste
+pcset_default	Zalecane: %1$s
+pcset_back	Użyj zalecanej
+pcset_more	Zaawansowane
+pcset_old	Komputer potrzebuje do tego wersji 2.9.8 lub nowszej.
+pcset_range	Od %1$s do %2$s
+pcset_save	Zapisz
+pcset_sure	Zmień
+pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin

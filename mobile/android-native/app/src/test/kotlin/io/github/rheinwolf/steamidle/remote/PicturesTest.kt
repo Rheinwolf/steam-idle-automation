@@ -54,7 +54,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
 
     @get:Rule val temp = TemporaryFolder()
 
-    private val joined = page == Page.Fleet || page in chats
+    private val joined = page == Page.Fleet || page in chats || page in options
 
     @Test fun picture() {
         val pc = System.getenv(if (joined) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
@@ -113,6 +113,8 @@ private val backs = mapOf(
 
 private val chats = setOf(Page.Chats, Page.Talk("pc"), Page.ChatSettings, Page.ChatSafe, Page.Same)
 
+private val options = setOf(Page.Options, Page.OptionGroup("run", "Spielzeit"), Page.OptionGroup("remote", "Handy"))
+
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
@@ -123,4 +125,5 @@ private val pages = listOf(
     *backs.keys.map { arrayOf<Any>(it, Page.ChangeLog) }.toTypedArray(),
     arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("invite", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe), arrayOf("same", Page.Same),
+    *options.zip(listOf("options", "options-run", "options-remote")) { page, name -> arrayOf<Any>(name, page) }.toTypedArray(),
 )

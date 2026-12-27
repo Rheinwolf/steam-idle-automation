@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Nieuw – De instellingen van het programma op de telefoon
+- **Bijna elke schakelaar, elk getal en elke keuze van het pc-programma staat nu op de telefoon:** onder *Instellingen → Instellingen van het programma*, met dezelfde pagina’s als in het venster. Wat je wijzigt, geldt meteen op de pc, thuis en onderweg.
+- **Zoeken in plaats van scrollen:** één zoekveld gaat door alle pagina’s. Elke instelling zegt wat ze doet en wat wordt aanbevolen, en één tik zet de aanbeveling terug.
+- **Jij bepaalt wie mag:** telefoons die alleen mogen lezen, kijken alleen mee. *Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen* kan uit. Pagina’s over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon.
+- **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
+
 ## [2.9.7] – 2026-12-27
 
 ### Nieuw – Dezelfde instellingen op alle apparaten, niet alleen in de messenger

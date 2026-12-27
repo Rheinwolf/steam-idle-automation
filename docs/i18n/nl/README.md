@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 2.9.5 | Messenger: dezelfde instellingen op alle apparaten | ✅ |
 | 2.9.6 | Meldingen: één bericht in plaats van 29, en opgeruimde instellingen | ✅ |
 | 2.9.7 | Dezelfde instellingen op alle apparaten, niet alleen in de messenger | ✅ |
+| 2.9.8 | De instellingen van het programma op de telefoon | ✅ |
 
 ## Community
 

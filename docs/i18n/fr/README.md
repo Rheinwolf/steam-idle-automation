@@ -477,6 +477,7 @@ steam-idle serve playtime
 | 2.9.5 | Messagerie : les mêmes réglages sur tous les appareils | ✅ |
 | 2.9.6 | Notifications : un message au lieu de 29, et des réglages mieux rangés | ✅ |
 | 2.9.7 | Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie | ✅ |
+| 2.9.8 | Les réglages du programme sur le téléphone | ✅ |
 
 ## Communauté
 

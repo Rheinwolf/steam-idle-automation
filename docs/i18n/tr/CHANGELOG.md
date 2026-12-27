@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.8] – 2026-12-27
+
+### Yeni – Programın ayarları telefonda
+- **PC programının neredeyse her anahtarı, sayısı ve seçimi artık telefonda:** *Ayarlar → Program ayarları* altında, penceredekiyle aynı sayfalarla. Değiştirdiğiniz şey PC’de hemen geçerli olur, evde de yolda da.
+- **Kaydırmak yerine arayın:** tek arama tüm sayfaları tarar. Her ayar ne yaptığını ve neyin önerildiğini söyler, bir dokunuş öneriyi geri getirir.
+- **Kimin yapabileceğine siz karar verirsiniz:** salt okunur telefonlar yalnızca bakar. *“Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir* kapatılabilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister.
+- **Şimdilik yalnızca PC’de:** tablolar, oturum açma, düğmeler, görünüm ve sizi dışarıda bırakabilecek birkaç şey. Parolalar ve anahtarlar asla taşınmaz, telefon yalnızca birinin kayıtlı olup olmadığını görür. Kalanı adım adım gelecek.
+
 ## [2.9.7] – 2026-12-27
 
 ### Yeni – Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar

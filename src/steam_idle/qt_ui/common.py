@@ -5,7 +5,6 @@ import contextlib
 import functools
 import io
 import threading
-import unicodedata
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
@@ -19,18 +18,10 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import qr
 from ..config import Settings
+from ..plain_text import plain
 from . import scrolling
 
 MONO_QSS = "PlainTextEdit{font-family:Consolas,monospace}"     # for setCustomStyleSheet, survives a new theme
-
-
-def plain(text: str) -> str:
-    """Label without the leading emoji the Tk version uses (Fluent shows real icons)."""
-    text = (text or "").strip()
-    while text and not (unicodedata.category(text[0])[0] == "L" or text[0].isdecimal() or text[0] in "([\"'„“«「") \
-            or text[:1] == "ℹ":   # Unicode calls this one a letter
-        text = text[1:].lstrip()
-    return text
 
 
 def mnemonic_safe(text: str) -> str:

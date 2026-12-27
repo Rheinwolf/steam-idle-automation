@@ -42,7 +42,7 @@ OUT_SECONDS = 90 * 86400
 SAVE_SECONDS = 600.0                    # "last seen" alone is not worth a write more often than that
 JOIN_PER_MINUTE = 10
 NAME_MAX = 40
-SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_phone_note": True,
+SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_control_settings": True, "remote_phone_note": True,
             "remote_relay_pair": True, "remote_patch_show": True}
 AWAY_MAX = 3650
 NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES),

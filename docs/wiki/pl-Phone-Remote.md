@@ -168,6 +168,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
 - **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
 
+## Ustawienia programu na telefonie (2.9.8)
+
+- **Prawie każdy przełącznik, liczba i wybór z programu na PC jest teraz na telefonie:** w *Ustawienia → Ustawienia programu*, z tymi samymi stronami co w oknie. Zmiana od razu działa na komputerze, w domu i poza nim.
+- **Szukaj zamiast przewijać:** jedno wyszukiwanie obejmuje wszystkie strony. Każde ustawienie mówi, co robi i co jest zalecane, a jedno dotknięcie przywraca zalecenie.
+- **Ty decydujesz, kto może:** telefony tylko do odczytu jedynie patrzą. *Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu* można wyłączyć. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora.
+- **Na razie tylko na PC:** tabele, logowanie, przyciski, wygląd i kilka rzeczy, którymi można odciąć sobie dostęp. Hasła i klucze nigdy nie podróżują, telefon widzi tylko, czy jakiś jest zapisany. Reszta będzie dochodzić stopniowo.
+
 ## Nazwa tego urządzenia (2.7.3)
 
 - **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.

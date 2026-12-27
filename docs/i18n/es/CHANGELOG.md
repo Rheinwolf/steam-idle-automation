@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Nuevo – Los ajustes del programa en el móvil
+- **Casi todos los interruptores, números y opciones del programa del PC están ahora en el móvil:** en *Ajustes → Ajustes del programa*, con las mismas páginas que en la ventana. Lo que cambias se aplica al momento en el PC, en casa y fuera.
+- **Buscar en vez de desplazarse:** una búsqueda recorre todas las páginas. Cada ajuste dice qué hace y qué se recomienda, y un toque recupera la recomendación.
+- **Tú decides quién puede:** los móviles de solo lectura solo miran. *Los móviles con «Controlar» pueden cambiar los ajustes del programa* se puede desactivar. Las páginas sobre acceso, inicios de sesión y otros servicios siempre necesitan un móvil administrador.
+- **Todavía solo en el PC:** tablas, inicios de sesión, botones, el diseño y algunas cosas que podrían dejarte fuera. Las contraseñas y claves nunca viajan, el móvil solo ve si hay una guardada. El resto llegará poco a poco.
+
 ## [2.9.7] – 2026-12-27
 
 ### Nuevo – Los mismos ajustes en todos los dispositivos, no solo en la mensajería

@@ -23,6 +23,7 @@ import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
@@ -189,6 +190,21 @@ class CoreTest {
         val f = Fleet(JSONObject("""{"phones": [], "invite": {"why": "", "link": "https://b/#a=1", "role": "read", "until": 5, "left": 2, "minutes": 10, "count": 2}}"""))
         assertEquals(Invitation("", "https://b/#a=1", "read", 5, 2, 10, 2), f.invite)
         assertEquals(null, Fleet(JSONObject("{}")).invite) // a PC before v2.8.8
+    }
+
+    @Test fun numbersOfTheSettings() {
+        fun option(json: String) = Option(JSONObject(json))
+        val whole = option("""{"key": "a", "kind": "number", "value": 4, "default": 4.0, "default_text": "4", "low": 1, "high": 32, "digits": 0}""")
+        assertTrue(whole.recommended && whole.open)
+        assertEquals(listOf<Number?>(7L, null, null, null, null), listOf(" 7 ", "33", "1.000", "", "x").map(whole::read)) // 1.000 is a thousand for some and one for others
+        val part = option("""{"key": "b", "kind": "number", "value": 0.5, "default": 1, "low": 0, "high": 10, "digits": 2}""")
+        assertFalse(part.recommended)
+        assertEquals(listOf<Number?>(0.25, 0.25, 3.5, null, null), listOf("0,25", "0.25", "٣٫٥", "-1", "NaN").map(part::read))
+        val several = option("""{"key": "c", "kind": "multi", "value": [1, "x"], "default": [1.0, "x"], "choices": [{"v": 1, "text": "One"}, {"v": "x", "text": "X"}]}""")
+        assertTrue(several.recommended); assertEquals(listOf<Any?>(1, "x"), several.several)
+        assertFalse(option("""{"key": "d", "kind": "colour of a later PC", "value": "red"}""").open)
+        assertFalse(Option.same(true, 1)); assertFalse(Option.same(null, false))
+        assertEquals("Mind the gap", option("""{"kind": "note", "text": "Mind the gap", "warn": true}""").name)
     }
 
     @Test fun qrCodes() {

@@ -685,6 +685,26 @@ tw_fixed_wait	Steam bekleniyor
 tw_unknown	Kontrol edilemiyor, Steam sayı vermiyor: %s
 tw_wait_hint	Steam geç ve sıçramalı bildirir. Bu yüzden alarm ancak %s boyunca yeni dakika gelmezse çalar.
 tw_check	Şimdi kontrol et
+pcset_title	Program ayarları
+pcset_sub	Bilgisayardaki programın ayarlarını buradan değiştir
+pcset_search	Ayarlarda ara
+pcset_none	Ayar bulunamadı.
+pcset_only_pc	Yalnızca bilgisayarda değişir
+pcset_only_admin	Bunu yalnızca yönetici telefonları değiştirebilir
+pcset_look	Bu telefon burada yalnızca bakabilir. Hakları bilgisayarda veya bir yönetici telefonundan ayarlanır.
+pcset_hidden	Yalnızca yönetici telefonlarına açık sayfalar: %1$s
+pcset_rest	Bu sayfanın tabloları, oturum açma alanları ve düğmeleri şimdilik yalnızca bilgisayarda.
+pcset_long	Telefon için çok uzun, bilgisayarda değiştir
+pcset_set	Kayıtlı
+pcset_unset	Boş
+pcset_default	Önerilen: %1$s
+pcset_back	Önerileni kullan
+pcset_more	Gelişmiş
+pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
+pcset_range	%1$s ile %2$s arası
+pcset_save	Kaydet
+pcset_sure	Değiştir
+pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici

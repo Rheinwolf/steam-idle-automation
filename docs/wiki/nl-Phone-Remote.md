@@ -168,6 +168,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
 - **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
 
+## De instellingen van het programma op de telefoon (2.9.8)
+
+- **Bijna elke schakelaar, elk getal en elke keuze van het pc-programma staat nu op de telefoon:** onder *Instellingen → Instellingen van het programma*, met dezelfde pagina’s als in het venster. Wat je wijzigt, geldt meteen op de pc, thuis en onderweg.
+- **Zoeken in plaats van scrollen:** één zoekveld gaat door alle pagina’s. Elke instelling zegt wat ze doet en wat wordt aanbevolen, en één tik zet de aanbeveling terug.
+- **Jij bepaalt wie mag:** telefoons die alleen mogen lezen, kijken alleen mee. *Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen* kan uit. Pagina’s over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon.
+- **Nog alleen op de pc:** tabellen, aanmeldingen, knoppen, het uiterlijk en een paar dingen waarmee je jezelf zou kunnen buitensluiten. Wachtwoorden en sleutels reizen nooit mee, de telefoon ziet alleen of er een is opgeslagen. De rest volgt stap voor stap.
+
 ## Naam van dit apparaat (2.7.3)
 
 - **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.

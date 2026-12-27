@@ -591,6 +591,7 @@
 | `remote_new_role` | `control` | 새로 페어링한 휴대폰의 권한 (`read`, `control`) |
 | `remote_relay_admin` | 켜짐 | 관리자 휴대폰은 밖에서도 휴대폰을 관리할 수 있음 |
 | `remote_control_login` | 켜짐 | "제어" 권한의 휴대폰은 Steam 로그인도 가능 |
+| `remote_control_settings` (2.9.8) | 켜짐 | "제어" 권한의 휴대폰은 프로그램 설정을 바꿀 수 있음. 접근, 로그인, 다른 서비스 페이지는 항상 관리자 휴대폰이 필요합니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |

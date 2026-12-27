@@ -591,6 +591,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_new_role` | `control` | Uprawnienia nowo sparowanych telefonów (`read`, `control`) |
 | `remote_relay_admin` | wł. | Telefony admina mogą zarządzać telefonami także poza domem |
 | `remote_control_login` | wł. | Telefony z rolą „Sterowanie” mogą też logować się do Steam |
+| `remote_control_settings` (2.9.8) | wł. | Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |

@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_read_log", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_read_log", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -349,6 +349,15 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
+        """v2.9.8: a phone changes a setting. The window does it, the same way as its own settings page."""
+        if self.account_busy:
+            raise remote_settings.Refused(409, "busy", self.t("acc_busy"))
+        done = threading.Event()
+        self._emit("setting", (key, value, done))
+        if not done.wait(patience):
+            raise TimeoutError("the app is busy, try again")
 
     def start_free(self) -> str:
         """Started by hand. Returns "" or why not, see :meth:`FreeEngine.start_claiming`."""
@@ -805,6 +814,7 @@ class Live(QObject):
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
     power = Signal(object)            # pc_power.View: awake, waiting or counting down
+    setting = Signal(object)          # a phone changes a setting: key, value, threading.Event for "done"
     boom = Signal(object)             # self-destruct mode: its new phase
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
@@ -827,7 +837,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer,
+                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -878,8 +888,7 @@ class Live(QObject):
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
-        runner = self.engine.runners.get(PLAYTIME)
-        return runner is not None and runner.is_alive() and not runner.fixed_seconds and runner is not self.engine.boom
+        return self.engine.playtime_running()
 
     # -- orders from the window -----------------------------------------------------
     def post(self, fn: Callable[[], Any]) -> None:

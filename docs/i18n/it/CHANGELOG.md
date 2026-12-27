@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Novità – Le impostazioni del programma sul telefono
+- **Quasi ogni interruttore, numero e scelta del programma per PC è ora sul telefono:** in *Impostazioni → Impostazioni del programma*, con le stesse pagine della finestra. Ciò che cambi vale subito sul PC, a casa e fuori.
+- **Cercare invece di scorrere:** una ricerca passa per tutte le pagine. Ogni impostazione dice cosa fa e cosa è consigliato, e un tocco ripristina il valore consigliato.
+- **Decidi tu chi può:** i telefoni in sola lettura guardano soltanto. *I telefoni con «Controllo» possono cambiare le impostazioni del programma* si può disattivare. Le pagine su accesso, login e altri servizi richiedono sempre un telefono admin.
+- **Ancora solo sul PC:** tabelle, login, pulsanti, l'aspetto e alcune cose che potrebbero chiuderti fuori. Password e chiavi non viaggiano mai, il telefono vede solo se ce n'è una salvata. Il resto arriverà poco a poco.
+
 ## [2.9.7] – 2026-12-27
 
 ### Novità – Le stesse impostazioni su tutti i dispositivi, non solo nel messenger

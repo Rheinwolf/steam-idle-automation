@@ -10,16 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsNode
-import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import io.github.rheinwolf.steamidle.remote.core.Back
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
@@ -52,18 +47,6 @@ class RowsTest {
 
     @get:Rule val temp = TemporaryFolder()
 
-    private fun layout(n: SemanticsNode): TextLayoutResult? =
-        ArrayList<TextLayoutResult>().also { n.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }.firstOrNull()
-
-    /** Texts with a line that ends inside a word; in writing without spaces: with lines of one or two signs. */
-    private fun crushed(): List<String> = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull(::layout).filter { l ->
-        val text = l.layoutInput.text.text; val dense = Texts.language in setOf("ja", "ko", "zh-CN", "zh-TW")
-        (0 until l.lineCount - 1).any { i ->
-            val end = l.getLineEnd(i)
-            if (dense) end - l.getLineStart(i) < 3 else text[end - 1].isLetter() && text[end].isLetter()
-        }
-    }.map { it.layoutInput.text.text }
-
     @Test fun everySettingInEveryLanguage() {
         val m = AppModel(store(temp.root))
         val languages = rule.activity.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }
@@ -91,7 +74,7 @@ class RowsTest {
                     ))
                 }
                 if (page == Page.Settings) rule.onNodeWithText(t("back_updates_${Back.choices.at()}"), substring = true).assertExists()
-                crushed().mapTo(bad) { "$language: $it" }
+                rule.crushed().mapTo(bad) { "$language: $it" }
             }
         }
         assertEquals(emptyList<String>(), bad.distinct())
@@ -104,7 +87,7 @@ class RowsTest {
         assertTrue(box("15 min").left > box("Kurz").right && box("15 min").top < box("Kurz").bottom)
         val label = box("Automatische Updates nach einem Downgrade"); val value = box("Aus, aber über neue Versionen Bescheid sagen")
         assertEquals(label.bottom, value.top, 1f); assertEquals(label.left, value.left, 1f)
-        assertEquals(emptyList<String>(), crushed())
+        assertEquals(emptyList<String>(), rule.crushed())
     }
 
     /** SIA_SHOTS=folder: the settings with the long value. */

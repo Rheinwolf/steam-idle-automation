@@ -19,12 +19,19 @@ id=io.github.rheinwolf.steamidle.remote
 python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
 python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v2.5.1
 python3 "$root/mobile/tool/fake_pc.py" --port 18764 --signed-in --tripwire bad > "$out/fake_pc_tripwire.log" 2>&1 & pc3=$!   # v2.8.6
-trap 'kill $pc $pc2 $pc3 2>/dev/null || true' EXIT
+# v2.9.8: the settings of the program only travel encrypted, so this one has a certificate
+tls=""; pc4=""
+venv="$(mktemp -d)"
+if python3 -m venv "$venv" && "$venv/bin/pip" install -q "cryptography>=47"; then
+  "$venv/bin/python" "$root/mobile/tool/fake_pc.py" --port 18763 --signed-in --tls > "$out/fake_pc_tls.log" 2>&1 & pc4=$!
+  for _ in $(seq 20); do tls="$(sed -n 's/.*fingerprint //p' "$out/fake_pc_tls.log" | python3 -c 'import base64,sys; print(base64.urlsafe_b64encode(bytes.fromhex(sys.stdin.read().strip())).decode().rstrip("="))')"; [ -z "$tls" ] || break; sleep 1; done
+fi
+trap 'kill $pc $pc2 $pc3 $pc4 2>/dev/null || true' EXIT
 xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite; do
+  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite options options-run; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v2.0.6: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -36,6 +43,7 @@ for lang in $langs; do
       tripwire*) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18764/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;; # its own PC, which has something to say
       outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v2.2.4: no arrow to the overview
+      options*) export SIMCTL_CHILD_SIA_PAIR="https://127.0.0.1:18763/?t=TESTTEST&fp=$tls" SIMCTL_CHILD_SIA_TAB="$page" ;; # v2.9.8
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/phones|demo/invite) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_TAB="${page#demo/}" ;; # v2.8.8
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;

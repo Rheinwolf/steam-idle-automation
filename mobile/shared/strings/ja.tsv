@@ -685,6 +685,26 @@ tw_fixed_wait	Steam を待っています
 tw_unknown	確認できません（Steam が数字を出しません）：%s
 tw_wait_hint	Steam の反映は遅く、まとめて届きます。そのため %s 増えなかったときに初めて警告します。
 tw_check	今すぐ確認
+pcset_title	プログラムの設定
+pcset_sub	PC のプログラムの設定をここから変更
+pcset_search	設定を検索
+pcset_none	設定が見つかりません。
+pcset_only_pc	PC でのみ変更可能
+pcset_only_admin	管理者のスマホのみ変更可能
+pcset_look	このスマホはここでは閲覧のみです。権限は PC か管理者のスマホで設定します。
+pcset_hidden	管理者のスマホ専用のページ: %1$s
+pcset_rest	このページの表、サインイン、ボタンはまだ PC だけにあります。
+pcset_long	スマホには長すぎるため PC で変更してください
+pcset_set	保存済み
+pcset_unset	空
+pcset_default	推奨: %1$s
+pcset_back	推奨値にする
+pcset_more	詳細設定
+pcset_old	これには PC のバージョン 2.9.8 以降が必要です。
+pcset_range	%1$s~%2$s
+pcset_save	保存
+pcset_sure	変更する
+pcset_many	ほかにもあります。検索に言葉を足してください。
 fleet_role_read	閲覧のみ
 fleet_role_control	操作
 fleet_role_admin	管理者

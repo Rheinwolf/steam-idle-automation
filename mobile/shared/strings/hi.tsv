@@ -685,6 +685,26 @@ tw_fixed_wait	Steam का इंतज़ार
 tw_unknown	जाँच संभव नहीं, Steam संख्या नहीं देता: %s
 tw_wait_hint	Steam देर से और टुकड़ों में बताता है। इसलिए अलार्म %s तक नया मिनट न आने पर ही आता है।
 tw_check	अभी जाँचें
+pcset_title	प्रोग्राम की सेटिंग
+pcset_sub	PC प्रोग्राम की सेटिंग यहाँ से बदलें
+pcset_search	सेटिंग खोजें
+pcset_none	कोई सेटिंग नहीं मिली।
+pcset_only_pc	केवल PC पर बदलता है
+pcset_only_admin	इसे केवल एडमिन फ़ोन बदल सकते हैं
+pcset_look	यह फ़ोन यहाँ केवल देख सकता है। इसके अधिकार PC पर या एडमिन फ़ोन से तय होते हैं।
+pcset_hidden	केवल एडमिन फ़ोन के पेज: %1$s
+pcset_rest	इस पेज की तालिकाएँ, साइन-इन और बटन अभी केवल PC पर हैं।
+pcset_long	फ़ोन के लिए बहुत लंबा, PC पर बदलें
+pcset_set	सहेजा गया
+pcset_unset	खाली
+pcset_default	सुझाव: %1$s
+pcset_back	सुझाव अपनाएँ
+pcset_more	उन्नत
+pcset_old	इसके लिए PC पर संस्करण 2.9.8 या नया चाहिए।
+pcset_range	%1$s से %2$s तक
+pcset_save	सहेजें
+pcset_sure	बदलें
+pcset_many	और भी हैं। खोज में एक शब्द जोड़ें।
 fleet_role_read	केवल देखना
 fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन

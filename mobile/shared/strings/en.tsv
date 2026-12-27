@@ -685,6 +685,26 @@ tw_fixed_wait	waiting for Steam
 tw_unknown	Cannot be checked, Steam gives no number: %s
 tw_wait_hint	Steam reports late and in steps. That is why an alarm only comes after %s without a new minute.
 tw_check	Check now
+pcset_title	Program settings
+pcset_sub	Change the settings of the PC program from here
+pcset_search	Search settings
+pcset_none	No setting found.
+pcset_only_pc	Can only be changed on the PC
+pcset_only_admin	Only admin phones may change this
+pcset_look	This phone can only look here. Its rights are set on the PC or by an admin phone.
+pcset_hidden	Pages only for admin phones: %1$s
+pcset_rest	Tables, sign-ins and buttons of this page are still only on the PC.
+pcset_long	Too long for the phone, please change it on the PC
+pcset_set	Stored
+pcset_unset	Empty
+pcset_default	Recommended: %1$s
+pcset_back	Use recommendation
+pcset_more	Advanced
+pcset_old	The PC needs version 2.9.8 or newer for this.
+pcset_range	From %1$s to %2$s
+pcset_save	Save
+pcset_sure	Change it
+pcset_many	There is more. Add a word to the search.
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin

@@ -20,11 +20,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from steam_idle import idle_review, note_bundle, play_history, remote_review, steam_replay  # noqa: E402
+from steam_idle.config import Settings  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.net_history import NetHistory  # noqa: E402
 from steam_idle.own_addresses import Address  # noqa: E402
 from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
+from steam_idle.remote_settings import Desk  # noqa: E402
 from steam_idle.self_destruct import Gate  # noqa: E402
 
 VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
@@ -57,6 +59,7 @@ class FakeBridge:
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
         self.net_history = self._net_history()
         self.feed = LogFeed()
+        self.settings = Settings(language="en")
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
             name = GAMES[i % len(GAMES)][1]
@@ -268,6 +271,11 @@ class FakeBridge:
              "unlocked": days is not None, "time": now - days * 86400 if days is not None else 0, "percent": p}
             for i, (n, d, days, p) in enumerate(rows)]}
 
+    def remote_settings(self, language: str) -> Desk:
+        """v2.9.8: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
+        return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
+                    log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
+
     def remote_log(self, n: int) -> list[str]:
         return self.feed.newest(n)
 
@@ -438,6 +446,7 @@ def main() -> None:
     from steam_idle.phones import Phones
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
                               remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
+                              remote_control_settings=True,
                               **chat_options.options_from({}))
     made_up = []
     # a new shared code stays the old one here, so that one test cannot lock the others out

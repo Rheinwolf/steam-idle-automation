@@ -13,6 +13,7 @@ struct PCSettingsView: View {
     @State private var pairing = false
     @State private var testing = false
     @State private var fleet = false
+    @State private var options = false
     @State private var chat = false
 
     var body: some View {
@@ -31,6 +32,12 @@ struct PCSettingsView: View {
                         }
                     }
                     .listRowBackground(rowBackground)
+                }
+                if model.ping?.canSettings == true {
+                    Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
+                        .listRowBackground(rowBackground)
+                } else if model.ping != nil && pc.encrypted && pc.id != Demo.id {
+                    Section(t("pcset_title")) { Text(t("pcset_old")).font(.footnote).foregroundStyle(.secondary) }.listRowBackground(rowBackground)
                 }
                 Section {
                     Toggle(t("push_own_ios"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
@@ -126,12 +133,14 @@ struct PCSettingsView: View {
             .sheet(isPresented: $appSettings) { AppSettingsView() }
             .sheet(isPresented: $pairing) { PairView() }
             .sheet(isPresented: $fleet) { FleetView() }
+            .sheet(isPresented: $options) { OptionsView() }
             #if DEBUG
             .task { // for the pictures of the simulator
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
                 try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
+                if tab?.hasPrefix("options") == true { options = true }
             }
             #endif
             .sheet(isPresented: $chat) {

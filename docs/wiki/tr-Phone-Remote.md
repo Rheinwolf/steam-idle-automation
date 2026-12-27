@@ -168,6 +168,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
 - **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
 
+## Programın ayarları telefonda (2.9.8)
+
+- **PC programının neredeyse her anahtarı, sayısı ve seçimi artık telefonda:** *Ayarlar → Program ayarları* altında, penceredekiyle aynı sayfalarla. Değiştirdiğiniz şey PC’de hemen geçerli olur, evde de yolda da.
+- **Kaydırmak yerine arayın:** tek arama tüm sayfaları tarar. Her ayar ne yaptığını ve neyin önerildiğini söyler, bir dokunuş öneriyi geri getirir.
+- **Kimin yapabileceğine siz karar verirsiniz:** salt okunur telefonlar yalnızca bakar. *“Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir* kapatılabilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister.
+- **Şimdilik yalnızca PC’de:** tablolar, oturum açma, düğmeler, görünüm ve sizi dışarıda bırakabilecek birkaç şey. Parolalar ve anahtarlar asla taşınmaz, telefon yalnızca birinin kayıtlı olup olmadığını görür. Kalanı adım adım gelecek.
+
 ## Bu cihazın adı (2.7.3)
 
 - **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.

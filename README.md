@@ -487,6 +487,7 @@ steam-idle serve playtime
 | 2.9.5 | Messenger: the same settings on all devices | ✅ |
 | 2.9.6 | Notifications: one message instead of 29, and tidier settings | ✅ |
 | 2.9.7 | The same settings on all devices, not only in the messenger | ✅ |
+| 2.9.8 | The settings of the program on the phone | ✅ |
 
 ## For developers
 

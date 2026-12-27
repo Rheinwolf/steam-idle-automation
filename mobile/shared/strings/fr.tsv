@@ -685,6 +685,26 @@ tw_fixed_wait	en attente de Steam
 tw_unknown	Non vérifiable, Steam ne donne aucun chiffre : %s
 tw_wait_hint	Steam répond en retard et par à-coups. L'alerte ne vient donc qu'après %s sans nouvelle minute.
 tw_check	Vérifier maintenant
+pcset_title	Réglages du programme
+pcset_sub	Modifier d'ici les réglages du programme sur le PC
+pcset_search	Rechercher un réglage
+pcset_none	Aucun réglage trouvé.
+pcset_only_pc	Modifiable uniquement sur le PC
+pcset_only_admin	Réservé aux téléphones admin
+pcset_look	Ce téléphone peut seulement consulter. Ses droits se règlent sur le PC ou depuis un téléphone admin.
+pcset_hidden	Pages réservées aux téléphones admin : %1$s
+pcset_rest	Les tableaux, connexions et boutons de cette page ne sont encore que sur le PC.
+pcset_long	Trop long pour le téléphone, à modifier sur le PC
+pcset_set	Enregistré
+pcset_unset	Vide
+pcset_default	Recommandé : %1$s
+pcset_back	Prendre la valeur conseillée
+pcset_more	Avancé
+pcset_old	Le PC a besoin de la version 2.9.8 ou plus récente.
+pcset_range	De %1$s à %2$s
+pcset_save	Enregistrer
+pcset_sure	Modifier
+pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin

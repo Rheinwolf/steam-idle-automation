@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.8] – 2026-12-27
+
+### Added – The settings of the program on the phone
+- **Almost every switch, number and choice of the PC program is now on the phone:** under *Settings → Program settings*, with the same pages as in the window. What you change applies on the PC at once, at home and on the road.
+- **Find instead of scroll:** one search goes through all pages. Every setting shows what it does and what is recommended, and one tap brings the recommendation back.
+- **You decide who may:** phones with “Read only” just look. *Phones with “Control” may change the program's settings* can be switched off. Pages about access, sign-ins and other services always need an admin phone.
+- **Still only on the PC:** tables, sign-ins, buttons, the design and a few things that could lock you out. Passwords and keys never travel, the phone only sees whether one is stored. More will follow step by step.
+
 ## [2.9.7] – 2026-12-27
 
 ### Added – The same settings on all devices, not only in the messenger

@@ -232,6 +232,39 @@ class SettingsPageTest(unittest.TestCase):
         self.page.change("skip_above_hours", 7.0)   # nothing runs: no question
         self.assertEqual(self.s.skip_above_hours, 7.0)
 
+    def from_the_phone(self, **body):
+        """A phone changes a setting: its answer. The server asks from a thread of its own, the window works in this one."""
+        import threading
+        from steam_idle.remote_settings import Asker
+        got = []
+        desk = self.win.live.engine.remote_settings("en")
+        worker = threading.Thread(target=lambda: got.append(desk.change({"lang": "en", **body}, Asker("admin", True, "Pixel"))))
+        worker.start()
+        self.pump(5, lambda: not worker.is_alive())
+        worker.join(5)
+        return got[0]
+
+    def test_a_change_from_the_phone_reaches_the_open_page(self):
+        """v2.9.8: the same way as by hand, and the row on the screen shows it."""
+        self.page.open("run")
+        rows = self.page.pages["run"].rows()
+        page = self.from_the_phone(key="max_parallel", value=9)
+        self.assertTrue(page["ok"])
+        self.assertEqual(self.s.max_parallel, 9)
+        self.assertEqual(rows["max_parallel"].control.value(), 9)
+        self.from_the_phone(key="target_mode", value="price")
+        self.assertFalse(rows["price_goal"].isHidden())
+        self.from_the_phone(key="inventory_autoprice", value=not self.s.inventory_autoprice)
+        self.assertEqual(self.s.inventory_autoprice, not Settings().inventory_autoprice)
+        self.pump(2, lambda: self.saved)
+        self.assertTrue(self.saved)
+
+    def test_no_change_from_the_phone_while_the_account_changes(self):
+        with mock.patch.object(self.win.live.engine, "account_busy", True, create=True):
+            from steam_idle.remote_settings import Refused
+            with self.assertRaises(Refused):
+                self.win.live.engine.remote_set("max_parallel", 5)
+
     def test_schedule_rules(self):
         from steam_idle.qt_ui import part_schedule as ps
         self.page.open("schedule")

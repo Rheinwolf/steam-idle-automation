@@ -685,6 +685,26 @@ tw_fixed_wait	in attesa di Steam
 tw_unknown	Non controllabili, Steam non dà numeri: %s
 tw_wait_hint	Steam aggiorna in ritardo e a scatti. Per questo l'allarme arriva solo dopo %s senza un nuovo minuto.
 tw_check	Controlla ora
+pcset_title	Impostazioni del programma
+pcset_sub	Cambia da qui le impostazioni del programma sul PC
+pcset_search	Cerca impostazioni
+pcset_none	Nessuna impostazione trovata.
+pcset_only_pc	Si cambia solo sul PC
+pcset_only_admin	Solo i telefoni admin possono cambiarlo
+pcset_look	Questo telefono qui può solo guardare. I suoi diritti si impostano sul PC o da un telefono admin.
+pcset_hidden	Pagine solo per telefoni admin: %1$s
+pcset_rest	Tabelle, login e pulsanti di questa pagina sono ancora solo sul PC.
+pcset_long	Troppo lungo per il telefono, cambialo sul PC
+pcset_set	Salvato
+pcset_unset	Vuoto
+pcset_default	Consigliato: %1$s
+pcset_back	Usa il valore consigliato
+pcset_more	Avanzate
+pcset_old	Per questo il PC ha bisogno della versione 2.9.8 o successiva.
+pcset_range	Da %1$s a %2$s
+pcset_save	Salva
+pcset_sure	Cambia
+pcset_many	Ce ne sono altre. Aggiungi una parola alla ricerca.
 fleet_role_read	Solo lettura
 fleet_role_control	Controllo
 fleet_role_admin	Admin

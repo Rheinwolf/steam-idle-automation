@@ -591,6 +591,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_new_role` | `control` | Rechten van nieuw gekoppelde telefoons (`read`, `control`) |
 | `remote_relay_admin` | aan | Beheerders mogen ook onderweg telefoons beheren |
 | `remote_control_login` | aan | Telefoons met "Bedienen" mogen ook bij Steam inloggen |
+| `remote_control_settings` (2.9.8) | aan | Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen. Pagina's over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon. |
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |

@@ -168,6 +168,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
 - **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
 
+## The settings of the program on the phone (2.9.8)
+
+- **Almost every switch, number and choice of the PC program is now on the phone:** under *Settings → Program settings*, with the same pages as in the window. What you change applies on the PC at once, at home and on the road.
+- **Find instead of scroll:** one search goes through all pages. Every setting shows what it does and what is recommended, and one tap brings the recommendation back.
+- **You decide who may:** phones with “Read only” just look. *Phones with “Control” may change the program's settings* can be switched off. Pages about access, sign-ins and other services always need an admin phone.
+- **Still only on the PC:** tables, sign-ins, buttons, the design and a few things that could lock you out. Passwords and keys never travel, the phone only sees whether one is stored. More will follow step by step.
+
 ## Name of this device (2.7.3)
 
 - **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.

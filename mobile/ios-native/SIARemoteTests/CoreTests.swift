@@ -1021,4 +1021,40 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(tripwireText(w).hasPrefix("Bei Steam fehlen 3"))
         L10n.setUp(preferred: ["en"])
     }
+
+    // v2.9.8: the PC describes its settings, the phone draws them and sends back what fits
+    func testSettingsOfTheProgram() throws {
+        let text = #"""
+        {"key": "run", "title": "Playtime", "hint": "", "change": true, "rest": true, "sections": [
+          {"title": "", "hint": "", "advanced": false, "items": [
+            {"key": "a", "kind": "number", "name": "Slots", "hint": "", "lock": "", "on": true, "value": 1, "default": 30, "default_text": "30", "low": 1, "high": 32, "step": 1, "digits": 0},
+            {"key": "b", "kind": "switch", "name": "Pause", "hint": "", "lock": "", "on": true, "value": true, "default": true, "default_text": "On"},
+            {"key": "c", "kind": "choice", "name": "Order", "hint": "", "lock": "", "on": true, "value": 0, "default": "x", "default_text": "X", "choices": [{"v": 0, "text": "None"}, {"v": "x", "text": "X"}]},
+            {"kind": "note", "text": "Mind the gap", "warn": true}]},
+          {"title": "More", "hint": "", "advanced": true, "items": [
+            {"key": "d", "kind": "multi", "name": "Days", "hint": "", "lock": "", "on": true, "value": [1, 2], "default": [], "default_text": "–", "choices": [{"v": 1, "text": "Mo"}, {"v": 2, "text": "Tu"}, {"v": 3, "text": "We"}]},
+            {"key": "e", "kind": "secret", "name": "Key", "hint": "", "lock": "pc", "on": true, "set": true},
+            {"key": "f", "kind": "number", "name": "Price", "hint": "", "lock": "", "on": false, "value": 0.5, "default": 1.0, "default_text": "1", "low": 0, "high": 10, "digits": 2}]}]}
+        """#
+        L10n.setUp(preferred: ["en"])
+        let page = OptionPage(try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? JSON))
+        XCTAssertTrue(page.change && page.more); XCTAssertEqual(page.parts.map(\.advanced), [false, true])
+        let all = page.parts.flatMap(\.options)
+        let slots = all[0], pause = all[1], order = all[2], days = all[4], price = all[6]
+        XCTAssertEqual(slots.value, .number(1)); XCTAssertFalse(slots.recommended)
+        XCTAssertEqual([" 7 ", "٣", "33", "1.000", "", "x"].map(slots.read), [.number(7), .number(3), nil, nil, nil, nil]) // 1.000 is a thousand for some and one for others
+        XCTAssertEqual(["0,25", "0.25", "-1"].map(price.read), [.number(0.25), .number(0.25), nil])
+        XCTAssertEqual(pause.value, .flag(true)); XCTAssertTrue(pause.recommended)
+        XCTAssertEqual(order.words(order.value), "None")
+        XCTAssertEqual(all[3].name, "Mind the gap"); XCTAssertTrue(all[3].warn); XCTAssertFalse(all[3].open)
+        XCTAssertEqual(days.words(days.value), "Mo, Tu")
+        XCTAssertFalse(all[5].open || price.open); XCTAssertEqual(all[5].words(all[5].value), "Stored")
+        let back = String(decoding: try JSONSerialization.data(withJSONObject: ["n": OptionValue.number(7).json, "b": OptionValue.flag(true).json, "m": days.value.json], options: .sortedKeys), as: UTF8.self)
+        XCTAssertEqual(back, #"{"b":true,"m":[1,2],"n":7}"#)
+
+        var hits = OptionHits(["found": [["key": "run", "title": "Playtime", "items": [["key": "a", "kind": "number", "name": "Slots", "value": 5]]]], "more": false])
+        hits.take(page)
+        XCTAssertEqual(hits.groups[0].options.map(\.value), [.number(1)])
+        XCTAssertEqual(OptionMenu(["change": false, "hidden": 3, "areas": [["title": "Idle", "groups": [["key": "run", "title": "Playtime"]]]]]).areas[0].pages.map(\.key), ["run"])
+    }
 }

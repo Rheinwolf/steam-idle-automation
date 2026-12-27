@@ -168,6 +168,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
 
+## Die Einstellungen des Programms auf dem Handy (2.9.8)
+
+- **Fast jeder Schalter, jede Zahl und jede Auswahl des PC-Programms ist jetzt auf dem Handy:** unter *Einstellungen → Einstellungen des Programms*, mit denselben Seiten wie im Fenster. Was du änderst, gilt am PC sofort, zu Hause und unterwegs.
+- **Suchen statt scrollen:** Eine Suche geht durch alle Seiten. Jede Einstellung sagt, was sie tut und was empfohlen ist, und ein Tipp holt die Empfehlung zurück.
+- **Du bestimmst, wer darf:** Handys mit „Nur lesen“ schauen nur zu. *Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern* lässt sich ausschalten. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy.
+- **Noch nur am PC:** Tabellen, Anmeldungen, Knöpfe, das Design und ein paar Dinge, mit denen du dich aussperren könntest. Passwörter und Schlüssel reisen nie mit, das Handy sieht nur, ob einer hinterlegt ist. Der Rest folgt nach und nach.
+
 ## Name dieses Geräts (2.7.3)
 
 - **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
