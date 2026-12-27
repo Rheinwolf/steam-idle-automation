@@ -102,9 +102,9 @@ class ChatPageTest(unittest.TestCase):
     def test_the_same_settings_everywhere(self) -> None:
         page, t, desk = self.page, self.win.t, self.desk
         pixel, iphone = self.join("p1", "Pixel"), self.join("p2", "iPhone")
-        self.win.open_settings("chat")
+        self.win.open_settings("same")
         self.spin()
-        part = self.win.settings_page.pages["chat"].parts()["chat_sync"]
+        part = self.win.settings_page.pages["same"].parts()["chat_sync"]
         part.tick()
         self.assertFalse(part.switch.isChecked())
         self.assertTrue(part.place.isHidden())
@@ -119,7 +119,7 @@ class ChatPageTest(unittest.TestCase):
         self.sync()
         part.tick()
         self.assertEqual(part.grid.itemAtPosition(part.grid.rowCount() - 1, 1).widget().text(), t("ch_sync_in"))
-        bar = self.win.settings_page.pages["chat"].verticalScrollBar()
+        bar = self.win.settings_page.pages["same"].verticalScrollBar()
         bar.setValue(bar.maximum())
         self.shot("sync-settings")
         part.switch.setChecked(False)
@@ -136,6 +136,14 @@ class ChatPageTest(unittest.TestCase):
         page.ask.yes.click()
         self.assertTrue(page.ask.isHidden())
         self.assertTrue(desk.client.circle.on)
+        self.assertTrue(page.more.isHidden())                   # that yes counts for everything
+        desk.client.circle.s["wide"] = 0                        # it was given to v2.9.5, which knew only the messenger
+        page.refresh()
+        self.assertFalse(page.more.isHidden())
+        self.shot("sync-more")
+        page.more.yes.click()
+        self.assertTrue(page.more.isHidden())
+        self.assertEqual(desk.client.circle.s["wide"], 1)
 
     def test_talk_groups_and_numbers(self) -> None:
         page, t = self.page, self.win.t

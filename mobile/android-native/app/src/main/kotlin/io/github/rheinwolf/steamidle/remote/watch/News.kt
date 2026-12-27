@@ -37,10 +37,10 @@ data class Letter(val chat: String, val title: String, val text: String) {
     }
 }
 
-/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? */
+/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? [changed]: another device has set something here. */
 class News(
     private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val ring: (pc: Pc, letter: Letter) -> Unit = { _, _ -> },
-    private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
+    private val changed: () -> Unit = {}, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
 ) {
 
     fun api(pc: Pc) = Api(pc) { work -> store.update(pc.id, work) }
@@ -83,9 +83,11 @@ class News(
                 val asked = chat.now.asking
                 val news = chat.sync(api.post)
                 unread -= pc.id
-                val note = (withContext(Dispatchers.IO) { store.follow(pc.id) } ?: prefs).chatNote // another device may have changed it just now
+                val new = withContext(Dispatchers.IO) { store.follow(pc.id) }
+                val note = (new ?: prefs).chatNote // another device may have changed it just now
                 Letter.of(chat.now, news.filter { looking != "${pc.id}|${it.chat}" }, note).forEach { ring(pc, it) }
                 if (note != "off") (chat.now.asking - asked.toSet()).firstOrNull()?.let { ring(pc, Letter("", t("ch_title"), if (note == "some") t("ch_note_one") else t("ch_sync_ask", chat.now.title(it)))) }
+                if (new != null) { if (new.road != prefs.road) Api.forgetWays(); changed() } // last, for it may end this very line
             }
         } catch (_: Refused) {
             unread -= pc.id // an older PC program, or the messenger is switched off there

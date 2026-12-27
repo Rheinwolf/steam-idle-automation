@@ -794,15 +794,19 @@ chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
 chat_key_days	Nieuwe briefsleutel na
 chat_keep_days	Berichten op dit apparaat verwijderen na
 ch_sync	Dezelfde instellingen op alle apparaten
-ch_sync_hint	Wijzig je hier een instelling van de messenger, dan verandert die ook op de andere. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.5 nodig.
-ch_sync_ask	“%1$s” wil dat de messenger op alle apparaten hetzelfde is ingesteld. Meedoen met dit apparaat? De instellingen hier kunnen veranderen.
+ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.7 nodig.
+ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
 ch_sync_yes	Meedoen
 ch_sync_no	Nee, bedankt
 ch_sync_in	Doet mee
 ch_sync_wait	Wacht op je ja op dat apparaat
 ch_sync_out	Doet niet mee
 ch_sync_invite	Vragen
-chat_sync_what	Wat dit apparaat met de andere deelt
+chat_sync_what	Gedeeld uit de messenger
+chat_sync_more	Gedeeld uit de overige instellingen
+ch_sync_more	Naast de messenger kunnen nu ook de overige instellingen overal gelijk zijn, bijvoorbeeld die voor het wijzigingslogboek en de updates. Deelt een ander apparaat ze al, dan gelden hier die instellingen.
+ch_sync_more_yes	Overige instellingen meenemen
+ch_sync_need	Dit loopt via de messenger. Open een pc waarop de messenger is ingeschakeld.
 ch_sync_groups	Groepen vanaf elk apparaat wijzigen
 ch_sync_sent	De wijziging gaat naar “%1$s”, waar de groep is gemaakt, en geldt zodra dat apparaat die heeft.
 ch_safe_6	Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.

@@ -140,14 +140,18 @@ class ChatDesk:
         o = self.options()
         client.receipts, client.key_days, client.keep_days = o["chat_receipts"], o["chat_key_days"], o["chat_keep_days"]
         what = o["chat_sync_what"]
-        client.circle.own(chat_options.shared_from(o), [k for k in chat_options.SHARED if k not in what], chat_options.GROUPS in what)
+        own = [k for k in chat_options.SHARED if k not in what] + [k for k in chat_options.MORE if k not in o["chat_sync_more"]]
+        client.circle.own(self._shared(), own, chat_options.GROUPS in what)
+
+    def _shared(self) -> dict[str, str]:
+        return chat_options.shared_from(self.options()) | chat_options.more_from(self._settings())
 
     def _share(self) -> bool:
         """Sets here what another device has changed. True = something was."""
         circle, new = self.client.circle, {}
-        now = chat_options.shared_from(self.options())
+        now = self._shared()
         for name, text in circle.wanted().items():
-            if now[name] == circle.s["mine"][name]:     # else the user has just changed it here, and that is later
+            if now.get(name) == circle.s["mine"][name]:     # else the user has just changed it here, and that is later
                 known = chat_options.shared_to(name, text)
                 if known:                               # else a newer version knows what that is
                     new.update(known)

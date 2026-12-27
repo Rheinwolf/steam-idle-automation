@@ -794,15 +794,19 @@ chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
 chat_key_days	Neuer Briefschlüssel nach
 chat_keep_days	Nachrichten auf diesem Gerät löschen nach
 ch_sync	Gleiche Einstellungen auf allen Geräten
-ch_sync_hint	Änderst du hier eine Einstellung des Messengers, ändert sie sich auch auf den anderen. Jedes Gerät fragt dich einmal, ob es mitmachen darf. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.5.
-ch_sync_ask	„%1$s“ möchte, dass der Messenger auf allen Geräten gleich eingestellt ist. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern.
+ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Jedes Gerät fragt dich einmal, ob es mitmachen darf. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.7.
+ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern, das Design nicht.
 ch_sync_yes	Mitmachen
 ch_sync_no	Nein, danke
 ch_sync_in	Macht mit
 ch_sync_wait	Wartet dort auf dein Ja
 ch_sync_out	Macht nicht mit
 ch_sync_invite	Fragen
-chat_sync_what	Was dieses Gerät mit den anderen teilt
+chat_sync_what	Aus dem Messenger geteilt
+chat_sync_more	Aus den übrigen Einstellungen geteilt
+ch_sync_more	Neben dem Messenger können jetzt auch die übrigen Einstellungen überall gleich sein, zum Beispiel die für den Änderungsverlauf und die Updates. Teilt sie schon ein anderes Gerät, gelten hier dessen Einstellungen.
+ch_sync_more_yes	Übrige Einstellungen dazunehmen
+ch_sync_need	Das läuft über den Messenger. Öffne einen PC, bei dem der Messenger eingeschaltet ist.
 ch_sync_groups	Gruppen von jedem Gerät aus ändern
 ch_sync_sent	Die Änderung geht an „%1$s“, wo die Gruppe angelegt wurde, und gilt, sobald sie dort angekommen ist.
 ch_safe_6	Bei gleichen Einstellungen auf allen Geräten sagen sich die beteiligten Geräte ihre Einstellungen, versiegelt wie jede Nachricht. Ohne ein Ja auf dem Gerät selbst macht keines mit. Wer mitmacht, kann aber auch für die anderen etwas ändern, zum Beispiel, wann alte Nachrichten gelöscht werden.

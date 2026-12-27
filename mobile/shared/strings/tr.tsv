@@ -794,15 +794,19 @@ chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
 chat_key_days	Yeni mektup anahtarı
 chat_keep_days	Bu cihazdaki mesajları silme süresi
 ch_sync	Tüm cihazlarda aynı ayarlar
-ch_sync_hint	Burada bir mesajlaşma ayarını değiştirdiğinizde diğerlerinde de değişir. Her cihaz katılıp katılmayacağını size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.5 sürümü gerekir.
-ch_sync_ask	“%1$s” mesajlaşma ayarlarının tüm cihazlarda aynı olmasını istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir.
+ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Her cihaz katılıp katılmayacağını size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.7 sürümü gerekir.
+ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir, tasarım değişmez.
 ch_sync_yes	Katıl
 ch_sync_no	Hayır, teşekkürler
 ch_sync_in	Katılıyor
 ch_sync_wait	O cihazda onayınızı bekliyor
 ch_sync_out	Katılmıyor
 ch_sync_invite	Sor
-chat_sync_what	Bu cihazın diğerleriyle paylaştıkları
+chat_sync_what	Mesajlaşmadan paylaşılanlar
+chat_sync_more	Diğer ayarlardan paylaşılanlar
+ch_sync_more	Mesajlaşmanın yanında artık diğer ayarlar da her yerde aynı olabilir, örneğin değişiklik günlüğü ve güncelleme ayarları. Başka bir cihaz bunları zaten paylaşıyorsa burada onun ayarları geçerli olur.
+ch_sync_more_yes	Diğer ayarları da kat
+ch_sync_need	Bu, mesajlaşma üzerinden çalışır. Mesajlaşması açık olan bir bilgisayarı açın.
 ch_sync_groups	Grupları her cihazdan değiştir
 ch_sync_sent	Değişiklik, grubun oluşturulduğu “%1$s” cihazına gider ve oraya ulaşınca geçerli olur.
 ch_safe_6	Tüm cihazlarda aynı ayarlar kullanıldığında katılan cihazlar ayarlarını birbirine, her mesaj gibi mühürlü olarak bildirir. Cihazın kendisinde onay verilmeden hiçbiri katılmaz. Katılan bir cihaz diğerlerinin ayarlarını da değiştirebilir, örneğin eski mesajların ne zaman silineceğini.

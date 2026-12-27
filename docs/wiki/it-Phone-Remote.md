@@ -205,6 +205,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Anche i gruppi:** puoi rinominare un gruppo e cambiare chi ne fa parte da ogni dispositivo che partecipa, non solo da quello che l'ha creato.
 - **Decidi tu cosa condividere:** in «Cosa condivide questo dispositivo con gli altri» ogni dispositivo può tenere per sé singole impostazioni o uscire in qualsiasi momento. Le impostazioni viaggiano sigillate come ogni messaggio. Tutti i dispositivi hanno bisogno di questa versione.
 
+**Le stesse impostazioni su tutti i dispositivi, non solo nel messenger (2.9.7)**
+
+- **Una modifica, e vale ovunque:** «Stesse impostazioni su tutti i dispositivi» ha ora una pagina propria nelle impostazioni del PC e dei telefoni. Oltre al messenger comprende gli argomenti delle notifiche, il registro, il ping, le novità delle versioni, gli aggiornamenti, la strada verso il PC e altro. Il PC partecipa con le impostazioni che ha in comune con i telefoni.
+- **Cosa resta a ogni dispositivo:** aspetto, colori, dimensione del testo, accessi, chiavi e cartelle non vengono mai condivisi. In «Condiviso dalle altre impostazioni» ogni dispositivo può anche escludere interi argomenti.
+- **Era già attivo?** Allora ogni dispositivo chiede ancora una volta se possono partecipare anche le altre impostazioni. Fino al tuo sì viene condiviso solo il messenger. Tutti i dispositivi hanno bisogno di questa versione.
+
 ## App iPhone con Liquid Glass (1.4.2)
 
 - Dalla 1.4.2 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

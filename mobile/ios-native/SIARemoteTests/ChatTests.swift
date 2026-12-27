@@ -243,7 +243,7 @@ final class ChatTests: XCTestCase {
     private func view(_ s: ChatState) throws -> String {
         let c = s.circle
         let seen: [String: Any] = ["on": c.on, "since": c.since, "v": c.values.mapValues(\.text), "w": c.values.mapValues(\.at), "asks": s.asking, "wanted": c.wanted,
-                                   "pals": c.pals.mapValues { [$0.part.rawValue, $0.due, $0.told, $0.groups] as [Any] }]
+                                   "pals": c.pals.mapValues { [$0.part.rawValue, $0.due, $0.told, $0.groups, $0.lag ?? 0] as [Any] }, "wide": c.wide.map { $0 ? 1 : 2 } ?? 0, "more": c.offersMore]
         return plain(try JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: seen)))
     }
 
@@ -272,6 +272,8 @@ final class ChatTests: XCTestCase {
                 case "start": s.startSync(now: t)
                 case "invite": s.inviteSync(who)
                 case "stop": s.stopSync(now: t)
+                case "widen": s.widenSync(step["yes"] as! Bool, now: t)
+                case "old": s.sync?.wide = nil
                 default:
                     s.spread(now: t)
                     let sent = try s.out.map { "\($0.to) \($0.quiet) " + plain(try JSONSerialization.jsonObject(with: JSONEncoder().encode($0.content))) }
@@ -291,7 +293,7 @@ final class ChatTests: XCTestCase {
         for _ in 0..<times {
             for (who, c) in all {
                 var p = prefs[who] ?? AppPrefs()
-                c.own(p.shared, skip: Set(AppPrefs.chatShared).subtracting(p.chatSyncWhat), groups: p.chatSyncWhat.contains("groups"))
+                c.own(p.shared, skip: p.kept, groups: p.chatSyncWhat.contains("groups"))
                 _ = try await c.sync(office.of(who))
                 let wanted = c.state.circle.wanted
                 for (name, text) in wanted { XCTAssertTrue(p.take(name, text), name) }
@@ -326,7 +328,51 @@ final class ChatTests: XCTestCase {
         XCTAssertFalse(bert.state.canChange(g))
     }
 
+    func testEverythingElseToo() async throws {
+        try await begin()
+        prefs["bert", default: AppPrefs()].chatSyncMore.remove("ping")
+        try await share(); pc.startSync(); try await share()
+        anna.joinSync("pc"); try await share(); bert.joinSync("pc"); try await share()
+        office.time += 5
+        prefs["anna"]?.notifyStarted = true; prefs["anna"]?.logEvery = -1; prefs["anna"]?.pingCount = 10; prefs["anna"]?.accent = "pink"; prefs["anna"]?.nameOwn = "Anna"
+        try await share()
+        for who in ["pc", "bert"] {
+            let p = try XCTUnwrap(prefs[who])
+            XCTAssertTrue(p.notifyStarted); XCTAssertEqual(p.logEvery, -1); XCTAssertEqual(p.pingCount, who == "pc" ? 10 : 1); XCTAssertEqual(p.accent, "steam"); XCTAssertEqual(p.nameOwn, "")
+        }
+        bert.widenSync(false)
+        office.time += 5; prefs["anna"]?.logLines = 0; prefs["anna"]?.chatBurn = 10
+        try await share()
+        XCTAssertEqual(prefs["bert"]?.logLines, 500); XCTAssertEqual(prefs["bert"]?.chatBurn, 10)
+        bert.widenSync(true); try await share()
+        XCTAssertEqual(prefs["bert"]?.logLines, 0)
+    }
+
+    /// What v2.9.5 has stored knows neither `wide` nor `lag`. Not being able to read it would mean a new number for this phone.
+    func testCircleFromTheMessengerOnly() async throws {
+        try await begin(); pc.startSync(); try await share(); anna.joinSync("pc"); try await share()
+        var old = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(anna.state)) as? [String: Any])
+        var circle = try XCTUnwrap(old["sync"] as? [String: Any]), pals = try XCTUnwrap(circle["pals"] as? [String: [String: Any]])
+        circle["wide"] = nil
+        for who in pals.keys { pals[who]?["lag"] = nil }
+        circle["pals"] = pals; old["sync"] = circle
+        let s = try JSONDecoder().decode(ChatState.self, from: JSONSerialization.data(withJSONObject: old))
+        XCTAssertTrue(s.circle.on); XCTAssertNil(s.circle.wide); XCTAssertTrue(s.circle.offersMore)
+    }
+
     func testValuesOfTheSettings() throws {
+        let name = "^[a-z]{1,16}(_[a-z]{1,16})?$", text = "^[a-z0-9_-]{0,16}$"
+        for (n, x) in AppPrefs().shared {
+            XCTAssertNotNil(n.range(of: name, options: .regularExpression), n); XCTAssertNotNil(x.range(of: text, options: .regularExpression), n)
+            var q = AppPrefs()
+            XCTAssertTrue(q.take(n, x), n); XCTAssertEqual(q, AppPrefs(), n)
+        }
+        XCTAssertEqual(Set(AppPrefs().shared.keys.filter { $0.contains("_") }.map { String($0.prefix { $0 != "_" }) }), Set(AppPrefs.topics))
+        var log = AppPrefs(); log.chatSyncMore.remove("log")
+        XCTAssertEqual(log.kept, ["log_lines", "log_source", "log_every", "log_replay", "log_speed"])
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(log)), log)
+        log.accent = "pink"; log.logLines = 0; log.notifyStarted = true; log.resetDesign()
+        XCTAssertEqual(log.accent, "steam"); XCTAssertEqual(log.logLines, 0); XCTAssertTrue(log.notifyStarted); XCTAssertFalse(log.chatSyncMore.contains("log"))
         var p = AppPrefs()
         p.chatNote = "full"; p.chatReceipts = false; p.chatSecret = true; p.chatBurn = 3600; p.chatKeepDays = 90; p.chatKeyDays = 1; p.chatShade.toggle()
         XCTAssertEqual(AppPrefs().sharing(p, since: AppPrefs()).shared, p.shared)
@@ -334,7 +380,7 @@ final class ChatTests: XCTestCase {
         mine.chatBurn = 60 // changed here while the others came in
         XCTAssertEqual(mine.sharing(p, since: AppPrefs()).chatBurn, 60)
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data("{}".utf8)).chatSyncWhat, Set(AppPrefs.chatShared))
-        for (name, text) in [("note", "loud"), ("burn", "7"), ("burn", "060"), ("receipts", "yes"), ("shots", "1")] { XCTAssertFalse(p.take(name, text), name) }
+        for (name, text) in [("note", "loud"), ("burn", "7"), ("burn", "060"), ("receipts", "yes"), ("shots", "1"), ("log_lines", "7"), ("road_way", "never"), ("line_live", "1")] { XCTAssertFalse(p.take(name, text), name) }
     }
 
     func testChatsFromBeforeTheSyncAreKept() throws {

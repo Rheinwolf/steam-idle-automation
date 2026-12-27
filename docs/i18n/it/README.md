@@ -476,6 +476,7 @@ steam-idle serve playtime
 | 2.9.4 | Elenco dei telefoni: a quando risale l'aggiornamento di sicurezza Android? | ✅ |
 | 2.9.5 | Messenger: le stesse impostazioni su tutti i dispositivi | ✅ |
 | 2.9.6 | Notifiche: un messaggio invece di 29 e impostazioni più ordinate | ✅ |
+| 2.9.7 | Le stesse impostazioni su tutti i dispositivi, non solo nel messenger | ✅ |
 
 ## Comunità
 

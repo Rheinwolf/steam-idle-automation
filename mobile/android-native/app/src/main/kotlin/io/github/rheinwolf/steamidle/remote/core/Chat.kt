@@ -246,6 +246,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     fun stopSync() = user { it.stopSync(clock()) }
     fun joinSync(who: String) = user { it.joinSync(who, clock()) }
     fun refuseSync(who: String) = user { it.refuseSync(who, clock()) }
+    fun widenSync(yes: Boolean) = user { it.widenSync(yes, clock()) }
     fun inviteSync(who: String) = user { it.inviteSync(who) }
 
     /** Burnt and old messages go. */

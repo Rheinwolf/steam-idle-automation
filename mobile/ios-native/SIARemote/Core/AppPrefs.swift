@@ -122,6 +122,8 @@ struct AppPrefs: Codable, Equatable {
     var chatShade = true
     /// What this phone has in common with the devices that share their messenger settings (v2.9.5).
     var chatSyncWhat = Set(AppPrefs.chatShared)
+    /// And beyond the messenger, by topic (v2.9.7).
+    var chatSyncMore = Set(AppPrefs.topics)
     static let chatShared = ["note", "receipts", "secret", "burn", "keep", "keys", "shade", "groups"]
     static let chatNotes = ["off", "some", "name", "full"], chatKeeps = [0, 1, 7, 30, 90, 365]
 
@@ -180,44 +182,69 @@ struct AppPrefs: Codable, Equatable {
         chatKeyDays = v(.chatKeyDays, d.chatKeyDays); if !ChatClient.keyChoices.contains(chatKeyDays) { chatKeyDays = 7 }
         chatKeepDays = v(.chatKeepDays, d.chatKeepDays); if !Self.chatKeeps.contains(chatKeepDays) { chatKeepDays = 0 }
         chatSyncWhat = v(.chatSyncWhat, d.chatSyncWhat).intersection(Self.chatShared)
+        chatSyncMore = v(.chatSyncMore, d.chatSyncMore).intersection(Self.topics)
     }
 
-    /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
+    /// Puts every design setting back to the recommended value. What belongs to this phone stays, and so does all that other devices can share.
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = (netSeen, netRead, netIpAsk, netIpShare), name = (nameFrom, nameOwn, nameSettings, nameMaker), lines = (logLines, logSource, logEvery)
-        let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade, chatSyncWhat)
+        let old = self
         self = AppPrefs()
-        (start, overview, hidden, lastOpen, road) = keep
-        (pingCount, pingJokes, logOthers, logTests, updateTell) = log
-        (pingBoth, pingDir, pingPeriod, pingId) = history
-        (netSeen, netRead, netIpAsk, netIpShare) = seen
-        (logLines, logSource, logEvery) = lines
-        (nameFrom, nameOwn, nameSettings, nameMaker) = name
-        (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade, chatSyncWhat) = chat
+        (start, overview, hidden, lastOpen, pingId) = (old.start, old.overview, old.hidden, old.lastOpen, old.pingId)
+        (netSeen, netRead, nameFrom, nameOwn, nameSettings) = (old.netSeen, old.netRead, old.nameFrom, old.nameOwn, old.nameSettings)
+        (chatSyncWhat, chatSyncMore) = (old.chatSyncWhat, old.chatSyncMore)
+        for (name, text) in old.shared { _ = take(name, text) }
     }
 
-    /// The messenger settings as they travel to the other devices, see `ChatCircle`.
-    var shared: [String: String] {
-        func x(_ on: Bool) -> String { on ? "1" : "0" }
-        return ["note": chatNote, "receipts": x(chatReceipts), "secret": x(chatSecret), "burn": "\(chatBurn)", "keep": "\(chatKeepDays)", "keys": "\(chatKeyDays)", "shade": x(chatShade)]
-    }
+    /// One setting that all devices can have in common: its name in the letters, its text, and how another text is set.
+    private struct Common {
+        var name: String, get: (AppPrefs) -> String, set: (inout AppPrefs, String) -> Bool
 
-    /// Sets a value another device has set. false: only a newer version knows what that is.
-    mutating func take(_ name: String, _ text: String) -> Bool {
-        func one(_ of: [Int]) -> Int? { of.first { "\($0)" == text } }
-        let on: Bool? = text == "1" ? true : text == "0" ? false : nil
-        switch name {
-        case "note": guard Self.chatNotes.contains(text) else { return false }; chatNote = text
-        case "receipts": guard let on else { return false }; chatReceipts = on
-        case "secret": guard let on else { return false }; chatSecret = on
-        case "shade": guard let on else { return false }; chatShade = on
-        case "burn": guard let n = one(ChatClient.burns) else { return false }; chatBurn = n
-        case "keep": guard let n = one(Self.chatKeeps) else { return false }; chatKeepDays = n
-        case "keys": guard let n = one(ChatClient.keyChoices) else { return false }; chatKeyDays = n
-        default: return false
+        static func flag(_ name: String, _ key: WritableKeyPath<AppPrefs, Bool>) -> Common {
+            Common(name: name, get: { $0[keyPath: key] ? "1" : "0" }, set: { p, text in
+                guard text == "1" || text == "0" else { return false }
+                p[keyPath: key] = text == "1"
+                return true
+            })
         }
-        return true
+        static func pick<V: CustomStringConvertible>(_ name: String, _ key: WritableKeyPath<AppPrefs, V>, _ of: [V]) -> Common {
+            Common(name: name, get: { $0[keyPath: key].description }, set: { p, text in
+                guard let v = of.first(where: { $0.description == text }) else { return false }
+                p[keyPath: key] = v
+                return true
+            })
+        }
     }
+
+    /// The same names and texts as in `Prefs.kt` and `chat_options.py` (v2.9.7). Before the underscore stands the topic the user can
+    /// leave out. Never in here: design, colours and sizes, what belongs to this phone or to one PC, and anything secret.
+    private static let common: [Common] = {
+        var all: [Common] = [.pick("note", \.chatNote, chatNotes), .flag("receipts", \.chatReceipts), .flag("secret", \.chatSecret), .flag("shade", \.chatShade)]
+        all += [.pick("burn", \.chatBurn, ChatClient.burns), .pick("keep", \.chatKeepDays, chatKeeps), .pick("keys", \.chatKeyDays, ChatClient.keyChoices)]
+        all += [.flag("note_game", \.notifyGameFinished), .flag("note_done", \.notifyModuleFinished), .flag("note_stop", \.notifyStopped)]
+        all += [.flag("note_standby", \.notifyStandby), .flag("note_free", \.notifyFreeClaimed), .flag("note_start", \.notifyStarted), .flag("note_news", \.notifyNews)]
+        all += [.flag("island_on", \.liveActivity), .flag("island_play", \.livePlaytime), .flag("island_ach", \.liveAchievements)]
+        all += [.flag("island_free", \.liveFree), .flag("island_stop", \.liveButton), .flag("island_clock", \.liveClock)]
+        all += [.pick("road_way", \.road, ["auto", "home", "only"])]
+        all += [.pick("log_lines", \.logLines, logChoices), .pick("log_source", \.logSource, ["file", "app"]), .pick("log_every", \.logEvery, logPaces)]
+        all += [.pick("log_replay", \.termReplay, ["once", "always"]), .pick("log_speed", \.termSpeed, [60, 150, 400, 0])]
+        all += [.pick("ping_count", \.pingCount, [1, 3, 5, 10]), .flag("ping_jokes", \.pingJokes), .flag("ping_both", \.pingBoth)]
+        all += [.pick("ping_dir", \.pingDir, ["both", "up", "down"]), .pick("ping_period", \.pingPeriod, ["day", "week", "all"])]
+        all += [.flag("net_ask", \.netIpAsk), .flag("net_share", \.netIpShare), .flag("news_others", \.logOthers), .flag("news_tests", \.logTests)]
+        all += [.pick("app_refresh", \.refreshSeconds, Array(1...60)), .flag("app_confirm", \.confirmStop), .flag("app_tell", \.updateTell), .flag("app_maker", \.nameMaker)]
+        return all
+    }()
+    /// What stands before the underscore, in the order of the settings.
+    static let topics = ["note", "island", "road", "log", "ping", "net", "news", "app"]
+
+    /// The settings as they travel to the other devices, see `ChatCircle`.
+    var shared: [String: String] { Self.common.reduce(into: [:]) { $0[$1.name] = $1.get(self) } }
+    /// What stays this phone's own.
+    var kept: Set<String> {
+        Set(Self.chatShared).subtracting(chatSyncWhat).union(Self.common.map(\.name).filter { name in name.contains("_") && !chatSyncMore.contains { name.hasPrefix($0 + "_") } })
+    }
+
+    /// Sets a value another device has set. false: only a newer version, or another kind of device, knows what that is.
+    mutating func take(_ name: String, _ text: String) -> Bool { Self.common.first { $0.name == name }?.set(&self, text) ?? false }
 
     /// With the shared values of `other`, except those that `self` changed since `old`.
     func sharing(_ other: AppPrefs, since old: AppPrefs) -> AppPrefs {

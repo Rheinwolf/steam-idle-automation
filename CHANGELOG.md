@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.7] – 2026-12-27
+
+### Added – The same settings on all devices, not only in the messenger
+- **One change, and it applies everywhere:** “Same settings on all devices” now has its own page in the settings of the PC and the phones. Besides the messenger it covers what you are notified about, the log, the ping, the change log, updates, the way to the PC and more. The PC joins in with the settings that it has in common with the phones.
+- **What stays with each device:** design, colours, text sizes, sign-ins, keys and folders are never shared. Under “Shared from the other settings” every device can also leave out whole topics.
+- **Already switched on?** Then every device asks once more whether the other settings may join in. Until you say yes, only the messenger is shared. All devices need this version.
+
 ## [2.9.6] – 2026-12-27
 
 ### Added – Notifications: one message instead of 29, and tidier settings

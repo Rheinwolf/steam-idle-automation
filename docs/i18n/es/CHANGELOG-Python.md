@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.9.7] – 2026-12-27
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
+
 ## [2.9.6] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

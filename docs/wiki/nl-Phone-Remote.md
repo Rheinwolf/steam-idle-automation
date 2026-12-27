@@ -205,6 +205,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Ook groepen:** je kunt een groep hernoemen en veranderen wie erin zit vanaf elk apparaat dat meedoet, niet alleen vanaf het apparaat dat de groep heeft gemaakt.
 - **Jij bepaalt wat wordt gedeeld:** onder “Wat dit apparaat met de andere deelt” kan elk apparaat losse instellingen voor zichzelf houden of op elk moment weer stoppen. De instellingen reizen verzegeld zoals elk bericht. Alle apparaten hebben deze versie nodig.
 
+**Dezelfde instellingen op alle apparaten, niet alleen in de messenger (2.9.7)**
+
+- **Eén wijziging, en die geldt overal:** “Dezelfde instellingen op alle apparaten” heeft nu een eigen pagina in de instellingen van de pc en de telefoons. Naast de messenger horen daarbij waarover je meldingen krijgt, het logboek, de ping, de wijzigingen per versie, updates, de weg naar de pc en meer. De pc doet mee met de instellingen die hij met de telefoons gemeen heeft.
+- **Wat bij elk apparaat blijft:** uiterlijk, kleuren, tekstgrootte, aanmeldingen, sleutels en mappen worden nooit gedeeld. Onder “Gedeeld uit de overige instellingen” kan elk apparaat ook hele onderwerpen weglaten.
+- **Al ingeschakeld?** Dan vraagt elk apparaat nog één keer of ook de andere instellingen mogen meedoen. Tot jouw ja wordt alleen de messenger gedeeld. Alle apparaten hebben deze versie nodig.
+
 ## iPhone-app met Liquid Glass (1.4.2)
 
 - Sinds 1.4.2 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

@@ -612,7 +612,8 @@
 | `chat_keep_days` | 0 | 이 기기의 메시지 삭제 시점 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 전달 안 된 메시지 보관 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 편지 키 교체 간격 (`1`, `7`, `30`) |
-| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 모든 기기에서 같은 설정 사용: 이 기기가 다른 기기와 공유하는 항목 (`note` = 새 메시지 알림, `receipts` = 읽음 표시 보내기, `secret` = 새 메시지 가리기(일급비밀), `burn` = 새 메시지는 읽은 뒤 자동 삭제, `keep` = 이 기기의 메시지 삭제 시점, `keys` = 편지 키 교체 간격, `groups` = 모든 기기에서 그룹 변경) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 모든 기기에서 같은 설정 사용: 메신저에서 공유하는 설정 (`note` = 새 메시지 알림, `receipts` = 읽음 표시 보내기, `secret` = 새 메시지 가리기(일급비밀), `burn` = 새 메시지는 읽은 뒤 자동 삭제, `keep` = 이 기기의 메시지 삭제 시점, `keys` = 편지 키 교체 간격, `groups` = 모든 기기에서 그룹 변경) |
+| `chat_sync_more` (2.9.7) | `news_others, news_tests, net_ask, update_told, update_back` | 모든 기기에서 같은 설정 사용: 그 밖의 설정에서 공유하는 항목 (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (2.3.3) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `nb_way` (2.9.6) | `calm` | 알림을 언제 받을까요? `calm` = 묶어서, 새로운 것이 더 오지 않으면(권장), `every` = 묶어서, 일정한 간격으로, `daily` = 묶어서, 하루에 한 번, `each` = 바로, 하나씩(알림이 많음) |

@@ -1,14 +1,17 @@
 import Foundation
 
-/// The same messenger settings on every device (v2.9.5). One device starts, every other one is asked once, and from then on a
+/// The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). One device starts, every other one is asked once, and from then on a
 /// change on one of them reaches all of them. The same rules as `chat_sync.py` on the PC and `ChatSync.kt` on Android, described in
 /// docs/REMOTE_API.md, "The same settings everywhere"; all three play `chat_sync_play.json`. Values are texts ("1", "60", "name"),
 /// because three languages have to compare them in the same way; one that nobody here knows is kept and passed on.
+/// Names with an underscore ("log_lines") are the settings beyond the messenger, see `wide`.
 struct ChatCircle: Codable, Equatable, Sendable {
     enum Part: Int, Codable, Sendable { case waits, takesPart, left }
 
     /// `due`: gets a letter with the next round. `told`: has had one. `groups`: lets others change its groups.
-    struct Pal: Codable, Equatable, Sendable { var s: String, part = Part.waits, due = true, told = false, groups = false }
+    /// `lag`: the newest value here when it was last told for being behind. Once is enough: a version that throws a value away
+    /// would be behind for ever, and the two would never stop writing. Optional like `wide`, for what an older version has stored.
+    struct Pal: Codable, Equatable, Sendable { var s: String, part = Part.waits, due = true, told = false, groups = false, lag: Int? = nil }
 
     /// A value and when it was changed. The later one wins, and at the same second the larger text.
     struct Value: Codable, Equatable, Comparable, Sendable {
@@ -22,9 +25,10 @@ struct ChatCircle: Codable, Equatable, Sendable {
 
         init(_ c: ChatContent) {
             func made(_ s: String, _ size: ClosedRange<Int>, _ more: String) -> Bool { size.contains(s.utf8.count) && s.utf8.allSatisfy { (97...122).contains($0) || more.utf8.contains($0) } }
+            func name(_ s: String) -> Bool { let parts = s.split(separator: "_", omittingEmptySubsequences: false); return parts.count <= 2 && parts.allSatisfy { made(String($0), 1...16, "") } }
             since = c.since.flatMap { ChatCircle.whole($0) ? $0 : nil } ?? 0
             values = [:]
-            for (k, x) in (c.v ?? [:]).sorted(by: { $0.key < $1.key }) where values.count < ChatCircle.maxValues && made(k, 1...16, "") && made(x, 0...16, "0123456789_-") {
+            for (k, x) in (c.v ?? [:]).sorted(by: { $0.key < $1.key }) where values.count < ChatCircle.maxValues && name(k) && made(x, 0...16, "0123456789_-") {
                 if let at = c.w?[k], ChatCircle.whole(at) { values[k] = Value(text: x, at: at) }
             }
             members = c.m ?? [:]; groups = c.g == true; to = c.to ?? []
@@ -32,7 +36,7 @@ struct ChatCircle: Codable, Equatable, Sendable {
     }
     struct Ask: Codable, Equatable, Sendable { var s: String, offer: Offer }
 
-    static let maxPals = 32, maxValues = 24
+    static let maxPals = 32, maxValues = 72
     static func whole(_ x: Int) -> Bool { (0..<(1 << 40)).contains(x) }
 
     var on = false
@@ -48,18 +52,25 @@ struct ChatCircle: Codable, Equatable, Sendable {
     /// These stay this phone's own.
     var skip: Set<String> = []
     var groups = true
+    /// Whether the settings beyond the messenger take part, nil = not asked yet: who said yes when there was only the messenger (v2.9.5).
+    var wide: Bool?
+
+    /// This phone goes its own way with `key`.
+    func keeps(_ key: String) -> Bool { skip.contains(key) || key.contains("_") && wide != true }
+    /// The others share more than the messenger, and nobody has decided here yet.
+    var offersMore: Bool { on && wide == nil && values.keys.contains { $0.contains("_") } }
 
     /// What has to be set here, because another device changed it.
     var wanted: [String: String] {
         guard on else { return [:] }
         var out: [String: String] = [:]
-        for (k, x) in mine where !skip.contains(k) { if let v = values[k], v.text != x { out[k] = v.text } }
+        for (k, x) in mine where !keeps(k) { if let v = values[k], v.text != x { out[k] = v.text } }
         return out
     }
 
     fileprivate mutating func due(but: [String] = []) { for (who, p) in pals where p.part == .takesPart && !but.contains(who) { pals[who]?.due = true } }
     /// What the circle has no value for yet starts with the one from here.
-    fileprivate mutating func stamp(_ now: Int) { for (k, x) in mine where values[k] == nil && !skip.contains(k) { values[k] = Value(text: x, at: now) } }
+    fileprivate mutating func stamp(_ now: Int) { for (k, x) in mine where values[k] == nil && !keeps(k) { values[k] = Value(text: x, at: now) } }
 }
 
 extension ChatState {
@@ -102,7 +113,7 @@ extension ChatState {
         for (k, x) in set {
             let before = c.mine[k], old = c.values[k]
             c.mine[k] = x
-            if c.on, !skip.contains(k), old == nil || x != before && x != old?.text { c.values[k] = .init(text: x, at: max(now, (old?.at ?? 0) + 1)); moved = true }
+            if c.on, !c.keeps(k), old == nil || x != before && x != old?.text { c.values[k] = .init(text: x, at: max(now, (old?.at ?? 0) + 1)); moved = true }
         }
         if moved { c.due() }
         circle = c
@@ -113,7 +124,7 @@ extension ChatState {
         var c = circle, moved = false
         for (k, x) in set {
             c.mine[k] = x.text
-            if c.on, !c.skip.contains(k), c.values[k].map({ $0 < x }) ?? true { c.values[k] = x; moved = true }
+            if c.on, !c.keeps(k), c.values[k].map({ $0 < x }) ?? true { c.values[k] = x; moved = true }
         }
         if moved { c.due() }
         circle = c
@@ -124,7 +135,7 @@ extension ChatState {
         if circle.on { return }
         if let who = asking.first { return joinSync(who, now: now) }
         var c = circle
-        c.on = true; c.since = now; c.last = now; c.values = [:]; c.pals = [:]; c.asks = [:]
+        c.on = true; c.since = now; c.last = now; c.values = [:]; c.pals = [:]; c.asks = [:]; c.wide = true
         c.stamp(now)
         circle = c
         for who in people.keys.sorted() { inviteSync(who) }
@@ -142,13 +153,20 @@ extension ChatState {
         var c = circle
         c.asks[who] = nil
         guard key(who) == ask.s else { circle = c; return }
-        if !c.on { c.on = true; c.since = ask.offer.since; c.last = now; c.values = [:]; c.pals = [:] }
+        if !c.on { c.on = true; c.since = ask.offer.since; c.last = now; c.values = [:]; c.pals = [:]; c.wide = true }
         c.pals[who] = .init(s: ask.s)
         circle = c
         heard(who, ask.offer, now)
         settle(now)
         circle.stamp(now)
         circle.due()
+    }
+
+    /// Whether the settings beyond the messenger take part as well. What the others have already counts here too.
+    mutating func widenSync(_ yes: Bool, now: Int) {
+        guard circle.on else { return }
+        circle.wide = yes
+        if yes { circle.stamp(now); circle.due() }
     }
 
     mutating func refuseSync(_ who: String, now: Int) {
@@ -197,7 +215,7 @@ extension ChatState {
     private mutating func heard(_ who: String, _ o: ChatCircle.Offer, _ now: Int) {
         var c = circle, moved = false
         guard let pal = c.pals[who] else { return }
-        var due = !pal.told
+        var due = !pal.told, lag = pal.lag
         if o.since < c.since { // an older circle: its values count
             c.since = o.since; c.values = o.values; moved = true
             c.stamp(now)
@@ -205,9 +223,10 @@ extension ChatState {
         } else if o.since > c.since { due = true // it is new and takes over ours
         } else {
             for (k, x) in o.values.sorted(by: { $0.key < $1.key }) where c.values[k].map({ $0 < x }) ?? (c.values.count < ChatCircle.maxValues) { c.values[k] = x; moved = true }
-            if c.values.contains(where: { k, x in o.values[k].map { $0 < x } ?? true }) { due = true }
+            let newest = c.values.values.map(\.at).max() ?? 0
+            if newest != lag ?? 0, c.values.contains(where: { k, x in o.values[k].map { $0 < x } ?? true }) { due = true; lag = newest }
         }
-        c.pals[who] = .init(s: pal.s, part: .takesPart, due: due, told: pal.told, groups: o.groups)
+        c.pals[who] = .init(s: pal.s, part: .takesPart, due: due, told: pal.told, groups: o.groups, lag: lag)
         for (w, s) in o.members.sorted(by: { $0.key < $1.key }) where w != me {
             if c.pals[w].map({ $0.s != s && key(w) == s }) ?? (c.pals.count < ChatCircle.maxPals) { c.pals[w] = .init(s: s); moved = true }
         }

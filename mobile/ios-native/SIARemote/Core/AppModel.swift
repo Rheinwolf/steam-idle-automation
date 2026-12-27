@@ -129,11 +129,16 @@ final class AppModel {
     func setPrefs(_ new: AppPrefs) {
         let p = ChatVault.shared.fresh.map { new.sharing($0, since: prefs) } ?? new // another device may have changed something just now
         ChatVault.shared.fresh = nil
-        if p.shared != prefs.shared || p.chatSyncWhat != prefs.chatSyncWhat { Task { await syncChat() } }
+        if p.shared != prefs.shared || p.kept != prefs.kept || p.chatSyncWhat != prefs.chatSyncWhat { Task { await syncChat() } }
+        if p.liveActivity != prefs.liveActivity { LiveKeeper.reset() }
         prefs = p
         Roads.shared.mode = p.road
         store.savePrefs(p)
         ChatVault.shared.tune(p)
+        pushLater()
+    }
+    /// The PC sends the pushes, so it has to know what this phone wants.
+    private func pushLater() {
         pushSoon?.cancel()
         pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync(); await settle() } }
     }
@@ -409,7 +414,14 @@ final class AppModel {
             guard openId == pc.id else { return }
             chatError = ""
             ChatVault.shared.follow(pc.id)
-            if let p = ChatVault.shared.fresh { ChatVault.shared.fresh = nil; prefs = prefs.sharing(p, since: prefs) }
+            if let p = ChatVault.shared.fresh { 
+                ChatVault.shared.fresh = nil
+                let before = prefs
+                prefs = prefs.sharing(p, since: prefs)
+                Roads.shared.mode = prefs.road
+                if prefs.liveActivity != before.liveActivity { LiveKeeper.reset() }
+                pushLater()
+            }
             let note = ChatNote.of(chat.state, news.filter { Self.looking != "\(pc.id)|\($0.chat)" }, prefs.chatNote == "off" ? "off" : "name").last
             if let note { show(note.text); Haptics.success(prefs) }
         } catch ApiError.server(_, let text) {

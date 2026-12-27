@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.7] – 2026-12-27
+
+### Neu – Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger
+- **Einmal ändern, überall gilt es:** „Gleiche Einstellungen auf allen Geräten“ hat jetzt eine eigene Seite in den Einstellungen am PC und auf den Handys. Neben dem Messenger gehören dazu, worüber du benachrichtigt wirst, das Protokoll, der Ping, der Änderungsverlauf, Updates, der Weg zum PC und mehr. Der PC macht bei den Einstellungen mit, die er mit den Handys gemeinsam hat.
+- **Was bei jedem Gerät bleibt:** Design, Farben, Schriftgrößen, Anmeldungen, Schlüssel und Ordner werden nie geteilt. Unter „Aus den übrigen Einstellungen geteilt“ kann jedes Gerät außerdem ganze Themen auslassen.
+- **Schon eingeschaltet?** Dann fragt jedes Gerät noch einmal, ob auch die übrigen Einstellungen mitmachen dürfen. Bis zu deinem Ja wird nur der Messenger geteilt. Alle Geräte brauchen diese Version.
+
 ## [2.9.6] – 2026-12-27
 
 ### Neu – Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen

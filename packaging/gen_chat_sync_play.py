@@ -1,4 +1,4 @@
-"""Writes tests/fixtures/shared/chat_sync_play.json: devices that share their messenger settings, recorded step by step.
+"""Writes tests/fixtures/shared/chat_sync_play.json: devices that share their settings, recorded step by step.
 
 The phone apps play the same steps and have to end up with the same letters and the same values after every one
 (``steam_idle.chat_sync``). Same result with every run:  python packaging/gen_chat_sync_play.py
@@ -13,18 +13,20 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from steam_idle import chat_client, chat_letters as cl  # noqa: E402
+from steam_idle import chat_client, chat_letters as cl, chat_sync  # noqa: E402
 
 PATH = ROOT / "tests" / "fixtures" / "shared" / "chat_sync_play.json"
 NAMES = ("a", "b", "c")
-CHOICES = {"note": ("off", "some", "full"), "burn": ("0", "10", "60"), "shots": ("0", "1")}
+CHOICES = {"note": ("off", "some", "full"), "burn": ("0", "10", "60"), "shots": ("0", "1"),
+           "log_lines": ("0", "100", "500"), "news_tests": ("0", "1")}
 
 
 def view(client: chat_client.Client) -> dict[str, Any]:
     """What a step has to lead to."""
     s = client.circle.s
     return {"on": s["on"], "since": s["since"], "v": dict(s["v"]), "w": dict(s["w"]), "asks": client.circle.asking(), "wanted": client.circle.wanted(),
-            "pals": {who: [p["in"], p["due"], p["told"], p["g"]] for who, p in s["pals"].items()}}
+            "wide": client.circle.wide, "more": client.circle.offers_more,
+            "pals": {who: [p["in"], p["due"], p["told"], p["g"], p["lag"]] for who, p in s["pals"].items()}}
 
 
 def play(seed: int, steps: int) -> list[dict[str, Any]]:
@@ -35,7 +37,7 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
         c.state.update(s=seeds[n], me=n, people={
             m: {"name": m, "kind": "phone", "card": {"s": cl.sign_public(seeds[m]), "k": "", "t": 1, "g": ""}, "checked": False, "new": None, "gone": False}
             for m in NAMES if m != n})
-    have = {n: {k: dice.choice(x) for k, x in CHOICES.items() if n != "a" or k != "shots"} for n in NAMES}
+    have = {n: {k: dice.choice(x) for k, x in CHOICES.items() if n != "a" or k not in ("shots", "log_lines")} for n in NAMES}
     boxes: dict[str, list] = {n: [] for n in NAMES}
     for _ in range(steps):
         who = dice.choice(NAMES)
@@ -59,7 +61,7 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
                 have[who][k] = value
             key = dice.choice(list(have[who]))
             have[who][key] = dice.choice(CHOICES[key])
-            skip = ["note"] if dice.random() < 0.1 else []
+            skip = dice.choice((["note"], ["log_lines"])) if dice.random() < 0.15 else []
             do = {"do": "own", "set": dict(have[who]), "skip": skip, "groups": dice.random() < 0.9}
             c.circle.own(do["set"], skip, do["groups"])
         elif x > 0.87:
@@ -70,10 +72,17 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
         elif x < 0.82:
             do = {"do": "start"}
             c.circle.start()
-        elif x < 0.85:
+        elif x < 0.83:
             whom = dice.choice([n for n in NAMES if n != who])
             do = {"do": "invite", "who": whom}
             c.circle.invite(whom)
+        elif x < 0.855 and c.circle.on:
+            yes = dice.random() < 0.8
+            do = {"do": "widen", "yes": yes}
+            c.circle.widen(yes)
+        elif x < 0.863 and c.circle.on:                 # it agreed with v2.9.5
+            do = {"do": "old"}
+            c.circle.s["wide"] = chat_sync.OPEN
         else:
             do = {"do": "stop"}
             c.circle.stop()
@@ -83,7 +92,7 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
 
 def text() -> str:
     seeds = {n: cl.b64(bytes([i + 1]) * 32) for i, n in enumerate(NAMES)}
-    plays = [play(seed, 120) for seed in range(5)]
+    plays = [play(seed, 160) for seed in range(6)]
     return json.dumps({"seeds": seeds, "plays": plays}, separators=(",", ":"), sort_keys=True).replace('{"at"', '\n{"at"') + "\n"
 
 

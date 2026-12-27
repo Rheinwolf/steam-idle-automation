@@ -794,15 +794,19 @@ chat_burn	Los mensajes nuevos se autodestruyen al leerlos
 chat_key_days	Nueva clave de cartas tras
 chat_keep_days	Eliminar mensajes de este dispositivo tras
 ch_sync	Mismos ajustes en todos los dispositivos
-ch_sync_hint	Si cambias aquí un ajuste de la mensajería, también cambia en los demás. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 2.9.5 en todos.
-ch_sync_ask	«%1$s» quiere que la mensajería tenga los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar.
+ch_sync_hint	Si cambias aquí un ajuste, también cambia en los demás: en la mensajería y en todo lo que elijas abajo. El diseño, los colores, los inicios de sesión y las carpetas siempre se quedan en cada dispositivo. Cada dispositivo te pregunta una vez si puede participar. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 2.9.7 en todos.
+ch_sync_ask	«%1$s» quiere los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar, el diseño no.
 ch_sync_yes	Participar
 ch_sync_no	No, gracias
 ch_sync_in	Participa
 ch_sync_wait	Espera tu confirmación en ese dispositivo
 ch_sync_out	No participa
 ch_sync_invite	Preguntar
-chat_sync_what	Lo que este dispositivo comparte con los demás
+chat_sync_what	Compartido de la mensajería
+chat_sync_more	Compartido de los demás ajustes
+ch_sync_more	Además de la mensajería, ahora los demás ajustes también pueden ser iguales en todas partes, por ejemplo los del registro de cambios y las actualizaciones. Si otro dispositivo ya los comparte, aquí valen los suyos.
+ch_sync_more_yes	Incluir los demás ajustes
+ch_sync_need	Esto funciona a través de la mensajería. Abre un PC que tenga la mensajería activada.
 ch_sync_groups	Cambiar los grupos desde cualquier dispositivo
 ch_sync_sent	El cambio va a «%1$s», donde se creó el grupo, y se aplica en cuanto ese dispositivo lo recibe.
 ch_safe_6	Con los mismos ajustes en todos, los dispositivos que participan se comunican sus ajustes, sellados como cualquier mensaje. Ninguno participa sin un sí en el propio dispositivo. Quien participa también puede cambiar ajustes de los demás, por ejemplo cuándo se borran los mensajes antiguos.

@@ -19,6 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 StrongBodyLabel, SubtitleLabel, TitleLabel, ToolTipFilter, TransparentToolButton)
 
 from ..chat_client import BURN, GROUP, MAX_NAME, MAX_TEXT
+from ..chat_sync import YES
 from .chat_bubbles import Bubble, View
 from .common import ask, guard_wheel, list_text_percent, mnemonic_safe, plain, tell
 
@@ -119,6 +120,40 @@ class SyncAsk(QWidget):
         self.show_()
 
 
+class MoreAsk(QWidget):
+    """This device agreed when only the messenger was shared (v2.9.5): the other settings too? ``always``: also after a no."""
+
+    def __init__(self, win, desk: Callable[[], Any], parent=None, always: bool = False) -> None:
+        super().__init__(parent)
+        self.desk, self.always = desk, always
+        row = QHBoxLayout(self)
+        row.setContentsMargins(0, 0, 0, 0)
+        self.text = pure(BodyLabel(win.t("ch_sync_more"), self))
+        self.text.setWordWrap(True)
+        row.addWidget(self.text, 1)
+        self.yes = PrimaryPushButton(FIF.SYNC, mnemonic_safe(win.t("ch_sync_more_yes")), self)
+        self.yes.clicked.connect(lambda: self._say(True))
+        self.no = PushButton(mnemonic_safe(win.t("ch_sync_no")), self)
+        self.no.clicked.connect(lambda: self._say(False))
+        row.addWidget(self.yes)
+        row.addWidget(self.no)
+        self.show_()
+
+    def show_(self) -> None:
+        desk, shown, waits = self.desk(), False, False
+        if desk.client is not None and not desk.problem():
+            with desk.lock:
+                circle = desk.client.circle
+                waits = circle.offers_more
+                shown = waits or self.always and circle.on and circle.wide != YES
+        self.no.setVisible(waits)
+        self.setVisible(shown)
+
+    def _say(self, yes: bool) -> None:
+        self.desk().do(lambda c: c.circle.widen(yes))
+        self.show_()
+
+
 class GroupDialog(MessageBoxBase):
     def __init__(self, win, title: str, people: list[tuple[str, str]], name: str = "", inside=(), owner: str = "") -> None:
         super().__init__(win)
@@ -204,6 +239,8 @@ class ChatPage(QWidget):
         root.addLayout(top)
         self.ask = SyncAsk(self.win, lambda: self.desk, self)
         root.addWidget(self.ask)
+        self.more = MoreAsk(self.win, lambda: self.desk, self)
+        root.addWidget(self.more)
 
         self.pages = QStackedWidget(self)
         root.addWidget(self.pages, 1)
@@ -344,6 +381,7 @@ class ChatPage(QWidget):
     # -- showing -------------------------------------------------------------------------------------
     def refresh(self) -> None:
         self.ask.show_()
+        self.more.show_()
         problem = self.desk.problem()
         if not problem and not self.s.remote_enabled and not self.desk.client.chats:
             text, self._where = "ch_need_remote", "remote"

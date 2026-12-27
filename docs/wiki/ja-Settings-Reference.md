@@ -612,7 +612,8 @@
 | `chat_keep_days` | 0 | この端末のメッセージを削除するまでの期間 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 未配達メッセージの保管期間 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 手紙の鍵を取り替える間隔 (`1`, `7`, `30`) |
-| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | すべての端末で同じ設定にする: この端末がほかの端末と共有するもの (`note` = 新着メッセージの通知, `receipts` = 既読を相手に知らせる, `secret` = 新しいメッセージを隠す（極秘）, `burn` = 新しいメッセージは読んだ後に消滅, `keep` = この端末のメッセージを削除するまでの期間, `keys` = 手紙の鍵を取り替える間隔, `groups` = どの端末からでもグループを変更する) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | すべての端末で同じ設定にする: メッセンジャーから共有する設定 (`note` = 新着メッセージの通知, `receipts` = 既読を相手に知らせる, `secret` = 新しいメッセージを隠す（極秘）, `burn` = 新しいメッセージは読んだ後に消滅, `keep` = この端末のメッセージを削除するまでの期間, `keys` = 手紙の鍵を取り替える間隔, `groups` = どの端末からでもグループを変更する) |
+| `chat_sync_more` (2.9.7) | `news_others, news_tests, net_ask, update_told, update_back` | すべての端末で同じ設定にする: その他の設定から共有するもの (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (2.3.3) | on | Ping の履歴を保存する |
 | `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `nb_way` (2.9.6) | `calm` | 通知はいつ届ける？ `calm` = まとめて、新しいものが来なくなったら（推奨）, `every` = まとめて、一定の間隔で, `daily` = まとめて、1 日 1 回, `each` = すぐに、1件ずつ（通知が多くなります） |

@@ -794,15 +794,19 @@ chat_burn	Nowe wiadomości niszczą się po przeczytaniu
 chat_key_days	Nowy klucz do listów po
 chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
 ch_sync	Te same ustawienia na wszystkich urządzeniach
-ch_sync_hint	Zmień tu ustawienie komunikatora, a zmieni się też na pozostałych. Każde urządzenie raz pyta, czy może dołączyć. Na początku obowiązują ustawienia urządzenia, na którym to włączysz. Wszędzie potrzebna jest wersja 2.9.5.
-ch_sync_ask	„%1$s” chce, aby komunikator miał te same ustawienia na wszystkich urządzeniach. Dołączyć to urządzenie? Ustawienia tutaj mogą się zmienić.
+ch_sync_hint	Zmień tu ustawienie, a zmieni się też na pozostałych: w komunikatorze i we wszystkim, co wybierzesz poniżej. Wygląd, kolory, logowania i foldery zawsze zostają na każdym urządzeniu osobno. Każde urządzenie raz pyta, czy może dołączyć. Na początku obowiązują ustawienia urządzenia, na którym to włączysz. Wszędzie potrzebna jest wersja 2.9.7.
+ch_sync_ask	„%1$s” chce mieć te same ustawienia na wszystkich urządzeniach. Dołączyć to urządzenie? Ustawienia tutaj mogą się zmienić, wygląd nie.
 ch_sync_yes	Dołącz
 ch_sync_no	Nie, dziękuję
 ch_sync_in	Bierze udział
 ch_sync_wait	Czeka na Twoją zgodę na tym urządzeniu
 ch_sync_out	Nie bierze udziału
 ch_sync_invite	Zapytaj
-chat_sync_what	Co to urządzenie dzieli z pozostałymi
+chat_sync_what	Wspólne z komunikatora
+chat_sync_more	Wspólne z pozostałych ustawień
+ch_sync_more	Oprócz komunikatora teraz także pozostałe ustawienia mogą być wszędzie takie same, na przykład te dotyczące listy zmian i aktualizacji. Jeśli inne urządzenie już je udostępnia, tutaj obowiązują jego ustawienia.
+ch_sync_more_yes	Dołącz pozostałe ustawienia
+ch_sync_need	To działa przez komunikator. Otwórz komputer z włączonym komunikatorem.
 ch_sync_groups	Zmiana grup z każdego urządzenia
 ch_sync_sent	Zmiana trafia do „%1$s”, gdzie utworzono grupę, i obowiązuje, gdy tylko tam dotrze.
 ch_safe_6	Przy tych samych ustawieniach wszędzie urządzenia biorące udział przekazują sobie ustawienia, zapieczętowane jak każda wiadomość. Żadne nie dołącza bez zgody na nim samym. Kto bierze udział, może też zmienić ustawienia pozostałych, na przykład kiedy usuwane są stare wiadomości.

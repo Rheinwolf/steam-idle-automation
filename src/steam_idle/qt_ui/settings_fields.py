@@ -1150,9 +1150,6 @@ GROUPS: tuple[Group, ...] = (
             _chat_choice("chat_burn", "ch_burn_"),
             Part("chat", ("ch_safe", "ch_wipe")),
         )),
-        Section("ch_sync", (
-            Part("chat_sync", ("ch_sync", "ch_sync_invite")),
-        )),
         Section(advanced=True, items=(
             switch("chat_enter", needs=on("chat_on")),
             switch("chat_receipts", needs=on("chat_on")),
@@ -1162,9 +1159,17 @@ GROUPS: tuple[Group, ...] = (
             _chat_choice("chat_keep_days", "ch_day_"),
             _chat_choice("chat_days", "ch_day_"),
             _chat_choice("chat_key_days", "ch_day_"),
-            Field("chat_sync_what", MULTI, needs=on("chat_on"), choices=(*chat_options.SHARED.items(), (chat_options.GROUPS, "ch_sync_groups"))),
         )),
     ), hint="ch_hint"),
+    Group("same", "ch_sync", "UPDATE", (
+        Section(items=(
+            Part("chat_sync", ("ch_sync", "ch_sync_invite", "ch_sync_more_yes")),
+        )),
+        Section(items=(
+            Field("chat_sync_more", MULTI, needs=on("chat_on"), choices=tuple(chat_options.MORE.items())),
+            Field("chat_sync_what", MULTI, needs=on("chat_on"), choices=(*chat_options.SHARED.items(), (chat_options.GROUPS, "ch_sync_groups"))),
+        )),
+    )),
     Group("push", "pp_title", "MESSAGE", (
         Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
         Section("nb_title", items=(
@@ -1531,7 +1536,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "browser", "cli")),
+    ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )
 
 

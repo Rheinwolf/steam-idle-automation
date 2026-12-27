@@ -131,7 +131,7 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
 
     private fun ChatClient.tune(p: Prefs) {
         receipts = p.chatReceipts; keyDays = p.chatKeyDays; keepDays = p.chatKeepDays
-        own(p.shared(), Prefs.chatShared - p.chatSyncWhat, Circle.GROUPS in p.chatSyncWhat)
+        own(p.shared(), p.kept(), Circle.GROUPS in p.chatSyncWhat)
     }
 
     /**

@@ -838,6 +838,8 @@ class Settings:
     chat_key_days: int = 7                # a new letter key every 1, 7 or 30 days
     # v2.9.5 what this PC has in common with the other devices, once the user has switched that on (see chat_sync.py)
     chat_sync_what: list[str] = field(default_factory=lambda: ["note", "receipts", "secret", "burn", "keep", "keys", "groups"])
+    # v2.9.7 … and beyond the messenger: change log, public address, updates
+    chat_sync_more: list[str] = field(default_factory=lambda: ["news_others", "news_tests", "net_ask", "update_told", "update_back"])
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766

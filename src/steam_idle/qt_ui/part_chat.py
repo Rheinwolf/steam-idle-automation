@@ -1,4 +1,4 @@
-"""Messenger in the settings: what is protected, the button that destroys everything, and the same settings everywhere."""
+"""Messenger in the settings: what is protected, the button that destroys everything. The same settings everywhere have a page of their own."""
 from __future__ import annotations
 
 import contextlib
@@ -10,7 +10,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from PySide6.QtWidgets import QGridLayout, QWidget
 
 from ..chat_sync import IN, LEFT, WAITS
-from .chat_page import WHERE, SafeDialog, SyncAsk, pure
+from .chat_page import WHERE, MoreAsk, SafeDialog, SyncAsk, pure
 from .common import ask
 from .part_base import Part
 
@@ -22,6 +22,7 @@ class ChatPart(Part):
         self.wipe = self.button("ch_wipe", self._wipe, FIF.DELETE)
         self.row(self.button("ch_title", lambda: self.win.open_page("chat"), FIF.CHAT, primary=True),
                  self.button("ch_safe", lambda: SafeDialog(self.win).exec(), FIF.CERTIFICATE), self.wipe)
+        self.row(self.button("ch_sync", lambda: self.win.open_settings("same"), FIF.UPDATE))
 
     def sync(self) -> None:
         problem = self.desk.problem()
@@ -45,9 +46,12 @@ class ChatSyncPart(Part):
         self.switch.setAccessibleName(self.t("ch_sync"))
         self.switch.checkedChanged.connect(self._turn)
         self.row(self.switch, title=self.t("ch_sync"))
+        self.state = self.note()
         self.note(self.t("ch_sync_hint"))
         self.ask = SyncAsk(self.win, lambda: self.desk, self)
         self.lay.addWidget(self.ask)
+        self.more = MoreAsk(self.win, lambda: self.desk, self, always=True)
+        self.lay.addWidget(self.more)
         self.place = QWidget(self)
         self.grid = QGridLayout(self.place)
         self.grid.setContentsMargins(0, 0, 0, 0)
@@ -58,7 +62,9 @@ class ChatSyncPart(Part):
 
     def tick(self) -> None:
         on, rows = False, []
-        ready = not self.desk.problem()
+        problem = self.desk.problem()
+        ready = not problem
+        self.say(self.state, self.t(WHERE[problem][0]) if problem else "")
         if ready:
             with self.desk.lock:
                 circle = self.desk.client.circle
@@ -68,6 +74,7 @@ class ChatSyncPart(Part):
         self.switch.setChecked(on)
         self.switch.blockSignals(False)
         self.ask.show_()
+        self.more.show_()
         if rows != self._shown:
             self._shown = rows
             self._draw(rows)

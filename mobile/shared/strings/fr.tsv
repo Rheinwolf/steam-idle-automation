@@ -794,15 +794,19 @@ chat_burn	Les nouveaux messages s'autodétruisent après lecture
 chat_key_days	Nouvelle clé de lettre après
 chat_keep_days	Supprimer les messages de cet appareil après
 ch_sync	Mêmes réglages sur tous les appareils
-ch_sync_hint	Modifiez ici un réglage de la messagerie et il change aussi sur les autres. Chaque appareil vous demande une fois s'il peut participer. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 2.9.5 requise partout.
-ch_sync_ask	« %1$s » souhaite que la messagerie ait les mêmes réglages sur tous les appareils. Participer avec cet appareil ? Les réglages ici peuvent changer.
+ch_sync_hint	Modifiez un réglage ici et il change aussi sur les autres, dans la messagerie et dans tout ce que vous choisissez ci-dessous. Le design, les couleurs, les connexions et les dossiers restent toujours propres à chaque appareil. Chaque appareil vous demande une fois s'il peut participer. Au départ, les réglages de l'appareil où vous activez cette option s'appliquent. Version 2.9.7 requise partout.
+ch_sync_ask	« %1$s » souhaite les mêmes réglages sur tous les appareils. Participer avec cet appareil ? Les réglages ici peuvent changer, mais pas le design.
 ch_sync_yes	Participer
 ch_sync_no	Non merci
 ch_sync_in	Participe
 ch_sync_wait	Attend votre accord sur cet appareil
 ch_sync_out	Ne participe pas
 ch_sync_invite	Demander
-chat_sync_what	Ce que cet appareil partage avec les autres
+chat_sync_what	Partagé depuis la messagerie
+chat_sync_more	Partagé depuis les autres réglages
+ch_sync_more	En plus de la messagerie, les autres réglages peuvent désormais être identiques partout, par exemple ceux du journal des modifications et des mises à jour. Si un autre appareil les partage déjà, ses réglages s'appliquent ici.
+ch_sync_more_yes	Inclure les autres réglages
+ch_sync_need	Cela passe par la messagerie. Ouvrez un PC dont la messagerie est activée.
 ch_sync_groups	Modifier les groupes depuis chaque appareil
 ch_sync_sent	La modification part vers « %1$s », où le groupe a été créé, et s'applique dès que cet appareil l'a reçue.
 ch_safe_6	Avec les mêmes réglages partout, les appareils participants s'échangent leurs réglages, scellés comme chaque message. Aucun ne participe sans votre accord sur l'appareil même. Un participant peut aussi modifier les réglages des autres, par exemple quand les anciens messages sont supprimés.

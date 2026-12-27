@@ -1,8 +1,9 @@
-"""The same messenger settings on every device (v2.9.5): the circle by itself, three languages play by these rules."""
+"""The same settings on every device (v2.9.5, v2.9.7): the circle by itself, three languages play by these rules."""
 import importlib.util
 import itertools
 import json
 import random
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "packaging")]
 HAVE = importlib.util.find_spec("cryptography.hazmat.primitives.hpke") is not None
 if HAVE:
-    from steam_idle import chat_client as cc, chat_sync as cs
+    from steam_idle import chat_client as cc, chat_letters as cl, chat_sync as cs
     from test_chat import Town
 
 START = {"note": "name", "receipts": "1", "secret": "0", "burn": "0", "keep": "0", "keys": "7"}
@@ -225,6 +226,95 @@ class CircleTest(unittest.TestCase):
         self.assertEqual(self.set["cara"]["shots"], "1")
         self.assertNotIn("shots", self.set["pc"])
         self.quiet()
+
+    def _with_more(self) -> None:
+        for who, lines in (("pc", ""), ("anna", "100"), ("bert", "500"), ("cara", "0")):
+            self.set[who].update({"news_tests": "0"} | ({"log_lines": lines} if lines else {}))
+
+    def test_everything_else_is_shared_too(self) -> None:
+        self._with_more()
+        self.all_in()
+        self.assertEqual({self.set[w]["log_lines"] for w in ("anna", "bert", "cara")}, {"500"})     # all three in the same second
+        self.assertNotIn("log_lines", self.set["pc"])
+        self.t.time += 5
+        self.set["cara"]["log_lines"], self.set["pc"]["news_tests"] = "0", "1"
+        self.rounds()
+        self.assertEqual({self.set[w]["log_lines"] for w in ("anna", "bert", "cara")}, {"0"})
+        self.same(news_tests="1")
+        self.quiet()
+
+    def test_who_agreed_to_the_messenger_only_is_asked_once_more(self) -> None:
+        self.all_in()
+        for c in self.t.c.values():
+            del c.state["sync"]["wide"]             # as v2.9.5 has kept it
+        self._with_more()
+        self.rounds()
+        self.assertEqual([c.circle.offers_more for c in self.t.c.values()], [False] * 4)
+        self.assertEqual(self.set["bert"]["log_lines"], "500")
+        self.set["pc"]["note"] = "off"              # the messenger goes on as before
+        self.rounds()
+        self.same(note="off")
+        self.t.c["bert"].circle.widen(True)
+        self.rounds()
+        self.assertEqual([self.t.c[w].circle.offers_more for w in ("pc", "anna", "bert", "cara")], [True, True, False, True])
+        self.assertEqual(self.set["anna"]["log_lines"], "100")          # nothing before the yes
+        self.t.time += 5
+        self.t.c["anna"].circle.widen(True)
+        self.t.c["cara"].circle.widen(False)
+        self.rounds()
+        self.assertEqual([self.set[w]["log_lines"] for w in ("anna", "bert", "cara")], ["500", "500", "0"])
+        self.assertFalse(self.t.c["cara"].circle.offers_more)
+        self.set["cara"]["log_lines"], self.set["cara"]["note"] = "100", "full"
+        self.rounds()
+        self.assertEqual(self.set["anna"]["log_lines"], "500")
+        self.same(note="full")
+        self.quiet()
+
+    def test_a_device_of_v533_between_them_does_no_harm(self) -> None:
+        self._with_more()
+        old = re.compile(r"[a-z]{1,16}")
+        real = cs.read
+
+        def read(c):                                # bert drops the names it does not know the form of
+            return real(c) if self.at != "bert" else real({**c, "v": {k: v for k, v in c["v"].items() if old.fullmatch(k)}})
+        one, self.at = self.one, ""
+
+        def step(who: str) -> None:
+            self.at = who
+            one(who)
+        self.one = step
+        for k in ("log_lines", "news_tests"):
+            del self.set["bert"][k]
+        with mock.patch.object(cs, "read", read):
+            self.start("pc")
+            self.rounds(1)
+            for self.at in ("anna", "bert", "cara"):
+                self.t.c[self.at].circle.join("pc")
+            self.rounds()
+            self.t.time += 5
+            self.set["cara"]["log_lines"], self.set["bert"]["note"] = "0", "off"
+            self.rounds()
+            self.assertEqual(self.set["anna"]["log_lines"], "0")
+            self.same(note="off")
+            self.assertNotIn("log_lines", self.t.c["bert"].circle.s["v"])
+            self.quiet()
+            s = self.t.c["bert"].circle.s               # it went back from v2.9.7 and still has an old value
+            s["v"]["log_lines"], s["w"]["log_lines"] = "500", 5
+            self.t.time += 5
+            self.set["anna"]["log_lines"], self.set["bert"]["note"] = "100", "some"
+            self.rounds()
+            self.assertEqual(self.set["cara"]["log_lines"], "100")
+            self.same(note="some")
+            self.quiet()
+
+    def test_a_full_letter_fits(self) -> None:
+        """All values the phone apps have, and more devices than anybody owns."""
+        me = cl.b64(b"1" * 32)
+        names = {f"{'update' if i % 2 else 'island'}_{'abcdefgh'[i % 8]}{'xyz'[i % 3]}{'klmnopqrs'[i % 9]}hargi": 1_800_000_000 for i in range(cs.MAX_VALUES)}
+        letter = {"k": "sync", "on": True, "since": 1_800_000_000, "v": dict.fromkeys(names, "always"), "w": names, "g": True,
+                  "m": {f"{i:016x}": me for i in range(10)}, "to": [f"{i:016x}" for i in range(10)], "t": 1_800_000_000}
+        self.assertEqual(len(names), cs.MAX_VALUES)
+        self.assertLess(len(json.dumps(letter, separators=(",", ":"))), cl.MAX_LETTER - 400)
 
     def test_another_key_has_to_ask_again(self) -> None:
         self.all_in()

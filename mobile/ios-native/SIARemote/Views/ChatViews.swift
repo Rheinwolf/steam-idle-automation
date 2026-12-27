@@ -420,18 +420,68 @@ private struct SyncAsk: View {
     }
 }
 
-/// The switch for the same settings on every device, who takes part, and what is shared.
+/// This phone agreed when only the messenger was shared (v2.9.5): the other settings too? `no`: the question comes by itself.
+private struct MoreAsk: View {
+    @Environment(AppModel.self) private var model
+    var no: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(t("ch_sync_more")).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button(t("ch_sync_more_yes")) { withAnimation { model.talk { $0.widenSync(true) } } }.buttonStyle(.borderedProminent)
+                if no { Button(t("ch_sync_no")) { withAnimation { model.talk { $0.widenSync(false) } } }.buttonStyle(.bordered) }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The way to `SameView`, with a word on how it stands.
+struct SameLink: View {
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        NavigationLink { SameView() } label: {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(t("ch_sync"))
+                    if model.chatOn, model.chat?.state.circle.on == true { Text(t("ch_sync_in")).font(.footnote).foregroundStyle(Color.soft) }
+                }
+            } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
+        }
+    }
+}
+
+/// The same settings on every device: the switch, who takes part, and what is shared.
+struct SameView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Form {
+            if model.chatOn, let chat = model.chat { SyncSettings(chat: chat) } else {
+                Section { Label(t("ch_sync_need"), systemImage: "exclamationmark.triangle") } footer: { Text(t("ch_sync_hint")) }.listRowBackground(RowBackground())
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background { PageBackdrop() }
+        .navigationTitle(t("ch_sync"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct SyncSettings: View {
     @Environment(AppModel.self) private var model
     var chat: ChatClient
 
     private static let names = ["note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn", "keep": "chat_keep_days", "keys": "chat_key_days",
                                 "shade": "chat_shade", "groups": "ch_sync_groups"]
+    private static let topics = ["note": "ios_notify_kinds", "island": "lv_title", "road": "road_title", "log": "term_title", "ping": "ping_title", "net": "net_group", "news": "cl_title", "app": "settings_title"]
 
     var body: some View {
         let s = chat.state
         Section {
             if let who = s.asking.first { SyncAsk(who: who, name: s.title(who)) }
+            if s.circle.on, s.circle.wide != true { MoreAsk(no: s.circle.offersMore) }
             Toggle(t("ch_sync"), isOn: Binding(get: { s.circle.on }, set: { on in withAnimation { model.talk { if on { $0.startSync() } else { $0.stopSync() } } } }))
             if s.circle.on {
                 ForEach(s.circleRows, id: \.who) { who, part in
@@ -444,18 +494,23 @@ private struct SyncSettings: View {
                         if part != .takesPart, s.canWrite(who) { Button(t("ch_sync_invite")) { model.talk { $0.inviteSync(who) } }.buttonStyle(.bordered) }
                     }
                 }
-                DisclosureGroup(t("chat_sync_what")) {
-                    ForEach(AppPrefs.chatShared, id: \.self) { name in Toggle(t(Self.names[name] ?? name), isOn: shares(name)) }
-                }
             }
         } footer: { Text(t("ch_sync_hint")) }
         .listRowBackground(RowBackground())
+        Section(t("chat_sync_more")) {
+            ForEach(AppPrefs.topics, id: \.self) { name in Toggle(t(Self.topics[name] ?? name), isOn: shares(name, \.chatSyncMore)) }
+        }
+        .listRowBackground(RowBackground())
+        Section(t("chat_sync_what")) {
+            ForEach(AppPrefs.chatShared, id: \.self) { name in Toggle(t(Self.names[name] ?? name), isOn: shares(name, \.chatSyncWhat)) }
+        }
+        .listRowBackground(RowBackground())
     }
 
-    private func shares(_ name: String) -> Binding<Bool> {
-        Binding(get: { model.prefs.chatSyncWhat.contains(name) }, set: { on in
+    private func shares(_ name: String, _ of: WritableKeyPath<AppPrefs, Set<String>>) -> Binding<Bool> {
+        Binding(get: { model.prefs[keyPath: of].contains(name) }, set: { on in
             var p = model.prefs
-            if on { p.chatSyncWhat.insert(name) } else { p.chatSyncWhat.remove(name) }
+            if on { p[keyPath: of].insert(name) } else { p[keyPath: of].remove(name) }
             model.setPrefs(p)
         })
     }
@@ -491,8 +546,8 @@ struct ChatSettingsView: View {
                 Toggle(t("chat_shade"), isOn: binding(\.chatShade))
             }
             .listRowBackground(RowBackground())
-            if model.chatOn, let chat = model.chat { SyncSettings(chat: chat) }
             Section {
+                SameLink()
                 NavigationLink { ChatSafeView() } label: { Label(t("ch_safe"), systemImage: "checkmark.shield") }
                 Button(role: .destructive) { askWipe = true } label: { Label(t("ch_wipe"), systemImage: "trash") }.disabled(model.chat == nil)
             }

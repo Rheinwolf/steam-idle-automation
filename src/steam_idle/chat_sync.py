@@ -1,4 +1,4 @@
-"""The same messenger settings on every device (v2.9.5). Part of :mod:`chat_client`, no window, no network, no files.
+"""The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). Part of :mod:`chat_client`, no window, no network, no files.
 
 One device starts, every other one is asked once, and from then on a change on one of them reaches all of them.
 The devices that agreed are a circle. They tell each other in sealed letters, so the post office does not even
@@ -10,6 +10,8 @@ know what is set where. Rules for all three programs: ``docs/REMOTE_API.md``, "T
   all devices end up with the same one, no matter in which order the letters come.
 * Who joins takes over what the circle has: the older circle wins, not the later clock.
 * A value nobody here knows is kept and passed on. That way two devices of a kind also agree through others.
+* Names with an underscore ("log_lines") are the settings beyond the messenger. A device that said yes when there was
+  only the messenger is asked once more for them; until then it only passes them on. v2.9.5 leaves them out by itself.
 
 Values are texts ("1", "60", "name"), because three languages have to compare them in the same way.
 """
@@ -21,16 +23,18 @@ from typing import Any, Iterable
 DAY = 86400
 WAITS, IN, LEFT = 0, 1, 2       # has not answered yet, takes part, does not (any more)
 MAX_PALS = 32
-MAX_VALUES = 24
-_KEY = re.compile(r"[a-z]{1,16}")
+MAX_VALUES = 72
+OPEN, YES, NO = 0, 1, 2          # ``wide``: whether this device also shares the settings beyond the messenger
+_KEY = re.compile(r"[a-z]{1,16}(_[a-z]{1,16})?")
 _VALUE = re.compile(r"[a-z0-9_-]{0,16}")
 
 
 def fresh() -> dict[str, Any]:
     """``pals`` who may take part, ``asks`` offers that wait for the user, ``v`` and ``w`` the common values and since
     when, ``mine`` what this device had set the last time, ``off`` when the user last said no, ``g`` whether the others
-    may change groups that were made here."""
-    return {"on": False, "off": 0, "since": 0, "last": 0, "pals": {}, "asks": {}, "v": {}, "w": {}, "mine": {}, "g": True}
+    may change groups that were made here, ``wide`` whether the settings beyond the messenger take part (:data:`OPEN`,
+    :data:`YES` or :data:`NO`)."""
+    return {"on": False, "off": 0, "since": 0, "last": 0, "pals": {}, "asks": {}, "v": {}, "w": {}, "mine": {}, "g": True, "wide": OPEN}
 
 
 def _whole(x: Any) -> bool:
@@ -65,6 +69,19 @@ class Circle:
     def groups(self) -> bool:
         return self.s["g"]
 
+    @property
+    def wide(self) -> int:
+        return self.s.get("wide", OPEN)             # v2.9.5 did not have it
+
+    @property
+    def offers_more(self) -> bool:
+        """The others share more than the messenger, and nobody has decided here yet."""
+        return self.on and self.wide == OPEN and any("_" in k for k in self.s["v"])
+
+    def keeps(self, key: str) -> bool:
+        """This device goes its own way with ``key``."""
+        return key in self.skip or "_" in key and self.wide != YES
+
     # -- for the program ------------------------------------------------------------------------
     def own(self, values: dict[str, str], skip: Iterable[str] = (), groups: bool = True) -> None:
         """What is set here right now. What differs from the last time was changed by the user."""
@@ -73,7 +90,7 @@ class Circle:
         for k, value in values.items():
             before = s["mine"].get(k)
             s["mine"][k] = value
-            if s["on"] and k not in self.skip and (k not in s["v"] or value not in (before, s["v"][k])):
+            if s["on"] and not self.keeps(k) and (k not in s["v"] or value not in (before, s["v"][k])):
                 s["v"][k], s["w"][k], moved = value, max(now, s["w"].get(k, 0) + 1), True
         if moved:
             self._due()
@@ -82,7 +99,7 @@ class Circle:
         """What has to be set here, because another device changed it."""
         s = self.s
         return {k: s["v"][k] for k, mine in s["mine"].items()
-                if s["on"] and k not in self.skip and s["v"].get(k, mine) != mine}
+                if s["on"] and not self.keeps(k) and s["v"].get(k, mine) != mine}
 
     def took(self, key: str, value: str) -> None:
         self.s["mine"][key] = value
@@ -108,7 +125,7 @@ class Circle:
             self.join(asks[0])
             return
         now = self._c.now()
-        self.s.update(on=True, since=now, last=now, v={}, w={}, pals={}, asks={})
+        self.s.update(on=True, since=now, last=now, v={}, w={}, pals={}, asks={}, wide=YES)
         self._stamp()
         for who in self._c.people:
             self.invite(who)
@@ -126,12 +143,20 @@ class Circle:
             return
         offer = read(ask["c"])
         if not s["on"]:
-            s.update(on=True, since=offer["since"], last=self._c.now(), v={}, w={}, pals={})
+            s.update(on=True, since=offer["since"], last=self._c.now(), v={}, w={}, pals={}, wide=YES)
         s["pals"][who] = self._pal(ask["s"])
         self._hear(who, offer)
         self._settle()
         self._stamp()
         self._due()
+
+    def widen(self, yes: bool) -> None:
+        """Whether the settings beyond the messenger take part as well. What the others have already counts here too."""
+        if self.on:
+            self.s["wide"] = YES if yes else NO
+            if yes:
+                self._stamp()
+                self._due()
 
     def refuse(self, who: str) -> None:
         s = self.s
@@ -156,8 +181,10 @@ class Circle:
     # -- inside --------------------------------------------------------------------------------------
     @staticmethod
     def _pal(s: str) -> dict[str, Any]:
-        """``due``: gets a letter with the next round. ``told``: has had one. ``g``: lets others change its groups."""
-        return {"s": s, "in": WAITS, "due": True, "told": False, "g": False}
+        """``due``: gets a letter with the next round. ``told``: has had one. ``g``: lets others change its groups.
+        ``lag``: the newest value here when it was last told for being behind. Once is enough: a version that throws a
+        value away would be behind for ever, and the two would never stop writing."""
+        return {"s": s, "in": WAITS, "due": True, "told": False, "g": False, "lag": 0}
 
     def knows(self, who: str) -> bool:
         """Belongs to the circle and still shows the key it had then."""
@@ -173,7 +200,7 @@ class Circle:
         """What the circle has no value for yet starts with the one from here."""
         s = self.s
         for k, value in s["mine"].items():
-            if k not in s["v"] and k not in self.skip:
+            if k not in s["v"] and not self.keeps(k):
                 s["v"][k], s["w"][k] = value, self._c.now()
 
     def forget(self, who: str) -> None:
@@ -215,8 +242,9 @@ class Circle:
                     continue
                 if (c["w"][k], value) > (s["w"].get(k, -1), s["v"].get(k, "")):
                     s["v"][k], s["w"][k], moved = value, c["w"][k], True
-            if any((s["w"][k], x) > (c["w"].get(k, -1), c["v"].get(k, "")) for k, x in s["v"].items()):
-                pal["due"] = True
+            newest = max(s["w"].values(), default=0)
+            if newest != pal.get("lag", 0) and any((s["w"][k], x) > (c["w"].get(k, -1), c["v"].get(k, "")) for k, x in s["v"].items()):
+                pal.update(due=True, lag=newest)
         for w, key in c["m"].items():
             old, p = s["pals"].get(w), self._c.people.get(w)
             if w != self._c.me and (len(s["pals"]) < MAX_PALS if old is None else old["s"] != key and p is not None and p["card"]["s"] == key):

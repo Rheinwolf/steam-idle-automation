@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.7] – 2026-12-27
+
+### Nowość – Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze
+- **Jedna zmiana i obowiązuje wszędzie:** „Te same ustawienia na wszystkich urządzeniach” ma teraz własną stronę w ustawieniach komputera i telefonów. Oprócz komunikatora obejmuje to, o czym dostajesz powiadomienia, dziennik, ping, historię zmian, aktualizacje, drogę do komputera i inne. Komputer bierze udział z ustawieniami, które ma wspólne z telefonami.
+- **Co zostaje na każdym urządzeniu:** wygląd, kolory, rozmiar tekstu, logowania, klucze i foldery nigdy nie są udostępniane. W „Wspólne z pozostałych ustawień” każde urządzenie może też pominąć całe tematy.
+- **Już włączone?** Wtedy każde urządzenie pyta jeszcze raz, czy pozostałe ustawienia też mogą brać udział. Dopóki nie powiesz „tak”, wspólny jest tylko komunikator. Wszystkie urządzenia potrzebują tej wersji.
+
 ## [2.9.6] – 2026-12-27
 
 ### Nowość – Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia

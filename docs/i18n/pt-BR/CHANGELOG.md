@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.7] – 2026-12-27
+
+### Novo – As mesmas configurações em todos os aparelhos, não só no mensageiro
+- **Uma mudança, e vale em todo lugar:** “Mesmas configurações em todos os aparelhos” agora tem página própria nas configurações do PC e dos celulares. Além do mensageiro, inclui sobre o que você é notificado, o registro, o ping, o histórico de mudanças, as atualizações, o caminho até o PC e mais. O PC participa com as configurações que tem em comum com os celulares.
+- **O que fica em cada aparelho:** aparência, cores, tamanho do texto, logins, chaves e pastas nunca são compartilhados. Em “Compartilhado das outras configurações” cada aparelho também pode deixar assuntos inteiros de fora.
+- **Já estava ativado?** Então cada aparelho pergunta mais uma vez se as outras configurações também podem participar. Até o seu sim, só o mensageiro é compartilhado. Todos os aparelhos precisam desta versão.
+
 ## [2.9.6] – 2026-12-27
 
 ### Novo – Notificações: uma mensagem em vez de 29 e configurações mais arrumadas

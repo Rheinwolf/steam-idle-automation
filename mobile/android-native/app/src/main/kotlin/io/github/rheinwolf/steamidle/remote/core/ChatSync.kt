@@ -4,17 +4,21 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The same messenger settings on every device (v2.9.5). One device starts, every other one is asked once, and from then
+ * The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). One device starts, every other one is asked once, and from then
  * on a change on one of them reaches all of them. The same rules as `chat_sync.py` on the PC, described in
  * `docs/REMOTE_API.md`, "The same settings everywhere". Values are texts ("1", "60", "name"), because three languages
  * have to compare them in the same way; one that nobody here knows is kept and passed on.
+ * Names with an underscore ("log_lines") are the settings beyond the messenger, see [Circle.wide].
  */
 enum class Part { Waits, In, Left }
+enum class Wide { Open, Yes, No }
 
-/** [due]: gets a letter with the next round. [told]: has had one. [groups]: lets others change its groups. */
-data class Pal(val s: String, val part: Part = Part.Waits, val due: Boolean = true, val told: Boolean = false, val groups: Boolean = false) {
-    fun json(): JSONObject = JSONObject().put("s", s).put("in", part.ordinal).put("due", due).put("told", told).put("g", groups)
-    companion object { fun of(j: JSONObject) = Pal(j.text("s"), Part.entries.getOrElse(j.optInt("in")) { Part.Waits }, j.optBoolean("due"), j.optBoolean("told"), j.optBoolean("g")) }
+/** [due]: gets a letter with the next round. [told]: has had one. [groups]: lets others change its groups.
+ * [lag]: the newest value here when it was last told for being behind. Once is enough: a version that throws a value away
+ * would be behind for ever, and the two would never stop writing. */
+data class Pal(val s: String, val part: Part = Part.Waits, val due: Boolean = true, val told: Boolean = false, val groups: Boolean = false, val lag: Long = 0) {
+    fun json(): JSONObject = JSONObject().put("s", s).put("in", part.ordinal).put("due", due).put("told", told).put("g", groups).put("lag", lag)
+    companion object { fun of(j: JSONObject) = Pal(j.text("s"), Part.entries.getOrElse(j.optInt("in")) { Part.Waits }, j.optBoolean("due"), j.optBoolean("told"), j.optBoolean("g"), j.optLong("lag")) }
 }
 
 /** A value and when it was changed. The later one wins, and at the same second the larger text. */
@@ -28,7 +32,7 @@ data class Offer(val since: Long, val values: Map<String, Shared>, val members: 
         .put("m", JSONObject(members)).put("g", groups).put("to", JSONArray(to))
 
     companion object {
-        private val KEY = Regex("[a-z]{1,16}"); private val VALUE = Regex("[a-z0-9_-]{0,16}")
+        private val KEY = Regex("[a-z]{1,16}(_[a-z]{1,16})?"); private val VALUE = Regex("[a-z0-9_-]{0,16}")
         fun whole(x: Any?): Long? = when (x) { is Int -> x.toLong(); is Long -> x; else -> null }?.takeIf { it in 0 until (1L shl 40) }
         fun of(j: JSONObject): Offer {
             val v = j.obj("v"); val w = j.obj("w"); val m = j.obj("m")
@@ -41,27 +45,33 @@ data class Offer(val since: Long, val values: Map<String, Shared>, val members: 
     }
 }
 
-/** [asks]: offers that wait for the user, with the key their device had. [mine]: what was set here the last time. [off]: when the user last said no. [skip]: these stay this phone's own. */
+/** [asks]: offers that wait for the user, with the key their device had. [mine]: what was set here the last time. [off]: when the user last said no. [skip]: these stay this phone's own.
+ * [wide]: whether the settings beyond the messenger take part. Who said yes when there was only the messenger (v2.9.5) is asked once more. */
 data class Circle(
     val on: Boolean = false, val off: Long = 0, val since: Long = 0, val last: Long = 0, val pals: Map<String, Pal> = emptyMap(), val asks: Map<String, Pair<String, Offer>> = emptyMap(),
-    val values: Map<String, Shared> = emptyMap(), val mine: Map<String, String> = emptyMap(), val skip: Set<String> = emptySet(), val groups: Boolean = true,
+    val values: Map<String, Shared> = emptyMap(), val mine: Map<String, String> = emptyMap(), val skip: Set<String> = emptySet(), val groups: Boolean = true, val wide: Wide = Wide.Open,
 ) {
     /** What has to be set here, because another device changed it. */
-    val wanted get() = if (!on) emptyMap() else mine.keys.filter { it !in skip }.mapNotNull { k -> values[k]?.text?.takeIf { it != mine[k] }?.let { k to it } }.toMap()
+    val wanted get() = if (!on) emptyMap() else mine.keys.filterNot(::keeps).mapNotNull { k -> values[k]?.text?.takeIf { it != mine[k] }?.let { k to it } }.toMap()
+
+    /** This phone goes its own way with [key]. */
+    fun keeps(key: String) = key in skip || '_' in key && wide != Wide.Yes
+    /** The others share more than the messenger, and nobody has decided here yet. */
+    val offersMore get() = on && wide == Wide.Open && values.keys.any { '_' in it }
 
     fun due(but: Collection<String> = emptyList()) = copy(pals = pals.mapValues { (who, p) -> if (p.part == Part.In && who !in but) p.copy(due = true) else p })
     /** What the circle has no value for yet starts with the one from here. */
-    fun stamped(t: Long) = copy(values = values + mine.filterKeys { it !in values && it !in skip }.mapValues { Shared(it.value, t) })
+    fun stamped(t: Long) = copy(values = values + mine.filterKeys { it !in values && !keeps(it) }.mapValues { Shared(it.value, t) })
 
     fun json(): JSONObject = JSONObject().put("on", on).put("off", off).put("since", since).put("last", last)
         .put("pals", JSONObject().also { j -> pals.forEach { (k, p) -> j.put(k, p.json()) } })
         .put("asks", JSONObject().also { j -> asks.forEach { (k, a) -> j.put(k, JSONObject().put("s", a.first).put("c", a.second.json())) } })
         .put("v", JSONObject(values.mapValues { it.value.text })).put("w", JSONObject(values.mapValues { it.value.at }))
-        .put("mine", JSONObject(mine)).put("skip", JSONArray(skip.toList())).put("g", groups)
+        .put("mine", JSONObject(mine)).put("skip", JSONArray(skip.toList())).put("g", groups).put("wide", wide.ordinal)
 
     companion object {
         const val MAX_PALS = 32
-        const val MAX_VALUES = 24
+        const val MAX_VALUES = 72
         /** Names and members of the groups. */
         const val GROUPS = "groups"
 
@@ -71,7 +81,7 @@ data class Circle(
                 j.optBoolean("on"), j.optLong("off"), j.optLong("since"), j.optLong("last"), pals.keys().asSequence().associateWith { Pal.of(pals.obj(it)) },
                 asks.keys().asSequence().associateWith { asks.obj(it).let { a -> a.text("s") to Offer.of(a.obj("c")) } },
                 v.keys().asSequence().associateWith { Shared(v.text(it), j.obj("w").optLong(it)) }, mine.keys().asSequence().associateWith { mine.text(it) },
-                j.strings("skip").toSet(), j.optBoolean("g", true),
+                j.strings("skip").toSet(), j.optBoolean("g", true), Wide.entries.getOrElse(j.optInt("wide")) { Wide.Open },
             )
         }
     }
@@ -109,7 +119,7 @@ internal fun ChatState.own(set: Map<String, String>, skip: Set<String>, groups: 
     for ((k, value) in set) {
         val before = c.mine[k]; val old = c.values[k]
         c = c.copy(mine = c.mine + (k to value))
-        if (c.on && k !in skip && (old == null || value != before && value != old.text)) {
+        if (c.on && !c.keeps(k) && (old == null || value != before && value != old.text)) {
             c = c.copy(values = c.values + (k to Shared(value, maxOf(t, (old?.at ?: 0) + 1)))); moved = true
         }
     }
@@ -118,7 +128,7 @@ internal fun ChatState.own(set: Map<String, String>, skip: Set<String>, groups: 
 
 /** These values are set here now. They came through another PC and keep their time, so that two circles never argue. */
 internal fun ChatState.follow(set: Map<String, Shared>) = circle { was ->
-    val later = if (was.on) set.filter { (k, x) -> k !in was.skip && was.values[k].let { it == null || x > it } } else emptyMap()
+    val later = if (was.on) set.filter { (k, x) -> !was.keeps(k) && was.values[k].let { it == null || x > it } } else emptyMap()
     was.copy(mine = was.mine + set.mapValues { it.value.text }, values = was.values + later).let { if (later.isEmpty()) it else it.due() }
 }
 
@@ -126,7 +136,7 @@ internal fun ChatState.follow(set: Map<String, Shared>) = circle { was ->
 internal fun ChatState.startSync(t: Long): ChatState {
     if (sync.on) return this
     asking.firstOrNull()?.let { return joinSync(it, t) }
-    val s = circle { it.copy(on = true, since = t, last = t, values = emptyMap(), pals = emptyMap(), asks = emptyMap()).stamped(t) }
+    val s = circle { it.copy(on = true, since = t, last = t, values = emptyMap(), pals = emptyMap(), asks = emptyMap(), wide = Wide.Yes).stamped(t) }
     return people.keys.fold(s) { x, who -> x.inviteSync(who) }
 }
 
@@ -141,8 +151,13 @@ internal fun ChatState.joinSync(who: String, t: Long): ChatState {
     val s = circle { it.copy(asks = it.asks - who) }
     if (keyOf(who) != key) return s
     return s.circle { c ->
-        (if (c.on) c else c.copy(on = true, since = offer.since, last = t, values = emptyMap(), pals = emptyMap())).let { it.copy(pals = it.pals + (who to Pal(key))) }
+        (if (c.on) c else c.copy(on = true, since = offer.since, last = t, values = emptyMap(), pals = emptyMap(), wide = Wide.Yes)).let { it.copy(pals = it.pals + (who to Pal(key))) }
     }.heard(who, offer, t).settled(t).circle { it.stamped(t).due() }
+}
+
+/** Whether the settings beyond the messenger take part as well. What the others have already counts here too. */
+internal fun ChatState.widenSync(yes: Boolean, t: Long) = circle {
+    if (!it.on) it else if (yes) it.copy(wide = Wide.Yes).stamped(t).due() else it.copy(wide = Wide.No)
 }
 
 internal fun ChatState.refuseSync(who: String, t: Long): ChatState =
@@ -181,7 +196,7 @@ private fun ChatState.settled(t: Long): ChatState {
 }
 
 private fun ChatState.heard(who: String, o: Offer, t: Long) = circle { was ->
-    val pal = was.pals.getValue(who); var due = !pal.told; var moved = false; var c = was
+    val pal = was.pals.getValue(who); var due = !pal.told; var lag = pal.lag; var moved = false; var c = was
     if (o.since < c.since) { // an older circle: its values count
         c = c.copy(since = o.since, values = o.values).stamped(t); moved = true
         due = due || c.values.size > o.values.size
@@ -193,10 +208,11 @@ private fun ChatState.heard(who: String, o: Offer, t: Long) = circle { was ->
             if (if (old == null) all.size < Circle.MAX_VALUES else x > old) { all[k] = x; moved = true }
         }
         c = c.copy(values = all)
-        if (all.any { (k, x) -> o.values[k].let { it == null || x > it } }) due = true
+        val newest = all.values.maxOfOrNull { it.at } ?: 0
+        if (newest != lag && all.any { (k, x) -> o.values[k].let { it == null || x > it } }) { due = true; lag = newest }
     }
     val pals = LinkedHashMap(c.pals)
-    pals[who] = pal.copy(part = Part.In, groups = o.groups, due = due)
+    pals[who] = pal.copy(part = Part.In, groups = o.groups, due = due, lag = lag)
     for ((w, key) in o.members) {
         val old = pals[w]
         if (w != me && if (old == null) pals.size < Circle.MAX_PALS else old.s != key && keyOf(w) == key) { pals[w] = Pal(key); moved = true }

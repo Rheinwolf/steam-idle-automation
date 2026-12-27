@@ -102,6 +102,8 @@ sealed interface Page {
     data object Chats : Page
     data class Talk(val id: String) : Page
     data object ChatSettings : Page
+    /** the same settings on all devices */
+    data object Same : Page
     data object ChatSafe : Page
 
     // the app itself
@@ -120,7 +122,7 @@ private val tabs = listOf(
     Tab(Page.Log, "tab_log", R.drawable.ic_terminal_line, R.drawable.ic_terminal),
     Tab(Page.PcSettings, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
 )
-private val alone = setOf(Page.Pcs, Page.Settings, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
+private val alone = setOf(Page.Pcs, Page.Settings, Page.Same, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
 private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Tripwire, Page.Events) // pull down for new numbers
 
 @Composable
@@ -213,6 +215,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             is Page.Talk -> TalkPage(m, page.id, back) { Banner(m) }
                             Page.ChatSettings -> ChatSettingsPage(m, pad, open)
                             Page.ChatSafe -> ChatSafePage(pad)
+                            Page.Same -> SamePage(m, pad)
                             is Page.GameInfo -> GameInfoPage(m, page, pad, back)
                             Page.Pcs -> PcsPage(m, pad)
                             Page.Settings -> SettingsPage(m, pad, open)
@@ -274,7 +277,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
                 Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
-                Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe")
+                Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")
                 is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
             // a long title gets smaller before it is cut off

@@ -111,6 +111,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 if (Build.VERSION.SDK_INT >= 31) switch(t("wallpaper"), p.wallpaper) { put(p.copy(wallpaper = it)) }
             }
         }
+        item { val shares = shares(m); Rows { same(shares, open) } }
         item {
             Rows(t("start_title")) {
                 switch(t("ov_show"), p.overview, t("ov_hint"), m::setOverview)

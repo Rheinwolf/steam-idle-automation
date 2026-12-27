@@ -205,6 +205,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Grupos também:** você pode renomear um grupo e mudar quem está nele a partir de cada aparelho que participa, não só daquele que o criou.
 - **Você decide o que é compartilhado:** em “O que este aparelho compartilha com os outros” cada aparelho pode guardar certas configurações só para si ou sair a qualquer momento. As configurações viajam lacradas como cada mensagem. Todos os aparelhos precisam desta versão.
 
+**As mesmas configurações em todos os aparelhos, não só no mensageiro (2.9.7)**
+
+- **Uma mudança, e vale em todo lugar:** “Mesmas configurações em todos os aparelhos” agora tem página própria nas configurações do PC e dos celulares. Além do mensageiro, inclui sobre o que você é notificado, o registro, o ping, o histórico de mudanças, as atualizações, o caminho até o PC e mais. O PC participa com as configurações que tem em comum com os celulares.
+- **O que fica em cada aparelho:** aparência, cores, tamanho do texto, logins, chaves e pastas nunca são compartilhados. Em “Compartilhado das outras configurações” cada aparelho também pode deixar assuntos inteiros de fora.
+- **Já estava ativado?** Então cada aparelho pergunta mais uma vez se as outras configurações também podem participar. Até o seu sim, só o mensageiro é compartilhado. Todos os aparelhos precisam desta versão.
+
 ## App de iPhone com Liquid Glass (1.4.2)
 
 - Desde a 1.4.2 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

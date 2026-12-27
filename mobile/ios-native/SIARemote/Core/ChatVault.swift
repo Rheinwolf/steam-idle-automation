@@ -50,7 +50,7 @@ final class ChatVault {
     func tune(_ p: AppPrefs) { open.values.forEach { tune($0, p) } }
     private func tune(_ c: ChatClient, _ p: AppPrefs) {
         c.receipts = p.chatReceipts; c.keyDays = p.chatKeyDays; c.keepDays = p.chatKeepDays
-        c.own(p.shared, skip: Set(AppPrefs.chatShared).subtracting(p.chatSyncWhat), groups: p.chatSyncWhat.contains("groups"))
+        c.own(p.shared, skip: p.kept, groups: p.chatSyncWhat.contains("groups"))
     }
 
     /// Set by `follow` until the app shows them.

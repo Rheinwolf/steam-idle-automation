@@ -212,6 +212,7 @@ final class ChatClient {
     func stopSync() { let now = clock(); user { $0.stopSync(now: now) } }
     func joinSync(_ who: String) { let now = clock(); user { $0.joinSync(who, now: now) } }
     func refuseSync(_ who: String) { let now = clock(); user { $0.refuseSync(who, now: now) } }
+    func widenSync(_ yes: Bool) { let now = clock(); user { $0.widenSync(yes, now: now) } }
     func inviteSync(_ who: String) { user { $0.inviteSync(who) } }
 
     /// Burnt and old messages go.

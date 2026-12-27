@@ -26,6 +26,9 @@ CHOICES: dict[str, tuple[Any, tuple]] = {   # recommended, allowed
 # v2.9.5: what all devices can have in common, by the name it has in the letters (docs/REMOTE_API.md)
 SHARED = {"note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn",
           "keep": "chat_keep_days", "keys": "chat_key_days"}
+# v2.9.7: the settings beyond the messenger that mean the same here and in the phone apps
+MORE = {"news_others": "update_log_others", "news_tests": "update_log_tests", "net_ask": "net_public_ip",
+        "update_told": "update_tell_after", "update_back": "update_back_updates"}
 GROUPS = "groups"               # names and members of the groups
 WHAT = (*SHARED, GROUPS)
 
@@ -44,7 +47,16 @@ def options_from(source: Any) -> dict[str, Any]:
         out[key] = value if type(value) is type(best) and value in allowed else best
     what = get("chat_sync_what", list(WHAT))
     out["chat_sync_what"] = [k for k in WHAT if k in what] if isinstance(what, (list, tuple)) else list(WHAT)
+    more = get("chat_sync_more", list(MORE))
+    out["chat_sync_more"] = [k for k in MORE if k in more] if isinstance(more, (list, tuple)) else list(MORE)
     return out
+
+
+def more_from(source: Any) -> dict[str, str]:
+    """The settings of :data:`MORE` as they travel."""
+    from . import net_history, updater
+    have = updater.options_from(source) | net_history.options_from(source)
+    return {name: x if isinstance(x := have[key], str) else str(int(x)) for name, key in MORE.items()}
 
 
 def shared_from(options: dict[str, Any]) -> dict[str, str]:
@@ -54,6 +66,11 @@ def shared_from(options: dict[str, Any]) -> dict[str, str]:
 
 def shared_to(name: str, text: str) -> dict[str, Any]:
     """What to set here for a common value; nothing for one this version does not know."""
+    if name in MORE:
+        from . import updater
+        key = MORE[name]
+        allowed = updater.CHOICES.get(key)
+        return ({key: text} if text in allowed else {}) if allowed else {key: text == "1"} if text in ("0", "1") else {}
     key = SHARED.get(name, "")
     if key in SWITCHES:
         return {key: text == "1"} if text in ("0", "1") else {}

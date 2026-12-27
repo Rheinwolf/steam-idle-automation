@@ -205,6 +205,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Grupy też:** nazwę grupy i jej członków można zmienić z każdego urządzenia, które bierze udział, nie tylko z tego, które ją utworzyło.
 - **Ty decydujesz, co jest wspólne:** w „Co to urządzenie dzieli z pozostałymi” każde urządzenie może zachować pojedyncze ustawienia dla siebie albo w każdej chwili zrezygnować. Ustawienia podróżują zapieczętowane jak każda wiadomość. Wszystkie urządzenia potrzebują tej wersji.
 
+**Te same ustawienia na wszystkich urządzeniach, nie tylko w komunikatorze (2.9.7)**
+
+- **Jedna zmiana i obowiązuje wszędzie:** „Te same ustawienia na wszystkich urządzeniach” ma teraz własną stronę w ustawieniach komputera i telefonów. Oprócz komunikatora obejmuje to, o czym dostajesz powiadomienia, dziennik, ping, historię zmian, aktualizacje, drogę do komputera i inne. Komputer bierze udział z ustawieniami, które ma wspólne z telefonami.
+- **Co zostaje na każdym urządzeniu:** wygląd, kolory, rozmiar tekstu, logowania, klucze i foldery nigdy nie są udostępniane. W „Wspólne z pozostałych ustawień” każde urządzenie może też pominąć całe tematy.
+- **Już włączone?** Wtedy każde urządzenie pyta jeszcze raz, czy pozostałe ustawienia też mogą brać udział. Dopóki nie powiesz „tak”, wspólny jest tylko komunikator. Wszystkie urządzenia potrzebują tej wersji.
+
 ## Aplikacja na iPhone'a z Liquid Glass (1.4.2)
 
 - Od 1.4.2 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

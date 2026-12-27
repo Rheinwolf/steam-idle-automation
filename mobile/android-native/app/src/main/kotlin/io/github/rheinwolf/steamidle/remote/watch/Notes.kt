@@ -30,7 +30,7 @@ val Context.mayUseHome get() = Build.VERSION.SDK_INT < 37 || allowed(Manifest.pe
 val Context.vpn: Boolean get() = getSystemService(ConnectivityManager::class.java).run { getNetworkCapabilities(activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
 val Context.mayNotify get() = NotificationManagerCompat.from(this).areNotificationsEnabled()
 
-fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
+fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }, changed = { Watching.sync(context); Updater.sync(context) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
 
 /** Without a network, or without the permission for the home network, nothing can be said about the PC. */
 private fun Context.canReach(pc: Pc): Boolean =

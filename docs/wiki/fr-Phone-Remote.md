@@ -205,6 +205,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Les groupes aussi :** vous pouvez renommer un groupe et changer ses membres depuis chaque appareil participant, pas seulement depuis celui qui l'a créé.
 - **Vous décidez de ce qui est partagé :** sous « Ce que cet appareil partage avec les autres », chaque appareil peut garder certains réglages pour lui ou se retirer à tout moment. Les réglages voyagent scellés comme chaque message. Tous les appareils ont besoin de cette version.
 
+**Les mêmes réglages sur tous les appareils, pas seulement dans la messagerie (2.9.7)**
+
+- **Un changement, et il vaut partout :** « Mêmes réglages sur tous les appareils » a maintenant sa propre page dans les réglages du PC et des téléphones. En plus de la messagerie, cela comprend le choix des notifications, le journal, le ping, l'historique des versions, les mises à jour, le chemin vers le PC et d'autres choses. Le PC participe avec les réglages qu'il a en commun avec les téléphones.
+- **Ce qui reste propre à chaque appareil :** l'apparence, les couleurs, la taille du texte, les connexions, les clés et les dossiers ne sont jamais partagés. Sous « Partagé depuis les autres réglages », chaque appareil peut aussi laisser de côté des thèmes entiers.
+- **Déjà activé ?** Alors chaque appareil demande encore une fois si les autres réglages peuvent participer. Jusqu'à votre oui, seule la messagerie est partagée. Tous les appareils ont besoin de cette version.
+
 ## App iPhone avec Liquid Glass (1.4.2)
 
 - Depuis la 1.4.2, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

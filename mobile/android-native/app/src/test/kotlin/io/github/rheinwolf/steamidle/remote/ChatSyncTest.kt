@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Person
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Shared
 import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.core.Wide
 import io.github.rheinwolf.steamidle.remote.core.asking
 import io.github.rheinwolf.steamidle.remote.core.canChange
 import io.github.rheinwolf.steamidle.remote.core.circleRows
@@ -28,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.core.startSync
 import io.github.rheinwolf.steamidle.remote.core.stopSync
 import io.github.rheinwolf.steamidle.remote.core.strings
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.core.widenSync
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -43,7 +45,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
-/** The same messenger settings on every device: against what the PC has recorded, and with real letters. */
+/** The same settings on every device: against what the PC has recorded, and with real letters. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ChatSyncTest {
@@ -58,7 +60,7 @@ class ChatSyncTest {
 
     private fun view(s: ChatState) = JSONObject().put("on", s.sync.on).put("since", s.sync.since).put("asks", JSONArray(s.asking)).put("wanted", JSONObject(s.sync.wanted))
         .put("v", JSONObject(s.sync.values.mapValues { it.value.text })).put("w", JSONObject(s.sync.values.mapValues { it.value.at }))
-        .put("pals", JSONObject(s.sync.pals.mapValues { (_, p) -> JSONArray(listOf(p.part.ordinal, p.due, p.told, p.groups)) }))
+        .put("pals", JSONObject(s.sync.pals.mapValues { (_, p) -> JSONArray(listOf(p.part.ordinal, p.due, p.told, p.groups, p.lag)) })).put("wide", s.sync.wide.ordinal).put("more", s.sync.offersMore)
 
     @Test fun playsLikeThePc() {
         val v = JSONObject(File("../../../tests/fixtures/shared/chat_sync_play.json").readText())
@@ -80,6 +82,8 @@ class ChatSyncTest {
                     "start" -> s.startSync(t)
                     "invite" -> s.inviteSync(who)
                     "stop" -> s.stopSync(t)
+                    "widen" -> s.widenSync(step.getBoolean("yes"), t)
+                    "old" -> s.copy(sync = s.sync.copy(wide = Wide.Open))
                     else -> s.spread(t).let { x ->
                         fun line(to: String, quiet: Boolean, c: JSONObject) = "$to $quiet ${plain(JSONObject("$c"))}"
                         assertEquals("$n/$i", step.list("sent").map { line(it.text("to"), it.getBoolean("quiet"), it.obj("c")) }.sorted(), x.out.map { line(it.to, it.quiet, it.content) }.sorted())
@@ -116,7 +120,7 @@ class ChatSyncTest {
     private fun round(times: Int = 3) = repeat(times) {
         for ((who, c) in all) {
             val p = prefs.getValue(who)
-            c.own(p.shared(), Prefs.chatShared - p.chatSyncWhat, "groups" in p.chatSyncWhat)
+            c.own(p.shared(), p.kept(), "groups" in p.chatSyncWhat)
             runBlocking { c.sync(office(who)) }
             val took = c.now.sync.wanted
             prefs[who] = took.entries.fold(p) { x, (name, text) -> x.with(name, text)!! }
@@ -164,7 +168,42 @@ class ChatSyncTest {
         assertFalse(bert.now.canChange(g))
     }
 
+    @Test fun everythingElseToo() {
+        prefs["bert"] = Prefs(chatSyncMore = Prefs.topics - "ping")
+        together(); time += 5
+        prefs["anna"] = prefs.getValue("anna").copy(notifyStarted = true, logEvery = -1, pingCount = 10, scheme = "dark", nameOwn = "Anna")
+        round()
+        val pc = prefs.getValue("pc"); val bert = prefs.getValue("bert")
+        assertEquals(listOf(true, -1, 10, "system", ""), listOf(pc.notifyStarted, pc.logEvery, pc.pingCount, pc.scheme, pc.nameOwn))
+        assertEquals(listOf(true, -1, 1), listOf(bert.notifyStarted, bert.logEvery, bert.pingCount))
+    }
+
+    /** Whoever agreed to v2.9.5 agreed to the messenger, not to more. */
+    @Test fun askedOnceMore() {
+        together()
+        for (c in all.values) c.widenSync(false)
+        val old = ChatClient(JSONObject("${anna.now.json()}").apply { getJSONObject("sync").remove("wide") }, clock = { time })
+        assertEquals(Wide.Open, old.now.sync.wide)
+        time += 5
+        prefs["pc"] = prefs.getValue("pc").copy(logLines = 0, chatBurn = 10); round()
+        assertEquals(500 to 10, prefs.getValue("bert").let { it.logLines to it.chatBurn })
+        for (c in all.values) c.widenSync(true)
+        time += 5
+        prefs["bert"] = prefs.getValue("bert").copy(logLines = 100); round()
+        assertEquals(setOf(100), prefs.values.map { it.logLines }.toSet())
+    }
+
     @Test fun valuesOfTheSettings() {
+        assertEquals(Prefs.topics, Prefs().shared().keys.filter { '_' in it }.map { it.substringBefore('_') }.toSet())
+        for ((name, text) in Prefs().shared()) {
+            assertTrue(name, Regex("[a-z]{1,16}(_[a-z]{1,16})?").matches(name) && Regex("[a-z0-9_-]{0,16}").matches(text))
+            assertEquals(name, Prefs(), Prefs().with(name, text))
+        }
+        assertEquals(setOf("log_lines", "log_source", "log_every", "log_replay", "log_speed"), Prefs(chatSyncMore = Prefs.topics - "log").kept())
+        val q = Prefs(road = "only", pingCount = 3, logSource = "app", termSpeed = 0, updateMode = "off", updateBack = "keep", roadMinutes = 60, nameMaker = true, netIpAsk = false, chatSyncMore = setOf("log"))
+        assertEquals(q, Prefs.of(q.json()))
+        assertEquals(q.copy(chatSyncMore = Prefs.topics), Prefs().sharing(q))
+        for ((name, text) in listOf("road_way" to "never", "log_lines" to "7", "log_speed" to "", "news_tests" to "yes", "island_on" to "1")) assertNull(Prefs().with(name, text))
         val p = Prefs(chatNote = "full", chatReceipts = false, chatSecret = true, chatBurn = 3600, chatKeepDays = 90, chatKeyDays = 1, chatShots = true)
         assertEquals(p, Prefs().sharing(p))
         assertEquals(p, Prefs.of(p.json()))

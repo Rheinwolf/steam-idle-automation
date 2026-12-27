@@ -205,6 +205,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **También los grupos:** puedes cambiar el nombre de un grupo y quién está en él desde cada dispositivo que participe, no solo desde el que lo creó.
 - **Tú decides qué se comparte:** en «Lo que este dispositivo comparte con los demás» cada dispositivo puede reservarse ajustes sueltos o dejar de participar cuando quieras. Los ajustes viajan sellados como cada mensaje. Todos los dispositivos necesitan esta versión.
 
+**Los mismos ajustes en todos los dispositivos, no solo en la mensajería (2.9.7)**
+
+- **Un cambio y vale en todas partes:** «Mismos ajustes en todos los dispositivos» tiene ahora su propia página en los ajustes del PC y de los móviles. Además de la mensajería incluye de qué recibes notificaciones, el registro, el ping, el historial de cambios, las actualizaciones, el camino al PC y más. El PC participa con los ajustes que tiene en común con los móviles.
+- **Lo que se queda en cada dispositivo:** el diseño, los colores, el tamaño del texto, los inicios de sesión, las claves y las carpetas nunca se comparten. En «Compartido de los demás ajustes» cada dispositivo también puede dejar fuera temas enteros.
+- **¿Ya estaba activado?** Entonces cada dispositivo pregunta una vez más si también pueden participar los demás ajustes. Hasta tu sí solo se comparte la mensajería. Todos los dispositivos necesitan esta versión.
+
 ## App de iPhone con Liquid Glass (1.4.2)
 
 - Desde la 1.4.2 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

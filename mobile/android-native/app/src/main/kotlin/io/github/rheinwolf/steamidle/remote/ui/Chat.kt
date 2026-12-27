@@ -15,6 +15,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -91,6 +92,7 @@ import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.Circle
 import io.github.rheinwolf.steamidle.remote.core.Msg
 import io.github.rheinwolf.steamidle.remote.core.Part
+import io.github.rheinwolf.steamidle.remote.core.Wide
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.asking
 import io.github.rheinwolf.steamidle.remote.core.canChange
@@ -129,6 +131,7 @@ fun ChatsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         val problem = m.chatError.ifEmpty { if (m.ping != null && !m.has("chat")) t("ch_missing") else "" }
         if (problem.isNotEmpty()) item { Rows { note(problem, warn = true) } }
         s.asking.firstOrNull()?.let { who -> item(key = "ask") { SyncAsk(m, s, who) } }
+        if (s.sync.offersMore) item(key = "more") { MoreAsk(m, true) }
         val order = s.order
         if (order.isEmpty()) item {
             Column(Modifier.fillMaxWidth().padding(32.dp), Arrangement.spacedBy(20.dp), Alignment.CenterHorizontally) {
@@ -397,31 +400,76 @@ private fun SyncAsk(m: AppModel, s: ChatState, who: String) = Surface(Modifier.f
     }
 }
 
+/** This phone agreed when only the messenger was shared (v2.9.5): the other settings too? [no]: the question comes by itself. */
+@Composable
+private fun MoreAsk(m: AppModel, no: Boolean) = Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.tertiaryContainer) {
+    Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
+        Text(t("ch_sync_more"), style = MaterialTheme.typography.bodyLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ m.talk { it.widenSync(true) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_more_yes")) }
+            if (no) TextButton({ m.talk { it.widenSync(false) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_no")) }
+        }
+    }
+}
+
+/** This phone shares its settings with other devices. */
+@Composable
+fun shares(m: AppModel) = m.chat?.takeIf { m.chatOn }?.state?.collectAsState()?.value?.sync?.on == true
+
+/** The way to [SamePage], with a word on how it stands. */
+fun RowsScope.same(on: Boolean, open: (Page) -> Unit) {
+    row(t("ch_sync"), if (on) t("ch_sync_in") else "", R.drawable.ic_devices) { open(Page.Same) }
+}
+
 /** The switch for the same settings on every device, who takes part, and what is shared. */
 @Composable
-private fun SyncSettings(m: AppModel, chat: ChatClient, p: Prefs, put: (Prefs) -> Unit) {
-    val s by chat.state.collectAsState()
-    var more by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        s.asking.firstOrNull()?.let { SyncAsk(m, s, it) }
-        Rows {
-            switch(t("ch_sync"), s.sync.on, t("ch_sync_hint")) { on -> m.talk { if (on) it.startSync() else it.stopSync() } }
-            if (s.sync.on) {
-                for ((who, part) in s.circleRows) free {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Column(Modifier.weight(1f)) {
-                            Text(s.title(who), style = MaterialTheme.typography.bodyLarge)
-                            Text(t(when (part) { Part.In -> "ch_sync_in"; Part.Waits -> "ch_sync_wait"; Part.Left -> "ch_sync_out" }), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        if (part != Part.In && s.canWrite(who)) TextButton({ m.talk { it.inviteSync(who) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_invite")) }
-                    }
+fun SamePage(m: AppModel, padding: PaddingValues) {
+    val p = m.prefs
+    fun put(new: Prefs) = m.set(new, sync = false)
+    val chat = m.chat?.takeIf { m.chatOn }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (chat == null) item { Rows { note(t("ch_sync_hint")); note(t("ch_sync_need"), warn = true) } }
+        else {
+            item { Same(m, chat) }
+            item {
+                Rows(t("chat_sync_more")) {
+                    for (topic in Prefs.topics) switch(t(TOPIC_NAMES.getValue(topic)), topic in p.chatSyncMore) { on -> put(p.copy(chatSyncMore = if (on) p.chatSyncMore + topic else p.chatSyncMore - topic)) }
                 }
-                row(t("chat_sync_what"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
-                if (more) for (name in Prefs.chatShared) switch(t(SYNC_NAMES.getValue(name)), name in p.chatSyncWhat) { on -> put(p.copy(chatSyncWhat = if (on) p.chatSyncWhat + name else p.chatSyncWhat - name)) }
+            }
+            item {
+                Rows(t("chat_sync_what")) {
+                    for (name in Prefs.chatShared) switch(t(SYNC_NAMES.getValue(name)), name in p.chatSyncWhat) { on -> put(p.copy(chatSyncWhat = if (on) p.chatSyncWhat + name else p.chatSyncWhat - name)) }
+                }
             }
         }
     }
 }
+
+@Composable
+private fun Same(m: AppModel, chat: ChatClient) {
+    val s by chat.state.collectAsState()
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        s.asking.firstOrNull()?.let { SyncAsk(m, s, it) }
+        if (s.sync.on && s.sync.wide != Wide.Yes) MoreAsk(m, s.sync.offersMore)
+        Rows {
+            switch(t("ch_sync"), s.sync.on, t("ch_sync_hint")) { on -> m.talk { if (on) it.startSync() else it.stopSync() } }
+            if (s.sync.on) for ((who, part) in s.circleRows) free {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(s.title(who), style = MaterialTheme.typography.bodyLarge)
+                        Text(t(when (part) { Part.In -> "ch_sync_in"; Part.Waits -> "ch_sync_wait"; Part.Left -> "ch_sync_out" }), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (part != Part.In && s.canWrite(who)) TextButton({ m.talk { it.inviteSync(who) } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_invite")) }
+                }
+            }
+        }
+    }
+}
+
+private val TOPIC_NAMES = mapOf(
+    "note" to "ios_notify_kinds", "line" to "push_live", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
+    "update" to "upd_title", "app" to "name_maker",
+)
 
 private val SYNC_NAMES = mapOf(
     "note" to "chat_note", "receipts" to "chat_receipts", "secret" to "chat_secret", "burn" to "chat_burn", "keep" to "chat_keep_days", "keys" to "chat_key_days",
@@ -456,9 +504,10 @@ fun ChatSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
                 switch(t("chat_shots"), p.chatShots) { put(p.copy(chatShots = it)) }
             }
         }
-        m.chat?.takeIf { m.chatOn }?.let { item { SyncSettings(m, it, p, ::put) } }
         item {
+            val shares = shares(m)
             Rows {
+                same(shares, open)
                 row(t("ch_safe"), icon = R.drawable.ic_verified_user) { open(Page.ChatSafe) }
                 row(t("ch_wipe"), icon = R.drawable.ic_delete, warn = true, end = 0) { ask = true }
             }

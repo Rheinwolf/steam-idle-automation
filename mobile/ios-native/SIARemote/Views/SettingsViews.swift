@@ -264,6 +264,8 @@ struct AppSettingsView: View {
                 } header: { Text(t("start_title")) } footer: { Text(t("ov_hint")) }
                 .listRowBackground(RowBackground())
 
+                Section { SameLink() }.listRowBackground(RowBackground())
+
                 Section {
                     DesignPreview()
                         .listRowInsets(EdgeInsets())
@@ -333,7 +335,6 @@ struct AppSettingsView: View {
                     }
                 } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
                 .listRowBackground(RowBackground())
-                .onChange(of: model.prefs.liveActivity) { LiveKeeper.reset() }
 
                 Section {
                     picker(t("road_title"), \.road, [("auto", t("road_auto")), ("home", t("road_home")), ("only", t("road_only"))], "")

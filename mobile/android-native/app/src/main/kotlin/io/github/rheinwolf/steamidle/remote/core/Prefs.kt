@@ -40,6 +40,8 @@ data class Prefs(
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
     /** what this phone has in common with the devices that share their messenger settings (v2.9.5) */
     val chatSyncWhat: Set<String> = chatShared,
+    /** and beyond the messenger, by topic (v2.9.7) */
+    val chatSyncMore: Set<String> = topics,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
     /** the last outage of each PC that was marked as read here (v2.8.5) */
@@ -67,35 +69,22 @@ data class Prefs(
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
         .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
-        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted()))
+        .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatSyncWhat", JSONArray(chatSyncWhat.sorted())).put("chatSyncMore", JSONArray(chatSyncMore.sorted()))
         .put("netSeen", JSONObject(netSeen)).put("netRead", JSONObject(netRead)).put("netIpAsk", netIpAsk).put("netIpShare", netIpShare)
         .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
         .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip).put("updateBack", updateBack)
         .put("nameFrom", nameFrom).put("nameOwn", nameOwn).put("nameMaker", nameMaker)
 
-    /** The messenger settings as they travel to the other devices, see [Circle]. */
-    fun shared(): Map<String, String> {
-        fun x(on: Boolean) = if (on) "1" else "0"
-        return mapOf("note" to chatNote, "receipts" to x(chatReceipts), "secret" to x(chatSecret), "burn" to "$chatBurn", "keep" to "$chatKeepDays", "keys" to "$chatKeyDays", "shots" to x(chatShots))
-    }
+    /** The settings as they travel to the other devices, see [Circle]. */
+    fun shared(): Map<String, String> = common.associate { it.name to it.get(this) }
+    /** What stays this phone's own. */
+    fun kept(): Set<String> = chatShared - chatSyncWhat + common.map { it.name }.filter { '_' in it && it.substringBefore('_') !in chatSyncMore }
 
     /** With the shared values of [other], without those in [but]. */
     fun sharing(other: Prefs, but: Set<String> = emptySet()) = other.shared().entries.fold(this) { p, (name, text) -> if (name in but) p else p.with(name, text) ?: p }
 
-    /** With a value another device has set. null: only a newer version knows what that is. */
-    fun with(name: String, text: String): Prefs? {
-        val on = when (text) { "1" -> true; "0" -> false; else -> null }; val n = text.toIntOrNull()?.takeIf { "$it" == text }
-        return when (name) {
-            "note" -> if (text in chatNotes) copy(chatNote = text) else null
-            "receipts" -> on?.let { copy(chatReceipts = it) }
-            "secret" -> on?.let { copy(chatSecret = it) }
-            "shots" -> on?.let { copy(chatShots = it) }
-            "burn" -> n?.takeIf { it in ChatClient.BURN }?.let { copy(chatBurn = it) }
-            "keep" -> n?.takeIf { it in chatKeeps }?.let { copy(chatKeepDays = it) }
-            "keys" -> n?.takeIf { it in ChatClient.KEY_DAYS }?.let { copy(chatKeyDays = it) }
-            else -> null
-        }
-    }
+    /** With a value another device has set. null: only a newer version, or another kind of device, knows what that is. */
+    fun with(name: String, text: String): Prefs? = common.firstOrNull { it.name == name }?.set?.invoke(this, text)
 
     /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
     fun startPc(ids: List<String>): String? {
@@ -115,7 +104,67 @@ data class Prefs(
         return if (on || start == "last" || start in ids) p else p.copy(start = open ?: p.startPc(ids) ?: "last")
     }
 
+    /** One setting that all devices can have in common: its name in the letters, its text, and the settings with another text. */
+    private class Common(val name: String, val get: (Prefs) -> String, val set: (Prefs, String) -> Prefs?)
+
     companion object {
+        private fun flag(name: String, get: (Prefs) -> Boolean, set: Prefs.(Boolean) -> Prefs) =
+            Common(name, { if (get(it)) "1" else "0" }) { p, text -> when (text) { "1" -> p.set(true); "0" -> p.set(false); else -> null } }
+        private fun <T> pick(name: String, of: Collection<T>, get: (Prefs) -> T, set: Prefs.(T) -> Prefs) =
+            Common(name, { "${get(it)}" }) { p, text -> of.firstOrNull { "$it" == text }?.let { p.set(it) } }
+
+        /**
+         * The same names and texts as in `AppPrefs.swift` and `chat_options.py` (v2.9.7). Before the underscore stands the topic the
+         * user can leave out. Never in here: design, colours and sizes, what belongs to this phone or to one PC, and anything secret.
+         */
+        private val common: List<Common> by lazy {
+            listOf(
+                pick("note", chatNotes, { it.chatNote }) { copy(chatNote = it) },
+                flag("receipts", { it.chatReceipts }) { copy(chatReceipts = it) },
+                flag("secret", { it.chatSecret }) { copy(chatSecret = it) },
+                pick("burn", ChatClient.BURN, { it.chatBurn }) { copy(chatBurn = it) },
+                pick("keep", chatKeeps, { it.chatKeepDays }) { copy(chatKeepDays = it) },
+                pick("keys", ChatClient.KEY_DAYS, { it.chatKeyDays }) { copy(chatKeyDays = it) },
+                flag("shots", { it.chatShots }) { copy(chatShots = it) },
+                flag("note_game", { it.notifyGameFinished }) { copy(notifyGameFinished = it) },
+                flag("note_done", { it.notifyModuleFinished }) { copy(notifyModuleFinished = it) },
+                flag("note_stop", { it.notifyStopped }) { copy(notifyStopped = it) },
+                flag("note_standby", { it.notifyStandby }) { copy(notifyStandby = it) },
+                flag("note_free", { it.notifyFreeClaimed }) { copy(notifyFreeClaimed = it) },
+                flag("note_start", { it.notifyStarted }) { copy(notifyStarted = it) },
+                flag("note_news", { it.notifyNews }) { copy(notifyNews = it) },
+                flag("line_live", { it.live }) { copy(live = it) },
+                flag("line_road", { it.liveRoad }) { copy(liveRoad = it) },
+                pick("line_minutes", roadChoices, { it.roadMinutes }) { copy(roadMinutes = it) },
+                flag("line_awake", { it.liveAwake }) { copy(liveAwake = it) },
+                flag("line_chip", { it.liveUpdate }) { copy(liveUpdate = it) },
+                pick("road_way", listOf("auto", "home", "only"), { it.road }) { copy(road = it) },
+                pick("log_lines", logChoices, { it.logLines }) { copy(logLines = it) },
+                pick("log_source", listOf("file", "app"), { it.logSource }) { copy(logSource = it) },
+                pick("log_every", logPaces, { it.logEvery }) { copy(logEvery = it) },
+                pick("log_replay", listOf("once", "always"), { it.termReplay }) { copy(termReplay = it) },
+                pick("log_speed", listOf(60, 150, 400, 0), { it.termSpeed }) { copy(termSpeed = it) },
+                pick("ping_count", pingChoices, { it.pingCount }) { copy(pingCount = it) },
+                flag("ping_jokes", { it.pingJokes }) { copy(pingJokes = it) },
+                flag("ping_both", { it.pingBoth }) { copy(pingBoth = it) },
+                pick("ping_dir", listOf("both", "up", "down"), { it.pingDir }) { copy(pingDir = it) },
+                pick("ping_period", listOf("day", "week", "all"), { it.pingPeriod }) { copy(pingPeriod = it) },
+                flag("net_ask", { it.netIpAsk }) { copy(netIpAsk = it) },
+                flag("net_share", { it.netIpShare }) { copy(netIpShare = it) },
+                flag("news_others", { it.logOthers }) { copy(logOthers = it) },
+                flag("news_tests", { it.logTests }) { copy(logTests = it) },
+                pick("update_mode", listOf("off", "tell", "load", "auto"), { it.updateMode }) { copy(updateMode = it) },
+                pick("update_hours", updateChoices, { it.updateHours }) { copy(updateHours = it) },
+                flag("update_wifi", { it.updateWifi }) { copy(updateWifi = it) },
+                pick("update_when", listOf("unused", "night"), { it.updateWhen }) { copy(updateWhen = it) },
+                flag("update_charging", { it.updateCharging }) { copy(updateCharging = it) },
+                flag("update_told", { it.updateTellAfter }) { copy(updateTellAfter = it) },
+                pick("update_back", Back.choices, { it.updateBack }) { copy(updateBack = it) },
+                flag("app_maker", { it.nameMaker }) { copy(nameMaker = it) },
+            )
+        }
+        /** What stands before the underscore, in the order of the settings. */
+        val topics = linkedSetOf("note", "line", "road", "log", "ping", "net", "news", "update", "app")
         val roadChoices = listOf(5, 15, 30, 60)
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
@@ -157,6 +206,7 @@ data class Prefs(
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
                 chatSyncWhat = if (j.has("chatSyncWhat")) chatShared.intersect(j.strings("chatSyncWhat").toSet()) else chatShared,
+                chatSyncMore = if (j.has("chatSyncMore")) topics.intersect(j.strings("chatSyncMore").toSet()) else topics,
                 netSeen = numbers(j, "netSeen"), netRead = numbers(j, "netRead"), netIpAsk = j.optBoolean("netIpAsk", true), netIpShare = j.optBoolean("netIpShare", true),
                 updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
                 updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),

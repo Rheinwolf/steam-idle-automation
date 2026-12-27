@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.9.4 | Handy-Liste: Wie alt ist das Android-Sicherheitsupdate? | ✅ |
 | 2.9.5 | Messenger: gleiche Einstellungen auf allen Geräten | ✅ |
 | 2.9.6 | Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen | ✅ |
+| 2.9.7 | Gleiche Einstellungen auf allen Geräten, nicht nur im Messenger | ✅ |
 
 ## Community
 

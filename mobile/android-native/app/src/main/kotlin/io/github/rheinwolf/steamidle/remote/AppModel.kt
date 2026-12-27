@@ -157,7 +157,7 @@ class AppModel(
         if (p.road != old.road) Api.forgetWays()
         Api.use(p)
         prefs = p
-        val chats = p.shared() != old.shared() || p.chatSyncWhat != old.chatSyncWhat
+        val chats = p.shared() != old.shared() || p.kept() != old.kept() || p.chatSyncWhat != old.chatSyncWhat
         viewModelScope.launch { withContext(disk) { store.save(p, old); if (sync) phone.sync() }; if (chats) syncChat() }
     }
     val startPc get() = prefs.startPc(pcs.map { it.id })
@@ -591,8 +591,11 @@ class AppModel(
             if (openId != pc.id) return
             chatError = ""
             val was = prefs.shared()
-            val stored = withContext(disk) { store.follow(pc.id); store.prefs() }
+            val (took, stored) = withContext(disk) { (store.follow(pc.id) != null) to store.prefs() }
+            val before = prefs
             prefs = prefs.sharing(stored, prefs.shared().filter { (name, text) -> was[name] != text }.keys) // not what the user has touched meanwhile
+            if (prefs.road != before.road) Api.forgetWays()
+            if (took) { Api.use(prefs); withContext(disk) { phone.sync() } }
             Letter.of(c.now, news.filter { News.looking != "${pc.id}|${it.chat}" }, if (prefs.chatNote == "off") "off" else "name").lastOrNull()?.let { message = it.text }
         } catch (e: Refused) {
             if (openId == pc.id) chatError = e.message.orEmpty()

@@ -115,6 +115,32 @@ class DeskTest(Base):
         round_()
         self.assertEqual((self.p.s.chat_receipts, self.p.s.chat_keep_days), (False, 90))
 
+    def test_the_other_settings_too(self) -> None:
+        phone = self.join("Pixel")
+
+        def round_(times=3):
+            for _ in range(times):
+                self.p.now += 6
+                phone.chat.sync(phone.post)
+                self.desk.wake()
+                self.work()
+                self.desk.tick()
+        self.desk.do(lambda c: c.circle.start())
+        round_()
+        phone.chat.circle.own({"news_tests": "0", "net_ask": "1", "log_lines": "500"}, set(), True)
+        phone.chat.circle.join("pc")
+        round_()
+        self.p.s.update_log_tests, self.p.s.net_public_ip = True, True      # changed in the window of the PC
+        round_()
+        self.assertEqual(phone.chat.circle.s["v"]["news_tests"], "1")
+        self.p.s.chat_sync_more = ["news_tests"]
+        phone.chat.circle.own({"news_tests": "1", "net_ask": "1", "log_lines": "500"}, set(), True)     # the phone has followed
+        self.p.now += 6
+        phone.chat.circle.own({"news_tests": "0", "net_ask": "0", "log_lines": "100"}, set(), True)
+        round_()
+        self.assertEqual((self.p.s.update_log_tests, self.p.s.net_public_ip), (False, True))
+        self.assertEqual(self.desk.client.circle.s["v"]["log_lines"], "100")  # only phones know that one: passed on
+
     def test_a_flood_makes_one_notification_every_few_seconds(self) -> None:
         phone = self.join("Pixel")
         for i in range(20):

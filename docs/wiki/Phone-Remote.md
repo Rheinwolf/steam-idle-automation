@@ -205,6 +205,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Groups too:** you can rename a group and change who is in it from every device that takes part, not only from the one that made it.
 - **You decide what is shared:** under “What this device shares with the others” every device can keep single settings to itself, or leave again at any time. The settings travel sealed like every message. All devices need this version.
 
+**The same settings on all devices, not only in the messenger (2.9.7)**
+
+- **One change, and it applies everywhere:** “Same settings on all devices” now has its own page in the settings of the PC and the phones. Besides the messenger it covers what you are notified about, the log, the ping, the change log, updates, the way to the PC and more. The PC joins in with the settings that it has in common with the phones.
+- **What stays with each device:** design, colours, text sizes, sign-ins, keys and folders are never shared. Under “Shared from the other settings” every device can also leave out whole topics.
+- **Already switched on?** Then every device asks once more whether the other settings may join in. Until you say yes, only the messenger is shared. All devices need this version.
+
 ## iPhone app with Liquid Glass (1.4.2)
 
 - Since 1.4.2 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.

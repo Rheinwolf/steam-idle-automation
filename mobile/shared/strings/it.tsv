@@ -794,15 +794,19 @@ chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
 chat_key_days	Nuova chiave delle lettere dopo
 chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_sync	Stesse impostazioni su tutti i dispositivi
-ch_sync_hint	Se cambi qui un'impostazione del messenger, cambia anche sugli altri. Ogni dispositivo ti chiede una volta se può partecipare. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 2.9.5 ovunque.
-ch_sync_ask	“%1$s” vuole che il messenger abbia le stesse impostazioni su tutti i dispositivi. Partecipare con questo dispositivo? Le impostazioni qui possono cambiare.
+ch_sync_hint	Se cambi qui un'impostazione, cambia anche sugli altri: nel messenger e in tutto ciò che scegli qui sotto. Design, colori, accessi e cartelle restano sempre di ogni dispositivo. Ogni dispositivo ti chiede una volta se può partecipare. All'inizio valgono le impostazioni del dispositivo su cui lo attivi. Serve la versione 2.9.7 ovunque.
+ch_sync_ask	“%1$s” vuole le stesse impostazioni su tutti i dispositivi. Partecipare con questo dispositivo? Le impostazioni qui possono cambiare, il design no.
 ch_sync_yes	Partecipa
 ch_sync_no	No, grazie
 ch_sync_in	Partecipa
 ch_sync_wait	Attende la tua conferma su quel dispositivo
 ch_sync_out	Non partecipa
 ch_sync_invite	Chiedi
-chat_sync_what	Cosa condivide questo dispositivo con gli altri
+chat_sync_what	Condiviso dal messenger
+chat_sync_more	Condiviso dalle altre impostazioni
+ch_sync_more	Oltre al messenger, ora anche le altre impostazioni possono essere uguali ovunque, per esempio quelle del registro delle modifiche e degli aggiornamenti. Se un altro dispositivo le condivide già, qui valgono le sue.
+ch_sync_more_yes	Includi le altre impostazioni
+ch_sync_need	Funziona tramite il messenger. Apri un PC con il messenger attivo.
 ch_sync_groups	Modificare i gruppi da ogni dispositivo
 ch_sync_sent	La modifica va a “%1$s”, dove è stato creato il gruppo, e vale appena quel dispositivo la riceve.
 ch_safe_6	Con le stesse impostazioni ovunque, i dispositivi che partecipano si comunicano le impostazioni, sigillate come ogni messaggio. Nessuno partecipa senza un sì sul dispositivo stesso. Chi partecipa può anche cambiare le impostazioni degli altri, per esempio quando si eliminano i vecchi messaggi.

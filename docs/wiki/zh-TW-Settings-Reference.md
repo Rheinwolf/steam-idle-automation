@@ -612,7 +612,8 @@
 | `chat_keep_days` | 0 | 此裝置上的訊息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
 | `chat_days` | 14 | 未送達訊息保留 (`1`, `7`, `14`, `30`) |
 | `chat_key_days` | 7 | 信件金鑰更換間隔 (`1`, `7`, `30`) |
-| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 所有裝置使用相同設定: 此裝置與其他裝置共用的內容 (`note` = 新訊息通知, `receipts` = 向他人顯示已讀, `secret` = 遮住新訊息（極機密）, `burn` = 新訊息閱後即焚, `keep` = 此裝置上的訊息保留, `keys` = 信件金鑰更換間隔, `groups` = 可從任一裝置更改群組) |
+| `chat_sync_what` (2.9.5) | `note, receipts, secret, burn, keep, keys, groups` | 所有裝置使用相同設定: 共用的訊息設定 (`note` = 新訊息通知, `receipts` = 向他人顯示已讀, `secret` = 遮住新訊息（極機密）, `burn` = 新訊息閱後即焚, `keep` = 此裝置上的訊息保留, `keys` = 信件金鑰更換間隔, `groups` = 可從任一裝置更改群組) |
+| `chat_sync_more` (2.9.7) | `news_others, news_tests, net_ask, update_told, update_back` | 所有裝置使用相同設定: 共用的其他設定 (`news_others` = `update_log_others`, `news_tests` = `update_log_tests`, `net_ask` = `net_public_ip`, `update_told` = `update_tell_after`, `update_back` = `update_back_updates`) |
 | `ping_keep` (2.3.3) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `nb_way` (2.9.6) | `calm` | 訊息何時送達？ `calm` = 合併，不再有新內容時（建議）, `every` = 合併，按固定間隔, `daily` = 合併，每天一次, `each` = 立即，逐則傳送（訊息很多） |

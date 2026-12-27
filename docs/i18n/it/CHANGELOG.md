@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.7] – 2026-12-27
+
+### Novità – Le stesse impostazioni su tutti i dispositivi, non solo nel messenger
+- **Una modifica, e vale ovunque:** «Stesse impostazioni su tutti i dispositivi» ha ora una pagina propria nelle impostazioni del PC e dei telefoni. Oltre al messenger comprende gli argomenti delle notifiche, il registro, il ping, le novità delle versioni, gli aggiornamenti, la strada verso il PC e altro. Il PC partecipa con le impostazioni che ha in comune con i telefoni.
+- **Cosa resta a ogni dispositivo:** aspetto, colori, dimensione del testo, accessi, chiavi e cartelle non vengono mai condivisi. In «Condiviso dalle altre impostazioni» ogni dispositivo può anche escludere interi argomenti.
+- **Era già attivo?** Allora ogni dispositivo chiede ancora una volta se possono partecipare anche le altre impostazioni. Fino al tuo sì viene condiviso solo il messenger. Tutti i dispositivi hanno bisogno di questa versione.
+
 ## [2.9.6] – 2026-12-27
 
 ### Novità – Notifiche: un messaggio invece di 29 e impostazioni più ordinate

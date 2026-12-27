@@ -794,15 +794,19 @@ chat_burn	Novas mensagens se autodestroem após a leitura
 chat_key_days	Nova chave de cartas após
 chat_keep_days	Apagar mensagens deste aparelho após
 ch_sync	Mesmas configurações em todos os aparelhos
-ch_sync_hint	Mude aqui uma configuração do mensageiro e ela muda também nos outros. Cada aparelho pergunta uma vez se pode participar. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 2.9.5 em todos.
-ch_sync_ask	“%1$s” quer que o mensageiro tenha as mesmas configurações em todos os aparelhos. Participar com este aparelho? As configurações daqui podem mudar.
+ch_sync_hint	Mude aqui uma configuração e ela muda também nos outros: no mensageiro e em tudo o que você escolher abaixo. Design, cores, logins e pastas ficam sempre em cada aparelho. Cada aparelho pergunta uma vez se pode participar. No início valem as configurações do aparelho em que você ativa isto. Requer a versão 2.9.7 em todos.
+ch_sync_ask	“%1$s” quer as mesmas configurações em todos os aparelhos. Participar com este aparelho? As configurações daqui podem mudar, o design não.
 ch_sync_yes	Participar
 ch_sync_no	Não, obrigado
 ch_sync_in	Participa
 ch_sync_wait	Aguarda sua confirmação nesse aparelho
 ch_sync_out	Não participa
 ch_sync_invite	Perguntar
-chat_sync_what	O que este aparelho compartilha com os outros
+chat_sync_what	Compartilhado do mensageiro
+chat_sync_more	Compartilhado das outras configurações
+ch_sync_more	Além do mensageiro, agora as outras configurações também podem ser iguais em todo lugar, por exemplo as do registro de alterações e das atualizações. Se outro aparelho já as compartilha, valem aqui as dele.
+ch_sync_more_yes	Incluir as outras configurações
+ch_sync_need	Isto funciona pelo mensageiro. Abra um PC com o mensageiro ativado.
 ch_sync_groups	Alterar grupos em qualquer aparelho
 ch_sync_sent	A mudança vai para “%1$s”, onde o grupo foi criado, e vale assim que esse aparelho a receber.
 ch_safe_6	Com as mesmas configurações em todos, os aparelhos participantes trocam suas configurações, lacradas como qualquer mensagem. Nenhum participa sem um sim no próprio aparelho. Quem participa também pode mudar configurações dos outros, por exemplo quando mensagens antigas são apagadas.

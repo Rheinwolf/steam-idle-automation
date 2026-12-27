@@ -31,6 +31,7 @@ import io.github.rheinwolf.steamidle.remote.ui.ChatSettingsPage
 import io.github.rheinwolf.steamidle.remote.ui.Fact
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.Rows
+import io.github.rheinwolf.steamidle.remote.ui.SamePage
 import io.github.rheinwolf.steamidle.remote.ui.SettingsPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -71,11 +72,11 @@ class RowsTest {
         Texts.load(rule.activity, Locale.ENGLISH)
         rule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.3f)) {
-                AppTheme(false) { key(now) { if (now.second == Page.Settings) SettingsPage(m, PaddingValues()) { } else ChatSettingsPage(m, PaddingValues()) { } } }
+                AppTheme(false) { key(now) { when (now.second) { Page.Settings -> SettingsPage(m, PaddingValues()) { }; Page.Same -> SamePage(m, PaddingValues()); else -> ChatSettingsPage(m, PaddingValues()) { } } } }
             }
         }
         val bad = ArrayList<String>()
-        for (language in languages) for (page in listOf(Page.Settings, Page.ChatSettings)) {
+        for (language in languages) for (page in listOf(Page.Settings, Page.ChatSettings, Page.Same)) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language to page }
             assertEquals(language, Texts.language)
             if (page == Page.Settings) rule.onNodeWithText(t("ios_advanced")).performClick()
