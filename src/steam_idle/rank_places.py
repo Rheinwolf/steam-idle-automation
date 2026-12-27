@@ -19,7 +19,7 @@ from typing import Mapping, Optional, Sequence
 
 SINCE = {"day": 1.0, "week": 7.0, "month": 30.0, "start": math.inf}
 FIELDS = ("world", "region", "country")
-FINE_DAYS = 8               # older looks are thinned out to one a day
+FINE_DAYS = 8               # one look an hour is kept, older ones are thinned out to one a day
 DAY_SLACK = 4 / 24          # a daily look is never exactly a day after the last one
 MOST_OFF = 20.0             # so far may the measured climb bend the line
 
@@ -65,7 +65,8 @@ def add_look(looks: Sequence[Look], new: Look) -> list[Look]:
         return kept
     out: list[Look] = []
     for x in kept:
-        if new.at - x.at > FINE_DAYS * 86400 and out and int(out[-1].at // 86400) == int(x.at // 86400):
+        part = 86400 if new.at - x.at > FINE_DAYS * 86400 else 3600
+        if out and int(out[-1].at // part) == int(x.at // part):
             continue
         out.append(x)
     return [*out, new]

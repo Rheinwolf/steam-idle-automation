@@ -284,10 +284,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_paid_unsold` | não | Contar como pagos os jogos que não são mais vendidos (2.4.9) |
 | `rank_ladder` | não | Perguntar minha posição ao Steam Ladder. Envia seu ID Steam e sua chave para steamladder.com, nada mais. Tudo acima funciona sem isso. (2.1.2) |
 | `ladder_key` | `""` | Chave do Steam Ladder. Vem da sua conta em steamladder.com. É salva criptografada. |
-| `rank_ladder_area` | `country` | Mostrar rivais: `country` = do meu país / `world` = do mundo todo |
-| `rank_ladder_hours` | 24 | Perguntar de novo após … horas. 0 = só com o botão. O próprio Steam Ladder atualiza a cada 8 horas, mais ou menos. |
+| `rank_ladder_area` | `country` | Mostrar rivais: `country` = do meu país / `region` = da minha região (3.0.0) / `world` = do mundo todo |
+| `rank_ladder_minutes` | 10 | Recarregar os números do Steam Ladder a cada … minutos. 0 = só com o botão. (3.0.0) |
 | `rank_ladder_rows` | 5 | Quantos rivais mostrar |
 | `rank_ladder_refresh` | sim | Pedir ao Steam Ladder que leia meu perfil de novo antes de consultar. Sem isso, sua posição pode se basear em horas antigas. No máximo a cada 4 horas. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | Pedir nova leitura das minhas horas a cada … horas. Em horários fixos, contados a partir da meia-noite. 4 = às 0, 4, 8, 12, 16 e 20 h. Se o Steam Ladder recusar, o app tenta de novo a cada minuto. (3.0.0) |
 | `rank_places` | sim | Mostrar as próximas posições, mesmo bem abaixo do top 100 (2.9.2) |
 | `rank_place_rows` | 5 | Quantas próximas posições mostrar (2.9.2) |
 | `rank_place_step` | 0 | Passos entre as posições. 1 = cada posição. 0 = automático: números redondos adequados à sua posição. (2.9.2) |

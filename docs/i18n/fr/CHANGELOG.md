@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Nouveau – Interroger à nouveau Steam Ladder d'un geste, sur le téléphone et le PC
+- **Un bouton juste à côté des chiffres :** « Interroger à nouveau Steam Ladder » se trouve sur le téléphone sous *Heures totales* et dans la fenêtre du PC sous vos places. Le téléphone transmet la demande au PC, la clé y reste.
+- **Pays, région et monde d'un coup :** toutes les 10 minutes, le PC charge les trois. Vous passez de l'un à l'autre dans les prochaines places, sans nouvelle requête.
+- **De nouvelles heures à heures fixes :** à 0, 4, 8, 12, 16 et 20 h, l'application demande à Steam Ladder de relire votre profil. S'il refuse, elle réessaie chaque minute. La première fois attend la prochaine de ces heures. Les deux intervalles sont réglables.
+- **La limite sous les yeux :** en bas s'affiche combien des 1 000 requêtes par heure cette application a utilisées, et à partir de quand Steam Ladder peut lire de nouvelles heures. L'application compte ses propres requêtes, car Steam Ladder ne l'indique pas. Après « trop de requêtes », elle fait une pause d'une heure.
+
 ## [2.9.9] – 2026-12-27
 
 ### Corrigé – App mobile : la démo ne se mélange plus avec votre vrai PC

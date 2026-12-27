@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Novo – Consultar o Steam Ladder de novo com um toque, no celular e no PC
+- **Um botão bem ao lado dos números:** “Perguntar de novo ao Steam Ladder” fica no celular em *Horas totais* e na janela do PC abaixo das suas posições. O celular passa o pedido ao PC, a chave fica lá.
+- **País, região e mundo de uma vez:** a cada 10 minutos o PC carrega os três. Nas próximas posições você alterna entre eles sem uma nova consulta.
+- **Horas novas em horários fixos:** às 0, 4, 8, 12, 16 e 20 h o app pede ao Steam Ladder que leia seu perfil de novo. Se ele recusar, o app tenta de novo a cada minuto. A primeira vez espera o próximo desses horários. Os dois intervalos podem ser ajustados.
+- **O limite à vista:** embaixo você vê quantas das 1.000 consultas por hora este app usou e a partir de quando o Steam Ladder pode ler horas novas. O app conta as próprias consultas, porque o Steam Ladder não informa. Depois de “consultas demais” ele faz uma pausa de uma hora.
+
 ## [2.9.9] – 2026-12-27
 
 ### Corrigido – App de celular: a demonstração não se mistura mais com o seu PC de verdade

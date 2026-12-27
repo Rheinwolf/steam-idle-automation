@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.0] – 2026-12-27
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +11 (`tests`)
+
 ## [2.9.8] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

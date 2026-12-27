@@ -18,7 +18,7 @@ rank_clock rank_clock_seconds rank_clock_minutes rank_clock_days rank_titles
 rank_pace rank_pace_auto rank_pace_measured rank_pace_two_weeks rank_pace_plan
 rank_window_days rank_min_hours rank_history_days rk_history_hint rank_count_free rank_count_apps rank_count_family
 rank_ladder rk_ladder_hint ladder_key rk_key_hint rk_key_btn
-rank_ladder_area rank_ladder_area_country rank_ladder_area_world rank_ladder_hours rk_hours_hint rank_ladder_rows
+rank_ladder_area rank_ladder_area_country rank_ladder_area_world rank_ladder_minutes rk_minutes_hint rank_ladder_rows
 """.split()
 
 _LINES = {
@@ -56,7 +56,7 @@ Collector of time
 Living fossil
 Clock whisperer
 Lord of the clocks
-Ask Steam Ladder
+Ask Steam Ladder again
 Steam Ladder on {when}: it knows {hours} of yours.
 Steam Ladder needs your own key. Enter it in the settings.
 Steam Ladder does not accept the key.
@@ -96,8 +96,8 @@ Get a key
 Show rivals from
 my country
 the whole world
-Ask again after … hours
-0 = only with the button. Steam Ladder itself updates about every 8 hours.
+Load the numbers from Steam Ladder again every … minutes
+0 = only with the button.
 How many rivals to show
 """,
     "de": """
@@ -134,7 +134,7 @@ Zeitsammler
 Lebendes Fossil
 Uhrenflüsterer
 Herr der Uhren
-Steam Ladder fragen
+Steam Ladder neu abfragen
 Steam Ladder am {when}: kennt {hours} von dir.
 Steam Ladder braucht deinen eigenen Schlüssel. Trag ihn in den Einstellungen ein.
 Steam Ladder nimmt den Schlüssel nicht an.
@@ -174,8 +174,8 @@ Schlüssel holen
 Rivalen zeigen aus
 meinem Land
 der ganzen Welt
-Neu fragen nach … Stunden
-0 = nur mit dem Knopf. Steam Ladder selbst aktualisiert etwa alle 8 Stunden.
+Zahlen von Steam Ladder neu laden alle … Minuten
+0 = nur mit dem Knopf.
 So viele Rivalen zeigen
 """,
     "fr": """
@@ -212,7 +212,7 @@ Collectionneur de temps
 Fossile vivant
 Murmureur d'horloges
 Seigneur des horloges
-Interroger Steam Ladder
+Interroger à nouveau Steam Ladder
 Steam Ladder le {when} : il vous connaît {hours}.
 Steam Ladder a besoin de votre propre clé. Saisissez-la dans les paramètres.
 Steam Ladder refuse la clé.
@@ -252,8 +252,8 @@ Obtenir une clé
 Afficher les rivaux
 de mon pays
 du monde entier
-Redemander après … heures
-0 = seulement avec le bouton. Steam Ladder se met à jour toutes les 8 heures environ.
+Recharger les chiffres de Steam Ladder toutes les … minutes
+0 = seulement avec le bouton.
 Combien de rivaux afficher
 """,
     "es": """
@@ -290,7 +290,7 @@ Coleccionista de tiempo
 Fósil viviente
 Susurrador de relojes
 Señor de los relojes
-Preguntar a Steam Ladder
+Volver a preguntar a Steam Ladder
 Steam Ladder el {when}: te conoce {hours}.
 Steam Ladder necesita tu propia clave. Introdúcela en los ajustes.
 Steam Ladder no acepta la clave.
@@ -330,8 +330,8 @@ Obtener una clave
 Mostrar rivales de
 mi país
 todo el mundo
-Volver a preguntar tras … horas
-0 = solo con el botón. Steam Ladder se actualiza cada 8 horas más o menos.
+Volver a cargar los números de Steam Ladder cada … minutos
+0 = solo con el botón.
 Cuántos rivales mostrar
 """,
     "it": """
@@ -368,7 +368,7 @@ Collezionista di tempo
 Fossile vivente
 Sussurratore di orologi
 Signore degli orologi
-Chiedi a Steam Ladder
+Chiedi di nuovo a Steam Ladder
 Steam Ladder il {when}: conosce {hours} tue.
 Steam Ladder ha bisogno della tua chiave. Inseriscila nelle impostazioni.
 Steam Ladder non accetta la chiave.
@@ -408,8 +408,8 @@ Ottieni una chiave
 Mostra i rivali
 del mio paese
 di tutto il mondo
-Chiedi di nuovo dopo … ore
-0 = solo con il pulsante. Steam Ladder si aggiorna circa ogni 8 ore.
+Ricarica i numeri da Steam Ladder ogni … minuti
+0 = solo con il pulsante.
 Quanti rivali mostrare
 """,
     "pt-BR": """
@@ -446,7 +446,7 @@ Colecionador de tempo
 Fóssil vivo
 Encantador de relógios
 Senhor dos relógios
-Perguntar ao Steam Ladder
+Perguntar de novo ao Steam Ladder
 Steam Ladder em {when}: conhece {hours} suas.
 O Steam Ladder precisa da sua própria chave. Digite-a nas configurações.
 O Steam Ladder não aceita a chave.
@@ -486,8 +486,8 @@ Obter uma chave
 Mostrar rivais
 do meu país
 do mundo todo
-Perguntar de novo após … horas
-0 = só com o botão. O próprio Steam Ladder atualiza a cada 8 horas, mais ou menos.
+Recarregar os números do Steam Ladder a cada … minutos
+0 = só com o botão.
 Quantos rivais mostrar
 """,
     "nl": """
@@ -524,7 +524,7 @@ Tijdverzamelaar
 Levend fossiel
 Klokkenfluisteraar
 Heer der klokken
-Steam Ladder vragen
+Steam Ladder opnieuw vragen
 Steam Ladder op {when}: kent {hours} van je.
 Steam Ladder heeft je eigen sleutel nodig. Vul hem in bij de instellingen.
 Steam Ladder accepteert de sleutel niet.
@@ -564,8 +564,8 @@ Sleutel ophalen
 Rivalen tonen uit
 mijn land
 de hele wereld
-Opnieuw vragen na … uur
-0 = alleen met de knop. Steam Ladder zelf werkt ongeveer elke 8 uur bij.
+Cijfers van Steam Ladder opnieuw laden elke … minuten
+0 = alleen met de knop.
 Hoeveel rivalen tonen
 """,
     "pl": """
@@ -602,7 +602,7 @@ Kolekcjoner czasu
 Żywa skamielina
 Zaklinacz zegarów
 Władca zegarów
-Zapytaj Steam Ladder
+Zapytaj Steam Ladder ponownie
 Steam Ladder, {when}: zna twoje {hours}.
 Steam Ladder wymaga twojego własnego klucza. Wpisz go w ustawieniach.
 Steam Ladder nie przyjmuje klucza.
@@ -642,8 +642,8 @@ Pobierz klucz
 Pokaż rywali
 z mojego kraju
 z całego świata
-Pytaj ponownie po … godzinach
-0 = tylko przyciskiem. Sam Steam Ladder odświeża się mniej więcej co 8 godzin.
+Wczytuj liczby ze Steam Ladder ponownie co … minut
+0 = tylko przyciskiem.
 Ilu rywali pokazać
 """,
     "ru": """
@@ -680,7 +680,7 @@ Ilu rywali pokazać
 Живое ископаемое
 Заклинатель часов
 Повелитель часов
-Спросить Steam Ladder
+Спросить Steam Ladder снова
 Steam Ladder, {when}: знает о ваших {hours}.
 Steam Ladder нужен ваш собственный ключ. Введите его в настройках.
 Steam Ladder не принимает ключ.
@@ -720,8 +720,8 @@ Steam Ladder сейчас недоступен.
 Показывать соперников
 из моей страны
 со всего мира
-Спрашивать снова через … часов
-0 = только кнопкой. Сам Steam Ladder обновляется примерно каждые 8 часов.
+Загружать данные Steam Ladder заново каждые … минут
+0 = только кнопкой.
 Сколько соперников показывать
 """,
     "uk": """
@@ -758,7 +758,7 @@ Steam Ladder сейчас недоступен.
 Жива скам'янілість
 Заклинач годинників
 Володар годинників
-Запитати Steam Ladder
+Запитати Steam Ladder знову
 Steam Ladder, {when}: знає про ваші {hours}.
 Steam Ladder потребує вашого власного ключа. Введіть його в налаштуваннях.
 Steam Ladder не приймає ключ.
@@ -798,8 +798,8 @@ Steam Ladder зараз недоступний.
 Показувати суперників
 з моєї країни
 з усього світу
-Запитувати знову через … годин
-0 = лише кнопкою. Сам Steam Ladder оновлюється приблизно кожні 8 годин.
+Завантажувати дані Steam Ladder знову кожні … хвилин
+0 = лише кнопкою.
 Скільки суперників показувати
 """,
     "tr": """
@@ -836,7 +836,7 @@ Zaman koleksiyoncusu
 Yaşayan fosil
 Saatlere fısıldayan
 Saatlerin efendisi
-Steam Ladder'a sor
+Steam Ladder'a yeniden sor
 Steam Ladder, {when}: senden {hours} biliyor.
 Steam Ladder kendi anahtarını ister. Ayarlara gir.
 Steam Ladder anahtarı kabul etmiyor.
@@ -876,8 +876,8 @@ Anahtar al
 Rakipleri göster
 ülkemden
 tüm dünyadan
-… saat sonra yeniden sor
-0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir.
+Steam Ladder verilerini her … dakikada bir yeniden yükle
+0 = yalnızca düğmeyle.
 Kaç rakip gösterilsin
 """,
     "ja": """
@@ -914,7 +914,7 @@ Steam の過去2週間
 生きた化石
 時計と話す者
 時計の支配者
-Steam Ladder に問い合わせる
+Steam Ladder にもう一度問い合わせる
 Steam Ladder({when}): あなたの {hours} を把握しています。
 Steam Ladder には自分のキーが必要です。設定で入力してください。
 Steam Ladder がキーを受け付けません。
@@ -954,8 +954,8 @@ steamladder.com のアカウントで取得します。暗号化して保存さ�
 ライバルの範囲
 自分の国
 全世界
-… 時間後に再度問い合わせる
-0 = ボタンのみ。Steam Ladder 自体は約8時間ごとに更新されます。
+Steam Ladder の数値を … 分ごとに読み込み直す
+0 = ボタンのみ。
 表示するライバルの数
 """,
     "zh-CN": """
@@ -992,7 +992,7 @@ Steam 的最近两周
 活化石
 钟表密语者
 钟表之主
-询问 Steam Ladder
+重新询问 Steam Ladder
 Steam Ladder({when}):它知道你的 {hours}。
 Steam Ladder 需要你自己的密钥。请在设置中输入。
 Steam Ladder 不接受该密钥。
@@ -1032,8 +1032,8 @@ Steam Ladder 密钥
 对手来自
 我的国家
 全世界
-… 小时后再次询问
-0 = 仅用按钮。Steam Ladder 自身大约每 8 小时更新一次。
+每 … 分钟重新加载 Steam Ladder 的数据
+0 = 仅用按钮。
 显示几个对手
 """,
     "zh-TW": """
@@ -1070,7 +1070,7 @@ Steam 的最近兩週
 活化石
 鐘錶密語者
 鐘錶之主
-詢問 Steam Ladder
+重新詢問 Steam Ladder
 Steam Ladder({when}):它知道你的 {hours}。
 Steam Ladder 需要你自己的金鑰。請在設定中輸入。
 Steam Ladder 不接受該金鑰。
@@ -1110,8 +1110,8 @@ Steam Ladder 金鑰
 對手來自
 我的國家
 全世界
-… 小時後再次詢問
-0 = 僅用按鈕。Steam Ladder 自身大約每 8 小時更新一次。
+每 … 分鐘重新載入 Steam Ladder 的資料
+0 = 僅用按鈕。
 顯示幾個對手
 """,
     "ko": """
@@ -1148,7 +1148,7 @@ Steam의 최근 2주
 살아 있는 화석
 시계와 속삭이는 자
 시계의 군주
-Steam Ladder에 물어보기
+Steam Ladder에 다시 물어보기
 Steam Ladder({when}): 당신의 {hours}을 알고 있습니다.
 Steam Ladder에는 본인의 키가 필요합니다. 설정에 입력하세요.
 Steam Ladder가 키를 받아들이지 않습니다.
@@ -1188,8 +1188,8 @@ steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다.
 라이벌 범위
 내 국가
 전 세계
-… 시간 후 다시 묻기
-0 = 버튼으로만. Steam Ladder 자체는 약 8시간마다 갱신됩니다.
+… 분마다 Steam Ladder 수치 다시 불러오기
+0 = 버튼으로만.
 표시할 라이벌 수
 """,
     "ar": """
@@ -1226,7 +1226,7 @@ steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다.
 أحفورة حية
 هامس الساعات
 سيد الساعات
-اسأل Steam Ladder
+اسأل Steam Ladder من جديد
 Steam Ladder في {when}: يعرف {hours} لك.
 يحتاج Steam Ladder إلى مفتاحك الخاص. أدخله في الإعدادات.
 لا يقبل Steam Ladder المفتاح.
@@ -1266,8 +1266,8 @@ Steam Ladder في {when}: يعرف {hours} لك.
 إظهار المنافسين من
 بلدي
 العالم كله
-السؤال مجددًا بعد … ساعة
-0 = بالزر فقط. يحدّث Steam Ladder نفسه كل 8 ساعات تقريبًا.
+إعادة تحميل أرقام Steam Ladder كل … دقيقة
+0 = بالزر فقط.
 كم منافسًا يظهر
 """,
     "hi": """
@@ -1304,7 +1304,7 @@ Steam के पिछले दो हफ़्ते
 जीवित जीवाश्म
 घड़ियों से बात करने वाला
 घड़ियों का स्वामी
-Steam Ladder से पूछें
+Steam Ladder से फिर पूछें
 Steam Ladder, {when}: आपके {hours} जानता है।
 Steam Ladder को आपकी अपनी कुंजी चाहिए। इसे सेटिंग्स में डालें।
 Steam Ladder कुंजी स्वीकार नहीं करता।
@@ -1344,8 +1344,8 @@ steamladder.com पर आपके खाते से मिलती है�
 प्रतिद्वंद्वी दिखाएँ
 मेरे देश से
 पूरी दुनिया से
-… घंटे बाद फिर पूछें
-0 = केवल बटन से। Steam Ladder खुद लगभग हर 8 घंटे में अपडेट होता है।
+Steam Ladder के आँकड़े हर … मिनट में फिर लोड करें
+0 = केवल बटन से।
 कितने प्रतिद्वंद्वी दिखाएँ
 """,
 }

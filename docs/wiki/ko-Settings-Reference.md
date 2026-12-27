@@ -284,10 +284,11 @@
 | `rank_paid_unsold` | 꺼짐 | 더 이상 판매하지 않는 게임도 유료로 계산 (2.4.9) |
 | `rank_ladder` | 꺼짐 | Steam Ladder에 내 순위 묻기. Steam ID와 키만 steamladder.com으로 보냅니다. 위의 모든 기능은 이것 없이도 작동합니다. (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder 키. steamladder.com 계정에서 받습니다. 암호화되어 저장됩니다. |
-| `rank_ladder_area` | `country` | 라이벌 범위: `country` = 내 국가 / `world` = 전 세계 |
-| `rank_ladder_hours` | 24 | … 시간 후 다시 묻기. 0 = 버튼으로만. Steam Ladder 자체는 약 8시간마다 갱신됩니다. |
+| `rank_ladder_area` | `country` | 라이벌 범위: `country` = 내 국가 / `region` = 내 지역 (3.0.0) / `world` = 전 세계 |
+| `rank_ladder_minutes` | 10 | … 분마다 Steam Ladder 수치 다시 불러오기. 0 = 버튼으로만. (3.0.0) |
 | `rank_ladder_rows` | 5 | 표시할 라이벌 수 |
 | `rank_ladder_refresh` | 켜짐 | 묻기 전에 Steam Ladder가 내 프로필을 다시 읽게 하기. 끄면 순위가 오래된 시간을 바탕으로 할 수 있습니다. 최대 4시간에 한 번입니다. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | … 시간마다 내 시간을 다시 읽게 하기. 자정부터 센 정해진 시각에 합니다. 4 = 0, 4, 8, 12, 16, 20시. Steam Ladder가 거절하면 앱이 1분마다 다시 시도합니다. (3.0.0) |
 | `rank_places` | 켜짐 | 다음 순위 표시(상위 100위보다 한참 아래여도) (2.9.2) |
 | `rank_place_rows` | 5 | 표시할 다음 순위 수 (2.9.2) |
 | `rank_place_step` | 0 | 순위 간격. 1 = 모든 순위. 0 = 자동: 내 순위에 맞는 딱 떨어지는 숫자. (2.9.2) |

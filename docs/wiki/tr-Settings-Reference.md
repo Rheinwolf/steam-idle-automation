@@ -284,10 +284,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_paid_unsold` | kapalı | Artık satılmayan oyunları ücretli say (2.4.9) |
 | `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder anahtarı. steamladder.com hesabından gelir. Şifrelenmiş olarak saklanır. |
-| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `world` = tüm dünyadan |
-| `rank_ladder_hours` | 24 | … saat sonra yeniden sor. 0 = yalnızca düğmeyle. Steam Ladder kendisi yaklaşık 8 saatte bir güncellenir. |
+| `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `region` = bölgemden (3.0.0) / `world` = tüm dünyadan |
+| `rank_ladder_minutes` | 10 | Steam Ladder verilerini her … dakikada bir yeniden yükle. 0 = yalnızca düğmeyle. (3.0.0) |
 | `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
 | `rank_ladder_refresh` | açık | Sormadan önce Steam Ladder profilimi yeniden okusun. Yoksa sıran eski saatlere dayanabilir. En fazla 4 saatte bir. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | Saatlerimi her … saatte bir yeniden okut. Gece yarısından sayılan sabit saatlerde. 4 = saat 0, 4, 8, 12, 16 ve 20'de. Steam Ladder reddederse uygulama her dakika yeniden dener. (3.0.0) |
 | `rank_places` | açık | Sıradaki yerleri göster, ilk 100'ün çok altında olsa bile (2.9.2) |
 | `rank_place_rows` | 5 | Kaç sıradaki yer gösterilsin (2.9.2) |
 | `rank_place_step` | 0 | Yerler arasındaki adım. 1 = her bir sıra. 0 = otomatik: sırana uyan yuvarlak sayılar. (2.9.2) |

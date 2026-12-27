@@ -284,10 +284,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_paid_unsold` | off | Count games that are no longer sold as paid (2.4.9) |
 | `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder key. Comes from your account on steamladder.com. It is stored encrypted. |
-| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `world` = the whole world |
-| `rank_ladder_hours` | 24 | Ask again after … hours. 0 = only with the button. Steam Ladder itself updates about every 8 hours. |
+| `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `region` = my region (3.0.0) / `world` = the whole world |
+| `rank_ladder_minutes` | 10 | Load the numbers from Steam Ladder again every … minutes. 0 = only with the button. (3.0.0) |
 | `rank_ladder_rows` | 5 | How many rivals to show |
 | `rank_ladder_refresh` | on | Have Steam Ladder read my profile again before asking. Without this, your place can be based on old hours. At most every 4 hours. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | Have my hours read again every … hours. At fixed times, counted from midnight. 4 = at 0, 4, 8, 12, 16 and 20 o'clock. If Steam Ladder refuses, the app tries again every minute. (3.0.0) |
 | `rank_places` | on | Show the next places, also far below the top 100 (2.9.2) |
 | `rank_place_rows` | 5 | How many next places to show (2.9.2) |
 | `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (2.9.2) |

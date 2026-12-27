@@ -286,7 +286,6 @@ d_goals	Наступні цілі
 d_rank_all	Усе
 d_rank_paid	Лише платні ігри
 d_rank_now	Зараз додають години ігор: %1$d
-d_rank_ladder	Steam Ladder знає про ваші %1$s
 d_checked	Остання перевірка
 d_goal	Ціль
 d_left	Залишилося
@@ -737,15 +736,6 @@ fleet_add_minutes	Термін дії (хвилини)
 fleet_add_count	Скільки телефонів впускає
 fleet_add_go	Створити QR-код
 fleet_add_send	Надіслати посилання
-d_places	Наступні місця
-d_place_up	▲ %1$s з %2$s
-d_place_down	▼ %1$s з %2$s
-d_place_same	без змін з %1$s
-d_place_estimated	Оцінка за вашим місцем, вашими годинами та гравцями на вершині. Щойно ви підніматиметеся цілий день, рахуватиметься ваш справжній темп.
-d_place_measured	Обчислено за вашим справжнім підйомом з %1$s.
-d_area_country	Країна
-d_area_region	Регіон
-d_area_world	Світ
 ch_title	Месенджер
 ch_hint	Писати з ПК на телефони й назад, удвох або групою. Нікому не потрібно. Але воно є.
 ch_empty	Поки писати нікому. Під'єднайте телефон і один раз відкрийте там месенджер.
@@ -889,6 +879,25 @@ net_ip_copied	Адресу скопійовано
 net_ip_ask	Дізнаватися адресу в інтернеті (питає Cloudflare)
 net_ip_share	Показувати адреси цього телефона на ПК
 net_old_pc	Для цього програмі на ПК потрібна v2.8.5 або новіша.
+d_places	Наступні місця
+d_place_up	▲ %1$s з %2$s
+d_place_down	▼ %1$s з %2$s
+d_place_same	без змін з %1$s
+d_place_estimated	Оцінка за вашим місцем, вашими годинами та гравцями на вершині. Щойно ви підніматиметеся цілий день, рахуватиметься ваш справжній темп.
+d_place_measured	Обчислено за вашим справжнім підйомом з %1$s.
+d_area_country	Країна
+d_area_region	Регіон
+d_area_world	Світ
+d_rank_ladder	Steam Ladder, %1$s: знає про ваші %2$s.
+d_ladder_ask	Запитати Steam Ladder знову
+d_ladder_fresh	Steam Ladder знову прочитає ваші години після %1$s.
+d_ladder_wait	Запитати знову можна після %1$s.
+d_ladder_asking	Запит до Steam Ladder …
+d_ladder_limit	Ліміт: %1$s із %2$s запитів за останню годину.
+d_ladder_key	Steam Ladder не приймає ключ.
+d_ladder_unknown	Steam Ladder не знає цього профілю. Відкрийте його один раз на steamladder.com.
+d_ladder_throttled	Steam Ladder просить перерву. Застосунок спробує пізніше.
+d_ladder_network	Steam Ladder зараз недоступний.
 road_title	Пульт поза домом (без VPN)
 road_hint	Удома застосунок спілкується з ПК напряму. Поза домом він використовує скриньку у вашому власному акаунті Cloudflare; прочитати те, що через неї проходить, можуть лише цей телефон і ПК.
 road_auto	Вибирати самостійно (рекомендовано)

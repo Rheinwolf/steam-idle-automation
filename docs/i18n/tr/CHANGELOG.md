@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.0] – 2026-12-27
+
+### Yeni – Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de
+- **Sayıların hemen yanında bir düğme:** “Steam Ladder'a yeniden sor” telefonda toplam saatler sayfasında, PC penceresinde ise sıralarının altında. Telefon isteği PC'ye iletir, anahtar orada kalır.
+- **Ülke, bölge ve dünya bir arada:** PC her 10 dakikada bir üçünü de yükler. Sonraki sıralarda yeni bir istek olmadan aralarında geçiş yaparsın.
+- **Sabit saatlerde yeni saatler:** saat 0, 4, 8, 12, 16 ve 20'de uygulama Steam Ladder'dan profilini yeniden okumasını ister. Reddedilirse her dakika yeniden dener. İlk sefer bu saatlerin bir sonrakini bekler. İki aralık da ayarlanabilir.
+- **Sınır göz önünde:** altta, saatlik 1.000 istekten kaçını bu uygulamanın kullandığını ve Steam Ladder'ın yeni saatleri ne zamandan itibaren okuyabileceğini görürsün. Steam Ladder bunu söylemediği için uygulama kendi isteklerini sayar. “Çok fazla istek” yanıtından sonra bir saat ara verir.
+
 ## [2.9.9] – 2026-12-27
 
 ### Düzeltildi – Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor

@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Neu – Steam Ladder mit einem Tipp neu abfragen, am Handy und am PC
+- **Ein Knopf direkt bei den Zahlen:** „Steam Ladder neu abfragen“ steht am Handy unter *Gesamtstunden* und im PC-Fenster unter deinen Plätzen. Das Handy reicht den Auftrag an den PC weiter, der Schlüssel bleibt dort.
+- **Land, Region und Welt auf einmal:** Alle 10 Minuten lädt der PC alle drei. Bei den nächsten Plätzen schaltest du zwischen ihnen um, ohne neue Anfrage.
+- **Neue Stunden zu festen Uhrzeiten:** Um 0, 4, 8, 12, 16 und 20 Uhr bittet die App Steam Ladder, dein Profil neu einzulesen. Lehnt es ab, versucht sie es jede Minute erneut. Das erste Mal wartet auf die nächste dieser Uhrzeiten. Beide Abstände sind einstellbar.
+- **Das Limit im Blick:** Unten steht, wie viele der 1.000 Anfragen pro Stunde diese App verbraucht hat und ab wann Steam Ladder neue Stunden einlesen kann. Die App zählt ihre eigenen Anfragen, weil Steam Ladder nichts dazu sagt. Nach „zu viele Anfragen“ macht sie eine Stunde Pause.
+
 ## [2.9.9] – 2026-12-27
 
 ### Behoben – Handy-App: Die Demo mischt sich nicht mehr mit deinem echten PC

@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Nieuw – Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc
+- **Een knop direct bij de cijfers:** “Steam Ladder opnieuw vragen” staat op de telefoon onder *Totale uren* en in het pc-venster onder je plaatsen. De telefoon geeft de opdracht door aan de pc, de sleutel blijft daar.
+- **Land, regio en wereld tegelijk:** elke 10 minuten laadt de pc alle drie. Bij de volgende plaatsen wissel je ertussen, zonder nieuw verzoek.
+- **Nieuwe uren op vaste tijden:** om 0, 4, 8, 12, 16 en 20 uur vraagt de app Steam Ladder je profiel opnieuw te lezen. Weigert het, dan probeert de app het elke minuut opnieuw. De eerste keer wacht op de volgende van deze tijden. Beide intervallen zijn instelbaar.
+- **De limiet in beeld:** onderaan zie je hoeveel van de 1.000 verzoeken per uur deze app heeft gebruikt en vanaf wanneer Steam Ladder nieuwe uren kan lezen. De app telt haar eigen verzoeken, omdat Steam Ladder het niet meldt. Na “te veel verzoeken” pauzeert ze een uur.
+
 ## [2.9.9] – 2026-12-27
 
 ### Opgelost – Telefoon-app: de demo loopt niet meer door je echte pc heen

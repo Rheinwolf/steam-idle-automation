@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 2.9.7 | Yalnızca mesajlaşmada değil, tüm cihazlarda aynı ayarlar | ✅ |
 | 2.9.8 | Programın ayarları telefonda | ✅ |
 | 2.9.9 | Telefon uygulaması: demo artık gerçek bilgisayarınla karışmıyor | ✅ |
+| 3.0.0 | Steam Ladder'ı tek dokunuşla yeniden sorgulama, telefonda ve PC'de | ✅ |
 
 ## Topluluk
 

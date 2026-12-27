@@ -17,8 +17,26 @@ data class NextPlace(val place: Long, val days: Double?) {
 }
 
 /** The own places and the next ones, also far below the named players. [measured]: since when the PC knows the real climb, 0 = estimated. */
-data class Places(val area: String, val measured: Long, val own: List<OwnPlace>, val next: List<NextPlace>) {
-    constructor(j: JSONObject) : this(j.text("area"), j.optLong("measured"), j.list("ranks").map(::OwnPlace), j.list("next").map(::NextPlace))
+data class Places(val area: String, val measured: Long, val own: List<OwnPlace>, val next: List<NextPlace>, val areas: Map<String, Places> = emptyMap()) {
+    constructor(j: JSONObject) : this(
+        j.text("area"), j.optLong("measured"), j.list("ranks").map(::OwnPlace), j.list("next").map(::NextPlace),
+        j.optJSONObject("areas")?.let { all -> AREAS.filter(all::has).associateWith { Places(all.getJSONObject(it)).copy(area = it) } }.orEmpty(),
+    )
+
+    /** The next places of another area (PC v3.0.0+): all of them are here already, nobody has to be asked. */
+    fun of(area: String) = areas[area] ?: this
+
+    companion object { val AREAS = listOf("country", "region", "world") }
+}
+
+/** The button of Steam Ladder (PC v3.0.0+), null = switched off there. The PC asks, the phone only shows it.
+ * [wait]: seconds until it works again, [freshAt]: when Steam Ladder reads the hours again (0 = right away), [error]: how the last look went,
+ * [requests] of [most] were sent in the last hour. */
+data class LadderAsk(val busy: Boolean, val error: String, val wait: Int, val freshAt: Long, val requests: Int = 0, val most: Int = 0) {
+    constructor(j: JSONObject) : this(j.optBoolean("busy"), j.text("error"), j.optInt("wait"), j.optLong("fresh_at"), j.optInt("requests"), j.optInt("most"))
+
+    /** Milliseconds until a tap works, when the PC said this at [read]. */
+    fun left(read: Long, now: Long = System.currentTimeMillis()) = (wait * 1000L - (now - read)).coerceAtLeast(0)
 }
 
 /** All hours together. [running]: so many games add an hour per hour right now (PC v2.4.9+). [decimals]: as the PC program shows them (v2.7.3, up to 20 since v2.7.6).

@@ -47,6 +47,7 @@ CAPABILITIES = (
     "pings", "net",
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
+    "action:ladder_ask",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)

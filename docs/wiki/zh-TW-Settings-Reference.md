@@ -284,10 +284,11 @@
 | `rank_paid_unsold` | 關 | 將已停售的遊戲算作付費遊戲 (2.4.9) |
 | `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder 金鑰. 來自你在 steamladder.com 的帳號。加密儲存。 |
-| `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `world` = 全世界 |
-| `rank_ladder_hours` | 24 | … 小時後再次詢問. 0 = 僅用按鈕。Steam Ladder 自身大約每 8 小時更新一次。 |
+| `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `region` = 我的地區 (3.0.0) / `world` = 全世界 |
+| `rank_ladder_minutes` | 10 | 每 … 分鐘重新載入 Steam Ladder 的資料. 0 = 僅用按鈕。 (3.0.0) |
 | `rank_ladder_rows` | 5 | 顯示幾個對手 |
 | `rank_ladder_refresh` | 開 | 查詢前讓 Steam Ladder 重新讀取我的個人檔案. 否則你的名次可能依據舊的時數。最多每 4 小時一次。 (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | 每 … 小時讓它重新讀取我的時數. 在固定時刻進行，從午夜算起。4 = 0、4、8、12、16 和 20 點。如果 Steam Ladder 拒絕，應用程式會每分鐘重試一次。 (3.0.0) |
 | `rank_places` | 開 | 顯示接下來的名次，即使遠在前 100 名之外 (2.9.2) |
 | `rank_place_rows` | 5 | 顯示多少個接下來的名次 (2.9.2) |
 | `rank_place_step` | 0 | 名次之間的間隔. 1 = 每一個名次。0 = 自動：適合你名次的整數。 (2.9.2) |

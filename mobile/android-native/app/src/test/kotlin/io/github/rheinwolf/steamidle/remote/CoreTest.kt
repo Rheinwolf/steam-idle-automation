@@ -32,6 +32,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
+import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
@@ -319,6 +320,13 @@ class CoreTest {
         assertEquals(listOf(OwnPlace("country", 8685, 132, 9), OwnPlace("world", 202410, null, 0)), p.own)
         assertEquals(listOf(NextPlace(8650, 0.04), NextPlace(8600, null)), p.next)
         assertTrue(Places(JSONObject("""{"at":1,"hours":12185.92}""")).own.isEmpty()) // a PC before v2.9.2
+        val all = Places(JSONObject("""{"area":"country","measured":5,"next":[{"place":8650}],"areas":{"world":{"measured":7,"next":[{"place":199000,"days":0.5}]},"country":{"measured":5,"next":[{"place":8650}]}}}""")) // v3.0.0
+        assertEquals(listOf("country", "world"), all.areas.keys.toList())
+        assertEquals(Places("world", 7, emptyList(), listOf(NextPlace(199000, 0.5))), all.of("world"))
+        assertEquals(listOf(8650L), all.of("").next.map { it.place })
+        val ask = LadderAsk(JSONObject("""{"busy":false,"error":"network","wait":12,"fresh_at":1798000000,"requests":14,"most":1000}""")) // v3.0.0
+        assertEquals(LadderAsk(false, "network", 12, 1798000000, 14, 1000), ask)
+        assertEquals(listOf(12_000L, 2_000L, 0L), listOf(0L, 10_000L, 60_000L).map { ask.left(1_000_000, 1_000_000 + it) })
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
         assertEquals(100.75, r.live(0, 30_000), 1e-9)
         assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops

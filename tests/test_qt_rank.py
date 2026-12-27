@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import cache_store, config as cfg, rank_hunter as rh
+from steam_idle import cache_store, config as cfg, rank_engine, rank_hunter as rh
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS
 from steam_idle.library import Game
@@ -184,6 +184,14 @@ class QtRankTest(unittest.TestCase):
         self.assertTrue(self.card.places_note.isVisible())
         if os.environ.get("RANK_SHOT"):
             self.card.grab().save(os.environ["RANK_SHOT"])
+        self.assertTrue(self.card.area_pick.isVisible())    # v3.0.0: the other areas are there already
+        self.card.area_pick.widget("world").click()
+        self.spin()
+        self.assertEqual((s.rank_ladder_area, self.card._places[1][0].text()), ("world", "#199.000"))
+        self.assertFalse(self.engine.rank.busy)
+        self.card.area_pick.widget("country").click()
+        self.spin()
+        self.assertEqual(self.card._places[1][0].text(), "#8.650")
         s.rank_place_rows, s.rank_place_step = 2, 1
         self.card.refresh()
         self.assertEqual([row[0].text() for row in self.card._places if row[0].isVisible()], ["Nächste Plätze", "#8.684", "#8.683"])
@@ -192,10 +200,47 @@ class QtRankTest(unittest.TestCase):
         self.assertFalse(any(row[0].isVisible() for row in self.card._places))
         self.assertFalse(self.card.places_note.isVisible())
 
+    def test_button_and_limit_below_the_places(self):
+        """v3.0.0: ask again right where the numbers are, with what is in the way and the limit."""
+        s, now = self.settings, time.time()
+        s.rank_ladder, s.ladder_key = True, KEY
+        keeper = self.engine.rank
+        keeper.save_ladder(SID, shared_ladder())
+        self.card.refresh()
+        self.spin()
+        self.assertEqual(self.card.ask_btn.text(), TEXTS["de"]["rk_ladder_btn"])
+        self.assertEqual(self.card.again.text(), "Limit: 0 von 1.000 Anfragen in der letzten Stunde.")
+        keeper._asked, keeper._ask_at = [now - 5] * 3, now + 900
+        self.card.refresh()
+        self.assertFalse(self.card.ask_btn.isEnabled())
+        first, limit = self.card.again.text().split("\n")
+        self.assertRegex(first, r"\d{1,2}:\d\d")
+        self.assertEqual(limit, "Limit: 3 von 1.000 Anfragen in der letzten Stunde.")
+
+    def test_steam_ladder_has_its_own_pace(self):
+        """v3.0.0: every ten minutes from the last look, apart from the samples."""
+        s, engine = self.settings, self.engine
+        s.rank_ladder, s.ladder_key = True, KEY
+        with mock.patch.object(rank_engine, "take_sample") as sample, mock.patch.object(rank_engine, "look_at_ladder") as look:
+            def tick(now):
+                engine._rank_tick(now)
+                end = time.monotonic() + 5
+                while engine._rank_writing and time.monotonic() < end:
+                    time.sleep(0.01)
+            engine._rank_next, engine._ladder_next = 1e9, 0.0
+            tick(1000.0)
+            self.assertEqual((sample.call_count, look.call_count), (0, 1))
+            self.assertTrue(1000 < engine._ladder_next <= 1000 + rank_engine.LADDER_SECONDS)
+            tick(1000.0 - 1)
+            self.assertEqual(look.call_count, 1)
+            s.rank_ladder, engine._rank_next = False, 0.0
+            tick(2000.0)
+            self.assertEqual((sample.call_count, look.call_count), (1, 1))
+
     def test_key_does_not_wait_ten_minutes(self):
-        self.engine._rank_next = 1e9
+        self.engine._ladder_next = 1e9
         self.win.set_option("ladder_key", KEY)
-        self.assertEqual(self.engine._rank_next, 0.0)
+        self.assertEqual(self.engine._ladder_next, 0.0)
 
     def test_ask_and_errors(self):
         self.card.ask()

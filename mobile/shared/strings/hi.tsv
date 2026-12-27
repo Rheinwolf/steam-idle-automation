@@ -286,7 +286,6 @@ d_goals	अगले लक्ष्य
 d_rank_all	सब कुछ
 d_rank_paid	केवल पेड गेम
 d_rank_now	अभी %1$d गेम इसमें जोड़ रहे हैं
-d_rank_ladder	Steam Ladder पर आपका समय: %1$s
 d_checked	पिछली जाँच
 d_goal	लक्ष्य
 d_left	बाकी
@@ -737,15 +736,6 @@ fleet_add_minutes	मान्य अवधि (मिनट)
 fleet_add_count	कितने फ़ोन अंदर आने दे
 fleet_add_go	QR कोड बनाएँ
 fleet_add_send	लिंक भेजें
-d_places	अगले स्थान
-d_place_up	▲ %1$s, %2$s से
-d_place_down	▼ %1$s, %2$s से
-d_place_same	%1$s से कोई बदलाव नहीं
-d_place_estimated	आपके स्थान, आपके घंटों और शीर्ष खिलाड़ियों से लगाया गया अनुमान। एक दिन तक ऊपर चढ़ने के बाद आपकी असली रफ़्तार गिनी जाएगी।
-d_place_measured	%1$s से आपकी असली चढ़ाई के आधार पर गणना की गई।
-d_area_country	देश
-d_area_region	क्षेत्र
-d_area_world	दुनिया
 ch_title	मैसेंजर
 ch_hint	पीसी से फ़ोन पर और वापस लिखें, अकेले या समूह में। किसी को ज़रूरत नहीं। फिर भी यह है।
 ch_empty	अभी कोई नहीं है। एक फ़ोन जोड़ें और वहाँ मैसेंजर एक बार खोलें।
@@ -889,6 +879,25 @@ net_ip_copied	पता कॉपी हुआ
 net_ip_ask	इंटरनेट पर पता जानें (Cloudflare से पूछता है)
 net_ip_share	इस फ़ोन के पते पीसी पर दिखाएँ
 net_old_pc	इसके लिए पीसी प्रोग्राम v2.8.5 या नया चाहिए।
+d_places	अगले स्थान
+d_place_up	▲ %1$s, %2$s से
+d_place_down	▼ %1$s, %2$s से
+d_place_same	%1$s से कोई बदलाव नहीं
+d_place_estimated	आपके स्थान, आपके घंटों और शीर्ष खिलाड़ियों से लगाया गया अनुमान। एक दिन तक ऊपर चढ़ने के बाद आपकी असली रफ़्तार गिनी जाएगी।
+d_place_measured	%1$s से आपकी असली चढ़ाई के आधार पर गणना की गई।
+d_area_country	देश
+d_area_region	क्षेत्र
+d_area_world	दुनिया
+d_rank_ladder	Steam Ladder, %1$s: आपके %2$s जानता है।
+d_ladder_ask	Steam Ladder से फिर पूछें
+d_ladder_fresh	Steam Ladder आपके घंटे %1$s के बाद फिर से पढ़ेगा।
+d_ladder_wait	%1$s के बाद फिर पूछ सकते हैं।
+d_ladder_asking	Steam Ladder से पूछा जा रहा है …
+d_ladder_limit	सीमा: पिछले एक घंटे में %2$s में से %1$s अनुरोध।
+d_ladder_key	Steam Ladder कुंजी स्वीकार नहीं करता।
+d_ladder_unknown	Steam Ladder इस प्रोफ़ाइल को नहीं जानता। इसे steamladder.com पर एक बार खोलें।
+d_ladder_throttled	Steam Ladder रुकने को कहता है। ऐप बाद में फिर कोशिश करेगा।
+d_ladder_network	Steam Ladder तक अभी पहुँचा नहीं जा सकता।
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)
 road_hint	घर पर ऐप सीधे PC से बात करता है। बाहर वह आपके अपने Cloudflare खाते की डाक पेटी इस्तेमाल करता है; वहाँ से गुज़रने वाली बातें केवल यह फ़ोन और PC पढ़ सकते हैं।
 road_auto	खुद चुने (अनुशंसित)

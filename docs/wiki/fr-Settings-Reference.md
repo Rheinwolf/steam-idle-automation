@@ -284,10 +284,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_paid_unsold` | désactivé | Compter comme payants les jeux qui ne sont plus vendus (2.4.9) |
 | `rank_ladder` | désactivé | Demander ma place à Steam Ladder. Envoie votre identifiant Steam et votre clé à steamladder.com, rien d'autre. Tout ce qui précède marche sans. (2.1.2) |
 | `ladder_key` | `""` | Clé Steam Ladder. Vient de votre compte sur steamladder.com. Elle est enregistrée chiffrée. |
-| `rank_ladder_area` | `country` | Afficher les rivaux: `country` = de mon pays / `world` = du monde entier |
-| `rank_ladder_hours` | 24 | Redemander après … heures. 0 = seulement avec le bouton. Steam Ladder se met à jour toutes les 8 heures environ. |
+| `rank_ladder_area` | `country` | Afficher les rivaux: `country` = de mon pays / `region` = de ma région (3.0.0) / `world` = du monde entier |
+| `rank_ladder_minutes` | 10 | Recharger les chiffres de Steam Ladder toutes les … minutes. 0 = seulement avec le bouton. (3.0.0) |
 | `rank_ladder_rows` | 5 | Combien de rivaux afficher |
 | `rank_ladder_refresh` | activé | Demander à Steam Ladder de relire mon profil avant l'interrogation. Sinon, votre place peut reposer sur d'anciennes heures. Au plus toutes les 4 heures. (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | Faire relire mes heures toutes les … heures. À heures fixes, comptées à partir de minuit. 4 = à 0, 4, 8, 12, 16 et 20 h. Si Steam Ladder refuse, l'application réessaie chaque minute. (3.0.0) |
 | `rank_places` | activé | Afficher les prochaines places, même loin sous le top 100 (2.9.2) |
 | `rank_place_rows` | 5 | Nombre de prochaines places à afficher (2.9.2) |
 | `rank_place_step` | 0 | Écart entre les places. 1 = chaque place. 0 = automatique : des nombres ronds adaptés à votre place. (2.9.2) |

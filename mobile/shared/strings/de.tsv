@@ -259,7 +259,6 @@ d_goals	Nächste Ziele
 d_rank_all	Gesamt
 d_rank_paid	Nur bezahlte Spiele
 d_rank_now	%1$d Spiele zählen gerade mit
-d_rank_ladder	Steam Ladder kennt %1$s von dir
 d_checked	Letzte Prüfung
 d_goal	Ziel
 d_left	Noch
@@ -737,15 +736,6 @@ fleet_add_minutes	Gültig für (Minuten)
 fleet_add_count	So viele Handys lässt er herein
 fleet_add_go	QR-Code erstellen
 fleet_add_send	Link senden
-d_places	Nächste Plätze
-d_place_up	▲ %1$s seit %2$s
-d_place_down	▼ %1$s seit %2$s
-d_place_same	unverändert seit %1$s
-d_place_estimated	Geschätzt aus deinem Platz, deinen Stunden und den Spielern an der Spitze. Sobald du einen Tag lang geklettert bist, zählt dein echtes Tempo.
-d_place_measured	Berechnet aus deinem echten Aufstieg seit %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Welt
 ch_title	Messenger
 ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
 ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
@@ -889,6 +879,25 @@ net_ip_copied	Adresse kopiert
 net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
 net_ip_share	Adressen dieses Handys am PC zeigen
 net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
+d_places	Nächste Plätze
+d_place_up	▲ %1$s seit %2$s
+d_place_down	▼ %1$s seit %2$s
+d_place_same	unverändert seit %1$s
+d_place_estimated	Geschätzt aus deinem Platz, deinen Stunden und den Spielern an der Spitze. Sobald du einen Tag lang geklettert bist, zählt dein echtes Tempo.
+d_place_measured	Berechnet aus deinem echten Aufstieg seit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder am %1$s: kennt %2$s von dir.
+d_ladder_ask	Steam Ladder neu abfragen
+d_ladder_fresh	Neue Stunden liest Steam Ladder erst ab %1$s wieder ein.
+d_ladder_wait	Abfragen geht wieder ab %1$s.
+d_ladder_asking	Steam Ladder wird gefragt …
+d_ladder_limit	Limit: %1$s von %2$s Anfragen in der letzten Stunde.
+d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
+d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
+d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
+d_ladder_network	Steam Ladder ist gerade nicht erreichbar.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

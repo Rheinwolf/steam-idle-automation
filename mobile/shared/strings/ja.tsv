@@ -286,7 +286,6 @@ d_goals	次の目標
 d_rank_all	すべて
 d_rank_paid	有料ゲームのみ
 d_rank_now	現在 %1$d 本のゲームが加算中
-d_rank_ladder	Steam Ladder での記録：%1$s
 d_checked	前回の確認
 d_goal	目標
 d_left	残り
@@ -737,15 +736,6 @@ fleet_add_minutes	有効時間（分）
 fleet_add_count	入れる台数
 fleet_add_go	QR コードを作成
 fleet_add_send	リンクを送る
-d_places	次の順位
-d_place_up	▲ %1$s（%2$s から）
-d_place_down	▼ %1$s（%2$s から）
-d_place_same	%1$s から変化なし
-d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
-d_place_measured	%1$s からの実際の上昇をもとに計算しています。
-d_area_country	国
-d_area_region	地域
-d_area_world	世界
 ch_title	メッセンジャー
 ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
 ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
@@ -889,6 +879,25 @@ net_ip_copied	アドレスをコピーしました
 net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
 net_ip_share	このスマホのアドレスを PC に表示する
 net_old_pc	これには PC プログラム v2.8.5 以降が必要です。
+d_places	次の順位
+d_place_up	▲ %1$s（%2$s から）
+d_place_down	▼ %1$s（%2$s から）
+d_place_same	%1$s から変化なし
+d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
+d_place_measured	%1$s からの実際の上昇をもとに計算しています。
+d_area_country	国
+d_area_region	地域
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
+d_ladder_ask	Steam Ladder にもう一度問い合わせる
+d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
+d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
+d_ladder_asking	Steam Ladder に問い合わせ中 …
+d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
+d_ladder_key	Steam Ladder がキーを受け付けません。
+d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
+d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
+d_ladder_network	現在 Steam Ladder に接続できません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

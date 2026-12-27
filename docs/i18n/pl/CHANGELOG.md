@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Nowość – Ponowne zapytanie Steam Ladder jednym dotknięciem, na telefonie i na PC
+- **Przycisk tuż przy liczbach:** „Zapytaj Steam Ladder ponownie” jest na telefonie w *Łączne godziny* i w oknie na PC pod twoimi miejscami. Telefon przekazuje polecenie do PC, klucz zostaje tam.
+- **Kraj, region i świat naraz:** co 10 minut PC wczytuje wszystkie trzy. Przy następnych miejscach przełączasz się między nimi bez nowego zapytania.
+- **Nowe godziny o stałych porach:** o 0, 4, 8, 12, 16 i 20 aplikacja prosi Steam Ladder o ponowne odczytanie twojego profilu. Gdy odmówi, próbuje ponownie co minutę. Pierwszy raz czeka na najbliższą z tych pór. Oba odstępy można ustawić.
+- **Limit na oku:** na dole widać, ile z 1000 zapytań na godzinę zużyła ta aplikacja i od kiedy Steam Ladder może odczytać nowe godziny. Aplikacja liczy własne zapytania, bo Steam Ladder tego nie podaje. Po „zbyt wielu zapytaniach” robi godzinę przerwy.
+
 ## [2.9.9] – 2026-12-27
 
 ### Naprawiono – Aplikacja na telefon: demo nie miesza się już z prawdziwym komputerem

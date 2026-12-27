@@ -85,6 +85,12 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(ladder["ranks"], [{"area": "country", "place": 8685, "gain": 115, "since": 7 * 86400}])
         self.assertEqual([(x["place"], x["ahead"]) for x in ladder["next"]], [(8650, 35), (8600, 85), (8550, 135), (8500, 185), (8450, 235)])
         self.assertGreater(ladder["next"][0]["days"], 0)
+        self.assertEqual(ladder["areas"], {"country": {"measured": ladder["measured"], "next": ladder["next"]}})      # v3.0.0
+        self.assertIsNone(rd.overview(self.snap())["rank"]["ladder_ask"])       # v3.0.0: no key, no button
+        self.settings.ladder_key = "abcdefgh12345678"
+        self.assertEqual(rd.overview(self.snap())["rank"]["ladder_ask"],
+                         {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000})
+        self.settings.ladder_key = ""
         self.settings.rank_decimals = 5
         price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0})
         rank = rd.overview(self.snap())["rank"]

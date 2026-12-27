@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import datetime as _dt
+import math
 import struct
 import threading
 import time
@@ -20,7 +21,7 @@ from typing import Any, Callable, Optional
 from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
-from .rank_engine import View, account_id, make_views
+from .rank_engine import View, account_id, asking, make_views
 
 ICON_URL = "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appid}/{file}"
 SCHEDULED = ("playtime", "achievements", "cards", "free")
@@ -114,13 +115,23 @@ def _rank(snap: Snapshot) -> Optional[dict]:
     views = make_views(snap.games, snap.done, snap.settings, snap.keeper, snap.playing)
     ladder = views.all.report.ladder
     opts = rank_hunter.options_from(snap.settings)
+    now = asking(snap.keeper, snap.settings)
     return {**_view(views.all, opts), "paid": _view(views.paid, opts) if views.paid else None,
             "known": {**_view(views.known, opts), "left_out": views.steam.learning} if views.known else None,
-            "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2), **_places(ladder, views.all.report.places)} if ladder else None}
+            "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2), **_places(ladder, views.all.report)} if ladder else None,
+            "ladder_ask": {"busy": now.busy, "error": now.error, "wait": math.ceil(now.wait), "fresh_at": int(now.fresh_at),
+                           "requests": now.requests, "most": rank_hunter.MOST_REQUESTS} if now else None}
 
 
-def _places(ladder: rank_hunter.Ladder, p: Optional[rank_places.Places]) -> dict:
-    """The own places with what was gained, and the next ones (v2.9.2)."""
+def _next(p: rank_places.Places) -> dict:
+    return {"measured": int(p.measured),
+            "next": [{"place": x.place, "ahead": x.ahead, "hours": None if x.hours is None else round(x.hours, 1),
+                      "days": None if x.days is None else round(x.days, 2)} for x in p.spots]}
+
+
+def _places(ladder: rank_hunter.Ladder, report: rank_hunter.Report) -> dict:
+    """The own places with what was gained, and the next ones (v2.9.2), for every area (v3.0.0)."""
+    p = report.places
     if p is None:
         return {}
     ranks = []
@@ -128,9 +139,7 @@ def _places(ladder: rank_hunter.Ladder, p: Optional[rank_places.Places]) -> dict
         if getattr(ladder, area) > 0:
             g = p.gains.get(area)
             ranks.append({"area": area, "place": getattr(ladder, area), "gain": g.places if g else None, "since": int(g.since) if g else 0})
-    return {"area": p.area, "measured": int(p.measured), "ranks": ranks,
-            "next": [{"place": x.place, "ahead": x.ahead, "hours": None if x.hours is None else round(x.hours, 1),
-                      "days": None if x.days is None else round(x.days, 2)} for x in p.spots]}
+    return {"area": p.area, "ranks": ranks, **_next(p), "areas": {area: _next(x) for area, x in report.areas.items()}}
 
 
 def _view(v: View, opts: dict) -> dict:

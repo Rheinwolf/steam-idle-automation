@@ -454,6 +454,29 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual([p.area, String(p.measured)], ["country", "5"])
     }
 
+    /// v3.0.0: country, region and world are all there, to switch without a question.
+    func testPlacesOfEveryArea() {
+        let near: JSON = ["measured": 5, "next": [["place": 8650] as JSON]], far: JSON = ["measured": 7, "next": [["place": 199000] as JSON]]
+        let p = Details(["rank": ["ladder": ["area": "country", "measured": 5, "next": [["place": 8650] as JSON], "areas": ["country": near, "world": far] as JSON] as JSON] as JSON]).places
+        XCTAssertEqual([p.of("").area, p.of("world").area, p.of("region").area], ["country", "world", "country"])
+        XCTAssertEqual(p.of("world").next.map(\.id), [199000])
+        XCTAssertEqual(p.of("world").measured, 7)
+    }
+
+    /// v3.0.0: Steam Ladder can be asked again from the phone, with the limit below.
+    func testAskingTheLadder() throws {
+        let known: JSON = ["at": 1798000000, "hours": 13160.62]
+        let button: JSON = ["busy": false, "error": "", "wait": 12, "fresh_at": 1798014460, "requests": 14, "most": 1000]
+        let d = Details(["rank": ["ladder": known, "ladder_ask": button] as JSON])
+        XCTAssertEqual(d.ladderAt, 1798000000)
+        let ask = try XCTUnwrap(d.ladderAsk)
+        XCTAssertEqual([ask.wait, ask.freshAt, ask.requests, ask.most], [12, 1798014460, 14, 1000])
+        let read = Date(timeIntervalSince1970: 1798000000)
+        XCTAssertFalse(ask.free(since: read, now: read.addingTimeInterval(11)))
+        XCTAssertTrue(ask.free(since: read, now: read.addingTimeInterval(12)))
+        XCTAssertNil(Details(["rank": ["ladder": known] as JSON]).ladderAsk)     // an older PC, or switched off there
+    }
+
     /// v2.7.6: up to 20 decimals, split into units, the same as on the PC.
     func testZeroAndOneAreNumbers() throws {
         let j = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"{"zero":0,"one":1,"yes":true,"no":false}"#.utf8)) as? JSON)

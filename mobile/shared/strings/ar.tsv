@@ -286,7 +286,6 @@ d_goals	الأهداف التالية
 d_rank_all	الكل
 d_rank_paid	الألعاب المدفوعة فقط
 d_rank_now	عدد الألعاب التي تضيف الآن: %1$d
-d_rank_ladder	المسجّل لك في Steam Ladder: %1$s
 d_checked	آخر فحص
 d_goal	الهدف
 d_left	المتبقي
@@ -737,15 +736,6 @@ fleet_add_minutes	مدة الصلاحية (بالدقائق)
 fleet_add_count	عدد الهواتف التي يُدخلها
 fleet_add_go	إنشاء رمز QR
 fleet_add_send	إرسال الرابط
-d_places	المراكز التالية
-d_place_up	▲ %1$s منذ %2$s
-d_place_down	▼ %1$s منذ %2$s
-d_place_same	دون تغيير منذ %1$s
-d_place_estimated	تقدير من مركزك وساعاتك واللاعبين في القمة. وبمجرد أن تتقدم لمدة يوم، تُحسب سرعتك الحقيقية.
-d_place_measured	محسوب من تقدمك الحقيقي منذ %1$s.
-d_area_country	البلد
-d_area_region	المنطقة
-d_area_world	العالم
 ch_title	الرسائل
 ch_hint	اكتب من الكمبيوتر إلى الهواتف وبالعكس، فرديًا أو في مجموعة. لا أحد يحتاجه، ومع ذلك هو هنا.
 ch_empty	لا أحد بعد. اقرن هاتفًا وافتح الرسائل عليه مرة واحدة.
@@ -889,6 +879,25 @@ net_ip_copied	تم نسخ العنوان
 net_ip_ask	معرفة العنوان على الإنترنت (يسأل Cloudflare)
 net_ip_share	عرض عناوين هذا الهاتف على الكمبيوتر
 net_old_pc	يتطلب ذلك برنامج الكمبيوتر v2.8.5 أو أحدث.
+d_places	المراكز التالية
+d_place_up	▲ %1$s منذ %2$s
+d_place_down	▼ %1$s منذ %2$s
+d_place_same	دون تغيير منذ %1$s
+d_place_estimated	تقدير من مركزك وساعاتك واللاعبين في القمة. وبمجرد أن تتقدم لمدة يوم، تُحسب سرعتك الحقيقية.
+d_place_measured	محسوب من تقدمك الحقيقي منذ %1$s.
+d_area_country	البلد
+d_area_region	المنطقة
+d_area_world	العالم
+d_rank_ladder	Steam Ladder في %1$s: يعرف %2$s لك.
+d_ladder_ask	اسأل Steam Ladder من جديد
+d_ladder_fresh	سيقرأ Steam Ladder ساعاتك من جديد ابتداءً من %1$s.
+d_ladder_wait	يمكنك السؤال من جديد ابتداءً من %1$s.
+d_ladder_asking	جارٍ سؤال Steam Ladder …
+d_ladder_limit	الحد: %1$s من %2$s طلب خلال الساعة الأخيرة.
+d_ladder_key	لا يقبل Steam Ladder المفتاح.
+d_ladder_unknown	لا يعرف Steam Ladder هذا الملف الشخصي. افتحه مرة على steamladder.com.
+d_ladder_throttled	يطلب Steam Ladder استراحة. سيحاول التطبيق لاحقًا.
+d_ladder_network	لا يمكن الوصول إلى Steam Ladder الآن.
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

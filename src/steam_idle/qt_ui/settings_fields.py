@@ -861,6 +861,9 @@ GROUPS: tuple[Group, ...] = (
             Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
             Part("rank_key", ("rk_key_btn",)),
             choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
+            _rank("rank_ladder_minutes", 5, hint="rk_minutes_hint", needs=on("rank_ladder")),
+            switch("rank_ladder_refresh", hint="rk_refresh_hint", needs=on("rank_ladder")),
+            _rank("rank_ladder_refresh_hours", hint="rk_refresh_hours_hint", needs=lambda s: s.rank_ladder and s.rank_ladder_refresh),
             switch("rank_places", needs=on("rank_ladder")),
             _rank("rank_place_rows", needs=_places),
             _rank("rank_place_step", hint="rk_place_step_hint", needs=_places),
@@ -874,7 +877,6 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_family"),
             switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
-            switch("rank_ladder_refresh", hint="rk_refresh_hint", needs=on("rank_ladder")),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (
@@ -1476,7 +1478,6 @@ GROUPS: tuple[Group, ...] = (
         Section("cache_sec_account", (
             _family("family_refresh_hours", "fam_refresh_hours"),
             _rank("rank_history_days", 30, hint="rk_history_hint"),
-            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
             switch("ping_keep", hint="ping_keep_hint"),
             number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
             switch("net_keep", hint="net_keep_hint"),

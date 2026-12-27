@@ -286,7 +286,6 @@ d_goals	Volgende doelen
 d_rank_all	Alles
 d_rank_paid	Alleen betaalde games
 d_rank_now	%1$d games tellen nu mee
-d_rank_ladder	Steam Ladder kent %1$s van jou
 d_checked	Laatste controle
 d_goal	Doel
 d_left	Nog
@@ -737,15 +736,6 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
-d_places	Volgende plaatsen
-d_place_up	▲ %1$s sinds %2$s
-d_place_down	▼ %1$s sinds %2$s
-d_place_same	onveranderd sinds %1$s
-d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
-d_place_measured	Berekend uit je echte klim sinds %1$s.
-d_area_country	Land
-d_area_region	Regio
-d_area_world	Wereld
 ch_title	Messenger
 ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
 ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
@@ -889,6 +879,25 @@ net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
 net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
+d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
+d_ladder_ask	Steam Ladder opnieuw vragen
+d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
+d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
+d_ladder_asking	Steam Ladder wordt gevraagd …
+d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
+d_ladder_key	Steam Ladder accepteert de sleutel niet.
+d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
+d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
+d_ladder_network	Steam Ladder is nu niet bereikbaar.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

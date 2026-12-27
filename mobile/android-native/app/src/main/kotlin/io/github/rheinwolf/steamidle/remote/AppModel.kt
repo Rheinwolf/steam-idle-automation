@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
@@ -380,6 +381,23 @@ class AppModel(
         read = System.currentTimeMillis()
         rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank); knownRank = all?.optJSONObject("known")?.let(::Rank)
         details = got
+    }
+    /** The PC asks Steam Ladder on a thread of its own, so the answer is in one of the next details. */
+    var askingLadder by mutableStateOf(false); private set
+    val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
+
+    fun askLadder() {
+        if (askingLadder) return
+        askingLadder = true
+        viewModelScope.launch {
+            try {
+                if (command("ladder_ask", quiet = true)) for (i in 1..40) {
+                    delay(1500)
+                    loadDetails()
+                    if (ladderAsk?.busy != true) break
+                }
+            } finally { askingLadder = false }
+        }
     }
     suspend fun review(year: Int) = ask { it.review(year) }
     suspend fun game(appid: Int) = ask { it.game(appid) }

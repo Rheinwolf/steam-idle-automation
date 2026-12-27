@@ -52,7 +52,7 @@ class FakeBridge:
         self.login = "idle"
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
-        self.outage = "none"
+        self.outage, self.asked = "none", 0.0
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
@@ -151,10 +151,21 @@ class FakeBridge:
                                           {"area": "region", "place": 72765, "gain": 940, "since": now - 2 * 86400},
                                           {"area": "world", "place": 202410, "gain": None, "since": 0}],
                                 "next": [{"place": p, "ahead": 8685 - p, "hours": (8685 - p) * 1.8, "days": (8685 - p) / 420}
-                                         for p in (8650, 8600, 8550, 8500, 8450)]}},
+                                         for p in (8650, 8600, 8550, 8500, 8450)],
+                                "areas": {area: {"measured": now - 4 * 86400, "next": [
+                                    {"place": p, "ahead": own - p, "hours": (own - p) * per, "days": (own - p) * per / 756} for p in goals]}
+                                    for area, own, per, goals in (("country", 8685, 1.8, (8650, 8600, 8550, 8500, 8450)),
+                                                                  ("region", 72765, 0.2, (72500, 72000, 71500, 71000, 70500)),
+                                                                  ("world", 202410, 0.07, (202000, 201000, 200000, 199000, 198000)))}},
+                     "ladder_ask": self._ladder_ask()},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }
+
+    def _ladder_ask(self) -> dict:
+        """v3.0.0: a look takes three seconds here, and new hours are possible in two."""
+        left = self.asked + 15 - time.time()
+        return {"busy": left > 12, "error": "", "wait": max(0, round(left)), "fresh_at": int(self.start) + 7200, "requests": 14 + 2 * (self.asked > 0), "most": 1000}
 
     def remote_review(self, year: int) -> dict:
         """v2.7.7: 32 games since the summer, with a break; the real program turns them into the numbers."""
@@ -325,6 +336,8 @@ class FakeBridge:
             self.gate.cancel(body.get("token") or "")
         elif action == "boom_stop":
             self.boom = 0.0
+        elif action == "ladder_ask":
+            self.asked = time.time()
         elif action == "boom_seen":
             self.crashed = False
         elif action in ("playtime_start", "playtime_stop"):

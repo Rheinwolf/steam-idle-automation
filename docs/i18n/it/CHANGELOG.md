@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Novità – Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC
+- **Un pulsante accanto ai numeri:** «Chiedi di nuovo a Steam Ladder» si trova sul telefono in *Ore totali* e nella finestra del PC sotto i tuoi posti. Il telefono passa la richiesta al PC, la chiave resta lì.
+- **Paese, regione e mondo insieme:** ogni 10 minuti il PC li carica tutti e tre. Nei prossimi posti passi dall'uno all'altro senza una nuova richiesta.
+- **Nuove ore a orari fissi:** alle 0, 4, 8, 12, 16 e 20 l'app chiede a Steam Ladder di rileggere il tuo profilo. Se rifiuta, riprova ogni minuto. La prima volta aspetta il prossimo di questi orari. Entrambi gli intervalli sono regolabili.
+- **Il limite in vista:** in basso vedi quante delle 1.000 richieste all'ora ha usato questa app e da quando Steam Ladder può leggere nuove ore. L'app conta le proprie richieste, perché Steam Ladder non lo dice. Dopo «troppe richieste» fa una pausa di un'ora.
+
 ## [2.9.9] – 2026-12-27
 
 ### Corretto – App per telefono: la demo non si mescola più con il tuo vero PC

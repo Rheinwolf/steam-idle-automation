@@ -13,12 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -28,16 +28,22 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
@@ -219,19 +226,50 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
             }
         }
         if (places != null && places.next.isNotEmpty()) item {
-            Block("${t("d_places")} · ${t("d_area_${places.area}")}", side) {
-                places.next.forEach { x -> Fact("#${number(x.place)}", x.days?.let { "≈ ${span(it)}" } ?: "–") }
-                Note(if (places.measured > 0) t("d_place_measured", day(places.measured)) else t("d_place_estimated"))
+            var picked by rememberSaveable { mutableStateOf("") }
+            val shown = places.of(picked)
+            Block(if (places.areas.size > 1) t("d_places") else "${t("d_places")} · ${t("d_area_${places.area}")}", side) {
+                if (places.areas.size > 1) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                    val names = places.areas.keys.toList()
+                    names.forEachIndexed { i, area ->
+                        ToggleButton(
+                            checked = area == shown.area, onCheckedChange = { picked = area }, modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+                            shapes = when (i) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                names.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                        ) { Text(t("d_area_$area"), maxLines = 1) }
+                    }
+                }
+                shown.next.forEach { x -> Fact("#${number(x.place)}", x.days?.let { "≈ ${span(it)}" } ?: "–") }
+                Note(if (shown.measured > 0) t("d_place_measured", day(shown.measured)) else t("d_place_estimated"))
             }
         }
-        val known = m.details?.obj("rank")?.optJSONObject("ladder")?.num("hours")
-        if (known != null || r.steps.any { it.place > 0 }) item { // Steam Ladder asks for this link wherever its numbers show
+        val ladder = m.details?.obj("rank")?.optJSONObject("ladder"); val known = ladder?.num("hours"); val ask = m.ladderAsk
+        if (known != null || ask != null || r.steps.any { it.place > 0 }) item { // Steam Ladder asks for this link wherever its numbers show
             Column(side.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (known != null) Note(t("d_rank_ladder", exactHours(known)))
+                if (known != null) Note(t("d_rank_ladder", moment(ladder.optLong("at")), exactHours(known)))
+                if (ask != null) AskLadder(m, ask)
                 TextButton({ context.go("https://steamladder.com/") }, shapes = ButtonDefaults.shapes()) { Text("steamladder.com") }
             }
         }
     }
+}
+
+/** The PC asks Steam Ladder again; below it what is in the way of newer hours. */
+@Composable
+private fun AskLadder(m: AppModel, ask: LadderAsk) {
+    val busy = m.askingLadder || ask.busy
+    val free by produceState(ask.left(m.read) == 0L, ask, m.read) { value = ask.left(m.read) == 0L; delay(ask.left(m.read)); value = true }
+    if (ask.error.isNotEmpty() && !busy) Note(t("d_ladder_${ask.error}"), warn = true)
+    if (m.can("ladder_ask")) FilledTonalButton(m::askLadder, enabled = free && !busy, shapes = ButtonDefaults.shapes()) { Text(t(if (busy) "d_ladder_asking" else "d_ladder_ask")) }
+    val now = System.currentTimeMillis()
+    if (!busy) when {
+        !free && ask.wait > 15 -> Note(t("d_ladder_wait", clock((m.read + ask.wait * 1000L) / 1000)))
+        ask.freshAt * 1000 > now -> Note(t("d_ladder_fresh", clock(ask.freshAt)))
+    }
+    if (ask.most > 0) Note(t("d_ladder_limit", number(ask.requests), number(ask.most)))
 }
 
 private fun climb(gain: Long, since: String) = when {

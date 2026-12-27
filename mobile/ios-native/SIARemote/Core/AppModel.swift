@@ -523,6 +523,22 @@ final class AppModel {
         details = d
     }
 
+    /// The PC asks Steam Ladder on a thread of its own, so the answer is in one of the next details.
+    private(set) var askingLadder = false
+
+    func askLadder() async {
+        guard let pc = current, !askingLadder else { return }
+        askingLadder = true
+        defer { askingLadder = false }
+        do { _ = try await api(pc).action("ladder_ask") } catch let e as ApiError { sorry(e); return } catch { return }
+        Haptics.success(prefs)
+        for _ in 0..<40 {
+            try? await Task.sleep(for: .milliseconds(1500))
+            await loadDetails()
+            if openId != pc.id || details?.ladderAsk?.busy != true { return }
+        }
+    }
+
     /// Once a minute while a page is open; in between the hours count on by themselves.
     func followDetails() async {
         while !Task.isCancelled {

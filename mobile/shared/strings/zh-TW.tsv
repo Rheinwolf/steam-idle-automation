@@ -286,7 +286,6 @@ d_goals	下一個目標
 d_rank_all	全部
 d_rank_paid	僅付費遊戲
 d_rank_now	%1$d 款遊戲正在累計
-d_rank_ladder	Steam Ladder 記錄的時數：%1$s
 d_checked	上次檢查
 d_goal	目標
 d_left	剩餘
@@ -737,15 +736,6 @@ fleet_add_minutes	有效時間（分鐘）
 fleet_add_count	可配對的手機數
 fleet_add_go	建立 QR 碼
 fleet_add_send	傳送連結
-d_places	接下來的名次
-d_place_up	▲ %1$s（自 %2$s 起）
-d_place_down	▼ %1$s（自 %2$s 起）
-d_place_same	自 %1$s 起沒有變化
-d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
-d_place_measured	根據你自 %1$s 以來的真實攀升計算。
-d_area_country	國家
-d_area_region	地區
-d_area_world	世界
 ch_title	訊息
 ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
 ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
@@ -889,6 +879,25 @@ net_ip_copied	位址已複製
 net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
 net_ip_share	在電腦上顯示這支手機的位址
 net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
+d_places	接下來的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起沒有變化
+d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
+d_place_measured	根據你自 %1$s 以來的真實攀升計算。
+d_area_country	國家
+d_area_region	地區
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
+d_ladder_ask	重新詢問 Steam Ladder
+d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
+d_ladder_wait	%1$s 起可以再次詢問。
+d_ladder_asking	正在詢問 Steam Ladder …
+d_ladder_limit	限額：過去一小時已用 %1$s / %2$s 次請求。
+d_ladder_key	Steam Ladder 不接受該金鑰。
+d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
+d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
+d_ladder_network	目前無法連線到 Steam Ladder。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

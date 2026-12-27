@@ -111,20 +111,15 @@ class KeepTest(unittest.TestCase):
         self.path.write_text(json.dumps({SID: {"places": {"x": [1, 2, 3, 4], "5": None, "6": [1], "7": [1, 2, 3, 4]}}}), encoding="utf-8")
         self.assertEqual(rh.Keeper(lambda: self.path).looks(SID), [rp.Look(7, 1, 2, 3, 4)])
 
-    def test_refresh_only_every_four_hours_and_never_in_the_way(self):
+    def test_a_refused_refresh_is_never_in_the_way(self):
         asked = []
 
         def refresh(path, _key):
             asked.append(path)
             raise rh.LadderError("throttled")
 
-        def fetch(last_at):
-            return rh.fetch_ladder(KEY, SID, "world", rh.Ladder(at=last_at) if last_at else None, lambda _p, _k: {}, T0, refresh)
-        self.assertEqual(fetch(0).at, T0)
-        fetch(T0 - 3600)
+        self.assertEqual(rh.fetch_ladder(KEY, SID, "world", None, lambda _p, _k: {}, T0, refresh).at, T0)
         self.assertEqual(asked, [f"/profile/{SID}/"])
-        fetch(T0 - 5 * 3600)
-        self.assertEqual(len(asked), 2)
 
     def test_report(self):
         opts = rh.normalize_options({"rank_ladder": True})

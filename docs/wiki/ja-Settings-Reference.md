@@ -284,10 +284,11 @@
 | `rank_paid_unsold` | オフ | 販売終了のゲームも有料として数える (2.4.9) |
 | `rank_ladder` | オフ | Steam Ladder に自分の順位を問い合わせる. Steam ID とキーだけを steamladder.com に送ります。上の機能はすべて、これなしでも使えます。 (2.1.2) |
 | `ladder_key` | `""` | Steam Ladder のキー. steamladder.com のアカウントで取得します。暗号化して保存されます。 |
-| `rank_ladder_area` | `country` | ライバルの範囲:`country` = 自分の国 / `world` = 全世界 |
-| `rank_ladder_hours` | 24 | … 時間後に再度問い合わせる. 0 = ボタンのみ。Steam Ladder 自体は約8時間ごとに更新されます。 |
+| `rank_ladder_area` | `country` | ライバルの範囲:`country` = 自分の国 / `region` = 自分の地域 (3.0.0) / `world` = 全世界 |
+| `rank_ladder_minutes` | 10 | Steam Ladder の数値を … 分ごとに読み込み直す. 0 = ボタンのみ。 (3.0.0) |
 | `rank_ladder_rows` | 5 | 表示するライバルの数 |
 | `rank_ladder_refresh` | オン | 問い合わせる前に Steam Ladder にプロフィールを読み直してもらう. オフにすると、順位が古い時間に基づくことがあります。最大で4時間に1回です。 (2.9.2) |
+| `rank_ladder_refresh_hours` | 4 | … 時間ごとに自分の時間を読み直してもらう. 0時から数えた決まった時刻に行います。4 = 0、4、8、12、16、20時。Steam Ladder に断られたら、1分ごとに再試行します。 (3.0.0) |
 | `rank_places` | オン | 次の順位を表示する（上位100位よりずっと下でも） (2.9.2) |
 | `rank_place_rows` | 5 | 表示する次の順位の数 (2.9.2) |
 | `rank_place_step` | 0 | 順位の間隔. 1 = すべての順位。0 = 自動：あなたの順位に合ったきりのよい数字。 (2.9.2) |

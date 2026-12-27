@@ -12,6 +12,7 @@ from .debug_log import dlog_warn
 from .library import Game, detect_local_steam_id, find_steam_folder
 
 LOOK_SECONDS = 600.0
+LADDER_SECONDS = 30.0       # so often the program checks whether Steam Ladder is due
 PROFILE_FILE = "profile_features_cache.json"
 
 
@@ -165,17 +166,41 @@ def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
         dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
 
 
-def ask_ladder(keeper: rh.Keeper, s: cfg.Settings) -> bool:
-    """Look at Steam Ladder now, on a thread of its own."""
-    steam_id, key = account_id(s), s.ladder_key.strip()
-    return bool(steam_id and key and s.rank_ladder) and keeper.fetch(
-        steam_id, s.rank_ladder_area, key, refresh=rh.refresh_profile if s.rank_ladder_refresh else None)
+def ask_ladder(keeper: rh.Keeper, s: cfg.Settings, by_hand: bool = True) -> bool:
+    """Look at Steam Ladder now, on a thread of its own. The button also has the hours read again as soon as that is allowed,
+    the program itself at the fixed times."""
+    steam_id, key, opts = account_id(s), s.ladder_key.strip(), rh.options_from(s)
+    if not (steam_id and key and s.rank_ladder):
+        return False
+    again = time.time() >= keeper.fresh_at(steam_id) if by_hand else keeper.reads_again(steam_id, opts)
+    return keeper.fetch(steam_id, s.rank_ladder_area, key, refresh=rh.refresh_profile if s.rank_ladder_refresh and again else None,
+                        look=by_hand or keeper.look_due(steam_id, opts))
+
+
+@dataclass(frozen=True)
+class Asking:
+    """What the button of Steam Ladder can do right now (v3.0.0)."""
+
+    busy: bool
+    error: str          # code of the last look, "" = it worked
+    wait: float         # seconds until the button works again
+    requests: int       # of the last hour, see :data:`rh.MOST_REQUESTS`
+    fresh_at: float     # when Steam Ladder reads the profile again, 0 = right away or switched off
+
+
+def asking(keeper: rh.Keeper, s: cfg.Settings) -> Optional[Asking]:
+    """``None`` without the switch, a key or an account. Reads a file."""
+    steam_id = account_id(s) if s.rank_ladder and s.ladder_key.strip() else ""
+    if not steam_id:
+        return None
+    fresh = keeper.fresh_at(steam_id) if s.rank_ladder_refresh else 0.0
+    return Asking(keeper.busy, keeper.error, keeper.wait(), keeper.requests(steam_id), fresh if fresh > time.time() else 0.0)
 
 
 def look_at_ladder(keeper: rh.Keeper, s: cfg.Settings) -> None:
     """The look on its own, when the last answer is old enough. Not for a window's thread."""
     if keeper.is_due(account_id(s), rh.options_from(s), s.ladder_key.strip()):
-        ask_ladder(keeper, s)
+        ask_ladder(keeper, s, by_hand=False)
 
 
 class RankMixin:
@@ -189,6 +214,7 @@ class RankMixin:
     def _rank_init(self) -> None:
         self.rank = rh.Keeper(lambda: cfg.DATA_DIR / rh.FILE)
         self._rank_next = 0.0
+        self._ladder_next = 0.0
         self._rank_writing = False
 
     def rank_games(self) -> list[Game]:
@@ -206,18 +232,37 @@ class RankMixin:
     def ask_ladder(self) -> bool:
         return ask_ladder(self.rank, self.settings)
 
+    def ladder_action(self) -> dict:
+        """The button on the phone: ask now, the answer is in the next details."""
+        now = asking(self.rank, self.settings)
+        if now is None:
+            return {"ok": False, "error": self.t("rk_ladder_no_key")}
+        if not now.busy and not self.ask_ladder() and (self.rank.wait() > rh.PAUSE_SECONDS or now.requests > rh.MOST_REQUESTS - rh.LAST_REQUESTS):
+            return {"ok": False, "error": self.t("rk_err_throttled")}
+        return {"ok": True, "message": self.t("rk_ladder_asking")}
+
     def _rank_tick(self, now: float) -> None:
-        """Every ten minutes; the files are read and written on a thread."""
-        if now < self._rank_next or self._rank_writing or self.loading or not self.games:
+        """A sample every ten minutes, Steam Ladder at its own pace; the files are read and written on a thread."""
+        s = self.settings
+        sample, ladder = now >= self._rank_next, now >= self._ladder_next and s.rank_ladder and bool(s.ladder_key.strip())
+        if not (sample or ladder) or self._rank_writing or self.loading or not self.games:
             return
-        self._rank_next, self._rank_writing = now + LOOK_SECONDS, True
-        s, games = self.settings, self.rank_games()
+        self._rank_writing = True
+        if sample:
+            self._rank_next = now + LOOK_SECONDS
+        if ladder:
+            self._ladder_next = now + LADDER_SECONDS
+        games = self.rank_games() if sample else []
 
         def work() -> None:
             try:
-                take_sample(self.rank, games, s)
-                if not self._holds("scans"):
+                if sample:
+                    take_sample(self.rank, games, s)
+                if ladder and not self._holds("scans"):
                     look_at_ladder(self.rank, s)
+                    left = self.rank.next_reading(account_id(s), rh.options_from(s)) - time.time()
+                    if 0 < left < LADDER_SECONDS:       # to the second, else the fixed times would creep
+                        self._ladder_next = now + left
             except OSError as exc:
                 dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
             finally:

@@ -349,8 +349,43 @@ struct LiveHours: View {
     }
 }
 
+/// The PC asks Steam Ladder again; below it what is in the way of newer hours.
+private struct AskLadder: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    var ask: LadderAsk
+    var read: Date
+
+    var body: some View {
+        let busy = model.askingLadder || ask.busy
+        TimelineView(.periodic(from: .now, by: 1)) { tick in
+            let free = ask.free(since: read, now: tick.date)
+            VStack(spacing: 8) {
+                if !ask.error.isEmpty, !busy { Text(t("d_ladder_\(ask.error)")).foregroundStyle(Sia.warn).multilineTextAlignment(.center) }
+                if model.can("ladder_ask") {
+                    Button { Task { await model.askLadder() } } label: {
+                        Label(t(busy ? "d_ladder_asking" : "d_ladder_ask"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+                    }
+                    .siaButton(d, tint: d.accent).controlSize(.large).disabled(busy || !free)
+                }
+                if !busy, let line = line(free, tick.date) { Text(line).foregroundStyle(.secondary).multilineTextAlignment(.center) }
+                if ask.most > 0 { Text(t("d_ladder_limit", ask.requests.formatted(), ask.most.formatted())).foregroundStyle(.secondary).multilineTextAlignment(.center) }
+            }
+        }
+    }
+
+    private func line(_ free: Bool, _ now: Date) -> String? {
+        if !free, ask.wait > 15 { return t("d_ladder_wait", clock(read.addingTimeInterval(Double(ask.wait)))) }
+        let fresh = Date(timeIntervalSince1970: Double(ask.freshAt))
+        return fresh > now ? t("d_ladder_fresh", clock(fresh)) : nil
+    }
+
+    private func clock(_ at: Date) -> String { at.formatted(date: .omitted, time: .shortened) }
+}
+
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("rank_area") private var area = ""
     @AppStorage("rank_view") private var view = UserDefaults.standard.bool(forKey: "rank_paid") ? "paid" : "all"
 
     var body: some View {
@@ -395,17 +430,27 @@ private struct RankPage: View {
                 }
             }
             if !places.next.isEmpty {
-                DetailCard(title: t("d_places") + " · " + t("d_area_\(places.area)")) {
-                    ForEach(places.next) { x in
+                let shown = places.of(area)
+                DetailCard(title: places.areas.count > 1 ? t("d_places") : t("d_places") + " · " + t("d_area_\(places.area)")) {
+                    if places.areas.count > 1 {
+                        Picker("", selection: Binding(get: { shown.area }, set: { area = $0 })) {
+                            ForEach(LadderPlaces.order.filter { places.areas[$0] != nil }, id: \.self) { Text(t("d_area_\($0)")).tag($0) }
+                        }
+                        .pickerStyle(.segmented).padding(.vertical, 4)
+                    }
+                    ForEach(shown.next) { x in
                         FactRow(label: "#" + x.id.formatted(), value: x.days.map { "≈ " + left($0) } ?? "–", icon: "flag")
                     }
-                    Text(places.measured > 0 ? t("d_place_measured", date(places.measured)) : t("d_place_estimated"))
+                    Text(shown.measured > 0 ? t("d_place_measured", date(shown.measured)) : t("d_place_estimated"))
                         .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            if details.ladderHours != nil || r.steps.contains(where: { $0.place > 0 }) {
-                VStack(spacing: 4) {
-                    if let known = details.ladderHours { Text(t("d_rank_ladder", fmtHours2(known))).foregroundStyle(.secondary) }
+            if details.ladderHours != nil || details.ladderAsk != nil || r.steps.contains(where: { $0.place > 0 }) {
+                VStack(spacing: 8) {
+                    if let known = details.ladderHours {
+                        Text(t("d_rank_ladder", fmtWhen(details.ladderAt), fmtHours2(known))).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    if let ask = details.ladderAsk { AskLadder(ask: ask, read: details.read) }
                     Link("steamladder.com", destination: URL(string: "https://steamladder.com/")!)
                 }
                 .font(.footnote)

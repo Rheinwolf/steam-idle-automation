@@ -189,11 +189,30 @@ struct LadderPlaces: Equatable {
     }
     var area = "", measured = 0
     var own: [Own] = [], next: [Next] = []
+    /// The next places of every area (PC v3.0.0+): all of them are here already, nobody has to be asked.
+    var areas: [String: LadderPlaces] = [:]
+    static let order = ["country", "region", "world"]
     init() {}
+    func of(_ area: String) -> LadderPlaces { areas[area] ?? self }
     init(_ j: JSON) {
         area = J.s(j["area"]); measured = J.i(j["measured"])
         own = J.ml(j["ranks"]).map(Own.init); next = J.ml(j["next"]).map(Next.init)
+        for (name, one) in J.m(j["areas"]) where Self.order.contains(name) {
+            var place = LadderPlaces(J.m(one))
+            place.area = name
+            areas[name] = place
+        }
     }
+}
+
+/// The button of Steam Ladder (PC v3.0.0+). The PC asks, the phone only shows it.
+struct LadderAsk: Equatable {
+    /// `wait`: seconds until it works again, `freshAt`: when Steam Ladder reads the hours again (0 = right away), `error`: how the last look went, `requests` of `most` were sent in the last hour.
+    var busy = false, error = "", wait = 0, freshAt = 0, requests = 0, most = 0
+    init(_ j: JSON) { busy = J.b(j["busy"]); error = J.s(j["error"]); wait = J.i(j["wait"]); freshAt = J.i(j["fresh_at"]); requests = J.i(j["requests"]); most = J.i(j["most"]) }
+
+    /// Whether a tap works at `now`, when the PC said this at `read`.
+    func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }
 }
 
 struct Details: Equatable {
@@ -207,6 +226,10 @@ struct Details: Equatable {
     var learning = 0
     /// What Steam Ladder knows, in hours. Its conditions want a link to steamladder.com wherever this is shown.
     var ladderHours: Double?
+    /// When the PC asked it, in Unix seconds.
+    var ladderAt = 0
+    /// nil = switched off on the PC, or a PC older than v3.0.0.
+    var ladderAsk: LadderAsk?
     var places = LadderPlaces()
     var read = Date.now
     var schedule = ScheduleInfo()
@@ -220,6 +243,8 @@ struct Details: Equatable {
         let known = J.m(j["rank"])["known"] as? JSON
         knownRank = known.map(RankInfo.init); learning = J.i(known?["left_out"])
         ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
+        ladderAt = J.i(J.m(J.m(j["rank"])["ladder"])["at"])
+        ladderAsk = (J.m(j["rank"])["ladder_ask"] as? JSON).map(LadderAsk.init)
         places = LadderPlaces(J.m(J.m(j["rank"])["ladder"]))
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
     }

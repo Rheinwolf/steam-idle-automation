@@ -128,10 +128,143 @@ class KeeperTest(unittest.TestCase):
         self.assertTrue(self.keeper.is_due(SID, opts, KEY, 5))
         self.assertFalse(self.keeper.is_due(SID, opts, "", 5))
         self.assertFalse(self.keeper.is_due(SID, rh.DEFAULTS, KEY, 5))
+        calm = {**opts, "rank_ladder_refresh": False}
         self.keeper.save_ladder(SID, rh.Ladder(at=1000))
-        self.assertFalse(self.keeper.is_due(SID, opts, KEY, 1000 + 86399))
-        self.assertTrue(self.keeper.is_due(SID, opts, KEY, 1000 + 86400))
-        self.assertFalse(self.keeper.is_due(SID, {**opts, "rank_ladder_hours": 0}, KEY, 10 ** 9))
+        self.assertFalse(self.keeper.is_due(SID, calm, KEY, 1000 + 599))
+        self.assertTrue(self.keeper.is_due(SID, calm, KEY, 1000 + 600))
+        self.assertFalse(self.keeper.is_due(SID, {**opts, "rank_ladder_minutes": 0}, KEY, 10 ** 9))
+
+    @staticmethod
+    def clock(hour, minute=0, second=0, day=5):
+        return time.mktime((2026, 3, day, hour, minute, second, 0, 0, -1))
+
+    def read_at(self, at):
+        self.path.write_text(json.dumps({SID: {"ladder_read": at}}), encoding="utf-8")
+
+    def test_the_profile_is_read_at_fixed_times(self):
+        opts = rh.normalize_options({"rank_ladder": True})
+
+        def following(now, **more):
+            return self.keeper.next_reading(SID, {**opts, **more}, now)
+        self.assertEqual(following(self.clock(5)), self.clock(8))                   # nothing known yet: the first time waits
+        self.path.write_text(json.dumps({SID: {"ladder_from": self.clock(5)}}), encoding="utf-8")
+        self.assertFalse(self.keeper.reads_again(SID, opts, self.clock(7, 59, 59)))
+        self.assertTrue(self.keeper.reads_again(SID, opts, self.clock(8)))
+        self.read_at(self.clock(8, 0, 1))
+        self.assertEqual(following(self.clock(9)), self.clock(12))
+        self.assertEqual(following(self.clock(9), rank_ladder_refresh_hours=24), self.clock(0, day=6))
+        self.assertEqual(following(self.clock(9), rank_ladder_refresh=False), float("inf"))
+        self.assertEqual(following(self.clock(9), rank_ladder_minutes=0), float("inf"))
+        self.read_at(self.clock(5))                                                 # by hand at five: no time is left out
+        self.assertEqual(following(self.clock(6)), self.clock(8))
+        self.assertTrue(self.keeper.reads_again(SID, opts, self.clock(15, day=6)))  # the PC was off: at once
+
+    def ask(self, now, refuse):
+        """What the program does on its own at that moment. The requests it sent."""
+        sent = []
+
+        def refresh(_path, _key):
+            sent.append("POST")
+            if refuse:
+                raise rh.LadderError(refuse)
+        s = Settings(rank_ladder=True, ladder_key=KEY, steam_id=SID)
+        with mock.patch.object(rh.time, "time", side_effect=lambda: now), mock.patch.object(rh, "refresh_profile", refresh), \
+                mock.patch.object(rh, "_get", side_effect=lambda path, _key: sent.append(path) or shared_answers()[0]), \
+                mock.patch.object(rh.Keeper.fetch, "__defaults__", (rh._get, None, True)):
+            rank_engine.look_at_ladder(self.keeper, s)
+            self.wait()
+        return sent
+
+    def test_a_refused_reading_is_tried_every_minute(self):
+        self.keeper.save_ladder(SID, rh.Ladder(at=self.clock(7, 55)))
+        self.path.write_text(json.dumps({SID: {**json.loads(self.path.read_text(encoding="utf-8"))[SID], "ladder_from": self.clock(5)}}), encoding="utf-8")
+        self.assertEqual(self.ask(self.clock(7, 59), "network"), [])
+        self.assertEqual(self.ask(self.clock(8), "network"), ["POST"])              # refused: no look on top of it
+        self.assertEqual(self.ask(self.clock(8, 0, 59), "network"), [])
+        self.assertEqual(self.ask(self.clock(8, 1), "network"), ["POST"])
+        self.assertEqual(len(self.ask(self.clock(8, 2), "throttled")), 5)           # too early or too much? the look tells
+        self.assertEqual(self.keeper.error, "")
+        self.assertEqual(len(self.ask(self.clock(8, 3), "")), 5)                    # it worked: new hours for all three areas
+        self.assertEqual(self.ask(self.clock(8, 4), ""), [])
+        self.assertEqual(len(self.ask(self.clock(8, 13), "")), 4)                   # ten minutes later only the look
+
+    def test_too_many_requests_is_a_long_pause(self):
+        with mock.patch.object(rh.time, "time", return_value=self.clock(8)):
+            self.keeper.fetch(SID, "world", KEY, mock.Mock(side_effect=rh.LadderError("throttled")), look=False)
+            self.wait()
+        self.assertEqual(self.ask(self.clock(8, 59), ""), [])
+        self.assertGreater(len(self.ask(self.clock(9, 1), "")), 1)
+
+    def test_the_button_reads_again_after_four_hours_only(self):
+        s = Settings(rank_ladder=True, ladder_key=KEY, steam_id=SID)
+        self.read_at(self.clock(9))
+        for hour, minute, again in ((12, 59, False), (13, 0, True)):
+            with mock.patch.object(rh.time, "time", return_value=self.clock(hour, minute)), mock.patch.object(self.keeper, "fetch") as fetch:
+                rank_engine.ask_ladder(self.keeper, s)
+                self.assertEqual(self.keeper.fresh_at(SID), self.clock(13))
+            self.assertEqual((fetch.call_args[1]["refresh"] is not None, fetch.call_args[1]["look"]), (again, True))
+
+    def test_requests_of_the_last_hour(self):
+        now = [self.clock(9)]
+        with mock.patch.object(rh.time, "time", side_effect=lambda: now[0]):
+            self.keeper.fetch(SID, "world", KEY, lambda _p, _k: {}, lambda _p, _k: None)
+            self.wait()
+            self.assertEqual(self.keeper.requests(SID), 3)
+            self.assertEqual(rh.Keeper(lambda: self.path).requests(SID), 3)         # a restart does not forget them
+            now[0] += 1800
+            self.keeper.fetch(SID, "world", KEY, lambda _p, _k: {})
+            self.wait()
+            self.assertEqual(self.keeper.requests(SID), 5)
+            now[0] += 1801
+            self.assertEqual(self.keeper.requests(SID), 2)
+            self.keeper._asked = [now[0] - 1] * (rh.MOST_REQUESTS - rh.LAST_REQUESTS + 1)
+            self.assertFalse(self.keeper.fetch(SID, "world", KEY, lambda _p, _k: {}))   # never up to their limit
+
+    def test_all_areas_with_every_look(self):
+        profile, _ladder = shared_answers()
+        lists = {"/ladder/playtime/de/": 300, "/ladder/playtime/europe/": 400, "/ladder/playtime/": 500}
+
+        def get(path, _key):
+            if path.startswith("/profile"):
+                return profile
+            if lists[path] is None:
+                raise rh.LadderError("unknown")
+            return {"ladder": [{"steam_user": {"steam_id": "7", "steam_name": path}, "steam_stats": {"games": {"total_playtime_min": lists[path] * 6000}}}]}
+        self.keeper.fetch(SID, "country", KEY, get)
+        self.wait()
+        found = self.keeper.ladder(SID)
+        self.assertEqual([found.of(area).players[0].hours for area in rh.AREAS], [30000, 40000, 50000])
+        opts = rh.normalize_options({"rank_ladder": True})
+        pace = rh.Pace(700.0, "measured", 24)
+        for area, best in zip(rh.AREAS, (30000, 40000, 50000)):                     # switched without a new question
+            r = rh.report(15000, pace, {**opts, "rank_ladder_area": area}, ladder=found)
+            self.assertEqual((r.places.area, r.places, [s.goal.hours for s in r.steps if s.goal.place]), (area, r.areas[area], [best]))
+        lists["/ladder/playtime/europe/"] = None                                    # one list less does not cost the others
+        again = rh.fetch_ladder(KEY, SID, "world", found, get, found.at + 600)
+        self.assertEqual((again.area, again.of("region").players[0].hours, again.of("country").at), ("world", 40000, found.at + 600))
+
+    def test_region_of_a_profile(self):
+        self.assertEqual([rh.region_of({}, code) for code in ("de", "us", "br", "jp", "za", "au", "zz", "")],
+                         ["europe", "north_america", "south_america", "asia", "africa", "oceania", "", ""])
+        self.assertEqual(rh.region_of({"ladder_rank": {"region": {"region_playtime": 5, "region_name": "North America"}}}, "de"), "north_america")
+        codes = " ".join(rh.REGIONS.values()).split()
+        self.assertEqual(len(codes), len(set(codes)))
+
+    def test_hours_of_an_older_version_become_minutes(self):
+        from steam_idle.config import load_settings
+        file = self.path.with_name("config.json")
+        for old, new in (({}, 10), ({"rank_ladder_hours": 24}, 10), ({"rank_ladder_hours": 6}, 360), ({"rank_ladder_hours": 0}, 0),
+                         ({"rank_ladder_hours": 6, "rank_ladder_minutes": 30}, 30)):
+            file.write_text(json.dumps(old), encoding="utf-8")
+            self.assertEqual(load_settings(file).rank_ladder_minutes, new, old)
+
+    def test_speed_of_the_others_with_many_looks_a_day(self):
+        last, hours = None, 100.0
+        for n in range(6 * 24 * 3):
+            games = {"steam_user": {"steam_id": "7", "steam_name": "x"}, "steam_stats": {"games": {"total_playtime_min": (hours + n) * 60}}}
+            last = rh.parse_ladder({}, {"ladder": [games]}, "world", 1_000_000 + n * 600, last)
+        self.assertGreaterEqual(last.at - last.before_at, rh.SPEED_DAYS * 86400)
+        self.assertLess(last.at - last.before_at, 2 * rh.SPEED_DAYS * 86400 + 600)
 
     def wait(self):
         end = time.monotonic() + 5
@@ -146,12 +279,12 @@ class KeeperTest(unittest.TestCase):
             return profile if path.startswith("/profile") else ladder
         self.assertTrue(self.keeper.fetch(SID, "country", KEY, get))
         self.wait()
-        self.assertEqual(asked, [(f"/profile/{SID}/", KEY), ("/ladder/playtime/de/", KEY)])
+        self.assertEqual(asked, [(f"/profile/{SID}/", KEY), *((f"/ladder/playtime/{x}", KEY) for x in ("de/", "europe/", ""))])
         self.assertEqual(self.keeper.error, "")
         self.assertEqual(self.keeper.ladder(SID).country, 8685)
         self.assertFalse(self.keeper.fetch(SID, "country", KEY, get))       # the button cannot hammer
-        self.assertEqual(len(asked), 2)
-        self.assertLessEqual(2 * 3600 / rh.PAUSE_SECONDS, 1000)             # their limit an hour
+        self.assertEqual(len(asked), 4)
+        self.assertLessEqual(4 * 3600 / rh.PAUSE_SECONDS, 1000)             # their limit an hour
         with mock.patch.object(rh.time, "time", return_value=time.time() + rh.PAUSE_SECONDS + 1):
             self.assertTrue(self.keeper.can_ask())
 

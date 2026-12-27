@@ -540,9 +540,10 @@ class Settings:
     rank_count_family: bool = False
     rank_ladder: bool = False
     rank_ladder_area: str = "country"
-    rank_ladder_hours: int = 24
+    rank_ladder_minutes: int = 10
     rank_ladder_rows: int = 5
     rank_ladder_refresh: bool = True
+    rank_ladder_refresh_hours: int = 4
     rank_places: bool = True
     rank_place_step: int = 0
     rank_place_rows: int = 5
@@ -1746,6 +1747,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.mkt_days = 7
     if "rank_decimals" not in data and data.get("stats_float_decimals", 2) != 2:     # one setting for both until v2.7.5
         settings.rank_decimals = data["stats_float_decimals"]
+    if "rank_ladder_minutes" not in data and data.get("rank_ladder_hours", 24) != 24:     # hours until v2.9.9; 24 was only its default
+        settings.rank_ladder_minutes = data["rank_ladder_hours"] * 60 if isinstance(data["rank_ladder_hours"], int) else 10
     from .update_auto import mode_from
     settings.update_mode = mode_from(data)      # before v1.7.7: two switches
     if "update_check_every" not in data and "update_check_hours" in data:   # v1.7.1 to v1.7.6: hours only

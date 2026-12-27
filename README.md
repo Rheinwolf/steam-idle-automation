@@ -489,6 +489,7 @@ steam-idle serve playtime
 | 2.9.7 | The same settings on all devices, not only in the messenger | ✅ |
 | 2.9.8 | The settings of the program on the phone | ✅ |
 | 2.9.9 | Phone app: the demo no longer mixes with your real PC | ✅ |
+| 3.0.0 | Ask Steam Ladder again with one tap, on the phone and on the PC | ✅ |
 
 ## For developers
 

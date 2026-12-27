@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 2.9.7 | Le stesse impostazioni su tutti i dispositivi, non solo nel messenger | ✅ |
 | 2.9.8 | Le impostazioni del programma sul telefono | ✅ |
 | 2.9.9 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
+| 3.0.0 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
 
 ## Comunità
 

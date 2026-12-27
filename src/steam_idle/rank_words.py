@@ -113,6 +113,15 @@ class Words:
             return self.t("rk_err_" + error)
         return self.t("rk_ladder_state", when=when(ladder.at), hours=self.hours(ladder.hours)) if ladder else ""
 
+    def ladder_limit(self, requests: int) -> str:
+        return self.t("rk_ladder_limit", n=self.number(requests), most=self.number(rh.MOST_REQUESTS))
+
+    def ladder_again(self, wait: float, fresh_at: float, now: float, clock: Callable[[float], str]) -> str:
+        """The line next to the button: when it works again, else when new hours are possible. ``clock``: a time stamp as a time."""
+        if wait > rh.PAUSE_SECONDS:
+            return self.t("rk_ladder_wait", when=clock(now + wait))
+        return self.t("rk_ladder_fresh", when=clock(fresh_at)) if fresh_at > now else ""
+
     def gain(self, g: Optional[Gain], day: Callable[[float], str]) -> str:
         """"▲ 132 since yesterday's date". ``day``: a time stamp as a date."""
         if g is None:
@@ -136,7 +145,7 @@ class Words:
         if p is None or not p.spots:
             return ""
         note = self.t("rk_place_measured", when=day(p.measured)) if p.measured else self.t("rk_place_estimated")
-        named = len(ladder.players) if ladder else 0
+        named = len(ladder.of(p.area).players) if ladder else 0
         return note + " " + self.t("rk_place_names", n=self.number(named)) if 0 < named < p.place else note
 
     def rank(self, total: float) -> tuple[str, str]:

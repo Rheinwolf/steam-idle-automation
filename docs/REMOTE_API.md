@@ -215,7 +215,10 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                          `measured`: since when the real climb is known, 0 = `hours` and `days` are estimated */
                       "area": "country", "measured": 1798000000,
                       "ranks": [{"area": "country", "place": 8685, "gain": 132, "since": 1798078612}],
-                      "next": [{"place": 8650, "ahead": 35, "hours": 63.2, "days": 0.08}]}},
+                      "next": [{"place": 8650, "ahead": 35, "hours": 63.2, "days": 0.08}],
+                      "areas": {"region": {"measured": 0, "next": []}}},    // 3.0.0: `measured` and `next` of country, region and world
+           "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 3.0.0: see below; null = off, or no key
+                          "requests": 26, "most": 1000}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
                /* 2.8.6: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
@@ -230,6 +233,11 @@ Live hours on the phone (2.4.9): `total_hours + running × seconds since the ans
 shown as hours, minutes, seconds, ms, µs, ns, ps, fs, as (rules: `tests/fixtures/shared/rank_digits.json`), `rate` times a second. Ask again
 once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
 <https://steamladder.com/> (a condition of their API).
+
+`rank.ladder_ask` (3.0.0) belongs to the action `ladder_ask`: the PC asks Steam Ladder again on a thread of its own, so read the details again until
+`busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
+`fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
+Ladder does not tell its own count, so other programs with the same key are not in it.
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 

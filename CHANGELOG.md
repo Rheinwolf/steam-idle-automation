@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.0.0] – 2026-12-27
+
+### Added – Ask Steam Ladder again with one tap, on the phone and on the PC
+- **A button right at the numbers:** “Ask Steam Ladder again” is on the phone under *Total hours* and in the PC window below your places. The phone hands it to the PC, the key stays there.
+- **Country, region and world at once:** every 10 minutes the PC loads all three. You switch between them at the next places, without a new question.
+- **New hours at fixed times:** at 0, 4, 8, 12, 16 and 20 o'clock the app asks Steam Ladder to read your profile again. If it refuses, the app tries again every minute. The first time waits for the next of these times. Both intervals can be set.
+- **The limit in view:** at the bottom you see how many of the 1,000 requests an hour this app has used, and from when Steam Ladder can read new hours. The app counts its own requests, because Steam Ladder does not tell. After “too many requests” it pauses for an hour.
+
 ## [2.9.9] – 2026-12-27
 
 ### Fixed – Phone app: the demo no longer mixes with your real PC

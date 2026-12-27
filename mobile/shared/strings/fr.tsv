@@ -286,7 +286,6 @@ d_goals	Prochains objectifs
 d_rank_all	Tout
 d_rank_paid	Jeux payants uniquement
 d_rank_now	%1$d jeux s'y ajoutent en ce moment
-d_rank_ladder	Steam Ladder vous connaît %1$s
 d_checked	Dernière vérification
 d_goal	Objectif
 d_left	Reste
@@ -737,15 +736,6 @@ fleet_add_minutes	Validité (minutes)
 fleet_add_count	Téléphones admis
 fleet_add_go	Créer un QR code
 fleet_add_send	Envoyer le lien
-d_places	Prochaines places
-d_place_up	▲ %1$s depuis le %2$s
-d_place_down	▼ %1$s depuis le %2$s
-d_place_same	inchangé depuis le %1$s
-d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
-d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
-d_area_country	Pays
-d_area_region	Région
-d_area_world	Monde
 ch_title	Messagerie
 ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
 ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
@@ -889,6 +879,25 @@ net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
 net_old_pc	Le programme PC doit être en v2.8.5 ou plus récent.
+d_places	Prochaines places
+d_place_up	▲ %1$s depuis le %2$s
+d_place_down	▼ %1$s depuis le %2$s
+d_place_same	inchangé depuis le %1$s
+d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
+d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
+d_area_country	Pays
+d_area_region	Région
+d_area_world	Monde
+d_rank_ladder	Steam Ladder le %1$s : il vous connaît %2$s.
+d_ladder_ask	Interroger à nouveau Steam Ladder
+d_ladder_fresh	Steam Ladder relira vos heures à partir de %1$s.
+d_ladder_wait	Nouvelle demande possible à partir de %1$s.
+d_ladder_asking	Interrogation de Steam Ladder …
+d_ladder_limit	Limite : %1$s requêtes sur %2$s au cours de la dernière heure.
+d_ladder_key	Steam Ladder refuse la clé.
+d_ladder_unknown	Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.
+d_ladder_throttled	Steam Ladder demande une pause. L'application réessaiera plus tard.
+d_ladder_network	Steam Ladder est injoignable pour le moment.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -286,7 +286,6 @@ d_goals	Prossimi traguardi
 d_rank_all	Tutto
 d_rank_paid	Solo giochi a pagamento
 d_rank_now	%1$d giochi stanno contribuendo adesso
-d_rank_ladder	Steam Ladder ti conta %1$s
 d_checked	Ultimo controllo
 d_goal	Traguardo
 d_left	Mancano
@@ -737,15 +736,6 @@ fleet_add_minutes	Validità (minuti)
 fleet_add_count	Telefoni ammessi
 fleet_add_go	Crea codice QR
 fleet_add_send	Invia link
-d_places	Prossime posizioni
-d_place_up	▲ %1$s dal %2$s
-d_place_down	▼ %1$s dal %2$s
-d_place_same	invariato dal %1$s
-d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
-d_place_measured	Calcolato dalla tua salita reale dal %1$s.
-d_area_country	Paese
-d_area_region	Regione
-d_area_world	Mondo
 ch_title	Messenger
 ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
 ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
@@ -889,6 +879,25 @@ net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
 net_old_pc	Per questo il programma per PC deve essere v2.8.5 o successivo.
+d_places	Prossime posizioni
+d_place_up	▲ %1$s dal %2$s
+d_place_down	▼ %1$s dal %2$s
+d_place_same	invariato dal %1$s
+d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
+d_place_measured	Calcolato dalla tua salita reale dal %1$s.
+d_area_country	Paese
+d_area_region	Regione
+d_area_world	Mondo
+d_rank_ladder	Steam Ladder il %1$s: conosce %2$s tue.
+d_ladder_ask	Chiedi di nuovo a Steam Ladder
+d_ladder_fresh	Steam Ladder rileggerà le tue ore dalle %1$s.
+d_ladder_wait	Puoi chiedere di nuovo dalle %1$s.
+d_ladder_asking	Richiesta a Steam Ladder …
+d_ladder_limit	Limite: %1$s richieste su %2$s nell'ultima ora.
+d_ladder_key	Steam Ladder non accetta la chiave.
+d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
+d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
+d_ladder_network	Steam Ladder non è raggiungibile al momento.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

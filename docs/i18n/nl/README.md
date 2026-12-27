@@ -479,6 +479,7 @@ steam-idle serve playtime
 | 2.9.7 | Dezelfde instellingen op alle apparaten, niet alleen in de messenger | ✅ |
 | 2.9.8 | De instellingen van het programma op de telefoon | ✅ |
 | 2.9.9 | Telefoon-app: de demo loopt niet meer door je echte pc heen | ✅ |
+| 3.0.0 | Steam Ladder met één tik opnieuw opvragen, op de telefoon en op de pc | ✅ |
 
 ## Community
 

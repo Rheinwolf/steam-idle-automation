@@ -286,7 +286,6 @@ d_goals	Próximas metas
 d_rank_all	Tudo
 d_rank_paid	Só jogos pagos
 d_rank_now	%1$d jogos estão somando agora
-d_rank_ladder	O Steam Ladder conta %1$s para você
 d_checked	Última verificação
 d_goal	Meta
 d_left	Falta
@@ -737,15 +736,6 @@ fleet_add_minutes	Validade (minutos)
 fleet_add_count	Celulares que deixa entrar
 fleet_add_go	Criar QR code
 fleet_add_send	Enviar link
-d_places	Próximas posições
-d_place_up	▲ %1$s desde %2$s
-d_place_down	▼ %1$s desde %2$s
-d_place_same	sem mudança desde %1$s
-d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que você tiver subido por um dia, vale a sua subida real.
-d_place_measured	Calculado a partir da sua subida real desde %1$s.
-d_area_country	País
-d_area_region	Região
-d_area_world	Mundo
 ch_title	Mensageiro
 ch_hint	Escrever do PC para os celulares e de volta, a dois ou em grupo. Ninguém precisa. Está aqui mesmo assim.
 ch_empty	Ninguém por aqui ainda. Pareie um celular e abra o mensageiro nele uma vez.
@@ -889,6 +879,25 @@ net_ip_copied	Endereço copiado
 net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
 net_ip_share	Mostrar os endereços deste celular no PC
 net_old_pc	Para isso, o programa do PC precisa da v2.8.5 ou mais nova.
+d_places	Próximas posições
+d_place_up	▲ %1$s desde %2$s
+d_place_down	▼ %1$s desde %2$s
+d_place_same	sem mudança desde %1$s
+d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que você tiver subido por um dia, vale a sua subida real.
+d_place_measured	Calculado a partir da sua subida real desde %1$s.
+d_area_country	País
+d_area_region	Região
+d_area_world	Mundo
+d_rank_ladder	Steam Ladder em %1$s: conhece %2$s suas.
+d_ladder_ask	Perguntar de novo ao Steam Ladder
+d_ladder_fresh	O Steam Ladder lê suas horas de novo a partir de %1$s.
+d_ladder_wait	Você pode perguntar de novo a partir de %1$s.
+d_ladder_asking	Perguntando ao Steam Ladder …
+d_ladder_limit	Limite: %1$s de %2$s consultas na última hora.
+d_ladder_key	O Steam Ladder não aceita a chave.
+d_ladder_unknown	O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
+d_ladder_throttled	O Steam Ladder pede uma pausa. O aplicativo tentará mais tarde.
+d_ladder_network	O Steam Ladder está inacessível no momento.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

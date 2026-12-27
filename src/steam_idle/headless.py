@@ -1691,6 +1691,8 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action.startswith("tripwire_"):      # v2.8.6
             return self.tripwire.action(action, body)
+        if action == "ladder_ask":              # v3.0.0
+            return self.ladder_action()
         if action == "game_toggle":
             return self._toggle(body)
         if action in ("free_start", "free_stop"):

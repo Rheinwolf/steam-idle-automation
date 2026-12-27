@@ -805,7 +805,7 @@ class MainWindow(FluentWindow):
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
         if attr in ("rank_ladder", "ladder_key"):
-            self.live.engine._rank_next = 0.0       # do not let anybody wait ten minutes for the first answer
+            self.live.engine._ladder_next = 0.0     # do not let anybody wait for the first answer
         if attr == "stop_all_buttons":
             self.stopper.sync()
         if attr.startswith("qt_title_"):
