@@ -175,6 +175,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
 - **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
 
+## Handy-Einstellungen neu geordnet, ab Werk überall gleich (3.1.5)
+
+- **Alle PC-Einstellungen an einem Ort:** Ganz unten auf der Seite des PCs in der Handy-App steht jetzt der Eintrag „Alle PC-Einstellungen“. Dort liegt auch die Design-Seite des PCs, und viele Knöpfe gehen ebenfalls von dort, zum Beispiel eine neue Prüfung oder eine Testnachricht. Was nur am PC geht, etwa Schlüssel eintragen, anmelden und löschen, steht dort mit Namen, statt einfach zu fehlen.
+- **Überall die gleichen Einstellungen, ab Werk an:** Direkt darüber wählst du, ob und was geteilt wird. Dein PC und seine Handys sind sich jetzt von selbst einig. Das Handy sagt es einmal, und ein Tipp macht es rückgängig und holt seine eigenen Einstellungen zurück. Wer früher Nein gesagt hat, bleibt in Ruhe.
+- **Neuer Schalter am PC:** „Handys mit synchronisieren“ in den Einstellungen der Handy-Fernbedienung, ab Werk an. Handys, die keine Einstellungen ändern dürfen, bleiben außen vor.
+- **Weiterhin nie geteilt:** Design, Farben und alles Geheime. Womit sich ein Handy selbst aussperren könnte, wird weiterhin nur am PC geändert.
+
 ## Android- und iPhone-App auf demselben Stand (3.1.4)
 
 - **Android, ohne die App zu öffnen:** Der Live-Fortschritt lässt sich auf Spielzeit, Erfolge oder Gratis-Pakete eingrenzen, stoppt alles mit einem Knopf und zeigt einen Countdown bis zum nächsten fertigen Spiel. Langes Drücken auf das App-Symbol bietet Status, Spielzeit, Gratis-Pakete und Stoppen an.

@@ -13,6 +13,7 @@ struct ChatsView: View {
             VStack(spacing: d.spacing) {
                 let problem = model.chat == nil ? t("ch_shut") : !model.chatError.isEmpty ? model.chatError : (model.ping?.canChat == false ? t("ch_missing") : "")
                 if !problem.isEmpty { ChatWarning(text: problem) }
+                if s?.circle.was != nil { SyncNews().padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                 if let s, let who = s.asking.first { SyncAsk(who: who, name: s.title(who)).padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                 if let s, !s.order.isEmpty {
                     LazyVStack(spacing: 10) { ForEach(s.order, id: \.self) { ChatRow(id: $0, state: s) } }
@@ -420,6 +421,42 @@ private struct SyncAsk: View {
     }
 }
 
+/// This phone took part by itself, because its PC shares its settings from the start (v3.1.5). Said once, and one tap takes it back.
+struct SyncNews: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(t("ch_sync_new")).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 12) {
+                Button(t("ch_sync_ok")) { withAnimation { model.talk { $0.seenSync() } } }.buttonStyle(.borderedProminent)
+                Button(t("ch_sync_undo")) { withAnimation { model.undoSync() } }.buttonStyle(.bordered)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Whether the settings are the same everywhere, right above everything that belongs to the PC. The rest stands in `SameView`.
+struct SyncHere: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Section {
+            if model.chatOn, let s = model.chat?.state {
+                Toggle(t("ch_sync"), isOn: Binding(get: { s.circle.on }, set: { on in withAnimation { model.talk { if on { $0.startSync() } else { $0.stopSync() } } } }))
+                NavigationLink { SameView() } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(t("chat_sync_pick"))
+                        Text(t("chat_sync_pick_sub")).font(.footnote).foregroundStyle(Color.soft)
+                    }
+                }
+            } else { SameLink() }
+        } header: { Text(t("ch_sync")) } footer: { Text(t("ch_sync_hint")) }
+        .listRowBackground(RowBackground())
+    }
+}
+
 /// This phone agreed when only the messenger was shared (v2.9.5): the other settings too? `no`: the question comes by itself.
 private struct MoreAsk: View {
     @Environment(AppModel.self) private var model
@@ -475,11 +512,12 @@ private struct SyncSettings: View {
 
     private static let names = ["note": "chat_note", "receipts": "chat_receipts", "secret": "chat_secret", "burn": "chat_burn", "keep": "chat_keep_days", "keys": "chat_key_days",
                                 "shade": "chat_shade", "groups": "ch_sync_groups"]
-    private static let topics = ["note": "ios_notify_kinds", "island": "lv_title", "road": "road_title", "log": "term_title", "ping": "ping_title", "net": "net_group", "news": "cl_title", "app": "settings_title", "voice": "vo_title"]
+    private static let topics = ["note": "notifications", "island": "lv_title", "road": "road_title", "log": "term_title", "ping": "ping_title", "net": "net_group", "news": "cl_title", "app": "settings_title", "voice": "vo_title"]
 
     var body: some View {
         let s = chat.state
         Section {
+            if s.circle.was != nil { SyncNews() }
             if let who = s.asking.first { SyncAsk(who: who, name: s.title(who)) }
             if s.circle.on, s.circle.wide != true { MoreAsk(no: s.circle.offersMore) }
             Toggle(t("ch_sync"), isOn: Binding(get: { s.circle.on }, set: { on in withAnimation { model.talk { if on { $0.startSync() } else { $0.stopSync() } } } }))

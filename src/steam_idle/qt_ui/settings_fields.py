@@ -5,6 +5,7 @@ control for it. A new option therefore needs one line here, not a new piece of w
 """
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
@@ -18,6 +19,7 @@ from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
 from .. import power_cost, stats_dashboard
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma
+from . import designs
 
 SWITCH, NUMBER, CHOICE, TEXT, SECRET, IDS, WORDS, MULTI = (
     "switch", "number", "choice", "text", "secret", "ids", "words", "multi")
@@ -1225,6 +1227,7 @@ GROUPS: tuple[Group, ...] = (
         )),
         Section("ph_paired", items=(
             Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
+            switch("remote_sync_phones", "ph_sync", "ph_sync_hint", needs=lambda s: s.remote_enabled and s.chat_on),
         ), hint="ph_hint"),
         Section("rl_sec_rights", items=(
             choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
@@ -1677,6 +1680,52 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )
+
+
+def _colour(key: str, label: str, hint: str = "", needs: When = None) -> Field:
+    return Field(key, TEXT, label, hint, needs=needs, check=lambda x: re.fullmatch(r"#[0-9a-fA-F]{6}", x) is not None, clean=str.lower)
+
+
+def _own_design(s: Settings) -> bool:
+    return s.qt_design == "custom"
+
+
+def _own_glow(s: Settings) -> bool:
+    return s.qt_glow_colors == "custom"
+
+
+# v3.1.5: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
+LOOK = Group("look", "qt_settings_title", "PALETTE", (
+    Section("qt_zoom", items=(
+        number("qt_list_zoom", *designs.LIST_ZOOM[:2], 5, hint="qt_list_zoom_hint"),
+        choice("qt_ui_zoom", tuple((z, f"={z} %") for z in designs.UI_ZOOM), hint="qt_ui_zoom_hint"),
+    )),
+    Section("qt_group_basic", items=(
+        choice("qt_design", tuple((d.key, "=" + d.name if d.name else "qt_design_custom") for d in designs.DESIGNS)),
+        _colour("qt_bg1", "qt_bg", "qt_bg_hint", _own_design),
+        _colour("qt_bg2", "qt_bg", "", _own_design),
+        choice("qt_theme", _pairs("qt_theme_", ("auto", "light", "dark")), hint="qt_theme_hint", needs=lambda s: not designs.get(s).mode),
+        _colour("qt_accent", "qt_accent", "qt_accent_hint"),
+        switch("qt_mica", hint="qt_mica_hint"),
+    )),
+    Section("qt_glow", items=(
+        choice("qt_glow", _pairs("qt_glow_", designs.GLOW_TARGETS), "qt_glow_where", "qt_glow_where_hint"),
+        choice("qt_glow_colors", _pairs("qt_glow_colors_", designs.GLOW_COLORS), hint="qt_glow_colors_hint"),
+    )),
+    Section("qt_glow_more", items=(
+        choice("qt_glow_style", _pairs("qt_glow_style_", designs.GLOW_STYLES)),
+        number("qt_glow_seconds", 1, 60), number("qt_glow_width", 1, 8), number("qt_glow_soft", 0, 24),
+        number("qt_glow_strength", 10, 100, 5), number("qt_glow_tail", 5, 100, 5),
+        *(_colour(f"qt_glow_c{n}", "qt_glow_own", "", _own_glow) for n in (1, 2, 3)),
+        number("qt_glow_fps", 10, 120, 5), switch("qt_glow_reverse"), switch("qt_glow_pause_scroll"), switch("qt_glow_only_active"),
+    ), hint="qt_glow_more_hint", advanced=True),
+    Section("qt_group_advanced", items=(
+        switch("qt_smooth_scroll"), choice("qt_scroll_snap", (("row", "qt_on"), ("pixel", "qt_off"))), number("qt_scroll_rows", 1, 10),
+        choice("qt_scroll_style", _pairs("qt_scroll_style_", ("direct", "soft"))),
+        number("qt_scroll_ms", 0, 600, 20), number("qt_scroll_fps", 0, 360), switch("qt_scroll_accel"),
+        switch("qt_alt_rows"), switch("row_numbers"), number("qt_row_height", 20, 60), number("qt_font_scale", 80, 150),
+    ), hint="qt_group_advanced_hint", advanced=True),
+), hint="qt_settings_hint")
 
 
 def group(key: str) -> Group:

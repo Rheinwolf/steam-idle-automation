@@ -133,6 +133,10 @@ private struct OptionRow: View {
         VStack(alignment: .leading, spacing: 4) {
             if o.kind == "note" {
                 Text(o.name).font(.footnote).foregroundStyle(o.warn ? Sia.warn : Color.secondary)
+            } else if o.kind == "pc" {
+                Label(o.name, systemImage: "desktopcomputer")
+            } else if o.button {
+                Button { desk.press(model, o.key) } label: { Label(o.name, systemImage: "play.fill") }.disabled(!o.lock.isEmpty)
             } else if !o.open {
                 pair(o, now, Color.secondary)
             } else if o.kind == "switch" {
@@ -175,6 +179,8 @@ private struct OptionRow: View {
     var editing: PcOption?
     /// Entered in the sheet; it goes out when the sheet is gone, because a question cannot appear above a closing sheet.
     var entered: (key: String, value: OptionValue)?
+
+    func press(_ model: AppModel, _ key: String) { Task { said = await model.pressOption(key) } }
 
     func send(_ model: AppModel, _ key: String, _ value: OptionValue, sure: Bool = false) {
         Task {

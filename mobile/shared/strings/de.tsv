@@ -670,26 +670,6 @@ tw_fixed_wait	wartet auf Steam
 tw_unknown	Nicht prüfbar, Steam nennt keine Zahl: %s
 tw_wait_hint	Steam meldet verspätet und in Schüben. Darum kommt ein Alarm erst nach %s ohne neue Minute.
 tw_check	Jetzt prüfen
-pcset_title	Einstellungen des Programms
-pcset_sub	Die Einstellungen des PC-Programms von hier aus ändern
-pcset_search	Einstellungen durchsuchen
-pcset_none	Keine Einstellung gefunden.
-pcset_only_pc	Nur am PC änderbar
-pcset_only_admin	Nur Admin-Handys dürfen das ändern
-pcset_look	Dieses Handy darf hier nur lesen. Seine Rechte legt der PC oder ein Admin-Handy fest.
-pcset_hidden	Seiten nur für Admin-Handys: %1$s
-pcset_rest	Tabellen, Anmeldungen und Knöpfe dieser Seite gibt es noch nur am PC.
-pcset_long	Zu lang fürs Handy, bitte am PC ändern
-pcset_set	Hinterlegt
-pcset_unset	Leer
-pcset_default	Empfohlen: %1$s
-pcset_back	Empfehlung nehmen
-pcset_more	Erweitert
-pcset_old	Dafür braucht der PC Version 2.9.8 oder neuer.
-pcset_range	Von %1$s bis %2$s
-pcset_save	Speichern
-pcset_sure	Ändern
-pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 vo_title	Sprachbefehl
 vo_say	Sag, was der PC tun soll
 vo_examples	Zum Beispiel
@@ -738,6 +718,26 @@ in_voice_say	Befehl
 in_voice_ask	Was soll der PC tun?
 in_voice_no	„%1$s“ habe ich nicht verstanden.
 say_voice	Befehl für %1$s
+pcset_title	Alle PC-Einstellungen
+pcset_sub	Die Einstellungen des PC-Programms von hier aus ändern
+pcset_search	Einstellungen durchsuchen
+pcset_none	Keine Einstellung gefunden.
+pcset_only_pc	Nur am PC änderbar
+pcset_only_admin	Nur Admin-Handys dürfen das ändern
+pcset_look	Dieses Handy darf hier nur lesen. Seine Rechte legt der PC oder ein Admin-Handy fest.
+pcset_hidden	Seiten nur für Admin-Handys: %1$s
+pcset_rest	Tabellen, Anmeldungen und Knöpfe dieser Seite gibt es noch nur am PC.
+pcset_long	Zu lang fürs Handy, bitte am PC ändern
+pcset_set	Hinterlegt
+pcset_unset	Leer
+pcset_default	Empfohlen: %1$s
+pcset_back	Empfehlung nehmen
+pcset_more	Erweitert
+pcset_old	Dafür braucht der PC Version 2.9.8 oder neuer.
+pcset_range	Von %1$s bis %2$s
+pcset_save	Speichern
+pcset_sure	Ändern
+pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin
@@ -770,149 +770,6 @@ fleet_add_minutes	Gültig für (Minuten)
 fleet_add_count	So viele Handys lässt er herein
 fleet_add_go	QR-Code erstellen
 fleet_add_send	Link senden
-ch_title	Messenger
-ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
-ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
-ch_no_msgs	Noch nichts hier. Sag etwas Historisches.
-ch_input	Nachricht
-ch_send	Senden
-ch_secret	Streng geheim
-ch_covered	Streng geheim. Antippen zum Lesen.
-ch_burn	Selbstzerstörung
-ch_burn_0	Nie
-ch_burn_10	10 Sekunden
-ch_burn_60	1 Minute
-ch_burn_3600	1 Stunde
-ch_burn_86400	1 Tag
-ch_day_7	7 Tage
-ch_day_14	14 Tage
-ch_day_30	30 Tage
-ch_day_90	90 Tage
-ch_day_365	1 Jahr
-ch_waiting	Wartet
-ch_sent	Gesendet
-ch_failed	Nicht zugestellt
-ch_read	Gelesen
-ch_group_new	Neue Gruppe
-ch_group_name	Name der Gruppe
-ch_group_edit	Gruppe bearbeiten
-ch_group_left	Du bist nicht mehr in dieser Gruppe.
-ch_group_owner	Ändern kann die Gruppe nur das Gerät, das sie angelegt hat, oder eines, das die gleichen Einstellungen mit ihm teilt.
-ch_delete_chat	Chat löschen
-ch_delete_chat_ask	Diesen Chat auf diesem Gerät löschen? Die anderen behalten ihren. Eine Gruppe verlässt du damit.
-ch_delete_msg	Nachricht löschen
-ch_delete_msg_ask	Diese Nachricht löschen? Eine eigene verschwindet auch bei den anderen.
-ch_copy	Kopieren
-ch_you	Du
-ch_gone	Dieses Gerät ist nicht mehr gekoppelt. Lesen geht noch.
-ch_no_rights	Der PC lässt dieses Handy nicht schreiben.
-ch_number	Sicherheitsnummer
-ch_number_hint	Vergleiche diese Ziffern auf beiden Geräten. Sind sie gleich, sitzt niemand dazwischen.
-ch_number_same	Die Nummern sind gleich
-ch_unchecked	Verschlüsselt, Nummer noch nicht verglichen
-ch_checked	Verschlüsselt und verglichen
-ch_key_new	%1$s zeigt einen neuen Schlüssel. Nach einer Neuinstallation ist das normal, sonst verdächtig. Bis du zustimmst, geht nichts raus.
-ch_key_accept	Neuen Schlüssel annehmen
-ch_safe	Was geschützt ist
-ch_safe_1	Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
-ch_safe_2	Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
-ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
-ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
-ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
-ch_off_pc	Der Messenger ist am PC ausgeschaltet.
-ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 2.5.8 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
-ch_note_one	Neue Nachricht
-ch_note_from	Neue Nachricht von %1$s
-ch_note_many	Neue Nachrichten: %1$s
-ch_wipe	Alle Nachrichten vernichten
-ch_wipe_ask	Alle Nachrichten auf diesem Gerät löschen? Es gibt kein Zurück, auch nicht für Spione.
-ch_earlier	Frühere Nachrichten
-chat_note	Meldung bei neuen Nachrichten
-chat_note_off	Keine
-chat_note_some	Nur dass eine da ist
-chat_note_name	Wer schreibt
-chat_note_full	Auch den Text
-chat_receipts	Den anderen zeigen, was ich gelesen habe
-chat_secret	Neue Nachrichten verdecken (streng geheim)
-chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
-chat_key_days	Neuer Briefschlüssel nach
-chat_keep_days	Nachrichten auf diesem Gerät löschen nach
-ch_sync	Gleiche Einstellungen auf allen Geräten
-ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Jedes Gerät fragt dich einmal, ob es mitmachen darf. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.7.
-ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern, das Design nicht.
-ch_sync_yes	Mitmachen
-ch_sync_no	Nein, danke
-ch_sync_in	Macht mit
-ch_sync_wait	Wartet dort auf dein Ja
-ch_sync_out	Macht nicht mit
-ch_sync_invite	Fragen
-chat_sync_what	Aus dem Messenger geteilt
-chat_sync_more	Aus den übrigen Einstellungen geteilt
-ch_sync_more	Neben dem Messenger können jetzt auch die übrigen Einstellungen überall gleich sein, zum Beispiel die für den Änderungsverlauf und die Updates. Teilt sie schon ein anderes Gerät, gelten hier dessen Einstellungen.
-ch_sync_more_yes	Übrige Einstellungen dazunehmen
-ch_sync_need	Das läuft über den Messenger. Öffne einen PC, bei dem der Messenger eingeschaltet ist.
-ch_sync_groups	Gruppen von jedem Gerät aus ändern
-ch_sync_sent	Die Änderung geht an „%1$s“, wo die Gruppe angelegt wurde, und gilt, sobald sie dort angekommen ist.
-ch_safe_6	Bei gleichen Einstellungen auf allen Geräten sagen sich die beteiligten Geräte ihre Einstellungen, versiegelt wie jede Nachricht. Ohne ein Ja auf dem Gerät selbst macht keines mit. Wer mitmacht, kann aber auch für die anderen etwas ändern, zum Beispiel, wann alte Nachrichten gelöscht werden.
-ch_day_1	1 Tag
-ch_shut	Der Schlüsselbund gibt den Schlüssel zu deinen Chats gerade nicht heraus. Entsperre das iPhone und öffne die App noch einmal. Verloren ist nichts.
-chat_shots	Keine Screenshots von Chats
-chat_shade	Chats in der App-Übersicht verdecken
-net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
-net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
-net_good	Der PC war offline, aber alles gut
-net_good_sub	Die Spiele haben nicht mal was gemerkt.
-net_partly	Der PC war offline, und Steam hat was verpasst
-net_partly_sub	Steam hat geblinzelt. Die App nicht.
-net_unsure	Der PC war offline, und Steam schweigt dazu
-net_unsure_sub	Nicht alles ließ sich nachprüfen.
-net_off_for	%s offline
-net_li_games	Spiele liefen weiter: %s
-net_li_time_ok	Spielzeit ist bei Steam angekommen
-net_li_time_wait	Spielzeit, die Steam noch nicht gemeldet hat, Spiele: %s
-net_li_time_missing	Spielzeit, die nicht angekommen ist, Minuten: %s
-net_li_time_unsure	Spielzeit nicht nachprüfbar, Spiele: %s
-net_li_time_short	Zu kurz, um die Spielzeit nachzumessen
-net_li_time_nokey	Spielzeit nicht geprüft: kein Steam-Web-API-Schlüssel
-net_li_ach_ok	Achievements angekommen: %s
-net_li_ach_wait	Achievements noch unterwegs: %s
-net_li_ach_missing	Achievements nicht angekommen: %s
-net_li_ach_unsure	Achievements nicht nachprüfbar: %s
-net_li_catch_up	Was fehlt, holt die App nach
-net_li_free	Free Packages hat gewartet und macht weiter
-net_close	Alles klar
-net_checking	Der PC war offline. Vergleich mit Steam läuft …
-net_title	Internet-Ausfall
-net_group	Internet und IP-Adressen
-net_read	Als gelesen markieren
-net_hist	Bisherige Ausfälle
-net_hist_none	Noch kein Ausfall aufgeschrieben.
-net_hist_count	Ausfälle
-net_hist_total	Zusammen offline
-net_hist_long	Längster Ausfall
-net_hist_off	Der PC schreibt gerade nichts auf. Der Schalter steht im PC-Programm in den Einstellungen unter Cache.
-net_hist_all	Alle zeigen
-net_res_good	alles angekommen
-net_res_partly	etwas hat gefehlt
-net_res_unsure	nicht nachprüfbar
-net_res_checking	wird noch verglichen
-net_ip_title	IP-Adressen
-net_ip_pc	PC
-net_ip_phone	Dieses Handy
-net_ip_wifi	WLAN
-net_ip_lan	Netzwerkkabel
-net_ip_home	Heimnetz
-net_ip_mobile	Mobilfunk
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Anderer Adapter
-net_ip_public	Im Internet
-net_ip_hint	„Im Internet“ ist die Adresse, die Webseiten sehen. Mit einem VPN gehört sie dem VPN-Server und nicht dem eigenen Anschluss. Die anderen Adressen gelten nur im eigenen Netz. Antippen kopiert eine Adresse.
-net_ip_none	nicht gefunden
-net_ip_copied	Adresse kopiert
-net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
-net_ip_share	Adressen dieses Handys am PC zeigen
-net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
 d_places	Nächste Plätze
 d_place_up	▲ %1$s seit %2$s
 d_place_down	▼ %1$s seit %2$s
@@ -1061,6 +918,154 @@ wi_buttons	Die Knöpfe gehen, ohne die App zu öffnen. Erfolge kann das Widget n
 wi_every_hint	Das Widget fragt deinen PC selbst, alle 30 Minuten oder wie du es einstellst. Den genauen Moment bestimmt iOS. Ist die App offen, gibt sie ihre Zahlen weiter.
 wi_ready	Bereit
 wi_unsure	Bleibt evtl. leer
+ch_title	Messenger
+ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
+ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
+ch_no_msgs	Noch nichts hier. Sag etwas Historisches.
+ch_input	Nachricht
+ch_send	Senden
+ch_secret	Streng geheim
+ch_covered	Streng geheim. Antippen zum Lesen.
+ch_burn	Selbstzerstörung
+ch_burn_0	Nie
+ch_burn_10	10 Sekunden
+ch_burn_60	1 Minute
+ch_burn_3600	1 Stunde
+ch_burn_86400	1 Tag
+ch_day_7	7 Tage
+ch_day_14	14 Tage
+ch_day_30	30 Tage
+ch_day_90	90 Tage
+ch_day_365	1 Jahr
+ch_waiting	Wartet
+ch_sent	Gesendet
+ch_failed	Nicht zugestellt
+ch_read	Gelesen
+ch_group_new	Neue Gruppe
+ch_group_name	Name der Gruppe
+ch_group_edit	Gruppe bearbeiten
+ch_group_left	Du bist nicht mehr in dieser Gruppe.
+ch_group_owner	Ändern kann die Gruppe nur das Gerät, das sie angelegt hat, oder eines, das die gleichen Einstellungen mit ihm teilt.
+ch_delete_chat	Chat löschen
+ch_delete_chat_ask	Diesen Chat auf diesem Gerät löschen? Die anderen behalten ihren. Eine Gruppe verlässt du damit.
+ch_delete_msg	Nachricht löschen
+ch_delete_msg_ask	Diese Nachricht löschen? Eine eigene verschwindet auch bei den anderen.
+ch_copy	Kopieren
+ch_you	Du
+ch_gone	Dieses Gerät ist nicht mehr gekoppelt. Lesen geht noch.
+ch_no_rights	Der PC lässt dieses Handy nicht schreiben.
+ch_number	Sicherheitsnummer
+ch_number_hint	Vergleiche diese Ziffern auf beiden Geräten. Sind sie gleich, sitzt niemand dazwischen.
+ch_number_same	Die Nummern sind gleich
+ch_unchecked	Verschlüsselt, Nummer noch nicht verglichen
+ch_checked	Verschlüsselt und verglichen
+ch_key_new	%1$s zeigt einen neuen Schlüssel. Nach einer Neuinstallation ist das normal, sonst verdächtig. Bis du zustimmst, geht nichts raus.
+ch_key_accept	Neuen Schlüssel annehmen
+ch_safe	Was geschützt ist
+ch_safe_1	Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
+ch_safe_2	Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
+ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
+ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+ch_off_pc	Der Messenger ist am PC ausgeschaltet.
+ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 2.5.8 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
+ch_note_one	Neue Nachricht
+ch_note_from	Neue Nachricht von %1$s
+ch_note_many	Neue Nachrichten: %1$s
+ch_wipe	Alle Nachrichten vernichten
+ch_wipe_ask	Alle Nachrichten auf diesem Gerät löschen? Es gibt kein Zurück, auch nicht für Spione.
+ch_earlier	Frühere Nachrichten
+chat_note	Meldung bei neuen Nachrichten
+chat_note_off	Keine
+chat_note_some	Nur dass eine da ist
+chat_note_name	Wer schreibt
+chat_note_full	Auch den Text
+chat_receipts	Den anderen zeigen, was ich gelesen habe
+chat_secret	Neue Nachrichten verdecken (streng geheim)
+chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
+chat_key_days	Neuer Briefschlüssel nach
+chat_keep_days	Nachrichten auf diesem Gerät löschen nach
+ch_sync	Gleiche Einstellungen auf allen Geräten
+ch_sync_hint	Änderst du hier eine Einstellung, ändert sie sich auch auf den anderen: im Messenger und bei allem, was du unten auswählst. Design, Farben, Anmeldungen und Ordner bleiben immer bei jedem Gerät. Zwischen deinem PC und seinen Handys ist das ab Werk an (empfohlen), jedes andere Gerät fragt dich einmal. Am Anfang gelten die Einstellungen des Geräts, auf dem du das einschaltest. Braucht überall Version 2.9.7.
+ch_sync_ask	„%1$s“ möchte auf allen Geräten die gleichen Einstellungen. Mit diesem Gerät mitmachen? Die Einstellungen hier können sich dabei ändern, das Design nicht.
+ch_sync_new	Dieses Handy hat jetzt die gleichen Einstellungen wie dein PC. Design und Farben bleiben hier, wie sie sind.
+ch_sync_ok	Gut, so lassen
+ch_sync_undo	Rückgängig, nicht mitmachen
+chat_sync_pick	Auswählen, was geteilt wird
+chat_sync_pick_sub	Und sehen, welche Geräte mitmachen
+ch_sync_yes	Mitmachen
+ch_sync_no	Nein, danke
+ch_sync_in	Macht mit
+ch_sync_wait	Wartet dort auf dein Ja
+ch_sync_out	Macht nicht mit
+ch_sync_invite	Fragen
+chat_sync_what	Aus dem Messenger geteilt
+chat_sync_more	Aus den übrigen Einstellungen geteilt
+ch_sync_more	Neben dem Messenger können jetzt auch die übrigen Einstellungen überall gleich sein, zum Beispiel die für den Änderungsverlauf und die Updates. Teilt sie schon ein anderes Gerät, gelten hier dessen Einstellungen.
+ch_sync_more_yes	Übrige Einstellungen dazunehmen
+ch_sync_need	Das läuft über den Messenger. Öffne einen PC, bei dem der Messenger eingeschaltet ist.
+ch_sync_groups	Gruppen von jedem Gerät aus ändern
+ch_sync_sent	Die Änderung geht an „%1$s“, wo die Gruppe angelegt wurde, und gilt, sobald sie dort angekommen ist.
+ch_safe_6	Bei gleichen Einstellungen auf allen Geräten sagen sich die beteiligten Geräte ihre Einstellungen, versiegelt wie jede Nachricht. Ohne ein Ja auf dem Gerät selbst macht keines mit. Wer mitmacht, kann aber auch für die anderen etwas ändern, zum Beispiel, wann alte Nachrichten gelöscht werden.
+ch_day_1	1 Tag
+ch_shut	Der Schlüsselbund gibt den Schlüssel zu deinen Chats gerade nicht heraus. Entsperre das iPhone und öffne die App noch einmal. Verloren ist nichts.
+chat_shots	Keine Screenshots von Chats
+chat_shade	Chats in der App-Übersicht verdecken
+net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
+net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
+net_good	Der PC war offline, aber alles gut
+net_good_sub	Die Spiele haben nicht mal was gemerkt.
+net_partly	Der PC war offline, und Steam hat was verpasst
+net_partly_sub	Steam hat geblinzelt. Die App nicht.
+net_unsure	Der PC war offline, und Steam schweigt dazu
+net_unsure_sub	Nicht alles ließ sich nachprüfen.
+net_off_for	%s offline
+net_li_games	Spiele liefen weiter: %s
+net_li_time_ok	Spielzeit ist bei Steam angekommen
+net_li_time_wait	Spielzeit, die Steam noch nicht gemeldet hat, Spiele: %s
+net_li_time_missing	Spielzeit, die nicht angekommen ist, Minuten: %s
+net_li_time_unsure	Spielzeit nicht nachprüfbar, Spiele: %s
+net_li_time_short	Zu kurz, um die Spielzeit nachzumessen
+net_li_time_nokey	Spielzeit nicht geprüft: kein Steam-Web-API-Schlüssel
+net_li_ach_ok	Achievements angekommen: %s
+net_li_ach_wait	Achievements noch unterwegs: %s
+net_li_ach_missing	Achievements nicht angekommen: %s
+net_li_ach_unsure	Achievements nicht nachprüfbar: %s
+net_li_catch_up	Was fehlt, holt die App nach
+net_li_free	Free Packages hat gewartet und macht weiter
+net_close	Alles klar
+net_checking	Der PC war offline. Vergleich mit Steam läuft …
+net_title	Internet-Ausfall
+net_group	Internet und IP-Adressen
+net_read	Als gelesen markieren
+net_hist	Bisherige Ausfälle
+net_hist_none	Noch kein Ausfall aufgeschrieben.
+net_hist_count	Ausfälle
+net_hist_total	Zusammen offline
+net_hist_long	Längster Ausfall
+net_hist_off	Der PC schreibt gerade nichts auf. Der Schalter steht im PC-Programm in den Einstellungen unter Cache.
+net_hist_all	Alle zeigen
+net_res_good	alles angekommen
+net_res_partly	etwas hat gefehlt
+net_res_unsure	nicht nachprüfbar
+net_res_checking	wird noch verglichen
+net_ip_title	IP-Adressen
+net_ip_pc	PC
+net_ip_phone	Dieses Handy
+net_ip_wifi	WLAN
+net_ip_lan	Netzwerkkabel
+net_ip_home	Heimnetz
+net_ip_mobile	Mobilfunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Anderer Adapter
+net_ip_public	Im Internet
+net_ip_hint	„Im Internet“ ist die Adresse, die Webseiten sehen. Mit einem VPN gehört sie dem VPN-Server und nicht dem eigenen Anschluss. Die anderen Adressen gelten nur im eigenen Netz. Antippen kopiert eine Adresse.
+net_ip_none	nicht gefunden
+net_ip_copied	Adresse kopiert
+net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
+net_ip_share	Adressen dieses Handys am PC zeigen
+net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

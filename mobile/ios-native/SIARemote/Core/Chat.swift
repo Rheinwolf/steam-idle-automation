@@ -28,6 +28,8 @@ struct ChatState: Codable, Equatable, Sendable {
     struct Early: Codable, Equatable, Sendable { var from: String, content: ChatContent }
 
     static let group = "g:"
+    /// The program itself, among the devices that write.
+    static let pc = "pc"
     var v = 1, seed: String, keys: [Key], told = 0, me = "", days = 30, mayWrite = true
     var people: [String: ChatPerson] = [:], chats: [String: ChatTalk] = [:]
     var out: [Out] = [], early: [Early] = [], held: [Held] = [], seen: [String: Int] = [:]
@@ -88,6 +90,8 @@ final class ChatClient {
     @ObservationIgnored var receipts = true
     @ObservationIgnored var keyDays = 7
     @ObservationIgnored var keepDays = 0
+    /// Agree to the settings of the own PC without a question, see `trustSync`.
+    @ObservationIgnored var trusts = false
     @ObservationIgnored private let keep: (ChatState) throws -> Void
     @ObservationIgnored private let clock: () -> Int
     @ObservationIgnored private var busy: Task<[NewMsg], Error>?
@@ -213,6 +217,7 @@ final class ChatClient {
     func joinSync(_ who: String) { let now = clock(); user { $0.joinSync(who, now: now) } }
     func refuseSync(_ who: String) { let now = clock(); user { $0.refuseSync(who, now: now) } }
     func widenSync(_ yes: Bool) { let now = clock(); user { $0.widenSync(yes, now: now) } }
+    func seenSync() { user { $0.seenSync() } }
     func inviteSync(_ who: String) { user { $0.inviteSync(who) } }
 
     /// Burnt and old messages go.
@@ -281,6 +286,7 @@ final class ChatClient {
         state.told = key.t
         learn(answer)
         let news = try await fetch(post)
+        if trusts { state.trustSync(ChatState.pc, now: clock()) }
         state.spread(now: clock())
         try await bring(post)
         tidy()

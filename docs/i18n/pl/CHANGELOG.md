@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Nowość – Ustawienia telefonu w nowym układzie, od początku wszędzie takie same
+- **Wszystkie ustawienia komputera w jednym miejscu:** na samym dole strony komputera w aplikacji jest teraz pozycja „Wszystkie ustawienia komputera”. Jest tam też strona wyglądu komputera, a wiele przycisków działa również stamtąd, na przykład nowe sprawdzenie albo wiadomość testowa. To, co da się zrobić tylko na komputerze, jak wpisywanie kluczy, logowanie i usuwanie, jest tam wymienione z nazwy, zamiast po prostu brakować.
+- **Wszędzie te same ustawienia, od początku włączone:** tuż nad tym wybierasz, czy i co jest wspólne. Komputer i jego telefony uzgadniają to teraz same. Telefon mówi o tym raz, a jedno dotknięcie to cofa i przywraca jego własne ustawienia. Kto wcześniej odmówił, ma spokój.
+- **Nowy przełącznik na komputerze:** „Synchronizuj też telefony” w ustawieniach pilota, od początku włączony. Telefony, które nie mogą zmieniać ustawień, są pomijane.
+- **Nadal nigdy wspólne:** wygląd, kolory i wszystko, co tajne. To, czym telefon mógłby odciąć sobie dostęp, nadal zmienia się tylko na komputerze.
+
 ## [3.1.4] – 2026-12-27
 
 ### Nowość – Aplikacje na Androida i iPhone'a na równym poziomie

@@ -175,6 +175,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
 - **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
 
+## Ustawienia telefonu w nowym układzie, od początku wszędzie takie same (3.1.5)
+
+- **Wszystkie ustawienia komputera w jednym miejscu:** na samym dole strony komputera w aplikacji jest teraz pozycja „Wszystkie ustawienia komputera”. Jest tam też strona wyglądu komputera, a wiele przycisków działa również stamtąd, na przykład nowe sprawdzenie albo wiadomość testowa. To, co da się zrobić tylko na komputerze, jak wpisywanie kluczy, logowanie i usuwanie, jest tam wymienione z nazwy, zamiast po prostu brakować.
+- **Wszędzie te same ustawienia, od początku włączone:** tuż nad tym wybierasz, czy i co jest wspólne. Komputer i jego telefony uzgadniają to teraz same. Telefon mówi o tym raz, a jedno dotknięcie to cofa i przywraca jego własne ustawienia. Kto wcześniej odmówił, ma spokój.
+- **Nowy przełącznik na komputerze:** „Synchronizuj też telefony” w ustawieniach pilota, od początku włączony. Telefony, które nie mogą zmieniać ustawień, są pomijane.
+- **Nadal nigdy wspólne:** wygląd, kolory i wszystko, co tajne. To, czym telefon mógłby odciąć sobie dostęp, nadal zmienia się tylko na komputerze.
+
 ## Aplikacje na Androida i iPhone'a na równym poziomie (3.1.4)
 
 - **Android, bez otwierania aplikacji:** postęp na żywo można ograniczyć do czasu gry, osiągnięć lub darmowych pakietów, jednym przyciskiem zatrzymuje wszystko i pokazuje odliczanie do następnej ukończonej gry. Przytrzymanie ikony aplikacji daje stan, czas gry, darmowe pakiety i zatrzymanie.

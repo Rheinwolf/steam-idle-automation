@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Nouveau – Réglages du téléphone réorganisés, identiques partout dès le départ
+- **Tous les réglages du PC au même endroit :** tout en bas de la page du PC dans l'app se trouve maintenant l'entrée « Tous les réglages du PC ». Elle contient aussi la page de design du PC, et de nombreux boutons fonctionnent de là, par exemple une nouvelle vérification ou un message d'essai. Ce qui n'est possible que sur le PC, comme saisir des clés, se connecter et supprimer, y est nommé au lieu de simplement manquer.
+- **Les mêmes réglages partout, activé dès le départ :** juste au-dessus, vous choisissez si et quoi partager. Votre PC et ses téléphones se mettent maintenant d'accord tout seuls. Le téléphone le dit une fois, et un appui annule tout et ramène ses propres réglages. Qui a déjà dit non reste tranquille.
+- **Nouvel interrupteur sur le PC :** « Synchroniser aussi les téléphones » dans les réglages de la télécommande, activé dès le départ. Les téléphones qui ne peuvent pas modifier les réglages restent à part.
+- **Toujours jamais partagés :** le design, les couleurs et tout ce qui est secret. Ce qui pourrait bloquer l'accès d'un téléphone se change toujours uniquement sur le PC.
+
 ## [3.1.4] – 2026-12-27
 
 ### Nouveau – Les apps Android et iPhone au même niveau

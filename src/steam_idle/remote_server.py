@@ -794,7 +794,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             lang, group, words = ((query.get(k) or [""])[0] for k in ("lang", "group", "q"))
             if way and not server._option("remote_relay_admin"):
                 who = who._replace(role=min(who.role, ph.CONTROL, key=ph.ROLES.index))     # no admin on the road
-            asker = remote_settings.Asker(who.role, server.may_set(who), who.name)
+            parts = body.get("parts") is True if body is not None else (query.get("parts") or [""])[0] == "1"
+            asker = remote_settings.Asker(who.role, server.may_set(who), who.name, parts)
             try:
                 desk = server.bridge.remote_settings(str(body.get("lang") or "") if body is not None else lang)
                 self._json(200, desk.answer(group, words, asker) if body is None else desk.change(body, asker))

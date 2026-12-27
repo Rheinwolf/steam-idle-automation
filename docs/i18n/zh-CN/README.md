@@ -506,6 +506,7 @@ steam-idle serve playtime
 | 3.1.2 | 把你的游戏时长与 Steam 好友比较 | ✅ |
 | 3.1.3 | iPhone：小组件追上 Android | ✅ |
 | 3.1.4 | Android 与 iPhone 应用看齐 | ✅ |
+| 3.1.5 | 手机设置重新整理，从一开始就处处相同 | ✅ |
 
 ## 社区
 

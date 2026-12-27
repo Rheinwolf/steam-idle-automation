@@ -42,6 +42,7 @@ final class ChatVault {
             try self.save(id, state, key)
         })
         who = made
+        made.trusts = true
         tune(made, Store.shared.loadPrefs())
         open[id] = made
         return made

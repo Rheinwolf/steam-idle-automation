@@ -243,7 +243,7 @@ final class ChatTests: XCTestCase {
     private func view(_ s: ChatState) throws -> String {
         let c = s.circle
         let seen: [String: Any] = ["on": c.on, "since": c.since, "v": c.values.mapValues(\.text), "w": c.values.mapValues(\.at), "asks": s.asking, "wanted": c.wanted,
-                                   "pals": c.pals.mapValues { [$0.part.rawValue, $0.due, $0.told, $0.groups, $0.lag ?? 0] as [Any] }, "wide": c.wide.map { $0 ? 1 : 2 } ?? 0, "more": c.offersMore]
+                                   "pals": c.pals.mapValues { [$0.part.rawValue, $0.due, $0.told, $0.groups, $0.lag ?? 0] as [Any] }, "wide": c.wide.map { $0 ? 1 : 2 } ?? 0, "more": c.offersMore, "was": c.was.map { $0 as Any } ?? NSNull()]
         return plain(try JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: seen)))
     }
 
@@ -270,6 +270,8 @@ final class ChatTests: XCTestCase {
                 case "join": s.joinSync(who, now: t)
                 case "refuse": s.refuseSync(who, now: t)
                 case "start": s.startSync(now: t)
+                case "trust": s.trustSync(who, now: t)
+                case "seen": s.seenSync()
                 case "invite": s.inviteSync(who)
                 case "stop": s.stopSync(now: t)
                 case "widen": s.widenSync(step["yes"] as! Bool, now: t)
@@ -285,6 +287,26 @@ final class ChatTests: XCTestCase {
                 all[at] = try JSONDecoder().decode(ChatState.self, from: JSONEncoder().encode(s)) // survives being closed
             }
         }
+    }
+
+    /// v3.1.5: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good.
+    func testThePcNeedsNoYes() throws {
+        var s = ChatState(now: 0)
+        s.me = "anna"
+        for who in ["pc", "bert"] { s.people[who] = ChatPerson(name: who, kind: "phone", card: ChatCard(s: who, k: "", t: 1, g: "")) }
+        s.own(["keep": "90"], skip: [], groups: true, now: 5)
+        let offer = ChatContent(k: "sync", t: 9, m: [:], on: true, since: 3, v: ["keep": "7"], w: ["keep": 3], g: true, to: [])
+        s.hearSync("bert", offer, now: 10)
+        s.trustSync("bert2", now: 10); s.trustSync(ChatState.pc, now: 10)
+        XCTAssertFalse(s.circle.on)
+        s.hearSync(ChatState.pc, offer, now: 10)
+        s.trustSync(ChatState.pc, now: 10)
+        XCTAssertTrue(s.circle.on)
+        XCTAssertEqual(s.circle.wanted, ["keep": "7"]); XCTAssertEqual(s.circle.was, ["keep": "90"])
+        s.seenSync(); XCTAssertNil(s.circle.was)
+        s.stopSync(now: 20); s.hearSync(ChatState.pc, ChatContent(k: "sync", t: 30, on: true, since: 3), now: 30)
+        s.trustSync(ChatState.pc, now: 31)
+        XCTAssertFalse(s.circle.on)
     }
 
     private var prefs: [String: AppPrefs] = [:]

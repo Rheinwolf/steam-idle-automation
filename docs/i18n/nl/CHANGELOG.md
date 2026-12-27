@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Nieuw – Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk
+- **Alle pc-instellingen op één plek:** helemaal onderaan de pagina van de pc in de app staat nu “Alle pc-instellingen”. Daar zit ook de ontwerppagina van de pc, en veel knoppen werken daar ook, bijvoorbeeld een nieuwe controle of een testbericht. Wat alleen op de pc kan, zoals sleutels invoeren, aanmelden en verwijderen, staat daar met naam in plaats van gewoon te ontbreken.
+- **Overal dezelfde instellingen, vanaf het begin aan:** direct erboven kies je of en wat er wordt gedeeld. Je pc en zijn telefoons zijn het nu vanzelf eens. De telefoon meldt het één keer, en één tik draait het terug en haalt zijn eigen instellingen terug. Wie eerder nee zei, blijft met rust.
+- **Nieuwe schakelaar op de pc:** “Telefoons mee synchroniseren” in de instellingen van de afstandsbediening, vanaf het begin aan. Telefoons die geen instellingen mogen wijzigen, blijven erbuiten.
+- **Nog steeds nooit gedeeld:** ontwerp, kleuren en alles wat geheim is. Waarmee een telefoon zichzelf kan buitensluiten, wijzig je nog steeds alleen op de pc.
+
 ## [3.1.4] – 2026-12-27
 
 ### Nieuw – Android- en iPhone-app op gelijke hoogte

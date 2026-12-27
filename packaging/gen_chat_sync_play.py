@@ -25,7 +25,7 @@ def view(client: chat_client.Client) -> dict[str, Any]:
     """What a step has to lead to."""
     s = client.circle.s
     return {"on": s["on"], "since": s["since"], "v": dict(s["v"]), "w": dict(s["w"]), "asks": client.circle.asking(), "wanted": client.circle.wanted(),
-            "wide": client.circle.wide, "more": client.circle.offers_more,
+            "wide": client.circle.wide, "more": client.circle.offers_more, "was": s.get("was"),
             "pals": {who: [p["in"], p["due"], p["told"], p["g"], p["lag"]] for who, p in s["pals"].items()}}
 
 
@@ -68,10 +68,19 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
             whom = c.circle.asking()[0]
             yes = dice.random() < 0.85
             do = {"do": "join" if yes else "refuse", "who": whom}
-            (c.circle.join if yes else c.circle.refuse)(whom)
+            if yes and dice.random() < 0.6:                 # nobody has to say it
+                do["do"] = "trust"
+                c.circle.trust(whom)
+            else:
+                (c.circle.join if yes else c.circle.refuse)(whom)
         elif x < 0.82:
-            do = {"do": "start"}
-            c.circle.start()
+            asks = c.circle.asking()
+            if asks and dice.random() < 0.8:
+                do = {"do": "trust", "who": asks[0]}
+                c.circle.trust(asks[0])
+            else:
+                do = {"do": "start"}
+                c.circle.start()
         elif x < 0.83:
             whom = dice.choice([n for n in NAMES if n != who])
             do = {"do": "invite", "who": whom}
@@ -80,6 +89,9 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
             yes = dice.random() < 0.8
             do = {"do": "widen", "yes": yes}
             c.circle.widen(yes)
+        elif c.circle.s.get("was") and x < 0.86:
+            do = {"do": "seen"}
+            c.circle.seen()
         elif x < 0.863 and c.circle.on:                 # it agreed with v2.9.5
             do = {"do": "old"}
             c.circle.s["wide"] = chat_sync.OPEN
@@ -92,7 +104,7 @@ def play(seed: int, steps: int) -> list[dict[str, Any]]:
 
 def text() -> str:
     seeds = {n: cl.b64(bytes([i + 1]) * 32) for i, n in enumerate(NAMES)}
-    plays = [play(seed, 160) for seed in range(6)]
+    plays = [play(seed, 160) for seed in range(8)]
     return json.dumps({"seeds": seeds, "plays": plays}, separators=(",", ":"), sort_keys=True).replace('{"at"', '\n{"at"') + "\n"
 
 

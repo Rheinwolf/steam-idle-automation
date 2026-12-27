@@ -265,14 +265,18 @@ final class API: @unchecked Sendable {
 
     private func options(_ name: String = "", _ value: String = "") async throws -> JSON {
         let more = name.isEmpty ? "" : "&\(name)=\(value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")"
-        return try await call("GET", "settings?lang=\(L10n.language)\(more)")
+        return try await call("GET", "settings?lang=\(L10n.language)&parts=1\(more)") // this app knows buttons and what is only on the PC (v3.1.5)
     }
     func optionMenu() async throws -> OptionMenu { OptionMenu(try await options()) }
     func optionPage(_ key: String) async throws -> OptionPage { OptionPage(try await options("group", key)) }
     func findOptions(_ words: String) async throws -> OptionHits { OptionHits(try await options("q", words)) }
     /// The page as it is after the change, or the question that the PC wants answered first (`ask`).
     func setOption(_ key: String, _ value: OptionValue, sure: Bool) async throws -> JSON {
-        try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure])
+        try await call("POST", "settings", body: ["key": key, "value": value.json, "lang": L10n.language, "sure": sure, "parts": true])
+    }
+    /// Presses a button of the settings on the PC (v3.1.5).
+    func pressOption(_ key: String) async throws -> JSON {
+        try await call("POST", "settings", body: ["action": key, "lang": L10n.language, "parts": true])
     }
 
     /// The post office of the messenger (v2.5.8); what goes through is sealed already.

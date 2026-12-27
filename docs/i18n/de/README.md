@@ -510,6 +510,7 @@ steam-idle serve playtime
 | 3.1.2 | Deine Spielzeit mit der deiner Steam-Freunde vergleichen | ✅ |
 | 3.1.3 | iPhone: Das Widget zieht mit Android gleich | ✅ |
 | 3.1.4 | Android- und iPhone-App auf demselben Stand | ✅ |
+| 3.1.5 | Handy-Einstellungen neu geordnet, ab Werk überall gleich | ✅ |
 
 ## Community
 

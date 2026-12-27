@@ -161,6 +161,51 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.row("excluded")["lock"], "long")
         self.assertEqual(self.refused("excluded", "440"), "only_pc")
 
+    # -- v3.1.5: buttons, and what stays on the PC -------------------------------------------------------------------
+    def test_buttons(self):
+        pressed = []
+        desk = rs.Desk(self.s, "en", store=lambda *_a: None, log=self.lines.append, presses={"net:net_check": lambda: pressed.append(1)})
+        admin, look = rs.Asker("admin", True, "Pixel", parts=True), rs.Asker("read", False, parts=True)
+        group = next(g.key for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Part) and i.name == "net")
+        items = [i for s in desk.page(group, admin)["sections"] for i in s["items"]]
+        self.assertEqual([i["key"] for i in items if i["kind"] == "action"], ["net:net_check"])   # only what somebody listens to
+        self.assertTrue(all(i["name"] and i["text"] for i in items if i["kind"] == "pc"))
+        got = desk.change({"action": "net:net_check"}, admin)
+        self.assertEqual((pressed, got["key"], bool(got["message"])), ([1], group, True))
+        self.assertIn("Pixel", self.lines[-1])
+        for action, who, code in (("net:net_hist_clear", admin, "unknown"), ("chat:ch_wipe", admin, "unknown"), ("", admin, "unknown"),
+                                  ("net:net_check", look, "no_settings")):
+            with self.assertRaises(rs.Refused) as caught:
+                desk.change({"action": action}, who)
+            self.assertEqual(caught.exception.code, code, action)
+        self.assertEqual(pressed, [1])
+        self.assertEqual([i["lock"] for s in desk.page(group, look)["sections"] for i in s["items"] if i["kind"] == "action"], ["look"])
+
+    def test_every_button_exists(self):
+        parts = {i.name for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Part)}
+        for where in (rs.BUTTONS, rs.HERE_ONLY):
+            for part, words in where.items():
+                self.assertIn(part, parts)
+                for word in words:
+                    self.assertIn(word, TEXTS["en"], part)
+
+    def test_every_page_says_what_is_missing(self):
+        new, old, desk = rs.Asker("admin", parts=True), ADMIN, self.desk()
+        pages = [g["key"] for a in desk.overview(new)["areas"] for g in a["groups"]]
+        self.assertEqual(set(pages), {g.key for g in (*sf.GROUPS, sf.LOOK)})
+        for key in pages:
+            page = desk.page(key, new)
+            self.assertFalse(page["rest"], key)
+            self.assertTrue(any(s["items"] for s in page["sections"]), key)
+        for key in [g["key"] for a in desk.overview(old)["areas"] for g in a["groups"]]:
+            kinds = {i["kind"] for s in desk.page(key, old)["sections"] for i in s["items"]}
+            self.assertFalse(kinds & {"action", "pc"}, key)     # an older app does not know them
+
+    def test_the_design_of_the_pc(self):
+        self.desk().change({"key": "qt_theme", "value": "light"}, ADMIN)
+        self.assertEqual(self.s.qt_theme, "light")
+        self.assertEqual(self.refused("qt_accent", "red; x"), "invalid")
+
     def test_texts(self):
         for lang in LANGUAGE_NAMES:
             there = (pcset_l10n.PHONE / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()

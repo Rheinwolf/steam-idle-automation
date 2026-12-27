@@ -175,6 +175,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Il interroge lui-même le PC :** toutes les 30 minutes ou selon votre choix, aussi par votre boîte aux lettres Cloudflare. En mode économie d'énergie, il fait une pause. Si le PC est injoignable, les derniers chiffres restent avec leur heure.
 - **Un widget vide dit pourquoi :** un toucher mène à une nouvelle page de l'app avec la raison, un mode d'emploi et un aperçu. Le fichier iPhone indique désormais l'espace commun à l'app et aux widgets, pour qu'AltStore et SideStore puissent le créer. Avec Sideloadly et un identifiant Apple gratuit, le widget restera probablement vide.
 
+## Réglages du téléphone réorganisés, identiques partout dès le départ (3.1.5)
+
+- **Tous les réglages du PC au même endroit :** tout en bas de la page du PC dans l'app se trouve maintenant l'entrée « Tous les réglages du PC ». Elle contient aussi la page de design du PC, et de nombreux boutons fonctionnent de là, par exemple une nouvelle vérification ou un message d'essai. Ce qui n'est possible que sur le PC, comme saisir des clés, se connecter et supprimer, y est nommé au lieu de simplement manquer.
+- **Les mêmes réglages partout, activé dès le départ :** juste au-dessus, vous choisissez si et quoi partager. Votre PC et ses téléphones se mettent maintenant d'accord tout seuls. Le téléphone le dit une fois, et un appui annule tout et ramène ses propres réglages. Qui a déjà dit non reste tranquille.
+- **Nouvel interrupteur sur le PC :** « Synchroniser aussi les téléphones » dans les réglages de la télécommande, activé dès le départ. Les téléphones qui ne peuvent pas modifier les réglages restent à part.
+- **Toujours jamais partagés :** le design, les couleurs et tout ce qui est secret. Ce qui pourrait bloquer l'accès d'un téléphone se change toujours uniquement sur le PC.
+
 ## Les apps Android et iPhone au même niveau (3.1.4)
 
 - **Android, sans ouvrir l'app :** la progression en direct peut se limiter au temps de jeu, aux succès ou aux packs gratuits, arrête tout avec un bouton et affiche un compte à rebours jusqu'au prochain jeu terminé. Un appui long sur l'icône propose l'état, le temps de jeu, les packs gratuits et l'arrêt.

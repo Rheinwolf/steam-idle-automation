@@ -106,6 +106,7 @@ class LookSettingsPage(ScrollArea):
         super().__init__(win)
         self.setObjectName("look")
         self.win = win
+        self._shows: list = []          # (option, control, puts the value into it)
         t, s = win.t, win.settings
         self.setWidgetResizable(True)
         body = QWidget(self)
@@ -138,6 +139,8 @@ class LookSettingsPage(ScrollArea):
         self.ui_zoom.addItems([f"{z} %" for z in UI_ZOOM])
         now = clamp(s.qt_ui_zoom, UI_ZOOM[0], UI_ZOOM[-1], 100)
         self.ui_zoom.setCurrentIndex(min(range(len(UI_ZOOM)), key=lambda i: abs(UI_ZOOM[i] - now)))
+        self._shows.append(("qt_ui_zoom", self.ui_zoom, lambda v: self.ui_zoom.setCurrentIndex(UI_ZOOM.index(v))))
+        self._shows.append(("qt_list_zoom", self.list_zoom, self.list_zoom.setValue))
         self.ui_zoom.currentIndexChanged.connect(lambda i: win.zoom_window(UI_ZOOM[i]))
         guard_wheel(self.ui_zoom)
         card.hBoxLayout.addWidget(self.ui_zoom, 0, Qt.AlignmentFlag.AlignRight)
@@ -182,6 +185,7 @@ class LookSettingsPage(ScrollArea):
         self.theme.addItems([t("qt_theme_auto"), t("qt_theme_light"), t("qt_theme_dark")])
         self.theme.setCurrentIndex(self._theme_keys.index(s.qt_theme) if s.qt_theme in self._theme_keys else 0)
         self.theme.currentIndexChanged.connect(self._theme_changed)
+        self._shows.append(("qt_theme", self.theme, lambda v: self.theme.setCurrentIndex(self._theme_keys.index(v))))
         card.hBoxLayout.addWidget(self.theme, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         basic.addSettingCard(card)
@@ -189,6 +193,7 @@ class LookSettingsPage(ScrollArea):
         card = SettingCard(FIF.PALETTE, t("qt_accent"), t("qt_accent_hint"), basic)
         self.accent = ColorPickerButton(QColor(s.qt_accent or "#66c0f4"), t("qt_accent"), card)
         self.accent.colorChanged.connect(self._accent_changed)
+        self._shows.append(("qt_accent", self.accent, lambda v: self.accent.setColor(QColor(v))))
         card.hBoxLayout.addWidget(self.accent, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         basic.addSettingCard(card)
@@ -249,6 +254,7 @@ class LookSettingsPage(ScrollArea):
         sw.setOffText(self.win.t("qt_off"))
         sw.setChecked(bool(getattr(self.win.settings, attr)))
         sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, bool(v)))
+        self._shows.append((attr, sw, sw.setChecked))
         card.hBoxLayout.addWidget(sw, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         return card
@@ -269,6 +275,7 @@ class LookSettingsPage(ScrollArea):
         sw.setChecked(getattr(self.win.settings, attr) == on_value if on_value is not True
                       else bool(getattr(self.win.settings, attr)))
         sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, on_value if v else off_value))
+        self._shows.append((attr, sw, lambda v: sw.setChecked(v == on_value)))
         lay.addWidget(sw)
         return w
 
@@ -280,6 +287,7 @@ class LookSettingsPage(ScrollArea):
         sp.setValue(clamp(getattr(self.win.settings, attr), low, high, default))
         sp.setMinimumWidth(160)
         sp.valueChanged.connect(lambda v, a=attr: self.win.set_option(a, int(v)))
+        self._shows.append((attr, sp, sp.setValue))
         lay.addWidget(sp)
         return w
 
@@ -289,6 +297,7 @@ class LookSettingsPage(ScrollArea):
         value = getattr(self.win.settings, attr)
         box.setCurrentIndex(keys.index(value) if value in keys else 0)
         box.currentIndexChanged.connect(lambda i, a=attr: self.win.set_option(a, keys[i]))
+        self._shows.append((attr, box, lambda v: box.setCurrentIndex(keys.index(v))))
         guard_wheel(box)
         return box
 
@@ -306,7 +315,20 @@ class LookSettingsPage(ScrollArea):
     def _color(self, parent, attr, title_key) -> ColorPickerButton:
         btn = ColorPickerButton(QColor(getattr(self.win.settings, attr)), self.win.t(title_key), parent)
         btn.colorChanged.connect(lambda c, a=attr: self.win.set_option(a, c.name()))
+        self._shows.append((attr, btn, lambda v: btn.setColor(QColor(v))))
         return btn
+
+    def sync(self) -> None:
+        """v3.1.5: show what a phone has changed, without saying it back."""
+        for attr, control, show in self._shows:
+            control.blockSignals(True)
+            try:
+                show(getattr(self.win.settings, attr))
+            except ValueError:          # a value from config.json that is not in the list
+                pass
+            finally:
+                control.blockSignals(False)
+        self._sync_design()
 
     def _design_chosen(self, key: str) -> None:
         self.win.set_design(key)
@@ -838,7 +860,7 @@ class MainWindow(FluentWindow):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()
-        if attr.startswith("chat_") and attr != "chat_sound":
+        if attr.startswith("chat_") and attr != "chat_sound" or attr in ("remote_sync_phones", "remote_control_settings"):
             self.live.engine.chat.wake()
             if self.pages.made("chat") is not None:
                 self.chat.refresh()
@@ -851,10 +873,13 @@ class MainWindow(FluentWindow):
         try:
             if key.startswith("inventory_"):
                 self.inventory.panel.put(key, value)
+            elif key == "qt_design":
+                self.set_design(value)
             else:
                 self.set_option(key, value)
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
+                self.look.sync()
         finally:
             done.set()
 

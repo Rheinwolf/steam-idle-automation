@@ -669,6 +669,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_relay_admin` | sim | Celulares admin também podem gerenciar celulares fora de casa |
 | `remote_control_login` | sim | Celulares com “Controlar” também podem entrar na Steam |
 | `remote_control_settings` (2.9.8) | sim | Celulares com “Controlar” podem mudar as configurações do programa. As páginas de acesso, logins e outros serviços sempre precisam de um celular admin. |
+| `remote_sync_phones` (3.1.5) | sim | Celulares pareados que podem mudar configurações compartilham as deste PC |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
 | `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |

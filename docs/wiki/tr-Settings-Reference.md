@@ -669,6 +669,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_admin` | açık | Yönetici telefonlar dışarıdayken de telefonları yönetebilir |
 | `remote_control_login` | açık | “Kumanda” hakkı olan telefonlar Steam'de oturum da açabilir |
 | `remote_control_settings` (2.9.8) | açık | “Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister. |
+| `remote_sync_phones` (3.1.5) | açık | Ayarları değiştirebilen eşleştirilmiş telefonlar bu bilgisayarın ayarlarını paylaşır |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |

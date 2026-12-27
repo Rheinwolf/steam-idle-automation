@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Nuevo – Ajustes del móvil reordenados, iguales en todas partes desde el principio
+- **Todos los ajustes del PC en un solo lugar:** al final de la página del PC en la app está ahora la entrada «Todos los ajustes del PC». Incluye también la página de diseño del PC, y muchos botones funcionan desde allí, por ejemplo una nueva comprobación o un mensaje de prueba. Lo que solo se puede hacer en el PC, como introducir claves, iniciar sesión y borrar, aparece allí con su nombre en lugar de faltar sin más.
+- **Los mismos ajustes en todas partes, activado desde el principio:** justo encima eliges si se comparte y qué. Tu PC y sus móviles se ponen ahora de acuerdo solos. El móvil lo dice una vez, y un toque lo deshace y recupera sus propios ajustes. Quien ya dijo que no sigue tranquilo.
+- **Nuevo interruptor en el PC:** «Sincronizar también los móviles» en los ajustes del control remoto, activado desde el principio. Los móviles que no pueden cambiar ajustes quedan fuera.
+- **Sigue sin compartirse nunca:** el diseño, los colores y todo lo secreto. Aquello con lo que un móvil podría quedarse sin acceso se sigue cambiando solo en el PC.
+
 ## [3.1.4] – 2026-12-27
 
 ### Nuevo – Las apps de Android y iPhone al mismo nivel

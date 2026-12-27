@@ -21,13 +21,15 @@ data class Option(
     val stored: Boolean, val warn: Boolean,
 ) {
     constructor(j: JSONObject) : this(
-        j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, j.text("hint"), j.text("lock"), j.optBoolean("on", true),
+        j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, if (j.text("kind") == "pc") j.text("text") else j.text("hint"), j.text("lock"), j.optBoolean("on", true),
         plain(j.opt("value")), plain(j.opt("default")), j.text("default_text"), j.num("low") ?: 0.0, j.num("high") ?: 0.0, j.optInt("digits"),
         j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"),
     )
 
     /** Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at. */
     val open get() = lock.isEmpty() && on && kind in KINDS
+    /** Not a setting: a button of the PC's window ("action", v3.1.5), or what of the page exists only there ("pc"). */
+    val button get() = kind == "action"
     val recommended get() = kind !in WITHOUT_DEFAULT && same(value, default)
     val several get() = value as? List<*> ?: emptyList<Any>()
     val text get() = value as? String ?: ""

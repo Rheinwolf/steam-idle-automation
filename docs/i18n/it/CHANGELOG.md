@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Novità – Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio
+- **Tutte le impostazioni del PC in un posto solo:** in fondo alla pagina del PC nell'app c'è ora la voce «Tutte le impostazioni del PC». Contiene anche la pagina del design del PC, e molti pulsanti funzionano da lì, per esempio un nuovo controllo o un messaggio di prova. Ciò che si può fare solo sul PC, come inserire chiavi, accedere ed eliminare, è elencato lì per nome invece di mancare e basta.
+- **Le stesse impostazioni ovunque, attivo fin dall'inizio:** subito sopra scegli se e cosa condividere. Il PC e i suoi telefoni ora si accordano da soli. Il telefono lo dice una volta, e un tocco annulla tutto e riporta le sue impostazioni. Chi ha già detto no viene lasciato in pace.
+- **Nuovo interruttore sul PC:** «Sincronizza anche i telefoni» nelle impostazioni del telecomando, attivo fin dall'inizio. I telefoni che non possono cambiare le impostazioni restano fuori.
+- **Ancora mai condivisi:** design, colori e tutto ciò che è segreto. Ciò con cui un telefono potrebbe chiudersi fuori si cambia ancora solo sul PC.
+
 ## [3.1.4] – 2026-12-27
 
 ### Novità – Le app per Android e iPhone allo stesso livello

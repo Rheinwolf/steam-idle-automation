@@ -30,6 +30,8 @@ DESIGNS: tuple[Design, ...] = (
 )
 BY_KEY = {d.key: d for d in DESIGNS}
 
+LIST_ZOOM = (70, 250, 115)      # smallest, largest, recommended (percent)
+UI_ZOOM = (80, 90, 100, 110, 125, 150, 175, 200)
 GLOW_TARGETS = ("off", "window", "cards", "table", "all")
 GLOW_STYLES = ("loop", "comet", "pulse", "static")
 GLOW_COLORS = ("design", "accent", "rainbow", "custom")

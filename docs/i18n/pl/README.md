@@ -506,6 +506,7 @@ steam-idle serve playtime
 | 3.1.2 | Porównaj swój czas gry ze znajomymi ze Steam | ✅ |
 | 3.1.3 | iPhone: widżet dogania Androida | ✅ |
 | 3.1.4 | Aplikacje na Androida i iPhone'a na równym poziomie | ✅ |
+| 3.1.5 | Ustawienia telefonu w nowym układzie, od początku wszędzie takie same | ✅ |
 
 ## Społeczność
 

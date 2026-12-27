@@ -1,10 +1,13 @@
-"""The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). Part of :mod:`chat_client`, no window, no network, no files.
+"""The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest, v3.1.5 from the start). Part of :mod:`chat_client`, no window, no network, no files.
 
 One device starts, every other one is asked once, and from then on a change on one of them reaches all of them.
 The devices that agreed are a circle. They tell each other in sealed letters, so the post office does not even
 know what is set where. Rules for all three programs: ``docs/REMOTE_API.md``, "The same settings everywhere".
 
-* Nobody gets in without a yes on the device itself, and nobody's settings are taken before that.
+* Nobody gets in without a yes on the device itself, and nobody's settings are taken before that. Since v3.1.5 the yes is
+  the setting from the start between this PC and its own phones: the PC asks the phones that may change settings
+  (:meth:`Circle.include`), and a phone where nobody ever said no agrees by itself, but only to its PC (:meth:`Circle.trust`).
+  It says so once, and one tap brings back what was set there before. A no counts for good, on both sides.
 * Whom one device of the circle let in, the others know too. So a new device is confirmed once, not once per device.
 * Every value carries the time it was changed. The later one wins, and at the same second the larger text, so that
   all devices end up with the same one, no matter in which order the letters come.
@@ -33,8 +36,8 @@ def fresh() -> dict[str, Any]:
     """``pals`` who may take part, ``asks`` offers that wait for the user, ``v`` and ``w`` the common values and since
     when, ``mine`` what this device had set the last time, ``off`` when the user last said no, ``g`` whether the others
     may change groups that were made here, ``wide`` whether the settings beyond the messenger take part (:data:`OPEN`,
-    :data:`YES` or :data:`NO`)."""
-    return {"on": False, "off": 0, "since": 0, "last": 0, "pals": {}, "asks": {}, "v": {}, "w": {}, "mine": {}, "g": True, "wide": OPEN}
+    :data:`YES` or :data:`NO`), ``was`` what had been set here before :meth:`Circle.trust` agreed, until the user has seen it."""
+    return {"on": False, "off": 0, "since": 0, "last": 0, "pals": {}, "asks": {}, "v": {}, "w": {}, "mine": {}, "g": True, "wide": OPEN, "was": None}
 
 
 def _whole(x: Any) -> bool:
@@ -149,6 +152,34 @@ class Circle:
         self._settle()
         self._stamp()
         self._due()
+
+    def trust(self, who: str) -> None:
+        """The yes to the own PC that nobody has to give (v3.1.5). Not after a no, and it is kept what was set here."""
+        if not self.on and not self.s["off"] and who in self.asking():
+            was = dict(self.s["mine"])
+            self.join(who)
+            self.s["was"] = was
+
+    def seen(self) -> None:
+        """The user knows that :meth:`trust` agreed."""
+        self.s["was"] = None
+
+    def include(self, may: Iterable[str]) -> None:
+        """This PC shares its settings with those of its phones that ``may`` change them, new ones as well (v3.1.5).
+        Who left or has been asked already is not asked again."""
+        ready = [who for who in may if self._c.can_write(who)]
+        if not self.on:
+            asks = [who for who in self.asking() if who in ready]
+            if asks:
+                self.join(asks[0])
+            elif ready:
+                now = self._c.now()
+                self.s.update(on=True, since=now, last=now, v={}, w={}, pals={}, wide=YES)
+                self._stamp()
+        if self.on:
+            for who in ready:
+                if not self.knows(who):
+                    self.invite(who)
 
     def widen(self, yes: bool) -> None:
         """Whether the settings beyond the messenger take part as well. What the others have already counts here too."""

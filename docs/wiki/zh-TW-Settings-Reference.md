@@ -669,6 +669,7 @@
 | `remote_relay_admin` | 開 | 管理員手機外出時也可以管理手機 |
 | `remote_control_login` | 開 | 擁有「控制」權限的手機也可以登入 Steam |
 | `remote_control_settings` (2.9.8) | 開 | 擁有「控制」權限的手機可以更改程式設定. 有關存取、登入和其他服務的頁面一律需要管理員手機。 |
+| `remote_sync_phones` (3.1.5) | 開 | 可以更改設定的已配對手機與此電腦共用設定 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |

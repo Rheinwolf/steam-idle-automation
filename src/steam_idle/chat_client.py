@@ -66,6 +66,7 @@ class Client:
         self.key_days = 7
         self.keep_days = 0          # 0 = for ever
         self.circle = chat_sync.Circle(self)
+        self.agree: Callable[[], None] = lambda: None   # after the letters of a round: a yes nobody has to give
 
     def now(self) -> int:
         return int(self._clock())
@@ -391,6 +392,7 @@ class Client:
         self.state["told"] = key
         self._learn(answer)
         news = self._fetch(post, save)
+        self.agree()
         self.circle.spread()
         self._bring(post)
         self.tidy()

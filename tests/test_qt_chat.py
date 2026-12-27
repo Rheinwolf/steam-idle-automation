@@ -40,7 +40,7 @@ class ChatPageTest(unittest.TestCase):
             p = mock.patch.object(target, name, value)
             p.start()
             self.addCleanup(p.stop)
-        self.s = cfg.Settings(language=self.lang, remote_enabled=True)
+        self.s = cfg.Settings(language=self.lang, remote_enabled=True, remote_sync_phones=False)     # its switch is in test_chat_desk
         self.win = window.MainWindow(self.s, Translator(self.lang))
         self.addCleanup(self.end)
         self.rows: list[dict] = []
@@ -50,6 +50,7 @@ class ChatPageTest(unittest.TestCase):
         self.desk = engine.chat = chat_desk.ChatDesk(
             lambda: self.s, lambda: self.win.t, rows=lambda: self.rows, feed=lambda: None, folder=lambda: cfg.DATA_DIR,
             post=lambda fn: fn(), changed=lambda n: self.win.live.chat.emit(n), key=lambda: key,
+            store=lambda **new: [setattr(self.s, name, value) for name, value in new.items()],
             desktop=lambda *note: self.win.live.event_note.emit(*note))
         self.page = self.win.chat
         self.page.desk = self.desk

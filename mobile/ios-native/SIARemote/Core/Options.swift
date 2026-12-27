@@ -47,7 +47,7 @@ struct PcOption: Identifiable {
     let warn: Bool
 
     init(_ j: JSON) {
-        key = J.s(j["key"]); kind = J.s(j["kind"]); name = J.s(j["name"] ?? j["text"]); hint = J.s(j["hint"]); lock = J.s(j["lock"]); on = J.b(j["on"], true)
+        key = J.s(j["key"]); kind = J.s(j["kind"]); name = J.s(j["name"] ?? j["text"]); hint = J.s(j[J.s(j["kind"]) == "pc" ? "text" : "hint"]); lock = J.s(j["lock"]); on = J.b(j["on"], true)
         value = OptionValue(j["value"]); normal = OptionValue(j["default"]); normalText = J.s(j["default_text"])
         low = J.d(j["low"]); high = J.d(j["high"]); digits = J.i(j["digits"])
         choices = J.ml(j["choices"]).map { Choice(value: OptionValue($0["v"]), text: J.s($0["text"])) }
@@ -57,6 +57,8 @@ struct PcOption: Identifiable {
     var id: String { key.isEmpty ? name : key }
     /// Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at.
     var open: Bool { lock.isEmpty && on && ["switch", "number", "choice", "multi", "text", "ids", "words"].contains(kind) }
+    /// Not a setting: a button of the PC's window ("action", v3.1.5). "pc" names what of the page exists only there.
+    var button: Bool { kind == "action" }
     var recommended: Bool { normalText.isEmpty || value == normal }
 
     /// The number that somebody typed, nil when it does not fit. A comma and a point both count as the decimal sign,

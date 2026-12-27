@@ -311,6 +311,7 @@ class FakeBridge:
     def remote_settings(self, language: str) -> Desk:
         """v2.9.8: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
         return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
+                    presses={"net:net_check": lambda: self.feed.append("net_check")},
                     log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
 
     def remote_log(self, n: int) -> list[str]:
@@ -497,7 +498,9 @@ def main() -> None:
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
     from types import SimpleNamespace
     from steam_idle import chat_options
+    from steam_idle import phones as phones_module
     from steam_idle.phones import Phones
+    phones_module.JOIN_PER_MINUTE = phones_module.MAX_PHONES = 1000    # tests and pictures pair side by side, and more often than a home does
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
                               remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
                               remote_control_settings=True,

@@ -175,6 +175,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
 - **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
 
+## Ajustes del móvil reordenados, iguales en todas partes desde el principio (3.1.5)
+
+- **Todos los ajustes del PC en un solo lugar:** al final de la página del PC en la app está ahora la entrada «Todos los ajustes del PC». Incluye también la página de diseño del PC, y muchos botones funcionan desde allí, por ejemplo una nueva comprobación o un mensaje de prueba. Lo que solo se puede hacer en el PC, como introducir claves, iniciar sesión y borrar, aparece allí con su nombre en lugar de faltar sin más.
+- **Los mismos ajustes en todas partes, activado desde el principio:** justo encima eliges si se comparte y qué. Tu PC y sus móviles se ponen ahora de acuerdo solos. El móvil lo dice una vez, y un toque lo deshace y recupera sus propios ajustes. Quien ya dijo que no sigue tranquilo.
+- **Nuevo interruptor en el PC:** «Sincronizar también los móviles» en los ajustes del control remoto, activado desde el principio. Los móviles que no pueden cambiar ajustes quedan fuera.
+- **Sigue sin compartirse nunca:** el diseño, los colores y todo lo secreto. Aquello con lo que un móvil podría quedarse sin acceso se sigue cambiando solo en el PC.
+
 ## Las apps de Android y iPhone al mismo nivel (3.1.4)
 
 - **Android, sin abrir la app:** el progreso en directo se puede limitar al tiempo de juego, los logros o los paquetes gratuitos, detiene todo con un botón y muestra una cuenta atrás hasta el próximo juego terminado. Al mantener pulsado el icono aparecen estado, tiempo de juego, paquetes gratuitos y detener.

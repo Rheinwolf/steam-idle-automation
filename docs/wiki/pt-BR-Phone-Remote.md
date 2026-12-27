@@ -175,6 +175,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Ele consulta o PC sozinho:** a cada 30 minutos ou como você escolher, também pela sua caixa de correio Cloudflare. No Modo Pouca Energia ele faz uma pausa. Se o PC não puder ser alcançado, os últimos números ficam com o horário.
 - **Um widget vazio diz por quê:** um toque leva a uma nova página do app com o motivo, instruções e uma prévia. O arquivo para iPhone agora indica o espaço comum do app e dos widgets, para que AltStore e SideStore possam criá-lo. Com Sideloadly e um Apple ID gratuito, o widget provavelmente continuará vazio.
 
+## Configurações do celular reorganizadas, iguais em todo lugar desde o início (3.1.5)
+
+- **Todas as configurações do PC em um só lugar:** no fim da página do PC no app há agora a entrada “Todas as configurações do PC”. Ela inclui também a página de design do PC, e muitos botões funcionam dali, por exemplo uma nova verificação ou uma mensagem de teste. O que só dá para fazer no PC, como digitar chaves, entrar na conta e apagar, aparece ali pelo nome em vez de simplesmente faltar.
+- **As mesmas configurações em todo lugar, ligado desde o início:** logo acima você escolhe se e o que é compartilhado. O PC e os celulares dele agora se acertam sozinhos. O celular avisa uma vez, e um toque desfaz tudo e traz de volta as configurações dele. Quem já disse não fica em paz.
+- **Nova chave no PC:** “Sincronizar também os celulares” nas configurações do controle remoto, ligada desde o início. Celulares que não podem mudar configurações ficam de fora.
+- **Continuam nunca sendo compartilhados:** design, cores e tudo o que é secreto. Aquilo com que um celular poderia se trancar para fora continua sendo mudado só no PC.
+
 ## Apps de Android e iPhone no mesmo nível (3.1.4)
 
 - **Android, sem abrir o app:** o progresso ao vivo pode se limitar a tempo de jogo, conquistas ou pacotes gratuitos, para tudo com um botão e mostra uma contagem regressiva até o próximo jogo concluído. Segurar o ícone do app oferece status, tempo de jogo, pacotes gratuitos e parar.

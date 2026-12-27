@@ -20,6 +20,7 @@ from .. import qr
 from ..config import Settings
 from ..plain_text import plain
 from . import scrolling
+from .designs import LIST_ZOOM, UI_ZOOM  # noqa: F401 - the pages take them from here
 
 MONO_QSS = "PlainTextEdit{font-family:Consolas,monospace}"     # for setCustomStyleSheet, survives a new theme
 
@@ -71,10 +72,6 @@ def clamp(value, low, high, default):
         return max(low, min(high, int(value)))
     except (TypeError, ValueError):
         return default
-
-
-LIST_ZOOM = (70, 250, 115)      # smallest, largest, recommended (percent)
-UI_ZOOM = (80, 90, 100, 110, 125, 150, 175, 200)
 
 
 def list_zoom(s: Settings) -> int:

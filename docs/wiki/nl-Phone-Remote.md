@@ -175,6 +175,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
 - **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
 
+## Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk (3.1.5)
+
+- **Alle pc-instellingen op één plek:** helemaal onderaan de pagina van de pc in de app staat nu “Alle pc-instellingen”. Daar zit ook de ontwerppagina van de pc, en veel knoppen werken daar ook, bijvoorbeeld een nieuwe controle of een testbericht. Wat alleen op de pc kan, zoals sleutels invoeren, aanmelden en verwijderen, staat daar met naam in plaats van gewoon te ontbreken.
+- **Overal dezelfde instellingen, vanaf het begin aan:** direct erboven kies je of en wat er wordt gedeeld. Je pc en zijn telefoons zijn het nu vanzelf eens. De telefoon meldt het één keer, en één tik draait het terug en haalt zijn eigen instellingen terug. Wie eerder nee zei, blijft met rust.
+- **Nieuwe schakelaar op de pc:** “Telefoons mee synchroniseren” in de instellingen van de afstandsbediening, vanaf het begin aan. Telefoons die geen instellingen mogen wijzigen, blijven erbuiten.
+- **Nog steeds nooit gedeeld:** ontwerp, kleuren en alles wat geheim is. Waarmee een telefoon zichzelf kan buitensluiten, wijzig je nog steeds alleen op de pc.
+
 ## Android- en iPhone-app op gelijke hoogte (3.1.4)
 
 - **Android, zonder de app te openen:** de live voortgang is te beperken tot speeltijd, prestaties of gratis pakketten, stopt alles met één knop en toont een aftelling tot het volgende spel dat klaar is. Houd het app-pictogram ingedrukt voor status, speeltijd, gratis pakketten en stoppen.

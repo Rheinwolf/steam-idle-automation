@@ -56,6 +56,7 @@ class Base(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder, self.key = Path(tmp.name), os.urandom(32)
         self.p = Program(self, **chat_options.options_from({}))
+        self.p.s.remote_sync_phones = False                     # what it does on its own is in SyncFromTheStart
         self.notes, self.changes, self.jobs = [], [], []
         self.desk = self.open()
         self.p.bridge.remote_chat, self.p.bridge.remote_chat_on = self.desk.answer, self.desk.on
@@ -284,6 +285,100 @@ class DeskTest(Base):
             self.assertTrue(folder_move._DATA_FILE.fullmatch(name), name)
         a, b = {"v": 1, "sealed": "sia1:a"}, {"v": 1, "sealed": "sia1:b"}
         self.assertEqual([folder_merge.merge_json(chat_desk.CLIENT_FILE, a, b, n) for n in (True, False)], [b, a])
+
+
+class SyncFromTheStart(Base):
+    """v3.1.5: the PC takes its phones into the sync, and a phone agrees by itself, but only to its own PC."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.p.s.remote_sync_phones, self.trusting = True, []
+
+    def join(self, name: str, role: str = "", trusts: bool = True, **own: str):
+        phone = super().join(name, role)
+        phone.own = {"receipts": "1", "keep": "30", **own}
+        if trusts:
+            phone.chat.agree = lambda: phone.chat.circle.trust("pc")
+        self.trusting.append(phone)
+        return phone
+
+    def rounds(self, times: int = 4) -> None:
+        for _ in range(times):
+            self.p.now += 6
+            for p in self.trusting:
+                p.chat.circle.own(p.own, set(), True)
+                p.chat.sync(p.post)
+                for name, text in p.chat.circle.wanted().items():
+                    p.own[name] = text
+                    p.chat.circle.took(name, text)
+            self.desk.wake()
+            self.work()
+            self.desk.tick()
+
+    def test_everybody_has_the_same_without_a_question(self) -> None:
+        self.p.s.chat_keep_days = 7
+        phone, other = self.join("Pixel"), self.join("iPhone", keep="90")
+        self.rounds()
+        self.assertTrue(self.desk.client.circle.on)
+        self.assertEqual([p.own["keep"] for p in (phone, other)], ["7", "7"])      # the PC knows what holds
+        self.assertEqual(other.chat.circle.s["was"]["keep"], "90")                 # and a tap brings it back
+        phone.own["keep"] = "90"
+        self.rounds()
+        self.assertEqual((self.p.s.chat_keep_days, other.own["keep"]), (90, "90"))
+        other.chat.circle.seen()
+        self.assertIsNone(other.chat.circle.s["was"])
+
+    def test_a_phone_that_comes_later_is_asked_too(self) -> None:
+        self.join("Pixel")
+        self.rounds()
+        late = self.join("iPhone")
+        self.rounds()
+        self.assertTrue(late.chat.circle.on)
+
+    def test_an_older_app_is_asked_and_nothing_happens_without_a_yes(self) -> None:
+        old = self.join("Pixel", trusts=False)
+        self.rounds()
+        self.assertEqual((old.chat.circle.on, old.chat.circle.asking()), (False, ["pc"]))
+
+    def test_who_goes_is_not_asked_again(self) -> None:
+        phone = self.join("Pixel")
+        self.rounds()
+        phone.chat.circle.stop()
+        self.rounds()
+        self.assertFalse(phone.chat.circle.on)
+        self.assertEqual(phone.chat.circle.asking(), [])
+
+    def test_the_switch(self) -> None:
+        phone = self.join("Pixel")
+        self.rounds()
+        self.p.s.remote_sync_phones = False
+        self.rounds()
+        self.assertFalse(self.desk.client.circle.on)
+        phone.own["keep"] = "90"
+        self.rounds()
+        self.assertNotEqual(self.p.s.chat_keep_days, 90)
+        self.assertFalse(self.p.s.remote_sync_phones)
+        self.desk.do(lambda c: c.circle.start())                                   # switched on in the messenger: the setting says so
+        self.rounds()
+        self.assertTrue(self.p.s.remote_sync_phones)
+
+    def test_an_earlier_no_on_the_pc_stays(self) -> None:
+        self.p.s.remote_sync_phones = False
+        self.join("Pixel")
+        self.desk.client.circle.stop()
+        self.desk.client.circle.s.pop("pc", None)                                  # said before v3.1.5
+        self.p.s.remote_sync_phones = True                                         # what a new setting starts with
+        self.rounds()
+        self.assertEqual((self.desk.client.circle.on, self.p.s.remote_sync_phones), (False, False))
+
+    def test_a_phone_that_may_only_look_is_left_out(self) -> None:
+        phone = self.join("Pixel", "read")
+        self.rounds()
+        self.assertFalse(phone.chat.circle.on)
+        self.p.s.remote_control_settings = False
+        control = self.join("iPhone", "control")
+        self.rounds()
+        self.assertFalse(control.chat.circle.on)
 
 
 class RoadTest(Base):

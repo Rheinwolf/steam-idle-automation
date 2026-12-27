@@ -670,26 +670,6 @@ tw_fixed_wait	正在等待 Steam
 tw_unknown	無法檢查，Steam 未提供數字：%s
 tw_wait_hint	Steam 的更新有延遲且成批出現，因此只有在 %s 沒有新增分鐘後才會示警。
 tw_check	立即檢查
-pcset_title	程式設定
-pcset_sub	在這裡更改電腦程式的設定
-pcset_search	搜尋設定
-pcset_none	找不到設定。
-pcset_only_pc	只能在電腦上更改
-pcset_only_admin	只有管理員手機可以更改
-pcset_look	這支手機在此只能檢視。其權限在電腦上或由管理員手機設定。
-pcset_hidden	僅限管理員手機的頁面：%1$s
-pcset_rest	此頁面的表格、登入和按鈕目前僅在電腦上提供。
-pcset_long	對手機來說太長，請在電腦上更改
-pcset_set	已儲存
-pcset_unset	空白
-pcset_default	建議：%1$s
-pcset_back	使用建議值
-pcset_more	進階
-pcset_old	電腦需要 2.9.8 或更新版本。
-pcset_range	%1$s 到 %2$s
-pcset_save	儲存
-pcset_sure	更改
-pcset_many	還有更多，請在搜尋中再加一個詞。
 vo_title	語音指令
 vo_say	說出電腦要做什麼
 vo_examples	例如
@@ -738,6 +718,26 @@ in_voice_say	指令
 in_voice_ask	電腦要做什麼？
 in_voice_no	沒有聽懂「%1$s」。
 say_voice	給%1$s的指令
+pcset_title	所有電腦設定
+pcset_sub	在這裡更改電腦程式的設定
+pcset_search	搜尋設定
+pcset_none	找不到設定。
+pcset_only_pc	只能在電腦上更改
+pcset_only_admin	只有管理員手機可以更改
+pcset_look	這支手機在此只能檢視。其權限在電腦上或由管理員手機設定。
+pcset_hidden	僅限管理員手機的頁面：%1$s
+pcset_rest	此頁面的表格、登入和按鈕目前僅在電腦上提供。
+pcset_long	對手機來說太長，請在電腦上更改
+pcset_set	已儲存
+pcset_unset	空白
+pcset_default	建議：%1$s
+pcset_back	使用建議值
+pcset_more	進階
+pcset_old	電腦需要 2.9.8 或更新版本。
+pcset_range	%1$s 到 %2$s
+pcset_save	儲存
+pcset_sure	更改
+pcset_many	還有更多，請在搜尋中再加一個詞。
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員
@@ -770,149 +770,6 @@ fleet_add_minutes	有效時間（分鐘）
 fleet_add_count	可配對的手機數
 fleet_add_go	建立 QR 碼
 fleet_add_send	傳送連結
-ch_title	訊息
-ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
-ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
-ch_no_msgs	還沒有訊息。說句載入史冊的話吧。
-ch_input	訊息
-ch_send	傳送
-ch_secret	極機密
-ch_covered	極機密。點一下閱讀。
-ch_burn	閱後即焚
-ch_burn_0	永不
-ch_burn_10	10 秒
-ch_burn_60	1 分鐘
-ch_burn_3600	1 小時
-ch_burn_86400	1 天
-ch_day_7	7 天
-ch_day_14	14 天
-ch_day_30	30 天
-ch_day_90	90 天
-ch_day_365	1 年
-ch_waiting	等待中
-ch_sent	已傳送
-ch_failed	未送達
-ch_read	已讀
-ch_group_new	新增群組
-ch_group_name	群組名稱
-ch_group_edit	編輯群組
-ch_group_left	你已不在此群組中。
-ch_group_owner	只有建立群組的裝置，或與其共用相同設定的裝置，才能更改群組。
-ch_delete_chat	刪除聊天
-ch_delete_chat_ask	要在此裝置上刪除這個聊天嗎？其他人的會保留。如果是群組，你會退出。
-ch_delete_msg	刪除訊息
-ch_delete_msg_ask	要刪除這則訊息嗎？如果是你傳的，其他裝置上也會消失。
-ch_copy	複製
-ch_you	你
-ch_gone	此裝置已取消配對。你仍可閱讀聊天內容。
-ch_no_rights	電腦不允許這支手機傳送訊息。
-ch_number	安全碼
-ch_number_hint	請在兩台裝置上核對這些數字。如果相同，就沒有人夾在中間。
-ch_number_same	號碼一致
-ch_unchecked	已加密，尚未核對號碼
-ch_checked	已加密並核對
-ch_key_new	%1$s 出示了新金鑰。重新安裝後屬正常，否則可疑。在你同意之前不會傳送任何內容。
-ch_key_accept	接受新金鑰
-ch_safe	受保護的內容
-ch_safe_1	每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。
-ch_safe_2	電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
-ch_safe_3	信件金鑰會定期更換並丟棄。今天被截獲的內容，幾週後即使有被偷的裝置也無法開啟。
-ch_safe_4	不受保護的情況：已解鎖或中毒的裝置、螢幕截圖、在你背後偷看的人。在核對安全碼之前，首個金鑰只是憑信任接受。未來的量子電腦也許能開啟被截獲的信件。
-ch_safe_5	沒有外部專家審查過這個訊息功能。真正的核密碼請繼續使用紅色電話。
-ch_off_pc	電腦上的訊息功能已關閉。
-ch_missing	電腦未提供訊息功能。需要 2.5.8 或更新的版本、加密連線，並在設定中開啟訊息功能。
-ch_note_one	新訊息
-ch_note_from	來自 %1$s 的新訊息
-ch_note_many	新訊息：%1$s 則
-ch_wipe	銷毀所有訊息
-ch_wipe_ask	要刪除此裝置上的所有訊息嗎？無法復原，間諜也不行。
-ch_earlier	更早的訊息
-chat_note	新訊息通知
-chat_note_off	無
-chat_note_some	僅提示有訊息
-chat_note_name	誰傳的
-chat_note_full	也顯示內容
-chat_receipts	向他人顯示已讀
-chat_secret	遮住新訊息（極機密）
-chat_burn	新訊息閱後即焚
-chat_key_days	信件金鑰更換間隔
-chat_keep_days	此裝置上的訊息保留
-ch_sync	所有裝置使用相同設定
-ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。每台裝置會詢問你一次是否加入。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 2.9.7 版本。
-ch_sync_ask	「%1$s」希望所有裝置使用相同設定。要讓此裝置加入嗎？這裡的設定可能會改變，但外觀不會。
-ch_sync_yes	加入
-ch_sync_no	不用了
-ch_sync_in	已加入
-ch_sync_wait	等待你在該裝置上確認
-ch_sync_out	未加入
-ch_sync_invite	詢問
-chat_sync_what	共用的訊息設定
-chat_sync_more	共用的其他設定
-ch_sync_more	除了訊息功能，其他設定現在也可以在所有裝置上保持一致，例如更新日誌和更新的設定。如果其他裝置已在共用，這裡會採用它的設定。
-ch_sync_more_yes	包含其他設定
-ch_sync_need	此功能透過訊息功能運作。請開啟一台已啟用訊息功能的電腦。
-ch_sync_groups	可從任一裝置更改群組
-ch_sync_sent	更改會傳送到建立該群組的「%1$s」，送達後即生效。
-ch_safe_6	使用相同設定時，已加入的裝置會互相告知設定，並像每則訊息一樣加密封存。未在裝置本身上同意，任何裝置都不會加入。但已加入的裝置也能更改其他裝置的設定，例如何時刪除舊訊息。
-ch_day_1	1 天
-ch_shut	鑰匙圈暫時沒有交出你聊天的金鑰。請解鎖 iPhone 並重新開啟應用程式。沒有遺失任何內容。
-chat_shots	禁止對聊天截圖
-chat_shade	在 App 切換器中遮住聊天
-net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
-net_state_offline	已斷網 %s，遊戲繼續執行。
-net_good	電腦斷過網，但一切正常
-net_good_sub	遊戲甚至都沒察覺。
-net_partly	電腦斷過網，Steam 漏掉了一些
-net_partly_sub	Steam 眨了下眼，應用程式沒有。
-net_unsure	電腦斷過網，Steam 沒有給出答覆
-net_unsure_sub	有些內容無法核對。
-net_off_for	離線 %s
-net_li_games	繼續執行的遊戲：%s
-net_li_time_ok	遊戲時間已送達 Steam
-net_li_time_wait	Steam 尚未更新時間的遊戲：%s
-net_li_time_missing	未送達的遊戲時間（分鐘）：%s
-net_li_time_unsure	無法核對時間的遊戲：%s
-net_li_time_short	時間太短，無法測量遊戲時間
-net_li_time_nokey	未核對遊戲時間：沒有 Steam Web API 金鑰
-net_li_ach_ok	已送達的成就：%s
-net_li_ach_wait	仍在途中的成就：%s
-net_li_ach_missing	未送達的成就：%s
-net_li_ach_unsure	無法核對的成就：%s
-net_li_catch_up	應用程式會補上缺少的部分
-net_li_free	Free Packages 已等待並繼續
-net_close	知道了
-net_checking	電腦斷過網，正在與 Steam 核對…
-net_title	網路中斷
-net_group	網路和 IP 位址
-net_read	標為已讀
-net_hist	以往的中斷
-net_hist_none	還沒有中斷記錄。
-net_hist_count	中斷次數
-net_hist_total	離線總時長
-net_hist_long	最長一次
-net_hist_off	電腦目前不做記錄。開關在電腦程式設定的「快取」中。
-net_hist_all	全部顯示
-net_res_good	全部送達
-net_res_partly	有部分缺失
-net_res_unsure	無法核對
-net_res_checking	仍在核對
-net_ip_title	IP 位址
-net_ip_pc	電腦
-net_ip_phone	這支手機
-net_ip_wifi	Wi-Fi
-net_ip_lan	網路線
-net_ip_home	家用網路
-net_ip_mobile	行動網路
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	其他介面卡
-net_ip_public	在網際網路上
-net_ip_hint	「在網際網路上」是網站看到的位址。使用 VPN 時，它屬於 VPN 伺服器，而不是自己的線路。其他位址只在自己的網路內有效。點一下即可複製位址。
-net_ip_none	找不到
-net_ip_copied	位址已複製
-net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
-net_ip_share	在電腦上顯示這支手機的位址
-net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
 d_places	接下來的名次
 d_place_up	▲ %1$s（自 %2$s 起）
 d_place_down	▼ %1$s（自 %2$s 起）
@@ -1061,6 +918,154 @@ wi_buttons	按鈕不必打開 App 就能使用。小工具只能停止成就；�
 wi_every_hint	小工具會自己詢問你的電腦，每 30 分鐘一次，也可自行選擇。確切時刻由 iOS 決定。App 開啟時會把數字傳給它。
 wi_ready	就緒
 wi_unsure	可能空白
+ch_title	訊息
+ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
+ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
+ch_no_msgs	還沒有訊息。說句載入史冊的話吧。
+ch_input	訊息
+ch_send	傳送
+ch_secret	極機密
+ch_covered	極機密。點一下閱讀。
+ch_burn	閱後即焚
+ch_burn_0	永不
+ch_burn_10	10 秒
+ch_burn_60	1 分鐘
+ch_burn_3600	1 小時
+ch_burn_86400	1 天
+ch_day_7	7 天
+ch_day_14	14 天
+ch_day_30	30 天
+ch_day_90	90 天
+ch_day_365	1 年
+ch_waiting	等待中
+ch_sent	已傳送
+ch_failed	未送達
+ch_read	已讀
+ch_group_new	新增群組
+ch_group_name	群組名稱
+ch_group_edit	編輯群組
+ch_group_left	你已不在此群組中。
+ch_group_owner	只有建立群組的裝置，或與其共用相同設定的裝置，才能更改群組。
+ch_delete_chat	刪除聊天
+ch_delete_chat_ask	要在此裝置上刪除這個聊天嗎？其他人的會保留。如果是群組，你會退出。
+ch_delete_msg	刪除訊息
+ch_delete_msg_ask	要刪除這則訊息嗎？如果是你傳的，其他裝置上也會消失。
+ch_copy	複製
+ch_you	你
+ch_gone	此裝置已取消配對。你仍可閱讀聊天內容。
+ch_no_rights	電腦不允許這支手機傳送訊息。
+ch_number	安全碼
+ch_number_hint	請在兩台裝置上核對這些數字。如果相同，就沒有人夾在中間。
+ch_number_same	號碼一致
+ch_unchecked	已加密，尚未核對號碼
+ch_checked	已加密並核對
+ch_key_new	%1$s 出示了新金鑰。重新安裝後屬正常，否則可疑。在你同意之前不會傳送任何內容。
+ch_key_accept	接受新金鑰
+ch_safe	受保護的內容
+ch_safe_1	每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。
+ch_safe_2	電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
+ch_safe_3	信件金鑰會定期更換並丟棄。今天被截獲的內容，幾週後即使有被偷的裝置也無法開啟。
+ch_safe_4	不受保護的情況：已解鎖或中毒的裝置、螢幕截圖、在你背後偷看的人。在核對安全碼之前，首個金鑰只是憑信任接受。未來的量子電腦也許能開啟被截獲的信件。
+ch_safe_5	沒有外部專家審查過這個訊息功能。真正的核密碼請繼續使用紅色電話。
+ch_off_pc	電腦上的訊息功能已關閉。
+ch_missing	電腦未提供訊息功能。需要 2.5.8 或更新的版本、加密連線，並在設定中開啟訊息功能。
+ch_note_one	新訊息
+ch_note_from	來自 %1$s 的新訊息
+ch_note_many	新訊息：%1$s 則
+ch_wipe	銷毀所有訊息
+ch_wipe_ask	要刪除此裝置上的所有訊息嗎？無法復原，間諜也不行。
+ch_earlier	更早的訊息
+chat_note	新訊息通知
+chat_note_off	無
+chat_note_some	僅提示有訊息
+chat_note_name	誰傳的
+chat_note_full	也顯示內容
+chat_receipts	向他人顯示已讀
+chat_secret	遮住新訊息（極機密）
+chat_burn	新訊息閱後即焚
+chat_key_days	信件金鑰更換間隔
+chat_keep_days	此裝置上的訊息保留
+ch_sync	所有裝置使用相同設定
+ch_sync_hint	在這裡更改設定，其他裝置也會跟著更改：包括訊息功能以及你在下面選擇的所有內容。外觀、顏色、登入資訊和資料夾始終由每台裝置自己保留。你的電腦與其手機之間預設開啟（建議）；其他裝置會詢問你一次。一開始以你開啟此功能的裝置的設定為準。所有裝置都需要 2.9.7 版本。
+ch_sync_ask	「%1$s」希望所有裝置使用相同設定。要讓此裝置加入嗎？這裡的設定可能會改變，但外觀不會。
+ch_sync_new	這支手機現在與你的電腦使用相同設定。外觀和顏色保持不變。
+ch_sync_ok	好，保持
+ch_sync_undo	復原並退出
+chat_sync_pick	選擇共用內容
+chat_sync_pick_sub	並查看哪些裝置已加入
+ch_sync_yes	加入
+ch_sync_no	不用了
+ch_sync_in	已加入
+ch_sync_wait	等待你在該裝置上確認
+ch_sync_out	未加入
+ch_sync_invite	詢問
+chat_sync_what	共用的訊息設定
+chat_sync_more	共用的其他設定
+ch_sync_more	除了訊息功能，其他設定現在也可以在所有裝置上保持一致，例如更新日誌和更新的設定。如果其他裝置已在共用，這裡會採用它的設定。
+ch_sync_more_yes	包含其他設定
+ch_sync_need	此功能透過訊息功能運作。請開啟一台已啟用訊息功能的電腦。
+ch_sync_groups	可從任一裝置更改群組
+ch_sync_sent	更改會傳送到建立該群組的「%1$s」，送達後即生效。
+ch_safe_6	使用相同設定時，已加入的裝置會互相告知設定，並像每則訊息一樣加密封存。未在裝置本身上同意，任何裝置都不會加入。但已加入的裝置也能更改其他裝置的設定，例如何時刪除舊訊息。
+ch_day_1	1 天
+ch_shut	鑰匙圈暫時沒有交出你聊天的金鑰。請解鎖 iPhone 並重新開啟應用程式。沒有遺失任何內容。
+chat_shots	禁止對聊天截圖
+chat_shade	在 App 切換器中遮住聊天
+net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
+net_state_offline	已斷網 %s，遊戲繼續執行。
+net_good	電腦斷過網，但一切正常
+net_good_sub	遊戲甚至都沒察覺。
+net_partly	電腦斷過網，Steam 漏掉了一些
+net_partly_sub	Steam 眨了下眼，應用程式沒有。
+net_unsure	電腦斷過網，Steam 沒有給出答覆
+net_unsure_sub	有些內容無法核對。
+net_off_for	離線 %s
+net_li_games	繼續執行的遊戲：%s
+net_li_time_ok	遊戲時間已送達 Steam
+net_li_time_wait	Steam 尚未更新時間的遊戲：%s
+net_li_time_missing	未送達的遊戲時間（分鐘）：%s
+net_li_time_unsure	無法核對時間的遊戲：%s
+net_li_time_short	時間太短，無法測量遊戲時間
+net_li_time_nokey	未核對遊戲時間：沒有 Steam Web API 金鑰
+net_li_ach_ok	已送達的成就：%s
+net_li_ach_wait	仍在途中的成就：%s
+net_li_ach_missing	未送達的成就：%s
+net_li_ach_unsure	無法核對的成就：%s
+net_li_catch_up	應用程式會補上缺少的部分
+net_li_free	Free Packages 已等待並繼續
+net_close	知道了
+net_checking	電腦斷過網，正在與 Steam 核對…
+net_title	網路中斷
+net_group	網路和 IP 位址
+net_read	標為已讀
+net_hist	以往的中斷
+net_hist_none	還沒有中斷記錄。
+net_hist_count	中斷次數
+net_hist_total	離線總時長
+net_hist_long	最長一次
+net_hist_off	電腦目前不做記錄。開關在電腦程式設定的「快取」中。
+net_hist_all	全部顯示
+net_res_good	全部送達
+net_res_partly	有部分缺失
+net_res_unsure	無法核對
+net_res_checking	仍在核對
+net_ip_title	IP 位址
+net_ip_pc	電腦
+net_ip_phone	這支手機
+net_ip_wifi	Wi-Fi
+net_ip_lan	網路線
+net_ip_home	家用網路
+net_ip_mobile	行動網路
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	其他介面卡
+net_ip_public	在網際網路上
+net_ip_hint	「在網際網路上」是網站看到的位址。使用 VPN 時，它屬於 VPN 伺服器，而不是自己的線路。其他位址只在自己的網路內有效。點一下即可複製位址。
+net_ip_none	找不到
+net_ip_copied	位址已複製
+net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
+net_ip_share	在電腦上顯示這支手機的位址
+net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

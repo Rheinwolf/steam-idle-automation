@@ -81,6 +81,11 @@ class FieldListTest(unittest.TestCase):
         self.assertEqual(len(text.splitlines()), len(schedule.MODES))
 
 
+def look_zoom():
+    from steam_idle.qt_ui import designs
+    return list(designs.UI_ZOOM)
+
+
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")
 class SettingsPageTest(unittest.TestCase):
     @classmethod
@@ -117,6 +122,16 @@ class SettingsPageTest(unittest.TestCase):
             if time.monotonic() >= end or (until and until()):
                 return
             time.sleep(0.005)
+
+    def test_the_design_page_follows_the_phone(self):
+        """v3.1.5: a phone may manage the look of the PC, and the open page shows it."""
+        look = self.win.look
+        for key, _control, _put in look._shows:
+            self.assertTrue(hasattr(self.s, key), key)
+        self.s.qt_ui_zoom, self.s.qt_list_zoom = 125, 110
+        look.sync()
+        self.assertEqual((look.ui_zoom.currentIndex(), look.list_zoom.value()), (look_zoom().index(125), 110))
+        self.assertEqual((self.s.qt_ui_zoom, self.s.qt_list_zoom), (125, 110))
 
     def engine_jobs(self) -> bool:
         """The engine's thread does not run here: do what the window asked for."""

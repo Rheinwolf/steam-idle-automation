@@ -669,6 +669,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_relay_admin` | an | Admin-Handys dürfen auch unterwegs Handys verwalten |
 | `remote_control_login` | an | Handys mit „Steuern“ dürfen sich auch bei Steam anmelden |
 | `remote_control_settings` (2.9.8) | an | Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy. |
+| `remote_sync_phones` (3.1.5) | an | Gekoppelte Handys, die Einstellungen ändern dürfen, teilen die Einstellungen dieses PCs |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |

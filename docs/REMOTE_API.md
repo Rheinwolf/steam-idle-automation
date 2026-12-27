@@ -569,6 +569,12 @@ whether this phone may change them. That takes the right `control` while `remote
   `secret` (only `set: true/false`, never the value) and `note` (`text`, `warn`). Show an unknown kind, but do not let it be changed.
 - `lock`: why it cannot be changed from here, `pc`, `admin`, `look` or `long`; empty when it can. `on: false`: another setting makes it do nothing.
 
+**Buttons and the rest of a page** (3.1.5): an app that knows them adds `parts=1` (in a `POST`: `"parts": true`). Then a page also holds
+`{"kind": "action", "key": "net:net_check", "name", "lock"}`, a button, and `{"kind": "pc", "name", "text"}`, what of it exists only on the PC.
+The menu then lists pages without a single option too, and `rest` is always `false`. `POST /settings {"action": "net:net_check", "lang"}` presses
+the button and answers with the page and a `message`; `404 unknown` for anything that is not offered, and the same rights as for a change.
+Keys, sign-ins, deleting and exporting are never buttons here. The page `look` is the design of the PC; it can be managed, but it is never shared.
+
 **Change one:** `POST /settings {"key", "value", "lang"}` answers with the page as it is now, sometimes with a `message`. If the
 PC wants to be sure first, it answers `{"ok": true, "ask": "question"}` and nothing has changed: ask the person, then send the same with `"sure": true`.
 Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` and `no_settings` (403), `unknown` (404), `only_pc` and `busy` (409).
@@ -634,6 +640,9 @@ letter is sealed like a message. Two more kinds of content, both with the time `
   Starting or joining a circle with 2.9.7 is a yes to everything.
 - A device that lacks something or has an older value gets the full state, but only once per state: 2.9.5 drops names with an underscore and would
   otherwise be told for ever. What counts is the newest `w` here at the time it was last told.
+- **On from the start** (3.1.5): the PC invites its paired phones by itself while `remote_sync_phones` is on, but only those that may change its
+  settings. A phone says yes to its own PC (`pc`) by itself if nobody there ever said no. It keeps what was set before, shows one notice, and
+  *undo* leaves the circle and puts the old values back. Phones never do this with each other, an older app asks as before, and the letters are the same.
 - **The later change wins** by (`w`, `v`), so all of them arrive at the same result in any order. An own change gets the time
   `max(now, old + 1)`.
 - `since` is when the circle began. Where two circles meet, the values of the older one apply; whoever is new adds only values the circle does not have yet.

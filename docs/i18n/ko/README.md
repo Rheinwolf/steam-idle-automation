@@ -506,6 +506,7 @@ steam-idle serve playtime
 | 3.1.2 | 내 플레이 시간을 Steam 친구들과 비교 | ✅ |
 | 3.1.3 | iPhone: 위젯이 Android를 따라잡았습니다 | ✅ |
 | 3.1.4 | Android와 iPhone 앱이 같은 수준으로 | ✅ |
+| 3.1.5 | 휴대폰 설정을 새로 정리, 처음부터 어디서나 똑같이 | ✅ |
 
 ## 커뮤니티
 

@@ -196,12 +196,12 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         confirmButton = { TextButton({ forget = false; m.forget(pc.id) }) { Text(t("remove"), color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton({ forget = false }) { Text(t("cancel")) } },
     )
+    val told = syncNews(m)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
         if (st != null && m.can("set_playtime_slots")) item {
             Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
         }
-        if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
-        else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }
+        if (told) item { SyncNews(m) }
         item { Notify(m, pc) }
         st?.me?.let { me ->
             item {
@@ -235,6 +235,10 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item { Rows { row(t("forget_pc"), icon = R.drawable.ic_delete, warn = true, end = 0) { forget = true } } }
+        // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+        item { SyncHere(m, open) }
+        if (m.has("settings")) item { Rows { row(t("pcset_title"), t("pcset_sub"), R.drawable.ic_tune) { open(Page.Options) } } }
+        else if (m.ping != null && pc.encrypted && !pc.demo) item { Rows(t("pcset_title")) { note(t("pcset_old")) } }
     }
 }
 

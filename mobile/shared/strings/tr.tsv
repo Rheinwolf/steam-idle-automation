@@ -670,26 +670,6 @@ tw_fixed_wait	Steam bekleniyor
 tw_unknown	Kontrol edilemiyor, Steam sayı vermiyor: %s
 tw_wait_hint	Steam geç ve sıçramalı bildirir. Bu yüzden alarm ancak %s boyunca yeni dakika gelmezse çalar.
 tw_check	Şimdi kontrol et
-pcset_title	Program ayarları
-pcset_sub	Bilgisayardaki programın ayarlarını buradan değiştir
-pcset_search	Ayarlarda ara
-pcset_none	Ayar bulunamadı.
-pcset_only_pc	Yalnızca bilgisayarda değişir
-pcset_only_admin	Bunu yalnızca yönetici telefonları değiştirebilir
-pcset_look	Bu telefon burada yalnızca bakabilir. Hakları bilgisayarda veya bir yönetici telefonundan ayarlanır.
-pcset_hidden	Yalnızca yönetici telefonlarına açık sayfalar: %1$s
-pcset_rest	Bu sayfanın tabloları, oturum açma alanları ve düğmeleri şimdilik yalnızca bilgisayarda.
-pcset_long	Telefon için çok uzun, bilgisayarda değiştir
-pcset_set	Kayıtlı
-pcset_unset	Boş
-pcset_default	Önerilen: %1$s
-pcset_back	Önerileni kullan
-pcset_more	Gelişmiş
-pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
-pcset_range	%1$s ile %2$s arası
-pcset_save	Kaydet
-pcset_sure	Değiştir
-pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 vo_title	Sesli komut
 vo_say	Bilgisayarın ne yapacağını söyle
 vo_examples	Örneğin
@@ -738,6 +718,26 @@ in_voice_say	Komut
 in_voice_ask	Bilgisayar ne yapsın?
 in_voice_no	“%1$s” anlaşılamadı.
 say_voice	%1$s için komut
+pcset_title	Tüm bilgisayar ayarları
+pcset_sub	Bilgisayardaki programın ayarlarını buradan değiştir
+pcset_search	Ayarlarda ara
+pcset_none	Ayar bulunamadı.
+pcset_only_pc	Yalnızca bilgisayarda değişir
+pcset_only_admin	Bunu yalnızca yönetici telefonları değiştirebilir
+pcset_look	Bu telefon burada yalnızca bakabilir. Hakları bilgisayarda veya bir yönetici telefonundan ayarlanır.
+pcset_hidden	Yalnızca yönetici telefonlarına açık sayfalar: %1$s
+pcset_rest	Bu sayfanın tabloları, oturum açma alanları ve düğmeleri şimdilik yalnızca bilgisayarda.
+pcset_long	Telefon için çok uzun, bilgisayarda değiştir
+pcset_set	Kayıtlı
+pcset_unset	Boş
+pcset_default	Önerilen: %1$s
+pcset_back	Önerileni kullan
+pcset_more	Gelişmiş
+pcset_old	Bunun için bilgisayarda 2.9.8 veya daha yeni sürüm gerekir.
+pcset_range	%1$s ile %2$s arası
+pcset_save	Kaydet
+pcset_sure	Değiştir
+pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici
@@ -770,149 +770,6 @@ fleet_add_minutes	Geçerlilik (dakika)
 fleet_add_count	İçeri aldığı telefon sayısı
 fleet_add_go	QR kodu oluştur
 fleet_add_send	Bağlantıyı gönder
-ch_title	Mesajlaşma
-ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
-ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
-ch_no_msgs	Henüz bir şey yok. Tarihî bir söz söyleyin.
-ch_input	Mesaj
-ch_send	Gönder
-ch_secret	Çok gizli
-ch_covered	Çok gizli. Okumak için dokunun.
-ch_burn	Kendini imha
-ch_burn_0	Asla
-ch_burn_10	10 saniye
-ch_burn_60	1 dakika
-ch_burn_3600	1 saat
-ch_burn_86400	1 gün
-ch_day_7	7 gün
-ch_day_14	14 gün
-ch_day_30	30 gün
-ch_day_90	90 gün
-ch_day_365	1 yıl
-ch_waiting	Bekliyor
-ch_sent	Gönderildi
-ch_failed	Teslim edilmedi
-ch_read	Okundu
-ch_group_new	Yeni grup
-ch_group_name	Grup adı
-ch_group_edit	Grubu düzenle
-ch_group_left	Artık bu grupta değilsiniz.
-ch_group_owner	Grubu yalnızca onu oluşturan cihaz veya onunla aynı ayarları paylaşan bir cihaz değiştirebilir.
-ch_delete_chat	Sohbeti sil
-ch_delete_chat_ask	Bu sohbet bu cihazdan silinsin mi? Diğerlerinde kalır. Bir gruptan böylece çıkarsınız.
-ch_delete_msg	Mesajı sil
-ch_delete_msg_ask	Bu mesaj silinsin mi? Sizin mesajınızsa diğerlerinden de silinir.
-ch_copy	Kopyala
-ch_you	Siz
-ch_gone	Bu cihaz artık eşleştirilmiş değil. Sohbeti hâlâ okuyabilirsiniz.
-ch_no_rights	PC bu telefonun yazmasına izin vermiyor.
-ch_number	Güvenlik numarası
-ch_number_hint	Bu rakamları iki cihazda karşılaştırın. Aynıysa arada kimse yoktur.
-ch_number_same	Numaralar aynı
-ch_unchecked	Şifreli, numara henüz karşılaştırılmadı
-ch_checked	Şifreli ve karşılaştırıldı
-ch_key_new	%1$s yeni bir anahtar gösteriyor. Yeniden kurulumdan sonra normal, aksi hâlde şüpheli. Siz onaylayana kadar hiçbir şey gönderilmez.
-ch_key_accept	Yeni anahtarı kabul et
-ch_safe	Neler korunuyor
-ch_safe_1	Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
-ch_safe_2	PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
-ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
-ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
-ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
-ch_off_pc	Mesajlaşma PC'de kapalı.
-ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
-ch_note_one	Yeni mesaj
-ch_note_from	Yeni mesaj: %1$s
-ch_note_many	Yeni mesajlar: %1$s
-ch_wipe	Tüm mesajları yok et
-ch_wipe_ask	Bu cihazdaki tüm mesajlar silinsin mi? Geri dönüş yok, casuslar için bile.
-ch_earlier	Önceki mesajlar
-chat_note	Yeni mesaj bildirimi
-chat_note_off	Yok
-chat_note_some	Yalnızca geldiği
-chat_note_name	Kimin yazdığı
-chat_note_full	Metin de
-chat_receipts	Okuduklarımı diğerlerine göster
-chat_secret	Yeni mesajları ört (çok gizli)
-chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
-chat_key_days	Yeni mektup anahtarı
-chat_keep_days	Bu cihazdaki mesajları silme süresi
-ch_sync	Tüm cihazlarda aynı ayarlar
-ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Her cihaz katılıp katılmayacağını size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.7 sürümü gerekir.
-ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir, tasarım değişmez.
-ch_sync_yes	Katıl
-ch_sync_no	Hayır, teşekkürler
-ch_sync_in	Katılıyor
-ch_sync_wait	O cihazda onayınızı bekliyor
-ch_sync_out	Katılmıyor
-ch_sync_invite	Sor
-chat_sync_what	Mesajlaşmadan paylaşılanlar
-chat_sync_more	Diğer ayarlardan paylaşılanlar
-ch_sync_more	Mesajlaşmanın yanında artık diğer ayarlar da her yerde aynı olabilir, örneğin değişiklik günlüğü ve güncelleme ayarları. Başka bir cihaz bunları zaten paylaşıyorsa burada onun ayarları geçerli olur.
-ch_sync_more_yes	Diğer ayarları da kat
-ch_sync_need	Bu, mesajlaşma üzerinden çalışır. Mesajlaşması açık olan bir bilgisayarı açın.
-ch_sync_groups	Grupları her cihazdan değiştir
-ch_sync_sent	Değişiklik, grubun oluşturulduğu “%1$s” cihazına gider ve oraya ulaşınca geçerli olur.
-ch_safe_6	Tüm cihazlarda aynı ayarlar kullanıldığında katılan cihazlar ayarlarını birbirine, her mesaj gibi mühürlü olarak bildirir. Cihazın kendisinde onay verilmeden hiçbiri katılmaz. Katılan bir cihaz diğerlerinin ayarlarını da değiştirebilir, örneğin eski mesajların ne zaman silineceğini.
-ch_day_1	1 gün
-ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
-chat_shots	Sohbetlerin ekran görüntüsü alınamaz
-chat_shade	Uygulama değiştiricide sohbetleri gizle
-net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
-net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
-net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
-net_good_sub	Oyunlar fark etmedi bile.
-net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
-net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
-net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
-net_unsure_sub	Her şey denetlenemedi.
-net_off_for	%s çevrimdışı
-net_li_games	Çalışmayı sürdüren oyun: %s
-net_li_time_ok	Oyun süresi Steam'e ulaştı
-net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
-net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
-net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
-net_li_time_short	Oyun süresini ölçmek için çok kısa
-net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
-net_li_ach_ok	Ulaşan başarım: %s
-net_li_ach_wait	Yoldaki başarım: %s
-net_li_ach_missing	Ulaşmayan başarım: %s
-net_li_ach_unsure	Denetlenemeyen başarım: %s
-net_li_catch_up	Uygulama eksikleri telafi ediyor
-net_li_free	Free Packages bekledi, devam ediyor
-net_close	Tamam
-net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
-net_title	İnternet kesintisi
-net_group	İnternet ve IP adresleri
-net_read	Okundu olarak işaretle
-net_hist	Geçmiş kesintiler
-net_hist_none	Henüz kayıtlı kesinti yok.
-net_hist_count	Kesintiler
-net_hist_total	Toplam çevrimdışı
-net_hist_long	En uzunu
-net_hist_off	PC şu anda hiçbir şey kaydetmiyor. Anahtar, PC programının ayarlarında Önbellek bölümündedir.
-net_hist_all	Tümünü göster
-net_res_good	her şey ulaştı
-net_res_partly	bir şeyler eksikti
-net_res_unsure	denetlenemedi
-net_res_checking	hâlâ karşılaştırılıyor
-net_ip_title	IP adresleri
-net_ip_pc	PC
-net_ip_phone	Bu telefon
-net_ip_wifi	Wi-Fi
-net_ip_lan	Ağ kablosu
-net_ip_home	Ev ağı
-net_ip_mobile	Mobil veri
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Diğer bağdaştırıcı
-net_ip_public	İnternette
-net_ip_hint	"İnternette", web sitelerinin gördüğü adrestir. VPN ile bu adres kendi bağlantınıza değil VPN sunucusuna aittir. Diğer adresler yalnızca kendi ağınızda geçerlidir. Dokununca adres kopyalanır.
-net_ip_none	bulunamadı
-net_ip_copied	Adres kopyalandı
-net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
-net_ip_share	Bu telefonun adreslerini PC'de göster
-net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
 d_places	Sıradaki yerler
 d_place_up	▲ %1$s (%2$s tarihinden beri)
 d_place_down	▼ %1$s (%2$s tarihinden beri)
@@ -1061,6 +918,154 @@ wi_buttons	Düğmeler uygulamayı açmadan çalışır. Widget başarımları ya
 wi_every_hint	Widget bilgisayarınıza kendisi sorar, 30 dakikada bir ya da seçtiğiniz gibi. Tam anı iOS belirler. Uygulama açıkken sayılarını ona iletir.
 wi_ready	Hazır
 wi_unsure	Boş kalabilir
+ch_title	Mesajlaşma
+ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
+ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
+ch_no_msgs	Henüz bir şey yok. Tarihî bir söz söyleyin.
+ch_input	Mesaj
+ch_send	Gönder
+ch_secret	Çok gizli
+ch_covered	Çok gizli. Okumak için dokunun.
+ch_burn	Kendini imha
+ch_burn_0	Asla
+ch_burn_10	10 saniye
+ch_burn_60	1 dakika
+ch_burn_3600	1 saat
+ch_burn_86400	1 gün
+ch_day_7	7 gün
+ch_day_14	14 gün
+ch_day_30	30 gün
+ch_day_90	90 gün
+ch_day_365	1 yıl
+ch_waiting	Bekliyor
+ch_sent	Gönderildi
+ch_failed	Teslim edilmedi
+ch_read	Okundu
+ch_group_new	Yeni grup
+ch_group_name	Grup adı
+ch_group_edit	Grubu düzenle
+ch_group_left	Artık bu grupta değilsiniz.
+ch_group_owner	Grubu yalnızca onu oluşturan cihaz veya onunla aynı ayarları paylaşan bir cihaz değiştirebilir.
+ch_delete_chat	Sohbeti sil
+ch_delete_chat_ask	Bu sohbet bu cihazdan silinsin mi? Diğerlerinde kalır. Bir gruptan böylece çıkarsınız.
+ch_delete_msg	Mesajı sil
+ch_delete_msg_ask	Bu mesaj silinsin mi? Sizin mesajınızsa diğerlerinden de silinir.
+ch_copy	Kopyala
+ch_you	Siz
+ch_gone	Bu cihaz artık eşleştirilmiş değil. Sohbeti hâlâ okuyabilirsiniz.
+ch_no_rights	PC bu telefonun yazmasına izin vermiyor.
+ch_number	Güvenlik numarası
+ch_number_hint	Bu rakamları iki cihazda karşılaştırın. Aynıysa arada kimse yoktur.
+ch_number_same	Numaralar aynı
+ch_unchecked	Şifreli, numara henüz karşılaştırılmadı
+ch_checked	Şifreli ve karşılaştırıldı
+ch_key_new	%1$s yeni bir anahtar gösteriyor. Yeniden kurulumdan sonra normal, aksi hâlde şüpheli. Siz onaylayana kadar hiçbir şey gönderilmez.
+ch_key_accept	Yeni anahtarı kabul et
+ch_safe	Neler korunuyor
+ch_safe_1	Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
+ch_safe_2	PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
+ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
+ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+ch_off_pc	Mesajlaşma PC'de kapalı.
+ch_missing	PC mesajlaşmayı sunmuyor. 2.5.8 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
+ch_note_one	Yeni mesaj
+ch_note_from	Yeni mesaj: %1$s
+ch_note_many	Yeni mesajlar: %1$s
+ch_wipe	Tüm mesajları yok et
+ch_wipe_ask	Bu cihazdaki tüm mesajlar silinsin mi? Geri dönüş yok, casuslar için bile.
+ch_earlier	Önceki mesajlar
+chat_note	Yeni mesaj bildirimi
+chat_note_off	Yok
+chat_note_some	Yalnızca geldiği
+chat_note_name	Kimin yazdığı
+chat_note_full	Metin de
+chat_receipts	Okuduklarımı diğerlerine göster
+chat_secret	Yeni mesajları ört (çok gizli)
+chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
+chat_key_days	Yeni mektup anahtarı
+chat_keep_days	Bu cihazdaki mesajları silme süresi
+ch_sync	Tüm cihazlarda aynı ayarlar
+ch_sync_hint	Burada bir ayarı değiştirdiğinizde diğerlerinde de değişir: mesajlaşmada ve aşağıda seçtiğiniz her şeyde. Tasarım, renkler, oturumlar ve klasörler her zaman her cihazın kendisinde kalır. Bilgisayarınız ile telefonları arasında bu baştan açıktır (önerilir); diğer her cihaz size bir kez sorar. Başlangıçta bunu açtığınız cihazın ayarları geçerlidir. Her yerde 2.9.7 sürümü gerekir.
+ch_sync_ask	“%1$s” tüm cihazlarda aynı ayarları istiyor. Bu cihazla katılmak ister misiniz? Buradaki ayarlar değişebilir, tasarım değişmez.
+ch_sync_new	Bu telefon artık bilgisayarınızla aynı ayarlara sahip. Tasarım ve renkler burada olduğu gibi kalır.
+ch_sync_ok	Tamam, böyle kalsın
+ch_sync_undo	Geri al ve ayrıl
+chat_sync_pick	Nelerin paylaşılacağını seç
+chat_sync_pick_sub	Ve hangi cihazların katıldığını gör
+ch_sync_yes	Katıl
+ch_sync_no	Hayır, teşekkürler
+ch_sync_in	Katılıyor
+ch_sync_wait	O cihazda onayınızı bekliyor
+ch_sync_out	Katılmıyor
+ch_sync_invite	Sor
+chat_sync_what	Mesajlaşmadan paylaşılanlar
+chat_sync_more	Diğer ayarlardan paylaşılanlar
+ch_sync_more	Mesajlaşmanın yanında artık diğer ayarlar da her yerde aynı olabilir, örneğin değişiklik günlüğü ve güncelleme ayarları. Başka bir cihaz bunları zaten paylaşıyorsa burada onun ayarları geçerli olur.
+ch_sync_more_yes	Diğer ayarları da kat
+ch_sync_need	Bu, mesajlaşma üzerinden çalışır. Mesajlaşması açık olan bir bilgisayarı açın.
+ch_sync_groups	Grupları her cihazdan değiştir
+ch_sync_sent	Değişiklik, grubun oluşturulduğu “%1$s” cihazına gider ve oraya ulaşınca geçerli olur.
+ch_safe_6	Tüm cihazlarda aynı ayarlar kullanıldığında katılan cihazlar ayarlarını birbirine, her mesaj gibi mühürlü olarak bildirir. Cihazın kendisinde onay verilmeden hiçbiri katılmaz. Katılan bir cihaz diğerlerinin ayarlarını da değiştirebilir, örneğin eski mesajların ne zaman silineceğini.
+ch_day_1	1 gün
+ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
+chat_shots	Sohbetlerin ekran görüntüsü alınamaz
+chat_shade	Uygulama değiştiricide sohbetleri gizle
+net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
+net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
+net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
+net_good_sub	Oyunlar fark etmedi bile.
+net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
+net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
+net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
+net_unsure_sub	Her şey denetlenemedi.
+net_off_for	%s çevrimdışı
+net_li_games	Çalışmayı sürdüren oyun: %s
+net_li_time_ok	Oyun süresi Steam'e ulaştı
+net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
+net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
+net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
+net_li_time_short	Oyun süresini ölçmek için çok kısa
+net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
+net_li_ach_ok	Ulaşan başarım: %s
+net_li_ach_wait	Yoldaki başarım: %s
+net_li_ach_missing	Ulaşmayan başarım: %s
+net_li_ach_unsure	Denetlenemeyen başarım: %s
+net_li_catch_up	Uygulama eksikleri telafi ediyor
+net_li_free	Free Packages bekledi, devam ediyor
+net_close	Tamam
+net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
+net_title	İnternet kesintisi
+net_group	İnternet ve IP adresleri
+net_read	Okundu olarak işaretle
+net_hist	Geçmiş kesintiler
+net_hist_none	Henüz kayıtlı kesinti yok.
+net_hist_count	Kesintiler
+net_hist_total	Toplam çevrimdışı
+net_hist_long	En uzunu
+net_hist_off	PC şu anda hiçbir şey kaydetmiyor. Anahtar, PC programının ayarlarında Önbellek bölümündedir.
+net_hist_all	Tümünü göster
+net_res_good	her şey ulaştı
+net_res_partly	bir şeyler eksikti
+net_res_unsure	denetlenemedi
+net_res_checking	hâlâ karşılaştırılıyor
+net_ip_title	IP adresleri
+net_ip_pc	PC
+net_ip_phone	Bu telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Ağ kablosu
+net_ip_home	Ev ağı
+net_ip_mobile	Mobil veri
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Diğer bağdaştırıcı
+net_ip_public	İnternette
+net_ip_hint	"İnternette", web sitelerinin gördüğü adrestir. VPN ile bu adres kendi bağlantınıza değil VPN sunucusuna aittir. Diğer adresler yalnızca kendi ağınızda geçerlidir. Dokununca adres kopyalanır.
+net_ip_none	bulunamadı
+net_ip_copied	Adres kopyalandı
+net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
+net_ip_share	Bu telefonun adreslerini PC'de göster
+net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

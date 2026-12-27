@@ -670,26 +670,6 @@ tw_fixed_wait	Steam 대기 중
 tw_unknown	확인 불가, Steam이 숫자를 제공하지 않음: %s
 tw_wait_hint	Steam은 늦게 한꺼번에 보고합니다. 그래서 %s 동안 새로운 분이 없을 때만 알립니다.
 tw_check	지금 확인
-pcset_title	프로그램 설정
-pcset_sub	PC 프로그램의 설정을 여기서 변경
-pcset_search	설정 검색
-pcset_none	설정을 찾을 수 없습니다.
-pcset_only_pc	PC에서만 변경 가능
-pcset_only_admin	관리자 휴대폰만 바꿀 수 있음
-pcset_look	이 휴대폰은 여기서 보기만 할 수 있습니다. 권한은 PC나 관리자 휴대폰에서 정합니다.
-pcset_hidden	관리자 휴대폰 전용 페이지: %1$s
-pcset_rest	이 페이지의 표, 로그인, 버튼은 아직 PC에만 있습니다.
-pcset_long	휴대폰에는 너무 깁니다. PC에서 바꾸세요
-pcset_set	저장됨
-pcset_unset	비어 있음
-pcset_default	권장: %1$s
-pcset_back	권장값 사용
-pcset_more	고급
-pcset_old	PC에 버전 2.9.8 이상이 필요합니다.
-pcset_range	%1$s~%2$s
-pcset_save	저장
-pcset_sure	변경
-pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
 vo_title	음성 명령
 vo_say	PC가 할 일을 말하세요
 vo_examples	예시
@@ -738,6 +718,26 @@ in_voice_say	명령
 in_voice_ask	PC가 무엇을 할까요?
 in_voice_no	“%1$s”을(를) 이해하지 못했습니다.
 say_voice	%1$s 명령
+pcset_title	모든 PC 설정
+pcset_sub	PC 프로그램의 설정을 여기서 변경
+pcset_search	설정 검색
+pcset_none	설정을 찾을 수 없습니다.
+pcset_only_pc	PC에서만 변경 가능
+pcset_only_admin	관리자 휴대폰만 바꿀 수 있음
+pcset_look	이 휴대폰은 여기서 보기만 할 수 있습니다. 권한은 PC나 관리자 휴대폰에서 정합니다.
+pcset_hidden	관리자 휴대폰 전용 페이지: %1$s
+pcset_rest	이 페이지의 표, 로그인, 버튼은 아직 PC에만 있습니다.
+pcset_long	휴대폰에는 너무 깁니다. PC에서 바꾸세요
+pcset_set	저장됨
+pcset_unset	비어 있음
+pcset_default	권장: %1$s
+pcset_back	권장값 사용
+pcset_more	고급
+pcset_old	PC에 버전 2.9.8 이상이 필요합니다.
+pcset_range	%1$s~%2$s
+pcset_save	저장
+pcset_sure	변경
+pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자
@@ -770,149 +770,6 @@ fleet_add_minutes	유효 시간(분)
 fleet_add_count	들여보낼 휴대폰 수
 fleet_add_go	QR 코드 만들기
 fleet_add_send	링크 보내기
-ch_title	메신저
-ch_hint	PC와 휴대폰 사이에서 일대일이나 그룹으로 주고받습니다. 아무도 필요 없지만 그래도 있습니다.
-ch_empty	아직 상대가 없습니다. 휴대폰을 페어링하고 거기서 메신저를 한 번 여세요.
-ch_no_msgs	아직 아무것도 없습니다. 역사에 남을 한마디를 해 보세요.
-ch_input	메시지
-ch_send	보내기
-ch_secret	일급비밀
-ch_covered	일급비밀. 눌러서 읽기.
-ch_burn	자동 삭제
-ch_burn_0	안 함
-ch_burn_10	10초
-ch_burn_60	1분
-ch_burn_3600	1시간
-ch_burn_86400	1일
-ch_day_7	7일
-ch_day_14	14일
-ch_day_30	30일
-ch_day_90	90일
-ch_day_365	1년
-ch_waiting	대기 중
-ch_sent	보냄
-ch_failed	전달 안 됨
-ch_read	읽음
-ch_group_new	새 그룹
-ch_group_name	그룹 이름
-ch_group_edit	그룹 편집
-ch_group_left	더 이상 이 그룹에 없습니다.
-ch_group_owner	그룹을 만든 기기나 그 기기와 같은 설정을 공유하는 기기만 그룹을 바꿀 수 있습니다.
-ch_delete_chat	채팅 삭제
-ch_delete_chat_ask	이 기기에서 이 채팅을 삭제할까요? 상대방 것은 남습니다. 그룹이면 나가게 됩니다.
-ch_delete_msg	메시지 삭제
-ch_delete_msg_ask	이 메시지를 삭제할까요? 내가 쓴 것은 상대방에게서도 사라집니다.
-ch_copy	복사
-ch_you	나
-ch_gone	이 기기는 더 이상 페어링되어 있지 않습니다. 채팅은 읽을 수 있습니다.
-ch_no_rights	PC가 이 휴대폰의 쓰기를 허용하지 않습니다.
-ch_number	안전 번호
-ch_number_hint	두 기기에서 이 숫자를 비교하세요. 같으면 중간에 아무도 없습니다.
-ch_number_same	번호가 같습니다
-ch_unchecked	암호화됨, 번호는 아직 비교 안 함
-ch_checked	암호화 및 비교 완료
-ch_key_new	%1$s의 키가 새로 바뀌었습니다. 재설치 후라면 정상이고, 아니면 의심스럽습니다. 동의하기 전에는 아무것도 보내지 않습니다.
-ch_key_accept	새 키 수락
-ch_safe	보호되는 것
-ch_safe_1	모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다.
-ch_safe_2	PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
-ch_safe_3	편지 키는 정기적으로 바뀌고 버려집니다. 오늘 누군가 가로챈 것은 몇 주 뒤에는 훔친 기기로도 열 수 없습니다.
-ch_safe_4	보호되지 않는 것: 잠금이 풀렸거나 감염된 기기, 스크린샷, 어깨너머로 보는 사람. 안전 번호를 비교하기 전까지 첫 키는 믿고 받아들인 것입니다. 미래의 양자 컴퓨터는 기록된 편지를 열 수도 있습니다.
-ch_safe_5	외부 전문가가 이 메신저를 검증한 적은 없습니다. 진짜 핵 코드는 계속 빨간 전화기를 쓰세요.
-ch_off_pc	PC에서 메신저가 꺼져 있습니다.
-ch_missing	PC가 메신저를 제공하지 않습니다. 2.5.8 이상 버전, 암호화된 연결, 설정에서 켜진 메신저가 필요합니다.
-ch_note_one	새 메시지
-ch_note_from	%1$s의 새 메시지
-ch_note_many	새 메시지: %1$s개
-ch_wipe	모든 메시지 파기
-ch_wipe_ask	이 기기의 모든 메시지를 삭제할까요? 스파이라도 되돌릴 수 없습니다.
-ch_earlier	이전 메시지
-chat_note	새 메시지 알림
-chat_note_off	없음
-chat_note_some	왔다는 사실만
-chat_note_name	보낸 사람
-chat_note_full	내용까지
-chat_receipts	읽음 표시 보내기
-chat_secret	새 메시지 가리기(일급비밀)
-chat_burn	새 메시지는 읽은 뒤 자동 삭제
-chat_key_days	편지 키 교체 간격
-chat_keep_days	이 기기의 메시지 삭제 시점
-ch_sync	모든 기기에서 같은 설정 사용
-ch_sync_hint	여기서 설정을 바꾸면 다른 기기에서도 바뀝니다. 메신저와 아래에서 고른 모든 설정에 적용됩니다. 디자인, 색상, 로그인, 폴더는 항상 기기마다 따로 유지됩니다. 각 기기는 참여해도 되는지 한 번만 묻습니다. 처음에는 이 기능을 켠 기기의 설정이 적용됩니다. 모든 기기에 2.9.7 버전이 필요합니다.
-ch_sync_ask	“%1$s”에서 모든 기기의 설정을 같게 하려고 합니다. 이 기기도 참여할까요? 여기의 설정이 바뀔 수 있지만 디자인은 그대로입니다.
-ch_sync_yes	참여
-ch_sync_no	아니요
-ch_sync_in	참여 중
-ch_sync_wait	해당 기기에서 확인을 기다리는 중
-ch_sync_out	참여하지 않음
-ch_sync_invite	물어보기
-chat_sync_what	메신저에서 공유하는 설정
-chat_sync_more	그 밖의 설정에서 공유하는 항목
-ch_sync_more	메신저뿐 아니라 변경 내역이나 업데이트 같은 그 밖의 설정도 이제 모든 기기에서 같게 할 수 있습니다. 다른 기기가 이미 공유하고 있으면 그 설정이 여기에 적용됩니다.
-ch_sync_more_yes	그 밖의 설정도 포함
-ch_sync_need	이 기능은 메신저를 통해 작동합니다. 메신저가 켜진 PC를 여세요.
-ch_sync_groups	모든 기기에서 그룹 변경
-ch_sync_sent	변경 내용은 그룹을 만든 “%1$s”(으)로 전송되며, 도착하는 대로 적용됩니다.
-ch_safe_6	같은 설정을 쓰면 참여한 기기끼리 설정을 서로 알려 주며, 모든 메시지처럼 봉인됩니다. 그 기기에서 직접 동의하지 않으면 어떤 기기도 참여하지 않습니다. 다만 참여한 기기는 오래된 메시지를 언제 지울지처럼 다른 기기의 설정도 바꿀 수 있습니다.
-ch_day_1	1일
-ch_shut	키체인이 지금 채팅의 키를 내주지 않습니다. iPhone의 잠금을 풀고 앱을 다시 여세요. 잃어버린 것은 없습니다.
-chat_shots	채팅 스크린샷 금지
-chat_shade	앱 전환 화면에서 채팅 가리기
-net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
-net_state_offline	%s째 인터넷 없음. 게임은 계속 실행됩니다.
-net_good	PC가 오프라인이었지만 문제없습니다
-net_good_sub	게임은 눈치채지도 못했습니다.
-net_partly	PC가 오프라인인 동안 Steam이 일부를 놓쳤습니다
-net_partly_sub	Steam은 한눈을 팔았지만 앱은 아니었습니다.
-net_unsure	PC가 오프라인이었고 Steam은 답이 없습니다
-net_unsure_sub	모두 확인하지는 못했습니다.
-net_off_for	오프라인 %s
-net_li_games	계속 실행된 게임: %s
-net_li_time_ok	플레이 시간이 Steam에 도착했습니다
-net_li_time_wait	Steam이 아직 반영하지 않은 게임: %s
-net_li_time_missing	도착하지 않은 플레이 시간(분): %s
-net_li_time_unsure	플레이 시간을 확인할 수 없는 게임: %s
-net_li_time_short	너무 짧아 플레이 시간을 잴 수 없습니다
-net_li_time_nokey	플레이 시간 미확인: Steam Web API 키 없음
-net_li_ach_ok	도착한 도전 과제: %s
-net_li_ach_wait	아직 도착 중인 도전 과제: %s
-net_li_ach_missing	도착하지 않은 도전 과제: %s
-net_li_ach_unsure	확인할 수 없는 도전 과제: %s
-net_li_catch_up	빠진 부분은 앱이 채웁니다
-net_li_free	Free Packages가 기다렸다가 계속합니다
-net_close	확인
-net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
-net_title	인터넷 끊김
-net_group	인터넷과 IP 주소
-net_read	읽음으로 표시
-net_hist	지난 끊김 기록
-net_hist_none	아직 기록된 끊김이 없습니다.
-net_hist_count	끊김 횟수
-net_hist_total	총 오프라인 시간
-net_hist_long	가장 긴 끊김
-net_hist_off	PC가 지금은 아무것도 기록하지 않습니다. 스위치는 PC 프로그램 설정의 캐시에 있습니다.
-net_hist_all	모두 보기
-net_res_good	모두 도착
-net_res_partly	일부 누락
-net_res_unsure	확인 불가
-net_res_checking	비교 중
-net_ip_title	IP 주소
-net_ip_pc	PC
-net_ip_phone	이 휴대폰
-net_ip_wifi	Wi-Fi
-net_ip_lan	유선 네트워크
-net_ip_home	홈 네트워크
-net_ip_mobile	모바일 데이터
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	기타 어댑터
-net_ip_public	인터넷에서
-net_ip_hint	'인터넷에서'는 웹사이트가 보는 주소입니다. VPN을 쓰면 내 회선이 아니라 VPN 서버의 주소입니다. 다른 주소는 내 네트워크 안에서만 유효합니다. 누르면 주소가 복사됩니다.
-net_ip_none	찾을 수 없음
-net_ip_copied	주소를 복사했습니다
-net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
-net_ip_share	이 휴대폰의 주소를 PC에 표시
-net_old_pc	이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.
 d_places	다음 순위
 d_place_up	▲ %1$s (%2$s부터)
 d_place_down	▼ %1$s (%2$s부터)
@@ -1061,6 +918,154 @@ wi_buttons	버튼은 앱을 열지 않아도 작동합니다. 위젯은 도전 �
 wi_every_hint	위젯이 직접 PC에 물어봅니다. 30분마다 또는 원하는 간격으로 묻고, 정확한 시점은 iOS가 정합니다. 앱이 열려 있으면 앱이 숫자를 전달합니다.
 wi_ready	준비됨
 wi_unsure	비어 있을 수 있음
+ch_title	메신저
+ch_hint	PC와 휴대폰 사이에서 일대일이나 그룹으로 주고받습니다. 아무도 필요 없지만 그래도 있습니다.
+ch_empty	아직 상대가 없습니다. 휴대폰을 페어링하고 거기서 메신저를 한 번 여세요.
+ch_no_msgs	아직 아무것도 없습니다. 역사에 남을 한마디를 해 보세요.
+ch_input	메시지
+ch_send	보내기
+ch_secret	일급비밀
+ch_covered	일급비밀. 눌러서 읽기.
+ch_burn	자동 삭제
+ch_burn_0	안 함
+ch_burn_10	10초
+ch_burn_60	1분
+ch_burn_3600	1시간
+ch_burn_86400	1일
+ch_day_7	7일
+ch_day_14	14일
+ch_day_30	30일
+ch_day_90	90일
+ch_day_365	1년
+ch_waiting	대기 중
+ch_sent	보냄
+ch_failed	전달 안 됨
+ch_read	읽음
+ch_group_new	새 그룹
+ch_group_name	그룹 이름
+ch_group_edit	그룹 편집
+ch_group_left	더 이상 이 그룹에 없습니다.
+ch_group_owner	그룹을 만든 기기나 그 기기와 같은 설정을 공유하는 기기만 그룹을 바꿀 수 있습니다.
+ch_delete_chat	채팅 삭제
+ch_delete_chat_ask	이 기기에서 이 채팅을 삭제할까요? 상대방 것은 남습니다. 그룹이면 나가게 됩니다.
+ch_delete_msg	메시지 삭제
+ch_delete_msg_ask	이 메시지를 삭제할까요? 내가 쓴 것은 상대방에게서도 사라집니다.
+ch_copy	복사
+ch_you	나
+ch_gone	이 기기는 더 이상 페어링되어 있지 않습니다. 채팅은 읽을 수 있습니다.
+ch_no_rights	PC가 이 휴대폰의 쓰기를 허용하지 않습니다.
+ch_number	안전 번호
+ch_number_hint	두 기기에서 이 숫자를 비교하세요. 같으면 중간에 아무도 없습니다.
+ch_number_same	번호가 같습니다
+ch_unchecked	암호화됨, 번호는 아직 비교 안 함
+ch_checked	암호화 및 비교 완료
+ch_key_new	%1$s의 키가 새로 바뀌었습니다. 재설치 후라면 정상이고, 아니면 의심스럽습니다. 동의하기 전에는 아무것도 보내지 않습니다.
+ch_key_accept	새 키 수락
+ch_safe	보호되는 것
+ch_safe_1	모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다.
+ch_safe_2	PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
+ch_safe_3	편지 키는 정기적으로 바뀌고 버려집니다. 오늘 누군가 가로챈 것은 몇 주 뒤에는 훔친 기기로도 열 수 없습니다.
+ch_safe_4	보호되지 않는 것: 잠금이 풀렸거나 감염된 기기, 스크린샷, 어깨너머로 보는 사람. 안전 번호를 비교하기 전까지 첫 키는 믿고 받아들인 것입니다. 미래의 양자 컴퓨터는 기록된 편지를 열 수도 있습니다.
+ch_safe_5	외부 전문가가 이 메신저를 검증한 적은 없습니다. 진짜 핵 코드는 계속 빨간 전화기를 쓰세요.
+ch_off_pc	PC에서 메신저가 꺼져 있습니다.
+ch_missing	PC가 메신저를 제공하지 않습니다. 2.5.8 이상 버전, 암호화된 연결, 설정에서 켜진 메신저가 필요합니다.
+ch_note_one	새 메시지
+ch_note_from	%1$s의 새 메시지
+ch_note_many	새 메시지: %1$s개
+ch_wipe	모든 메시지 파기
+ch_wipe_ask	이 기기의 모든 메시지를 삭제할까요? 스파이라도 되돌릴 수 없습니다.
+ch_earlier	이전 메시지
+chat_note	새 메시지 알림
+chat_note_off	없음
+chat_note_some	왔다는 사실만
+chat_note_name	보낸 사람
+chat_note_full	내용까지
+chat_receipts	읽음 표시 보내기
+chat_secret	새 메시지 가리기(일급비밀)
+chat_burn	새 메시지는 읽은 뒤 자동 삭제
+chat_key_days	편지 키 교체 간격
+chat_keep_days	이 기기의 메시지 삭제 시점
+ch_sync	모든 기기에서 같은 설정 사용
+ch_sync_hint	여기서 설정을 바꾸면 다른 기기에서도 바뀝니다. 메신저와 아래에서 고른 모든 설정에 적용됩니다. 디자인, 색상, 로그인, 폴더는 항상 기기마다 따로 유지됩니다. PC와 그 휴대폰 사이에서는 처음부터 켜져 있습니다(권장). 다른 기기는 한 번 묻습니다. 처음에는 이 기능을 켠 기기의 설정이 적용됩니다. 모든 기기에 2.9.7 버전이 필요합니다.
+ch_sync_ask	“%1$s”에서 모든 기기의 설정을 같게 하려고 합니다. 이 기기도 참여할까요? 여기의 설정이 바뀔 수 있지만 디자인은 그대로입니다.
+ch_sync_new	이 휴대폰은 이제 PC와 같은 설정을 사용합니다. 디자인과 색상은 그대로입니다.
+ch_sync_ok	좋아요, 유지
+ch_sync_undo	되돌리고 나가기
+chat_sync_pick	공유할 항목 선택
+chat_sync_pick_sub	참여 중인 기기도 확인
+ch_sync_yes	참여
+ch_sync_no	아니요
+ch_sync_in	참여 중
+ch_sync_wait	해당 기기에서 확인을 기다리는 중
+ch_sync_out	참여하지 않음
+ch_sync_invite	물어보기
+chat_sync_what	메신저에서 공유하는 설정
+chat_sync_more	그 밖의 설정에서 공유하는 항목
+ch_sync_more	메신저뿐 아니라 변경 내역이나 업데이트 같은 그 밖의 설정도 이제 모든 기기에서 같게 할 수 있습니다. 다른 기기가 이미 공유하고 있으면 그 설정이 여기에 적용됩니다.
+ch_sync_more_yes	그 밖의 설정도 포함
+ch_sync_need	이 기능은 메신저를 통해 작동합니다. 메신저가 켜진 PC를 여세요.
+ch_sync_groups	모든 기기에서 그룹 변경
+ch_sync_sent	변경 내용은 그룹을 만든 “%1$s”(으)로 전송되며, 도착하는 대로 적용됩니다.
+ch_safe_6	같은 설정을 쓰면 참여한 기기끼리 설정을 서로 알려 주며, 모든 메시지처럼 봉인됩니다. 그 기기에서 직접 동의하지 않으면 어떤 기기도 참여하지 않습니다. 다만 참여한 기기는 오래된 메시지를 언제 지울지처럼 다른 기기의 설정도 바꿀 수 있습니다.
+ch_day_1	1일
+ch_shut	키체인이 지금 채팅의 키를 내주지 않습니다. iPhone의 잠금을 풀고 앱을 다시 여세요. 잃어버린 것은 없습니다.
+chat_shots	채팅 스크린샷 금지
+chat_shade	앱 전환 화면에서 채팅 가리기
+net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
+net_state_offline	%s째 인터넷 없음. 게임은 계속 실행됩니다.
+net_good	PC가 오프라인이었지만 문제없습니다
+net_good_sub	게임은 눈치채지도 못했습니다.
+net_partly	PC가 오프라인인 동안 Steam이 일부를 놓쳤습니다
+net_partly_sub	Steam은 한눈을 팔았지만 앱은 아니었습니다.
+net_unsure	PC가 오프라인이었고 Steam은 답이 없습니다
+net_unsure_sub	모두 확인하지는 못했습니다.
+net_off_for	오프라인 %s
+net_li_games	계속 실행된 게임: %s
+net_li_time_ok	플레이 시간이 Steam에 도착했습니다
+net_li_time_wait	Steam이 아직 반영하지 않은 게임: %s
+net_li_time_missing	도착하지 않은 플레이 시간(분): %s
+net_li_time_unsure	플레이 시간을 확인할 수 없는 게임: %s
+net_li_time_short	너무 짧아 플레이 시간을 잴 수 없습니다
+net_li_time_nokey	플레이 시간 미확인: Steam Web API 키 없음
+net_li_ach_ok	도착한 도전 과제: %s
+net_li_ach_wait	아직 도착 중인 도전 과제: %s
+net_li_ach_missing	도착하지 않은 도전 과제: %s
+net_li_ach_unsure	확인할 수 없는 도전 과제: %s
+net_li_catch_up	빠진 부분은 앱이 채웁니다
+net_li_free	Free Packages가 기다렸다가 계속합니다
+net_close	확인
+net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
+net_title	인터넷 끊김
+net_group	인터넷과 IP 주소
+net_read	읽음으로 표시
+net_hist	지난 끊김 기록
+net_hist_none	아직 기록된 끊김이 없습니다.
+net_hist_count	끊김 횟수
+net_hist_total	총 오프라인 시간
+net_hist_long	가장 긴 끊김
+net_hist_off	PC가 지금은 아무것도 기록하지 않습니다. 스위치는 PC 프로그램 설정의 캐시에 있습니다.
+net_hist_all	모두 보기
+net_res_good	모두 도착
+net_res_partly	일부 누락
+net_res_unsure	확인 불가
+net_res_checking	비교 중
+net_ip_title	IP 주소
+net_ip_pc	PC
+net_ip_phone	이 휴대폰
+net_ip_wifi	Wi-Fi
+net_ip_lan	유선 네트워크
+net_ip_home	홈 네트워크
+net_ip_mobile	모바일 데이터
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	기타 어댑터
+net_ip_public	인터넷에서
+net_ip_hint	'인터넷에서'는 웹사이트가 보는 주소입니다. VPN을 쓰면 내 회선이 아니라 VPN 서버의 주소입니다. 다른 주소는 내 네트워크 안에서만 유효합니다. 누르면 주소가 복사됩니다.
+net_ip_none	찾을 수 없음
+net_ip_copied	주소를 복사했습니다
+net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
+net_ip_share	이 휴대폰의 주소를 PC에 표시
+net_old_pc	이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Neu – Handy-Einstellungen neu geordnet, ab Werk überall gleich
+- **Alle PC-Einstellungen an einem Ort:** Ganz unten auf der Seite des PCs in der Handy-App steht jetzt der Eintrag „Alle PC-Einstellungen“. Dort liegt auch die Design-Seite des PCs, und viele Knöpfe gehen ebenfalls von dort, zum Beispiel eine neue Prüfung oder eine Testnachricht. Was nur am PC geht, etwa Schlüssel eintragen, anmelden und löschen, steht dort mit Namen, statt einfach zu fehlen.
+- **Überall die gleichen Einstellungen, ab Werk an:** Direkt darüber wählst du, ob und was geteilt wird. Dein PC und seine Handys sind sich jetzt von selbst einig. Das Handy sagt es einmal, und ein Tipp macht es rückgängig und holt seine eigenen Einstellungen zurück. Wer früher Nein gesagt hat, bleibt in Ruhe.
+- **Neuer Schalter am PC:** „Handys mit synchronisieren“ in den Einstellungen der Handy-Fernbedienung, ab Werk an. Handys, die keine Einstellungen ändern dürfen, bleiben außen vor.
+- **Weiterhin nie geteilt:** Design, Farben und alles Geheime. Womit sich ein Handy selbst aussperren könnte, wird weiterhin nur am PC geändert.
+
 ## [3.1.4] – 2026-12-27
 
 ### Neu – Android- und iPhone-App auf demselben Stand

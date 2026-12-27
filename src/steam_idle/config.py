@@ -864,6 +864,7 @@ class Settings:
     remote_phones: str = ""               # the paired phones with their secrets (stored encrypted)
     remote_new_role: str = "control"      # what a newly paired phone may do, and the shared code: "read" | "control"
     remote_control_login: bool = True     # phones that may control may sign in to Steam as well; off = only admin phones
+    remote_sync_phones: bool = True  # v3.1.5: the paired phones have the same settings as this PC, see ``chat_sync``
     remote_control_settings: bool = True  # … and change the settings of this program (v2.9.8); off = only admin phones
     remote_read_log: bool = True          # phones that may only look see the log too
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too

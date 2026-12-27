@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /**
  * The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). One device starts, every other one is asked once, and from then
- * on a change on one of them reaches all of them. The same rules as `chat_sync.py` on the PC, described in
+ * on a change on one of them reaches all of them. Between a PC and its own phones it is on from the start (v3.1.5, [trustSync]). The same rules as `chat_sync.py` on the PC, described in
  * `docs/REMOTE_API.md`, "The same settings everywhere". Values are texts ("1", "60", "name"), because three languages
  * have to compare them in the same way; one that nobody here knows is kept and passed on.
  * Names with an underscore ("log_lines") are the settings beyond the messenger, see [Circle.wide].
@@ -46,10 +46,12 @@ data class Offer(val since: Long, val values: Map<String, Shared>, val members: 
 }
 
 /** [asks]: offers that wait for the user, with the key their device had. [mine]: what was set here the last time. [off]: when the user last said no. [skip]: these stay this phone's own.
- * [wide]: whether the settings beyond the messenger take part. Who said yes when there was only the messenger (v2.9.5) is asked once more. */
+ * [wide]: whether the settings beyond the messenger take part. Who said yes when there was only the messenger (v2.9.5) is asked once more.
+ * [was]: what had been set here before [trustSync] agreed, until the user has seen it. */
 data class Circle(
     val on: Boolean = false, val off: Long = 0, val since: Long = 0, val last: Long = 0, val pals: Map<String, Pal> = emptyMap(), val asks: Map<String, Pair<String, Offer>> = emptyMap(),
     val values: Map<String, Shared> = emptyMap(), val mine: Map<String, String> = emptyMap(), val skip: Set<String> = emptySet(), val groups: Boolean = true, val wide: Wide = Wide.Open,
+    val was: Map<String, String>? = null,
 ) {
     /** What has to be set here, because another device changed it. */
     val wanted get() = if (!on) emptyMap() else mine.keys.filterNot(::keeps).mapNotNull { k -> values[k]?.text?.takeIf { it != mine[k] }?.let { k to it } }.toMap()
@@ -68,6 +70,7 @@ data class Circle(
         .put("asks", JSONObject().also { j -> asks.forEach { (k, a) -> j.put(k, JSONObject().put("s", a.first).put("c", a.second.json())) } })
         .put("v", JSONObject(values.mapValues { it.value.text })).put("w", JSONObject(values.mapValues { it.value.at }))
         .put("mine", JSONObject(mine)).put("skip", JSONArray(skip.toList())).put("g", groups).put("wide", wide.ordinal)
+        .put("was", was?.let(::JSONObject)) // null: not there at all
 
     companion object {
         const val MAX_PALS = 32
@@ -76,12 +79,13 @@ data class Circle(
         const val GROUPS = "groups"
 
         fun of(j: JSONObject): Circle {
-            val pals = j.obj("pals"); val asks = j.obj("asks"); val v = j.obj("v"); val mine = j.obj("mine")
+            val pals = j.obj("pals"); val asks = j.obj("asks"); val v = j.obj("v"); val mine = j.obj("mine"); val was = j.optJSONObject("was")
             return Circle(
                 j.optBoolean("on"), j.optLong("off"), j.optLong("since"), j.optLong("last"), pals.keys().asSequence().associateWith { Pal.of(pals.obj(it)) },
                 asks.keys().asSequence().associateWith { asks.obj(it).let { a -> a.text("s") to Offer.of(a.obj("c")) } },
                 v.keys().asSequence().associateWith { Shared(v.text(it), j.obj("w").optLong(it)) }, mine.keys().asSequence().associateWith { mine.text(it) },
                 j.strings("skip").toSet(), j.optBoolean("g", true), Wide.entries.getOrElse(j.optInt("wide")) { Wide.Open },
+                was?.keys()?.asSequence()?.associateWith { was.text(it) },
             )
         }
     }
@@ -154,6 +158,16 @@ internal fun ChatState.joinSync(who: String, t: Long): ChatState {
         (if (c.on) c else c.copy(on = true, since = offer.since, last = t, values = emptyMap(), pals = emptyMap(), wide = Wide.Yes)).let { it.copy(pals = it.pals + (who to Pal(key))) }
     }.heard(who, offer, t).settled(t).circle { it.stamped(t).due() }
 }
+
+/** The yes to the own PC that nobody has to give. Not after a no, and it is kept what was set here. */
+internal fun ChatState.trustSync(who: String, t: Long): ChatState {
+    if (sync.on || sync.off != 0L || who !in asking) return this
+    val was = sync.mine
+    return joinSync(who, t).circle { it.copy(was = was) }
+}
+
+/** The user knows that [trustSync] agreed. */
+internal fun ChatState.seenSync() = circle { it.copy(was = null) }
 
 /** Whether the settings beyond the messenger take part as well. What the others have already counts here too. */
 internal fun ChatState.widenSync(yes: Boolean, t: Long) = circle {

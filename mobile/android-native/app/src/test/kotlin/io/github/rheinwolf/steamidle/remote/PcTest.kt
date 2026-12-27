@@ -332,6 +332,15 @@ class PcTest {
         assertFalse(kid.api.optionMenu().change)
         assertEquals("look", option("max_parallel", kid).lock)
         assertEquals(403, refuses<Refused> { kid.api.setOption("max_parallel", 3L, false) }.code)
+        // v3.1.5: buttons, and what stays on the PC
+        val net = all.areas.flatMap { it.second }.map { it.first }.first { g -> boss.api.optionPage(g).sections.flatMap { it.options }.any { it.key == "net:net_check" } }
+        val there = boss.api.optionPage(net).sections.flatMap { it.options }
+        assertTrue(there.single { it.key == "net:net_check" }.button)
+        assertTrue(there.filter { it.kind == "pc" }.all { it.name.isNotEmpty() && it.hint.isNotEmpty() })
+        val pressed = boss.api.pressOption("net:net_check")
+        assertTrue(pressed.message.isNotEmpty() && pressed.page!!.key == net)
+        assertEquals(403, refuses<Refused> { kid.api.pressOption("net:net_check") }.code)
+        assertEquals(404, refuses<Refused> { boss.api.pressOption("net:net_hist_clear") }.code)
         listOf(kid, boss).forEach { it.api.manage("leave") }
     }
 
@@ -380,13 +389,15 @@ class PcTest {
 
     @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
         val phone = joined("SIA_FAKE_PC_TLS")
-        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full")) }
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full", chatSyncWhat = Prefs.chatShared - "note")) } // the PC shares its own from the start (v3.1.5)
         val got = Collections.synchronizedList(ArrayList<Letter>())
         val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
         val job = launch(Dispatchers.IO) { line.run() }
         try {
             val chat = store.chat(phone.pc.id)
             withTimeout(15_000) { while (!chat.now.canWrite("pc")) delay(50) } // the service opens the messenger by itself
+            withTimeout(15_000) { while (line.ok != true || chat.now.out.isNotEmpty()) delay(50) }
+            delay(1000) // the settings have gone back and forth: otherwise the answer comes to the sync below, which does not ring
             assertTrue(chat.write("pc", "moo"))
             chat.sync(phone.api.post)
             withTimeout(15_000) { while (got.isEmpty()) delay(20) }

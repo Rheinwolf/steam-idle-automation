@@ -13,6 +13,7 @@ struct HomeView: View {
             VStack(spacing: d.spacing) {
                 ConnBanner(conn: model.conn, road: model.roadError)
                 if let st = model.status {
+                    if model.syncNews { SyncNews().padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                     if let net = st.net, let text = net.card(read: net.report.map { model.isRead($0) } ?? false) { NetCard(net: net, text: text) }
                     if let b = st.boom { BoomNews(boom: b) }
                     Hero(status: st)

@@ -294,6 +294,23 @@ final class AppModel {
         await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
     }
 
+    /// Presses a button of the PC's settings page (v3.1.5). What comes back is something for the person.
+    func pressOption(_ key: String) async -> String {
+        guard let pc = current else { return "" }
+        do {
+            let j = try await api(pc).pressOption(key)
+            guard openId == pc.id else { return "" }
+            if j["sections"] != nil { let page = OptionPage(j); optionPages[page.key] = page }
+            Haptics.success(prefs)
+            return J.s(j["message"])
+        } catch {
+            guard openId == pc.id else { return "" }
+            Haptics.error(prefs)
+            if case ApiError.signedOut = error { out() }
+            return Self.reason(error)
+        }
+    }
+
     /// Changes one setting on the PC. `ask` is a question that the PC wants answered first, `say` something for the person.
     func setOption(_ key: String, _ value: OptionValue, sure: Bool = false) async -> (ask: String, say: String) {
         guard let pc = current else { return ("", "") }
@@ -487,6 +504,20 @@ final class AppModel {
     func talk(_ work: (ChatClient) -> Void) {
         guard let chat else { return }
         work(chat)
+        Task { await syncChat() }
+    }
+
+    /// This phone took part by itself, and nobody has read that yet.
+    var syncNews: Bool { chatOn && chat?.state.circle.was != nil }
+
+    /// This phone goes its own way again, with what was set here before it took part by itself.
+    func undoSync() {
+        guard let chat else { return }
+        let was = chat.state.circle.was ?? [:]
+        chat.stopSync()
+        var p = prefs
+        for (name, text) in was { _ = p.take(name, text) }
+        setPrefs(p)
         Task { await syncChat() }
     }
 

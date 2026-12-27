@@ -670,26 +670,6 @@ tw_fixed_wait	wacht op Steam
 tw_unknown	Niet te controleren, Steam geeft geen getal: %s
 tw_wait_hint	Steam meldt laat en in sprongen. Daarom komt een alarm pas na %s zonder nieuwe minuut.
 tw_check	Nu controleren
-pcset_title	Instellingen van het programma
-pcset_sub	Wijzig hier de instellingen van het pc-programma
-pcset_search	Instellingen zoeken
-pcset_none	Geen instelling gevonden.
-pcset_only_pc	Alleen op de pc te wijzigen
-pcset_only_admin	Alleen beheerderstelefoons mogen dit wijzigen
-pcset_look	Deze telefoon mag hier alleen kijken. De rechten stel je in op de pc of met een beheerderstelefoon.
-pcset_hidden	Pagina's alleen voor beheerderstelefoons: %1$s
-pcset_rest	Tabellen, aanmeldingen en knoppen van deze pagina staan nog alleen op de pc.
-pcset_long	Te lang voor de telefoon, wijzig het op de pc
-pcset_set	Opgeslagen
-pcset_unset	Leeg
-pcset_default	Aanbevolen: %1$s
-pcset_back	Aanbeveling gebruiken
-pcset_more	Geavanceerd
-pcset_old	Hiervoor heeft de pc versie 2.9.8 of nieuwer nodig.
-pcset_range	Van %1$s tot %2$s
-pcset_save	Opslaan
-pcset_sure	Wijzigen
-pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
 vo_title	Spraakopdracht
 vo_say	Zeg wat de pc moet doen
 vo_examples	Bijvoorbeeld
@@ -738,6 +718,26 @@ in_voice_say	Opdracht
 in_voice_ask	Wat moet de pc doen?
 in_voice_no	‘%1$s’ heb ik niet begrepen.
 say_voice	Opdracht voor %1$s
+pcset_title	Alle pc-instellingen
+pcset_sub	Wijzig hier de instellingen van het pc-programma
+pcset_search	Instellingen zoeken
+pcset_none	Geen instelling gevonden.
+pcset_only_pc	Alleen op de pc te wijzigen
+pcset_only_admin	Alleen beheerderstelefoons mogen dit wijzigen
+pcset_look	Deze telefoon mag hier alleen kijken. De rechten stel je in op de pc of met een beheerderstelefoon.
+pcset_hidden	Pagina's alleen voor beheerderstelefoons: %1$s
+pcset_rest	Tabellen, aanmeldingen en knoppen van deze pagina staan nog alleen op de pc.
+pcset_long	Te lang voor de telefoon, wijzig het op de pc
+pcset_set	Opgeslagen
+pcset_unset	Leeg
+pcset_default	Aanbevolen: %1$s
+pcset_back	Aanbeveling gebruiken
+pcset_more	Geavanceerd
+pcset_old	Hiervoor heeft de pc versie 2.9.8 of nieuwer nodig.
+pcset_range	Van %1$s tot %2$s
+pcset_save	Opslaan
+pcset_sure	Wijzigen
+pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder
@@ -770,149 +770,6 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
-ch_title	Messenger
-ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
-ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
-ch_no_msgs	Nog niets. Zeg iets historisch.
-ch_input	Bericht
-ch_send	Versturen
-ch_secret	Topgeheim
-ch_covered	Topgeheim. Tik om te lezen.
-ch_burn	Zelfvernietiging
-ch_burn_0	Nooit
-ch_burn_10	10 seconden
-ch_burn_60	1 minuut
-ch_burn_3600	1 uur
-ch_burn_86400	1 dag
-ch_day_7	7 dagen
-ch_day_14	14 dagen
-ch_day_30	30 dagen
-ch_day_90	90 dagen
-ch_day_365	1 jaar
-ch_waiting	Wacht
-ch_sent	Verstuurd
-ch_failed	Niet bezorgd
-ch_read	Gelezen
-ch_group_new	Nieuwe groep
-ch_group_name	Naam van de groep
-ch_group_edit	Groep bewerken
-ch_group_left	Je zit niet meer in deze groep.
-ch_group_owner	Alleen het apparaat dat de groep maakte kan hem wijzigen, of een apparaat dat dezelfde instellingen ermee deelt.
-ch_delete_chat	Chat verwijderen
-ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
-ch_delete_msg	Bericht verwijderen
-ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
-ch_copy	Kopiëren
-ch_you	Jij
-ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
-ch_no_rights	De pc laat deze telefoon niet schrijven.
-ch_number	Veiligheidsnummer
-ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
-ch_number_same	De nummers zijn gelijk
-ch_unchecked	Versleuteld, nummer nog niet vergeleken
-ch_checked	Versleuteld en vergeleken
-ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
-ch_key_accept	Nieuwe sleutel accepteren
-ch_safe	Wat beschermd is
-ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
-ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
-ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
-ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
-ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
-ch_off_pc	De messenger staat uit op de pc.
-ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
-ch_note_one	Nieuw bericht
-ch_note_from	Nieuw bericht van %1$s
-ch_note_many	Nieuwe berichten: %1$s
-ch_wipe	Alle berichten vernietigen
-ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
-ch_earlier	Eerdere berichten
-chat_note	Melding bij nieuwe berichten
-chat_note_off	Geen
-chat_note_some	Alleen dat er een is
-chat_note_name	Wie schrijft
-chat_note_full	Ook de tekst
-chat_receipts	Anderen tonen wat ik heb gelezen
-chat_secret	Nieuwe berichten afdekken (topgeheim)
-chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
-chat_key_days	Nieuwe briefsleutel na
-chat_keep_days	Berichten op dit apparaat verwijderen na
-ch_sync	Dezelfde instellingen op alle apparaten
-ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Elk apparaat vraagt je één keer of het mag meedoen. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.7 nodig.
-ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
-ch_sync_yes	Meedoen
-ch_sync_no	Nee, bedankt
-ch_sync_in	Doet mee
-ch_sync_wait	Wacht op je ja op dat apparaat
-ch_sync_out	Doet niet mee
-ch_sync_invite	Vragen
-chat_sync_what	Gedeeld uit de messenger
-chat_sync_more	Gedeeld uit de overige instellingen
-ch_sync_more	Naast de messenger kunnen nu ook de overige instellingen overal gelijk zijn, bijvoorbeeld die voor het wijzigingslogboek en de updates. Deelt een ander apparaat ze al, dan gelden hier die instellingen.
-ch_sync_more_yes	Overige instellingen meenemen
-ch_sync_need	Dit loopt via de messenger. Open een pc waarop de messenger is ingeschakeld.
-ch_sync_groups	Groepen vanaf elk apparaat wijzigen
-ch_sync_sent	De wijziging gaat naar “%1$s”, waar de groep is gemaakt, en geldt zodra dat apparaat die heeft.
-ch_safe_6	Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
-ch_day_1	1 dag
-ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
-chat_shots	Geen schermafbeeldingen van chats
-chat_shade	Chats verbergen in de appkiezer
-net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
-net_state_offline	Al %s geen internet. De spellen draaien door.
-net_good	De pc was offline, maar alles is goed
-net_good_sub	De spellen hebben er niets van gemerkt.
-net_partly	De pc was offline en Steam heeft iets gemist
-net_partly_sub	Steam knipperde. De app niet.
-net_unsure	De pc was offline en Steam zwijgt erover
-net_unsure_sub	Niet alles kon worden gecontroleerd.
-net_off_for	%s offline
-net_li_games	Spellen die doordraaiden: %s
-net_li_time_ok	Speeltijd is bij Steam aangekomen
-net_li_time_wait	Speeltijd die Steam nog niet meldde, spellen: %s
-net_li_time_missing	Speeltijd die niet aankwam, minuten: %s
-net_li_time_unsure	Speeltijd niet te controleren, spellen: %s
-net_li_time_short	Te kort om de speeltijd na te meten
-net_li_time_nokey	Speeltijd niet gecontroleerd: geen Steam Web API-sleutel
-net_li_ach_ok	Prestaties aangekomen: %s
-net_li_ach_wait	Prestaties nog onderweg: %s
-net_li_ach_missing	Prestaties niet aangekomen: %s
-net_li_ach_unsure	Prestaties niet te controleren: %s
-net_li_catch_up	De app haalt in wat ontbreekt
-net_li_free	Free Packages wachtte en gaat verder
-net_close	Oké
-net_checking	De pc was offline. Vergelijken met Steam…
-net_title	Internetstoring
-net_group	Internet en IP-adressen
-net_read	Markeren als gelezen
-net_hist	Eerdere storingen
-net_hist_none	Nog geen storing opgeschreven.
-net_hist_count	Storingen
-net_hist_total	Samen offline
-net_hist_long	Langste storing
-net_hist_off	De pc schrijft nu niets op. De schakelaar staat in de instellingen van het pc-programma onder Cache.
-net_hist_all	Alles tonen
-net_res_good	alles aangekomen
-net_res_partly	er ontbrak iets
-net_res_unsure	niet te controleren
-net_res_checking	wordt nog vergeleken
-net_ip_title	IP-adressen
-net_ip_pc	Pc
-net_ip_phone	Deze telefoon
-net_ip_wifi	Wifi
-net_ip_lan	Netwerkkabel
-net_ip_home	Thuisnetwerk
-net_ip_mobile	Mobiel netwerk
-net_ip_vpn	VPN
-net_ip_tailscale	Tailscale
-net_ip_other	Andere adapter
-net_ip_public	Op het internet
-net_ip_hint	'Op het internet' is het adres dat websites zien. Met een VPN hoort het bij de VPN-server en niet bij de eigen aansluiting. De andere adressen gelden alleen in het eigen netwerk. Tikken kopieert een adres.
-net_ip_none	niet gevonden
-net_ip_copied	Adres gekopieerd
-net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
-net_ip_share	Adressen van deze telefoon op de pc tonen
-net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
 d_places	Volgende plaatsen
 d_place_up	▲ %1$s sinds %2$s
 d_place_down	▼ %1$s sinds %2$s
@@ -1061,6 +918,154 @@ wi_buttons	De knoppen werken zonder de app te openen. De widget kan prestaties a
 wi_every_hint	De widget vraagt je pc zelf, elke 30 minuten of zoals je kiest. Het precieze moment bepaalt iOS. Als de app open is, geeft die haar cijfers door.
 wi_ready	Klaar
 wi_unsure	Blijft misschien leeg
+ch_title	Messenger
+ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
+ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
+ch_no_msgs	Nog niets. Zeg iets historisch.
+ch_input	Bericht
+ch_send	Versturen
+ch_secret	Topgeheim
+ch_covered	Topgeheim. Tik om te lezen.
+ch_burn	Zelfvernietiging
+ch_burn_0	Nooit
+ch_burn_10	10 seconden
+ch_burn_60	1 minuut
+ch_burn_3600	1 uur
+ch_burn_86400	1 dag
+ch_day_7	7 dagen
+ch_day_14	14 dagen
+ch_day_30	30 dagen
+ch_day_90	90 dagen
+ch_day_365	1 jaar
+ch_waiting	Wacht
+ch_sent	Verstuurd
+ch_failed	Niet bezorgd
+ch_read	Gelezen
+ch_group_new	Nieuwe groep
+ch_group_name	Naam van de groep
+ch_group_edit	Groep bewerken
+ch_group_left	Je zit niet meer in deze groep.
+ch_group_owner	Alleen het apparaat dat de groep maakte kan hem wijzigen, of een apparaat dat dezelfde instellingen ermee deelt.
+ch_delete_chat	Chat verwijderen
+ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
+ch_delete_msg	Bericht verwijderen
+ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
+ch_copy	Kopiëren
+ch_you	Jij
+ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
+ch_no_rights	De pc laat deze telefoon niet schrijven.
+ch_number	Veiligheidsnummer
+ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
+ch_number_same	De nummers zijn gelijk
+ch_unchecked	Versleuteld, nummer nog niet vergeleken
+ch_checked	Versleuteld en vergeleken
+ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
+ch_key_accept	Nieuwe sleutel accepteren
+ch_safe	Wat beschermd is
+ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+ch_off_pc	De messenger staat uit op de pc.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 2.5.8 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_note_one	Nieuw bericht
+ch_note_from	Nieuw bericht van %1$s
+ch_note_many	Nieuwe berichten: %1$s
+ch_wipe	Alle berichten vernietigen
+ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
+ch_earlier	Eerdere berichten
+chat_note	Melding bij nieuwe berichten
+chat_note_off	Geen
+chat_note_some	Alleen dat er een is
+chat_note_name	Wie schrijft
+chat_note_full	Ook de tekst
+chat_receipts	Anderen tonen wat ik heb gelezen
+chat_secret	Nieuwe berichten afdekken (topgeheim)
+chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
+chat_key_days	Nieuwe briefsleutel na
+chat_keep_days	Berichten op dit apparaat verwijderen na
+ch_sync	Dezelfde instellingen op alle apparaten
+ch_sync_hint	Wijzig je hier een instelling, dan verandert die ook op de andere: in de messenger en bij alles wat je hieronder kiest. Ontwerp, kleuren, aanmeldingen en mappen blijven altijd bij elk apparaat zelf. Tussen je pc en zijn telefoons staat dit standaard aan (aanbevolen); elk ander apparaat vraagt het je één keer. In het begin gelden de instellingen van het apparaat waarop je dit inschakelt. Overal versie 2.9.7 nodig.
+ch_sync_ask	“%1$s” wil op alle apparaten dezelfde instellingen. Meedoen met dit apparaat? De instellingen hier kunnen veranderen, het ontwerp niet.
+ch_sync_new	Deze telefoon heeft nu dezelfde instellingen als je pc. Ontwerp en kleuren blijven hier zoals ze zijn.
+ch_sync_ok	Prima, zo laten
+ch_sync_undo	Ongedaan maken en stoppen
+chat_sync_pick	Kiezen wat wordt gedeeld
+chat_sync_pick_sub	En zien welke apparaten meedoen
+ch_sync_yes	Meedoen
+ch_sync_no	Nee, bedankt
+ch_sync_in	Doet mee
+ch_sync_wait	Wacht op je ja op dat apparaat
+ch_sync_out	Doet niet mee
+ch_sync_invite	Vragen
+chat_sync_what	Gedeeld uit de messenger
+chat_sync_more	Gedeeld uit de overige instellingen
+ch_sync_more	Naast de messenger kunnen nu ook de overige instellingen overal gelijk zijn, bijvoorbeeld die voor het wijzigingslogboek en de updates. Deelt een ander apparaat ze al, dan gelden hier die instellingen.
+ch_sync_more_yes	Overige instellingen meenemen
+ch_sync_need	Dit loopt via de messenger. Open een pc waarop de messenger is ingeschakeld.
+ch_sync_groups	Groepen vanaf elk apparaat wijzigen
+ch_sync_sent	De wijziging gaat naar “%1$s”, waar de groep is gemaakt, en geldt zodra dat apparaat die heeft.
+ch_safe_6	Bij dezelfde instellingen op alle apparaten geven de deelnemende apparaten hun instellingen aan elkaar door, verzegeld zoals elk bericht. Geen enkel apparaat doet mee zonder een ja op het apparaat zelf. Wie meedoet, kan ook voor de andere iets wijzigen, bijvoorbeeld wanneer oude berichten worden verwijderd.
+ch_day_1	1 dag
+ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
+chat_shots	Geen schermafbeeldingen van chats
+chat_shade	Chats verbergen in de appkiezer
+net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
+net_state_offline	Al %s geen internet. De spellen draaien door.
+net_good	De pc was offline, maar alles is goed
+net_good_sub	De spellen hebben er niets van gemerkt.
+net_partly	De pc was offline en Steam heeft iets gemist
+net_partly_sub	Steam knipperde. De app niet.
+net_unsure	De pc was offline en Steam zwijgt erover
+net_unsure_sub	Niet alles kon worden gecontroleerd.
+net_off_for	%s offline
+net_li_games	Spellen die doordraaiden: %s
+net_li_time_ok	Speeltijd is bij Steam aangekomen
+net_li_time_wait	Speeltijd die Steam nog niet meldde, spellen: %s
+net_li_time_missing	Speeltijd die niet aankwam, minuten: %s
+net_li_time_unsure	Speeltijd niet te controleren, spellen: %s
+net_li_time_short	Te kort om de speeltijd na te meten
+net_li_time_nokey	Speeltijd niet gecontroleerd: geen Steam Web API-sleutel
+net_li_ach_ok	Prestaties aangekomen: %s
+net_li_ach_wait	Prestaties nog onderweg: %s
+net_li_ach_missing	Prestaties niet aangekomen: %s
+net_li_ach_unsure	Prestaties niet te controleren: %s
+net_li_catch_up	De app haalt in wat ontbreekt
+net_li_free	Free Packages wachtte en gaat verder
+net_close	Oké
+net_checking	De pc was offline. Vergelijken met Steam…
+net_title	Internetstoring
+net_group	Internet en IP-adressen
+net_read	Markeren als gelezen
+net_hist	Eerdere storingen
+net_hist_none	Nog geen storing opgeschreven.
+net_hist_count	Storingen
+net_hist_total	Samen offline
+net_hist_long	Langste storing
+net_hist_off	De pc schrijft nu niets op. De schakelaar staat in de instellingen van het pc-programma onder Cache.
+net_hist_all	Alles tonen
+net_res_good	alles aangekomen
+net_res_partly	er ontbrak iets
+net_res_unsure	niet te controleren
+net_res_checking	wordt nog vergeleken
+net_ip_title	IP-adressen
+net_ip_pc	Pc
+net_ip_phone	Deze telefoon
+net_ip_wifi	Wifi
+net_ip_lan	Netwerkkabel
+net_ip_home	Thuisnetwerk
+net_ip_mobile	Mobiel netwerk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Andere adapter
+net_ip_public	Op het internet
+net_ip_hint	'Op het internet' is het adres dat websites zien. Met een VPN hoort het bij de VPN-server en niet bij de eigen aansluiting. De andere adressen gelden alleen in het eigen netwerk. Tikken kopieert een adres.
+net_ip_none	niet gevonden
+net_ip_copied	Adres gekopieerd
+net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
+net_ip_share	Adressen van deze telefoon op de pc tonen
+net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

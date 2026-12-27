@@ -175,6 +175,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
 - **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
 
+## Phone settings in a new order, the same everywhere from the start (3.1.5)
+
+- **All PC settings in one place:** at the very bottom of the PC's page in the phone app is now an entry “All PC settings”. It also holds the design page of the PC, and many buttons work from there too, for example a new check or a test message. What only works on the PC, such as entering keys, signing in and deleting, is listed there by name instead of simply missing.
+- **The same settings everywhere, on from the start:** right above it you choose whether and what is shared. Your PC and its phones now agree by themselves. The phone says so once, and one tap undoes it and brings its own settings back. Whoever said no before is left alone.
+- **New switch on the PC:** “Include phones in the sync” in the settings of the phone remote, on from the start. Phones that may not change settings are left out.
+- **Still never shared:** design, colours and everything secret. What a phone could lock itself out with is still changed on the PC only.
+
 ## Android and iPhone apps on the same footing (3.1.4)
 
 - **Android, without opening the app:** the live progress can be limited to playtime, achievements or free packages, stops everything with one button and shows a countdown to the next game that finishes. Holding the app icon offers status, playtime, free packages and stop.

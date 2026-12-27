@@ -90,6 +90,8 @@ data class ChatState(
 
     companion object {
         const val GROUP = "g:"
+        /** The program itself, among the devices that write. */
+        const val PC = "pc"
         fun fresh(now: Long) = ChatState(ChatLetters.newSeed(), listOf(LetterKey(ChatLetters.newSeed(), now)))
         fun of(j: JSONObject, now: Long): ChatState {
             val keys = j.list("keys").map { LetterKey(it.text("p"), it.optLong("t")) }
@@ -135,6 +137,8 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     @Volatile var receipts = true
     @Volatile var keyDays = 7
     @Volatile var keepDays = 0
+    /** Agree to the settings of the own PC without a question, see [trustSync]. */
+    @Volatile var trusts = false
 
     private val flow = MutableStateFlow(ChatState.of(state, clock()))
     val state: StateFlow<ChatState> get() = flow
@@ -246,6 +250,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
     fun stopSync() = user { it.stopSync(clock()) }
     fun joinSync(who: String) = user { it.joinSync(who, clock()) }
     fun refuseSync(who: String) = user { it.refuseSync(who, clock()) }
+    fun seenSync() = user { it.seenSync() }
     fun widenSync(yes: Boolean) = user { it.widenSync(yes, clock()) }
     fun inviteSync(who: String) = user { it.inviteSync(who) }
 
@@ -282,6 +287,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         if (mine?.text("s") != card.s || mine.optLong("t") != card.t) answer = post.hello(card.json()) // the PC lost it, or has somebody else's
         edit { it.copy(told = key.t).learn(answer) }
         val news = fetch(post)
+        if (trusts) edit { it.trustSync(ChatState.PC, clock()) }
         edit { it.spread(clock()) }
         bring(post)
         tidy()

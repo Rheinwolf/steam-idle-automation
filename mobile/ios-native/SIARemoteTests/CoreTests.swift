@@ -1331,7 +1331,9 @@ final class CoreTests: XCTestCase {
           {"title": "More", "hint": "", "advanced": true, "items": [
             {"key": "d", "kind": "multi", "name": "Days", "hint": "", "lock": "", "on": true, "value": [1, 2], "default": [], "default_text": "–", "choices": [{"v": 1, "text": "Mo"}, {"v": 2, "text": "Tu"}, {"v": 3, "text": "We"}]},
             {"key": "e", "kind": "secret", "name": "Key", "hint": "", "lock": "pc", "on": true, "set": true},
-            {"key": "f", "kind": "number", "name": "Price", "hint": "", "lock": "", "on": false, "value": 0.5, "default": 1.0, "default_text": "1", "low": 0, "high": 10, "digits": 2}]}]}
+            {"key": "f", "kind": "number", "name": "Price", "hint": "", "lock": "", "on": false, "value": 0.5, "default": 1.0, "default_text": "1", "low": 0, "high": 10, "digits": 2},
+            {"key": "net:net_check", "kind": "action", "name": "Check now", "lock": ""},
+            {"kind": "pc", "name": "Only on the PC", "text": "Sign in · Export"}]}]}
         """#
         L10n.setUp(preferred: ["en"])
         let page = OptionPage(try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? JSON))
@@ -1346,6 +1348,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(all[3].name, "Mind the gap"); XCTAssertTrue(all[3].warn); XCTAssertFalse(all[3].open)
         XCTAssertEqual(days.words(days.value), "Mo, Tu")
         XCTAssertFalse(all[5].open || price.open); XCTAssertEqual(all[5].words(all[5].value), "Stored")
+        XCTAssertTrue(all[7].button && !all[7].open); XCTAssertEqual([all[8].name, all[8].hint], ["Only on the PC", "Sign in · Export"]) // v3.1.5
         let back = String(decoding: try JSONSerialization.data(withJSONObject: ["n": OptionValue.number(7).json, "b": OptionValue.flag(true).json, "m": days.value.json], options: .sortedKeys), as: UTF8.self)
         XCTAssertEqual(back, #"{"b":true,"m":[1,2],"n":7}"#)
 

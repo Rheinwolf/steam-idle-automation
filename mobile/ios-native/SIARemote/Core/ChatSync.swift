@@ -1,7 +1,7 @@
 import Foundation
 
 /// The same settings on every device (v2.9.5 the messenger, v2.9.7 the rest). One device starts, every other one is asked once, and from then on a
-/// change on one of them reaches all of them. The same rules as `chat_sync.py` on the PC and `ChatSync.kt` on Android, described in
+/// change on one of them reaches all of them. Between a PC and its own phones it is on from the start (v3.1.5, `trustSync`). The same rules as `chat_sync.py` on the PC and `ChatSync.kt` on Android, described in
 /// docs/REMOTE_API.md, "The same settings everywhere"; all three play `chat_sync_play.json`. Values are texts ("1", "60", "name"),
 /// because three languages have to compare them in the same way; one that nobody here knows is kept and passed on.
 /// Names with an underscore ("log_lines") are the settings beyond the messenger, see `wide`.
@@ -54,6 +54,8 @@ struct ChatCircle: Codable, Equatable, Sendable {
     var groups = true
     /// Whether the settings beyond the messenger take part, nil = not asked yet: who said yes when there was only the messenger (v2.9.5).
     var wide: Bool?
+    /// What had been set here before `trustSync` agreed, until the user has seen it.
+    var was: [String: String]?
 
     /// This phone goes its own way with `key`.
     func keeps(_ key: String) -> Bool { skip.contains(key) || key.contains("_") && wide != true }
@@ -168,6 +170,17 @@ extension ChatState {
         circle.wide = yes
         if yes { circle.stamp(now); circle.due() }
     }
+
+    /// The yes to the own PC that nobody has to give. Not after a no, and it is kept what was set here.
+    mutating func trustSync(_ who: String, now: Int) {
+        guard !circle.on, circle.off == 0, asking.contains(who) else { return }
+        let was = circle.mine
+        joinSync(who, now: now)
+        circle.was = was
+    }
+
+    /// The user knows that `trustSync` agreed.
+    mutating func seenSync() { circle.was = nil }
 
     mutating func refuseSync(_ who: String, now: Int) {
         if !circle.on { return stopSync(now: now) }

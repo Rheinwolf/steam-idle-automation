@@ -1645,7 +1645,20 @@ class Engine(BoomMixin, RankMixin):
     # v2.9.8: the settings of the program on the phone. Any thread: they are only read, a change is waited for.
     def remote_settings(self, language: str) -> remote_settings.Desk:
         return remote_settings.Desk(self.settings, language, store=self.remote_set, playing=self.playtime_running,
-                                    log=self.log, log_language=self.t.language)
+                                    log=self.log, log_language=self.t.language, presses=self.presses())
+
+    def presses(self) -> dict[str, Callable[[], None]]:
+        """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
+        work: dict[str, Callable[[], Any]] = {
+            "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "net:net_read": lambda: self.net.mark_read(),
+            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(),
+            "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
+            "relay_tools:rl_test": lambda: self.phone_relay.test(),
+            **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
+        return {key: lambda fn=fn: self.post(lambda: fn() and None) for key, fn in work.items()}
+
+    def _more_presses(self) -> dict[str, Callable[[], Any]]:
+        return {}
 
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""

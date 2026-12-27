@@ -36,12 +36,7 @@ struct PCSettingsView: View {
                     }
                     .listRowBackground(rowBackground)
                 }
-                if model.ping?.canSettings == true {
-                    Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
-                        .listRowBackground(rowBackground)
-                } else if model.ping != nil && pc.encrypted && pc.id != Demo.id {
-                    Section(t("pcset_title")) { Text(t("pcset_old")).font(.footnote).foregroundStyle(.secondary) }.listRowBackground(rowBackground)
-                }
+                if model.syncNews { Section { SyncNews() }.listRowBackground(rowBackground) }
                 Section {
                     Toggle(t("push_own_ios"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
                     if pc.notify {
@@ -133,6 +128,15 @@ struct PCSettingsView: View {
                     Button(role: .destructive) { askForget = true } label: { Label(t("forget_pc"), systemImage: "trash") }
                 }
                 .listRowBackground(rowBackground)
+
+                // v3.1.5: at the bottom everything that can be set on the PC, and right above it whether all devices share their settings
+                SyncHere()
+                if model.ping?.canSettings == true {
+                    Section { Button { options = true } label: { Label(t("pcset_title"), systemImage: "slider.horizontal.3") } } footer: { Text(t("pcset_sub")) }
+                        .listRowBackground(rowBackground)
+                } else if model.ping != nil && pc.encrypted && pc.id != Demo.id {
+                    Section(t("pcset_title")) { Text(t("pcset_old")).font(.footnote).foregroundStyle(.secondary) }.listRowBackground(rowBackground)
+                }
             }
             .confirmationDialog(t("forget_confirm", pc.name), isPresented: $askForget, titleVisibility: .visible) {
                 Button(t("remove"), role: .destructive) { model.forget(pc.id) }

@@ -175,6 +175,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
 - **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
 
+## Impostazioni del telefono riordinate, uguali ovunque fin dall'inizio (3.1.5)
+
+- **Tutte le impostazioni del PC in un posto solo:** in fondo alla pagina del PC nell'app c'è ora la voce «Tutte le impostazioni del PC». Contiene anche la pagina del design del PC, e molti pulsanti funzionano da lì, per esempio un nuovo controllo o un messaggio di prova. Ciò che si può fare solo sul PC, come inserire chiavi, accedere ed eliminare, è elencato lì per nome invece di mancare e basta.
+- **Le stesse impostazioni ovunque, attivo fin dall'inizio:** subito sopra scegli se e cosa condividere. Il PC e i suoi telefoni ora si accordano da soli. Il telefono lo dice una volta, e un tocco annulla tutto e riporta le sue impostazioni. Chi ha già detto no viene lasciato in pace.
+- **Nuovo interruttore sul PC:** «Sincronizza anche i telefoni» nelle impostazioni del telecomando, attivo fin dall'inizio. I telefoni che non possono cambiare le impostazioni restano fuori.
+- **Ancora mai condivisi:** design, colori e tutto ciò che è segreto. Ciò con cui un telefono potrebbe chiudersi fuori si cambia ancora solo sul PC.
+
 ## Le app per Android e iPhone allo stesso livello (3.1.4)
 
 - **Android, senza aprire l'app:** l'avanzamento dal vivo si può limitare a tempo di gioco, obiettivi o pacchetti gratuiti, ferma tutto con un pulsante e mostra un conto alla rovescia fino al prossimo gioco finito. Tenendo premuta l'icona compaiono stato, tempo di gioco, pacchetti gratuiti e stop.

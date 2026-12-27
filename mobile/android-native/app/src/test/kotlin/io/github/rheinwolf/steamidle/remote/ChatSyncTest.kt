@@ -29,6 +29,8 @@ import io.github.rheinwolf.steamidle.remote.core.startSync
 import io.github.rheinwolf.steamidle.remote.core.stopSync
 import io.github.rheinwolf.steamidle.remote.core.strings
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.core.seenSync
+import io.github.rheinwolf.steamidle.remote.core.trustSync
 import io.github.rheinwolf.steamidle.remote.core.widenSync
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
@@ -61,6 +63,7 @@ class ChatSyncTest {
     private fun view(s: ChatState) = JSONObject().put("on", s.sync.on).put("since", s.sync.since).put("asks", JSONArray(s.asking)).put("wanted", JSONObject(s.sync.wanted))
         .put("v", JSONObject(s.sync.values.mapValues { it.value.text })).put("w", JSONObject(s.sync.values.mapValues { it.value.at }))
         .put("pals", JSONObject(s.sync.pals.mapValues { (_, p) -> JSONArray(listOf(p.part.ordinal, p.due, p.told, p.groups, p.lag)) })).put("wide", s.sync.wide.ordinal).put("more", s.sync.offersMore)
+        .put("was", s.sync.was?.let { JSONObject(it) } ?: JSONObject.NULL)
 
     @Test fun playsLikeThePc() {
         val v = JSONObject(File("../../../tests/fixtures/shared/chat_sync_play.json").readText())
@@ -78,6 +81,8 @@ class ChatSyncTest {
                     "hear" -> s.hearSync(step.text("from"), step.obj("c"), t)
                     "own" -> s.own(step.obj("set").let { o -> o.keys().asSequence().associateWith { o.getString(it) } }, step.strings("skip").toSet(), step.getBoolean("groups"), t)
                     "join" -> s.joinSync(who, t)
+                    "trust" -> s.trustSync(who, t)
+                    "seen" -> s.seenSync()
                     "refuse" -> s.refuseSync(who, t)
                     "start" -> s.startSync(t)
                     "invite" -> s.inviteSync(who)
@@ -166,6 +171,21 @@ class ChatSyncTest {
         prefs["anna"] = Prefs(chatSyncWhat = Prefs.chatShared - "groups")
         round()
         assertFalse(bert.now.canChange(g))
+    }
+
+    /** v3.1.5: the own PC needs no yes. What was set here is kept until somebody has read the notice, and a no counts for good. */
+    @Test fun thePcNeedsNoYes() {
+        val anna = all.getValue("anna"); val bert = all.getValue("bert")
+        anna.trusts = true
+        prefs["anna"] = Prefs(chatKeepDays = 90); prefs["pc"] = Prefs(chatKeepDays = 7)
+        round(); all.getValue("pc").startSync(); round()
+        assertEquals(listOf(true, false), listOf(anna.now.sync.on, bert.now.sync.on))
+        assertEquals(7, prefs.getValue("anna").chatKeepDays)
+        assertEquals("90", anna.now.sync.was!!["keep"])
+        anna.seenSync()
+        assertEquals(null, anna.now.sync.was)
+        anna.stopSync(); all.getValue("pc").inviteSync("anna"); time += 5; round()
+        assertFalse(anna.now.sync.on)
     }
 
     @Test fun everythingElseToo() {

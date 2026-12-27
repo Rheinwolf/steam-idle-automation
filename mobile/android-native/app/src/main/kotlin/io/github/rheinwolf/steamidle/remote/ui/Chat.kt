@@ -405,6 +405,37 @@ private fun SyncAsk(m: AppModel, s: ChatState, who: String) = Surface(Modifier.f
     }
 }
 
+/** This phone took part by itself, because its PC shares its settings from the start (v3.1.5). Said once, and one tap takes it back. */
+@Composable
+fun SyncNews(m: AppModel) {
+    val s = m.chat?.takeIf { m.chatOn }?.state?.collectAsState()?.value ?: return
+    if (s.sync.was == null) return
+    Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.tertiaryContainer) {
+        Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
+            Text(t("ch_sync_new"), style = MaterialTheme.typography.bodyLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button({ m.talk { it.seenSync() } }, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_ok")) }
+                TextButton(m::undoSync, shapes = ButtonDefaults.shapes()) { Text(t("ch_sync_undo")) }
+            }
+        }
+    }
+}
+
+/** Whether there is something to say in [SyncNews]. */
+@Composable
+fun syncNews(m: AppModel) = m.chat?.takeIf { m.chatOn }?.state?.collectAsState()?.value?.sync?.was != null
+
+/** Whether the settings are the same everywhere, right above everything that belongs to the PC. The rest stands on [SamePage]. */
+@Composable
+fun SyncHere(m: AppModel, open: (Page) -> Unit) {
+    val chat = m.chat?.takeIf { m.chatOn } ?: return Rows { same(false, open) }
+    val s by chat.state.collectAsState()
+    Rows(t("ch_sync")) {
+        switch(t("ch_sync"), s.sync.on, t("ch_sync_hint")) { on -> m.talk { if (on) it.startSync() else it.stopSync() } }
+        row(t("chat_sync_pick"), t("chat_sync_pick_sub"), R.drawable.ic_devices) { open(Page.Same) }
+    }
+}
+
 /** This phone agreed when only the messenger was shared (v2.9.5): the other settings too? [no]: the question comes by itself. */
 @Composable
 private fun MoreAsk(m: AppModel, no: Boolean) = Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.tertiaryContainer) {
@@ -454,6 +485,7 @@ fun SamePage(m: AppModel, padding: PaddingValues) {
 private fun Same(m: AppModel, chat: ChatClient) {
     val s by chat.state.collectAsState()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SyncNews(m)
         s.asking.firstOrNull()?.let { SyncAsk(m, s, it) }
         if (s.sync.on && s.sync.wide != Wide.Yes) MoreAsk(m, s.sync.offersMore)
         Rows {
@@ -472,7 +504,7 @@ private fun Same(m: AppModel, chat: ChatClient) {
 }
 
 private val TOPIC_NAMES = mapOf(
-    "note" to "ios_notify_kinds", "line" to "push_live", "island" to "live_update", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
+    "note" to "notifications", "line" to "push_live", "island" to "live_update", "road" to "road_title", "log" to "term_title", "ping" to "ping_title", "net" to "net_group", "news" to "cl_title",
     "update" to "upd_title", "app" to "settings_title", "voice" to "vo_title",
 )
 

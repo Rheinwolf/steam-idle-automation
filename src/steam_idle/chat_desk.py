@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import chat_options, safe_store, secret_box
+from . import chat_options, phones, safe_store, secret_box
 from .debug_log import dlog_debug, dlog_warn
 
 CLIENT_FILE = "messenger.json"          # keys and chats of this PC
@@ -88,6 +88,7 @@ class ChatDesk:
         self._asked: set[str] = set()   # offers of the same settings the user was told about
         self._untold: list[dict] = []   # came right after the last notification
         self._told_at = 0.0
+        self._chose: Optional[bool] = None      # what the user just did with the same settings everywhere
         self._refused = ""              # "" | "library" | "key" | "busy"
 
     # -- opening ---------------------------------------------------------------------------------
@@ -127,6 +128,7 @@ class ChatDesk:
                                            state=letters, save=self._keep_letters, ring=self._ring, clock=self._clock)
             client = chat_client.Client(mine, clock=self._clock)
             self._take_options(client)
+            client.agree = self._include
             if PC not in self.office.cards:         # the first phone that looks shall find this PC already
                 try:
                     self._mine.write(client.state)
@@ -162,6 +164,23 @@ class ChatDesk:
             self.client.tidy()
             self._keep_mine()
         return bool(new)
+
+    def _include(self) -> None:
+        """v3.1.5: ``remote_sync_phones`` and the circle say the same. The setting is on from the start: the phones that may
+        change settings are asked, and they agree by themselves. Who once said no here (before v3.1.5 as well) has said no."""
+        circle, s = self.client.circle, self._settings()
+        want, seen = bool(getattr(s, "remote_sync_phones", True)), circle.s.get("pc")
+        if self._chose is not None or seen is None and not circle.on and circle.s["off"]:   # in this window, or before v3.1.5
+            chose, self._chose = bool(self._chose), None
+            if want != chose:
+                self._store(remote_sync_phones=chose)
+            want = chose
+        if want:
+            role = phones.CONTROL if getattr(s, "remote_control_settings", True) else phones.ADMIN
+            circle.include([row["id"] for row in self._rows() if phones.may(row["role"], role)])
+        elif circle.on:
+            circle.stop()
+        circle.s["pc"] = want
 
     def _keep_letters(self, state: dict) -> None:
         self._letters.write(state)
@@ -295,7 +314,11 @@ class ChatDesk:
         """``work(client)`` changes something, then the letters go out. Any thread."""
         with self.lock:
             self._take_options(self.client)
+            circle = self.client.circle
+            before = circle.on, circle.s["off"]
             out = work(self.client)
+            if before != (circle.on, circle.s["off"]):
+                self._chose = circle.on
         self.wake()
         return out
 

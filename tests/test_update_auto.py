@@ -306,9 +306,9 @@ class SignTest(unittest.TestCase):
             updater.newest_number(opener=moved("", 429))
 
     def test_known_number_needs_no_question(self):
-        seen = updater.Look(None, None, [release("9.0.0"), release("9.1.0", unfinished=True)])
+        seen = updater.Look(None, None, [release("99.0.0"), release("99.1.0", unfinished=True)])
         with mock.patch.object(updater, "look", return_value="asked"):
-            for number, want in (("9.0.0", seen), ("8.0.0", seen), ("9.1.0", "asked"), ("", "asked")):
+            for number, want in (("99.0.0", seen), ("98.0.0", seen), ("99.1.0", "asked"), ("", "asked")):
                 with mock.patch.object(updater, "newest_number", return_value=number):
                     self.assertIs(update_tools.look(Settings(), seen, True), want)
             self.assertEqual(update_tools.look(Settings(), seen), "asked")

@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.1.2 | Compare your playtime with your Steam friends | ✅ |
 | 3.1.3 | iPhone: the widget catches up with Android | ✅ |
 | 3.1.4 | Android and iPhone apps on the same footing | ✅ |
+| 3.1.5 | Phone settings in a new order, the same everywhere from the start | ✅ |
 
 ## For developers
 

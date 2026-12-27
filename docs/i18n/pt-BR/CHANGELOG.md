@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Novo – Configurações do celular reorganizadas, iguais em todo lugar desde o início
+- **Todas as configurações do PC em um só lugar:** no fim da página do PC no app há agora a entrada “Todas as configurações do PC”. Ela inclui também a página de design do PC, e muitos botões funcionam dali, por exemplo uma nova verificação ou uma mensagem de teste. O que só dá para fazer no PC, como digitar chaves, entrar na conta e apagar, aparece ali pelo nome em vez de simplesmente faltar.
+- **As mesmas configurações em todo lugar, ligado desde o início:** logo acima você escolhe se e o que é compartilhado. O PC e os celulares dele agora se acertam sozinhos. O celular avisa uma vez, e um toque desfaz tudo e traz de volta as configurações dele. Quem já disse não fica em paz.
+- **Nova chave no PC:** “Sincronizar também os celulares” nas configurações do controle remoto, ligada desde o início. Celulares que não podem mudar configurações ficam de fora.
+- **Continuam nunca sendo compartilhados:** design, cores e tudo o que é secreto. Aquilo com que um celular poderia se trancar para fora continua sendo mudado só no PC.
+
 ## [3.1.4] – 2026-12-27
 
 ### Novo – Apps de Android e iPhone no mesmo nível

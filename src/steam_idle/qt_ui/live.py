@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_read_log", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -353,6 +353,16 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def _more_presses(self) -> dict[str, Callable[[], Any]]:
+        return {"market_watch:mw_look": self.look_at_prices, "market_watch:mw_test": self.watch_test, "prices:price_reload": self.reload_prices,
+                "beat_times:beat_reload": self.reload_beat, "family:fam_refresh": self.reload_family,
+                "events:ev_check": lambda: self.steam_events.start(False), "catalog:catalog_update_btn": self._press_catalog}
+
+    def _press_catalog(self) -> None:
+        why = self.update_catalog()
+        if why:
+            self.log(why)
 
     def _card_action(self, action: str) -> dict:
         t, missing = self.t, ""

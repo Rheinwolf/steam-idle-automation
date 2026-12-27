@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.1.5] – 2026-12-27
+
+### Added – Phone settings in a new order, the same everywhere from the start
+- **All PC settings in one place:** at the very bottom of the PC's page in the phone app is now an entry “All PC settings”. It also holds the design page of the PC, and many buttons work from there too, for example a new check or a test message. What only works on the PC, such as entering keys, signing in and deleting, is listed there by name instead of simply missing.
+- **The same settings everywhere, on from the start:** right above it you choose whether and what is shared. Your PC and its phones now agree by themselves. The phone says so once, and one tap undoes it and brings its own settings back. Whoever said no before is left alone.
+- **New switch on the PC:** “Include phones in the sync” in the settings of the phone remote, on from the start. Phones that may not change settings are left out.
+- **Still never shared:** design, colours and everything secret. What a phone could lock itself out with is still changed on the PC only.
+
 ## [3.1.4] – 2026-12-27
 
 ### Added – Android and iPhone apps on the same footing

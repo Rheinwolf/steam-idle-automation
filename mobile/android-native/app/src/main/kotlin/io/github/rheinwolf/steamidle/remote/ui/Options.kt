@@ -104,7 +104,7 @@ private fun Waiting(error: String, padding: PaddingValues) = Box(Modifier.fillMa
     if (error.isEmpty()) LoadingIndicator() else Text(error, textAlign = TextAlign.Center)
 }
 
-private class Change(val set: (Option, Any) -> Unit, val edit: (Option) -> Unit)
+private class Change(val set: (Option, Any) -> Unit, val press: (Option) -> Unit, val edit: (Option) -> Unit)
 private class Doubt(val key: String, val value: Any, val text: String)
 
 /** Sends changes to the PC, and shows what belongs to it: the question of the PC, and the field for a number or a text. */
@@ -124,7 +124,7 @@ private fun changer(m: AppModel): Change {
         )
     }
     editing?.let { o -> Editor(o, { editing = null }) { editing = null; if (!Option.same(it, o.value)) send(o.key, it) } }
-    return Change({ o, v -> if (!Option.same(v, o.value)) send(o.key, v) }) { editing = it }
+    return Change({ o, v -> if (!Option.same(v, o.value)) send(o.key, v) }, { o -> scope.launch { m.pressOption(o.key) } }) { editing = it }
 }
 
 @Composable
@@ -181,6 +181,8 @@ private fun words(o: Option, v: Any?): String = loose(when (o.kind) {
 /** One setting as a row. What cannot be changed from here shows its value and why. */
 private fun RowsScope.option(m: AppModel, o: Option, change: Change) {
     if (o.kind == "note") return note(o.name, o.warn)
+    if (o.kind == "pc") return about(loose(o.name), loose(o.hint))
+    if (o.button) return if (o.lock.isEmpty()) row(loose(o.name), icon = R.drawable.ic_play_arrow, end = 0) { change.press(o) } else fact(loose(o.name), "–")
     val v = m.setting[o.key] ?: o.value; val name = loose(o.name)
     if (!o.open) return free {
         Column(Modifier.alpha(if (o.on) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {

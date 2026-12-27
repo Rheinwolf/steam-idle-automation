@@ -175,6 +175,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
 - **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
 
+## Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı (3.1.5)
+
+- **Tüm bilgisayar ayarları tek yerde:** uygulamada bilgisayar sayfasının en altında artık “Tüm bilgisayar ayarları” girişi var. Bilgisayarın tasarım sayfası da orada ve birçok düğme oradan da çalışıyor, örneğin yeni bir denetim ya da deneme mesajı. Anahtar girme, oturum açma ve silme gibi yalnızca bilgisayarda yapılabilenler eksik kalmak yerine orada adıyla yazıyor.
+- **Her yerde aynı ayarlar, baştan açık:** hemen üstünde paylaşılıp paylaşılmayacağını ve neyin paylaşılacağını seçersin. Bilgisayarın ve telefonları artık kendiliğinden anlaşıyor. Telefon bunu bir kez söyler, tek dokunuş geri alır ve kendi ayarlarını geri getirir. Daha önce hayır diyen rahat bırakılır.
+- **Bilgisayarda yeni anahtar:** uzaktan kumanda ayarlarında “Telefonları da eşitle”, baştan açık. Ayar değiştiremeyen telefonlar dışarıda kalır.
+- **Yine hiç paylaşılmayanlar:** tasarım, renkler ve gizli olan her şey. Bir telefonun kendini dışarıda bırakabileceği ayarlar yine yalnızca bilgisayarda değişir.
+
 ## Android ve iPhone uygulamaları aynı seviyede (3.1.4)
 
 - **Android, uygulamayı açmadan:** canlı ilerleme oynama süresi, başarımlar veya ücretsiz paketlerle sınırlanabilir, tek düğmeyle her şeyi durdurur ve bir sonraki biten oyuna kadar geri sayım gösterir. Uygulama simgesine basılı tutunca durum, oynama süresi, ücretsiz paketler ve durdurma çıkar.
