@@ -391,6 +391,8 @@ enum Route: Hashable {
     case chats, talk(id: String)
     /// The year in review (v2.7.7), open at one of its sheets.
     case review(ReviewSheet)
+    /// What the widgets can do and why one may be empty (v3.1.3).
+    case widget
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -410,6 +412,7 @@ enum Route: Hashable {
         case "changelog": self = .changelog
         case "voice": self = .voice
         case "chats": self = .chats
+        case "widget": self = .widget
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent

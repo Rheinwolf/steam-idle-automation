@@ -1,15 +1,5 @@
 import SwiftUI
 
-/// Pictures of one game from Steam, best one first. Old and very new games lack some of them.
-enum SteamArt {
-    private static func url(_ appid: Int, _ file: String) -> URL? {
-        appid > 0 && !Demo.isDemo(appid) ? URL(string: "https://cdn.cloudflare.steamstatic.com/steam/apps/\(appid)/\(file)") : nil
-    }
-    static func portrait(_ appid: Int) -> [URL] { ["library_600x900.jpg", "header.jpg"].compactMap { url(appid, $0) } }
-    static func wide(_ appid: Int) -> [URL] { ["library_hero.jpg", "header.jpg"].compactMap { url(appid, $0) } }
-    static func small(_ appid: Int) -> [URL] { ["capsule_184x69.jpg", "header.jpg"].compactMap { url(appid, $0) } }
-}
-
 /// Tries one picture after the other; if none exists, the initials on a colour of their own.
 struct GameArt: View {
     var urls: [URL]

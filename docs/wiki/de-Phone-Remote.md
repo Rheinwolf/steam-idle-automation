@@ -168,6 +168,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Schont den Akku, auch unterwegs:** Es fragt alle 30 Minuten (einstellbar, oder nur beim Antippen), pausiert bei schwachem Akku und geht auch über dein Cloudflare-Postfach. Solange die App oder „Sofort melden“ an ist, hört es einfach mit. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen. In der Demo zeigt es nur den erfundenen PC.
 - **Android: „Spielbilder zeigen“ lässt sich abschalten:** Dann laden weder App noch Widget Bilder von Steam. Die Datenschutzerklärung versprach diesen Schalter schon, bisher hatte ihn aber nur die iPhone-App.
 
+## iPhone: Das Widget zieht mit Android gleich (3.1.3)
+
+- **Große Fassung, Restzeit und Knöpfe:** Das Widget gibt es jetzt auch in Groß, auf dem iPad sogar extragroß, mit einer Liste der laufenden Spiele, deren Cover sich mit Farbe füllen. Es zeigt die Restzeit. Ein Knopf fragt neu nach, ein anderer startet oder stoppt, beide ohne die App zu öffnen. Erfolge lassen sich dort nur stoppen, weil die App vor dem Freischalten nachfragt.
+- **Jedes Widget mit eigenen Einstellungen:** gedrückt halten und „Widget bearbeiten“ wählen. Welcher PC, welcher Bereich oder alles auf einen Blick, hell oder dunkel, Farbe, Schriftgröße, Zahl und Reihenfolge der Spiele, wie oft es nachfragt und vieles mehr.
+- **Es fragt den PC selbst:** alle 30 Minuten oder wie du es einstellst, auch über dein Cloudflare-Postfach. Im Stromsparmodus macht es Pause. Ist der PC nicht erreichbar, bleiben die letzten Zahlen mit ihrer Uhrzeit stehen.
+- **Ein leeres Widget sagt, warum:** Antippen führt zu einer neuen Seite in der App mit dem Grund, einer Anleitung und einer Vorschau. Die iPhone-Datei nennt jetzt das gemeinsame Fach von App und Widgets, damit AltStore und SideStore es einrichten können. Mit Sideloadly und kostenloser Apple-ID bleibt das Widget wahrscheinlich weiter leer.
+
 ## Android-App: ohne PC ausprobieren (2.9.0)
 
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.

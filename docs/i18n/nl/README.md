@@ -504,6 +504,7 @@ steam-idle serve playtime
 | 3.1.0 | Android: een widget voor het startscherm | ✅ |
 | 3.1.1 | Zeg je pc wat hij moet doen: spraakopdrachten in de telefoon-app | ✅ |
 | 3.1.2 | Je speeltijd vergelijken met die van je Steam-vrienden | ✅ |
+| 3.1.3 | iPhone: de widget haalt Android in | ✅ |
 
 ## Community
 

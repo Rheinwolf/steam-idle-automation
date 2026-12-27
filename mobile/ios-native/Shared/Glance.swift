@@ -63,19 +63,20 @@ struct Glance: Codable, Hashable {
     }
 }
 
-/// The drawer that the app and its widgets share. It exists only when the app was signed with an App Group:
-/// always from TestFlight, with Sideloadly depending on the Apple ID. Without it the widgets say so
-/// and everything else works on.
+/// The drawer that the app and its widgets share. With an App Group it is a folder: always from TestFlight, and where
+/// AltStore or SideStore signed the app. Without one the phone's safe is tried (v3.1.3), which some ways of signing leave
+/// open to both. Where neither works the widget says so, and everything else works on.
 enum SharedBox {
     static let standardGroup = "group.io.github.rheinwolf.steamidle.remote"
 
     /// Tools that sign with a private Apple ID may rename the group, so the real name comes from the profile inside the app.
-    static let folder: URL? = {
-        let group = profileGroups().first { $0.contains("steamidle") } ?? standardGroup
-        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
-    }()
+    private static let group = profileGroups().first { $0.contains("steamidle") } ?? standardGroup
+    static let folder: URL? = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
+    /// This code runs in the widgets' own process and not in the app's.
+    static let inWidget = Bundle.main.bundleURL.pathExtension == "appex"
 
-    static var available: Bool { folder != nil }
+    /// The widgets see what the app puts here. The app only knows for sure once a widget has left its greeting.
+    static var available: Bool { folder != nil || (inWidget ? secret("share") != nil : get("hello") != nil) }
 
     static func groups(inProfile data: Data) -> [String] {
         guard let a = data.range(of: Data("<?xml".utf8)), let b = data.range(of: Data("</plist>".utf8), in: a.lowerBound..<data.endIndex),
@@ -89,15 +90,26 @@ enum SharedBox {
         return groups(inProfile: data)
     }
 
-    static func save(_ g: Glance) {
-        guard let folder, let data = try? JSONEncoder().encode(g) else { return }
-        try? data.write(to: folder.appending(path: "glance.json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    // MARK: - what lies in it
+
+    static func put(_ name: String, _ data: Data) {
+        guard let folder else { putSecret(name, data); return }
+        try? data.write(to: folder.appending(path: name + ".json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+    static func get(_ name: String) -> Data? {
+        guard let folder else { return secret(name) }
+        return try? Data(contentsOf: folder.appending(path: name + ".json"))
     }
 
-    static func load() -> Glance? {
-        guard let folder, let data = try? Data(contentsOf: folder.appending(path: "glance.json")) else { return nil }
-        return try? JSONDecoder().decode(Glance.self, from: data)
-    }
+    private static let safe = Keychain.service + ".shared"
+    /// The keys to the PCs never lie in a file, only in the safe.
+    @discardableResult
+    static func putSecret(_ name: String, _ data: Data) -> Bool { Keychain.write(name, data, service: safe, group: folder == nil ? nil : group) }
+    static func secret(_ name: String) -> Data? { Keychain.read(name, service: safe, group: folder == nil ? nil : group) }
 
-    static func picture(_ appid: Int) -> URL? { folder?.appending(path: "cover-\(appid).jpg") }
+    static func save(_ g: Glance) { if let data = try? JSONEncoder().encode(g) { put("glance", data) } }
+    static func load() -> Glance? { get("glance").flatMap { try? JSONDecoder().decode(Glance.self, from: $0) } }
+
+    /// Without the common folder everybody keeps the covers for himself.
+    static func picture(_ appid: Int) -> URL { (folder ?? URL.cachesDirectory).appending(path: "cover-\(appid).jpg") }
 }

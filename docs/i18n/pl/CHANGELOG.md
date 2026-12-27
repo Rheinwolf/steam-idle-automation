@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.3] – 2026-12-27
+
+### Nowość – iPhone: widżet dogania Androida
+- **Duża wersja, pozostały czas i przyciski:** widżet jest teraz także duży, a na iPadzie bardzo duży, z listą uruchomionych gier, których okładki wypełniają się kolorem. Pokazuje pozostały czas. Jeden przycisk pyta ponownie, drugi uruchamia lub zatrzymuje, bez otwierania aplikacji. Osiągnięcia można tam tylko zatrzymać, bo aplikacja pyta, zanim je odblokuje.
+- **Każdy widżet ma własne ustawienia:** przytrzymaj go i wybierz „Edytuj widżet”. Który komputer, który obszar lub wszystko naraz, jasny lub ciemny, kolor, rozmiar tekstu, liczba i kolejność gier, jak często pyta i wiele więcej.
+- **Sam pyta komputer:** co 30 minut lub jak wybierzesz, także przez twoją skrzynkę Cloudflare. W trybie niskiego zużycia energii robi przerwę. Gdy komputer jest nieosiągalny, zostają ostatnie liczby z godziną.
+- **Pusty widżet mówi dlaczego:** dotknięcie prowadzi do nowej strony w aplikacji z powodem, instrukcją i podglądem. Plik dla iPhone'a podaje teraz schowek wspólny dla aplikacji i widżetów, aby AltStore i SideStore mogły go utworzyć. Z Sideloadly i darmowym Apple ID widżet prawdopodobnie nadal będzie pusty.
+
 ## [3.1.2] – 2026-12-27
 
 ### Nowość – Porównaj swój czas gry ze znajomymi ze Steam

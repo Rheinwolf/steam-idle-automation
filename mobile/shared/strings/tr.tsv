@@ -329,7 +329,7 @@ w_text	Bilgisayarının ne kadar ilerlediği ve hangi oyunların çalıştığı
 w_choice	Ne gösterilsin
 w_covers	Kapakları göster
 w_open_once	Araç takımını doldurmak için uygulamayı bir kez aç.
-w_no_group	Ana ekran araç takımları bu iPhone’da boş kalır: uygulamanın bu kopyası ortak klasör olmadan imzalandı. Canlı Etkinlik, Siri ve Denetim Merkezi yine de çalışır.
+w_no_group	Uygulamanın bu kopyası, uygulama ile widget'larının paylaştığı bir alan olmadan imzalandı; bu yüzden widget büyük olasılıkla boş kalır. Sideloadly ve ücretsiz Apple kimliğiyle bu normaldir. AltStore veya SideStore ile kurulduğunda bu alan olmalıdır, TestFlight'ta her zaman vardır. Canlı Etkinlik, Siri ve Denetim Merkezi yine de çalışır.
 w_group_ok	Araç takımları hazır: ana ekranda boş bir yere basılı tut ve bu uygulamayı ara.
 in_part	Alan
 in_on	Açık
@@ -1051,6 +1051,14 @@ wg_spare	Pil azken duraklat
 wg_off	Bilgisayara ulaşılamıyor
 wg_as_of	Durum: %1$s
 wg_loading	Yükleniyor …
+wi_closed	Uygulamanın verilerine erişim yok. Nedenini görmek için dokunun.
+wi_like_app	Uygulama gibi
+wi_spare	Düşük Güç Modunda duraklat
+wi_how	Ana ekranda boş bir yeri basılı tutun, Düzenle'ye, sonra Araç Takımı Ekle'ye dokunun ve SIA Remote'u arayın. Sonra widget'ı basılı tutup “Araç Takımını Düzenle”yi seçin: her birinin kendi ayarları vardır.
+wi_buttons	Düğmeler uygulamayı açmadan çalışır. Widget başarımları yalnızca durdurabilir; başlatma uygulamada kalır, çünkü orada önce sorulur.
+wi_every_hint	Widget bilgisayarınıza kendisi sorar, 30 dakikada bir ya da seçtiğiniz gibi. Tam anı iOS belirler. Uygulama açıkken sayılarını ona iletir.
+wi_ready	Hazır
+wi_unsure	Boş kalabilir
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

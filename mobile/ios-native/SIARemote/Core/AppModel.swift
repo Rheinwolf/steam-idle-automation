@@ -184,12 +184,20 @@ final class AppModel {
 
     /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
     func follow(_ url: URL) {
-        guard let route = Route(url: url) else { return }
+        guard let route = Route(url: url) else { return start(url) }
         // a notification of the messenger says which PC it came from
         let from = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "pc" }?.value
         if let from, from != openId, pcs.contains(where: { $0.id == from }) { wanted = route; Task { await open(from) }; return }
         wanted = route
         if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
+    }
+
+    /// `steamidle://home?pc=…`: a widget only wants its PC in front.
+    private func start(_ url: URL) {
+        guard url.scheme == "steamidle", url.host() == "home",
+              let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "pc" })?.value,
+              id != openId, pcs.contains(where: { $0.id == id }) else { return }
+        Task { await open(id) }
     }
 
     private func loadPing() async {
@@ -807,19 +815,7 @@ final class AppModel {
         return facts
     }
 
-    private static func reason(_ error: Error) -> String {
-        switch error as? ApiError {
-        case .server(_, let text): return text // e.g. switched off on the road
-        case .signedOut: return t("fleet_out_title")
-        case .auth: return t("err_auth")
-        case .locked: return t("err_locked")
-        case .tooNew: return t("err_api")
-        case .cert: return t("conn_cert")
-        case .road("offline"), .road("silent"): return t("road_offline")
-        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
-        default: return t("offline_banner")
-        }
-    }
+    private static func reason(_ error: Error) -> String { (error as? ApiError)?.reason ?? t("offline_banner") }
 
     // MARK: - pairing and PC management
 

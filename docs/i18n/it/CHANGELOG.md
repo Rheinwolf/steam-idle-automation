@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.3] – 2026-12-27
+
+### Novità – iPhone: il widget raggiunge Android
+- **Versione grande, tempo rimanente e pulsanti:** ora il widget esiste anche grande, e extra grande su iPad, con l'elenco dei giochi in corso la cui copertina si riempie di colore. Mostra il tempo rimanente. Un pulsante chiede di nuovo, un altro avvia o ferma, senza aprire l'app. Gli obiettivi lì si possono solo fermare, perché l'app chiede conferma prima di sbloccarne.
+- **Ogni widget con le proprie impostazioni:** tienilo premuto e scegli «Modifica widget». Quale PC, quale area o tutto a colpo d'occhio, chiaro o scuro, colore, dimensione del testo, numero e ordine dei giochi, ogni quanto chiede e molto altro.
+- **Interroga il PC da solo:** ogni 30 minuti o come preferisci, anche tramite la tua casella Cloudflare. In risparmio energetico fa una pausa. Se il PC non è raggiungibile, restano gli ultimi numeri con la loro ora.
+- **Un widget vuoto dice perché:** un tocco porta a una nuova pagina dell'app con il motivo, le istruzioni e un'anteprima. Il file per iPhone ora indica lo spazio comune di app e widget, così AltStore e SideStore possono crearlo. Con Sideloadly e un ID Apple gratuito il widget probabilmente resterà vuoto.
+
 ## [3.1.2] – 2026-12-27
 
 ### Novità – Confronta il tuo tempo di gioco con quello dei tuoi amici di Steam

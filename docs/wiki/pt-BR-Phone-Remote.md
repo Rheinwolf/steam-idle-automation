@@ -168,6 +168,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Poupa a bateria, também fora de casa:** ele pergunta a cada 30 minutos (ajustável, ou só ao tocar), faz uma pausa com a bateria fraca e funciona também pela sua caixa de correio do Cloudflare. Enquanto o app ou “Avisar na hora” estiver ativo, ele apenas escuta. Se o PC não responder, os últimos números ficam com o horário. Na demonstração ele mostra só o PC inventado.
 - **Android: “Mostrar capas dos jogos” pode ser desativado:** nesse caso nem o app nem o widget carregam imagens da Steam. A política de privacidade já prometia essa opção, mas até agora só o app do iPhone a tinha.
 
+## iPhone: o widget alcança o Android (3.1.3)
+
+- **Versão grande, tempo restante e botões:** o widget agora também existe em tamanho grande, e extragrande no iPad, com a lista dos jogos em andamento cuja capa se enche de cor. Ele mostra o tempo restante. Um botão consulta de novo, outro inicia ou para, sem abrir o app. As conquistas só podem ser paradas ali, porque o app pergunta antes de desbloquear.
+- **Cada widget com seus próprios ajustes:** segure-o e escolha “Editar Widget”. Qual PC, qual área ou tudo de relance, claro ou escuro, cor, tamanho do texto, número e ordem dos jogos, com que frequência consulta e muito mais.
+- **Ele consulta o PC sozinho:** a cada 30 minutos ou como você escolher, também pela sua caixa de correio Cloudflare. No Modo Pouca Energia ele faz uma pausa. Se o PC não puder ser alcançado, os últimos números ficam com o horário.
+- **Um widget vazio diz por quê:** um toque leva a uma nova página do app com o motivo, instruções e uma prévia. O arquivo para iPhone agora indica o espaço comum do app e dos widgets, para que AltStore e SideStore possam criá-lo. Com Sideloadly e um Apple ID gratuito, o widget provavelmente continuará vazio.
+
 ## App Android: experimente sem PC (2.9.0)
 
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.

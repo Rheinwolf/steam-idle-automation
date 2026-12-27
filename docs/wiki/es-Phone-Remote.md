@@ -168,6 +168,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Cuida la batería, también fuera de casa:** pregunta cada 30 minutos (ajustable, o solo al tocar), hace una pausa con poca batería y funciona también a través de tu buzón de Cloudflare. Mientras la app o «Avisar al instante» esté activa, simplemente escucha. Si no se llega al PC, se quedan los últimos números con su hora. En la demo solo muestra el PC inventado.
 - **Android: «Mostrar portadas de juegos» se puede desactivar:** entonces ni la app ni el widget cargan imágenes de Steam. La política de privacidad ya prometía este interruptor, pero hasta ahora solo lo tenía la app del iPhone.
 
+## iPhone: el widget alcanza a Android (3.1.3)
+
+- **Versión grande, tiempo restante y botones:** el widget ahora también existe en grande, y extragrande en el iPad, con una lista de los juegos en marcha cuya carátula se llena de color. Muestra el tiempo restante. Un botón vuelve a preguntar, otro inicia o detiene, sin abrir la app. Los logros solo se pueden detener allí, porque la app pregunta antes de desbloquear.
+- **Cada widget con sus propios ajustes:** mantenlo pulsado y elige «Editar widget». Qué PC, qué área o todo de un vistazo, claro u oscuro, color, tamaño del texto, número y orden de los juegos, cada cuánto pregunta y mucho más.
+- **Pregunta al PC por sí mismo:** cada 30 minutos o como elijas, también a través de tu buzón de Cloudflare. En modo de bajo consumo hace una pausa. Si no se llega al PC, quedan los últimos números con su hora.
+- **Un widget vacío dice por qué:** al tocarlo se abre una página nueva de la app con el motivo, instrucciones y una vista previa. El archivo para iPhone ahora indica el espacio común de la app y los widgets, para que AltStore y SideStore puedan crearlo. Con Sideloadly y un Apple ID gratuito el widget probablemente seguirá vacío.
+
 ## App para Android: probarla sin PC (2.9.0)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.

@@ -26,6 +26,21 @@ enum ApiError: Error, Equatable {
         default: false
         }
     }
+
+    /// The same in the user's words.
+    var reason: String {
+        switch self {
+        case .server(_, let text): return text // e.g. switched off on the road
+        case .signedOut: return t("fleet_out_title")
+        case .auth: return t("err_auth")
+        case .locked: return t("err_locked")
+        case .tooNew: return t("err_api")
+        case .cert: return t("conn_cert")
+        case .road("offline"), .road("silent"): return t("road_offline")
+        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
+        default: return t("offline_banner")
+        }
+    }
 }
 
 /// Remembers per PC address how far the PC's clock is ahead and which PCs take no one-time codes.

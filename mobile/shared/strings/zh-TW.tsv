@@ -329,7 +329,7 @@ w_text	你的電腦進展如何，以及正在執行哪些遊戲。
 w_choice	顯示內容
 w_covers	顯示封面
 w_open_once	打開一次 App 即可填入小工具。
-w_no_group	這台 iPhone 的主畫面小工具會保持空白：這份 App 簽署時沒有共用資料夾。即時動態、Siri 和控制中心仍可使用。
+w_no_group	此 App 副本簽署時沒有 App 與小工具共用的儲存區，因此小工具很可能會一直空白。使用 Sideloadly 和免費 Apple ID 時這很正常。透過 AltStore 或 SideStore 安裝的應該會有，TestFlight 則一定有。即時動態、Siri 和控制中心仍可使用。
 w_group_ok	小工具已就緒：按住主畫面的空白處並尋找此 App。
 in_part	項目
 in_on	開啟
@@ -1051,6 +1051,14 @@ wg_spare	電量低時暫停
 wg_off	無法連線到電腦
 wg_as_of	截至 %1$s
 wg_loading	載入中…
+wi_closed	無法存取 App 的資料。點一下查看原因。
+wi_like_app	與 App 相同
+wi_spare	低耗電模式時暫停
+wi_how	按住主畫面的空白處，點一下「編輯」，再點「加入小工具」，然後尋找 SIA Remote。之後按住小工具並選擇「編輯小工具」：每個小工具都有自己的設定。
+wi_buttons	按鈕不必打開 App 就能使用。小工具只能停止成就；啟動仍在 App 中進行，因為那裡會先詢問。
+wi_every_hint	小工具會自己詢問你的電腦，每 30 分鐘一次，也可自行選擇。確切時刻由 iOS 決定。App 開啟時會把數字傳給它。
+wi_ready	就緒
+wi_unsure	可能空白
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

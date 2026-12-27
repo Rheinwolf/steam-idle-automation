@@ -504,6 +504,7 @@ steam-idle serve playtime
 | 3.1.0 | Android: ana ekran için widget | ✅ |
 | 3.1.1 | Bilgisayarına ne yapacağını söyle: telefon uygulamasında sesli komutlar | ✅ |
 | 3.1.2 | Oyun süreni Steam arkadaşlarınınkiyle karşılaştır | ✅ |
+| 3.1.3 | iPhone: widget Android'e yetişiyor | ✅ |
 
 ## Topluluk
 

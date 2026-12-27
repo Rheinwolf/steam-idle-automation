@@ -168,6 +168,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Pili korur, dışarıdayken de:** 30 dakikada bir sorar (ayarlanabilir ya da yalnızca dokununca), pil azaldığında ara verir ve Cloudflare posta kutun üzerinden de çalışır. Uygulama ya da “Hemen haber ver” açıkken yalnızca dinler. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır. Demoda yalnızca uydurma bilgisayarı gösterir.
 - **Android: “Oyun kapaklarını göster” kapatılabilir:** o zaman ne uygulama ne de widget Steam'den resim yükler. Gizlilik politikası bu anahtarı zaten vaat ediyordu, ama şimdiye kadar yalnızca iPhone uygulamasında vardı.
 
+## iPhone: widget Android'e yetişiyor (3.1.3)
+
+- **Büyük sürüm, kalan süre ve düğmeler:** widget artık büyük boyda, iPad'de ise ekstra büyük boyda da var; çalışan oyunların listesinde kapaklar renkle dolar. Kalan süreyi gösterir. Bir düğme yeniden sorar, diğeri başlatır ya da durdurur; uygulama açılmaz. Başarımlar orada yalnızca durdurulabilir, çünkü uygulama açmadan önce sorar.
+- **Her widget'ın kendi ayarları:** basılı tutun ve “Araç Takımını Düzenle”yi seçin. Hangi bilgisayar, hangi alan ya da her şey bir bakışta, açık veya koyu, renk, yazı boyutu, oyunların sayısı ve sırası, ne sıklıkla sorduğu ve daha fazlası.
+- **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
+- **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
+
 ## Android uygulaması: PC olmadan deneyin (2.9.0)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

@@ -329,7 +329,7 @@ w_text	A che punto è il tuo PC e quali giochi sono attivi.
 w_choice	Cosa mostrare
 w_covers	Mostra le copertine
 w_open_once	Apri l’app una volta per riempire il widget.
-w_no_group	Su questo iPhone i widget della schermata Home restano vuoti: questa copia dell’app è stata firmata senza cartella condivisa. L’attività in tempo reale, Siri e il Centro di Controllo funzionano comunque.
+w_no_group	Questa copia dell'app è stata firmata senza uno spazio comune per l'app e i suoi widget, quindi un widget resterà probabilmente vuoto. È normale con Sideloadly e un ID Apple gratuito. Installata con AltStore o SideStore dovrebbe averlo, con TestFlight sempre. Attività in tempo reale, Siri e Centro di Controllo funzionano comunque.
 w_group_ok	I widget sono pronti: tieni premuto un punto libero della schermata Home e cerca questa app.
 in_part	Area
 in_on	Attivo
@@ -1051,6 +1051,14 @@ wg_spare	Pausa con batteria scarica
 wg_off	PC non raggiungibile
 wg_as_of	Dati delle: %1$s
 wg_loading	Caricamento …
+wi_closed	Nessun accesso ai dati dell'app. Tocca per sapere perché.
+wi_like_app	Come l'app
+wi_spare	Pausa in risparmio energetico
+wi_how	Tieni premuto un punto libero della schermata Home, tocca Modifica e poi Aggiungi widget, e cerca SIA Remote. In seguito tieni premuto il widget e scegli «Modifica widget»: ognuno ha le proprie impostazioni.
+wi_buttons	I pulsanti funzionano senza aprire l'app. Il widget può solo fermare gli obiettivi; si avviano nell'app, perché lì viene chiesta conferma.
+wi_every_hint	Il widget interroga da solo il tuo PC, ogni 30 minuti o come preferisci. Il momento esatto lo decide iOS. Quando l'app è aperta, gli passa i suoi numeri.
+wi_ready	Pronto
+wi_unsure	Può restare vuoto
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

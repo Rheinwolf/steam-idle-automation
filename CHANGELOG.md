@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.1.3] – 2026-12-27
+
+### Added – iPhone: the widget catches up with Android
+- **Large version, remaining time and buttons:** the widget now also comes in large, and extra large on the iPad, with a list of the running games whose covers fill with colour. It shows the remaining time. One button asks again, another starts or stops, both without opening the app. Achievements can only be stopped there, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** hold it and choose “Edit Widget”. Which PC, which area or everything at a glance, light or dark, colour, text size, number and order of the games, how often it asks and much more.
+- **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
+- **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
+
 ## [3.1.2] – 2026-12-27
 
 ### Added – Compare your playtime with your Steam friends

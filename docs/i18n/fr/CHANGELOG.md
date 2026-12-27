@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.1.3] – 2026-12-27
+
+### Nouveau – iPhone : le widget rattrape Android
+- **Grand format, temps restant et boutons :** le widget existe maintenant aussi en grand, et en très grand sur iPad, avec la liste des jeux en cours dont la jaquette se remplit de couleur. Il montre le temps restant. Un bouton interroge à nouveau, un autre démarre ou arrête, sans ouvrir l'app. Les succès peuvent seulement y être arrêtés, car l'app demande confirmation avant d'en débloquer.
+- **Chaque widget a ses réglages :** maintenez-le et choisissez « Modifier le widget ». Quel PC, quel domaine ou tout d'un coup d'œil, clair ou sombre, couleur, taille du texte, nombre et ordre des jeux, fréquence des demandes et bien plus.
+- **Il interroge lui-même le PC :** toutes les 30 minutes ou selon votre choix, aussi par votre boîte aux lettres Cloudflare. En mode économie d'énergie, il fait une pause. Si le PC est injoignable, les derniers chiffres restent avec leur heure.
+- **Un widget vide dit pourquoi :** un toucher mène à une nouvelle page de l'app avec la raison, un mode d'emploi et un aperçu. Le fichier iPhone indique désormais l'espace commun à l'app et aux widgets, pour qu'AltStore et SideStore puissent le créer. Avec Sideloadly et un identifiant Apple gratuit, le widget restera probablement vide.
+
 ## [3.1.2] – 2026-12-27
 
 ### Nouveau – Comparer votre temps de jeu avec celui de vos amis Steam

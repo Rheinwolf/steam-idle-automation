@@ -8,18 +8,23 @@ enum Keychain {
     /// Where flutter_secure_storage kept them (the Flutter app until 1.3.7).
     static let flutterService = "flutter_secure_storage_service"
 
-    static func read(_ account: String, service: String = service) -> Data? {
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                kSecAttrAccount as String: account, kSecReturnData as String: true,
-                                kSecMatchLimit as String: kSecMatchLimitOne]
+    /// `group`: the name under which the app and its widgets share an entry, nil = this program's own.
+    private static func entry(_ account: String, _ service: String, _ group: String?) -> [String: Any] {
+        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account]
+        if let group { q[kSecAttrAccessGroup as String] = group }
+        return q
+    }
+
+    static func read(_ account: String, service: String = service, group: String? = nil) -> Data? {
+        var q = entry(account, service, group)
+        q[kSecReturnData as String] = true; q[kSecMatchLimit as String] = kSecMatchLimitOne
         var out: AnyObject?
         return SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess ? out as? Data : nil
     }
 
     @discardableResult
-    static func write(_ account: String, _ data: Data) -> Bool {
-        let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                kSecAttrAccount as String: account]
+    static func write(_ account: String, _ data: Data, service: String = service, group: String? = nil) -> Bool {
+        let q = entry(account, service, group)
         let attrs: [String: Any] = [kSecValueData as String: data,
                                     kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
         if SecItemUpdate(q as CFDictionary, attrs as CFDictionary) == errSecSuccess { return true }
@@ -49,6 +54,12 @@ final class Store: @unchecked Sendable {
     /// Every PC gets its own key of this phone here, exactly once.
     @discardableResult
     func change(_ work: (inout [PC]) -> Void) -> [PC] {
+        let (list, changed) = write(work)
+        if changed { WidgetDesk.share(self) }
+        return list
+    }
+
+    private func write(_ work: (inout [PC]) -> Void) -> ([PC], Bool) {
         lock.lock(); defer { lock.unlock() }
         let before = pcs ?? read()
         var list = before
@@ -56,7 +67,7 @@ final class Store: @unchecked Sendable {
         for i in list.indices where list[i].key.isEmpty { list[i].key = SiaCrypto.newKey() }
         if list != before, let d = try? JSONEncoder().encode(list) { Keychain.write(Self.pcsKey, d) }
         if list != before || !list.isEmpty { pcs = list } // an empty answer may only mean that the phone is still locked
-        return list
+        return (list, list != before)
     }
 
     @discardableResult
@@ -87,7 +98,10 @@ final class Store: @unchecked Sendable {
         demoAt = open ? now : nil
         lock.unlock()
         if left { change { list in for i in list.indices { Self.afresh(&list[i], now) } } }
+        if left || open { WidgetDesk.share(self) }
     }
+    /// Since when nobody has looked into the open demo, nil = it is not open.
+    var demoSince: Date? { lock.lock(); defer { lock.unlock() }; return demoAt }
     static func afresh(_ pc: inout PC, _ now: Date) {
         if pc.id != Demo.id, pc.lastOkMs > 0, !pc.offlineAlerted { pc.lastOkMs = Int(now.timeIntervalSince1970 * 1000) }
     }
@@ -109,7 +123,9 @@ final class Store: @unchecked Sendable {
     }
 
     func savePrefs(_ p: AppPrefs) {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
         if let d = try? JSONEncoder().encode(p) { Keychain.write(Self.prefsKey, d) }
+        lock.unlock()
+        WidgetDesk.share(self)
     }
 }

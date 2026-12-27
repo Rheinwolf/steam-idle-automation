@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.1.3] – 2026-12-27
+
+### Yeni – iPhone: widget Android'e yetişiyor
+- **Büyük sürüm, kalan süre ve düğmeler:** widget artık büyük boyda, iPad'de ise ekstra büyük boyda da var; çalışan oyunların listesinde kapaklar renkle dolar. Kalan süreyi gösterir. Bir düğme yeniden sorar, diğeri başlatır ya da durdurur; uygulama açılmaz. Başarımlar orada yalnızca durdurulabilir, çünkü uygulama açmadan önce sorar.
+- **Her widget'ın kendi ayarları:** basılı tutun ve “Araç Takımını Düzenle”yi seçin. Hangi bilgisayar, hangi alan ya da her şey bir bakışta, açık veya koyu, renk, yazı boyutu, oyunların sayısı ve sırası, ne sıklıkla sorduğu ve daha fazlası.
+- **Bilgisayara kendisi sorar:** 30 dakikada bir ya da seçtiğiniz gibi, Cloudflare posta kutunuz üzerinden de. Düşük Güç Modunda ara verir. Bilgisayara ulaşılamazsa son sayılar saatleriyle birlikte kalır.
+- **Boş widget nedenini söyler:** dokununca uygulamada nedeni, yönergeyi ve önizlemeyi gösteren yeni bir sayfa açılır. iPhone dosyası artık uygulama ile widget'ların ortak alanını belirtir; böylece AltStore ve SideStore onu oluşturabilir. Sideloadly ve ücretsiz Apple kimliğiyle widget büyük olasılıkla yine boş kalır.
+
 ## [3.1.2] – 2026-12-27
 
 ### Yeni – Oyun süreni Steam arkadaşlarınınkiyle karşılaştır

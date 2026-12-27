@@ -329,7 +329,7 @@ w_text	PC의 진행 상황과 실행 중인 게임.
 w_choice	표시할 내용
 w_covers	표지 표시
 w_open_once	앱을 한 번 열면 위젯이 채워집니다.
-w_no_group	이 iPhone에서는 홈 화면 위젯이 비어 있습니다. 이 앱은 공유 폴더 없이 서명되었습니다. 실시간 현황, Siri, 제어 센터는 그대로 작동합니다.
+w_no_group	이 앱 사본은 앱과 위젯이 함께 쓰는 저장 공간 없이 서명되어 위젯이 비어 있을 가능성이 큽니다. 무료 Apple ID로 Sideloadly를 쓰면 흔한 일입니다. AltStore나 SideStore로 설치하면 있을 것이고, TestFlight에는 항상 있습니다. 실시간 현황, Siri, 제어 센터는 그대로 작동합니다.
 w_group_ok	위젯이 준비되었습니다. 홈 화면의 빈 곳을 길게 누르고 이 앱을 찾으세요.
 in_part	영역
 in_on	켬
@@ -1051,6 +1051,14 @@ wg_spare	배터리가 부족하면 멈춤
 wg_off	PC에 연결할 수 없음
 wg_as_of	%1$s 기준
 wg_loading	불러오는 중…
+wi_closed	앱 데이터에 접근할 수 없습니다. 탭하면 이유가 나옵니다.
+wi_like_app	앱과 같게
+wi_spare	저전력 모드에서 일시 정지
+wi_how	홈 화면의 빈 곳을 길게 누르고 편집, 위젯 추가를 차례로 탭한 뒤 SIA Remote를 찾으세요. 나중에 위젯을 길게 눌러 ‘위젯 편집’을 선택하면 위젯마다 따로 설정할 수 있습니다.
+wi_buttons	버튼은 앱을 열지 않아도 작동합니다. 위젯은 도전 과제를 중지만 할 수 있습니다. 시작은 먼저 확인을 받는 앱에서 합니다.
+wi_every_hint	위젯이 직접 PC에 물어봅니다. 30분마다 또는 원하는 간격으로 묻고, 정확한 시점은 iOS가 정합니다. 앱이 열려 있으면 앱이 숫자를 전달합니다.
+wi_ready	준비됨
+wi_unsure	비어 있을 수 있음
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

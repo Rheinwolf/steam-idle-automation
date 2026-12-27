@@ -329,7 +329,7 @@ w_text	Jak daleko jest twój komputer i jakie gry działają.
 w_choice	Co pokazać
 w_covers	Pokazuj okładki
 w_open_once	Otwórz raz aplikację, aby wypełnić widżet.
-w_no_group	Widżety na ekranie głównym pozostaną na tym iPhonie puste: ta kopia aplikacji została podpisana bez wspólnego folderu. Aktywność na żywo, Siri i Centrum sterowania działają mimo to.
+w_no_group	Ta kopia aplikacji została podpisana bez schowka wspólnego dla aplikacji i widżetów, więc widżet prawdopodobnie pozostanie pusty. To normalne przy Sideloadly i darmowym Apple ID. Zainstalowana przez AltStore lub SideStore powinna go mieć, a z TestFlight ma go zawsze. Aktywność na żywo, Siri i centrum sterowania i tak działają.
 w_group_ok	Widżety są gotowe: przytrzymaj wolne miejsce na ekranie głównym i poszukaj tej aplikacji.
 in_part	Obszar
 in_on	Włączone
@@ -1051,6 +1051,14 @@ wg_spare	Pauza przy słabej baterii
 wg_off	Komputer nieosiągalny
 wg_as_of	Stan: %1$s
 wg_loading	Ładowanie …
+wi_closed	Brak dostępu do danych aplikacji. Dotknij, by zobaczyć powód.
+wi_like_app	Jak aplikacja
+wi_spare	Pauza w trybie niskiego zużycia energii
+wi_how	Przytrzymaj wolne miejsce na ekranie początkowym, stuknij Edytuj, potem Dodaj widżet, i znajdź SIA Remote. Później przytrzymaj widżet i wybierz „Edytuj widżet”: każdy ma własne ustawienia.
+wi_buttons	Przyciski działają bez otwierania aplikacji. Widżet może tylko zatrzymać osiągnięcia; uruchamia się je w aplikacji, bo ona najpierw pyta.
+wi_every_hint	Widżet sam pyta twój komputer, co 30 minut lub jak wybierzesz. O dokładnej chwili decyduje iOS. Gdy aplikacja jest otwarta, przekazuje mu swoje liczby.
+wi_ready	Gotowe
+wi_unsure	Może być pusty
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

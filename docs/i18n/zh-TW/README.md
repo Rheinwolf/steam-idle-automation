@@ -504,6 +504,7 @@ steam-idle serve playtime
 | 3.1.0 | Android：主畫面小工具 | ✅ |
 | 3.1.1 | 告訴電腦該做什麼:手機應用程式中的語音指令 | ✅ |
 | 3.1.2 | 把你的遊戲時數與 Steam 好友比較 | ✅ |
+| 3.1.3 | iPhone：小工具追上 Android | ✅ |
 
 ## 社群
 

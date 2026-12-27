@@ -168,6 +168,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Spaart de batterij, ook onderweg:** hij vraagt elke 30 minuten (instelbaar, of alleen bij aantikken), pauzeert bij een bijna lege batterij en werkt ook via je Cloudflare-postvak. Zolang de app of ‘Meteen melden’ aan staat, luistert hij gewoon mee. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan. In de demo toont hij alleen de verzonnen pc.
 - **Android: ‘Spelafbeeldingen tonen’ kan uit:** dan laden app noch widget afbeeldingen van Steam. Het privacybeleid beloofde deze schakelaar al, maar tot nu toe had alleen de iPhone-app hem.
 
+## iPhone: de widget haalt Android in (3.1.3)
+
+- **Grote versie, resterende tijd en knoppen:** de widget is er nu ook in groot, en op de iPad extra groot, met een lijst van de lopende spellen waarvan de cover zich met kleur vult. Hij toont de resterende tijd. Eén knop vraagt opnieuw, een andere start of stopt, zonder de app te openen. Prestaties kun je daar alleen stoppen, omdat de app het vraagt voordat ze worden vrijgespeeld.
+- **Elke widget met eigen instellingen:** houd hem ingedrukt en kies ‘Wijzig widget’. Welke pc, welk onderdeel of alles in één oogopslag, licht of donker, kleur, tekstgrootte, aantal en volgorde van de spellen, hoe vaak hij vraagt en nog veel meer.
+- **Hij vraagt de pc zelf:** elke 30 minuten of zoals je kiest, ook via je Cloudflare-postvak. In de energiebesparingsmodus pauzeert hij. Is de pc niet bereikbaar, dan blijven de laatste getallen met hun tijd staan.
+- **Een lege widget zegt waarom:** een tik leidt naar een nieuwe pagina in de app met de reden, uitleg en een voorbeeld. Het iPhone-bestand noemt nu het gedeelde vak van app en widgets, zodat AltStore en SideStore het kunnen aanmaken. Met Sideloadly en een gratis Apple ID blijft de widget waarschijnlijk leeg.
+
 ## Android-app: uitproberen zonder pc (2.9.0)
 
 - **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.

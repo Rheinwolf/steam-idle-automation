@@ -19,154 +19,180 @@ struct SIAWidgets: WidgetBundle {
 
 // MARK: - home screen and lock screen
 
+/// A paired PC, to choose from.
+struct WidgetPC: AppEntity {
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: LocalizedStringResource("wg_pc", defaultValue: "PC"))
+    static let defaultQuery = WidgetPCs()
+    var id: String
+    var name: String
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
+}
+
+struct WidgetPCs: EntityQuery {
+    private var all: [WidgetPC] { (WidgetDesk.share()?.pcs ?? []).filter { $0.id != Demo.id }.map { WidgetPC(id: $0.id, name: $0.name) } }
+    func entities(for identifiers: [String]) async throws -> [WidgetPC] { all.filter { identifiers.contains($0.id) } }
+    func suggestedEntities() async throws -> [WidgetPC] { all }
+}
+
 struct WidgetChoice: WidgetConfigurationIntent {
     static let title = LocalizedStringResource("w_choice", defaultValue: "What to show")
-    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area"), default: .playtime) var part: Part
+
+    /// Nothing chosen = the main PC.
+    @Parameter(title: LocalizedStringResource("wg_pc", defaultValue: "PC")) var pc: WidgetPC?
+    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area"), default: .playtime) var part: WidgetArea
     @Parameter(title: LocalizedStringResource("w_covers", defaultValue: "Show covers"), default: true) var covers: Bool
+    @Parameter(title: LocalizedStringResource("wg_button", defaultValue: "Button to start and stop"), default: true) var button: Bool
+    @Parameter(title: LocalizedStringResource("ios_advanced", defaultValue: "Advanced"), default: false) var more: Bool
+
+    @Parameter(title: LocalizedStringResource("ios_scheme", defaultValue: "Appearance"), default: .system) var scheme: WidgetScheme
+    @Parameter(title: LocalizedStringResource("ios_accent", defaultValue: "Accent colour"), default: .app) var accent: WidgetAccent
+    @Parameter(title: LocalizedStringResource("wg_size", defaultValue: "Text size"), default: 100, controlStyle: .stepper, inclusiveRange: (80, 140)) var size: Int
+    @Parameter(title: LocalizedStringResource("wg_games", defaultValue: "Number of games at most"), default: 8, controlStyle: .stepper, inclusiveRange: (0, 12)) var games: Int
+    @Parameter(title: LocalizedStringResource("wg_order", defaultValue: "Order of the games"), default: .soon) var order: WidgetOrder
+    @Parameter(title: LocalizedStringResource("wg_value", defaultValue: "Number beside each game"), default: .share) var value: WidgetValue
+    @Parameter(title: LocalizedStringResource("wg_fill", defaultValue: "Covers fill with progress"), default: true) var fill: Bool
+    @Parameter(title: LocalizedStringResource("wg_name", defaultValue: "Name of the PC"), default: true) var name: Bool
+    @Parameter(title: LocalizedStringResource("k_eta", defaultValue: "Remaining"), default: true) var eta: Bool
+    @Parameter(title: LocalizedStringResource("wg_time", defaultValue: "Time of the numbers"), default: true) var time: Bool
+    @Parameter(title: LocalizedStringResource("wg_refresh", defaultValue: "Button to refresh"), default: true) var refresh: Bool
+    @Parameter(title: LocalizedStringResource("wg_every", defaultValue: "Fetch new numbers"), default: .m30) var every: WidgetPace
+    @Parameter(title: LocalizedStringResource("wi_spare", defaultValue: "Pause in Low Power Mode"), default: true) var spare: Bool
+    @Parameter(title: LocalizedStringResource("wg_tap", defaultValue: "A tap opens"), default: .page) var tap: WidgetTap
+
+    static var parameterSummary: some ParameterSummary {
+        When(\.$more, .equalTo, true) {
+            Summary {
+                \.$pc
+                \.$part
+                \.$covers
+                \.$button
+                \.$more
+                \.$scheme
+                \.$accent
+                \.$size
+                \.$games
+                \.$order
+                \.$value
+                \.$fill
+                \.$name
+                \.$eta
+                \.$time
+                \.$refresh
+                \.$every
+                \.$spare
+                \.$tap
+            }
+        } otherwise: {
+            Summary {
+                \.$pc
+                \.$part
+                \.$covers
+                \.$button
+                \.$more
+            }
+        }
+    }
+
+    var look: WidgetLook {
+        var l = WidgetLook()
+        l.part = part; l.covers = covers; l.button = button; l.scheme = scheme; l.accent = accent; l.size = min(140, max(80, size)); l.games = min(12, max(0, games))
+        l.order = order; l.value = value; l.fill = fill; l.name = name; l.eta = eta; l.time = time; l.refresh = refresh; l.tap = tap
+        return l
+    }
 }
 
 struct Moment: TimelineEntry {
-    var date: Date
-    var glance: Glance?
-    var part: Part = .playtime
-    var covers = true
+    var date = Date()
+    var scene: WidgetScene
 }
 
+/// Asks the PC itself, every so often; the app hands on what it hears meanwhile.
 struct Source: AppIntentTimelineProvider {
-    func placeholder(in context: Context) -> Moment { Moment(date: .now, glance: .sample) }
+    func placeholder(in context: Context) -> Moment { Moment(scene: .sample(WidgetLook(), context.displaySize)) }
+
     func snapshot(for choice: WidgetChoice, in context: Context) async -> Moment {
-        Moment(date: .now, glance: SharedBox.load() ?? (context.isPreview ? .sample : nil), part: choice.part, covers: choice.covers)
+        let share = WidgetDesk.share(), pc = share?.pc(choice.pc?.id), news = pc.flatMap { WidgetDesk.news($0.id) }
+        // the gallery shows what it could look like; it must be quick
+        if context.isPreview, news?.time == nil { return Moment(scene: .sample(choice.look, context.displaySize)) }
+        return Moment(scene: WidgetScene(look: choice.look, pc: pc, news: news, share: share, size: context.displaySize))
     }
+
     func timeline(for choice: WidgetChoice, in context: Context) async -> Timeline<Moment> {
-        // the app wakes the widget when there is news; this is only the safety net
-        Timeline(entries: [Moment(date: .now, glance: SharedBox.load(), part: choice.part, covers: choice.covers)], policy: .after(.now + 1800))
-    }
-}
-
-extension Glance {
-    static var sample: Glance {
-        var g = Glance()
-        g.pc = "PC"; g.playtime = true; g.progress = 0.73; g.done = 1100; g.total = 1510; g.unlocked = 3400; g.achTotal = 5100; g.claimed = 120
-        g.games = [("Portal 2", 0.8), ("Terraria", 0.55), ("Hades", 0.3), ("Celeste", 0.15)].enumerated().map { i, x in
-            Item(appid: i + 1, name: x.0, progress: x.1, from: nil, until: nil)
+        let look = choice.look, share = WidgetDesk.share(), every = choice.every.minutes
+        var news: WidgetNews?
+        let pc = share?.pc(choice.pc?.id)
+        if let share {
+            WidgetDesk.greet()
+            Roads.shared.mode = share.road
+            if let pc { news = await WidgetDesk.look(pc, every: every, asleep: choice.spare && ProcessInfo.processInfo.isLowPowerModeEnabled) }
+            if let news, share.covers, look.covers { await Covers.fetch(look.pick(news).prefix(look.games).map(\.appid)) }
         }
-        return g
-    }
-
-    /// Big number, share and the line below it for one part.
-    func headline(_ part: Part) -> (number: String, share: Double, line: String, on: Bool) {
-        switch part {
-        case .playtime: return ("\(Int((progress * 100).rounded())) %", progress, t("d_done_of", done, total), playtime)
-        case .achievements: return (unlocked.formatted(), achTotal > 0 ? Double(unlocked) / Double(achTotal) : 0, t("d_of_n", achTotal.formatted()), achievements)
-        case .free: return (claimed.formatted(), claimed + freeWaiting > 0 ? Double(claimed) / Double(claimed + freeWaiting) : 0,
-                            "\(t("k_waiting")): \(freeWaiting)", free)
-        }
+        let scene = WidgetScene(look: look, pc: pc, news: news, share: share, size: context.displaySize)
+        // the first numbers are still missing: soon again, whatever the user chose
+        let wait = scene.state == .numbers || scene.state == .loading ? (every > 0 ? every : (news?.time == nil ? 60 : 0)) : 60
+        let next = max(Date().addingTimeInterval(300), (news?.tried ?? Date()).addingTimeInterval(Double(wait) * 60))
+        return Timeline(entries: [Moment(scene: scene)], policy: wait > 0 ? .after(next) : .never)
     }
 }
 
 struct ProgressWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "progress", intent: WidgetChoice.self, provider: Source()) { ProgressWidgetView(moment: $0) }
+        AppIntentConfiguration(kind: WidgetDesk.kind, intent: WidgetChoice.self, provider: Source()) { ProgressWidgetView(scene: $0.scene) }
             .configurationDisplayName(Text(LocalizedStringResource("w_title", defaultValue: "Progress")))
             .description(Text(LocalizedStringResource("w_text", defaultValue: "How far your PC is and which games are running.")))
-            .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+            .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge, .accessoryCircular, .accessoryRectangular, .accessoryInline])
             .contentMarginsDisabled()
     }
 }
 
 struct ProgressWidgetView: View {
     @Environment(\.widgetFamily) private var family
-    var moment: Moment
+    @Environment(\.colorScheme) private var phone
+    var scene: WidgetScene
 
     var body: some View {
         content
-            .widgetURL(URL(string: moment.part.route))
+            .widgetURL(scene.state == .closed ? URL(string: "steamidle://widget") : scene.look.link(scene.pcId))
             .containerBackground(for: .widget) {
-                LinearGradient(colors: [Sia.card2, Sia.bg], startPoint: .topLeading, endPoint: .bottomTrailing)
+                LinearGradient(colors: WidgetInk(scene.look, accent: scene.accent, dark: WidgetFace.dark(scene.look, phone)).ground, startPoint: .topLeading, endPoint: .bottomTrailing)
             }
     }
 
     @ViewBuilder private var content: some View {
-        if let g = moment.glance {
-            let h = g.headline(moment.part)
-            switch family {
-            case .accessoryCircular:
-                Gauge(value: h.share) { Image(systemName: icon) } currentValueLabel: { Text("\(Int((h.share * 100).rounded()))") }
-                    .gaugeStyle(.accessoryCircular).widgetAccentable()
-            case .accessoryInline:
-                Label("\(h.number) · \(h.line)", systemImage: icon)
-            case .accessoryRectangular:
-                VStack(alignment: .leading, spacing: 3) {
-                    Label(moment.part.label, systemImage: icon).font(.caption.weight(.semibold)).widgetAccentable()
-                    Text(h.number).font(.figure(20)).lineLimit(1)
-                    ProgressView(value: h.share)
+        switch family {
+        case .accessoryCircular, .accessoryInline, .accessoryRectangular:
+            if scene.state == .numbers, scene.news.time != nil { lock(WidgetWords(scene.news, scene.look.part.main)) } else { lockNote }
+        default: WidgetFace(scene: scene)
+        }
+    }
+
+    // MARK: - lock screen
+
+    private var part: Part { scene.look.part.main }
+    private var icon: String { switch part { case .playtime: return "clock.fill"; case .achievements: return "trophy.fill"; case .free: return "gift.fill" } }
+
+    @ViewBuilder private func lock(_ n: WidgetWords) -> some View {
+        switch family {
+        case .accessoryCircular:
+            Gauge(value: n.module.share) { Image(systemName: icon) } currentValueLabel: { Text("\(Int((n.module.share * 100).rounded()))") }
+                .gaugeStyle(.accessoryCircular).widgetAccentable()
+        case .accessoryInline:
+            Label("\(n.big) · \(n.line)", systemImage: icon)
+        default:
+            VStack(alignment: .leading, spacing: 3) {
+                Label(part.label, systemImage: icon).font(.caption.weight(.semibold)).widgetAccentable()
+                HStack(alignment: .firstTextBaseline) {
+                    Text(n.big).font(.figure(20)).lineLimit(1).layoutPriority(1)
+                    if scene.look.eta, n.module.running, !n.module.eta.isEmpty { Spacer(minLength: 4); Text(n.module.eta).font(.caption2).lineLimit(1).minimumScaleFactor(0.7) }
                 }
-            case .systemMedium:
-                HStack(spacing: 14) {
-                    numbers(g, h)
-                    if moment.part == .playtime, !g.games.isEmpty {
-                        HStack(spacing: 8) { ForEach(g.games.prefix(3)) { TinyCover(game: $0, picture: moment.covers) } }
-                    }
-                }
-                .padding(16)
-            default:
-                numbers(g, h).padding(16)
+                ProgressView(value: n.module.share)
             }
-        } else {
-            VStack(spacing: 8) {
-                Image(systemName: "arrow.up.forward.app").font(.title2).widgetAccentable()
-                Text(SharedBox.available ? t("w_open_once") : t("w_no_group")).font(.caption2).multilineTextAlignment(.center).minimumScaleFactor(0.7)
-            }
-            .foregroundStyle(family == .systemSmall || family == .systemMedium ? AnyShapeStyle(Sia.text) : AnyShapeStyle(.primary))
-            .padding(family == .systemSmall || family == .systemMedium ? 14 : 0)
         }
     }
 
-    private var icon: String {
-        switch moment.part { case .playtime: return "clock.fill"; case .achievements: return "trophy.fill"; case .free: return "gift.fill" }
-    }
-
-    private func numbers(_ g: Glance, _ h: (number: String, share: Double, line: String, on: Bool)) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Circle().fill(h.on ? Sia.ok : Sia.muted).frame(width: 7, height: 7)
-                Text(moment.part.label).font(.caption.weight(.semibold)).foregroundStyle(Sia.muted).lineLimit(1)
-            }
-            Spacer(minLength: 0)
-            Text(h.number).font(.figure(34)).foregroundStyle(Sia.text).lineLimit(1).minimumScaleFactor(0.5).widgetAccentable()
-            ProgressView(value: h.share).tint(h.on ? Sia.ok : Sia.accent("steam"))
-            Text(h.line).font(.caption2).foregroundStyle(Sia.muted).lineLimit(1).minimumScaleFactor(0.8)
-            if g.time > .distantPast { Text(g.time, style: .time).font(.caption2).foregroundStyle(Sia.muted.opacity(0.7)) }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-/// The cover that fills up with colour, small enough for a widget.
-struct TinyCover: View {
-    var game: Glance.Item
-    var picture = true
-    var width: CGFloat = 56
-
-    var body: some View {
-        let height = width * 1.5
-        ZStack(alignment: .bottom) {
-            art.grayscale(1).opacity(0.5)
-            art.mask(alignment: .bottom) { Rectangle().frame(height: height * game.progress) }
-        }
-        .frame(width: width, height: height)
-        .clipShape(RoundedRectangle(cornerRadius: width / 6, style: .continuous))
-        .accessibilityElement().accessibilityLabel(game.name).accessibilityValue("\(Int(game.progress * 100)) %")
-    }
-
-    @ViewBuilder private var art: some View {
-        if picture, let file = SharedBox.picture(game.appid), let image = UIImage(contentsOfFile: file.path) {
-            Image(uiImage: image).resizable().scaledToFill().frame(width: width, height: width * 1.5).clipped()
-        } else {
-            Rectangle().fill(Sia.accent("steam").gradient)
-                .overlay(Text(game.name.prefix(1).uppercased()).font(.figure(width / 2.4)).foregroundStyle(.white))
-                .frame(width: width, height: width * 1.5)
-        }
+    @ViewBuilder private var lockNote: some View {
+        if family == .accessoryCircular { Image(systemName: "questionmark.app").font(.title2).accessibilityLabel(WidgetWords.why(scene)) }
+        else { Text(WidgetWords.why(scene)).font(.caption2).minimumScaleFactor(0.7) }
     }
 }
 
@@ -178,6 +204,7 @@ struct SwitchState: ControlValueProvider {
     var previewValue: Bool { true }
     func currentValue() async throws -> Bool {
         guard let g = SharedBox.load() else { return false }
+        WidgetDesk.greet()
         return part == .playtime ? g.playtime : g.free
     }
 }

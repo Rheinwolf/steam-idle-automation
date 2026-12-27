@@ -329,7 +329,7 @@ w_text	你的电脑进展如何，以及正在运行哪些游戏。
 w_choice	显示内容
 w_covers	显示封面
 w_open_once	打开一次应用即可填充小组件。
-w_no_group	这台 iPhone 的主屏幕小组件会保持空白：此应用副本签名时没有共享文件夹。实时活动、Siri 和控制中心仍可使用。
+w_no_group	此应用副本签名时没有应用与小组件共用的存储区，因此小组件很可能会一直为空。使用 Sideloadly 和免费 Apple ID 时这很正常。通过 AltStore 或 SideStore 安装的应该会有，TestFlight 则一定有。实时活动、Siri 和控制中心仍可使用。
 w_group_ok	小组件已就绪：按住主屏幕的空白处并查找此应用。
 in_part	项目
 in_on	开启
@@ -1051,6 +1051,14 @@ wg_spare	电量低时暂停
 wg_off	无法连接电脑
 wg_as_of	截至 %1$s
 wg_loading	正在加载…
+wi_closed	无法访问应用的数据。轻点查看原因。
+wi_like_app	与应用相同
+wi_spare	低电量模式下暂停
+wi_how	按住主屏幕的空白处，轻点“编辑”，再轻点“添加小组件”，然后查找 SIA Remote。之后按住小组件并选择“编辑小组件”：每个小组件都有自己的设置。
+wi_buttons	按钮无需打开应用即可使用。小组件只能停止成就；启动仍在应用中进行，因为那里会先询问。
+wi_every_hint	小组件会自己询问你的电脑，每 30 分钟一次，也可自行选择。具体时刻由 iOS 决定。应用打开时会把数字传给它。
+wi_ready	就绪
+wi_unsure	可能为空
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

@@ -330,7 +330,7 @@ w_text	Wie weit dein PC ist und welche Spiele laufen.
 w_choice	Was angezeigt wird
 w_covers	Cover zeigen
 w_open_once	Öffne die App einmal, dann füllt sich das Widget.
-w_no_group	Widgets auf dem Home-Bildschirm bleiben auf diesem iPhone leer: Diese Kopie der App wurde ohne gemeinsamen Ordner signiert. Live-Aktivität, Siri und Kontrollzentrum gehen trotzdem.
+w_no_group	Diese Kopie der App wurde ohne gemeinsames Fach für App und Widgets signiert, ein Widget bleibt deshalb wahrscheinlich leer. Das ist bei Sideloadly mit kostenloser Apple-ID normal. Mit AltStore oder SideStore installiert sollte das Fach da sein, über TestFlight ist es das immer. Live-Aktivität, Siri und Kontrollzentrum gehen trotzdem.
 w_group_ok	Widgets sind bereit: Halte eine freie Stelle auf dem Home-Bildschirm gedrückt und suche nach dieser App.
 in_part	Bereich
 in_on	An
@@ -1051,6 +1051,14 @@ wg_spare	Pause bei schwachem Akku
 wg_off	PC nicht erreichbar
 wg_as_of	Stand: %1$s
 wg_loading	Wird geladen …
+wi_closed	Kein Zugriff auf die Daten der App. Antippen zeigt den Grund.
+wi_like_app	Wie die App
+wi_spare	Pause im Stromsparmodus
+wi_how	Halte eine freie Stelle auf dem Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und suche nach SIA Remote. Später das Widget gedrückt halten und „Widget bearbeiten“ wählen: Jedes Widget hat eigene Einstellungen.
+wi_buttons	Die Knöpfe gehen, ohne die App zu öffnen. Erfolge kann das Widget nur stoppen. Gestartet werden sie in der App, weil sie vorher nachfragt.
+wi_every_hint	Das Widget fragt deinen PC selbst, alle 30 Minuten oder wie du es einstellst. Den genauen Moment bestimmt iOS. Ist die App offen, gibt sie ihre Zahlen weiter.
+wi_ready	Bereit
+wi_unsure	Bleibt evtl. leer
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

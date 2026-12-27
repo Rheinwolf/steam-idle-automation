@@ -168,6 +168,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Easy on the battery, also away from home:** it asks every 30 minutes (adjustable, or only when tapped), pauses on a low battery and also works through your Cloudflare mailbox. While the app or “Report at once” is on, it simply listens in. If the PC cannot be reached, the last numbers stay with their time. In the demo it shows only the invented PC.
 - **Android: “Show game covers” can be switched off:** then neither the app nor the widget loads pictures from Steam. The privacy policy already promised this switch, but until now only the iPhone app had it.
 
+## iPhone: the widget catches up with Android (3.1.3)
+
+- **Large version, remaining time and buttons:** the widget now also comes in large, and extra large on the iPad, with a list of the running games whose covers fill with colour. It shows the remaining time. One button asks again, another starts or stops, both without opening the app. Achievements can only be stopped there, because the app asks before it unlocks any.
+- **Every widget with settings of its own:** hold it and choose “Edit Widget”. Which PC, which area or everything at a glance, light or dark, colour, text size, number and order of the games, how often it asks and much more.
+- **It asks the PC by itself:** every 30 minutes unless you choose otherwise, also through your Cloudflare mailbox. In Low Power Mode it pauses. If the PC cannot be reached, the last numbers stay with their time.
+- **An empty widget says why:** a tap leads to a new page in the app with the reason, instructions and a preview. The iPhone file now names the drawer that app and widgets share, so that AltStore and SideStore can set it up. With Sideloadly and a free Apple ID the widget will probably still stay empty.
+
 ## Android app: try it without a PC (2.9.0)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.

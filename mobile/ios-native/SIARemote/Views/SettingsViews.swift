@@ -139,6 +139,7 @@ struct PCSettingsView: View {
                 let tab = ProcessInfo.processInfo.environment["SIA_TAB"]
                 if tab == "invite" { await model.loadFleet(); await model.invite(role: "control", minutes: 10, count: 1) }
                 try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
+                try? await Task.sleep(for: .seconds(2)) // a sheet asked for while its tab still slides in never comes
                 if tab == "invite" || tab == "phones" { fleet = true }
                 if tab?.hasPrefix("options") == true { options = true }
             }
@@ -343,7 +344,11 @@ struct AppSettingsView: View {
                         toggle(t("lv_button"), \.liveButton)
                         toggle(t("lv_clock"), \.liveClock)
                     }
-                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
+                    NavigationLink {
+                        ScrollView { VStack(spacing: 14) { WidgetPage() }.padding() }
+                            .navigationTitle(t("wg_title")).navigationBarTitleDisplayMode(.inline)
+                    } label: { LabeledContent(t("wg_title"), value: t(SharedBox.available ? "wi_ready" : "wi_unsure")) }
+                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint")) }
                 .listRowBackground(RowBackground())
 
                 Section {

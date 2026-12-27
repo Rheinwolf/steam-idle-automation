@@ -1,7 +1,5 @@
 import ActivityKit
 import Foundation
-import ImageIO
-import UniformTypeIdentifiers
 import WidgetKit
 
 /// Keeps everything outside the app up to date: Live Activity, widgets and the switches in Control Center.
@@ -11,56 +9,30 @@ enum LiveKeeper {
     private static var shown: Glance?
     private static var shownAt = Date.distantPast
     private static var saved: Glance?
-    private static var savedAt = Date.distantPast
     private static let startedKey = "live_started"
 
     /// Widgets and controls that run a command call this through `Remote.news`.
     static func hook() {
         Remote.news = { pc, status in await news(pc, status, prefs: Store.shared.loadPrefs()) }
+        WidgetDesk.share(Store.shared)
     }
 
     static func news(_ pc: PC, _ status: Status, prefs: AppPrefs) async {
         let glance = Glance(status, pc: pc.name)
-        await box(glance, prefs)
+        await box(glance, pc, status, prefs)
         await activity(glance, pc, prefs)
     }
 
     // MARK: - widgets and Control Center
 
-    private static func box(_ g: Glance, _ prefs: AppPrefs) async {
-        guard SharedBox.available else { return }
-        let switched = saved.map { $0.playtime != g.playtime || $0.achievements != g.achievements || $0.free != g.free } ?? true
-        let changed = saved.map { g.differs(from: $0) } ?? true
-        guard switched || (changed && Date().timeIntervalSince(savedAt) > 60) || Date().timeIntervalSince(savedAt) > 900 else { return }
-        saved = g; savedAt = Date()
-        if prefs.showCovers { await covers(g.games.map(\.appid)) }
+    private static func box(_ g: Glance, _ pc: PC, _ status: Status, _ prefs: AppPrefs) async {
+        guard WidgetDesk.tell(pc, status) else { return }
         SharedBox.save(g)
-        WidgetCenter.shared.reloadAllTimelines()
+        let switched = saved.map { $0.playtime != g.playtime || $0.achievements != g.achievements || $0.free != g.free } ?? true
+        saved = g
         if #available(iOS 18.0, *), switched { ControlCenter.shared.reloadAllControls() }
-    }
-
-    /// Small copies of the covers, because a widget may neither load from the internet at will nor hold big pictures.
-    private static func covers(_ ids: [Int]) async {
-        for id in ids {
-            guard let file = SharedBox.picture(id), !FileManager.default.fileExists(atPath: file.path) else { continue }
-            for url in SteamArt.portrait(id) {
-                guard let (data, answer) = try? await URLSession.shared.data(from: url), (answer as? HTTPURLResponse)?.statusCode == 200,
-                      let small = shrink(data) else { continue }
-                try? small.write(to: file, options: .atomic)
-                break
-            }
-        }
-    }
-
-    nonisolated static func shrink(_ data: Data, to side: Int = 300) -> Data? {
-        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: side,
-                                        kCGImageSourceCreateThumbnailWithTransform: true]
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
-        let out = NSMutableData()
-        guard let target = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
-        CGImageDestinationAddImage(target, image, [kCGImageDestinationLossyCompressionQuality: 0.8] as CFDictionary)
-        return CGImageDestinationFinalize(target) ? out as Data : nil
+        // the widgets look for the covers of their games themselves; these are for the Live Activity
+        if prefs.showCovers, SharedBox.folder != nil { await Covers.fetch(g.games.map(\.appid)) }
     }
 
     // MARK: - Live Activity

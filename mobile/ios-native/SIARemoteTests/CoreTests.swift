@@ -679,7 +679,7 @@ final class CoreTests: XCTestCase {
     // MARK: - v2.0.5
 
     func testRoutes() {
-        for route in [Route.chats, .talk(id: "pc"), .talk(id: "g:0123456789abcdef")] { XCTAssertEqual(Route(url: route.url), route) }
+        for route in [Route.chats, .widget, .talk(id: "pc"), .talk(id: "g:0123456789abcdef")] { XCTAssertEqual(Route(url: route.url), route) }
         XCTAssertEqual(Route(url: URL(string: "steamidle://game/440")!), .game(appid: 440, name: ""))
         XCTAssertEqual(Route(url: URL(string: "steamidle://rank")!), .rank)
         XCTAssertNil(Route(url: URL(string: "steamidle://game/none")!))
@@ -740,6 +740,120 @@ final class CoreTests: XCTestCase {
         let plist = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>Entitlements</key><dict><key>com.apple.security.application-groups</key><array><string>group.x.steamidle.AB12</string></array></dict></dict></plist>"
         XCTAssertEqual(SharedBox.groups(inProfile: Data([1, 2, 255]) + Data(plist.utf8) + Data([0, 9])), ["group.x.steamidle.AB12"])
         XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
+    }
+
+    // MARK: - v3.1.3: the widget
+
+    private func busy(_ now: Date = Date()) -> WidgetNews {
+        func game(_ id: Int, _ mode: String, _ progress: Double) -> JSON {
+            ["appid": id, "name": "G\(id)", "mode": mode, "progress": progress, "hours": 26 * progress, "target_hours": 26, "ach_unlocked": 3, "ach_total": 10]
+        }
+        return WidgetNews(Status(["playtime": ["running": true, "progress": 0.734, "done": 11, "total": 15, "eta": "3 h", "active": 3],
+                                  "achievements": ["running": true, "unlocked": 20, "total": 40], "free": ["claimed": 30, "waiting": 10],
+                                  "active": [game(1, "playtime", 0.2), game(2, "playtime", 0.8), game(3, "achievements", 0.3), game(4, "playtime", 0.8)]]), now: now)
+    }
+
+    func testWidgetNewsSurviveTheDrawer() throws {
+        let news = busy(Date(timeIntervalSince1970: 1_000_000))
+        XCTAssertEqual(try JSONDecoder().decode(WidgetNews.self, from: JSONEncoder().encode(news)), news)
+        XCTAssertEqual(news.free.total, 40); XCTAssertEqual(news.free.share, 0.75); XCTAssertTrue(news.may)
+        XCTAssertFalse(WidgetNews(Status(["me": ["role": "read"] as JSON]), now: Date()).may)
+        XCTAssertEqual(WidgetNews(Status(["playtime": ["standby": true]]), now: Date()).playtime.wait, "standby")
+    }
+
+    func testWidgetKeepsItsNumbersWithoutThePC() {
+        let then = Date(timeIntervalSince1970: 1_000_000), now = then + 3600
+        let lost = WidgetNews.without(busy(then), WidgetNews.trouble(ApiError.offline("x")), now: now)
+        XCTAssertEqual(lost.trouble, WidgetNews.off); XCTAssertEqual(lost.time, then); XCTAssertEqual(lost.tried, now); XCTAssertEqual(lost.rows.count, 4)
+        XCTAssertNil(WidgetNews.without(nil, "x", now: now).time)
+        XCTAssertEqual(WidgetNews.trouble(ApiError.road("silent")), WidgetNews.off)
+        XCTAssertEqual(WidgetNews.trouble(ApiError.road("limit")), t("road_limit"))
+        XCTAssertEqual(WidgetNews.trouble(ApiError.signedOut), t("fleet_out_title"))
+        XCTAssertTrue(lost.turned(busy(then)))
+        XCTAssertTrue(busy(now).sameFace(busy(then))); XCTAssertFalse(busy(now).turned(busy(then)))
+    }
+
+    func testWidgetAsksOnTime() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        func due(_ minutes: Double, _ every: Int, asleep: Bool = false) -> Bool { WidgetNews.due(busy(now - minutes * 60), every: every, asleep: asleep, now: now) }
+        XCTAssertTrue(WidgetNews.due(nil, every: 0, asleep: true, now: now)) // the first numbers always
+        XCTAssertFalse(due(10, 30)); XCTAssertTrue(due(25, 30)); XCTAssertFalse(due(25, 30, asleep: true)); XCTAssertFalse(due(9999, 0))
+        XCTAssertTrue(due(-60, 30)) // the clock was turned back
+        XCTAssertEqual(WidgetPace.allCases.map(\.minutes), [15, 30, 60, 180, 360, 0])
+    }
+
+    func testWidgetNeverStartsAchievements() {
+        var look = WidgetLook(), news = busy()
+        XCTAssertEqual(look.act(news), "playtime_stop")
+        look.part = .achievements
+        XCTAssertEqual(look.act(news), "achievements_stop")
+        news.achievements.running = false
+        XCTAssertNil(look.act(news))
+        XCTAssertFalse(WidgetDesk.acts.contains("achievements_start"))
+        look.part = .free; news.freeAvailable = false
+        XCTAssertNil(look.act(news))
+        news.freeAvailable = true
+        XCTAssertEqual(look.act(news), "free_start")
+        news.may = false
+        XCTAssertNil(look.act(news))
+    }
+
+    func testWidgetOrdersItsGames() {
+        var look = WidgetLook()
+        XCTAssertEqual(look.pick(busy()).map(\.appid), [2, 4, 1])
+        look.order = .far
+        XCTAssertEqual(look.pick(busy()).map(\.appid), [1, 2, 4])
+        look.order = .pc
+        XCTAssertEqual(look.pick(busy()).map(\.appid), [1, 2, 4])
+        look.part = .achievements
+        let row = look.pick(busy())[0]
+        XCTAssertEqual(row.appid, 3)
+        XCTAssertEqual(WidgetWords.value(row, .hours), "3 / 10"); XCTAssertEqual(WidgetWords.value(row, .share), "30 %")
+        look.part = .all
+        XCTAssertTrue(look.pick(busy()).isEmpty)
+    }
+
+    func testWidgetPlanFitsEverySize() {
+        for size in [80, 100, 140] {
+            for (w, h) in [(141.0, 141.0), (170, 170), (292, 141), (364, 170), (292, 311), (364, 382), (715, 338)] {
+                for count in [0, 3, 12] {
+                    var look = WidgetLook(); look.size = size; look.games = 12
+                    let scale = Double(size) / 100, plan = WidgetPlan(CGSize(width: w, height: h), look, count: count, scale: scale)
+                    let head = 28 + 20 * scale + 42 * scale + 14 + 17 * scale * Double([plan.line, plan.eta, plan.foot].filter { $0 }.count)
+                    let rows = Double(plan.rows) * WidgetPlan.row(look, scale)
+                    XCTAssertLessThanOrEqual(plan.wide ? rows + 28 : head + rows, h, "\(size) \(w)x\(h) \(count)")
+                    XCTAssertLessThanOrEqual(plan.rows, count)
+                    if w < 200 { XCTAssertEqual(plan.rows, 0) } else if count > 0 { XCTAssertGreaterThan(plan.rows, 0) }
+                }
+            }
+        }
+        XCTAssertTrue(WidgetPlan(CGSize(width: 158, height: 158), WidgetLook(), count: 3, scale: 1).eta)
+    }
+
+    func testWidgetShareKeepsTheDemoApart() throws {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        var a = PC(id: "a", host: "h", port: 1, token: "T"), b = a
+        b.id = "b"; a.lastSeq = 7; a.lastOkMs = 99
+        var prefs = AppPrefs(); prefs.lastOpen = "b"; prefs.showCovers = false
+        let share = WidgetShare(pcs: [a, b, Demo.pc()], prefs: prefs, demo: nil)
+        XCTAssertEqual(try JSONDecoder().decode(WidgetShare.self, from: JSONEncoder().encode(share)), share)
+        XCTAssertEqual(share.pc(nil, now)?.id, "b"); XCTAssertEqual(share.pc("a", now)?.id, "a"); XCTAssertEqual(share.pc("gone", now)?.id, "b")
+        XCTAssertEqual(share.pcs[0].lastSeq, -1); XCTAssertFalse(share.covers)
+        a.lastSeq = 8; a.lastOkMs = 100
+        XCTAssertEqual(WidgetShare(pcs: [a, b, Demo.pc()], prefs: prefs, demo: nil), share)
+        let demo = WidgetShare(pcs: [a, b, Demo.pc()], prefs: prefs, demo: now)
+        XCTAssertEqual(demo.pc("a", now + 60)?.id, Demo.id)
+        XCTAssertEqual(demo.pc("a", now + 3601)?.id, "a") // forgotten
+        XCTAssertFalse(demo.looksLike(share))
+        XCTAssertTrue(demo.looksLike(WidgetShare(pcs: [a, b, Demo.pc()], prefs: prefs, demo: now + 5)))
+    }
+
+    func testWidgetLinks() {
+        var look = WidgetLook()
+        XCTAssertEqual(look.link("a b").absoluteString, "steamidle://playtime?pc=a%20b")
+        XCTAssertEqual(Route(url: look.link("x", game: 440)), .game(appid: 440, name: ""))
+        look.part = .all
+        XCTAssertEqual(look.link(nil).absoluteString, "steamidle://home")
     }
 
     // MARK: - v2.2.6: ping and change log

@@ -329,7 +329,7 @@ w_text	Hoe ver je pc is en welke games draaien.
 w_choice	Wat te tonen
 w_covers	Covers tonen
 w_open_once	Open de app één keer om de widget te vullen.
-w_no_group	Widgets op het beginscherm blijven op deze iPhone leeg: deze kopie van de app is zonder gedeelde map ondertekend. De live-activiteit, Siri en het bedieningspaneel werken wel.
+w_no_group	Deze kopie van de app is ondertekend zonder een vak dat app en widgets delen, dus een widget blijft waarschijnlijk leeg. Dat is normaal bij Sideloadly met een gratis Apple ID. Met AltStore of SideStore geïnstalleerd zou het vak er moeten zijn, via TestFlight is dat altijd zo. Live-activiteit, Siri en Bedieningspaneel werken toch.
 w_group_ok	Widgets zijn klaar: houd een vrije plek op je beginscherm ingedrukt en zoek deze app.
 in_part	Onderdeel
 in_on	Aan
@@ -1051,6 +1051,14 @@ wg_spare	Pauze bij een bijna lege batterij
 wg_off	Pc niet bereikbaar
 wg_as_of	Stand: %1$s
 wg_loading	Laden …
+wi_closed	Geen toegang tot de gegevens van de app. Tik om te zien waarom.
+wi_like_app	Zoals de app
+wi_spare	Pauze in energiebesparing
+wi_how	Houd een vrije plek op het beginscherm ingedrukt, tik op Wijzig en dan op Voeg widget toe, en zoek SIA Remote. Houd later de widget ingedrukt en kies ‘Wijzig widget’: elke widget heeft eigen instellingen.
+wi_buttons	De knoppen werken zonder de app te openen. De widget kan prestaties alleen stoppen; starten blijft in de app, omdat die het eerst vraagt.
+wi_every_hint	De widget vraagt je pc zelf, elke 30 minuten of zoals je kiest. Het precieze moment bepaalt iOS. Als de app open is, geeft die haar cijfers door.
+wi_ready	Klaar
+wi_unsure	Blijft misschien leeg
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

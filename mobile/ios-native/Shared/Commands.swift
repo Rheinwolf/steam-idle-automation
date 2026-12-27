@@ -105,6 +105,27 @@ struct StopEverything: LiveActivityIntent {
     }
 }
 
+/// The buttons of a widget (v3.1.3): `act` is one of `WidgetDesk.acts`, or empty = only fresh numbers.
+/// iOS starts the app for it without showing it, paints the widget anew afterwards and lets nobody press it on a locked phone.
+struct PressWidget: LiveActivityIntent {
+    static let title = LocalizedStringResource("wg_now", defaultValue: "Refresh now")
+    static let isDiscoverable = false
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresAuthentication
+    @Parameter(title: LocalizedStringResource("wg_pc", defaultValue: "PC")) var pc: String
+    @Parameter(title: LocalizedStringResource("in_part", defaultValue: "Area")) var act: String
+
+    init() {}
+    init(pc: String, act: String = "") { self.pc = pc; self.act = act }
+
+    func perform() async throws -> some IntentResult {
+        let list = SharedBox.inWidget ? WidgetDesk.share()?.inView() ?? [] : Store.shared.inView()
+        // the widget may show an old picture: the PC could be gone meanwhile, or the demo open
+        if let pc = list.first(where: { $0.id == pc }), act.isEmpty || WidgetDesk.acts.contains(act) { _ = await WidgetDesk.ask(pc, act) }
+        WidgetDesk.reload()
+        return .result()
+    }
+}
+
 /// The switches of Control Center. Without the shared drawer the switch cannot know the PC's state:
 /// then every tap turns it over, whatever the switch shows.
 @available(iOS 18.0, *)

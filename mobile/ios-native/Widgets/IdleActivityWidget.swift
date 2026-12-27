@@ -123,7 +123,7 @@ private struct LockCard: View {
                     if old { Text(t("lv_old", g.time.formatted(date: .omitted, time: .shortened))).font(.caption2).foregroundStyle(Sia.warn) }
                 }
                 Spacer(minLength: 0)
-                if SharedBox.available { HStack(spacing: 5) { ForEach(g.games.prefix(3)) { TinyCover(game: $0, width: 30) } } }
+                if SharedBox.folder != nil { HStack(spacing: 5) { ForEach(g.games.prefix(3)) { TinyCover(appid: $0.appid, name: $0.name, progress: $0.progress, width: 30) } } }
                 if state.button && g.running { StopButton() }
             }
             if !g.games.isEmpty { NextGame(glance: g, accent: accent, clock: state.clock && !old).foregroundStyle(Sia.text) }

@@ -47,6 +47,15 @@ names = sorted({(e.get("Name", ""), e.get("Appearance", ""), e.get("AssetType", 
 for n in names: print("icon:", *n)
 if not names: sys.exit("::error::no app icon in Assets.car")'
 
+# v3.1.3: a signature without a sender ("-") that only says: the app and its widgets share a drawer. AltStore and SideStore
+# read it and ask Apple for that App Group; every tool replaces the signature by the user's own. Inner program first.
+rights="$PWD/Entitlements/SIAWidgets.entitlements"
+codesign --force --sign - --entitlements "$rights" "$app/PlugIns/SIAWidgets.appex"
+codesign --force --sign - --entitlements "$rights" "$app"
+for one in "$app/PlugIns/SIAWidgets.appex" "$app"; do
+  codesign -d --entitlements - --xml "$one" 2>/dev/null | grep -q "group.io.github.rheinwolf.steamidle.remote" || { echo "::error::$one does not name the App Group"; exit 1; }
+done
+
 rm -rf Payload && mkdir Payload
 cp -R "$app" Payload/
 mkdir -p "$(dirname "$out")"

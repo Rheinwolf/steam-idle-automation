@@ -125,16 +125,6 @@ struct HomeView: View {
     }
 }
 
-func waitText(_ reason: String) -> String? {
-    switch reason {
-    case "": return nil
-    case "own_play": return t("d_wait_own"); case "other_device": return t("d_wait_device")
-    case "schedule": return t("d_wait_schedule"); case "steam": return t("d_wait_steam")
-    case "cards": return t("cards_paused")
-    default: return t("state_standby")
-    }
-}
-
 func tripwireText(_ w: Tripwire) -> String {
     switch w.state {
     case "ok": return t("d_tw_ok", w.games)
