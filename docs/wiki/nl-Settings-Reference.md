@@ -396,6 +396,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
 | `cards_order` | fewest_drops | Volgorde: `fewest_drops` minste drops eerst, `most_drops` meeste drops eerst, `least_played` minst gespeeld eerst, `most_played` meest gespeeld eerst, `name` op naam, `appid` op AppID, `random` willekeurig (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Opwarmen: spellen onder zoveel uur eerst samen laten draaien (0 = uit) / Spellen tegelijk tijdens het opwarmen (1.6.1) |
+| `cards_mode` | `sweep` | Ruilkaarten – Hoe: `sweep` = In één keer (aanbevolen) / `all` = Allemaal tegelijk / `own` = Eigen waarden (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Ruilkaarten – Uren die een game eerst nodig heeft (3.0.4) |
+| `cards_quick_minutes` | 5 | Ruilkaarten – Kijk naar nieuwe kaarten elke (minuten) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Ruilkaarten – Uren zonder kaart tot andere voorgaan (3.0.4) |
+| `cards_hold_others` | aan | Ruilkaarten – Speeltijd en Prestaties zolang pauzeren (3.0.4) |
+| `cards_tell` | `card` | Ruilkaarten – Melding op de telefoon: `card` = bij elke kaart / `game` = bij elke voltooide game / `end` = alleen als alles klaar is / `off` = nooit (3.0.4) |
 | `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (1.6.1) |
 | `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (1.6.1) |
 | `market_undercut` | 1 | Onderbieden met (cent) (1.6.1) |

@@ -114,7 +114,7 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
 
 `paused` (since 1.9.2; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
-`other_device`, `schedule`, `steam` (Steam is closed, server mode only) or `""` when it does not wait.
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (3.0.4: one game collects its trading cards alone) or `""` when it does not wait.
 
 `net` (since 2.5.1; missing in older versions) tells about the PC's internet:
 
@@ -224,6 +224,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                /* 2.8.6: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
+  "cards": {/* 3.0.4: every open trading card in one sweep, see below */},
   "review": 2026                                                            // 2.7.7: the year to look back on, only around New Year; else null
 }
 ```
@@ -238,6 +239,21 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
 Ladder does not tell its own count, so other programs with the same key are not in it.
+
+`cards` (3.0.4, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
+
+```jsonc
+{"on": true, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "",     // loaded: the list was read, so an empty one means none are left
+ "ready": true,                                       // false: the PC is not signed in to Steam on the web
+ "mode": "sweep", "hold": true, "held": true,         // hold: playtime and achievements wait meanwhile (a setting); held: they do right now
+ "games": [{"appid": 220, "name": "…", "drops": 2, "hours": 4.2,
+            "state": "running", "warm": null, "next": 12}],    // running, warming (warm: minutes until cards can drop) or waiting; next: minutes until the next card, a guess
+ "count": 5, "drops": 13, "minutes": 372, "pace": 30, // all games and cards (games holds 200 at most), minutes until everything is done, minutes per card so far
+ "arrived": 3, "today": 3,                            // cards in this run, cards today
+ "came": [{"at": 1798370000, "appid": 220, "name": "…", "card": "Alyx Vance", "left": 2}]}    // the newest first; card is empty when Steam did not say which
+```
+
+The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 

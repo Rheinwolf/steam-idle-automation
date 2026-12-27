@@ -396,6 +396,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | karty kolekcjonerskie |
 | `cards_order` | fewest_drops | Kolejność: `fewest_drops` najpierw najmniej kart do zdobycia, `most_drops` najpierw najwięcej kart do zdobycia, `least_played` najpierw najkrócej grane, `most_played` najpierw najdłużej grane, `name` według nazwy, `appid` według AppID, `random` losowo (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Rozgrzewka: najpierw uruchom razem gry poniżej tylu godzin (0 = wyłączone) / Gry jednocześnie podczas rozgrzewki (1.6.1) |
+| `cards_mode` | `sweep` | Karty kolekcjonerskie – Sposób: `sweep` = Za jednym zamachem (zalecane) / `all` = Wszystkie naraz / `own` = Własne ustawienia (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Karty kolekcjonerskie – Godziny potrzebne przed kartami (3.0.4) |
+| `cards_quick_minutes` | 5 | Karty kolekcjonerskie – Sprawdzaj nowe karty co (minuty) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Karty kolekcjonerskie – Godziny bez karty, po których inne mają pierwszeństwo (3.0.4) |
+| `cards_hold_others` | wł. | Karty kolekcjonerskie – Wstrzymaj w tym czasie Czas gry i Osiągnięcia (3.0.4) |
+| `cards_tell` | `card` | Karty kolekcjonerskie – Wiadomość na telefon: `card` = przy każdej karcie / `game` = przy każdej ukończonej grze / `end` = dopiero na koniec / `off` = nigdy (3.0.4) |
 | `market_sell_enabled` | off | Zezwól na sprzedaż (zawsze z podglądem i pytaniem) (1.6.1) |
 | `market_strategy` | lowest | Reguła ceny: `lowest` jak najtańsza oferta, `undercut` tuż poniżej najtańszej oferty, `median` mediana ostatnich sprzedaży, `higher` wyższa z oferty i mediany (1.6.1) |
 | `market_undercut` | 1 | Przebij w dół o (setne) (1.6.1) |

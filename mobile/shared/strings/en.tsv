@@ -905,6 +905,28 @@ boom_crash_pc	Last time the PC did not survive.
 boom_crash_app	Last time the program did not survive.
 boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
 boom_seen	Got it
+cards_open	Trading cards
+cards_start	Start farming
+cards_stop	Stop farming
+cards_title	Collect all open trading cards
+cards_loading	Reading your badges page …
+cards_stopping	Card farming is stopping …
+cards_hint	Works through every game that still has trading cards open, closes it with its last card and starts the next one. Steam hands out hardly any cards while several games run, so the sweep plays them one after the other.
+cards_hold_note	Playtime and Achievements pause while the cards are being collected and then go on by themselves.
+cards_state_warm	warming up, %1$s left
+cards_state_next	next card in about %1$s
+cards_state_soon	next card any moment
+cards_state_wait	waiting
+cards_sum	Games: %1$s · cards still to come: %2$s
+cards_sum_time	all done in about %1$s
+cards_sum_now	arrived in this run: %1$s
+cards_sum_paused	paused
+cards_came	Arrived cards
+cards_came_none	No card has arrived yet.
+cards_none	No open trading cards.
+cards_paused	Paused while trading cards are being collected
+cards_login	The PC is not signed in to Steam in the browser part yet. You can do that under Free Packages.
+cards_col_drops	Drops left
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

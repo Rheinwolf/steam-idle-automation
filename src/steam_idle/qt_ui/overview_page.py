@@ -25,7 +25,7 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, cards_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -230,6 +230,11 @@ class OverviewPage(QWidget):
         self.dice_btn = PushButton(FIF.GAME, plain(t("dice_title")), self)
         self.dice_btn.clicked.connect(lambda: dice_dialog.open_dice(win))
         bar.addWidget(self.dice_btn)
+        self.cards_btn = PushButton(FIF.TILES, plain(t("cards_open")), self)
+        self.cards_btn.setToolTip(plain(t("cards_title")))
+        self.cards_btn.clicked.connect(lambda: cards_dialog.open_cards(win))
+        win.live.cards.connect(self._cards_text)
+        bar.addWidget(self.cards_btn)
         root.addLayout(bar)
 
         # the table
@@ -473,6 +478,11 @@ class OverviewPage(QWidget):
                 self.column_search.place()
         self.kind_boxes[KIND_FAMILY].setVisible(family.borrowed_count(family.current()) > 0)
 
+    def _cards_text(self, st) -> None:
+        """While the sweep runs, the button counts down."""
+        name = plain(self.win.t("cards_open"))
+        self.cards_btn.setText(f"{name} · {st.drops}" if st.on and st.drops else name)
+
     def _state(self, mode: str) -> RunState:
         if self.last is None:
             return RunState()
@@ -498,6 +508,8 @@ class OverviewPage(QWidget):
             return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
+        if snap.cards_held and state.on:
+            return t("cards_paused")
         if snap.used >= STEAM_PARALLEL_LIMIT:
             running = [f"{sign}{self._state(mode).active}" for mode, sign in ((PLAYTIME, "⏱"), (ACHIEVEMENTS, "🏆"))
                        if self._state(mode).on]
@@ -683,6 +695,7 @@ class OverviewPage(QWidget):
         self.what_pair.setVisible(self.mode == PLAYTIME)
         self.lists_btn.setVisible(self.mode == PLAYTIME)
         self.dice_btn.setVisible(self.mode == PLAYTIME)
+        self.cards_btn.setVisible(self.mode == PLAYTIME)
         self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
 

@@ -905,6 +905,28 @@ boom_crash_pc	上次電腦沒能撐住。
 boom_crash_app	上次程式沒能撐住。
 boom_crash_facts	開始 %1$s，撐了 %2$s，最多執行 %3$s / %4$s 款，最後可用記憶體：%5$s，最後啟動的遊戲：%6$s。
 boom_seen	知道了
+cards_open	集換式卡牌
+cards_start	開始掛卡
+cards_stop	停止掛卡
+cards_title	收集所有剩餘卡片
+cards_loading	正在讀取您的徽章頁面 …
+cards_stopping	掛卡正在停止 …
+cards_hint	逐一處理所有還有卡片可掉落的遊戲，拿到最後一張卡片就關閉該遊戲並啟動下一個。同時執行多個遊戲時 Steam 幾乎不掉卡，所以會一個接一個地進行。
+cards_hold_note	收集卡片期間，遊戲時數和成就會暫停，之後自動繼續。
+cards_state_warm	暖機中，還需 %1$s
+cards_state_next	下一張卡片約 %1$s 後
+cards_state_soon	下一張卡片隨時到來
+cards_state_wait	等待中
+cards_sum	遊戲：%1$s · 剩餘卡片：%2$s
+cards_sum_time	全部完成約需 %1$s
+cards_sum_now	本次獲得：%1$s
+cards_sum_paused	已暫停
+cards_came	已獲得的卡片
+cards_came_none	還沒有卡片。
+cards_none	沒有剩餘卡片。
+cards_paused	收集卡片期間已暫停
+cards_login	電腦尚未在網頁端登入 Steam。可在免費套件中登入。
+cards_col_drops	剩餘卡牌
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

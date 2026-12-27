@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.0.4] – 2026-12-27
+
+### Nieuw – Alle openstaande ruilkaarten in één keer, met een melding zodra er een kaart is
+- **Een voor een:** de knop “Ruilkaarten” naast de speeltijdlijst werkt alle games af die nog kaarten hebben. Games onder 3 uur warmen eerst samen op, daarna draait elke game alleen tot de laatste kaart, wordt gesloten, en de volgende start. Met meerdere games tegelijk geeft Steam nauwelijks kaarten.
+- **Je ziet wanneer een kaart er is:** elke game toont hoeveel kaarten er nog ontbreken en wanneer ongeveer de volgende komt. Een lijst bewaart wat er is aangekomen, met naam en tijd, en je telefoon krijgt een melding: bij elke kaart, bij elke voltooide game, alleen aan het eind of nooit. De telefoon-app heeft er een pagina voor, die ook start en stopt.
+- **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
+- **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
+
 ## [3.0.3] – 2026-12-27
 
 ### Nieuw – Gratis en betaalde games na elkaar, en jij kiest de eerste lijst

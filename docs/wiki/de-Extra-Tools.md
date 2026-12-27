@@ -7,6 +7,13 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 
 1.6.1: **Karten in deiner Reihenfolge farmen:** sieben Reihenfolgen (wenigste Drops, am wenigsten gespielt, zufällig …) und auf Wunsch ein Aufwärmen, bei dem viele Spiele zuerst nebeneinander laufen, bis ihre Karten fallen können.
 
+### Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist (3.0.4)
+
+- **Eins nach dem anderen:** Der Knopf „Sammelkarten“ neben der Spielzeit-Liste arbeitet alle Spiele ab, die noch Karten haben. Spiele unter 3 Stunden laufen sich erst gemeinsam warm, dann läuft jedes allein bis zu seiner letzten Karte, wird geschlossen, und das nächste startet. Bei mehreren Spielen gleichzeitig rückt Steam kaum Karten heraus.
+- **Du siehst, wann eine Karte da ist:** Jedes Spiel zeigt, wie viele Karten fehlen und wann ungefähr die nächste kommt. Eine Liste merkt sich, was angekommen ist, mit Name und Uhrzeit, und dein Handy bekommt eine Meldung: bei jeder Karte, bei jedem fertigen Spiel, nur am Ende oder nie. Die Handy-App hat dafür eine Seite, die auch startet und stoppt.
+- **Spielzeit und Achievements pausieren so lange** und laufen danach von selbst weiter, in dieser Zeit sammeln sie also keine Stunden. Wer das nicht möchte, schaltet „Spielzeit und Achievements so lange pausieren“ aus; die Karten kommen dann langsamer.
+- **Deine eigenen Zahlen bleiben:** Hattest du die Anzahl der Spiele oder das Aufwärmen schon geändert, ist „Eigene Zahlen“ ausgewählt. Alle anderen bekommen „In einem Rutsch (empfohlen)“ statt vier Spielen gleichzeitig.
+
 ## 🛒 Inventar & Markt (1.6.1)
 - **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
 - **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot. Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`). (1.9.1)

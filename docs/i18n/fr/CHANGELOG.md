@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.0.4] – 2026-12-27
+
+### Nouveau – Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive
+- **L'un après l'autre :** le bouton « Cartes à échanger » à côté de la liste du temps de jeu parcourt tous les jeux qui ont encore des cartes. Les jeux de moins de 3 heures chauffent d'abord ensemble, puis chacun tourne seul jusqu'à sa dernière carte, est fermé, et le suivant démarre. Avec plusieurs jeux à la fois, Steam ne donne presque pas de cartes.
+- **Vous voyez quand une carte est là :** chaque jeu indique combien de cartes il reste et quand la prochaine arrive à peu près. Une liste garde ce qui est arrivé, avec nom et heure, et votre téléphone reçoit un message : à chaque carte, à chaque jeu terminé, seulement à la fin, ou jamais. L'application mobile a une page pour cela, qui lance et arrête aussi.
+- **Le temps de jeu et les succès attendent pendant ce temps**, puis reprennent d'eux-mêmes ; ils n'accumulent donc pas d'heures. Si vous ne le voulez pas, désactivez « Mettre Temps de jeu et Succès en pause pendant ce temps » ; les cartes arrivent alors plus lentement.
+- **Vos propres chiffres restent :** si vous aviez déjà modifié le nombre de jeux ou l'échauffement, « Mes propres valeurs » est choisi. Tous les autres passent à « D'une traite (recommandé) » au lieu de quatre jeux à la fois.
+
 ## [3.0.3] – 2026-12-27
 
 ### Nouveau – Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste

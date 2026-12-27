@@ -4,6 +4,12 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [3.0.4] – 2026-12-27
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [3.0.3] – 2026-12-27
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

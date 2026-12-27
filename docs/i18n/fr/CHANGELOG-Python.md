@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.4] – 2026-12-27
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
+
 ## [3.0.3] – 2026-12-27
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -396,6 +396,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
 | `cards_order` | fewest_drops | Sıra: `fewest_drops` önce en az kart kalanlar, `most_drops` önce en çok kart kalanlar, `least_played` önce en az oynananlar, `most_played` önce en çok oynananlar, `name` ada göre, `appid` AppID'ye göre, `random` rastgele (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Isınma: önce bu saatin altındaki oyunları birlikte çalıştır (0 = kapalı) / Isınmada aynı anda çalışan oyun (1.6.1) |
+| `cards_mode` | `sweep` | Koleksiyon kartları – Nasıl: `sweep` = Tek seferde (önerilen) / `all` = Hepsi aynı anda / `own` = Kendi değerlerim (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Koleksiyon kartları – Bir oyunun önce ihtiyaç duyduğu saat (3.0.4) |
+| `cards_quick_minutes` | 5 | Koleksiyon kartları – Yeni kartlara bakma aralığı (dakika) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Koleksiyon kartları – Kartsız kaç saat sonra diğerleri öne geçer (3.0.4) |
+| `cards_hold_others` | açık | Koleksiyon kartları – Bu sırada Oynama süresi ve Başarımları duraklat (3.0.4) |
+| `cards_tell` | `card` | Koleksiyon kartları – Telefona bildirim: `card` = her kartta / `game` = biten her oyunda / `end` = yalnızca hepsi bitince / `off` = asla (3.0.4) |
 | `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (1.6.1) |
 | `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (1.6.1) |
 | `market_undercut` | 1 | Şu kadar altına in (kuruş) (1.6.1) |

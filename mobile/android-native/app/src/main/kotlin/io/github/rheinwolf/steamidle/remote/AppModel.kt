@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Armed
+import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
@@ -385,6 +386,27 @@ class AppModel(
     /** The PC asks Steam Ladder on a thread of its own, so the answer is in one of the next details. */
     var askingLadder by mutableStateOf(false); private set
     val ladderAsk get() = details?.optJSONObject("rank")?.optJSONObject("ladder_ask")?.let(::LadderAsk)
+
+    /** null on a PC before v3.0.4 */
+    val cards get() = details?.optJSONObject("cards")?.let(::Cards)
+    /** When the page was opened, in Unix seconds: what came after that stands out. */
+    var cardsSince by mutableStateOf(0L); private set
+    private var cardsPressed = 0L
+
+    fun actCards(name: String) {
+        viewModelScope.launch { if (command(name)) { cardsPressed = System.currentTimeMillis(); loadDetails() } }
+    }
+
+    /** While the page is open: the list once if there is none yet, then every 30 seconds, more often right after a tap. */
+    suspend fun followCards() {
+        cardsSince = System.currentTimeMillis() / 1000
+        if (cards?.run { ready && !loaded && !loading && !on } == true && can("cards_load") && command("cards_load", quiet = true)) cardsPressed = System.currentTimeMillis()
+        while (true) {
+            val soon = cards?.run { loading || stopping } == true || System.currentTimeMillis() - cardsPressed < 10_000
+            delay(if (soon) 2_000 else 30_000)
+            loadDetails()
+        }
+    }
 
     fun askLadder() {
         if (askingLadder) return

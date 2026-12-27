@@ -905,6 +905,28 @@ boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
 boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
 boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
 boom_seen	Verstanden
+cards_open	Sammelkarten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	Alle offenen Sammelkarten holen
+cards_loading	Lese deine Abzeichen-Seite …
+cards_stopping	Karten-Farmen wird gestoppt …
+cards_hint	Arbeitet alle Spiele ab, bei denen noch Sammelkarten offen sind, schließt jedes mit seiner letzten Karte und startet das nächste. Solange mehrere Spiele laufen, rückt Steam kaum Karten heraus, deshalb kommt eins nach dem anderen dran.
+cards_hold_note	Spielzeit und Achievements pausieren, solange Karten gesammelt werden, und laufen danach von selbst weiter.
+cards_state_warm	läuft sich warm, noch %1$s
+cards_state_next	nächste Karte in etwa %1$s
+cards_state_soon	nächste Karte jeden Moment
+cards_state_wait	wartet
+cards_sum	Spiele: %1$s · Karten offen: %2$s
+cards_sum_time	alles fertig in etwa %1$s
+cards_sum_now	in diesem Lauf angekommen: %1$s
+cards_sum_paused	pausiert
+cards_came	Angekommene Karten
+cards_came_none	Noch ist keine Karte angekommen.
+cards_none	Keine Sammelkarten offen.
+cards_paused	Pausiert, solange Sammelkarten geholt werden
+cards_login	Der PC ist noch nicht bei Steam im Web angemeldet. Das geht unter Gratis-Pakete.
+cards_col_drops	Drops übrig
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

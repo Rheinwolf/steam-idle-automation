@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.0.4] – 2026-12-27
+
+### Yeni – Kalan tüm kartlar tek seferde, kart gelince de bildirim
+- **Biri bitince diğeri:** oynama süresi listesinin yanındaki “Koleksiyon kartları” düğmesi, hâlâ kartı olan tüm oyunları sırayla bitirir. 3 saatin altındaki oyunlar önce birlikte ısınır, sonra her biri son kartına kadar tek başına çalışır, kapatılır ve sıradaki başlar. Aynı anda birkaç oyun çalışınca Steam neredeyse hiç kart vermez.
+- **Kartın geldiğini görürsün:** her oyun kaç kartın kaldığını ve sıradakinin yaklaşık ne zaman geleceğini gösterir. Bir liste gelenleri adı ve saatiyle saklar, telefonuna da bildirim gelir: her kartta, biten her oyunda, yalnızca en sonda ya da hiç. Telefon uygulamasında bunun için bir sayfa var, oradan başlatıp durdurabilirsin.
+- **Oynama süresi ve başarımlar bu sırada bekler**, sonra kendiliğinden devam eder; yani o sürede saat toplamazlar. Bunu istemiyorsan “Bu sırada Oynama süresi ve Başarımları duraklat” seçeneğini kapat; kartlar o zaman daha yavaş gelir.
+- **Kendi sayıların kalır:** oyun sayısını ya da ısınmayı önceden değiştirdiysen “Kendi değerlerim” seçilidir. Diğer herkes aynı anda dört oyun yerine “Tek seferde (önerilen)” alır.
+
 ## [3.0.3] – 2026-12-27
 
 ### Yeni – Ücretsiz ve ücretli oyunlar art arda, ilk listeyi de sen seçersin

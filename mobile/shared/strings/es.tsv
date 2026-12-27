@@ -905,6 +905,28 @@ boom_crash_pc	La última vez el PC no sobrevivió.
 boom_crash_app	La última vez el programa no sobrevivió.
 boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
 boom_seen	Entendido
+cards_open	Cromos
+cards_start	Empezar a conseguir cromos
+cards_stop	Dejar de conseguir cromos
+cards_title	Conseguir todos los cromos pendientes
+cards_loading	Leyendo tu página de insignias …
+cards_stopping	La obtención de cromos se está deteniendo …
+cards_hint	Recorre todos los juegos que aún tienen cromos pendientes, cierra cada uno con su último cromo e inicia el siguiente. Steam apenas da cromos mientras hay varios juegos abiertos, por eso van uno tras otro.
+cards_hold_note	Tiempo de juego y Logros se pausan mientras se consiguen los cromos y luego siguen solos.
+cards_state_warm	calentando, faltan %1$s
+cards_state_next	próximo cromo en unos %1$s
+cards_state_soon	próximo cromo en cualquier momento
+cards_state_wait	en espera
+cards_sum	Juegos: %1$s · cromos pendientes: %2$s
+cards_sum_time	todo listo en unos %1$s
+cards_sum_now	recibidos en esta pasada: %1$s
+cards_sum_paused	en pausa
+cards_came	Cromos recibidos
+cards_came_none	Aún no ha llegado ningún cromo.
+cards_none	No hay cromos pendientes.
+cards_paused	En pausa mientras se consiguen cromos
+cards_login	El PC aún no ha iniciado sesión en la web de Steam. Puedes hacerlo en Paquetes gratis.
+cards_col_drops	Cromos restantes
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

@@ -905,6 +905,28 @@ boom_crash_pc	Da última vez o PC não sobreviveu.
 boom_crash_app	Da última vez o programa não sobreviveu.
 boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
 boom_seen	Entendi
+cards_open	Cartas colecionáveis
+cards_start	Iniciar farm
+cards_stop	Parar farm
+cards_title	Coletar todas as cartas pendentes
+cards_loading	Lendo sua página de insígnias …
+cards_stopping	O farm de cartas está parando …
+cards_hint	Percorre todos os jogos que ainda têm cartas pendentes, fecha cada um com a última carta e inicia o próximo. O Steam quase não dá cartas com vários jogos abertos, por isso eles vão um após o outro.
+cards_hold_note	Tempo de jogo e Conquistas ficam em pausa enquanto as cartas são coletadas e depois continuam sozinhos.
+cards_state_warm	aquecendo, faltam %1$s
+cards_state_next	próxima carta em cerca de %1$s
+cards_state_soon	próxima carta a qualquer momento
+cards_state_wait	aguardando
+cards_sum	Jogos: %1$s · cartas pendentes: %2$s
+cards_sum_time	tudo pronto em cerca de %1$s
+cards_sum_now	recebidas nesta rodada: %1$s
+cards_sum_paused	em pausa
+cards_came	Cartas recebidas
+cards_came_none	Nenhuma carta recebida ainda.
+cards_none	Nenhuma carta pendente.
+cards_paused	Em pausa enquanto as cartas são coletadas
+cards_login	O PC ainda não entrou no Steam pela web. Faça isso em Pacotes grátis.
+cards_col_drops	Cartas restantes
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

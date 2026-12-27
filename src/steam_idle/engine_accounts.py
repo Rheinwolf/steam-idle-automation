@@ -201,7 +201,7 @@ class AccountsMixin:
         self._new_games = {}
         self._feed_at = self._reload_at = 0.0
         self._protected_retry = set()
-        self._card_games, self._card_error = (), ""
+        self._card_games, self._card_known, self._card_error = (), False, ""
         self._other_watch.reset()
         self._other_next_check = self._next_schedule = 0.0
         self._potential = None

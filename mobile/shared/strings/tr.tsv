@@ -905,6 +905,28 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+cards_open	Koleksiyon kartları
+cards_start	Toplamayı başlat
+cards_stop	Toplamayı durdur
+cards_title	Kalan tüm kartları topla
+cards_loading	Rozet sayfanız okunuyor …
+cards_stopping	Kart toplama duruyor …
+cards_hint	Hâlâ kart düşürebilecek tüm oyunları sırayla işler, her birini son kartıyla kapatır ve sıradakini başlatır. Birden fazla oyun açıkken Steam neredeyse hiç kart vermez, bu yüzden oyunlar tek tek çalışır.
+cards_hold_note	Kartlar toplanırken Oynama süresi ve Başarımlar duraklar, sonra kendiliğinden devam eder.
+cards_state_warm	ısınıyor, %1$s kaldı
+cards_state_next	sonraki kart yaklaşık %1$s sonra
+cards_state_soon	sonraki kart her an gelebilir
+cards_state_wait	bekliyor
+cards_sum	Oyun: %1$s · kalan kart: %2$s
+cards_sum_time	hepsi yaklaşık %1$s içinde biter
+cards_sum_now	bu turda gelen: %1$s
+cards_sum_paused	duraklatıldı
+cards_came	Gelen kartlar
+cards_came_none	Henüz kart gelmedi.
+cards_none	Açık kart yok.
+cards_paused	Kartlar toplanırken duraklatıldı
+cards_login	PC henüz web üzerinden Steam'e giriş yapmadı. Bunu Ücretsiz paketler altında yapabilirsiniz.
+cards_col_drops	Kalan kart
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

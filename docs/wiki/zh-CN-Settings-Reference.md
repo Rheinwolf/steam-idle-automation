@@ -396,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集换式卡牌 |
 | `cards_order` | fewest_drops | 顺序: `fewest_drops` 剩余掉落最少的优先, `most_drops` 剩余掉落最多的优先, `least_played` 游玩最少的优先, `most_played` 游玩最多的优先, `name` 按名称, `appid` 按 AppID, `random` 随机 (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 预热：先一起运行低于此小时数的游戏（0 = 关闭） / 预热时同时运行的游戏数 (1.6.1) |
+| `cards_mode` | `sweep` | 集换式卡牌 – 方式: `sweep` = 一口气完成（推荐） / `all` = 全部同时 / `own` = 自定义数值 (3.0.4) |
+| `cards_sweep_hours` | 3.0 | 集换式卡牌 – 游戏需先达到的小时数 (3.0.4) |
+| `cards_quick_minutes` | 5 | 集换式卡牌 – 每隔多久查看新卡牌（分钟） (3.0.4) |
+| `cards_skip_hours` | 6.0 | 集换式卡牌 – 多少小时没有卡牌就先换其他游戏 (3.0.4) |
+| `cards_hold_others` | 开 | 集换式卡牌 – 期间暂停游戏时长和成就 (3.0.4) |
+| `cards_tell` | `card` | 集换式卡牌 – 手机通知: `card` = 每张卡牌 / `game` = 每个完成的游戏 / `end` = 仅在全部完成时 / `off` = 从不 (3.0.4) |
 | `market_sell_enabled` | off | 允许出售（始终有预览和确认） (1.6.1) |
 | `market_strategy` | lowest | 价格规则: `lowest` 与最低报价相同, `undercut` 略低于最低报价, `median` 近期成交的中位数, `higher` 报价与中位数中较高者 (1.6.1) |
 | `market_undercut` | 1 | 低于最低价（百分之一单位） (1.6.1) |

@@ -201,10 +201,23 @@ class FreePageTest(unittest.TestCase):
         win.live.wishlist.emit(WishResult([item], []))
         self.assertEqual(len(wish.table.model.rows()), 1)
         self.assertIsNotNone(win.last_wishlist)
-        cards = td.CardsDialog(win)
-        win.live.cards.emit(CardStatus((td.cf.CardGame(10, "Ten", 3, 1.5),), frozenset({10}), on=True))
+        from steam_idle import card_farming as cf
+        from steam_idle.qt_ui import cards_dialog as cd
+        cards = cd.CardsDialog(win)
+        win.live.cards.emit(CardStatus(
+            (cf.CardGame(10, "Ten", 3, 3.5), cf.CardGame(20, "Twenty", 1, 4.0)), frozenset({10}), on=True, minutes=95.0, now=2,
+            progress={10: cf.Progress(since=18.0, next=12.0)},
+            came=({"at": 1_700_000_000, "appid": 10, "name": "Ten", "card": "The Ace", "left": 3},)))
         self.assertFalse(cards.start_btn.isEnabled())
         self.assertTrue(cards.stop_btn.isEnabled())
+        self.assertIn("1 h 35 min", cards.sum.text())
+        columns = cards.table.model.columns
+        self.assertEqual([columns[3].text(g) for g in cards.table.model.rows()], ["next card in about 12 min", "waiting"])
+        self.assertEqual([r["card"] for r in cards.came.model.rows()], ["The Ace"])
+        cards.boxes["cards_mode"].setCurrentIndex(cf.MODES.index(cf.OWN))
+        self.assertEqual(self.s.cards_mode, cf.OWN)
+        self.assertTrue(cards.boxes["cards_parallel"].isEnabled())
+        self.assertFalse(cards.boxes["cards_sweep_hours"].isEnabled())
         for dialog in (lic, keys, wish, cards):
             dialog.reject()
         self.spin(0.4)

@@ -7,6 +7,13 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 
 1.6.1: **Obtenha cartas na sua ordem:** sete ordens (menos cartas restantes, menos jogado, aleatório …) e um aquecimento opcional que primeiro roda muitos jogos lado a lado até que as cartas possam cair.
 
+### Todas as cartas restantes de uma vez, com uma mensagem quando uma chega (3.0.4)
+
+- **Um depois do outro:** o botão “Cartas colecionáveis” ao lado da lista de tempo de jogo passa por todos os jogos que ainda têm cartas. Jogos com menos de 3 horas aquecem primeiro juntos, depois cada um roda sozinho até a última carta, é fechado, e o próximo começa. Com vários jogos ao mesmo tempo, o Steam quase não dá cartas.
+- **Você vê quando uma carta chega:** cada jogo mostra quantas cartas faltam e mais ou menos quando vem a próxima. Uma lista guarda o que chegou, com nome e hora, e seu celular recebe uma mensagem: a cada carta, a cada jogo concluído, só no fim ou nunca. O app do celular tem uma página para isso, que também inicia e para.
+- **Tempo de jogo e conquistas esperam enquanto isso** e depois continuam sozinhos, então não somam horas nesse tempo. Se você não quer isso, desligue “Pausar Tempo de jogo e Conquistas enquanto isso”; as cartas então chegam mais devagar.
+- **Seus próprios números ficam:** se você já tinha mudado o número de jogos ou o aquecimento, “Meus próprios valores” está escolhido. Todos os outros recebem “De uma vez só (recomendado)” em vez de quatro jogos ao mesmo tempo.
+
 ## 🛒 Inventário e mercado (1.6.1)
 - **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
 - **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca. uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`). (1.9.1)

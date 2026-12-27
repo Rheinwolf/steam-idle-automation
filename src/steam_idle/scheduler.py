@@ -230,6 +230,10 @@ class SteamSlotPool:
         with self._lock:
             return self._active.get(appid)
 
+    def free(self) -> int:
+        with self._lock:
+            return self.max_slots - len(self._active)
+
     def try_acquire(self, appid: int, owner: str) -> bool:
         with self._lock:
             if appid in self._active or len(self._active) >= self.max_slots:

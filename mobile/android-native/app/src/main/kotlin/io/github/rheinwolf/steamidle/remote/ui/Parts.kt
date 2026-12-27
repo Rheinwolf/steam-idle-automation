@@ -180,6 +180,7 @@ fun waitText(reason: String): String = when (reason) {
     "other_device" -> t("d_wait_device")
     "schedule" -> t("d_wait_schedule")
     "steam" -> t("d_wait_steam")
+    "cards" -> t("cards_paused")
     else -> t("state_standby")
 }
 

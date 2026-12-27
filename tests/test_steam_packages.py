@@ -94,7 +94,7 @@ class Base(unittest.TestCase):
 
     def run_now(self, cat, walk=None):
         self.assertTrue(cat._begin(walk))
-        cat._thread.join(20)
+        cat._thread.join(120)       # a walk is about 50 synced writes: seconds here, over 20 s on a build machine with a slow disk
         self.assertFalse(cat.running)
         return cat.status
 

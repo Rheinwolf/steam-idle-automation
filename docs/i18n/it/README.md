@@ -483,6 +483,7 @@ steam-idle serve playtime
 | 3.0.1 | Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto | ✅ |
 | 3.0.2 | Modalità autodistruzione: i giochi installati davvero, e nessun telefono può avviarla | ✅ |
 | 3.0.3 | Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco | ✅ |
+| 3.0.4 | Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una | ✅ |
 
 ## Comunità
 

@@ -147,6 +147,35 @@ struct TripwireRepair: Equatable {
     init(_ j: JSON) { name = J.s(j["name"]); minutes = J.i(j["minutes"]); at = J.i(j["at"]); restart = J.b(j["restart"]); ok = J.b(j["ok"]) }
 }
 
+/// "cards" in the details of the PC (v3.0.4): every open trading card in one sweep.
+struct TradingCards: Equatable {
+    /// state: running, warming or waiting; warm and next in minutes, nil = the PC does not know.
+    struct Entry: Identifiable, Equatable {
+        var id = 0, name = "", drops = 0, state = "", warm: Int?, next: Int?
+        init(_ j: JSON) {
+            id = J.i(j["appid"]); name = J.s(j["name"]); drops = J.i(j["drops"]); state = J.s(j["state"])
+            warm = J.dn(j["warm"]).map { Int($0) }; next = J.dn(j["next"]).map { Int($0) }
+        }
+    }
+    /// A card that has arrived; `card` is empty when Steam did not say which one.
+    struct Came: Equatable {
+        var at = 0, name = "", card = "", left = 0
+        init(_ j: JSON) { at = J.i(j["at"]); name = J.s(j["name"]); card = J.s(j["card"]); left = J.i(j["left"]) }
+    }
+    var on = false, stopping = false, paused = false, loading = false, loaded = false, ready = false, hold = false, error = ""
+    var games: [Entry] = [], count = 0, drops = 0, minutes: Int?, arrived = 0, came: [Came] = []
+    init(_ j: JSON) {
+        on = J.b(j["on"]); stopping = J.b(j["stopping"]); paused = J.b(j["paused"]); loading = J.b(j["loading"]); loaded = J.b(j["loaded"])
+        ready = J.b(j["ready"]); hold = J.b(j["hold"]); error = J.s(j["error"])
+        games = J.ml(j["games"]).map(Entry.init); count = J.i(j["count"]); drops = J.i(j["drops"]); minutes = J.dn(j["minutes"]).map { Int($0) }
+        arrived = J.i(j["arrived"]); came = J.ml(j["came"]).map(Came.init)
+    }
+    /// The next card comes from this one.
+    var now: Entry? {
+        games.filter { $0.state == "running" && $0.next != nil }.min { ($0.next ?? 0) < ($1.next ?? 0) } ?? games.first { $0.state != "waiting" }
+    }
+}
+
 struct SteamEvents: Equatable {
     struct Entry: Identifiable, Equatable {
         var kind = "", name = "", start = 0, end = 0, now = false
@@ -233,6 +262,8 @@ struct Details: Equatable {
     var places = LadderPlaces()
     var read = Date.now
     var schedule = ScheduleInfo()
+    /// nil = a PC older than v3.0.4.
+    var cards: TradingCards?
     /// The year the PC looks back on, only around New Year (v2.7.7); else 0.
     var review = 0
     init() {}
@@ -247,6 +278,7 @@ struct Details: Equatable {
         ladderAsk = (J.m(j["rank"])["ladder_ask"] as? JSON).map(LadderAsk.init)
         places = LadderPlaces(J.m(J.m(j["rank"])["ladder"]))
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
+        cards = (j["cards"] as? JSON).map(TradingCards.init)
     }
 }
 
@@ -313,7 +345,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, tripwire, events, ping, internet, changelog
+    case playtime, achievements, free, library, rank, tripwire, events, cards, ping, internet, changelog
     case game(appid: Int, name: String)
     /// The messenger (v2.5.8): all chats, and one of them.
     case chats, talk(id: String)
@@ -331,6 +363,7 @@ enum Route: Hashable {
         case "rank": self = .rank
         case "tripwire": self = .tripwire
         case "events": self = .events
+        case "cards": self = .cards
         case "ping": self = .ping
         case "internet": self = .internet
         case "changelog": self = .changelog

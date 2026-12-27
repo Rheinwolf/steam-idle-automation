@@ -1,4 +1,4 @@
-"""Tools around the Steam account: redeem keys, clean up licenses, wishlist, trading cards."""
+"""Tools around the Steam account: redeem keys, clean up licenses, wishlist."""
 from __future__ import annotations
 
 import contextlib
@@ -15,12 +15,12 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, SearchLineEdit, SubtitleLabel)
 
-from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as lc, wishlist
+from .. import config as cfg, key_redeem, license_cleanup as lc, wishlist
 from ..cache_manager import age_text
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
-from .common import DecimalBox, IntBox, ask, guard_wheel, in_background, mnemonic_safe, plain, tell
+from .common import DecimalBox, IntBox, ask, in_background, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
 from .tables import Column, ListTable
 
@@ -425,72 +425,6 @@ class WishlistDialog(ToolDialog):
         open_releases(self.win)
 
 
-class CardsDialog(ToolDialog):
-    def __init__(self, win) -> None:
-        super().__init__(win, "cards_title", "cards_hint")
-        t = self.t
-        self.running: frozenset[int] = frozenset()
-        self.row(t("cards_parallel"), self.number("cards_parallel", 1, 32), t("cards_check_minutes"),
-                 self.number("cards_check_minutes", cf.MIN_CHECK_MINUTES, cf.MAX_CHECK_MINUTES, 5))
-        order = ComboBox(self)
-        order.addItems([plain(t("cards_order_" + k)) for k in cf.ORDERS])
-        order.setCurrentIndex(cf.ORDERS.index(cf.normalize_order(self.s.cards_order)))
-        order.currentIndexChanged.connect(self._order_changed)
-        guard_wheel(order)
-        self.order = order
-        self.row(t("cards_order"), order, t("cards_warmup_parallel"), self.number("cards_warmup_parallel", 1, 32))
-        warm = DecimalBox(self, 1)
-        warm.setRange(0, cf.WARMUP_MAX_HOURS)
-        warm.setSingleStep(0.5)
-        warm.setValue(self.s.cards_warmup_hours)
-        warm.setFixedWidth(130)
-        warm.valueChanged.connect(lambda v: win.set_option("cards_warmup_hours", float(v)))
-        self.row(t("cards_warmup_hours"), warm)
-        self.table = self.list((
-            Column(t("cards_col_name"), lambda g: g.name),
-            Column(t("cards_col_appid"), lambda g: str(g.appid), 100, key=lambda g: g.appid, right=True),
-            Column(t("cards_col_drops"), lambda g: str(g.drops), 110, key=lambda g: g.drops, right=True),
-            Column(t("cards_col_hours"), lambda g: f"{g.hours:g}", 90, key=lambda g: g.hours, right=True),
-            Column(t("cards_col_state"), lambda g: t("cards_state_running") if g.appid in self.running else "", 130,
-                   color=lambda _g: AMBER)), lambda g: g.appid)
-        self.start_btn = self.button("cards_start", self.start, primary=True)
-        self.stop_btn = self.button("cards_stop", lambda: win.live.post(win.live.engine.stop_cards))
-        self.reload_btn = self.button("lic_reload", lambda: win.live.post(win.live.engine.load_cards))
-        win.live.cards.connect(self.show_status)
-        win.live.call(win.live.engine.card_status, self, self._first)
-
-    def _order_changed(self, index: int) -> None:
-        self.win.set_option("cards_order", cf.ORDERS[index])
-        self.win.flush()
-        self.win.live.call(self.win.live.engine.card_status, self, self.show_status)
-
-    def _first(self, status) -> None:
-        self.show_status(status)
-        if not status.on and not status.games:
-            self.win.live.post(self.win.live.engine.load_cards)
-
-    def start(self) -> None:
-        self.win.flush()
-        self.win.live.call(self.win.live.engine.start_cards_by_hand, self,
-                           lambda missing: self.status.setText(missing) if isinstance(missing, str) and missing else None)
-
-    def show_status(self, st) -> None:
-        if self.closed or isinstance(st, Exception):
-            return
-        t, self.running = self.t, st.running
-        self.table.set_rows(st.games)
-        if st.loading:
-            text = t("cards_loading")
-        elif st.on:
-            text = t("cards_status_running", running=len(st.running), games=len(st.games), drops=st.drops)
-        else:
-            text = st.error or t("cards_status_idle", games=len(st.games), drops=st.drops)
-        self.status.setText(text)
-        self.start_btn.setEnabled(not st.on)
-        self.stop_btn.setEnabled(st.on and not st.stopping)
-        self.reload_btn.setEnabled(not st.loading and not st.on)
-
-
 class ImportDialog(ToolDialog):
     """Paste the SteamDB script or a list of SubIDs."""
 
@@ -579,7 +513,3 @@ def open_licenses(win) -> None:
 
 def open_wishlist(win) -> None:
     show(WishlistDialog(win))
-
-
-def open_cards(win) -> None:
-    show(CardsDialog(win) if cookies(win) else None)

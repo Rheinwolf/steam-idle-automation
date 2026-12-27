@@ -95,6 +95,7 @@ sealed interface Page {
     data class Review(val first: Sheet = Sheet.Cover) : Page
     data object Tripwire : Page
     data object Events : Page
+    data object Cards : Page
     data object Pings : Page
     data object Internet : Page
     data object Fleet : Page
@@ -125,7 +126,7 @@ private val tabs = listOf(
     Tab(Page.PcSettings, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
 )
 private val alone = setOf(Page.Pcs, Page.Settings, Page.Same, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
-private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Tripwire, Page.Events) // pull down for new numbers
+private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Tripwire, Page.Events, Page.Cards) // pull down for new numbers
 
 @Composable
 fun App(m: AppModel, start: Page = Page.Home) {
@@ -211,6 +212,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             is Page.Review -> ReviewPage(m, pad, page.first)
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
+                            Page.Cards -> CardsPage(m, pad)
                             Page.Pings -> PingPage(m, pad)
                             Page.Internet -> InternetPage(m, pad)
                             Page.Fleet -> FleetPage(m, pad)
@@ -280,7 +282,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
+                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
                 Page.Options -> t("pcset_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")

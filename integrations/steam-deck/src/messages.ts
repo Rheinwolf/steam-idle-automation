@@ -17,6 +17,7 @@ const PLAIN: Record<string, Key> = {
 };
 const REASONS: Record<string, Key> = {
   own_play: "paused_own_play", other_device: "paused_other_device", schedule: "paused_schedule", steam: "paused_steam",
+  cards: "paused_cards",
 };
 
 export const pausedText = (reason: string) => t(REASONS[reason] ?? "paused");

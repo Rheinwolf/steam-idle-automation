@@ -1,6 +1,7 @@
 package io.github.rheinwolf.steamidle.remote
 
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.GameList
@@ -10,7 +11,11 @@ import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
 import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.ui.cardLine
+import io.github.rheinwolf.steamidle.remote.ui.cardState
+import io.github.rheinwolf.steamidle.remote.ui.hoursMinutes
 import io.github.rheinwolf.steamidle.remote.ui.portrait
 import io.github.rheinwolf.steamidle.remote.ui.small
 import io.github.rheinwolf.steamidle.remote.ui.wide
@@ -91,6 +96,22 @@ class DemoTest {
         assertEquals(0, ask("status").obj("playtime").optInt("active"))
         tell("action", "action" to "playtime_start"); tell("action", "action" to "set_playtime_slots", "value" to 99)
         assertEquals(10, ask("status").obj("playtime").optInt("active")) // two have reached their goal
+    }
+
+    /** Every open trading card in one sweep: a card every 30 minutes of the demo clock, the rest waits for it. */
+    @Test fun cardsInOneSweep() {
+        fun cards() = Cards(ask("details").obj("cards"))
+        val before = cards(); assertFalse(before.on); assertEquals(10, before.drops); assertEquals(4, before.count); assertEquals(300, before.minutes); assertTrue(before.came.isEmpty())
+        tell("action", "action" to "cards_start"); time += 20_000
+        assertEquals("running" to 10, cards().now!!.let { it.state to it.next }); assertEquals(3, cards().games.count { it.state == "waiting" })
+        assertEquals("cards" to 0, ask("status").obj("playtime").let { it.text("paused") to it.optInt("active") })
+        time += 45_000
+        val two = cards(); assertEquals(2, two.arrived); assertEquals(0, two.came.first().left); assertEquals(3, two.count); assertTrue(two.games.none { it.name == two.came.first().name })
+        assertEquals(t("cards_state_next", hoursMinutes(two.now!!.next!!)), cardState(two.now!!)); assertTrue(cardLine(two).startsWith(two.now!!.name))
+        tell("action", "action" to "cards_stop"); time += 60_000; assertEquals(2, cards().arrived)
+        tell("action", "action" to "cards_start"); time += 600_000
+        val end = cards(); assertFalse(end.on); assertEquals(0, end.drops); assertEquals(10, end.came.size); assertNull(end.minutes)
+        assertEquals("", ask("status").obj("playtime").text("paused"))
     }
 
     /** What a real PC refuses, the demo refuses too. */

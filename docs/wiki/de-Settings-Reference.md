@@ -396,6 +396,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | Sammelkarten |
 | `cards_order` | fewest_drops | Reihenfolge: `fewest_drops` wenigste Drops zuerst, `most_drops` meiste Drops zuerst, `least_played` am wenigsten gespielt zuerst, `most_played` am meisten gespielt zuerst, `name` nach Name, `appid` nach AppID, `random` zufällig (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Aufwärmen: Spiele unter so vielen Stunden zuerst gemeinsam laufen lassen (0 = aus) / Spiele gleichzeitig beim Aufwärmen (1.6.1) |
+| `cards_mode` | `sweep` | Sammelkarten – Wie: `sweep` = In einem Rutsch (empfohlen) / `all` = Alle gleichzeitig / `own` = Eigene Zahlen (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Sammelkarten – Stunden, die ein Spiel vorher braucht (3.0.4) |
+| `cards_quick_minutes` | 5 | Sammelkarten – Nach neuen Karten sehen alle (Minuten) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Sammelkarten – Stunden ohne Karte, bis andere vorgehen (3.0.4) |
+| `cards_hold_others` | an | Sammelkarten – Spielzeit und Achievements so lange pausieren (3.0.4) |
+| `cards_tell` | `card` | Sammelkarten – Meldung ans Handy: `card` = bei jeder Karte / `game` = bei jedem fertigen Spiel / `end` = nur wenn alles fertig ist / `off` = nie (3.0.4) |
 | `market_sell_enabled` | off | Verkaufen erlauben (immer mit Vorschau und Rückfrage) (1.6.1) |
 | `market_strategy` | lowest | Preisregel: `lowest` wie das günstigste Angebot, `undercut` knapp unter dem günstigsten Angebot, `median` Median der letzten Verkäufe, `higher` der höhere Wert aus Angebot und Median (1.6.1) |
 | `market_undercut` | 1 | Unterbieten um (Cent) (1.6.1) |

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.0.4] – 2026-12-27
+
+### Novità – Tutte le carte rimaste in un colpo solo, con un messaggio quando ne arriva una
+- **Uno dopo l'altro:** il pulsante “Carte collezionabili” accanto alla lista del tempo di gioco passa per tutti i giochi che hanno ancora carte. I giochi sotto le 3 ore si scaldano prima insieme, poi ognuno gira da solo fino alla sua ultima carta, viene chiuso e parte il successivo. Con più giochi insieme Steam non dà quasi carte.
+- **Vedi quando una carta è arrivata:** ogni gioco mostra quante carte mancano e quando arriva all'incirca la prossima. Una lista conserva ciò che è arrivato, con nome e ora, e il telefono riceve un messaggio: a ogni carta, a ogni gioco finito, solo alla fine o mai. L'app per telefono ha una pagina apposita che avvia e ferma anche.
+- **Tempo di gioco e achievement aspettano intanto** e poi riprendono da soli, quindi in quel tempo non raccolgono ore. Se non lo vuoi, disattiva “Nel frattempo metti in pausa Tempo di gioco e Achievement”; le carte arrivano allora più lentamente.
+- **I tuoi numeri restano:** se avevi già cambiato il numero di giochi o il riscaldamento, è scelto “Valori personalizzati”. Tutti gli altri hanno “In un colpo solo (consigliato)” invece di quattro giochi insieme.
+
 ## [3.0.3] – 2026-12-27
 
 ### Novità – Giochi gratuiti e a pagamento uno dopo l'altro, e scegli tu il primo elenco

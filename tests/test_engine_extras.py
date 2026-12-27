@@ -5,9 +5,11 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import card_farming as cf, config as cfg, engine_extras as ee, wishlist
+from steam_idle import card_farming as cf, card_log, config as cfg, engine_extras as ee, wishlist
+from steam_idle.headless import Engine
 from steam_idle.i18n import Translator
 from steam_idle.scheduler import SteamSlotPool
 
@@ -47,7 +49,7 @@ class FakeEngine(ee.ExtrasMixin):
     def __init__(self, settings: cfg.Settings) -> None:
         self.settings, self.t, self.runners, self.free = settings, Translator("en"), {}, FakeFree()
         self.slot_pool, self.power = SteamSlotPool(32), mock.Mock()
-        self.jobs, self.lines, self.events, self.pause = [], [], [], False
+        self.jobs, self.lines, self.events, self.notes, self.pause = [], [], [], [], False
         self._extras_init()
 
     log = _show = lambda self, text: self.lines.append(text)
@@ -57,6 +59,13 @@ class FakeEngine(ee.ExtrasMixin):
 
     def _emit(self, kind, data) -> None:
         self.events.append((kind, data))
+
+    def _release_phone(self, title, text, plain) -> None:
+        self.notes.append((text, plain))
+
+    def _cards_held(self) -> set:
+        run = self.runners.get(ee.CARDS)
+        return {"playtime"} if run is not None and self.settings.cards_hold_others and run.farmer.alone else set()
 
     def _library_file(self):
         return Path("steam_api")
@@ -82,12 +91,13 @@ class ExtrasTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.settings = cfg.Settings(language="en", free_sessionid="sid", cards_parallel=2,
+        self.settings = cfg.Settings(language="en", free_sessionid="sid", cards_parallel=2, cards_mode="own",
                                      free_steam_login_secure="76561198000000001%7C%7Ctoken", steam_id="76561198000000001",
                                      wishlist_check_hours=0, wishlist_min_discount=50)
         self.cards = [cf.CardGame(10, "Ten", 3, 1.0), cf.CardGame(20, "Twenty", 1, 0.0), cf.CardGame(30, "Thirty", 2, 0.0)]
         for where, name, value in ((cfg, "DATA_DIR", root), (cfg, "CACHE_DIR", root), (ee, "Job", FakeJob),
                                    (cf, "fetch_card_games", lambda *_a: self.cards),
+                                   (cf, "fetch_game", lambda *_a: None),
                                    (ee, "find_steam_folder", lambda _p: None)):
             p = mock.patch.object(where, name, value)
             p.start()
@@ -113,6 +123,81 @@ class ExtrasTest(unittest.TestCase):
         self.assertEqual(len(e.card_status().games), 3, "the list stays after the end")
         self.assertIn(("run", (ee.CARDS, "ended")), e.events)
         self.assertEqual(set(e.slot_pool.active_appids()), set())
+
+    def test_sweep_reports_cards_and_goes_on(self) -> None:
+        """v3.0.4: one game at a time, every card is written down, the last one closes the game."""
+        e, s = self.engine, self.settings
+        s.cards_mode, s.cards_order = "sweep", "fewest_drops"
+        self.cards = [cf.CardGame(10, "Ten", 2, 9.0), cf.CardGame(20, "Twenty", 1, 9.0)]
+        left, sets = {10: 2, 20: 1}, {10: [0, 0], 20: [0]}
+
+        def look(_session, _steamid, appid):
+            return cf.Look(left[appid], 9.0, tuple(cf.SetCard(f"Card {appid}-{i}", n) for i, n in enumerate(sets[appid])))
+
+        def drop(appid):
+            sets[appid][left[appid] - 1] += 1
+            left[appid] -= 1
+            self.cards = [cf.CardGame(a, n, left[a], 9.0) for a, n in ((10, "Ten"), (20, "Twenty"))]
+            e.runners[ee.CARDS].farmer.new_round()
+
+        with mock.patch.object(cf, "fetch_game", look):
+            self.assertEqual(e.start_cards(), "")
+            self.assertTrue(e.until(lambda: e.card_status().running == {20} and e.runners[ee.CARDS].farmer._sets))
+            block = e.card_block()
+            self.assertEqual((block["on"], block["held"], block["drops"], block["count"]), (True, True, 3, 2))
+            self.assertEqual([(g["appid"], g["state"]) for g in block["games"]], [(20, "running"), (10, "waiting")])
+            self.assertTrue(29 <= block["games"][0]["next"] <= 30)
+            drop(20)
+            self.assertTrue(e.until(lambda: e.card_status().running == {10} and 10 in e.runners[ee.CARDS].farmer._sets))
+            self.assertEqual([(r["name"], r["card"], r["left"]) for r in e.card_status().came], [("Twenty", "Card 20-0", 0)])
+            self.assertIn("Card 20-0", e.notes[0][0])
+            self.assertNotIn("Twenty", e.notes[0][1], "a foreign push server gets no names")
+            drop(10)
+            self.assertTrue(e.until(lambda: e.card_status().now == 2))
+            drop(10)
+            self.assertTrue(e.until(lambda: ee.CARDS not in e.runners))
+        self.assertEqual(len(card_log.load(cfg.DATA_DIR / card_log.FILE_NAME)), 3)
+        self.assertEqual(set(e.slot_pool.active_appids()), set())
+        self.assertEqual(e.card_block()["today"], 3)
+
+    def test_cards_wait_until_the_others_have_made_room(self) -> None:
+        e = self.engine
+        self.settings.cards_mode, self.cards = "sweep", [cf.CardGame(10, "Ten", 1, 9.0)]
+        self.assertTrue(e.slot_pool.try_acquire(10, "idle"))         # the very game collects playtime
+        e.start_cards()
+        self.assertTrue(e.until(lambda: e._cards_held()))
+        self.assertFalse(e.card_status().running)
+        e.slot_pool.release(10)
+        self.assertTrue(e.until(lambda: e.card_status().running == {10}))
+        e.stop_cards()
+        self.assertTrue(e.until(lambda: not e.runners))
+
+    def test_playtime_waits_while_one_game_collects_alone(self) -> None:
+        def run(**more) -> SimpleNamespace:
+            r = SimpleNamespace(is_paused=False, **more)
+            r.pause, r.resume = (lambda: setattr(r, "is_paused", True)), (lambda: setattr(r, "is_paused", False))
+            return r
+
+        cards, play, free = run(farmer=SimpleNamespace(alone=True)), run(), run()
+        e = SimpleNamespace(settings=cfg.Settings(), runners={"playtime": play, "cards": cards, "free": free}, boom=None,
+                            _steam_down=False, _detector=SimpleNamespace(paused=False), _schedule_paused=set(), _other_paused=set)
+        e._cards_held = lambda: Engine._cards_held(e)
+
+        def waits() -> tuple[bool, bool, bool]:
+            Engine._apply_pauses(e)
+            return play.is_paused, cards.is_paused, free.is_paused
+        self.assertEqual(waits(), (True, False, False))
+        self.assertEqual(Engine._pause_reason(e, "playtime"), "cards")
+        e._schedule_paused = {"cards"}                      # the cards wait themselves, so the hours go on
+        self.assertEqual(waits(), (False, True, False))
+        e._schedule_paused, cards.farmer.alone = set(), False
+        self.assertEqual(waits(), (False, False, False), "warming up counts for everybody")
+        cards.farmer.alone, e.settings.cards_hold_others = True, False
+        self.assertEqual(waits(), (False, False, False))
+        e.settings.cards_hold_others = True
+        self.assertEqual(waits(), (True, False, False))
+        del e.runners["cards"]
+        self.assertEqual(waits(), (False, False, False))
 
     def test_cards_without_login_and_list_only(self) -> None:
         self.engine.load_cards()

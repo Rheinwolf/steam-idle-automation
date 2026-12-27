@@ -102,9 +102,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     }
 
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom") + listOf(
+    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load",
     ).map { "action:$it" }
 
     // ---- the games ----
@@ -115,7 +115,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         running().forEach { it.hours = minOf(GOAL, it.hours + hours) }
     }
 
-    private fun running() = if (playtimeOn) rows.filter { it.picked && !it.done }.take(slots) else emptyList()
+    private fun running() = if (playtimeOn && cardsAt == 0L) rows.filter { it.picked && !it.done }.take(slots) else emptyList()
 
     private fun json(r: Row, on: List<Row>) = j(
         "appid" to r.appid, "name" to r.name, "mode" to "playtime", "state" to if (r.done) "done" else if (r in on) "running" else "queued", "hours" to round(r.hours * 10) / 10,
@@ -128,11 +128,11 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "ok" to true, "api" to 1, "app" to "Desktop app (Windows 11)", "os" to "Windows 11", "version" to BuildConfig.VERSION_NAME, "host" to t("ios_demo_pc"), "time" to now,
             "library" to j("total" to rows.size, "loading" to false, "source" to "Demo"),
             "playtime" to j(
-                "running" to playtimeOn, "standby" to false, "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
+                "running" to playtimeOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else "", "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
                 "progress" to done.toDouble() / rows.size, "eta" to "${ceil(rows.sumOf { GOAL - it.hours } / slots).toInt()} h", "eta_sub" to "",
             ),
             "achievements" to j(
-                "running" to achievementsOn, "standby" to false, "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
+                "running" to achievementsOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else "", "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
@@ -195,7 +195,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "set_playtime_slots" -> slots = body.optInt("value", slots).coerceIn(1, 32)
             "game_toggle" -> rows.filter { it.appid == body.optInt("appid") }.forEach { it.picked = !it.picked }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
-            "library_reload", "boom_seen" -> { }
+            "library_reload", "boom_seen", "cards_load" -> { }
+            "cards_start" -> if (cardsAt == 0L) cardsAt = clock()
+            "cards_stop" -> { cardsDone = cardsNow(); cardsAt = 0 }
             "boom_arm" -> {
                 val token = random(16).hex()
                 boomKey = token to clock()
@@ -357,7 +359,26 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "known" to j("total_hours" to counted, "running" to active, "per_day" to 72, "reached" to above(counted) - 100, "steps" to listOf(step(above(counted), counted, 72)), "left_out" to 3),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
-            "review" to calendar().get(GregorianCalendar.YEAR),
+            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(),
+        )
+    }
+
+    // ---- the trading cards: one every 30 seconds, which are minutes by the demo clock ----
+    private var cardsAt = 0L; private var cardsDone = 0
+    private val deal by lazy { listOf(2, 1, 3, 4).flatMapIndexed { i, n -> List(n) { rows[i] } } }
+    private fun cardsNow() = if (cardsAt == 0L) cardsDone else minOf(deal.size, cardsDone + ((clock() - cardsAt) / 30_000).toInt())
+
+    private fun cards(): JSONObject {
+        val came = cardsNow()
+        if (came == deal.size && cardsAt > 0) { cardsDone = came; cardsAt = 0 } // the last one is there
+        val on = cardsAt > 0; val left = deal.drop(came); val next = 30 - ((clock() - cardsAt) / 1000 % 30).toInt()
+        val open = left.distinct().mapIndexed { i, r ->
+            j("appid" to r.appid, "name" to r.name, "drops" to left.count { it === r }, "hours" to round(r.hours * 10) / 10, "state" to if (on && i == 0) "running" else "waiting", "warm" to null, "next" to if (on && i == 0) next else null)
+        }
+        return j(
+            "on" to on, "stopping" to false, "paused" to false, "loading" to false, "loaded" to true, "error" to "", "ready" to true, "mode" to "sweep", "hold" to true, "held" to on,
+            "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
+            "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
         )
     }
 

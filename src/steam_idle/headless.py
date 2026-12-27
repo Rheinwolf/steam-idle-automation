@@ -1293,21 +1293,29 @@ class Engine(BoomMixin, RankMixin):
 
     def _apply_pauses(self) -> None:
         other = self._other_paused()
-        for mode, runner in self.runners.items():
+        for mode in sorted(self.runners, key=lambda m: m != "cards"):       # the others look at them
+            runner = self.runners[mode]
             if runner is self.boom:
                 continue
-            want = (self._steam_down or self._detector.paused or mode in other or mode in self._schedule_paused)
+            want = (self._steam_down or self._detector.paused or mode in other or mode in self._schedule_paused
+                    or mode in self._cards_held())
             if want and not runner.is_paused:
                 runner.pause()
             elif not want and runner.is_paused:
                 runner.resume()
+
+    def _cards_held(self) -> set[str]:
+        """The functions that wait because Steam only hands out trading cards while one game runs alone (v3.0.4)."""
+        run = self.runners.get("cards")
+        needed = run is not None and self.settings.cards_hold_others and not run.is_paused and run.farmer.alone
+        return {PLAYTIME, ACHIEVEMENTS} if needed else set()
 
     def _pause_reason(self, mode: str) -> str:
         """Why ``mode`` waits, for the remotes (v1.9.2); "" = it does not."""
         if mode not in self.runners:
             return ""
         return remote_server.pause_reason(mode, own_play=self._detector.paused, other=self._other_paused(),
-                                          schedule=self._schedule_paused, steam_down=self._steam_down)
+                                          schedule=self._schedule_paused, steam_down=self._steam_down, cards=self._cards_held())
 
     def _check_schedule(self, now: float) -> None:
         s = self.settings

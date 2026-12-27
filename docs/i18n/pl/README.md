@@ -483,6 +483,7 @@ steam-idle serve playtime
 | 3.0.1 | Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze | ✅ |
 | 3.0.2 | Tryb samozniszczenia: zainstalowane gry naprawdę, a żaden telefon go nie uruchomi | ✅ |
 | 3.0.3 | Darmowe i płatne gry jedne po drugich, a pierwszą listę wybierasz sam | ✅ |
+| 3.0.4 | Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej | ✅ |
 
 ## Społeczność
 

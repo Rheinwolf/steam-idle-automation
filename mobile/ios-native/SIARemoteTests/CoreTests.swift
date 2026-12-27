@@ -397,6 +397,27 @@ final class CoreTests: XCTestCase {
         _ = try await api.logPage()
     }
 
+    /// v3.0.4: every open trading card in one sweep.
+    func testTradingCards() async throws {
+        let c = TradingCards(["on": true, "ready": true, "hold": true, "loaded": true, "count": 3, "drops": 6, "minutes": 95, "arrived": 1,
+                              "games": [["appid": 1, "name": "A", "drops": 2, "state": "waiting", "warm": NSNull(), "next": NSNull()], ["appid": 2, "name": "B", "drops": 1, "state": "running", "next": 12],
+                                        ["appid": 3, "name": "C", "drops": 3, "state": "warming", "warm": 40, "next": NSNull()]] as [JSON],
+                              "came": [["at": 5, "appid": 2, "name": "B", "card": "Bee", "left": 1]] as [JSON]])
+        XCTAssertEqual(c.now?.name, "B"); XCTAssertEqual(c.now?.next, 12); XCTAssertEqual(c.games[2].warm, 40); XCTAssertNil(c.games[0].next); XCTAssertEqual(c.came.first?.card, "Bee")
+        XCTAssertEqual(cardLine(c), "B: " + t("cards_state_next", fmtHM(12)))
+        XCTAssertNil(Details(["stats": NSNull()]).cards) // a PC before v3.0.4
+        let api = API(pc: Demo.pc()), ping = try await api.ping()
+        XCTAssertTrue(ping.can("cards_start"))
+        let before = try await api.details().cards
+        XCTAssertEqual(before?.on, false); XCTAssertEqual(before?.games.reduce(0) { $0 + $1.drops }, before?.drops)
+        try await api.action("cards_start")
+        let during = try await api.details().cards, status = try await api.status()
+        XCTAssertEqual(during?.now?.state, "running"); XCTAssertEqual(status.playtime.paused, "cards"); XCTAssertEqual(status.playtime.active, 0)
+        try await api.action("cards_stop")
+        let after = try await api.status()
+        XCTAssertEqual(after.playtime.paused, "")
+    }
+
     func testDemoObeysAndAsksBeforeUnlocking() async throws {
         let api = API(pc: Demo.pc())
         do { try await api.action("achievements_start"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }

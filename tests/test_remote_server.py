@@ -220,6 +220,9 @@ class PauseReasonTests(unittest.TestCase):
         self.assertEqual(self.reason(**every, steam_down=True), "steam")
         self.assertEqual(self.reason(**every), "own_play")
         self.assertEqual(self.reason(other={"playtime"}, schedule={"playtime"}), "other_device")
+        self.assertEqual(self.reason(schedule={"playtime"}, cards={"playtime"}), "schedule")
+        self.assertEqual(self.reason(cards={"playtime"}), "cards")
+        self.assertEqual(self.reason("achievements", cards={"playtime"}), "")
 
 
 class EventFeedTests(unittest.TestCase):

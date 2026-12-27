@@ -62,6 +62,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
         case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones, "invite": invitation]
@@ -168,12 +169,12 @@ final class Demo: @unchecked Sendable {
     private func advance(now: Date = Date()) {
         let hours = min(1, max(0, now.timeIntervalSince(last)) / 60)
         last = now
-        guard playtimeOn else { return }
+        guard playtimeOn, cardsAt == nil else { return }
         for i in running() { rows[i].hours = min(rows[i].target, rows[i].hours + hours) }
     }
 
     private func running() -> [Int] {
-        guard playtimeOn else { return [] }
+        guard playtimeOn, cardsAt == nil else { return [] }
         return Array(rows.indices.filter { rows[$0].picked && rows[$0].hours < rows[$0].target }.prefix(slots))
     }
 
@@ -191,9 +192,9 @@ final class Demo: @unchecked Sendable {
         let withAch = rows.filter { $0.achTotal > 0 }
         return ["ok": true, "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": AppInfo.version, "host": t("ios_demo_pc"), "time": Int(Date().timeIntervalSince1970),
                 "library": ["total": rows.count, "loading": false, "source": "Demo"],
-                "playtime": ["running": playtimeOn, "standby": false, "slots": slots, "active": run.count, "open": rows.count - done, "done": done,
+                "playtime": ["running": playtimeOn, "standby": false, "paused": cardsAt == nil ? "" : "cards", "slots": slots, "active": run.count, "open": rows.count - done, "done": done,
                              "total": rows.count, "progress": Double(done) / Double(rows.count), "eta": "\(Int(left.rounded(.up))) h", "eta_sub": ""] as JSON,
-                "achievements": ["running": achievementsOn, "standby": false, "slots": 4, "active": achievementsOn ? 2 : 0,
+                "achievements": ["running": achievementsOn, "standby": false, "paused": cardsAt == nil ? "" : "cards", "slots": 4, "active": achievementsOn ? 2 : 0,
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
@@ -267,7 +268,31 @@ final class Demo: @unchecked Sendable {
                 "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
                          "running": active, "paid": paid, "known": known, "ladder": NSNull()] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
-                "review": Calendar(identifier: .gregorian).component(.year, from: .now)]
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards()]
+    }
+
+    // MARK: the trading cards: one every 30 seconds, which are minutes by the demo clock
+    private var cardsAt: Date?, cardsDone = 0
+    private var deal: [Int] { [0, 0, 1, 2, 2, 2, 3, 3, 3, 3] } // rows, one for each card
+    private var cardsNow: Int { min(deal.count, cardsDone + (cardsAt.map { Int(Date().timeIntervalSince($0) / 30) } ?? 0)) }
+
+    private func cards() -> JSON {
+        let came = cardsNow
+        if came == deal.count, cardsAt != nil { cardsDone = came; cardsAt = nil } // the last one is there
+        let on = cardsAt != nil, left = Array(deal.dropFirst(came)), now = Int(Date().timeIntervalSince1970)
+        let next = 30 - Int(Date().timeIntervalSince(cardsAt ?? Date())) % 30
+        let open: [JSON] = Array(Set(left)).sorted().enumerated().map { n, i in
+            let first = on && n == 0
+            return ["appid": rows[i].appid, "name": rows[i].name, "drops": left.filter { $0 == i }.count, "hours": rows[i].hours,
+                    "state": first ? "running" : "waiting", "warm": NSNull(), "next": first ? next as Any : NSNull()]
+        }
+        let arrived: [JSON] = deal.prefix(came).enumerated().map { n, i in
+            ["at": now - (came - 1 - n) * 30, "appid": rows[i].appid, "name": rows[i].name, "card": "\(rows[i].name) #\(n + 1)", "left": deal.dropFirst(n + 1).filter { $0 == i }.count]
+        }
+        let minutes = left.count * 30 - (on ? 30 - next : 0)
+        return ["on": on, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "", "ready": true, "mode": "sweep", "hold": true, "held": on,
+                "games": open, "count": open.count, "drops": left.count, "minutes": left.isEmpty ? NSNull() : minutes as Any, "pace": 30, "arrived": came, "today": came,
+                "came": Array(arrived.reversed())]
     }
 
     /// A made-up year that always looks the same: 200 nights with a break in spring.
@@ -339,7 +364,9 @@ final class Demo: @unchecked Sendable {
         case "set_playtime_slots": slots = min(32, max(1, J.i(body["value"], slots)))
         case "game_toggle":
             for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked.toggle() }
-        case "library_reload": break
+        case "library_reload", "cards_load": break
+        case "cards_start": if cardsAt == nil { cardsAt = Date() }
+        case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":
             let token = UUID().uuidString
             boomKey = (token, Date())

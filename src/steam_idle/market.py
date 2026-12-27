@@ -41,7 +41,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import cache_store, safe_store
-from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, _TITLE_RE, looks_logged_out, page_count)
+from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, _TITLE_RE, SetCard, looks_logged_out,  # noqa: F401
+                           page_count, parse_card_set)
 from .freepackages import USER_AGENT
 
 HOST = "https://steamcommunity.com"
@@ -635,29 +636,6 @@ def parse_badge_sets(page: str) -> list[Badge]:
                       int(cards[1]) if cards else 0, int(cards[2]) if cards else 0, ready, int(left[1]) if left else 0)
         out.setdefault(badge.key, badge)
     return list(out.values())
-
-
-@dataclass(frozen=True)
-class SetCard:
-    name: str
-    owned: int
-
-
-_CARD_SPLIT_RE = re.compile(r'<div class="badge_card_set_card\b')
-_CARD_TEXT_RE = re.compile(
-    r'class="badge_card_set_text(?!_)[^"]*"[^>]*>\s*(?:<div class="badge_card_set_text_qty"[^>]*>\s*\((\d+)\)\s*</div>)?'
-    r'\s*(.*?)\s*</div>', re.S)
-
-
-def parse_card_set(page: str) -> list[SetCard]:
-    """The cards of one badge with how many of each are owned."""
-    out: list[SetCard] = []
-    for chunk in _CARD_SPLIT_RE.split(page or "")[1:]:
-        text = _CARD_TEXT_RE.search(chunk)      # the first text is the name, the second "1 of 8, Series 1"
-        name = html.unescape(re.sub(r"<[^>]+>", "", text[2])).strip() if text else ""
-        if text and name and not any(c.name == name for c in out):
-            out.append(SetCard(name, int(text[1]) if text[1] else 0 if "unowned" in chunk[:80] else 1))
-    return out
 
 
 def card_hash_names(appid: int, name: str, foil: bool = False) -> tuple[str, ...]:

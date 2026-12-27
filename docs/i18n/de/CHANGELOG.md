@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.0.4] – 2026-12-27
+
+### Neu – Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist
+- **Eins nach dem anderen:** Der Knopf „Sammelkarten“ neben der Spielzeit-Liste arbeitet alle Spiele ab, die noch Karten haben. Spiele unter 3 Stunden laufen sich erst gemeinsam warm, dann läuft jedes allein bis zu seiner letzten Karte, wird geschlossen, und das nächste startet. Bei mehreren Spielen gleichzeitig rückt Steam kaum Karten heraus.
+- **Du siehst, wann eine Karte da ist:** Jedes Spiel zeigt, wie viele Karten fehlen und wann ungefähr die nächste kommt. Eine Liste merkt sich, was angekommen ist, mit Name und Uhrzeit, und dein Handy bekommt eine Meldung: bei jeder Karte, bei jedem fertigen Spiel, nur am Ende oder nie. Die Handy-App hat dafür eine Seite, die auch startet und stoppt.
+- **Spielzeit und Achievements pausieren so lange** und laufen danach von selbst weiter, in dieser Zeit sammeln sie also keine Stunden. Wer das nicht möchte, schaltet „Spielzeit und Achievements so lange pausieren“ aus; die Karten kommen dann langsamer.
+- **Deine eigenen Zahlen bleiben:** Hattest du die Anzahl der Spiele oder das Aufwärmen schon geändert, ist „Eigene Zahlen“ ausgewählt. Alle anderen bekommen „In einem Rutsch (empfohlen)“ statt vier Spielen gleichzeitig.
+
 ## [3.0.3] – 2026-12-27
 
 ### Neu – Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste

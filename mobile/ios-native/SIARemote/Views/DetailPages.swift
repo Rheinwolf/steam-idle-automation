@@ -16,6 +16,7 @@ struct RoutePage: View {
         case .rank: DetailScroll(title: t("d_hours")) { RankPage() }
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
+        case .cards: DetailScroll(title: t("cards_open")) { CardsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
@@ -587,6 +588,86 @@ private struct TripwirePage: View {
     private func send(_ action: String, _ body: JSON = [:]) {
         busy = true
         Task { await model.action(action, body); busy = false }
+    }
+}
+
+func cardState(_ g: TradingCards.Entry) -> String {
+    if g.state == "warming", let warm = g.warm { return t("cards_state_warm", fmtHM(warm)) }
+    if g.state == "running", let next = g.next { return next > 0 ? t("cards_state_next", fmtHM(next)) : t("cards_state_soon") }
+    return t(g.state == "waiting" ? "cards_state_wait" : "st_running")
+}
+
+/// The line on the first page.
+func cardLine(_ c: TradingCards) -> String {
+    if c.stopping { return t("cards_stopping") }
+    if c.on, c.paused { return t("cards_sum_paused") }
+    if c.on, let now = c.now { return "\(now.name): \(cardState(now))" }
+    return c.drops > 0 ? t("cards_sum", c.count.formatted(), c.drops.formatted()) : t("cards_title")
+}
+
+/// Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived.
+private struct CardsPage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    @State private var busy = false
+    @State private var since = Int(Date.now.timeIntervalSince1970)
+
+    var body: some View {
+        if let c = model.details?.cards {
+            VStack(spacing: 12) {
+                if !c.games.isEmpty { Text(t("cards_sum", c.count.formatted(), c.drops.formatted())).font(.headline).multilineTextAlignment(.center) }
+                if c.on, let minutes = c.minutes { Text(t("cards_sum_time", fmtHM(minutes))) }
+                if c.arrived > 0 { Text(t("cards_sum_now", c.arrived.formatted())) }
+                if c.on, c.paused { quiet("cards_sum_paused") }
+                if c.stopping { quiet("cards_stopping") } else if c.loading { quiet("cards_loading") } else if !c.error.isEmpty {
+                    Text(c.error).foregroundStyle(Sia.warn).multilineTextAlignment(.center)
+                }
+                if !c.ready {
+                    Text(t("cards_login")).foregroundStyle(Sia.warn).multilineTextAlignment(.center)
+                } else if c.loaded, c.games.isEmpty, !c.on, !c.loading { quiet("cards_none") }
+                if c.on {
+                    if model.can("cards_stop"), !c.stopping { button("cards_stop", "stop.fill", "cards_stop") }
+                } else if c.ready {
+                    if model.can("cards_start") { button("cards_title", "play.fill", "cards_start") }
+                    if model.can("cards_load"), !c.loading { button("term_reload", "arrow.clockwise", "cards_load") }
+                }
+                if c.hold, c.on || c.ready { quiet("cards_hold_note") }
+            }
+            .padding(20).frame(maxWidth: .infinity).siaCard(d, tint: nil)
+            .task { await model.followCards() }
+            if !c.games.isEmpty {
+                DetailCard(title: t("cards_col_drops")) {
+                    ForEach(c.games) { g in
+                        VStack(alignment: .leading, spacing: 2) {
+                            FactRow(label: g.name, value: g.drops.formatted())
+                            if c.on { Text(cardState(g)).font(.footnote).foregroundStyle(g.state == "waiting" ? Color.soft : d.accent) }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+            DetailCard(title: t("cards_came")) {
+                if c.came.isEmpty { Text(t("cards_came_none")).foregroundStyle(Color.soft) }
+                ForEach(Array(c.came.enumerated()), id: \.offset) { _, x in
+                    VStack(alignment: .leading, spacing: 2) {
+                        FactRow(label: x.card.isEmpty ? x.name : x.card, value: fmtMoment(x.at), color: x.at >= since ? d.accent : nil)
+                        if !x.card.isEmpty { Text(x.name).font(.footnote).foregroundStyle(Color.soft) }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            Text(t("cards_hint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+    }
+
+    private func quiet(_ key: String) -> some View { Text(t(key)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center) }
+
+    private func button(_ title: String, _ icon: String, _ action: String) -> some View {
+        Button {
+            busy = true
+            Task { await model.actCards(action); busy = false }
+        } label: { Label(t(title), systemImage: icon).frame(maxWidth: .infinity) }
+            .siaButton(d, tint: d.accent).controlSize(.large).disabled(busy)
     }
 }
 

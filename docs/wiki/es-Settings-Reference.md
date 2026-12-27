@@ -396,6 +396,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cromos |
 | `cards_order` | fewest_drops | Orden: `fewest_drops` primero los de menos cromos pendientes, `most_drops` primero los de más cromos pendientes, `least_played` primero los menos jugados, `most_played` primero los más jugados, `name` por nombre, `appid` por AppID, `random` aleatorio (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Calentamiento: ejecutar primero juntos los juegos con menos de estas horas (0 = desactivado) / Juegos a la vez durante el calentamiento (1.6.1) |
+| `cards_mode` | `sweep` | Cromos – Cómo: `sweep` = De una pasada (recomendado) / `all` = Todos a la vez / `own` = Mis propios valores (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Cromos – Horas que un juego necesita antes (3.0.4) |
+| `cards_quick_minutes` | 5 | Cromos – Buscar cromos nuevos cada (minutos) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Cromos – Horas sin cromo hasta que pasen los demás (3.0.4) |
+| `cards_hold_others` | sí | Cromos – Pausar Tiempo de juego y Logros mientras tanto (3.0.4) |
+| `cards_tell` | `card` | Cromos – Aviso al móvil: `card` = con cada cromo / `game` = con cada juego terminado / `end` = solo al terminar todo / `off` = nunca (3.0.4) |
 | `market_sell_enabled` | off | Permitir vender (siempre con vista previa y pregunta) (1.6.1) |
 | `market_strategy` | lowest | Regla de precio: `lowest` igual que la oferta más barata, `undercut` justo por debajo de la oferta más barata, `median` mediana de las ventas recientes, `higher` el mayor entre oferta y mediana (1.6.1) |
 | `market_undercut` | 1 | Rebajar en (céntimos) (1.6.1) |

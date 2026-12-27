@@ -396,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | トレーディングカード |
 | `cards_order` | fewest_drops | 順番: `fewest_drops` 残りドロップが少ない順, `most_drops` 残りドロップが多い順, `least_played` プレイ時間が短い順, `most_played` プレイ時間が長い順, `name` 名前順, `appid` AppID順, `random` ランダム (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | ウォームアップ：この時間未満のゲームを先にまとめて起動（0 = オフ） / ウォームアップ中の同時起動数 (1.6.1) |
+| `cards_mode` | `sweep` | トレーディングカード – 進め方: `sweep` = 一気に片付ける（おすすめ） / `all` = すべて同時に / `own` = 自分で設定 (3.0.4) |
+| `cards_sweep_hours` | 3.0 | トレーディングカード – カード前に必要な時間 (3.0.4) |
+| `cards_quick_minutes` | 5 | トレーディングカード – 新しいカードの確認間隔（分） (3.0.4) |
+| `cards_skip_hours` | 6.0 | トレーディングカード – カードなしで他を優先するまでの時間 (3.0.4) |
+| `cards_hold_others` | オン | トレーディングカード – その間プレイ時間と実績を一時停止 (3.0.4) |
+| `cards_tell` | `card` | トレーディングカード – スマホへの通知: `card` = カードごと / `game` = ゲームが終わるごと / `end` = すべて終わったときだけ / `off` = しない (3.0.4) |
 | `market_sell_enabled` | off | 販売を許可（必ずプレビューと確認あり） (1.6.1) |
 | `market_strategy` | lowest | 価格のルール: `lowest` 最安の出品と同じ, `undercut` 最安の出品の少し下, `median` 最近の販売の中央値, `higher` 出品と中央値の高い方 (1.6.1) |
 | `market_undercut` | 1 | 値下げ幅（1/100単位） (1.6.1) |

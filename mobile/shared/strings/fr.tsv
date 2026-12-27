@@ -905,6 +905,28 @@ boom_crash_pc	La dernière fois, le PC n'a pas survécu.
 boom_crash_app	La dernière fois, le programme n'a pas survécu.
 boom_crash_facts	Début %1$s, durée %2$s, jusqu'à %3$s jeux sur %4$s, mémoire libre à la fin : %5$s, dernier jeu lancé : %6$s.
 boom_seen	Compris
+cards_open	Cartes à échanger
+cards_start	Démarrer le farm
+cards_stop	Arrêter le farm
+cards_title	Récupérer toutes les cartes restantes
+cards_loading	Lecture de ta page de badges …
+cards_stopping	Arrêt du farm de cartes …
+cards_hint	Parcourt tous les jeux qui ont encore des cartes à donner, ferme chacun avec sa dernière carte et lance le suivant. Steam ne donne presque aucune carte quand plusieurs jeux tournent, ils passent donc l'un après l'autre.
+cards_hold_note	Temps de jeu et Succès sont en pause pendant la collecte des cartes, puis reprennent tout seuls.
+cards_state_warm	en chauffe, encore %1$s
+cards_state_next	prochaine carte dans environ %1$s
+cards_state_soon	prochaine carte d'un instant à l'autre
+cards_state_wait	en attente
+cards_sum	Jeux : %1$s · cartes à venir : %2$s
+cards_sum_time	tout fini dans environ %1$s
+cards_sum_now	arrivées cette fois : %1$s
+cards_sum_paused	en pause
+cards_came	Cartes reçues
+cards_came_none	Aucune carte reçue pour l'instant.
+cards_none	Aucune carte à récupérer.
+cards_paused	En pause pendant la collecte des cartes
+cards_login	Le PC n'est pas encore connecté à Steam sur le web. Faites-le sous Packs gratuits.
+cards_col_drops	Cartes restantes
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

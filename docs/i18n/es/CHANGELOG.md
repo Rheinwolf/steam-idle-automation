@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.0.4] – 2026-12-27
+
+### Nuevo – Todos los cromos pendientes de una tirada, con un aviso cuando llega uno
+- **Uno tras otro:** el botón «Cromos» junto a la lista de tiempo de juego recorre todos los juegos que aún tienen cromos. Los juegos con menos de 3 horas calientan primero juntos, luego cada uno corre solo hasta su último cromo, se cierra y empieza el siguiente. Con varios juegos a la vez Steam apenas da cromos.
+- **Ves cuándo llega un cromo:** cada juego muestra cuántos cromos faltan y cuándo llega más o menos el siguiente. Una lista guarda lo que ha llegado, con nombre y hora, y tu móvil recibe un aviso: con cada cromo, con cada juego terminado, solo al final o nunca. La app del móvil tiene una página para ello que también inicia y detiene.
+- **El tiempo de juego y los logros esperan mientras tanto** y luego siguen solos, así que en ese tiempo no suman horas. Si no lo quieres, desactiva «Pausar Tiempo de juego y Logros mientras tanto»; entonces los cromos llegan más despacio.
+- **Tus propios números se quedan:** si ya habías cambiado el número de juegos o el calentamiento, está elegido «Mis propios valores». Los demás reciben «De una pasada (recomendado)» en lugar de cuatro juegos a la vez.
+
 ## [3.0.3] – 2026-12-27
 
 ### Nuevo – Juegos gratuitos y de pago uno tras otro, y tú eliges la primera lista

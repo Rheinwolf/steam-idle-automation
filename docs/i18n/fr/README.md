@@ -483,6 +483,7 @@ steam-idle serve playtime
 | 3.0.1 | Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut | ✅ |
 | 3.0.2 | Mode autodestruction : les jeux installés pour de vrai, et aucun téléphone ne peut le lancer | ✅ |
 | 3.0.3 | Jeux gratuits et payants l'un après l'autre, et vous choisissez la première liste | ✅ |
+| 3.0.4 | Toutes les cartes restantes d'une traite, avec un message dès qu'une carte arrive | ✅ |
 
 ## Communauté
 

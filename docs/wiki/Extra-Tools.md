@@ -7,6 +7,13 @@ Idles games that still have card drops and checks your badges page every 20 minu
 
 1.6.1: **Farm cards in your order:** seven orders (fewest drops, least played, random …) and an optional warm-up that first runs many games side by side until their cards can drop.
 
+### Every open trading card in one sweep, with a message when a card has arrived (3.0.4)
+
+- **One after the other:** the “Trading cards” button beside the playtime list works through all games that still have cards. Games under 3 hours warm up together first, then each runs alone until its last card, is closed, and the next one starts. With several games at once Steam hardly gives any cards.
+- **You see when a card is there:** every game shows how many cards are left and roughly when the next one comes. A list keeps what has arrived, with name and time, and your phone gets a message: for every card, for every finished game, only at the end, or never. The phone app has a page for it that also starts and stops the sweep.
+- **Playtime and achievements wait meanwhile** and then go on by themselves, so they collect no hours in that time. If you do not want that, switch off “Pause Playtime and Achievements meanwhile”; the cards then come more slowly.
+- **Your own numbers stay:** if you had changed the number of games or the warm-up before, “My own numbers” is selected. Everyone else gets “In one sweep (recommended)” instead of four games at once.
+
 ## 🛒 Inventory & market (1.6.1)
 - **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
 - **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer. one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`). (1.9.1)

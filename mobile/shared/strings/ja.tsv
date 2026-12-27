@@ -905,6 +905,28 @@ boom_crash_pc	前回、PCは生き残れませんでした。
 boom_crash_app	前回、プログラムは生き残れませんでした。
 boom_crash_facts	開始 %1$s、持ちこたえた時間 %2$s、最大 %3$s / %4$s 本、最後の空きメモリ：%5$s、最後に開始したゲーム：%6$s。
 boom_seen	了解
+cards_open	トレーディングカード
+cards_start	カード集めを開始
+cards_stop	カード集めを停止
+cards_title	残りのカードをすべて集める
+cards_loading	バッジページを読み込み中 …
+cards_stopping	カード集めを停止中 …
+cards_hint	カードが残っているゲームを順に処理し、最後のカードが届いたら閉じて次を起動します。複数のゲームを同時に動かすとSteamはほとんどカードを出さないため、1本ずつ進めます。
+cards_hold_note	カードを集めている間、プレイ時間と実績は一時停止し、その後自動で再開します。
+cards_state_warm	準備中、残り%1$s
+cards_state_next	次のカードまで約%1$s
+cards_state_soon	次のカードはまもなく
+cards_state_wait	待機中
+cards_sum	ゲーム: %1$s · 残りカード: %2$s
+cards_sum_time	すべて完了まで約%1$s
+cards_sum_now	今回の入手: %1$s
+cards_sum_paused	一時停止中
+cards_came	届いたカード
+cards_came_none	まだカードは届いていません。
+cards_none	残っているカードはありません。
+cards_paused	カード収集中のため一時停止
+cards_login	PCはまだSteamのWebにログインしていません。無料パッケージからログインできます。
+cards_col_drops	残りのカード
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

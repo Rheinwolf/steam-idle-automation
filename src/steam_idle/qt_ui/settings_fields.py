@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -1108,6 +1108,23 @@ GROUPS: tuple[Group, ...] = (
                   clean=lambda x: [w.strip() for w in x.split(",") if w.strip()]),
         ), advanced=True),
     )),
+    Group("cards", "cards_open", "TILES", (
+        Section(items=(
+            choice("cards_mode", _pairs("cards_mode_", card_farming.MODES)),
+            choice("cards_order", _pairs("cards_order_", card_farming.ORDERS)),
+            choice("cards_tell", _pairs("cards_tell_", card_farming.TELL)),
+            switch("cards_hold_others", hint="cards_hold_note"),
+        ), hint="cards_hint"),
+        Section(items=(
+            number("cards_sweep_hours", 0, card_farming.WARMUP_MAX_HOURS, 0.5, digits=1, needs=lambda s: s.cards_mode == card_farming.SWEEP),
+            number("cards_quick_minutes", 0, card_farming.QUICK_MAX),
+            number("cards_check_minutes", card_farming.MIN_CHECK_MINUTES, card_farming.MAX_CHECK_MINUTES, 5),
+            number("cards_skip_hours", 0, card_farming.SKIP_MAX_HOURS, 0.5, digits=1),
+            number("cards_parallel", 1, card_farming.MAX_GAMES, needs=lambda s: s.cards_mode == card_farming.OWN),
+            number("cards_warmup_hours", 0, card_farming.WARMUP_MAX_HOURS, 0.5, digits=1, needs=lambda s: s.cards_mode == card_farming.OWN),
+            number("cards_warmup_parallel", 1, card_farming.MAX_GAMES, needs=lambda s: s.cards_mode == card_farming.OWN),
+        ), advanced=True),
+    )),
     Group("free", "free_group_pipeline", "SHOPPING_CART", (
         Section(items=(
             switch("pipeline_loop", "free_step_loop"),
@@ -1565,7 +1582,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

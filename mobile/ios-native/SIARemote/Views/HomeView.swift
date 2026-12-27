@@ -101,6 +101,9 @@ struct HomeView: View {
             if let e = st.events, e.mode != "off" {
                 Strip(route: .events, icon: "calendar", color: d.accent, title: t("d_events"), text: eventText(e))
             }
+            if let c = model.details?.cards {
+                Strip(route: .cards, icon: "rectangle.stack.fill", color: d.accent, title: t("cards_open"), text: cardLine(c))
+            }
             if model.chatOn || model.chat?.state.chats.isEmpty == false {
                 let unread = model.chat?.state.unread ?? 0
                 Strip(route: .chats, icon: unread > 0 ? "message.badge.filled.fill" : "message.fill", color: unread > 0 ? Sia.bad : d.accent, title: t("ch_title"),
@@ -117,6 +120,7 @@ func waitText(_ reason: String) -> String? {
     case "": return nil
     case "own_play": return t("d_wait_own"); case "other_device": return t("d_wait_device")
     case "schedule": return t("d_wait_schedule"); case "steam": return t("d_wait_steam")
+    case "cards": return t("cards_paused")
     default: return t("state_standby")
     }
 }

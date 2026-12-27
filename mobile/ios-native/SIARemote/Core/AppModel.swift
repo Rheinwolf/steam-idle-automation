@@ -540,6 +540,27 @@ final class AppModel {
         }
     }
 
+    private var cardsPressed = Date.distantPast
+
+    func actCards(_ name: String) async {
+        await action(name)
+        cardsPressed = .now
+        await loadDetails()
+    }
+
+    /// While the page is open: the list once if there is none yet, then every 30 seconds, more often right after a tap.
+    func followCards() async {
+        if let pc = current, let c = details?.cards, c.ready, !c.loaded, !c.loading, !c.on, can("cards_load") {
+            _ = try? await api(pc).action("cards_load")
+            cardsPressed = .now
+        }
+        while !Task.isCancelled {
+            let soon = details?.cards.map { $0.loading || $0.stopping } == true || Date.now.timeIntervalSince(cardsPressed) < 10
+            try? await Task.sleep(for: .seconds(soon ? 2 : 30))
+            if !Task.isCancelled { await loadDetails() }
+        }
+    }
+
     /// Once a minute while a page is open; in between the hours count on by themselves.
     func followDetails() async {
         while !Task.isCancelled {

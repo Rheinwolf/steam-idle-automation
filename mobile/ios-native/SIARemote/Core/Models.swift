@@ -249,7 +249,7 @@ struct Playtime {
     var slots = 0, active = 0, open = 0, done = 0, total = 0
     var progress = 0.0
     var eta = "", etaSub = ""
-    /// Why a running mode waits: own_play, other_device, schedule, steam or "".
+    /// Why a running mode waits: own_play, other_device, schedule, steam, cards or "".
     var paused = ""
 }
 

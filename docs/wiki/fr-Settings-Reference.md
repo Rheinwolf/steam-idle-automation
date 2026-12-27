@@ -396,6 +396,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cartes à collectionner |
 | `cards_order` | fewest_drops | Ordre: `fewest_drops` moins de cartes à obtenir d'abord, `most_drops` plus de cartes à obtenir d'abord, `least_played` moins joués d'abord, `most_played` plus joués d'abord, `name` par nom, `appid` par AppID, `random` aléatoire (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Échauffement : lancer d'abord ensemble les jeux sous ce nombre d'heures (0 = désactivé) / Jeux simultanés pendant l'échauffement (1.6.1) |
+| `cards_mode` | `sweep` | Cartes à échanger – Méthode: `sweep` = D'une traite (recommandé) / `all` = Tous en même temps / `own` = Mes propres valeurs (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Cartes à échanger – Heures nécessaires avant les cartes (3.0.4) |
+| `cards_quick_minutes` | 5 | Cartes à échanger – Chercher de nouvelles cartes toutes les (minutes) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Cartes à échanger – Heures sans carte avant de passer aux autres (3.0.4) |
+| `cards_hold_others` | activé | Cartes à échanger – Mettre Temps de jeu et Succès en pause pendant ce temps (3.0.4) |
+| `cards_tell` | `card` | Cartes à échanger – Message sur le téléphone: `card` = à chaque carte / `game` = à chaque jeu terminé / `end` = seulement à la fin / `off` = jamais (3.0.4) |
 | `market_sell_enabled` | off | Autoriser la vente (toujours avec aperçu et question) (1.6.1) |
 | `market_strategy` | lowest | Règle de prix: `lowest` comme l'offre la moins chère, `undercut` juste sous l'offre la moins chère, `median` médiane des ventes récentes, `higher` le plus élevé entre offre et médiane (1.6.1) |
 | `market_undercut` | 1 | Passer sous l'offre de (centimes) (1.6.1) |

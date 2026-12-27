@@ -99,6 +99,7 @@ class Snapshot:
     kept: float = 0.0         # v2.1.4: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
     used: int = 0             # places at Steam in use, whoever holds them
+    cards_held: bool = False  # the runs wait until the trading cards are there
 
 
 class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, MarketWatchMixin, ExtrasMixin,
@@ -321,6 +322,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         snap = super().remote_snapshot(appid)
         snap.blocks["steam_events"] = self.steam_events.status()
+        snap.blocks["cards"] = self.card_block()
         return snap
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -345,10 +347,25 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if action == "stop_all":
             self.stop_all()
             return {"ok": True, "message": self.t("stopall_btn")}
+        if action.startswith("cards_"):         # v3.0.4
+            return self._card_action(action)
         if action == "free_stop":
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
+
+    def _card_action(self, action: str) -> dict:
+        t, missing = self.t, ""
+        if action == "cards_start":
+            missing = self.start_cards_by_hand() if not self.stop_event.is_set() else "closing"
+        elif action == "cards_stop":
+            self.stop_cards()
+        elif action == "cards_load":
+            self.load_cards()
+        else:
+            return {"ok": False, "error": "unknown action"}
+        return {"ok": False, "error": missing} if missing else {
+            "ok": True, "message": t({"cards_start": "cards_msg_on", "cards_stop": "cards_msg_off"}.get(action, "cards_loading"))}
 
     def remote_set(self, key: str, value: Any, patience: float = 8.0) -> None:
         """v2.9.8: a phone changes a setting. The window does it, the same way as its own settings page."""
@@ -773,7 +790,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.achievement_table(view) if mode == ACHIEVEMENTS and view.achievements_total else None,
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
             0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began,
-            self.slot_pool.counts()[0])
+            self.slot_pool.counts()[0], bool(self._cards_held()))
 
 
 class Live(QObject):

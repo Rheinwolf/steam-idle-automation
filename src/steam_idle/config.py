@@ -29,7 +29,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json", "card_drops.json")
 # v1.1.9: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
@@ -1040,6 +1040,14 @@ class Settings:
     cards_order: str = "fewest_drops"
     cards_warmup_hours: float = 0.0        # 0 = no warm-up
     cards_warmup_parallel: int = 20
+    # v3.0.4 all open cards in one sweep (card_farming.MODES): sweep = warm up together, then one game at a time;
+    # all = as many as Steam allows at once; own = the three options above
+    cards_mode: str = "sweep"
+    cards_sweep_hours: float = 3.0         # so many hours a game needs before the sweep plays it alone
+    cards_quick_minutes: int = 5           # look at the page of the running game alone, 0 = only at all badges
+    cards_skip_hours: float = 6.0          # no card for so long: the other games go first, 0 = never
+    cards_hold_others: bool = True         # playtime and achievements wait while the cards need Steam for themselves
+    cards_tell: str = "card"               # message for every card | finished game | end | off
     # v1.6.1 inventory & market (market.DEFAULTS explains every key); nothing is sold while this is off
     market_sell_enabled: bool = False
     market_strategy: str = "lowest"
@@ -1893,6 +1901,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_hours = max(0.0, min(market.to_number(settings.cards_warmup_hours, 0.0),
                                                card_farming.WARMUP_MAX_HOURS))
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
+    if "cards_mode" not in data and (settings.cards_parallel != Settings.cards_parallel or settings.cards_warmup_hours > 0):
+        settings.cards_mode = card_farming.OWN      # before v3.0.4 these options were all there was
+    settings.cards_mode = card_farming.normalize_mode(settings.cards_mode)
+    settings.cards_sweep_hours = max(0.0, min(market.to_number(settings.cards_sweep_hours, card_farming.SWEEP_HOURS),
+                                              card_farming.WARMUP_MAX_HOURS))
+    settings.cards_quick_minutes = max(0, min(market.to_number(settings.cards_quick_minutes, 5), card_farming.QUICK_MAX))
+    settings.cards_skip_hours = max(0.0, min(market.to_number(settings.cards_skip_hours, 6.0), card_farming.SKIP_MAX_HOURS))
+    settings.cards_hold_others = settings.cards_hold_others is not False
+    if settings.cards_tell not in card_farming.TELL:
+        settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
     from . import card_swap, inventory

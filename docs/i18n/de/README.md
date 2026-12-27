@@ -487,6 +487,7 @@ steam-idle serve playtime
 | 3.0.1 | Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben | ✅ |
 | 3.0.2 | Selbstzerstörungsmodus: installierte Spiele in echt, und kein Handy darf ihn starten | ✅ |
 | 3.0.3 | Gratis- und Kaufspiele nacheinander idlen, und du wählst die erste Liste | ✅ |
+| 3.0.4 | Alle offenen Sammelkarten in einem Rutsch holen, mit Meldung, sobald eine Karte da ist | ✅ |
 
 ## Community
 

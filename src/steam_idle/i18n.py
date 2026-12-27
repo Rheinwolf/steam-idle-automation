@@ -913,19 +913,13 @@ TEXTS = {
         "play_paused_status": "Paused: you are playing {games}",
         "play_resumed": "Your game was closed – idling goes on.",
         "cards_open": "Trading cards",
-        "cards_title": "Farm trading cards",
-        "cards_hint": "Steam drops trading cards while a game runs, until its \"card drops remaining\" counter reaches 0. This list comes from your badges page on steamcommunity.com (login from the Free Packages tab). While farming runs, the games below are idled (up to the number you set), the badges page is checked again every few minutes, finished games stop and the next ones start. Excluded games (Settings) are left out.",
         "cards_parallel": "Games at the same time:",
         "cards_check_minutes": "Check every (minutes):",
         "cards_col_name": "Game",
         "cards_col_appid": "AppID",
         "cards_col_drops": "Drops left",
         "cards_col_hours": "Hours",
-        "cards_col_state": "State",
-        "cards_state_running": "running",
         "cards_loading": "Reading your badges page …",
-        "cards_status_idle": "{games} game(s) with {drops} card drop(s) left. Farming is off.",
-        "cards_status_running": "Farming: {running} game(s) running · {games} game(s) with {drops} drop(s) left.",
         "cards_start": "Start farming",
         "cards_stop": "Stop farming",
         "cards_on": "Card farming started ({n} game(s) at a time, check every {minutes} min).",
@@ -2502,19 +2496,13 @@ TEXTS = {
         "play_paused_status": "Pausiert: du spielst {games}",
         "play_resumed": "Dein Spiel ist zu – Idlen läuft weiter.",
         "cards_open": "Sammelkarten",
-        "cards_title": "Sammelkarten farmen",
-        "cards_hint": "Steam lässt Sammelkarten fallen, solange ein Spiel läuft, bis sein Zähler „Karten-Drops übrig“ bei 0 ist. Die Liste kommt von deiner Abzeichen-Seite auf steamcommunity.com (Login aus dem Gratis-Pakete-Tab). Beim Farmen laufen die Spiele unten (bis zur eingestellten Anzahl), alle paar Minuten wird die Abzeichen-Seite neu gelesen, fertige Spiele stoppen und die nächsten starten. Ausgeschlossene Spiele (Einstellungen) bleiben außen vor.",
         "cards_parallel": "Spiele gleichzeitig:",
         "cards_check_minutes": "Prüfen alle (Minuten):",
         "cards_col_name": "Spiel",
         "cards_col_appid": "AppID",
         "cards_col_drops": "Drops übrig",
         "cards_col_hours": "Stunden",
-        "cards_col_state": "Status",
-        "cards_state_running": "läuft",
         "cards_loading": "Lese deine Abzeichen-Seite …",
-        "cards_status_idle": "{games} Spiel(e) mit {drops} Karten-Drop(s) übrig. Farmen ist aus.",
-        "cards_status_running": "Farmen: {running} Spiel(e) laufen · {games} Spiel(e) mit {drops} Drop(s) übrig.",
         "cards_start": "Farmen starten",
         "cards_stop": "Farmen stoppen",
         "cards_on": "Karten-Farmen gestartet ({n} Spiel(e) gleichzeitig, Prüfung alle {minutes} Min.).",
@@ -3760,6 +3748,12 @@ for _lang, _texts in _POWER_TEXTS.items():
 from .i18n_dice import TEXTS as _DICE_TEXTS  # noqa: E402
 
 for _lang, _texts in _DICE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.0.4: all open trading cards in one sweep, also in its own file (all 17 languages)
+from .i18n_cards import TEXTS as _CARDS_TEXTS  # noqa: E402
+
+for _lang, _texts in _CARDS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v2.9.1: the setup assistant, also in its own file (all 17 languages)

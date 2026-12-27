@@ -396,6 +396,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
 | `cards_order` | fewest_drops | Order: `fewest_drops` fewest drops first, `most_drops` most drops first, `least_played` least played first, `most_played` most played first, `name` by name, `appid` by AppID, `random` random (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Warm-up: first run games below this many hours together (0 = off) / Games at the same time during the warm-up (1.6.1) |
+| `cards_mode` | `sweep` | Trading cards – How: `sweep` = In one sweep (recommended) / `all` = All at the same time / `own` = My own numbers (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Trading cards – Hours a game needs first (3.0.4) |
+| `cards_quick_minutes` | 5 | Trading cards – Look for new cards every (minutes) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (3.0.4) |
+| `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (3.0.4) |
+| `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (3.0.4) |
 | `market_sell_enabled` | off | Allow selling (always with a preview and a question) (1.6.1) |
 | `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (1.6.1) |
 | `market_undercut` | 1 | Undercut by (cents) (1.6.1) |

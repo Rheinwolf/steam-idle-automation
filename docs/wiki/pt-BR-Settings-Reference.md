@@ -396,6 +396,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | cartas colecionáveis |
 | `cards_order` | fewest_drops | Ordem: `fewest_drops` menos cartas restantes primeiro, `most_drops` mais cartas restantes primeiro, `least_played` menos jogados primeiro, `most_played` mais jogados primeiro, `name` por nome, `appid` por AppID, `random` aleatória (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | Aquecimento: rodar primeiro juntos os jogos abaixo destas horas (0 = desativado) / Jogos ao mesmo tempo no aquecimento (1.6.1) |
+| `cards_mode` | `sweep` | Cartas colecionáveis – Como: `sweep` = De uma vez só (recomendado) / `all` = Todos ao mesmo tempo / `own` = Meus próprios valores (3.0.4) |
+| `cards_sweep_hours` | 3.0 | Cartas colecionáveis – Horas que um jogo precisa antes (3.0.4) |
+| `cards_quick_minutes` | 5 | Cartas colecionáveis – Procurar novas cartas a cada (minutos) (3.0.4) |
+| `cards_skip_hours` | 6.0 | Cartas colecionáveis – Horas sem carta até os outros passarem na frente (3.0.4) |
+| `cards_hold_others` | sim | Cartas colecionáveis – Pausar Tempo de jogo e Conquistas enquanto isso (3.0.4) |
+| `cards_tell` | `card` | Cartas colecionáveis – Aviso no celular: `card` = a cada carta / `game` = a cada jogo concluído / `end` = só quando tudo terminar / `off` = nunca (3.0.4) |
 | `market_sell_enabled` | off | Permitir vender (sempre com prévia e pergunta) (1.6.1) |
 | `market_strategy` | lowest | Regra de preço: `lowest` igual à oferta mais barata, `undercut` logo abaixo da oferta mais barata, `median` mediana das vendas recentes, `higher` o maior entre oferta e mediana (1.6.1) |
 | `market_undercut` | 1 | Reduzir em (centavos) (1.6.1) |

@@ -7,6 +7,13 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 
 1.6.1: **Zdobywanie kart w twojej kolejności:** siedem kolejności (najmniej kart do zdobycia, najmniej grane, losowo …) i opcjonalna rozgrzewka, w której najpierw wiele gier działa obok siebie, aż ich karty mogą wypaść.
 
+### Wszystkie pozostałe karty za jednym zamachem, z powiadomieniem o każdej nowej (3.0.4)
+
+- **Jedna po drugiej:** przycisk „Karty kolekcjonerskie” obok listy czasu gry przechodzi przez wszystkie gry, które mają jeszcze karty. Gry poniżej 3 godzin najpierw rozgrzewają się razem, potem każda działa sama aż do ostatniej karty, zostaje zamknięta i rusza następna. Przy kilku grach naraz Steam prawie nie daje kart.
+- **Widzisz, kiedy karta dotarła:** każda gra pokazuje, ilu kart brakuje i kiedy mniej więcej przyjdzie następna. Lista zapamiętuje, co dotarło, z nazwą i godziną, a telefon dostaje powiadomienie: przy każdej karcie, przy każdej ukończonej grze, tylko na końcu albo nigdy. Aplikacja w telefonie ma na to stronę, która też uruchamia i zatrzymuje.
+- **Czas gry i osiągnięcia w tym czasie czekają**, a potem same ruszają dalej, więc nie zbierają wtedy godzin. Jeśli tego nie chcesz, wyłącz „Wstrzymaj w tym czasie Czas gry i Osiągnięcia”; karty przychodzą wtedy wolniej.
+- **Twoje własne liczby zostają:** jeśli liczba gier lub rozgrzewka były już zmienione, wybrane jest „Własne ustawienia”. Wszyscy inni dostają „Za jednym zamachem (zalecane)” zamiast czterech gier naraz.
+
 ## 🛒 Ekwipunek i rynek (1.6.1)
 - **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
 - **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany. jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`). (1.9.1)

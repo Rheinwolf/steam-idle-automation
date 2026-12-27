@@ -905,6 +905,28 @@ boom_crash_pc	Ostatnim razem komputer nie przeżył.
 boom_crash_app	Ostatnim razem program nie przeżył.
 boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
 boom_seen	Rozumiem
+cards_open	Karty kolekcjonerskie
+cards_start	Zacznij farmić
+cards_stop	Przestań farmić
+cards_title	Zbierz wszystkie pozostałe karty
+cards_loading	Odczyt twojej strony odznak …
+cards_stopping	Farmienie kart się zatrzymuje …
+cards_hint	Przechodzi przez wszystkie gry, z których mogą jeszcze wypaść karty, zamyka każdą po ostatniej karcie i uruchamia następną. Gdy działa kilka gier naraz, Steam prawie nie daje kart, dlatego idą po kolei.
+cards_hold_note	Czas gry i Osiągnięcia są wstrzymane na czas zbierania kart, a potem same ruszają dalej.
+cards_state_warm	rozgrzewa się, jeszcze %1$s
+cards_state_next	następna karta za około %1$s
+cards_state_soon	następna karta lada chwila
+cards_state_wait	czeka
+cards_sum	Gry: %1$s · karty do zdobycia: %2$s
+cards_sum_time	wszystko gotowe za około %1$s
+cards_sum_now	zdobyte w tym przebiegu: %1$s
+cards_sum_paused	wstrzymane
+cards_came	Zdobyte karty
+cards_came_none	Nie ma jeszcze żadnej karty.
+cards_none	Brak kart do zdobycia.
+cards_paused	Wstrzymane na czas zbierania kart
+cards_login	Komputer nie jest jeszcze zalogowany do Steam w sieci. Zrobisz to w Darmowych pakietach.
+cards_col_drops	Pozostałe karty
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

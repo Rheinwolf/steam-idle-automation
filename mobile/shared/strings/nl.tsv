@@ -905,6 +905,28 @@ boom_crash_pc	De vorige keer overleefde de pc het niet.
 boom_crash_app	De vorige keer overleefde het programma het niet.
 boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
 boom_seen	Begrepen
+cards_open	Ruilkaarten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	Alle openstaande ruilkaarten halen
+cards_loading	Je badgepagina wordt gelezen …
+cards_stopping	Kaarten farmen stopt …
+cards_hint	Werkt alle games af waarvan nog ruilkaarten openstaan, sluit elke game bij de laatste kaart en start de volgende. Steam geeft nauwelijks kaarten zolang er meerdere games draaien, dus gaan ze een voor een.
+cards_hold_note	Speeltijd en Prestaties pauzeren zolang de kaarten worden gehaald en gaan daarna vanzelf verder.
+cards_state_warm	draait warm, nog %1$s
+cards_state_next	volgende kaart over ongeveer %1$s
+cards_state_soon	volgende kaart elk moment
+cards_state_wait	wacht
+cards_sum	Games: %1$s · kaarten open: %2$s
+cards_sum_time	alles klaar over ongeveer %1$s
+cards_sum_now	binnen in deze ronde: %1$s
+cards_sum_paused	gepauzeerd
+cards_came	Ontvangen kaarten
+cards_came_none	Er is nog geen kaart binnen.
+cards_none	Geen openstaande ruilkaarten.
+cards_paused	Gepauzeerd zolang er ruilkaarten worden gehaald
+cards_login	De pc is nog niet via het web bij Steam aangemeld. Dat kan onder Gratis pakketten.
+cards_col_drops	Drops over
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

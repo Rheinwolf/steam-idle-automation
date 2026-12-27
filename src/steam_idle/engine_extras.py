@@ -16,13 +16,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, config as cfg, kept, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, card_log, config as cfg, kept, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
 from .scheduler import Job, Snapshot
 
 CARDS, FREE = "cards", "free"
+CARD_OPTIONS = {"cards_mode", "cards_sweep_hours", "cards_quick_minutes", "cards_skip_hours", "cards_hold_others",
+                "cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours", "cards_warmup_parallel",
+                "excluded"}
+PLACE_SECONDS = 30.0        # so long the other functions may take to close their games
+PHONE_GAMES, PHONE_CAME = 200, 30
 
 
 @dataclass(frozen=True)
@@ -34,6 +39,12 @@ class CardStatus:
     paused: bool = False
     loading: bool = False
     error: str = ""
+    progress: dict[int, cf.Progress] = field(default_factory=dict)
+    minutes: Optional[float] = None            # until the last card, about
+    pace: float = cf.PACE_MINUTES
+    held: bool = False                         # playtime and achievements wait for the cards
+    came: tuple[dict, ...] = ()                # card_log rows, newest first
+    now: int = 0                               # cards that arrived in this run
 
     @property
     def drops(self) -> int:
@@ -123,8 +134,10 @@ class ExtrasMixin:
     def _extras_init(self) -> None:
         self._watcher = _Watcher()
         self._card_games: tuple[cf.CardGame, ...] = ()
+        self._card_known = False        # the list has been read, so an empty one means none are left
         self._card_loading = False
         self._card_error = ""
+        self._card_rows: Optional[list[dict]] = None        # what has arrived, read when it is asked for
         self._wish_busy = False
         self._wish_last: Optional[float] = None
         self._wish_next = 0.0
@@ -138,14 +151,15 @@ class ExtrasMixin:
 
     def _extras_options(self, keys: Iterable[str]) -> None:
         run = self.runners.get(CARDS)
-        if run is not None and {"cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours",
-                                 "cards_warmup_parallel", "excluded"} & set(keys):
-            run.wanted, run.warmup = self.settings.cards_parallel, self.settings.cards_warmup_parallel
+        if run is not None and CARD_OPTIONS & set(keys):
+            s, farmer = self.settings, run.farmer
+            run.wanted, farmer.warmup_hours, run.warmup = self._card_plan()
             run.set_schedule_cap(0)
-            run.farmer.check_seconds = cf.normalize_check_minutes(self.settings.cards_check_minutes) * 60
-            run.farmer.excluded = set(self.settings.excluded)
-            run.farmer.order = self.settings.cards_order
-            run.farmer.warmup_hours = self.settings.cards_warmup_hours
+            farmer.check_seconds = cf.normalize_check_minutes(s.cards_check_minutes) * 60
+            farmer.excluded, farmer.order = set(s.excluded), s.cards_order
+            farmer.quick_seconds, farmer.skip_hours = s.cards_quick_minutes * 60, s.cards_skip_hours
+            farmer.new_round()
+            self._apply_pauses()
 
     # -- trading cards ---------------------------------------------------------------------------
     def _card_login(self) -> tuple[Optional[cf.CommunitySession], Optional[int]]:
@@ -154,15 +168,75 @@ class ExtrasMixin:
         steamid = cf.steamid_from_login_secure(s.free_steam_login_secure)
         return (session, steamid) if session.is_configured and steamid is not None else (None, None)
 
+    def _card_plan(self) -> tuple[int, float, int]:
+        s = self.settings
+        return cf.plan(s.cards_mode, s.cards_sweep_hours, s.cards_parallel, s.cards_warmup_hours, s.cards_warmup_parallel)
+
+    def _card_log(self) -> list[dict]:
+        if self._card_rows is None:
+            self._card_rows = card_log.load(cfg.DATA_DIR / card_log.FILE_NAME)
+        return self._card_rows
+
+    def _card_came(self, game: cf.CardGame, names: tuple[str, ...], count: int, minutes: float) -> None:
+        """A card has arrived: write it down, say so and learn how long one takes."""
+        t, run = self.t, self.runners.get(CARDS)
+        account = str(cf.steamid_from_login_secure(self.settings.free_steam_login_secure) or "")
+        rows = self._card_rows = [*self._card_log(), *card_log.rows_for(
+            account, game.appid, game.name, names, count, game.drops, minutes, time.time())][-card_log.KEEP:]
+        try:
+            card_log.save(cfg.DATA_DIR / card_log.FILE_NAME, rows)
+        except OSError as exc:
+            dlog_warn("cards", f"{card_log.FILE_NAME}: {exc}")
+        if run is not None:
+            run.farmer.pace = card_log.pace(rows, account)
+        text = t("cards_got_named", name=game.name, card=", ".join(names)) if len(names) == count else \
+            t("cards_got", name=game.name, n=count)
+        rest = t("cards_left_n", left=game.drops) if game.drops else t("cards_last")
+        self.log(f"{text} {rest}")
+        if self.settings.cards_tell == "card":
+            self._release_phone(t("cards_open"), f"{text} {rest}", rest)      # no names for a foreign server
+
+    def _card_tell(self, kind: str, text: str) -> None:
+        tell = self.settings.cards_tell
+        if kind == cf.EV_DONE and tell != "off" or kind == cf.EV_FINISHED and tell == "game":
+            self._release_phone(self.t("cards_open"), text, self.t("cards_open"))
+
     def card_status(self) -> CardStatus:
         run = self.runners.get(CARDS)
         farmer = run.farmer if run is not None else None
         games = tuple(farmer.todo) if farmer is not None and farmer.rounds else self._card_games
-        return CardStatus(tuple(cf.with_drops(games, self.settings.excluded, self.settings.cards_order,
-                                              farmer.seed if farmer is not None else 0)),
-                          frozenset(farmer.running_appids()) if farmer is not None else frozenset(),
-                          farmer is not None, farmer is not None and farmer.stopping,
-                          farmer is not None and farmer.paused, self._card_loading, self._card_error)
+        came = tuple(reversed(self._card_log()))
+        order = tuple(cf.with_drops(games, self.settings.excluded, self.settings.cards_order))
+        if farmer is None:
+            account = str(cf.steamid_from_login_secure(self.settings.free_steam_login_secure) or "")
+            pace, (parallel, hours, warmup) = card_log.pace(self._card_log(), account), self._card_plan()
+            return CardStatus(order, loading=self._card_loading, error=self._card_error, pace=pace, came=came,
+                              minutes=cf.sweep_minutes(order, hours, warmup, pace) if parallel == 1 and order else None)
+        running = frozenset(farmer.running_appids())
+        if farmer.rounds:           # as it is worked through: what runs is on top
+            order = tuple(sorted((g for g in games if g.appid not in farmer.excluded), key=lambda g: g.appid not in running))
+        return CardStatus(order, running, True, farmer.stopping, farmer.paused, self._card_loading, self._card_error,
+                          farmer.progress(), farmer.minutes_left(), farmer.pace, bool(self._cards_held()), came, farmer.cards)
+
+    def card_block(self) -> dict:
+        """``cards`` in the details of the phone, see docs/REMOTE_API.md."""
+        st, s = self.card_status(), self.settings
+
+        def whole(minutes: Optional[float]) -> Optional[int]:
+            return None if minutes is None else round(minutes)
+
+        games = []
+        for g in st.games[:PHONE_GAMES]:
+            p = st.progress.get(g.appid, cf.Progress())
+            state = "waiting" if g.appid not in st.running else "warming" if p.warm is not None else "running"
+            games.append({"appid": g.appid, "name": g.name, "drops": g.drops, "hours": round(g.hours, 1), "state": state,
+                          "warm": whole(p.warm), "next": whole(p.next) if state == "running" else None})
+        return {"on": st.on, "stopping": st.stopping, "paused": st.paused, "loading": st.loading, "error": st.error,
+                "loaded": self._card_known or bool(st.games),
+                "ready": self._card_login()[0] is not None, "mode": s.cards_mode, "hold": s.cards_hold_others, "held": st.held,
+                "games": games, "count": len(st.games), "drops": st.drops, "minutes": whole(st.minutes), "pace": round(st.pace),
+                "arrived": st.now, "today": card_log.today(st.came),
+                "came": [{k: r[k] for k in ("at", "appid", "name", "card", "left")} for r in st.came[:PHONE_CAME]]}
 
     def _cards_changed(self) -> None:
         self._emit("cards", self.card_status())
@@ -190,7 +264,7 @@ class ExtrasMixin:
             def done() -> None:
                 self._card_loading, self._card_error = False, error
                 if games is not None:
-                    self._card_games = tuple(games)
+                    self._card_games, self._card_known = tuple(games), True
                 self._cards_changed()
 
             self.post(done)
@@ -209,10 +283,23 @@ class ExtrasMixin:
         if dll is None:
             return t("dll_missing")
         stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_cards_"))
+        waits = [float("-inf")]
+
+        def place(game: cf.CardGame) -> bool:
+            """A place at Steam. The functions that pause for the cards need a moment to close their games."""
+            gone, seconds = lambda: farmer.stopping or farmer.paused, slot_share.ask_seconds(self.settings)
+            if not (self.settings.cards_hold_others and farmer.alone):
+                return self.slot_pool.wait_acquire(game.appid, CARDS, seconds, gone)
+            if time.monotonic() - waits[0] > 2 * PLACE_SECONDS:      # once for all the games that start now
+                waits[0] = time.monotonic()
+            while not self.slot_pool.try_acquire(game.appid, CARDS):
+                if gone() or time.monotonic() - waits[0] > PLACE_SECONDS:
+                    return False
+                time.sleep(0.2)
+            return True
 
         def start(game: cf.CardGame) -> Optional[Job]:
-            if not self.slot_pool.wait_acquire(game.appid, CARDS, slot_share.ask_seconds(self.settings),
-                                               lambda: farmer.stopping or farmer.paused):
+            if not place(game):
                 return None
             try:
                 return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir, lambda _job, _line: None,
@@ -228,26 +315,38 @@ class ExtrasMixin:
             cf.EV_FINISHED: lambda g: t("cards_finished_one", name=g.name),
             cf.EV_AUTH: lambda: t("cards_auth"),
             cf.EV_ERROR: lambda text: t("cards_error", error=text),
+            cf.EV_SKIPPED: lambda g, hours: t("cards_skipped", name=g.name, hours=f"{hours:.0f}"),
             cf.EV_DONE: lambda: t("cards_all_done"),
         }
 
         def on_event(kind: str, *args: Any) -> None:       # the farmer's thread
+            if kind == cf.EV_CARD:
+                self.post(lambda: self._card_came(*args))
             if kind in texts:
-                self._show(texts[kind](*args))
+                text = texts[kind](*args)
+                self._show(text)
+                self.post(lambda: self._card_tell(kind, text))
             if kind == cf.EV_ENDED:
                 run.ended()
             self.post(self._cards_changed)
 
+        parallel, hours, warmup = self._card_plan()
         farmer = cf.CardFarmer(lambda: cf.fetch_card_games(session, steamid), start,
                                lambda game: self.slot_pool.release(game.appid), on_event,
-                               max_parallel=s.cards_parallel, check_minutes=s.cards_check_minutes, excluded=s.excluded,
-                               order=s.cards_order, warmup_hours=s.cards_warmup_hours,
-                               warmup_parallel=s.cards_warmup_parallel, seed=random.randrange(1, 1 << 31))
-        run = CardRun(farmer, stop_dir, s.cards_parallel, s.cards_warmup_parallel)
+                               max_parallel=parallel, check_minutes=s.cards_check_minutes, excluded=s.excluded,
+                               order=s.cards_order, warmup_hours=hours, warmup_parallel=warmup,
+                               seed=random.randrange(1, 1 << 31),
+                               look=lambda game: cf.fetch_game(session, steamid, game.appid),
+                               quick_minutes=s.cards_quick_minutes, skip_hours=s.cards_skip_hours,
+                               pace=card_log.pace(self._card_log(), str(steamid)), room=self.slot_pool.free,
+                               on_alone=lambda: self.post(self._apply_pauses))
+        run = CardRun(farmer, stop_dir, parallel, warmup)
         self.runners[CARDS] = run
         self._apply_pauses()          # started outside a schedule window: begins paused
         run.start()
-        self.log(t("cards_on", n=s.cards_parallel, minutes=s.cards_check_minutes))
+        self.log(t("cards_msg_on") if s.cards_mode == cf.SWEEP else t("cards_on", n=parallel, minutes=s.cards_check_minutes))
+        if s.cards_hold_others:
+            self.log(t("cards_hold_note"))
         self._cards_changed()
         self._emit("run", (CARDS, "started"))
         return ""
@@ -262,10 +361,12 @@ class ExtrasMixin:
     def _reap_cards(self) -> None:
         run = self.runners.get(CARDS)
         if run is not None and not run.is_alive():
-            self._card_games = tuple(run.farmer.todo) or self._card_games
+            if run.farmer.rounds:       # an empty list means that every card is there
+                self._card_games, self._card_known = tuple(run.farmer.todo), True
             if run.farmer.stopping:
                 self.power.stopped(CARDS)
             del self.runners[CARDS]
+            self._apply_pauses()          # playtime and achievements go on
             self._cards_changed()
             self._emit("run", (CARDS, "ended"))
 

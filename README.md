@@ -493,6 +493,7 @@ steam-idle serve playtime
 | 3.0.1 | Rank hunter: places and hours in one list, and the number cards on top | ✅ |
 | 3.0.2 | Self-destruct mode: installed games for real, and no phone may start it | ✅ |
 | 3.0.3 | Free and paid games idle one after the other, and you choose the first list | ✅ |
+| 3.0.4 | Every open trading card in one sweep, with a message when a card has arrived | ✅ |
 
 ## For developers
 

@@ -48,6 +48,7 @@ CAPABILITIES = (
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
     "action:ladder_ask",
+    "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)
@@ -185,7 +186,7 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
 
 
 def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
-                 steam_down: bool = False) -> str:
+                 steam_down: bool = False, cards: Collection[str] = ()) -> str:
     """``paused`` of a mode in the status (v1.9.2): why its games wait, "" when they do not."""
     if steam_down:
         return "steam"
@@ -193,7 +194,9 @@ def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule:
         return "own_play"
     if mode in other:
         return "other_device"
-    return "schedule" if mode in schedule else ""
+    if mode in schedule:
+        return "schedule"
+    return "cards" if mode in cards else ""
 
 
 def app_label() -> str:

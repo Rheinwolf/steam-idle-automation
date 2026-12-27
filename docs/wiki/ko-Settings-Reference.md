@@ -396,6 +396,12 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | 트레이딩 카드 |
 | `cards_order` | fewest_drops | 순서: `fewest_drops` 남은 드롭이 적은 순, `most_drops` 남은 드롭이 많은 순, `least_played` 적게 플레이한 순, `most_played` 많이 플레이한 순, `name` 이름순, `appid` AppID순, `random` 무작위 (1.6.1) |
 | `cards_warmup_hours` / `cards_warmup_parallel` | 0 / 20 | 예열: 이 시간보다 적게 한 게임을 먼저 함께 실행 (0 = 끔) / 예열 중 동시에 실행할 게임 수 (1.6.1) |
+| `cards_mode` | `sweep` | 트레이딩 카드 – 방식: `sweep` = 한 번에 끝내기 (권장) / `all` = 모두 동시에 / `own` = 직접 설정 (3.0.4) |
+| `cards_sweep_hours` | 3.0 | 트레이딩 카드 – 먼저 필요한 플레이 시간 (3.0.4) |
+| `cards_quick_minutes` | 5 | 트레이딩 카드 – 새 카드 확인 간격(분) (3.0.4) |
+| `cards_skip_hours` | 6.0 | 트레이딩 카드 – 카드가 없으면 다른 게임을 먼저 할 시간 (3.0.4) |
+| `cards_hold_others` | 켜짐 | 트레이딩 카드 – 그동안 플레이 시간과 도전 과제 일시정지 (3.0.4) |
+| `cards_tell` | `card` | 트레이딩 카드 – 휴대폰 알림: `card` = 카드마다 / `game` = 게임이 끝날 때마다 / `end` = 모두 끝났을 때만 / `off` = 안 함 (3.0.4) |
 | `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (1.6.1) |
 | `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (1.6.1) |
 | `market_undercut` | 1 | 낮출 금액 (1/100 단위) (1.6.1) |
