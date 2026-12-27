@@ -46,6 +46,7 @@ AREAS = ("country", "region", "world")
 GOAL_MODES = ("list", "step")
 CLOCKS = ("seconds", "minutes", "days")
 DAYS = ("total", "split", "off")
+STRIPES = ("rows", "columns", "both", "off")
 VIEWS = ("all", "paid", "known")       # known: without the games Steam "is learning about"
 # From how many hours each title counts.
 TITLES = (0, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
@@ -78,13 +79,15 @@ DEFAULTS: dict = {
     "rank_ladder_rows": 5,
     "rank_ladder_refresh": True,    # let Steam Ladder read the profile again before a look
     "rank_ladder_refresh_hours": 4, # at fixed times of the day, counted from midnight; the button does it as soon as they allow it
+    "rank_stripes": "rows",         # how the list of places and goals is shaded
+    "rank_cards_first": True,       # the number cards of the statistics page above the rank hunter
     "rank_places": True,            # the next places, also below the named players
     "rank_place_step": 0,           # 1 = every single place, 0 = automatic
     "rank_place_rows": 5,
     "rank_place_since": "day",      # what the own place is compared with
 }
 CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
-           "rank_view": VIEWS, "rank_days": DAYS, "rank_place_since": tuple(rank_places.SINCE)}
+           "rank_view": VIEWS, "rank_days": DAYS, "rank_stripes": STRIPES, "rank_place_since": tuple(rank_places.SINCE)}
 LIMITS = {"rank_far_goal": (0, 100_000_000), "rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
           "rank_ladder_minutes": (0, 43_200), "rank_ladder_refresh_hours": (4, 24), "rank_ladder_rows": (1, 100),

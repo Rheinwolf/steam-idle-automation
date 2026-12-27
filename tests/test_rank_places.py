@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from steam_idle import rank_hunter as rh, rank_places as rp
+from steam_idle import rank_hunter as rh, rank_list, rank_places as rp
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.rank_words import Words
 from test_rank_hunter import KEY, SID
@@ -79,14 +79,73 @@ class PlacesTest(unittest.TestCase):
         self.assertEqual(words.gain(None, str), "")
         self.assertIn("132", words.gain(rp.Gain(132, 5), str))
         self.assertIn("▼ 3", words.gain(rp.Gain(-3, 5), str))
-        self.assertEqual(words.places(None, str), [])
         now = look(5, 10656, 8685)
         p = rp.places([now], now, "country", BEST, 700, "day", 0, 2)
-        rows = words.places(p, lambda d: f"in {d}")
-        self.assertEqual((len(rows), rows[1][0], rows[1][1], rows[1][4]), (3, "#8.650", "35", "in 0"))
         ladder = rh.Ladder(at=1, players=tuple(rh.Player(str(i), "x", h) for i, h in enumerate(BEST)))
         self.assertIn("100", words.places_note(p, ladder, str))
         self.assertTrue(words.places_note(p, None, str).startswith(TEXTS["de"]["rk_place_estimated"]))
+
+
+class ListTest(unittest.TestCase):
+    """v3.0.1: places and goals in one list."""
+
+    def report(self, total=10656.0, own=10656.0, place=8685, limit=None, best=BEST, **opts):
+        ladder = rh.Ladder(at=T0, hours=own, country=place, area="country", players=tuple(rh.Player(str(i), f"P{i + 1}", h) for i, h in enumerate(best)))
+        opts = rh.normalize_options({"rank_ladder": True, "rank_goals": "20000; 40000; Friend = 90000", "rank_ladder_rows": 2,
+                                     "rank_place_step": 1000, "rank_place_rows": 9, **opts})
+        return rh.report(total, rh.Pace(700.0, "measured", 24), opts, limit, ladder=ladder)
+
+    def test_every_row_has_its_place_and_its_hours(self):
+        rows = rank_list.rows(self.report())
+        self.assertEqual([x.hours for x in rows], sorted(x.hours for x in rows))
+        places = [x.place for x in rows]
+        self.assertEqual(places, sorted(places, reverse=True))              # more hours, better place
+        self.assertTrue(all(x.place and x.ahead == 8685 - x.place for x in rows))
+        self.assertEqual(sum(x.place == 1 for x in rows if not x.goal), 1)  # the first place is not there twice
+        for x in rows:
+            self.assertAlmostEqual(x.hours - 10656, x.missing)
+            self.assertAlmostEqual(x.days, x.missing / 700)
+        goal = next(x for x in rows if x.hours == 40000)
+        self.assertEqual(goal.place, 1 + sum(h > 40000 for h in BEST))
+        self.assertEqual([x.player for x in rows if x.player][:2], ["P100", "P99"])
+
+    def test_line_read_both_ways(self):
+        p = self.report().places
+        for spot in p.spots:
+            if spot.place > 100:
+                self.assertAlmostEqual(p.place_after(spot.hours), spot.place, delta=1)
+        now, then = look(5, 14550, 1742), look(4, 13900, 1790)              # a climb that took more than the line says
+        spots = rp.places([then, now], now, "country", BEST, 700, "day", 100, 17).spots
+        hours = [x.hours for x in spots]
+        self.assertEqual(hours, sorted(set(hours)))                         # every place takes more than the one below it
+        self.assertEqual(rp.Places("world", 5, {}).place_after(10), 0)
+
+    def test_the_ladder_knows_fewer_hours(self):
+        rows = rank_list.rows(self.report(total=15430.0))
+        places = [x.place for x in rows]
+        self.assertEqual(places, sorted(places, reverse=True))
+        self.assertTrue(all(x.missing > 0 for x in rows))
+
+    def test_without_places_and_without_names(self):
+        plain = rh.report(100, rh.Pace(0.0), rh.normalize_options({"rank_goals": "200"}), limit=150)
+        board = Words(Translator("de")).list(plain, str)
+        self.assertEqual((board.head[0], board.lines, board.beyond, board.hours), ("Stunden", (("200 h", "100 h", TEXTS["de"]["rk_never"], "–"),), {0}, 0))
+        rows = rank_list.rows(self.report(best=()))
+        self.assertEqual({(x.place, x.hours) for x in rows if x.goal}, {(0, 20000.0), (0, 40000.0), (0, 90000.0)})
+        self.assertIsNone(rows[-1].hours)                                   # nothing to calculate with: at the end
+        self.assertEqual(Words(Translator("de")).list(rh.report(100, rh.Pace(), rh.normalize_options({"rank_goals": ""})), str).lines, ())
+
+    def test_text(self):
+        board = Words(Translator("de")).list(self.report(limit=50000), lambda d: f"in {d}")
+        self.assertEqual(board.head[:3], ("Platz", "Stunden", "Plätze bis dahin"))
+        line = next(x for x in board.lines if x[1] == "20.000 h")
+        self.assertRegex(line[0], r"^≈ #[\d.]+$")
+        self.assertEqual((line[3], line[5]), ("9.344 h", "in 13"))
+        self.assertIn("Friend (90.000 h)", [x[1] for x in board.lines])
+        self.assertIn("#100  P100", [x[0] for x in board.lines])
+        self.assertEqual({board.lines[i][1] for i in board.goals}, {"20.000 h", "40.000 h", "Friend (90.000 h)"})
+        self.assertTrue(board.beyond)
+        self.assertNotIn(board.lines.index(line), board.beyond)
 
 
 class KeepTest(unittest.TestCase):

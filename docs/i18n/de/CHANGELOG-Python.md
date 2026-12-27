@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.1] – 2026-12-27
+
+### Geändert – Ranglisten-Jäger: Plätze und Stunden in einer Liste, Zahlenkarten ganz oben
+- **Eine Liste statt zwei:** Die nächsten Plätze und die Etappen in Stunden stehen in einer Liste, sortiert nach Stunden. Jede Zeile zeigt Platz und Stunden nebeneinander. Bei einer Etappe wie 20.000 h siehst du auch, auf welchen Platz sie dich bringt (≈ = geschätzt).
+- **Leichter bis nach rechts zu lesen:** Jede zweite Zeile ist eingefärbt, und die Zeile unter der Maus hebt sich ab. *Einstellungen → Ranglisten-Jäger → Liste der Plätze und Etappen abwechselnd einfärben* bietet Zeilen, Spalten, beides oder nichts.
+- **Die Übersicht zuerst:** Die Karten mit Titeln, Gesamtspielzeit, Kontowert und Achievements stehen jetzt über dem Ranglisten-Jäger. Das lässt sich abschalten (*Zahlenkarten über dem Ranglisten-Jäger zeigen*).
+- **Bessere Schätzung:** Ein schneller oder langsamer Aufstieg verzerrt die Plätze kurz vor den Top 100 nicht mehr, und jede Zeile rechnet mit dem Tempo, das über der Liste steht.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

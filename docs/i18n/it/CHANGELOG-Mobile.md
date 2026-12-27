@@ -4,6 +4,10 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.0.1] – 2026-12-27
+
+Nessuna modifica propria. Questa versione cambia solo l'app desktop.
+
 ## [3.0.0] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.9.8 | Le impostazioni del programma sul telefono | ✅ |
 | 2.9.9 | App per telefono: la demo non si mescola più con il tuo vero PC | ✅ |
 | 3.0.0 | Interrogare di nuovo Steam Ladder con un tocco, sul telefono e sul PC | ✅ |
+| 3.0.1 | Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto | ✅ |
 
 ## Comunità
 

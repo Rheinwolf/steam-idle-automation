@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.9.8 | Les réglages du programme sur le téléphone | ✅ |
 | 2.9.9 | App mobile : la démo ne se mélange plus avec votre vrai PC | ✅ |
 | 3.0.0 | Interroger à nouveau Steam Ladder d'un geste, sur le téléphone et le PC | ✅ |
+| 3.0.1 | Chasseur de classement : places et heures dans une seule liste, cartes de chiffres en haut | ✅ |
 
 ## Communauté
 

@@ -11,6 +11,7 @@ rank_places rank_place_rows rank_place_step rk_place_step_hint
 rank_place_since rank_place_since_day rank_place_since_week rank_place_since_month rank_place_since_start
 rank_ladder_refresh rk_refresh_hint
 rk_ladder_fresh rk_ladder_wait rk_ladder_asking rk_ladder_limit rank_ladder_refresh_hours rk_refresh_hours_hint rank_ladder_area_region
+rk_col_rank rank_stripes rank_stripes_rows rank_stripes_columns rank_stripes_both rank_stripes_off rank_cards_first
 """.split()
 
 _LINES = {
@@ -41,6 +42,13 @@ Limit: {n} of {most} requests in the last hour.
 Have my hours read again every … hours
 At fixed times, counted from midnight. 4 = at 0, 4, 8, 12, 16 and 20 o'clock. If Steam Ladder refuses, the app tries again every minute.
 my region
+Place
+Shade the list of places and goals
+every other row
+every other column
+rows and columns
+not at all
+Show the number cards above the rank hunter
 """,
     "de": """
 ▲ {n} seit {when}
@@ -69,6 +77,13 @@ Limit: {n} von {most} Anfragen in der letzten Stunde.
 Meine Stunden neu einlesen lassen alle … Stunden
 Zu festen Uhrzeiten, gezählt ab Mitternacht. 4 = um 0, 4, 8, 12, 16 und 20 Uhr. Lehnt Steam Ladder ab, versucht die App es jede Minute erneut.
 meiner Region (Kontinent)
+Platz
+Liste der Plätze und Etappen abwechselnd einfärben
+jede zweite Zeile
+jede zweite Spalte
+Zeilen und Spalten
+gar nicht
+Zahlenkarten über dem Ranglisten-Jäger zeigen
 """,
     "fr": """
 ▲ {n} depuis le {when}
@@ -97,6 +112,13 @@ Limite : {n} requêtes sur {most} au cours de la dernière heure.
 Faire relire mes heures toutes les … heures
 À heures fixes, comptées à partir de minuit. 4 = à 0, 4, 8, 12, 16 et 20 h. Si Steam Ladder refuse, l'application réessaie chaque minute.
 de ma région
+Place
+Colorer en alternance la liste des places et des objectifs
+une ligne sur deux
+une colonne sur deux
+lignes et colonnes
+pas du tout
+Afficher les cartes de chiffres au-dessus du chasseur de classement
 """,
     "es": """
 ▲ {n} desde el {when}
@@ -125,6 +147,13 @@ Límite: {n} de {most} consultas en la última hora.
 Hacer que se vuelvan a leer mis horas cada … horas
 A horas fijas, contadas desde la medianoche. 4 = a las 0, 4, 8, 12, 16 y 20 h. Si Steam Ladder se niega, la aplicación lo intenta cada minuto.
 mi región
+Puesto
+Sombrear alternamente la lista de puestos y metas
+una de cada dos filas
+una de cada dos columnas
+filas y columnas
+nada
+Mostrar las tarjetas de números encima del cazador de puestos
 """,
     "it": """
 ▲ {n} dal {when}
@@ -153,6 +182,13 @@ Limite: {n} richieste su {most} nell'ultima ora.
 Fai rileggere le mie ore ogni … ore
 A orari fissi, contati da mezzanotte. 4 = alle 0, 4, 8, 12, 16 e 20. Se Steam Ladder rifiuta, l'app riprova ogni minuto.
 della mia regione
+Posizione
+Colorare in modo alternato l'elenco di posizioni e traguardi
+una riga sì e una no
+una colonna sì e una no
+righe e colonne
+per niente
+Mostrare le schede dei numeri sopra il cacciatore di classifica
 """,
     "pt-BR": """
 ▲ {n} desde {when}
@@ -181,6 +217,13 @@ Limite: {n} de {most} consultas na última hora.
 Pedir nova leitura das minhas horas a cada … horas
 Em horários fixos, contados a partir da meia-noite. 4 = às 0, 4, 8, 12, 16 e 20 h. Se o Steam Ladder recusar, o app tenta de novo a cada minuto.
 da minha região
+Posição
+Sombrear alternadamente a lista de posições e metas
+linha sim, linha não
+coluna sim, coluna não
+linhas e colunas
+nada
+Mostrar os cartões de números acima do caçador de ranking
 """,
     "nl": """
 ▲ {n} sinds {when}
@@ -209,6 +252,13 @@ Limiet: {n} van {most} verzoeken in het afgelopen uur.
 Mijn uren opnieuw laten lezen elke … uur
 Op vaste tijden, geteld vanaf middernacht. 4 = om 0, 4, 8, 12, 16 en 20 uur. Weigert Steam Ladder, dan probeert de app het elke minuut opnieuw.
 mijn regio
+Plaats
+Lijst met plaatsen en doelen afwisselend kleuren
+om de andere rij
+om de andere kolom
+rijen en kolommen
+helemaal niet
+Cijferkaarten boven de ranglijstjager tonen
 """,
     "pl": """
 ▲ {n} od {when}
@@ -237,6 +287,13 @@ Limit: {n} z {most} zapytań w ostatniej godzinie.
 Każ ponownie odczytać moje godziny co … godz.
 O stałych porach, liczonych od północy. 4 = o 0, 4, 8, 12, 16 i 20. Gdy Steam Ladder odmówi, aplikacja próbuje ponownie co minutę.
 z mojego regionu
+Miejsce
+Cieniowanie listy miejsc i celów na przemian
+co drugi wiersz
+co druga kolumna
+wiersze i kolumny
+wcale
+Pokazuj karty z liczbami nad łowcą rankingów
 """,
     "ru": """
 ▲ {n} с {when}
@@ -265,6 +322,13 @@ Steam Ladder снова прочитает ваши часы после {when}.
 Просить заново прочитать мои часы каждые … ч
 В фиксированное время, считая от полуночи. 4 = в 0, 4, 8, 12, 16 и 20 часов. Если Steam Ladder отказывает, приложение повторяет попытку каждую минуту.
 из моего региона
+Место
+Чередовать фон в списке мест и целей
+каждая вторая строка
+каждый второй столбец
+строки и столбцы
+без фона
+Показывать карточки с числами над охотником за рейтингом
 """,
     "uk": """
 ▲ {n} з {when}
@@ -293,6 +357,13 @@ Steam Ladder знову прочитає ваші години після {when}
 Просити знову прочитати мої години кожні … год
 У фіксований час, рахуючи від півночі. 4 = о 0, 4, 8, 12, 16 і 20 годині. Якщо Steam Ladder відмовляє, програма пробує знову щохвилини.
 з мого регіону
+Місце
+Чергувати тло у списку місць і цілей
+кожен другий рядок
+кожен другий стовпець
+рядки та стовпці
+без тла
+Показувати картки з числами над мисливцем за рейтингом
 """,
     "tr": """
 ▲ {n} ({when} tarihinden beri)
@@ -321,6 +392,13 @@ Sınır: son bir saatte {most} istekten {n} tanesi kullanıldı.
 Saatlerimi her … saatte bir yeniden okut
 Gece yarısından sayılan sabit saatlerde. 4 = saat 0, 4, 8, 12, 16 ve 20'de. Steam Ladder reddederse uygulama her dakika yeniden dener.
 bölgemden
+Sıra
+Sıra ve hedef listesini dönüşümlü renklendir
+iki satırda bir
+iki sütunda bir
+satırlar ve sütunlar
+hiç
+Sayı kartlarını sıralama avcısının üstünde göster
 """,
     "ja": """
 ▲ {n}（{when} から）
@@ -349,6 +427,13 @@ Steam Ladder に問い合わせ中 …
 … 時間ごとに自分の時間を読み直してもらう
 0時から数えた決まった時刻に行います。4 = 0、4、8、12、16、20時。Steam Ladder に断られたら、1分ごとに再試行します。
 自分の地域
+順位
+順位と目標の一覧を交互に色分け
+1 行おき
+1 列おき
+行と列
+なし
+数字のカードをランキングハンターの上に表示
 """,
     "zh-CN": """
 ▲ {n}（自 {when} 起）
@@ -377,6 +462,13 @@ Steam Ladder 从 {when} 起才会重新读取你的时长。
 每 … 小时让它重新读取我的时长
 在固定时刻进行，从午夜算起。4 = 0、4、8、12、16 和 20 点。如果 Steam Ladder 拒绝，应用会每分钟重试一次。
 我的地区
+名次
+名次与目标列表交替着色
+隔行
+隔列
+行和列
+不着色
+在排名猎人上方显示数字卡片
 """,
     "zh-TW": """
 ▲ {n}（自 {when} 起）
@@ -405,6 +497,13 @@ Steam Ladder 從 {when} 起才會重新讀取你的時數。
 每 … 小時讓它重新讀取我的時數
 在固定時刻進行，從午夜算起。4 = 0、4、8、12、16 和 20 點。如果 Steam Ladder 拒絕，應用程式會每分鐘重試一次。
 我的地區
+名次
+名次與目標清單交替著色
+隔列
+隔欄
+列和欄
+不著色
+在排名獵人上方顯示數字卡片
 """,
     "ko": """
 ▲ {n} ({when}부터)
@@ -433,6 +532,13 @@ Steam Ladder에 묻는 중 …
 … 시간마다 내 시간을 다시 읽게 하기
 자정부터 센 정해진 시각에 합니다. 4 = 0, 4, 8, 12, 16, 20시. Steam Ladder가 거절하면 앱이 1분마다 다시 시도합니다.
 내 지역
+순위
+순위와 목표 목록을 번갈아 색칠
+한 행씩 걸러
+한 열씩 걸러
+행과 열
+사용 안 함
+숫자 카드를 순위 사냥꾼 위에 표시
 """,
     "ar": """
 ▲ {n} منذ {when}
@@ -461,6 +567,13 @@ Steam Ladder에 묻는 중 …
 طلب قراءة ساعاتي من جديد كل … ساعة
 في أوقات ثابتة تُحسب من منتصف الليل. 4 = الساعة 0 و4 و8 و12 و16 و20. إذا رفض Steam Ladder، يحاول التطبيق مجددًا كل دقيقة.
 منطقتي
+المركز
+تلوين قائمة المراكز والأهداف بالتناوب
+صف بعد صف
+عمود بعد عمود
+الصفوف والأعمدة
+بلا تلوين
+عرض بطاقات الأرقام فوق صياد الترتيب
 """,
     "hi": """
 ▲ {n}, {when} से
@@ -489,6 +602,13 @@ Steam Ladder से पूछा जा रहा है …
 मेरे घंटे हर … घंटे में फिर से पढ़वाएँ
 आधी रात से गिने गए तय समय पर। 4 = 0, 4, 8, 12, 16 और 20 बजे। Steam Ladder मना करे तो ऐप हर मिनट फिर कोशिश करता है।
 मेरे क्षेत्र से
+स्थान
+स्थानों और लक्ष्यों की सूची को बारी-बारी से रंगें
+हर दूसरी पंक्ति
+हर दूसरा स्तंभ
+पंक्तियाँ और स्तंभ
+बिल्कुल नहीं
+संख्या वाले कार्ड रैंक शिकारी के ऊपर दिखाएँ
 """,
 }
 

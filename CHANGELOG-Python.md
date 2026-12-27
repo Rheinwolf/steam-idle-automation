@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.0.1] – 2026-12-27
+
+### Changed – Rank hunter: places and hours in one list, and the number cards on top
+- **One list instead of two:** the next places and the goals in hours stand in one list, sorted by hours. Every row shows the place and the hours next to each other. For a goal like 20,000 h you also see which place it leads to (≈ = estimated).
+- **Easier to read across:** every other row is shaded, and the row under the mouse stands out. *Settings → Rank hunter → Shade the list of places and goals* offers rows, columns, both or none.
+- **Overview first:** the cards with titles, total playtime, account value and achievements now stand above the rank hunter. This can be switched off (*Show the number cards above the rank hunter*).
+- **Better estimate:** a fast or slow climb no longer distorts the places close to the top 100, and every row uses the pace shown above the list.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

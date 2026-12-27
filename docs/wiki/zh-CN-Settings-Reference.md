@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
 | `rank_card` | 开 | 在统计页面显示排名猎人 (1.9.5) |
+| `rank_cards_first` | 开 | 在排名猎人上方显示数字卡片 (3.0.1) |
 | `rank_view` | `all` | 倒计时和目标针对: `all` = 全部 / `paid` = 仅付费游戏 / `known` = Steam 计入 (2.4.9) |
 | `rank_table` | 开 | 显示“全部 / 仅付费游戏”表格 (2.4.9) |
 | `rank_goal_mode` | `list` | 目标: `list` = 来自列表 / `step` = 每隔若干小时 |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | 每 … 小时一个目标 |
 | `rank_step_rows` | 5 | 显示几个 |
 | `rank_far_goal` | 100000 | 旁边的第二个目标（小时） (0–100000000). 一个较远的目标，有自己的倒计时，显示在下一阶段的倒计时旁边。0 为关闭；达到后自动消失。 |
+| `rank_stripes` | `rows` | 名次与目标列表交替着色: `rows` = 隔行 / `columns` = 隔列 / `both` = 行和列 / `off` = 不着色 (3.0.1) |
 | `rank_clock` | `seconds` | 倒计时: `seconds` = 精确到秒 / `minutes` = 精确到分钟 / `days` = 按天 |
 | `rank_titles` | 开 | 显示我的称号 |
 | `rank_decimals` | 3 | 总游戏时间的小数位数 (0–20). 用于统计页面和手机应用中的大数字；小卡片保持简短。Steam 本身只按分钟计，更细的部分由程序实时累加。程序的时钟只到纳秒：再往下的 ps、fs 和 as 纯属表演。 |

@@ -261,6 +261,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
 | `rank_card` | sì | Mostra il cacciatore di classifica nella pagina delle statistiche (1.9.5) |
+| `rank_cards_first` | sì | Mostrare le schede dei numeri sopra il cacciatore di classifica (3.0.1) |
 | `rank_view` | `all` | Conto alla rovescia e traguardi per: `all` = Tutto / `paid` = Solo giochi a pagamento / `known` = Conta per Steam (2.4.9) |
 | `rank_table` | sì | Mostra la tabella «tutto / solo giochi a pagamento» (2.4.9) |
 | `rank_goal_mode` | `list` | Traguardi: `list` = da un elenco / `step` = ogni tot ore |
@@ -268,6 +269,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_step_hours` | 2000 | Un traguardo ogni … ore |
 | `rank_step_rows` | 5 | Quanti mostrarne |
 | `rank_far_goal` | 100000 | Secondo obiettivo accanto, in ore (0–100000000). Un obiettivo lontano con un proprio conto alla rovescia, accanto a quello della prossima tappa. 0 lo disattiva; una volta raggiunto, sparisce. |
+| `rank_stripes` | `rows` | Colorare in modo alternato l'elenco di posizioni e traguardi: `rows` = una riga sì e una no / `columns` = una colonna sì e una no / `both` = righe e colonne / `off` = per niente (3.0.1) |
 | `rank_clock` | `seconds` | Conto alla rovescia: `seconds` = al secondo / `minutes` = al minuto / `days` = in giorni |
 | `rank_titles` | sì | Mostra il mio titolo |
 | `rank_decimals` | 3 | Decimali del tempo di gioco totale (0–20). Per il numero grande nella pagina delle statistiche e nell'app per telefono; le schede piccole restano brevi. Steam conta solo i minuti, il programma conta dal vivo tutto ciò che è più fine. Il suo orologio si ferma ai nanosecondi: ps, fs e as sono puro spettacolo. |

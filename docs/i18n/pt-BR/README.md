@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.9.8 | As configurações do programa no celular | ✅ |
 | 2.9.9 | App de celular: a demonstração não se mistura mais com o seu PC de verdade | ✅ |
 | 3.0.0 | Consultar o Steam Ladder de novo com um toque, no celular e no PC | ✅ |
+| 3.0.1 | Caçador de ranking: posições e horas em uma só lista, cartões de números no topo | ✅ |
 
 ## Comunidade
 

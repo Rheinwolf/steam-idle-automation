@@ -7,7 +7,7 @@ So the places in between have a number and no name here:
 * **Next places** – round places above the own one, or every single one with a step of 1.
 * **What they take** – hours fall evenly from place to place when both are drawn on a logarithmic scale. That line goes through
   the last named player and the own place. As soon as the own climb was measured, it corrects the line, because the others
-  play as well.
+  play as well. At the last named player the line stays right, because those hours are known (v3.0.1).
 
 No window code in here.
 """
@@ -56,6 +56,36 @@ class Places:
     gains: Mapping[str, Gain]
     spots: tuple[Spot, ...] = ()
     measured: float = 0.0   # the look the own climb was measured from, 0 = estimated
+    line: Optional["Line"] = None       # where the hours of the spots come from
+    straight: float = 0.0   # hours per place where nobody is named
+
+    def place_after(self, gained: float) -> int:
+        """The own place with so many more hours, 0 = nobody knows. The hours of the spots, read the other way round."""
+        gained = max(0.0, gained)
+        if self.line is None:
+            return max(1, math.ceil(self.place - gained / self.straight)) if self.straight else 0
+        low, high = self.line.named, self.place      # the best place these hours are enough for
+        while low < high:
+            middle = (low + high) // 2
+            low, high = (low, middle) if self.line.missing(middle) <= gained else (middle + 1, high)
+        return low
+
+
+@dataclass(frozen=True)
+class Line:
+    """Hours from the own place up to the last named player."""
+
+    place: int
+    hours: float            # the own ones
+    named: int
+    last: float             # hours of the last named player
+    bend: float
+    factor: float = 1.0     # how much more the own climb took than the line says
+
+    def missing(self, goal: int) -> float:
+        whole = self.last - self.hours
+        share = min(1.0, self.hours * ((self.place / goal) ** self.bend - 1) / whole)
+        return whole * (1 - (1 - share) ** self.factor)     # so steep at the own place, and still right at the last named player
 
 
 def add_look(looks: Sequence[Look], new: Look) -> list[Look]:
@@ -123,19 +153,20 @@ def places(looks: Sequence[Look], now: Look, area: str, best: Sequence[float], p
         if climbed > 0:
             measured, straight = then.at, (now.hours - then.hours) / climbed
             if bend:
-                line = now.hours * (1 - (place / getattr(then, area)) ** bend)
-                factor = min(MOST_OFF, max(1 / MOST_OFF, (now.hours - then.hours) / line))
+                usual = now.hours * (1 - (place / getattr(then, area)) ** bend)
+                factor = min(MOST_OFF, max(1 / MOST_OFF, (now.hours - then.hours) / usual))
+
+    line = Line(place, now.hours, len(best), best[-1], bend, factor) if bend else None
 
     def missing(goal: int) -> Optional[float]:
         if goal <= len(best):
             return max(0.0, best[goal - 1] - now.hours)
-        if bend:
-            hours = now.hours * ((place / goal) ** bend - 1) * factor
-            return min(hours, best[-1] - now.hours)     # nobody below the named ones has more than the last of them
+        if line:
+            return line.missing(goal)
         return (place - goal) * straight if straight else None
 
     spots = []
     for goal in next_places(place, step, rows):
         hours = missing(goal)
         spots.append(Spot(goal, place - goal, hours, hours / per_day if hours is not None and per_day > 0 else None))
-    return Places(area, place, gains, tuple(spots), measured)
+    return Places(area, place, gains, tuple(spots), measured, line, straight)

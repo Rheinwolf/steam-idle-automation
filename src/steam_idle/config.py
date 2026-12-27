@@ -544,6 +544,8 @@ class Settings:
     rank_ladder_rows: int = 5
     rank_ladder_refresh: bool = True
     rank_ladder_refresh_hours: int = 4
+    rank_stripes: str = "rows"
+    rank_cards_first: bool = True
     rank_places: bool = True
     rank_place_step: int = 0
     rank_place_rows: int = 5

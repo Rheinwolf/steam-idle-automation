@@ -1,9 +1,10 @@
 """The sentences and rows of the rank hunter (no window code in here)."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Callable, Optional
 
-from . import rank_digits, rank_hunter as rh, stats_dashboard
+from . import rank_digits, rank_hunter as rh, rank_list, stats_dashboard
 from .ach_reach import Table
 from .eta import format_eta_duration
 from .i18n import decimal_comma
@@ -20,6 +21,17 @@ TABLE_HEAD = ("hours", "games", "running", "pace", "goal", "time")
 
 def live_total(report: rh.Report, running: int, seconds: float) -> float:
     return report.total + running * max(0.0, seconds) / 3600
+
+
+@dataclass(frozen=True)
+class Board:
+    """The list of places and goals as text."""
+
+    head: tuple[str, ...] = ()
+    lines: tuple[tuple[str, ...], ...] = ()
+    goals: frozenset[int] = frozenset()     # lines that are a goal in hours
+    beyond: frozenset[int] = frozenset()    # lines the games are not enough for
+    hours: int = 0                          # the column with the hours
 
 
 class Words:
@@ -129,17 +141,6 @@ class Words:
         key = "rk_place_up" if g.places > 0 else "rk_place_down" if g.places < 0 else "rk_place_same"
         return self.t(key, n=self.number(abs(g.places)), when=day(g.since))
 
-    def places(self, p: Optional[Places], date: Callable[[int], str]) -> list[tuple[str, ...]]:
-        """The table of the next places with its heading. ``date``: the day in so many days as text."""
-        if p is None or not p.spots:
-            return []
-        rows = [tuple(self.t(key) for key in ("rk_col_place", "rk_col_ahead", "rk_col_missing", "rk_col_time", "rk_col_date"))]
-        for x in p.spots:
-            far = x.days is None or x.days > FAR_DAYS
-            rows.append((self.place(x.place), self.number(x.ahead), "–" if x.hours is None else "≈ " + self.hours(x.hours),
-                         "–" if x.days is None else "≈ " + format_eta_duration(self.t, x.days * 86400), "–" if far else date(round(x.days))))
-        return rows
-
     def places_note(self, p: Optional[Places], ladder: Optional[rh.Ladder], day: Callable[[float], str]) -> str:
         """Where the numbers of the table come from, and why nobody has a name there."""
         if p is None or not p.spots:
@@ -187,14 +188,25 @@ class Words:
                 notes.append(t("rk_note_unchecked", n=self.number(views.steam.unchecked)))
         return Table(("", *(t("rk_col_" + key) for key in TABLE_HEAD)), tuple(rows), tuple(notes))
 
-    def rows(self, r: rh.Report, date: Callable[[int], str]) -> list[tuple[str, ...]]:
-        """The table of goals with its heading. ``date``: the day in so many days as text."""
-        if not r.steps:
-            return []
-        rows = [tuple(self.t("rk_col_" + key) for key in ("goal", "missing", "time", "date"))]
-        for step in r.steps:
-            never = step.days is None
-            rows.append((("⚠ " if step.beyond else "") + self.goal(step.goal), self.hours(step.missing),
-                         self.t("rk_never") if never else format_eta_duration(self.t, step.days * 86400),
-                         "–" if never or step.days > FAR_DAYS else date(round(step.days))))
-        return rows
+    def list(self, r: rh.Report, date: Callable[[int], str]) -> Board:
+        """Places and goals in one list. ``date``: the day in so many days as text."""
+        rows, t = rank_list.rows(r), self.t
+        if not rows:
+            return Board()
+        ranked = any(x.place for x in rows)
+        head = [t("rk_col_" + key) for key in (("rank", "hours", "ahead") if ranked else ("hours",))]
+        head += [t("rk_col_" + key) for key in ("missing", "time", "date")]
+        lines = []
+        for x in rows:
+            about = "" if x.known else "≈ "
+            hours = "–" if x.hours is None else about + self.hours(x.hours)
+            line = [f"{x.name} ({hours})" if x.name else hours]
+            if ranked:
+                place = (("≈ " if x.goal else "") + self.place(x.place) + (f"  {x.player}" if x.player else "")) if x.place else "–"
+                line = [place, *line, self.number(x.ahead) if x.place and x.ahead else "–"]
+            line += ["–" if x.missing is None else about + self.hours(x.missing),
+                     "–" if x.missing is None else t("rk_never") if x.days is None else about + format_eta_duration(t, x.days * 86400),
+                     "–" if x.days is None or x.days > FAR_DAYS else date(round(x.days))]
+            lines.append(tuple(line))
+        return Board(tuple(head), tuple(lines), frozenset(i for i, x in enumerate(rows) if x.goal),
+                     frozenset(i for i, x in enumerate(rows) if x.beyond), 1 if ranked else 0)

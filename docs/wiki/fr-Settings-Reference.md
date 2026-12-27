@@ -261,6 +261,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondes entre deux vérifications / Minutes d'attente après la fin du jeu / Reprendre après ce nombre de minutes sans réponse (0 = continuer d'attendre) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | activé / activé / désactivé / vide | Interroger mes appareils Steam connectés (connexion Steam) / Interroger le profil Steam (clé Web API) / Compter aussi les jeux non Steam (liste des appareils seulement) / Appareils qui ne comptent pas |
 | `rank_card` | activé | Afficher le chasseur de classement sur la page des statistiques (1.9.5) |
+| `rank_cards_first` | activé | Afficher les cartes de chiffres au-dessus du chasseur de classement (3.0.1) |
 | `rank_view` | `all` | Compte à rebours et objectifs pour: `all` = Tout / `paid` = Jeux payants uniquement / `known` = Compte pour Steam (2.4.9) |
 | `rank_table` | activé | Afficher le tableau « tout / jeux payants uniquement » (2.4.9) |
 | `rank_goal_mode` | `list` | Objectifs: `list` = depuis une liste / `step` = toutes les tant d'heures |
@@ -268,6 +269,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rank_step_hours` | 2000 | Un objectif toutes les … heures |
 | `rank_step_rows` | 5 | Combien en afficher |
 | `rank_far_goal` | 100000 | Deuxième objectif à côté, en heures (0–100000000). Un objectif lointain avec son propre compte à rebours, à côté de celui de la prochaine étape. 0 le désactive ; une fois atteint, il disparaît. |
+| `rank_stripes` | `rows` | Colorer en alternance la liste des places et des objectifs: `rows` = une ligne sur deux / `columns` = une colonne sur deux / `both` = lignes et colonnes / `off` = pas du tout (3.0.1) |
 | `rank_clock` | `seconds` | Compte à rebours: `seconds` = à la seconde / `minutes` = à la minute / `days` = en jours |
 | `rank_titles` | activé | Afficher mon titre |
 | `rank_decimals` | 3 | Décimales du temps de jeu total (0–20). Pour le grand nombre de la page des statistiques et dans l'app mobile ; les petites cartes restent courtes. Steam ne compte que les minutes, le programme compte en direct tout ce qui est plus fin. Son horloge s'arrête aux nanosecondes : ps, fs et as ne sont que du spectacle. |

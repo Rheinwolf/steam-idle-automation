@@ -261,6 +261,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |
 | `rank_card` | an | Ranglisten-Jäger auf der Statistikseite zeigen (1.9.5) |
+| `rank_cards_first` | an | Zahlenkarten über dem Ranglisten-Jäger zeigen (3.0.1) |
 | `rank_view` | `all` | Countdown und Etappen für: `all` = Gesamt / `paid` = Nur bezahlte Spiele / `known` = Zählt für Steam (2.4.9) |
 | `rank_table` | an | Tabelle „Gesamt / nur bezahlte Spiele“ zeigen (2.4.9) |
 | `rank_goal_mode` | `list` | Etappen: `list` = aus einer Liste / `step` = alle paar Stunden eine |
@@ -268,6 +269,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_step_hours` | 2000 | Eine Etappe alle … Stunden |
 | `rank_step_rows` | 5 | So viele davon zeigen |
 | `rank_far_goal` | 100000 | Zweites Ziel daneben, in Stunden (0–100000000). Ein fernes Ziel mit eigenem Countdown, neben dem der nächsten Etappe. 0 schaltet es aus; ist es erreicht, verschwindet es. |
+| `rank_stripes` | `rows` | Liste der Plätze und Etappen abwechselnd einfärben: `rows` = jede zweite Zeile / `columns` = jede zweite Spalte / `both` = Zeilen und Spalten / `off` = gar nicht (3.0.1) |
 | `rank_clock` | `seconds` | Countdown: `seconds` = auf die Sekunde / `minutes` = auf die Minute / `days` = in Tagen |
 | `rank_titles` | an | Meinen Rang-Titel zeigen |
 | `rank_decimals` | 3 | Nachkommastellen der Gesamtspielzeit (0–20). Für die große Zahl auf der Statistikseite und in der Handy-App; kleine Kacheln bleiben kurz. Steam selbst zählt nur Minuten, alles Feinere zählt das Programm live hoch. Seine Uhr endet bei Nanosekunden: ps, fs und as darunter sind reine Show. |

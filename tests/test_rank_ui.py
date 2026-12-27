@@ -62,7 +62,7 @@ class WordsTest(unittest.TestCase):
         opts = rh.normalize_options({"rank_goals": "20k"})
         for per_day in (0.0, 0.0001):
             r = rh.report(100.0, rh.Pace(per_day, "measured", 24), opts)
-            self.assertEqual(words.rows(r, lambda _d: self.fail("no date"))[1][3], "–")
+            self.assertEqual(words.list(r, lambda _d: self.fail("no date")).lines[0][3], "–")
 
 
 if __name__ == "__main__":

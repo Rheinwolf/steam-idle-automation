@@ -261,6 +261,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 | `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (1.9.5) |
+| `rank_cards_first` | wł. | Pokazuj karty z liczbami nad łowcą rankingów (3.0.1) |
 | `rank_view` | `all` | Odliczanie i cele dla: `all` = Wszystko / `paid` = Tylko płatne gry / `known` = Liczy się dla Steam (2.4.9) |
 | `rank_table` | wł. | Pokaż tabelę „wszystko / tylko płatne gry” (2.4.9) |
 | `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
@@ -268,6 +269,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_step_hours` | 2000 | Cel co … godzin |
 | `rank_step_rows` | 5 | Ile z nich pokazać |
 | `rank_far_goal` | 100000 | Drugi cel obok, w godzinach (0–100000000). Odległy cel z własnym odliczaniem, obok odliczania do następnego etapu. 0 go wyłącza; po osiągnięciu znika. |
+| `rank_stripes` | `rows` | Cieniowanie listy miejsc i celów na przemian: `rows` = co drugi wiersz / `columns` = co druga kolumna / `both` = wiersze i kolumny / `off` = wcale (3.0.1) |
 | `rank_clock` | `seconds` | Odliczanie: `seconds` = co do sekundy / `minutes` = co do minuty / `days` = w dniach |
 | `rank_titles` | wł. | Pokaż mój tytuł |
 | `rank_decimals` | 3 | Miejsca po przecinku łącznego czasu gry (0–20). Dla dużej liczby na stronie statystyk i w aplikacji na telefon; małe karty pozostają krótkie. Steam liczy tylko minuty, wszystko dokładniejsze program dolicza na żywo. Jego zegar kończy się na nanosekundach: ps, fs i as to czysty pokaz. |

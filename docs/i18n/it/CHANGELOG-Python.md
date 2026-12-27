@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.1] – 2026-12-27
+
+### Modificato – Cacciatore di classifica: posizioni e ore in un solo elenco, schede dei numeri in alto
+- **Un elenco invece di due:** le prossime posizioni e i traguardi in ore stanno in un solo elenco ordinato per ore. Ogni riga mostra posizione e ore una accanto all'altra. Per un traguardo come 20.000 h vedi anche a quale posizione porta (≈ = stimato).
+- **Più facile da leggere fino in fondo:** una riga sì e una no è colorata e la riga sotto il mouse risalta. *Impostazioni → Cacciatore di classifica → Colorare in modo alternato l'elenco di posizioni e traguardi* offre righe, colonne, entrambe o niente.
+- **Prima il riepilogo:** le schede con titoli, tempo di gioco totale, valore dell'account e achievement sono ora sopra il cacciatore di classifica. Si può disattivare (*Mostrare le schede dei numeri sopra il cacciatore di classifica*).
+- **Stima migliore:** una salita veloce o lenta non altera più le posizioni vicine alla top 100, e ogni riga usa il ritmo indicato sopra l'elenco.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

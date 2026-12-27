@@ -4,6 +4,15 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.0.1] – 2026-12-27
+
+### Alterado – Caçador de ranking: posições e horas em uma só lista, cartões de números no topo
+- **Uma lista em vez de duas:** as próximas posições e as metas em horas ficam em uma lista ordenada por horas. Cada linha mostra a posição e as horas lado a lado. Em uma meta como 20.000 h você também vê a que posição ela leva (≈ = estimado).
+- **Mais fácil de ler até o fim:** uma linha sim, outra não é sombreada, e a linha sob o mouse se destaca. *Configurações → Caçador de ranking → Sombrear alternadamente a lista de posições e metas* oferece linhas, colunas, ambas ou nada.
+- **Primeiro o resumo:** os cartões com títulos, tempo total, valor da conta e conquistas agora ficam acima do caçador de ranking. Isso pode ser desligado (*Mostrar os cartões de números acima do caçador de ranking*).
+- **Estimativa melhor:** uma subida rápida ou lenta não distorce mais as posições perto do top 100, e cada linha usa o ritmo mostrado acima da lista.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -261,6 +261,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
 | `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (1.9.5) |
+| `rank_cards_first` | aan | Cijferkaarten boven de ranglijstjager tonen (3.0.1) |
 | `rank_view` | `all` | Aftellen en doelen voor: `all` = Alles / `paid` = Alleen betaalde games / `known` = Telt voor Steam (2.4.9) |
 | `rank_table` | aan | Tabel “alles / alleen betaalde games” tonen (2.4.9) |
 | `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
@@ -268,6 +269,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_step_hours` | 2000 | Een doel om de … uur |
 | `rank_step_rows` | 5 | Hoeveel ervan tonen |
 | `rank_far_goal` | 100000 | Tweede doel ernaast, in uren (0–100000000). Een ver doel met een eigen aftelling, naast die van de volgende etappe. 0 zet het uit; is het bereikt, dan verdwijnt het. |
+| `rank_stripes` | `rows` | Lijst met plaatsen en doelen afwisselend kleuren: `rows` = om de andere rij / `columns` = om de andere kolom / `both` = rijen en kolommen / `off` = helemaal niet (3.0.1) |
 | `rank_clock` | `seconds` | Aftellen: `seconds` = op de seconde / `minutes` = op de minuut / `days` = in dagen |
 | `rank_titles` | aan | Mijn rangtitel tonen |
 | `rank_decimals` | 3 | Decimalen van de totale speeltijd (0–20). Voor het grote getal op de statistiekenpagina en in de telefoon-app; kleine kaarten blijven kort. Steam telt zelf alleen minuten, alles wat fijner is telt het programma live door. De klok daarvan eindigt bij nanoseconden: ps, fs en as zijn pure show. |

@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
 | `rank_card` | オン | 統計ページにランキングハンターを表示 (1.9.5) |
+| `rank_cards_first` | オン | 数字のカードをランキングハンターの上に表示 (3.0.1) |
 | `rank_view` | `all` | カウントダウンと目標の対象: `all` = すべて / `paid` = 有料ゲームのみ / `known` = Steam が数える分 (2.4.9) |
 | `rank_table` | オン | 「すべて / 有料ゲームのみ」の表を表示 (2.4.9) |
 | `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | … 時間ごとに目標を置く |
 | `rank_step_rows` | 5 | 表示する数 |
 | `rank_far_goal` | 100000 | 横に表示する 2 つ目の目標（時間） (0–100000000). 次の目標のカウントダウンの横に、専用のカウントダウンつきで遠い目標を表示します。0 でオフ、達成すると消えます。 |
+| `rank_stripes` | `rows` | 順位と目標の一覧を交互に色分け: `rows` = 1 行おき / `columns` = 1 列おき / `both` = 行と列 / `off` = なし (3.0.1) |
 | `rank_clock` | `seconds` | カウントダウン: `seconds` = 秒まで / `minutes` = 分まで / `days` = 日数で |
 | `rank_titles` | オン | 自分の称号を表示 |
 | `rank_decimals` | 3 | 合計プレイ時間の小数点以下の桁数 (0–20). 統計ページとスマホアプリの大きな数字用です。小さなカードは短いままです。Steam 自体は分単位でしか数えず、それより細かい部分はプログラムがリアルタイムで数えます。時計の限界はナノ秒で、その下の ps、fs、as は完全に演出です。 |

@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.1] – 2026-12-27
+
+### Zmienione – Łowca rankingów: miejsca i godziny na jednej liście, karty z liczbami na górze
+- **Jedna lista zamiast dwóch:** następne miejsca i cele w godzinach są na jednej liście, posortowanej według godzin. Każdy wiersz pokazuje miejsce i godziny obok siebie. Przy celu takim jak 20 000 h widać też, na które miejsce prowadzi (≈ = szacunek).
+- **Łatwiej czytać do końca:** co drugi wiersz jest cieniowany, a wiersz pod myszą się wyróżnia. *Ustawienia → Łowca rankingów → Cieniowanie listy miejsc i celów na przemian* oferuje wiersze, kolumny, oba lub nic.
+- **Najpierw przegląd:** karty z tytułami, łącznym czasem gry, wartością konta i osiągnięciami są teraz nad łowcą rankingów. Można to wyłączyć (*Pokazuj karty z liczbami nad łowcą rankingów*).
+- **Lepszy szacunek:** szybki lub wolny awans nie zniekształca już miejsc tuż pod top 100, a każdy wiersz liczy z tempem podanym nad listą.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

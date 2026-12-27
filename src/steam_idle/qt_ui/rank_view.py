@@ -7,17 +7,17 @@ import io
 import time
 from typing import Any, Callable, Optional
 
-from PySide6.QtCore import QDate, QLocale, QRectF, Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QFontDatabase, QLinearGradient, QPainter, QPainterPath
+from PySide6.QtCore import QDate, QEvent, QLocale, QRectF, Qt, QTimer, QUrl
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QBoxLayout, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SegmentedWidget, SimpleCardWidget,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SegmentedWidget, SimpleCardWidget,
                                 StrongBodyLabel, SubtitleLabel, TitleLabel, ToolButton, getFont, isDarkTheme, themeColor)
 
 from .. import rank_hunter as rh
 from ..rank_engine import Views, asking as rank_asking
-from ..rank_words import CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .ach_table import AchTable
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
@@ -121,6 +121,105 @@ class Tile(QWidget):
         p.drawRoundedRect(QRectF(x, 8, 4, self.height() - 16), 2, 2)
 
 
+class RankBoard(QWidget):
+    """Places and goals in one list. Every other line is shaded, the one under the mouse a little more."""
+
+    LINE = 28
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_Hover)
+        self.grid = QGridLayout(self)
+        self.grid.setContentsMargins(12, 0, 12, 0)
+        self.grid.setHorizontalSpacing(24)
+        self.grid.setVerticalSpacing(0)
+        self.lines: list[list[Any]] = []    # the labels, the heading first; column 0 is the warning sign
+        self.shown, self.stripes, self.hover = Board(), "rows", -1
+        self.hide()
+
+    def show_board(self, board: Board, stripes: str, warning: str = "") -> None:
+        texts = [("", *board.head), *(("\u26a0\ufe0e" if i in board.beyond else "", *line) for i, line in enumerate(board.lines))] if board.lines else []
+        if texts and (not self.lines or len(self.lines[0]) != len(texts[0])):
+            self._clear(len(texts[0]))
+        while len(self.lines) < len(texts):
+            self._add(len(texts[0]))
+        for i, line in enumerate(self.lines):
+            used = i < len(texts)
+            self.grid.setRowMinimumHeight(i, self.LINE if used else 0)
+            for col, label in enumerate(line):
+                label.setVisible(used)
+                if used and label.text() != texts[i][col]:
+                    label.setText(texts[i][col])
+            if used and i:
+                line[0].setToolTip(warning if i - 1 in board.beyond else "")
+                line[1 + board.hours].setFont(getFont(13, QFont.Weight.DemiBold if i - 1 in board.goals else QFont.Weight.Normal))
+        self.grid.setColumnMinimumWidth(0, 14 if board.beyond else 0)
+        self.shown, self.stripes = board, stripes
+        self.setVisible(bool(texts))
+        self.update()
+
+    def _clear(self, columns: int) -> None:
+        for label in (label for line in self.lines for label in line):
+            self.grid.removeWidget(label)
+            label.hide()
+            label.deleteLater()
+        self.lines = []
+        for col in range(max(columns, self.grid.columnCount())):
+            self.grid.setColumnStretch(col, 1 if 0 < col < columns else 0)
+
+    def _add(self, columns: int) -> None:
+        row, line = len(self.lines), []
+        for col in range(columns):
+            label = CaptionLabel("", self) if not row else BodyLabel("", self)
+            if not row:
+                label.setTextColor(*GREY)
+            else:
+                label.setFont(getFont(13))
+                if not col:
+                    label.setTextColor("#9a6200", "#ffb84d")
+            self.grid.addWidget(label, row, col, (Qt.AlignmentFlag.AlignLeft if col < 2 and columns > 5 or not col else Qt.AlignmentFlag.AlignRight)
+                                | Qt.AlignmentFlag.AlignVCenter)
+            line.append(label)
+        self.lines.append(line)
+
+    def event(self, e) -> bool:
+        if e.type() in (QEvent.Type.HoverMove, QEvent.Type.HoverEnter, QEvent.Type.HoverLeave):
+            y = e.position().y()
+            at = -1 if e.type() == QEvent.Type.HoverLeave else next(
+                (i for i in range(1, len(self.shown.lines) + 1) if self.grid.cellRect(i, 0).top() <= y <= self.grid.cellRect(i, 0).bottom()), -1)
+            if at != self.hover:
+                self.hover = at
+                self.update()
+        return super().event(e)
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(Qt.PenStyle.NoPen)
+
+        def shade(rect: QRectF, alpha: int) -> None:
+            ink = QColor("#ffffff" if isDarkTheme() else "#000000")
+            ink.setAlpha(alpha)
+            p.setBrush(ink)
+            p.drawRoundedRect(rect, 5, 5)
+
+        def line(i: int) -> QRectF:
+            cell = self.grid.cellRect(i, 0)
+            return QRectF(0, cell.top(), self.width(), cell.height())
+
+        count = len(self.shown.lines)
+        if self.stripes in ("columns", "both") and count:
+            top, bottom, gap = line(0).top(), line(count).bottom(), self.grid.horizontalSpacing() / 2
+            for col in range(1, len(self.shown.head) + 1, 2):
+                cell = self.grid.cellRect(0, col)
+                shade(QRectF(cell.left() - gap, top, cell.width() + 2 * gap, bottom - top), 10)
+        for i in range(1, count + 1):
+            if i == self.hover:
+                shade(line(i), 34)
+            elif i % 2 and self.stripes in ("rows", "both"):
+                shade(line(i), 15)
+
+
 class RankCard(SimpleCardWidget):
     """The headline of the statistics page. Reads once a minute, counts every second."""
 
@@ -216,31 +315,20 @@ class RankCard(SimpleCardWidget):
         again.addWidget(self.again, 1)
         lay.addLayout(again)
 
-        self._places: list[list[Any]] = []
-        self._rows: list[list[Any]] = []
         self.area_pick = SegmentedWidget(self)      # country, region or world; all three are there already (v3.0.0)
         add_tabs(self.area_pick, ((name, plain(t("rk_" + name))) for name in rh.AREAS), self.choose_area)
         around = QHBoxLayout()
         around.addWidget(self.area_pick)
         around.addStretch(1)
         lay.addLayout(around)
-        self.places = self._grid(lay)
+        self.board = RankBoard(self)
+        lay.addWidget(self.board)
         self.places_note = self._note(lay)
-        self.goals = self._grid(lay)
 
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)
         self.fast = QTimer(self)                    # only for the split total, only while something runs
         self.fast.timeout.connect(self._count_total)
-
-    @staticmethod
-    def _grid(lay) -> QGridLayout:
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(18)
-        grid.setVerticalSpacing(5)
-        grid.setColumnStretch(0, 1)
-        lay.addLayout(grid)
-        return grid
 
     def _note(self, lay) -> CaptionLabel:
         label = CaptionLabel("", self)
@@ -409,7 +497,7 @@ class RankCard(SimpleCardWidget):
         self.limit.setTextColor("#9a6200", "#ffb84d")
         self._say(self.limit, self.words.limit(r))
         self._show_places(r, self.win.settings)
-        self._show_goals(r)
+        self.board.show_board(self.words.list(r, self._date), self.win.settings.rank_stripes, self.words.limit(r))
 
     def _show_places(self, r: rh.Report, s) -> None:
         t = self.t
@@ -426,13 +514,11 @@ class RankCard(SimpleCardWidget):
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
         self._show_asking()
         self._say(self.ladder, self.words.ladder(s, self.win.live.engine.rank.error, ladder, self._when))
-        rows = self.words.places(r.places, self._date)
-        self.area_pick.setVisible(bool(rows) and len(r.areas) > 1)
+        self.area_pick.setVisible(bool(r.places and r.places.spots) and len(r.areas) > 1)
         if r.places:
             for name in rh.AREAS:
                 self.area_pick.widget(name).setVisible(name in r.areas)
             self.area_pick.setCurrentItem(r.places.area)
-        self._fill(self.places, self._places, rows)
         self._say(self.places_note, self.words.places_note(r.places, ladder, self._day))
 
     def _day(self, at: float) -> str:
@@ -441,21 +527,3 @@ class RankCard(SimpleCardWidget):
 
     def _date(self, days: int) -> str:
         return self.locale_.toString(QDate.currentDate().addDays(days), QLocale.FormatType.ShortFormat)
-
-    def _show_goals(self, r: rh.Report) -> None:
-        self._fill(self.goals, self._rows, self.words.rows(r, self._date))
-
-    def _fill(self, grid: QGridLayout, lines: list[list[Any]], rows: list[tuple[str, ...]]) -> None:
-        """``rows`` with their heading first; ``lines``: the labels made so far."""
-        while len(lines) < len(rows):
-            line = [CaptionLabel("", self) for _ in rows[0]]
-            for col, label in enumerate(line):
-                if not lines:
-                    label.setTextColor(*GREY)
-                grid.addWidget(label, len(lines), col, Qt.AlignmentFlag.AlignRight if col else Qt.AlignmentFlag.AlignLeft)
-            lines.append(line)
-        for i, line in enumerate(lines):
-            for col, label in enumerate(line):
-                label.setVisible(i < len(rows))
-                if i < len(rows):
-                    label.setText(rows[i][col])

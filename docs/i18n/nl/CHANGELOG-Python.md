@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.1] – 2026-12-27
+
+### Gewijzigd – Ranglijstjager: plaatsen en uren in één lijst, cijferkaarten bovenaan
+- **Eén lijst in plaats van twee:** de volgende plaatsen en de doelen in uren staan in één lijst, gesorteerd op uren. Elke rij toont plaats en uren naast elkaar. Bij een doel als 20.000 h zie je ook naar welke plaats het leidt (≈ = geschat).
+- **Makkelijker tot rechts te lezen:** om de andere rij is gekleurd en de rij onder de muis valt op. *Instellingen → Ranglijstjager → Lijst met plaatsen en doelen afwisselend kleuren* biedt rijen, kolommen, beide of niets.
+- **Eerst het overzicht:** de kaarten met titels, totale speeltijd, accountwaarde en achievements staan nu boven de ranglijstjager. Dat kan uit (*Cijferkaarten boven de ranglijstjager tonen*).
+- **Betere schatting:** een snelle of trage klim vertekent de plaatsen vlak onder de top 100 niet meer, en elke rij gebruikt het tempo dat boven de lijst staat.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

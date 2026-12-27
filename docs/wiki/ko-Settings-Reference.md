@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
 | `rank_card` | 켜짐 | 통계 페이지에 순위 사냥꾼 표시 (1.9.5) |
+| `rank_cards_first` | 켜짐 | 숫자 카드를 순위 사냥꾼 위에 표시 (3.0.1) |
 | `rank_view` | `all` | 카운트다운과 목표 기준: `all` = 전체 / `paid` = 유료 게임만 / `known` = Steam이 세는 수 (2.4.9) |
 | `rank_table` | 켜짐 | “전체 / 유료 게임만” 표 표시 (2.4.9) |
 | `rank_goal_mode` | `list` | 목표: `list` = 목록에서 / `step` = 일정 시간마다 |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | … 시간마다 목표 하나 |
 | `rank_step_rows` | 5 | 표시할 개수 |
 | `rank_far_goal` | 100000 | 옆에 표시할 두 번째 목표(시간) (0–100000000). 다음 단계의 카운트다운 옆에 자체 카운트다운이 있는 먼 목표를 표시합니다. 0이면 끄고, 달성하면 사라집니다. |
+| `rank_stripes` | `rows` | 순위와 목표 목록을 번갈아 색칠: `rows` = 한 행씩 걸러 / `columns` = 한 열씩 걸러 / `both` = 행과 열 / `off` = 사용 안 함 (3.0.1) |
 | `rank_clock` | `seconds` | 카운트다운: `seconds` = 초 단위까지 / `minutes` = 분 단위까지 / `days` = 일 단위 |
 | `rank_titles` | 켜짐 | 내 칭호 표시 |
 | `rank_decimals` | 3 | 총 플레이 시간의 소수점 자릿수 (0–20). 통계 페이지와 휴대폰 앱의 큰 숫자에 적용되며 작은 카드는 짧게 유지됩니다. Steam은 분 단위로만 세고, 더 세밀한 부분은 프로그램이 실시간으로 셉니다. 프로그램의 시계는 나노초까지입니다. 그 아래의 ps, fs, as는 순전히 쇼입니다. |

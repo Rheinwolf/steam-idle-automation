@@ -261,6 +261,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 | `rank_card` | 開 | 在統計頁面顯示排名獵人 (1.9.5) |
+| `rank_cards_first` | 開 | 在排名獵人上方顯示數字卡片 (3.0.1) |
 | `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 / `known` = Steam 計入 (2.4.9) |
 | `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (2.4.9) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
@@ -268,6 +269,7 @@
 | `rank_step_hours` | 2000 | 每 … 小時一個目標 |
 | `rank_step_rows` | 5 | 顯示幾個 |
 | `rank_far_goal` | 100000 | 旁邊的第二個目標（小時） (0–100000000). 一個較遠的目標，有自己的倒數，顯示在下一階段的倒數旁邊。0 為關閉；達到後自動消失。 |
+| `rank_stripes` | `rows` | 名次與目標清單交替著色: `rows` = 隔列 / `columns` = 隔欄 / `both` = 列和欄 / `off` = 不著色 (3.0.1) |
 | `rank_clock` | `seconds` | 倒數: `seconds` = 精確到秒 / `minutes` = 精確到分鐘 / `days` = 以天計 |
 | `rank_titles` | 開 | 顯示我的稱號 |
 | `rank_decimals` | 3 | 總遊戲時數的小數位數 (0–20). 用於統計頁面和手機 App 中的大數字；小卡片保持簡短。Steam 本身只按分鐘計算，更細的部分由程式即時累加。程式的時鐘只到奈秒：再往下的 ps、fs 和 as 純屬表演。 |

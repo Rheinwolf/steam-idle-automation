@@ -261,6 +261,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
 | `rank_card` | sim | Mostrar o caçador de ranking na página de estatísticas (1.9.5) |
+| `rank_cards_first` | sim | Mostrar os cartões de números acima do caçador de ranking (3.0.1) |
 | `rank_view` | `all` | Contagem regressiva e metas para: `all` = Tudo / `paid` = Só jogos pagos / `known` = Conta para a Steam (2.4.9) |
 | `rank_table` | sim | Mostrar a tabela “tudo / só jogos pagos” (2.4.9) |
 | `rank_goal_mode` | `list` | Metas: `list` = de uma lista / `step` = a cada tantas horas |
@@ -268,6 +269,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_step_hours` | 2000 | Uma meta a cada … horas |
 | `rank_step_rows` | 5 | Quantas mostrar |
 | `rank_far_goal` | 100000 | Segunda meta ao lado, em horas (0–100000000). Uma meta distante com contagem regressiva própria, ao lado da próxima etapa. 0 desliga; ao ser alcançada, ela some. |
+| `rank_stripes` | `rows` | Sombrear alternadamente a lista de posições e metas: `rows` = linha sim, linha não / `columns` = coluna sim, coluna não / `both` = linhas e colunas / `off` = nada (3.0.1) |
 | `rank_clock` | `seconds` | Contagem regressiva: `seconds` = até o segundo / `minutes` = até o minuto / `days` = em dias |
 | `rank_titles` | sim | Mostrar meu título |
 | `rank_decimals` | 3 | Casas decimais do tempo de jogo total (0–20). Para o número grande na página de estatísticas e no app do celular; os cartões pequenos continuam curtos. O Steam só conta minutos, e o programa conta ao vivo tudo o que é mais fino. O relógio dele termina nos nanossegundos: ps, fs e as são puro espetáculo. |

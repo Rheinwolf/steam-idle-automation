@@ -74,7 +74,7 @@ class QtRankTest(unittest.TestCase):
         self.assertFalse(self.card.ask_btn.isVisible())
         self.assertEqual(self.card.ladder.text(), "")                      # off: not a word about it, no link either
         self.assertFalse(self.card.link.isVisible())
-        self.assertEqual(self.card._rows[1][0].text(), "20.000 h")
+        self.assertEqual(self.card.board.lines[1][1].text(), "20.000 h")
 
     def test_tile_below_shows_the_same_total(self):
         self.engine.games = [*self.engine.games, Game(2, "Lent", playtime_minutes=700 * 60, kind="family")]
@@ -163,10 +163,32 @@ class QtRankTest(unittest.TestCase):
         self.assertRegex(self.card.clock.text(), r"^\d+ Tage$")
         self.assertEqual(self.card.tiles["country"].value.text(), "#8.685")
         self.assertIn("(DE)", self.card.tiles["country"].heading.text())
-        self.assertIn("#3 Near", self.card._rows[1][0].text())
+        self.assertIn("#3  Near", [x[0] for x in self.card.board.shown.lines])
         self.assertTrue(self.card.ask_btn.isVisible())
         self.assertTrue(self.card.link.isVisible())         # a condition of their API
         self.assertEqual(self.card.link.getUrl().toString(), rh.LADDER_SITE)
+
+    def places(self):
+        return [x[0] for x in self.card.board.shown.lines]
+
+    def test_shading_and_order_of_the_page(self):
+        from PySide6.QtCore import QPoint
+        stats, board = self.win.stats, self.card.board
+        self.assertLess(stats.numbers.mapTo(self.win, QPoint(0, 0)).y(), self.card.mapTo(self.win, QPoint(0, 0)).y())
+
+        shot = lambda: board.grab().toImage()       # noqa: E731
+        self.settings.rank_stripes = "off"
+        self.card.refresh()
+        bare = shot()
+        for way in ("rows", "columns", "both"):
+            self.settings.rank_stripes = way
+            self.card.refresh()
+            self.assertNotEqual(shot(), bare, way)
+        self.settings.rank_cards_first = False
+        stats.hide()
+        stats.show()
+        self.spin()
+        self.assertGreater(stats.numbers.mapTo(self.win, QPoint(0, 0)).y(), self.card.mapTo(self.win, QPoint(0, 0)).y())
 
     def test_places_below_the_named_players(self):
         s = self.settings
@@ -178,8 +200,8 @@ class QtRankTest(unittest.TestCase):
                                                         country=place, code="DE", area="country", players=best))
         self.card.refresh()
         self.spin()
-        self.assertEqual([row[0].text() for row in self.card._places], ["Nächste Plätze", "#8.650", "#8.600", "#8.550", "#8.500", "#8.450"])
-        self.assertEqual(self.card._places[1][1].text(), "35")
+        self.assertEqual([x for x in self.places() if x[0] == "#" and "  " not in x], ["#8.650", "#8.600", "#8.550", "#8.500", "#8.450"])
+        self.assertEqual(self.card.board.shown.lines[0][2], "35")
         self.assertIn("132", self.card.tiles["country"].sub.text())
         self.assertTrue(self.card.places_note.isVisible())
         if os.environ.get("RANK_SHOT"):
@@ -187,17 +209,18 @@ class QtRankTest(unittest.TestCase):
         self.assertTrue(self.card.area_pick.isVisible())    # v3.0.0: the other areas are there already
         self.card.area_pick.widget("world").click()
         self.spin()
-        self.assertEqual((s.rank_ladder_area, self.card._places[1][0].text()), ("world", "#199.000"))
+        self.assertEqual((s.rank_ladder_area, self.places()[0]), ("world", "#199.000"))
         self.assertFalse(self.engine.rank.busy)
         self.card.area_pick.widget("country").click()
         self.spin()
-        self.assertEqual(self.card._places[1][0].text(), "#8.650")
+        self.assertEqual(self.places()[0], "#8.650")
         s.rank_place_rows, s.rank_place_step = 2, 1
         self.card.refresh()
-        self.assertEqual([row[0].text() for row in self.card._places if row[0].isVisible()], ["Nächste Plätze", "#8.684", "#8.683"])
+        self.assertEqual(self.places()[:2], ["#8.684", "#8.683"])
+        self.assertEqual(sum(line[1].isVisible() for line in self.card.board.lines), len(self.places()) + 1)
         s.rank_places = False
         self.card.refresh()
-        self.assertFalse(any(row[0].isVisible() for row in self.card._places))
+        self.assertNotIn("#8.684", self.places())
         self.assertFalse(self.card.places_note.isVisible())
 
     def test_button_and_limit_below_the_places(self):

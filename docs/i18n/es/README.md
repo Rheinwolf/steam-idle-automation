@@ -480,6 +480,7 @@ steam-idle serve playtime
 | 2.9.8 | Los ajustes del programa en el móvil | ✅ |
 | 2.9.9 | App del móvil: la demo ya no se mezcla con tu PC de verdad | ✅ |
 | 3.0.0 | Volver a consultar Steam Ladder con un toque, en el móvil y en el PC | ✅ |
+| 3.0.1 | Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba | ✅ |
 
 ## Comunidad
 

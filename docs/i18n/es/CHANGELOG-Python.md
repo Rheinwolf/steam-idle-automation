@@ -4,6 +4,15 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.1] – 2026-12-27
+
+### Cambiado – Cazador de puestos: puestos y horas en una sola lista, tarjetas de números arriba
+- **Una lista en vez de dos:** los próximos puestos y las metas en horas están en una lista ordenada por horas. Cada fila muestra el puesto y las horas uno al lado de las otras. En una meta como 20.000 h también ves a qué puesto te lleva (≈ = estimado).
+- **Más fácil de leer hasta el final:** una de cada dos filas está sombreada y la fila bajo el ratón destaca. *Ajustes → Cazador de puestos → Sombrear alternamente la lista de puestos y metas* ofrece filas, columnas, ambas o nada.
+- **Primero el resumen:** las tarjetas con títulos, tiempo total, valor de la cuenta y logros están ahora encima del cazador de puestos. Se puede desactivar (*Mostrar las tarjetas de números encima del cazador de puestos*).
+- **Mejor estimación:** un avance rápido o lento ya no distorsiona los puestos cercanos al top 100, y cada fila usa el ritmo que aparece encima de la lista.
+- **Tests:** +6 (`tests/test_rank_places.py`, `tests/test_qt_rank.py`)
+
 ## [3.0.0] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
