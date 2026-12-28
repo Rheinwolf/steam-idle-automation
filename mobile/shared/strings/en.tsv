@@ -1370,6 +1370,38 @@ sl_err_key	Steam does not accept the Web API key.
 sl_err_net	Steam did not answer. The program tries again later.
 sl_err_private	Steam shows no badges for this account. The profile must be public.
 sl_err_nokey	This needs your Steam Web API key (Settings → Account).
+ck_title	Steam check
+ck_hint	Steam sometimes rebuilds its pages without a word, and then something in this program stays empty. The check asks Steam every question the program ever asks and tells you which answer has changed. It only reads: nothing is bought, sold or claimed.
+ck_look	Check now
+ck_copy	Copy report
+ck_running	Steam is being asked …
+ck_step	Question %1$s of %2$s: %3$s
+ck_sum_good	%1$s of %2$s answers are as expected
+ck_sum_changed	different: %1$s
+ck_sum_trouble	without a usable answer: %1$s
+ck_sum_skipped	not asked: %1$s
+ck_col_uses	What needs it
+ck_col_good	Last fine
+ck_slow_tag	slow
+ck_s_new	Not asked yet
+ck_p_price	Prices in the shop
+ck_p_search	Search for free games
+ck_p_market	Prices on the market
+ck_p_library	Your games and their hours
+ck_p_level	Your level and badges
+ck_p_friends	Your friend list
+ck_p_history	Your purchase history
+ck_p_badges	Your badge page with card drops
+ck_s_ok	As expected
+ck_s_changed	Steam answers differently
+ck_s_down	Steam has a fault
+ck_w_changed	Steam has probably rebuilt something. What needs this answer may stay empty until an update of the program. The copied report helps to repair it.
+ck_w_down	The fault is at Steam. On Tuesdays in particular, Steam maintains its servers.
+ck_g_public	Open to everybody
+ck_g_key	With your Web API key
+ck_g_login	With your login at Steam's website
+ck_at	Last looked: %1$s
+ck_phone	The page only shows which answers are as expected, never what stands in them.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

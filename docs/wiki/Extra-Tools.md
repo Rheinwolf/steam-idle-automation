@@ -92,6 +92,15 @@ Works out how many of each card you still need up to the badge level you chose, 
 - **On Android and iPhone, too:** the page “Steam level” in the library shows level, goal and list. Phones that may control the PC can have it ask Steam again and look for cheaper sets. On the PC you choose which phones see it.
 - It needs your Steam Web API key and a public profile, and for the way with cards your sign-in at Steam's website. If you like, the program looks regularly and tells you about every new level; that is off until you turn it on.
 
+## 🩺 The Steam check notices when Steam changes something (3.3.7)
+
+- **What it does:** Steam sometimes rebuilds its pages without saying a word, and then a list in this program stays empty. The window “Steam check” on the Free Packages tab asks Steam the 26 questions the program otherwise asks, too, and shows for each whether the answer is as expected and what needs it.
+- **It tells you what is really wrong:** Has Steam changed something, has your sign-in run out, is your Web API key not accepted, is your profile private, or is Steam down for a moment? Every line has an explanation in plain words, and what you can do.
+- **A report to copy:** one button copies the result as text, so a repair can start at the right place. It holds no key, no account name and nothing from your answers.
+- **By itself, if you like:** the program looks regularly and tells you when Steam answers differently, and again when it works. It only speaks up when a second look finds the same, so a short hiccup stays quiet. This is off until you turn it on.
+- **On Android and iPhone, too:** the page “Steam check” in the library shows every line, with what needs a look first. Phones that may control the PC can start a check. On the PC you choose which phones see it.
+- It only reads: nothing is bought, sold or changed. Questions that need your key or your sign-in are left out when there is none, and you can deselect each one.
+
 ## 💖 Wishlist and deal alarm (0.7.5)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 

@@ -1370,6 +1370,38 @@ sl_err_key	Steam 不接受该 Web API 密钥。
 sl_err_net	Steam 没有响应。程序稍后会重试。
 sl_err_private	Steam 没有显示此帐户的徽章。个人资料必须公开。
 sl_err_nokey	这需要你的 Steam Web API 密钥（设置 → 账户）。
+ck_title	Steam 检查
+ck_hint	Steam 有时会不声不响地改版页面，于是本程序的某处就会一直空着。此检查会把程序平时向 Steam 提的所有问题都问一遍，并告诉您哪个回答变了。它只读取：不购买、不出售、不领取任何东西。
+ck_look	立即检查
+ck_copy	复制报告
+ck_running	正在询问 Steam…
+ck_step	第 %1$s 个问题，共 %2$s 个：%3$s
+ck_sum_good	%2$s 个回答中有 %1$s 个符合预期
+ck_sum_changed	已改变：%1$s
+ck_sum_trouble	没有可用回答：%1$s
+ck_sum_skipped	未询问：%1$s
+ck_col_uses	哪些功能需要
+ck_col_good	上次正常
+ck_slow_tag	较慢
+ck_s_new	尚未询问
+ck_p_price	商店价格
+ck_p_search	免费游戏搜索
+ck_p_market	市场价格
+ck_p_library	您的游戏和时长
+ck_p_level	您的等级和徽章
+ck_p_friends	您的好友列表
+ck_p_history	您的购买记录
+ck_p_badges	您的徽章页面和卡牌
+ck_s_ok	符合预期
+ck_s_changed	Steam 的回答变了
+ck_s_down	Steam 出现故障
+ck_w_changed	Steam 可能改动了什么。在程序更新之前，需要此回答的功能可能一直空着。复制的报告有助于修复。
+ck_w_down	故障在 Steam 一方。Steam 尤其会在星期二维护服务器。
+ck_g_public	对所有人开放
+ck_g_key	使用您的 Web API 密钥
+ck_g_login	使用您在 Steam 网站的登录
+ck_at	上次查看：%1$s
+ck_phone	该页面只显示哪些回答符合预期，绝不显示其中内容。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

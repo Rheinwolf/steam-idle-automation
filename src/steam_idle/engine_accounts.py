@@ -99,7 +99,7 @@ class AccountsMixin:
         return any(self.stop_tools[name][1]() for name in TOOLS if name in self.stop_tools)
 
     def _account_unfinished(self) -> bool:
-        return bool(self.runners or self.loading or self.free.working or self._card_loading or self.wishes.running or self.save_guard.running or self.level.running
+        return bool(self.runners or self.loading or self.free.working or self._card_loading or self.wishes.running or self.save_guard.running or self.level.running or self.steam_check.running
                     or self._other_busy or self._account_tools() or self._account_waits())
 
     def _accounts_tick(self) -> None:
@@ -227,6 +227,7 @@ class AccountsMixin:
         self.wishes.other_account()
         self.save_guard.other_account()
         self.level.other_account()
+        self.steam_check.other_account()
         self.releases.options_changed()
         self.milestones.options_changed()
         self._account = acc.ProfileStore(cfg.DATA_DIR).active()

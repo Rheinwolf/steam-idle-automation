@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## La comprobación de Steam nota cuando Steam cambia algo (3.3.7)
+
+- **También en Android y iPhone:** la página «Revisión de Steam» de la biblioteca muestra cada línea, con lo que necesita atención primero. Los teléfonos que pueden controlar el PC pueden iniciar una comprobación. En el PC eliges qué teléfonos la ven.
+- La página solo muestra qué respuestas son las esperadas, nunca lo que dicen.
+
 ## Tu nivel de Steam y el camino más barato para subir (3.3.5)
 
 - **También en Android y iPhone:** la página «Nivel de Steam» de la biblioteca muestra nivel, objetivo y lista. Los teléfonos que pueden controlar el PC pueden hacer que pregunte de nuevo a Steam y busque sets más baratos. En el PC eliges qué teléfonos la ven.

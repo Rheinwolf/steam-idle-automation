@@ -1370,6 +1370,38 @@ sl_err_key	Steam refuse la clé Web API.
 sl_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
 sl_err_private	Steam n'affiche aucun badge pour ce compte. Le profil doit être public.
 sl_err_nokey	Il faut pour cela votre clé Steam Web API (Paramètres → Compte).
+ck_title	Contrôle de Steam
+ck_hint	Steam modifie parfois ses pages sans rien dire, et quelque chose reste alors vide dans ce programme. Le contrôle pose à Steam toutes les questions que le programme pose d'habitude et vous dit quelle réponse a changé. Il ne fait que lire : rien n'est acheté, vendu ni récupéré.
+ck_look	Vérifier maintenant
+ck_copy	Copier le rapport
+ck_running	Steam est interrogé …
+ck_step	Question %1$s sur %2$s : %3$s
+ck_sum_good	%1$s réponses sur %2$s sont conformes
+ck_sum_changed	différentes : %1$s
+ck_sum_trouble	sans réponse utilisable : %1$s
+ck_sum_skipped	non posées : %1$s
+ck_col_uses	Ce qui en dépend
+ck_col_good	Dernier succès
+ck_slow_tag	lent
+ck_s_new	Pas encore posée
+ck_p_price	Prix de la boutique
+ck_p_search	Recherche de jeux gratuits
+ck_p_market	Prix du marché
+ck_p_library	Vos jeux et leurs heures
+ck_p_level	Votre niveau et vos badges
+ck_p_friends	Votre liste d'amis
+ck_p_history	Votre historique d'achats
+ck_p_badges	Votre page de badges et de cartes
+ck_s_ok	Conforme
+ck_s_changed	Steam répond autrement
+ck_s_down	Steam est en panne
+ck_w_changed	Steam a sans doute modifié quelque chose. Ce qui a besoin de cette réponse peut rester vide jusqu'à une mise à jour du programme. Le rapport copié aide à réparer.
+ck_w_down	Le problème vient de Steam. Steam entretient ses serveurs, surtout le mardi.
+ck_g_public	Ouvert à tous
+ck_g_key	Avec votre clé Web API
+ck_g_login	Avec votre connexion au site de Steam
+ck_at	Dernière vérification : %1$s
+ck_phone	La page montre seulement quelles réponses sont conformes, jamais leur contenu.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

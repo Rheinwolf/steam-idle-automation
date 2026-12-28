@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Der Steam-Check merkt, wenn Steam etwas umbaut (3.3.7)
+
+- **Auch auf Android und iPhone:** Die Seite „Steam-Check“ in der Bibliothek zeigt jede Zeile, und was Aufmerksamkeit braucht, steht zuerst. Handys, die den PC steuern dürfen, können eine Prüfung starten. Am PC wählst du, welche Handys das sehen.
+- Die Seite zeigt nur, welche Antworten wie erwartet sind, nie, was darin steht.
+
 ## Dein Steam-Level und der billigste Weg nach oben (3.3.5)
 
 - **Auch auf Android und iPhone:** Die Seite „Steam-Level“ in der Bibliothek zeigt Level, Ziel und Liste. Handys, die den PC steuern dürfen, können ihn neu bei Steam nachsehen und billigere Sets suchen lassen. Am PC wählst du, welche Handys das sehen.

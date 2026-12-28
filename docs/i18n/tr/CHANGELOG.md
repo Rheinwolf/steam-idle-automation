@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.7] – 2026-12-30
+
+### Yeni – Steam denetimi, Steam bir şeyi değiştirince fark eder
+- **Ne yapar:** Steam bazen sayfalarını hiçbir şey söylemeden yeniler ve bu programda bir liste boş kalır. Free Packages sekmesindeki “Steam kontrolü” penceresi, programın normalde de sorduğu 26 soruyu Steam'e sorar ve her birinde yanıtın beklendiği gibi olup olmadığını ve kime gerektiğini gösterir.
+- **Asıl sorunu söyler:** Steam bir şeyi mi değiştirdi, oturumunun süresi mi doldu, Web API anahtarın mı kabul edilmiyor, profilin mi gizli, yoksa Steam'de kısa bir arıza mı var? Her satırda sade bir açıklama ve ne yapabileceğin yazar.
+- **Kopyalanacak bir rapor:** Tek düğme sonucu metin olarak kopyalar, böylece onarım doğru yerden başlar. İçinde anahtar, hesap adı ya da yanıtlarından herhangi bir şey yoktur.
+- **İstersen kendiliğinden:** Program düzenli olarak bakar, Steam farklı yanıt verince ve yeniden çalışınca haber verir. Yalnızca ikinci bir bakış da aynı şeyi bulursa konuşur; kısa bir hıçkırık sessiz kalır. Başlangıçta kapalıdır.
+- **Android ve iPhone'da da:** Kitaplıktaki “Steam kontrolü” sayfası her satırı gösterir, ilgi isteyenler en üsttedir. Bilgisayarı yönetebilen telefonlar bir denetim başlatabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
+- Yalnızca okur: hiçbir şey alınmaz, satılmaz ya da değiştirilmez. Anahtarını ya da oturumunu gerektiren sorular bunlar yoksa atlanır ve her soruyu tek tek kapatabilirsin.
+
 ## [3.3.5] – 2026-12-30
 
 ### Yeni – Steam seviyen ve yukarı çıkmanın en ucuz yolu

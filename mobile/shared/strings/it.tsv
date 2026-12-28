@@ -1370,6 +1370,38 @@ sl_err_key	Steam non accetta la chiave Web API.
 sl_err_net	Steam non ha risposto. Il programma riproverà più tardi.
 sl_err_private	Steam non mostra medaglie per questo account. Il profilo deve essere pubblico.
 sl_err_nokey	Serve la tua chiave Steam Web API (Impostazioni → Account).
+ck_title	Controllo di Steam
+ck_hint	A volte Steam cambia le sue pagine senza avvisare e allora qualcosa in questo programma resta vuoto. Il controllo fa a Steam tutte le domande che il programma fa di solito e ti dice quale risposta è cambiata. Legge soltanto: non compra, vende o riscatta nulla.
+ck_look	Controlla ora
+ck_copy	Copia rapporto
+ck_running	Sto chiedendo a Steam …
+ck_step	Domanda %1$s di %2$s: %3$s
+ck_sum_good	%1$s risposte su %2$s sono come previsto
+ck_sum_changed	diverse: %1$s
+ck_sum_trouble	senza risposta utile: %1$s
+ck_sum_skipped	non chieste: %1$s
+ck_col_uses	Cosa ne ha bisogno
+ck_col_good	Ultima volta a posto
+ck_slow_tag	lento
+ck_s_new	Non ancora chiesto
+ck_p_price	Prezzi del negozio
+ck_p_search	Ricerca di giochi gratuiti
+ck_p_market	Prezzi del mercato
+ck_p_library	I tuoi giochi e le ore
+ck_p_level	Il tuo livello e le medaglie
+ck_p_friends	La tua lista amici
+ck_p_history	La tua cronologia acquisti
+ck_p_badges	La tua pagina medaglie e carte
+ck_s_ok	Come previsto
+ck_s_changed	Steam risponde diversamente
+ck_s_down	Steam ha un guasto
+ck_w_changed	Probabilmente Steam ha cambiato qualcosa. Ciò che usa questa risposta può restare vuoto fino a un aggiornamento del programma. Il rapporto copiato aiuta a ripararlo.
+ck_w_down	Il problema è di Steam. Soprattutto il martedì Steam fa manutenzione ai server.
+ck_g_public	Aperto a tutti
+ck_g_key	Con la tua chiave Web API
+ck_g_login	Con il tuo accesso al sito di Steam
+ck_at	Ultimo controllo: %1$s
+ck_phone	La pagina mostra solo quali risposte sono come previsto, mai cosa contengono.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

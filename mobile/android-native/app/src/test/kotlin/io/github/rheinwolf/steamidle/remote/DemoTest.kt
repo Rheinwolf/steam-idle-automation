@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.NewsAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
+import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
@@ -131,6 +132,17 @@ class DemoTest {
         assertEquals(p.unknown, api.paid(PaidAsk(PaidAsk.UNKNOWN)).total); assertEquals(listOf(p.items[2].name), api.paid(PaidAsk(), 2, 1).items.map { it.name })
         assertEquals(listOf(true), api.paid(PaidAsk(words = "rubber")).items.map { it.back })
         api.action("paid_look"); assertTrue(api.paid(PaidAsk()).running)
+    }
+
+    /** v3.3.7: eight invented answers; a new look goes through them, and it can be stopped. */
+    @Test fun theSteamCheckOfTheDemo() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.check); assertTrue(api.ping().has("steamcheck") && listOf("look", "stop").all { api.ping().can("check_$it") })
+        var time = 1_000_000_000L; val own = Demo { time }
+        suspend fun page() = CheckPage(own.answer("GET", "steamcheck", emptyMap()))
+        val p = page(); assertEquals(listOf(6, 1, 1, 0), listOf(p.good, p.changed, p.trouble, p.skipped)); assertEquals(8, p.items.size); assertFalse(p.running); assertTrue(p.items.all { it.name.isNotEmpty() && it.uses.isNotEmpty() })
+        assertEquals(3, p.groups.size); assertTrue(p.items.filter { !it.fine }.all { it.why.isNotEmpty() }); assertTrue("[market]" in p.report)
+        api.action("check_look"); assertTrue(api.steamCheck().running); api.action("check_stop"); assertFalse(api.steamCheck().running)
     }
 
     /** v3.3.5: an invented level; a dearer goal takes more steps, and no step costs less than the one before. */

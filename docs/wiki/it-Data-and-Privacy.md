@@ -33,6 +33,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `card_watch.json` (3.3.1) | Per ogni account Steam: quando si è guardato l'ultima volta, quali giochi avevano ancora carte e quali hai fermato a mano. Resta su questo PC. |
 | `wish_prices.json` (3.3.3) | Per ogni account Steam: i tuoi prezzi desiderati, i prezzi più bassi dei giochi della lista e le offerte già segnalate. Resta su questo PC. |
 | `steam_level.json` (3.3.5) | Per ogni account Steam: il tuo livello, i tuoi XP giorno per giorno e quante medaglie hai. Resta su questo PC. |
+| `steam_check.json` (3.3.7) | Che fine ha fatto ogni domanda a Steam, quanto è durata la risposta, quando è andata bene l'ultima volta e per quale account Steam. Mai il contenuto delle risposte. Resta su questo PC. |
 | `friend_status.json` (3.2.9) | Il tuo stato di Steam prima della sessione, per ogni account Steam, così torna anche dopo un blocco. Resta su questo PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Le tue medaglie, le loro carte e quanto costano sul mercato quelle mancanti. |
 | `game_news` / `steam_cache.db` (3.2.4) | titoli e prime parole degli ultimi articoli sui tuoi giochi. Se svuotata, si riempie da sola; i segni di lettura e le stelle restano. |

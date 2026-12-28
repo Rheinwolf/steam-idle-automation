@@ -9,6 +9,7 @@ import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -641,6 +642,14 @@ class CoreTest {
         assertEquals("net", p.error); assertEquals(-1.0, p.perHour, 0.0); assertEquals("EUR", p.currency); assertEquals(listOf(2026 to 1234L), p.years)
         assertEquals(0.5, p.items[0].perHour, 0.0); assertTrue(p.items[0].guess && p.items[0].known)
         assertTrue(PaidPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).paid)
+    }
+
+    /** v3.3.7: does Steam still answer as expected? A state this app has never heard of counts as trouble. */
+    @Test fun theSteamCheck() {
+        val p = CheckPage(JSONObject("""{"at":9,"good":1,"changed":1,"trouble":1,"skipped":1,"report":"x","groups":{"public":"Open"},"items":[{"id":"a","group":"public","name":"A","state":"ok","slow":true},{"id":"b","group":"new","state":"changed","why":"w"},{"id":"c","group":"public","state":"odd"},{"id":"d","group":"public","state":"nokey"}]}"""))
+        assertEquals(listOf("Open" to listOf("a", "c", "d"), "new" to listOf("b")), p.groups.map { (g, rows) -> g to rows.map { it.id } })
+        assertEquals(listOf("fine", "changed", "trouble", "skipped"), p.items.map { if (it.fine) "fine" else if (it.changed) "changed" else if (it.skipped) "skipped" else "trouble" })
+        val none = CheckPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).check)
     }
 
     /** v3.3.5: the Steam level and the way to the next one. */

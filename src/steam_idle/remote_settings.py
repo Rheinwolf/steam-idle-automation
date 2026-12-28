@@ -43,7 +43,7 @@ ROAD_KEYS = frozenset({"remote_relay_actions", "remote_relay_admin"})
 # Part of a page -> its buttons a phone may press. "part:button" is what goes over the line.
 BUTTONS = {
     "tripwire": ("tw_check",), "net": ("net_check", "net_read"), "power": ("pw_cancel",), "invisible": ("inv_show", "inv_hide"), "market_watch": ("mw_look", "mw_test"),
-    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "card_watch": ("gw_look",), "paid": ("paid_look",), "wishes": ("wish_check_now",), "save_guard": ("asv_now",), "level": ("lv_look",), "news": ("cal_look",), "prices": ("price_reload",),
+    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "card_watch": ("gw_look",), "paid": ("paid_look",), "wishes": ("wish_check_now",), "save_guard": ("asv_now",), "level": ("lv_look",), "steam_check": ("sc_look",), "news": ("cal_look",), "prices": ("price_reload",),
     "beat_times": ("beat_reload",), "family": ("fam_refresh",), "catalog": ("catalog_update_btn",), "push_own": ("pp_test",),
     "push": ("pp_test",), "out_discord": ("pp_test",), "out_telegram": ("pp_test",), "out_home": ("pp_test",),
     "out_web": ("pp_test",), "relay_tools": ("rl_test",), "plan_dice": ("plan_roll",),

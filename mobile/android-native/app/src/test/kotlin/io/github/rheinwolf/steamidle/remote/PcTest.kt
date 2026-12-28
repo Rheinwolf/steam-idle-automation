@@ -122,6 +122,7 @@ class PcTest {
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
+        refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -165,6 +166,16 @@ class PcTest {
         assertEquals(listOf(Wish(2000, "EUR", 0, true)), p.items.map { it.wish }); assertEquals("wish", p.items[0].why); assertEquals(2, p.fits)
         refuses<Refused> { a.action("wish_set", Wish(1).body(1)) }
         a.action("wish_set", Wish().body(r.appid)); assertEquals(0, a.wishes(WishAsk()).own)
+        a.manage("leave")
+    }
+
+    /** v3.3.7: the Steam check, run by the program of the PC against an invented Steam. */
+    @Test fun theSteamCheck() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
+        a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
+        assertEquals(26, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
 

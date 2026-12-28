@@ -1370,6 +1370,38 @@ sl_err_key	Steam が Web API キーを受け付けません。
 sl_err_net	Steam から応答がありません。あとで再試行します。
 sl_err_private	Steam はこのアカウントのバッジを表示しません。プロフィールを公開にしてください。
 sl_err_nokey	Steam Web API キーが必要です(設定 → アカウント)。
+ck_title	Steam チェック
+ck_hint	Steam は何も言わずにページを作り替えることがあり、そうなるとこのプログラムのどこかが空のままになります。このチェックは、プログラムが普段 Steam に尋ねる質問をすべて尋ね、どの答えが変わったかを知らせます。読むだけで、購入・販売・受け取りは一切しません。
+ck_look	今すぐチェック
+ck_copy	レポートをコピー
+ck_running	Steam に尋ねています …
+ck_step	質問 %1$s / %2$s: %3$s
+ck_sum_good	%2$s 件中 %1$s 件の答えが想定どおり
+ck_sum_changed	変わったもの: %1$s
+ck_sum_trouble	使える答えなし: %1$s
+ck_sum_skipped	未確認: %1$s
+ck_col_uses	使う機能
+ck_col_good	最後に正常
+ck_slow_tag	遅い
+ck_s_new	まだ尋ねていない
+ck_p_price	ストアの価格
+ck_p_search	無料ゲームの検索
+ck_p_market	マーケットの価格
+ck_p_library	あなたのゲームとプレイ時間
+ck_p_level	レベルとバッジ
+ck_p_friends	フレンドリスト
+ck_p_history	購入履歴
+ck_p_badges	バッジページとカード
+ck_s_ok	想定どおり
+ck_s_changed	Steam の答えが変わった
+ck_s_down	Steam に障害
+ck_w_changed	Steam が何かを作り替えたようです。この答えを使う機能は、プログラムが更新されるまで空のままかもしれません。コピーしたレポートが修理に役立ちます。
+ck_w_down	障害は Steam 側です。Steam は特に火曜日にサーバーの保守をします。
+ck_g_public	誰でも見られるもの
+ck_g_key	あなたの Web API キーで
+ck_g_login	Steam サイトへのログインで
+ck_at	最終確認: %1$s
+ck_phone	どの答えが想定どおりかだけを表示し、中身は表示しません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

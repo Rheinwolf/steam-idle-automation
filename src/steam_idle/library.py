@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Callable, Iterable, Mapping, Optional
+from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import ach_sets, config as cfg, dlc_sets, env_paths, licence, net_watch
 from .debug_log import dlog_debug, dlog_info, dlog_warn
@@ -108,7 +108,7 @@ def parse_owned_games(payload: dict) -> list[Game]:
     return sorted(games, key=lambda g: g.name.lower())
 
 
-def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_sub: bool = False) -> list[Game]:
+def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_sub: bool = False, opener: Any = None) -> list[Game]:
     query = urllib.parse.urlencode(
         {
             "key": api_key.strip(),
@@ -123,7 +123,7 @@ def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_s
     request = urllib.request.Request(f"{API_URL}?{query}", headers={"User-Agent": "steam-idle-automation"})
     t0 = time.monotonic()
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as answer:
+        with (opener or urllib.request.urlopen)(request, timeout=timeout) as answer:
             payload = json.loads(answer.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         dlog_warn("lib", f"GetOwnedGames(free_sub={free_sub}) HTTP {exc.code} ms={(time.monotonic() - t0) * 1000:.0f}")
@@ -164,7 +164,7 @@ def parse_achievement_progress(payload: dict) -> dict[int, tuple[int, int]]:
 def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int],
                                batch_size: int = 100, timeout: float = 30.0,
                                max_workers: int = 6, steam_path: str = "",
-                               log=lambda message: None, server_only: bool = False) -> dict[int, tuple[int, int]]:
+                               log=lambda message: None, server_only: bool = False, opener: Any = None) -> dict[int, tuple[int, int]]:
     """Fetch ``(unlocked, total)`` achievement counts via Web API batches or local Steam cache.
 
     ``server_only`` (v2.5.1): only what Steam's server says, nothing from this PC's disk."""
@@ -199,7 +199,7 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
         req = urllib.request.Request(f"{TOP_ACHIEVEMENTS_URL}?{query}",
                                      headers={"User-Agent": "steam-idle-automation"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as answer:
+            with (opener or urllib.request.urlopen)(req, timeout=timeout) as answer:
                 payload = json.loads(answer.read().decode("utf-8"))
             return parse_achievement_progress(payload)
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:

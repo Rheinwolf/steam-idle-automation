@@ -357,7 +357,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
             item { OldPc(m) }
         }
-        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.levelOn) item {
+        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.levelOn || m.checkOn) item {
             Rows {
                 if (m.has("news")) row(t("nw_title"), icon = R.drawable.ic_library_books) { open(Page.News()) }
                 if (m.has("review")) row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) }
@@ -368,6 +368,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 if (m.savesOn) row(t("sv_title"), icon = R.drawable.ic_library_books) { open(Page.Saves) }
                 if (m.levelOn) row(t("sl_title"), icon = R.drawable.ic_trophy) { open(Page.Level) }
                 if (m.buyOn) row(t("buy_title"), icon = R.drawable.ic_shopping_cart) { open(Page.Buy) }
+                if (m.checkOn) row(t("ck_title"), icon = R.drawable.ic_refresh) { open(Page.SteamCheck) }
             }
         }
         if (s == null) return@LazyColumn source()

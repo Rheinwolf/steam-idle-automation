@@ -1402,6 +1402,26 @@ final class CoreTests: XCTestCase {
         try await api.action("paid_look"); let busy = try await api.paid(PaidAsk()); XCTAssertTrue(busy.running)
     }
 
+    // v3.3.7: does Steam still answer as expected?
+    func testTheSteamCheck() {
+        let rows: [JSON] = [["id": "a", "group": "public", "name": "A", "state": "ok", "slow": true], ["id": "b", "group": "new", "state": "changed", "why": "w"], ["id": "c", "group": "public", "state": "odd"], ["id": "d", "group": "public", "state": "nokey"]]
+        let p = CheckPage(["at": 9, "good": 1, "changed": 1, "trouble": 1, "skipped": 1, "report": "x", "groups": ["public": "Open"] as JSON, "items": rows])
+        XCTAssertEqual(p.groups.map(\.title), ["Open", "new"]); XCTAssertEqual(p.groups.map { $0.rows.map(\.id) }, [["a", "c", "d"], ["b"]])
+        XCTAssertEqual(p.items.map { $0.fine ? "fine" : $0.changed ? "changed" : $0.skipped ? "skipped" : "trouble" }, ["fine", "trouble", "skipped", "changed"])
+        let none = CheckPage([:]); XCTAssertTrue(none.at == 0 && !none.running && none.items.isEmpty); XCTAssertFalse(Me(["id": "a", "role": "admin"]).check)
+        XCTAssertEqual(Route(url: Route.steamcheck.url), .steamcheck)
+    }
+
+    func testTheSteamCheckOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.check, true); XCTAssertTrue(ping.canCheck && ["look", "stop"].allSatisfy { ping.can("check_" + $0) })
+        let p = CheckPage(try Demo().answer("GET", "steamcheck", nil))
+        XCTAssertEqual([p.good, p.changed, p.trouble, p.skipped], [6, 1, 1, 0]); XCTAssertEqual(p.items.count, 8); XCTAssertEqual(p.groups.count, 3); XCTAssertFalse(p.running)
+        XCTAssertTrue(p.items.allSatisfy { $0.fine != !$0.why.isEmpty }); XCTAssertTrue(p.report.contains("[market]"))
+        try await api.action("check_look"); let look = try await api.steamCheck(); XCTAssertTrue(look.running)
+        try await api.action("check_stop"); let idle = try await api.steamCheck(); XCTAssertFalse(idle.running)
+    }
+
     // v3.3.5: the Steam level and the way to the next one
     func testTheLevel() {
         let row: JSON = ["key": "7", "appid": 7, "name": "X", "level": 2, "more": 2, "cost": 120, "pieces": 9, "current": true]

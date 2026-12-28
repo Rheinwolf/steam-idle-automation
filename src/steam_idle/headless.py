@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_relay, remote_saves, remote_server, remote_settings, remote_tls, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_relay, remote_saves, remote_server, remote_settings, remote_steam_check, remote_tls, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -41,6 +41,7 @@ from .milestone_desk import MilestoneDesk
 from .paid_desk import PaidDesk
 from .wish_desk import WishDesk
 from .save_guard_desk import GuardDesk
+from .steam_check_desk import CheckDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -263,6 +264,10 @@ class Engine(BoomMixin, RankMixin):
             lambda: self.settings, lambda: self.t, self.card_buy, log=self.log, post=self.post, changed=lambda: self._emit("level", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("level", *note),
             name=lambda appid: self.save_guard.tools.namer()(appid), blocked=lambda: getattr(self, "account_busy", False))
+        self.steam_check = CheckDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post, changed=lambda: self._emit("steam_check", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("steam", *note),
+            blocked=lambda: getattr(self, "account_busy", False))
         self.invisible = friend_status.InvisibleDesk(
             lambda: self.settings, lambda: self.t, book=friend_status.Book(Path(cfg.DATA_DIR) / friend_status.FILE_NAME),
             work=self._power_work, read=lambda: steam_state.persona(self.settings.steam_path), send=self._friend_status,
@@ -313,6 +318,7 @@ class Engine(BoomMixin, RankMixin):
         self.wishes.options_changed()
         self.save_guard.options_changed()
         self.level.options_changed()
+        self.steam_check.options_changed()
         self.power.options_changed()
         self.invisible.options_changed()
         self._sync_servers()
@@ -601,6 +607,7 @@ class Engine(BoomMixin, RankMixin):
         self.wishes.stop()
         self.save_guard.close()
         self.level.stop()
+        self.steam_check.stop()
         for th in threads:
             th.start()
         for th in threads:
@@ -658,6 +665,7 @@ class Engine(BoomMixin, RankMixin):
         if not self.net.offline and not self._holds("scans"):
             self.wishes.tick(now)
             self.level.tick(now)
+            self.steam_check.tick(now)
         self.save_guard.tick(now)
         self.power.tick(now)
         self.invisible.tick(now)
@@ -723,6 +731,7 @@ class Engine(BoomMixin, RankMixin):
         self.wishes.other_account()
         self.save_guard.other_account()
         self.level.other_account()
+        self.steam_check.other_account()
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -1785,6 +1794,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.3.5, any thread: the Steam level, see ``remote_level``."""
         return remote_level.answer(self.level, ask)
 
+    def remote_steam_check(self, ask: dict[str, str]) -> dict:
+        """v3.3.7, any thread: the Steam check, see ``remote_steam_check``."""
+        return remote_steam_check.answer(self.steam_check, ask, self.settings.language)
+
     def remote_friend_ach(self, ask: dict[str, str]) -> dict:
         """v3.2.6, any thread: the achievements of the friends, see ``remote_friend_ach``."""
         return remote_friend_ach.answer(self.friend_ach.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE),
@@ -1918,7 +1931,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "level:lv_look": lambda: self.level.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -2019,6 +2032,8 @@ class Engine(BoomMixin, RankMixin):
             return self.save_guard.action(action, body)
         if action.startswith("level_"):         # v3.3.5
             return self.level.action(action, body)
+        if action.startswith("check_"):         # v3.3.7
+            return self.steam_check.action(action, body)
         if action.startswith("perfect_"):       # v3.2.0
             return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0

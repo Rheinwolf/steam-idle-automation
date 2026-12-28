@@ -33,6 +33,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `card_watch.json` (3.3.1) | Por cada cuenta de Steam: cuándo se miró por última vez, qué juegos tenían cromos y cuáles detuviste a mano. Se queda en este PC. |
 | `wish_prices.json` (3.3.3) | Por cada cuenta de Steam: tus precios deseados, los precios más bajos de los juegos de tu lista y qué ofertas ya se avisaron. Se queda en este PC. |
 | `steam_level.json` (3.3.5) | Para cada cuenta de Steam: tu nivel, tus XP día a día y cuántas insignias tienes. Se queda en este PC. |
+| `steam_check.json` (3.3.7) | Qué pasó con cada pregunta a Steam, cuánto tardó la respuesta, cuándo estuvo bien por última vez y para qué cuenta de Steam. Nunca lo que dicen las respuestas. Se queda en este PC. |
 | `friend_status.json` (3.2.9) | Tu estado de Steam anterior a la sesión, por cada cuenta de Steam, para que vuelva incluso tras un bloqueo. Se queda en este PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Tus insignias, sus cromos y lo que cuestan en el mercado los que faltan. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos y primeras palabras de los últimos artículos sobre tus juegos. Si se vacía, se llena solo de nuevo; las marcas de lectura y las estrellas se conservan. |

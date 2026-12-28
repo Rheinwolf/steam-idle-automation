@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.7] – 2026-12-30
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_steam_check.py`, `tests/test_qt_steam_check.py`)
+
 ## [3.3.6] – 2026-12-30
 
 ### Opgelost – Savegames die veilig blijven

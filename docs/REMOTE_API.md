@@ -60,6 +60,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/wishes?show=…` (3.3.3) | ✔ | the Steam wishlist with today's prices, lowest prices and wish prices (see below) |
 | GET | `/api/v1/saves?show=…` (3.3.4) | ✔ | which games have savegame backups, from when and how large (see below) |
 | GET | `/api/v1/level?goal=…` (3.3.5) | ✔ | the Steam level and the cheapest badges on the way to the next one (see below) |
+| GET | `/api/v1/steamcheck?lang=…` (3.3.7) | ✔ | does Steam still answer the PC as expected, and what needs each answer (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -154,7 +155,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -275,6 +276,29 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/steamcheck` (3.3.7)
+
+Announced as `steamcheck` in `capabilities`. Only over an encrypted line and only while `me.steam_check` in the status is `true` (`remote_steam_check` = `all`, `control`, `admin` or `off`;
+`all` unless the person chose otherwise), else `403`. The phone learns whether an answer of Steam is as expected, never what stands in it: no key, no sign-in, no SteamID. The check only reads.
+All texts come from the PC in the language `lang` (one of the 17 codes; without it the PC's own), so a question added later needs no new app.
+
+```jsonc
+{"at": 1798700000,           // the last look, 0 = never
+ "now": 1798700100,
+ "running": true, "asking": "Prices on the market", "n": 10, "of": 26,        // the question on its way
+ "on": true, "hours": 24,    // the PC looks by itself every so many hours
+ "good": 24, "changed": 1, "trouble": 1, "skipped": 0,
+ "groups": {"public": "Open to everybody", "key": "With your Web API key", "login": "With your login at Steam's website"},
+ "items": [{"id": "market", "group": "public", "name": "Prices on the market", "uses": "Buy missing cards, …",
+            "state": "changed", "text": "Steam answers differently", "why": "Steam has probably …",       // why: only when something is wrong or was not asked
+            "tech": "HTTP 200 · json · 2 kB · 180 ms", "n": 0, "slow": false,
+            "at": 1798700000, "since": 1798690000, "good": 1798600000}],         // asked, in this state since, as expected for the last time
+ "report": "Steam check …"}  // the whole result as text to copy, without anything personal
+```
+
+`state`: `ok`, `empty` (as expected, but the list is empty), `changed` (Steam rebuilt something), `refused`, `private`, `login`, `key`, `busy`, `down`, `net`; not asked: `nokey`, `nologin`, `off`, `new`.
+Within its group, what needs a look comes first. An unknown state counts as trouble.
 
 ### `GET /api/v1/level` (3.3.5)
 
@@ -753,6 +777,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `level_look` (3.3.5) | – | the PC asks Steam for the level again; watch `running` and `error` of `/api/v1/level` |
 | `level_prices` (3.3.5) | `goal` | reads the badges and the prices of sets that may be cheaper on the way to `goal` (left out or 0 = the goal chosen on the PC); watch `job` |
 | `level_stop` (3.3.5) | – | stops that reading; what has been read stays |
+| `check_look` (3.3.7) | `probe` | the PC asks Steam all chosen questions, or only `probe` (an `id` of `/api/v1/steamcheck`); watch `running`. Refused while a look is running |
+| `check_stop` (3.3.7) | – | stops that look; what was found stays |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1113,7 +1139,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

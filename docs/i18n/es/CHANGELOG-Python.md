@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.7] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_steam_check.py`, `tests/test_qt_steam_check.py`)
+
 ## [3.3.6] – 2026-12-30
 
 ### Corregido – Partidas que siguen a salvo

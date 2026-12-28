@@ -1370,6 +1370,38 @@ sl_err_key	Steam nie przyjmuje klucza Web API.
 sl_err_net	Steam nie odpowiedział. Program spróbuje później.
 sl_err_private	Steam nie pokazuje odznak tego konta. Profil musi być publiczny.
 sl_err_nokey	Do tego potrzebny jest twój klucz Steam Web API (Ustawienia → Konto).
+ck_title	Kontrola Steam
+ck_hint	Steam czasem przebudowuje swoje strony bez słowa i wtedy coś w tym programie zostaje puste. Kontrola zadaje Steam każde pytanie, które zadaje program, i mówi, która odpowiedź się zmieniła. Tylko czyta: niczego nie kupuje, nie sprzedaje ani nie odbiera.
+ck_look	Sprawdź teraz
+ck_copy	Kopiuj raport
+ck_running	Pytam Steam …
+ck_step	Pytanie %1$s z %2$s: %3$s
+ck_sum_good	Odpowiedzi zgodne z oczekiwaniami: %1$s z %2$s
+ck_sum_changed	inne niż dotąd: %1$s
+ck_sum_trouble	bez przydatnej odpowiedzi: %1$s
+ck_sum_skipped	niezadane: %1$s
+ck_col_uses	Co tego potrzebuje
+ck_col_good	Ostatnio w porządku
+ck_slow_tag	wolno
+ck_s_new	Jeszcze niezadane
+ck_p_price	Ceny w sklepie
+ck_p_search	Wyszukiwanie darmowych gier
+ck_p_market	Ceny na rynku
+ck_p_library	Twoje gry i godziny
+ck_p_level	Twój poziom i odznaki
+ck_p_friends	Twoja lista znajomych
+ck_p_history	Twoja historia zakupów
+ck_p_badges	Twoja strona odznak z kartami
+ck_s_ok	Zgodnie z oczekiwaniami
+ck_s_changed	Steam odpowiada inaczej
+ck_s_down	Steam ma awarię
+ck_w_changed	Steam prawdopodobnie coś przebudował. To, co potrzebuje tej odpowiedzi, może pozostać puste do czasu aktualizacji programu. Skopiowany raport pomaga w naprawie.
+ck_w_down	Błąd leży po stronie Steam. Zwłaszcza we wtorki Steam konserwuje swoje serwery.
+ck_g_public	Dostępne dla każdego
+ck_g_key	Z twoim kluczem Web API
+ck_g_login	Z twoim logowaniem na stronie Steam
+ck_at	Ostatnio sprawdzono: %1$s
+ck_phone	Strona pokazuje tylko, które odpowiedzi są zgodne z oczekiwaniami, nigdy ich treść.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

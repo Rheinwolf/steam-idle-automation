@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Steam denetimi, Steam bir şeyi değiştirince fark eder (3.3.7)
+
+- **Android ve iPhone'da da:** Kitaplıktaki “Steam kontrolü” sayfası her satırı gösterir, ilgi isteyenler en üsttedir. Bilgisayarı yönetebilen telefonlar bir denetim başlatabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
+- Sayfa yalnızca hangi yanıtların beklendiği gibi olduğunu gösterir, içeriklerini asla göstermez.
+
 ## Steam seviyen ve yukarı çıkmanın en ucuz yolu (3.3.5)
 
 - **Android ve iPhone'da da:** Kitaplıktaki “Steam seviyesi” sayfası seviyeyi, hedefi ve listeyi gösterir. Bilgisayarı yönetebilen telefonlar onun Steam'e yeniden sormasını ve daha ucuz set aramasını sağlayabilir. Hangi telefonların göreceğini bilgisayarda seçersin.

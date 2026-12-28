@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## A verificação do Steam percebe quando o Steam muda algo (3.3.7)
+
+- **Também no Android e no iPhone:** a página “Verificação do Steam” na biblioteca mostra cada linha, com o que precisa de atenção primeiro. Celulares que podem controlar o PC podem iniciar uma verificação. No PC você escolhe quais celulares veem a página.
+- A página só mostra quais respostas estão como esperado, nunca o que dizem.
+
 ## Seu nível Steam e o caminho mais barato para subir (3.3.5)
 
 - **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.

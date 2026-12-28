@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Il controllo di Steam nota quando Steam cambia qualcosa (3.3.7)
+
+- **Anche su Android e iPhone:** la pagina «Controllo di Steam» nella libreria mostra ogni riga, con in cima ciò che richiede attenzione. I telefoni che possono controllare il PC possono avviare un controllo. Sul PC scegli quali telefoni la vedono.
+- La pagina mostra solo quali risposte sono come previsto, mai cosa contengono.
+
 ## Il tuo livello Steam e la via più economica per salire (3.3.5)
 
 - **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.

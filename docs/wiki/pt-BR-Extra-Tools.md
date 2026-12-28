@@ -92,6 +92,15 @@ Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido 
 - **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.
 - É preciso ter sua chave da Steam Web API e um perfil público, e para o caminho com cartas seu login no site do Steam. Se quiser, o programa verifica regularmente e avisa a cada novo nível; vem desligado.
 
+## 🩺 A verificação do Steam percebe quando o Steam muda algo (3.3.7)
+
+- **O que ela faz:** às vezes o Steam refaz suas páginas sem avisar, e então uma lista deste programa fica vazia. A janela “Verificação do Steam” na aba Free Packages faz ao Steam as 26 perguntas que o programa também costuma fazer e mostra em cada uma se a resposta é a esperada e o que depende dela.
+- **Ela diz o que está errado de verdade:** o Steam mudou algo, seu login expirou, sua chave Web API não é aceita, seu perfil está privado ou o Steam está fora do ar por um momento? Cada linha tem uma explicação simples e o que você pode fazer.
+- **Um relatório para copiar:** um botão copia o resultado como texto, para que um conserto comece no lugar certo. Ele não contém chave, nome de conta nem nada das suas respostas.
+- **Sozinha, se você quiser:** o programa verifica regularmente e avisa quando o Steam responde diferente, e de novo quando volta a funcionar. Ele só avisa se uma segunda verificação achar a mesma coisa; um soluço rápido fica em silêncio. Vem desligado.
+- **Também no Android e no iPhone:** a página “Verificação do Steam” na biblioteca mostra cada linha, com o que precisa de atenção primeiro. Celulares que podem controlar o PC podem iniciar uma verificação. No PC você escolhe quais celulares veem a página.
+- Ela só lê: nada é comprado, vendido ou alterado. Perguntas que precisam da sua chave ou do seu login ficam de fora quando eles faltam, e você pode desmarcar cada uma.
+
 ## 💖 Lista de desejos e alarme de ofertas (0.7.5)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 

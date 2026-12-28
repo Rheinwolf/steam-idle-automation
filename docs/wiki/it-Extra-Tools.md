@@ -92,6 +92,15 @@ Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto
 - **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.
 - Servono la tua chiave Steam Web API e un profilo pubblico, e per la via con le carte il tuo accesso al sito di Steam. Se vuoi, il programma controlla regolarmente e ti avvisa a ogni nuovo livello; all'inizio è disattivato.
 
+## 🩺 Il controllo di Steam nota quando Steam cambia qualcosa (3.3.7)
+
+- **Cosa fa:** a volte Steam rifà le sue pagine senza dire nulla, e allora un elenco di questo programma resta vuoto. La finestra «Controllo di Steam» nella scheda Free Packages fa a Steam le 26 domande che il programma fa anche di solito e mostra per ognuna se la risposta è quella attesa e a cosa serve.
+- **Ti dice cosa non va davvero:** Steam ha cambiato qualcosa, il tuo accesso è scaduto, la tua chiave Web API non è accettata, il tuo profilo è privato o Steam ha un guasto momentaneo? Ogni riga ha una spiegazione semplice e cosa puoi fare.
+- **Un rapporto da copiare:** un pulsante copia il risultato come testo, così una riparazione parte dal punto giusto. Non contiene chiavi, nomi di account né nulla delle tue risposte.
+- **Da solo, se vuoi:** il programma controlla regolarmente e ti avvisa quando Steam risponde in modo diverso, e di nuovo quando torna a funzionare. Parla solo se un secondo controllo trova la stessa cosa; un piccolo singhiozzo resta in silenzio. All'inizio è disattivato.
+- **Anche su Android e iPhone:** la pagina «Controllo di Steam» nella libreria mostra ogni riga, con in cima ciò che richiede attenzione. I telefoni che possono controllare il PC possono avviare un controllo. Sul PC scegli quali telefoni la vedono.
+- Legge soltanto: nulla viene comprato, venduto o modificato. Le domande che richiedono la tua chiave o il tuo accesso vengono saltate se mancano, e puoi deselezionarle una per una.
+
 ## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

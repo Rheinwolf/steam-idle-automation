@@ -583,6 +583,10 @@ class AppModel(
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true
     suspend fun level(goal: Int, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.level(goal, offset, limit, opened) }
+
+    /** Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7). */
+    val checkOn get() = has("steamcheck") && status?.me?.check == true
+    suspend fun steamCheck() = ask { it.steamCheck() }
     suspend fun game(appid: Int) = ask { it.game(appid) }
 
     // ---- news of the own games (v3.2.4) ----
