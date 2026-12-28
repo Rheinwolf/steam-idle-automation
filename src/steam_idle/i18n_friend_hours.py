@@ -1,4 +1,4 @@
-"""Texts of the playtime comparison with friends (v3.1.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the playtime comparison with friends (v3.1.2, on the phones since v3.2.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 One text per line, in the order of ``KEYS``.
 """
@@ -11,12 +11,13 @@ fc_state_private fc_state_no_hours fc_line_place fc_line_above fc_line_below fc_
 fc_reading fc_done fc_never fc_err_key fc_err_closed fc_why_private fc_why_no_hours fc_compare
 fc_by fc_by_total fc_by_recent fc_view fc_open fc_free fc_private fc_played fc_min_hours fc_most fc_hours
 cache_name_friend_hours cache_desc_friend_hours
+fc_search fc_show_ahead fc_show_behind fc_phone_note
 """.split())
 
 _BLOCKS = {
     "en": """
 Compare with friends
-Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC.
+Your playtime next to that of your Steam friends: all hours, the last two weeks and every game you have in common. The app only sees what Steam shows to everybody; closed profiles are listed as private. What it reads stays on this PC; besides that, only your paired phones can show it.
 Friends
 One friend
 Game by game
@@ -57,10 +58,14 @@ At most this many friends in one go (0 = all):
 Hours of friends count as current for so many hours:
 Playtime of friends
 Your friend list and the hours of your friends in their games, as Steam shows them to everybody.
+Search by name
+You have more
+The friend has more
+The PC reads this from Steam, and Steam shows it to everybody. This phone only displays it and stores none of it.
 """,
     "de": """
 Mit Freunden vergleichen
-Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC.
+Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC; außer ihm können es nur deine gekoppelten Handys anzeigen.
 Freunde
 Ein Freund
 Spiel für Spiel
@@ -101,10 +106,14 @@ Höchstens so viele Freunde auf einmal (0 = alle):
 Stunden von Freunden gelten so viele Stunden als aktuell:
 Spielzeit von Freunden
 Deine Freundesliste und die Stunden deiner Freunde in ihren Spielen, so wie Steam sie allen zeigt.
+Nach Namen suchen
+Du hast mehr
+Der andere hat mehr
+Der PC liest das bei Steam, und Steam zeigt es allen. Dieses Handy zeigt es nur an und speichert nichts davon.
 """,
     "fr": """
 Comparer avec les amis
-Votre temps de jeu à côté de celui de vos amis Steam : toutes les heures, les deux dernières semaines et chaque jeu en commun. L'application ne voit que ce que Steam montre à tout le monde ; les profils fermés sont indiqués comme privés. Ce qu'elle lit reste sur ce PC.
+Votre temps de jeu à côté de celui de vos amis Steam : toutes les heures, les deux dernières semaines et chaque jeu en commun. L'application ne voit que ce que Steam montre à tout le monde ; les profils fermés sont indiqués comme privés. Ce qu'elle lit reste sur ce PC ; en dehors de lui, seuls vos téléphones associés peuvent l'afficher.
 Amis
 Un ami
 Jeu par jeu
@@ -145,10 +154,14 @@ Au plus ce nombre d'amis à la fois (0 = tous) :
 Les heures des amis restent valables ce nombre d'heures :
 Temps de jeu des amis
 Votre liste d'amis et les heures de vos amis dans leurs jeux, telles que Steam les montre à tout le monde.
+Rechercher un nom
+Vous en avez plus
+L'ami en a plus
+Le PC lit ces données chez Steam, qui les montre à tout le monde. Ce téléphone ne fait que les afficher et n'en enregistre rien.
 """,
     "es": """
 Comparar con amigos
-Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC.
+Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC; aparte de él, solo tus móviles vinculados pueden mostrarlo.
 Amigos
 Un amigo
 Juego por juego
@@ -189,10 +202,14 @@ Como máximo estos amigos de una vez (0 = todos):
 Las horas de los amigos valen como actuales durante estas horas:
 Tiempo de juego de amigos
 Tu lista de amigos y las horas de tus amigos en sus juegos, tal como Steam las muestra a todos.
+Buscar por nombre
+Tú tienes más
+El amigo tiene más
+El PC lee esto de Steam, y Steam lo muestra a todos. Este móvil solo lo muestra y no guarda nada.
 """,
     "it": """
 Confronta con gli amici
-Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC.
+Il tuo tempo di gioco accanto a quello dei tuoi amici di Steam: tutte le ore, le ultime due settimane e ogni gioco in comune. L'app vede solo ciò che Steam mostra a tutti; i profili chiusi compaiono come privati. Ciò che legge resta su questo PC; oltre al PC, solo i tuoi telefoni associati possono mostrarlo.
 Amici
 Un amico
 Gioco per gioco
@@ -233,10 +250,14 @@ Al massimo questi amici alla volta (0 = tutti):
 Le ore degli amici valgono come attuali per queste ore:
 Tempo di gioco degli amici
 La tua lista amici e le ore dei tuoi amici nei loro giochi, come Steam le mostra a tutti.
+Cerca per nome
+Ne hai di più tu
+Ne ha di più l'amico
+Il PC legge questi dati da Steam, che li mostra a tutti. Questo telefono li mostra soltanto e non ne salva nulla.
 """,
     "pt-BR": """
 Comparar com amigos
-Seu tempo de jogo ao lado do tempo dos seus amigos do Steam: todas as horas, as últimas duas semanas e cada jogo em comum. O app só vê o que o Steam mostra a todos; perfis fechados aparecem como privados. O que ele lê fica neste PC.
+Seu tempo de jogo ao lado do tempo dos seus amigos do Steam: todas as horas, as últimas duas semanas e cada jogo em comum. O app só vê o que o Steam mostra a todos; perfis fechados aparecem como privados. O que ele lê fica neste PC; além dele, só os seus celulares pareados podem mostrar.
 Amigos
 Um amigo
 Jogo a jogo
@@ -277,10 +298,14 @@ No máximo estes amigos por vez (0 = todos):
 As horas dos amigos valem como atuais por estas horas:
 Tempo de jogo dos amigos
 Sua lista de amigos e as horas dos seus amigos nos jogos deles, como o Steam as mostra a todos.
+Buscar por nome
+Você tem mais
+O amigo tem mais
+O PC lê isto na Steam, e a Steam mostra a todos. Este celular só exibe e não guarda nada.
 """,
     "nl": """
 Vergelijken met vrienden
-Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
+Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc; daarnaast kunnen alleen je gekoppelde telefoons het tonen.
 Vrienden
 Eén vriend
 Spel voor spel
@@ -321,10 +346,14 @@ Hoogstens zoveel vrienden per keer (0 = alle):
 Uren van vrienden gelden zoveel uur als actueel:
 Speeltijd van vrienden
 Je vriendenlijst en de uren van je vrienden in hun spellen, zoals Steam ze aan iedereen toont.
+Zoeken op naam
+Jij hebt meer
+De vriend heeft meer
+De pc leest dit bij Steam, en Steam toont het aan iedereen. Deze telefoon laat het alleen zien en bewaart er niets van.
 """,
     "pl": """
 Porównaj ze znajomymi
-Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
+Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC; poza nim mogą to pokazać tylko Twoje sparowane telefony.
 Znajomi
 Jeden znajomy
 Gra po grze
@@ -365,10 +394,14 @@ Najwyżej tylu znajomych naraz (0 = wszyscy):
 Godziny znajomych są aktualne przez tyle godzin:
 Czas gry znajomych
 Twoja lista znajomych i godziny znajomych w ich grach, tak jak Steam pokazuje je wszystkim.
+Szukaj po nazwie
+Masz więcej
+Znajomy ma więcej
+PC odczytuje to ze Steam, a Steam pokazuje to wszystkim. Ten telefon tylko to wyświetla i niczego nie zapisuje.
 """,
     "ru": """
 Сравнить с друзьями
-Ваше время в играх рядом со временем друзей из Steam: все часы, последние две недели и каждая общая игра. Приложение видит только то, что Steam показывает всем; закрытые профили отмечены как скрытые. Всё прочитанное остаётся на этом ПК.
+Ваше время в играх рядом со временем друзей из Steam: все часы, последние две недели и каждая общая игра. Приложение видит только то, что Steam показывает всем; закрытые профили отмечены как скрытые. Всё прочитанное остаётся на этом ПК; кроме него, это могут показать только ваши сопряжённые телефоны.
 Друзья
 Один друг
 Игра за игрой
@@ -409,10 +442,14 @@ Steam не отдаёт ваш список друзей. Он открыт дл
 Часы друзей считаются свежими столько часов:
 Время друзей в играх
 Ваш список друзей и часы друзей в их играх, как их показывает всем Steam.
+Поиск по имени
+У вас больше
+У друга больше
+ПК читает это в Steam, а Steam показывает это всем. Телефон только отображает данные и ничего из них не сохраняет.
 """,
     "uk": """
 Порівняти з друзями
-Ваш час у іграх поруч із часом друзів зі Steam: усі години, останні два тижні та кожна спільна гра. Програма бачить лише те, що Steam показує всім; закриті профілі позначено як приховані. Усе прочитане лишається на цьому ПК.
+Ваш час у іграх поруч із часом друзів зі Steam: усі години, останні два тижні та кожна спільна гра. Програма бачить лише те, що Steam показує всім; закриті профілі позначено як приховані. Усе прочитане лишається на цьому ПК; крім нього, це можуть показати лише ваші спарені телефони.
 Друзі
 Один друг
 Гра за грою
@@ -453,10 +490,14 @@ Steam не віддає ваш список друзів. Він відкрит�
 Години друзів вважаються свіжими стільки годин:
 Час друзів у іграх
 Ваш список друзів і години друзів у їхніх іграх, як їх показує всім Steam.
+Пошук за назвою
+У вас більше
+У друга більше
+ПК читає це у Steam, а Steam показує це всім. Телефон лише відображає дані й нічого з них не зберігає.
 """,
     "tr": """
 Arkadaşlarla karşılaştır
-Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
+Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır; onun dışında yalnızca eşleştirilmiş telefonların gösterebilir.
 Arkadaşlar
 Bir arkadaş
 Oyun oyun
@@ -497,10 +538,14 @@ Bir seferde en fazla bu kadar arkadaş (0 = hepsi):
 Arkadaşların saatleri şu kadar saat güncel sayılır:
 Arkadaşların oyun süresi
 Arkadaş listen ve arkadaşlarının oyunlarındaki saatleri, Steam'in herkese gösterdiği biçimde.
+Ada göre ara
+Sende daha fazla
+Arkadaşta daha fazla
+PC bunu Steam'den okur, Steam de herkese gösterir. Bu telefon yalnızca gösterir, hiçbirini kaydetmez.
 """,
     "ja": """
 フレンドと比較
-あなたのプレイ時間を Steam フレンドと並べて表示します。合計時間、直近 2 週間、共通のゲームすべてを比べられます。アプリに見えるのは Steam が全員に公開している情報だけで、非公開のプロフィールは「非公開」と表示されます。読み込んだ内容はこの PC の外に出ません。
+あなたのプレイ時間を Steam フレンドと並べて表示します。合計時間、直近 2 週間、共通のゲームすべてを比べられます。アプリに見えるのは Steam が全員に公開している情報だけで、非公開のプロフィールは「非公開」と表示されます。読み込んだ内容はこの PC に残り、ほかに表示できるのはペアリング済みのスマホだけです。
 フレンド
 フレンド 1 人
 ゲームごと
@@ -541,10 +586,14 @@ Steam からフレンドリストを取得できません。リストは公開�
 フレンドの時間を最新とみなす時間数:
 フレンドのプレイ時間
 あなたのフレンドリストと、フレンドの各ゲームの時間です。Steam が全員に公開している範囲だけです。
+名前で検索
+自分のほうが長い
+フレンドのほうが長い
+PC が Steam から読み込んだ、Steam が全員に公開している情報です。このスマホは表示するだけで、何も保存しません。
 """,
     "zh-CN": """
 与好友比较
-把你的游戏时长与 Steam 好友的放在一起看：总时长、最近两周以及每个共同拥有的游戏。应用只能看到 Steam 对所有人公开的内容；未公开的资料会标为私密。读取的内容只留在这台电脑上。
+把你的游戏时长与 Steam 好友的放在一起看：总时长、最近两周以及每个共同拥有的游戏。应用只能看到 Steam 对所有人公开的内容；未公开的资料会标为私密。读取的内容留在这台电脑上；除此之外，只有您已配对的手机可以显示。
 好友
 单个好友
 逐个游戏
@@ -585,10 +634,14 @@ Steam 没有提供你的好友列表。列表是否公开，Web API 密钥是否
 好友时长在多少小时内视为最新：
 好友的游戏时长
 你的好友列表以及好友在各自游戏中的时长，仅限 Steam 对所有人公开的内容。
+按名称搜索
+您的更多
+好友的更多
+电脑从 Steam 读取这些内容，而 Steam 对所有人公开它们。这部手机只负责显示，不会保存任何内容。
 """,
     "zh-TW": """
 與好友比較
-把你的遊戲時數與 Steam 好友的放在一起看：總時數、最近兩週以及每款共同擁有的遊戲。應用程式只看得到 Steam 對所有人公開的內容；未公開的個人檔案會標為私人。讀取的內容只留在這台電腦上。
+把你的遊戲時數與 Steam 好友的放在一起看：總時數、最近兩週以及每款共同擁有的遊戲。應用程式只看得到 Steam 對所有人公開的內容；未公開的個人檔案會標為私人。讀取的內容留在這台電腦上；除此之外，只有您已配對的手機可以顯示。
 好友
 單一好友
 逐款遊戲
@@ -629,10 +682,14 @@ Steam 沒有提供你的好友名單。名單是否公開，Web API 金鑰是否
 好友時數在多少小時內視為最新：
 好友的遊戲時數
 你的好友名單以及好友在各自遊戲中的時數，僅限 Steam 對所有人公開的內容。
+依名稱搜尋
+您的較多
+好友的較多
+電腦從 Steam 讀取這些內容，而 Steam 對所有人公開它們。這支手機只負責顯示，不會儲存任何內容。
 """,
     "ko": """
 친구와 비교
-내 플레이 시간을 Steam 친구들과 나란히 보여 줍니다. 전체 시간, 최근 2주, 함께 가진 모든 게임을 비교합니다. 앱은 Steam이 모두에게 공개하는 내용만 볼 수 있으며, 닫힌 프로필은 비공개로 표시됩니다. 읽은 내용은 이 PC에만 남습니다.
+내 플레이 시간을 Steam 친구들과 나란히 보여 줍니다. 전체 시간, 최근 2주, 함께 가진 모든 게임을 비교합니다. 앱은 Steam이 모두에게 공개하는 내용만 볼 수 있으며, 닫힌 프로필은 비공개로 표시됩니다. 읽은 내용은 이 PC에 남으며, 그 밖에는 페어링한 휴대폰에서만 볼 수 있습니다.
 친구
 친구 한 명
 게임별
@@ -673,10 +730,14 @@ Steam이 친구 목록을 내주지 않습니다. 목록이 공개되어 있고 
 친구의 시간을 최신으로 보는 시간:
 친구의 플레이 시간
 친구 목록과 친구들의 게임별 시간입니다. Steam이 모두에게 공개하는 내용만 담깁니다.
+이름으로 검색
+내가 더 많음
+친구가 더 많음
+PC가 Steam에서 읽은 내용이며, Steam은 이를 모두에게 공개합니다. 이 휴대폰은 보여 주기만 하고 아무것도 저장하지 않습니다.
 """,
     "ar": """
 المقارنة مع الأصدقاء
-وقت لعبك بجانب وقت أصدقائك على Steam: كل الساعات، وآخر أسبوعين، وكل لعبة مشتركة. لا يرى التطبيق إلا ما يعرضه Steam للجميع، وتظهر الملفات المغلقة على أنها خاصة. وما يقرؤه يبقى على هذا الحاسوب.
+وقت لعبك بجانب وقت أصدقائك على Steam: كل الساعات، وآخر أسبوعين، وكل لعبة مشتركة. لا يرى التطبيق إلا ما يعرضه Steam للجميع، وتظهر الملفات المغلقة على أنها خاصة. وما يقرؤه يبقى على هذا الحاسوب، ولا يستطيع عرضه سواه إلا هواتفك المقترنة.
 الأصدقاء
 صديق واحد
 لعبة بلعبة
@@ -717,10 +778,14 @@ Steam이 친구 목록을 내주지 않습니다. 목록이 공개되어 있고 
 تُعد ساعات الأصدقاء حديثة لهذا العدد من الساعات:
 وقت لعب الأصدقاء
 قائمة أصدقائك وساعاتهم في ألعابهم كما يعرضها Steam للجميع.
+البحث بالاسم
+لديك أكثر
+لدى الصديق أكثر
+يقرأ الحاسوب هذا من Steam، وSteam يعرضه للجميع. هذا الهاتف يعرضه فقط ولا يحفظ منه شيئًا.
 """,
     "hi": """
 दोस्तों से तुलना
-आपका खेलने का समय आपके Steam दोस्तों के समय के साथ: कुल घंटे, पिछले दो हफ़्ते और हर साझा गेम। ऐप को केवल वही दिखता है जो Steam सबको दिखाता है; बंद प्रोफ़ाइल निजी के रूप में दिखती हैं। जो पढ़ा जाता है, वह इसी PC पर रहता है।
+आपका खेलने का समय आपके Steam दोस्तों के समय के साथ: कुल घंटे, पिछले दो हफ़्ते और हर साझा गेम। ऐप को केवल वही दिखता है जो Steam सबको दिखाता है; बंद प्रोफ़ाइल निजी के रूप में दिखती हैं। जो पढ़ा जाता है, वह इसी PC पर रहता है; इसके अलावा केवल आपके जोड़े गए फ़ोन उसे दिखा सकते हैं।
 दोस्त
 एक दोस्त
 गेम के अनुसार
@@ -761,6 +826,10 @@ Steam आपकी दोस्तों की सूची नहीं दे
 दोस्तों के घंटे इतने घंटों तक ताज़ा माने जाते हैं:
 दोस्तों का खेलने का समय
 आपकी दोस्तों की सूची और उनके गेम के घंटे, जैसे Steam उन्हें सबको दिखाता है।
+नाम से खोजें
+आपके ज़्यादा हैं
+दोस्त के ज़्यादा हैं
+PC इसे Steam से पढ़ता है, और Steam इसे सबको दिखाता है। यह फ़ोन केवल दिखाता है और कुछ भी सहेजता नहीं।
 """,
 }
 

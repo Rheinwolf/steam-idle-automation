@@ -255,7 +255,7 @@ class HomeTest(unittest.TestCase):
         self.assertEqual(look.ask("GET", "log")[1]["denied"], "no_log")
         self.assertEqual(self.p.bridge.actions, ["idle_start"])
         self.assertEqual(look.ask("GET", "status")[1]["me"] | {"id": ""},
-                         {"id": "", "name": "Look", "role": "read", "login": False, "log": False, "settings": False, "road": ""})
+                         {"id": "", "name": "Look", "role": "read", "login": False, "log": False, "settings": False, "friends": False, "road": ""})
 
     def test_an_admin_phone_manages_the_others(self):
         boss, other = Phone(self.p, "Boss", "admin"), Phone(self.p, "Other")

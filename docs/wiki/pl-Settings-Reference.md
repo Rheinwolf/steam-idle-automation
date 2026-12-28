@@ -683,6 +683,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_control_login` | wł. | Telefony z rolą „Sterowanie” mogą też logować się do Steam |
 | `remote_control_settings` (2.9.8) | wł. | Telefony z rolą „Sterowanie” mogą zmieniać ustawienia programu. Strony o dostępie, logowaniu i innych usługach zawsze wymagają telefonu administratora. |
 | `remote_sync_phones` (3.1.5) | wł. | Sparowane telefony, które mogą zmieniać ustawienia, dzielą ustawienia tego komputera |
+| `remote_friends` (3.2.1) | `all` | Telefony mogą widzieć porównanie ze znajomymi: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy i godziny znajomych trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Telefon niczego z tego nie zapisuje. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |

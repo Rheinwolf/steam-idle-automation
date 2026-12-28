@@ -418,6 +418,8 @@ enum Route: Hashable {
     case review(ReviewSheet)
     /// What the widgets can do and why one may be empty (v3.1.3).
     case widget
+    /// The comparison with friends (v3.2.1), and one of them.
+    case friends, friend(FriendRow)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -439,6 +441,10 @@ enum Route: Hashable {
         case "voice": self = .voice
         case "chats": self = .chats
         case "widget": self = .widget
+        case "friends": self = .friends
+        #if DEBUG
+        case "friend": self = .friend(FriendRow(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "minutes": 14495, "recent": 4831, "games": 10, "shared": 10, "ahead": 6180])) // only for the pictures of the simulator: a friend of the demo
+        #endif
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent
@@ -456,6 +462,7 @@ enum Route: Hashable {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
         case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
+        case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links
         default: return URL(string: "steamidle://\(self)")!
         }
     }

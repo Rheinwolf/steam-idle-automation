@@ -194,6 +194,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
 - **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
 
+## Porównanie czasu gry ze znajomymi także na telefonie (3.2.1)
+
+- **Android i iPhone:** porównanie ze znajomymi ze Steam otwierasz teraz na stronie statystyk w aplikacji: Twoje miejsce, kto jest tuż nad Tobą i tuż pod Tobą, wszyscy po kolei i każda gra obok znajomego, który grał w nią najdłużej. Wszystkie godziny albo ostatnie dwa tygodnie, z wyszukiwaniem.
+- **Jeden znajomy:** dotknij nazwy, aby zobaczyć obok siebie każdą grę, którą macie oboje, wszystkie albo tylko te, w których ktoś z Was prowadzi. „Odczytaj ponownie” pyta Steam jeszcze raz, przez PC.
+- **Nazwy zostają w Twoich rękach:** trafiają tylko na sparowane telefony i tylko szyfrowanym łączem, a telefon niczego z tego nie zapisuje. Na PC wybierasz, które telefony mogą je widzieć: wszystkie, te ze sterowaniem, tylko telefony administratora albo żaden (`remote_friends`).
+
 ## Czas gry składa się z bloków, na własnej stronie (3.1.7)
 
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.

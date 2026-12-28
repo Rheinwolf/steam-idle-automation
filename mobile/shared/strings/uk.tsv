@@ -743,6 +743,46 @@ pcset_sure	Змінити
 pcset_many	Є ще. Додайте слово до пошуку.
 play_plan	У що грати і як довго
 play_plan_sub	Які ігри, скільки годин і в якому порядку
+fc_title	Порівняти з друзями
+fc_view_friends	Друзі
+fc_view_games	Гра за грою
+fc_load	Прочитати знову
+fc_col_total	Усього годин
+fc_col_recent	Останні 2 тижні
+fc_col_games	Ігри
+fc_col_shared	Спільні
+fc_col_ahead	Порівняно з вами
+fc_col_best	Найбільше годин
+fc_me	Ви
+fc_state_private	прихований
+fc_state_no_hours	приховує години
+fc_line_place	Ви на місці %1$s з %2$s.
+fc_line_above	%1$s попереду вас на %2$s.
+fc_line_below	%1$s позаду вас на %2$s.
+fc_line_two	Спільних ігор: %1$s. У вас більше годин у %2$s, у %3$s в %4$s.
+fc_reading	Читаю %1$s з %2$s …
+fc_done	Друзів із годинами: %1$s. Без годин: %2$s.
+fc_never	Поки нічого не прочитано. Кнопка «Прочитати знову» почне читання.
+fc_err_key	Для цього потрібен ваш ключ Steam Web API (Налаштування → Обліковий запис).
+fc_err_closed	Steam не віддає ваш список друзів. Він відкритий для всіх, а ключ Web API правильний?
+fc_why_private	%1$s не показує ігри та години всім. Змінити це може лише %1$s у налаштуваннях приватності Steam.
+fc_why_no_hours	%s показує ігри, але приховує години.
+fc_by_total	усіма годинами
+fc_by_recent	останніми двома тижнями
+fc_played	Лише ігри, у які грали обидва
+fc_search	Пошук за назвою
+fc_show_ahead	У вас більше
+fc_show_behind	У друга більше
+fc_phone_note	ПК читає це у Steam, а Steam показує це всім. Телефон лише відображає дані й нічого з них не зберігає.
+fc_state_new	ще не прочитано
+fc_state_error	не вдалося прочитати
+fc_err_limit	Steam повідомляє: забагато запитів. Спробуйте пізніше.
+fc_err_offline	Немає зв'язку зі Steam.
+fc_err_unknown	Steam не дав придатної відповіді.
+fc_loading	Завантаження списку друзів …
+fc_checked	Остання перевірка: %s
+fc_profile	Відкрити профіль Steam
+fc_again	Прочитати знову
 fleet_role_read	Лише перегляд
 fleet_role_control	Керування
 fleet_role_admin	Адмін

@@ -743,6 +743,46 @@ pcset_sure	تغيير
 pcset_many	هناك المزيد. أضف كلمة إلى البحث.
 play_plan	ما الذي يعمل وكم من الوقت
 play_plan_sub	أي ألعاب، ولكم ساعة، وبأي ترتيب
+fc_title	المقارنة مع الأصدقاء
+fc_view_friends	الأصدقاء
+fc_view_games	لعبة بلعبة
+fc_load	القراءة من جديد
+fc_col_total	إجمالي الساعات
+fc_col_recent	آخر أسبوعين
+fc_col_games	الألعاب
+fc_col_shared	المشتركة
+fc_col_ahead	مقارنة بك
+fc_col_best	أكثر الساعات
+fc_me	أنت
+fc_state_private	خاص
+fc_state_no_hours	يخفي الساعات
+fc_line_place	أنت في المركز %1$s من %2$s.
+fc_line_above	%1$s متقدم عليك بـ %2$s.
+fc_line_below	%1$s متأخر عنك بـ %2$s.
+fc_line_two	الألعاب المشتركة: %1$s. ساعاتك أكثر في %2$s، وساعات %3$s أكثر في %4$s.
+fc_reading	جارٍ القراءة: %1$s من %2$s …
+fc_done	أصدقاء بساعات ظاهرة: %1$s. من دونها: %2$s.
+fc_never	لم يُقرأ شيء بعد. زر «القراءة من جديد» يبدأ ذلك.
+fc_err_key	يتطلب ذلك مفتاح Steam Web API الخاص بك (الإعدادات ← الحساب).
+fc_err_closed	لا يقدّم Steam قائمة أصدقائك. هل هي عامة، وهل مفتاح Web API صحيح؟
+fc_why_private	لا يعرض %1$s الألعاب والساعات للجميع. ولا يستطيع تغيير ذلك إلا %1$s من إعدادات الخصوصية في Steam.
+fc_why_no_hours	يعرض %s الألعاب لكنه يخفي الساعات.
+fc_by_total	كل الساعات
+fc_by_recent	آخر أسبوعين
+fc_played	الألعاب التي لعبها الاثنان فقط
+fc_search	البحث بالاسم
+fc_show_ahead	لديك أكثر
+fc_show_behind	لدى الصديق أكثر
+fc_phone_note	يقرأ الحاسوب هذا من Steam، وSteam يعرضه للجميع. هذا الهاتف يعرضه فقط ولا يحفظ منه شيئًا.
+fc_state_new	لم يُقرأ بعد
+fc_state_error	تعذرت القراءة
+fc_err_limit	يقول Steam: طلبات كثيرة جدًا. حاول لاحقًا.
+fc_err_offline	لا يوجد اتصال بـ Steam.
+fc_err_unknown	لم يقدّم Steam إجابة صالحة.
+fc_loading	جارٍ تحميل قائمة الأصدقاء …
+fc_checked	آخر بحث: %s
+fc_profile	فتح ملف Steam الشخصي
+fc_again	القراءة مجددًا
 fleet_role_read	عرض فقط
 fleet_role_control	تحكم
 fleet_role_admin	مشرف

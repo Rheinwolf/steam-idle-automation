@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Nieuw – Speeltijd ook op de telefoon met vrienden vergelijken
+- **Android en iPhone:** de vergelijking met je Steam-vrienden open je nu vanaf de statistiekenpagina van de app: jouw plaats, wie er net boven en onder je staat, iedereen op volgorde en elk spel naast de vriend die het het meest speelde. Alle uren of de laatste twee weken, met een zoekveld.
+- **Eén vriend:** tik op een naam om elk spel dat jullie allebei hebben naast elkaar te zien, alles of alleen waar een van jullie voorligt. ‘Opnieuw lezen’ vraagt het via de pc opnieuw aan Steam.
+- **De namen blijven in jouw handen:** ze gaan alleen naar gekoppelde telefoons en alleen over de versleutelde lijn, en de telefoon bewaart er niets van. Op de pc kies je welke telefoons ze mogen zien: allemaal, die met bediening, alleen beheerderstelefoons of geen enkele (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Nieuw – Verloren 100 %: voltooide games die nieuwe achievements kregen

@@ -683,6 +683,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_control_login` | on | Phones with “Control” may sign in to Steam too |
 | `remote_control_settings` (2.9.8) | on | Phones with “Control” may change the program's settings. Pages about access, sign-ins and other services always need an admin phone. |
 | `remote_sync_phones` (3.1.5) | on | Paired phones that may change settings share the settings of this PC |
+| `remote_friends` (3.2.1) | `all` | Phones may see the comparison with friends: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |

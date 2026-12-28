@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, note_bundle, plans, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import friend_hours, idle_review, note_bundle, plans, play_history, remote_details, remote_friends, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
@@ -37,6 +37,26 @@ GAMES = [
     (413150, "Stardew Valley"), (367520, "Hollow Knight"), (1145360, "Hades"), (250900, "The Binding of Isaac: Rebirth"),
     (4000, "Garry's Mod"), (218620, "PAYDAY 2"), (252490, "Rust"), (271590, "Grand Theft Auto V"),
 ]
+
+
+ME = "76561190000000000"        # no real account has such a number
+
+
+class FakeSteam:
+    """v3.2.1: invented friends for the real comparison; their hours are thrown once and stay the same."""
+    PEOPLE = {"Captain Toast": 9, "Aunt Gertrude": 4, "Night Owl": 2, "Bob from Accounting": 0, "Sir Hides-a-Lot": None}
+    IDS = {ME: 5, **{f"7656119{i:010d}": factor for i, factor in enumerate(PEOPLE.values(), 1)}}
+
+    def everyone(self, steam_id: str) -> list:
+        return [friend_hours.Friend(i, name) for i, name in zip(list(self.IDS)[1:], self.PEOPLE)]
+
+    def games(self, steam_id: str, free: bool, names: bool):
+        factor = self.IDS[steam_id]
+        if factor is None:
+            return None
+        lot = int(steam_id[-3:])
+        return ({appid: friend_hours.Played(minutes := factor * ((i * 37 + lot * 53) % 90) * 60, min(minutes, 45 * factor))
+                 for i, (appid, _) in enumerate(GAMES) if (i + lot) % 5 or steam_id == ME}, dict(GAMES) if names else {})
 
 
 class FakeBridge:
@@ -64,6 +84,8 @@ class FakeBridge:
         self.net_history = self._net_history()
         self.feed = LogFeed()
         self.settings = Settings(language="en")
+        account = Settings(steam_id=ME, api_key="made-up", fc_pause=0)
+        self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
@@ -359,8 +381,13 @@ class FakeBridge:
                 "url": "https://s.team/q/1/1234567890" if busy and encrypted else "",  # leads nowhere
                 "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
 
+    def remote_friends(self, ask: dict) -> dict:
+        return remote_friends.answer(self.friends, ask)
+
     def remote_action(self, action: str, body: dict) -> dict:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
+        if action.startswith("friends_"):
+            return remote_friends.action(self.friends, action, body, True, lambda key, /, **_: key)
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
         if action in ("boom_arm", "boom_start") and self.boom_phone == "no":

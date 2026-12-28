@@ -743,6 +743,46 @@ pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
 play_plan	Wat er speelt, en hoelang
 play_plan_sub	Welke games, hoeveel uur en in welke volgorde
+fc_title	Vergelijken met vrienden
+fc_view_friends	Vrienden
+fc_view_games	Spel voor spel
+fc_load	Opnieuw lezen
+fc_col_total	Totale uren
+fc_col_recent	Laatste 2 weken
+fc_col_games	Spellen
+fc_col_shared	Gezamenlijk
+fc_col_ahead	Vergeleken met jou
+fc_col_best	Meeste uren
+fc_me	Jij
+fc_state_private	privé
+fc_state_no_hours	verbergt de uren
+fc_line_place	Je staat op plaats %1$s van %2$s.
+fc_line_above	%1$s ligt %2$s op je voor.
+fc_line_below	%1$s ligt %2$s achter je.
+fc_line_two	Gezamenlijke spellen: %1$s. Jij hebt meer uren in %2$s, %3$s in %4$s.
+fc_reading	%1$s van %2$s lezen …
+fc_done	Vrienden met uren: %1$s. Zonder: %2$s.
+fc_never	Er is nog niets gelezen. “Opnieuw lezen” start het.
+fc_err_key	Hiervoor is je Steam Web API-sleutel nodig (Instellingen → Account).
+fc_err_closed	Steam geeft je vriendenlijst niet vrij. Is die openbaar en klopt de Web API-sleutel?
+fc_why_private	%1$s toont spellen en uren niet aan iedereen. Alleen %1$s kan dat wijzigen, in de privacy-instellingen van Steam.
+fc_why_no_hours	%s toont de spellen, maar verbergt de uren.
+fc_by_total	alle uren
+fc_by_recent	de laatste twee weken
+fc_played	Alleen spellen die beiden hebben gespeeld
+fc_search	Zoeken op naam
+fc_show_ahead	Jij hebt meer
+fc_show_behind	De vriend heeft meer
+fc_phone_note	De pc leest dit bij Steam, en Steam toont het aan iedereen. Deze telefoon laat het alleen zien en bewaart er niets van.
+fc_state_new	nog niet gelezen
+fc_state_error	niet leesbaar
+fc_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
+fc_err_offline	Geen verbinding met Steam.
+fc_err_unknown	Steam gaf geen bruikbaar antwoord.
+fc_loading	Vriendenlijst laden …
+fc_checked	Laatst gekeken: %s
+fc_profile	Steam-profiel openen
+fc_again	Opnieuw lezen
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder

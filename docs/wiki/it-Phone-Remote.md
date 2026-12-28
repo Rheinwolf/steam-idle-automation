@@ -194,6 +194,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Pulsante Salva:** le impostazioni che ricostruiscono l'elenco in corso (minuti per gioco, obiettivo, ordine, esclusioni e altro) ora aspettano finché non premi «Salva». Salvando, tutti i giochi in corso si fermano e si riparte con le nuove impostazioni. Il tempo trascorso conta.
 - **Android e iPhone:** le stesse impostazioni hanno lì lo stesso pulsante. Più modifiche arrivano insieme al PC.
 
+## Confronta il tempo di gioco con gli amici anche sul telefono (3.2.1)
+
+- **Android e iPhone:** il confronto con i tuoi amici di Steam si apre ora dalla pagina delle statistiche dell'app: il tuo posto, chi è appena sopra e appena sotto, tutti in ordine e ogni gioco accanto all'amico che ci ha giocato di più. Tutte le ore o le ultime due settimane, con la ricerca.
+- **Un amico:** tocca un nome per vedere fianco a fianco ogni gioco che avete entrambi, tutti o solo quelli in cui uno di voi è avanti. «Leggi di nuovo» chiede ancora a Steam, tramite il PC.
+- **I nomi restano in mano tua:** vanno solo ai telefoni associati e solo sulla linea cifrata, e il telefono non ne salva nulla. Sul PC scegli quali telefoni possono vederli: tutti, quelli che possono comandare, solo i telefoni admin o nessuno (`remote_friends`).
+
 ## Il tempo di gioco si compone di blocchi, sulla sua pagina (3.1.7)
 
 - **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.

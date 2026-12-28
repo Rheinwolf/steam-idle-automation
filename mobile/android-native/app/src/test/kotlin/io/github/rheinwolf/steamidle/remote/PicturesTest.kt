@@ -18,6 +18,7 @@ import coil3.decode.BitmapFactoryDecoder
 import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.FriendRow
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Sheet
@@ -33,6 +34,7 @@ import io.github.rheinwolf.steamidle.remote.watch.UpdateView
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeNotNull
@@ -59,7 +61,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
 
     @get:Rule val temp = TemporaryFolder()
 
-    private val joined = name == "pcsettings-end" || page == Page.Fleet || page in chats || page in options
+    private val joined = name == "pcsettings-end" || page == Page.Fleet || page == Page.Friends || page in chats || page in options
 
     @Test fun picture() {
         val pc = System.getenv(if (joined) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
@@ -79,7 +81,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         if (name in backs) Updater.pretend(backs.getValue(name).takeIf { it.saved.isNotEmpty() || it.step != Step.Rest })
         rule.mainClock.autoAdvance = false
         val wallpaper = Color((System.getenv("SIA_WALLPAPER") ?: "4C6FBF").toLong(16) or 0xFF000000)
-        rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page); if (name in backs) BackDialog(backs.getValue(name).version, "stay") { } } }
+        rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, if (name == "friend") toast() else page); if (name in backs) BackDialog(backs.getValue(name).version, "stay") { } } }
         val talks = listOf("Steht die Leitung?", "Startcode: 00000000", "Und bitte nichts anfassen, was rot ist. ☢")
         var group = if (name == "group") "" else "-"
         repeat(if (page is Page.Talk) 150 else 60) { // the network and the pictures need real time, the animations the test clock
@@ -119,6 +121,9 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
     companion object { @JvmStatic @Parameters(name = "{0}") fun all() = pages }
 }
 
+/** An invented friend of the pretend PC. Made late: outside of a test there is no JSON. */
+private fun toast() = Page.OneFriend(FriendRow(JSONObject("""{"id":"76561190000000001","name":"Captain Toast","state":"ok","place":1,"minutes":291000,"recent":2200,"games":412,"shared":96,"ahead":81000}""")))
+
 /** What is said to the phone in the pictures. */
 private val spoken = mapOf("voice-game" to "Starte Hollow Knight", "voice-doubt" to "Starte Witcher Hollow", "voice-ach" to "Erfolge freischalten", "voice-status" to "Wie lange noch?")
 
@@ -134,7 +139,7 @@ private val options = setOf(Page.Options, Page.OptionGroup("run", "Was wie lange
 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
-    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
+    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library), arrayOf("friends", Page.Friends), arrayOf("friend", Page.Friends),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank), arrayOf("party", Page.Party), arrayOf("perfect", Page.Perfect),
     *Sheet.entries.map { arrayOf<Any>("review-${it.name.lowercase()}", Page.Review(it)) }.toTypedArray(),
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("pcsettings-end", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),

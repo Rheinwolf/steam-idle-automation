@@ -194,6 +194,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Knop Opslaan:** instellingen die de lopende lijst opnieuw opbouwen (minuten per game, doel, volgorde, uitsluitingen en meer) wachten nu tot je op ‘Opslaan’ drukt. Opslaan stopt alle draaiende games en begint opnieuw met de nieuwe instellingen. De gedraaide tijd telt mee.
 - **Android en iPhone:** dezelfde instellingen hebben daar dezelfde knop. Meerdere wijzigingen gaan samen naar de pc.
 
+## Speeltijd ook op de telefoon met vrienden vergelijken (3.2.1)
+
+- **Android en iPhone:** de vergelijking met je Steam-vrienden open je nu vanaf de statistiekenpagina van de app: jouw plaats, wie er net boven en onder je staat, iedereen op volgorde en elk spel naast de vriend die het het meest speelde. Alle uren of de laatste twee weken, met een zoekveld.
+- **Eén vriend:** tik op een naam om elk spel dat jullie allebei hebben naast elkaar te zien, alles of alleen waar een van jullie voorligt. ‘Opnieuw lezen’ vraagt het via de pc opnieuw aan Steam.
+- **De namen blijven in jouw handen:** ze gaan alleen naar gekoppelde telefoons en alleen over de versleutelde lijn, en de telefoon bewaart er niets van. Op de pc kies je welke telefoons ze mogen zien: allemaal, die met bediening, alleen beheerderstelefoons of geen enkele (`remote_friends`).
+
 ## Speeltijd bestaat uit blokken, op een eigen pagina (3.1.7)
 
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.

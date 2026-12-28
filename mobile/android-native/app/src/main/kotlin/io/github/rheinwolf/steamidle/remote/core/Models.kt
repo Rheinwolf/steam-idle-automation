@@ -114,8 +114,8 @@ data class Net(val state: String, val seconds: Long, val board: Boolean, val rep
 }
 
 /** What this phone is to the PC and what it may do there; a PC before v2.5.7 does not say. */
-data class Me(val id: String, val role: String, val login: Boolean, val log: Boolean, val road: String) {
-    constructor(j: JSONObject) : this(j.text("id"), j.text("role"), j.optBoolean("login", true), j.optBoolean("log", true), j.text("road").ifEmpty { "-" })
+data class Me(val id: String, val role: String, val login: Boolean, val log: Boolean, val road: String, val friends: Boolean = false) {
+    constructor(j: JSONObject) : this(j.text("id"), j.text("role"), j.optBoolean("login", true), j.optBoolean("log", true), j.text("road").ifEmpty { "-" }, j.optBoolean("friends"))
     val admin get() = role == "admin"
     fun may(action: String) = role != "read" && (login || !action.startsWith("steam_login"))
 }

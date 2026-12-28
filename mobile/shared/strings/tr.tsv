@@ -743,6 +743,46 @@ pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 play_plan	Ne, ne kadar süre çalışsın
 play_plan_sub	Hangi oyunlar, kaç saat ve hangi sırayla
+fc_title	Arkadaşlarla karşılaştır
+fc_view_friends	Arkadaşlar
+fc_view_games	Oyun oyun
+fc_load	Yeniden oku
+fc_col_total	Toplam saat
+fc_col_recent	Son 2 hafta
+fc_col_games	Oyunlar
+fc_col_shared	Ortak
+fc_col_ahead	Sana göre
+fc_col_best	En çok saat
+fc_me	Sen
+fc_state_private	gizli
+fc_state_no_hours	saatleri gizliyor
+fc_line_place	%2$s kişi arasında %1$s. sıradasın.
+fc_line_above	%1$s senden %2$s önde.
+fc_line_below	%1$s senden %2$s geride.
+fc_line_two	Ortak oyunlar: %1$s. Senin saatin %2$s oyunda, %3$s adlı kişininki %4$s oyunda daha fazla.
+fc_reading	Okunuyor: %1$s / %2$s …
+fc_done	Saatleri görünen arkadaşlar: %1$s. Görünmeyen: %2$s.
+fc_never	Henüz hiçbir şey okunmadı. “Yeniden oku” başlatır.
+fc_err_key	Bunun için Steam Web API anahtarın gerekir (Ayarlar → Hesap).
+fc_err_closed	Steam arkadaş listeni vermiyor. Liste herkese açık mı, Web API anahtarı doğru mu?
+fc_why_private	%1$s oyunlarını ve saatlerini herkese göstermiyor. Bunu yalnızca %1$s, Steam'in gizlilik ayarlarından değiştirebilir.
+fc_why_no_hours	%s oyunlarını gösteriyor ama saatlerini gizliyor.
+fc_by_total	tüm saatler
+fc_by_recent	son iki hafta
+fc_played	Yalnızca ikisinin de oynadığı oyunlar
+fc_search	Ada göre ara
+fc_show_ahead	Sende daha fazla
+fc_show_behind	Arkadaşta daha fazla
+fc_phone_note	PC bunu Steam'den okur, Steam de herkese gösterir. Bu telefon yalnızca gösterir, hiçbirini kaydetmez.
+fc_state_new	henüz okunmadı
+fc_state_error	okunamadı
+fc_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
+fc_err_offline	Steam'e bağlantı yok.
+fc_err_unknown	Steam kullanılabilir bir yanıt vermedi.
+fc_loading	Arkadaş listesi yükleniyor …
+fc_checked	Son bakış: %s
+fc_profile	Steam profilini aç
+fc_again	Yeniden oku
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici

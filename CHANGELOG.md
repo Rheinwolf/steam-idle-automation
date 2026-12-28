@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Added – Compare your playtime with friends on the phone too
+- **Android and iPhone:** the comparison with your Steam friends now opens from the statistics page of the app: your place, who is just above and below you, everybody in order, and every game beside the friend who played it most. All hours or the last two weeks, with a search.
+- **One friend:** tap a name to see every game you both own side by side, all of them or only those where one of you is ahead. “Read again” asks Steam anew, through the PC.
+- **Names stay in your hands:** they go only to paired phones and only over the encrypted line, and the phone stores none of it. Which phones may see them is set on the PC: all, those with “Control”, only admin phones or none (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Added – Lost 100 %: finished games that got new achievements

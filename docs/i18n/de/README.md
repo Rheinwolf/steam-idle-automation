@@ -516,6 +516,7 @@ steam-idle serve playtime
 | 3.1.8 | Sicherheitsmeldungen geprüft und Lücken geschlossen | ✅ |
 | 3.1.9 | Korrekturen für Spielzeit-Pläne und Handy-Apps | ✅ |
 | 3.2.0 | Verlorene 100 %: fertige Spiele, die neue Achievements bekommen haben | ✅ |
+| 3.2.1 | Spielzeit auch am Handy mit Freunden vergleichen | ✅ |
 
 ## Community
 

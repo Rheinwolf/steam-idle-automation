@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
@@ -540,6 +541,9 @@ class AppModel(
         }
     }
     suspend fun review(year: Int) = ask { it.review(year) }
+    /** The PC hands the comparison with friends to this phone (v3.2.1). */
+    val friendsOn get() = has("friends") && status?.me?.friends == true
+    suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.friends(ask, offset, limit, opened) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 

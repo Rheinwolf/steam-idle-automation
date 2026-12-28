@@ -878,6 +878,7 @@ class Settings:
     remote_sync_phones: bool = True  # v3.1.5: the paired phones have the same settings as this PC, see ``chat_sync``
     remote_control_settings: bool = True  # … and change the settings of this program (v2.9.8); off = only admin phones
     remote_read_log: bool = True          # phones that may only look see the log too
+    remote_friends: str = "all"           # which phones see the comparison with friends (v3.2.1): all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
     remote_relay_pair: bool = True        # a new phone may be paired through the mailbox (v2.7.2)

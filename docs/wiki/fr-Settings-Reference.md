@@ -683,6 +683,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_control_login` | activé | Les téléphones avec « Commande » peuvent aussi se connecter à Steam |
 | `remote_control_settings` (2.9.8) | activé | Les téléphones avec « Commande » peuvent modifier les réglages du programme. Les pages sur l'accès, les connexions et les autres services exigent toujours un téléphone admin. |
 | `remote_sync_phones` (3.1.5) | activé | Les téléphones associés autorisés à modifier les réglages partagent ceux de ce PC |
+| `remote_friends` (3.2.1) | `all` | Les téléphones peuvent voir la comparaison avec les amis: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms et les heures de vos amis vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Le téléphone n'en enregistre rien. |
 | `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
 | `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
 | `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |

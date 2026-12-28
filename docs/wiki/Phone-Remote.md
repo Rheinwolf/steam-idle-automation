@@ -194,6 +194,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Save button:** settings that build the running list anew (minutes per game, target, order, exclusions and more) now wait until you press “Save”. Saving stops all running games and starts again with the new settings. The time they ran counts.
 - **Android and iPhone:** the same settings have the same button there. Several changes go to the PC together.
 
+## Compare your playtime with friends on the phone too (3.2.1)
+
+- **Android and iPhone:** the comparison with your Steam friends now opens from the statistics page of the app: your place, who is just above and below you, everybody in order, and every game beside the friend who played it most. All hours or the last two weeks, with a search.
+- **One friend:** tap a name to see every game you both own side by side, all of them or only those where one of you is ahead. “Read again” asks Steam anew, through the PC.
+- **Names stay in your hands:** they go only to paired phones and only over the encrypted line, and the phone stores none of it. Which phones may see them is set on the PC: all, those with “Control”, only admin phones or none (`remote_friends`).
+
 ## Playtime is built from blocks, on its own page (3.1.7)
 
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.

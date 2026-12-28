@@ -743,6 +743,46 @@ pcset_sure	変更する
 pcset_many	ほかにもあります。検索に言葉を足してください。
 play_plan	何をどれだけプレイするか
 play_plan_sub	どのゲームを、何時間、どの順番で
+fc_title	フレンドと比較
+fc_view_friends	フレンド
+fc_view_games	ゲームごと
+fc_load	再読み込み
+fc_col_total	合計時間
+fc_col_recent	直近 2 週間
+fc_col_games	ゲーム
+fc_col_shared	共通
+fc_col_ahead	あなたとの差
+fc_col_best	最長時間
+fc_me	あなた
+fc_state_private	非公開
+fc_state_no_hours	時間を非表示
+fc_line_place	あなたは %2$s 人中 %1$s 位です。
+fc_line_above	%1$s が %2$s 先を行っています。
+fc_line_below	%1$s が %2$s 後ろにいます。
+fc_line_two	共通のゲーム: %1$s。時間が多いのは、あなたが %2$s 本、%3$s が %4$s 本です。
+fc_reading	読み込み中 %1$s / %2$s …
+fc_done	時間が見えるフレンド: %1$s。見えないフレンド: %2$s。
+fc_never	まだ何も読み込まれていません。「再読み込み」で開始します。
+fc_err_key	Steam Web API キーが必要です(設定 → アカウント)。
+fc_err_closed	Steam からフレンドリストを取得できません。リストは公開されていますか。Web API キーは正しいですか。
+fc_why_private	%1$s はゲームと時間を全員には公開していません。変更できるのは %1$s 本人だけです(Steam のプライバシー設定)。
+fc_why_no_hours	%s はゲームを公開していますが、時間は非表示です。
+fc_by_total	合計時間
+fc_by_recent	直近 2 週間
+fc_played	2 人ともプレイしたゲームだけ
+fc_search	名前で検索
+fc_show_ahead	自分のほうが長い
+fc_show_behind	フレンドのほうが長い
+fc_phone_note	PC が Steam から読み込んだ、Steam が全員に公開している情報です。このスマホは表示するだけで、何も保存しません。
+fc_state_new	未読み込み
+fc_state_error	読み込めませんでした
+fc_err_limit	Steamの応答：リクエストが多すぎます。後でもう一度お試しください。
+fc_err_offline	Steamに接続できません。
+fc_err_unknown	Steamから使える応答がありませんでした。
+fc_loading	フレンドリストを読み込み中 …
+fc_checked	最終確認: %s
+fc_profile	Steam プロフィールを開く
+fc_again	もう一度読み込む
 fleet_role_read	閲覧のみ
 fleet_role_control	操作
 fleet_role_admin	管理者

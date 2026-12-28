@@ -743,6 +743,46 @@ pcset_sure	Mudar
 pcset_many	Há mais. Acrescente uma palavra à busca.
 play_plan	O que jogar e por quanto tempo
 play_plan_sub	Quais jogos, por quantas horas e em que ordem
+fc_title	Comparar com amigos
+fc_view_friends	Amigos
+fc_view_games	Jogo a jogo
+fc_load	Ler de novo
+fc_col_total	Horas totais
+fc_col_recent	Últimas 2 semanas
+fc_col_games	Jogos
+fc_col_shared	Em comum
+fc_col_ahead	Comparado a você
+fc_col_best	Mais horas
+fc_me	Você
+fc_state_private	privado
+fc_state_no_hours	oculta as horas
+fc_line_place	Você está na posição %1$s de %2$s.
+fc_line_above	%1$s está %2$s à sua frente.
+fc_line_below	%1$s está %2$s atrás de você.
+fc_line_two	Jogos em comum: %1$s. Você tem mais horas em %2$s, %3$s em %4$s.
+fc_reading	Lendo %1$s de %2$s …
+fc_done	Amigos com horas: %1$s. Sem horas: %2$s.
+fc_never	Nada foi lido ainda. “Ler de novo” inicia a leitura.
+fc_err_key	Para isso é preciso sua chave da Web API do Steam (Configurações → Conta).
+fc_err_closed	O Steam não fornece sua lista de amigos. Ela é pública e a chave da Web API está correta?
+fc_why_private	%1$s não mostra jogos e horas a todos. Só %1$s pode mudar isso, nas configurações de privacidade do Steam.
+fc_why_no_hours	%s mostra os jogos, mas oculta as horas.
+fc_by_total	todas as horas
+fc_by_recent	as últimas duas semanas
+fc_played	Só jogos que os dois jogaram
+fc_search	Buscar por nome
+fc_show_ahead	Você tem mais
+fc_show_behind	O amigo tem mais
+fc_phone_note	O PC lê isto na Steam, e a Steam mostra a todos. Este celular só exibe e não guarda nada.
+fc_state_new	ainda não lido
+fc_state_error	não foi possível ler
+fc_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
+fc_err_offline	Sem conexão com o Steam.
+fc_err_unknown	O Steam não deu uma resposta utilizável.
+fc_loading	Carregando lista de amigos …
+fc_checked	Última verificação: %s
+fc_profile	Abrir perfil do Steam
+fc_again	Ler de novo
 fleet_role_read	Só ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

@@ -27,7 +27,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `market_catalog` / `steam_cache.db` (2.3.8) | Mercato di Steam: ogni oggetto del mercato di Steam con prezzo e offerte. Aggiorna ripercorre il mercato e non elimina nulla. |
 | `market_history.db` (2.4.4) | Andamenti dei prezzi del mercato: Quanto costava prima ogni oggetto del mercato di Steam, in un file a parte (market_history.db). Aggiornare continua a caricare ciò che manca. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | La tua lista amici e le carte delle persone con cui hai confrontato. |
-| `friend_hours` / `steam_cache.db` (3.1.2) | La tua lista amici e le ore dei tuoi amici nei loro giochi, come Steam le mostra a tutti. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | La tua lista amici e le ore dei tuoi amici nei loro giochi, come Steam le mostra a tutti. I nomi e le ore dei tuoi amici vanno allora da questo PC al telefono, sempre sulla linea cifrata. Il telefono non ne salva nulla. (3.2.1) |
 | `market_watch.json` (2.6.1) | Lista osservati / Avviso di prezzo |
 | `own_games.json` (1.7.2) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |

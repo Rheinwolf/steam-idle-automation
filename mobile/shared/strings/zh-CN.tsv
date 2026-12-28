@@ -743,6 +743,46 @@ pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
 play_plan	玩什么，玩多久
 play_plan_sub	哪些游戏、多少小时、按什么顺序
+fc_title	与好友比较
+fc_view_friends	好友
+fc_view_games	逐个游戏
+fc_load	重新读取
+fc_col_total	总时长
+fc_col_recent	最近 2 周
+fc_col_games	游戏
+fc_col_shared	共同拥有
+fc_col_ahead	与你相比
+fc_col_best	最长时长
+fc_me	你
+fc_state_private	私密
+fc_state_no_hours	隐藏了时长
+fc_line_place	你在 %2$s 人中排第 %1$s。
+fc_line_above	%1$s 领先你 %2$s。
+fc_line_below	%1$s 落后你 %2$s。
+fc_line_two	共同的游戏：%1$s。你时长更多的有 %2$s 个，%3$s 更多的有 %4$s 个。
+fc_reading	正在读取 %1$s / %2$s …
+fc_done	可见时长的好友：%1$s。不可见：%2$s。
+fc_never	尚未读取任何内容。点击“重新读取”开始。
+fc_err_key	这需要你的 Steam Web API 密钥（设置 → 账户）。
+fc_err_closed	Steam 没有提供你的好友列表。列表是否公开，Web API 密钥是否正确？
+fc_why_private	%1$s 没有向所有人公开游戏和时长。只有 %1$s 本人能在 Steam 隐私设置中更改。
+fc_why_no_hours	%s 公开了游戏，但隐藏了时长。
+fc_by_total	全部时长
+fc_by_recent	最近两周
+fc_played	仅双方都玩过的游戏
+fc_search	按名称搜索
+fc_show_ahead	您的更多
+fc_show_behind	好友的更多
+fc_phone_note	电脑从 Steam 读取这些内容，而 Steam 对所有人公开它们。这部手机只负责显示，不会保存任何内容。
+fc_state_new	尚未读取
+fc_state_error	无法读取
+fc_err_limit	Steam 提示：请求过多。请稍后再试。
+fc_err_offline	无法连接 Steam。
+fc_err_unknown	Steam 没有给出可用的答复。
+fc_loading	正在加载好友列表 …
+fc_checked	上次查看：%s
+fc_profile	打开 Steam 个人资料
+fc_again	重新读取
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员

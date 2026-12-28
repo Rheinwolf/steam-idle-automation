@@ -1238,6 +1238,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_control_login", "ph_control_login"),
             switch("remote_control_settings", "ph_control_settings", "ph_control_settings_hint"),
             switch("remote_read_log", "ph_read_log"),
+            choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             switch("remote_patch_show", "ph_patch_show"),

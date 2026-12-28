@@ -522,6 +522,7 @@ steam-idle serve playtime
 | 3.1.8 | Security findings checked and gaps closed | ✅ |
 | 3.1.9 | Fixes for the Playtime plans and the phone apps | ✅ |
 | 3.2.0 | Lost 100 %: finished games that got new achievements | ✅ |
+| 3.2.1 | Compare your playtime with friends on the phone too | ✅ |
 
 ## For developers
 

@@ -1233,6 +1233,45 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
     }
 
+    // v3.2.1: what the page asks for, and what a PC may send
+    func testFriendsAndTheirHours() {
+        XCTAssertEqual(FriendAsk().query(offset: 0, limit: 50, opened: true), "offset=0&limit=50&open=1")
+        XCTAssertEqual(FriendAsk(view: "together", by: "recent", played: false, with: "7", show: "ahead", words: " a&b ").query(offset: 50, limit: 50, opened: false),
+                       "view=together&by=recent&played=0&with=7&show=ahead&q=a%26b&offset=50&limit=50")
+        let rows: [JSON] = [["id": "76561190000000001", "name": "A", "state": "ok", "place": 1, "minutes": 90, "ahead": -30], ["id": "x/../y", "name": "B", "state": "odd"]]
+        let p = FriendPage(["view": "friends", "reading": ["error": "boom", "at": 5, "open": 1, "closed": 1] as JSON, "total": 2, "me": NSNull(), "items": rows])
+        XCTAssertEqual(p.reading.error, "unknown"); XCTAssertNil(p.me); XCTAssertNil(p.friend); XCTAssertEqual(p.people.map(\.state), ["ok", "error"])
+        XCTAssertEqual(p.people.map(\.profile), [URL(string: "https://steamcommunity.com/profiles/76561190000000001"), nil])
+        let none = FriendPage([:]); XCTAssertTrue(none.people.isEmpty && none.games.isEmpty && !none.reading.running)
+        func ids(_ old: [Int], _ got: [Int], _ at: Int, _ total: Int = 99) -> [Int] {
+            func games(_ all: [Int]) -> [FriendGame] { all.map { FriendGame(["appid": $0]) } }
+            return joined(games(old), games(got), offset: at, total: total).map(\.appid)
+        }
+        XCTAssertEqual(ids([1, 2], [3, 4], 2), [1, 2, 3, 4]); XCTAssertEqual(ids([1, 2, 3], [2, 1], 0), [2, 1, 3])
+        XCTAssertEqual(ids([1, 2], [2, 3], 2), [1, 2, 3]); XCTAssertEqual(ids([1, 2, 3], [5], 0, 1), [5])
+        XCTAssertEqual(Route(url: Route.friends.url), .friends); XCTAssertEqual(Route.friend(p.people[0]).url, Route.friends.url)
+        XCTAssertFalse(Me(["id": "a", "role": "admin"]).friends)
+    }
+
+    func testFriendsOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.friends, true); XCTAssertTrue(ping.canFriends && ping.can("friends_load"))
+        let p = try await api.friends(FriendAsk())
+        XCTAssertEqual([p.total, p.people.count, p.counted], [6, 6, 4]); XCTAssertEqual(p.people.map(\.place), [1, 2, 3, 4, 0, 0])
+        XCTAssertGreaterThan(p.above?.ahead ?? 0, 0); XCTAssertLessThan(p.below?.ahead ?? 0, 0); XCTAssertNil(p.people[0].profile)
+        let games = try await api.friends(FriendAsk(view: FriendAsk.games, by: "recent", played: true))
+        XCTAssertFalse(games.games.isEmpty); XCTAssertTrue(games.games.allSatisfy { $0.mine > 0 && $0.bestMinutes > 0 && (1...$0.owners).contains($0.place) })
+        var one = FriendAsk(view: FriendAsk.together, with: "toast")
+        let all = try await api.friends(one)
+        XCTAssertEqual(all.friend?.state, "ok"); XCTAssertEqual(all.common, all.games.count)
+        one.show = "ahead"; let more = try await api.friends(one); XCTAssertEqual(more.total, all.more)
+        one.show = "all"; one.words = " goat "; let goat = try await api.friends(one); XCTAssertEqual(goat.games.map(\.name), ["Goat Accountant"])
+        let hidden = try await api.friends(FriendAsk(view: FriendAsk.together, with: "ghost")), nobody = try await api.friends(FriendAsk(view: FriendAsk.together, with: "x"))
+        XCTAssertEqual(hidden.friend?.state, "private"); XCTAssertNil(nobody.friend)
+        try await api.action("friends_load"); let busy = try await api.friends(FriendAsk()); XCTAssertTrue(busy.reading.running)
+        try await api.action("friends_stop"); let still = try await api.friends(FriendAsk()); XCTAssertFalse(still.reading.running)
+    }
+
     // v3.0.7: the party at a goal
     @MainActor func testPartyAtAGoal() async throws {
         XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)

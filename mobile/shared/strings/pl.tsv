@@ -743,6 +743,46 @@ pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
 play_plan	W co grać i jak długo
 play_plan_sub	Które gry, przez ile godzin i w jakiej kolejności
+fc_title	Porównaj ze znajomymi
+fc_view_friends	Znajomi
+fc_view_games	Gra po grze
+fc_load	Wczytaj ponownie
+fc_col_total	Łączne godziny
+fc_col_recent	Ostatnie 2 tygodnie
+fc_col_games	Gry
+fc_col_shared	Wspólne
+fc_col_ahead	W porównaniu z tobą
+fc_col_best	Najwięcej godzin
+fc_me	Ty
+fc_state_private	prywatny
+fc_state_no_hours	ukrywa godziny
+fc_line_place	Jesteś na miejscu %1$s z %2$s.
+fc_line_above	%1$s wyprzedza cię o %2$s.
+fc_line_below	%1$s jest za tobą o %2$s.
+fc_line_two	Wspólne gry: %1$s. Ty masz więcej godzin w %2$s, %3$s w %4$s.
+fc_reading	Odczytuję %1$s z %2$s …
+fc_done	Znajomi z godzinami: %1$s. Bez: %2$s.
+fc_never	Nic jeszcze nie odczytano. „Wczytaj ponownie” zaczyna odczyt.
+fc_err_key	Do tego potrzebny jest twój klucz Steam Web API (Ustawienia → Konto).
+fc_err_closed	Steam nie udostępnia twojej listy znajomych. Czy jest publiczna, a klucz Web API poprawny?
+fc_why_private	%1$s nie pokazuje gier i godzin wszystkim. Może to zmienić tylko %1$s, w ustawieniach prywatności Steam.
+fc_why_no_hours	%s pokazuje gry, ale ukrywa godziny.
+fc_by_total	wszystkie godziny
+fc_by_recent	ostatnie dwa tygodnie
+fc_played	Tylko gry, w które grały obie osoby
+fc_search	Szukaj po nazwie
+fc_show_ahead	Masz więcej
+fc_show_behind	Znajomy ma więcej
+fc_phone_note	PC odczytuje to ze Steam, a Steam pokazuje to wszystkim. Ten telefon tylko to wyświetla i niczego nie zapisuje.
+fc_state_new	jeszcze nie odczytano
+fc_state_error	nie udało się odczytać
+fc_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
+fc_err_offline	Brak połączenia ze Steam.
+fc_err_unknown	Steam nie dał użytecznej odpowiedzi.
+fc_loading	Wczytywanie listy znajomych …
+fc_checked	Ostatnio sprawdzono: %s
+fc_profile	Otwórz profil Steam
+fc_again	Odczytaj ponownie
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin

@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.1] – 2026-12-29
+
+### Yeni – Oyun süreni telefonda da arkadaşlarınla karşılaştır
+- **Android ve iPhone:** Steam arkadaşlarınla karşılaştırma artık uygulamanın istatistik sayfasından açılıyor: sıran, hemen üstünde ve altında kim olduğu, sırayla herkes ve her oyunun yanında onu en çok oynayan arkadaşın. Tüm saatler ya da son iki hafta, arama ile.
+- **Tek arkadaş:** Bir ada dokun, ikinizde de olan her oyunu yan yana gör: hepsini ya da yalnızca birinizin önde olduklarını. “Yeniden oku”, PC üzerinden Steam'e yeniden sorar.
+- **Adlar senin elinde kalır:** Yalnızca eşleştirilmiş telefonlara ve yalnızca şifreli hat üzerinden gider, telefon hiçbirini kaydetmez. Hangi telefonların görebileceğini PC'de seçersin: hepsi, kontrol edebilenler, yalnızca yönetici telefonları ya da hiçbiri (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Yeni – Kaybedilen %100: yeni başarım alan bitmiş oyunlar

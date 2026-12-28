@@ -4,6 +4,7 @@ import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Perfect
@@ -80,6 +81,24 @@ class DemoTest {
         assertEquals(12, api.voiceHints().size); assertEquals("stop_all", api.voice(t("vo_ex_all"), "de").kind)
         for (action in listOf("steam_login", "push", "relay")) assertFalse(ping.has(action))
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
+    }
+
+    /** v3.2.1: the ranking, the games and one friend, in the same words as a PC. */
+    @Test fun friendsToCompareWith() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.friends); assertTrue(api.ping().has("friends") && api.ping().can("friends_load"))
+        val p = api.friends(FriendAsk())
+        assertEquals(listOf(6, 6, 4), listOf(p.total, p.people.size, p.counted)); assertEquals(listOf(1, 2, 3, 4, 0, 0), p.people.map { it.place })
+        assertTrue(p.above!!.ahead > 0 && p.below!!.ahead < 0); assertEquals(p.me, p.people.single { it.me }); assertNull(p.people.first().profile)
+        val games = api.friends(FriendAsk(FriendAsk.GAMES, "recent", true))
+        assertTrue(games.games.isNotEmpty() && games.games.all { it.mine > 0 && it.bestMinutes > 0 && it.place in 1..it.owners }); assertEquals("recent", games.by)
+        val one = FriendAsk(FriendAsk.TOGETHER, with = "toast"); val all = api.friends(one)
+        assertEquals("ok", all.friend!!.first); assertEquals(all.common, all.games.size)
+        assertEquals(all.more, api.friends(one.copy(show = "ahead")).total); assertEquals(all.less, api.friends(one.copy(show = "behind")).total)
+        assertEquals("private", api.friends(one.copy(with = "ghost")).friend!!.first); assertNull(api.friends(one.copy(with = "nobody")).friend)
+        assertEquals(listOf("Goat Accountant"), api.friends(one.copy(words = " goat ")).games.map { it.name })
+        api.action("friends_load"); assertTrue(api.friends(FriendAsk()).reading.running)
+        api.action("friends_stop"); assertFalse(api.friends(FriendAsk()).reading.running)
     }
 
     /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */

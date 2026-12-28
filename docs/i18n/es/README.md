@@ -512,6 +512,7 @@ steam-idle serve playtime
 | 3.1.8 | Avisos de seguridad revisados y fallos corregidos | ✅ |
 | 3.1.9 | Correcciones para los planes de tiempo de juego y las apps móviles | ✅ |
 | 3.2.0 | 100 % perdidos: juegos terminados que recibieron logros nuevos | ✅ |
+| 3.2.1 | Compara tu tiempo de juego con amigos también en el móvil | ✅ |
 
 ## Comunidad
 

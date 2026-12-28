@@ -194,6 +194,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton Enregistrer :** les réglages qui reconstruisent la liste en cours (minutes par jeu, objectif, ordre, exclusions et autres) attendent maintenant que vous appuyiez sur « Enregistrer ». L'enregistrement arrête tous les jeux en cours et recommence avec les nouveaux réglages. Le temps déjà passé compte.
 - **Android et iPhone :** les mêmes réglages y ont le même bouton. Plusieurs modifications partent ensemble vers le PC.
 
+## Comparer aussi son temps de jeu avec ses amis sur le téléphone (3.2.1)
+
+- **Android et iPhone :** la comparaison avec vos amis Steam s'ouvre maintenant depuis la page des statistiques de l'app : votre place, qui est juste au-dessus et juste en dessous, tout le monde dans l'ordre, et chaque jeu à côté de l'ami qui y a le plus joué. Toutes les heures ou les deux dernières semaines, avec une recherche.
+- **Un ami :** touchez un nom pour voir côte à côte chaque jeu que vous avez tous les deux, tous ou seulement ceux où l'un de vous est devant. « Relire » interroge de nouveau Steam, par le PC.
+- **Les noms restent entre vos mains :** ils ne vont qu'aux téléphones associés et uniquement par la ligne chiffrée, et le téléphone n'en enregistre rien. Le PC décide quels téléphones peuvent les voir : tous, ceux qui peuvent commander, seulement les téléphones admin ou aucun (`remote_friends`).
+
 ## Le temps de jeu se compose de blocs, sur sa propre page (3.1.7)
 
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.

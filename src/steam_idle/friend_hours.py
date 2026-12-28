@@ -2,7 +2,8 @@
 
 Everything comes from Steam's official Web API with the key the app already has, and only what Steam shows to
 everybody: a closed profile is listed as private, never guessed at. Nothing is sent anywhere else. What was read
-lies in the cache database on this computer; the phone, the AI interface and the log get no names.
+lies in the cache database on this computer; the AI interface and the log get no names, the paired phones only what
+``remote_friends`` allows (v3.2.1).
 
 The own hours are read with the same question as those of the friends, so that all are measured with the same
 rule. What the running games have added since then comes on top (:func:`with_live`).
@@ -459,3 +460,33 @@ class Desk:
             book.names, shelf = answer[1], replace(shelf, state=OK)
         book.shelves[f.id] = shelf
         return True
+
+
+class Seat:
+    """One desk for the window and the phones (v3.2.1); another account gets a new one. Any thread."""
+
+    def __init__(self, settings: Callable[[], Any], live: Callable[[], Iterable[Any]], path: Callable[[], Path]) -> None:
+        self._settings, self._live, self._path = settings, live, path
+        self._lock = threading.Lock()
+        self.desk: Optional[Desk] = None
+
+    def get(self) -> Optional[Desk]:
+        """``None`` = no account is known."""
+        steam_id = str(getattr(self._settings(), "steam_id", "") or "").strip()
+        with self._lock:
+            if self.desk is not None and self.desk.me != steam_id:
+                self.desk.stop()
+                self.desk = None
+            if self.desk is None and steam_id:
+                self.desk = Desk(self._path(), steam_id, self._settings, self._live)
+            return self.desk
+
+    def stop(self) -> None:
+        desk = self.desk
+        if desk is not None:
+            desk.stop()
+
+    @property
+    def running(self) -> bool:
+        desk = self.desk
+        return desk is not None and desk.running
