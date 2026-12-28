@@ -3,12 +3,18 @@
 
 export const DEFAULTS = Object.freeze({
   store: true, community: true, lists: true,
-  progress: true, achievements: true, button: true, free: true,
+  progress: true, achievements: true, button: true, free: true, price: true, priceOwned: false, priceNear: 5,
   place: "page", signs: "all", hideDone: false, confirmStop: false, refresh: 15, badge: "running",
 });
 
 const CHOICES = { place: ["page", "right", "left"], signs: ["all", "open", "running"], badge: ["running", "open", "off"] };
 export const REFRESH = { min: 5, max: 600 };
+export const NEAR = { min: 0, max: 100 };
+
+const whole = (value, { min, max }, best) => {
+  const number = Math.round(Number(value ?? best));
+  return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : best;
+};
 
 /** Whatever was stored, as complete settings that make sense. */
 export function cleanSettings(raw) {
@@ -18,8 +24,8 @@ export function cleanSettings(raw) {
     if (typeof best === "boolean" && typeof value === "boolean") out[key] = value;
     else if (CHOICES[key]?.includes(value)) out[key] = value;
   }
-  const seconds = Math.round(Number(raw?.refresh ?? DEFAULTS.refresh));
-  out.refresh = Number.isFinite(seconds) ? Math.min(REFRESH.max, Math.max(REFRESH.min, seconds)) : DEFAULTS.refresh;
+  out.refresh = whole(raw?.refresh, REFRESH, DEFAULTS.refresh);
+  out.priceNear = whole(raw?.priceNear, NEAR, DEFAULTS.priceNear);
   return out;
 }
 

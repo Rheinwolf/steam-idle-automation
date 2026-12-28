@@ -25,10 +25,10 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
-from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
+from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
@@ -1549,6 +1549,10 @@ class Engine(BoomMixin, RankMixin):
                 self.log(f"{self.t('remote_port_busy', port=s.ai_port)} ({exc})", LVL_WARN)
         self._sync_browser(bridge)
 
+    @staticmethod
+    def _price_log(text: str) -> None:
+        dlog_debug("browser", text)
+
     def _sync_browser(self, bridge) -> None:
         """v2.7.8: the door for the browser extension."""
         s = self.settings
@@ -1561,7 +1565,8 @@ class Engine(BoomMixin, RankMixin):
             self._store(browser_key=browser_link.generate_key())
             self._sync_secrets()
         door = browser_link.BrowserServer(bridge, version=__version__, language=lambda: self.t.language,
-                                          control_allowed=lambda: bool(self.settings.browser_control))
+                                          control_allowed=lambda: bool(self.settings.browser_control),
+                                          prices=price_lookup.PriceLookup(lambda: self.settings, lambda: cfg.CACHE_DIR, log=self._price_log))
         door.max_failures, door.lockout_seconds = int(s.browser_lock_tries), float(s.browser_lock_seconds)
         try:
             door.start(int(s.browser_port), s.browser_key)

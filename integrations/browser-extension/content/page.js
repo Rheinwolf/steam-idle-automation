@@ -18,6 +18,8 @@
   let known = new Map();          // AppID -> what the program said, null = it does not know the game
   let timer = 0;
   let sleeping = false;
+  let price = null;               // what the game of this store page costs and cost at best
+  let priceAt = 0;                // when that was asked, 0 = not yet
 
   /** Null = the extension was reloaded or removed: this copy of the script is an orphan and stays quiet. */
   async function send(message) {
@@ -44,6 +46,8 @@
     b { color: #fff; font-weight: 600; } span { white-space: nowrap; } p { margin: 0; flex: 1 1 100%; color: #e8b04b; } p:empty { display: none; }
     .bar { flex: 1 1 120px; height: 6px; min-width: 80px; border-radius: 3px; background: #0b1118; overflow: hidden; }
     .bar i { display: block; height: 100%; background: #a4d007; border-radius: 3px; }
+    .price { display: flex; flex-wrap: wrap; gap: 4px 18px; } .price.below { flex: 1 1 100%; } .price span { white-space: normal; } .price .low { color: #a4d007; }
+    section[data-price="low"] { border-color: #a4d007; }
     button { margin-inline-start: auto; padding: 6px 16px; border: 0; border-radius: 3px; background: #5c7e10; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
     button:hover { background: #75a013; } button.stop { background: #3d5a75; } button.stop:hover { background: #4e7192; }
     button:disabled { opacity: .55; cursor: default; } button:focus-visible { outline: 2px solid #66c0f4; outline-offset: 2px; }`;
@@ -78,11 +82,51 @@
   const STATES = { running: "running", queued: "waiting", done: "done", excluded: "excluded" };
   const FREE = { waiting: "free_wait", claiming: "free_wait", claimed: "free_done" };
 
+  const money = (value) => new Intl.NumberFormat(api.i18n.getUILanguage(), { style: "currency", currency: price.currency }).format(value);
+  /** \u2068 instead of \u2066: an Arabic date brings its own direction marks, forcing it left to right would jumble it. */
+  const day = (seconds) => `\u2068${new Intl.DateTimeFormat(api.i18n.getUILanguage(), { dateStyle: "medium" }).format(1000 * seconds)}\u2069`;
+  /** Only against the lowest price Steam ever asked. What this program has merely seen so far proves nothing. */
+  const isLow = () => price.lowest_kind === "ever" && price.current <= price.lowest * (1 + settings.priceNear / 100) + 0.001;
+
+  function priceRow() {
+    const row = make("div", undefined, "price");
+    const line = (label, value, more, className) => {
+      const part = make("span", `${label}: `);
+      part.append(make("b", `\u2066${value}\u2069`, className), more ? ` (${more})` : "");
+      row.append(part);
+      return part;
+    };
+    line(t("price"), money(price.current), price.cut > 0 ? `\u2066−${number(price.cut, 0)} %\u2069` : "", isLow() ? "low" : "");
+    if (price.lowest_kind === "ever") {
+      line(t("low_ever"), money(price.lowest), price.lowest_at ? day(price.lowest_at) : "").title = "IsThereAnyDeal";
+      const above = price.current - price.lowest;
+      row.append(above < 0.005 ? make("b", t("low_now"), "low") : make("span", t("above", `\u2066${money(above)}\u2069`)));
+    } else if (price.lowest_kind === "seen") {
+      line(t("low_seen", day(price.since)), money(price.lowest));
+    }
+    return row;
+  }
+
+  /** Once per page, and again when it has been open for long. */
+  async function askPrice() {
+    if (!store || !appid || !settings?.store || !settings.price) { price = null; priceAt = 0; return; }
+    if (known.get(appid)?.owned && !settings.priceOwned) return;
+    if (priceAt && Date.now() - priceAt < 30 * 60_000) return;
+    priceAt = Date.now();
+    const answer = await send({ type: "price", appid });
+    if (!answer) return;
+    price = answer.ok ? answer.price ?? null : null;
+    if (["offline", "not_linked", "key", "locked"].includes(answer.error)) priceAt = 0;
+    drawBox(last);
+  }
+
   function drawBox(answer) {
     const wanted = store ? settings.store : settings.community;
     const game = known.get(appid);
     const free = settings.free && game && !game.owned ? FREE[game.free] : "";
-    const quiet = !wanted || (answer.ok ? !game || (!game.owned && !free) || (settings.hideDone && game.state === "done") : answer.error === "not_linked");
+    const about = Boolean(game && (game.owned || free) && !(settings.hideDone && game.state === "done"));
+    const priced = Boolean(price && settings.price && (!game?.owned || settings.priceOwned));
+    const quiet = !wanted || (answer.ok ? !about && !priced : answer.error === "not_linked");
     if (quiet) {
       if (box) box.host.hidden = true;
       return;
@@ -91,7 +135,7 @@
     box.host.hidden = false;
     putBox();
     if (Date.now() > box.sure) box.sure = 0;
-    const look = JSON.stringify([game, box.note, Boolean(box.sure), box.busy, answer.ok, answer.error, answer.control, settings]);
+    const look = JSON.stringify([game, box.note, Boolean(box.sure), box.busy, answer.ok, answer.error, answer.control, settings, price]);
     if (look === box.drawn) return;         // nothing new: leave the button alone, somebody may be about to press it
     box.drawn = look;
 
@@ -103,8 +147,8 @@
     parts.push(logo);
     let note = box.note;
     if (!answer.ok) note ||= errorText(answer.error);
-    if (answer.ok && free) parts.push(make("b", t(free)));
-    if (answer.ok && game?.owned) {
+    if (answer.ok && about && free) parts.push(make("b", t(free)));
+    if (answer.ok && about && game.owned) {
       parts.push(make("b", t(STATES[game.state] ?? "waiting")));
       const line = (label, value) => {
         const row = make("span", `${label}: `);
@@ -130,9 +174,14 @@
         parts.push(button);
       }
     }
+    if (answer.ok && priced) {
+      parts.push(priceRow());
+      if (about) parts.at(-1).classList.add("below");
+    }
     parts.push(make("p", note));
     parts.at(-1).setAttribute("role", "status");
     box.section.dataset.state = answer.ok ? game?.state ?? "" : "";
+    box.section.dataset.price = answer.ok && priced && isLow() ? "low" : "";
     box.section.replaceChildren(...parts);
   }
 
@@ -238,6 +287,7 @@
       }
       if (!last.ok) known = new Map();
       if (appid) drawBox(last);
+      if (last.ok) askPrice();
       await drawSigns();
     } finally {
       looking = false;

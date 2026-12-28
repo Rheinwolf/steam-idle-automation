@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.2.3] – 2026-12-29
+
+### Added – Browser extension: price and lowest price on store pages
+- **Price and lowest price:** on the store page of a game you do not own yet, the box shows today's price, the lowest price ever with its day, and how far apart they are. At the lowest price it turns green. This needs your own free IsThereAnyDeal key in the program's price settings.
+- **Without a key:** the box shows the lowest price the program has seen itself, and since when it has been watching. It does not claim that this was the lowest ever.
+- **Adjustable:** switch it off in the program or in the extension, show it for games you own as well, and choose how close to the lowest price the box turns green.
+- **Currencies:** prices in zloty, francs, Canadian dollars and many more are now recognised as such instead of being taken for euros or US dollars.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Fixed – Playtime plans no longer get stuck

@@ -210,6 +210,9 @@ Para tudo o mais que aceite um webhook, como n8n, Node-RED, Slack, Mattermost ou
 
 - **Uma caixa na página do jogo:** na loja, na comunidade e nas cartas você vê horas, meta, conquistas e se o jogo está em execução. Um clique inicia ou para. Se ele está na sua lista grátis, a caixa também diz.
 - **Pequenas marcas nas imagens:** na busca, nas listas e na página inicial, cada jogo da sua biblioteca traz suas horas. ▶ = em execução, ✓ = meta alcançada.
+- **Preço e menor preço (3.2.3):** na página da loja de um jogo que você ainda não tem, a caixa mostra o preço de hoje, o menor de todos os tempos com a data e a diferença. No menor preço ela fica verde. Para isso é preciso a sua própria chave gratuita do IsThereAnyDeal nas configurações de preços do programa.
+- **Sem chave:** a caixa mostra o menor preço que o próprio programa já viu e desde quando ele observa. Ela não afirma que é o menor de todos os tempos.
+- **Ajustável:** desligue no programa ou na extensão, mostre também nos seus jogos e escolha a que distância do menor preço a caixa fica verde.
 - **O ícone no navegador:** mostra quantos jogos estão em execução. Um clique mostra quais são, para um só e inicia ou para o tempo de jogo.
 - **Como conseguir:** Configurações → Extensão do navegador → “Configurar a extensão” mostra os três passos. Funciona no Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Ela ainda não está nas lojas dos navegadores, então você a carrega de uma pasta; depois de uma atualização do programa ela se renova sozinha. O Firefox a esquece ao fechar.
 - **Privada:** só fala com o programa no mesmo PC, com chave própria. Não vê senhas nem seu login da Steam e não pode desbloquear conquistas. Se quiser, ela só olha.

@@ -28,10 +28,12 @@ import io
 import json
 import math
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
@@ -97,6 +99,10 @@ class StorePrice:
     lowest: Optional[int] = None
     currency: str = "EUR"
     fetched: float = 0.0
+    lowest_at: float = 0.0          # v3.2.3: when the lowest price was asked, 0 = unknown
+    seen: Optional[int] = None      # v3.2.3: the lowest price this program has met itself …
+    seen_at: float = 0.0            # … when that was …
+    seen_since: float = 0.0         # … and since when it has been watching
 
 
 # -- target math ----------------------------------------------------------------
@@ -204,17 +210,32 @@ def load_cache(path: Path, appids: Optional[Iterable[int]] = None) -> dict[int, 
             out[int(key)] = StorePrice(
                 final=_int_or_none(v.get("final")), regular=_int_or_none(v.get("regular")),
                 free=bool(v.get("free", False)), lowest=_int_or_none(v.get("lowest")),
-                currency=str(v.get("currency") or "EUR"), fetched=float(v.get("t", 0) or 0))
+                currency=str(v.get("currency") or "EUR"), fetched=float(v.get("t", 0) or 0),
+                lowest_at=float(v.get("lt", 0) or 0), seen=_int_or_none(v.get("seen")),
+                seen_at=float(v.get("st", 0) or 0), seen_since=float(v.get("since", 0) or 0))
         except (TypeError, ValueError):
             continue
     return out
 
 
+def _entry(p: StorePrice) -> dict[str, Any]:
+    out: dict[str, Any] = {"final": p.final, "regular": p.regular, "free": p.free,
+                           "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
+    if p.lowest_at:
+        out["lt"] = round(p.lowest_at)
+    if p.seen is not None:
+        out.update(seen=p.seen, st=round(p.seen_at), since=round(p.seen_since))
+    return out
+
+
+def save_one(path: Path, appid: int, price: StorePrice) -> None:
+    """v3.2.3: one price, without touching the other 160,000."""
+    if not cache_store.save_entries(path, "apps", {str(appid): _entry(price)}):
+        save_cache(path, {**load_cache(path), appid: price})       # the document is still small
+
+
 def save_cache(path: Path, cache: Mapping[int, StorePrice]) -> None:
-    apps = {}
-    for appid, p in sorted(cache.items()):
-        apps[str(appid)] = {"final": p.final, "regular": p.regular, "free": p.free,
-                            "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
+    apps = {str(appid): _entry(p) for appid, p in sorted(cache.items())}
     cache_store.save(path, {"version": 1, "apps": apps})   # v1.3.1: steam_cache.db (creates the folder)
 
 
@@ -316,7 +337,39 @@ def _get_json(url: str, opener: Callable[..., Any], data: Optional[bytes] = None
         return json.loads(resp.read().decode("utf-8"))
 
 
-def parse_store_item(item: Mapping[str, Any], now: float) -> Optional[tuple[int, StorePrice]]:
+# How Steam writes prices, the longer signs first: "CDN$ 25.99" is not a US dollar.
+_SIGNS = (("CDN$", "CAD"), ("Mex$", "MXN"), ("COL$", "COP"), ("CLP$", "CLP"), ("NT$", "TWD"), ("HK$", "HKD"), ("NZ$", "NZD"),
+          ("A$", "AUD"), ("S$", "SGD"), ("R$", "BRL"), ("$U", "UYU"), ("$", "USD"), ("€", "EUR"), ("£", "GBP"), ("CHF", "CHF"),
+          ("zł", "PLN"), ("руб", "RUB"), ("₽", "RUB"), ("₴", "UAH"), ("₩", "KRW"), ("₹", "INR"), ("₸", "KZT"), ("₪", "ILS"),
+          ("₫", "VND"), ("฿", "THB"), ("₱", "PHP"), ("₡", "CRC"), ("S/.", "PEN"), ("RM", "MYR"), ("Rp", "IDR"), ("kr", "NOK"),
+          ("SR", "SAR"), ("AED", "AED"), ("KD", "KWD"), ("QR", "QAR"))
+
+
+def currency_of(formatted: str, country: str = "") -> str:
+    """The currency of a price as Steam writes it: ``"71,99zł"`` -> ``"PLN"``."""
+    if "¥" in formatted:
+        return "CNY" if country.upper() == "CN" else "JPY"
+    if re.match(r"R\s?\d", formatted):
+        return "ZAR"
+    return next((code for sign, code in _SIGNS if sign in formatted), "EUR")
+
+
+def note_seen(price: StorePrice, old: Optional[StorePrice]) -> None:
+    """Carries on what is known beyond today's price, and remembers the lowest one met so far."""
+    if old is not None and old.currency == price.currency:
+        price.lowest, price.lowest_at = old.lowest, old.lowest_at
+        price.seen, price.seen_at, price.seen_since = old.seen, old.seen_at, old.seen_since
+    elif old is not None and price.final is None:       # not for sale at the moment: nothing to compare the currency with
+        price.currency = old.currency
+        price.lowest, price.lowest_at = old.lowest, old.lowest_at
+        price.seen, price.seen_at, price.seen_since = old.seen, old.seen_at, old.seen_since
+    if price.final and not price.free:
+        price.seen_since = price.seen_since or price.fetched
+        if price.seen is None or price.final < price.seen:
+            price.seen, price.seen_at = price.final, price.fetched
+
+
+def parse_store_item(item: Mapping[str, Any], now: float, country: str = "") -> Optional[tuple[int, StorePrice]]:
     appid = item.get("appid") or item.get("id")
     try:
         appid = int(appid)
@@ -329,12 +382,7 @@ def parse_store_item(item: Mapping[str, Any], now: float) -> Optional[tuple[int,
     best = item.get("best_purchase_option") or {}
     final = _int_or_none(best.get("final_price_in_cents"))
     regular = _int_or_none(best.get("original_price_in_cents")) or final
-    currency = "EUR"
-    formatted = str(best.get("formatted_final_price") or "")
-    if "$" in formatted:
-        currency = "USD"
-    elif "£" in formatted:
-        currency = "GBP"
+    currency = currency_of(str(best.get("formatted_final_price") or ""), country)
     return appid, StorePrice(final=final, regular=regular, free=False, currency=currency, fetched=now)
 
 
@@ -358,16 +406,43 @@ def fetch_store_prices(appids: list[int], country: str = "DE",
                 log(f"[price] store prices failed: {exc}")
             continue
         for item in (data.get("response", {}) or {}).get("store_items", []) or []:
-            parsed = parse_store_item(item, now)
+            parsed = parse_store_item(item, now, country)
             if parsed:
                 out[parsed[0]] = parsed[1]
     return out
 
 
+@dataclass
+class Low:
+    """The lowest price Steam ever asked, in cents."""
+
+    cents: int
+    at: float = 0.0             # 0 = the day is not known
+    currency: str = ""
+
+
+def _moment(text: object) -> float:
+    try:
+        return datetime.fromisoformat(str(text).replace("Z", "+00:00")).timestamp()
+    except (ValueError, OSError, OverflowError):
+        return 0.0
+
+
+def _low_of(entry: Mapping[str, Any]) -> Optional[Low]:
+    price = entry.get("price") or {}
+    cents = _int_or_none(price.get("amountInt"))
+    if cents is None:
+        return None
+    currency = str(price.get("currency") or "")
+    if isinstance(price.get("amount"), (int, float)):
+        cents = round(price["amount"] * 100)        # Steam counts in hundredths even where there are none (yen)
+    return Low(cents, _moment(entry.get("timestamp")), currency)
+
+
 def fetch_lowest_prices(appids: list[int], key: str, country: str = "DE",
                         opener: Callable[..., Any] = urllib.request.urlopen,
-                        log: Optional[Callable[[str], None]] = None) -> dict[int, int]:
-    """Lowest Steam price ever (cents) from IsThereAnyDeal; needs the user's API key."""
+                        log: Optional[Callable[[str], None]] = None) -> dict[int, Low]:
+    """Lowest Steam price ever from IsThereAnyDeal; needs the user's API key."""
     key = (key or "").strip()
     if not key or not appids:
         return {}
@@ -389,7 +464,7 @@ def fetch_lowest_prices(appids: list[int], key: str, country: str = "DE",
                     ids[str(gid)] = int(str(shop_id)[4:])
                 except ValueError:
                     pass
-    out: dict[int, int] = {}
+    out: dict[int, Low] = {}
     gids = list(ids)
     q2 = urllib.parse.urlencode({"key": key, "country": (country or "DE").upper(), "shops": ITAD_STEAM_SHOP})
     for start in range(0, len(gids), ITAD_BATCH):
@@ -406,10 +481,18 @@ def fetch_lowest_prices(appids: list[int], key: str, country: str = "DE",
                 continue
             for low in entry.get("lows") or []:
                 if (low.get("shop") or {}).get("id") == ITAD_STEAM_SHOP:
-                    cents = _int_or_none((low.get("price") or {}).get("amountInt"))
-                    if cents is not None:
-                        out[appid] = cents
+                    found = _low_of(low)
+                    if found is not None:
+                        out[appid] = found
     return out
+
+
+def note_low(price: StorePrice, low: Low) -> bool:
+    """False = another currency than the store's: the two cannot be compared."""
+    if low.currency and price.final is not None and low.currency != price.currency:
+        return False
+    price.lowest, price.lowest_at = low.cents, low.at
+    return True
 
 
 def refresh_prices(appids: Iterable[int], data_dir: Path, *, source: str, country: str = "DE",
@@ -426,16 +509,14 @@ def refresh_prices(appids: Iterable[int], data_dir: Path, *, source: str, countr
     if stale and normalize_source(source) != SOURCE_OWN:
         fresh = fetch_store_prices(stale, country, opener=opener, log=log)
         for appid, price in fresh.items():
-            old = cache.get(appid)
-            if old is not None and old.lowest is not None:
-                price.lowest = old.lowest
+            note_seen(price, cache.get(appid))
             cache[appid] = price
         changed = bool(fresh)
     if normalize_source(source) == SOURCE_LOWEST and itad_key.strip():
         need_low = [a for a in wanted if a in cache and not cache[a].free and (cache[a].lowest is None or a in stale)]
         lows = fetch_lowest_prices(need_low, itad_key, country, opener=opener, log=log)
-        for appid, cents in lows.items():
-            cache[appid].lowest = cents
+        for appid, low in lows.items():
+            note_low(cache[appid], low)
         changed = changed or bool(lows)
     if changed:
         try:

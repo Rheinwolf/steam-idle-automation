@@ -210,6 +210,9 @@ Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Matterm
 
 - **Een vak op de gamepagina:** in de winkel, in de community en bij de ruilkaarten zie je uren, doel, prestaties en of de game actief is. Eén klik start of stopt hem. Staat hij op je gratis lijst, dan zegt het vak dat ook.
 - **Kleine tekens op de plaatjes:** bij het zoeken, in lijsten en op de startpagina draagt elke game uit je bibliotheek zijn uren. ▶ = actief, ✓ = doel bereikt.
+- **Prijs en laagste prijs (3.2.3):** op de winkelpagina van een game die je nog niet hebt, toont het kader de prijs van vandaag, de laagste prijs ooit met de datum en het verschil. Bij de laagste prijs wordt het groen. Daarvoor heb je je eigen gratis IsThereAnyDeal-sleutel nodig in de prijsinstellingen van het programma.
+- **Zonder sleutel:** het kader toont de laagste prijs die het programma zelf heeft gezien en sinds wanneer het kijkt. Het beweert niet dat dit de laagste ooit was.
+- **Instelbaar:** zet het uit in het programma of in de extensie, toon het ook bij games die je bezit en kies hoe dicht bij de laagste prijs het kader groen wordt.
 - **Het pictogram in de browser:** het toont hoeveel games actief zijn. Met een klik zie je ze, stop je er één en start of stop je de speeltijd.
 - **Zo krijg je hem:** Instellingen → Browserextensie → “Extensie instellen” toont de drie stappen. Hij werkt in Chrome, Edge, Brave, Opera, Vivaldi en Firefox. Hij staat nog niet in de winkels van de browsers, dus je laadt hem uit een map; na een update van het programma vernieuwt hij zichzelf. Firefox vergeet hem bij het sluiten.
 - **Privé:** hij praat alleen met het programma op dezelfde pc, met een eigen sleutel. Hij ziet geen wachtwoorden en niet je Steam-aanmelding, en kan geen prestaties ontgrendelen. Als je wilt, mag hij alleen kijken.

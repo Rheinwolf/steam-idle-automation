@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.3] – 2026-12-29
+
+### Toegevoegd – Browserextensie: prijs en laagste prijs op winkelpagina's
+- **Prijs en laagste prijs:** op de winkelpagina van een game die je nog niet hebt, toont het kader de prijs van vandaag, de laagste prijs ooit met de datum en het verschil. Bij de laagste prijs wordt het groen. Daarvoor heb je je eigen gratis IsThereAnyDeal-sleutel nodig in de prijsinstellingen van het programma.
+- **Zonder sleutel:** het kader toont de laagste prijs die het programma zelf heeft gezien en sinds wanneer het kijkt. Het beweert niet dat dit de laagste ooit was.
+- **Instelbaar:** zet het uit in het programma of in de extensie, toon het ook bij games die je bezit en kies hoe dicht bij de laagste prijs het kader groen wordt.
+- **Valuta:** prijzen in zloty, frank, Canadese dollar en vele andere worden nu herkend en niet meer voor euro's of Amerikaanse dollars aangezien.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Opgelost – Speeltijdplannen blijven niet meer hangen

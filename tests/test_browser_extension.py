@@ -115,6 +115,7 @@ assert.deepEqual(cleanSettings(undefined), DEFAULTS);
 assert.deepEqual(cleanSettings({ store: "yes", place: "moon", refresh: 1, badge: "off", extra: 1 }), { ...DEFAULTS, refresh: 5, badge: "off" });
 assert.equal(cleanSettings({ refresh: NaN }).refresh, 15);
 assert.equal(cleanSettings({ refresh: 99999 }).refresh, 600);
+assert.deepEqual([-1, 7.4, 500, "x", null].map((n) => cleanSettings({ priceNear: n }).priceNear), [0, 7, 100, 5, 5]);
 assert.ok(isNewer("5.1.10", "2.8.1") && isNewer("6.0.0", "5.9.9"));
 for (const [a, b] of [["2.7.8", "2.7.8"], ["2.7.7", "2.7.8"], ["", "2.7.8"], [undefined, "2.7.8"], ["5.2", "2.7.8"]]) assert.ok(!isNewer(a, b), a);
 const status = { active: [{}, {}], playtime: { total: 12345, done: 45 } };

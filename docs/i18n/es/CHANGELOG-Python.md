@@ -4,6 +4,15 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.3] – 2026-12-29
+
+### Añadido – Extensión del navegador: precio y precio más bajo en la tienda
+- **Precio y precio más bajo:** en la página de la tienda de un juego que aún no tienes, el recuadro muestra el precio de hoy, el más bajo de la historia con su fecha y la diferencia. En el precio más bajo se pone verde. Para ello necesitas tu propia clave gratuita de IsThereAnyDeal en los ajustes de precios del programa.
+- **Sin clave:** el recuadro muestra el precio más bajo que ha visto el propio programa y desde cuándo lo observa. No afirma que sea el más bajo de la historia.
+- **Ajustable:** desactívalo en el programa o en la extensión, muéstralo también en tus juegos y elige a qué distancia del precio más bajo se pone verde.
+- **Monedas:** los precios en eslotis, francos, dólares canadienses y muchas más se reconocen ahora bien, en lugar de tomarse por euros o dólares estadounidenses.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Corregido – Los planes de tiempo de juego ya no se atascan

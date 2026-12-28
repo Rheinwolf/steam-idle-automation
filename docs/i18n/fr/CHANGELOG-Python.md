@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.3] – 2026-12-29
+
+### Ajouté – Extension de navigateur : prix et prix le plus bas dans le magasin
+- **Prix et prix le plus bas :** sur la page du magasin d'un jeu que vous n'avez pas encore, l'encadré montre le prix du jour, le prix le plus bas de tous les temps avec sa date et l'écart entre les deux. Au prix le plus bas, il devient vert. Il faut pour cela votre propre clé gratuite IsThereAnyDeal dans les paramètres de prix du programme.
+- **Sans clé :** l'encadré montre le prix le plus bas que le programme a vu lui-même, et depuis quand il regarde. Il ne prétend pas que c'est le plus bas de tous les temps.
+- **Réglable :** désactivez-le dans le programme ou dans l'extension, affichez-le aussi pour vos propres jeux et choisissez à quelle distance du prix le plus bas l'encadré devient vert.
+- **Devises :** les prix en zlotys, francs, dollars canadiens et bien d'autres sont maintenant reconnus au lieu d'être pris pour des euros ou des dollars américains.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Corrigé – Les plans de temps de jeu ne restent plus bloqués

@@ -524,6 +524,7 @@ steam-idle serve playtime
 | 3.2.0 | Lost 100 %: finished games that got new achievements | ✅ |
 | 3.2.1 | Compare your playtime with friends on the phone too | ✅ |
 | 3.2.2 | Hide single games in every list | ✅ |
+| 3.2.3 | Browser extension: price and lowest price on store pages | ✅ |
 
 ## For developers
 

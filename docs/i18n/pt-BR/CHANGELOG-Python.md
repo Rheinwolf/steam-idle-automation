@@ -4,6 +4,15 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.3] – 2026-12-29
+
+### Adicionado – Extensão do navegador: preço e menor preço na loja
+- **Preço e menor preço:** na página da loja de um jogo que você ainda não tem, a caixa mostra o preço de hoje, o menor de todos os tempos com a data e a diferença. No menor preço ela fica verde. Para isso é preciso a sua própria chave gratuita do IsThereAnyDeal nas configurações de preços do programa.
+- **Sem chave:** a caixa mostra o menor preço que o próprio programa já viu e desde quando ele observa. Ela não afirma que é o menor de todos os tempos.
+- **Ajustável:** desligue no programa ou na extensão, mostre também nos seus jogos e escolha a que distância do menor preço a caixa fica verde.
+- **Moedas:** preços em zloty, franco, dólar canadense e muitas outras agora são reconhecidos, em vez de serem tomados por euro ou dólar americano.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Corrigido – Os planos de tempo de jogo não travam mais

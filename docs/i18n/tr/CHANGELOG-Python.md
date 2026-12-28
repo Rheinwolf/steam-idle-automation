@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.3] – 2026-12-29
+
+### Eklendi – Tarayıcı uzantısı: mağaza sayfalarında fiyat ve en düşük fiyat
+- **Fiyat ve en düşük fiyat:** henüz sahip olmadığınız bir oyunun mağaza sayfasında kutu bugünkü fiyatı, tüm zamanların en düşük fiyatını tarihiyle ve aradaki farkı gösterir. En düşük fiyatta yeşile döner. Bunun için programın fiyat ayarlarında kendi ücretsiz IsThereAnyDeal anahtarınız gerekir.
+- **Anahtarsız:** kutu, programın kendi gördüğü en düşük fiyatı ve ne zamandan beri izlediğini gösterir. Bunun tüm zamanların en düşüğü olduğunu iddia etmez.
+- **Ayarlanabilir:** programda veya uzantıda kapatın, sahip olduğunuz oyunlarda da gösterin ve en düşük fiyata ne kadar yakınken yeşile döneceğini seçin.
+- **Para birimleri:** zloti, frank, Kanada doları ve daha birçok para birimi artık doğru tanınır; avro veya ABD doları sanılmaz.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Düzeltildi – Oynama süresi planları artık takılmıyor

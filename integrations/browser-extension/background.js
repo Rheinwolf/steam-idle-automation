@@ -85,12 +85,16 @@ async function act(body) {
 
 const appids = (list) => (Array.isArray(list) ? list.filter((n) => Number.isSafeInteger(n) && n > 0).slice(0, 300) : []);
 
-/** Scripts on Steam's pages may ask about games and start or stop one. Nothing else. */
+/** Scripts on Steam's pages may ask about games and the price of one, and start or stop one. Nothing else. */
 async function fromPage(message) {
   if (message.type === "games") {
     const settings = await readSettings();
     const list = appids(message.appids);
     return { ...(list.length ? await ask("games", { appids: list }) : { ok: true, games: {} }), settings };
+  }
+  if (message.type === "price") {
+    const [appid] = appids([message.appid]);
+    return appid && (await readSettings()).price ? ask("price", { appid }) : { ok: true, price: null };
   }
   if (message.type === "game" && ["game_start", "game_stop"].includes(message.action)) {
     const [appid] = appids([message.appid]);

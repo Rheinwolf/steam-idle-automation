@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.3] – 2026-12-29
+
+### Dodano – Rozszerzenie przeglądarki: cena i najniższa cena w sklepie
+- **Cena i najniższa cena:** na stronie sklepu gry, której jeszcze nie masz, ramka pokazuje dzisiejszą cenę, najniższą cenę w historii z datą i różnicę między nimi. Przy najniższej cenie robi się zielona. Potrzebny jest do tego twój własny darmowy klucz IsThereAnyDeal w ustawieniach cen programu.
+- **Bez klucza:** ramka pokazuje najniższą cenę, jaką widział sam program, i od kiedy ją śledzi. Nie twierdzi, że to najniższa w historii.
+- **Do ustawienia:** wyłącz to w programie lub w rozszerzeniu, pokazuj też przy własnych grach i wybierz, jak blisko najniższej ceny ramka ma być zielona.
+- **Waluty:** ceny w złotych, frankach, dolarach kanadyjskich i wielu innych są teraz rozpoznawane, a nie brane za euro lub dolary amerykańskie.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Naprawiono – Plany czasu gry już się nie zawieszają

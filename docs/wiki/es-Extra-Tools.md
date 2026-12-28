@@ -210,6 +210,9 @@ Para todo lo demás que acepte un webhook, como n8n, Node-RED, Slack, Mattermost
 
 - **Un cuadro en la página del juego:** en la tienda, en la comunidad y en los cromos ves horas, objetivo, logros y si el juego está en marcha. Un clic lo inicia o lo detiene. Si está en tu lista gratuita, el cuadro también lo dice.
 - **Pequeñas marcas en las imágenes:** en la búsqueda, las listas y la portada, cada juego de tu biblioteca lleva sus horas. ▶ = en marcha, ✓ = objetivo alcanzado.
+- **Precio y precio más bajo (3.2.3):** en la página de la tienda de un juego que aún no tienes, el recuadro muestra el precio de hoy, el más bajo de la historia con su fecha y la diferencia. En el precio más bajo se pone verde. Para ello necesitas tu propia clave gratuita de IsThereAnyDeal en los ajustes de precios del programa.
+- **Sin clave:** el recuadro muestra el precio más bajo que ha visto el propio programa y desde cuándo lo observa. No afirma que sea el más bajo de la historia.
+- **Ajustable:** desactívalo en el programa o en la extensión, muéstralo también en tus juegos y elige a qué distancia del precio más bajo se pone verde.
 - **El icono del navegador:** muestra cuántos juegos están en marcha. Al hacer clic los ves, detienes uno suelto e inicias o detienes el tiempo de juego.
 - **Cómo conseguirla:** Ajustes → Extensión del navegador → «Configurar la extensión» muestra los tres pasos. Funciona en Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Aún no está en las tiendas de los navegadores, así que la cargas desde una carpeta; tras una actualización del programa se renueva sola. Firefox la olvida al cerrarse.
 - **Privada:** solo habla con el programa del mismo PC, con su propia clave. No ve contraseñas ni tu sesión de Steam y no puede desbloquear logros. Si quieres, solo mira.
