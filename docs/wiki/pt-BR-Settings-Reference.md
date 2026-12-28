@@ -495,7 +495,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `market_daily_items` | 50 | Unidades por dia no máximo (0 = sem limite) (1.6.1) |
 | `market_daily_value` | 0 | Valor por dia no máximo (0 = sem limite) (1.6.1) |
 | `market_price_pause` | 4 | Pausa entre preços (segundos) (1.6.1) |
-| `market_sell_pause` | 5 | Pausa entre vendas (segundos) (1.6.1) |
+| `market_sell_pause` | 10 | Pausa entre vendas (segundos) (1.6.1) |
+| `market_sell_block` | 0 | Pausa maior após esta quantidade de itens (0 = nunca) (3.2.5) |
+| `market_sell_rest` | 5 | Duração dessa pausa (minutos) (3.2.5) |
+| `market_sell_waiting` | 0 | Esperar enquanto houver tantas ofertas sem confirmação (0 = não verificar) (3.2.5) |
+| `market_sell_order` | `list` | Ordem da venda: `list` = como na lista, `dear` = mais caros primeiro, `cheap` = mais baratos primeiro, `game` = jogo por jogo (3.2.5) |
 | `market_backoff_minutes` | 5 | Espera após “solicitações demais” (minutos) (1.6.1) |
 | `market_price_hours` | 12 | Usar um preço por (horas) (1.6.1) |
 | `market_currency` | 3 | Moeda enquanto a carteira é desconhecida (1.6.1) |

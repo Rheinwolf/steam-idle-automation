@@ -60,6 +60,13 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **Vous choisissez la durée :** 3, 7, 14 ou 30 jours, 3 ou 6 mois, 1 an, tout, ou un nombre de jours au choix ; pour tous les objets ou pour un seul. Une durée plus courte demande avant de supprimer les entrées plus anciennes. L’inventaire peut être lu tout seul toutes les 24 heures, pour qu’aucun jour ne manque.
 - **Les graphiques** des prix et de la valeur proposent aussi 3, 7 et 14 jours et 6 mois.
 
+### Vendre tout l'inventaire à votre rythme (3.2.5)
+
+- **Vous réglez le rythme :** avant une vente, l'aperçu demande à quelle fréquence un objet est mis en vente : toutes les 5, 10, 15, 30 ou 60 secondes, ou n'importe quel nombre de 2 secondes à 1 heure (10 par défaut). Il indique aussitôt la durée totale et l'heure de fin.
+- **Pour que Steam Guard suive :** si vous le souhaitez, une pause plus longue après un certain nombre d'objets, une attente tant que trop d'offres ne sont pas confirmées, et l'ordre au choix (comme dans la liste, les plus chers ou les moins chers d'abord, jeu par jeu). C'est toujours vous qui confirmez, dans l'application Steam.
+- **Pause à tout moment :** une barre montre ce qui est mis en vente, quand vient l'objet suivant et le temps restant. Vous pouvez faire une pause, reprendre, arrêter ou changer le rythme en cours de route. Ce qui est déjà en vente le reste.
+- **Android et iPhone :** pendant que le PC vend, la page d'accueil montre la même chose avec pause, arrêt et rythme. Le téléphone ne lance jamais une vente et n'en confirme aucune.
+
 ## 💖 Liste de souhaits et alerte promo (0.7.5)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 

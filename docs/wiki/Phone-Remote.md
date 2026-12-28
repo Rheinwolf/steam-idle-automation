@@ -205,6 +205,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
 - **Android and iPhone:** the same blocks open from the Playtime page of the app.
 
+## Sell the whole inventory at your own speed (3.2.5)
+
+- **Android and iPhone:** while the PC is selling, the home page shows the same with pause, stop and speed. The phone never starts a sale and never confirms one.
+- **So that Steam Guard keeps up:** if you like, take a longer break after a number of items, wait while too many listings are still unconfirmed, and choose the order (as in the list, dearest or cheapest first, game by game). Confirming stays with you, in the Steam app.
+
 ## Hide single games in every list (3.2.2)
 
 - **Android and iPhone:** tap a game, then “Hide game”. The page *Lists* shows how many are hidden and brings back one or all of them.

@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, release_calendar, card_swap, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, sale_pace, release_calendar, card_swap, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -627,6 +627,13 @@ GROUPS: tuple[Group, ...] = (
             number("mw_log_most", *market_watch.LIMITS["mw_log_most"][1:], 50),
         )),
     ), hint="mw_hint"),
+    Group("sale", "sp_sale", "SHOPPING_CART", (
+        Section(items=tuple(
+            choice(key, _pairs("sp_order_", sale_pace.ORDERS), label="mk_opt_sell_order") if kind == "sell_order" else
+            number(key, *market._RANGES[key], label="mk_opt_" + key.removeprefix("market_"), words=("mk_tab_items",),
+                   digits=1 if isinstance(market.DEFAULTS[key], float) else 0)
+            for key, kind in sale_pace.OPTIONS)),
+    ), hint="sp_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -1721,7 +1728,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
-    ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
+    ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

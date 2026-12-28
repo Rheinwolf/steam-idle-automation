@@ -205,6 +205,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
 - **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
 
+## Vender todo el inventario a tu ritmo (3.2.5)
+
+- **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.
+- **Para que Steam Guard no se quede atrás:** si quieres, un descanso más largo tras cierto número de artículos, una espera mientras haya demasiadas ofertas sin confirmar, y el orden que elijas (como en la lista, primero lo más caro o lo más barato, juego por juego). Confirmar sigue siendo cosa tuya, en la aplicación de Steam.
+
 ## Ocultar juegos sueltos en todas las listas (3.2.2)
 
 - **Android y iPhone:** toca un juego y luego «Ocultar juego». La página *Listas* muestra cuántos están ocultos y recupera uno o todos.

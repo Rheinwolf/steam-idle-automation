@@ -495,7 +495,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_daily_items` | 50 | Pezzi al giorno al massimo (0 = senza limite) (1.6.1) |
 | `market_daily_value` | 0 | Importo al giorno al massimo (0 = senza limite) (1.6.1) |
 | `market_price_pause` | 4 | Pausa tra i prezzi (secondi) (1.6.1) |
-| `market_sell_pause` | 5 | Pausa tra le vendite (secondi) (1.6.1) |
+| `market_sell_pause` | 10 | Pausa tra le vendite (secondi) (1.6.1) |
+| `market_sell_block` | 0 | Pausa più lunga dopo questo numero di oggetti (0 = mai) (3.2.5) |
+| `market_sell_rest` | 5 | Durata di questa pausa (minuti) (3.2.5) |
+| `market_sell_waiting` | 0 | Attendi finché ci sono tante offerte non confermate (0 = non controllare) (3.2.5) |
+| `market_sell_order` | `list` | Ordine di vendita: `list` = come nell'elenco, `dear` = prima i più cari, `cheap` = prima i più economici, `game` = gioco per gioco (3.2.5) |
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (1.6.1) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (1.6.1) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (1.6.1) |

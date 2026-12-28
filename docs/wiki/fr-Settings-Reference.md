@@ -495,7 +495,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `market_daily_items` | 50 | Pièces par jour au maximum (0 = sans limite) (1.6.1) |
 | `market_daily_value` | 0 | Montant par jour au maximum (0 = sans limite) (1.6.1) |
 | `market_price_pause` | 4 | Pause entre les prix (secondes) (1.6.1) |
-| `market_sell_pause` | 5 | Pause entre les ventes (secondes) (1.6.1) |
+| `market_sell_pause` | 10 | Pause entre les ventes (secondes) (1.6.1) |
+| `market_sell_block` | 0 | Pause plus longue après ce nombre d'objets (0 = jamais) (3.2.5) |
+| `market_sell_rest` | 5 | Durée de cette pause (minutes) (3.2.5) |
+| `market_sell_waiting` | 0 | Attendre tant que ce nombre d'offres n'est pas confirmé (0 = ne pas vérifier) (3.2.5) |
+| `market_sell_order` | `list` | Ordre de la vente : `list` = comme dans la liste, `dear` = le plus cher d'abord, `cheap` = le moins cher d'abord, `game` = jeu par jeu (3.2.5) |
 | `market_backoff_minutes` | 5 | Attente après « trop de requêtes » (minutes) (1.6.1) |
 | `market_price_hours` | 12 | Utiliser un prix pendant (heures) (1.6.1) |
 | `market_currency` | 3 | Devise tant que le porte-monnaie est inconnu (1.6.1) |

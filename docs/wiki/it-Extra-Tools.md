@@ -60,6 +60,13 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **Scegli tu per quanto:** 3, 7, 14 o 30 giorni, 3 o 6 mesi, 1 anno, tutto oppure un numero di giorni a scelta; per tutti gli oggetti o per uno solo. Con un periodo più corto si chiede prima di eliminare le voci più vecchie. L’inventario si può leggere da solo ogni 24 ore, così non manca nessun giorno.
 - **I grafici** di prezzi e valore offrono ora anche 3, 7 e 14 giorni e 6 mesi.
 
+### Vendere tutto l'inventario al proprio ritmo (3.2.5)
+
+- **Il ritmo lo decidi tu:** prima di una vendita, l'anteprima chiede ogni quanto mettere in vendita un oggetto: ogni 5, 10, 15, 30 o 60 secondi, oppure qualsiasi numero da 2 secondi a 1 ora (10 di base). Vedi subito quanto dura tutto e quando finisce.
+- **Perché Steam Guard tenga il passo:** se vuoi, una pausa più lunga dopo un certo numero di oggetti, un'attesa finché troppe offerte non sono confermate e l'ordine a scelta (come nell'elenco, prima i più cari o i più economici, gioco per gioco). A confermare resti tu, nell'app di Steam.
+- **In pausa quando vuoi:** una barra mostra cosa è in vendita, quando arriva il prossimo oggetto e quanto manca. Puoi mettere in pausa, riprendere, fermare o cambiare ritmo a metà. Ciò che è già in vendita resta in vendita.
+- **Android e iPhone:** mentre il PC vende, la pagina iniziale mostra lo stesso con pausa, stop e ritmo. Il telefono non avvia mai una vendita e non ne conferma nessuna.
+
 ## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

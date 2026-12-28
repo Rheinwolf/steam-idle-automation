@@ -1166,6 +1166,17 @@ nw_cut	O artigo é mais longo. O resto está no Steam.
 nw_err_net	O Steam não está acessível, nova tentativa mais tarde
 nw_err_busy	O Steam não responde no momento, o programa espera um pouco
 nw_err_changed	O Steam responde de forma diferente do esperado
+sp_sale	Venda do inventário
+sp_state	%1$s de %2$s colocados à venda
+sp_next	próximo em %1$s
+sp_rest	fazendo uma pausa, continua em %1$s
+sp_full	esperando você: %1$s ofertas para confirmar no app do Steam, continua abaixo de %2$s
+sp_held	pausado
+sp_left	faltam cerca de %1$s
+sp_hold	Pausar
+sp_go_on	Continuar
+sp_every	um a cada %1$s s
+sp_title	Velocidade
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

@@ -8,6 +8,8 @@
 > 我不會寫程式，但開發和測試這個 App 讓我樂在其中。
 >
 > 為什麼會有它？許多類似的工具主要是文字、終端機和設定檔。我想要一個人人都能看懂的真正介面，還能用手機遠端控制，各種功能一應俱全。
+>
+> **非常歡迎你的協助！** 發現了錯誤、有好點子，或者知道更好的說法？翻譯也是 AI 寫的，所以用你的語言提出的更正特別有幫助。請在 [Discord 伺服器](https://discord.gg/tMVYPW7TgJ)上告訴我，或使用[協助與聯絡](SUPPORT.md)中的方式。任何支持我都很高興。
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +518,7 @@ steam-idle serve playtime
 | 3.2.2 | 在所有清單中隱藏單一遊戲 | ✅ |
 | 3.2.3 | 瀏覽器擴充功能：商店頁面顯示價格和歷史最低價 | ✅ |
 | 3.2.4 | 你自己遊戲的新聞和更新說明 | ✅ |
+| 3.2.5 | 按自己的速度出售整個物品庫 | ✅ |
 
 ## 社群
 

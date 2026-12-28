@@ -40,7 +40,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import cache_store, safe_store
+from . import cache_store, safe_store, sale_pace
 from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, _TITLE_RE, SetCard, looks_logged_out,  # noqa: F401
                            page_count, parse_card_set)
 from .freepackages import USER_AGENT
@@ -83,7 +83,12 @@ DEFAULTS: dict[str, Any] = {
     "market_daily_items": 50,           # 0 = no limit
     "market_daily_value": 0.0,          # 0 = no limit
     "market_price_pause": 4.0,          # seconds between two price requests
-    "market_sell_pause": 5.0,           # seconds between two listings
+    "market_sell_pause": 10.0,          # seconds between two listings
+    # v3.2.5: the rest of the pace (sale_pace.py)
+    "market_sell_block": 0,             # a longer break after this many pieces, 0 = never
+    "market_sell_rest": 5,              # minutes of that break
+    "market_sell_waiting": 0,           # wait while this many listings are unconfirmed, 0 = do not look
+    "market_sell_order": "list",        # list | dear | cheap | game
     "market_backoff_minutes": 5,        # wait after "too many requests"
     "market_price_hours": 12,           # a price counts this long
     "market_currency": 3,               # only used while the wallet is unknown
@@ -114,7 +119,8 @@ DEFAULTS: dict[str, Any] = {
 TRADE_FILTERS = ("all", "some", "complete")
 _RANGES = {"market_undercut": (0, 1000), "market_adjust_percent": (-50, 200), "market_min_price": (0.03, 10000.0),
            "market_review_above": (0.0, 100000.0), "market_keep_copies": (0, 100), "market_daily_items": (0, 1000),
-           "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 120.0),
+           "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 3600.0),
+           "market_sell_block": (0, 1000), "market_sell_rest": (0, 1440), "market_sell_waiting": (0, 1000),
            "market_backoff_minutes": (1, 120), "market_price_hours": (1, 720), "market_order_min_percent": (0, 100),
            "market_order_levels": (1, 20), "market_reprice_max_drop": (1, 100), "market_reprice_min_change": (1, 10000),
            "market_reprice_min_days": (0, 365), "market_booster_keep": (0, 1000),
@@ -153,6 +159,8 @@ def options_from(source: Any) -> dict[str, Any]:
         out["market_strategy"] = DEFAULTS["market_strategy"]
     if out["market_trade_filter"] not in TRADE_FILTERS:
         out["market_trade_filter"] = DEFAULTS["market_trade_filter"]
+    if out["market_sell_order"] not in sale_pace.ORDERS:
+        out["market_sell_order"] = DEFAULTS["market_sell_order"]
     wanted = set(re.findall(r"[a-z]+", str(out["market_kinds"] or "")))
     out["market_kinds"] = ",".join(k for k in KINDS if k in wanted)
     out["market_exclude"] = ", ".join(str(n) for n in sorted(app_ids(out["market_exclude"])))
@@ -1007,6 +1015,14 @@ class MarketClient:
                 if not got or start >= to_number(data.get("cTotal"), 0):
                     break
         return list(out.values())
+
+    def unconfirmed(self) -> int:
+        """How many own listings still wait for the confirmation in the Steam app (v3.2.5). One question."""
+        part = LISTING_PARTS[0]
+        data = self._ask("/market/actions", "QueryMyListings", 0, LISTING_PAGE, {"category": part, "bGetAllData": True})
+        if not isinstance(data, dict) or to_number(data.get("eResult"), 0) != 1:
+            raise MarketError("refused", _result_text(data))
+        return max(to_number(data.get("cTotal"), 0), len(parse_listings(data, part)))
 
     def booster_games(self) -> tuple[list[Booster], GemPurse]:
         page, url = self._send("/tradingcards/boostercreator/", {"l": "english"})

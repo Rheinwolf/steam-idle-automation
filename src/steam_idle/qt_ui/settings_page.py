@@ -658,7 +658,7 @@ class SettingsPage(Drafts, QWidget):
             self.group_page("cache").parts()["market_history"].start()
             self.sync()
             return
-        if key.startswith("inventory_"):        # asks before history is lost, and starts the logbook at once
+        if key.startswith(("inventory_", "market_sell_")):       # asks before history is lost, and starts the logbook at once
             win.inventory.panel.change(key, value)
         else:
             win.set_option(key, value)

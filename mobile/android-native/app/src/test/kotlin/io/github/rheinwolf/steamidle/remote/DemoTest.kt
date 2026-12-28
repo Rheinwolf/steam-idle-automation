@@ -127,6 +127,22 @@ class DemoTest {
         assertEquals(404, refused { runBlocking { api.newsPost(1, "demo99") } })
     }
 
+    /** The invented sale counts, waits, changes its speed and ends; nobody can start one. */
+    @Test fun saleOfTheInventory() = runBlocking {
+        val api = Api(Demo.pc())
+        assertEquals(10.0, api.status().sale!!.pause, 0.0)
+        fun sale() = Status(ask("status")).sale
+        val first = sale()!!; assertEquals("pause", first.why)
+        time += 25_000; assertEquals(first.done + 2, sale()!!.done); assertEquals(5L, sale()!!.next)
+        tell("action", "action" to "sale_hold"); time += 60_000; assertEquals(first.done + 2, sale()!!.done); assertTrue(sale()!!.held)
+        tell("action", "action" to "sale_go_on"); tell("action", "action" to "sale_pace", "seconds" to 30)
+        time += 30_000; assertEquals(first.done + 3, sale()!!.done); assertEquals(30.0, sale()!!.pause, 0.0)
+        assertEquals(400, refused { tell("action", "action" to "sale_pace", "seconds" to 1) })
+        tell("action", "action" to "sale_stop"); assertNull(sale())
+        assertEquals(400, refused { tell("action", "action" to "sale_go_on") })
+        assertEquals(400, refused { tell("action", "action" to "sale_start") })
+    }
+
     /** The catch-up calculator (v3.0.8): the page of a game leaves out what it does not know, so the demo must send known words. */
     @Test fun playersToCatchUpWith() {
         val players = ask("game", "appid" to "900000001").obj("chase").list("players")

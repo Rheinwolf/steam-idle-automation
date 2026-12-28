@@ -162,6 +162,17 @@ class PcTest {
         assertNull(a.status().net!!.report)
     }
 
+    @Test fun saleOfTheInventory() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().can("sale_hold"))
+        a.action("sale_hold"); assertTrue(a.status().sale!!.held)
+        a.action("sale_go_on"); assertFalse(a.status().sale!!.held)
+        a.action("sale_pace", mapOf("seconds" to 15)); assertEquals(15.0, a.status().sale!!.pause, 0.0)
+        refuses<Refused> { a.action("sale_pace", mapOf("seconds" to 1)) }
+        refuses<Refused> { a.action("sale_start") }
+        a.action("sale_pace", mapOf("seconds" to 10)); assertEquals(10.0, a.status().sale!!.pause, 0.0)
+    }
+
     @Test fun nobodySkipsTheTimer() = runBlocking {
         val a = Api(pc("SIA_FAKE_PC"))
         assertTrue(a.ping().can("boom_start"))

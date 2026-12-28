@@ -495,7 +495,11 @@
 | `market_daily_items` | 50 | 1日の最大個数（0 = 無制限） (1.6.1) |
 | `market_daily_value` | 0 | 1日の最大金額（0 = 無制限） (1.6.1) |
 | `market_price_pause` | 4 | 価格取得の間隔（秒） (1.6.1) |
-| `market_sell_pause` | 5 | 販売の間隔（秒） (1.6.1) |
+| `market_sell_pause` | 10 | 販売の間隔（秒） (1.6.1) |
+| `market_sell_block` | 0 | この個数ごとに長めの休憩（0 = なし） (3.2.5) |
+| `market_sell_rest` | 5 | その休憩の長さ（分） (3.2.5) |
+| `market_sell_waiting` | 0 | 未確認の出品がこの数ある間は待つ（0 = 確認しない） (3.2.5) |
+| `market_sell_order` | `list` | 販売の順番: `list` = リストの順, `dear` = 高いものから, `cheap` = 安いものから, `game` = ゲームごと (3.2.5) |
 | `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (1.6.1) |
 | `market_price_hours` | 12 | 価格を使う時間（時間） (1.6.1) |
 | `market_currency` | 3 | ウォレットが不明なときの通貨 (1.6.1) |

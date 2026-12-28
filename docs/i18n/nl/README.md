@@ -8,6 +8,8 @@
 > Ik kan niet programmeren, maar ik heb enorm veel plezier in het ontwikkelen en testen van deze app.
 >
 > Waarom bestaat hij? Veel vergelijkbare tools bestaan vooral uit tekst, terminal en configuratiebestanden. Ik wilde een echte interface die iedereen begrijpt, met bediening op afstand via de telefoon en alles erop en eraan.
+>
+> **Hulp is van harte welkom!** Heb je een fout gevonden, een idee of een betere formulering? De AI schrijft ook de vertalingen, dus verbeteringen in jouw taal helpen enorm. Laat het me weten op de [Discord-server](https://discord.gg/tMVYPW7TgJ) of via een van de manieren onder [Hulp en contact](SUPPORT.md). Ik ben blij met alle steun.
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +518,7 @@ steam-idle serve playtime
 | 3.2.2 | Losse games in alle lijsten verbergen | ✅ |
 | 3.2.3 | Browserextensie: prijs en laagste prijs op winkelpagina's | ✅ |
 | 3.2.4 | Nieuws en patchnotes van je eigen games | ✅ |
+| 3.2.5 | De hele inventaris verkopen in je eigen tempo | ✅ |
 
 ## Community
 

@@ -495,7 +495,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_daily_items` | 50 | Günde en fazla adet (0 = sınırsız) (1.6.1) |
 | `market_daily_value` | 0 | Günde en fazla tutar (0 = sınırsız) (1.6.1) |
 | `market_price_pause` | 4 | Fiyatlar arası bekleme (saniye) (1.6.1) |
-| `market_sell_pause` | 5 | Satışlar arası bekleme (saniye) (1.6.1) |
+| `market_sell_pause` | 10 | Satışlar arası bekleme (saniye) (1.6.1) |
+| `market_sell_block` | 0 | Bu kadar eşyadan sonra uzun mola (0 = asla) (3.2.5) |
+| `market_sell_rest` | 5 | Bu molanın süresi (dakika) (3.2.5) |
+| `market_sell_waiting` | 0 | Bu kadar ilan onaysızken bekle (0 = kontrol etme) (3.2.5) |
+| `market_sell_order` | `list` | Satış sırası: `list` = listedeki gibi, `dear` = önce en pahalı, `cheap` = önce en ucuz, `game` = oyun oyun (3.2.5) |
 | `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (1.6.1) |
 | `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (1.6.1) |
 | `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (1.6.1) |

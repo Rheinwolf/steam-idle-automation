@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, hidden_games, kept, licence, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, hidden_games, kept, licence, market, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -113,6 +113,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.t = Translator(settings.language)
         self.demo: list[Game] = []
         self.listeners.append(emit)
+        self.sale_desk: Callable[[], Any] = lambda: None       # v3.2.5: the desk of the inventory page
         self._protected_retry: set[int] = set()
         self._cert_seen = self._beat_busy = False
         self._schedule_first = False   # a schedule may start a run right away
@@ -321,8 +322,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return sorted([*merged, *self._new_games.values()], key=lambda g: g.name.lower()) if self._new_games else merged
 
     def remote_status(self) -> dict:
+        desk = self.sale_desk()
         return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
-                "steam_events": self.steam_events.status()}
+                "steam_events": self.steam_events.status(), "sale": desk.sale_state() if desk is not None else None}
 
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         snap = super().remote_snapshot(appid)
@@ -354,6 +356,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return {"ok": True, "message": self.t("stopall_btn")}
         if action.startswith("cards_"):         # v3.0.4
             return self._card_action(action)
+        if action.startswith("sale_"):          # v3.2.5
+            return self._sale_action(action, body)
         if action == "free_stop":
             self.free.stop_claiming()
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
@@ -368,6 +372,26 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         why = self.update_catalog()
         if why:
             self.log(why)
+
+    def _sale_action(self, action: str, body: dict) -> dict:
+        """A phone may slow a running sale down, pause or stop it. Starting one needs the list at the PC."""
+        desk, t = self.sale_desk(), self.t
+        if action not in ("sale_hold", "sale_go_on", "sale_stop", "sale_pace"):
+            return {"ok": False, "error": "unknown action"}
+        if desk is None or desk.sale_state() is None:
+            return {"ok": False, "error": t("sp_idle")}
+        if action == "sale_pace":
+            low, high = market._RANGES["market_sell_pause"]
+            wanted = body.get("seconds")
+            if isinstance(wanted, bool) or not isinstance(wanted, (int, float)) or not low <= wanted <= high:
+                return {"ok": False, "error": f"seconds: {low:g} to {high:g}"}
+            self.remote_set("market_sell_pause", float(wanted))
+            return {"ok": True, "message": t("sp_every", n=f"{wanted:g}")}
+        if action == "sale_stop":
+            desk.stop()
+            return {"ok": True, "message": t("mk_stopped")}
+        desk.hold(action == "sale_hold")
+        return {"ok": True, "message": t("sp_held" if action == "sale_hold" else "sp_go_on")}
 
     def _card_action(self, action: str) -> dict:
         t, missing = self.t, ""

@@ -7,7 +7,7 @@ import urllib.error
 from io import BytesIO
 from pathlib import Path
 
-from steam_idle import cache_store, card_farming as cf, i18n_market, i18n_trade, market as mk, market_desk as md, trade_stock as ts
+from steam_idle import cache_store, card_farming as cf, i18n_market, i18n_sale_pace, i18n_trade, market as mk, market_desk as md, trade_stock as ts
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 
@@ -135,7 +135,7 @@ class RulesTest(unittest.TestCase):
         for order in cf.ORDERS:
             self.assertIn("cards_order_" + order, keys)
         for key in mk.DEFAULTS:
-            self.assertIn("mk_opt_" + key.removeprefix("market_"), keys)
+            self.assertIn("mk_opt_" + key.removeprefix("market_"), keys | set(i18n_sale_pace.TEXTS["en"]))
         for kind in mk.KINDS:
             self.assertIn("mk_kind_" + kind, keys)
         for name, why in vars(mk).items():

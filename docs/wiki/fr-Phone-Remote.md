@@ -205,6 +205,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.
 - **Android et iPhone :** les mêmes blocs s'ouvrent depuis la page Temps de jeu de l'application.
 
+## Vendre tout l'inventaire à votre rythme (3.2.5)
+
+- **Android et iPhone :** pendant que le PC vend, la page d'accueil montre la même chose avec pause, arrêt et rythme. Le téléphone ne lance jamais une vente et n'en confirme aucune.
+- **Pour que Steam Guard suive :** si vous le souhaitez, une pause plus longue après un certain nombre d'objets, une attente tant que trop d'offres ne sont pas confirmées, et l'ordre au choix (comme dans la liste, les plus chers ou les moins chers d'abord, jeu par jeu). C'est toujours vous qui confirmez, dans l'application Steam.
+
 ## Masquer certains jeux dans toutes les listes (3.2.2)
 
 - **Android et iPhone :** touchez un jeu, puis « Masquer le jeu ». La page *Listes* indique combien sont masqués et en ramène un ou tous.

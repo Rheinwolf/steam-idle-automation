@@ -1166,6 +1166,17 @@ nw_cut	L'articolo è più lungo. Il resto è su Steam.
 nw_err_net	Steam non è raggiungibile, nuovo tentativo più tardi
 nw_err_busy	Steam al momento non risponde, il programma aspetta un po'
 nw_err_changed	Steam risponde in modo diverso dal previsto
+sp_sale	Vendita dell'inventario
+sp_state	%1$s di %2$s messi in vendita
+sp_next	prossimo tra %1$s
+sp_rest	in pausa, riprende tra %1$s
+sp_full	ti aspetta: %1$s offerte da confermare nell'app di Steam, riprende sotto %2$s
+sp_held	sospeso
+sp_left	ancora circa %1$s
+sp_hold	Sospendi
+sp_go_on	Continua
+sp_every	uno ogni %1$s s
+sp_title	Velocità
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

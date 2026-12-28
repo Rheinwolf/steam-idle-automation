@@ -3821,3 +3821,9 @@ from .i18n_hidden_games import TEXTS as _HIDDEN_GAMES_TEXTS  # noqa: E402
 
 for _lang, _texts in _HIDDEN_GAMES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.2.5: the pace of a sale, also in its own file (all 17 languages)
+from .i18n_sale_pace import TEXTS as _SALE_PACE_TEXTS  # noqa: E402
+
+for _lang, _texts in _SALE_PACE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

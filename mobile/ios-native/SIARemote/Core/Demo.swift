@@ -38,6 +38,8 @@ final class Demo: @unchecked Sendable {
     private var slots = 4
     private var boomKey: (token: String, since: Date)?, boomSince: Date?
     private var last = Date()
+    private var saleDone = 41, saleHeld = false, salePause = 10.0, saleAt = Date()
+    private static let saleTotal = 340
     private lazy var lines: [String] = (0..<180).map { n in
         let g = Demo.games[n % Demo.games.count], f = Demo.clock
         return "\(f.string(from: Date(timeIntervalSinceNow: Double(n - 180) * 40)))  \(g.name): \(n / 60):\(String(format: "%02d", n % 60)):00"
@@ -64,7 +66,8 @@ final class Demo: @unchecked Sendable {
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
-                                     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
+                                     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
+                                     "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
         case "status": return status()
         case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones, "invite": invitation]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
@@ -204,7 +207,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -215,6 +218,17 @@ final class Demo: @unchecked Sendable {
             out["running"] = on; out["failed"] = 0; out["ram_free_mb"] = 9_200 - on * 45
         }
         return out
+    }
+
+    /// Nothing is sold here either: an invented sale that counts its pieces, and is over at some point.
+    private func sale() -> JSON? {
+        let now = Date()
+        if saleHeld { saleAt = now }
+        while now.timeIntervalSince(saleAt) >= salePause, saleDone < Demo.saleTotal { saleAt += salePause; saleDone += 1 }
+        if saleDone >= Demo.saleTotal { return nil }
+        let next = saleHeld ? 0 : Int((salePause - now.timeIntervalSince(saleAt)).rounded(.up))
+        return ["kind": "sell", "done": saleDone, "total": Demo.saleTotal, "held": saleHeld, "why": saleHeld ? "held" : "pause", "next": next,
+                "left": Int(Double(Demo.saleTotal - saleDone - 1) * salePause) + next, "sent": saleDone, "limit": 0, "pause": salePause]
     }
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
@@ -590,6 +604,13 @@ final class Demo: @unchecked Sendable {
             guard let key = boomKey, key.token == J.s(body["token"]), Date().timeIntervalSince(key.since) >= 120 else { throw ApiError.server(code: 409, text: t("boom_wait", "2:00")) }
             boomKey = nil; boomSince = Date()
         case "boom_cancel": boomKey = nil
+        case "sale_hold", "sale_go_on", "sale_stop", "sale_pace":
+            guard sale() != nil else { throw ApiError.server(code: 400, text: t("sp_sale") + ": –") }
+            if name == "sale_stop" { saleDone = Demo.saleTotal } else if name != "sale_pace" { saleHeld = name == "sale_hold" } else {
+                let wanted = J.d(body["seconds"])
+                guard (2...3600).contains(wanted) else { throw ApiError.server(code: 400, text: "seconds: 2 to 3600") }
+                salePause = wanted
+            }
         case "boom_stop": boomSince = nil
         case "boom_seen": break
         default: throw ApiError.server(code: 400, text: "unknown action")

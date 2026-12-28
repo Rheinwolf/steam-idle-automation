@@ -8,6 +8,8 @@
 > Programlama bilmiyorum ama bu uygulamayı geliştirmek ve denemek bana inanılmaz keyif veriyor.
 >
 > Neden var? Benzer araçların çoğu ağırlıklı olarak metin, terminal ve ayar dosyalarından oluşuyor. Ben herkesin anlayabileceği gerçek bir arayüz istedim; telefondan uzaktan kumanda ve diğer her şeyle birlikte.
+>
+> **Yardımın çok makbule geçer!** Bir hata mı buldun, bir fikrin ya da daha iyi bir ifaden mi var? Çevirileri de yapay zekâ yazıyor, bu yüzden kendi dilindeki düzeltmeler çok işe yarar. Bana [Discord sunucusunda](https://discord.gg/tMVYPW7TgJ) ya da [Yardım ve iletişim](SUPPORT.md) sayfasındaki yollardan biriyle yaz. Her türlü desteğe sevinirim.
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +518,7 @@ steam-idle serve playtime
 | 3.2.2 | Tek tek oyunları tüm listelerde gizleme | ✅ |
 | 3.2.3 | Tarayıcı uzantısı: mağaza sayfalarında fiyat ve en düşük fiyat | ✅ |
 | 3.2.4 | Kendi oyunlarının haberleri ve yama notları | ✅ |
+| 3.2.5 | Tüm envanteri kendi hızında sat | ✅ |
 
 ## Topluluk
 

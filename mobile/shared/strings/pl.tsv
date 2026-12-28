@@ -1166,6 +1166,17 @@ nw_cut	Wpis jest dłuższy. Reszta jest na Steam.
 nw_err_net	Steam jest nieosiągalny, ponowna próba później
 nw_err_busy	Steam teraz nie odpowiada, program chwilę zaczeka
 nw_err_changed	Steam odpowiada inaczej, niż oczekiwano
+sp_sale	Sprzedaż ekwipunku
+sp_state	wystawiono %1$s z %2$s
+sp_next	następny za %1$s
+sp_rest	przerwa, dalej za %1$s
+sp_full	czeka na ciebie: %1$s ofert do potwierdzenia w aplikacji Steam, dalej poniżej %2$s
+sp_held	wstrzymano
+sp_left	jeszcze około %1$s
+sp_hold	Wstrzymaj
+sp_go_on	Kontynuuj
+sp_every	jeden co %1$s s
+sp_title	Tempo
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

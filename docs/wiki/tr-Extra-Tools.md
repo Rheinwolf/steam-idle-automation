@@ -60,6 +60,13 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Ne kadar süreceğini sen seçersin:** 3, 7, 14 veya 30 gün, 3 veya 6 ay, 1 yıl, tümü ya da kendi gün sayın; tüm eşyalar için veya tek bir eşya için. Daha kısa bir sürede eski kayıtlar silinmeden önce sorulur. Hiçbir gün eksik kalmasın diye envanter 24 saatte bir kendiliğinden okunabilir.
 - **Grafikler** fiyat ve değer için artık 3, 7 ve 14 gün ile 6 ayı da sunuyor.
 
+### Tüm envanteri kendi hızında sat (3.2.5)
+
+- **Hızı sen belirlersin:** satış başlamadan önce önizleme, bir eşyanın ne sıklıkla satışa konacağını sorar: her 5, 10, 15, 30 veya 60 saniyede bir ya da 2 saniye ile 1 saat arasında herhangi bir sayı (varsayılan 10). Hepsinin ne kadar süreceğini ve ne zaman biteceğini hemen görürsün.
+- **Steam Guard yetişebilsin diye:** istersen belirli sayıda eşyadan sonra daha uzun bir mola, çok fazla ilan onaysızken bekleme ve sıra seçimi (listedeki gibi, önce en pahalı veya en ucuz, oyun oyun). Onaylamak yine sana kalır, Steam uygulamasında.
+- **İstediğin an duraklat:** bir çubuk neyin satışa konduğunu, sıradaki eşyanın ne zaman geleceğini ve ne kadar süre kaldığını gösterir. Ortasında duraklatabilir, sürdürebilir, durdurabilir veya hızı değiştirebilirsin. Satışa konmuş olan satışta kalır.
+- **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.
+
 ## 💖 İstek listesi ve indirim alarmı (0.7.5)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

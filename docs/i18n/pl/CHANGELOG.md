@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.5] – 2026-12-29
+
+### Nowość – Sprzedaż całego ekwipunku we własnym tempie
+- **Ty ustalasz tempo:** przed sprzedażą podgląd pyta, jak często wystawiać przedmiot: co 5, 10, 15, 30 lub 60 sekund albo dowolną liczbę od 2 sekund do 1 godziny (domyślnie 10). Od razu widać, ile to potrwa i kiedy się skończy.
+- **Żeby Steam Guard nadążał:** w razie potrzeby dłuższa przerwa po określonej liczbie przedmiotów, czekanie, gdy zbyt wiele ofert jest niepotwierdzonych, i wybór kolejności (jak na liście, najdroższe lub najtańsze najpierw, gra po grze). Potwierdzasz nadal ty, w aplikacji Steam.
+- **Pauza w każdej chwili:** pasek pokazuje, co już wystawiono, kiedy pójdzie następny przedmiot i ile to jeszcze potrwa. W trakcie możesz wstrzymać, wznowić, zatrzymać lub zmienić tempo. To, co już wystawiono, pozostaje wystawione.
+- **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.
+
 ## [3.2.4] – 2026-12-29
 
 ### Nowość – Nowości i opisy łatek Twoich własnych gier

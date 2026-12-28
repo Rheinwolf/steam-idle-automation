@@ -495,7 +495,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_daily_items` | 50 | Najwyżej sztuk dziennie (0 = bez limitu) (1.6.1) |
 | `market_daily_value` | 0 | Najwyższa kwota dziennie (0 = bez limitu) (1.6.1) |
 | `market_price_pause` | 4 | Przerwa między cenami (sekundy) (1.6.1) |
-| `market_sell_pause` | 5 | Przerwa między sprzedażami (sekundy) (1.6.1) |
+| `market_sell_pause` | 10 | Przerwa między sprzedażami (sekundy) (1.6.1) |
+| `market_sell_block` | 0 | Dłuższa przerwa po tylu przedmiotach (0 = nigdy) (3.2.5) |
+| `market_sell_rest` | 5 | Długość tej przerwy (minuty) (3.2.5) |
+| `market_sell_waiting` | 0 | Czekaj, gdy tyle ofert jest niepotwierdzonych (0 = nie sprawdzaj) (3.2.5) |
+| `market_sell_order` | `list` | Kolejność sprzedaży: `list` = jak na liście, `dear` = najpierw najdroższe, `cheap` = najpierw najtańsze, `game` = gra po grze (3.2.5) |
 | `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (1.6.1) |
 | `market_price_hours` | 12 | Używaj ceny przez (godziny) (1.6.1) |
 | `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (1.6.1) |

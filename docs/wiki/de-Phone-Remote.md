@@ -205,6 +205,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
 - **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
 
+## Das ganze Inventar im eigenen Tempo verkaufen (3.2.5)
+
+- **Android und iPhone:** Während der PC verkauft, zeigt die Startseite dasselbe mit Pause, Stopp und Tempo. Das Handy startet nie einen Verkauf und bestätigt auch keinen.
+- **Damit Steam Guard hinterherkommt:** Auf Wunsch gibt es nach einer Anzahl Teile eine längere Pause, das Programm wartet, solange zu viele Angebote unbestätigt sind, und du wählst die Reihenfolge (wie in der Liste, Teuerstes oder Billigstes zuerst, Spiel für Spiel). Bestätigen tust weiter du, in der Steam-App.
+
 ## Einzelne Spiele in allen Listen ausblenden (3.2.2)
 
 - **Android und iPhone:** Tipp ein Spiel an, dann „Spiel ausblenden“. Die Seite *Listen* zeigt, wie viele ausgeblendet sind, und holt eins oder alle zurück.

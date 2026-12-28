@@ -8,12 +8,13 @@ step. Selling, new prices, turning into gems, crafting, booster packs and taking
 
 from __future__ import annotations
 
+import math
 import threading
 import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Sequence, Union
 
-from . import card_farming as cf, community_login, config as cfg, kept, market as mk, trade_stock as ts
+from . import card_farming as cf, community_login, config as cfg, kept, market as mk, sale_pace as sp, trade_stock as ts
 from .cache_manager import age_text
 from .debug_log import dlog_info, dlog_warn
 
@@ -26,10 +27,11 @@ SAVE_EVERY = 25             # prices of a long run are written down in between (
 # the options page: key and kind of control; the rest is folded away under "Advanced"
 BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
                  ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"),
+                 ("market_sell_pause", "seconds"),
                  ("market_trade_bot", "check"), ("market_trade_filter", "trade_filter"))
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("market_review_above", "money"),
                 ("market_daily_value", "money"), ("market_kinds", "kinds"), ("market_exclude", "text"),
-                ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"), ("market_backoff_minutes", "int"),
+                *sp.OPTIONS[1:], ("market_price_pause", "seconds"), ("market_backoff_minutes", "int"),
                 ("market_currency", "currency"), ("market_destroy_enabled", "check"),
                 ("market_orders_with_prices", "check"), ("market_order_min_percent", "int"),
                 ("market_order_levels", "int"), ("market_reprice_raise", "check"), ("market_reprice_max_drop", "int"),
@@ -40,7 +42,7 @@ MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("
                 ("market_trade_details", "check"))
 CACHE_OPTIONS = (("market_price_hours", "int"), ("market_trade_hours", "int"))      # v2.4.3: in the cache settings
 # choices of one word: values and the beginning of their texts
-CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
+CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "sell_order": (sp.ORDERS, "sp_order_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
 
 
 def option_label(t: Callable[..., str], key: str) -> str:
@@ -62,7 +64,7 @@ class NotAllowed(Exception):
 
 
 class Stopped(Exception):
-    pass
+    """The person stopped it, or its text says why it cannot go on."""
 
 
 class MarketDesk:
@@ -92,12 +94,14 @@ class MarketDesk:
         self._start = threading.Lock()
         self._sleep = sleep or self._stop.wait
         self._thread: Optional[threading.Thread] = None
+        self.pace = sp.Pace()       # v3.2.5: what a running sale waits for
         self.shelf = kept.Shelf(getattr(client, "steamid", ""), prices.parent)     # v2.1.4: the lists of the last time
         self.old: dict[str, float] = {}     # lists that come from the cache -> when Steam said so
         self._recall()
 
     KEPT = {"items": mk.Item, "badges": mk.Badge, "listings": mk.Listing, "boosters": mk.Booster}
     ON_SHELF = {"items": "steam_items"}     # only Steam's own inventory; the Inventory tab keeps all of them
+    PACED = ("sell", "reprice")     # work that Steam wants confirmed piece by piece
     CHANGES = frozenset({"sell", "grind", "unpack", "craft", "reprice", "create", "cancel"})
 
     def _recall(self) -> None:
@@ -186,6 +190,7 @@ class MarketDesk:
             if self.busy:
                 return False
             self.busy, self.done, self.total = name, 0, 0
+            self.pace = sp.Pace()
             self._stop.clear()
 
         def body() -> None:
@@ -193,8 +198,8 @@ class MarketDesk:
             self.signed_out = False
             try:
                 text = work() or ""
-            except Stopped:
-                text = self.t("mk_stopped")
+            except Stopped as exc:
+                text = str(exc) or self.t("mk_stopped")
             except Exception as exc:  # noqa: BLE001 - shown in the window
                 dlog_warn("market", f"{name}: {exc.__class__.__name__}: {exc}")
                 text, problem = self.error_text(exc), True
@@ -611,6 +616,7 @@ class MarketDesk:
         guard = self.protected
         plan = mk.make_plan([i for i in chosen if i.market_key not in guard], prices, self.wallet, self.sell_options,
                             sold, value, orders if to_orders else None)
+        plan.lines = sp.ordered(plan.lines, self.options["market_sell_order"])
         plan.skipped += [(i, SKIP_PROTECTED) for i in chosen if i.market_key in guard]
         return plan
 
@@ -679,14 +685,14 @@ class MarketDesk:
             def send(job: tuple[mk.Line, str]) -> None:
                 nonlocal confirm
                 line, asset = job
-                confirm += bool(self._patient(lambda: self.client.sell(asset, line.net, line.item.app,
-                                                                       line.item.context)).confirm)
+                confirm += self._noted(self._patient(lambda: self.client.sell(asset, line.net, line.item.app,
+                                                                              line.item.context)))
                 self.log.add(self.client.steamid, line, plan.currency)
                 dlog_info("market", f"listed {line.item.hash_name} for {line.price} (net {line.net})")
                 self._gone(line.item, asset)
 
             listed, trouble, lost = self._one_by_one(queue, send, lambda job: job[0].item.name, "mk_selling",
-                                                     self.options["market_sell_pause"])
+                                                     self._wait_turn)
             if lost:
                 return lost
             text = self.t("mk_sold", n=listed, total=len(queue))
@@ -695,8 +701,74 @@ class MarketDesk:
             return f"{text} {trouble}".strip()
         return self.run("sell", work)
 
+    # -- the pace of a sale (v3.2.5) ---------------------------------------------------------------
+    def _noted(self, sold: mk.Sold) -> bool:
+        """Count what the person has to confirm; the program never does that itself."""
+        if sold.confirm:
+            self.pace.sent += 1
+            if self.pace.open is not None:
+                self.pace.open += 1
+        return bool(sold.confirm)
+
+    def _wait_turn(self, number: int) -> None:
+        """Until piece ``number`` may go out: the pause is over, nobody holds it, not too many are unconfirmed.
+
+        Goes in small steps, so that a changed option counts at once.
+        """
+        p, waited, asked, fails = self.pace, 0.0, -sp.CHECK_EVERY, 0
+        p.number = number
+        while True:
+            opts = self.options
+            limit, left, step = opts["market_sell_waiting"], sp.gap(number, opts) - waited, sp.STEP
+            if p.held:
+                why = "held"
+            elif left > 1e-6:
+                why, step = "rest" if sp.is_rest(number, opts) else "pause", min(sp.STEP, left)
+            elif limit and (p.open is None or p.open >= limit):
+                if waited - asked >= sp.CHECK_EVERY:
+                    asked, fails = waited, 0 if self._count_open(fails) else fails + 1
+                    continue
+                why = "full" if p.open is not None else "pause"
+            else:
+                p.why, p.left, p.waited = "", 0.0, 0.0
+                return
+            changed = why != p.why
+            p.why, p.left, p.waited = why, max(0.0, left), waited
+            if changed:
+                self.changed()
+            self.pause(step)
+            waited += step
+
+    def _count_open(self, fails: int) -> bool:
+        try:
+            self.pace.open = self._patient(self.client.unconfirmed)
+            return True
+        except mk.MarketError as exc:
+            dlog_warn("market", f"unconfirmed listings: {exc.code} {exc.detail}")
+            if exc.code == "login" or fails + 1 >= sp.CHECK_FAILS:
+                raise Stopped(f"{self.t('sp_no_count')} {self.error_text(exc)}") from exc
+            return False
+
+    def hold(self, on: bool = True) -> bool:
+        """Pause a running sale, or let it go on. What was sent stays sent."""
+        if self.busy not in self.PACED:
+            return False
+        self.pace.held = on
+        self.changed()
+        return True
+
+    def sale_state(self) -> Optional[dict[str, Any]]:
+        """The running sale in numbers for window and phones, ``None`` without one."""
+        busy, p, opts = self.busy, self.pace, self.options
+        if busy not in self.PACED or not self.total:
+            return None
+        ahead = max(p.number, 1) if p.why else p.number + 1
+        return {"kind": busy, "done": self.done, "total": self.total, "held": p.held, "why": p.why,
+                "next": math.ceil(p.left), "left": max(0, math.ceil(sp.seconds(self.total, opts, ahead) - p.waited)),
+                "sent": p.sent, "open": p.open, "limit": opts["market_sell_waiting"], "pause": opts["market_sell_pause"]}
+
     def _one_by_one(self, queue: Sequence[Any], send: Callable[[Any], None], name: Callable[[Any], str], words: str,
-                    pause: float) -> tuple[int, str, str]:
+                    wait: Union[float, Callable[[int], None]]) -> tuple[int, str, str]:
         """Send one after the other: how many went through, Steam's refusal, and a text when it had to break off.
 
         A lost answer ends it, because nobody knows whether Steam did it. Nothing is ever sent twice.
@@ -704,10 +776,13 @@ class MarketDesk:
         self.total, good, trouble = len(queue), 0, ""
         for number, job in enumerate(queue):
             try:
-                if number:
-                    self.pause(pause)
+                if callable(wait):
+                    wait(number)
+                elif number:
+                    self.pause(wait)
                 send(job)
-            except Stopped:
+            except Stopped as exc:
+                trouble = str(exc) or trouble
                 break
             except mk.MarketError as exc:
                 dlog_warn("market", f"{words} {name(job)}: {exc.code} {exc.detail}")
@@ -735,13 +810,13 @@ class MarketDesk:
 
             def send(line: mk.NewPrice) -> None:
                 nonlocal confirm
-                confirm += bool(self._patient(lambda: self.client.reprice(line.listing, line.net)).confirm)
+                confirm += self._noted(self._patient(lambda: self.client.reprice(line.listing, line.net)))
                 dlog_info("market", f"new price {line.listing.hash_name}: {line.listing.price} -> {line.price}")
                 self.listings = [mk.replace(x, price=line.price, net=line.net)
                                  if x.listing_id == line.listing.listing_id else x for x in self.listings]
 
             good, trouble, lost = self._one_by_one(queue, send, lambda x: x.listing.name, "mk_repricing",
-                                                   self.options["market_sell_pause"])
+                                                   self._wait_turn)
             if lost:
                 return lost
             text = self.t("mk_repriced", n=good, total=len(queue))

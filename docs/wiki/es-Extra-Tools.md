@@ -60,6 +60,13 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **Tú eliges cuánto tiempo:** 3, 7, 14 o 30 días, 3 o 6 meses, 1 año, todo o un número de días propio; para todos los objetos o para uno solo. Con un tiempo más corto se pregunta antes de borrar entradas antiguas. El inventario se puede leer solo cada 24 horas para que no falte ningún día.
 - **Los gráficos** de precios y valor ofrecen ahora también 3, 7 y 14 días y 6 meses.
 
+### Vender todo el inventario a tu ritmo (3.2.5)
+
+- **Tú marcas el ritmo:** antes de una venta, la vista previa pregunta cada cuánto se pone un artículo a la venta: cada 5, 10, 15, 30 o 60 segundos, o cualquier número entre 2 segundos y 1 hora (10 por defecto). Enseguida ves cuánto tarda todo y cuándo termina.
+- **Para que Steam Guard no se quede atrás:** si quieres, un descanso más largo tras cierto número de artículos, una espera mientras haya demasiadas ofertas sin confirmar, y el orden que elijas (como en la lista, primero lo más caro o lo más barato, juego por juego). Confirmar sigue siendo cosa tuya, en la aplicación de Steam.
+- **Pausa en cualquier momento:** una barra muestra lo que ya está a la venta, cuándo sigue el próximo artículo y cuánto falta. Puedes pausar, continuar, detener o cambiar el ritmo a mitad. Lo que ya está a la venta se queda así.
+- **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.
+
 ## 💖 Lista de deseados y alarma de ofertas (0.7.5)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

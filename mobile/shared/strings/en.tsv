@@ -1166,6 +1166,17 @@ nw_cut	The post is longer. The rest is on Steam.
 nw_err_net	Steam cannot be reached, trying again later
 nw_err_busy	Steam gives no answer at the moment, the program waits for a while
 nw_err_changed	Steam answers differently than expected
+sp_sale	Selling the inventory
+sp_state	%1$s of %2$s listed
+sp_next	next one in %1$s
+sp_rest	taking a break, goes on in %1$s
+sp_full	waiting for you: %1$s listings to confirm in the Steam app, goes on below %2$s
+sp_held	paused
+sp_left	about %1$s left
+sp_hold	Pause
+sp_go_on	Continue
+sp_every	one every %1$s s
+sp_title	Speed
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

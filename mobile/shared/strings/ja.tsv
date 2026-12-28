@@ -1166,6 +1166,17 @@ nw_cut	記事には続きがあります。残りは Steam にあります。
 nw_err_net	Steam に接続できません。後でもう一度試します
 nw_err_busy	Steam は現在応答していません。しばらく待ちます
 nw_err_changed	Steam の応答が想定と異なります
+sp_sale	インベントリの販売
+sp_state	%2$s件中%1$s件を出品済み
+sp_next	次まで %1$s
+sp_rest	休憩中、再開まで %1$s
+sp_full	確認待ち：Steamアプリで%1$s件を確認してください。%2$s件未満で再開します
+sp_held	一時停止中
+sp_left	残り約%1$s
+sp_hold	一時停止
+sp_go_on	再開
+sp_every	%1$s秒に1つ
+sp_title	速度
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

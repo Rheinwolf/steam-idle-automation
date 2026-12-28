@@ -8,6 +8,8 @@
 > Je ne sais pas programmer, mais je prends énormément de plaisir à développer et à tester cette application.
 >
 > Pourquoi existe-t-elle ? Beaucoup d'outils similaires se résument à du texte, un terminal et des fichiers de configuration. Je voulais une vraie interface que tout le monde comprend, avec la commande à distance depuis le téléphone et tout ce qui va avec.
+>
+> **Votre aide est la bienvenue !** Vous avez trouvé une erreur, vous avez une idée ou une meilleure formulation ? L'IA écrit aussi les traductions, les corrections dans votre langue sont donc très utiles. Dites-le-moi sur le [serveur Discord](https://discord.gg/tMVYPW7TgJ) ou par l'un des moyens indiqués sous [Aide et contact](SUPPORT.md). Chaque coup de main me fait plaisir.
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +518,7 @@ steam-idle serve playtime
 | 3.2.2 | Masquer certains jeux dans toutes les listes | ✅ |
 | 3.2.3 | Extension de navigateur : prix et prix le plus bas dans le magasin | ✅ |
 | 3.2.4 | Actualités et notes de patch de vos propres jeux | ✅ |
+| 3.2.5 | Vendre tout l'inventaire à votre rythme | ✅ |
 
 ## Communauté
 

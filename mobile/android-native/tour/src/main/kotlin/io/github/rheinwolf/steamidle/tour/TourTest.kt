@@ -71,6 +71,12 @@ class TourTest {
         }
     }
 
+    /** Back to the start of the page. */
+    private fun top() {
+        repeat(4) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
+        Thread.sleep(800)
+    }
+
     /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
     private fun page(tile: String, name: String) {
         reach(By.text(tile))
@@ -100,7 +106,9 @@ class TourTest {
         // it did not survive the self-destruct mode either: that report stays on top until somebody has read it
         see(By.textContains("last game started: Hades")); shoot("crash"); tap("Got it")
         assertTrue("the report about the crash stays", phone.wait(Until.gone(By.textContains("last game started: Hades")), 15_000))
-        see(By.text("GAMING-PC")); see(By.desc("Stop Playtime")); shoot("home")
+        see(By.text("GAMING-PC")); shoot("home")
+        // the card of a running sale (v3.2.5) stands above the modes and pushes them off the screen
+        reach(By.desc("Stop Playtime")); see(By.desc("Stop Playtime")); top()
 
         stop("lists") { tap("Lists"); see(By.textContains("Portal 2")); shoot("lists") }
         stop("log") { tap("Log"); shoot("log") }
@@ -110,8 +118,7 @@ class TourTest {
 
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
         stop("start and stop") {
-            repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
-            Thread.sleep(800)
+            top()
             // on a short screen the card about the same settings (v3.1.5) pushes the button behind the bar at the bottom
             reach(By.desc("Stop Playtime"))
             press(By.desc("Stop Playtime")); press(By.desc("Start Playtime")); see(By.desc("Stop Playtime"))
@@ -120,7 +127,7 @@ class TourTest {
         stop("self-destruct") {
             val across = phone.displayWidth / 2
             var more = 2 // once it shows up, on to the real end: the bar at the bottom must not cover it
-            for (i in 0..12) {
+            for (i in 0..20) {
                 if (phone.hasObject(By.text("Self-destruct mode")) && more-- == 0) break
                 phone.swipe(across, phone.displayHeight * 6 / 10, across, phone.displayHeight * 3 / 10, 40)
                 Thread.sleep(800)

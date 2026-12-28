@@ -1166,6 +1166,17 @@ nw_cut	Het bericht is langer. De rest staat op Steam.
 nw_err_net	Steam is niet bereikbaar, later wordt het opnieuw geprobeerd
 nw_err_busy	Steam geeft nu geen antwoord, het programma wacht een tijdje
 nw_err_changed	Steam antwoordt anders dan verwacht
+sp_sale	Inventaris verkopen
+sp_state	%1$s van %2$s aangeboden
+sp_next	volgende over %1$s
+sp_rest	neemt pauze, gaat verder over %1$s
+sp_full	wacht op jou: %1$s aanbiedingen te bevestigen in de Steam-app, gaat verder onder %2$s
+sp_held	gepauzeerd
+sp_left	nog ongeveer %1$s
+sp_hold	Pauzeren
+sp_go_on	Doorgaan
+sp_every	één per %1$s s
+sp_title	Tempo
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)
