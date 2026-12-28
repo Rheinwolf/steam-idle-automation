@@ -162,6 +162,15 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 ## 💽 Miejsce na dysku i instalacje (0.7.6)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 
+### Które gry mogą zniknąć, gdy dysk jest pełny (3.4.0)
+
+- **Nabijanie to nie granie:** Steam wpisuje „ostatnio grane: dzisiaj” przy każdej grze, która była nabijana. Program najpierw odejmuje własne nabijanie i widzisz, czego naprawdę nie ruszasz od lat.
+- **Tylko tyle, ile trzeba:** mówisz, ile GB ma być wolne. Program zaznacza akurat tyle gier, ile wystarczy, najpierw duże i dawno niegrane, a wcześniej liczy to, co Steam zapomniał usunąć.
+- **Odinstalowuje Steam:** ty wybierasz, Steam pyta jeszcze raz przy każdej grze. Lista pokazuje, które gry mają kopię zapisów, a jeden przycisk najpierw robi brakujące. Do nabijania gra nie musi być zainstalowana.
+- **Twoje zasady:** ostrzeżenie poniżej liczby GB lub części dysku; najpierw największe, najdawniej grane albo najmniej grane; gry niedawne, nowe i dużo grane zostają; pojedyncze gry i dyski można wykluczyć na stałe.
+- **Także na Androidzie i iPhonie:** strona „Zwolnij miejsce” w bibliotece pokazuje każdy dysk i tę samą listę. Telefony, które mogą sterować PC, mogą chronić grę. Z telefonu niczego nie da się odinstalować.
+- Lista jest w oknie „Instalacja i miejsce na dysku” na karcie „Zwolnij miejsce”. Wiadomość o prawie pełnym dysku jest wyłączona, dopóki nie włączysz jej w ustawieniach pod „Zwalnianie miejsca na pełnych dyskach”. Odjąć można tylko nabijanie zapisane przez ten program.
+
 ## 🗂 Porządkowanie kolekcji (0.8.0, opcjonalne)
 Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czasu gry, zainstalowane, darmowe licencje, 100 % osiągnięć. **Domyślnie nic się nie dzieje.** Twoje kolekcje nigdy nie są ruszane – program zapisuje tylko kolekcje z własnym prefiksem (`SIA · `). Steam musi być zamknięty; najpierw powstaje kopia, *Przywróć kopię* cofa zmiany.
 

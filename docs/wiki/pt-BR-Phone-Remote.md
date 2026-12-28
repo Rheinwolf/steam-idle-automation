@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Quais jogos podem sair quando um disco está cheio (3.4.0)
+
+- **Também no Android e no iPhone:** a página “Liberar espaço” na biblioteca mostra cada disco e a mesma lista. Celulares que podem controlar o PC podem proteger um jogo. Nada pode ser desinstalado pelo celular.
+- O celular recebe o nome curto de cada disco, o espaço livre e, por jogo, nome, tamanho, horas próprias, última partida e idade do backup dos saves. Nenhuma pasta. Nada pode ser desinstalado pelo celular.
+
 ## As capturas de tela vão sozinhas para a sua própria pasta (3.3.8)
 
 - **Também no Android e no iPhone:** a página “Capturas de tela” na biblioteca mostra quantas imagens cada jogo tem e quantas estão copiadas. Celulares que podem controlar o PC podem mandar copiar as novas. As miniaturas no celular ficam desligadas até você permitir no PC, porque capturas podem mostrar conversas ou nomes.

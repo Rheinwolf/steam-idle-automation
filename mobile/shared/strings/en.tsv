@@ -1423,6 +1423,42 @@ sh_err_failed	The screenshots could not be copied. The log on the PC says why.
 sh_phone	Only names, numbers, dates and sizes come from your PC. Small pictures can be allowed on the PC, under “Phone remote”.
 sh_phone_pics	Only small pictures come from your PC, over the encrypted line, and this phone does not store them. The large ones stay on the PC.
 sh_no_pics	Your PC keeps the pictures to itself. You can allow small ones there, under “Phone remote”.
+rm_title	Make room
+rm_look	Look now
+rm_reading	Reading the installed games …
+rm_all_drives	All drives
+rm_drive	%1$s: %2$s free of %3$s
+rm_need	%1$s missing to %2$s
+rm_fine	nothing has to go, %1$s should be free
+rm_left	leftovers: %1$s
+rm_picks	marked games: %1$s (%2$s)
+rm_short	that is still %1$s too little
+rm_pick	Could go
+rm_never	Never suggest
+rm_again	Suggest again
+rm_played	Really played last
+rm_hours	Own hours
+rm_backup	Savegame backup
+rm_backup_none	none
+rm_date_lately	in the last 2 weeks
+rm_date_idled	not known, idled since
+rm_date_none	never, as far as known
+rm_err_nosteam	Steam folder not found.
+rm_show_picks	Suggestions
+rm_show_could	Everything that could go
+rm_show_all	All installed games
+rm_keep_tool	Stays: Steam needs it
+rm_keep_running	Stays: is running
+rm_keep_updating	Stays: is being updated
+rm_keep_never	Stays: you said so
+rm_keep_recent	Stays: played not long ago
+rm_keep_fresh	Stays: new, not tried yet
+rm_keep_hours	Stays: many own hours
+rm_keep_small	Stays: too small to help
+rm_on	Your PC watches its drives.
+rm_off	Your PC does not watch its drives. You can turn that on in its settings.
+rm_err_failed	The drives could not be read. The log on the PC says why.
+rm_phone	Your PC sends the names of its drives, the free space, and the name, size, own hours, last play and savegame backup of each game. No folders, and this phone stores none of it. Games are only uninstalled at the PC, by Steam.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

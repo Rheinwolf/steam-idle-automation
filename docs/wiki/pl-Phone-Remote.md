@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Które gry mogą zniknąć, gdy dysk jest pełny (3.4.0)
+
+- **Także na Androidzie i iPhonie:** strona „Zwolnij miejsce” w bibliotece pokazuje każdy dysk i tę samą listę. Telefony, które mogą sterować PC, mogą chronić grę. Z telefonu niczego nie da się odinstalować.
+- Telefon dostaje krótką nazwę każdego dysku, wolne miejsce oraz dla każdej gry nazwę, rozmiar, własne godziny, ostatnią grę i wiek kopii zapisów. Żadnych folderów. Z telefonu nie da się nic odinstalować.
+
 ## Zrzuty ekranu same trafiają do twojego folderu (3.3.8)
 
 - **Także na Androidzie i iPhonie:** strona „Zrzuty ekranu” w bibliotece pokazuje, ile obrazów ma każda gra i ile z nich skopiowano. Telefony, które mogą sterować komputerem, mogą zlecić skopiowanie nowych. Miniatury na telefonie są wyłączone, dopóki nie zezwolisz na nie na komputerze, bo na zrzutach mogą być czaty lub imiona.

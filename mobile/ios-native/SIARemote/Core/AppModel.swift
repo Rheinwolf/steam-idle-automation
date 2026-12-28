@@ -930,6 +930,24 @@ final class AppModel {
         return true
     }
 
+    /// Room on full drives, for the phones the PC allows it (v3.4.0).
+    var roomOn: Bool { ping?.canRoom == true && status?.me?.room == true }
+
+    func room(_ ask: RoomAsk, offset: Int, limit: Int) async -> RoomPage? {
+        guard let pc = current, roomOn, let p = try? await api(pc).room(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func lookAtRoom() async -> Bool { await roomAction("room_look", [:]) }
+    func keepRoom(_ appid: Int, _ on: Bool) async -> Bool { await roomAction("room_keep", ["appid": appid, "on": on]) }
+
+    private func roomAction(_ name: String, _ body: JSON) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action(name, body) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

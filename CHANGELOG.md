@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Added – Which games can go when a drive is full
+- **Idling is not playing:** Steam writes “last played: today” on every game that was idled. The program takes its own idling off first, so you see what you have really not touched for years.
+- **Only as many as needed:** you say how many GB should be free. The program marks just enough games for that, large ones you have not played for a long time first, and counts what Steam forgot to delete before that.
+- **Steam does the uninstalling:** you choose, Steam asks once more for each game. The list shows which games have a savegame backup, and one button makes the missing ones first. You can idle a game without installing it.
+- **Your rules:** warn below a number of GB or a share of the drive; suggest the largest, the longest unplayed or the least played first; recently played, new and often played games stay; single games and drives can be left out for good.
+- **On Android and iPhone, too:** the page “Make room” in the library shows every drive and the same list. Phones that may control the PC can protect a game. Nothing can be uninstalled from the phone.
+- The list is in the window “Installation and disk space” on the tab “Make room”. The message about a nearly full drive is off until you turn it on, under “Make room on full drives” in the settings. Only idling this program has written down can be taken off.
+
 ## [3.3.8] – 2026-12-30
 
 ### Added – Screenshots copied into your own folder by themselves

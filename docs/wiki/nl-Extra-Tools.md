@@ -162,6 +162,15 @@ Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen o
 ## 💽 Schijfruimte en installaties (0.7.6)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 
+### Welke games weg kunnen als een schijf vol is (3.4.0)
+
+- **Idlen is geen spelen:** Steam schrijft bij elke geïdlede game “laatst gespeeld: vandaag”. Het programma trekt zijn eigen idlen er eerst af, zodat je ziet wat je echt al jaren niet hebt aangeraakt.
+- **Alleen zoveel als nodig:** jij zegt hoeveel GB vrij moet zijn. Het programma markeert daarvoor net genoeg games, eerst grote die je lang niet hebt gespeeld, en telt daarvoor mee wat Steam vergeten is te verwijderen.
+- **Steam verwijdert:** jij kiest, Steam vraagt het per game nog een keer. De lijst laat zien welke games een savegame-back-up hebben, en één knop maakt eerst de ontbrekende. Om te idlen hoeft een game niet geïnstalleerd te zijn.
+- **Jouw regels:** waarschuwen onder een aantal GB of een deel van de schijf; eerst de grootste, de langst niet gespeelde of de minst gespeelde; recent gespeelde, nieuwe en veel gespeelde games blijven; losse games en schijven kun je voorgoed overslaan.
+- **Ook op Android en iPhone:** de pagina “Ruimte maken” in de bibliotheek toont elke schijf en dezelfde lijst. Telefoons die de pc mogen bedienen, kunnen een game beschermen. Vanaf de telefoon kun je niets verwijderen.
+- De lijst staat in het venster “Installatie en schijfruimte” op het tabblad “Ruimte maken”. De melding over een bijna volle schijf staat uit tot je hem aanzet onder “Ruimte maken op volle schijven” in de instellingen. Alleen idlen dat dit programma heeft genoteerd, kan worden afgetrokken.
+
 ## 🗂 Collecties opruimen (0.8.0, optioneel)
 Maakt extra Steam-collecties volgens regels die je aanvinkt: genre, speeltijdgroepen, geïnstalleerd, gratis licenties, 100 % prestaties. **Standaard gebeurt er niets.** Je eigen collecties worden nooit aangeraakt – het programma schrijft alleen collecties met zijn eigen voorvoegsel (`SIA · `). Steam moet gesloten zijn; eerst wordt een back-up gemaakt, *Back-up terugzetten* maakt het ongedaan.
 

@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Welke games weg kunnen als een schijf vol is (3.4.0)
+
+- **Ook op Android en iPhone:** de pagina “Ruimte maken” in de bibliotheek toont elke schijf en dezelfde lijst. Telefoons die de pc mogen bedienen, kunnen een game beschermen. Vanaf de telefoon kun je niets verwijderen.
+- De telefoon krijgt de korte naam van elke schijf, de vrije ruimte en per game naam, grootte, eigen uren, laatste keer spelen en leeftijd van de savegame-back-up. Geen mappen. Vanaf de telefoon kan niets worden verwijderd.
+
 ## Screenshots komen vanzelf in je eigen map terecht (3.3.8)
 
 - **Ook op Android en iPhone:** de pagina ‘Screenshots’ in de bibliotheek toont hoeveel afbeeldingen elke game heeft en hoeveel daarvan gekopieerd zijn. Telefoons die de pc mogen bedienen, kunnen nieuwe laten kopiëren. Kleine voorbeelden op de telefoon staan uit tot je ze op de pc toestaat, want op screenshots kunnen chats of namen te zien zijn.

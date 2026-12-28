@@ -1423,6 +1423,42 @@ sh_err_failed	Impossibile copiare gli screenshot. Il registro del PC dice perch�
 sh_phone	Dal PC arrivano solo nomi, numeri, date e dimensioni. Le miniature si possono consentire sul PC, in “Telecomando dal telefono”.
 sh_phone_pics	Dal PC arrivano solo miniature, tramite la connessione cifrata, e questo telefono non le salva. Le immagini grandi restano sul PC.
 sh_no_pics	Il tuo PC tiene le immagini per sé. Lì puoi consentire le miniature, in “Telecomando dal telefono”.
+rm_title	Fare spazio
+rm_look	Controlla ora
+rm_reading	Lettura dei giochi installati …
+rm_all_drives	Tutti i dischi
+rm_drive	%1$s: %2$s liberi su %3$s
+rm_need	mancano %1$s per arrivare a %2$s
+rm_fine	niente da togliere, devono essere liberi %1$s
+rm_left	resti: %1$s
+rm_picks	giochi segnati: %1$s (%2$s)
+rm_short	mancano ancora %1$s
+rm_pick	Potrebbe andare via
+rm_never	Non proporre mai
+rm_again	Proporre di nuovo
+rm_played	Davvero giocato l'ultima volta
+rm_hours	Ore proprie
+rm_backup	Backup salvataggi
+rm_backup_none	nessuno
+rm_date_lately	nelle ultime 2 settimane
+rm_date_idled	sconosciuto, poi in idle
+rm_date_none	mai, per quanto noto
+rm_err_nosteam	Cartella di Steam non trovata.
+rm_show_picks	Proposte
+rm_show_could	Tutto ciò che potrebbe andare
+rm_show_all	Tutti i giochi installati
+rm_keep_tool	Resta: serve a Steam
+rm_keep_running	Resta: è in esecuzione
+rm_keep_updating	Resta: è in aggiornamento
+rm_keep_never	Resta: l'hai deciso tu
+rm_keep_recent	Resta: giocato di recente
+rm_keep_fresh	Resta: nuovo, mai provato
+rm_keep_hours	Resta: molte ore proprie
+rm_keep_small	Resta: troppo piccolo per servire
+rm_on	Il tuo PC controlla i suoi dischi.
+rm_off	Il tuo PC non controlla i suoi dischi. Puoi attivarlo nelle sue impostazioni.
+rm_err_failed	Impossibile leggere i dischi. Il registro del PC dice perché.
+rm_phone	Il tuo PC invia i nomi dei suoi dischi, lo spazio libero e, per gioco, nome, dimensione, ore proprie, ultima partita e backup dei salvataggi. Nessuna cartella, e questo telefono non salva nulla. I giochi si disinstallano solo sul PC, con Steam.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -104,6 +104,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "wishes" -> wishes(query)
             "saves" -> saves(query)
             "shots" -> shots(query)
+            "room" -> room(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -119,9 +120,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -154,7 +155,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -363,6 +364,48 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 j("game" to it.game, "name" to it.name, "last" to at(it.hours[0]), "n" to it.hours.size, "saved" to it.saved, "kept" to it.kept, "size" to it.hours.size * SHOT)
             },
         )
+    }
+
+    // room on full drives (v3.4.0): two invented drives, and nothing is ever uninstalled
+    private var roomAt = 0L
+    private val never = mutableSetOf(13)
+    private fun room(ask: Map<String, String>): JSONObject {
+        fun gb(n: Double) = (n * (1L shl 30)).toLong()
+        class Drive(val name: String, val total: Double, val free: Double)
+        class Own(val id: Int, val name: String, val gb: Double, val drive: Int, val days: Int, val hours: Double, val keep: String = "", val saved: Int = 0) // days since the last play, 0 = lately, -1 = never, -2 = idled since
+        val drives = listOf(Drive("C:", 953.0, 212.4), Drive("D:", 1863.0, 31.7)); val goal = 150.0; val left = 4.6
+        val games = listOf(
+            Own(1, wished[0].text("name"), 86.3, 1, 1480, 3.2, saved = 1475), Own(2, wished[4].text("name"), 41.9, 1, -1, 0.0), Own(3, wished[2].text("name"), 63.5, 1, 820, 11.4),
+            Own(4, "Pixel Attic", 28.7, 1, -2, 6.1), Own(5, wished[1].text("name"), 112.8, 1, 0, 64.2, "recent", 1), Own(6, wished[3].text("name"), 54.0, 1, 610, 148.0, "hours", 600),
+            Own(7, "Lantern Keep", 19.2, 1, -1, 0.0, "fresh"), Own(8, wished[5].text("name"), 0.4, 1, 2100, 1.5, "small"), Own(9, "Steam Linux Runtime", 0.7, 1, -1, 0.0, "tool"),
+            Own(12, "Glacier Post", 38.6, 0, 930, 2.4), Own(13, "Velvet Circuit", 72.1, 0, 1210, 9.8), Own(14, "Harbor Radio", 24.5, 0, 9, 33.0, "recent", 9),
+        )
+        val missing = goal - drives[1].free; var room = left
+        val picked = games.filter { it.drive == 1 && it.keep.isEmpty() && it.id !in never }.takeWhile { g -> (room < missing).also { room += g.gb } }.map { it.id }.toSet() // as many as it takes
+        fun why(g: Own) = if (g.id in never) "never" else g.keep
+        val rows = games.filter { ask["drive"].isNullOrEmpty() || drives[it.drive].name == ask["drive"] }.sortedWith(compareByDescending<Own> { it.id in picked }.thenBy { why(it).isNotEmpty() }.thenByDescending { it.gb }).map { g ->
+            j(
+                "appid" to 900000200 + g.id, "name" to g.name, "size" to gb(g.gb), "drive" to drives[g.drive].name, "played" to (if (g.days > 0) began - g.days * 86_400L else 0), "minutes" to (g.hours * 60).toInt(),
+                "lately" to (g.days == 0), "idled" to (g.days == -2), "pick" to (g.id in picked), "keep" to why(g), "backup" to (if (g.saved > 0) began - g.saved * 86_400L else 0),
+            )
+        }
+        fun of(show: String) = rows.filter { when (show) { RoomAsk.PICKS -> it.optBoolean("pick"); RoomAsk.COULD -> it.text("keep").isEmpty(); else -> true } }
+        val show = ask["show"]?.takeIf { it in RoomAsk.SHOWS } ?: RoomAsk.PICKS
+        val shown = of(show).filter { it.text("name").contains(ask["q"].orEmpty(), true) }; val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        return j(
+            "ok" to true, "on" to true, "loaded" to true, "running" to (clock() - roomAt < 3000), "error" to "", "now" to now, "at" to began, "show" to show, "drive" to ask["drive"].orEmpty(),
+            "counts" to JSONObject().apply { RoomAsk.SHOWS.forEach { put(it, of(it).size) } },
+            "drives" to drives.mapIndexed { i, d ->
+                val own = games.filter { it.drive == i }; val gone = own.filter { it.id in picked }
+                j("name" to d.name, "total" to gb(d.total), "free" to gb(d.free), "low" to (i == 1), "goal" to gb(goal), "need" to (if (i == 1) gb(missing) else 0L), "left" to (if (i == 1) gb(left) else 0L), "picks" to gone.size, "gain" to gone.sumOf { gb(it.gb) }, "games" to own.size, "size" to own.sumOf { gb(it.gb) })
+            },
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+    private fun keepRoom(body: JSONObject) {
+        val id = body.optInt("appid") - 900000200
+        if (id !in 1..9 && id !in 12..14 || body.opt("on") !is Boolean) throw Refused(400, "unknown game")
+        if (body.optBoolean("on")) never += id else never -= id
     }
 
     private fun friendAch(ask: Map<String, String>): JSONObject {
@@ -581,6 +624,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "wish_look" -> wishAt = clock()
             "saves_look", "shots_look" -> {}
             "shots_save" -> copyShots()
+            "room_look" -> roomAt = clock()
+            "room_keep" -> keepRoom(body)
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0

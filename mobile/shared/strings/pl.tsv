@@ -1423,6 +1423,42 @@ sh_err_failed	Nie udało się skopiować zrzutów. Powód podaje dziennik na PC.
 sh_phone	Z komputera przychodzą tylko nazwy, liczby, daty i rozmiary. Miniatury możesz dopuścić na PC, w „Pilot w telefonie”.
 sh_phone_pics	Z komputera przychodzą tylko miniatury, przez szyfrowane połączenie, a ten telefon ich nie zapisuje. Duże obrazy zostają na PC.
 sh_no_pics	Twój PC zachowuje obrazy dla siebie. Miniatury możesz tam dopuścić, w „Pilot w telefonie”.
+rm_title	Zwolnij miejsce
+rm_look	Sprawdź teraz
+rm_reading	Odczytywanie zainstalowanych gier …
+rm_all_drives	Wszystkie dyski
+rm_drive	%1$s: %2$s wolne z %3$s
+rm_need	brakuje %1$s do %2$s
+rm_fine	nic nie musi zniknąć, wolne ma być %1$s
+rm_left	resztki: %1$s
+rm_picks	zaznaczone gry: %1$s (%2$s)
+rm_short	wciąż brakuje %1$s
+rm_pick	Może zniknąć
+rm_never	Nigdy nie proponuj
+rm_again	Proponuj znowu
+rm_played	Naprawdę ostatnio grana
+rm_hours	Własne godziny
+rm_backup	Kopia zapisu
+rm_backup_none	brak
+rm_date_lately	w ostatnich 2 tygodniach
+rm_date_idled	nieznane, potem idling
+rm_date_none	nigdy, o ile wiadomo
+rm_err_nosteam	Nie znaleziono folderu Steam.
+rm_show_picks	Propozycje
+rm_show_could	Wszystko, co może zniknąć
+rm_show_all	Wszystkie zainstalowane gry
+rm_keep_tool	Zostaje: Steam tego potrzebuje
+rm_keep_running	Zostaje: jest uruchomiona
+rm_keep_updating	Zostaje: trwa aktualizacja
+rm_keep_never	Zostaje: tak chcesz
+rm_keep_recent	Zostaje: niedawno grana
+rm_keep_fresh	Zostaje: nowa, jeszcze niesprawdzona
+rm_keep_hours	Zostaje: dużo własnych godzin
+rm_keep_small	Zostaje: za mała, by pomóc
+rm_on	Twój PC obserwuje swoje dyski.
+rm_off	Twój PC nie obserwuje swoich dysków. Możesz to włączyć w jego ustawieniach.
+rm_err_failed	Nie udało się odczytać dysków. Dziennik na PC mówi dlaczego.
+rm_phone	Twój PC wysyła nazwy dysków, wolne miejsce oraz dla każdej gry nazwę, rozmiar, własne godziny, ostatnią grę i kopię zapisów. Żadnych folderów, a ten telefon nic z tego nie zapisuje. Gry odinstalowuje tylko Steam na PC.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

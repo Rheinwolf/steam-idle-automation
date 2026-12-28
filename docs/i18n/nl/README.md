@@ -535,6 +535,7 @@ steam-idle serve playtime
 | 3.3.7 | De Steam-controle merkt het als Steam iets verandert | ✅ |
 | 3.3.8 | Screenshots komen vanzelf in je eigen map terecht | ✅ |
 | 3.3.9 | Veiligere kopieën van screenshots en een rustigere Steam-check | ✅ |
+| 3.4.0 | Welke games weg kunnen als een schijf vol is | ✅ |
 
 ## Community
 

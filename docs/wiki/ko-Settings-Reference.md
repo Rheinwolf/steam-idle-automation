@@ -649,6 +649,24 @@
 | `ssg_tell` | `trouble` | 스크린샷 자동 복사 – 복사된 스크린샷 알림: `trouble` = 문제가 있을 때만 / `all` = 무언가 복사될 때마다 / `none` = 안 함 (3.3.8) |
 | `ssg_desktop` | 켜짐 | 스크린샷 자동 복사 – 이 PC에 메시지 표시 (3.3.8) |
 | `ssg_phone` | 켜짐 | 스크린샷 자동 복사 – 휴대폰에 메시지 표시 (3.3.8) |
+| `room_on` | 꺼짐 | 가득 찬 드라이브 공간 확보 – 드라이브를 지켜보다가 거의 차면 알리기 (3.4.0) |
+| `room_mode` | `gb` | 가득 찬 드라이브 공간 확보 – 드라이브가 거의 찼다고 보는 기준: `gb` = 지정한 GB 미만 / `percent` = 드라이브의 일정 비율 미만 (3.4.0) |
+| `room_gb` | 50 | 가득 찬 드라이브 공간 확보 – 여유 공간이 … GB 미만이면 알리기 [1–100000] (3.4.0) |
+| `room_percent` | 10 | 가득 찬 드라이브 공간 확보 – 여유 공간이 … % 미만이면 알리기 [1–90] (3.4.0) |
+| `room_goal` | 100 | 가득 찬 드라이브 공간 확보 – 최종 여유 공간 목표(GB) [1–100000]. 이 목표에 필요한 만큼의 게임만 표시합니다. 작은 드라이브에서는 최대 90 %까지만 요구합니다. (3.4.0) |
+| `room_order` | `mix` | 가득 찬 드라이브 공간 확보 – 먼저 제안할 게임: `mix` = 크고 오래 안 한 게임 / `old` = 가장 오래 안 한 게임 / `size` = 가장 큰 게임 / `hours` = 직접 플레이한 시간이 가장 적은 게임 (3.4.0) |
+| `room_real` | 켜짐 | 가득 찬 드라이브 공간 확보 – 내 방치 시간을 먼저 빼기. 이 프로그램이 기록한 실행만 뺄 수 있습니다. 끄면 어제 방치한 게임이 어제 플레이한 것으로 계산됩니다. (3.4.0) |
+| `room_rest` | 90 | 가득 찬 드라이브 공간 확보 – 최근 … 일 안에 실제로 한 게임은 유지 (0 = 상관없음) [0–3650] (3.4.0) |
+| `room_fresh` | 14 | 가득 찬 드라이브 공간 확보 – 안 해 본 게임은 설치나 업데이트 후 … 일 동안 유지 [0–365] (3.4.0) |
+| `room_hours` | 0 | 가득 찬 드라이브 공간 확보 – 직접 … 시간 이상 한 게임은 유지 (0 = 상관없음) [0–100000] (3.4.0) |
+| `room_min_mb` | 1000 | 가득 찬 드라이브 공간 확보 – … MB 미만 게임은 제안하지 않기 [0–1000000] (3.4.0) |
+| `room_leftovers` | 켜짐 | 가득 찬 드라이브 공간 확보 – Steam이 남긴 파일을 먼저 계산. 더 이상 설치되지 않은 게임의 셰이더 캐시, 창작마당 파일, 다운로드입니다. 잔여 파일 탭에서 휴지통으로 보내면 지울 게임이 줄어듭니다. (3.4.0) |
+| `room_never` | `[]` | 가득 찬 드라이브 공간 확보 – 이 게임은 절대 제안하지 않기. 쉼표로 구분한 AppID입니다. 창의 목록과 휴대폰 앱에도 버튼이 있습니다. (3.4.0) |
+| `room_skip` | `""` | 가득 찬 드라이브 공간 확보 – 이 드라이브는 제외. 예: D: 또는 /media/games. 여러 개는 세미콜론으로 구분합니다. (3.4.0) |
+| `room_every` | 60 | 가득 찬 드라이브 공간 확보 – … 분마다 확인 [5–1440] (3.4.0) |
+| `room_again` | 7 | 가득 찬 드라이브 공간 확보 – … 일 후 다시 알림 (0 = 한 번만) [0–365] (3.4.0) |
+| `room_desktop` | 켜짐 | 가득 찬 드라이브 공간 확보 – 이 PC에 메시지 표시 (3.4.0) |
+| `room_phone` | 켜짐 | 가득 찬 드라이브 공간 확보 – 휴대폰에 메시지 표시 (3.4.0) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
@@ -846,6 +864,7 @@
 | `remote_steam_check` (3.3.7) | `all` | 휴대폰에서 Steam 점검 보기: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 어떤 답이 예상대로인지만 보여 주고 내용은 보여 주지 않습니다. |
 | `remote_shots` (3.3.8) | `all` | 스크린샷 수를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 게임 이름, 개수, 날짜, 크기만 전송됩니다. 제어할 수 있는 휴대폰은 새 사진을 복사하게 할 수도 있습니다. |
 | `remote_shot_pics` (3.3.8) | `off` | 스크린샷 미리보기를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 스크린샷에 채팅이나 이름이 보일 수 있어 직접 켤 때까지 꺼져 있습니다. 약 200픽셀 너비의 Steam 미리보기만 암호화된 연결로, 앱에서 게임을 열 때만 전송됩니다. 휴대폰은 저장하지 않습니다. |
+| `remote_room` (3.4.0) | `all` | 드라이브와 설치된 게임을 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 각 드라이브의 짧은 이름과 여유 공간, 게임별 이름, 크기, 직접 플레이한 시간, 마지막 플레이, 세이브 백업 시점을 받습니다. 폴더는 보내지 않습니다. 휴대폰에서는 아무것도 제거할 수 없습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -889,7 +908,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

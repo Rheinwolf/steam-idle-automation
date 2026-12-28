@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.0] – 2026-12-30
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_room.py`, `tests/test_qt_room.py`)
+
 ## [3.3.9] – 2026-12-30
 
 ### Naprawiono – Bezpieczniejsze kopie zrzutów ekranu i delikatniejsza kontrola Steam

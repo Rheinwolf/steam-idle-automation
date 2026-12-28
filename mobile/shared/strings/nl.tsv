@@ -1423,6 +1423,42 @@ sh_err_failed	De screenshots konden niet worden gekopieerd. Het logboek op de pc
 sh_phone	Van je pc komen alleen namen, aantallen, datums en groottes. Kleine voorbeelden kun je op de pc toestaan, bij ‘Telefoonbediening’.
 sh_phone_pics	Van je pc komen alleen kleine voorbeelden, via de versleutelde verbinding, en deze telefoon slaat ze niet op. De grote blijven op de pc.
 sh_no_pics	Je pc houdt de afbeeldingen voor zichzelf. Kleine voorbeelden kun je daar toestaan, bij ‘Telefoonbediening’.
+rm_title	Ruimte maken
+rm_look	Nu kijken
+rm_reading	Geïnstalleerde games worden gelezen …
+rm_all_drives	Alle schijven
+rm_drive	%1$s: %2$s vrij van %3$s
+rm_need	%1$s tekort tot %2$s
+rm_fine	er hoeft niets weg, %1$s moet vrij zijn
+rm_left	restanten: %1$s
+rm_picks	gemarkeerde games: %1$s (%2$s)
+rm_short	dat is nog steeds %1$s te weinig
+rm_pick	Zou weg kunnen
+rm_never	Nooit voorstellen
+rm_again	Weer voorstellen
+rm_played	Laatst echt gespeeld
+rm_hours	Eigen uren
+rm_backup	Back-up savegame
+rm_backup_none	geen
+rm_date_lately	in de laatste 2 weken
+rm_date_idled	onbekend, sindsdien geïdled
+rm_date_none	nooit, voor zover bekend
+rm_err_nosteam	Steam-map niet gevonden.
+rm_show_picks	Voorstellen
+rm_show_could	Alles wat weg zou kunnen
+rm_show_all	Alle geïnstalleerde games
+rm_keep_tool	Blijft: Steam heeft het nodig
+rm_keep_running	Blijft: draait nu
+rm_keep_updating	Blijft: wordt bijgewerkt
+rm_keep_never	Blijft: dat wil je zo
+rm_keep_recent	Blijft: onlangs gespeeld
+rm_keep_fresh	Blijft: nieuw, nog niet geprobeerd
+rm_keep_hours	Blijft: veel eigen uren
+rm_keep_small	Blijft: te klein om te helpen
+rm_on	Je pc houdt zijn schijven in de gaten.
+rm_off	Je pc houdt zijn schijven niet in de gaten. Je kunt dat in zijn instellingen aanzetten.
+rm_err_failed	De schijven konden niet worden gelezen. Het logboek op de pc zegt waarom.
+rm_phone	Je pc stuurt de namen van zijn schijven, de vrije ruimte en per game naam, grootte, eigen uren, laatste keer spelen en savegame-back-up. Geen mappen, en deze telefoon slaat er niets van op. Games worden alleen op de pc verwijderd, door Steam.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Quali giochi possono andarsene quando un disco è pieno (3.4.0)
+
+- **Anche su Android e iPhone:** la pagina «Fare spazio» nella libreria mostra ogni disco e lo stesso elenco. I telefoni che possono comandare il PC possono proteggere un gioco. Dal telefono non si può disinstallare nulla.
+- Il telefono riceve il nome breve di ogni disco, lo spazio libero e, per gioco, nome, dimensione, ore proprie, ultima partita ed età del backup dei salvataggi. Nessuna cartella. Dal telefono non si può disinstallare nulla.
+
 ## Gli screenshot si copiano da soli nella tua cartella (3.3.8)
 
 - **Anche su Android e iPhone:** la pagina “Screenshot” nella libreria mostra quante immagini ha ogni gioco e quante sono copiate. I telefoni che possono controllare il PC possono far copiare quelle nuove. Le miniature sul telefono sono disattivate finché non le permetti sul PC, perché negli screenshot si possono vedere chat o nomi.

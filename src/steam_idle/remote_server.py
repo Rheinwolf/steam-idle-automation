@@ -55,6 +55,7 @@ CAPABILITIES = (
     "saves", "action:saves_look", "action:saves_all", "action:saves_one",
     "level", "action:level_look", "action:level_prices", "action:level_stop",
     "shots", "action:shots_look", "action:shots_save",
+    "room", "action:room_look", "action:room_keep",
     "steamcheck", "action:check_look", "action:check_stop",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
@@ -610,6 +611,10 @@ class RemoteServer:
         """v3.3.8: … and small pictures of them, a switch of its own that is off until somebody wants it."""
         return self.may_shots(who) and _may_compare(self, who, "remote_shots", self.phones.options().get("remote_shot_pics", "off") if self.phones is not None else "off")
 
+    def may_room(self, who: ph.Who) -> bool:
+        """v3.4.0: how full the drives are and what is installed there."""
+        return _may_compare(self, who, "remote_room", self.phones.options().get("remote_room", "all") if self.phones is not None else "all")
+
     def may_saves(self, who: ph.Who) -> bool:
         """v3.3.4: which games have savegame backups."""
         return _may_compare(self, who, "remote_saves", self.phones.options().get("remote_saves", "all") if self.phones is not None else "all")
@@ -620,7 +625,7 @@ class RemoteServer:
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
                 "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
-                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "road": road(who.id) if road is not None else ""}
+                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -964,6 +969,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_shots", "this phone may not see the screenshots")
             elif method == "GET" and endpoint == "shots":
                 self._json(200, bridge.remote_shots({k: v[0][:200] for k, v in query.items() if v}, server.may_shot_pics(who)))    # v3.3.8
+            elif endpoint == "room" and not server.may_room(who):
+                self._denied(who, "ph_no_room", "this phone may not see the drives")
+            elif method == "GET" and endpoint == "room":
+                self._json(200, bridge.remote_room({k: v[0][:200] for k, v in query.items() if v}))    # v3.4.0
             elif endpoint == "steamcheck" and not server.may_check(who):
                 self._denied(who, "ph_no_check", "this phone may not see the Steam check")
             elif method == "GET" and endpoint == "steamcheck":
@@ -1223,6 +1232,9 @@ class UiThreadBridge:
 
     def remote_shots(self, ask: dict[str, str], pictures: bool = False) -> dict:
         return self.inner.remote_shots(ask, pictures)  # type: ignore[attr-defined]    # and here
+
+    def remote_room(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_room(ask)  # type: ignore[attr-defined]    # and here
 
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_steam_check(ask)  # type: ignore[attr-defined]    # and here

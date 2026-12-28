@@ -1449,6 +1449,36 @@ final class CoreTests: XCTestCase {
         try await api.action("level_stop"); let idle = try await api.level(); XCTAssertFalse(idle.reading)
     }
 
+    // v3.4.0: room on full drives; an unknown reason keeps a game, and what is unknown is not zero
+    func testRoomOnTheDrives() {
+        XCTAssertEqual(RoomAsk(show: RoomAsk.could, drive: "D:", words: " a b ").query(offset: 50, limit: 9), "show=could&q=a%20b&offset=50&limit=9&drive=D%3A")
+        XCTAssertEqual(RoomAsk().query(offset: 0, limit: 5), "show=picks&offset=0&limit=5")
+        let drives: [JSON] = [["name": "D:", "total": 900, "free": 50, "low": true, "goal": 200, "need": 150, "left": 10, "picks": 1, "gain": 100]]
+        let items: [JSON] = [["appid": 7, "name": "X", "size": 5_000_000_000, "drive": "D:", "played": 9, "minutes": 60, "pick": true, "keep": "", "backup": 0], ["appid": 8, "keep": "something new"]]
+        let p = RoomPage(["on": true, "loaded": true, "error": "boom", "counts": ["picks": 1, "could": 2, "all": 3] as JSON, "drives": drives, "total": 2, "items": items])
+        XCTAssertEqual(p.error, "failed"); XCTAssertTrue(p.on && !p.busy); XCTAssertEqual(RoomAsk.shows.map { p.counts[$0] }, [1, 2, 3]); XCTAssertEqual(p.drives[0].short, 40)
+        XCTAssertEqual(p.items[0].size, 5_000_000_000); XCTAssertEqual(p.items[0].backup, 0); XCTAssertEqual(p.items[1].minutes, -1); XCTAssertEqual(p.items[1].backup, -1); XCTAssertTrue(p.items[1].never && !p.items[0].never)
+        XCTAssertTrue(RoomPage([:]).busy); XCTAssertFalse(RoomPage(["error": "nosteam"]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).room)
+        XCTAssertEqual(Route(url: Route.room.url), .room)
+    }
+
+    func testTheDrivesOfTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: RoomAsk = RoomAsk()) throws -> RoomPage { RoomPage(try own.answer("GET", "room?" + ask.query(offset: 0, limit: 50), nil)) }
+        let p = try page(), full = try XCTUnwrap(p.drives.first { $0.low })
+        XCTAssertFalse(p.busy); XCTAssertEqual(p.items.count, full.picks); XCTAssertEqual(p.items.reduce(0) { $0 + $1.size }, full.gain); XCTAssertEqual(full.short, 0)
+        for show in RoomAsk.shows { XCTAssertEqual(try page(RoomAsk(show: show)).total, p.counts[show]) }
+        XCTAssertEqual(try page(RoomAsk(show: RoomAsk.all, words: "PIXEL")).items.map(\.name), ["Pixel Attic"])
+        XCTAssertEqual(try p.drives.reduce(0) { $0 + (try page(RoomAsk(show: RoomAsk.all, drive: $1.name)).total) }, p.counts[RoomAsk.all])
+        let first = p.items[0].appid
+        _ = try own.answer("POST", "action", ["action": "room_keep", "appid": first, "on": true])
+        let less = try page()
+        XCTAssertFalse(less.items.contains { $0.appid == first }); XCTAssertGreaterThan(less.items.count, 1) // the next one goes instead
+        _ = try own.answer("POST", "action", ["action": "room_keep", "appid": first, "on": false]); XCTAssertEqual(try page().items, p.items)
+        XCTAssertThrowsError(try own.answer("POST", "action", ["action": "room_keep", "appid": 5, "on": true]))
+        _ = try own.answer("POST", "action", ["action": "room_look"]); XCTAssertTrue(try page().busy)
+    }
+
     // v3.3.8: the screenshots of the PC; the number of a game that is not from Steam does not fit into an Int
     func testTheScreenshots() {
         XCTAssertEqual(ShotAsk(show: ShotAsk.open, words: " a&b ").query(offset: 50, limit: 9), "show=open&q=a%26b&offset=50&limit=9")

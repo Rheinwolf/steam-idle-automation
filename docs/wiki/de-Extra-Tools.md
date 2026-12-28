@@ -162,6 +162,15 @@ Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte ode
 ## 💽 Speicherplatz & Installationen (0.7.6)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 
+### Welche Spiele weg können, wenn ein Laufwerk voll ist (3.4.0)
+
+- **Idlen ist nicht Spielen:** Steam schreibt an jedes geidlete Spiel „zuletzt gespielt: heute“. Das Programm rechnet sein eigenes Idlen vorher heraus, und du siehst, was du wirklich seit Jahren nicht angefasst hast.
+- **Nur so viele wie nötig:** Du sagst, wie viele GB frei sein sollen. Das Programm markiert gerade genug Spiele dafür, große und lange nicht gespielte zuerst, und zählt vorher mit, was Steam zu löschen vergessen hat.
+- **Deinstallieren tut Steam:** Du wählst aus, Steam fragt bei jedem Spiel noch einmal nach. Die Liste zeigt, welche Spiele ein Spielstand-Backup haben, und ein Knopf legt fehlende vorher an. Zum Idlen muss kein Spiel installiert sein.
+- **Deine Regeln:** warnen unter einer Anzahl GB oder einem Anteil des Laufwerks; zuerst die größten, die am längsten nicht gespielten oder die mit den wenigsten Stunden; kürzlich gespielte, neue und viel gespielte bleiben; einzelne Spiele und Laufwerke lassen sich ganz ausnehmen.
+- **Auch auf Android und iPhone:** Die Seite „Platz schaffen“ in der Bibliothek zeigt jedes Laufwerk und dieselbe Liste. Handys, die den PC steuern dürfen, können ein Spiel schützen. Deinstallieren lässt sich vom Handy aus nichts.
+- Die Liste steht im Fenster „Installation und Speicher“ im Reiter „Platz schaffen“. Die Meldung über ein fast volles Laufwerk ist aus, bis du sie in den Einstellungen unter „Platz schaffen auf vollen Laufwerken“ einschaltest. Herausrechnen lässt sich nur Idlen, das dieses Programm notiert hat.
+
 ## 🗂 Sammlungen aufräumen (0.8.0, optional)
 Baut zusätzliche Steam-Sammlungen nach Regeln, die du ankreuzt: Genre, Spielzeit-Gruppen, installiert, Gratis-Lizenzen, 100 % Achievements. **Standardmäßig passiert nichts.** Deine eigenen Sammlungen werden nie angefasst – das Programm schreibt nur Sammlungen mit seinem eigenen Namens-Präfix (`SIA · `). Steam muss geschlossen sein; vorher wird eine Sicherung gemacht, *Sicherung wiederherstellen* macht es rückgängig.
 

@@ -162,6 +162,15 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 ## 💽 Disk space & installs (0.7.6)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 
+### Which games can go when a drive is full (3.4.0)
+
+- **Idling is not playing:** Steam writes “last played: today” on every game that was idled. The program takes its own idling off first, so you see what you have really not touched for years.
+- **Only as many as needed:** you say how many GB should be free. The program marks just enough games for that, large ones you have not played for a long time first, and counts what Steam forgot to delete before that.
+- **Steam does the uninstalling:** you choose, Steam asks once more for each game. The list shows which games have a savegame backup, and one button makes the missing ones first. You can idle a game without installing it.
+- **Your rules:** warn below a number of GB or a share of the drive; suggest the largest, the longest unplayed or the least played first; recently played, new and often played games stay; single games and drives can be left out for good.
+- **On Android and iPhone, too:** the page “Make room” in the library shows every drive and the same list. Phones that may control the PC can protect a game. Nothing can be uninstalled from the phone.
+- The list is in the window “Installation and disk space” on the tab “Make room”. The message about a nearly full drive is off until you turn it on, under “Make room on full drives” in the settings. Only idling this program has written down can be taken off.
+
 ## 🗂 Tidy collections (0.8.0, optional)
 Builds extra Steam collections by rules you tick: genre, playtime groups, installed, free licenses, 100 % achievements. **Nothing happens by default.** Your own collections are never touched – the program only writes collections with its own name prefix (`SIA · `). Steam must be closed; a backup is made first, *Restore backup* undoes it.
 

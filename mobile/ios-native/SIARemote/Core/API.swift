@@ -222,6 +222,8 @@ final class API: @unchecked Sendable {
     func shots(_ ask: ShotAsk, offset: Int = 0, limit: Int = 50) async throws -> ShotPage { ShotPage(try await call("GET", "shots?" + ask.query(offset: offset, limit: limit))) }
     /// Those of one game, twelve at a time, with small pictures if the PC allows them.
     func shotsOf(_ game: String, offset: Int = 0) async throws -> ShotAlbum { ShotAlbum(try await call("GET", "shots?game=\(ShotAsk.valid(game) ? game : "0")&offset=\(offset)")) }
+    /// Room on full drives (PC v3.4.0+).
+    func room(_ ask: RoomAsk, offset: Int = 0, limit: Int = 50) async throws -> RoomPage { RoomPage(try await call("GET", "room?" + ask.query(offset: offset, limit: limit))) }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

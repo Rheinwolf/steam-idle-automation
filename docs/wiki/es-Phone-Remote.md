@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Qué juegos pueden irse cuando una unidad está llena (3.4.0)
+
+- **También en Android y iPhone:** la página «Hacer sitio» de la biblioteca muestra cada unidad y la misma lista. Los móviles que pueden controlar el PC pueden proteger un juego. Desde el móvil no se puede desinstalar nada.
+- El móvil recibe el nombre corto de cada unidad, el espacio libre y, por juego, nombre, tamaño, horas propias, última partida y antigüedad de la copia de las partidas. Ninguna carpeta. Desde el móvil no se puede desinstalar nada.
+
 ## Las capturas se copian solas en tu propia carpeta (3.3.8)
 
 - **También en Android y iPhone:** la página «Capturas» de la biblioteca muestra cuántas imágenes tiene cada juego y cuántas están copiadas. Los móviles que pueden controlar el PC pueden mandar copiar las nuevas. Las miniaturas en el móvil están desactivadas hasta que las permitas en el PC, porque en las capturas pueden verse chats o nombres.

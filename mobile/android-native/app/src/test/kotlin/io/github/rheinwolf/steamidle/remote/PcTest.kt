@@ -5,6 +5,8 @@ import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
+import io.github.rheinwolf.steamidle.remote.core.RoomAsk
+import io.github.rheinwolf.steamidle.remote.core.RoomPage
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
@@ -123,6 +125,7 @@ class PcTest {
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.shots(ShotAsk()) }; assertFalse(a.status().me?.shots == true)
+        refuses<Refused> { a.room(RoomAsk()) }; assertFalse(a.status().me?.room == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -190,6 +193,19 @@ class PcTest {
         val p = rest(); assertEquals(58, p.level); assertEquals(59, p.goal); assertEquals(3, p.need); assertEquals(300, p.into); assertEquals(600, p.span); assertEquals("Portal 2", p.rare); assertTrue(p.login)
         a.action("level_prices", mapOf("goal" to 60)); delay(200); if (rest(60).unpriced > 0) a.action("level_prices", mapOf("goal" to 60))
         val far = rest(60); assertEquals(9, far.need); assertTrue(far.steps > 0 && far.items.isNotEmpty()); assertEquals(far.cents, far.items.sumOf { it.cents })
+        a.manage("leave")
+    }
+
+    /** v3.4.0: a full drive, read by the program of the PC in a made-up Steam folder. */
+    @Test fun roomOnTheDrives() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("room") && a.status().me?.room == true)
+        suspend fun rest(ask: RoomAsk = RoomAsk()): RoomPage { var p = a.room(ask); repeat(50) { if (p.busy) { delay(200); p = a.room(ask) } }; return p }
+        val all = rest(RoomAsk(RoomAsk.ALL)); assertEquals("", all.error); assertEquals(1, all.drives.size); assertTrue(all.drives[0].low && all.drives[0].need > 0)
+        val p = rest(); assertEquals(p.count(RoomAsk.PICKS), p.total); val first = p.items[0]; assertTrue(first.pick)
+        a.action("room_keep", mapOf("appid" to first.appid, "on" to true)); assertTrue(rest(RoomAsk(RoomAsk.ALL)).items.single { it.appid == first.appid }.never)
+        a.action("room_keep", mapOf("appid" to first.appid, "on" to false)); assertEquals(p.items, rest().items)
+        a.action("room_look"); assertEquals(all.total, rest(RoomAsk(RoomAsk.ALL)).total); refuses<Refused> { a.action("room_keep", mapOf("appid" to 5, "on" to true)) }
         a.manage("leave")
     }
 

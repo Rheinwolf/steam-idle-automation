@@ -35,6 +35,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `steam_level.json` (3.3.5) | Para cada conta Steam: seu nível, seus XP dia a dia e quantas insígnias você tem. Fica neste PC. |
 | `steam_check.json` (3.3.7) | O que aconteceu com cada pergunta ao Steam, quanto a resposta demorou, quando esteve certa pela última vez e para qual conta Steam. Nunca o que as respostas dizem. Fica neste PC. |
 | `shot_guard.json` (3.3.8) | Quais capturas foram copiadas, com quais nomes, e a pasta de cada jogo. Nenhuma imagem. Fica neste PC. |
+| `room_guard.json` (3.4.0) | Quais discos foram avisados como quase cheios, e quando. Fica neste PC. |
 | `friend_status.json` (3.2.9) | Seu status do Steam antes da sessão, para cada conta Steam, para que ele volte mesmo após um travamento. Fica neste PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Suas insígnias, as cartas delas e quanto custam no mercado as que faltam. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos e primeiras palavras dos últimos artigos sobre seus jogos. Se for esvaziado, enche sozinho de novo; marcas de leitura e estrelas ficam. |

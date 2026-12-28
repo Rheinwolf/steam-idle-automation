@@ -17,6 +17,8 @@ import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
+import io.github.rheinwolf.steamidle.remote.core.RoomAsk
+import io.github.rheinwolf.steamidle.remote.core.RoomPage
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotPage
@@ -159,6 +161,24 @@ class DemoTest {
         for (p in listOf(near, far)) { assertEquals(p.steps, p.items.sumOf { it.more }); assertEquals(p.cents, p.items.sumOf { it.cents }) }
         assertEquals(0, page(5).need); assertEquals(1, far.unpriced); assertEquals(far.total, page(60, 1).total)
         api.action("level_look"); assertTrue(api.level().running); api.action("level_prices"); assertTrue(api.level().reading); api.action("level_stop"); assertFalse(api.level().reading)
+    }
+
+    /** v3.4.0: invented drives; a protected game makes the next one go instead. */
+    @Test fun theDrivesOfTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.room); assertTrue(api.ping().has("room") && api.ping().can("room_look") && api.ping().can("room_keep")); assertEquals(2, api.room(RoomAsk()).drives.size)
+        suspend fun page(ask: RoomAsk = RoomAsk()) = RoomPage(own.answer("GET", "room", ask.query(0, 50)))
+        fun keep(appid: Int, on: Boolean) = JSONObject(mapOf("action" to "room_keep", "appid" to appid, "on" to on))
+        val p = page(); val full = p.drives.single { it.low }
+        assertFalse(p.busy); assertEquals(full.picks, p.items.size); assertEquals(full.gain, p.items.sumOf { it.size }); assertEquals(0L, full.short); assertTrue(full.left + full.gain >= full.need)
+        for (show in RoomAsk.SHOWS) assertEquals(p.count(show), page(RoomAsk(show)).total)
+        val all = page(RoomAsk(RoomAsk.ALL)).items; assertEquals(all.size, all.map { it.appid }.distinct().size); assertEquals(all.size, p.drives.sumOf { page(RoomAsk(RoomAsk.ALL, it.name)).total })
+        assertEquals(listOf("Pixel Attic"), page(RoomAsk(RoomAsk.ALL, words = "PIXEL")).items.map { it.name })
+        val first = p.items[0].appid; own.answer("POST", "action", body = keep(first, true)); val less = page()
+        assertFalse(less.items.any { it.appid == first }); assertTrue(less.items.size > 1); assertTrue(page(RoomAsk(RoomAsk.ALL)).items.single { it.appid == first }.never)
+        own.answer("POST", "action", body = keep(first, false)); assertEquals(p.items, page().items)
+        assertThrows(Refused::class.java) { runBlocking { own.answer("POST", "action", body = keep(5, true)) } }
+        own.answer("POST", "action", body = JSONObject("""{"action":"room_look"}""")); assertTrue(page().busy)
     }
 
     /** v3.3.8: invented screenshots with drawn pictures; copying them leaves none open. */

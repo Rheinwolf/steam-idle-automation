@@ -535,6 +535,7 @@ steam-idle serve playtime
 | 3.3.7 | A verificação do Steam percebe quando o Steam muda algo | ✅ |
 | 3.3.8 | As capturas de tela vão sozinhas para a sua própria pasta | ✅ |
 | 3.3.9 | Cópias de capturas mais seguras e uma verificação do Steam mais discreta | ✅ |
+| 3.4.0 | Quais jogos podem sair quando um disco está cheio | ✅ |
 
 ## Comunidade
 

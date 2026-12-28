@@ -1423,6 +1423,42 @@ sh_err_failed	Die Screenshots konnten nicht kopiert werden. Warum, steht im Prot
 sh_phone	Vom PC kommen nur Namen, Anzahl, Datum und Größe. Kleine Vorschaubilder kannst du am PC unter „Handy-Fernbedienung“ erlauben.
 sh_phone_pics	Vom PC kommen nur kleine Vorschaubilder, über die verschlüsselte Leitung, und dieses Handy speichert sie nicht. Die großen bleiben am PC.
 sh_no_pics	Dein PC behält die Bilder für sich. Kleine Vorschaubilder kannst du dort unter „Handy-Fernbedienung“ erlauben.
+rm_title	Platz schaffen
+rm_look	Jetzt nachsehen
+rm_reading	Installierte Spiele werden gelesen …
+rm_all_drives	Alle Laufwerke
+rm_drive	%1$s: %2$s frei von %3$s
+rm_need	%1$s fehlen bis %2$s
+rm_fine	nichts muss weg, %1$s sollen frei sein
+rm_left	Reste: %1$s
+rm_picks	markierte Spiele: %1$s (%2$s)
+rm_short	das sind immer noch %1$s zu wenig
+rm_pick	Könnte weg
+rm_never	Nie vorschlagen
+rm_again	Wieder vorschlagen
+rm_played	Zuletzt wirklich gespielt
+rm_hours	Eigene Stunden
+rm_backup	Spielstand-Backup
+rm_backup_none	keins
+rm_date_lately	in den letzten 2 Wochen
+rm_date_idled	unbekannt, seitdem geidlet
+rm_date_none	nie, soweit bekannt
+rm_err_nosteam	Steam-Ordner nicht gefunden.
+rm_show_picks	Vorschläge
+rm_show_could	Alles, was weg könnte
+rm_show_all	Alle installierten Spiele
+rm_keep_tool	Bleibt: Steam braucht es
+rm_keep_running	Bleibt: läuft gerade
+rm_keep_updating	Bleibt: wird aktualisiert
+rm_keep_never	Bleibt: du willst es so
+rm_keep_recent	Bleibt: vor Kurzem gespielt
+rm_keep_fresh	Bleibt: neu, noch nicht probiert
+rm_keep_hours	Bleibt: viele eigene Stunden
+rm_keep_small	Bleibt: zu klein, bringt nichts
+rm_on	Dein PC beobachtet seine Laufwerke.
+rm_off	Dein PC beobachtet seine Laufwerke nicht. Das lässt sich in seinen Einstellungen einschalten.
+rm_err_failed	Die Laufwerke ließen sich nicht lesen. Warum, steht im Protokoll am PC.
+rm_phone	Dein PC schickt die Namen seiner Laufwerke, den freien Platz und je Spiel Name, Größe, eigene Stunden, letztes Spielen und Spielstand-Backup. Keine Ordner, und dieses Handy speichert nichts davon. Deinstalliert wird nur am PC, und zwar von Steam.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

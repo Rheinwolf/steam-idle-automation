@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Novo – Quais jogos podem sair quando um disco está cheio
+- **Deixar rodando não é jogar:** o Steam escreve “jogado pela última vez: hoje” em todo jogo que ficou rodando. O programa desconta antes o próprio tempo, e você vê o que realmente não toca há anos.
+- **Só o necessário:** você diz quantos GB devem ficar livres. O programa marca apenas os jogos que bastam, primeiro os grandes que você não joga há muito tempo, e antes conta o que o Steam esqueceu de apagar.
+- **Quem desinstala é o Steam:** você escolhe, o Steam pergunta de novo a cada jogo. A lista mostra quais jogos têm backup dos saves, e um botão cria antes os que faltam. Um jogo não precisa estar instalado para ficar rodando.
+- **Suas regras:** avisar abaixo de um número de GB ou de uma parte do disco; primeiro os maiores, os mais esquecidos ou os menos jogados; os recentes, novos ou muito jogados ficam; jogos e discos podem ser excluídos de vez.
+- **Também no Android e no iPhone:** a página “Liberar espaço” na biblioteca mostra cada disco e a mesma lista. Celulares que podem controlar o PC podem proteger um jogo. Nada pode ser desinstalado pelo celular.
+- A lista fica na janela “Instalação e espaço em disco”, aba “Liberar espaço”. O aviso de disco quase cheio fica desligado até você ligar em “Liberar espaço em discos cheios” nas configurações. Só dá para descontar o tempo que este programa anotou.
+
 ## [3.3.8] – 2026-12-30
 
 ### Novo – As capturas de tela vão sozinhas para a sua própria pasta

@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Novità – Quali giochi possono andarsene quando un disco è pieno
+- **Lasciarlo acceso non è giocare:** Steam scrive «ultima partita: oggi» su ogni gioco lasciato in esecuzione. Il programma toglie prima il proprio tempo, e vedi cosa non tocchi davvero da anni.
+- **Solo quanti ne servono:** dici quanti GB devono restare liberi. Il programma segna giusto i giochi necessari, prima quelli grandi che non giochi da tempo, e prima ancora conta ciò che Steam ha dimenticato di cancellare.
+- **A disinstallare è Steam:** tu scegli, Steam chiede ancora una volta per ogni gioco. L'elenco mostra quali giochi hanno un backup dei salvataggi, e un pulsante crea prima quelli mancanti. Per lasciarlo in esecuzione un gioco non deve essere installato.
+- **Le tue regole:** avviso sotto un numero di GB o una quota del disco; prima i più grandi, i più trascurati o i meno giocati; quelli recenti, nuovi o molto giocati restano; singoli giochi e dischi si possono escludere per sempre.
+- **Anche su Android e iPhone:** la pagina «Fare spazio» nella libreria mostra ogni disco e lo stesso elenco. I telefoni che possono comandare il PC possono proteggere un gioco. Dal telefono non si può disinstallare nulla.
+- L'elenco è nella finestra «Installazione e spazio su disco», scheda «Fare spazio». Il messaggio sul disco quasi pieno è disattivato finché non lo attivi in «Fare spazio sui dischi pieni» nelle impostazioni. Si può togliere solo il tempo annotato da questo programma.
+
 ## [3.3.8] – 2026-12-30
 
 ### Novità – Gli screenshot si copiano da soli nella tua cartella

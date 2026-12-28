@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Nouveau – Quels jeux peuvent partir quand un disque est plein
+- **Laisser tourner n'est pas jouer :** Steam note « dernière partie : aujourd'hui » pour chaque jeu laissé en marche. Le programme retire d'abord ses propres heures, et tu vois ce que tu n'as vraiment pas touché depuis des années.
+- **Seulement ce qu'il faut :** tu dis combien de Go doivent être libres. Le programme marque juste assez de jeux, d'abord les gros que tu n'as pas joués depuis longtemps, et compte avant cela ce que Steam a oublié d'effacer.
+- **C'est Steam qui désinstalle :** tu choisis, Steam redemande pour chaque jeu. La liste montre quels jeux ont une copie de leurs sauvegardes, et un bouton crée d'abord celles qui manquent. Un jeu n'a pas besoin d'être installé pour que le programme le fasse tourner.
+- **Tes règles :** alerte sous un nombre de Go ou une part du disque ; d'abord les plus gros, les plus anciens ou les moins joués ; les jeux récents, nouveaux ou beaucoup joués restent ; tu peux exclure des jeux et des disques pour de bon.
+- **Aussi sur Android et iPhone :** la page « Faire de la place » de la bibliothèque montre chaque disque et la même liste. Les téléphones autorisés à commander le PC peuvent protéger un jeu. Rien ne peut être désinstallé depuis le téléphone.
+- La liste se trouve dans la fenêtre « Installation et espace disque », onglet « Faire de la place ». Le message sur un disque presque plein reste désactivé jusqu'à ce que tu l'actives sous « Libérer de la place sur les disques pleins » dans les réglages. Seules les heures notées par ce programme peuvent être retirées.
+
 ## [3.3.8] – 2026-12-30
 
 ### Nouveau – Les captures d'écran se copient toutes seules dans ton dossier

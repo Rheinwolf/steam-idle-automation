@@ -1423,6 +1423,42 @@ sh_err_failed	無法複製擷圖。原因見電腦上的記錄。
 sh_phone	電腦只會傳來名稱、數量、日期和大小。可以在電腦的「手機遙控」中允許縮圖。
 sh_phone_pics	電腦只會透過加密連線傳來小預覽圖，這支手機不會儲存。大圖留在電腦上。
 sh_no_pics	電腦不會傳送圖片。可以在電腦的「手機遙控」中允許縮圖。
+rm_title	騰出空間
+rm_look	立即檢查
+rm_reading	正在讀取已安裝的遊戲 …
+rm_all_drives	所有硬碟
+rm_drive	%1$s：剩餘 %2$s，共 %3$s
+rm_need	距離 %2$s 還差 %1$s
+rm_fine	無需刪除，目標剩餘 %1$s
+rm_left	殘留檔案：%1$s
+rm_picks	已標記遊戲：%1$s（%2$s）
+rm_short	仍然差 %1$s
+rm_pick	可以刪掉
+rm_never	從不建議
+rm_again	重新建議
+rm_played	上次真正遊玩
+rm_hours	自己的小時數
+rm_backup	存檔備份
+rm_backup_none	無
+rm_date_lately	最近兩週內
+rm_date_idled	未知，之後掛過機
+rm_date_none	據知從未玩過
+rm_err_nosteam	找不到 Steam 資料夾。
+rm_show_picks	建議
+rm_show_could	所有可刪的
+rm_show_all	所有已安裝的遊戲
+rm_keep_tool	保留：Steam 需要
+rm_keep_running	保留：正在執行
+rm_keep_updating	保留：正在更新
+rm_keep_never	保留：你的選擇
+rm_keep_recent	保留：最近玩過
+rm_keep_fresh	保留：新安裝，尚未玩過
+rm_keep_hours	保留：自己玩了很久
+rm_keep_small	保留：太小，作用不大
+rm_on	電腦正在監看它的硬碟。
+rm_off	電腦沒有監看它的硬碟。可以在電腦的設定中開啟。
+rm_err_failed	無法讀取硬碟。原因見電腦上的記錄。
+rm_phone	電腦會傳來硬碟名稱、剩餘空間，以及每款遊戲的名稱、大小、自己的小時數、上次遊玩和存檔備份。不含資料夾，這支手機也不會儲存。遊戲只能在電腦上由 Steam 解除安裝。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

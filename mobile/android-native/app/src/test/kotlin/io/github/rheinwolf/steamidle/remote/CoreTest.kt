@@ -13,6 +13,8 @@ import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
+import io.github.rheinwolf.steamidle.remote.core.RoomAsk
+import io.github.rheinwolf.steamidle.remote.core.RoomPage
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
 import io.github.rheinwolf.steamidle.remote.core.ShotAlbum
@@ -663,6 +665,17 @@ class CoreTest {
         val none = LevelPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.busy && none.items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).level)
         assertEquals(listOf(60, 70), listOf(57, 60).map(LevelPage::ten)); assertEquals(LevelPage.GOALS, listOf(58, 60, 80).map { LevelPage.kind(it, 57) }); assertEquals("next", LevelPage.kind(60, 59))
         assertEquals(listOf(80, null, null, null), listOf(" 80 ", "0", "5001", "x").map(LevelPage::typed))
+    }
+
+    /** v3.4.0: room on full drives. An unknown reason keeps a game, and what is unknown is not zero. */
+    @Test fun roomOnTheDrives() {
+        assertEquals(mapOf("show" to "could", "q" to "a b", "offset" to "50", "limit" to "9", "drive" to "D:"), RoomAsk(RoomAsk.COULD, "D:", " a b ").query(50, 9)); assertFalse("drive" in RoomAsk().query(0, 5))
+        val p = RoomPage(JSONObject("""{"on":true,"loaded":true,"error":"boom","counts":{"picks":1,"could":2,"all":3},"drives":[{"name":"D:","total":900,"free":50,"low":true,"goal":200,"need":150,"left":10,"picks":1,"gain":100}],
+            "total":2,"items":[{"appid":7,"name":"X","size":5000000000,"drive":"D:","played":9,"minutes":60,"pick":true,"keep":"","backup":0},{"appid":8,"keep":"something new"}]}"""))
+        assertEquals("failed", p.error); assertTrue(p.on && !p.busy); assertEquals(listOf(1, 2, 3), RoomAsk.SHOWS.map(p::count)); assertEquals(40L, p.drives[0].short)
+        assertEquals(5_000_000_000L, p.items[0].size); assertEquals(0L, p.items[0].backup); assertEquals(-1, p.items[1].minutes); assertEquals(-1L, p.items[1].backup); assertTrue(p.items[1].never && !p.items[0].never)
+        val none = RoomPage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on); assertEquals(0, none.count("all")); assertFalse(RoomPage(JSONObject("""{"error":"nosteam"}""")).busy)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).room)
     }
 
     /** v3.3.8: the screenshots of the PC. The number of a game that is not from Steam does not fit into a number of the phone. */

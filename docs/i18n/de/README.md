@@ -539,6 +539,7 @@ steam-idle serve playtime
 | 3.3.7 | Der Steam-Check merkt, wenn Steam etwas umbaut | ✅ |
 | 3.3.8 | Screenshots landen von selbst in deinem eigenen Ordner | ✅ |
 | 3.3.9 | Sicherere Screenshot-Kopien und ein rücksichtsvollerer Steam-Check | ✅ |
+| 3.4.0 | Welche Spiele weg können, wenn ein Laufwerk voll ist | ✅ |
 
 ## Community
 

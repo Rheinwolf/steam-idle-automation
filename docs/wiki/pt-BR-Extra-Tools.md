@@ -162,6 +162,15 @@ Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhi
 ## 💽 Espaço em disco e instalações (0.7.6)
 Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
 
+### Quais jogos podem sair quando um disco está cheio (3.4.0)
+
+- **Deixar rodando não é jogar:** o Steam escreve “jogado pela última vez: hoje” em todo jogo que ficou rodando. O programa desconta antes o próprio tempo, e você vê o que realmente não toca há anos.
+- **Só o necessário:** você diz quantos GB devem ficar livres. O programa marca apenas os jogos que bastam, primeiro os grandes que você não joga há muito tempo, e antes conta o que o Steam esqueceu de apagar.
+- **Quem desinstala é o Steam:** você escolhe, o Steam pergunta de novo a cada jogo. A lista mostra quais jogos têm backup dos saves, e um botão cria antes os que faltam. Um jogo não precisa estar instalado para ficar rodando.
+- **Suas regras:** avisar abaixo de um número de GB ou de uma parte do disco; primeiro os maiores, os mais esquecidos ou os menos jogados; os recentes, novos ou muito jogados ficam; jogos e discos podem ser excluídos de vez.
+- **Também no Android e no iPhone:** a página “Liberar espaço” na biblioteca mostra cada disco e a mesma lista. Celulares que podem controlar o PC podem proteger um jogo. Nada pode ser desinstalado pelo celular.
+- A lista fica na janela “Instalação e espaço em disco”, aba “Liberar espaço”. O aviso de disco quase cheio fica desligado até você ligar em “Liberar espaço em discos cheios” nas configurações. Só dá para descontar o tempo que este programa anotou.
+
 ## 🗂 Organizar coleções (0.8.0, opcional)
 Cria coleções extras na Steam por regras que você marca: gênero, faixas de tempo de jogo, instalados, licenças grátis, conquistas 100 %. **Por padrão nada acontece.** Suas coleções nunca são tocadas – o programa só grava coleções com o próprio prefixo (`SIA · `). A Steam precisa estar fechada; antes é feito um backup, *Restaurar backup* desfaz.
 

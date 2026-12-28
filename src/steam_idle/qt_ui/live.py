@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_prices", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_friend_achievements", "remote_paid", "remote_wishes", "remote_saves", "remote_shots", "remote_shot_pics", "remote_level", "remote_steam_check", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_friend_achievements", "remote_paid", "remote_wishes", "remote_saves", "remote_shots", "remote_shot_pics", "remote_room", "remote_level", "remote_steam_check", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -543,6 +543,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.save_guard.options_changed()
         if any(k.startswith("ssg_") for k in keys):
             self.shot_guard.options_changed()
+        if any(k.startswith("room_") for k in keys):
+            self.room.options_changed()
         if keys & {"steam_id", "api_key"} or any(k.startswith("lv_") for k in keys):
             self.level.options_changed()
         if keys & {"steam_id", "api_key", "free_sessionid", "free_steam_login_secure"} or any(k.startswith("sc_") for k in keys):
@@ -933,6 +935,7 @@ class Live(QObject):
     save_guard = Signal(object)       # savegame backups: the list or what is going on has changed
     level = Signal(object)            # Steam level: Steam has answered
     shot_guard = Signal(object)       # screenshots: the list, or what is being copied, has changed
+    room = Signal(object)             # drives: the free space or the list of the games has changed
     steam_check = Signal(object)      # Steam check: a question has been asked or answered
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
@@ -966,7 +969,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect, "paid": self.paid, "wishes": self.wishes, "save_guard": self.save_guard, "shot_guard": self.shot_guard, "level": self.level, "steam_check": self.steam_check,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect, "paid": self.paid, "wishes": self.wishes, "save_guard": self.save_guard, "shot_guard": self.shot_guard, "room": self.room, "level": self.level, "steam_check": self.steam_check,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "invisible": self.invisible, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

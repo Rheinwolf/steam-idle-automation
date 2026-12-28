@@ -1423,6 +1423,42 @@ sh_err_failed	Não foi possível copiar as capturas. O registro do PC diz por qu
 sh_phone	Do PC vêm só nomes, quantidades, datas e tamanhos. As miniaturas podem ser permitidas no PC, em “Controle pelo celular”.
 sh_phone_pics	Do PC vêm só miniaturas, pela conexão criptografada, e este celular não as guarda. As imagens grandes ficam no PC.
 sh_no_pics	Seu PC guarda as imagens para si. Lá você pode permitir miniaturas, em “Controle pelo celular”.
+rm_title	Liberar espaço
+rm_look	Verificar agora
+rm_reading	Lendo os jogos instalados …
+rm_all_drives	Todos os discos
+rm_drive	%1$s: %2$s livres de %3$s
+rm_need	faltam %1$s para %2$s
+rm_fine	nada precisa sair, %1$s devem ficar livres
+rm_left	restos: %1$s
+rm_picks	jogos marcados: %1$s (%2$s)
+rm_short	ainda faltam %1$s
+rm_pick	Poderia sair
+rm_never	Nunca sugerir
+rm_again	Sugerir de novo
+rm_played	Realmente jogado por último
+rm_hours	Horas próprias
+rm_backup	Backup do save
+rm_backup_none	nenhum
+rm_date_lately	nas últimas 2 semanas
+rm_date_idled	desconhecido, em idle desde então
+rm_date_none	nunca, até onde se sabe
+rm_err_nosteam	Pasta da Steam não encontrada.
+rm_show_picks	Sugestões
+rm_show_could	Tudo o que poderia sair
+rm_show_all	Todos os jogos instalados
+rm_keep_tool	Fica: o Steam precisa dele
+rm_keep_running	Fica: está em execução
+rm_keep_updating	Fica: está sendo atualizado
+rm_keep_never	Fica: você quis assim
+rm_keep_recent	Fica: jogado há pouco
+rm_keep_fresh	Fica: novo, ainda não testado
+rm_keep_hours	Fica: muitas horas próprias
+rm_keep_small	Fica: pequeno demais para ajudar
+rm_on	Seu PC vigia os discos dele.
+rm_off	Seu PC não vigia os discos dele. Dá para ligar isso nas configurações dele.
+rm_err_failed	Não foi possível ler os discos. O registro do PC diz por quê.
+rm_phone	Seu PC envia os nomes dos discos, o espaço livre e, por jogo, nome, tamanho, horas próprias, última partida e backup dos saves. Nenhuma pasta, e este celular não guarda nada disso. Os jogos só são desinstalados no PC, pelo Steam.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

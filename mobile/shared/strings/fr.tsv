@@ -1423,6 +1423,42 @@ sh_err_failed	Les captures n'ont pas pu être copiées. Le journal du PC dit pou
 sh_phone	Seuls les noms, les nombres, les dates et les tailles viennent de ton PC. Tu peux autoriser les miniatures sur le PC, dans « Télécommande mobile ».
 sh_phone_pics	Seules de petites miniatures viennent de ton PC, par la liaison chiffrée, et ce téléphone ne les enregistre pas. Les grandes images restent sur le PC.
 sh_no_pics	Ton PC garde les images pour lui. Tu peux y autoriser les miniatures, dans « Télécommande mobile ».
+rm_title	Faire de la place
+rm_look	Vérifier maintenant
+rm_reading	Lecture des jeux installés …
+rm_all_drives	Tous les disques
+rm_drive	%1$s : %2$s libres sur %3$s
+rm_need	il manque %1$s pour atteindre %2$s
+rm_fine	rien à retirer, %1$s doivent être libres
+rm_left	restes : %1$s
+rm_picks	jeux marqués : %1$s (%2$s)
+rm_short	il manque encore %1$s
+rm_pick	Pourrait partir
+rm_never	Ne jamais proposer
+rm_again	Proposer à nouveau
+rm_played	Vraiment joué en dernier
+rm_hours	Heures jouées
+rm_backup	Sauvegarde copiée
+rm_backup_none	aucune
+rm_date_lately	ces 2 dernières semaines
+rm_date_idled	inconnu, en idle depuis
+rm_date_none	jamais, à notre connaissance
+rm_err_nosteam	Dossier Steam introuvable.
+rm_show_picks	Propositions
+rm_show_could	Tout ce qui pourrait partir
+rm_show_all	Tous les jeux installés
+rm_keep_tool	Reste : Steam en a besoin
+rm_keep_running	Reste : en cours
+rm_keep_updating	Reste : mise à jour en cours
+rm_keep_never	Reste : c'est ton choix
+rm_keep_recent	Reste : joué récemment
+rm_keep_fresh	Reste : nouveau, pas encore essayé
+rm_keep_hours	Reste : beaucoup d'heures jouées
+rm_keep_small	Reste : trop petit pour aider
+rm_on	Ton PC surveille ses disques.
+rm_off	Ton PC ne surveille pas ses disques. Tu peux l'activer dans ses paramètres.
+rm_err_failed	Impossible de lire les disques. Le journal du PC dit pourquoi.
+rm_phone	Ton PC envoie les noms de ses disques, l'espace libre et, par jeu, le nom, la taille, les heures jouées, la dernière partie et la copie des sauvegardes. Aucun dossier, et ce téléphone n'enregistre rien. Les jeux ne se désinstallent que sur le PC, par Steam.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

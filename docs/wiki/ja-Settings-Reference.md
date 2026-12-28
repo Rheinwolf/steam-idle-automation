@@ -649,6 +649,24 @@
 | `ssg_tell` | `trouble` | スクリーンショットを自動コピー – コピーしたスクリーンショットの通知: `trouble` = 問題があったときだけ / `all` = 何かをコピーするたび / `none` = しない (3.3.8) |
 | `ssg_desktop` | オン | スクリーンショットを自動コピー – この PC に通知 (3.3.8) |
 | `ssg_phone` | オン | スクリーンショットを自動コピー – スマホに通知 (3.3.8) |
+| `room_on` | オフ | 空きの少ないドライブを空ける – ドライブを見守り、残りが少なくなったら知らせる (3.4.0) |
+| `room_mode` | `gb` | 空きの少ないドライブを空ける – 残りが少ないとみなす条件: `gb` = 指定した GB 未満 / `percent` = ドライブの割合で指定 (3.4.0) |
+| `room_gb` | 50 | 空きの少ないドライブを空ける – 空きが … GB 未満になったら知らせる [1–100000] (3.4.0) |
+| `room_percent` | 10 | 空きの少ないドライブを空ける – 空きが … % 未満になったら知らせる [1–90] (3.4.0) |
+| `room_goal` | 100 | 空きの少ないドライブを空ける – 最終的に空けたい GB [1–100000]. 必要な分のゲームだけに印を付けます。小さなドライブでは最大 90 % までにします。 (3.4.0) |
+| `room_order` | `mix` | 空きの少ないドライブを空ける – 先に提案するもの: `mix` = 大きくて長く遊んでいない / `old` = 最も長く遊んでいない / `size` = 最も大きい / `hours` = 自分のプレイ時間が最も短い (3.4.0) |
+| `room_real` | オン | 空きの少ないドライブを空ける – 先に放置した分を差し引く. 差し引けるのは、このプログラムが記録した分だけです。オフにすると、昨日放置したゲームは昨日遊んだものとして扱われます。 (3.4.0) |
+| `room_rest` | 90 | 空きの少ないドライブを空ける – 直近 … 日に実際に遊んだゲームは残す（0 = 気にしない） [0–3650] (3.4.0) |
+| `room_fresh` | 14 | 空きの少ないドライブを空ける – 未プレイのゲームはインストールや更新から … 日間残す [0–365] (3.4.0) |
+| `room_hours` | 0 | 空きの少ないドライブを空ける – 自分で … 時間以上遊んだゲームは残す（0 = 気にしない） [0–100000] (3.4.0) |
+| `room_min_mb` | 1000 | 空きの少ないドライブを空ける – … MB 未満のゲームは提案しない [0–1000000] (3.4.0) |
+| `room_leftovers` | オン | 空きの少ないドライブを空ける – Steam の消し忘れを先に数える. もうインストールされていないゲームのシェーダーキャッシュ、ワークショップのファイル、ダウンロードです。残りファイルのタブからごみ箱へ移すと、消すゲームが減ります。 (3.4.0) |
+| `room_never` | `[]` | 空きの少ないドライブを空ける – これらのゲームは提案しない. AppID をカンマ区切りで入力します。ウィンドウの一覧とスマホアプリにも専用ボタンがあります。 (3.4.0) |
+| `room_skip` | `""` | 空きの少ないドライブを空ける – これらのドライブは対象外にする. 例: D: または /media/games。複数はセミコロンで区切ります。 (3.4.0) |
+| `room_every` | 60 | 空きの少ないドライブを空ける – … 分ごとに確認する [5–1440] (3.4.0) |
+| `room_again` | 7 | 空きの少ないドライブを空ける – … 日後にもう一度知らせる（0 = 一度だけ） [0–365] (3.4.0) |
+| `room_desktop` | オン | 空きの少ないドライブを空ける – この PC に通知 (3.4.0) |
+| `room_phone` | オン | 空きの少ないドライブを空ける – スマホに通知 (3.4.0) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
@@ -846,6 +864,7 @@
 | `remote_steam_check` (3.3.7) | `all` | スマホで Steam チェックを見られる: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. どの答えが想定どおりかだけを表示し、中身は表示しません。 |
 | `remote_shots` (3.3.8) | `all` | スクリーンショットの数を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. これらのスマホに送られるのはゲーム名、枚数、日時、サイズだけです。操作できるスマホは新しい画像をコピーさせることもできます。 |
 | `remote_shot_pics` (3.3.8) | `off` | スクリーンショットの縮小画像を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スクリーンショットにはチャットや名前が写ることがあるため、オンにするまでオフです。送られるのは幅約 200 ピクセルの Steam の縮小画像だけで、暗号化された接続を使い、アプリでゲームを開いたときに限ります。スマホには保存されません。 |
+| `remote_room` (3.4.0) | `all` | ドライブとインストール済みゲームを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホに送られるのは、各ドライブの短い名前と空き容量、ゲームごとの名前・サイズ・自分のプレイ時間・最後のプレイ・セーブのバックアップの日付です。フォルダーは送られません。スマホからアンインストールはできません。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -889,7 +908,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |
