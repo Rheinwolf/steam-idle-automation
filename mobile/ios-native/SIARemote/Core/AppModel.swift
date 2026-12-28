@@ -895,6 +895,26 @@ final class AppModel {
         return true
     }
 
+    /// The screenshots, for the phones the PC allows it (v3.3.8).
+    var shotsOn: Bool { ping?.canShots == true && status?.me?.shots == true }
+
+    func shots(_ ask: ShotAsk, offset: Int, limit: Int) async -> ShotPage? {
+        guard let pc = current, shotsOn, let p = try? await api(pc).shots(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func shotsOf(_ game: String, offset: Int) async -> ShotAlbum? {
+        guard let pc = current, shotsOn, let a = try? await api(pc).shotsOf(game, offset: offset), openId == pc.id else { return nil }
+        return a
+    }
+
+    func copyShots() async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action("shots_save", [:]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

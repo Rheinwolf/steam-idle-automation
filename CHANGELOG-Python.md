@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.8] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_shot_guard.py`, `tests/test_qt_shot_guard.py`)
+
 ## [3.3.7] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

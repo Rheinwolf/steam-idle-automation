@@ -1402,6 +1402,27 @@ ck_g_key	Avec votre clé Web API
 ck_g_login	Avec votre connexion au site de Steam
 ck_at	Dernière vérification : %1$s
 ck_phone	La page montre seulement quelles réponses sont conformes, jamais leur contenu.
+sh_title	Captures d'écran
+sh_off	La copie automatique est désactivée. Tu peux l'activer dans les réglages du PC.
+sh_show_all	Tous
+sh_show_open	Pas encore copiées
+sh_show_saved	Copiées
+sh_count	Dans Steam : %1$s, copiées : %2$s
+sh_kept	Supprimées dans Steam, mais conservées en copie : %1$s
+sh_none	Il n'y a pas encore de captures. En jeu, Steam en prend une avec F12.
+sh_now	Copier les nouvelles images
+sh_running	Copie des captures …
+sh_result	Copiées : %1$s (%2$s)
+sh_problems	problèmes : %1$s
+sh_sum	Captures dans Steam : %1$s, copiées : %2$s
+sh_err_nosteam	Dossier Steam introuvable.
+sh_err_account	On ne sait pas à quel compte Steam appartiennent les images. Saisissez votre SteamID dans les paramètres.
+sh_on	Ton PC copie les nouvelles captures tout seul.
+sh_err_full	Le disque des copies est presque plein, donc plus rien n'est copié.
+sh_err_failed	Les captures n'ont pas pu être copiées. Le journal du PC dit pourquoi.
+sh_phone	Seuls les noms, les nombres, les dates et les tailles viennent de ton PC. Tu peux autoriser les miniatures sur le PC, dans « Télécommande mobile ».
+sh_phone_pics	Seules de petites miniatures viennent de ton PC, par la liaison chiffrée, et ce téléphone ne les enregistre pas. Les grandes images restent sur le PC.
+sh_no_pics	Ton PC garde les images pour lui. Tu peux y autoriser les miniatures, dans « Télécommande mobile ».
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

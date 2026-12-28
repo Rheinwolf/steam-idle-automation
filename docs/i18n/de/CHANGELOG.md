@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Neu – Screenshots landen von selbst in deinem eigenen Ordner
+- **F12 drücken, weiterspielen, wiederfinden:** Steam versteckt Screenshots in Ordnern, die nur Nummern als Namen haben. Wenn du ein Spiel beendest, legt das Programm von jedem neuen eine Kopie in deinen Ordner, mit lesbarem Namen wie „Half-Life 2 2026-12-28 21-04-10.jpg“ und einem Ordner je Spiel.
+- **Nebenbei eine Sicherung in deiner Cloud:** Wähle einen Ordner, den Proton Drive, OneDrive oder ein anderer Dienst abgleicht, dann landen die Bilder auch dort. Das Programm selbst lädt nichts hoch.
+- **Deine Originale bleiben, wie sie sind:** Steams Ordner wird nur gelesen, und in deinem Ordner wird nie etwas gelöscht oder ersetzt. Ein Bild, das schon da ist, wird nicht doppelt kopiert, und eine Kopie, die du wegwirfst, kommt nicht zurück.
+- **Deine Regeln:** alle Spiele, nur bestimmte oder alle außer bestimmten; sortiert nach Spiel, Jahr oder Monat; auch die Bilder, die du schon hast, oder nur neue. Das Programm lässt Platz auf dem Laufwerk frei, ab Werk 1000 MB, und meldet sich nur, wenn etwas schiefgeht.
+- **Auch auf Android und iPhone:** Die Seite „Screenshots“ in der Bibliothek zeigt, wie viele Bilder jedes Spiel hat und wie viele davon kopiert sind. Handys, die den PC steuern dürfen, können neue kopieren lassen. Kleine Vorschaubilder am Handy sind aus, bis du sie am PC erlaubst, denn auf Screenshots können Chats oder Namen zu sehen sein.
+- Das klappt, solange das Programm läuft, und ist aus, bis du es einschaltest: in den Einstellungen unter „Screenshots automatisch kopieren“ oder im Fenster „Screenshots & Workshop“. Bilder ausgeblendeter Spiele bleiben außen vor, außer du willst sie.
+
 ## [3.3.7] – 2026-12-30
 
 ### Neu – Der Steam-Check merkt, wenn Steam etwas umbaut

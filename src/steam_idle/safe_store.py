@@ -75,7 +75,7 @@ def inside(folder: Path, name: str) -> str:
     """``folder/name`` as a real path; refused if ``..`` or a link leads out of the folder."""
     base = os.path.realpath(os.fspath(folder))
     full = os.path.realpath(os.path.join(base, name))
-    if not full.startswith(base + os.sep):
+    if not full.startswith(os.path.join(base, "")):      # the whole drive ("E:\\") already ends with its separator
         raise OSError(f"{name!r} leads out of {base}")
     return full
 

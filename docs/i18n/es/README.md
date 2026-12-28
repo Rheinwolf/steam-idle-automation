@@ -533,6 +533,7 @@ steam-idle serve playtime
 | 3.3.5 | Tu nivel de Steam y el camino más barato para subir | ✅ |
 | 3.3.6 | Partidas guardadas más seguras, correcciones para los precios deseados y el nivel de Steam | ✅ |
 | 3.3.7 | La comprobación de Steam nota cuando Steam cambia algo | ✅ |
+| 3.3.8 | Las capturas se copian solas en tu propia carpeta | ✅ |
 
 ## Comunidad
 

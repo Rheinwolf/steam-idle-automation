@@ -213,6 +213,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## As capturas de tela vão sozinhas para a sua própria pasta (3.3.8)
+
+- **Também no Android e no iPhone:** a página “Capturas de tela” na biblioteca mostra quantas imagens cada jogo tem e quantas estão copiadas. Celulares que podem controlar o PC podem mandar copiar as novas. As miniaturas no celular ficam desligadas até você permitir no PC, porque capturas podem mostrar conversas ou nomes.
+- Para esses celulares vão só os nomes dos jogos, quantidades, datas e tamanhos. Um celular que pode controlar também pode mandar copiar as novas imagens.
+- Desligado até você ligar, porque capturas podem mostrar conversas ou nomes. Só é enviada a miniatura do Steam, com cerca de 200 pixels de largura, pela conexão criptografada e só quando você abre um jogo no app. O celular não a guarda.
+
 ## A verificação do Steam percebe quando o Steam muda algo (3.3.7)
 
 - **Também no Android e no iPhone:** a página “Verificação do Steam” na biblioteca mostra cada linha, com o que precisa de atenção primeiro. Celulares que podem controlar o PC podem iniciar uma verificação. No PC você escolhe quais celulares veem a página.

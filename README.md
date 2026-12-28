@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.3.5 | Your Steam level and the cheapest way up | ✅ |
 | 3.3.6 | Safer savegame backups, fixes for wish prices and the Steam level | ✅ |
 | 3.3.7 | The Steam check notices when Steam changes something | ✅ |
+| 3.3.8 | Screenshots copied into your own folder by themselves | ✅ |
 
 ## For developers
 

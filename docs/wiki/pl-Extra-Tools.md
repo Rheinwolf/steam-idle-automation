@@ -195,6 +195,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Warsztat:** każdy pobrany element z nazwą, rozmiarem i stanem: aktualny, czeka nowsza wersja, brakuje, usunięty z Warsztatu. Resztki po grach, które nie są już zainstalowane, po pytaniu trafiają do kosza.
 - **Opcje:** `shots_*` i `workshop_*` w `config.json`. Na razie sprawdzone tylko na zmyślonych folderach Steam, nie na prawdziwym.
 
+### Zrzuty ekranu same trafiają do twojego folderu (3.3.8)
+
+- **Naciśnij F12, graj dalej, znajdź później:** Steam chowa zrzuty ekranu w folderach, których nazwy to same numery. Gdy kończysz grę, program umieszcza kopię każdego nowego zrzutu w twoim folderze, z czytelną nazwą, np. „Half-Life 2 2026-12-28 21-04-10.jpg”, i osobnym folderem na każdą grę.
+- **Przy okazji kopia w chmurze:** wybierz folder synchronizowany przez Proton Drive, OneDrive lub inną usługę, a obrazy trafią także tam. Sam program niczego nie wysyła.
+- **Oryginały pozostają bez zmian:** folder Steam jest tylko odczytywany, a w twoim folderze nic nigdy nie jest usuwane ani zastępowane. Obraz, który już tam jest, nie zostanie skopiowany drugi raz, a kopia, którą wyrzucisz, nie wróci.
+- **Twoje zasady:** wszystkie gry, tylko niektóre albo wszystkie poza niektórymi; podział według gry, roku lub miesiąca; także obrazy, które już masz, albo tylko nowe. Program zostawia wolne miejsce na dysku, domyślnie 1000 MB, i odzywa się tylko wtedy, gdy coś pójdzie nie tak.
+- **Także na Androidzie i iPhonie:** strona „Zrzuty ekranu” w bibliotece pokazuje, ile obrazów ma każda gra i ile z nich skopiowano. Telefony, które mogą sterować komputerem, mogą zlecić skopiowanie nowych. Miniatury na telefonie są wyłączone, dopóki nie zezwolisz na nie na komputerze, bo na zrzutach mogą być czaty lub imiona.
+- Działa, gdy program jest uruchomiony, i jest wyłączone, dopóki tego nie włączysz: w ustawieniach w sekcji „Automatyczne kopiowanie zrzutów ekranu” albo w oknie „Zrzuty i Warsztat”. Obrazy ukrytych gier są pomijane, chyba że je chcesz.
+
 ## 🖼️ Obrazki całego sklepu Steam z wyprzedzeniem (1.7.4)
 - **Cały sklep na twoim dysku:** opcja w ustawieniach wczytuje obrazki wszystkich stron sklepu Steam do jednego pliku. Wyszukiwarka sklepu i Free Packages pokazują je wtedy od razu, także bez internetu. Domyślnie wyłączone.
 - **Znasz rozmiar przed startem:** program wczytuje kilka prawdziwych obrazków i mówi, ile miejsca i czasu potrzebuje reszta. Zmierzone w grudniu 2026 dla całego sklepu: około 12 GB w normalnym rozmiarze, 3 GB w małym, 25 GB w dużym, kilka godzin w tle.

@@ -7,6 +7,8 @@ import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
+import io.github.rheinwolf.steamidle.remote.core.ShotAsk
+import io.github.rheinwolf.steamidle.remote.core.ShotPage
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
@@ -120,6 +122,7 @@ class PcTest {
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
+        refuses<Refused> { a.shots(ShotAsk()) }; assertFalse(a.status().me?.shots == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -187,6 +190,19 @@ class PcTest {
         val p = rest(); assertEquals(58, p.level); assertEquals(59, p.goal); assertEquals(3, p.need); assertEquals(300, p.into); assertEquals(600, p.span); assertEquals("Portal 2", p.rare); assertTrue(p.login)
         a.action("level_prices", mapOf("goal" to 60)); delay(200); if (rest(60).unpriced > 0) a.action("level_prices", mapOf("goal" to 60))
         val far = rest(60); assertEquals(9, far.need); assertTrue(far.steps > 0 && far.items.isNotEmpty()); assertEquals(far.cents, far.items.sumOf { it.cents })
+        a.manage("leave")
+    }
+
+    /** v3.3.8: the screenshots, copied by the program of the PC in a folder of its own. */
+    @Test fun theScreenshots() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("shots") && a.status().me?.shots == true)
+        suspend fun rest(): ShotPage { var p = a.shots(ShotAsk()); repeat(50) { if (p.busy) { delay(200); p = a.shots(ShotAsk()) } }; return p }
+        var p = rest(); assertEquals(listOf(14, 1), p.items.map { it.count }); assertEquals(2, p.open); assertEquals(0, p.saved); assertFalse(p.on)
+        a.action("shots_save"); p = rest()
+        assertEquals(15, p.saved); assertEquals(15, p.last.done); assertEquals(0, a.shots(ShotAsk(ShotAsk.OPEN)).total); assertEquals(2, a.shots(ShotAsk(ShotAsk.SAVED)).total)
+        val one = a.shotsOf("1245620"); assertEquals(12, one.items.size); assertEquals(2, a.shotsOf("1245620", 12).items.size); assertTrue(one.items.all { it.saved && it.pic.isNotEmpty() == p.pics })
+        assertEquals(0, a.shotsOf("5").total)
         a.manage("leave")
     }
 

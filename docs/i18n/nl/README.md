@@ -533,6 +533,7 @@ steam-idle serve playtime
 | 3.3.5 | Je Steam-level en de goedkoopste weg omhoog | ✅ |
 | 3.3.6 | Veiligere savegames, verbeteringen voor wensprijzen en Steam-level | ✅ |
 | 3.3.7 | De Steam-controle merkt het als Steam iets verandert | ✅ |
+| 3.3.8 | Screenshots komen vanzelf in je eigen map terecht | ✅ |
 
 ## Community
 

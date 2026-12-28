@@ -1402,6 +1402,27 @@ ck_g_key	Com sua chave Web API
 ck_g_login	Com seu login no site do Steam
 ck_at	Última verificação: %1$s
 ck_phone	A página só mostra quais respostas estão como esperado, nunca o que dizem.
+sh_title	Capturas de tela
+sh_off	A cópia automática está desligada. Você pode ligá-la nas configurações do PC.
+sh_show_all	Todos
+sh_show_open	Ainda não copiadas
+sh_show_saved	Copiadas
+sh_count	No Steam: %1$s, copiadas: %2$s
+sh_kept	Apagadas no Steam, mas ainda como cópia: %1$s
+sh_none	Ainda não há capturas. Dentro de um jogo, o Steam faz uma com F12.
+sh_now	Copiar as novas agora
+sh_running	Copiando capturas …
+sh_result	Copiadas: %1$s (%2$s)
+sh_problems	problemas: %1$s
+sh_sum	Capturas no Steam: %1$s, copiadas: %2$s
+sh_err_nosteam	Pasta da Steam não encontrada.
+sh_err_account	Não está claro a qual conta Steam as imagens pertencem. Informe sua SteamID nas configurações.
+sh_on	Seu PC copia sozinho as novas capturas.
+sh_err_full	A unidade das cópias está quase cheia, por isso nada mais é copiado.
+sh_err_failed	Não foi possível copiar as capturas. O registro do PC diz por quê.
+sh_phone	Do PC vêm só nomes, quantidades, datas e tamanhos. As miniaturas podem ser permitidas no PC, em “Controle pelo celular”.
+sh_phone_pics	Do PC vêm só miniaturas, pela conexão criptografada, e este celular não as guarda. As imagens grandes ficam no PC.
+sh_no_pics	Seu PC guarda as imagens para si. Lá você pode permitir miniaturas, em “Controle pelo celular”.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

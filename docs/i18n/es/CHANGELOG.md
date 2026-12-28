@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Nuevo – Las capturas se copian solas en tu propia carpeta
+- **Pulsa F12, sigue jugando y encuéntrala después:** Steam esconde las capturas en carpetas que solo tienen números por nombre. Cuando dejas de jugar, el programa pone una copia de cada captura nueva en tu carpeta, con un nombre legible como «Half-Life 2 2026-12-28 21-04-10.jpg» y una carpeta por juego.
+- **De paso, una copia en tu nube:** elige una carpeta que sincronice Proton Drive, OneDrive u otro servicio y las imágenes llegarán también allí. El programa en sí no sube nada.
+- **Tus originales no se tocan:** la carpeta de Steam solo se lee, y en la tuya nunca se borra ni se sustituye nada. Una imagen que ya está no se copia dos veces, y una copia que tires no vuelve.
+- **Tus reglas:** todos los juegos, solo algunos o todos menos algunos; ordenadas por juego, año o mes; también las imágenes que ya tienes o solo las nuevas. El programa deja sitio libre en la unidad, 1000 MB si no eliges otra cosa, y solo avisa cuando algo sale mal.
+- **También en Android y iPhone:** la página «Capturas» de la biblioteca muestra cuántas imágenes tiene cada juego y cuántas están copiadas. Los móviles que pueden controlar el PC pueden mandar copiar las nuevas. Las miniaturas en el móvil están desactivadas hasta que las permitas en el PC, porque en las capturas pueden verse chats o nombres.
+- Funciona mientras el programa está en marcha y está desactivado hasta que lo actives, en «Copiar capturas automáticamente» en los ajustes o en la ventana «Capturas y Workshop». Las imágenes de juegos ocultos se dejan fuera, salvo que las quieras.
+
 ## [3.3.7] – 2026-12-30
 
 ### Nuevo – La comprobación de Steam nota cuando Steam cambia algo

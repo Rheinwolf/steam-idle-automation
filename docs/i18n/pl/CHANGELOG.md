@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Nowość – Zrzuty ekranu same trafiają do twojego folderu
+- **Naciśnij F12, graj dalej, znajdź później:** Steam chowa zrzuty ekranu w folderach, których nazwy to same numery. Gdy kończysz grę, program umieszcza kopię każdego nowego zrzutu w twoim folderze, z czytelną nazwą, np. „Half-Life 2 2026-12-28 21-04-10.jpg”, i osobnym folderem na każdą grę.
+- **Przy okazji kopia w chmurze:** wybierz folder synchronizowany przez Proton Drive, OneDrive lub inną usługę, a obrazy trafią także tam. Sam program niczego nie wysyła.
+- **Oryginały pozostają bez zmian:** folder Steam jest tylko odczytywany, a w twoim folderze nic nigdy nie jest usuwane ani zastępowane. Obraz, który już tam jest, nie zostanie skopiowany drugi raz, a kopia, którą wyrzucisz, nie wróci.
+- **Twoje zasady:** wszystkie gry, tylko niektóre albo wszystkie poza niektórymi; podział według gry, roku lub miesiąca; także obrazy, które już masz, albo tylko nowe. Program zostawia wolne miejsce na dysku, domyślnie 1000 MB, i odzywa się tylko wtedy, gdy coś pójdzie nie tak.
+- **Także na Androidzie i iPhonie:** strona „Zrzuty ekranu” w bibliotece pokazuje, ile obrazów ma każda gra i ile z nich skopiowano. Telefony, które mogą sterować komputerem, mogą zlecić skopiowanie nowych. Miniatury na telefonie są wyłączone, dopóki nie zezwolisz na nie na komputerze, bo na zrzutach mogą być czaty lub imiona.
+- Działa, gdy program jest uruchomiony, i jest wyłączone, dopóki tego nie włączysz: w ustawieniach w sekcji „Automatyczne kopiowanie zrzutów ekranu” albo w oknie „Zrzuty i Warsztat”. Obrazy ukrytych gier są pomijane, chyba że je chcesz.
+
 ## [3.3.7] – 2026-12-30
 
 ### Nowość – Kontrola Steam zauważa, gdy Steam coś zmieni

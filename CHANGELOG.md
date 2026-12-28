@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Added – Screenshots copied into your own folder by themselves
+- **Press F12, play on, find it again:** Steam hides screenshots in folders with numbers for names. When you stop playing, the program puts a copy of every new one into your folder, with a readable name such as “Half-Life 2 2026-12-28 21-04-10.jpg” and one folder per game.
+- **A backup in your cloud on the way:** choose a folder that Proton Drive, OneDrive or another service keeps in step, and the pictures end up there, too. The program itself uploads nothing.
+- **Your originals stay as they are:** Steam's folder is only read, and in your folder nothing is ever deleted or replaced. A picture that is already there is not copied twice, and a copy you throw away does not come back.
+- **Your rules:** all games, only some, or all but some; sorted by game, year or month; also the pictures you already have, or only new ones. The program leaves room on the drive, 1000 MB unless you choose otherwise, and speaks up only when something goes wrong.
+- **On Android and iPhone, too:** the page “Screenshots” in the library shows how many pictures each game has and how many have a copy. Phones that may control the PC can have new ones copied. Small previews on the phone are off until you allow them on the PC, because screenshots can show chats or names.
+- It works while the program is running and is off until you turn it on, under “Copy screenshots automatically” in the settings or in the window “Screenshots & Workshop”. Pictures of hidden games are left out unless you want them.
+
 ## [3.3.7] – 2026-12-30
 
 ### Added – The Steam check notices when Steam changes something

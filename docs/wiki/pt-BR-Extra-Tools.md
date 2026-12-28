@@ -195,6 +195,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Oficina:** cada item baixado com nome, tamanho e estado: atualizado, versão mais nova pendente, ausente, removido da Oficina. Restos de jogos que não estão mais instalados vão para a lixeira depois de uma pergunta.
 - **Opções:** `shots_*` e `workshop_*` em `config.json`. Por enquanto testado só com pastas da Steam inventadas, não com uma real.
 
+### As capturas de tela vão sozinhas para a sua própria pasta (3.3.8)
+
+- **Aperte F12, continue jogando, encontre depois:** o Steam esconde as capturas em pastas que só têm números como nome. Quando você para de jogar, o programa põe uma cópia de cada nova captura na sua pasta, com um nome legível como “Half-Life 2 2026-12-28 21-04-10.jpg” e uma pasta por jogo.
+- **De quebra, um backup na sua nuvem:** escolha uma pasta sincronizada pelo Proton Drive, OneDrive ou outro serviço, e as imagens chegam lá também. O programa em si não envia nada.
+- **Seus originais ficam como estão:** a pasta do Steam é apenas lida, e na sua pasta nada é apagado ou substituído. Uma imagem que já está lá não é copiada duas vezes, e uma cópia que você joga fora não volta.
+- **Suas regras:** todos os jogos, só alguns ou todos menos alguns; organizadas por jogo, ano ou mês; também as imagens que você já tem ou só as novas. O programa deixa espaço livre na unidade, 1000 MB se você não escolher outro valor, e só avisa quando algo dá errado.
+- **Também no Android e no iPhone:** a página “Capturas de tela” na biblioteca mostra quantas imagens cada jogo tem e quantas estão copiadas. Celulares que podem controlar o PC podem mandar copiar as novas. As miniaturas no celular ficam desligadas até você permitir no PC, porque capturas podem mostrar conversas ou nomes.
+- Funciona enquanto o programa está aberto e fica desligado até você ligar, em “Copiar capturas automaticamente” nas configurações ou na janela “Capturas e Oficina”. Imagens de jogos ocultos ficam de fora, a não ser que você queira.
+
 ## 🖼️ Imagens de toda a loja Steam com antecedência (1.7.4)
 - **A loja inteira no seu disco:** uma opção nas configurações carrega as imagens de todas as páginas da loja Steam em um único arquivo. A busca da loja e os Free Packages mostram então as imagens na hora, mesmo sem internet. Desligado de fábrica.
 - **Você sabe o tamanho antes de começar:** o programa carrega algumas imagens reais e diz quanto espaço e tempo o resto precisa. Medido em dezembro de 2026 para a loja inteira: cerca de 12 GB em tamanho normal, 3 GB pequeno, 25 GB grande, várias horas em segundo plano.

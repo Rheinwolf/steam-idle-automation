@@ -1402,6 +1402,27 @@ ck_g_key	Con la tua chiave Web API
 ck_g_login	Con il tuo accesso al sito di Steam
 ck_at	Ultimo controllo: %1$s
 ck_phone	La pagina mostra solo quali risposte sono come previsto, mai cosa contengono.
+sh_title	Screenshot
+sh_off	La copia automatica è disattivata. Puoi attivarla nelle impostazioni del PC.
+sh_show_all	Tutti
+sh_show_open	Non ancora copiati
+sh_show_saved	Copiati
+sh_count	In Steam: %1$s, copiati: %2$s
+sh_kept	Eliminati in Steam, ma ancora presenti come copia: %1$s
+sh_none	Non ci sono ancora screenshot. In un gioco Steam ne fa uno con F12.
+sh_now	Copia ora le nuove immagini
+sh_running	Copia degli screenshot …
+sh_result	Copiati: %1$s (%2$s)
+sh_problems	problemi: %1$s
+sh_sum	Screenshot in Steam: %1$s, copiati: %2$s
+sh_err_nosteam	Cartella di Steam non trovata.
+sh_err_account	Non è chiaro a quale account Steam appartengano le immagini. Inserisci il tuo SteamID nelle impostazioni.
+sh_on	Il tuo PC copia da solo i nuovi screenshot.
+sh_err_full	L'unità delle copie è quasi piena, quindi non viene copiato altro.
+sh_err_failed	Impossibile copiare gli screenshot. Il registro del PC dice perché.
+sh_phone	Dal PC arrivano solo nomi, numeri, date e dimensioni. Le miniature si possono consentire sul PC, in “Telecomando dal telefono”.
+sh_phone_pics	Dal PC arrivano solo miniature, tramite la connessione cifrata, e questo telefono non le salva. Le immagini grandi restano sul PC.
+sh_no_pics	Il tuo PC tiene le immagini per sé. Lì puoi consentire le miniature, in “Telecomando dal telefono”.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

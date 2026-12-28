@@ -195,6 +195,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Workshop:** every downloaded item with name, size and state: up to date, newer version waiting, missing, removed from the Workshop. Leftovers of games that are no longer installed go to the recycle bin after a question.
 - **Options:** `shots_*` and `workshop_*` in `config.json`. So far tested with made-up Steam folders only, not with a real one.
 
+### Screenshots copied into your own folder by themselves (3.3.8)
+
+- **Press F12, play on, find it again:** Steam hides screenshots in folders with numbers for names. When you stop playing, the program puts a copy of every new one into your folder, with a readable name such as “Half-Life 2 2026-12-28 21-04-10.jpg” and one folder per game.
+- **A backup in your cloud on the way:** choose a folder that Proton Drive, OneDrive or another service keeps in step, and the pictures end up there, too. The program itself uploads nothing.
+- **Your originals stay as they are:** Steam's folder is only read, and in your folder nothing is ever deleted or replaced. A picture that is already there is not copied twice, and a copy you throw away does not come back.
+- **Your rules:** all games, only some, or all but some; sorted by game, year or month; also the pictures you already have, or only new ones. The program leaves room on the drive, 1000 MB unless you choose otherwise, and speaks up only when something goes wrong.
+- **On Android and iPhone, too:** the page “Screenshots” in the library shows how many pictures each game has and how many have a copy. Phones that may control the PC can have new ones copied. Small previews on the phone are off until you allow them on the PC, because screenshots can show chats or names.
+- It works while the program is running and is off until you turn it on, under “Copy screenshots automatically” in the settings or in the window “Screenshots & Workshop”. Pictures of hidden games are left out unless you want them.
+
 ## 🖼️ Pictures of the whole Steam store in advance (1.7.4)
 - **The whole store on your disk:** an option in Settings loads the pictures of all Steam store pages into one file. The Store search and Free Packages then show their pictures at once, even without internet. Off by default.
 - **You know the size before you start:** the program loads a few real pictures and tells you how much room and time the rest needs. Measured in December 2026 for the whole store: about 12 GB in normal size, 3 GB small, 25 GB large, several hours in the background.

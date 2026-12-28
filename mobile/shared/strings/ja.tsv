@@ -1402,6 +1402,27 @@ ck_g_key	あなたの Web API キーで
 ck_g_login	Steam サイトへのログインで
 ck_at	最終確認: %1$s
 ck_phone	どの答えが想定どおりかだけを表示し、中身は表示しません。
+sh_title	スクリーンショット
+sh_off	自動コピーはオフです。PC の設定でオンにできます。
+sh_show_all	すべて
+sh_show_open	未コピー
+sh_show_saved	コピー済み
+sh_count	Steam: %1$s、コピー済み: %2$s
+sh_kept	Steam では削除済み、コピーは残存: %1$s
+sh_none	スクリーンショットはまだありません。ゲーム中に F12 で撮れます。
+sh_now	新しい画像を今すぐコピー
+sh_running	スクリーンショットをコピー中 …
+sh_result	コピー済み: %1$s (%2$s)
+sh_problems	問題: %1$s
+sh_sum	Steam のスクリーンショット: %1$s、コピー済み: %2$s
+sh_err_nosteam	Steam フォルダーが見つかりません。
+sh_err_account	画像がどの Steam アカウントのものか不明です。設定に SteamID を入力してください。
+sh_on	PC が新しいスクリーンショットを自動でコピーします。
+sh_err_full	コピー先のドライブの空きがほとんどないため、これ以上コピーしません。
+sh_err_failed	スクリーンショットをコピーできませんでした。理由は PC のログにあります。
+sh_phone	PC から届くのは名前、枚数、日時、サイズだけです。縮小画像は PC の「スマホのリモコン」で許可できます。
+sh_phone_pics	PC から届くのは縮小画像だけです。暗号化された接続を使い、このスマホには保存されません。大きな画像は PC に残ります。
+sh_no_pics	PC は画像を送りません。縮小画像は PC の「スマホのリモコン」で許可できます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

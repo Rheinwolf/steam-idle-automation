@@ -83,11 +83,16 @@ class MediaTools:
     # -- screenshots -----------------------------------------------------------------------------------
     def shots(self) -> ml.ShotReport:
         steam = self.steam()
-        report = ml.scan_shots(steam, 0 if self.s.shots_all_accounts else self.account(steam))
-        self.shortcuts = dict(report.shortcuts)
-        self._read_installed(steam)
+        report = self.look(steam, 0 if self.s.shots_all_accounts else self.account(steam))
         for problem in report.problems:
             self.engine.log(problem)
+        return report
+
+    def look(self, steam: Path, account: int) -> ml.ShotReport:
+        """Every screenshot of this account (0 = of all), and the names of their games."""
+        report = ml.scan_shots(steam, account)
+        self.shortcuts = dict(report.shortcuts)
+        self._read_installed(steam)
         return report
 
     def targets(self) -> list[tuple[str, str]]:

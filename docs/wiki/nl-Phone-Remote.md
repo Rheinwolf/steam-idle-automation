@@ -213,6 +213,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Screenshots komen vanzelf in je eigen map terecht (3.3.8)
+
+- **Ook op Android en iPhone:** de pagina ‘Screenshots’ in de bibliotheek toont hoeveel afbeeldingen elke game heeft en hoeveel daarvan gekopieerd zijn. Telefoons die de pc mogen bedienen, kunnen nieuwe laten kopiëren. Kleine voorbeelden op de telefoon staan uit tot je ze op de pc toestaat, want op screenshots kunnen chats of namen te zien zijn.
+- Alleen de namen van de games, aantallen, datums en groottes gaan naar die telefoons. Een telefoon die mag bedienen kan nieuwe afbeeldingen ook laten kopiëren.
+- Uit tot je het aanzet, want op screenshots kunnen chats of namen te zien zijn. Alleen het kleine voorbeeld van Steam wordt verstuurd, ongeveer 200 pixels breed, via de versleutelde verbinding en pas als je in de app een game opent. De telefoon slaat het niet op.
+
 ## De Steam-controle merkt het als Steam iets verandert (3.3.7)
 
 - **Ook op Android en iPhone:** de pagina “Steam-check” in de bibliotheek toont elke regel, met bovenaan wat aandacht nodig heeft. Telefoons die de pc mogen bedienen, kunnen een controle starten. Op de pc kies je welke telefoons dit zien.

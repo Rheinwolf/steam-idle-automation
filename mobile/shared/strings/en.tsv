@@ -1402,6 +1402,27 @@ ck_g_key	With your Web API key
 ck_g_login	With your login at Steam's website
 ck_at	Last looked: %1$s
 ck_phone	The page only shows which answers are as expected, never what stands in them.
+sh_title	Screenshots
+sh_off	Automatic copying is off. You can turn it on in the settings of the PC.
+sh_show_all	All
+sh_show_open	Not copied yet
+sh_show_saved	Copied
+sh_count	In Steam: %1$s, copied: %2$s
+sh_kept	Deleted in Steam, but still there as a copy: %1$s
+sh_none	There are no screenshots yet. In a game, Steam takes one with F12.
+sh_now	Copy new pictures now
+sh_running	Copying screenshots …
+sh_result	Copied: %1$s (%2$s)
+sh_problems	problems: %1$s
+sh_sum	Screenshots in Steam: %1$s, copied: %2$s
+sh_err_nosteam	Steam folder not found.
+sh_err_account	It is not clear which Steam account the pictures belong to. Please enter your SteamID in the settings.
+sh_on	Your PC copies new screenshots by itself.
+sh_err_full	The drive for the copies is almost full, so nothing more is copied.
+sh_err_failed	The screenshots could not be copied. The log on the PC says why.
+sh_phone	Only names, numbers, dates and sizes come from your PC. Small pictures can be allowed on the PC, under “Phone remote”.
+sh_phone_pics	Only small pictures come from your PC, over the encrypted line, and this phone does not store them. The large ones stay on the PC.
+sh_no_pics	Your PC keeps the pictures to itself. You can allow small ones there, under “Phone remote”.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

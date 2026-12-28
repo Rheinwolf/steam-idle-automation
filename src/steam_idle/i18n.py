@@ -3628,6 +3628,12 @@ from .i18n_steam_check import TEXTS as _STEAM_CHECK_TEXTS  # noqa: E402
 for _lang, _texts in _STEAM_CHECK_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.3.8: screenshots copied by themselves, also in its own file (all 17 languages)
+from .i18n_shot_guard import TEXTS as _SHOT_GUARD_TEXTS  # noqa: E402
+
+for _lang, _texts in _SHOT_GUARD_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.3.1: the card watch, also in its own file (all 17 languages)
 from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
 

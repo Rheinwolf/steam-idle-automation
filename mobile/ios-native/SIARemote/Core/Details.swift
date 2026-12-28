@@ -472,6 +472,8 @@ enum Route: Hashable {
     case wishes
     /// The savegame backups of the PC (v3.3.4).
     case saves
+    /// The screenshots of the PC (v3.3.8), and those of one game.
+    case shots, shotsOf(game: String, name: String)
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -505,6 +507,10 @@ enum Route: Hashable {
         case "paid": self = .paid
         case "wishes": self = .wishes
         case "saves": self = .saves
+        case "shots": self = .shots
+        case "shotsof":
+            guard ShotAsk.valid(url.lastPathComponent) else { return nil }
+            self = .shotsOf(game: url.lastPathComponent, name: "")
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy
@@ -541,6 +547,7 @@ enum Route: Hashable {
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links
         case .buySet(let key, _): return URL(string: "steamidle://buyset/\(key)") ?? Route.buy.url
+        case .shotsOf(let game, _): return ShotAsk.valid(game) ? URL(string: "steamidle://shotsof/\(game)")! : Route.shots.url
         case .friendFeats: return URL(string: "steamidle://feats")!
         case .gameFeats(let id, _, _): return URL(string: "steamidle://gamefeats/\(id)")!
         default: return URL(string: "steamidle://\(self)")!

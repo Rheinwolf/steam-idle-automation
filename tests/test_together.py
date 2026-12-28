@@ -27,6 +27,7 @@ class Engine(headless.Engine):
         self.save_guard = mock.Mock()
         self.level = mock.Mock()
         self.steam_check = mock.Mock()
+        self.shot_guard = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

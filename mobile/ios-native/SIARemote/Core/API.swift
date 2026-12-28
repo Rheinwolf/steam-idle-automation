@@ -218,6 +218,10 @@ final class API: @unchecked Sendable {
     func wishes(_ ask: WishAsk, offset: Int = 0, limit: Int = 50) async throws -> WishPage { WishPage(try await call("GET", "wishes?" + ask.query(offset: offset, limit: limit))) }
     /// The savegame backups (PC v3.3.4+).
     func saves(_ ask: SaveAsk, offset: Int = 0, limit: Int = 50) async throws -> SavePage { SavePage(try await call("GET", "saves?" + ask.query(offset: offset, limit: limit))) }
+    /// The screenshots (PC v3.3.8+).
+    func shots(_ ask: ShotAsk, offset: Int = 0, limit: Int = 50) async throws -> ShotPage { ShotPage(try await call("GET", "shots?" + ask.query(offset: offset, limit: limit))) }
+    /// Those of one game, twelve at a time, with small pictures if the PC allows them.
+    func shotsOf(_ game: String, offset: Int = 0) async throws -> ShotAlbum { ShotAlbum(try await call("GET", "shots?game=\(ShotAsk.valid(game) ? game : "0")&offset=\(offset)")) }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

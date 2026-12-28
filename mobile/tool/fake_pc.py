@@ -10,6 +10,7 @@ Then pair the app with http://<this computer's IP>:8765/?t=TESTTEST
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import socket
 import sys
@@ -21,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_saves, remote_steam_check, remote_wishes, save_guard_desk, savegames, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_saves, remote_shots, remote_steam_check, remote_wishes, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -44,6 +45,10 @@ GAMES = [
 
 
 ME = "76561190000000000"        # no real account has such a number
+
+
+# v3.3.8: a small drawn landscape, the same as in the demo of the apps
+PICTURE = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAMgAAABwAgMAAAAmr9cVAAAADFBMVEX/7Kr6xHh4SGBKLE7TmhcGAAACMklEQVR42u2XQW7cMAxFPwlprwL2fXgEFXBOmS56hLlPN7NOA7iLsTUS9e2xgQbIwgbiQcZ6FPk/TSXyhrOX4kIu5EL+KzK//z6L/MLf2zlkBnA/h3wuPyeQ+7LTCeRWbkeRuWx1GPms7t/K/XtV0fW+fBGSAADypbvYaUQSAgAs9yNIiEsV6TCSYI/c7CgihoTUCPYKCUBAaEppkEA9EZOmlAb5wSVOmBCNRhb7c/OlPJbI24YvAQMpBRDbtDLVsjyu7CzxiHXdIVSWJxL7eKGYw5HUx0vu0yPWelw3SeCIVPW2pfhIBRn6eINTziPWxzPeSur2NpKXi6QuicS7tMosqosee4kdntTvbHRQSNW86qMkrqw9ZVSfa+glrn8TWxAmjrEORVgVI+IIH4F5RXIvjh8EQxFUu4jCurfuQe0jGp/FpdO1j5icpVVmw4q4ty6wvABZF2pfqRg9I2CLBEoipl7idaKviLFB3F8xluaPJOvEZnouSP/YxPbPSutMGcL+8drkFYflgNxF6seSJfNjuEGsdTi+PvdrB6IBmF4ig1dxVy0A0GrB2Hwc+YOkhM+HkakpiR7o5Eiiw2VN4qf5wyLX9hBkWotUGpmYM5YileffmROtLFKukjcn5mcquuFF+8VanJShxBzPNM8y+lhfRaNbTgtCu3eg9DL5qQ3Pb9vHI3TL7OfeLuusmy21rvViRt1pXDEAo/WdvPN6jDyF93nn+mBPZb7+sbqQCzl6/QOAiWgUxBijywAAAABJRU5ErkJggg==")
 
 
 class FakeSteam:
@@ -133,6 +138,7 @@ class FakeBridge:
         self.wishes = wish_desk.WishDesk(lambda: self.wishlist, lambda: Translator("en"), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, found=lambda _r: None,  # v3.3.3
                                          desktop=lambda *_: None, phone=lambda *_: None, out=lambda *_: None)
         self.save_guard = self._guard()
+        self.shots = self._shots()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -508,6 +514,23 @@ class FakeBridge:
         engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n) for a, n in GAMES], ludusavi_manifest=lambda: None)
         return save_guard_desk.GuardDesk(engine, lambda: (), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
 
+    def _shots(self) -> shot_guard_desk.ShotDesk:
+        """v3.3.8: screenshots in the same made-up Steam folder, fourteen of one game and one of another; the copies are real files too."""
+        steam = Path(self.folder.name) / "steam"
+        for appid, count in ((1245620, 14), (413150, 1)):
+            folder = steam / "userdata/7/760/remote" / str(appid) / "screenshots"
+            (folder / "thumbnails").mkdir(parents=True)
+            for i in range(count):
+                name = f"202601{i + 1:02}120000_1.jpg"
+                (folder / name).write_bytes(b"large" * 200)
+                (folder / "thumbnails" / name).write_bytes(PICTURE)
+        s = Settings(language="en", steam_path=str(steam), steam_id=str(savegames.STEAMID64_BASE + 7), ssg_on=False, ssg_free_mb=0, ssg_dir=str(Path(self.folder.name) / "pictures"))
+        engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n) for a, n in GAMES])
+        return shot_guard_desk.ShotDesk(engine, lambda: (), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
+
+    def remote_shots(self, ask: dict, pictures: bool) -> dict:
+        return remote_shots.answer(self.shots, ask, pictures)
+
     def remote_saves(self, ask: dict) -> dict:
         return remote_saves.answer(self.save_guard, ask)
 
@@ -535,6 +558,8 @@ class FakeBridge:
             return self.steam_check.action(action, body)
         if action.startswith("level_"):
             return self.level.action(action, body)
+        if action.startswith("shots_"):
+            return self.shots.action(action)
         if action.startswith("saves_"):
             return self.save_guard.action(action, body)
         if action.startswith("friend_ach_"):
@@ -713,7 +738,7 @@ def main() -> None:
     phones_module.JOIN_PER_MINUTE = phones_module.MAX_PHONES = 1000    # tests and pictures pair side by side, and more often than a home does
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
                               remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
-                              remote_control_settings=True,
+                              remote_control_settings=True, remote_shot_pics="admin",
                               **chat_options.options_from({}))
     made_up = []
     # a new shared code stays the old one here, so that one test cannot lock the others out

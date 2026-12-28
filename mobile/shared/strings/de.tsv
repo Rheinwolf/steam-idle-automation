@@ -1402,6 +1402,27 @@ ck_g_key	Mit deinem Web-API-Key
 ck_g_login	Mit deiner Anmeldung auf Steams Website
 ck_at	Zuletzt nachgeschaut: %1$s
 ck_phone	Die Seite zeigt nur, welche Antworten wie erwartet sind, nie, was darin steht.
+sh_title	Screenshots
+sh_off	Automatisches Kopieren ist aus. Einschalten kannst du es in den Einstellungen des PCs.
+sh_show_all	Alle
+sh_show_open	Noch nicht kopiert
+sh_show_saved	Kopiert
+sh_count	In Steam: %1$s, davon kopiert: %2$s
+sh_kept	In Steam gelöscht, aber noch als Kopie da: %1$s
+sh_none	Es gibt noch keine Screenshots. In einem Spiel macht Steam mit F12 einen.
+sh_now	Neue Bilder jetzt kopieren
+sh_running	Screenshots werden kopiert …
+sh_result	Kopiert: %1$s (%2$s)
+sh_problems	Probleme: %1$s
+sh_sum	Screenshots in Steam: %1$s, davon kopiert: %2$s
+sh_err_nosteam	Steam-Ordner nicht gefunden.
+sh_err_account	Es ist nicht klar, zu welchem Steam-Konto die Bilder gehören. Bitte trage deine SteamID in den Einstellungen ein.
+sh_on	Dein PC kopiert neue Screenshots von selbst.
+sh_err_full	Das Laufwerk für die Kopien ist fast voll, deshalb wird nichts mehr kopiert.
+sh_err_failed	Die Screenshots konnten nicht kopiert werden. Warum, steht im Protokoll am PC.
+sh_phone	Vom PC kommen nur Namen, Anzahl, Datum und Größe. Kleine Vorschaubilder kannst du am PC unter „Handy-Fernbedienung“ erlauben.
+sh_phone_pics	Vom PC kommen nur kleine Vorschaubilder, über die verschlüsselte Leitung, und dieses Handy speichert sie nicht. Die großen bleiben am PC.
+sh_no_pics	Dein PC behält die Bilder für sich. Kleine Vorschaubilder kannst du dort unter „Handy-Fernbedienung“ erlauben.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -213,6 +213,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Ekran görüntüleri kendiliğinden kendi klasörünüze gelir (3.3.8)
+
+- **Android ve iPhone'da da:** kitaplıktaki “Ekran görüntüleri” sayfası her oyunun kaç resmi olduğunu ve kaçının kopyalandığını gösterir. PC'yi kontrol edebilen telefonlar yenilerini kopyalatabilir. Telefondaki küçük önizlemeler siz PC'de izin verene kadar kapalıdır, çünkü ekran görüntülerinde sohbetler veya adlar görünebilir.
+- Bu telefonlara yalnızca oyun adları, sayılar, tarihler ve boyutlar gider. Kontrol edebilen bir telefon yeni resimleri kopyalatabilir de.
+- Siz açana kadar kapalıdır, çünkü ekran görüntülerinde sohbetler veya adlar görünebilir. Yalnızca Steam'in yaklaşık 200 piksel genişliğindeki küçük önizlemesi, şifreli bağlantıyla ve ancak uygulamada bir oyunu açtığınızda gönderilir. Telefon bunu saklamaz.
+
 ## Steam denetimi, Steam bir şeyi değiştirince fark eder (3.3.7)
 
 - **Android ve iPhone'da da:** Kitaplıktaki “Steam kontrolü” sayfası her satırı gösterir, ilgi isteyenler en üsttedir. Bilgisayarı yönetebilen telefonlar bir denetim başlatabilir. Hangi telefonların göreceğini bilgisayarda seçersin.

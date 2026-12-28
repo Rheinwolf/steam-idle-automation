@@ -33,6 +33,8 @@ struct RoutePage: View {
         case .paid: PaidView()
         case .wishes: WishesView()
         case .saves: SavesView()
+        case .shots: ShotsView()
+        case .shotsOf(let game, let name): ShotsOfView(game: game, name: name)
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -354,6 +356,7 @@ private struct LibraryPage: View {
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }
         if model.wishesOn { PageLink(route: .wishes, title: t("wp_title"), icon: "tag.fill") }
         if model.savesOn { PageLink(route: .saves, title: t("sv_title"), icon: "externaldrive.fill") }
+        if model.shotsOn { PageLink(route: .shots, title: t("sh_title"), icon: "photo.on.rectangle.angled") }
         if model.levelOn { PageLink(route: .level, title: t("sl_title"), icon: "trophy.circle.fill") }
         if model.buyOn { PageLink(route: .buy, title: t("buy_title"), icon: "cart.fill") }
         if model.checkOn { PageLink(route: .steamcheck, title: t("ck_title"), icon: "stethoscope") }

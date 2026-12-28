@@ -213,6 +213,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Gli screenshot si copiano da soli nella tua cartella (3.3.8)
+
+- **Anche su Android e iPhone:** la pagina “Screenshot” nella libreria mostra quante immagini ha ogni gioco e quante sono copiate. I telefoni che possono controllare il PC possono far copiare quelle nuove. Le miniature sul telefono sono disattivate finché non le permetti sul PC, perché negli screenshot si possono vedere chat o nomi.
+- A quei telefoni vanno solo i nomi dei giochi, numeri, date e dimensioni. Un telefono che può comandare può anche far copiare le nuove immagini.
+- Disattivato finché non lo attivi, perché negli screenshot si possono vedere chat o nomi. Viene inviata solo la miniatura di Steam, larga circa 200 pixel, tramite la connessione cifrata e solo quando apri un gioco nell'app. Il telefono non la salva.
+
 ## Il controllo di Steam nota quando Steam cambia qualcosa (3.3.7)
 
 - **Anche su Android e iPhone:** la pagina «Controllo di Steam» nella libreria mostra ogni riga, con in cima ciò che richiede attenzione. I telefoni che possono controllare il PC possono avviare un controllo. Sul PC scegli quali telefoni la vedono.
