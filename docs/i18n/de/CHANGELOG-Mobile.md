@@ -4,6 +4,12 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.3.6] – 2026-12-30
+
+### Behoben – Die Demo zeigt ihre Titel
+- **iPhone-Demo:** Das Schild „Demo · erfundene Daten“ hat jetzt eine eigene Zeile und verdeckt keinen Seitentitel mehr.
+- **Spielstände:** In der Liste steht keine Zahl mehr allein in der nächsten Zeile (Android und iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

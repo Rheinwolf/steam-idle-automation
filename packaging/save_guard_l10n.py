@@ -48,6 +48,8 @@ for path in sorted((Path(__file__).resolve().parent.parent / "mobile/shared/stri
     lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.partition("\t")[0] not in (*KEYS, *PHONE)]
     for key, source in KEYS.items():
         text = TEXTS[path.stem][source].removeprefix("💾").strip().replace("%", "%%")
+        if key == "sv_count":               # a narrow line of a list: no number alone in the next one
+            text = re.sub(r" (?=[:{])", "\u00a0", text)
         lines.append(key + "\t" + re.sub(r"\{(\w+)\}", lambda m: f"%{ORDER.get(key, (m[1],)).index(m[1]) + 1}$s", text))
     lines += [key + "\t" + row[LANGS.index(path.stem)] for key, row in PHONE.items()]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

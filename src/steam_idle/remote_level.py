@@ -25,8 +25,9 @@ def answer(desk: LevelDesk, ask: Mapping[str, str]) -> dict[str, Any]:
     soon = opened and desk.waking           # asked before the post below, whose work may be over at once
     if opened:
         desk.post(lambda: desk.wake(True))
-    wanted = int(ask["goal"]) if ask.get("goal", "").isascii() and ask.get("goal", "").isdigit() else 0
-    view, plan, cards = desk.view, desk.plan(hidden_games.PHONE, wanted), desk.cards.get()
+    goal = ask.get("goal", "")
+    wanted = int(goal[:9]) if goal.isascii() and goal.isdigit() else 0          # Python refuses numbers of thousands of digits
+    view, plan, cards = desk.view, desk.plan(hidden_games.PHONE, wanted), desk.deck()
     now, base = view.now, sl.xp_for(view.now.level)
     out = {"at": int(view.at), "now": int(time.time()), "running": view.running or soon, "error": view.error, "level": now.level, "xp": now.xp,
            "into": max(0, now.xp - base), "span": sl.xp_for(now.level + 1) - base, "gained": view.gained, "days": view.days,

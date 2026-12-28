@@ -4,6 +4,19 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.6] – 2026-12-30
+
+### Corregido – Partidas que siguen a salvo
+- **Comprobada antes de contar:** cada copia terminada se vuelve a leer antes de conservarla. Una vacía o dañada ya no pasa por copia, y se nombran los archivos que no se pudieron leer.
+- **Restaurar todo o nada:** primero se comprueba la copia, y tus partidas solo se sustituyen cuando todos los archivos están listos. Un disco lleno ya no deja media partida.
+- **Limpieza:** la copia recién hecha se queda siempre, las incompletas ya no desplazan a las completas y dos cuentas de Steam en un mismo PC ya no se desplazan entre sí.
+- **Apagar y mover:** el PC solo se suspende o se apaga cuando el juego que acabas de dejar está guardado. Mientras la carpeta de las copias cambia de sitio, las nuevas esperan.
+- **«Detener todo»** ahora también termina una copia iniciada a mano, después del juego en el que está. Una consulta detenida de tu nivel de Steam ya no vuelve a empezar medio minuto después.
+- **Precios deseados:** se avisa de los juegos regalados, un deseo puesto antes del primer precio conocido conserva su valor y, tras cambiar de país, vuelves a recibir avisos de ofertas. Las listas largas reciben el precio más bajo de cada juego.
+- **Nivel de Steam:** si en la web de Steam ha iniciado sesión otra cuenta, sus cromos ya no se mezclan con tu nivel.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

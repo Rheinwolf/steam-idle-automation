@@ -4,6 +4,19 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.6] – 2026-12-30
+
+### Opgelost – Savegames die veilig blijven
+- **Eerst gecontroleerd, dan geteld:** elke voltooide back-up wordt nog eens gelezen voordat die blijft. Een lege of beschadigde gaat niet meer door voor een back-up, en onleesbare bestanden worden genoemd.
+- **Terugzetten is alles of niets:** de back-up wordt eerst gecontroleerd, en je savegames worden pas vervangen als elk bestand klaarstaat. Een volle schijf laat geen halve savegame meer achter.
+- **Opruimen:** de zojuist gemaakte back-up blijft altijd, onvolledige verdringen geen volledige meer, en twee Steam-accounts op één pc verdringen elkaar niet meer.
+- **Uitschakelen en verhuizen:** de pc gaat pas slapen of uit als de net gespeelde game is veiliggesteld. Terwijl de map met back-ups verhuist, wachten nieuwe back-ups.
+- **‘Alles stoppen’** beëindigt nu ook een met de hand gestarte back-up, na de game waar die mee bezig is. Een gestopte blik op je Steam-level begint niet meer een halve minuut later opnieuw.
+- **Wensprijzen:** weggegeven games worden gemeld, een wens van vóór de eerste bekende prijs houdt zijn waarde, en na een wisseling van land hoor je weer van aanbiedingen. Lange verlanglijsten krijgen de laagste prijs voor elke game.
+- **Steam-level:** is op de website van Steam een ander account aangemeld, dan worden de kaarten daarvan niet meer met jouw level vermengd.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

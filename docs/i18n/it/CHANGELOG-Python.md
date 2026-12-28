@@ -4,6 +4,19 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.6] – 2026-12-30
+
+### Corretto – Salvataggi che restano al sicuro
+- **Controllata prima di contare:** ogni copia finita viene riletta prima di essere conservata. Una vuota o danneggiata non passa più per una copia, e i file illeggibili vengono indicati.
+- **Ripristino tutto o niente:** prima si controlla la copia, e i tuoi salvataggi vengono sostituiti solo quando ogni file è pronto. Un disco pieno non lascia più mezzo salvataggio.
+- **Pulizia:** la copia appena fatta resta sempre, quelle incomplete non scacciano più quelle complete e due account Steam sullo stesso PC non si scacciano più a vicenda.
+- **Spegnere e spostare:** il PC va in sospensione o si spegne solo quando il gioco appena chiuso è stato copiato. Mentre la cartella delle copie cambia posto, le nuove aspettano.
+- **«Ferma tutto»** ora termina anche una copia avviata a mano, dopo il gioco a cui è arrivata. Una lettura interrotta del tuo livello Steam non ricomincia più mezzo minuto dopo.
+- **Prezzi desiderati:** i giochi regalati vengono segnalati, un desiderio impostato prima del primo prezzo noto mantiene il suo valore e dopo un cambio di paese senti di nuovo delle offerte. Le liste lunghe ricevono il prezzo più basso di ogni gioco.
+- **Livello Steam:** se sul sito di Steam è connesso un altro account, le sue carte non si mescolano più con il tuo livello.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

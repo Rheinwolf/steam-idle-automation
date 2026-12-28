@@ -1322,7 +1322,7 @@ sv_off	La copie automatique est désactivée. Vous pouvez l'activer dans les ré
 sv_show_all	Tous
 sv_show_auto	Automatiques
 sv_show_hand	À la main
-sv_count	Copies : %1$s, dont automatiques : %2$s
+sv_count	Copies : %1$s, dont automatiques : %2$s
 sv_files	Fichiers : %1$s
 sv_none	Il n'y a pas encore de copies.
 sv_one	Sauvegarder ce jeu maintenant

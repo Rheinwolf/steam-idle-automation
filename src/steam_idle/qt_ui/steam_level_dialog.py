@@ -35,7 +35,7 @@ def big(t, number: int) -> str:
 
 
 def money(t, desk: LevelDesk, cents: int) -> str:
-    cards = desk.cards.get()
+    cards = desk.deck()
     comma = decimal_comma(t.language)
     return cards.money(cents, comma) if cards is not None else money_text(cents, 3, comma)
 
@@ -81,7 +81,7 @@ def plan_text(t, desk: LevelDesk, plan: sl.Plan) -> str:
     out = [t("lv_need", goal=plan.goal, need=big(t, plan.need))]
     if plan.steps:
         out.append(t("lv_plan", steps=plan.steps, free=plan.free, cost=money(t, desk, plan.cost), reaches=plan.reaches))
-    cards = desk.cards.get()
+    cards = desk.deck()
     if cards is None:
         out.append(t("lv_login"))
     elif not cards.book.badges_time:
@@ -185,7 +185,7 @@ class LevelDialog(ToolDialog):
         if self.closed:
             return
         t, desk = self.t, self.desk
-        plan, now, cards = desk.plan(hidden_games.TOOLS), desk.view.now, desk.cards.get()
+        plan, now, cards = desk.plan(hidden_games.TOOLS), desk.view.now, desk.deck()
         known, busy = bool(desk.view.at), cards is not None and cards.running
         self.own.setVisible(self.which.currentData() == sl.OWN)
         self.head.setText(head_text(t, desk) if known else state_text(t, desk))
@@ -211,7 +211,7 @@ class LevelDialog(ToolDialog):
 
     def open_badge(self, line: sl.Line) -> None:
         """Steam's page of this badge: that is where it is made."""
-        cards = self.desk.cards.get()
+        cards = self.desk.deck()
         if cards is not None:
             webbrowser.open(f"{HOST}/profiles/{cards.me}/gamecards/{line.badge.appid}/" + ("?border=1" if line.badge.foil else ""))
 
@@ -237,7 +237,7 @@ class LevelDialog(ToolDialog):
         self._open()
 
     def _open(self) -> None:
-        desk, t, cards = self.desk, self.t, self.desk.cards.get()
+        desk, t, cards = self.desk, self.t, self.desk.deck()
         plan = desk.plan(hidden_games.TOOLS)
         lines = [x for x in plan.lines if x.cost and (not self.keys or x.key in self.keys)]
         if cards is None or not lines:
@@ -262,7 +262,7 @@ class LevelDialog(ToolDialog):
         return bool(PlanDialog(self.win, self.t("lv_title"), head, lines, plain(self.t("buy_yes"))).exec())
 
     def _next_page(self) -> None:
-        page, cards = self.queue.pop(0), self.desk.cards.get()
+        page, cards = self.queue.pop(0), self.desk.deck()
         webbrowser.open(page.url)
         if cards is not None:
             cards.note_opened(page.keys)

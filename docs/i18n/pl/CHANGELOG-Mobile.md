@@ -4,6 +4,12 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.3.6] – 2026-12-30
+
+### Naprawiono – Demo pokazuje swoje tytuły
+- **Demo na iPhonie:** tabliczka demo ma własny wiersz i nie zasłania już tytułu strony.
+- **Zapisy gier:** na liście liczba nie zostaje już sama w następnym wierszu (Android i iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

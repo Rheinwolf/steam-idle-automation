@@ -78,9 +78,8 @@ struct RootView: View {
             Backdrop(style: p.background, speed: p.backgroundSpeed, accent: design.accent,
                      art: !p.showCovers ? nil : model.status?.active.first?.headerURL)
             if model.openId != nil {
-                RemoteView()
+                remote(banner: demo && width != .regular)
                     .id(model.openId) // another PC starts on its first page
-                    .safeAreaInset(edge: .top, spacing: 0) { if demo && width != .regular { DemoBanner() } }
                     // on an iPad the tabs sit in the middle of the top, so the banner moves next to the share button
                     .overlay(alignment: .topTrailing) { if demo && width == .regular { DemoBanner().padding(.top, 8).padding(.trailing, 76) } }
                     .transition(.move(edge: .trailing).combined(with: .opacity))
@@ -96,6 +95,18 @@ struct RootView: View {
         .environment(\.design, design)
         .tint(design.accent)
         .preferredColorScheme(p.scheme == "light" ? .light : (p.scheme == "system" ? nil : .dark))
+    }
+
+    /// On an iPhone the banner has a line of its own above the pages. As an inset it lay on their titles: the bars of the pages inside the tabs know nothing of it.
+    @ViewBuilder private func remote(banner: Bool) -> some View {
+        if banner {
+            VStack(spacing: 4) {
+                DemoBanner()
+                RemoteView()
+            }
+        } else {
+            RemoteView()
+        }
     }
 }
 

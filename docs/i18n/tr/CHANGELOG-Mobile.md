@@ -4,6 +4,12 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.3.6] – 2026-12-30
+
+### Düzeltildi – Demo başlıklarını gösteriyor
+- **iPhone demosu:** demo yazısının artık kendi satırı var ve hiçbir sayfa başlığını kapatmıyor.
+- **Oyun kayıtları:** listede bir sayı artık sonraki satırda tek başına kalmıyor (Android ve iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

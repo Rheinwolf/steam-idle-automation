@@ -4,6 +4,12 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.3.6] – 2026-12-30
+
+### Corrigido – A demo mostra seus títulos
+- **Demo no iPhone:** o aviso da demo tem uma linha própria e não cobre mais o título de uma página.
+- **Jogos salvos:** na lista, um número não fica mais sozinho na linha seguinte (Android e iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -175,6 +175,7 @@ class WishDesk:
         self._stop.set()                    # an answer on its way belongs to the other one
         with self._lock:
             self._account = ""
+        self._thread = None                 # nobody waits for it, or its end would count as a look of the new one
         self._items, self._good, self._error, self._loaded = [], 0.0, "", False
         self.options_changed()
 
@@ -187,10 +188,12 @@ class WishDesk:
             return
         s = dataclasses.replace(self._settings())
 
-        def work(_stop: threading.Event) -> Callable[[], None]:
+        def work(stop: threading.Event) -> Callable[[], None]:
             account = self._owner(s)
             old = kept.load_wishlist(account)
             with self._lock:
+                if stop.is_set():
+                    return lambda: None
                 self._account = account
                 self._book()
             return lambda: self._take(old.items, old.fetched)
@@ -253,7 +256,7 @@ class WishDesk:
             names = {i.appid: i.name for i in kept.load_wishlist(account).items}
             for item in items:
                 item.name = item.name or names.get(item.appid, "")      # Steam gave no answer for this one
-            self._learn(account, items, country, s, at)
+            self._learn(account, items, country, s, at, stop)
             kept.save_wishlist(account, items, at)
             return lambda: self._done(items, at, manual)
 
@@ -263,27 +266,31 @@ class WishDesk:
         self._run(work, True, stopped)
         self._show()
 
-    def _learn(self, account: str, items: list[wishlist.WishItem], country: str, s: cfg.Settings, at: float) -> None:
+    def _learn(self, account: str, items: list[wishlist.WishItem], country: str, s: cfg.Settings, at: float, stop: threading.Event) -> None:
         """Worker: the prices of today and the lowest ones into the book."""
         other = {}
         if country == (s.price_country or "DE").upper():      # the cache of the other prices is for one country
             other = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME, [i.appid for i in items])
         with self._lock:
+            if stop.is_set():                   # another person has signed in meanwhile
+                return
             self._account = account
             book = self._book()
             if book is None:
                 return
             book.learn(items, country, at, other)
             asked = book.ask_low(at) if s.itad_key.strip() else []
-        found: Mapping[int, price_target.Low] = {}
-        if asked:
+        for start in range(0, len(asked), price_target.ITAD_BATCH):        # one question each: a part without an answer is asked again next time
+            part = asked[start:start + price_target.ITAD_BATCH]
             try:
-                found = self._lows(asked, s, country)
+                found = self._lows(part, s, country)
             except Exception as exc:  # noqa: BLE001 - asked again with the next look
                 dlog_warn("wishlist", f"lowest prices: {exc.__class__.__name__}")
-        with self._lock:
+                break
             if found:
-                book.lows(asked, found, at)
+                with self._lock:
+                    book.lows(part, found, at)
+        with self._lock:
             self._save()
 
     def _failed(self, code: str, manual: bool) -> None:
@@ -359,7 +366,11 @@ class WishDesk:
 
     def currency(self) -> str:
         """What the prices of the list are in."""
-        return next((r.currency for r in self.view.rows if r.item.final_text), "EUR")
+        return self.known_currency() or "EUR"
+
+    def known_currency(self) -> str:
+        """"" = no game of the list has a price yet."""
+        return next((r.currency for r in self.view.rows if r.item.final_text), "")
 
     def set_wish(self, appid: int, wish: wp.Wish) -> bool:
         """The program's thread: what is wished for this game from now on, an empty wish takes it back."""
@@ -372,7 +383,7 @@ class WishDesk:
             if wish.empty:
                 book.wishes.pop(appid, None)
             else:
-                book.wishes[appid] = dataclasses.replace(wish, currency=wish.currency or self.currency()) if wish.most else wish
+                book.wishes[appid] = dataclasses.replace(wish, currency=wish.currency or self.known_currency()) if wish.most else wish
             book.told.pop(appid, None)          # a new wish is news again when it fits
             self._save()
         self._show()

@@ -4,6 +4,12 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.3.6] – 2026-12-30
+
+### Corretto – La demo mostra i suoi titoli
+- **Demo su iPhone:** il cartello della demo ha una riga tutta sua e non copre più il titolo di una pagina.
+- **Salvataggi:** nell'elenco un numero non resta più da solo nella riga successiva (Android e iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

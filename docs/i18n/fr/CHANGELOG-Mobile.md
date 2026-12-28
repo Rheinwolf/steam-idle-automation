@@ -4,6 +4,12 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.3.6] – 2026-12-30
+
+### Corrigé – La démo montre ses titres
+- **Démo sur iPhone :** le panneau de la démo a sa propre ligne et ne cache plus le titre d'une page.
+- **Sauvegardes :** dans la liste, un nombre ne se retrouve plus seul à la ligne suivante (Android et iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

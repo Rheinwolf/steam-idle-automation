@@ -4,6 +4,12 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.3.6] – 2026-12-30
+
+### Opgelost – De demo toont zijn titels
+- **Demo op de iPhone:** het bordje van de demo heeft een eigen regel en bedekt geen paginatitel meer.
+- **Savegames:** in de lijst staat een getal niet meer alleen op de volgende regel (Android en iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

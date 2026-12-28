@@ -531,6 +531,7 @@ steam-idle serve playtime
 | 3.3.3 | Ceny życzeń dla twojej listy życzeń | ✅ |
 | 3.3.4 | Zapisy gier kopiują się same | ✅ |
 | 3.3.5 | Twój poziom Steam i najtańsza droga w górę | ✅ |
+| 3.3.6 | Bezpieczniejsze zapisy gier, poprawki wymarzonych cen i poziomu Steam | ✅ |
 
 ## Społeczność
 

@@ -117,6 +117,7 @@ class Desk:
         """``done`` gets :data:`RESTART` (start the program again now), a ``Result`` or the ``MoveError``."""
         settings = self._settings()
         self.mover = self._last = mover = fm.mover_for(plan, settings)
+        fm.MOVING.set()
         pictures = any(s.place == fm.PICTURES for s in plan.steps)
         dlog_info("folders", "moving " + "; ".join(f"{s.place}: {s.src} -> {s.dst} {s.conflict}" for s in plan.steps))
 
@@ -141,6 +142,8 @@ class Desk:
 
             def finish() -> None:
                 self.mover = None
+                if result is not RESTART:
+                    fm.MOVING.clear()
                 if not isinstance(result, Exception):
                     self.targets = {}
                 done(result)
@@ -154,8 +157,11 @@ class Desk:
         mover = self._last
 
         def work() -> None:
-            if mover is not None:
-                mover.undo()
+            try:
+                if mover is not None:
+                    mover.undo()
+            finally:
+                fm.MOVING.clear()
             self._hold(False)
         threading.Thread(target=work, name="folder-undo", daemon=True).start()
 

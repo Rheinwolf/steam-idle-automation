@@ -56,6 +56,7 @@ ADOPT, REPLACE, MERGE = "adopt", "replace", "merge"      # the new place already
 CONFLICTS = (ADOPT, REPLACE, MERGE)
 
 PART = ".sia-part"
+MOVING = threading.Event()                 # folders are on the way: nobody begins a backup in the old one
 REPLACED = "_replaced"                   # what lay at the new place before, never deleted by the program
 CHUNK = 4 * 1024 * 1024
 SPARE = 200 * 1024 * 1024                # leave at least this much room on the new drive

@@ -114,12 +114,7 @@ class SaveTools:
         account, name, opts = self.account(steam), self.namer(), ludusavi.options_from(self.s)
         saves = savegames.scan(steam, account, name)
         if opts.enabled and opts.scope != ludusavi.SCOPE_OFF:
-            found = []
-            try:
-                found = self._places(steam, account, opts, name, progress)
-            except Exception as exc:  # noqa: BLE001 - the cloud saves are still worth showing
-                self.engine.log(self.engine.t("lud_update_failed", detail=str(exc)))
-            saves = savegames.merge(saves if opts.include_cloud else [], found, account)
+            saves = self._with_places(saves, steam, account, opts, name, progress)
         others, found = self._others(steam, account, opts)
         return Saves(savegames.merge(saves, found), savegames.list_backups(self.folder()), others)
 
@@ -131,12 +126,20 @@ class SaveTools:
         saves = savegames.scan(steam, account, name, wanted)
         if not opts.enabled or opts.scope == ludusavi.SCOPE_OFF:
             return saves
+        return self._with_places(saves, steam, account, opts, name, None, wanted)
+
+    def _with_places(self, saves: list, steam: Path, account: int, opts: ludusavi.Options, name: Callable[[int], str],
+                     progress: Optional[Callable[[int, int], None]], only: Optional[set[int]] = None) -> list:
+        """The cloud folders and what the database knows. Without the database they are marked: such a backup may lack something."""
+        found = None
         try:
-            found = self._places(steam, account, opts, name, None, wanted)
-        except Exception as exc:  # noqa: BLE001 - the cloud saves are still worth a backup
+            found = self._places(steam, account, opts, name, progress, only)
+        except Exception as exc:  # noqa: BLE001 - the cloud saves are still worth showing and a backup
             self.engine.log(self.engine.t("lud_update_failed", detail=str(exc)))
-            return saves
-        return savegames.merge(saves if opts.include_cloud else [], found, account)
+        if found is None:
+            for save in saves:
+                save.partial = True
+        return savegames.merge(saves if opts.include_cloud or found is None else [], found or [], account)
 
     def _other_games(self, steam: Path, account: int) -> dict[int, nonsteam.Game]:
         return nonsteam.collect(nonsteam.options_from(self.s), steam, [account] if account else savegames.accounts(steam),
@@ -150,7 +153,8 @@ class SaveTools:
         return [g for g in games.values() if g.shown], found
 
     def _places(self, steam: Path, account: int, opts: ludusavi.Options, name: Callable[[int], str],
-                progress: Optional[Callable[[int, int], None]], only: Optional[set[int]] = None) -> list:
+                progress: Optional[Callable[[int, int], None]], only: Optional[set[int]] = None) -> Optional[list]:
+        """``None`` = there is no database to ask."""
         manifest = self.engine.ludusavi_manifest()
         if manifest.count == 0 or manifest.due():
             try:
@@ -158,7 +162,7 @@ class SaveTools:
             except Exception as exc:  # noqa: BLE001 - an older database still helps
                 self.engine.log(self.engine.t("lud_update_failed", detail=str(exc)))
         if manifest.count == 0:
-            return []
+            return None
         roots = library_folders(steam)
         installed = ludusavi.installdirs_of(roots)
         appids = set(installed)
@@ -183,7 +187,7 @@ class SaveTools:
                                         max_reg_bytes=opts.registry_max_kb * 1024, max_files=opts.max_files, max_bytes=limit * 1024 * 1024)
             except savegames.TooBigError as exc:
                 run.problems.append(t("lud_too_big", name=save.name, appid=save.appid, detail=str(exc)))
-            except OSError as exc:
+            except (*savegames.ZIP_ERRORS, zipfile.LargeZipFile) as exc:       # one game must not keep the others from their backup
                 run.problems.append(t("save_backup_failed", name=save.name, appid=save.appid, detail=str(exc)))
             else:
                 run.done += 1
@@ -229,7 +233,7 @@ class SaveTools:
             return []
         try:
             parts = savegames.registry_plan(backup, self._places_of(backup, self.steam(), account, opts)[1]).parts
-        except (OSError, zipfile.BadZipFile, reg_saves.BadFile):
+        except (*savegames.ZIP_ERRORS, reg_saves.BadFile):
             return []                   # the restore itself says what is wrong
         out: list[str] = []
         for key, _values in parts:

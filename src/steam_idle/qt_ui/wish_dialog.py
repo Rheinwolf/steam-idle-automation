@@ -67,7 +67,7 @@ class WishDialog(ToolDialog):
         today = CaptionLabel("\n".join(x for x in (t("wp_today", price=row.item.price_text), low_text(t, row)) if x), self)
         today.setWordWrap(True)
         self.viewLayout.addWidget(today)
-        self.currency = (row.currency if row.item.final_text else "") or win.live.engine.wishes.currency()
+        self.currency = (row.currency if row.item.final_text else "") or win.live.engine.wishes.known_currency()       # "" = the first price will tell
         self.most = DecimalBox(self)
         self.most.setRange(0, wp.MAX_CENTS / 100)
         self.most.setValue(w.most / 100 if w.currency == self.currency else 0)

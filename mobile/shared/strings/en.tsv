@@ -1322,7 +1322,7 @@ sv_off	Automatic backups are off. You can turn them on in the settings of the PC
 sv_show_all	All
 sv_show_auto	Automatic
 sv_show_hand	By hand
-sv_count	Backups: %1$s, automatic: %2$s
+sv_count	Backups: %1$s, automatic: %2$s
 sv_files	Files: %1$s
 sv_none	There are no backups yet.
 sv_one	Back up this game now

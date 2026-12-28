@@ -468,6 +468,8 @@ class Engine(BoomMixin, RankMixin):
                 out[mode] = pc_power.STANDBY if runner.snapshot().waiting_for_games else pc_power.BUSY
         if self.boom_phase:
             out[PLAYTIME] = pc_power.TEST
+        if self.save_guard.pending:     # the PC is not switched off before the savegames are safe
+            out[pc_power.SALE] = pc_power.TEST
         return out
 
     def _friend_status(self, status: str) -> None:

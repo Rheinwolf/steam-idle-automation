@@ -54,7 +54,7 @@ LISTS = ("awake_parts", "after_parts")
 BUSY, PAUSED, STANDBY = "busy", "paused", "standby"
 SCHEDULE = "schedule"               # waits for its hours
 ENDING = "ending"                   # was told to stop
-SALE = "sale"                       # part: things are being listed on the market; its end switches nothing off, but nothing may cut it off either
+SALE = "sale"                       # part: things are being listed on the market; its end switches nothing off, but nothing may cut it off either. Savegames that are being backed up count the same
 TEST = "test"                       # test run or self-destruct mode: never a reason to sleep, but in the way
 
 WAIT, COUNT = "wait", "count"

@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.3.6] – 2026-12-30
+
+### Fixed – The demo shows its titles
+- **iPhone demo:** the sign “Demo · made-up data” has a line of its own and no longer covers the title of a page.
+- **Savegames:** in the list, a number no longer stands alone in the next line (Android and iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

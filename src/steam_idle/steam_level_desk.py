@@ -114,6 +114,9 @@ class LevelDesk:
         self._show()
 
     def stop(self) -> None:
+        """"Stop everything": the look ends, and the next one is not due half a minute later."""
+        if self.running:
+            self._again = self._clock() + RETRY
         self._stop.set()
 
     def _old(self) -> bool:
@@ -188,19 +191,23 @@ class LevelDesk:
             breathe()
             account = self._owner(s)
             if not account or not s.api_key.strip():
-                return lambda: self._failed(NO_KEY if account else NO_ID, manual)
+                return lambda: self._failed(NO_KEY if account else NO_ID, manual, account)
             try:
                 standing = self._fetch(s.api_key, account, gone)
             except sl.LevelError as exc:
                 code = exc.code
-                return lambda: self._failed(code, manual)
+                return lambda: self._failed(code, manual, account)
             return lambda: self._done(account, standing, manual)
 
         self._run(work, True)
         self._show()
 
-    def _failed(self, code: str, manual: bool) -> None:
+    def _failed(self, code: str, manual: bool, account: Optional[str] = None) -> None:
         t, before = self._tr(), self._error
+        if account is not None:             # another SteamID in the settings: the level of the old one is not shown any longer
+            with self._lock:
+                self._account = account
+            self._loaded = True
         self._error, self._again = code, self._clock() + RETRY
         if manual or code != before:
             self.log(f"{t('lv_title')}: {t(ERRORS[code])}")
@@ -244,6 +251,13 @@ class LevelDesk:
             self.view = view
             self.changed()
 
+    def deck(self) -> Optional[cb.Desk]:
+        """The badges and prices, if they are of the account the level is of. Somebody else may be signed in at Steam's website:
+        their badges say nothing about the way to our next level. Any thread."""
+        desk = self.cards.get()
+        with self._lock:
+            return desk if desk is None or not self._account or desk.me == self._account else None
+
     def goal(self, wanted: int = 0) -> int:
         return sl.goal_from(self.view.now.level, self.options, wanted)
 
@@ -255,7 +269,7 @@ class LevelDesk:
     def plan(self, place: str, wanted: int = 0) -> sl.Plan:
         """The way to the goal, without the hidden games of this place. Any thread."""
         s = self._settings()
-        return sl.make_plan(self.view.now, self.goal(wanted), self.cards.get(), sl.options_from(s), hidden_games.gone(s, place), mk.app_ids(cb.options_from(s)["buy_skip_games"]))
+        return sl.make_plan(self.view.now, self.goal(wanted), self.deck(), sl.options_from(s), hidden_games.gone(s, place), mk.app_ids(cb.options_from(s)["buy_skip_games"]))
 
     def rare(self, place: str) -> str:
         """The name of the game whose badge the fewest people have, "" = none or hidden."""
@@ -264,7 +278,7 @@ class LevelDesk:
 
     def ask_prices(self, place: str, wanted: int = 0, keys: Iterable[str] = ()) -> bool:
         """Reads the next sets nobody has asked the price of, or these. Without a list of badges that comes first."""
-        desk = self.cards.get()
+        desk = self.deck()
         if desk is None or desk.running:
             return False
         if not desk.book.badges_time:
@@ -283,11 +297,13 @@ class LevelDesk:
         if action == "level_look":
             return {"ok": True, "message": t("lv_reading")} if self.running or self.start() else {"ok": False, "error": t("acc_busy")}
         if action == "level_prices":
-            if self.cards.get() is None:
+            desk = self.deck()
+            if desk is None:
                 return {"ok": False, "error": t("free_need_cookies")}
             goal = body.get("goal")
             wanted = goal if isinstance(goal, int) and not isinstance(goal, bool) and goal > 0 else 0
-            return {"ok": True, "message": ""} if self.ask_prices(hidden_games.PHONE, wanted) else {"ok": False, "error": t("acc_busy")}
+            # Nothing left to ask is no trouble: the phone looks again and sees that all prices are there.
+            return {"ok": True, "message": ""} if self.ask_prices(hidden_games.PHONE, wanted) or not desk.running else {"ok": False, "error": t("acc_busy")}
         if action == "level_stop":
             self.cards.stop()
             return {"ok": True, "message": ""}

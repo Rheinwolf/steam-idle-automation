@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import hidden_games, ludusavi, play_detect, save_guard as sg, savegames
+from . import folder_move, hidden_games, ludusavi, play_detect, save_guard as sg, savegames
 from .debug_log import dlog_warn
 from .save_tools import BackupRun, NoSteam, SaveTools
 from .storage import human_size
@@ -67,6 +67,7 @@ class GuardDesk:
         self._thread: Optional[threading.Thread] = None
         self._stop = threading.Event()
         self._working = False           # files are being packed, not only the list read
+        self._manual = False            # … because somebody pressed the button
         self._reload = False
         self._next = 0.0
         self._loaded = False
@@ -80,13 +81,28 @@ class GuardDesk:
         """Savegames are being packed."""
         return self._thread is not None and self._working
 
+    @property
+    def by_hand(self) -> bool:
+        """A run that somebody started: "stop everything" may end it."""
+        return self.running and self._manual
+
+    @property
+    def _waits(self) -> bool:
+        """An account is being switched, or the folder of the backups is on its way to another place: a copy made now would stay behind."""
+        return self.blocked() or folder_move.MOVING.is_set()
+
+    @property
+    def pending(self) -> bool:
+        """Savegames are being packed or will be in a moment: the PC should not be switched off now."""
+        return self.running or self.watch.leaves
+
     # -- every second --------------------------------------------------------------------------------
     def tick(self, now: float) -> None:
         if now < self._next:
             return
         o = sg.options_from(self.engine.settings)
         if not o["asv_on"] or not can_watch():
-            if self.watch.playing or self.watch.due:
+            if not self.watch.idle:
                 self.watch.forget()
                 self._show()
             self._next = now + play_detect.CHECK_SECONDS
@@ -96,7 +112,7 @@ class GuardDesk:
         due = self.watch.look(now, self._playing(), o)
         if before != set(self.watch.playing):
             self._show()
-        if due and self._thread is None and not self.blocked():
+        if due and self._thread is None and not self._waits:
             self._begin(self.watch.take(), savegames.TAG_AUTO)
 
     def options_changed(self) -> None:
@@ -107,6 +123,11 @@ class GuardDesk:
         self.watch.forget()
         self._without.clear()
         self._show()
+
+    def stop(self) -> None:
+        """"Stop everything": a run by hand ends after the game it is at. The copy of a game just played is made all the same."""
+        if self.by_hand:
+            self._stop.set()
 
     def close(self) -> None:
         """Quitting: the file that is being written is finished, no further game begins."""
@@ -126,7 +147,7 @@ class GuardDesk:
 
     def start(self, appids: Optional[Iterable[int]] = None) -> bool:
         """By hand: every game on this PC whose savegames have changed, or only these."""
-        if self.running or self.blocked():
+        if self.running or self._waits:
             return False
         if self._thread is not None:
             self._thread = None         # only the list was being read, it is read again afterwards
@@ -158,7 +179,7 @@ class GuardDesk:
         for save in saves:
             if stop.is_set():
                 break
-            old = sg.newest(root, save.appid)
+            old = sg.newest(root, save.appid, save.account)
             if old is not None and savegames.same_as(save, old, registry=registry):
                 same += 1
                 continue
@@ -206,7 +227,7 @@ class GuardDesk:
             self.post(finish)
 
         thread = self._thread = threading.Thread(target=body, name="save-guard", daemon=True)
-        self._working = packing
+        self._working, self._manual = packing, manual
         thread.start()
         self._show()
 

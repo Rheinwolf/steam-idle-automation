@@ -4,6 +4,19 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.6] – 2026-12-30
+
+### Behoben – Spielstände, die sicher bleiben
+- **Erst geprüft, dann gezählt:** Jede fertige Sicherung wird noch einmal gelesen, bevor sie bleibt. Eine leere oder beschädigte geht nicht mehr als Sicherung durch, und nicht lesbare Dateien werden genannt.
+- **Zurückspielen ganz oder gar nicht:** Die Sicherung wird zuerst geprüft, und deine Spielstände werden erst ersetzt, wenn jede Datei bereitliegt. Eine volle Festplatte hinterlässt keinen halben Spielstand mehr.
+- **Aufräumen:** Die gerade gemachte Sicherung bleibt immer, unvollständige verdrängen keine vollständigen mehr, und zwei Steam-Konten an einem PC verdrängen sich nicht mehr gegenseitig.
+- **Ausschalten und Umziehen:** Der PC geht erst schlafen oder aus, wenn das eben gespielte Spiel gesichert ist. Während der Ordner der Sicherungen umzieht, warten neue Sicherungen.
+- **„Alles stoppen“** beendet jetzt auch eine von Hand gestartete Sicherung, nach dem Spiel, an dem sie gerade ist. Ein gestoppter Blick auf dein Steam-Level beginnt nicht mehr eine halbe Minute später von vorn.
+- **Wunschpreise:** Verschenkte Spiele werden gemeldet, ein Wunsch vor dem ersten bekannten Preis behält seinen Wert, und nach einem Wechsel des Landes hörst du wieder von Angeboten. Lange Wunschlisten bekommen den Tiefstpreis für jedes Spiel.
+- **Steam-Level:** Ist auf der Steam-Website ein anderes Konto angemeldet, werden dessen Karten nicht mehr mit deinem Level vermischt.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

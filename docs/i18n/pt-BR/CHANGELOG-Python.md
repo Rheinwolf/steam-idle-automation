@@ -4,6 +4,19 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.6] – 2026-12-30
+
+### Corrigido – Jogos salvos que continuam seguros
+- **Conferido antes de contar:** cada backup pronto é lido de novo antes de ser guardado. Um vazio ou danificado não passa mais por backup, e os arquivos que não puderam ser lidos são citados.
+- **Restaurar tudo ou nada:** o backup é conferido primeiro, e seus jogos salvos só são substituídos quando todos os arquivos estão prontos. Um disco cheio não deixa mais meio jogo salvo.
+- **Limpeza:** o backup recém-feito sempre fica, os incompletos não expulsam mais os completos, e duas contas Steam no mesmo PC não expulsam mais os backups uma da outra.
+- **Desligar e mover:** o PC só suspende ou desliga quando o jogo que você acabou de jogar está guardado. Enquanto a pasta dos backups muda de lugar, os novos esperam.
+- **“Parar tudo”** agora também encerra um backup iniciado à mão, depois do jogo em que está. Uma consulta parada do seu nível Steam não recomeça mais meio minuto depois.
+- **Preços desejados:** jogos dados de graça são avisados, um desejo definido antes do primeiro preço conhecido mantém o valor e, após mudar de país, você volta a saber das ofertas. Listas longas recebem o menor preço de cada jogo.
+- **Nível Steam:** se outra conta estiver conectada no site do Steam, as cartas dela não se misturam mais com o seu nível.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -1322,7 +1322,7 @@ sv_off	Automatyczne kopie są wyłączone. Włączysz je w ustawieniach PC.
 sv_show_all	Wszystkie
 sv_show_auto	Automatyczne
 sv_show_hand	Ręczne
-sv_count	Kopie: %1$s, automatyczne: %2$s
+sv_count	Kopie: %1$s, automatyczne: %2$s
 sv_files	Pliki: %1$s
 sv_none	Nie ma jeszcze kopii.
 sv_one	Skopiuj teraz tę grę

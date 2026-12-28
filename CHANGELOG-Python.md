@@ -4,6 +4,19 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.6] – 2026-12-30
+
+### Fixed – Savegames that stay safe
+- **Checked before it counts:** every finished backup is read again before it is kept. An empty or damaged one no longer passes for a backup, and files that could not be read are named.
+- **Restoring is all or nothing:** the backup is checked first, and your savegames are only replaced once every file is ready. A full disk no longer leaves you with half a savegame.
+- **Tidying up:** the backup just made always stays, incomplete backups no longer push out complete ones, and two Steam accounts on one PC no longer push out each other's.
+- **Switching off and moving:** the PC only sleeps or shuts down once the game you just played is backed up, and while the backup folder is on its way to another place, new backups wait.
+- **“Stop everything”** now also ends a backup you started by hand, after the game it is at. A stopped look at your Steam level no longer starts again half a minute later.
+- **Wish prices:** games that are given away are reported, a wish set before the first price keeps its value, and after a change of country you hear about offers again. Long wishlists get the lowest price for every game.
+- **Steam level:** if another account is signed in at Steam's website, its cards are no longer mixed with your level.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).
