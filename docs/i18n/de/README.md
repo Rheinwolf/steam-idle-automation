@@ -529,6 +529,7 @@ steam-idle serve playtime
 | 3.2.7 | Fehlende Sammelkarten als Paket kaufen | ✅ |
 | 3.2.8 | Korrekturen für Verkaufen, Freunde, Neuigkeiten und ausgeblendete Spiele | ✅ |
 | 3.2.9 | Für Freunde unsichtbar | ✅ |
+| 3.3.0 | Bezahlte Preise | ✅ |
 
 ## Community
 

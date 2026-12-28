@@ -198,6 +198,14 @@ Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, moż
 - **Także na Androidzie i iPhonie:** strony czasu gry i osiągnięć pokazują, czy jesteś ukryty, a „Pokaż mnie teraz” lub „Ukryj mnie znowu” zmienia to na czas tej sesji. Wszystkie ustawienia są też w telefonie.
 - W przeciwnym razie pierwsza gra czeka najwyżej 12 sekund i rusza nawet, gdy Steam nie współpracuje. (*Uruchamiaj gry dopiero, gdy jestem ukryty*)
 
+## Zapłacone ceny (3.3.0)
+
+- Czyta twoją historię zakupów w Steam, dzięki czemu cena za godzinę liczy się z tego, co naprawdę zapłacono. Potrzebne jest logowanie webowe (sessionid i steamLoginSecure). Program tylko czyta: niczego nie kupuje ani nie zwraca, a lista zostaje na tym PC.
+- **Cena za godzinę liczy wreszcie twoje pieniądze:** wybierz „Co naprawdę zapłacono (historia zakupów)” jako źródło cen, a cel i statystyki użyją tego, co zapłaciłeś na wyprzedaży, zamiast pełnej ceny. Jeśli program nie rozpozna nazwy, raz mówisz mu, która to gra.
+- Steam pokazuje tylko sumę koszyka. Program ją dzieli i oznacza takie ceny jako szacunek (≈).
+- **Zwroty pod kontrolą:** Steam przyjmuje grę z powrotem w ciągu 14 dni i przy mniej niż 2 godzinach gry. Lista pokazuje ostatni dzień, a program daje znać, zanim minie albo gdy taka gra wyraźnie staniała. Decydujesz i klikasz w Steam samodzielnie.
+- **Także na Androidzie i iPhonie:** strona „Zapłacone ceny” w bibliotece pokazuje sumy, zakupy i terminy, z wyszukiwaniem i filtrami. Widzą ją tylko telefony administratora, dopóki nie wybierzesz inaczej na PC, a telefon niczego nie zapisuje.
+
 ## Ile prądu kosztuje idlowanie (3.0.9)
 
 - **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.

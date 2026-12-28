@@ -299,6 +299,19 @@
 | `playtime_order` | `least_left` | 順序 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 1 時間あたり価格の目標 |
+| `paid_on` | オフ | 支払った価格 – 購入履歴を自動で読み取る (3.3.0) |
+| `paid_days` | 1 | 支払った価格 – 再読み取りまでの日数 [1–30] (3.3.0) |
+| `paid_else` | `regular` | 支払った価格 – 購入が不明なゲーム: `regular` = 通常の Steam 価格を使う / `current` = 今日の Steam 価格を使う / `none` = 対象にしない (3.3.0) |
+| `paid_split` | `price` | 支払った価格 – 1 回の購入に複数のゲーム: `price` = 通常価格の比率で分ける / `even` = 均等に分ける (3.3.0) |
+| `paid_dlc` | オフ | 支払った価格 – DLC とサウンドトラックをゲームの価格に足す (3.3.0) |
+| `paid_gifts` | オン | 支払った価格 – 他の人へのギフトも支出に含める (3.3.0) |
+| `paid_ingame` | オン | 支払った価格 – ゲーム内購入も支出に含める (3.3.0) |
+| `paid_guard` | オン | 支払った価格 – 返金保護を実際の購入日から数える (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | 支払った価格 – 通知する内容: `deadline` = 返金期限がもうすぐ切れる / `cheaper` = まだ返金できるゲームが安くなった (3.3.0) |
+| `paid_tell_days` | 2 | 支払った価格 – 期限の何日前に知らせるか [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | 支払った価格 – 何 % 安くなったら知らせるか [1–90] (3.3.0) |
+| `paid_desktop` | オン | 支払った価格 – この PC に通知 (3.3.0) |
+| `paid_phone` | オン | 支払った価格 – スマホに通知 (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | クリア時間を目標にする (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB へのアクセス、ライブラリの列、IGDB に再度問い合わせるまでの日数 (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
@@ -757,6 +770,7 @@
 | `remote_sync_phones` (3.1.5) | オン | 設定を変更できるペアリング済みのスマホが、この PC と設定を共有する |
 | `remote_friends` (3.2.1) | `all` | スマホにフレンドとの比較の表示を許可: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. フレンドの名前とプレイ時間がこの PC からスマホへ、必ず暗号化された回線で送られます。スマホには何も保存されません。 |
 | `remote_friend_achievements` (3.2.6) | `same` | スマホに実績の比較の表示を許可: `same` = 時間の比較と同じ / `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. フレンドの名前と実績がこの PC からスマホへ、必ず暗号化された回線で送られます。どちらも Steam が元々全員に公開しているもので、スマホには何も保存されません。 |
+| `remote_paid` (3.3.0) | `admin` | 支払った価格を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. 購入したものとその金額が、この PC からそれらのスマホへ暗号化された回線でのみ送られます。支払い情報は読み取らず、送信もしません。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -800,7 +814,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

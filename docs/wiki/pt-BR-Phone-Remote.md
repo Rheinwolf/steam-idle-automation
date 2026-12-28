@@ -219,6 +219,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Também no Android e no iPhone:** as páginas de tempo de jogo e conquistas mostram se você está oculto, e “Me mostrar agora” ou “Me esconder de novo” muda isso nesta sessão. Todas as configurações também estão no celular.
 - Enquanto os jogos rodam, o Steam mostra você offline para os amigos. Depois, seu status anterior volta. O perfil não muda: as horas e os jogos recentes continuam visíveis lá, conforme suas configurações de privacidade.
 
+## Preços pagos (3.3.0)
+
+- **Também no Android e no iPhone:** a página “Preços pagos” na biblioteca mostra somas, compras e prazos, com busca e filtros. Só celulares de administrador a veem enquanto você não escolher outra coisa no PC, e o celular não guarda nada.
+- O que você comprou e quanto custou vai então deste PC para esses celulares, só pela linha criptografada. Nenhum dado de pagamento é lido ou enviado.
+
 ## Vender o inventário inteiro no seu ritmo (3.2.5)
 
 - **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.

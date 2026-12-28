@@ -299,6 +299,19 @@
 | `playtime_order` | `least_left` | 순서 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 비어 있음 | 시간당 가격 목표 |
+| `paid_on` | 꺼짐 | 지불한 가격 – 구매 내역 자동으로 읽기 (3.3.0) |
+| `paid_days` | 1 | 지불한 가격 – 다시 읽는 간격(일) [1–30] (3.3.0) |
+| `paid_else` | `regular` | 지불한 가격 – 구매 기록이 없는 게임: `regular` = Steam 정가 사용 / `current` = 오늘의 Steam 가격 사용 / `none` = 제외 (3.3.0) |
+| `paid_split` | `price` | 지불한 가격 – 한 번에 여러 게임을 산 경우: `price` = 정가 비율로 나누기 / `even` = 똑같이 나누기 (3.3.0) |
+| `paid_dlc` | 꺼짐 | 지불한 가격 – DLC와 사운드트랙을 게임 가격에 더하기 (3.3.0) |
+| `paid_gifts` | 켜짐 | 지불한 가격 – 다른 사람에게 준 선물도 지출로 계산 (3.3.0) |
+| `paid_ingame` | 켜짐 | 지불한 가격 – 게임 내 구매도 지출로 계산 (3.3.0) |
+| `paid_guard` | 켜짐 | 지불한 가격 – 환불 보호를 실제 구매일부터 계산 (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | 지불한 가격 – 알릴 내용: `deadline` = 환불 기한이 곧 끝남 / `cheaper` = 아직 환불 가능한 게임이 싸짐 (3.3.0) |
+| `paid_tell_days` | 2 | 지불한 가격 – 기한 며칠 전에 알림 [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | 지불한 가격 – 몇 % 이상 싸지면 알림 [1–90] (3.3.0) |
+| `paid_desktop` | 켜짐 | 지불한 가격 – 이 PC에 메시지 표시 (3.3.0) |
+| `paid_phone` | 켜짐 | 지불한 가격 – 휴대폰에 메시지 표시 (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 클리어 시간을 목표로 사용 (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 접근, 라이브러리 열, IGDB에 다시 물어보기까지의 일수 (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
@@ -757,6 +770,7 @@
 | `remote_sync_phones` (3.1.5) | 켜짐 | 설정을 바꿀 수 있는 페어링된 휴대폰이 이 PC의 설정을 공유 |
 | `remote_friends` (3.2.1) | `all` | 휴대폰에서 친구와의 비교 보기 허용: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 그러면 친구의 이름과 시간이 이 PC에서 휴대폰으로 항상 암호화된 회선을 통해 전송됩니다. 휴대폰에는 아무것도 저장되지 않습니다. |
 | `remote_friend_achievements` (3.2.6) | `same` | 휴대폰에서 도전 과제 비교 보기 허용: `same` = 시간 비교와 동일 / `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 그러면 친구의 이름과 도전 과제가 이 PC에서 휴대폰으로 항상 암호화된 회선을 통해 전송됩니다. 둘 다 Steam이 어차피 모두에게 공개하는 내용이며, 휴대폰에는 아무것도 저장되지 않습니다. |
+| `remote_paid` (3.3.0) | `admin` | 지불한 가격을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 무엇을 얼마에 샀는지가 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 결제 정보는 읽거나 보내지 않습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -800,7 +814,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

@@ -1257,6 +1257,29 @@ iv_s_offline	오프라인
 iv_s_online	온라인
 iv_s_away	자리 비움
 iv_s_busy	다른 용무 중
+pay_title	지불한 가격
+pay_hint	Steam의 내 구매 내역을 읽어 시간당 가격을 실제로 지불한 금액으로 계산합니다. 웹 로그인(sessionid와 steamLoginSecure)이 필요합니다. 프로그램은 읽기만 하며 아무것도 사거나 환불하지 않고, 목록은 이 PC에 남습니다.
+pay_never	구매 내역을 아직 읽지 않았습니다.
+pay_look	구매 내역 읽기
+pay_looking	구매 내역을 읽는 중 …
+pay_sum	%1$s 지출 · 게임 %2$s개의 가격 확인
+pay_refunded	%1$s 환불
+pay_per_hour	플레이 시간당 %1$s
+pay_unknown	게임과 연결되지 않은 이름 %1$s개
+pay_err_login	Steam이 웹 로그인을 인식하지 못합니다. 설정에서 다시 로그인하세요(sessionid와 steamLoginSecure).
+pay_err_page	Steam 페이지가 예상과 다릅니다. 지금까지 읽은 구매는 유지됩니다.
+pay_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.
+pay_err_other	웹 로그인이 이 라이브러리와 다른 Steam 계정의 것입니다.
+pay_refundable	환불 가능
+pay_state_until	%1$s까지 환불
+pay_state_back	환불됨
+pay_state_unknown	게임을 찾지 못함
+pay_state_none	내 게임이 아님
+pay_state_extra	%1$s 추가 콘텐츠
+pay_kind_gift	다른 사람에게 준 선물
+pay_kind_ingame	게임 안에서 구매
+pay_checked	마지막 확인: %1$s
+pay_phone	무엇을 얼마에 샀는지가 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 결제 정보는 읽거나 보내지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -857,6 +857,14 @@ final class AppModel {
         return p
     }
 
+    /// What the games have cost, for the phones the PC allows it (v3.3.0).
+    var paidOn: Bool { ping?.canPaid == true && status?.me?.paid == true }
+
+    func paid(_ ask: PaidAsk, offset: Int, limit: Int) async -> PaidPage? {
+        guard let pc = current, paidOn, let p = try? await api(pc).paid(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
     /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
     func tellFriends(_ name: String, with: String) async -> Bool {
         guard let pc = current else { return false }

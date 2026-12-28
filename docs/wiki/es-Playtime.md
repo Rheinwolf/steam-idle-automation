@@ -198,6 +198,14 @@ El PC no se duerme solo mientras algo esté en marcha. Cuando todo termina, pued
 - **También en Android y iPhone:** las páginas de tiempo de juego y logros muestran si estás oculto, y «Mostrarme ahora» o «Ocultarme de nuevo» lo cambia para esta sesión. Todos los ajustes están también en el móvil.
 - Si no, el primer juego espera 12 segundos como máximo y empieza aunque Steam no colabore. (*Iniciar juegos solo cuando esté oculto*)
 
+## Precios pagados (3.3.0)
+
+- Lee tu propio historial de compras de Steam para que el precio por hora cuente con lo que pagaste de verdad. Necesita el inicio de sesión web (sessionid y steamLoginSecure). El programa solo lee: no compra ni devuelve nada, y la lista se queda en este PC.
+- **El precio por hora por fin cuenta con tu dinero:** elige «Lo que pagué de verdad (historial de compras)» como fuente de precios, y el objetivo y las estadísticas usan lo que pagaste en las rebajas en lugar del precio completo. Si el programa no reconoce un nombre, le dices una vez qué juego es.
+- Steam solo muestra el total de un carrito. El programa lo reparte y marca esos precios como estimación (≈).
+- **Los reembolsos a la vista:** Steam acepta la devolución de un juego en 14 días y con menos de 2 horas jugadas. La lista muestra el último día, y el programa te avisa antes de que pase o cuando un juego así ha bajado mucho de precio. Decides y haces clic tú en Steam.
+- **También en Android y iPhone:** la página «Precios pagados» de la biblioteca muestra sumas, compras y plazos, con búsqueda y filtros. Solo la ven los teléfonos de administrador mientras no elijas otra cosa en el PC, y el teléfono no guarda nada.
+
 ## Lo que cuesta el idle en electricidad (3.0.9)
 
 - **Una cantidad sencilla en vez de una sensación:** la página de estadísticas en el PC y la de tiempo de juego en el móvil muestran lo que cuesta el idle hoy, en 7 días, este mes, este año y en total. Las horas ya registradas también cuentan. Muchos juegos a la vez siguen siendo un solo PC, así que su electricidad se cuenta una sola vez.

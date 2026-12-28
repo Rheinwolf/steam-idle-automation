@@ -30,6 +30,7 @@ struct RoutePage: View {
         case .friends: FriendsView()
         case .friend(let who): OneFriendView(who: who)
         case .feats: FriendAchView()
+        case .paid: PaidView()
         case .friendFeats(let who): OneFriendAchView(who: who)
         case .gameFeats(let appid, let name, let with): GameAchView(appid: appid, name: name, with: with)
         case .buy: BuyView()
@@ -346,6 +347,7 @@ private struct LibraryPage: View {
         if model.ping?.canReview == true { PageLink(route: .review(.cover), title: t("rv_button"), icon: "folder.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
+        if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }
         if model.buyOn { PageLink(route: .buy, title: t("buy_title"), icon: "cart.fill") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),

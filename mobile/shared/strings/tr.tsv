@@ -1257,6 +1257,29 @@ iv_s_offline	Çevrimdışı
 iv_s_online	Çevrimiçi
 iv_s_away	Dışarıda
 iv_s_busy	Meşgul
+pay_title	Ödenen fiyatlar
+pay_hint	Steam'deki kendi satın alma geçmişinizi okur; böylece saat başına fiyat gerçekten ödediğinizle hesaplanır. Web girişi gerekir (sessionid ve steamLoginSecure). Program yalnızca okur: hiçbir şey satın almaz veya iade etmez, liste bu PC'de kalır.
+pay_never	Satın alma geçmişi henüz okunmadı.
+pay_look	Satın alma geçmişini oku
+pay_looking	Satın alma geçmişi okunuyor …
+pay_sum	%1$s harcandı · %2$s oyunun fiyatı biliniyor
+pay_refunded	%1$s iade edildi
+pay_per_hour	Oynanan saat başına %1$s
+pay_unknown	%1$s ad bir oyunla eşleşmedi
+pay_err_login	Steam web girişini tanımıyor. Lütfen ayarlardan yeniden giriş yapın (sessionid ve steamLoginSecure).
+pay_err_page	Steam'in sayfası beklenenden farklı. Şimdiye dek okunan alışverişler duruyor.
+pay_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
+pay_err_other	Web girişi bu kütüphaneden farklı bir Steam hesabına ait.
+pay_refundable	İade edilebilir
+pay_state_until	%1$s tarihine kadar iade
+pay_state_back	İade edildi
+pay_state_unknown	Oyun bulunamadı
+pay_state_none	Benim oyunum değil
+pay_state_extra	%1$s için ek
+pay_kind_gift	Birine hediye
+pay_kind_ingame	Oyun içinde alındı
+pay_checked	Son bakış: %1$s
+pay_phone	Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

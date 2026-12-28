@@ -56,6 +56,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
 | GET | `/api/v1/friends?view=…` (3.2.1) | ✔ | the playtime beside that of the Steam friends (see below) |
 | GET | `/api/v1/friend_ach?view=…` (3.2.6) | ✔ | the achievements beside those of the Steam friends (see below) |
+| GET | `/api/v1/paid?show=…` (3.3.0) | ✔ | what was paid for the games, from the Steam purchase history (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -150,7 +151,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -241,6 +242,36 @@ Announced as `friend_ach` in `capabilities`. The same rules as for `/api/v1/frie
   game, `{"id", "name", "unlocked"}`, `friend` the chosen one or `null`. `all`, `mine`, `theirs` and `both` are counts; `mine_closed` and `theirs_closed` mean that Steam does not
   show them. Items: `{"name", "text", "secret", "percent", "mine", "theirs"}`; the last two are the time of unlocking, 0 = unlocked without a date, -1 = not unlocked. With
   `secret` the text of a hidden achievement stayed on the PC.
+
+### `GET /api/v1/paid` (3.3.0)
+
+Announced as `paid` in `capabilities`. Only over an encrypted line and only while `me.paid` in the status is `true` (`remote_paid` = `all`, `control`, `admin` or `off`;
+`admin` unless the person chose otherwise), else `403`. The phone keeps nothing of it. The PC reads the purchase history of the person's own Steam account; numbers of
+transactions and ways of payment never leave the PC.
+
+| query | values |
+| --- | --- |
+| `show` | `all`, `refund` (Steam still takes it back, the nearest deadline first) or `unknown` (no game found for the name) |
+| `q` | part of the name |
+| `offset`, `limit` | as for `/api/v1/friends` |
+
+```jsonc
+{"at": 1798700000,           // when Steam's page was read, 0 = never
+ "running": false,           // it is being read right now
+ "error": "",                // login (web login missing or expired), page (Steam's page looks different), net, other (the login belongs to another account)
+ "now": 1798700100, "show": "all", "currency": "EUR",
+ "spent": 123456, "refunded": 1999,       // cents
+ "years": [{"year": 2026, "cents": 45600}],
+ "games": 212, "unknown": 3, "refundable": 1,
+ "per_hour": 0.42,           // over all games with a known price that were played, -1 = unknown
+ "total": 240, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "of": "", "at": 1798600000, "kind": "buy", "cents": 199, "currency": "EUR",
+            "guess": false, "back": false, "extra": false, "known": true, "hours": 1.2, "per_hour": 1.66, "until": 1799800000}]}
+```
+
+`kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
+cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
+refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
 
 ### `GET · POST /api/v1/buy` (3.2.7)
 
@@ -611,6 +642,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `friends_load` (3.2.1) | `with`: a friend's ID (left out: everybody) | the PC reads the hours from Steam on a thread of its own; watch `reading` |
 | `friends_stop` (3.2.1) | – | stops the reading |
 | `friend_ach_load`, `friend_ach_stop` (3.2.6) | as `friends_load` and `friends_stop` | the same for the achievements |
+| `paid_look` (3.3.0) | – | the PC reads the purchase history from Steam; watch `running` of `/api/v1/paid` |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -971,7 +1003,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

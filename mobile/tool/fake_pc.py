@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -126,6 +126,9 @@ class FakeBridge:
         self.buy = card_buy.Desk(Path(self.folder.name) / card_buy.DOC_FILE, FakeMarket(), lambda: account,
                                  lambda: [SimpleNamespace(appid=a, playtime_minutes=90 * i) for i, (a, _) in enumerate(GAMES)])
         self.buy._pause = lambda seconds: None
+        self.paid = paid_desk.PaidDesk(lambda: account, lambda: lambda key, **_: key, games=self._owned, live=self._owned, log=self.feed.append,  # v3.3.0
+                                       post=lambda fn: fn(), changed=lambda: None, history=lambda _s, _known, _stop: (self._bought(), True), prices=lambda _s, _a: {},
+                                       login=lambda _s: ME, owner=lambda _s: ME)
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -463,6 +466,17 @@ class FakeBridge:
     def remote_friend_ach(self, ask: dict) -> dict:
         return remote_friend_ach.answer(self.friend_ach, ask)
 
+    def _owned(self) -> list:
+        return [SimpleNamespace(appid=a, name=name, playtime_minutes=90 * i) for i, (a, name) in enumerate(GAMES)]
+
+    def _bought(self) -> list:
+        """v3.3.0: made-up purchases; nobody has paid for them."""
+        buys = [(3, "Hades", 1999), (120, "Portal 2", 249), (400, "Terraria|Hollow Knight", 1800), (700, "Goat Bundle", 899)]
+        return [paid_prices.Buy(str(i), time.time() - days * 86_400, paid_prices.BUY, cents, "EUR", [paid_prices.Item(n) for n in names.split("|")]) for i, (days, names, cents) in enumerate(buys)]
+
+    def remote_paid(self, ask: dict) -> dict:
+        return remote_paid.answer(self.paid, ask)
+
     def remote_buy(self) -> card_buy.Desk:
         return self.buy
 
@@ -470,6 +484,8 @@ class FakeBridge:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
         if action.startswith("friends_"):
             return remote_friends.action(self.friends, action, body, True, lambda key, /, **_: key)
+        if action == "paid_look":
+            return {"ok": self.paid.start()}
         if action.startswith("friend_ach_"):
             return remote_friends.action(self.friend_ach, action, body, True, lambda key, /, **_: key, "friend_ach_")
         if action == "achievements_start" and body.get("confirm") is not True:

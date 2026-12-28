@@ -219,6 +219,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **También en Android y iPhone:** las páginas de tiempo de juego y logros muestran si estás oculto, y «Mostrarme ahora» o «Ocultarme de nuevo» lo cambia para esta sesión. Todos los ajustes están también en el móvil.
 - Mientras los juegos corren, Steam te muestra desconectado ante tus amigos. Después vuelve tu estado anterior. Tu perfil no cambia: las horas y los juegos recientes siguen visibles allí, según tus ajustes de privacidad.
 
+## Precios pagados (3.3.0)
+
+- **También en Android y iPhone:** la página «Precios pagados» de la biblioteca muestra sumas, compras y plazos, con búsqueda y filtros. Solo la ven los teléfonos de administrador mientras no elijas otra cosa en el PC, y el teléfono no guarda nada.
+- Lo que compraste y lo que costó va entonces de este PC a esos móviles, solo por la línea cifrada. No se leen ni envían datos de pago.
+
 ## Vender todo el inventario a tu ritmo (3.2.5)
 
 - **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.

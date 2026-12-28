@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -81,6 +81,7 @@ final class Demo: @unchecked Sendable {
         case "achievements": return try achievements(J.i(q("appid")))
         case "friends": return friends(q)
         case "friend_ach": return friendAch(q)
+        case "paid": return paid(q)
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
@@ -209,7 +210,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -477,6 +478,45 @@ final class Demo: @unchecked Sendable {
         let done = friendsAt.map { Int(Date().timeIntervalSince($0) / 0.8) } ?? pals.count, from = min(max(0, Int(q("offset")) ?? 0), items.count)
         out["reading"] = ["running": done < pals.count, "done": min(done, pals.count), "total": pals.count, "error": "", "at": at, "open": open.count, "closed": pals.count - open.count] as JSON
         out["total"] = items.count; out["offset"] = from; out["items"] = Array(items[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
+    // what the games have cost (v3.3.0): invented prices, and nobody has bought anything
+    private var paidAt: Date? // "Read" was tapped; the invented reading takes three seconds
+
+    private func bought(_ name: String, _ appid: Int, days: Int, cents: Int, kind: String = "buy", of: String = "", guess: Bool = false, back: Bool = false, known: Bool = true) -> JSON {
+        let today = Int(Date().timeIntervalSince1970) / 86_400 * 86_400
+        let game = kind == "buy" ? rows.first { $0.appid == appid } : nil, counts = game != nil && of.isEmpty && !back
+        let hours = game?.hours ?? 0
+        var j: JSON = ["appid": game?.appid ?? 0, "name": name, "of": of, "at": today - days * 86_400, "kind": kind, "cents": cents, "currency": "EUR"]
+        j["guess"] = guess; j["back"] = back; j["extra"] = !of.isEmpty; j["known"] = known; j["hours"] = hours
+        j["per_hour"] = counts ? Double(cents) / 100 / max(1, hours) : -1.0
+        j["until"] = days < 14 && counts && hours < 2 ? today + (14 - days) * 86_400 : 0
+        return j
+    }
+
+    private func paid(_ q: (String) -> String) -> JSON {
+        let prices = [1999, 499, 1249, 749]
+        let games = rows.sorted { $0.hours < $1.hours } // the newest is the least played
+        var all: [JSON] = games.indices.map { bought(games[$0].name, games[$0].appid, days: 5 + $0 * 97, cents: prices[$0 % 4], guess: $0 % 4 == 2) }
+        all.append(bought("\(rows[1].name) - Soundtrack", rows[1].appid, days: 60, cents: 399, of: rows[1].name))
+        all.append(bought("Goat Bundle", 0, days: 210, cents: 899, known: false))
+        all.append(bought(rows[2].name, 0, days: 340, cents: 999, kind: "gift"))
+        all.append(bought("Rubber Duck DLC", 0, days: 420, cents: 299, back: true))
+        all.sort { J.i($0["at"]) > J.i($1["at"]) }
+        let counted = all.filter { !J.b($0["back"]) }, priced = all.filter { J.d($0["per_hour"]) >= 0 }
+        func sum(_ list: [JSON]) -> Int { list.reduce(0) { $0 + J.i($1["cents"]) } }
+        let years = Dictionary(grouping: counted) { Calendar(identifier: .gregorian).component(.year, from: Date(timeIntervalSince1970: TimeInterval(J.i($0["at"])))) }
+        let hours: Double = priced.reduce(0) { $0 + J.d($1["hours"]) }
+        var shown = all
+        if q("show") == PaidAsk.refund { shown = shown.filter { J.i($0["until"]) > 0 } } else if q("show") == PaidAsk.unknown { shown = shown.filter { !J.b($0["known"]) } }
+        if !q("q").isEmpty { shown = shown.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), now = Date()
+        var out: JSON = ["ok": true, "at": Int((paidAt ?? now.addingTimeInterval(-3600)).timeIntervalSince1970), "running": paidAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": "", "now": Int(now.timeIntervalSince1970)]
+        out["currency"] = "EUR"; out["spent"] = sum(counted); out["refunded"] = 299; out["games"] = priced.count; out["unknown"] = 1
+        out["refundable"] = all.filter { J.i($0["until"]) > 0 }.count; out["per_hour"] = Double(sum(priced)) / 100 / max(1, hours)
+        out["years"] = years.keys.sorted(by: >).map { ["year": $0, "cents": sum(years[$0] ?? [])] as JSON }
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(shown[from...].prefix(max(0, Int(q("limit")) ?? 50)))
         return out
     }
 
@@ -779,6 +819,7 @@ final class Demo: @unchecked Sendable {
         case "friends_stop": friendsAt = nil
         case "friend_ach_load": friendAchAt = Date()
         case "friend_ach_stop": friendAchAt = nil
+        case "paid_look": paidAt = Date()
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":

@@ -1257,6 +1257,29 @@ iv_s_offline	离线
 iv_s_online	在线
 iv_s_away	离开
 iv_s_busy	忙碌
+pay_title	实付价格
+pay_hint	读取你自己的 Steam 购买记录，让每小时价格按你实际支付的金额计算。需要网页登录（sessionid 和 steamLoginSecure）。程序只读取：不会购买或退回任何东西，列表只保存在本机。
+pay_never	尚未读取购买记录。
+pay_look	读取购买记录
+pay_looking	正在读取购买记录 …
+pay_sum	已花费 %1$s · 已知 %2$s 款游戏的价格
+pay_refunded	已退款 %1$s
+pay_per_hour	每游玩一小时 %1$s
+pay_unknown	%1$s 个名称未匹配到游戏
+pay_err_login	Steam 无法识别网页登录。请在设置中重新登录（sessionid 和 steamLoginSecure）。
+pay_err_page	Steam 页面与预期不同。已读取的购买记录会保留。
+pay_err_net	Steam 没有响应。程序稍后会重试。
+pay_err_other	网页登录属于另一个 Steam 帐户，与此游戏库不同。
+pay_refundable	可退款
+pay_state_until	可退款至 %1$s
+pay_state_back	已退款
+pay_state_unknown	未找到游戏
+pay_state_none	不是我的游戏
+pay_state_extra	%1$s 的附加内容
+pay_kind_gift	送给他人的礼物
+pay_kind_ingame	游戏内购买
+pay_checked	上次查看：%1$s
+pay_phone	你买了什么、花了多少钱会从本机发送到这些手机，仅通过加密线路。不会读取或发送付款信息。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

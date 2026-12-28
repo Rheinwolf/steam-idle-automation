@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.7 | Eksik kartları tek paket hâlinde satın alma | ✅ |
 | 3.2.8 | Satış, arkadaşlar, haberler ve gizli oyunlar için düzeltmeler | ✅ |
 | 3.2.9 | Arkadaşlara görünmez | ✅ |
+| 3.3.0 | Ödenen fiyatlar | ✅ |
 
 ## Topluluk
 

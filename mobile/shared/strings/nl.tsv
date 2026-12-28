@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Afwezig
 iv_s_busy	Bezig
+pay_title	Betaalde prijzen
+pay_hint	Leest je eigen aankoopgeschiedenis bij Steam, zodat de prijs per uur rekent met wat je echt hebt betaald. Daarvoor is de weblogin nodig (sessionid en steamLoginSecure). Het programma leest alleen: het koopt niets, geeft niets terug, en de lijst blijft op deze pc.
+pay_never	De aankoopgeschiedenis is nog niet ingelezen.
+pay_look	Aankoopgeschiedenis inlezen
+pay_looking	Aankoopgeschiedenis wordt gelezen …
+pay_sum	%1$s uitgegeven · prijs bekend van %2$s games
+pay_refunded	%1$s terugbetaald
+pay_per_hour	%1$s per gespeeld uur
+pay_unknown	%1$s namen niet aan een game gekoppeld
+pay_err_login	Steam herkent de weblogin niet. Meld je opnieuw aan in de instellingen (sessionid en steamLoginSecure).
+pay_err_page	De pagina van Steam ziet er anders uit dan verwacht. De al gelezen aankopen blijven bewaard.
+pay_err_net	Steam antwoordde niet. Het programma probeert het later opnieuw.
+pay_err_other	De weblogin hoort bij een ander Steam-account dan deze bibliotheek.
+pay_refundable	Terug te geven
+pay_state_until	Teruggeven tot %1$s
+pay_state_back	Terugbetaald
+pay_state_unknown	Game niet gevonden
+pay_state_none	Geen game van mij
+pay_state_extra	Extra bij %1$s
+pay_kind_gift	Cadeau voor iemand
+pay_kind_ingame	In een game gekocht
+pay_checked	Laatst gekeken: %1$s
+pay_phone	Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Nuevo – Precios pagados
+- Lee tu propio historial de compras de Steam para que el precio por hora cuente con lo que pagaste de verdad. Necesita el inicio de sesión web (sessionid y steamLoginSecure). El programa solo lee: no compra ni devuelve nada, y la lista se queda en este PC.
+- **El precio por hora por fin cuenta con tu dinero:** elige «Lo que pagué de verdad (historial de compras)» como fuente de precios, y el objetivo y las estadísticas usan lo que pagaste en las rebajas en lugar del precio completo. Si el programa no reconoce un nombre, le dices una vez qué juego es.
+- Steam solo muestra el total de un carrito. El programa lo reparte y marca esos precios como estimación (≈).
+- **Los reembolsos a la vista:** Steam acepta la devolución de un juego en 14 días y con menos de 2 horas jugadas. La lista muestra el último día, y el programa te avisa antes de que pase o cuando un juego así ha bajado mucho de precio. Decides y haces clic tú en Steam.
+- **También en Android y iPhone:** la página «Precios pagados» de la biblioteca muestra sumas, compras y plazos, con búsqueda y filtros. Solo la ven los teléfonos de administrador mientras no elijas otra cosa en el PC, y el teléfono no guarda nada.
+
 ## [3.2.9] – 2026-12-29
 
 ### Nuevo – Invisible para los amigos

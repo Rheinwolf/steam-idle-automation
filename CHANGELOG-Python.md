@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.0] – 2026-12-29
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_paid_prices.py`, `tests/test_qt_paid.py`)
+
 ## [3.2.9] – 2026-12-29
 
 No individual changes – see the [shared change log](CHANGELOG.md).

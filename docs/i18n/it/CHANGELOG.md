@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Novità – Prezzi pagati
+- Legge la tua cronologia acquisti di Steam, così il prezzo all'ora conta con quanto hai pagato davvero. Serve l'accesso web (sessionid e steamLoginSecure). Il programma legge soltanto: non compra e non restituisce nulla, e l'elenco resta su questo PC.
+- **Il prezzo all'ora conta finalmente con i tuoi soldi:** scegli «Quanto ho pagato davvero (cronologia acquisti)» come fonte dei prezzi, e l'obiettivo e le statistiche usano quello che hai pagato in saldo invece del prezzo pieno. Se il programma non riconosce un nome, gli dici una volta di quale gioco si tratta.
+- Steam mostra solo il totale di un carrello. Il programma lo ripartisce e segna questi prezzi come stima (≈).
+- **I rimborsi sott'occhio:** Steam riprende un gioco entro 14 giorni e con meno di 2 ore di gioco. L'elenco mostra l'ultimo giorno, e il programma ti avvisa prima che passi o quando un gioco così costa molto meno. Decidi e fai clic tu su Steam.
+- **Anche su Android e iPhone:** la pagina «Prezzi pagati» nella libreria mostra totali, acquisti e scadenze, con ricerca e filtri. La vedono solo i telefoni amministratore finché non scegli altro sul PC, e il telefono non conserva nulla.
+
 ## [3.2.9] – 2026-12-29
 
 ### Novità – Invisibile agli amici

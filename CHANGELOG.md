@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Added – Paid prices
+- Reads your own purchase history from Steam, so the price per hour counts with what you really paid. It needs the web login (sessionid and steamLoginSecure). The program only reads: it never buys or returns anything, and the list stays on this PC.
+- **The price per hour finally counts with your money:** pick “What I really paid (purchase history)” as the price source, and the target and the statistics use what you paid in the sale instead of the full price. If the program does not recognize a name, you tell it once which game it is.
+- Steam only shows the total of a cart. The program shares it out and marks such prices as an estimate (≈).
+- **Refunds in view:** Steam takes a game back within 14 days and with less than 2 hours of playtime. The list shows the last day, and the program tells you before it is over or when such a game has become much cheaper. You decide and click in Steam yourself.
+- **On Android and iPhone, too:** the page “Paid prices” in the library shows sums, purchases and deadlines, with search and filters. Only admin phones see it unless you choose otherwise on the PC, and the phone keeps nothing.
+
 ## [3.2.9] – 2026-12-29
 
 ### Added – Invisible to friends

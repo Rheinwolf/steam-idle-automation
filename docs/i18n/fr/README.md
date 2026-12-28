@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.7 | Acheter les cartes manquantes en un seul lot | ✅ |
 | 3.2.8 | Corrections pour la vente, les amis, les actualités et les jeux masqués | ✅ |
 | 3.2.9 | Invisible pour les amis | ✅ |
+| 3.3.0 | Prix payés | ✅ |
 
 ## Communauté
 

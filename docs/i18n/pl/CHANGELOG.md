@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Nowość – Zapłacone ceny
+- Czyta twoją historię zakupów w Steam, dzięki czemu cena za godzinę liczy się z tego, co naprawdę zapłacono. Potrzebne jest logowanie webowe (sessionid i steamLoginSecure). Program tylko czyta: niczego nie kupuje ani nie zwraca, a lista zostaje na tym PC.
+- **Cena za godzinę liczy wreszcie twoje pieniądze:** wybierz „Co naprawdę zapłacono (historia zakupów)” jako źródło cen, a cel i statystyki użyją tego, co zapłaciłeś na wyprzedaży, zamiast pełnej ceny. Jeśli program nie rozpozna nazwy, raz mówisz mu, która to gra.
+- Steam pokazuje tylko sumę koszyka. Program ją dzieli i oznacza takie ceny jako szacunek (≈).
+- **Zwroty pod kontrolą:** Steam przyjmuje grę z powrotem w ciągu 14 dni i przy mniej niż 2 godzinach gry. Lista pokazuje ostatni dzień, a program daje znać, zanim minie albo gdy taka gra wyraźnie staniała. Decydujesz i klikasz w Steam samodzielnie.
+- **Także na Androidzie i iPhonie:** strona „Zapłacone ceny” w bibliotece pokazuje sumy, zakupy i terminy, z wyszukiwaniem i filtrami. Widzą ją tylko telefony administratora, dopóki nie wybierzesz inaczej na PC, a telefon niczego nie zapisuje.
+
 ## [3.2.9] – 2026-12-29
 
 ### Nowość – Niewidoczny dla znajomych

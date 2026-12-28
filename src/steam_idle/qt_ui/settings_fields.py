@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -604,6 +604,26 @@ GROUPS: tuple[Group, ...] = (
             switch("after_phone", "ev_phone", needs=_after),
         )),
     ), hint="pw_hint"),
+    Group("paid", "paid_title", "SHOPPING_CART", (
+        Section(items=(
+            switch("paid_on"),
+            choice("paid_else", _pairs("paid_else_", paid_prices.ELSE)),
+            Field("paid_tell", MULTI, "gw_tell", choices=_pairs("paid_tell_", paid_prices.NOTICES), needs=on("paid_on")),
+            Part("paid", ("paid_look", "paid_show")),
+        ), hint="paid_hint"),
+        Section(items=(
+            number("paid_days", *paid_prices.LIMITS["paid_days"][1:], needs=on("paid_on")),
+            choice("paid_split", _pairs("paid_split_", paid_prices.SPLIT), hint="paid_split_hint"),
+            switch("paid_dlc"),
+            switch("paid_gifts"),
+            switch("paid_ingame"),
+            switch("paid_guard"),
+            number("paid_tell_days", *paid_prices.LIMITS["paid_tell_days"][1:], needs=on("paid_on")),
+            number("paid_cheaper", *paid_prices.LIMITS["paid_cheaper"][1:], needs=on("paid_on")),
+            switch("paid_desktop", "ev_desktop", needs=on("paid_on")),
+            switch("paid_phone", "ev_phone", needs=on("paid_on")),
+        ), advanced=True),
+    )),
     Group("cost", "cost_title", "CALORIES", (
         Section(items=(
             switch("cost_on"),
@@ -1313,6 +1333,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_read_log", "ph_read_log"),
             choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
+            choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             switch("remote_patch_show", "ph_patch_show"),
@@ -1798,7 +1819,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Abwesend
 iv_s_busy	Beschäftigt
+pay_title	Bezahlte Preise
+pay_hint	Liest deine eigene Kaufhistorie bei Steam, damit der Preis pro Stunde mit dem rechnet, was du wirklich bezahlt hast. Dafür braucht es den Web-Login (sessionid und steamLoginSecure). Das Programm liest nur: Es kauft nichts, gibt nichts zurück, und die Liste bleibt auf diesem PC.
+pay_never	Die Kaufhistorie wurde noch nicht eingelesen.
+pay_look	Kaufhistorie einlesen
+pay_looking	Kaufhistorie wird gelesen …
+pay_sum	%1$s ausgegeben · Preis bekannt bei %2$s Spielen
+pay_refunded	%1$s erstattet
+pay_per_hour	%1$s je gespielter Stunde
+pay_unknown	%1$s Namen keinem Spiel zugeordnet
+pay_err_login	Steam erkennt den Web-Login nicht. Bitte in den Einstellungen neu anmelden (sessionid und steamLoginSecure).
+pay_err_page	Steams Seite sieht anders aus als erwartet. Die bisher gelesenen Käufe bleiben erhalten.
+pay_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
+pay_err_other	Der Web-Login gehört zu einem anderen Steam-Konto als diese Bibliothek.
+pay_refundable	Rückgabe möglich
+pay_state_until	Rückgabe bis %1$s
+pay_state_back	Erstattet
+pay_state_unknown	Spiel nicht gefunden
+pay_state_none	Kein Spiel von mir
+pay_state_extra	Extra zu %1$s
+pay_kind_gift	Geschenk für jemanden
+pay_kind_ingame	Im Spiel gekauft
+pay_checked	Zuletzt nachgeschaut: %1$s
+pay_phone	Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.0] – 2026-12-29
+
+### Yeni – Ödenen fiyatlar
+- Steam'deki kendi satın alma geçmişinizi okur; böylece saat başına fiyat gerçekten ödediğinizle hesaplanır. Web girişi gerekir (sessionid ve steamLoginSecure). Program yalnızca okur: hiçbir şey satın almaz veya iade etmez, liste bu PC'de kalır.
+- **Saat başına fiyat sonunda senin paranla hesaplanıyor:** Fiyat kaynağı olarak “Gerçekten ödediğim (satın alma geçmişi)” seç; hedef ve istatistikler tam fiyat yerine indirimde ödediğini kullanır. Program bir adı tanımazsa hangi oyun olduğunu bir kez söylersin.
+- Steam bir sepetin yalnızca toplamını gösterir. Program bunu bölüştürür ve bu fiyatları tahmin (≈) olarak işaretler.
+- **İadeler göz önünde:** Steam bir oyunu 14 gün içinde ve 2 saatten az oynandıysa geri alır. Liste son günü gösterir; program süre dolmadan ya da böyle bir oyun epey ucuzladığında haber verir. Kararı sen verir, Steam'de kendin tıklarsın.
+- **Android ve iPhone'da da:** Kütüphanedeki “Ödenen fiyatlar” sayfası toplamları, alışverişleri ve süreleri arama ve filtrelerle gösterir. PC'de başka bir şey seçmedikçe yalnızca yönetici telefonlar görür ve telefon hiçbir şey saklamaz.
+
 ## [3.2.9] – 2026-12-29
 
 ### Yeni – Arkadaşlara görünmez

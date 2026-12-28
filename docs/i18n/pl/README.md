@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.7 | Kupowanie brakujących kart w jednym pakiecie | ✅ |
 | 3.2.8 | Poprawki sprzedaży, znajomych, wiadomości i ukrytych gier | ✅ |
 | 3.2.9 | Niewidoczny dla znajomych | ✅ |
+| 3.3.0 | Zapłacone ceny | ✅ |
 
 ## Społeczność
 

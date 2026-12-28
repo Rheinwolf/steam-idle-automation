@@ -1361,6 +1361,28 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(Me(["id": "a", "role": "admin", "friends": true]).friendAch)
     }
 
+    // v3.3.0: what the games have cost
+    func testWhatWasPaid() {
+        XCTAssertEqual(PaidAsk(show: PaidAsk.refund, words: " a&b ").query(offset: 50, limit: 9), "show=refund&q=a%26b&offset=50&limit=9")
+        let p = PaidPage(["at": 5, "error": "boom", "spent": 1234, "per_hour": -1, "years": [["year": 2026, "cents": 1234]] as [JSON], "total": 1, "items": [["name": "X", "per_hour": 0.5, "guess": true]] as [JSON]])
+        XCTAssertEqual(p.error, "net"); XCTAssertNil(p.perHour); XCTAssertEqual(p.currency, "EUR"); XCTAssertEqual(p.years, [PaidPage.Year(year: 2026, cents: 1234)])
+        XCTAssertEqual(p.items.first?.perHour, 0.5); XCTAssertEqual(p.items.first?.guess, true); XCTAssertEqual(p.items.first?.known, true)
+        XCTAssertTrue(PaidPage([:]).items.isEmpty); XCTAssertEqual(Route(url: Route.paid.url), .paid); XCTAssertFalse(Me(["id": "a", "role": "admin"]).paid)
+    }
+
+    func testWhatWasPaidInTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.paid, true); XCTAssertTrue(ping.canPaid && ping.can("paid_look"))
+        let p = try await api.paid(PaidAsk())
+        XCTAssertEqual(p.total, p.items.count); XCTAssertEqual(p.items.map(\.at), p.items.map(\.at).sorted(by: >)); XCTAssertFalse(p.running)
+        XCTAssertEqual(p.spent, p.items.filter { !$0.back }.reduce(0) { $0 + $1.cents }); XCTAssertEqual(p.spent, p.years.reduce(0) { $0 + $1.cents })
+        let back = try await api.paid(PaidAsk(show: PaidAsk.refund)); XCTAssertEqual(back.total, p.refundable); XCTAssertTrue(back.total > 0 && back.items.allSatisfy { $0.until > 0 })
+        let odd = try await api.paid(PaidAsk(show: PaidAsk.unknown)); XCTAssertEqual(odd.total, p.unknown)
+        let two = try await api.paid(PaidAsk(), offset: 2, limit: 1); XCTAssertEqual(two.items.map(\.name), [p.items[2].name])
+        let duck = try await api.paid(PaidAsk(words: "rubber")); XCTAssertEqual(duck.items.map(\.back), [true])
+        try await api.action("paid_look"); let busy = try await api.paid(PaidAsk()); XCTAssertTrue(busy.running)
+    }
+
     func testAchievementsOfTheDemo() async throws {
         let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
         XCTAssertEqual(me?.friendAch, true); XCTAssertTrue(ping.canFriendAch && ping.can("friend_ach_load"))

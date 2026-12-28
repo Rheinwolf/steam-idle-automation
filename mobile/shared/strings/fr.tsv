@@ -1257,6 +1257,29 @@ iv_s_offline	Hors ligne
 iv_s_online	En ligne
 iv_s_away	Absent
 iv_s_busy	Occupé
+pay_title	Prix payés
+pay_hint	Lit votre propre historique d'achats Steam, pour que le prix par heure compte avec ce que vous avez vraiment payé. Il faut la connexion web (sessionid et steamLoginSecure). Le programme ne fait que lire : il n'achète et ne rembourse rien, et la liste reste sur ce PC.
+pay_never	L'historique d'achats n'a pas encore été lu.
+pay_look	Lire l'historique d'achats
+pay_looking	Lecture de l'historique d'achats …
+pay_sum	%1$s dépensés · prix connu pour %2$s jeux
+pay_refunded	%1$s remboursés
+pay_per_hour	%1$s par heure jouée
+pay_unknown	%1$s noms sans jeu associé
+pay_err_login	Steam ne reconnaît pas la connexion web. Reconnectez-vous dans les paramètres (sessionid et steamLoginSecure).
+pay_err_page	La page de Steam a changé. Les achats déjà lus sont conservés.
+pay_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
+pay_err_other	La connexion web appartient à un autre compte Steam que cette bibliothèque.
+pay_refundable	Remboursable
+pay_state_until	Remboursable jusqu'au %1$s
+pay_state_back	Remboursé
+pay_state_unknown	Jeu introuvable
+pay_state_none	Pas un de mes jeux
+pay_state_extra	Extra pour %1$s
+pay_kind_gift	Cadeau offert
+pay_kind_ingame	Acheté en jeu
+pay_checked	Dernière vérification : %1$s
+pay_phone	Vos achats et leurs prix vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Aucune donnée de paiement n'est lue ni envoyée.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

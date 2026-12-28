@@ -3600,6 +3600,12 @@ from .i18n_perfect import TEXTS as _PERFECT_TEXTS  # noqa: E402
 for _lang, _texts in _PERFECT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.3.0: what was really paid, also in its own file (all 17 languages)
+from .i18n_paid import TEXTS as _PAID_TEXTS  # noqa: E402
+
+for _lang, _texts in _PAID_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.7.8: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 

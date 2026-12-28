@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Assente
 iv_s_busy	Occupato
+pay_title	Prezzi pagati
+pay_hint	Legge la tua cronologia acquisti di Steam, così il prezzo all'ora conta con quanto hai pagato davvero. Serve l'accesso web (sessionid e steamLoginSecure). Il programma legge soltanto: non compra e non restituisce nulla, e l'elenco resta su questo PC.
+pay_never	La cronologia acquisti non è ancora stata letta.
+pay_look	Leggi cronologia acquisti
+pay_looking	Lettura della cronologia acquisti …
+pay_sum	%1$s spesi · prezzo noto per %2$s giochi
+pay_refunded	%1$s rimborsati
+pay_per_hour	%1$s per ora giocata
+pay_unknown	%1$s nomi non associati a un gioco
+pay_err_login	Steam non riconosce l'accesso web. Accedi di nuovo nelle impostazioni (sessionid e steamLoginSecure).
+pay_err_page	La pagina di Steam è diversa dal previsto. Gli acquisti già letti restano.
+pay_err_net	Steam non ha risposto. Il programma riproverà più tardi.
+pay_err_other	L'accesso web è di un altro account Steam rispetto a questa libreria.
+pay_refundable	Rimborsabile
+pay_state_until	Rimborso fino al %1$s
+pay_state_back	Rimborsato
+pay_state_unknown	Gioco non trovato
+pay_state_none	Non è un mio gioco
+pay_state_extra	Extra per %1$s
+pay_kind_gift	Regalo per qualcuno
+pay_kind_ingame	Acquistato in gioco
+pay_checked	Ultimo controllo: %1$s
+pay_phone	Ciò che hai comprato e quanto è costato va allora da questo PC a quei telefoni, solo sulla linea cifrata. Nessun dato di pagamento viene letto o inviato.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

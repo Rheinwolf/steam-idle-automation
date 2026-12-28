@@ -219,6 +219,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Ook op Android en iPhone:** de pagina's voor speeltijd en achievements laten zien of je verborgen bent, en ‘Nu tonen’ of ‘Weer verbergen’ verandert dat voor deze sessie. Alle instellingen staan ook op de telefoon.
 - Terwijl er spellen draaien, toont Steam je als offline aan je vrienden. Daarna komt je oude status terug. Aan je profiel verandert niets: de uren en recent gespeelde spellen blijven daar zichtbaar, volgens je privacy-instellingen.
 
+## Betaalde prijzen (3.3.0)
+
+- **Ook op Android en iPhone:** de pagina “Betaalde prijzen” in de bibliotheek toont totalen, aankopen en termijnen, met zoeken en filters. Alleen beheerderstelefoons zien die zolang je op de pc niets anders kiest, en de telefoon bewaart niets.
+- Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd.
+
 ## De hele inventaris verkopen in je eigen tempo (3.2.5)
 
 - **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
