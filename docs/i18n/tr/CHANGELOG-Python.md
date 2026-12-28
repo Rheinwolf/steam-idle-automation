@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.8] – 2026-12-28
+
+### Güvenlik – Güvenlik uyarıları incelendi, açıklar kapatıldı
+- **Klasörler (Linux):** `XDG_CONFIG_HOME` veya `XDG_DATA_HOME` içindeki göreli bir yol artık standardın istediği gibi yok sayılır. Önceden ayarlar ve anahtar, programın başlatıldığı klasöre düşebiliyordu.
+- **Dışarıdan gelen yollar:** sistem değişkenlerindeki klasörler, Steam klasörü ve Steam kitaplığı artık yalnızca tam yolları kabul eden ortak bir denetimden geçer. Verileriniz olduğu yerde kalır.
+- **Oturum açma tarayıcısı (Linux, macOS):** oturum açmadan önce yalnızca bu programdan kalan oturum açma tarayıcısı kapatılır. Önceden komutunda benzer bir yol olan başka bir program da etkilenebiliyordu.
+- **AppImage:** komut satırı kendini yalnızca gerçek bir `.AppImage` dosyasından yeniden başlatır.
+- **Steam Deck eklentisi:** bir derleme aracında bildirilen iki açık kapatıldı. Eklentinin kendisi değişmedi.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

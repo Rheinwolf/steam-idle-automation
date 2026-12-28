@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.8] – 2026-12-28
+
+### Bezpieczeństwo – Zgłoszenia bezpieczeństwa sprawdzone, luki zamknięte
+- **Foldery (Linux):** ścieżka względna w `XDG_CONFIG_HOME` lub `XDG_DATA_HOME` jest teraz ignorowana, jak nakazuje standard. Wcześniej ustawienia i klucz mogły trafić do folderu, z którego uruchomiono program.
+- **Ścieżki z zewnątrz:** foldery ze zmiennych systemowych, folder Steam i biblioteka Steam przechodzą teraz przez jedną wspólną kontrolę, która przyjmuje tylko pełne ścieżki. Twoje dane zostają na swoim miejscu.
+- **Przeglądarka logowania (Linux, macOS):** przed logowaniem zamykana jest tylko pozostała po tym programie przeglądarka logowania. Wcześniej mogło to dotknąć także inny program z podobną ścieżką w poleceniu.
+- **AppImage:** wiersz poleceń uruchamia się ponownie tylko z prawdziwego pliku `.AppImage`.
+- **Wtyczka Steam Deck:** zamknięto dwie zgłoszone luki w narzędziu do budowania. Sama wtyczka się nie zmieniła.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

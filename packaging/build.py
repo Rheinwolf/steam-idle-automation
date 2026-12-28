@@ -6,7 +6,7 @@ Builds native standalone packages for whichever OS it runs on:
     (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-macos-<arch>.dmg``
     + Portable ``…-macos-<arch>-Portable.zip`` (the same ``.app``, just zipped)
   * **Linux (x86_64 / ARM64):** Portable ``.AppImage`` (one file, needs
-    ``appimagetool`` on PATH or in ``$APPIMAGETOOL``) + ``.tar.gz`` (with
+    ``appimagetool`` on PATH) + ``.tar.gz`` (with
     ``install.sh``, ``uninstall.sh`` and ``.desktop`` entry) + Debian/Ubuntu ``.deb``
 
 Usage::
@@ -535,9 +535,6 @@ echo "Uninstalled Steam Idle Automation (settings in ~/Documents/Steam Idle Auto
 
 
 def find_appimagetool() -> Path | None:
-    env = os.environ.get("APPIMAGETOOL", "").strip()
-    if env and Path(env).is_file():
-        return Path(env)
     found = shutil.which("appimagetool") or shutil.which("appimagetool.AppImage")
     return Path(found) if found else None
 
@@ -553,7 +550,7 @@ def build_linux_appimage(version: str, onedir: Path) -> Path | None:
     """Portable Linux edition: one ``.AppImage`` file (chmod +x, double-click)."""
     tool = find_appimagetool()
     if tool is None:
-        print("appimagetool not found (PATH or $APPIMAGETOOL) – skipping .AppImage build.")
+        print("appimagetool not found (PATH) – skipping .AppImage build.")
         return None
     arch, _ = host_arch()
     appimage_arch = {"x86_64": "x86_64", "arm64": "aarch64"}.get(arch, arch)

@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.8] – 2026-12-28
+
+### Sicherheit – Sicherheitsmeldungen geprüft und Lücken geschlossen
+- **Ordner (Linux):** Ein relativer Pfad in `XDG_CONFIG_HOME` oder `XDG_DATA_HOME` wird jetzt ignoriert, wie es der Standard verlangt. Vorher konnten Einstellungen und Schlüssel in dem Ordner landen, aus dem das Programm gerade gestartet wurde.
+- **Pfade von außen:** Ordner aus Systemvariablen, der Steam-Ordner und die Steam-Bibliotheksdatei laufen jetzt durch eine gemeinsame Prüfung, die nur vollständige Pfade annimmt. Deine Daten bleiben, wo sie sind.
+- **Anmelde-Browser (Linux, macOS):** Vor der Anmeldung wird nur noch ein übrig gebliebener Anmelde-Browser dieses Programms geschlossen. Vorher konnte es auch ein anderes Programm mit ähnlichem Pfad im Befehl treffen.
+- **AppImage:** Die Kommandozeile startet sich nur noch aus einer echten `.AppImage`-Datei neu.
+- **Steam-Deck-Plugin:** Zwei gemeldete Lücken in einem Bauwerkzeug sind geschlossen. Das Plugin selbst ist unverändert.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

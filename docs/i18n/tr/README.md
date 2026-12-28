@@ -509,6 +509,7 @@ steam-idle serve playtime
 | 3.1.5 | Telefon ayarları yeniden düzenlendi, baştan beri her yerde aynı | ✅ |
 | 3.1.6 | Her şeyi anında değiştirmek yerine bir Kaydet düğmesi | ✅ |
 | 3.1.7 | Oynama süresi kendi sayfasında bloklardan kurulur | ✅ |
+| 3.1.8 | Güvenlik uyarıları incelendi, açıklar kapatıldı | ✅ |
 
 ## Topluluk
 

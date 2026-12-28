@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.8] – 2026-12-28
+
+### Beveiliging – Beveiligingsmeldingen gecontroleerd en lekken gedicht
+- **Mappen (Linux):** een relatief pad in `XDG_CONFIG_HOME` of `XDG_DATA_HOME` wordt nu genegeerd, zoals de standaard voorschrijft. Eerder konden instellingen en de sleutel belanden in de map van waaruit het programma werd gestart.
+- **Paden van buitenaf:** mappen uit systeemvariabelen, de Steam-map en de Steam-bibliotheek gaan nu door één gezamenlijke controle die alleen volledige paden accepteert. Je gegevens blijven waar ze zijn.
+- **Aanmeldbrowser (Linux, macOS):** vóór het aanmelden wordt alleen een achtergebleven aanmeldbrowser van dit programma gesloten. Eerder kon ook een ander programma met een vergelijkbaar pad in de opdracht worden geraakt.
+- **AppImage:** de opdrachtregel start zichzelf alleen opnieuw vanuit een echt `.AppImage`-bestand.
+- **Steam Deck-plug-in:** twee gemelde lekken in een bouwhulpmiddel zijn gedicht. De plug-in zelf is ongewijzigd.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

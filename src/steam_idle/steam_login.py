@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import community_login, qr_login
+from . import community_login, env_paths, qr_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
@@ -393,7 +393,7 @@ def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
         if pkill:
             try:
                 subprocess.run(
-                    [pkill, "-f", "--", resolved],
+                    [pkill, "-f", "--", "--user-data-dir=" + env_paths.ere_escape(resolved)],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     stdin=subprocess.DEVNULL,

@@ -40,6 +40,8 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
+from . import env_paths
+
 FILE_NAME = "master_key.json"
 FORMAT = "sia-master-key"
 SERVICE = "SteamIdleAutomation"
@@ -61,12 +63,11 @@ def kid_of(key: bytes) -> str:
 
 def default_dir() -> Path:
     if sys.platform == "win32":
-        base = os.environ.get("LOCALAPPDATA") or os.path.join(Path.home(), "AppData", "Local")
+        base = env_paths.folder("LOCALAPPDATA") or os.path.join(Path.home(), "AppData", "Local")
         return Path(base) / SERVICE
     if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / SERVICE
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(Path.home(), ".config")
-    return Path(base) / SERVICE
+    return env_paths.xdg_dir("XDG_CONFIG_HOME", ".config") / SERVICE
 
 
 def key_dir() -> Path:

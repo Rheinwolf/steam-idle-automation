@@ -509,6 +509,7 @@ steam-idle serve playtime
 | 3.1.5 | Ustawienia telefonu w nowym układzie, od początku wszędzie takie same | ✅ |
 | 3.1.6 | Przycisk Zapisz zamiast natychmiastowych zmian | ✅ |
 | 3.1.7 | Czas gry składa się z bloków, na własnej stronie | ✅ |
+| 3.1.8 | Zgłoszenia bezpieczeństwa sprawdzone, luki zamknięte | ✅ |
 
 ## Społeczność
 

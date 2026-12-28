@@ -13,7 +13,7 @@ from glob import escape as glob_escape
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import credstore, safe_store, secret_box
+from . import credstore, env_paths, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
 from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS, SPLIT_DEFAULTS as _SPLIT_DEFAULTS
@@ -54,11 +54,10 @@ def app_dir() -> Path:
     (``$APPIMAGE``) is returned instead.
     """
     if is_frozen():
-        appimage = os.environ.get("APPIMAGE", "").strip()
         # Only a real, absolute path to an ``.AppImage`` file counts: a stray or
         # crafted variable must not move the data folder somewhere else.
-        if (sys.platform.startswith("linux") and appimage and os.path.isabs(appimage)
-                and appimage.lower().endswith(".appimage") and Path(appimage).is_file()):
+        appimage = env_paths.appimage() if sys.platform.startswith("linux") else ""
+        if appimage:
             return Path(appimage).resolve().parent
         exe_dir = Path(sys.executable).resolve().parent
         if (
@@ -92,12 +91,11 @@ def appdata_dir(appdata: Optional[str] = None, home: Optional[Path] = None,
     plat = sys.platform if platform is None else platform
     home_dir = Path.home() if home is None else Path(home)
     if plat == "win32":
-        base = Path(appdata) if appdata else Path(os.environ.get("APPDATA") or (home_dir / "AppData" / "Roaming"))
+        base = Path(appdata) if appdata else Path(env_paths.folder("APPDATA") or (home_dir / "AppData" / "Roaming"))
         return base / APP_NAME
     if plat == "darwin":
         return home_dir / "Library" / "Application Support" / APP_NAME
-    xdg = os.environ.get("XDG_CONFIG_HOME", "").strip() if home is None else ""
-    base = Path(xdg) if xdg else (home_dir / ".config")
+    base = env_paths.xdg_dir("XDG_CONFIG_HOME", ".config") if home is None else home_dir / ".config"
     return base / "steam-idle-automation"
 
 
@@ -108,13 +106,12 @@ def location_pointer_file(localappdata: Optional[str] = None, home: Optional[Pat
     home_dir = Path.home() if home is None else Path(home)
     if plat == "win32":
         base = Path(localappdata) if localappdata else Path(
-            os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or (home_dir / "AppData" / "Local")
+            env_paths.folder("LOCALAPPDATA", "APPDATA") or (home_dir / "AppData" / "Local")
         )
         return base / APP_NAME / "location.json"
     if plat == "darwin":
         return home_dir / "Library" / "Application Support" / APP_NAME / "location.json"
-    xdg = os.environ.get("XDG_CONFIG_HOME", "").strip() if home is None else ""
-    base = Path(xdg) if xdg else (home_dir / ".config")
+    base = env_paths.xdg_dir("XDG_CONFIG_HOME", ".config") if home is None else home_dir / ".config"
     return base / "steam-idle-automation" / "location.json"
 
 

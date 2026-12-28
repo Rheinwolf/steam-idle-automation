@@ -580,10 +580,11 @@ jobs:
       - name: Get appimagetool
         run: |
           arch="$(uname -m)"
-          curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \
+          mkdir -p "$RUNNER_TEMP/tools"
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/tools/appimagetool" \
             "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${arch}.AppImage"
-          chmod +x "$RUNNER_TEMP/appimagetool"
-          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/tools/appimagetool"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"   # packaging/build.py looks for it on PATH
 
       - name: Build and smoke-test Linux AppImage, tarball and .deb package
         run: .venv/bin/python packaging/build.py --smoke-test

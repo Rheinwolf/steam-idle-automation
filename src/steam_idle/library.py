@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import ach_sets, config as cfg, dlc_sets, licence, net_watch
+from . import ach_sets, config as cfg, dlc_sets, env_paths, licence, net_watch
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .give_way import breathe
 
@@ -259,8 +259,9 @@ def find_steam_folder(configured: str = "", *, platform: Optional[str] = None,
     plat = sys.platform if platform is None else platform
     home_dir = Path.home() if home is None else Path(home)
     candidates: list[Path] = []
-    if configured.strip():
-        candidates.append(Path(configured.strip()))
+    chosen = env_paths.absolute(configured)
+    if chosen:
+        candidates.append(Path(chosen))
     if plat == "win32":
         if platform is None:
             try:

@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.1.8] – 2026-12-28
+
+### Security – Security findings checked and gaps closed
+- **Folders (Linux):** a relative path in `XDG_CONFIG_HOME` or `XDG_DATA_HOME` is now ignored, as the standard says. Before, settings and the key could end up in whatever folder the program was started from.
+- **Paths from outside:** folders from system variables, the Steam folder and the Steam library now pass one shared check that only accepts full paths. Your data stays where it is.
+- **Sign-in browser (Linux, macOS):** before signing in, only a left-over sign-in browser of this program is closed. Before, another program with a similar path in its command could be hit too.
+- **AppImage:** the command line starts itself again only from a real `.AppImage` file.
+- **Steam Deck plugin:** two reported gaps in a build tool are closed. The plugin itself is unchanged.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 No individual changes – see the [shared change log](CHANGELOG.md).

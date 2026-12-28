@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import config as cfg
-from . import safe_store
+from . import env_paths, safe_store
 
 FLAG = "--autostart"
 MODES = ("playtime", "achievements")
@@ -105,9 +105,7 @@ def launch_agent(args: list[str], label: str = PLIST_LABEL) -> str:
 
 def _desktop_path() -> Path:
     # XDG says: ignore a relative XDG_CONFIG_HOME. The file name itself is fixed.
-    base = os.environ.get("XDG_CONFIG_HOME", "")
-    root = Path(base) if base and os.path.isabs(base) else Path.home() / ".config"
-    return root.resolve() / "autostart" / DESKTOP_FILE
+    return env_paths.xdg_dir("XDG_CONFIG_HOME", ".config").resolve() / "autostart" / DESKTOP_FILE
 
 
 def _plist_path() -> Path:
