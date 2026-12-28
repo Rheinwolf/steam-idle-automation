@@ -4,6 +4,15 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.3.2] – 2026-12-29
+
+### Corrigé – Le panier des cartes manquantes se tient bien
+- **Coches :** dès que la page de Steam est ouverte, ses sets perdent leur coche, tout comme les sets complets entre-temps. Avant, un second appui pouvait remettre les mêmes cartes au panier.
+- **Plus d'attente sans fin :** si le PC est injoignable pendant qu'il demande les prix, l'application le dit après quelques essais.
+- **iPhone :** une page qui ne s'est pas ouverte ne compte plus comme ouverte.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

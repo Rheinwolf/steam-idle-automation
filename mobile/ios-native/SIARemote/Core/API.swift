@@ -209,8 +209,9 @@ final class API: @unchecked Sendable {
         return try await call("POST", "buy", body: body)
     }
 
-    /// The achievements of the friends beside the own ones (PC v3.2.6+).
+    /// What was paid for the games (PC v3.3.0+).
     func paid(_ ask: PaidAsk, offset: Int = 0, limit: Int = 50) async throws -> PaidPage { PaidPage(try await call("GET", "paid?" + ask.query(offset: offset, limit: limit))) }
+    /// The achievements of the friends beside the own ones (PC v3.2.6+).
     func friendAch(_ ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false, again: Bool = false) async throws -> AchPage {
         AchPage(try await call("GET", "friend_ach?" + ask.query(offset: offset, limit: limit, opened: opened, again: again)))
     }

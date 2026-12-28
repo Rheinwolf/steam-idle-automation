@@ -11,7 +11,7 @@ from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_perf
 from steam_idle.headless import Engine, Options
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
-from steam_idle.perfect_desk import FIRST_SECONDS, PerfectDesk, message
+from steam_idle.perfect_desk import FIRST_SECONDS, RETRY, PerfectDesk, message
 
 ME = "76561197960287930"
 NOW = 1_798_000_000.0
@@ -227,6 +227,26 @@ class DeskTest(unittest.TestCase):
         self.steam = {1: (10, 10)}
         self.look(1)                                        # an error is asked again sooner
         self.assertEqual(self.desk.view.error, "")
+
+    def test_a_look_that_was_stopped_comes_again_soon(self) -> None:
+        """v3.3.2: "Stop everything" in the middle of a look."""
+        self.look()
+        self.now += 13 * 3600
+        for by_hand in (False, True):
+            asked, self.desk._next = len(self.asked), 0.0
+
+            def begin() -> None:
+                self.desk.start() if by_hand else self.desk.tick(FIRST_SECONDS)
+                self.desk.stop()
+
+            self.run_thread(begin)
+            self.assertEqual(len(self.asked), asked + 1)
+        self.look(0)
+        self.assertEqual(len(self.asked), 3, "not at once")
+        self.look(RETRY / 3600 + 0.1)
+        self.assertEqual(len(self.asked), 4)
+        self.look(RETRY / 3600 + 0.1)
+        self.assertEqual(len(self.asked), 4, "a whole look counts for the chosen hours")
 
     def test_switched_off(self) -> None:
         self.settings.perfect_on = False

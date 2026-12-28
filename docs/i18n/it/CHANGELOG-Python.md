@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.2] – 2026-12-29
+
+### Corretto – Ciò che è fermo resta fermo
+- **Controllo carte:** i giochi fermati a mano o con «Ferma tutto» ora riposano davvero finché non arrivano altre carte. Prima poteva riavviarli subito.
+- **«Ferma tutto» e l'uscita** fermano ora anche il controllo dei 100 % persi e la lettura dei prezzi pagati. Un passaggio interrotto viene recuperato più tardi invece di contare come fatto, e l'avviso su una scadenza di rimborso non va più perso.
+- **Cambio di account Steam:** i prezzi pagati e le carte di un account non compaiono più nell'altro, e il tuo stato presso gli amici viene ripristinato prima che Steam si chiuda.
+- **Protezione del rimborso:** se il controllo carte prosegue dopo un cambio di account, continua a lasciare in pace i giochi che puoi ancora restituire.
+- **Un messaggio onesto:** se il controllo carte ha tralasciato dei giochi, non dice più che tutte le carte sono raccolte.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -78,6 +78,9 @@ private class Sets(private val m: AppModel, private val key: String) {
         return got
     }
 
+    /** see [BuyList.whole] */
+    val whole get() = page?.whole(shown.orEmpty(), items)
+
     suspend fun more() { val words = shown ?: return; if (words == asked && items.size < (page?.rows ?: 0)) load(words, items.size) }
     suspend fun tell(what: String, keys: List<String>? = null) { if (m.buyDo(what, keys) != null) round++ }
 }
@@ -139,6 +142,9 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val sets = asking(m, words); val p = sets.page
     val scope = rememberCoroutineScope(); val context = LocalContext.current
     val go: (String) -> Boolean = { context.go(it) }
+    val whole = sets.whole
+    LaunchedEffect(whole) { if (whole != null) ticked = ticked.filter { it in whole } }
+    LaunchedEffect(m.basketThrough) { if (m.basketThrough.isNotEmpty()) { ticked = ticked - m.basketThrough.toSet(); m.basketThrough = emptyList() } }
     Sure(m, go)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         item { Column(side.padding(bottom = 12.dp)) { Search(words, t("fc_search")) { words = it } } }

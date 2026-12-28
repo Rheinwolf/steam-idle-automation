@@ -385,7 +385,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertIsNone(engine.remote_status()["sale"])
         with mock.patch.object(self.ip.PlanDialog, "exec", lambda _d: True):
             self.page.sell_all()
-            self.until(lambda: bar.isVisible() and self.page.desk.sale_state()["done"] == 1)
+            self.until(lambda: bar.isVisible() and self.page.desk.sale_state()["done"] == 1 and "1 of" in bar.line.text())
         self.assertIn("1 of", bar.line.text())
         bar.hold_btn.click()
         self.assertTrue(engine.remote_status()["sale"]["held"])

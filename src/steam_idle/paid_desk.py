@@ -140,6 +140,7 @@ class PaidDesk:
         self._next: Optional[float] = None
         self._last_try = self._last_news = 0.0
         self._error = ""
+        self._cut = False           # the last look by itself was stopped before its end
         self._stale = True          # the options or the list by hand changed: count again
         self._library: Any = None   # the list of games the view was made with
         self.view = View()
@@ -215,7 +216,7 @@ class PaidDesk:
             self._begin(False, False)
 
     def _due(self, o: Mapping[str, Any], at: float) -> bool:
-        rest = RETRY if self._error else o["paid_days"] * pp.DAY
+        rest = RETRY if self._error or self._cut else o["paid_days"] * pp.DAY
         return not 0 <= at - max(self._last_try, 0.0 if self._error else self.view.good) < rest     # also when the clock was set back
 
     def options_changed(self) -> None:
@@ -242,7 +243,7 @@ class PaidDesk:
     def stop(self) -> None:
         self._stop.set()
 
-    def _run(self, work: Callable[[threading.Event], Callable[[], None]]) -> None:
+    def _run(self, work: Callable[[threading.Event], Callable[[], None]], stopped: Callable[[], None] = lambda: None) -> None:
         stop = self._stop = threading.Event()
 
         def body() -> None:
@@ -254,8 +255,7 @@ class PaidDesk:
 
             def finish() -> None:
                 self._thread = None
-                if not stop.is_set():
-                    done()
+                stopped() if stop.is_set() else done()
                 self._show()
 
             self.post(finish)
@@ -281,10 +281,10 @@ class PaidDesk:
     def _begin(self, manual: bool, read: bool) -> None:
         s, games, path = dataclasses.replace(self._settings()), self._games() or [], cfg.DATA_DIR
         self._stale, self._library = False, games
-        at = self._clock()
+        at, before = self._clock(), (self._last_try, self._cut)
         self._last_news = at
         if read:
-            self._last_try = at
+            self._last_try, self._cut = at, False
         minutes = self.minutes()
 
         def work(stop: threading.Event) -> Callable[[], None]:
@@ -300,7 +300,12 @@ class PaidDesk:
             news = self._news(s, minutes) if pp.options_from(s)["paid_on"] else []
             return lambda: self._done(manual, read, error, new, other, news)
 
-        self._run(work)
+        def stopped() -> None:
+            self._last_news = at - NEWS_SECONDS + RETRY     # nobody has heard the news of this look
+            if read and self._last_try == at:       # nothing was read, so it does not count as a look
+                self._last_try, self._cut = before if manual else (at, True)
+
+        self._run(work, stopped)
         self._show()
 
     def _carts(self, buys: Iterable[pp.Buy], names: pp.Names) -> set[int]:
@@ -397,15 +402,16 @@ class PaidDesk:
             if book is None:
                 return []
             told = set(book.told)
-            out = [n for n in out if f"{n.kind}:{n.line.id}" not in told]
-            if out:
-                book.told = [*book.told, *(f"{n.kind}:{n.line.id}" for n in out)][-TOLD_MAX:]
-                self._save()
-        return out
+        return [n for n in out if f"{n.kind}:{n.line.id}" not in told]
 
     def _tell(self, news: list[News]) -> None:
         if not news:
             return
+        with self._lock:                    # not before: a look that is stopped has told nobody
+            book = self._book()
+            if book is not None:
+                book.told = [*book.told, *(f"{n.kind}:{n.line.id}" for n in news)][-TOLD_MAX:]
+                self._save()
         t, s, o = self._tr(), self._settings(), pp.options_from(self._settings())
         title = t("paid_title")
         here, away = ([n for n in news if (n.line.appid or 0) not in hidden_games.gone(s, place)]     # no message names a hidden game

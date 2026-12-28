@@ -527,6 +527,7 @@ steam-idle serve playtime
 | 3.2.9 | Niewidoczny dla znajomych | ✅ |
 | 3.3.0 | Zapłacone ceny | ✅ |
 | 3.3.1 | Strażnik kart | ✅ |
+| 3.3.2 | Poprawki strażnika kart, zatrzymywania i zmiany konta | ✅ |
 
 ## Społeczność
 

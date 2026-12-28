@@ -22,6 +22,7 @@ private func stateText(_ r: BuySet) -> String {
     @ObservationIgnored private(set) var seen: [String: BuySet] = [:]
     @ObservationIgnored private var asked = ""
     @ObservationIgnored private var shown: String?
+    private var shownWords: String { shown ?? "" }
     @ObservationIgnored private var opened = false
 
     @discardableResult
@@ -36,6 +37,9 @@ private func stateText(_ r: BuySet) -> String {
         page = got
         return got
     }
+
+    /// See `BuyList.whole`.
+    var whole: [String]? { page?.whole(words: shownWords, seen: items) }
 
     /// The next part comes before the end is reached.
     func more(_ model: AppModel, at index: Int) async {
@@ -89,6 +93,14 @@ struct BuyView: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $words, prompt: t("fc_search"))
         .buyQuestion()
+        .onChange(of: table.whole) { _, whole in
+            if let whole { ticked = ticked.filter(whole.contains) }
+        }
+        .onChange(of: model.basketThrough, initial: true) { _, through in
+            guard !through.isEmpty else { return }
+            ticked.removeAll(where: through.contains)
+            model.basketThrough = []
+        }
         .task(id: Wanted(words: words, round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, words) }
     }
 
@@ -187,7 +199,7 @@ private struct BuyButtons: View {
     var body: some View {
         let busy = page.busy || model.basketBusy
         if let b = model.basket, model.basketAt > 0 {
-            Button(t("buy_next", (model.basketAt + 1).formatted(), b.pages.count.formatted()), systemImage: "cart.fill") { model.openBasket { openURL($0) } }.siaButton(d, tint: d.accent)
+            Button(t("buy_next", (model.basketAt + 1).formatted(), b.pages.count.formatted()), systemImage: "cart.fill") { model.openBasket { openURL($0, completion: $1) } }.siaButton(d, tint: d.accent)
             Button(t("cancel"), systemImage: "xmark") { model.dropBasket() }.siaButton(d)
         } else if some, !busy {
             Button(t("buy_cart"), systemImage: "cart.fill") { model.fillBasket(keys) }.siaButton(d, tint: d.accent)
@@ -288,8 +300,8 @@ private struct BuyQuestion: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.alert(t("buy_title"), isPresented: Binding(get: { model.basket != nil && model.basketAt == 0 }, set: { _ in }), presenting: model.basket) { _ in
-            Button(t("buy_yes")) { model.openBasket { openURL($0) } }
+        content.alert(t("buy_title"), isPresented: Binding(get: { model.basket != nil && model.basketAt == 0 && !model.basketOpening }, set: { _ in }), presenting: model.basket) { _ in
+            Button(t("buy_yes")) { model.openBasket { openURL($0, completion: $1) } }
             Button(t("cancel"), role: .cancel) { model.dropBasket() }
         } message: { Text(text($0)) }
     }

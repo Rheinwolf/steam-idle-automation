@@ -4,6 +4,15 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.3.2] – 2026-12-29
+
+### Corretto – Il carrello delle carte mancanti si comporta bene
+- **Spunte:** appena la pagina di Steam è aperta, i suoi set perdono la spunta, come i set ormai completi. Prima, un secondo tocco poteva rimettere le stesse carte nel carrello.
+- **Niente attese infinite:** se il PC non è raggiungibile mentre chiede i prezzi, l'app lo dice dopo qualche tentativo.
+- **iPhone:** una pagina che non si è aperta non conta più come aperta.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

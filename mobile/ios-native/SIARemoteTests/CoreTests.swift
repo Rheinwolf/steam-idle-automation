@@ -1322,8 +1322,21 @@ final class CoreTests: XCTestCase {
         let sheets: [JSON] = [["url": good, "pieces": 5, "cost": 50, "keys": ["10", "20"]], ["url": "https://evil.example/?x=" + BuyBasket.steam, "pieces": 9, "cost": 9, "keys": ["30"]], ["url": good, "pieces": 2, "cost": 7, "keys": ["20"]]]
         let b = BuyBasket(["ready": true, "currency": "USD", "pages": sheets])
         XCTAssertEqual(b.pages.map(\.url.absoluteString), [good, good]); XCTAssertEqual([b.pieces, b.cents, b.sets], [7, 57, 2]); XCTAssertEqual(b.currency, "USD")
+        XCTAssertEqual((0..<3).map(b.through), [["10"], ["20"], []]) // 20 goes on over the second page
         XCTAssertEqual(BuyBasket(["ready": false, "missing": ["10", "20f"]]).missing, ["10", "20f"])
         XCTAssertEqual(Route(url: Route.buy.url), .buy); XCTAssertEqual(Route(url: Route.buySet(key: "620f", name: "Portal 2").url), .buySet(key: "620f", name: ""))
+    }
+
+    /// v3.3.2: a tick may only go when the whole list says that its set is gone.
+    func testTicksOfCompleteSets() {
+        func list(_ more: JSON = [:]) -> BuyList {
+            let sets: [JSON] = [["key": "10"], ["key": "20f"]]
+            return BuyList((["at": 5, "rows": 2, "items": sets] as JSON).merging(more) { _, new in new })
+        }
+        let p = list(); XCTAssertEqual(p.whole(words: "", seen: p.items), ["10", "20f"]); XCTAssertEqual(p.whole(words: " ", seen: p.items), ["10", "20f"])
+        XCTAssertNil(p.whole(words: "a", seen: p.items)); XCTAssertNil(p.whole(words: "", seen: Array(p.items.prefix(1))))
+        for more: JSON in [["job": "load"], ["error": "offline"], ["at": 0], ["rows": 3]] { let q = list(more); XCTAssertNil(q.whole(words: "", seen: q.items)) }
+        XCTAssertEqual(BuyList(["at": 5]).whole(words: "", seen: []), [])
     }
 
     func testMissingCardsOfTheDemo() async throws {

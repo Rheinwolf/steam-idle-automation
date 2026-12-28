@@ -520,13 +520,13 @@ class AppModel(
         }
     }
 
-    /** null on a PC before v3.2.0 */
     /** Hidden from the Steam friends? Null = switched off on the PC, or a PC before v3.2.9. */
     val invisible get() = details?.optJSONObject("invisible")?.let(::Invisible)?.takeIf { it.on }
 
     /** Steam needs a few seconds for a new status, so the details are read twice. */
     fun invisible(show: Boolean) { viewModelScope.launch { if (command(if (show) "inv_show" else "inv_hide")) { loadDetails(); delay(6000); loadDetails() } } }
 
+    /** null on a PC before v3.2.0 */
     val perfect get() = details?.optJSONObject("perfect")?.let(::Perfect)
     var lookingPerfect by mutableStateOf(false); private set
 
@@ -637,8 +637,11 @@ class AppModel(
     /** how many of them are open already */
     var basketAt by mutableIntStateOf(0); private set
     var basketBusy by mutableStateOf(false); private set
+    /** sets whose page was opened: the list takes their ticks away, or a second tap would buy them twice */
+    var basketThrough by mutableStateOf<List<String>>(emptyList())
     private var basketJob: Job? = null
     private var basketRound = 0
+    private val patience = 10 // so many answers in a row may be missing
     val buyOn get() = has("buy")
     /** Everything but looking. */
     val mayBuy get() = status?.me?.role != "read"
@@ -669,10 +672,11 @@ class AppModel(
             val got = BuyBasket(buyDo("cart", keys) ?: return)
             if (got.ready) { if (got.pages.isEmpty()) message = t("buy_nothing") else basket = got; return }
             if (round == 2 || buyDo("prices", got.missing) == null) return
-            var p: BuyList?
+            var p: BuyList?; var missed = 0
             do {
                 delay(if (reach == Reach.Cloudflare) 6000 else 1500)
                 p = buy(limit = 1)
+                if (p != null) missed = 0 else if (++missed == patience) { message = t("err_offline"); return } // the PC is gone: no waiting without an end
             } while (p == null || p.busy)
             if (p.error.isNotEmpty()) { message = t("buy_err_${p.error}"); return }
         }
@@ -684,6 +688,7 @@ class AppModel(
     fun openBasket(go: (String) -> Boolean) {
         val b = basket ?: return; val page = b.pages.getOrNull(basketAt) ?: return
         if (!demo) { if (!go(page.url)) return; message = t("buy_opened") } // the demo's sets do not exist at Steam
+        basketThrough = basketThrough + b.through(basketAt)
         basketAt++
         if (basketAt == b.pages.size) { basket = null; basketAt = 0 }
         viewModelScope.launch { buyDo("opened", page.keys) }

@@ -82,8 +82,8 @@ class AccountsMixin:
         self._account_say(self.t("acc_stopping" if modes else "acc_busy"))
 
     def _account_running(self) -> list[str]:
-        """What to carry on with later; a two-minute test does not count."""
-        modes = [m for m, run in self.runners.items() if getattr(run, "fixed_seconds", None) is None]
+        """What to carry on with later; a two-minute test does not count, and the card watch starts again by itself."""
+        modes = [m for m, run in self.runners.items() if getattr(run, "fixed_seconds", None) is None and getattr(run, "watch", False) is not True]
         modes += [m for m in self._want if m not in modes]
         return [*modes, FREE] if self.free.claiming else modes
 
@@ -108,6 +108,8 @@ class AccountsMixin:
             return
         self.free.hold(True)            # again: a scan may have begun in the same moment
         if not self._account_unfinished():
+            if self.invisible.returning():      # the friends status can only come back while this account is signed in
+                return
             go, self._account_go = self._account_go, None
             go()
         elif time.monotonic() >= self._account_until:
@@ -219,7 +221,9 @@ class AccountsMixin:
         self._other_next_check = self._next_schedule = 0.0
         self._potential = None
         self.free.account_changed()
+        self.net.forget()
         self.perfect.other_account()
+        self.paid.other_account()
         self.releases.options_changed()
         self.milestones.options_changed()
         self._account = acc.ProfileStore(cfg.DATA_DIR).active()

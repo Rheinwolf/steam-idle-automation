@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.2] – 2026-12-29
+
+### Corregido – Lo parado se queda parado
+- **Vigilancia de cromos:** los juegos que paraste a mano o con «Detener todo» descansan de verdad hasta que lleguen más cromos. Antes podía volver a iniciarlos enseguida.
+- **«Detener todo» y salir** ahora también detienen la comprobación de los 100 % perdidos y la lectura de los precios pagados. Una pasada interrumpida se recupera más tarde en vez de darse por hecha, y el aviso de un plazo de reembolso ya no se pierde.
+- **Cambio de cuenta de Steam:** los precios pagados y los cromos de una cuenta ya no aparecen en la otra, y tu estado ante los amigos se restaura antes de que Steam se cierre.
+- **Protección del reembolso:** si la vigilancia sigue después de un cambio de cuenta, continúa sin tocar los juegos que aún puedes devolver.
+- **Un aviso honesto:** si la vigilancia dejó juegos fuera, ya no dice que se han conseguido todos los cromos.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.2] – 2026-12-29
+
+### Behoben – Gestoppt bleibt gestoppt
+- **Kartenwächter:** Spiele, die du von Hand oder mit „Alles stoppen“ angehalten hast, ruhen jetzt wirklich, bis neue Karten dazukommen. Vorher konnte der Wächter sie sofort wieder starten.
+- **„Alles stoppen“ und Beenden** halten jetzt auch die Prüfung auf verlorene 100 % und das Lesen der Kaufpreise an. Ein abgebrochener Durchgang wird später nachgeholt, statt als erledigt zu gelten, und die Meldung zu einer Rückgabefrist geht nicht mehr verloren.
+- **Wechsel des Steam-Kontos:** Kaufpreise und offene Karten des einen Kontos tauchen nicht mehr beim anderen auf, und dein Status bei Freunden wird zurückgestellt, bevor Steam schließt.
+- **Schutz der Rückgabe:** Macht der Kartenwächter nach einem Kontowechsel weiter, lässt er Spiele, die du noch zurückgeben kannst, weiterhin in Ruhe.
+- **Ehrliche Meldung:** Hat der Kartenwächter Spiele ausgelassen, behauptet er nicht mehr, alle Karten seien gesammelt.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

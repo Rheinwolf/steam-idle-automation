@@ -4,6 +4,15 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.3.2] – 2026-12-29
+
+### Corrigido – O carrinho das cartas que faltam se comporta
+- **Marcações:** assim que a página do Steam abre, os conjuntos dela perdem a marcação, assim como os que já estão completos. Antes, um segundo toque podia pôr as mesmas cartas no carrinho de novo.
+- **Sem espera infinita:** se o PC não puder ser alcançado enquanto consulta preços, o app avisa depois de algumas tentativas.
+- **iPhone:** uma página que não abriu não conta mais como aberta.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

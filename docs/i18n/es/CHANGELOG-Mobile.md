@@ -4,6 +4,15 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.3.2] – 2026-12-29
+
+### Corregido – La cesta de cromos que faltan se comporta
+- **Marcas:** en cuanto se abre la página de Steam, sus sets pierden la marca, igual que los sets ya completos. Antes, un segundo toque podía volver a poner los mismos cromos en la cesta.
+- **Sin esperas infinitas:** si no se llega al PC mientras consulta precios, la app lo dice tras unos intentos.
+- **iPhone:** una página que no se abrió ya no cuenta como abierta.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

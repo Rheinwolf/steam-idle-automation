@@ -527,6 +527,7 @@ steam-idle serve playtime
 | 3.2.9 | Invisível para os amigos | ✅ |
 | 3.3.0 | Preços pagos | ✅ |
 | 3.3.1 | Vigia de cartas | ✅ |
+| 3.3.2 | Correções para o vigia de cartas, a parada e a troca de conta | ✅ |
 
 ## Comunidade
 

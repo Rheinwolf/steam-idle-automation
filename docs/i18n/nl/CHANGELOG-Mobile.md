@@ -4,6 +4,15 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.3.2] – 2026-12-29
+
+### Opgelost – Het mandje voor ontbrekende kaarten gedraagt zich
+- **Vinkjes:** zodra de pagina van Steam open is, verliezen de sets ervan hun vinkje, net als sets die inmiddels compleet zijn. Eerder kon een tweede tik dezelfde kaarten nog eens in het mandje leggen.
+- **Niet eindeloos wachten:** is de pc niet bereikbaar terwijl hij prijzen opvraagt, dan zegt de app dat na een paar pogingen.
+- **iPhone:** een pagina die niet openging, telt niet meer als geopend.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

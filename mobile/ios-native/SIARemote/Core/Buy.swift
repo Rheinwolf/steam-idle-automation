@@ -32,6 +32,10 @@ struct BuyList {
     var suggest: BuySum
     var rows = 0, items: [BuySet] = [], set: BuySet?, cards: [BuyCard] = []
     var busy: Bool { !job.isEmpty }
+    /// The keys of every set there is, nil while `seen` is only a part of them. A set that is complete leaves the list, and nobody could take its tick away any more.
+    func whole(words: String, seen: [BuySet]) -> [String]? {
+        busy || !error.isEmpty || at == 0 || !words.trimmingCharacters(in: .whitespaces).isEmpty || seen.count < rows ? nil : seen.map(\.key)
+    }
     init(_ j: JSON) {
         job = J.s(j["job"]); done = J.i(j["done"]); total = J.i(j["total"]); wait = J.i(j["wait"]); at = J.i(j["at"]); currency = J.s(j["currency"], "EUR")
         let why = J.s(j["error"])
@@ -68,4 +72,10 @@ struct BuyBasket: Equatable {
     var pieces: Int { pages.reduce(0) { $0 + $1.pieces } }
     var cents: Int { pages.reduce(0) { $0 + $1.cents } }
     var sets: Int { Set(pages.flatMap(\.keys)).count }
+    /// The sets that are through once page `at` is open. One that goes on over the next page is not.
+    func through(_ at: Int) -> [String] {
+        guard pages.indices.contains(at) else { return [] }
+        let later = pages.dropFirst(at + 1).flatMap(\.keys)
+        return pages[at].keys.filter { !later.contains($0) }
+    }
 }

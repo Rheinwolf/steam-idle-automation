@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.2] – 2026-12-29
+
+### Opgelost – Gestopt blijft gestopt
+- **Kaartenwacht:** games die je met de hand of met ‘Alles stoppen’ hebt gestopt, rusten nu echt tot er nieuwe kaarten bij komen. Eerder kon de wacht ze meteen weer starten.
+- **‘Alles stoppen’ en afsluiten** beëindigen nu ook de controle op verloren 100 % en het lezen van de betaalde prijzen. Een afgebroken ronde wordt later ingehaald in plaats van als klaar te gelden, en de melding over een terugbetaaltermijn gaat niet meer verloren.
+- **Van Steam-account wisselen:** betaalde prijzen en kaarten van het ene account duiken niet meer op bij het andere, en je status bij vrienden wordt hersteld voordat Steam sluit.
+- **Bescherming van de terugbetaling:** gaat de kaartenwacht na een accountwissel verder, dan laat die games die je nog kunt teruggeven nog steeds met rust.
+- **Een eerlijke melding:** heeft de kaartenwacht games overgeslagen, dan zegt die niet meer dat alle kaarten verzameld zijn.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -4,6 +4,15 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.3.2] – 2026-12-29
+
+### Behoben – Der Korb für fehlende Karten benimmt sich
+- **Häkchen:** Sobald die Seite von Steam offen ist, verlieren ihre Sets das Häkchen, ebenso Sets, die inzwischen vollständig sind. Vorher konnte ein zweites Tippen dieselben Karten noch einmal in den Korb legen.
+- **Kein endloses Warten:** Ist der PC nicht erreichbar, während er Preise abfragt, sagt die App das nach ein paar Versuchen.
+- **iPhone:** Eine Seite, die nicht aufging, zählt nicht mehr als geöffnet.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

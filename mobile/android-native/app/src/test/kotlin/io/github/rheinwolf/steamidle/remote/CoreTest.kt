@@ -647,7 +647,17 @@ class CoreTest {
         val b = BuyBasket(JSONObject("""{"ready":true,"currency":"USD","pages":[{"url":"$good","pieces":5,"cost":50,"keys":["10","20"]},{"url":"https://evil.example/?x=https://steamcommunity.com/market/multibuy?","pieces":9,"cost":9,"keys":["30"]},
             {"url":"$good","pieces":2,"cost":7,"keys":["20"]}]}"""))
         assertEquals(listOf(good, good), b.pages.map { it.url }); assertEquals(listOf(7, 57, 2), listOf(b.pieces, b.cents, b.sets)); assertEquals("USD", b.currency)
+        assertEquals(listOf(listOf("10"), listOf("20"), emptyList()), List(3) { b.through(it) }) // 20 goes on over the second page
         assertEquals(listOf("10", "20f"), BuyBasket(JSONObject("""{"ready":false,"missing":["10","20f"],"pages":[]}""")).missing)
+    }
+
+    /** v3.3.2: a tick may only go when the whole list says that its set is gone. */
+    @Test fun ticksOfCompleteSets() {
+        fun list(more: String) = BuyList(JSONObject("""{"at":5,"rows":2,"items":[{"key":"10"},{"key":"20f"}]$more}"""))
+        val p = list(""); assertEquals(listOf("10", "20f"), p.whole("", p.items)); assertEquals(listOf("10", "20f"), p.whole(" ", p.items))
+        assertNull(p.whole("a", p.items)); assertNull(p.whole("", p.items.take(1)))
+        for (more in listOf(""","job":"load"""", ""","error":"offline"""", ""","at":0""", ""","rows":3""")) assertNull(more, list(more).let { it.whole("", it.items) })
+        assertEquals(emptyList<String>(), BuyList(JSONObject("""{"at":5}""")).whole("", emptyList()))
     }
 
     /** v3.2.1: what the page asks for, and what a PC may send. */

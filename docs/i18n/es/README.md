@@ -527,6 +527,7 @@ steam-idle serve playtime
 | 3.2.9 | Invisible para los amigos | ✅ |
 | 3.3.0 | Precios pagados | ✅ |
 | 3.3.1 | Vigilancia de cromos | ✅ |
+| 3.3.2 | Correcciones para la vigilancia de cromos, la parada y el cambio de cuenta | ✅ |
 
 ## Comunidad
 

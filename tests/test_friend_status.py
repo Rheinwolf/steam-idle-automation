@@ -317,6 +317,35 @@ class Trouble(Base):
         self.desk.tick(self.now + 2, leaving=True)
         self.assertEqual(self.steam.code, 1)
 
+    def test_account_switch_waits_for_the_old_status(self):
+        """v3.3.2: Steam was closed before the link had been sent, so friends saw the person as invisible for good."""
+        jobs = []
+        self.desk = self.new(spawn=jobs.append)
+
+        def step(seconds=1):
+            self.now += seconds
+            self.desk.tick(self.now, leaving=True)
+
+        self.assertFalse(self.desk.returning())
+        self.go(playtime=pc_power.BUSY)
+        jobs.pop()()
+        self.assertEqual(self.desk.view.phase, fs.HIDDEN)
+        self.work = {}
+        self.assertTrue(self.desk.returning())
+        step()
+        self.assertTrue(self.desk.returning())
+        jobs.pop()()
+        self.assertEqual((self.steam.code, self.desk.returning()), (1, False))
+        self.go(playtime=pc_power.BUSY)
+        jobs.pop()()
+        self.work = {}
+        self.assertTrue(self.desk.returning())
+        step(fs.LEAVE_SECONDS + 1)
+        self.assertFalse(self.desk.returning(), "a Steam that says nothing must not stop the switch")
+        self.ready = False
+        self.go()
+        self.assertFalse(self.desk.returning())
+
     def test_what_will_not_come_back_is_said(self):
         self.s.inv_delay = 0
         self.go(3, playtime=pc_power.BUSY)
