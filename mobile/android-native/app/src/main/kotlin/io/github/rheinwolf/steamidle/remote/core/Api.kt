@@ -168,6 +168,8 @@ class Api(
     suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = AchPage(call("GET", "friend_ach", ask.query(offset, limit, opened, again)))
     /** What was paid for the games (PC v3.3.0+). */
     suspend fun paid(ask: PaidAsk, offset: Int = 0, limit: Int = 50) = PaidPage(call("GET", "paid", ask.query(offset, limit)))
+    /** The wishlist with today's prices (PC v3.3.3+). */
+    suspend fun wishes(ask: WishAsk, offset: Int = 0, limit: Int = 50) = WishPage(call("GET", "wishes", ask.query(offset, limit)))
     /** News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark. */
     suspend fun news(ask: NewsAsk, offset: Int, limit: Int) = NewsPage(call("GET", "news", buildMap {
         put("view", ask.view); put("offset", "$offset"); put("limit", "$limit")

@@ -528,6 +528,7 @@ steam-idle serve playtime
 | 3.3.0 | Prezzi pagati | ✅ |
 | 3.3.1 | Controllo carte | ✅ |
 | 3.3.2 | Correzioni per il controllo carte, l'arresto e il cambio di account | ✅ |
+| 3.3.3 | Prezzi desiderati per la tua lista dei desideri | ✅ |
 
 ## Comunità
 

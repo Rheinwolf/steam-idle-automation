@@ -1291,6 +1291,32 @@ cw_why_few	%1$s 枚になるまで待っています。
 cw_why_stopped	手動で停止しました。カードが増えるか自分で開始するまで、これらのゲームは休みます。
 cw_checked	最終確認: %1$s
 cw_off	オフです。PC の設定のトレーディングカードでオンにできます。
+wp_sum	%1$s 本、セール中 %2$s 本、条件一致 %3$s 本
+wp_until	%1$s まで
+wp_today	今日：%1$s
+wp_low_ever	過去最安値：%1$s
+wp_low_seen	%1$s 以降の最安値：%2$s
+wp_col_low	最安値
+wp_set	希望価格
+wp_most	上限
+wp_cut	この割引率（%%）から
+wp_at_low	最安値のとき
+wp_mute	このゲームは知らせない
+wp_own_hint	どれか一つで十分です。0 は数えません。希望を決めたゲームには全ゲーム共通のルールは使われません。
+wp_clear	希望を削除
+wp_silent	通知なし
+wp_show_all	すべて
+wp_show_sale	セール中
+wp_show_fits	条件一致
+wp_show_own	希望あり
+wp_title	ウィッシュリストとセール通知
+wp_look	今すぐ確認
+wp_looking	ウィッシュリストと価格を読み込み中 …
+wp_err_net	ウィッシュリストを読み込めませんでした（ネットワーク？）。
+wp_err_empty	ウィッシュリストが空か非公開です – Steam › プロフィール › プライバシーで公開するか、Web API キーを入力してください。
+wp_err_noid	SteamID64 が見つかりません – 設定で指定してください。
+wp_checked	最終確認: %1$s
+wp_phone	リストは暗号化された接続でPCから届き、スマートフォンには何も保存されません。購入が行われることは決してありません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

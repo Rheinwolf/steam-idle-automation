@@ -589,6 +589,11 @@
 | `inventory_log_auto_prices` | off | 同时也询问价格（每件物品询问一次） (2.4.0) |
 | `inventory_log_items` | {} | 保存此物品 (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
+| `wp_scope` | `all` | 愿望单和打折提醒 – 提醒范围: `all` = 愿望单中的所有游戏 / `own` = 仅设定了心愿价的游戏 (3.3.3) |
+| `wp_low` | `off` | 愿望单和打折提醒 – 所有游戏：达到最低价时也提醒: `off` = 否 / `match` = 达到时 / `new` = 仅在创新低时 (3.3.3) |
+| `wp_ends` | 0 | 愿望单和打折提醒 – 优惠结束前 … 小时提醒（0 = 否） [0–168] (3.3.3) |
+| `wp_desktop` | 开 | 愿望单和打折提醒 – 在这台电脑上显示消息 (3.3.3) |
+| `wp_phone` | 开 | 愿望单和打折提醒 – 在手机上显示消息 (3.3.3) |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (2.5.5) |
@@ -781,6 +786,7 @@
 | `remote_friends` (3.2.1) | `all` | 手机可以查看与好友的比较: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 这样，好友的名字和时长会从这台电脑传到手机，始终通过加密线路。手机不会保存任何内容。 |
 | `remote_friend_achievements` (3.2.6) | `same` | 手机可以查看成就比较: `same` = 与时长比较相同 / `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 这样，好友的名字和成就会从这台电脑传到手机，始终通过加密线路。这两样 Steam 本来就向所有人公开，手机也不会保存任何内容。 |
 | `remote_paid` (3.3.0) | `admin` | 哪些手机可以查看实付价格: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 你买了什么、花了多少钱会从本机发送到这些手机，仅通过加密线路。不会读取或发送付款信息。 |
+| `remote_wishes` (3.3.3) | `all` | 哪些手机可以查看愿望单: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 列表、价格和您的心愿会从本机发送到这些手机，仅通过加密线路。只有可以控制的手机才能修改心愿。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
@@ -824,7 +830,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

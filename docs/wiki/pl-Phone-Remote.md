@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Ceny życzeń dla twojej listy życzeń (3.3.3)
+
+- **Także na Androidzie i iPhonie:** strona „Lista życzeń i alarm promocji” w bibliotece pokazuje ceny, najniższe ceny i koniec ofert, z wyszukiwaniem i filtrami. Telefony, które mogą sterować PC, mogą tam ustawiać ceny życzeń. Na PC wybierasz, które telefony widzą listę, a telefon niczego nie zapisuje.
+- Lista, ceny i twoje życzenia trafiają wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Życzenie może zmienić tylko telefon, który może sterować.
+
 ## Kup brakujące karty (3.2.7)
 
 - **Także na Androidzie i iPhonie:** „Kup brakujące karty” w statystykach i na stronie kart. Liczy komputer, a telefon otwiera stronę Steam w przeglądarce, w której trzeba być zalogowanym.

@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Added – Wish prices for your wishlist
+- **Name your price:** every game on your wishlist can get a price of its own, a minimum discount or “only at its lowest price”. When that is met, you hear about it. All other games follow your general rules, and single games can be silenced.
+- **Is it really cheap?** The list shows the lowest price next to today's price. With your own free IsThereAnyDeal key it is the lowest price Steam ever asked; without one the program uses the prices it has seen itself.
+- **Told once, and in time:** a message on the PC, on the phone and, if you like, on Discord and the like, each offer once. If you want, you also get a reminder some hours before an offer ends. Until now there was only a line in the log. The program never buys anything.
+- **On Android and iPhone, too:** the page “Wishlist and deal alarm” in the library shows prices, lowest prices and when an offer ends, with search and filters. Phones that may control the PC can set wish prices there. On the PC you choose which phones see the list, and the phone keeps nothing.
+
 ## [3.3.1] – 2026-12-29
 
 ### Added – Card watch

@@ -31,6 +31,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Arkadaşlarının oyunlarında kaç başarımı olduğu, Steam'in herkese gösterdiği haliyle. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
 | `purchases.json` (3.3.0) | Steam alışverişlerin: gün, ad, fiyat ve işlem numarası, ayrıca bir ad için seçtiğin oyun. Ödeme bilgisi yoktur. Bu PC'de kalır. |
 | `card_watch.json` (3.3.1) | Her Steam hesabı için: en son ne zaman bakıldığı, hangi oyunlarda kart kaldığı ve hangilerini elle durdurduğun. Bu PC'de kalır. |
+| `wish_prices.json` (3.3.3) | Her Steam hesabı için: istek fiyatların, istek listendeki oyunların en düşük fiyatları ve sana bildirilmiş fırsatlar. Bu PC'de kalır. |
 | `friend_status.json` (3.2.9) | Her Steam hesabı için oturumdan önceki Steam durumun; çökme sonrasında bile geri gelebilsin diye. Bu PC'de kalır. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Rozetleriniz, içindeki kartlar ve eksiklerin pazardaki fiyatı. |
 | `game_news` / `steam_cache.db` (3.2.4) | oyunların hakkındaki en yeni yazıların başlıkları ve ilk sözcükleri. Boşaltılırsa kendiliğinden yeniden dolar; okundu işaretleri ve yıldızlar kalır. |

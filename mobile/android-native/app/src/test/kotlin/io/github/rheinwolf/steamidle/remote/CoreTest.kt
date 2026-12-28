@@ -11,6 +11,9 @@ import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
+import io.github.rheinwolf.steamidle.remote.core.Wish
+import io.github.rheinwolf.steamidle.remote.core.WishAsk
+import io.github.rheinwolf.steamidle.remote.core.WishPage
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.B64
@@ -634,6 +637,19 @@ class CoreTest {
         assertEquals("net", p.error); assertEquals(-1.0, p.perHour, 0.0); assertEquals("EUR", p.currency); assertEquals(listOf(2026 to 1234L), p.years)
         assertEquals(0.5, p.items[0].perHour, 0.0); assertTrue(p.items[0].guess && p.items[0].known)
         assertTrue(PaidPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).paid)
+    }
+
+    /** v3.3.3: the wishlist and what a game may cost. */
+    @Test fun theWishlist() {
+        assertEquals(mapOf("show" to "fits", "q" to "a b", "offset" to "50", "limit" to "9"), WishAsk(WishAsk.FITS, " a b ").query(50, 9))
+        val p = WishPage(JSONObject("""{"at":5,"error":"boom","games":3,"fits":1,"total":1,"items":[{"appid":7,"name":"X","price":499,"text":"4,99€","currency":"EUR","lowest":399,"low_kind":"ever","why":"wish","most":500,"most_in":"EUR","wish_low":true}]}"""))
+        assertEquals("net", p.error); assertEquals("EUR", p.currency); assertEquals(3, p.games)
+        val r = p.items[0]; assertEquals(Wish(500, "EUR", 0, true), r.wish); assertTrue(r.lowEver && !r.free && !r.wish.empty)
+        assertEquals(mapOf("appid" to 7, "most" to 500L, "cut" to 0, "low" to true, "mute" to false), r.wish.body(7)); assertTrue(Wish().empty)
+        assertEquals(listOf(999L, 999L, 1000L, 50L, 0L, 950L, 1_000_000L), listOf("9,99", " 9.99 ", "10", ",5", "", "9,5", "10000").map(Wish::cents))
+        assertTrue(listOf("x", ".", "-1", "1,234", "1.2.3", "10000,01").all { Wish.cents(it) == null })
+        assertEquals(listOf(0, 50, null, null, null), listOf("", "50", "101", "-1", "x").map(Wish::percent))
+        assertTrue(WishPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).wishes)
     }
 
     /** v3.2.7: missing cards. Unknown is not zero, and only Steam's own page for several items is ever opened. */

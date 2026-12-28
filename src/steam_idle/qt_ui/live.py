@@ -57,7 +57,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
 QUIET_KEYS = {"browser_control", "browser_prices", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
-              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_friend_achievements", "remote_paid", "remote_relay_admin",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_friend_achievements", "remote_paid", "remote_wishes", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -254,6 +254,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.releases.stop()
             self.perfect.stop()
             self.paid.stop()
+            self.wishes.stop()
             self.news.stop()
             self.phone_login.stop()
             self.power.rest()
@@ -534,6 +535,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.perfect.options_changed()
         if keys & {"steam_id", "free_sessionid", "free_steam_login_secure"} or any(k.startswith("paid_") for k in keys):
             self.paid.options_changed()
+        if keys & {"steam_id", "api_key", "itad_key"} or any(k.startswith(("wp_", "wishlist_")) for k in keys):
+            self.wishes.options_changed()
         if any(k.startswith("gn_") for k in keys):
             self.news.options_changed()
         if "steam_id" in keys or any(k.startswith(("party_", "rank_count_")) or k in ("rank_goals", "rank_far_goal", "rank_goal_mode") for k in keys):
@@ -916,6 +919,7 @@ class Live(QObject):
     milestones = Signal(object)       # the list of reached goals changed
     perfect = Signal(object)          # lost 100 %: the list changed
     paid = Signal(object)             # purchase history: something has changed
+    wishes = Signal(object)           # wishlist: prices, wishes or the rules have changed
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
@@ -948,7 +952,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect, "paid": self.paid,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect, "paid": self.paid, "wishes": self.wishes,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "invisible": self.invisible, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

@@ -589,6 +589,11 @@
 | `inventory_log_auto_prices` | off | そのとき価格も問い合わせる（アイテムごとに 1 回） (2.4.0) |
 | `inventory_log_items` | {} | このアイテムの保存 (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
+| `wp_scope` | `all` | ウィッシュリストとセール通知 – 知らせる対象: `all` = リストの全ゲーム / `own` = 希望価格を決めたゲームのみ (3.3.3) |
+| `wp_low` | `off` | ウィッシュリストとセール通知 – 全ゲーム：最安値のときも: `off` = いいえ / `match` = 並んだとき / `new` = 更新したときだけ (3.3.3) |
+| `wp_ends` | 0 | ウィッシュリストとセール通知 – セール終了の … 時間前に知らせる（0 = しない） [0–168] (3.3.3) |
+| `wp_desktop` | オン | ウィッシュリストとセール通知 – この PC に通知 (3.3.3) |
+| `wp_phone` | オン | ウィッシュリストとセール通知 – スマホに通知 (3.3.3) |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
@@ -781,6 +786,7 @@
 | `remote_friends` (3.2.1) | `all` | スマホにフレンドとの比較の表示を許可: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. フレンドの名前とプレイ時間がこの PC からスマホへ、必ず暗号化された回線で送られます。スマホには何も保存されません。 |
 | `remote_friend_achievements` (3.2.6) | `same` | スマホに実績の比較の表示を許可: `same` = 時間の比較と同じ / `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. フレンドの名前と実績がこの PC からスマホへ、必ず暗号化された回線で送られます。どちらも Steam が元々全員に公開しているもので、スマホには何も保存されません。 |
 | `remote_paid` (3.3.0) | `admin` | 支払った価格を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. 購入したものとその金額が、この PC からそれらのスマホへ暗号化された回線でのみ送られます。支払い情報は読み取らず、送信もしません。 |
+| `remote_wishes` (3.3.3) | `all` | ウィッシュリストを見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. リスト、価格、希望が、この PC からそれらのスマホへ暗号化された回線でのみ送られます。希望の変更には操作できるスマホが必要です。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -824,7 +830,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

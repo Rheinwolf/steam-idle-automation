@@ -1291,6 +1291,32 @@ cw_why_few	等到有 %1$s 張卡片。
 cw_why_stopped	已手動停止：在出現新卡片或你自己開始之前，這些遊戲休息。
 cw_checked	上次查看：%1$s
 cw_off	已關閉。可在電腦設定的集換式卡片中開啟。
+wp_sum	%1$s 個遊戲，%2$s 個特價中，%3$s 個符合
+wp_until	至 %1$s
+wp_today	今日：%1$s
+wp_low_ever	歷史最低價：%1$s
+wp_low_seen	自 %1$s 以來見到的最低價：%2$s
+wp_col_low	最低價
+wp_set	心願價
+wp_most	最高
+wp_cut	折扣達到此百分比起
+wp_at_low	達到最低價時
+wp_mute	從不提醒此遊戲
+wp_own_hint	滿足其中一項即可，0 表示不計。設定了心願的遊戲不再遵循適用於所有遊戲的規則。
+wp_clear	移除心願
+wp_silent	靜音
+wp_show_all	全部
+wp_show_sale	特價中
+wp_show_fits	符合
+wp_show_own	有心願
+wp_title	願望單和打折提醒
+wp_look	立即檢查
+wp_looking	正在載入願望單和價格 …
+wp_err_net	無法載入願望單（網路？）。
+wp_err_empty	願望單為空或已隱藏 – 請在 Steam › 個人資料 › 隱私 中公開，或輸入 Web API 金鑰。
+wp_err_noid	找不到 SteamID64 – 請在設定中指定。
+wp_checked	上次查看：%1$s
+wp_phone	清單透過加密連線來自你的電腦，手機不會儲存其中任何內容。絕不會購買任何東西。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

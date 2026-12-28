@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.3] – 2026-12-30
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_wish_prices.py`, `tests/test_qt_wish_prices.py`)
+
 ## [3.3.2] – 2026-12-29
 
 ### Opgelost – Gestopt blijft gestopt

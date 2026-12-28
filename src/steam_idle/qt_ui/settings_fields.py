@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -242,6 +242,14 @@ def waits(key: str) -> bool:
 # -- conditions --------------------------------------------------------------------------
 def _watch_starts(s: Settings) -> bool:
     return s.cw_on and s.cw_do == card_watch.START
+
+
+def _wishes_on(s: Settings) -> bool:
+    return s.wishlist_check_hours > 0
+
+
+def _wishes_all(s: Settings) -> bool:
+    return s.wp_scope == "all"
 
 
 def _after(s: Settings) -> bool:
@@ -747,6 +755,24 @@ GROUPS: tuple[Group, ...] = (
             choice("cal_week", _pairs("cal_week_", release_calendar.WEEK_STARTS)),
             switch("cal_desktop", "ev_desktop", needs=on("cal_on")),
             switch("cal_phone", "ev_phone", needs=on("cal_on")),
+        ), advanced=True),
+    )),
+    # v3.3.3
+    Group("wishes", "wish_title", "HEART", (
+        Section(items=(
+            number("wishlist_check_hours", 0, 168, label="wp_every"),
+            number("wishlist_min_discount", 0, 100, 5, label="wp_min", needs=_wishes_all),
+            number("wishlist_max_price", 0, 10_000, label="wp_max", digits=2, needs=_wishes_all),
+            choice("wp_low", _pairs("wp_low_", wish_prices.LOWS), hint="wp_low_hint", needs=_wishes_all),
+            Part("wishes", ("wish_check_now", "wish_open")),
+        ), hint="wp_hint"),
+        Section(items=(
+            choice("wp_scope", _pairs("wp_scope_", wish_prices.SCOPES), needs=_wishes_on),
+            number("wp_ends", *wish_prices.LIMITS["wp_ends"][1:], needs=_wishes_on),
+            Field("wishlist_country", TEXT, "price_country", hint="hint_price_country", check=lambda x: not x.strip() or _country(x),
+                  clean=lambda x: x.strip().upper()),
+            switch("wp_desktop", "ev_desktop", needs=_wishes_on),
+            switch("wp_phone", "ev_phone", needs=_wishes_on),
         ), advanced=True),
     )),
     # v3.2.4
@@ -1352,6 +1378,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_read_log", "ph_read_log"),
             choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
+            choice("remote_wishes", _pairs("ph_friends_", phones.FRIENDS), "ph_wishes", "ph_wishes_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
@@ -1838,7 +1865,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

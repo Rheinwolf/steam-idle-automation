@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Novo – Preços desejados para sua lista de desejos
+- **Diga quanto pode custar:** cada jogo da sua lista de desejos pode ter um preço próprio, um desconto mínimo ou “só no menor preço”. Quando isso acontece, você fica sabendo. Os outros jogos seguem suas regras gerais, e dá para silenciar jogos específicos.
+- **Está barato mesmo?** A lista mostra o menor preço ao lado do preço de hoje. Com sua própria chave gratuita do IsThereAnyDeal, é o menor preço que o Steam já teve; sem ela, o programa usa os preços que ele mesmo viu.
+- **Avisado uma vez, e a tempo:** uma mensagem no PC, no celular e, se quiser, no Discord e afins, uma única vez por oferta. Se quiser, também vem um lembrete algumas horas antes do fim. Até agora havia só uma linha no registro. O programa nunca compra nada.
+- **Também no Android e no iPhone:** a página “Lista de desejos e alerta de ofertas” na biblioteca mostra preços, menores preços e o fim das ofertas, com busca e filtros. Celulares que podem controlar o PC podem definir preços desejados ali. No PC você escolhe quais celulares veem a lista, e o celular não guarda nada.
+
 ## [3.3.1] – 2026-12-29
 
 ### Novo – Vigia de cartas

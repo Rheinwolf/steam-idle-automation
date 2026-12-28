@@ -589,6 +589,11 @@
 | `inventory_log_auto_prices` | off | तब कीमतें भी पूछें (हर वस्तु के लिए एक सवाल) (2.4.0) |
 | `inventory_log_items` | {} | इस वस्तु को रखें (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
+| `wp_scope` | `all` | विशलिस्ट और डील अलार्म – इनके बारे में बताएँ: `all` = सूची के सभी गेम / `own` = सिर्फ़ अपनी मनचाही कीमत वाले गेम (3.3.3) |
+| `wp_low` | `off` | विशलिस्ट और डील अलार्म – सभी गेम: सबसे कम कीमत पर भी: `off` = नहीं / `match` = जब वह छू ली जाए / `new` = सिर्फ़ जब उससे भी कम हो (3.3.3) |
+| `wp_ends` | 0 | विशलिस्ट और डील अलार्म – ऑफ़र खत्म होने से … घंटे पहले याद दिलाएँ (0 = नहीं) [0–168] (3.3.3) |
+| `wp_desktop` | चालू | विशलिस्ट और डील अलार्म – इस PC पर संदेश (3.3.3) |
+| `wp_phone` | चालू | विशलिस्ट और डील अलार्म – फ़ोन पर संदेश (3.3.3) |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (2.5.5) |
@@ -781,6 +786,7 @@
 | `remote_friends` (3.2.1) | `all` | फ़ोन दोस्तों से तुलना देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. तब आपके दोस्तों के नाम और घंटे इस PC से फ़ोन तक जाते हैं, हमेशा एन्क्रिप्टेड लाइन से। फ़ोन इनमें से कुछ भी नहीं सहेजता। |
 | `remote_friend_achievements` (3.2.6) | `same` | फ़ोन उपलब्धियों की तुलना देख सकते हैं: `same` = घंटों की तुलना जैसा / `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. तब आपके दोस्तों के नाम और उनकी उपलब्धियाँ इस PC से फ़ोन तक जाती हैं, हमेशा एन्क्रिप्टेड लाइन से। Steam दोनों को वैसे भी सबको दिखाता है, और फ़ोन इनमें से कुछ भी नहीं सहेजता। |
 | `remote_paid` (3.3.0) | `admin` | कौन से फ़ोन चुकाई गई कीमतें देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. आपने क्या खरीदा और कितने में, यह तब इस PC से उन फ़ोन तक सिर्फ़ एन्क्रिप्टेड लाइन से जाता है। भुगतान का डेटा न पढ़ा जाता है, न भेजा जाता है। |
+| `remote_wishes` (3.3.3) | `all` | कौन से फ़ोन विशलिस्ट देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. सूची, कीमतें और आपकी इच्छाएँ तब इस PC से उन फ़ोन तक सिर्फ़ एन्क्रिप्टेड लाइन से जाती हैं। इच्छा सिर्फ़ वही फ़ोन बदल सकता है जिसे नियंत्रण की अनुमति है। |
 | `remote_read_log` | चालू | “केवल देखना” वाले फ़ोन लॉग देख सकते हैं |
 | `remote_phone_note` | चालू | फ़ोन जुड़ने पर इस PC पर संदेश |
 | `remote_away_days` | 0 | इतने दिन न दिखे फ़ोन साइन ऑफ़ करें (0 = कभी नहीं) |
@@ -824,7 +830,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0), `cards` = कार्ड पहरेदार (3.3.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0), `cards` = कार्ड पहरेदार (3.3.1), `wish` = विशलिस्ट और डील अलार्म (3.3.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

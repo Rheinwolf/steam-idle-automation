@@ -1402,6 +1402,33 @@ final class CoreTests: XCTestCase {
         try await api.action("paid_look"); let busy = try await api.paid(PaidAsk()); XCTAssertTrue(busy.running)
     }
 
+    // v3.3.3: the wishlist and what a game may cost
+    func testTheWishlist() {
+        XCTAssertEqual(WishAsk(show: WishAsk.fits, words: " a&b ").query(offset: 50, limit: 9), "show=fits&q=a%26b&offset=50&limit=9")
+        let row: JSON = ["appid": 7, "name": "X", "price": 499, "text": "4,99€", "currency": "EUR", "lowest": 399, "low_kind": "ever", "why": "wish", "most": 500, "most_in": "EUR", "wish_low": true]
+        let p = WishPage(["at": 5, "error": "boom", "games": 3, "fits": 1, "total": 1, "items": [row] as [JSON]])
+        XCTAssertEqual(p.error, "net"); XCTAssertEqual(p.currency, "EUR"); XCTAssertEqual(p.games, 3)
+        XCTAssertEqual(p.items.first?.wish, Wish(most: 500, currency: "EUR", cut: 0, low: true)); XCTAssertEqual(p.items.first?.lowEver, true)
+        let body = Wish(most: 500, low: true).body(7); XCTAssertEqual(J.i(body["most"]), 500); XCTAssertTrue(J.b(body["low"])); XCTAssertTrue(Wish().isEmpty)
+        XCTAssertEqual(["9,99", " 9.99 ", "10", ",5", "", "9,5", "10000"].map(Wish.cents), [999, 999, 1000, 50, 0, 950, 1_000_000])
+        XCTAssertTrue(["x", ".", "-1", "1,234", "1.2.3", "10000,01"].allSatisfy { Wish.cents($0) == nil })
+        XCTAssertEqual(["", "50", "101", "-1", "x"].map(Wish.percent), [0, 50, nil, nil, nil])
+        XCTAssertTrue(WishPage([:]).items.isEmpty); XCTAssertEqual(Route(url: Route.wishes.url), .wishes); XCTAssertFalse(Me(["id": "a", "role": "admin"]).wishes)
+    }
+
+    func testTheWishlistOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.wishes, true); XCTAssertTrue(ping.canWishes && ping.can("wish_look") && ping.can("wish_set"))
+        let p = try await api.wishes(WishAsk())
+        XCTAssertEqual(p.total, p.items.count); XCTAssertEqual(p.games, p.total); XCTAssertFalse(p.running)
+        for (show, n) in [(WishAsk.sale, p.sale), (WishAsk.fits, p.fits), (WishAsk.own, p.own)] { let part = try await api.wishes(WishAsk(show: show)); XCTAssertEqual(part.total, n); XCTAssertGreaterThan(n, 0) }
+        let dear = try XCTUnwrap(p.items.first { $0.why.isEmpty && $0.wish.isEmpty && $0.cut == 0 })
+        try await api.action("wish_set", Wish(most: dear.price).body(dear.appid)); let more = try await api.wishes(WishAsk()); XCTAssertEqual(more.fits, p.fits + 1)
+        let found = try await api.wishes(WishAsk(words: dear.name.uppercased())); XCTAssertEqual(found.items.map(\.why), ["wish"])
+        try await api.action("wish_set", Wish().body(dear.appid)); let again = try await api.wishes(WishAsk()); XCTAssertEqual(again.own, p.own)
+        try await api.action("wish_look"); let busy = try await api.wishes(WishAsk()); XCTAssertTrue(busy.running)
+    }
+
     func testAchievementsOfTheDemo() async throws {
         let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
         XCTAssertEqual(me?.friendAch, true); XCTAssertTrue(ping.canFriendAch && ping.can("friend_ach_load"))

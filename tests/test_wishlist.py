@@ -68,20 +68,6 @@ class WishlistTests(unittest.TestCase):
         self.assertFalse(wl.is_deal(items[620], 0, 20))          # not discounted -> never a deal
         self.assertFalse(wl.is_deal(items[440], 50, 0))          # free-to-play, no price
 
-    def test_new_deals_reported_once_and_again_after_sale(self):
-        items = list(wl.parse_items(ITEMS).values())
-        fresh, rep = wl.new_deals(items, {}, 50, 0)
-        self.assertEqual([i.appid for i in fresh], [1091500, 10])  # biggest discount first
-        fresh2, rep2 = wl.new_deals(items, rep, 50, 0)
-        self.assertEqual(fresh2, [])
-        cheaper = wl.parse_items(ITEMS)
-        cheaper[10].final_cents = 300
-        fresh3, _ = wl.new_deals(list(cheaper.values()), rep2, 50, 0)
-        self.assertEqual([i.appid for i in fresh3], [10])          # new price -> reported again
-        cheaper[1091500].discount_pct = 0
-        _, rep4 = wl.new_deals(list(cheaper.values()), rep2, 50, 0)
-        self.assertNotIn(1091500, rep4)                            # sale over -> forgotten
-
     def test_fetch_and_batches(self):
         wish = {"response": {"items": [{"appid": a} for a in range(1, 61)]}}
         opener, calls = opener_for(wish)
@@ -94,16 +80,17 @@ class WishlistTests(unittest.TestCase):
         self.assertIn("country_code", calls[0].replace("%22", ""))
         self.assertIn(1091500, prices)
 
-    def test_alert_file_roundtrip_and_due(self):
+    def test_a_stop_ends_the_questions(self):
+        opener, calls = opener_for(ITEMS)
+        self.assertEqual(wl.fetch_prices(list(range(1, 200)), "DE", opener=opener, sleep=lambda s: None, stopped=lambda: len(calls) > 0) != {}, True)
+        self.assertEqual(len(calls), 1)
+
+    def test_what_was_reported_before_the_update(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / wl.ALERTS_FILE
             self.assertEqual(wl.load_alerts(p), {})
-            wl.save_alerts(p, {10: 409}, 1000.0)
+            p.write_text('{"last_check": 1, "reported": {"10": 409}}', encoding="utf-8")
             self.assertEqual(wl.load_alerts(p), {10: 409})
-            self.assertEqual(wl.load_last_check(p), 1000.0)
-        self.assertFalse(wl.is_due(0, 0))
-        self.assertTrue(wl.is_due(0, 6, now=6 * 3600))
-        self.assertFalse(wl.is_due(100, 6, now=200))
 
     def test_normalizers_and_country(self):
         self.assertEqual(wl.country_from_locale("de_DE"), "DE")

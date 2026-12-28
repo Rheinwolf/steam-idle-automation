@@ -589,6 +589,11 @@
 | `inventory_log_auto_prices` | off | 그때 가격도 물어보기(아이템당 질문 1번) (2.4.0) |
 | `inventory_log_items` | {} | 이 아이템 보관 (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
+| `wp_scope` | `all` | 찜 목록 및 할인 알림 – 알림 대상: `all` = 찜 목록의 모든 게임 / `own` = 희망 가격을 정한 게임만 (3.3.3) |
+| `wp_low` | `off` | 찜 목록 및 할인 알림 – 모든 게임: 최저가일 때도: `off` = 아니요 / `match` = 도달했을 때 / `new` = 더 낮아졌을 때만 (3.3.3) |
+| `wp_ends` | 0 | 찜 목록 및 할인 알림 – 할인 종료 …시간 전에 알림(0 = 안 함) [0–168] (3.3.3) |
+| `wp_desktop` | 켜짐 | 찜 목록 및 할인 알림 – 이 PC에 메시지 표시 (3.3.3) |
+| `wp_phone` | 켜짐 | 찜 목록 및 할인 알림 – 휴대폰에 메시지 표시 (3.3.3) |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
@@ -781,6 +786,7 @@
 | `remote_friends` (3.2.1) | `all` | 휴대폰에서 친구와의 비교 보기 허용: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 그러면 친구의 이름과 시간이 이 PC에서 휴대폰으로 항상 암호화된 회선을 통해 전송됩니다. 휴대폰에는 아무것도 저장되지 않습니다. |
 | `remote_friend_achievements` (3.2.6) | `same` | 휴대폰에서 도전 과제 비교 보기 허용: `same` = 시간 비교와 동일 / `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 그러면 친구의 이름과 도전 과제가 이 PC에서 휴대폰으로 항상 암호화된 회선을 통해 전송됩니다. 둘 다 Steam이 어차피 모두에게 공개하는 내용이며, 휴대폰에는 아무것도 저장되지 않습니다. |
 | `remote_paid` (3.3.0) | `admin` | 지불한 가격을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 무엇을 얼마에 샀는지가 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 결제 정보는 읽거나 보내지 않습니다. |
+| `remote_wishes` (3.3.3) | `all` | 찜 목록을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 목록, 가격, 희망이 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 희망은 제어할 수 있는 휴대폰만 바꿀 수 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -824,7 +830,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

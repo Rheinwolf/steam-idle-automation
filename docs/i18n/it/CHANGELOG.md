@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Novità – Prezzi desiderati per la tua lista dei desideri
+- **Di' quanto può costare:** ogni gioco della lista dei desideri può avere un prezzo suo, uno sconto minimo o «solo al prezzo più basso». Quando succede, lo vieni a sapere. Gli altri giochi seguono le regole generali, e puoi silenziare singoli giochi.
+- **È davvero conveniente?** L'elenco mostra il prezzo più basso accanto a quello di oggi. Con la tua chiave gratuita di IsThereAnyDeal è il prezzo più basso mai visto su Steam; senza, il programma usa i prezzi che ha visto da solo.
+- **Avvisato una volta, e in tempo:** un messaggio sul PC, sul telefono e, se vuoi, su Discord e simili, una sola volta per offerta. Se vuoi, arriva anche un promemoria qualche ora prima della fine. Finora c'era solo una riga nel registro. Il programma non compra mai nulla.
+- **Anche su Android e iPhone:** la pagina «Lista dei desideri e allarme offerte» nella libreria mostra prezzi, prezzi più bassi e fine delle offerte, con ricerca e filtri. I telefoni che possono controllare il PC possono impostare lì i prezzi desiderati. Sul PC scegli quali telefoni vedono l'elenco, e il telefono non conserva nulla.
+
 ## [3.3.1] – 2026-12-29
 
 ### Novità – Controllo carte

@@ -162,6 +162,7 @@ class Switch(accounts.Base):
         e.stop_tools = {"inventory": (lambda: stopped.append(1), lambda: busy[0]), "dice": (lambda: stopped.append("no"), lambda: True)}
         e.perfect.other_account = mock.Mock()
         e.paid.other_account = mock.Mock()
+        e.wishes.other_account = mock.Mock()
         e.switch_account(accounts.B, lists_only=True)
         for _ in range(5):
             e.step()

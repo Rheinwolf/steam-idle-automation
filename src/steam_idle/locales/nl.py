@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Verwijderen in Steam …",
     "storage_open_btn": "Map openen",
     "wish_title": "Verlanglijst en aanbiedingsalarm",
-    "wish_hint": "Je Steam-verlanglijst met de prijzen van vandaag. De app meldt een game één keer als de korting jouw percentage haalt of de aanbiedingsprijs tot je grens zakt (0 = die regel negeren). Met een controle-interval kijkt de app zelf en schrijft nieuwe aanbiedingen in het logboek. Je verlanglijst moet openbaar zijn, of er moet een Web API-sleutel ingevuld zijn. Dubbelklik opent de winkelpagina.",
     "wish_every": "Controleren elke",
     "wish_hours_off": "u (0 = uit)",
     "wish_min_discount": "vanaf korting %",

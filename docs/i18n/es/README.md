@@ -528,6 +528,7 @@ steam-idle serve playtime
 | 3.3.0 | Precios pagados | ✅ |
 | 3.3.1 | Vigilancia de cromos | ✅ |
 | 3.3.2 | Correcciones para la vigilancia de cromos, la parada y el cambio de cuenta | ✅ |
+| 3.3.3 | Precios deseados para tu lista de deseados | ✅ |
 
 ## Comunidad
 

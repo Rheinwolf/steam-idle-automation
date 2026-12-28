@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Wunschpreise für deine Wunschliste (3.3.3)
+
+- **Auch auf Android und iPhone:** Die Seite „Wunschliste und Angebots-Alarm“ in der Bibliothek zeigt Preise, Tiefstpreise und das Ende der Angebote, mit Suche und Filtern. Handys, die den PC steuern dürfen, können dort Wunschpreise setzen. Am PC wählst du, welche Handys die Liste sehen, und das Handy speichert nichts.
+- Die Liste, ihre Preise und deine Wünsche gehen dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Einen Wunsch ändern darf nur ein Handy, das steuern darf.
+
 ## Fehlende Karten kaufen (3.2.7)
 
 - **Auch auf Android und iPhone:** „Fehlende Karten kaufen“ in der Statistik und auf der Seite der Sammelkarten. Gerechnet wird am PC, das Handy öffnet Steams Seite in seinem Browser. Dort musst du angemeldet sein.

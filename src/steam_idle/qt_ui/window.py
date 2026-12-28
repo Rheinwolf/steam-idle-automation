@@ -421,7 +421,6 @@ class MainWindow(FluentWindow):
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
         self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
-        self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
         self.live.free_login.connect(self._login_renewed)
@@ -697,7 +696,6 @@ class MainWindow(FluentWindow):
         elif news.done:
             tell(self, news.text, error=not news.good, title=self.t("acc_title"))
         if news.changed:
-            self.last_wishlist = None
             self.overview.reread()
             for name, again in (("free", "sync"), ("media", "forget"), ("inventory", "forget")):
                 page = self.pages.made(name)
@@ -711,8 +709,6 @@ class MainWindow(FluentWindow):
             self.overview.refresh()
 
     def _wishlist_checked(self, res) -> None:
-        if not res.error:
-            self.last_wishlist = res
         for deal in res.deals[:3]:
             tell(self, self.t("wish_deal", name=deal.display_name, pct=deal.discount_pct, price=deal.price_text,
                               was=deal.original_text or "–"), title=self.t("wish_title"))

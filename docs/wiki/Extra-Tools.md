@@ -86,6 +86,13 @@ Works out how many of each card you still need up to the badge level you chose, 
 ## 💖 Wishlist and deal alarm (0.7.5)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 
+### Wish prices for your wishlist (3.3.3)
+
+- **Name your price:** every game on your wishlist can get a price of its own, a minimum discount or “only at its lowest price”. When that is met, you hear about it. All other games follow your general rules, and single games can be silenced.
+- **Is it really cheap?** The list shows the lowest price next to today's price. With your own free IsThereAnyDeal key it is the lowest price Steam ever asked; without one the program uses the prices it has seen itself.
+- **Told once, and in time:** a message on the PC, on the phone and, if you like, on Discord and the like, each offer once. If you want, you also get a reminder some hours before an offer ends. Until now there was only a line in the log. The program never buys anything.
+- **On Android and iPhone, too:** the page “Wishlist and deal alarm” in the library shows prices, lowest prices and when an offer ends, with search and filters. Phones that may control the PC can set wish prices there. On the PC you choose which phones see the list, and the phone keeps nothing.
+
 ## 📅 Release calendar (2.8.1)
 Shows when the games on your Steam wishlist come out and tells you before it happens. Steam names an exact day for some games and only a month, a quarter or a year for others; those stand below the month, because the calendar never invents a day. No sign-in is needed, but the wishlist must be public or a Web API key entered.
 

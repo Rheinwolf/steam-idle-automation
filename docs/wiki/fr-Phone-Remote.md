@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Prix souhaités pour votre liste de souhaits (3.3.3)
+
+- **Aussi sur Android et iPhone :** la page « Liste de souhaits et alerte bonnes affaires » dans la bibliothèque montre les prix, les prix les plus bas et la fin des offres, avec recherche et filtres. Les téléphones autorisés à piloter le PC peuvent y fixer des prix souhaités. Vous choisissez sur le PC quels téléphones voient la liste, et le téléphone ne garde rien.
+- La liste, ses prix et vos souhaits vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Pour changer un souhait, le téléphone doit pouvoir commander.
+
 ## Acheter les cartes manquantes (3.2.7)
 
 - **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.

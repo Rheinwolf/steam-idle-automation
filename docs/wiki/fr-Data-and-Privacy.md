@@ -31,6 +31,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Combien de succès vos amis ont dans leurs jeux, tels que Steam les montre à tout le monde. Les noms de vos amis et leurs succès vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien. |
 | `purchases.json` (3.3.0) | Vos achats Steam : jour, nom, prix et numéro de la transaction, et le jeu que vous avez choisi pour un nom. Aucune donnée de paiement. Cela reste sur ce PC. |
 | `card_watch.json` (3.3.1) | Pour chaque compte Steam : la dernière vérification des cartes, les jeux qui en avaient encore et ceux que vous avez arrêtés à la main. Cela reste sur ce PC. |
+| `wish_prices.json` (3.3.3) | Pour chaque compte Steam : vos prix souhaités, les prix les plus bas des jeux de votre liste et les offres déjà annoncées. Cela reste sur ce PC. |
 | `friend_status.json` (3.2.9) | Votre statut Steam d'avant la session, pour chaque compte Steam, afin qu'il revienne même après un plantage. Il reste sur ce PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Vos badges, leurs cartes et le prix des cartes manquantes sur le marché. |
 | `game_news` / `steam_cache.db` (3.2.4) | titres et premiers mots des derniers articles sur vos jeux. Une fois vidé, il se remplit tout seul ; les marques de lecture et les étoiles restent. |

@@ -1291,6 +1291,32 @@ cw_why_few	Wacht tot er %1$s kaarten openstaan.
 cw_why_stopped	Met de hand gestopt: deze games rusten tot er meer kaarten komen of je zelf start.
 cw_checked	Laatst gekeken: %1$s
 cw_off	Uit. Je zet hem aan in de instellingen van de pc, bij Ruilkaarten.
+wp_sum	%1$s games, %2$s in de aanbieding, %3$s passen
+wp_until	tot %1$s
+wp_today	Vandaag: %1$s
+wp_low_ever	Laagste prijs ooit: %1$s
+wp_low_seen	Laagste prijs gezien sinds %1$s: %2$s
+wp_col_low	Laagste
+wp_set	Wensprijs
+wp_most	Hoogstens
+wp_cut	Vanaf deze korting in %%
+wp_at_low	Op de laagste prijs
+wp_mute	Nooit iets over deze game melden
+wp_own_hint	Eén ervan is genoeg, 0 telt niet mee. Een game met een eigen wens volgt de regels voor alle games niet meer.
+wp_clear	Wens verwijderen
+wp_silent	stil
+wp_show_all	Alle
+wp_show_sale	Aanbieding
+wp_show_fits	Past
+wp_show_own	Met wens
+wp_title	Verlanglijst en aanbiedingsalarm
+wp_look	Nu controleren
+wp_looking	verlanglijst en prijzen laden …
+wp_err_net	Verlanglijst kon niet worden geladen (netwerk?).
+wp_err_empty	Verlanglijst is leeg of privé – maak hem openbaar in Steam › Profiel › Privacy, of vul een Web API-sleutel in.
+wp_err_noid	Geen SteamID64 gevonden – vul hem in bij Instellingen.
+wp_checked	Laatst gekeken: %1$s
+wp_phone	De lijst komt van je pc via de versleutelde verbinding en de telefoon bewaart er niets van. Er wordt nooit iets gekocht.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -4,6 +4,8 @@ import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
+import io.github.rheinwolf.steamidle.remote.core.Wish
+import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.BuyBasket
 import io.github.rheinwolf.steamidle.remote.core.BuyList
@@ -114,6 +116,7 @@ class PcTest {
         assertEquals(r.year - 1, a.review(r.year - 1).year)
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
+        refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -144,6 +147,19 @@ class PcTest {
         var p = a.paid(PaidAsk()); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.paid(PaidAsk()) } }
         assertEquals(5, p.total); assertEquals(4947L, p.spent); assertEquals(4, p.games); assertEquals("Hades", p.items[0].name)
         assertEquals(listOf("Goat Bundle"), a.paid(PaidAsk(PaidAsk.UNKNOWN)).items.map { it.name }); assertEquals(1800L, p.items.filter { it.guess }.sumOf { it.cents })
+        a.manage("leave")
+    }
+
+    /** v3.3.3: a made-up wishlist, watched by the program of the PC. */
+    @Test fun theWishlist() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("wishes") && a.status().me?.wishes == true); a.action("wish_look")
+        var p = a.wishes(WishAsk()); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.wishes(WishAsk()) } }
+        assertEquals(4, p.games); assertEquals(2, p.sale); assertEquals(1, p.fits); val r = p.items.first { it.name == "Celeste" }; assertEquals("", r.why)
+        a.action("wish_set", Wish(2000, "EUR", 0, true).body(r.appid)); p = a.wishes(WishAsk(WishAsk.OWN))
+        assertEquals(listOf(Wish(2000, "EUR", 0, true)), p.items.map { it.wish }); assertEquals("wish", p.items[0].why); assertEquals(2, p.fits)
+        refuses<Refused> { a.action("wish_set", Wish(1).body(1)) }
+        a.action("wish_set", Wish().body(r.appid)); assertEquals(0, a.wishes(WishAsk()).own)
         a.manage("leave")
     }
 

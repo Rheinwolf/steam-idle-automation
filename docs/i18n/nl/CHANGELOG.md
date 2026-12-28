@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Nieuw – Wensprijzen voor je verlanglijst
+- **Zeg wat het mag kosten:** elk spel op je verlanglijst kan een eigen prijs krijgen, een minimale korting of “alleen voor de laagste prijs”. Is dat bereikt, dan hoor je het. Alle andere spellen volgen je algemene regels, en losse spellen kun je dempen.
+- **Is het echt goedkoop?** De lijst toont de laagste prijs naast die van vandaag. Met je eigen gratis IsThereAnyDeal-sleutel is dat de laagste prijs die Steam ooit vroeg; zonder gebruikt het programma de prijzen die het zelf heeft gezien.
+- **Eén keer gemeld, en op tijd:** een melding op de pc, op de telefoon en desgewenst op Discord en dergelijke, elke aanbieding één keer. Als je wilt, krijg je ook een herinnering een paar uur voor het einde. Tot nu toe was er alleen een regel in het logboek. Het programma koopt nooit iets.
+- **Ook op Android en iPhone:** de pagina “Verlanglijst en aanbiedingsalarm” in de bibliotheek toont prijzen, laagste prijzen en het einde van aanbiedingen, met zoeken en filters. Telefoons die de pc mogen bedienen, kunnen daar wensprijzen instellen. Op de pc kies je welke telefoons de lijst zien, en de telefoon bewaart niets.
+
 ## [3.3.1] – 2026-12-29
 
 ### Nieuw – Kaartenwacht

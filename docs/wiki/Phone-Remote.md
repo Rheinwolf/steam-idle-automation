@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Wish prices for your wishlist (3.3.3)
+
+- **On Android and iPhone, too:** the page “Wishlist and deal alarm” in the library shows prices, lowest prices and when an offer ends, with search and filters. Phones that may control the PC can set wish prices there. On the PC you choose which phones see the list, and the phone keeps nothing.
+- The list, its prices and your wishes then go from this PC to those phones, only over the encrypted line. Changing a wish needs a phone that may control.
+
 ## Buy missing cards (3.2.7)
 
 - **On Android and iPhone, too:** “Buy missing cards” in the statistics and on the page of the trading cards. The PC does the sums, the phone opens Steam's page in its browser, where you have to be signed in.

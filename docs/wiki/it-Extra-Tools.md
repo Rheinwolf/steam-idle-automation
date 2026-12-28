@@ -86,6 +86,13 @@ Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto
 ## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 
+### Prezzi desiderati per la tua lista dei desideri (3.3.3)
+
+- **Di' quanto può costare:** ogni gioco della lista dei desideri può avere un prezzo suo, uno sconto minimo o «solo al prezzo più basso». Quando succede, lo vieni a sapere. Gli altri giochi seguono le regole generali, e puoi silenziare singoli giochi.
+- **È davvero conveniente?** L'elenco mostra il prezzo più basso accanto a quello di oggi. Con la tua chiave gratuita di IsThereAnyDeal è il prezzo più basso mai visto su Steam; senza, il programma usa i prezzi che ha visto da solo.
+- **Avvisato una volta, e in tempo:** un messaggio sul PC, sul telefono e, se vuoi, su Discord e simili, una sola volta per offerta. Se vuoi, arriva anche un promemoria qualche ora prima della fine. Finora c'era solo una riga nel registro. Il programma non compra mai nulla.
+- **Anche su Android e iPhone:** la pagina «Lista dei desideri e allarme offerte» nella libreria mostra prezzi, prezzi più bassi e fine delle offerte, con ricerca e filtri. I telefoni che possono controllare il PC possono impostare lì i prezzi desiderati. Sul PC scegli quali telefoni vedono l'elenco, e il telefono non conserva nulla.
+
 ## 📅 Calendario delle uscite (2.8.1)
 Mostra quando escono i giochi della tua lista dei desideri di Steam e ti avvisa prima. Per alcuni giochi Steam indica il giorno esatto, per altri solo il mese, il trimestre o l'anno; questi stanno sotto il mese, perché il calendario non inventa mai un giorno. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
 

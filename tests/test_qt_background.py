@@ -266,6 +266,7 @@ class WindowTest(unittest.TestCase):
                 (updates, "tell", lambda _w, text, **_k: self.said.append(text)),
                 (version_back, "in_background", at_once),
                 (version_back, "tell", lambda _w, text, **_k: self.said.append(text)),
+                (changelog, "keep_in_background", lambda *_a: None),      # a thread with a download: Python may tidy up windows in it
                 (updater, "fetch_releases", lambda: [])):
             mock.patch.object(target, name, value).start()
         self.addCleanup(mock.patch.stopall)

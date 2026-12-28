@@ -1291,6 +1291,32 @@ cw_why_few	카드가 %1$s장이 될 때까지 기다립니다.
 cw_why_stopped	직접 멈춤: 카드가 더 생기거나 직접 시작할 때까지 이 게임들은 쉽니다.
 cw_checked	마지막 확인: %1$s
 cw_off	꺼져 있습니다. PC 설정의 트레이딩 카드에서 켤 수 있습니다.
+wp_sum	게임 %1$s개, 할인 중 %2$s개, 조건 일치 %3$s개
+wp_until	%1$s까지
+wp_today	오늘: %1$s
+wp_low_ever	역대 최저가: %1$s
+wp_low_seen	%1$s 이후 본 최저가: %2$s
+wp_col_low	최저가
+wp_set	희망 가격
+wp_most	최대
+wp_cut	이 할인율(%%)부터
+wp_at_low	최저가일 때
+wp_mute	이 게임은 알리지 않기
+wp_own_hint	하나만 맞으면 됩니다. 0은 적용 안 함입니다. 희망을 따로 정한 게임에는 모든 게임용 규칙이 적용되지 않습니다.
+wp_clear	희망 삭제
+wp_silent	무음
+wp_show_all	전체
+wp_show_sale	할인 중
+wp_show_fits	조건 일치
+wp_show_own	희망 있음
+wp_title	찜 목록 및 할인 알림
+wp_look	지금 확인
+wp_looking	찜 목록과 가격 불러오는 중 …
+wp_err_net	찜 목록을 불러올 수 없습니다 (네트워크?).
+wp_err_empty	찜 목록이 비어 있거나 비공개입니다 – Steam › 프로필 › 개인정보에서 공개로 설정하거나 Web API 키를 입력하세요.
+wp_err_noid	SteamID64를 찾지 못했습니다 – 설정에서 입력하세요.
+wp_checked	마지막 확인: %1$s
+wp_phone	목록은 암호화된 연결을 통해 PC에서 오며 휴대폰에는 아무것도 저장되지 않습니다. 구매는 절대 이루어지지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

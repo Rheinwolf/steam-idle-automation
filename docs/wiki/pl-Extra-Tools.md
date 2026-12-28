@@ -86,6 +86,13 @@ Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwi
 ## 💖 Lista życzeń i alarm promocji (0.7.5)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 
+### Ceny życzeń dla twojej listy życzeń (3.3.3)
+
+- **Powiedz, ile może kosztować:** każda gra z listy życzeń może mieć własną cenę, minimalną zniżkę albo „tylko w najniższej cenie”. Gdy warunek jest spełniony, dowiadujesz się o tym. Pozostałe gry podlegają ogólnym regułom, a pojedyncze gry można wyciszyć.
+- **Czy to naprawdę tanio?** Lista pokazuje najniższą cenę obok dzisiejszej. Z własnym darmowym kluczem IsThereAnyDeal jest to najniższa cena, jaka kiedykolwiek była na Steam; bez niego program korzysta z cen, które sam widział.
+- **Raz i na czas:** wiadomość na PC, na telefonie i, jeśli chcesz, na Discordzie i podobnych, każda oferta tylko raz. Na życzenie przychodzi też przypomnienie kilka godzin przed końcem oferty. Dotąd była tylko linia w dzienniku. Program nigdy niczego nie kupuje.
+- **Także na Androidzie i iPhonie:** strona „Lista życzeń i alarm promocji” w bibliotece pokazuje ceny, najniższe ceny i koniec ofert, z wyszukiwaniem i filtrami. Telefony, które mogą sterować PC, mogą tam ustawiać ceny życzeń. Na PC wybierasz, które telefony widzą listę, a telefon niczego nie zapisuje.
+
 ## 📅 Kalendarz premier (2.8.1)
 Pokazuje, kiedy wychodzą gry z twojej listy życzeń Steam, i uprzedza cię o tym. Dla niektórych gier Steam podaje dokładny dzień, dla innych tylko miesiąc, kwartał lub rok; te stoją pod miesiącem, bo kalendarz nigdy nie wymyśla dnia. Logowanie nie jest potrzebne, ale lista musi być publiczna albo trzeba podać klucz Web API.
 

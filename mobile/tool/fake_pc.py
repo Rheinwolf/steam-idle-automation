@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_review, remote_wishes, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -129,6 +129,9 @@ class FakeBridge:
         self.paid = paid_desk.PaidDesk(lambda: account, lambda: lambda key, **_: key, games=self._owned, live=self._owned, log=self.feed.append,  # v3.3.0
                                        post=lambda fn: fn(), changed=lambda: None, history=lambda _s, _known, _stop: (self._bought(), True), prices=lambda _s, _a: {},
                                        login=lambda _s: ME, owner=lambda _s: ME)
+        self.wishlist = Settings(language="en", steam_id=ME, wishlist_check_hours=6, wishlist_country="DE")
+        self.wishes = wish_desk.WishDesk(lambda: self.wishlist, lambda: Translator("en"), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, found=lambda _r: None,  # v3.3.3
+                                         desktop=lambda *_: None, phone=lambda *_: None, out=lambda *_: None)
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -477,6 +480,16 @@ class FakeBridge:
     def remote_paid(self, ask: dict) -> dict:
         return remote_paid.answer(self.paid, ask)
 
+    @staticmethod
+    def wished(*_a, **_k) -> list:
+        """v3.3.3: a made-up wishlist with made-up prices."""
+        end = int(time.time()) + 3 * 86_400
+        return [wishlist.WishItem(504230, "Celeste", 1999, 1999, 0, "19,99€", "19,99€"), wishlist.WishItem(646570, "Slay the Spire", 837, 2499, 66, "8,37€", "24,99€", discount_end=end),
+                wishlist.WishItem(413150, "Stardew Valley", 1119, 1399, 20, "11,19€", "13,99€", discount_end=end), wishlist.WishItem(1030300, "Hollow Knight: Silksong", 1950, 1950, 0, "19,50€", "19,50€")]
+
+    def remote_wishes(self, ask: dict) -> dict:
+        return remote_wishes.answer(self.wishes, ask)
+
     def remote_buy(self) -> card_buy.Desk:
         return self.buy
 
@@ -486,6 +499,8 @@ class FakeBridge:
             return remote_friends.action(self.friends, action, body, True, lambda key, /, **_: key)
         if action == "paid_look":
             return {"ok": self.paid.start()}
+        if action.startswith("wish_"):
+            return self.wishes.action(action, body)
         if action.startswith("friend_ach_"):
             return remote_friends.action(self.friend_ach, action, body, True, lambda key, /, **_: key, "friend_ach_")
         if action == "achievements_start" and body.get("confirm") is not True:
@@ -655,6 +670,7 @@ def main() -> None:
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
     set_data_dir(Path(bridge.folder.name))                         # the news are kept there, never in a real folder
     bridge.news = bridge._news_desk()
+    wishlist.fetch_wishlist, wishlist.fetch_prices = bridge.wished, lambda *_a, **_k: {i.appid: i for i in bridge.wished()}
     from steam_idle import chat_options
     from steam_idle import phones as phones_module
     from steam_idle.phones import Phones

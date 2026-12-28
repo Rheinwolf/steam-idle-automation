@@ -23,6 +23,7 @@ class Engine(headless.Engine):
         self._family_reader, self._family_force = None, False
         self.t = lambda key, **_kw: key
         self.paid = mock.Mock()
+        self.wishes = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

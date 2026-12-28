@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -82,6 +82,7 @@ final class Demo: @unchecked Sendable {
         case "friends": return friends(q)
         case "friend_ach": return friendAch(q)
         case "paid": return paid(q)
+        case "wishes": return wishes(q)
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
@@ -210,7 +211,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -522,6 +523,54 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the wishlist (v3.3.3): invented games at invented prices
+    private var wishAt: Date? // "Check now" was tapped; the invented look takes three seconds
+    private var wishBook = [900000102: Wish(most: 1500, currency: "EUR"), 900000103: Wish(cut: 50), 900000105: Wish(mute: true)]
+    private lazy var wished: [JSON] = {
+        // price, normal price, lowest ever, days until the sale ends
+        let games: [(String, Int, Int, Int, Int)] = [("Moonlit Harbor", 499, 1999, 499, 3), ("Copper Skies", 1499, 2999, 1199, 6), ("Rook & Raven", 2499, 2499, 1249, 0),
+                                                    ("Tiny Volcano", 899, 999, 599, 1), ("Paper Lanterns", 1299, 1299, 649, 0), ("Orbit Bakery", 3999, 3999, 0, 0)]
+        func euro(_ cents: Int) -> String { String(format: "%d,%02d€", cents / 100, cents % 100) }
+        return games.enumerated().map { i, g in
+            var j: JSON = ["appid": 900000101 + i, "name": g.0, "price": g.1, "text": euro(g.1), "was": g.1 < g.2 ? euro(g.2) : "", "cut": 100 - g.1 * 100 / g.2, "free": false]
+            j["until"] = g.4 > 0 ? began + g.4 * 86_400 : 0; j["currency"] = "EUR"; j["lowest"] = g.3; j["low_kind"] = g.3 > 0 ? "ever" : ""
+            j["low_at"] = g.3 > 0 ? began - (40 + i * 60) * 86_400 : 0; j["low_since"] = 0
+            return j
+        }
+    }()
+
+    private func wishWhy(_ j: JSON, _ w: Wish) -> String {
+        let price = J.i(j["price"]), cut = J.i(j["cut"])
+        if w.mute { return "" }
+        if w.isEmpty { return cut >= 50 ? "rule" : "" }
+        if w.most > 0, price <= w.most { return "wish" }
+        if w.cut > 0, w.cut <= cut { return "cut" }
+        return w.low && cut > 0 && price <= J.i(j["lowest"]) ? "low" : ""
+    }
+
+    private func wishes(_ q: (String) -> String) -> JSON {
+        let all: [JSON] = wished.map { row in
+            let w = wishBook[J.i(row["appid"])] ?? Wish()
+            var j = row
+            j["why"] = wishWhy(row, w); j["most"] = w.most; j["most_in"] = w.currency; j["wish_cut"] = w.cut; j["wish_low"] = w.low; j["mute"] = w.mute
+            return j
+        }
+        let sale = all.filter { J.i($0["cut"]) > 0 }, fits = all.filter { !J.s($0["why"]).isEmpty }, own = all.filter { wishBook[J.i($0["appid"])]?.isEmpty == false }
+        var shown = all
+        switch q("show") {
+        case WishAsk.sale: shown = sale
+        case WishAsk.fits: shown = fits
+        case WishAsk.own: shown = own
+        default: break
+        }
+        if !q("q").isEmpty { shown = shown.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), now = Date()
+        var out: JSON = ["ok": true, "at": Int((wishAt ?? now.addingTimeInterval(-1800)).timeIntervalSince1970), "running": wishAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": "", "now": Int(now.timeIntervalSince1970)]
+        out["currency"] = "EUR"; out["games"] = all.count; out["sale"] = sale.count; out["fits"] = fits.count; out["own"] = own.count
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(shown[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -822,6 +871,11 @@ final class Demo: @unchecked Sendable {
         case "friend_ach_load": friendAchAt = Date()
         case "friend_ach_stop": friendAchAt = nil
         case "paid_look": paidAt = Date()
+        case "wish_look": wishAt = Date()
+        case "wish_set":
+            let appid = J.i(body["appid"])
+            guard wished.contains(where: { J.i($0["appid"]) == appid }) else { throw ApiError.server(code: 400, text: "unknown game") }
+            wishBook[appid] = Wish(most: J.i(body["most"]), currency: "EUR", cut: J.i(body["cut"]), low: J.b(body["low"]), mute: J.b(body["mute"]))
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":

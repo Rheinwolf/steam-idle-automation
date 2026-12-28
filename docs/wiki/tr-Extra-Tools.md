@@ -86,6 +86,13 @@ Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesapl
 ## 💖 İstek listesi ve indirim alarmı (0.7.5)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 
+### İstek listen için istek fiyatları (3.3.3)
+
+- **Ne kadara olsun, sen söyle:** İstek listendeki her oyunun kendi fiyatı, en az indirimi ya da “yalnızca en düşük fiyatında” koşulu olabilir. Koşul sağlanınca haberin olur. Diğer oyunlar genel kurallarına uyar, tek tek oyunları da susturabilirsin.
+- **Gerçekten ucuz mu?** Liste bugünkü fiyatın yanında en düşük fiyatı gösterir. Kendi ücretsiz IsThereAnyDeal anahtarınla bu, Steam'de görülmüş en düşük fiyattır; anahtar yoksa program kendi gördüğü fiyatları kullanır.
+- **Bir kez ve zamanında:** PC'de, telefonda ve istersen Discord gibi yerlerde bir mesaj, her fırsat için yalnızca bir kez. İstersen fırsat bitmeden birkaç saat önce de hatırlatır. Şimdiye kadar yalnızca günlükte bir satır vardı. Program asla bir şey satın almaz.
+- **Android ve iPhone'da da:** Kütüphanedeki “İstek listesi ve indirim alarmı” sayfası fiyatları, en düşük fiyatları ve fırsatların bitişini arama ve filtrelerle gösterir. PC'yi yönetebilen telefonlar orada istek fiyatı belirleyebilir. Listeyi hangi telefonların göreceğini PC'de seçersin ve telefon hiçbir şey saklamaz.
+
 ## 📅 Çıkış takvimi (2.8.1)
 Steam istek listenizdeki oyunların ne zaman çıkacağını gösterir ve önceden haber verir. Steam bazı oyunlar için kesin günü, bazıları için yalnızca ayı, çeyreği ya da yılı belirtir; bunlar ayın altında durur, çünkü takvim asla gün uydurmaz. Oturum açmak gerekmez, ancak liste herkese açık olmalı ya da bir Web API anahtarı girilmelidir.
 

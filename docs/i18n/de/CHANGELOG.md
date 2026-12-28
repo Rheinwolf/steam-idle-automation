@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Neu – Wunschpreise für deine Wunschliste
+- **Sag, was es kosten darf:** Jedes Spiel auf deiner Wunschliste kann seinen eigenen Preis bekommen, einen Mindestrabatt oder „nur beim Tiefstpreis“. Ist das erfüllt, hörst du davon. Alle anderen Spiele folgen deinen allgemeinen Regeln, und einzelne Spiele kannst du stumm schalten.
+- **Ist das wirklich billig?** Die Liste zeigt neben dem heutigen Preis den Tiefstpreis. Mit deinem eigenen kostenlosen IsThereAnyDeal-Schlüssel ist das der niedrigste Preis, den es bei Steam je gab; ohne nimmt das Programm die Preise, die es selbst gesehen hat.
+- **Einmal gesagt, und rechtzeitig:** eine Meldung am PC, am Handy und auf Wunsch bei Discord und Co., jedes Angebot nur einmal. Wenn du magst, erinnert dich das Programm auch ein paar Stunden, bevor ein Angebot endet. Bisher gab es nur eine Zeile im Protokoll. Gekauft wird nie etwas.
+- **Auch auf Android und iPhone:** Die Seite „Wunschliste und Angebots-Alarm“ in der Bibliothek zeigt Preise, Tiefstpreise und das Ende der Angebote, mit Suche und Filtern. Handys, die den PC steuern dürfen, können dort Wunschpreise setzen. Am PC wählst du, welche Handys die Liste sehen, und das Handy speichert nichts.
+
 ## [3.3.1] – 2026-12-29
 
 ### Neu – Kartenwächter
