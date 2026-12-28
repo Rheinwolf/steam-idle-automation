@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.1.7] – 2026-12-28
+
+### Yeni – Oynama süresi kendi sayfasında bloklardan kurulur
+- **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
+- **Gerçek görünen rastgele saatler:** her oyun, seçtiğiniz iki sayı arasında kendi hedefini alır, 1 dakikadan 1 milyon saate kadar. Zarı, gerçek oynama sürelerinden öğrenmiş küçük bir sinir ağı atar: çoğu oyun alt sınıra yakın kalır, birkaçı favori olur. Ayrıca 4.623 oyunun olağan oynama süresini bilir. Her şey programın içindedir, internette hiçbir şey sorulmaz.
+- **Yeni sıra:** önce en çok ilerleyen, hedefin yüzdesi olarak.
+- **Ayarlarınız kendiliğinden taşınır:** ilk başlatma onları eskisiyle aynı şeyi yapan bir plana dönüştürür. Eski dosya `config.before-plans.json` adıyla yanında kalır. Her Steam hesabının kendi zarı vardır.
+- **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
+
 ## [3.1.6] – 2026-12-27
 
 ### Yeni – Her şeyi anında değiştirmek yerine bir Kaydet düğmesi

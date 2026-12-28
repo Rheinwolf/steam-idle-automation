@@ -426,7 +426,7 @@ class WindowTest(QtCase):
             for col, box in zip(page.column_search.columns, page.column_search.boxes):
                 if not header.isSectionHidden(col):
                     left = header.mapTo(page, header.rect().topLeft()).x() + header.sectionViewportPosition(col)
-                    self.assertLessEqual(abs(page.column_search.x() + box.x() - left), 4, (mode, col))
+                    self.assertLessEqual(abs(box.mapTo(page, box.rect().topLeft()).x() - left), 4, (mode, col))
 
     def test_low_window_keeps_room_for_the_list(self):
         """Also what remains of a screen when the whole window is zoomed to 150 %."""

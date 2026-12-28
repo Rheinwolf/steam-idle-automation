@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, HyperlinkButton, LineEdit, MessageBoxBase,
                                 PushButton, RoundMenu, StrongBodyLabel, SubtitleLabel)
 
-from .. import chase
+from .. import chase, playlists
 from ..eta import format_eta_duration
 from ..i18n import decimal_comma
 from ..library import Game
@@ -296,7 +296,7 @@ class ChaseDialog(ToolDialog):
         t = self.t
         if not self.rows:
             return [t("chase_empty")]
-        notes, target = [], game_target(game.appid, self.s)
+        notes, target = [], game_target(game.appid, playlists.table_view(self.s), game.playtime_hours)
         if 0 < target < max(r.hours for r in self.rows) + opts["chase_lead"]:
             notes.append(t("chase_note_target", hours=self.hours(target)))
         if opts["chase_nonstop"]:

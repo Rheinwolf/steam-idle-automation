@@ -194,6 +194,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Pulsante Salva:** le impostazioni che ricostruiscono l'elenco in corso (minuti per gioco, obiettivo, ordine, esclusioni e altro) ora aspettano finché non premi «Salva». Salvando, tutti i giochi in corso si fermano e si riparte con le nuove impostazioni. Il tempo trascorso conta.
 - **Android e iPhone:** le stesse impostazioni hanno lì lo stesso pulsante. Più modifiche arrivano insieme al PC.
 
+## Il tempo di gioco si compone di blocchi, sulla sua pagina (3.1.7)
+
+- **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
+- **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
+
 ## App Android: provarla senza PC (2.9.0)
 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.

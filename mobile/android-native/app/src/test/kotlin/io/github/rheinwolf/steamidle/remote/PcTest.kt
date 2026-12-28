@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Option
+import io.github.rheinwolf.steamidle.remote.core.OptionAnswer
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
@@ -317,13 +318,26 @@ class PcTest {
         assertEquals("", seven.ask)
         assertTrue(Option.same(7, seven.page!!.sections.flatMap { it.options }.single { it.key == "max_parallel" }.value))
         assertEquals(400, refuses<Refused> { kid.api.setOption("max_parallel", 100_000L, false) }.code)
-        // a playtime run is on: the PC asks before it gets another target, and nothing changes without a yes
-        val before = option("skip_above_hours")
-        val ask = boss.api.setOption("skip_above_hours", 9.0, false)
+        // before some changes the PC asks, and nothing changes without a yes
+        suspend fun reading() = all.areas.flatMap { it.second }.flatMap { boss.api.optionPage(it.first).sections }.flatMap { it.options }.first { it.key == "mkt_days" }
+        val before = reading()
+        val ask = boss.api.setOption("mkt_days", 1L, false)
         assertTrue(ask.ask.isNotEmpty() && ask.page == null)
-        assertTrue(Option.same(before.value, option("skip_above_hours").value))
-        assertEquals("", boss.api.setOption("skip_above_hours", 9.0, true).ask)
-        assertTrue(Option.same(9, option("skip_above_hours").value))
+        assertTrue(!Option.same(1, before.value) && Option.same(before.value, reading().value))
+        assertEquals("", boss.api.setOption("mkt_days", 1L, true).ask)
+        assertTrue(Option.same(1, reading().value))
+        boss.api.setOption("mkt_days", before.value!!, true)
+        // v3.1.7: what is played stands on the Playtime page, not in the menu; its blocks move with buttons that carry a value
+        assertTrue(all.areas.flatMap { it.second }.none { it.first == "run" || it.first == "boom" })
+        val mix = boss.api.sendOptions(mapOf("plan_active" to "new:mix"), "run", false)
+        val steps = mix.page!!.sections.flatMap { it.options }.filter { it.step.isNotEmpty() }
+        assertTrue(steps.all { it.save && it.button && it.value != null } && steps.map { it.step }.containsAll(listOf("up", "down", "drop", "add", "gone")))
+        val down = steps.first { it.step == "down" }
+        val turned = boss.api.sendOptions(mapOf("plan_active" to "new:mix", down.key to down.value!!), "run", false)
+        assertEquals(setOf("plan_active", down.key), turned.open)
+        fun games(a: OptionAnswer) = a.page!!.sections.flatMap { it.options }.filter { it.key.endsWith(".games") }.map { it.value }
+        assertEquals(games(mix).reversed(), games(turned))
+        assertTrue(boss.api.optionPage("run").sections.flatMap { it.options }.none { it.step == "down" }) // nothing is saved yet
         // rights: the page about the phones is for admins, and a phone that may only read changes nothing
         assertEquals(403, refuses<Refused> { kid.api.optionPage("remote") }.code)
         assertTrue(boss.api.optionPage("remote").sections.flatMap { it.options }.single { it.key == "remote_port" }.lock == "pc")

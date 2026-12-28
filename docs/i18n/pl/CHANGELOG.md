@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Nowość – Czas gry składa się z bloków, na własnej stronie
+- **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
+- **Losowe godziny, które wyglądają prawdziwie:** każda gra dostaje własny cel między dwiema liczbami, które wybierasz, od 1 minuty do 1 miliona godzin. Losuje mała sieć neuronowa, która uczyła się na prawdziwych czasach gry: większość gier zostaje blisko dolnej granicy, a kilka staje się ulubionymi. Zna też zwykły czas gry 4623 gier. Wszystko jest w programie, o nic nie pyta w internecie.
+- **Nowa kolejność:** najpierw największy postęp, liczony w procentach celu.
+- **Twoje ustawienia przenoszą się same:** pierwsze uruchomienie zamienia je w plan, który robi to samo co dotąd. Stary plik zostaje obok jako `config.before-plans.json`. Każde konto Steam ma własne kości.
+- **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
+
 ## [3.1.6] – 2026-12-27
 
 ### Nowość – Przycisk Zapisz zamiast natychmiastowych zmian

@@ -1,5 +1,19 @@
 # Oyun süresi ⏱
 
+## Oynama süresi kendi sayfasında bloklardan kurulur (3.1.7)
+
+Bir plan, art arda çalışan bloklardan oluşur. Her blok hangi oyunların, ne kadar ve hangi sırayla çalışacağını söyler.
+
+- **Hangi oyunlar?** Tüm oyunlar / Ücretli oyunlar / Ücretsiz oyunlar
+- **Ne kadar?** Sabit: her oyun … saate ulaşana kadar / Rastgele: her oyuna … ile … arası kendi saati / Her oyun … saat, ne kadar oynanmış olursa olsun / Saat başına fiyat yeterince düşene kadar / Saat başına fiyat, fiyatsız oyunlar sabit / Oyunu bitirmek kadar / Birkaç dakika, hiçbiri “hiç oynanmadı” kalmasın / Ben durdurana kadar
+- **Peki sonra?** Sonraki blok ancak hepsi bitince / Sonraki blok boş yerleri hemen kullanır
+
+- **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
+- **Gerçek görünen rastgele saatler:** her oyun, seçtiğiniz iki sayı arasında kendi hedefini alır, 1 dakikadan 1 milyon saate kadar. Zarı, gerçek oynama sürelerinden öğrenmiş küçük bir sinir ağı atar: çoğu oyun alt sınıra yakın kalır, birkaçı favori olur. Ayrıca 4.623 oyunun olağan oynama süresini bilir. Her şey programın içindedir, internette hiçbir şey sorulmaz.
+- **Yeni sıra:** önce en çok ilerleyen, hedefin yüzdesi olarak.
+- **Ayarlarınız kendiliğinden taşınır:** ilk başlatma onları eskisiyle aynı şeyi yapan bir plana dönüştürür. Eski dosya `config.before-plans.json` adıyla yanında kalır. Her Steam hesabının kendi zarı vardır.
+- **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
+
 ## Nasıl çalışır
 
 Program her oyun için küçük, görünmez bir yardımcı süreç başlatır. Yardımcı, Steam'in kendi kütüphanesi üzerinden Steam'e "ben 12345 numaralı oyunum" der – Steam oyunu *çalışıyor* gösterir ve süreyi sayar. Gerçek oyun asla başlatılmaz, hiçbir şey indirilmez, oyunun kurulu olması bile gerekmez.

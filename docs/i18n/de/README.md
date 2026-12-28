@@ -512,6 +512,7 @@ steam-idle serve playtime
 | 3.1.4 | Android- und iPhone-App auf demselben Stand | ✅ |
 | 3.1.5 | Handy-Einstellungen neu geordnet, ab Werk überall gleich | ✅ |
 | 3.1.6 | Ein Speichern-Knopf, statt alles sofort zu ändern | ✅ |
+| 3.1.7 | Spielzeit aus Bausteinen, auf ihrer eigenen Seite | ✅ |
 
 ## Community
 

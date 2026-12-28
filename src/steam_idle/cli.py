@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from . import __version__, config as cfg, folder_desk, playlists, version_back
+from . import __version__, config as cfg, folder_desk, plans, playlists, version_back
 from .secret_box import SECRET_KEYS
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE, EXIT_NOT_RUNNING, EXIT_STEAM, EXIT_BUSY = 0, 1, 2, 3, 4, 5
@@ -508,6 +508,7 @@ def _config_store(values: dict[str, Any], quiet: bool = True) -> int:
     s = cfg.load_settings()
     for key, value in values.items():
         setattr(s, key, value)
+    plans.follow(s, values, lambda ident: playlists.label(Translator(s.language), s, ident))
     bad = s.validate()
     for key in values:
         if key in bad:
@@ -694,6 +695,7 @@ def cmd_serve(args) -> int:
     version_back.come_back()
     folder_desk.finish_at_start()                # a move of folders that waited for this start
     s = cfg.load_settings()
+    plans.take_over(s)
     choice = args.mode or s.server_start
     modes = tuple(autostart.resume_modes()) if choice == "resume" else headless.START_MODES[choice]
     if args.mode in ("achievements", "both") and not args.yes:

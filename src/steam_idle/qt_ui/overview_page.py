@@ -18,14 +18,14 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel,
                                 TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, list_start, playlists, slot_share
+from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, list_start, plans, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -35,6 +35,7 @@ from .list_size import Room
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
+from .plan_panel import PlanPanel
 from .rows import FIRST_DEMO_APPID
 from .run_tables import LowerTable, TableStack, make_table
 from .storage_dialog import open_preview
@@ -129,6 +130,10 @@ class OverviewPage(QWidget):
         self.what.currentIndexChanged.connect(self._what_changed)
         self.what_pair = self._pair(CaptionLabel(plain(t("pl_what")), self), self.what)
         run.addWidget(self.what_pair)
+        self.plan_btn = ToggleButton(FIF.EDIT, plain(t("plan_edit")), self)
+        self.plan_btn.setToolTip(plain(t("plan_edit_tip")))
+        self.plan_btn.clicked.connect(lambda _c=False: self._show_panel())
+        run.addWidget(self.plan_btn)
         self.lists_btn = PushButton(FIF.MUSIC, plain(t("pl_manage")), self)
         self.lists_btn.clicked.connect(lambda: playlists_dialog.open_playlists(win))
         run.addWidget(self.lists_btn)
@@ -141,7 +146,8 @@ class OverviewPage(QWidget):
         self.order = ComboBox(self)
         self.order.setMinimumWidth(280)
         self.order.currentIndexChanged.connect(self._order_changed)
-        run.addWidget(self._pair(CaptionLabel(t("playtime_order") + ":", self), self.order))
+        self.order_pair = self._pair(CaptionLabel(t("playtime_order") + ":", self), self.order)
+        run.addWidget(self.order_pair)
         self.shuffle_btn = PushButton(FIF.ROTATE, plain(t("ach_order_reshuffle")), self)
         self.shuffle_btn.clicked.connect(lambda: self.win.live.reshuffle(self.mode))
         run.addWidget(self.shuffle_btn)
@@ -184,6 +190,15 @@ class OverviewPage(QWidget):
         self.ach_table = AchTable(self)
         root.addWidget(self.ach_table)
 
+        # v3.1.7: the list, or in its place the blocks of the Playtime plan
+        self.panel: Optional[PlanPanel] = None
+        self.list_box = QWidget(self)
+        listed = QVBoxLayout(self.list_box)
+        listed.setContentsMargins(0, 0, 0, 0)
+        listed.setSpacing(10)
+        root.addWidget(self.list_box, 1)
+        self.panel_place = root
+
         # what belongs to the run
         flt = flow_row(12)
         flt.addWidget(StrongBodyLabel(t("library"), self))
@@ -207,7 +222,7 @@ class OverviewPage(QWidget):
         flt.addWidget(self.search)
         self.zoom_bar = ZoomBar(win, self)
         flt.addWidget(self.zoom_bar)
-        root.addLayout(flt)
+        listed.addLayout(flt)
 
         # the status tabs; each view keeps its own choice
         bar = QHBoxLayout()
@@ -236,7 +251,7 @@ class OverviewPage(QWidget):
         self.cards_btn.clicked.connect(lambda: cards_dialog.open_cards(win))
         win.live.cards.connect(self._cards_text)
         bar.addWidget(self.cards_btn)
-        root.addLayout(bar)
+        listed.addLayout(bar)
 
         # the table
         self.model = LibraryModel(t, self)
@@ -260,15 +275,15 @@ class OverviewPage(QWidget):
         self.column_search.changed.connect(self.apply_search)
         self.upper_head = StrongBodyLabel("", self)     # v3.0.3: free and paid games in two tables
         self.upper_head.hide()
-        root.addWidget(self.upper_head)
-        root.addWidget(self.column_search)
+        listed.addWidget(self.upper_head)
+        listed.addWidget(self.column_search)
         self.stack = TableStack(self, self.table, int(s.qt_run_split))
         self.stack.moved.connect(lambda percent: win.set_option("qt_run_split", percent))
         self.room = Room(self, self.stack)      # v3.0.5: as high as in the other modes
         win.sizes.add(lambda: self.mode, self, self.room, self.table)
-        root.addWidget(self.room, 1)
+        listed.addWidget(self.room, 1)
         self.lower: Optional[LowerTable] = None         # made when it is needed for the first time
-        self._order: tuple[str, ...] = ()               # the groups of the two tables, () = one table
+        self._order: tuple[str, ...] = ()               # the groups or blocks of the two tables, () = one table
 
         bottom = QHBoxLayout()
         self.count_label = CaptionLabel("", self)
@@ -276,7 +291,7 @@ class OverviewPage(QWidget):
         bottom.addStretch(1)
         self.render_label = CaptionLabel("", self)
         bottom.addWidget(self.render_label)
-        root.addLayout(bottom)
+        listed.addLayout(bottom)
 
         live = win.live
         live.snapshot.connect(self.on_snapshot)
@@ -349,7 +364,7 @@ class OverviewPage(QWidget):
 
     def _show_split(self, rows: list[Row], achievements: bool) -> tuple[list[Row], list[Row]]:
         """Decides whether there are two tables now; the rows of the upper and of the lower one."""
-        order = playlists.split(self.win.settings) if not achievements else ()
+        order = self._groups(rows) if not achievements else ()
         if not any(r.group for r in rows):      # numbers from before the choice, or no prices yet
             order = ()
         if order != self._order:
@@ -367,8 +382,27 @@ class OverviewPage(QWidget):
             return rows, []
         return [r for r in rows if r.group == order[0]], [r for r in rows if r.group != order[0]]
 
+    def _groups(self, rows: list[Row]) -> tuple[str, ...]:
+        """What the upper table shows, then what the lower one shows. With a plan: the block it is at, then all others."""
+        plan = plans.active(self.win.settings)
+        if plan is None:
+            return playlists.split(self.win.settings)
+        idents = [b["id"] for b in plan["blocks"]]
+        if len(idents) < 2:
+            return ()
+        open_ones = {r.group for r in rows if r.fraction < 1.0 and r.counts}
+        now = next((i for i in idents if i in open_ones), idents[0])
+        return (now, *(i for i in idents if i != now))
+
     def _show_heads(self) -> None:
-        if self._order:
+        plan = plans.active(self.win.settings)
+        if self._order and plan is not None:
+            t, blocks = self.win.t, {b["id"]: b for b in plan["blocks"]}
+            texts = [plain(plans.block_text(t, blocks[i], self.win.settings)) for i in self._order if i in blocks]
+            for head, key, words, model in ((self.upper_head, "plan_head_now", texts[:1], self.model),
+                                            (self.lower.head, "plan_head_later", texts[1:], self.lower.model)):
+                head.setText(t(key, name=" · ".join(words), n=number(model.rowCount())))
+        elif self._order:
             t = self.win.t
             for head, key, group, model in ((self.upper_head, "pl_head_first", self._order[0], self.model),
                                             (self.lower.head, "pl_head_then", self._order[1], self.lower.model)):
@@ -687,6 +721,10 @@ class OverviewPage(QWidget):
         value = getattr(s, key)
         self.order.setCurrentIndex(orders.index(value) if value in orders else 0)
         self.order.blockSignals(False)
+        plan = plans.active(s) if self.mode == PLAYTIME else None
+        self.order_pair.setVisible(plan is None)        # every block has an order of its own
+        if plan is not None:
+            value = random_order if any(b["order"] == random_order for b in plan["blocks"]) else ""
         self.slots_label.setText(t("achievements_max_parallel") + ":")
         self.shuffle_btn.setVisible(value == random_order)
         for tab in ACH_TABS:
@@ -698,27 +736,70 @@ class OverviewPage(QWidget):
         self.test_btn.setVisible(self.mode == PLAYTIME)
         self.what_pair.setVisible(self.mode == PLAYTIME)
         self.lists_btn.setVisible(self.mode == PLAYTIME)
+        self.plan_btn.setVisible(plan is not None)
+        self._show_panel()
         self.dice_btn.setVisible(self.mode == PLAYTIME)
         self.cards_btn.setVisible(self.mode == PLAYTIME)
         self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
 
     def sync_playlists(self) -> None:
-        """The box shows the lists as they are now."""
-        s = self.win.settings
-        self.what.blockSignals(True)
-        self.what.clear()
-        for ident, text in playlists.choices(self.win.t, s):
-            self.what.addItem(plain(text), userData=ident)
-        self.what.addItem(plain(self.win.t("boom_name")), userData=boom.MENU)     # only opens the warning
-        self.what.setCurrentIndex(max(0, self.what.findData(s.playlist_active)))
-        self.what.blockSignals(False)
+        """The box shows the plans and lists as they are now."""
+        if self.panel is not None:
+            self.panel.sync()
+        else:
+            self.show_plans()
+
+    def show_plans(self) -> None:
+        s, t = self.win.settings, self.win.t
+        shown = self.panel.shown() if self.panel is not None else s
+        planned = plans.active(shown) is not None
+        entries = [(i, plain(sf.choice_text(t, text))) for i, text in pf.plan_choices(t, shown)] if planned else \
+            [(i, plain(text)) for i, text in playlists.choices(t, s)]
+        entries.append((boom.MENU, plain(t("boom_name"))))      # only opens the warning
+        if [(self.what.itemData(i), self.what.itemText(i)) for i in range(self.what.count())] != entries \
+                or self.what.currentData() != (shown.plan_active if planned else s.playlist_active):
+            self.what.blockSignals(True)
+            self.what.clear()
+            for ident, text in entries:
+                self.what.addItem(text, userData=ident)
+            self.what.setCurrentIndex(max(0, self.what.findData(shown.plan_active if planned else s.playlist_active)))
+            self.what.blockSignals(False)
         self._show_slots()
+
+    def sync_panel(self) -> None:
+        """Something was changed elsewhere: on a phone, in a dialog."""
+        if self.panel is not None:
+            self.panel.sync()
+
+    def _the_panel(self) -> PlanPanel:
+        if self.panel is None:
+            self.panel = PlanPanel(self.win, self)
+            self.panel_place.addWidget(self.panel, 1)
+            self.panel.hide()
+        return self.panel
+
+    def _show_panel(self) -> None:
+        """The blocks of the plan in place of the list, or the list again."""
+        on = self.mode == PLAYTIME and self.plan_btn.isChecked()
+        if on or self.panel is not None:
+            self._the_panel().setVisible(on)
+        self.list_box.setVisible(not on)
+
+    def open_plan(self, section: str = "") -> None:
+        self.plan_btn.setChecked(True)
+        self._show_panel()
+        if section:
+            self._the_panel().show_section(section)
 
     def _show_slots(self) -> None:
         """A playlist brings its own number of games at once; then the box only shows it."""
         s, value, own = self.win.settings, getattr(self.win.settings, self._slots_key()), False
         chosen = playlists.active(s) if self.mode == PLAYTIME else None
+        plan = plans.compiled(s) if self.mode == PLAYTIME else None
+        if plan is not None:
+            value = slot_share.playtime_slots(playlists.view(s))
+            own = plan.most > 0 or any(b["parallel"] for b in plan.plan["blocks"])
         if chosen is not None and (chosen["id"] not in playlists.MODES or chosen["parallel"] > 0):
             value, own = slot_share.playtime_slots(playlists.view(s)), True
         self.slots.blockSignals(True)
@@ -731,7 +812,14 @@ class OverviewPage(QWidget):
             self.sync_playlists()           # what was chosen stays chosen
             self.win.boom.open()
             return
-        playlists_dialog.choose(self.win, self.what.currentData() or "")
+        ident = self.what.currentData() or ""
+        if plans.active(self.win.settings) is not None:
+            if ident.startswith(plans.NEW):
+                self.open_plan()
+            self._the_panel().choose(ident)
+        else:
+            playlists_dialog.choose(self.win, ident)
+        self._sync_mode_boxes()
         self.refresh()
 
     def _order_changed(self, i: int) -> None:

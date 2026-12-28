@@ -741,6 +741,8 @@ pcset_open_hint	Bis zum Speichern ändert sich am PC nichts.
 pcset_drop	Verwerfen
 pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
+play_plan	Was wie lange laufen soll
+play_plan_sub	Welche Spiele, wie viele Stunden und in welcher Reihenfolge
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin

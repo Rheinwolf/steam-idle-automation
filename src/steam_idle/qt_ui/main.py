@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, \
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, plans, purchase_result, \
         update_tools, version_back
     from ..config import load_settings
     from ..debug_log import dlog_warn
@@ -61,6 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     tr = Translator(settings.language)
     purchase_result.set_message_language(tr.language)
     _start_log(settings)
+    plans.take_over(settings)               # v3.1.7: the Playtime settings of before become blocks
 
     set_window_zoom(settings.qt_ui_zoom)
     if QApplication.instance() is None:         # else the card or the window of the folder move came first

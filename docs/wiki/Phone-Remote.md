@@ -194,6 +194,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Save button:** settings that build the running list anew (minutes per game, target, order, exclusions and more) now wait until you press “Save”. Saving stops all running games and starts again with the new settings. The time they ran counts.
 - **Android and iPhone:** the same settings have the same button there. Several changes go to the PC together.
 
+## Playtime is built from blocks, on its own page (3.1.7)
+
+- **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
+- **Android and iPhone:** the same blocks open from the Playtime page of the app.
+
 ## Android app: try it without a PC (2.9.0)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.

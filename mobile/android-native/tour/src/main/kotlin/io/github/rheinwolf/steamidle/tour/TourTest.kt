@@ -59,16 +59,21 @@ class TourTest {
 
     private fun tap(text: String) = press(By.text(text))
 
-    /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
-    private fun page(tile: String, name: String) {
+    /** Scrolls down until this is in the upper part of the screen: only there it is safe from the bar at the bottom. */
+    private fun reach(what: BySelector) {
         val across = phone.displayWidth / 2
         for (i in 0..8) {
-            // only a tile in the upper part of the screen is safe from the bar at the bottom
-            val there = phone.wait(Until.findObject(By.text(tile)), 1500)
-            if (there != null && there.visibleCenter.y in phone.displayHeight / 6..phone.displayHeight * 7 / 10) break
+            val there = phone.wait(Until.findObject(what), 1500)
+            val y = try { there?.visibleCenter?.y } catch (e: StaleObjectException) { continue } // drawn anew just now: look again
+            if (y != null && y in phone.displayHeight / 6..phone.displayHeight * 7 / 10) break
             phone.swipe(across, phone.displayHeight * 6 / 10, across, phone.displayHeight * 4 / 10, 40)
             Thread.sleep(800) // the list rolls out
         }
+    }
+
+    /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
+    private fun page(tile: String, name: String) {
+        reach(By.text(tile))
         tap(tile)
         assertTrue("$tile did not open", phone.wait(Until.gone(By.text("GAMING-PC")), 15_000))
         see(By.text(tile)); shoot(name)
@@ -106,6 +111,9 @@ class TourTest {
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
         stop("start and stop") {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
+            Thread.sleep(800)
+            // on a short screen the card about the same settings (v3.1.5) pushes the button behind the bar at the bottom
+            reach(By.desc("Stop Playtime"))
             press(By.desc("Stop Playtime")); press(By.desc("Start Playtime")); see(By.desc("Stop Playtime"))
         }
         // the way in lies at the very end of the page. Pressing "start" before the timer is over does nothing

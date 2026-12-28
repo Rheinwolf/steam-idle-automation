@@ -242,6 +242,8 @@
 | `touch_extra_minutes` | `1` | 추가 분, 0–30. Steam은 분 단위로 조금 늦게 집계합니다. 약간의 여유를 두면 목표에 확실히 도달합니다. (3.0.3) |
 | `touch_parallel` | `0` | 모든 게임을 몇 분씩: 동시 실행 수(0 = 자동), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | 게임이 실행 중일 때 저장하면: `all` = 모든 게임을 멈춘 뒤 다시 시작 / `needed` = 시간이 바뀌는 게임만 다시 시작. 저장 버튼이 있는 설정에 적용됩니다. 실행된 시간은 어느 쪽이든 인정됩니다. (3.1.6) |
+| `plan_active` | `""` | 실행할 계획: `id` (3.1.7) |
+| `plans` | `[]` | 계획은 차례로 실행되는 블록으로 이루어집니다. 각 블록이 어떤 게임을, 얼마나, 어떤 순서로 실행할지 정합니다. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | 보기의 첫 목록: `all` = 전체 / `open` = 미완료 / `done` = 완료 / `skipped` = 건너뜀 (3.0.3) |
 | `list_start_when` | `switch` | 선택 시점: `switch` = 보기를 전환할 때마다 / `start` = 프로그램 시작 시에만, 이후 보기마다 목록을 기억 (3.0.3) |
 | `list_start_playtime` | `""` | 보기의 첫 목록 – 플레이타임: `""` = 모든 보기와 동일 (3.0.3) |

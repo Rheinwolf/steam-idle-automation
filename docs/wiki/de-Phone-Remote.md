@@ -194,6 +194,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Speichern-Knopf:** Einstellungen, die die laufende Liste neu aufbauen (Minuten je Spiel, Ziel, Reihenfolge, Ausschlüsse und mehr), warten jetzt, bis du „Speichern“ drückst. Speichern stoppt alle laufenden Spiele und fängt mit den neuen Einstellungen neu an. Die gelaufene Zeit zählt.
 - **Android und iPhone:** Dieselben Einstellungen haben dort denselben Knopf. Mehrere Änderungen gehen zusammen an den PC.
 
+## Spielzeit aus Bausteinen, auf ihrer eigenen Seite (3.1.7)
+
+- **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
+- **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
+
 ## Android-App: ohne PC ausprobieren (2.9.0)
 
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.

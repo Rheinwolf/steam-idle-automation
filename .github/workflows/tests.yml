@@ -2,6 +2,7 @@ name: Tests
 
 # Linux and Windows, on every push. Everything that needs a Mac: mac-files.yml.
 on:
+  workflow_dispatch: # a branch without a pull request
   pull_request:
   push:
     branches: [main]

@@ -311,6 +311,15 @@ final class AppModel {
         now.filter { open.contains($0.key) || sent[$0.key] != $0.value }
     }
 
+    /// What waits for "Save" once `key` is changed as well. Who picks another new plan starts from its beginning: what was changed in
+    /// the new plan before it belongs to a plan that never came to be.
+    nonisolated static func waiting(_ now: [String: OptionValue], _ key: String, _ value: OptionValue) -> [String: OptionValue] {
+        var out = now
+        if key == "plan_active", now[key]?.text.hasPrefix("new:") == true { out = out.filter { !$0.key.hasPrefix("plan.") } }
+        out[key] = value
+        return out
+    }
+
     /// An empty search shows the menu again.
     func findOptions(_ words: String) async {
         let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -354,7 +363,7 @@ final class AppModel {
     /// Keeps the change here, and shows what the page would look like with it: other options appear or go.
     private func draft(_ group: String, _ key: String, _ value: OptionValue) async -> String {
         guard let pc = current else { return "" }
-        optionDrafts[key] = value
+        optionDrafts = Self.waiting(optionDrafts, key, value)
         return await inTurn { [self] in
             let sent = optionDrafts
             guard openId == pc.id, sent[key] == value else { return "" } // changed again meanwhile: that one asks

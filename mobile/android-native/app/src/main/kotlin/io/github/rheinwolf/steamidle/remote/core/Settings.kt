@@ -21,11 +21,14 @@ data class Option(
     val stored: Boolean, val warn: Boolean,
     /** v3.1.6: builds the running list anew, so it waits here until "Save" is pressed. */
     val save: Boolean = false,
+    /** v3.1.7: a button that moves, adds or removes a block of Playtime ("up", "down", "add", "drop", "gone"): it only puts [value] into the drafts. */
+    val step: String = "",
 ) {
     constructor(j: JSONObject) : this(
         j.text("key"), j.text("kind"), j.text("name").ifEmpty { j.text("text") }, if (j.text("kind") == "pc") j.text("text") else j.text("hint"), j.text("lock"), j.optBoolean("on", true),
         plain(j.opt("value")), plain(j.opt("default")), j.text("default_text"), j.num("low") ?: 0.0, j.num("high") ?: 0.0, j.optInt("digits"),
         j.list("choices").mapNotNull { c -> c.opt("v")?.let { it to c.text("text") } }, j.optBoolean("set"), j.optBoolean("warn"), j.optBoolean("save"),
+        if (j.text("kind") == "action") j.text("step") else "", // of a number, "step" is how far one press goes
     )
 
     /** Can this app draw it so that it can be changed? A kind that a later PC invents can only be looked at. */
@@ -44,6 +47,13 @@ data class Option(
     }
 
     companion object {
+        /**
+         * What waits for "Save" once [key] is changed as well. Who picks another new plan starts from its beginning: what was changed in
+         * the new plan before it belongs to a plan that never came to be.
+         */
+        fun waiting(now: Map<String, Any>, key: String, value: Any): Map<String, Any> =
+            (if (key == "plan_active" && now[key].toString().startsWith("new:")) now.filterKeys { !it.startsWith("plan.") } else now) + (key to value)
+
         private val KINDS = setOf("switch", "number", "choice", "multi", "text", "ids", "words")
         private val WITHOUT_DEFAULT = setOf("text", "ids", "words", "secret", "note")
 

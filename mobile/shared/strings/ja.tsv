@@ -741,6 +741,8 @@ pcset_open_hint	保存するまで PC では何も変わりません。
 pcset_drop	破棄
 pcset_sure	変更する
 pcset_many	ほかにもあります。検索に言葉を足してください。
+play_plan	何をどれだけプレイするか
+play_plan_sub	どのゲームを、何時間、どの順番で
 fleet_role_read	閲覧のみ
 fleet_role_control	操作
 fleet_role_admin	管理者

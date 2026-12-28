@@ -406,7 +406,7 @@ class AppModel(
 
     /** Keeps the change here, and shows what the page would look like with it: other options appear or go. */
     private suspend fun draft(pc: Pc, group: String, key: String, value: Any) {
-        optionDrafts += key to value
+        optionDrafts = Option.waiting(optionDrafts, key, value)
         try {
             oneByOne.withLock {
                 val sent = optionDrafts

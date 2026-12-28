@@ -741,6 +741,8 @@ pcset_open_hint	Op de pc verandert niets tot je opslaat.
 pcset_drop	Verwerpen
 pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
+play_plan	Wat er speelt, en hoelang
+play_plan_sub	Welke games, hoeveel uur en in welke volgorde
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder

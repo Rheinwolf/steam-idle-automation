@@ -6,7 +6,7 @@ import time
 import unittest
 from unittest import mock
 
-from steam_idle import account_switch, setup_guide as sg
+from steam_idle import account_switch, plans, setup_guide as sg
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 
@@ -60,6 +60,18 @@ class GuideTest(unittest.TestCase):
 
     def values(self):
         return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen", "qt_list_seen")}     # measured, not chosen
+
+    def test_the_hours_go_into_the_plan(self):
+        """v3.1.7: the hours belong to the first block of the plan, and they count at once."""
+        plans.adopt(self.s)
+        guide = self.gd.open_guide(self.win)
+        guide.go(self.gd.STEPS.index("goal"))
+        self.pump()
+        plan = self.s.plan_active
+        row = next(r for r in guide.pages["goal"].findChildren(self.gd.Row) if r.field.key.endswith(".hours"))
+        row.control.setValue(42)
+        self.assertEqual((self.s.plan_active, self.s.plans[0]["blocks"][0]["hours"]), (plan, 42.0))
+        guide.done(0)
 
     def test_only_next_changes_nothing(self):
         before, guide = dict(self.values()), self.gd.open_guide(self.win)

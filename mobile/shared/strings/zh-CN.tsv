@@ -741,6 +741,8 @@ pcset_open_hint	保存之前，电脑上不会有任何变化。
 pcset_drop	放弃
 pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
+play_plan	玩什么，玩多久
+play_plan_sub	哪些游戏、多少小时、按什么顺序
 fleet_role_read	仅查看
 fleet_role_control	控制
 fleet_role_admin	管理员

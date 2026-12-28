@@ -508,6 +508,7 @@ steam-idle serve playtime
 | 3.1.4 | Apps de Android e iPhone no mesmo nível | ✅ |
 | 3.1.5 | Configurações do celular reorganizadas, iguais em todo lugar desde o início | ✅ |
 | 3.1.6 | Um botão Salvar em vez de mudar tudo na hora | ✅ |
+| 3.1.7 | O tempo de jogo é montado com blocos, na própria página | ✅ |
 
 ## Comunidade
 

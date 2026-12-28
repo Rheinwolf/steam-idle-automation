@@ -242,6 +242,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `touch_extra_minutes` | `1` | Minutos extras, 0–30. O Steam conta minutos inteiros e com um pequeno atraso. Com uma pequena reserva a meta é atingida com certeza. (3.0.3) |
 | `touch_parallel` | `0` | Rodar cada jogo por alguns minutos: Jogos ao mesmo tempo (0 = automático), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | Ao salvar com jogos em execução: `all` = Parar todos os jogos e recomeçar / `needed` = Reiniciar só os jogos cujo tempo muda. Para as configurações com botão Salvar. O tempo já rodado conta de qualquer forma. (3.1.6) |
+| `plan_active` | `""` | Qual plano roda: `id` (3.1.7) |
+| `plans` | `[]` | Um plano é feito de blocos que rodam um depois do outro. Cada bloco diz quais jogos, por quanto tempo e em que ordem. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | Primeira lista de uma tela: `all` = Todos / `open` = Pendentes / `done` = Concluídos / `skipped` = Ignorados (3.0.3) |
 | `list_start_when` | `switch` | Quando selecionar: `switch` = Sempre que trocar de tela / `start` = Só ao iniciar o programa; depois cada tela lembra sua lista (3.0.3) |
 | `list_start_playtime` | `""` | Primeira lista de uma tela – Tempo de jogo: `""` = Como em todas as telas (3.0.3) |

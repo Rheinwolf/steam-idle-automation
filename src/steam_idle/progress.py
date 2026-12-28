@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import dlc_sets, family, licence, playlists
+from . import dlc_sets, family, licence, plans, playlists
 from .config import Settings
 from .give_way import breathe
 from .library import Game
@@ -111,7 +111,8 @@ class Row:
     protected: int = 0  # server-only achievements a client cannot unlock
     blocked: int = 0    # locked ones that need a missing DLC or are archived (dlc_sets.py)
     target: float = 0.0  # target hours of this game (per game in price-per-hour mode)
-    group: str = ""      # v3.0.3: its table when free and paid games run one after the other (playlists.GROUPS)
+    group: str = ""      # v3.0.3: its table when free and paid games run one after the other (playlists.GROUPS, the id of a block)
+    whole: float = -1.0  # v3.1.7: how far it is on the way through all blocks of the plan; -1 = like ``fraction``
 
     @property
     def counts(self) -> bool:
@@ -166,7 +167,11 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     up: a library loaded during the run already contains part of it (v1.8.2).
     ``other``: the achievements run. Steam counts the time of its games too (v2.1.8).
     """
+    if playlists.has_plan(settings):
+        games = list(games)
+        plans.learn(games)
     settings = playlists.table_view(settings)
+    plan = playlists.plan(settings)
     session = dict(session_hours or {})
     running = {}
     pending: dict[int, int] = {}  # appid -> position in the live queue
@@ -180,17 +185,28 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         note_hours(session, {j.appid: j.start_hours + j.elapsed / 3600 for j in other.running
                              if j.start_hours >= 0 and j.state != "starting"})
     excluded = set(settings.excluded)
-    only, phase = playlists.shown_pool(settings), playlists.phase(settings)     # v3.0.3
+    if plan is not None:        # a list may bring excluded games along
+        excluded = {a for a in excluded if not plan.contains(a)}
+    only, phase = playlists.shown_pool(settings), playlists.phases(settings)     # v3.0.3
     rows = []
     for count, game in enumerate(games):
         if count % 64 == 0:
             breathe()
-        target = game_target(game.appid, settings)
         job = running.get(game.appid)
         played = max(game.playtime_hours, session.get(game.appid, 0.0))
         if job is not None:
             played = live_played_hours(played, job)
-        if target > 0:
+        # a running game belongs to the block its run began in, even when it is past that target by now
+        at = job.start_hours if plan is not None and job is not None and job.start_hours >= 0 else played
+        target = game_target(game.appid, settings, at)
+        whole = -1.0
+        if plan is not None:
+            through = job is None and plan.reached(game.appid, played)
+            fraction = 1.0 if through else min(1.0, played / target) if target > 0 else job.fraction if job else 0.0
+            if phase is not None and not through:
+                final = plan.final(game.appid)
+                whole = min(1.0, played / final) if final > 0 else fraction
+        elif target > 0:
             fraction = min(1.0, played / target)
         elif game.appid in done:
             fraction = 1.0
@@ -208,12 +224,13 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             state = ROW_RUNNING
         elif game.appid in pending:
             state = ROW_WAITING
-        elif fraction >= 1.0 or (target <= 0 and game.appid in done):
+        elif fraction >= 1.0 or (plan is None and target <= 0 and game.appid in done):
             state = ROW_DONE
         else:
             state = ROW_OPEN
         rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else why,
-                        target=target, group=playlists.group_of(settings, game.appid) if phase is not None else ""))
+                        target=target, whole=whole, group="" if phase is None else playlists.group_of(settings, game.appid)
+                        if plan is None else plan.of(game.appid, at).id))
 
     def order_key(r: Row) -> tuple:
         # One list for running, waiting and open games, sorted live by the chosen order
@@ -226,9 +243,13 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
 
     rows.sort(key=order_key)
     if phase is not None:       # the phone shows one list, so its games stand there in the same order as here
-        rows.sort(key=lambda r: phase(r.appid))
+        if plan is None:
+            rows.sort(key=lambda r: phase(r.appid, r.played_hours))
+        else:
+            place = {s.id: s.index for s in plan.stages}
+            rows.sort(key=lambda r: place[r.group])
     counted = [r for r in rows if r.counts]
-    overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
+    overall = sum(r.fraction if r.whole < 0 else r.whole for r in counted) / len(counted) if counted else 0.0
     return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE))
 
 

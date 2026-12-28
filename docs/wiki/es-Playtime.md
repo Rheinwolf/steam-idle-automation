@@ -1,5 +1,19 @@
 # Tiempo de juego ⏱
 
+## El tiempo de juego se arma con bloques, en su propia página (3.1.7)
+
+Un plan se compone de bloques que van uno tras otro. Cada bloque dice qué juegos, cuánto tiempo y en qué orden.
+
+- **¿Qué juegos?** Todos los juegos / Juegos de pago / Juegos gratuitos
+- **¿Cuánto tiempo?** Fijo: hasta que cada juego tenga … horas / Al azar: cada juego sus horas, de … a … / Cada juego … horas, tenga lo que tenga / Hasta que el precio por hora sea bajo / Precio por hora, fijo para juegos sin precio / Lo que se tarda en acabar el juego / Solo unos minutos, para que ninguno quede «nunca jugado» / Hasta que lo detenga
+- **¿Y después?** El siguiente bloque solo cuando todos acaben / El siguiente bloque usa ya las plazas libres
+
+- **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
+- **Horas al azar que parecen reales:** cada juego recibe su propio objetivo entre dos números que tú eliges, de 1 minuto a 1 millón de horas. Lo sortea una pequeña red neuronal que aprendió de tiempos de juego reales: la mayoría de los juegos se queda cerca del extremo inferior y unos pocos se vuelven favoritos. También conoce el tiempo de juego habitual de 4.623 juegos. Todo está dentro del programa, no se pregunta nada en Internet.
+- **Orden nuevo:** más progreso primero, en porcentaje del objetivo.
+- **Tus ajustes se mudan solos:** el primer arranque los convierte en un plan que hace lo mismo que antes. El archivo antiguo queda al lado como `config.before-plans.json`. Cada cuenta de Steam tiene sus propios dados.
+- **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
+
 ## Cómo funciona
 
 Para cada juego, el programa inicia un pequeño proceso invisible. Este le dice a Steam «soy el juego 12345» mediante la propia biblioteca de Steam – Steam muestra el juego como *en ejecución* y cuenta tiempo de juego. El juego real nunca se inicia, no se descarga nada, ni siquiera tiene que estar instalado.

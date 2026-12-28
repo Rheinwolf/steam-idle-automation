@@ -1,5 +1,19 @@
 # Speeltijd ⏱
 
+## Speeltijd bestaat uit blokken, op een eigen pagina (3.1.7)
+
+Een plan bestaat uit blokken die na elkaar draaien. Elk blok zegt welke games, hoe lang en in welke volgorde.
+
+- **Welke games?** Alle games / Betaalde games / Gratis games
+- **Hoe lang?** Vast: tot elke game … uur heeft / Willekeurig: elke game eigen uren van … tot … / Elke game … uur, wat hij ook al heeft / Tot de prijs per uur laag genoeg is / Prijs per uur, vast voor games zonder prijs / Zo lang als uitspelen duurt / Kort spelen, zodat geen game “nooit gespeeld” blijft / Tot ik stop
+- **En daarna?** Volgend blok pas als alles klaar is / Volgend blok gebruikt vrije plaatsen meteen
+
+- **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
+- **Willekeurige uren die echt lijken:** elke game krijgt een eigen doel tussen twee getallen die je kiest, van 1 minuut tot 1 miljoen uur. Een klein neuraal netwerk dat van echte speeltijden heeft geleerd, gooit de dobbelstenen: de meeste games blijven dicht bij de ondergrens, een paar worden favorieten. Het kent ook de gebruikelijke speeltijd van 4.623 games. Alles zit in het programma, er wordt niets op internet gevraagd.
+- **Nieuwe volgorde:** meeste voortgang eerst, in procent van het doel.
+- **Je instellingen verhuizen vanzelf:** de eerste start maakt er een plan van dat hetzelfde doet als voorheen. Het oude bestand blijft ernaast staan als `config.before-plans.json`. Elk Steam-account gooit zijn eigen dobbelstenen.
+- **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
+
 ## Hoe het werkt
 
 Voor elke game start het programma een klein onzichtbaar hulpproces. Dat zegt via Steams eigen bibliotheek tegen Steam „ik ben game 12345” – Steam toont de game als *actief* en telt speeltijd. De echte game wordt nooit gestart, er wordt niets gedownload, de game hoeft niet eens geïnstalleerd te zijn.

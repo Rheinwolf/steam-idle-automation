@@ -1,5 +1,19 @@
 # Czas gry ⏱
 
+## Czas gry składa się z bloków, na własnej stronie (3.1.7)
+
+Plan składa się z bloków, które działają po kolei. Każdy blok mówi, które gry, jak długo i w jakiej kolejności.
+
+- **Które gry?** Wszystkie gry / Płatne gry / Darmowe gry
+- **Jak długo?** Stałe: aż każda gra ma … godzin / Losowo: każda gra ma własne godziny od … do … / Każda gra … godzin, bez względu na stan / Aż cena za godzinę będzie dość niska / Cena za godzinę, stałe dla gier bez ceny / Tyle, ile trwa ukończenie gry / Tylko kilka minut, by żadna nie była „nigdy nieuruchomiona” / Aż zatrzymam
+- **A potem?** Następny blok dopiero, gdy wszystkie skończą / Następny blok od razu zajmuje wolne miejsca
+
+- **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
+- **Losowe godziny, które wyglądają prawdziwie:** każda gra dostaje własny cel między dwiema liczbami, które wybierasz, od 1 minuty do 1 miliona godzin. Losuje mała sieć neuronowa, która uczyła się na prawdziwych czasach gry: większość gier zostaje blisko dolnej granicy, a kilka staje się ulubionymi. Zna też zwykły czas gry 4623 gier. Wszystko jest w programie, o nic nie pyta w internecie.
+- **Nowa kolejność:** najpierw największy postęp, liczony w procentach celu.
+- **Twoje ustawienia przenoszą się same:** pierwsze uruchomienie zamienia je w plan, który robi to samo co dotąd. Stary plik zostaje obok jako `config.before-plans.json`. Każde konto Steam ma własne kości.
+- **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
+
 ## Jak to działa
 
 Dla każdej gry program uruchamia mały, niewidoczny proces pomocniczy. Mówi on Steam przez bibliotekę Steam „jestem grą 12345” – Steam pokazuje grę jako *uruchomioną* i liczy czas gry. Prawdziwa gra nigdy się nie uruchamia, nic się nie pobiera, gra nie musi być nawet zainstalowana.

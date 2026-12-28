@@ -125,6 +125,7 @@ private struct PlaytimePage: View {
     @Environment(\.design) private var d
     var openList: (GameList, String) -> Void
     @State private var slots = 0
+    @State private var plan = false
 
     var body: some View {
         if let st = model.status {
@@ -133,6 +134,14 @@ private struct PlaytimePage: View {
             StartStop(running: pt.running, canStart: model.can("playtime_start"), canStop: model.can("playtime_stop"), what: t("sec_playtime"),
                       onStart: { Task { await model.action("playtime_start") } }, onStop: { Task { await model.action("playtime_stop") } })
             if let why = waitText(pt.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
+            if model.ping?.canSettings == true {
+                Button { plan = true } label: {
+                    Label { VStack(alignment: .leading) { Text(t("play_plan")); Text(t("play_plan_sub")).font(.footnote).foregroundStyle(.secondary) } } icon: { Image(systemName: "slider.horizontal.3") }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.bordered)
+                .sheet(isPresented: $plan) { PlanView() }
+            }
             DetailCard(title: t("sec_library")) {
                 CountLinks(items: [(t("k_active"), pt.active, { openList(.playtime, "running") }), (t("k_open"), pt.open, { openList(.playtime, "open") }),
                                    (t("f_done"), pt.done, { openList(.playtime, "done") }), (t("f_all"), pt.total, { openList(.playtime, "all") })])

@@ -18,7 +18,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, chase, config as cfg, idle_review, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
+from . import ach_extras, beat_times, chase, config as cfg, idle_review, plans, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, asking, make_views
@@ -88,7 +88,7 @@ def _value(v: stats_dashboard.GameValue) -> dict:
 def _stats(snap: Snapshot) -> Optional[dict]:
     if not snap.games:
         return None
-    source = price_target.normalize_source(snap.settings.price_source)
+    source = plans.price_options(snap.settings)[0]
     st = stats_dashboard.compute(snap.games, *_prices(snap, [g.appid for g in snap.games]), source)
     limits = {key: (low, high) for key, low, high in stats_dashboard.BUCKETS}
     return {
@@ -189,8 +189,8 @@ def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
     entry = store.get(g.appid)
     if entry is None and g.appid not in own:
         return None
-    entry, s = entry or price_target.StorePrice(), snap.settings
-    price = price_target.choose_price(g.appid, entry, own, s.price_source)
+    entry, (source, goal, most) = entry or price_target.StorePrice(), plans.price_options(snap.settings)
+    price = price_target.choose_price(g.appid, entry, own, source)
     per_hour = price_target.price_per_hour(price, hours) if price else None
 
     def cash(cents: Optional[int]) -> Optional[float]:
@@ -199,7 +199,7 @@ def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:
     return {"currency": entry.currency, "free": entry.free, "regular": cash(entry.regular),
             "current": cash(entry.final), "lowest": cash(entry.lowest), "own": own.get(g.appid), "chosen": price,
             "per_hour": None if per_hour is None else round(per_hour, 4),
-            "target_hours": (price_target.target_hours(price, s.price_goal, s.price_max_hours) if price else None)}
+            "target_hours": (price_target.target_hours(price, goal, most) if price else None)}
 
 
 def _beat(s: cfg.Settings, appid: int) -> Optional[dict]:

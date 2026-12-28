@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Added – Playtime is built from blocks, on its own page
+- **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
+- **Random hours that look real:** every game gets its own target between two numbers you choose, from 1 minute to 1 million hours. A small neural network that learned from real playtimes rolls it: most games stay near the lower end, a few become favourites. It also knows the usual playtime of 4,623 games. Everything is inside the program, nothing is asked on the internet.
+- **New order:** most progress first, counted in percent of the target.
+- **Your settings move along by themselves:** the first start turns them into a plan that does the same as before. The old file stays beside it as `config.before-plans.json`. Each Steam account has its own dice.
+- **Android and iPhone:** the same blocks open from the Playtime page of the app.
+
 ## [3.1.6] – 2026-12-27
 
 ### Added – A Save button instead of changing everything at once

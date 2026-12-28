@@ -13,7 +13,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, friend_hours, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -111,31 +111,10 @@ def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> F
     return Field(key, CHOICE, label, hint, choices=choices, **kw)
 
 
-_TOUCH_GAMES = tuple((word, "pl_" + ident[1:] if ident else "touch_all") for word, ident in playlists.TOUCH_GAMES.items())
-
-
 # -- explaining lines --------------------------------------------------------------------
 def api_mode(t: Tr, s: Settings) -> str:
     size = len(s.api_key.strip())
     return t("api_mode_label") + " " + t({0: "api_mode_local", 32: "api_mode_hybrid"}.get(size, "api_mode_invalid"))
-
-
-def playtime_mode(t: Tr, s: Settings) -> str:
-    limit, target = float(s.hours_per_game or 0), float(s.skip_above_hours or 0)
-    mode = price_target.normalize_mode(s.target_mode)
-    if mode == price_target.TARGET_PRICE:
-        return t("playtime_mode_price")
-    if mode == price_target.TARGET_COMBO:
-        return t("playtime_mode_combo", target=f"{target:g}") if target > 0 else t("playtime_mode_combo_no_free")
-    if mode == price_target.TARGET_BEAT:
-        return t("playtime_mode_beat")
-    if limit <= 0 and target <= 0:
-        return t("playtime_mode_endless")
-    if limit <= 0:
-        return t("playtime_mode_target_only", target=f"{target:g}")
-    if target <= 0:
-        return t("playtime_mode_pass_only", hours=f"{limit:g}")
-    return t("playtime_mode_both", target=f"{target:g}", hours=f"{limit:g}")
 
 
 def _fits(key: str) -> Callable[[Settings], bool]:
@@ -144,12 +123,6 @@ def _fits(key: str) -> Callable[[Settings], bool]:
 
 def _auto_number(key: str, step: float = 1) -> Field:
     return number(key, *updater.LIMITS[key], step, needs=_fits(key))
-
-
-def _endless(s: Settings) -> bool:
-    mode = price_target.normalize_mode(s.target_mode)
-    return s.skip_above_hours <= 0 and (mode == price_target.TARGET_COMBO
-                                        or mode == price_target.TARGET_HOURS and s.hours_per_game <= 0)
 
 
 def slot_pool(t: Tr, s: Settings) -> str:
@@ -238,7 +211,7 @@ TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal"
 
 # v3.1.6: every one of these builds the list of a run anew. They wait for the Save button, all of them together, and the
 # run then stops and begins again. Nothing else on the pages has to be saved.
-SAVE_KEYS = frozenset({*TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "extra_appids", "family_enabled",
+SAVE_KEYS = frozenset({*plans.KEYS, *TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "extra_appids", "family_enabled",
                        "include_family", "family_show_all", "family_idle", "family_achievements", "family_quiet_days", "family_max_parallel",
                        "family_min_copies", "family_skip_members", "family_guard_own_days", "family_playtime"})
 
@@ -248,9 +221,22 @@ def drafted(s: Settings, drafts: Mapping[str, Any]) -> Settings:
     if not drafts:
         return s
     out = copy.copy(s)
-    for key, value in drafts.items():
+    for key, value in resolved(s, drafts).items():
         setattr(out, key, value)
     return out
+
+
+def resolved(s: Settings, drafts: Mapping[str, Any], name: Callable[[str], str] = lambda _word: "") -> dict[str, Any]:
+    """The settings to save for these drafts: those of the plan become one new value of ``plans`` (:func:`plans.drafted`)."""
+    out = {key: value for key, value in drafts.items() if not plans.is_draft(key)}
+    if len(out) < len(drafts):
+        out.update({key: value for key, value in plans.drafted(s, drafts, name).items() if value != getattr(s, key)})
+    return out
+
+
+def waits(key: str) -> bool:
+    """Does this one wait for the Save button?"""
+    return key in SAVE_KEYS or plans.is_draft(key)
 
 
 # -- conditions --------------------------------------------------------------------------
@@ -276,12 +262,24 @@ def cost_note(t: Tr, s: Settings) -> str:
     return t("cost_around", cost=around) if s.cost_on else ""
 
 
+def _goals(s: Settings) -> set[str]:
+    """What the blocks of the plan work towards; without a plan the target of before."""
+    plan = plans.active(s)
+    return {b["goal"] for b in plan["blocks"]} if plan is not None else {price_target.normalize_mode(s.target_mode)}
+
+
 def _prices(s: Settings) -> bool:
-    return price_target.uses_prices(s.target_mode)
+    return bool(_goals(s) & {plans.GOAL_PRICE, plans.GOAL_COMBO}) or plans.active(s) is not None and plans.needs_prices(s)
+
+
+def _lowest(s: Settings) -> bool:
+    plan = plans.active(s)
+    sources = {b["price_source"] for b in plan["blocks"] if b["goal"] in plans.PRICED} if plan is not None else {s.price_source}
+    return price_target.SOURCE_LOWEST in sources
 
 
 def _beat(s: Settings) -> bool:
-    return bt.is_beat(s.target_mode)
+    return plans.GOAL_BEAT in _goals(s)
 
 
 def _beat_used(s: Settings) -> bool:
@@ -450,7 +448,6 @@ def _inventory(key: str, kind: str, needs: When = None) -> Field:
 _RGB_EFFECTS = (("app", "rgb_like_window"), *_pairs("qt_glow_style_", rgb_sync.EFFECTS[1:]))
 _RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.COLORS[1:]))
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
-_PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
            *_pairs("cli_start_", ("both", "resume", "none")))
 _LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
@@ -705,14 +702,11 @@ GROUPS: tuple[Group, ...] = (
             switch("morning_desktop", "mr_desktop"),
         ), advanced=True),
     )),
+    # v3.1.7: only on the Playtime page. The blocks of the plan stand above these, see run_group()
     Group("run", "view_playtime", "PLAY", (
-        Section(items=(
+        Section("plan_whole", (
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
             Note(slot_pool, _pool_full),
-            number("skip_above_hours", 0, 100_000, digits=1, hint="hint_target"),
-            number("hours_per_game", 0, 1000, digits=1, hint="hint_hours_per_game"),
-            Note(playtime_mode, _endless),
-            choice("playtime_order", _PT_ORDER, "achievements_order"),
             switch("watch_for_new_games"),
             switch("pause_when_playing"),
             switch("limit_watch", "lw_on", hint="lw_on_hint"),
@@ -725,44 +719,19 @@ GROUPS: tuple[Group, ...] = (
             choice("slot_share_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick", needs=on("slot_share")),
             Note(share_note, share_warn),
         ), "share_on_hint"),
-        Section("pl_touch", (
-            number("touch_minutes", *playlists.TOUCH_LIMITS["touch_minutes"]),
-            choice("touch_games", _TOUCH_GAMES),
-        ), "pl_touch_where"),
-        Section(items=(
-            number("touch_extra_minutes", *playlists.TOUCH_LIMITS["touch_extra_minutes"], hint="touch_extra_hint"),
-            number("touch_parallel", *playlists.TOUCH_LIMITS["touch_parallel"], label="pl_parallel"),
-        ), title="pl_touch", advanced=True),
-        Section("save_title", (
-            choice("run_save_restart", _pairs("run_save_restart_", ("all", "needed")), hint="run_save_restart_hint"),
-        ), advanced=True),
-        Section("group_price", (
-            choice("target_mode", _pairs("target_mode_", price_target.TARGET_MODES), hint="hint_target_mode"),
-            choice("price_source", _pairs("price_source_", price_target.SOURCES), hint="hint_price_source",
-                   when=_prices),
-            number("price_goal", 0, 10, 0.01, hint="hint_price_goal", digits=2, when=_prices),
-            number("price_max_hours", 0, 100_000, 10, hint="hint_price_max_hours", digits=1, when=_prices),
+        Section("plan_facts", (
             Field("price_country", TEXT, hint="hint_price_country", check=_country,
                   clean=lambda x: x.strip().upper(), when=_prices),
-            Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip,
-                  when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
+            Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip, when=_lowest),
             Part("prices", ("itad_get_key", "price_import_csv", "price_reload")),
-        )),
-        Section("group_beat", (
-            choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=_beat_used),
             switch("beat_column"),
+            choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=on("beat_column")),
             Field("igdb_client_id", TEXT, clean=str.strip, when=_beat_used),
             Field("igdb_client_secret", SECRET, hint="hint_igdb", clean=str.strip, when=_beat_used),
             Part("beat_times", ("igdb_get_key", "beat_import_csv", "beat_reload")),
         ), "beat_intro"),
-        Section("group_beat", (
-            switch("beat_next_best", needs=_beat_used),
-            choice("beat_missing", _pairs("beat_missing_", bt.MISSING), needs=_beat),
-            number("beat_factor", *bt.LIMITS["beat_factor"], 5, needs=_beat),
-            number("beat_extra_hours", *bt.LIMITS["beat_extra_hours"], digits=1, needs=_beat),
-            number("beat_min_hours", *bt.LIMITS["beat_min_hours"], digits=1, needs=_beat),
-            number("beat_max_hours", *bt.LIMITS["beat_max_hours"], 5, digits=1, needs=_beat),
-            number("beat_min_reports", *bt.LIMITS["beat_min_reports"], needs=_beat_used),
+        Section("save_title", (
+            choice("run_save_restart", _pairs("run_save_restart_", ("all", "needed")), hint="run_save_restart_hint"),
         ), advanced=True),
         Section(items=(
             switch("slot_share_same_game", "share_same_game", needs=on("slot_share")),
@@ -786,7 +755,19 @@ GROUPS: tuple[Group, ...] = (
             switch("limit_watch_desktop", "lw_desktop", needs=on("limit_watch")),
             switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
         ), title="lw_title", advanced=True),
-        Section("boom_name", (
+        Section("plan_care", items=(
+            Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
+            Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
+            number("auto_refresh_minutes", 0, 1440, hint="hint_auto_refresh"),
+            switch("refund_guard", hint="refund_guard_hint"),
+            number("refund_guard_days", 1, 60, needs=on("refund_guard")),
+            number("refund_guard_hours", 0.5, 24, 0.5, digits=1, needs=on("refund_guard")),
+            switch("licence_check", hint="licence_check_hint"),
+            number("licence_retry_days", 1, 365, needs=on("licence_check")),
+        ), advanced=True),
+    )),
+    Group("boom", "boom_name", "FLAG", (
+        Section(items=(
             choice("boom_what", _pairs("boom_what_", self_destruct.WHATS), hint="boom_what_hint"),
             switch("boom_phone", hint="boom_phone_hint"),
             _boom("boom_timer_seconds", 30),
@@ -804,17 +785,7 @@ GROUPS: tuple[Group, ...] = (
             switch("boom_backup"),
             _boom("boom_beat_seconds", 0.5, digits=1),
             _boom("boom_keep_logs"),
-        ), "boom_hint", advanced=True),
-        Section(items=(
-            Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
-            Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
-            number("auto_refresh_minutes", 0, 1440, hint="hint_auto_refresh"),
-            switch("refund_guard", hint="refund_guard_hint"),
-            number("refund_guard_days", 1, 60, needs=on("refund_guard")),
-            number("refund_guard_hours", 0.5, 24, 0.5, digits=1, needs=on("refund_guard")),
-            switch("licence_check", hint="licence_check_hint"),
-            number("licence_retry_days", 1, 365, needs=on("licence_check")),
-        ), advanced=True),
+        ), hint="boom_hint"),
     )),
     Group("achievements", "schedule_mode_achievements", "CERTIFICATE", (
         Section("achievements_pacing", (
@@ -1695,7 +1666,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "cost", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "cost", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

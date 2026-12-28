@@ -741,6 +741,8 @@ pcset_open_hint	Rien ne change sur le PC avant l'enregistrement.
 pcset_drop	Annuler les modifications
 pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
+play_plan	Quels jeux, combien de temps
+play_plan_sub	Quels jeux, combien d’heures et dans quel ordre
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin

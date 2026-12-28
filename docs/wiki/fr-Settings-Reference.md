@@ -242,6 +242,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `touch_extra_minutes` | `1` | Minutes en plus, 0–30. Steam compte en minutes entières et avec un peu de retard. Une petite réserve garantit l'objectif. (3.0.3) |
 | `touch_parallel` | `0` | Lancer chaque jeu quelques minutes: Jeux en même temps (0 = automatique), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | Si vous enregistrez pendant que des jeux tournent: `all` = Arrêter tous les jeux, puis recommencer / `needed` = Relancer seulement les jeux dont la durée change. Pour les réglages avec un bouton Enregistrer. Le temps déjà passé compte dans les deux cas. (3.1.6) |
+| `plan_active` | `""` | Quel plan tourne : `id` (3.1.7) |
+| `plans` | `[]` | Un plan se compose de blocs qui passent l'un après l'autre. Chaque bloc dit quels jeux, combien de temps et dans quel ordre. `name`, `blocks` : `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | Première liste d'une vue: `all` = Tout / `open` = En attente / `done` = Terminés / `skipped` = Ignorés (3.0.3) |
 | `list_start_when` | `switch` | Quand la sélectionner: `switch` = À chaque changement de vue / `start` = Seulement au démarrage, puis chaque vue garde sa liste (3.0.3) |
 | `list_start_playtime` | `""` | Première liste d'une vue – Temps de jeu: `""` = Comme pour toutes les vues (3.0.3) |

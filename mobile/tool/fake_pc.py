@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import idle_review, note_bundle, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import idle_review, note_bundle, plans, play_history, remote_details, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
@@ -63,6 +63,7 @@ class FakeBridge:
         self.net_history = self._net_history()
         self.feed = LogFeed()
         self.settings = Settings(language="en")
+        plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
             name = GAMES[i % len(GAMES)][1]
@@ -311,7 +312,7 @@ class FakeBridge:
     def remote_settings(self, language: str) -> Desk:
         """v2.9.8: the real list of settings with values of its own; while the pretend run is on, a new target asks first."""
         return Desk(self.settings, language, store=lambda key, value: setattr(self.settings, key, value), playing=lambda: self.playtime,
-                    presses={"net:net_check": lambda: self.feed.append("net_check")},
+                    presses={"net:net_check": lambda: self.feed.append("net_check"), "plan_dice:plan_roll": lambda: self.feed.append("plan_roll")},
                     log=lambda line: self.feed.append(f"{time.strftime('%H:%M:%S')}  {line}"))
 
     def remote_log(self, n: int) -> list[str]:

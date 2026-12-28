@@ -242,6 +242,8 @@
 | `touch_extra_minutes` | `1` | 追加の分数, 0–30. Steam は 1 分単位で少し遅れて数えます。少し余裕を持たせると確実に目標に届きます。 (3.0.3) |
 | `touch_parallel` | `0` | すべてのゲームを数分ずつ: 同時に動かす数（0 = 自動）, 0–32 (3.0.3) |
 | `run_save_restart` | `all` | ゲームの実行中に保存したとき: `all` = すべて止めてから最初から始める / `needed` = 時間が変わるゲームだけ再起動する. 保存ボタンのある設定に適用されます。動いた時間はどちらでも数えられます。 (3.1.6) |
+| `plan_active` | `""` | 実行するプラン: `id` (3.1.7) |
+| `plans` | `[]` | プランは順番に動くブロックでできています。各ブロックが、どのゲームを、どれだけ、どの順で動かすかを決めます。 `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | 最初に表示するリスト: `all` = すべて / `open` = 未完了 / `done` = 完了 / `skipped` = スキップ (3.0.3) |
 | `list_start_when` | `switch` | 選択するタイミング: `switch` = 表示を切り替えるたび / `start` = 起動時のみ、その後は表示ごとに記憶 (3.0.3) |
 | `list_start_playtime` | `""` | 最初に表示するリスト – プレイ時間: `""` = すべての表示と同じ (3.0.3) |

@@ -9,16 +9,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -115,11 +119,11 @@ fun OptionGroupPage(m: AppModel, key: String, padding: PaddingValues) {
         if (m.optionError.isNotEmpty()) item { Rows { note(m.optionError, warn = true) } }
         if (!page.change) item { Rows { note(t("pcset_look")) } }
         if (page.hint.isNotEmpty()) item { Note(page.hint, modifier = Modifier.padding(horizontal = 32.dp)) }
-        plain.forEach { s -> item { Rows(s.title) { if (s.hint.isNotEmpty()) note(s.hint); s.options.forEach { option(m, it, change) } } } }
+        plain.forEach { s -> item { Rows(s.title) { if (s.hint.isNotEmpty()) note(s.hint); options(m, s.options, change) } } }
         if (more.isNotEmpty()) item {
             Rows { row(t("pcset_more"), icon = R.drawable.ic_tune, end = if (advanced) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { advanced = !advanced } }
         }
-        if (advanced) more.forEach { s -> item { Rows(s.title) { if (s.hint.isNotEmpty()) note(s.hint); s.options.forEach { option(m, it, change) } } } }
+        if (advanced) more.forEach { s -> item { Rows(s.title) { if (s.hint.isNotEmpty()) note(s.hint); options(m, s.options, change) } } }
         if (page.more) item { Rows { note(t("pcset_rest")) } }
     } }
 }
@@ -149,7 +153,7 @@ private fun changer(m: AppModel): Change {
         )
     }
     editing?.let { o -> Editor(o, { editing = null }) { editing = null; if (!Option.same(it, o.value)) send(o.key, it) } }
-    return Change({ o, v -> if (!Option.same(v, o.value)) send(o.key, v) }, { o -> scope.launch { m.pressOption(o.key) } }) { editing = it }
+    return Change({ o, v -> if (!Option.same(v, o.value)) send(o.key, v) }, { o -> if (o.save) o.value?.let { send(o.key, it) } else scope.launch { m.pressOption(o.key) } }) { editing = it }
 }
 
 @Composable
@@ -202,6 +206,32 @@ private fun words(o: Option, v: Any?): String = loose(when (o.kind) {
     "secret" -> t(if (o.stored) "pcset_set" else "pcset_unset")
     else -> (v as? String).orEmpty().let { if (it.length > 120) it.take(120) + " …" else it }.ifEmpty { "–" }
 })
+
+private val signs = mapOf("up" to R.drawable.ic_expand_less, "down" to R.drawable.ic_expand_more, "add" to R.drawable.ic_add)
+
+/** The settings of a section; the buttons that move or remove a block stand side by side (v3.1.7). */
+private fun RowsScope.options(m: AppModel, all: List<Option>, change: Change) {
+    var i = 0
+    while (i < all.size) {
+        val steps = all.drop(i).takeWhile { it.step.isNotEmpty() }
+        if (steps.isEmpty()) option(m, all[i++], change)
+        else { i += steps.size; steps(steps, change) }
+    }
+}
+
+private fun RowsScope.steps(all: List<Option>, change: Change) {
+    val mine = all.filter { it.lock.isEmpty() }
+    if (mine.isNotEmpty()) free {
+        FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(4.dp)) {
+            mine.forEach { o ->
+                val away = o.step == "drop" || o.step == "gone"
+                TextButton({ change.press(o) }, colors = if (away) ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error) else ButtonDefaults.textButtonColors()) {
+                    Sym(signs[o.step] ?: R.drawable.ic_delete, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(loose(o.name))
+                }
+            }
+        }
+    }
+}
 
 /** One setting as a row. What cannot be changed from here shows its value and why. */
 private fun RowsScope.option(m: AppModel, from: Option, change: Change) {

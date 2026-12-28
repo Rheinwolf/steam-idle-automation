@@ -25,6 +25,7 @@ from .config import (
     ACH_ORDER_PROGRESS,
     ACH_ORDER_RANDOM,
     PT_ORDER_LEAST_LEFT,
+    PT_ORDER_MOST_DONE,
     PT_ORDER_MOST_LEFT,
     PT_ORDER_NAME_ASC,
     PT_ORDER_NAME_DESC,
@@ -36,7 +37,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import ach_sets, dlc_sets, family, handoff, licence, pace_templates, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import ach_sets, dlc_sets, family, handoff, licence, pace_templates, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -85,8 +86,11 @@ def own_targets(settings: Settings) -> bool:
     return price_target.per_game(getattr(settings, "target_mode", "hours"))
 
 
-def game_target(appid: int, settings: Settings) -> float:
+def game_target(appid: int, settings: Settings, hours: Optional[float] = None) -> float:
     """Target playtime of one game in hours; ``0`` = no target.
+
+    A plan (v3.1.7) has a target per block: with ``hours`` (what the game has) it is the one of the block the game is in
+    now, without them the highest it works towards.
 
     In price mode the target is computed per game from its price; a game without
     a price (free, not sold, not loaded yet) has no target there and is not idled.
@@ -96,6 +100,9 @@ def game_target(appid: int, settings: Settings) -> float:
     happens to games without such a time is the setting ``beat_missing``.
     """
     breathe()       # every loop over the whole library comes by here
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.final(appid) if hours is None else plan.target(appid, hours)
     fixed = max(0.0, float(settings.skip_above_hours or 0.0))
     if price_mode(settings):
         return price_target.target_for(appid) or 0.0
@@ -116,6 +123,9 @@ def lacks_price(game: Game, settings: Settings) -> bool:
     Combo mode only skips titles while the prices are still loading, or titles
     without a price when the fixed target playtime is 0.
     """
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.lacks(game.appid, game.playtime_hours)
     if price_mode(settings):
         return not price_target.target_for(game.appid)
     if combo_mode(settings) or beat_mode(settings):
@@ -145,6 +155,9 @@ class Selection:
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
         settings = playlists.still(settings)
+        plan = playlists.plan(settings)
+        if plan is not None:
+            return plan_outlook(plan, (), self.todo, slot_share.playtime_slots(settings))[0] / 3600
         durations = [run_seconds(g, settings) for g in self.todo]
         return estimate_remaining([], durations, slot_share.playtime_slots(settings)) / 3600
 
@@ -163,6 +176,9 @@ def run_seconds(game: Game, settings: Settings) -> float:
     * ``skip_above_hours == 0`` and ``hours_per_game > 0``: runs ``hours_per_game``.
     * Both ``0``: endless mode (``0.0`` seconds sentinel) until stopped manually.
     """
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.seconds(game.appid, game.playtime_hours, TARGET_BUFFER_HOURS)
     limit = settings.hours_per_game
     target = game_target(game.appid, settings)
     if target > 0:
@@ -182,6 +198,8 @@ def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
     it was "target - start + buffer".
     """
     minutes = max(0, int(rec.playtime_minutes))
+    if playlists.plan(settings) is not None:
+        return minutes      # its version is newer than that mistake
     target = game_target(rec.appid, settings)
     if target > 0 and settings.hours_per_game <= 0 and rec.seconds > 60:
         planned = round((target + buffer_hours(settings)) * 60 - rec.seconds / 60)
@@ -199,6 +217,9 @@ def note_hours(into: dict[int, float], reached: Mapping[int, float]) -> None:
 
 def reaches_target(game: Game, settings: Settings) -> bool:
     """False when ``hours_per_game`` cuts the run short or both limits are off (endless)."""
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.reaches(game.appid, game.playtime_hours)
     target = game_target(game.appid, settings)
     if target <= 0:
         return settings.hours_per_game > 0
@@ -208,6 +229,9 @@ def reaches_target(game: Game, settings: Settings) -> bool:
 
 
 def is_endless_mode(settings: Settings) -> bool:
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.endless
     return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not own_targets(settings)
 
 
@@ -318,13 +342,20 @@ class SteamSlotPool:
 
 def select_games(games: Iterable[Game], done: set[int], settings: Settings,
                  *, random_seed: Optional[int] = None) -> Selection:
+    if isinstance(settings, playlists.RunView) and playlists.has_plan(settings):
+        games = list(games)
+        plans.learn(games)      # the blocks look at kind and name
     settings = playlists.still(settings)
     selection = Selection()
-    excluded = set(settings.excluded)
+    plan = playlists.plan(settings)
+    # a list can bring excluded games along, so the blocks look at that themselves
+    excluded = set(settings.excluded) if plan is None else {a for a in settings.excluded if not plan.contains(a)}
     only = playlists.pool(settings)
     ranks = playlists.ranks(settings)
     for game in games:
-        if (only is not None and game.appid not in only) or not passes_filter(game, settings):
+        if plan is not None and game.appid in excluded:
+            selection.skipped[SKIP_EXCLUDED].append(game)
+        elif (only is not None and game.appid not in only) or not passes_filter(game, settings):
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in done and not playtime_decides(settings):
             selection.skipped[SKIP_DONE].append(game)
@@ -357,13 +388,16 @@ def playtime_decides(settings: Settings) -> bool:
 
     A title can be in the "done" list from an earlier run (or from the other app) while
     Steam still reports less than the target. It would show as "open" in the table but
-    be skipped silently at the start. With a target, only ``at_target`` counts.
+    be skipped silently at the start. With a target, only ``at_target`` counts. The blocks of a plan look for themselves.
     """
-    return playlists.ignores_done(settings) or settings.skip_above_hours > 0 or own_targets(settings)
+    return playlists.plan(settings) is not None or playlists.ignores_done(settings) or settings.skip_above_hours > 0 or own_targets(settings)
 
 
 def at_target(game: Game, settings: Settings) -> bool:
     """True when the game already has the target playtime (nothing left to idle)."""
+    plan = playlists.plan(settings)
+    if plan is not None:
+        return plan.reached(game.appid, game.playtime_hours)
     target = game_target(game.appid, settings)
     return target > 0 and game.playtime_hours >= target
 
@@ -376,11 +410,24 @@ def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Sett
     ``least_left`` (default) puts the games with the least time left to the target
     first, ``most_left`` the opposite. Without a target (endless mode or only
     ``hours_per_game``) "time left" means "least played first".
+    ``most_done`` puts the largest part of the target first (without one: the most played).
     ``ranks`` (AppID -> place) is the order of a playlist and beats all of them.
+    With a plan every block has its own order, and the blocks stand one after the other.
     """
+    plan = playlists.plan(settings)
+    if plan is not None:
+        place = plan.place(appid, played_hours)
+        stage = plan.stages[min(place, len(plan.stages) - 1)]
+        return (place, *_order_key(appid, name, played_hours, stage.target(appid) or 0.0, stage.order, random_seed, stage.ranks))
+    return _order_key(appid, name, played_hours, game_target(appid, settings),
+                      settings.playtime_order if order is None else order, random_seed, ranks)
+
+
+def _order_key(appid: int, name: str, played_hours: float, target: float, order: str, random_seed: Optional[int],
+               ranks: Optional[Mapping[int, int]]) -> tuple:
     if ranks is not None:
         return (ranks.get(appid, len(ranks)), name.lower(), appid)
-    mode = normalize_playtime_order(settings.playtime_order if order is None else order)
+    mode = normalize_playtime_order(order)
     low = name.lower()
     if mode == PT_ORDER_NAME_ASC:
         return (low, appid)
@@ -390,7 +437,8 @@ def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Sett
         seed = 0 if random_seed is None else int(random_seed)
         digest = hashlib.blake2b(f"pt:{seed}:{appid}".encode("ascii"), digest_size=8).digest()
         return (digest, appid)
-    target = game_target(appid, settings)
+    if mode == PT_ORDER_MOST_DONE:
+        return (-(played_hours / target if target > 0 else played_hours), low, appid)
     left = max(0.0, target - played_hours) if target > 0 else played_hours
     if mode == PT_ORDER_MOST_LEFT:
         return (-left, low, appid)
@@ -623,6 +671,46 @@ def estimate_two_tables(first: Iterable[float], first_pending: Iterable[float], 
     end = estimate_remaining(first, first_pending, slots)
     rest = [r - end for r in second if r > end]
     return end + estimate_remaining(rest, second_pending, slots)
+
+
+def plan_outlook(plan: "plans.Compiled", running: Iterable[tuple[int, float, float]], pending: Iterable[Game], slots: int,
+                 ratio: float = 1.0) -> tuple[float, list[float], list[float]]:
+    """(seconds until the plan is through, waiting runs of the first blocks, all runs of the blocks behind them).
+
+    ``running``: AppID, hours it began with, seconds left. Blocks that run side by side are one step; a step begins when the
+    one before it has ended. Every game brings the runs of its later blocks along. An endless block counts nothing."""
+    count = len(plan.stages)
+    now: list[list[float]] = [[] for _ in range(count)]
+    wait: list[list[float]] = [[] for _ in range(count)]
+    for appid, hours, left in running:
+        now[min(plan.place(appid, hours), count - 1)].append(left)
+        for index, seconds in plan.further(appid, hours, TARGET_BUFFER_HOURS):
+            wait[index].append(seconds * ratio)
+    for game in pending:
+        hours = game.playtime_hours
+        seconds = plan.seconds(game.appid, hours, TARGET_BUFFER_HOURS)
+        if seconds > 0:
+            wait[min(plan.place(game.appid, hours), count - 1)].append(seconds * ratio)
+        for index, seconds in plan.further(game.appid, hours, TARGET_BUFFER_HOURS):
+            wait[index].append(seconds * ratio)
+    end, first, later = 0.0, None, []
+    for start in sorted(set(plan.barriers)):
+        blocks = [i for i in range(count) if plan.barriers[i] == start]
+        runs = [r - end for i in blocks for r in now[i] if r > end]
+        queue = [s for i in blocks for s in wait[i]]
+        if not runs and not queue:
+            continue
+        took = estimate_remaining(runs, queue, slots)
+        for i in blocks:        # a block with fewer places of its own can be what takes longest
+            most = plan.places(i)
+            if 0 < most < slots:
+                took = max(took, estimate_remaining([r - end for r in now[i] if r > end], wait[i], most))
+        end += took
+        if first is None:
+            first = queue
+        else:
+            later += queue + runs
+    return end, first or [], later
 
 
 ACHIEVEMENT_LINE = re.compile(
@@ -871,6 +959,7 @@ class Scheduler:
         self._standby_cleanup_flushed = False
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
+        self._noted = False               # v3.1.7: the game that just ended belongs into done.json, see _next_block()
         self.unlocked = 0  # achievements unlocked in this run
         self.completed: dict[int, float] = {}
         self.completed_unlocked: dict[int, int] = {}
@@ -882,7 +971,7 @@ class Scheduler:
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._owed: set[int] = set()      # v2.5.1: ran without counting, so its time is not over when the worker ends
-        self._second_on = False           # v3.0.3: the second table (free / paid) has begun
+        self._begun = 0                   # v3.0.3: the last table (free / paid) or block of the plan that has begun
         self._anew: set[int] = set()      # v3.1.6: stopped by a saved setting; nothing starts before all of them are back
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v1.6.9)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v1.6.6)
@@ -1176,20 +1265,26 @@ class Scheduler:
         """v2.2.7: while a place is lent, the game furthest from its target waits, not one that is nearly
         done. Returns (game that stops, game that starts), one pair at a time (caller holds the lock)."""
         if (self.slot_pool.borrowed <= 0 or len(active) != len(self.jobs) or self.fixed_seconds is not None
-                or normalize_playtime_order(self.settings.playtime_order) != PT_ORDER_LEAST_LEFT
-                or playlists.ranks(self.settings) is not None):
+                or not self._least_left_first()):
             return None
         full = family.is_full(self.slot_pool.active_appids(), self.settings)
         phase = self._phase()       # v3.0.3: a game of the second table never takes the place of one of the first
-        first = phase is not None and any(phase(j.game.appid) == 0 for j in active)
+        first = min((phase(j.game) for j in active), default=0) if phase is not None else 0
         # the queue is in order, so the closest ones are at its front (behind games that were paused)
         waiting = [(g.appid, self.seconds_for(g)) for g in self.pending[:2 * slot_share.STEAM_LIMIT]
-                   if not (first and phase(g.appid)) and g.appid not in self._swapped_in and self.slot_pool.owner_of(g.appid) is None
+                   if not (phase is not None and phase(g) > first) and g.appid not in self._swapped_in and self.slot_pool.owner_of(g.appid) is None
                    and not licence.held(g.appid) and not (full and family.is_borrowed(g.appid))
                    and not at_target(g, self.settings) and not lacks_price(g, self.settings)]
         return slot_share.pick_swap(
             [slot_share.Running(j.game.appid, j.remaining(), j.elapsed(), j.seconds <= 0) for j in active
              if j.game.appid not in self._by_hand], waiting, share)
+
+    def _least_left_first(self) -> bool:
+        plan = playlists.plan(self.settings)
+        if plan is not None:
+            return all(s.ranks is None and s.order == PT_ORDER_LEAST_LEFT for s in plan.stages)
+        return (normalize_playtime_order(self.settings.playtime_order) == PT_ORDER_LEAST_LEFT
+                and playlists.ranks(self.settings) is None)
 
     def set_schedule_cap(self, cap: int) -> None:
         """v1.3.8: an idle schedule may lower the number of games at the same time (0 = no cap).
@@ -1260,6 +1355,7 @@ class Scheduler:
             gone = minutes.get(game.appid, 0)
             return replace(game, playtime_minutes=max(0, game.playtime_minutes - gone)) if gone > 0 else game
 
+        plans.recall(a for a, gone in minutes.items() if gone > 0)
         with self._lock:
             self.pending = [less(g) for g in self.pending]
             for job in self.jobs:
@@ -1274,6 +1370,7 @@ class Scheduler:
 
     def correct(self, minutes: Mapping[int, int]) -> None:
         """These games have so many minutes, says Steam (v2.8.6): count from there and run on until the target."""
+        plans.recall(minutes)
         with self._lock:
             self.pending = [replace(g, playtime_minutes=minutes[g.appid]) if g.appid in minutes else g for g in self.pending]
             for job in self.jobs:
@@ -1382,48 +1479,72 @@ class Scheduler:
                                                           random_seed=self.playtime_seed, ranks=ranks))
         self._sort_tables()
 
-    # -- free and paid games one after the other (v3.0.3; the caller holds the lock) ------------------------
-    def _phase(self) -> Optional[Callable[[int], int]]:
-        """AppID -> 0 (first table) or 1 (second table), None = the run knows only one table."""
-        return playlists.phase(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
+    # -- one table or block after the other (v3.0.3, v3.1.7; the caller holds the lock) ------------------------
+    def _phase(self) -> Optional[Callable[[Game], int]]:
+        """Game -> the number of its table or block, None = the run knows only one."""
+        found = playlists.phases(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
+        return None if found is None else lambda game: found(game.appid, game.playtime_hours)
 
     def _sort_tables(self) -> None:
-        """Waiting games of the first table in front of the second, those started by hand before both."""
+        """Waiting games table by table, those started by hand before all of them."""
         phase = self._phase()
         if phase is not None:
-            self.pending.sort(key=lambda g: -1 if g.appid in self._by_hand else phase(g.appid))
+            self.pending.sort(key=lambda g: -1 if g.appid in self._by_hand else phase(g))
 
-    def _second_waits(self, phase: Callable[[int], int]) -> bool:
-        """True while the first table still has something to do. Once the second one has begun, it is not
+    def _waits(self, phase: Callable[[Game], int], index: int) -> bool:
+        """True while a table before this one still has something to do. Once a table has begun, it is not
         interrupted by games that come in later: they just get the next free place."""
-        if self._second_on or not playlists.strict(self.settings):
+        before = playlists.barrier(self.settings, index) if index > self._begun else 0
+        if before <= 0:
             return False
         # a game without a target never ends, so it cannot hold up the others either
-        return (any(self._counts_first(phase, j.game.appid) and j.seconds > 0 for j in self.jobs)
-                or any(self._counts_first(phase, g.appid) for g in self.pending))
+        return (any(self._counts_before(phase, j.game, before) and j.seconds > 0 for j in self.jobs)
+                or any(self._counts_before(phase, g, before) for g in self.pending))
 
-    def _counts_first(self, phase: Callable[[int], int], appid: int) -> bool:
-        """The second table waits for this game. Not for games started by hand, for those the achievements run
+    def _counts_before(self, phase: Callable[[Game], int], game: Game, index: int) -> bool:
+        """Table ``index`` waits for this game. Not for games started by hand, for those the achievements run
         has right now, nor for borrowed ones that may only run a few at a time."""
-        if phase(appid) or appid in self._by_hand:
+        appid = game.appid
+        if phase(game) >= index or appid in self._by_hand:
             return False
         if self.slot_pool is not None and self.slot_pool.owner_of(appid) not in (None, self.mode):
             return False
         return not (int(getattr(self.settings, "family_max_parallel", 0) or 0) and family.is_borrowed(appid))
 
     def _wrong_table(self) -> list[Job]:
-        """Running games of the second table whose places the first one needs now, after a change of the settings."""
+        """Running games of a later table whose places an earlier one needs now, after a change of the settings."""
         phase = self._phase()
-        self._second_on = False
+        self._begun = 0
+        plan = playlists.plan(self.settings)
+        out = self._over_limit(plan, phase) if plan is not None else []
         if phase is None:
-            return []
-        need = sum(1 for g in self.pending if self._counts_first(phase, g.appid))
-        jobs = [j for j in self.jobs if phase(j.game.appid) and j.game.appid not in self._by_hand
-                and j.game.appid not in self._requeue]
-        if playlists.strict(self.settings):
-            return jobs if need else []
-        free = max(0, self.parallel_limit - len(self.jobs))
-        return jobs[-max(0, need - free):] if need > free else []
+            return out
+        jobs = sorted((j for j in self.jobs if phase(j.game) and j.game.appid not in self._by_hand
+                       and j.game.appid not in self._requeue and j not in out), key=lambda j: phase(j.game))
+        if not jobs:
+            return out
+        waiting: dict[int, int] = {}        # table -> games that wait in it
+        for g in self.pending:
+            if self._counts_before(phase, g, phase(jobs[-1].game)):
+                waiting[phase(g)] = waiting.get(phase(g), 0) + 1
+        free, stopped = max(0, self.parallel_limit - len(self.jobs)), []
+        for job in reversed(jobs):
+            index = phase(job.game)
+            first = playlists.barrier(self.settings, index)
+            need = sum(n for table, n in waiting.items() if table < index)
+            if any(table < first for table in waiting) or need > free + len(stopped):
+                stopped.insert(0, job)
+        return out + stopped
+
+    def _over_limit(self, plan: "plans.Compiled", phase: Optional[Callable[[Game], int]]) -> list[Job]:
+        """Running games above the number their block allows now."""
+        out: list[Job] = []
+        for index in range(len(plan.stages)):
+            most = plan.places(index)
+            if most:
+                out += [j for j in self.jobs if (phase is None or phase(j.game) == index) and j.game.appid not in self._by_hand
+                        and j.game.appid not in self._requeue][most:]
+        return out
 
     def retarget(self, games: Iterable[Game], fresh: bool = False) -> tuple[int, int]:
         """Apply a target change (mode, hours, price goal) to a running Playtime run.
@@ -1635,13 +1756,22 @@ class Scheduler:
             completed_unlocked = dict(self.completed_unlocked)
             known_totals = dict(self.known_totals)
             phase = self._phase()
-            later = frozenset(appid for appid in (*(j.game.appid for j in self.jobs), *(g.appid for g in pending))
-                              if phase(appid)) if phase is not None and self._second_waits(phase) else frozenset()
+            later: frozenset[int] = frozenset()
+            if phase is not None:
+                known: dict[int, bool] = {}
+                here = [(g.appid, phase(g)) for g in (*(j.game for j in self.jobs), *pending)]
+                for index in {i for _a, i in here}:
+                    known[index] = self._waits(phase, index)
+                later = frozenset(appid for appid, index in here if known[index])
+            plan = playlists.plan(playlists.still(self.settings)) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
             waiting = bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
         endless = (self.fixed_seconds is None and self.mode != MODE_ACHIEVEMENTS and is_endless_mode(self.settings))
         pace = unlock_pacing.options_from(self.settings) if self.mode == MODE_ACHIEVEMENTS else None  # once, not per game
         if endless:
             remaining = 0.0
+        elif plan is not None:
+            remaining = plan_outlook(plan, [(j.appid, j.start_hours, j.remaining) for j in running], pending,
+                                     self.parallel_limit)[0]
         elif later:
             remaining = estimate_two_tables(
                 [j.remaining for j in running if j.appid not in later],
@@ -1704,7 +1834,7 @@ class Scheduler:
                         # a live target change made this game finished (or no longer wanted)
                         self.history.append((game.name, "finished", "target"))
                         self.finished += 1
-                        if self.remember and at_target(game, self.settings) and not playlists.ignores_done(self.settings):
+                        if self.remember and at_target(game, self.settings) and self._writes_down(job.game):
                             self.done.add(game.appid)
                         if self.on_cleanup is not None:
                             self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
@@ -1724,7 +1854,7 @@ class Scheduler:
                 if job.game.appid in self._owed:
                     self._owed.discard(job.game.appid)
                     rest = replace(job.game, playtime_minutes=job.game.playtime_minutes + int(job.elapsed() // 60))
-                    if job.final_status == "finished" and not self._stop.is_set() and not at_target(rest, self.settings) \
+                    if job.final_status == "finished" and not self._stop.is_set() and self._same_aim(job.game, rest) \
                             and run_seconds(rest, self.settings) > 0:
                         self.pending.insert(0, rest)
                         continue
@@ -1736,8 +1866,9 @@ class Scheduler:
                     problems.note(problems.GAME, job.game.name)
                     if job.turned_away and self.fixed_seconds is None:
                         self.turned_away[job.game.appid] = job.game
+                moved = self._next_block(job)
                 if job.final_status == "finished":
-                    self.finished += 1
+                    self.finished += not moved
                     if self.on_job_done is not None:
                         try:
                             actual = max(0.0, time.monotonic() - job.started)
@@ -1754,7 +1885,8 @@ class Scheduler:
                             self._seen_appids.discard(job.game.appid)
                             self.log(dlc_sets.log_line(Translator(self.settings.language), job.game.appid, job.game.name))
                     else:
-                        complete = reaches_target(job.game, self.settings) and not playlists.ignores_done(self.settings)
+                        complete = self._noted if playlists.plan(self.settings) is not None else (
+                            reaches_target(job.game, self.settings) and not playlists.ignores_done(self.settings))
                     if self.remember and complete:
                         self.done.add(job.game.appid)
                         try:
@@ -1791,6 +1923,43 @@ class Scheduler:
             self.jobs = still
         if changed:
             self._notify()
+
+    # -- what a finished game does next (v3.1.7; the caller holds the lock) ----------------------------------
+    def _same_aim(self, before: Game, now: Game) -> bool:
+        """Is this game still in the block (or on the way to the target) its run was for?"""
+        plan = playlists.plan(self.settings)
+        if plan is None:
+            return not at_target(now, self.settings)
+        index = plan.stage(before.appid, before.playtime_hours)
+        return index >= 0 and plan.stage(now.appid, now.playtime_hours) == index
+
+    def _writes_down(self, game: Game) -> bool:
+        """Does a game that is through belong into the list of finished games?"""
+        plan = playlists.plan(self.settings)
+        if plan is None:
+            return not playlists.ignores_done(self.settings)
+        return plan.remembers(plan.stage(game.appid, game.playtime_hours), True)
+
+    def _next_block(self, job: Job) -> bool:
+        """The run of this game ended. With a plan its block is behind it now; True = it waits for the next one."""
+        self._noted = False
+        plan = playlists.plan(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
+        if plan is None or job.final_status != "finished":
+            return False
+        game = job.game
+        index = plan.stage(game.appid, game.playtime_hours)
+        if index < 0 or not plan.reaches(game.appid, game.playtime_hours):
+            return False
+        plans.passed(plan.stages[index].id, game.appid)
+        after = replace(game, playtime_minutes=game.playtime_minutes + int(job.elapsed() // 60))
+        more = plan.stage(after.appid, after.playtime_hours) >= 0
+        self._noted = plan.remembers(index, not more)
+        if not more or self._stop.is_set():
+            return False
+        self._by_hand.discard(game.appid)
+        self.pending.append(after)
+        self._sort_playtime_pending()
+        return True
 
     def _flush_cleanup(self, force: bool = False) -> None:
         if self.on_cleanup is None:
@@ -1829,15 +1998,26 @@ class Scheduler:
             slow = self._slow_test(share) if share is not None else None
             reserved = 0  # places kept for games that Playtime is just letting go
             phase = self._phase()
+            plan = playlists.plan(self.settings) if self.mode == MODE_IDLE and self.fixed_seconds is None else None
             if phase is not None and self.pending:
                 self._sort_tables()     # paused games come back to the front, also those of the second table
             while idx < len(self.pending) and not self._stop.is_set():
                 if len(self.jobs) + reserved >= self._places_now(share):
                     break
                 game = self.pending[idx]
-                second = phase is not None and game.appid not in self._by_hand and phase(game.appid) == 1
-                if second and self._second_waits(phase):
-                    break       # everything behind it belongs to the second table too
+                table = phase(game) if phase is not None and game.appid not in self._by_hand else 0
+                if table and self._waits(phase, table):
+                    break       # everything behind it belongs to this table or a later one
+                if plan is not None and game.appid not in self._by_hand:
+                    most = plan.places(table)
+                    if most and sum(j.game.appid not in self._by_hand and (phase is None or phase(j.game) == table)
+                                    for j in self.jobs) >= most:
+                        idx += 1
+                        while phase is not None and idx < len(self.pending) and phase(self.pending[idx]) == table:
+                            idx += 1        # the whole block has to wait for a place of its own
+                        if phase is None:
+                            break
+                        continue
                 if (self.fixed_seconds is None and game.appid not in self._by_hand and licence.held(game.appid)):
                     # the other run has just learned that Steam refuses it
                     self.pending.pop(idx)
@@ -1906,8 +2086,7 @@ class Scheduler:
                                          else "",
                                          pacing_dir=str(pace_templates.folder()) if friend_mode else ""))
                     started = True
-                    if second:
-                        self._second_on = True
+                    self._begun = max(self._begun, table)
                 except OSError as exc:
                     if self.slot_pool is not None:
                         self.slot_pool.release(game.appid)

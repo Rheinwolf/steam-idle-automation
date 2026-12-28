@@ -518,6 +518,7 @@ steam-idle serve playtime
 | 3.1.4 | Android and iPhone apps on the same footing | ✅ |
 | 3.1.5 | Phone settings in a new order, the same everywhere from the start | ✅ |
 | 3.1.6 | A Save button instead of changing everything at once | ✅ |
+| 3.1.7 | Playtime is built from blocks, on its own page | ✅ |
 
 ## For developers
 

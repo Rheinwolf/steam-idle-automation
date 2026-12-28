@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 qrouter, setTheme, themeColor)
     from qfluentwidgets.common.style_sheet import styleSheetManager
 
-from .. import __version__, autostart, control, folder_desk, handoff, start_order, update_tools, updater, window_choice
+from .. import __version__, autostart, control, folder_desk, handoff, plans, playlists, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
 from ..debug_log import dlog_debug
 from ..library import Game
@@ -600,6 +600,7 @@ class MainWindow(FluentWindow):
     def _chat_news(self, news: int) -> None:
         if self.pages.made("settings") is not None:
             self.settings_page.sync()               # another device may have changed something here
+        self.overview.sync_panel()
         unread = self.live.engine.chat.unread()
         self.chat_item.setText(self.t("ch_title") + (f" · {unread}" if unread else ""))
         if news and self.settings.chat_sound and time.monotonic() - self._beeped > 2:
@@ -707,6 +708,7 @@ class MainWindow(FluentWindow):
         if news.done:
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
+            self.overview.sync_panel()
             self.overview.refresh()
 
     def _wishlist_checked(self, res) -> None:
@@ -716,7 +718,15 @@ class MainWindow(FluentWindow):
             tell(self, self.t("wish_deal", name=deal.display_name, pct=deal.discount_pct, price=deal.price_text,
                               was=deal.original_text or "–"), title=self.t("wish_title"))
 
+    def open_plan(self, section: str = "") -> None:
+        """v3.1.7: the Playtime page with the blocks of the plan and everything that counts for a whole run."""
+        self.show_mode(PLAYTIME)
+        self.overview.open_plan(section)
+
     def open_settings(self, group: str, section: str = "") -> None:
+        if group in ("run", "boom"):
+            self.open_plan(section)
+            return
         self.switchTo(self.settings_page)
         self.settings_page.open(group, section)
 
@@ -894,6 +904,7 @@ class MainWindow(FluentWindow):
             if self.pages.made("settings") is not None:
                 self.settings_page.sync()
                 self.look.sync()
+            self.overview.sync_panel()
         finally:
             done.set()
 
@@ -901,6 +912,9 @@ class MainWindow(FluentWindow):
         if self.live.engine.account_moved():      # config.json belongs to another account right now
             self._save_timer.start()
             return
+        if plans.follow(self.settings, self._changed, lambda ident: playlists.label(self.t, self.settings, ident)):
+            self._changed.update(plans.KEYS)        # an older phone app, --option … still use the keys of before
+            self.overview.sync_playlists()
         try:
             save_settings(self.settings)
         except Exception as exc:  # noqa: BLE001

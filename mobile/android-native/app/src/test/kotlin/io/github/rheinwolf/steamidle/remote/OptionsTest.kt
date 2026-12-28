@@ -85,7 +85,7 @@ class OptionsTest {
         for (language in listOf("de", "ru", "ja", "ar")) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)) }
             runBlocking { m.loadOptionMenu() }
-            for ((group, _) in m.optionMenu!!.areas.flatMap { it.second }) {
+            for (group in m.optionMenu!!.areas.flatMap { it.second }.map { it.first } + "run") { // the Playtime page is not in the menu (v3.1.7)
                 runBlocking { m.loadOptions(group) }
                 rule.runOnIdle { now = "$language $group" }
                 draw()
@@ -107,35 +107,50 @@ class OptionsTest {
         rule.setContent { AppTheme(false) { OptionGroupPage(m, "run", PaddingValues()) } }
         wait { m.optionPages["run"] != null }
         val before = onPc()
-        val minutes = number(before.getValue("touch_minutes").value); val new = minutes + 3
-        assertTrue(before.getValue("touch_minutes").save && !before.getValue("max_parallel").save)
+        fun Map<String, Option>.at(end: String) = entries.first { it.key.startsWith("plan.") && it.key.endsWith(".b1.$end") }.value
+        val field = before.at("hours").key; val goal = before.at("goal").key
+        val minutes = number(before.getValue(field).value); val new = minutes + 3
+        assertTrue(before.getValue(field).save && !before.getValue("max_parallel").save)
         rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
 
-        listOf(new + 2, new + 1, new).forEach { v -> m.viewModelScope.launch { m.setOption("touch_minutes", v.toLong()) } } // three quick taps
-        val goal = if (before.getValue("target_mode").value == "price") "hours" else "price"
-        m.viewModelScope.launch { m.setOption("target_mode", goal) }
-        wait { m.optionDrafts.size == 2 && here().getValue("target_mode").value == goal && number(here().getValue("touch_minutes").value) == new }
-        assertEquals(goal == "price", "price_goal" in here()) // appears before anything is saved
-        assertEquals(minutes, number(onPc().getValue("touch_minutes").value), 0.0)
+        listOf(new + 2, new + 1, new).forEach { v -> m.viewModelScope.launch { m.setOption(field, v.toLong()) } } // three quick taps
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
+        m.viewModelScope.launch { m.setOption(before.at("order").key, "random") }
+        wait { m.optionDrafts.size == 2 && here().at("order").value == "random" }
+        assertEquals(minutes, number(onPc().getValue(field).value), 0.0)
         rule.onNodeWithText(t("pcset_open", "2")).assertExists()
 
         rule.onNodeWithText(t("pcset_drop")).performClick()
-        wait { m.optionDrafts.isEmpty() && number(here().getValue("touch_minutes").value) == minutes }
+        wait { m.optionDrafts.isEmpty() && number(here().getValue(field).value) == minutes }
         rule.onNodeWithText(t("pcset_drop")).assertDoesNotExist()
 
-        m.viewModelScope.launch { m.setOption("touch_minutes", new.toLong()) }
-        wait { m.optionDrafts.size == 1 && number(here().getValue("touch_minutes").value) == new }
-        m.viewModelScope.launch { m.setOption("touch_minutes", minutes.toLong()) } // back by hand: nothing waits
+        m.viewModelScope.launch { m.setOption(field, new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
+        m.viewModelScope.launch { m.setOption(field, minutes.toLong()) } // back by hand: nothing waits
         wait { m.optionDrafts.isEmpty() }
-        m.viewModelScope.launch { m.setOption("touch_minutes", -4L) } // the PC refuses it
+        m.viewModelScope.launch { m.setOption(field, -4L) } // the PC refuses it
         wait { m.message != null && m.optionDrafts.isEmpty() }
 
-        m.viewModelScope.launch { m.setOption("touch_minutes", new.toLong()) }
-        wait { m.optionDrafts.size == 1 && number(here().getValue("touch_minutes").value) == new }
+        m.viewModelScope.launch { m.setOption(field, new.toLong()) }
+        wait { m.optionDrafts.size == 1 && number(here().getValue(field).value) == new }
         rule.onNodeWithText(t("pcset_save")).performClick()
         wait { m.optionDrafts.isEmpty() }
-        assertEquals(new, number(onPc().getValue("touch_minutes").value), 0.0)
-        assertEquals(new, number(here().getValue("touch_minutes").value), 0.0)
+        assertEquals(new, number(onPc().getValue(field).value), 0.0)
+        assertEquals(new, number(here().getValue(field).value), 0.0)
+
+        // v3.1.7: another goal brings other fields before anything is saved, and the blocks move at the press of a button
+        m.viewModelScope.launch { m.setOption(goal, "random") }
+        wait { m.optionDrafts.size == 1 && here().keys.any { it.endsWith(".b1.low") } }
+        m.viewModelScope.launch { m.setOption("plan_active", "new:mix") }
+        fun games() = m.optionPages.getValue("run").sections.flatMap { it.options }.filter { it.key.endsWith(".games") }.map { it.value }
+        wait { games() == listOf("paid", "free") }
+        rule.onNodeWithText(m.optionPages.getValue("run").sections.flatMap { it.options }.first { it.step == "down" }.name).performClick()
+        wait { games() == listOf("free", "paid") && m.optionDrafts.keys.any { it.endsWith(".blocks") } }
+        m.viewModelScope.launch { m.setOption("plan_active", "new:random") } // another new plan starts from its beginning
+        wait { games() == listOf("all") && m.optionDrafts.keys.none { it.endsWith(".blocks") } }
+        rule.onNodeWithText(t("pcset_drop")).performClick()
+        wait { m.optionDrafts.isEmpty() }
+        assertEquals(1, runBlocking { Api(m.current!!).optionPage("run") }.sections.count { s -> s.options.any { it.key.endsWith(".games") } })
     }
 
     /** From the menu over the search to a changed value: a switch, a number that is too large, and the question of the PC. */

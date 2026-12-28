@@ -18,10 +18,10 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, PushButton, RoundMenu,
                                 SearchLineEdit)
 
-from .. import playlists as pl
+from .. import plans, playlists as pl
 from ..library import Game
 from ..scheduler import select_games
-from . import boom
+from . import boom, settings_fields as sf
 from .common import DecimalBox, IntBox, NameDialog, ask, flow_row, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
 from .tables import Column, ListTable
@@ -89,6 +89,26 @@ def choose(win, ident: str) -> None:
         win.overview.sync_playlists()
 
 
+def in_use(s: Any) -> set[str]:
+    """What a run takes its games from: the lists in the blocks of the plan (v3.1.7), or the chosen list."""
+    plan = plans.active(s)
+    if plan is None:
+        return {s.playlist_active}
+    return {b["games"][len(plans.LIST):] for b in plan["blocks"] if b["games"].startswith(plans.LIST)}
+
+
+def use(win, ident: str) -> None:
+    """The next run plays this list: with the plan that has it, else with a new plan of one block."""
+    s = win.settings
+    if plans.active(s) is None:
+        choose(win, ident)
+    elif ident not in in_use(s):
+        word = plans.LIST + ident
+        plan = next((p["id"] for p in s.plans if any(b["games"] == word for b in p["blocks"])), plans.NEW + word)
+        win.save_options(sf.resolved(s, {"plan_active": plan}))
+        win.overview.sync_playlists()
+
+
 def runs(win) -> bool:
     return PLAYTIME in win.live.engine.runners
 
@@ -129,7 +149,9 @@ class PlaylistsDialog(ToolDialog):
     def __init__(self, win) -> None:
         super().__init__(win, "pl_title", "pl_hint", width=1160, height=800)
         t, s = self.t, self.s
-        self.shown = s.playlist_active or (s.playlists[0]["id"] if s.playlists else pl.PAID)
+        self.planned = plans.active(s) is not None      # then paid, free … are blocks of the plan, and here are only the lists
+        self.shown = next((p["id"] for p in s.playlists if p["id"] in in_use(s)), "") or (
+            "" if self.planned else s.playlist_active) or self._first()
         self.filling = False
         self.dirty = False                      # v3.1.6: options were changed and wait for "Save"
         self._counted: Any = None
@@ -304,37 +326,47 @@ class PlaylistsDialog(ToolDialog):
     def playlist(self) -> Optional[dict]:
         return pl.find(self.s.playlists, self.shown)
 
+    def _first(self) -> str:
+        return self.s.playlists[0]["id"] if self.s.playlists else "" if self.planned else pl.PAID
+
     def refresh(self) -> None:
         s, t, engine = self.s, self.t, self.win.live.engine
         if self.shown not in pl.MODES and self.playlist() is None:
-            self.shown = s.playlists[0]["id"] if s.playlists else pl.PAID
+            self.shown = self._first()
+        empty = not self.shown
         whole = self.shown in pl.MODES          # no list of single games, but a part of the library
         paid, touch = self.shown == pl.PAID, self.shown == pl.TOUCH
         self.filling = True
         try:
-            if not self.dirty:
+            if not self.dirty and not empty:
                 self._show_options()
             self.which.clear()
+            used = in_use(s)
             for ident, text in pl.choices(t, s)[1:]:
-                self.which.addItem(("▶ " if ident == s.playlist_active else "") + text, userData=ident)
+                if not (self.planned and ident in pl.MODES):
+                    self.which.addItem(("▶ " if ident in used else "") + text, userData=ident)
             self.which.setCurrentIndex(self.which.findData(self.shown))
         finally:
             self.filling = False
         for w in self.touch_pairs:
             w.setVisible(touch)
         for w in (self.order_pair, self.excluded, self.excluded_hint, self.both):
-            w.setVisible(not whole)
-        for w in (self.paid_hint, self.filler):
-            w.setVisible(whole)
+            w.setVisible(not whole and not empty)
+        self.paid_hint.setVisible(whole)
+        self.filler.setVisible(whole or empty)
+        self.which.setVisible(not empty)
+        self.more.setVisible(not empty)
+        if empty:
+            self._fold(False)
         self.paid_hint.setText(t("pl_touch_hint" if touch else "pl_paid_hint" if paid else "pl_free_hint" if self.shown == pl.FREE else "pl_split_hint"))
         self.unsold.setVisible(paid)
         self._show_open()
         for key in ("pl_rename", "pl_copy", "pl_delete"):
-            self.list_buttons[key].setEnabled(not whole)
-        self.start_btn.setEnabled(whole or bool(self.playlist()["games"]))
+            self.list_buttons[key].setEnabled(not whole and not empty)
+        self.start_btn.setEnabled(whole or not empty and bool(self.playlist()["games"]))
         self.stop_btn.setEnabled(runs(self.win))
         self._show_status()
-        if not whole:
+        if not whole and not empty:
             self._show_mine(engine)
             self._search()
 
@@ -361,8 +393,8 @@ class PlaylistsDialog(ToolDialog):
     def _show_open(self) -> None:
         """Which options there are with what is chosen right now, and whether something waits for "Save"."""
         whole, touch = self.shown in pl.MODES, self.shown == pl.TOUCH
-        self.goal_pair.setVisible(not touch)
-        self.hours_pair.setVisible(not touch and pl.GOALS[self.goal.currentIndex()] in (pl.GOAL_TOTAL, pl.GOAL_EACH))
+        self.goal_pair.setVisible(not touch and bool(self.shown))
+        self.hours_pair.setVisible(not touch and bool(self.shown) and pl.GOALS[self.goal.currentIndex()] in (pl.GOAL_TOTAL, pl.GOAL_EACH))
         kinds = pl.TOUCH_GAMES[self._touch_games()] if touch else self.shown if whole else ""
         self.groups_pair.setVisible(kinds in pl.SPLITS or kinds == pl.FREE)
         self.fill.setVisible(kinds in pl.SPLITS)
@@ -378,7 +410,7 @@ class PlaylistsDialog(ToolDialog):
 
     def _show_status(self) -> None:
         if self.dirty:
-            anew = self.s.run_save_restart == "all" and self.win.live.playtime_running() and self.shown == self.s.playlist_active
+            anew = self.s.run_save_restart == "all" and self.win.live.playtime_running() and self.shown in in_use(self.s)
             self.status.setText(self.t("save_open_run" if anew else "save_open_idle"))
         elif self.shown in pl.MODES:
             self.status.setText(self._count_text())
@@ -425,6 +457,8 @@ class PlaylistsDialog(ToolDialog):
         if self.shown in pl.MODES:
             if self._counted != self._count_from():
                 self._show_status()
+        elif not self.shown:
+            return
         elif (self._playing() != self._running or (
                 not self.found.model.all_rows() and not self.query.text() and self.win.live.engine.games)):
             self._show_mine(self.win.live.engine)
@@ -471,7 +505,7 @@ class PlaylistsDialog(ToolDialog):
         """All options at once; if this list is the one that runs, the run stops and begins again."""
         values = self._values() if self.dirty else {}
         self.dirty = False
-        self.win.save_options(values, fresh=self.shown == self.s.playlist_active)
+        self.win.save_options(values, fresh=self.shown in in_use(self.s))
         self.win.overview.sync_playlists()
         self.refresh()
 
@@ -490,7 +524,7 @@ class PlaylistsDialog(ToolDialog):
         win = self.win
         if self.dirty:
             self._save()
-        choose(win, self.shown)
+        use(win, self.shown)
         win.flush()
         if not runs(win):
             win.overview.set_mode(PLAYTIME)
@@ -545,7 +579,7 @@ class PlaylistsDialog(ToolDialog):
 
     def _delete(self) -> None:
         win, p, t = self.win, self.playlist(), self.t
-        chosen = p["id"] == self.s.playlist_active
+        chosen = p["id"] in in_use(self.s)
         text = t("pl_delete_ask", name=p["name"])
         if chosen and runs(win):
             text += "\n\n" + t("pl_delete_running")
@@ -554,7 +588,8 @@ class PlaylistsDialog(ToolDialog):
         self.dirty = False
         if chosen:                  # never let the whole library take over from a deleted list
             win.live.stop_mode(PLAYTIME)
-            win.set_option("playlist_active", "")
+            if not self.planned:    # a block without its list says so and runs nothing
+                win.set_option("playlist_active", "")
         win.set_option("playlists", [x for x in self.s.playlists if x["id"] != p["id"]])
         win.overview.sync_playlists()
         self.refresh()

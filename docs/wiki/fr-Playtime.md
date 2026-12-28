@@ -1,5 +1,19 @@
 # Temps de jeu ⏱
 
+## Le temps de jeu se compose de blocs, sur sa propre page (3.1.7)
+
+Un plan se compose de blocs qui passent l'un après l'autre. Chaque bloc dit quels jeux, combien de temps et dans quel ordre.
+
+- **Quels jeux ?** Tous les jeux / Jeux payants / Jeux gratuits
+- **Combien de temps ?** Fixe : jusqu'à … heures par jeu / Au hasard : à chaque jeu ses heures, de … à … / Chaque jeu … heures, quoi qu'il ait déjà / Jusqu'à un prix par heure assez bas / Prix par heure, fixe pour les jeux sans prix / Le temps qu'il faut pour finir le jeu / Quelques minutes, pour qu'aucun ne reste « jamais joué » / Jusqu'à ce que j'arrête
+- **Et ensuite ?** Bloc suivant seulement quand tout est fini / Le bloc suivant prend tout de suite les places libres
+
+- **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.
+- **Des heures au hasard qui ont l'air vraies :** chaque jeu reçoit son propre objectif entre deux nombres que vous choisissez, de 1 minute à 1 million d'heures. Un petit réseau de neurones qui a appris de vrais temps de jeu le tire au sort : la plupart des jeux restent près du bas, quelques-uns deviennent des favoris. Il connaît aussi le temps de jeu habituel de 4 623 jeux. Tout est dans le programme, rien n'est demandé sur Internet.
+- **Nouvel ordre :** le plus avancé d'abord, en pour cent de l'objectif.
+- **Vos réglages suivent tout seuls :** le premier démarrage en fait un plan qui se comporte comme avant. L'ancien fichier reste à côté sous le nom `config.before-plans.json`. Chaque compte Steam a ses propres dés.
+- **Android et iPhone :** les mêmes blocs s'ouvrent depuis la page Temps de jeu de l'application.
+
 ## Fonctionnement
 
 Pour chaque jeu, le programme lance un petit processus invisible. Celui-ci dit à Steam « je suis le jeu 12345 » via la bibliothèque de Steam – Steam affiche le jeu comme *en cours* et compte le temps de jeu. Le vrai jeu n'est jamais lancé, rien n'est téléchargé, le jeu n'a même pas besoin d'être installé.

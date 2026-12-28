@@ -242,6 +242,8 @@
 | `touch_extra_minutes` | `1` | 額外分鐘數, 0–30. Steam 按整分鐘計算且略有延遲。留一點餘量就能確保達到目標。 (3.0.3) |
 | `touch_parallel` | `0` | 每款遊戲執行幾分鐘: 同時執行數（0 = 自動）, 0–32 (3.0.3) |
 | `run_save_restart` | `all` | 遊戲執行時儲存: `all` = 停止所有遊戲，然後重新開始 / `needed` = 僅重新啟動時間有變化的遊戲. 適用於帶「儲存」按鈕的設定。無論哪種方式，已執行的時間都會計入。 (3.1.6) |
+| `plan_active` | `""` | 執行哪個計畫： `id` (3.1.7) |
+| `plans` | `[]` | 計畫由依序執行的區塊組成。每個區塊決定哪些遊戲、執行多久、按什麼順序。 `name`, `blocks`： `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | 檢視的第一個清單: `all` = 全部 / `open` = 未完成 / `done` = 已完成 / `skipped` = 已略過 (3.0.3) |
 | `list_start_when` | `switch` | 何時選取: `switch` = 每次切換檢視時 / `start` = 僅在程式啟動時，之後每個檢視記住自己的清單 (3.0.3) |
 | `list_start_playtime` | `""` | 檢視的第一個清單 – 遊戲時長: `""` = 與所有檢視相同 (3.0.3) |

@@ -741,6 +741,8 @@ pcset_open_hint	Na komputerze nic się nie zmieni, dopóki nie zapiszesz.
 pcset_drop	Odrzuć
 pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
+play_plan	W co grać i jak długo
+play_plan_sub	Które gry, przez ile godzin i w jakiej kolejności
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin

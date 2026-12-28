@@ -194,6 +194,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
 - **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
 
+## Oynama süresi kendi sayfasında bloklardan kurulur (3.1.7)
+
+- **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
+- **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
+
 ## Android uygulaması: PC olmadan deneyin (2.9.0)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

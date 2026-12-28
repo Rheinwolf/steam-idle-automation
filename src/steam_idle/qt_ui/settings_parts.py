@@ -118,10 +118,10 @@ class Prices(Part):
                  self.button("price_import_csv", self._import, FIF.DOCUMENT))
 
     def shown(self) -> bool:
-        return sf._prices(self.s)
+        return sf._prices(self.page.shown())
 
     def sync(self) -> None:
-        self.key.setVisible(self.s.price_source == price_target.SOURCE_LOWEST)
+        self.key.setVisible(sf._lowest(self.page.shown()))
 
     def _import(self) -> None:
         file = self.pick_file("price_import_csv", "CSV (*.csv *.txt);;* (*)")
@@ -148,7 +148,7 @@ class BeatTimes(Part):
                  self.button("beat_import_csv", self._import, FIF.DOCUMENT))
 
     def shown(self) -> bool:
-        return sf._beat_used(self.s)
+        return sf._beat_used(self.page.shown())
 
     def _import(self) -> None:
         file = self.pick_file("beat_import_csv", "CSV (*.csv *.txt);;* (*)")

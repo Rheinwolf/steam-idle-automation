@@ -1,5 +1,19 @@
 # Spielzeit ⏱
 
+## Spielzeit aus Bausteinen, auf ihrer eigenen Seite (3.1.7)
+
+Ein Plan besteht aus Blöcken, die nacheinander laufen. Jeder Block sagt, welche Spiele, wie lange und in welcher Reihenfolge.
+
+- **Welche Spiele?** Alle Spiele / Gekaufte Spiele / Gratis-Spiele
+- **Wie lange?** Fest: bis jedes Spiel … Stunden hat / Zufällig: jedes Spiel eigene Stunden von … bis … / Jedes Spiel … Stunden, egal was es schon hat / Bis der Preis pro Stunde klein genug ist / Preis pro Stunde, Spiele ohne Preis fest / So lange, wie man zum Durchspielen braucht / Nur kurz anspielen, damit keins „nie gespielt“ bleibt / Bis ich stoppe
+- **Und danach?** Nächster Block erst, wenn alle fertig sind / Nächster Block nutzt freie Plätze sofort
+
+- **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
+- **Zufällige Stunden, die echt aussehen:** Jedes Spiel bekommt sein eigenes Ziel zwischen zwei Zahlen, die du wählst, von 1 Minute bis 1 Million Stunden. Gewürfelt wird von einem kleinen neuronalen Netz, das echte Spielzeiten gelernt hat: Die meisten Spiele bleiben nahe am unteren Ende, wenige werden Lieblingsspiele. Es kennt auch die übliche Spielzeit von 4.623 Spielen. Alles steckt im Programm, im Internet wird nichts gefragt.
+- **Neue Reihenfolge:** meister Fortschritt zuerst, gerechnet in Prozent vom Ziel.
+- **Deine Einstellungen ziehen von selbst um:** Der erste Start macht daraus einen Plan, der dasselbe tut wie vorher. Die alte Datei bleibt als `config.before-plans.json` daneben liegen. Jedes Steam-Konto würfelt für sich.
+- **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
+
 ## So funktioniert es
 
 Für jedes Spiel startet das Programm einen kleinen unsichtbaren Helfer-Prozess. Der Helfer sagt Steam über Steams eigene Bibliothek „Ich bin Spiel 12345“ – Steam zeigt das Spiel als *läuft* an und zählt Spielzeit. Das echte Spiel wird nie gestartet, nichts wird heruntergeladen, das Spiel muss nicht einmal installiert sein.

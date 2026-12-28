@@ -741,6 +741,8 @@ pcset_open_hint	Kaydedene kadar bilgisayarda hiçbir şey değişmez.
 pcset_drop	Vazgeç
 pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
+play_plan	Ne, ne kadar süre çalışsın
+play_plan_sub	Hangi oyunlar, kaç saat ve hangi sırayla
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici

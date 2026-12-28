@@ -194,6 +194,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
 - **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
 
+## Czas gry składa się z bloków, na własnej stronie (3.1.7)
+
+- **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
+- **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
+
 ## Aplikacja na Androida: wypróbuj bez komputera (2.9.0)
 
 - **Demo:** *Wypróbuj demo* na pustej stronie startowej (albo na samym dole ustawień aplikacji) otwiera zmyślony komputer ze zmyślonymi grami. Każdą stronę można otworzyć i obsługiwać, nic nie jest wysyłane. Aplikacja na iPhone'a ma to już od dawna.

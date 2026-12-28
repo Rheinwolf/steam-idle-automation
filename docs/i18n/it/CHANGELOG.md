@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Novità – Il tempo di gioco si compone di blocchi, sulla sua pagina
+- **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
+- **Ore a caso che sembrano vere:** ogni gioco riceve il suo obiettivo tra due numeri che scegli tu, da 1 minuto a 1 milione di ore. Lo estrae una piccola rete neurale che ha imparato da tempi di gioco reali: la maggior parte dei giochi resta vicina al valore basso, pochi diventano i preferiti. Conosce anche il tempo di gioco abituale di 4.623 giochi. Tutto è dentro il programma, su Internet non si chiede nulla.
+- **Nuovo ordine:** prima il più avanzato, in percentuale dell'obiettivo.
+- **Le tue impostazioni si spostano da sole:** il primo avvio le trasforma in un piano che fa le stesse cose di prima. Il vecchio file resta accanto come `config.before-plans.json`. Ogni account Steam ha i suoi dadi.
+- **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
+
 ## [3.1.6] – 2026-12-27
 
 ### Novità – Un pulsante Salva invece di cambiare tutto subito

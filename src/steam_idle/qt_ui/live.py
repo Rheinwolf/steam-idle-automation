@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -513,7 +513,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.order_changed()
         # v3.1.6: the list is built once, however many of these settings have changed
         rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
-        lists = bool(keys & set(playlists.KEYS))
+        lists = bool(keys & {*playlists.KEYS, *plans.KEYS})
         if keys & LOAD_KEYS and self.games is not None:
             self._load_library(lambda _games: self._playlist_changed(True) if lists else self._retarget(), silent=True)
         else:
@@ -562,13 +562,13 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     # -- playthrough times ---------------------------------------------------------
     def _prices(self, games: list[Game], s: Settings) -> Optional[dict]:
-        if not s.beat_column and not beat_times.is_beat(s.target_mode):
+        if not s.beat_column and not plans.uses_beat(s):
             beat_times.set_shown({})
         return super()._prices(games, s)
 
     def _beat_column(self) -> None:
         """The times are only shown, not the target: the library does not wait for them."""
-        if self.settings.beat_column and not beat_times.is_beat(self.settings.target_mode):
+        if self.settings.beat_column and not plans.uses_beat(self.settings):
             self._beat_work(force=False)
 
     def reload_beat(self) -> None:
@@ -594,7 +594,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._beat_busy = False
             if force:
                 self.log(text)
-                if beat_times.is_beat(self.settings.target_mode):
+                if plans.uses_beat(self.settings):
                     self._load_library(lambda _games: self._retarget(), silent=True)
             self._emit("library", self.games)
 
@@ -606,8 +606,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
         def work() -> None:
             try:
-                price_target.refresh_prices(ids, cfg.CACHE_DIR, source=s.price_source, country=s.price_country,
-                                            itad_key=s.itad_key, log=self._show, max_age=0)
+                for source in plans.price_sources(s):
+                    price_target.refresh_prices(ids, cfg.CACHE_DIR, source=source, country=s.price_country,
+                                                itad_key=s.itad_key, log=self._show, max_age=0)
             except Exception as exc:  # noqa: BLE001 - prices are a bonus
                 self.log(f"{exc.__class__.__name__}: {exc}")
             self.post(lambda: self._load_library(lambda _games: self._retarget(), silent=True))
@@ -668,6 +669,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.by_hand(mode)
         dlc_sets.retry([appid])
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
+        if not ach:
+            plans.restart(appid)
         if appid in done:
             done.discard(appid)
             self._save_done(done, file)

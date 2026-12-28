@@ -22,10 +22,11 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PasswordLineEdit, PrimaryPushButton, PushButton, ScrollArea, SearchLineEdit, SimpleCardWidget, StrongBodyLabel,
                                 SwitchButton, TitleLabel, TransparentPushButton, TransparentToolButton, qconfig)
 
+from .. import plans
 from ..i18n import Translator
 from ..engine_market_history import market_daily_ask
 from ..plain_text import title as plain_title
-from . import settings_fields as sf, settings_parts
+from . import plan_fields as pf, settings_fields as sf, settings_parts
 from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
 from .part_base import Part
 
@@ -166,7 +167,8 @@ class Row(QWidget):
             self.control.blockSignals(True)
             self._show(value)
             self.control.blockSignals(False)
-        self.back.setVisible(f.kind in (sf.SWITCH, sf.NUMBER, sf.CHOICE, sf.MULTI) and value != f.default)
+        kinds = (sf.SWITCH, sf.NUMBER, sf.MULTI) if plans.is_draft(f.key) else (sf.SWITCH, sf.NUMBER, sf.CHOICE, sf.MULTI)
+        self.back.setVisible(f.kind in kinds and value != f.default)        # the answers of a block have no recommendation
         usable = f.needs is None or f.needs(s)
         for w in (self.title, self.control, self.back):
             w.setEnabled(usable)
@@ -369,7 +371,72 @@ class GroupPage(ScrollArea):
         return {i.name: w for c in self.cards for w, _l, i in c.entries if isinstance(w, Part)}
 
 
-class SettingsPage(QWidget):
+class Drafts:
+    """What the settings and the Playtime page (v3.1.7) share: changes that wait for "Save", and the bar that says so."""
+    win: Any
+    t: Any
+    drafts: dict[str, Any]
+
+    def _make_bar(self) -> QWidget:
+        """v3.1.6: what is not saved yet, with "Save" and "Discard". Only there while something waits."""
+        t = self.t
+        self.bar = SimpleCardWidget(self)
+        lay = QHBoxLayout(self.bar)
+        lay.setContentsMargins(18, 10, 14, 10)
+        lay.setSpacing(10)
+        words = QVBoxLayout()
+        words.setSpacing(1)
+        self.bar_count = StrongBodyLabel("", self.bar)
+        self.bar_text = muted("", self.bar)
+        words.addWidget(self.bar_count)
+        words.addWidget(self.bar_text)
+        lay.addLayout(words, 1)
+        self.drop_btn = PushButton(mnemonic_safe(plain(t("save_drop"))), self.bar)
+        self.drop_btn.clicked.connect(lambda _c=False: self.discard())
+        self.save_btn = PrimaryPushButton(FIF.SAVE, mnemonic_safe(plain(t("save_do"))), self.bar)
+        self.save_btn.clicked.connect(lambda _c=False: self.save())
+        for btn in (self.drop_btn, self.save_btn):
+            lay.addWidget(btn, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.bar.hide()
+        return self.bar
+
+    def complain(self, name: str) -> None:
+        tell(self.win, self.t("invalid", fields=name), error=True)
+
+    def shown(self) -> Any:
+        """The settings as the page shows them: with the changes that are not saved yet."""
+        return sf.drafted(self.win.settings, self.drafts)
+
+    def _sync_bar(self) -> None:
+        s, shown = self.win.settings, self.shown()
+        for key in [k for k, v in self.drafts.items() if v == getattr(s, k, None) or plans.is_lost(s, shown, k)]:
+            del self.drafts[key]            # put back, or set elsewhere
+        anew = self.win.settings.run_save_restart == "all" and self.win.live.playtime_running()
+        self.bar_count.setText(self.t("save_open", n=len(self.drafts)))
+        self.bar_text.setText(self.t("save_open_run" if anew else "save_open_idle"))
+        self.bar.setVisible(bool(self.drafts))
+
+    def save(self) -> None:
+        """All of it at once; a running Playtime run stops and begins again."""
+        field = self.window().focusWidget()
+        if field is not None:
+            field.clearFocus()              # a text that is still being typed belongs to it
+        drafts, self.drafts = self.drafts, {}
+        self.win.save_options(sf.resolved(self.win.settings, drafts))
+        self.win.overview.sync_playlists()
+        self.sync()
+
+    def discard(self) -> None:
+        self.drafts = {}
+        self.sync()
+
+    def tell_left(self) -> None:
+        """Another page was opened."""
+        if self.drafts and self.win.isVisible() and not self.win.isMinimized():
+            tell(self.win, self.t("save_left", n=len(self.drafts)), error=True)
+
+
+class SettingsPage(Drafts, QWidget):
     LOOK = "look"
     WIDTH = 1200        # menu and options together
 
@@ -433,29 +500,6 @@ class SettingsPage(QWidget):
         self._tick = QTimer(self, interval=1000)
         self._tick.timeout.connect(self._refresh_parts)
 
-    def _make_bar(self) -> QWidget:
-        """v3.1.6: what is not saved yet, with "Save" and "Discard". Only there while something waits."""
-        t = self.t
-        self.bar = SimpleCardWidget(self)
-        lay = QHBoxLayout(self.bar)
-        lay.setContentsMargins(18, 10, 14, 10)
-        lay.setSpacing(10)
-        words = QVBoxLayout()
-        words.setSpacing(1)
-        self.bar_count = StrongBodyLabel("", self.bar)
-        self.bar_text = muted("", self.bar)
-        words.addWidget(self.bar_count)
-        words.addWidget(self.bar_text)
-        lay.addLayout(words, 1)
-        self.drop_btn = PushButton(mnemonic_safe(plain(t("save_drop"))), self.bar)
-        self.drop_btn.clicked.connect(lambda _c=False: self.discard())
-        self.save_btn = PrimaryPushButton(FIF.SAVE, mnemonic_safe(plain(t("save_do"))), self.bar)
-        self.save_btn.clicked.connect(lambda _c=False: self.save())
-        for btn in (self.drop_btn, self.save_btn):
-            lay.addWidget(btn, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.bar.hide()
-        return self.bar
-
     def _heading(self, text: str) -> None:
         item = QListWidgetItem(text)
         item.setFlags(Qt.ItemFlag.NoItemFlags)
@@ -497,8 +541,7 @@ class SettingsPage(QWidget):
     def hideEvent(self, e) -> None:  # noqa: N802
         super().hideEvent(e)
         self._tick.stop()
-        if self.drafts and self.win.isVisible() and not self.win.isMinimized():     # another page was opened
-            tell(self.win, self.t("save_left", n=len(self.drafts)), error=True)
+        self.tell_left()
 
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
@@ -513,6 +556,9 @@ class SettingsPage(QWidget):
 
     def open(self, key: str, section: str = "") -> None:
         """Show one group, from the heading ``section`` on; it is built the first time it is needed."""
+        if key in pf.PAGES:             # v3.1.7: these stand on the Playtime page
+            self.win.open_plan(section)
+            return
         self.current = key
         if self.search.text():
             self.search.blockSignals(True)
@@ -550,13 +596,14 @@ class SettingsPage(QWidget):
             self.open(self.current or self.keys[0])
             return
         t, blocks = self.t, []
-        for group in (sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK):
+        listed = [sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK]
+        for group in (*listed, pf.run_group(t, self.win.settings), sf.group("boom")):
             name = plain(t(group.title))
             found = [(s, i) for s, i in group.items() if isinstance(i, (sf.Field, sf.Part))
                      and all(w in sf.search_words(t, group, i) for w in words)]
             if found or all(w in name.lower() for w in words):
                 where = found[0][0].title if found else ""      # the heading leads to the first thing found
-                blocks.append((name, "", [i for _s, i in found if isinstance(i, sf.Field)], False,
+                blocks.append((name, "", [i for _s, i in found if isinstance(i, sf.Field) and not plans.is_draft(i.key)], False,
                                lambda _c=False, k=group.key, at=where: self.open(k, at)))
         self.results = GroupPage(self, "" if blocks else t("qt_set_none"), blocks, self.stack)
         self.results.finish()       # empty cards must not show up one after the other
@@ -590,39 +637,10 @@ class SettingsPage(QWidget):
         return [page.scrollDelagate] if page is not None else [self.look.scrollDelagate]
 
     # -- changes ---------------------------------------------------------------------------
-    def complain(self, name: str) -> None:
-        tell(self.win, self.t("invalid", fields=name), error=True)
-
-    def shown(self) -> Any:
-        """The settings as the page shows them: with the changes that are not saved yet."""
-        return sf.drafted(self.win.settings, self.drafts)
-
-    def _sync_bar(self) -> None:
-        for key in [k for k, v in self.drafts.items() if v == getattr(self.win.settings, k)]:     # put back, or set elsewhere
-            del self.drafts[key]
-        anew = self.win.settings.run_save_restart == "all" and self.win.live.playtime_running()
-        self.bar_count.setText(self.t("save_open", n=len(self.drafts)))
-        self.bar_text.setText(self.t("save_open_run" if anew else "save_open_idle"))
-        self.bar.setVisible(bool(self.drafts))
-
-    def save(self) -> None:
-        """All of it at once; a running Playtime run stops and begins again."""
-        field = self.window().focusWidget()
-        if field is not None:
-            field.clearFocus()              # a text that is still being typed belongs to it
-        drafts, self.drafts = self.drafts, {}
-        self.win.save_options(drafts)
-        self.win.overview.sync_playlists()
-        self.sync()
-
-    def discard(self) -> None:
-        self.drafts = {}
-        self.sync()
-
     def change(self, key: str, value: Any) -> None:
         """A control was used: ask where it matters, then save. What has a Save button only waits for it."""
         win, s, t = self.win, self.win.settings, self.t
-        if key in sf.SAVE_KEYS:
+        if sf.waits(key):
             self.drafts[key] = value
             self.sync()
             return

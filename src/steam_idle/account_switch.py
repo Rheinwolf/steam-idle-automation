@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import beat_times, cleanup, family, playlists, safe_store, slot_share, unlock_pacing
+from . import beat_times, cleanup, family, plans, playlists, safe_store, slot_share, unlock_pacing
 from .debug_log import dlog_info, dlog_warn
 
 STEAMID64_BASE = 76561197960265728
@@ -58,9 +58,9 @@ _ON = ("account_confirm", "account_start_steam", "account_silent", "account_go_o
 _OFF = ("account_force_close", "account_allow_unsaved", "account_show_login")
 
 # Files that belong to one account, per part.
-PART_FILES = {PART_LISTS: ("done.json", "achievements_done.json"),
+PART_FILES = {PART_LISTS: ("done.json", "achievements_done.json", "playtime_dice.json"),
               PART_FREE: ("claimed_free.json", "free_watch.json")}
-EMPTY = {"done.json": [], "achievements_done.json": [], "claimed_free.json": {}, "free_watch.json": {}}
+EMPTY = {"done.json": [], "achievements_done.json": [], "playtime_dice.json": {}, "claimed_free.json": {}, "free_watch.json": {}}
 # Always switched: they identify the account. Sharing them would claim or look up things for the wrong one.
 LOGIN_KEYS = ("api_key", "free_sessionid", "free_steam_login_secure")
 PART_KEYS = {
@@ -69,7 +69,7 @@ PART_KEYS = {
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
                    *unlock_pacing.DEFAULTS, "ach_pace_games", *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")),
-                   *slot_share.DEFAULTS, *playlists.KEYS),
+                   *slot_share.DEFAULTS, *playlists.KEYS, *plans.KEYS),
     PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
                    "include_apps", "include_extra", "collections_auto_rules", *family.DEFAULTS),
 }
@@ -673,6 +673,9 @@ class ProfileStore:
             for key in self._keys(parts):
                 if key in values:
                     config[key] = values[key]           # a new account starts with the current values
+            if PART_TARGETS in parts and "hours_per_game" in values and "plan_active" not in values:
+                for key in plans.KEYS:          # put away before v3.1.7: its own old settings become its plan
+                    config.pop(key, None)
             config["steam_id"] = new
             safe_store.atomic_write_json(config_file, config)
         self.set_active(new)

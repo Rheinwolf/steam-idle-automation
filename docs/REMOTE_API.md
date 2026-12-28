@@ -581,6 +581,14 @@ with the page as it would look, stores nothing, and names in `open` which of the
 stores all of them in one go or, if one is refused, none; the running games then stop once and begin again (`run_save_restart`: `all` or `needed`), and
 `message` says so. Only options with `save` are taken here (400 otherwise). An app without `saves` changes them one by one, as before.
 
+**The Playtime plan** (3.1.7): the page `run` holds a plan made of blocks. `plan_active` says which plan runs, its other choices (`new:mix`, `new:empty`, …)
+make a new one. The options of a block have keys such as `plan.plan1.b2.goal` (plan, block, option); they all carry `"save": true` and go through `try` and
+`values` like any other. Drop the waiting `plan.*` values when the person picks another plan. An app that can move blocks adds `steps=1` (in a `POST`:
+`"steps": true`). Then the page also has `{"kind": "action", "step": "up", "key", "value", "save": true, "name", "lock"}` with `step` = `up`, `down`,
+`drop`, `add` or `gone` (delete the plan): a button that puts `value` under `key` among the values to save. Such an app gets this page from its
+Playtime page, so the menu leaves the group out. `{"action": "plan_dice:plan_roll"}` rolls the random hours again. The older keys
+(`target_mode`, `skip_above_hours`, `playlist_active`, …) still work for `config set` and older apps: the plan follows them.
+
 **Change one:** `POST /settings {"key", "value", "lang"}` answers with the page as it is now, sometimes with a `message`. If the
 PC wants to be sure first, it answers `{"ok": true, "ask": "question"}` and nothing has changed: ask the person, then send the same with `"sure": true`.
 Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` and `no_settings` (403), `unknown` (404), `only_pc` and `busy` (409).

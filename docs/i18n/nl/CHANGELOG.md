@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Nieuw – Speeltijd bestaat uit blokken, op een eigen pagina
+- **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
+- **Willekeurige uren die echt lijken:** elke game krijgt een eigen doel tussen twee getallen die je kiest, van 1 minuut tot 1 miljoen uur. Een klein neuraal netwerk dat van echte speeltijden heeft geleerd, gooit de dobbelstenen: de meeste games blijven dicht bij de ondergrens, een paar worden favorieten. Het kent ook de gebruikelijke speeltijd van 4.623 games. Alles zit in het programma, er wordt niets op internet gevraagd.
+- **Nieuwe volgorde:** meeste voortgang eerst, in procent van het doel.
+- **Je instellingen verhuizen vanzelf:** de eerste start maakt er een plan van dat hetzelfde doet als voorheen. Het oude bestand blijft ernaast staan als `config.before-plans.json`. Elk Steam-account gooit zijn eigen dobbelstenen.
+- **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
+
 ## [3.1.6] – 2026-12-27
 
 ### Nieuw – Een knop Opslaan in plaats van alles meteen te wijzigen

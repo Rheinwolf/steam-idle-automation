@@ -47,6 +47,7 @@ REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
 WIKI = ROOT / "docs" / "wiki"
 GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
+PLAYTIME_NET = ROOT / "src" / "steam_idle" / "playtime_net.json"
 RELAY_WORKER = ROOT / "src" / "steam_idle" / "relay_worker.js"
 QR_LICENSE = ROOT / "third_party" / "qrcodegen" / "LICENSE.md"
 ISS = ROOT / "packaging" / "installer.iss"
@@ -140,6 +141,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
     # Savegame values, cheats and mods per game (read by steam_idle.game_cheats)
     cmd += ["--add-data", f"{GAME_CHEATS}{os.pathsep}steam_idle"]
+    # The neural network of the random playtimes and the usual playtime of each game (read by steam_idle.playtime_dice)
+    cmd += ["--add-data", f"{PLAYTIME_NET}{os.pathsep}steam_idle"]
     # The mailbox of the phone remote for the user's Cloudflare account (read by steam_idle.relay_setup)
     cmd += ["--add-data", f"{RELAY_WORKER}{os.pathsep}steam_idle"]
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)

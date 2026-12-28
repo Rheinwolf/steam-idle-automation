@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
 
 import pcset_l10n  # noqa: E402
-from steam_idle import remote_settings as rs  # noqa: E402
+from steam_idle import plans, remote_settings as rs  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, TEXTS  # noqa: E402
 from steam_idle.qt_ui import settings_fields as sf  # noqa: E402
@@ -23,15 +23,22 @@ ADMIN, CONTROL, LOOK = rs.Asker("admin"), rs.Asker("control", True, "Pixel"), rs
 SECRETS = [f.key for g in sf.GROUPS for _s, f in g.items() if isinstance(f, sf.Field) and (f.kind == sf.SECRET or f.key in rs.HIDDEN)]
 
 
+MINE = "plan.old.b1."
+
+
 class DeskTest(unittest.TestCase):
     def setUp(self) -> None:
         self.s, self.lines, self.stored, self.playing = Settings(language="en"), [], [], False
+        plans.adopt(self.s)
 
     def desk(self, language: str = "en") -> rs.Desk:
         def store(key, value):
             self.stored.append(key)
             setattr(self.s, key, value)
         return rs.Desk(self.s, language, store=store, playing=lambda: self.playing, log=self.lines.append)
+
+    def block(self) -> dict:
+        return plans.active(self.s)["blocks"][0]
 
     def row(self, key: str, who: rs.Asker = ADMIN) -> dict:
         group = next(g.key for g in sf.GROUPS for _s, f in g.items() if getattr(f, "key", "") == key)
@@ -59,29 +66,62 @@ class DeskTest(unittest.TestCase):
     def test_save_button(self):
         """v3.1.6: what builds the list anew waits in the app; the PC shows it, checks it and stores all of it at once."""
         who = rs.Asker("control", True, "Pixel", True, True)
-        self.assertNotIn("save", self.row("touch_minutes"))             # an older app changes it right away
-        self.assertTrue(self.row("touch_minutes", who)["save"])
+        self.assertNotIn("save", self.row("excluded"))                  # an older app changes it right away
+        self.assertTrue(self.row("excluded", who)["save"])
         self.assertNotIn("save", self.row("max_parallel", who))
-        page = self.desk().change({"try": {"target_mode": "price", "touch_minutes": 5}, "group": "run"}, who)
+        page = self.desk().change({"try": {MINE + "goal": "price", MINE + "share": 100}, "group": "run"}, who)
         rows = {i["key"]: i for s in page["sections"] for i in s["items"] if i.get("key")}
-        self.assertEqual((page["open"], rows["target_mode"]["value"]), (["target_mode"], "price"))
-        self.assertIn("price_goal", rows)                               # appears before anything is saved
-        self.assertEqual((self.s.target_mode, self.stored), ("hours", []))
-        for wrong in ({"touch_minutes": 0}, {"max_parallel": 3}, {"touch_minutes": 3, "nonsense": 1}, [1]):
+        self.assertEqual((page["open"], rows[MINE + "goal"]["value"]), ([MINE + "goal"], "price"))
+        self.assertIn(MINE + "price_goal", rows)                        # appears before anything is saved
+        self.assertEqual((self.block()["goal"], self.stored), ("hours", []))
+        for wrong in ({MINE + "share": 0}, {"max_parallel": 3}, {MINE + "share": 3, "nonsense": 1}, {"plan.old.blocks": 5}, {"plan.old.gone": 1}, [1]):
             with self.assertRaises(rs.Refused):
-                self.desk().change({"values": {"touch_games": "free", **wrong} if isinstance(wrong, dict) else wrong, "group": "run"}, who)
+                self.desk().change({"values": {MINE + "games": "free", **wrong} if isinstance(wrong, dict) else wrong, "group": "run"}, who)
         with self.assertRaises(rs.Refused):
-            self.desk().change({"values": {"touch_minutes": 3}, "group": "run"}, LOOK)
+            self.desk().change({"values": {MINE + "share": 3}, "group": "run"}, LOOK)
         self.assertEqual(self.stored, [])
         self.playing = True
-        page = self.desk().change({"values": {"touch_minutes": 1, "skip_above_hours": 7}, "group": "run"}, who)
-        self.assertEqual((page["open"], self.s.touch_minutes, self.s.skip_above_hours), ([], 1, 7))
+        page = self.desk().change({"values": {MINE + "hours": 7, "excluded": "440"}, "group": "run"}, who)
+        self.assertEqual((page["open"], self.block()["hours"], list(self.s.excluded)), ([], 7, [440]))
         self.assertIn("start again", page["message"])
         self.assertEqual(len(self.lines), 2)
         self.assertEqual(self.desk().change({"values": {}, "group": "run"}, who)["message"], "")
 
+    def test_the_playtime_page_of_a_newer_app(self):
+        """v3.1.7: blocks come, go and move; the menu has no such page any more, the app opens it from its Playtime page."""
+        who = rs.Asker("control", True, "Pixel", True, True, True)
+        menus = [{g["key"] for a in self.desk().overview(w)["areas"] for g in a["groups"]} for w in (who, rs.Asker("control", True, "", True, True))]
+        self.assertEqual(menus[1] - menus[0], {"run", "boom"})
+        old = self.desk().page("run", rs.Asker("control", True, "", True, True))
+        self.assertFalse([i for s in old["sections"] for i in s["items"] if "value" in i and i["kind"] == "action"])
+
+        def do(what, **values):
+            page = self.desk().change({what: {k.replace("__", "."): v for k, v in values.items()}, "group": "run"}, who)
+            self.assertEqual(page["key"], "run")
+            return page, {i["key"]: i for s in page["sections"] for i in s["items"] if i.get("key") and i["kind"] != "action"}, \
+                [(i["name"], i["key"], i["value"]) for s in page["sections"] for i in s["items"] if i["kind"] == "action" and "value" in i]
+        page, rows, steps = do("try", plan_active="new:mix")
+        self.assertIn("boom_minutes", rows)
+        self.assertEqual((rows["plan.plan1.b1.goal"]["value"], rows["plan.plan1.b2.games"]["value"]), ("random", "free"))
+        self.assertIn(("plan.plan1.blocks", "b2,b1"), [s[1:] for s in steps])
+        self.assertIn(("plan.plan1.blocks", "b1,b2,b3"), [s[1:] for s in steps])
+        self.assertEqual(len(self.s.plans), 1)
+        page, rows, _ = do("values", plan_active="new:mix", plan__plan1__blocks="b2,b1,b3", plan__plan1__b1__goal="touch", plan__plan1__b1__high=9.0,
+                           plan__plan1__b1__minutes=3, plan__plan9__b1__goal="touch")
+        self.assertEqual((page["open"], self.s.plan_active, len(self.s.plans)), ([], "plan1", 2))
+        self.assertEqual([(b["id"], b["goal"], b["minutes"]) for b in plans.active(self.s)["blocks"]],
+                         [("b2", "hours", 5), ("b1", "touch", 3), ("b3", "hours", 5)])
+        self.assertNotIn("plan.plan1.b1.high", rows)
+        self.assertTrue(any("Plan" in line for line in self.lines))
+        do("values", plan__plan1__gone=True)
+        self.assertEqual((self.s.plan_active, len(self.s.plans)), ("old", 1))
+        page = self.desk().change({"key": "boom_minutes", "value": 9}, who)
+        self.assertEqual((page["key"], self.s.boom_minutes), ("run", 9))
+        self.desk().change({"key": MINE + "hours", "value": 12.5}, rs.Asker("control", True, "Old app"))
+        self.assertEqual(self.block()["hours"], 12.5)
+
     def test_every_page_of_the_window_is_in_the_menu(self):
-        menu = {key for _title, keys in sf.AREAS for key in keys}
+        menu = {g["key"] for a in self.desk().overview(rs.Asker("admin", parts=True))["areas"] for g in a["groups"]}
         self.assertEqual({g.key for g in sf.GROUPS} - menu, set())
         self.assertLessEqual(rs.ADMIN_GROUPS, menu)
 
@@ -146,7 +186,7 @@ class DeskTest(unittest.TestCase):
     def test_wrong_values(self):
         for key, value in (("auto_refresh_minutes", 1e9), ("auto_refresh_minutes", -1), ("auto_refresh_minutes", 1.5), ("auto_refresh_minutes", True),
                            ("auto_refresh_minutes", float("nan")), ("auto_refresh_minutes", "5"), ("watch_for_new_games", 1),
-                           ("watch_for_new_games", None), ("playtime_order", "sideways"), ("playtime_order", ["random"]),
+                           ("watch_for_new_games", None), ("limit_watch_action", "sideways"), ("limit_watch_action", ["room"]),
                            ("morning_days", ["never"]), ("morning_days", "0"), ("rank_goals", "x" * 3000), ("swap_skip_games", "a\nb"),
                            ("price_country", "nowhere")):
             self.assertEqual(self.refused(key, value), "invalid", (key, value))
@@ -165,12 +205,12 @@ class DeskTest(unittest.TestCase):
             self.assertEqual(getattr(self.s, key), before)
             self.assertFalse(ask(key, value, sure=True))
             self.assertEqual(getattr(self.s, key), value)
-        self.assertFalse(ask("skip_above_hours", 40))
+        self.assertFalse(ask("price_country", "FR"))
         self.playing = True
-        self.assertIn("50", ask("skip_above_hours", 50))
-        self.assertEqual(self.s.skip_above_hours, 40)
-        ask("skip_above_hours", 50, sure=True)
-        self.assertEqual(self.s.skip_above_hours, 50)
+        self.assertTrue(ask("price_country", "US"))
+        self.assertEqual(self.s.price_country, "FR")
+        ask("price_country", "US", sure=True)
+        self.assertEqual(self.s.price_country, "US")
 
     def test_search(self):
         got = self.desk("de").search("neue spiele", CONTROL)
@@ -206,7 +246,8 @@ class DeskTest(unittest.TestCase):
         self.assertEqual([i["lock"] for s in desk.page(group, look)["sections"] for i in s["items"] if i["kind"] == "action"], ["look"])
 
     def test_every_button_exists(self):
-        parts = {i.name for g in sf.GROUPS for _s, i in g.items() if isinstance(i, sf.Part)}
+        rolls = Settings(plans=plans.normalize_plans([{"id": "a", "blocks": [{"id": "b1", "goal": "random"}]}]), plan_active="a")      # only then there is a dice
+        parts = {i.name for g in rs.Desk(rolls, "en", store=lambda *_a: None).groups for _s, i in g.items() if isinstance(i, sf.Part)}
         for where in (rs.BUTTONS, rs.HERE_ONLY):
             for part, words in where.items():
                 self.assertIn(part, parts)

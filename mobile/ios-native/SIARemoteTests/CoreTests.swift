@@ -1358,6 +1358,15 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(AppModel.still(["a": .number(3), "b": .flag(true), "c": .number(1)], sent: ["a": .number(2), "b": .flag(true), "c": .number(1)], open: ["c"]),
                        ["a": .number(3), "c": .number(1)])
 
+        // v3.1.7: the buttons of a block stand in one row, each of them carries what it would make of the blocks
+        let sent: [JSON] = [["key": "plan.a.b1.games", "kind": "choice"], ["key": "plan.a.blocks", "kind": "action", "step": "down", "value": "b2,b1", "save": true],
+                     ["key": "plan.a.blocks", "kind": "action", "step": "drop", "value": "b2", "save": true], ["key": "x", "kind": "number", "step": 1]]
+        let steps = sent.map { PcOption($0) }
+        XCTAssertEqual(OptionPage.rows(steps).map(\.count), [1, 2, 1]); XCTAssertEqual(Set(steps.map(\.id)).count, 4); XCTAssertEqual(steps[1].value, .text("b2,b1")); XCTAssertEqual(steps[3].step, "")
+        let new: [String: OptionValue] = ["plan_active": .text("new:mix"), "plan.p2.blocks": .text("b2,b1"), "excluded": .text("7")]
+        XCTAssertEqual(AppModel.waiting(new, "plan_active", .text("new:random")), ["plan_active": .text("new:random"), "excluded": .text("7")]) // the new plan before never came to be
+        XCTAssertEqual(AppModel.waiting(new, "plan.p2.b1.hours", .number(3)).count, 4)
+
         var hits = OptionHits(["found": [["key": "run", "title": "Playtime", "items": [["key": "a", "kind": "number", "name": "Slots", "value": 5]]]], "more": false])
         hits.take(page)
         XCTAssertEqual(hits.groups[0].options.map(\.value), [.number(1)])

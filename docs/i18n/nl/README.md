@@ -508,6 +508,7 @@ steam-idle serve playtime
 | 3.1.4 | Android- en iPhone-app op gelijke hoogte | ✅ |
 | 3.1.5 | Telefooninstellingen opnieuw geordend, vanaf het begin overal gelijk | ✅ |
 | 3.1.6 | Een knop Opslaan in plaats van alles meteen te wijzigen | ✅ |
+| 3.1.7 | Speeltijd bestaat uit blokken, op een eigen pagina | ✅ |
 
 ## Community
 

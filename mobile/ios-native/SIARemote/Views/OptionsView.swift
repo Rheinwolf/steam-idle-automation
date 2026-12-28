@@ -70,6 +70,49 @@ struct OptionsView: View {
     }
 }
 
+/// The Playtime page's way to its plan (v3.1.7): the same page as in the settings, on its own.
+struct PlanView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var desk = OptionDesk()
+
+    var body: some View {
+        NavigationStack {
+            OptionPageView(page: .init(key: "run", title: t("play_plan")), desk: desk)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { dismiss() } } }
+        }
+        .presentationBackground(.ultraThinMaterial)
+        .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
+    }
+}
+
+/// The buttons that move, add or remove a block.
+private struct StepRow: View {
+    @Environment(AppModel.self) private var model
+    let steps: [PcOption]
+    let desk: OptionDesk
+
+    var body: some View {
+        let mine = steps.filter(\.lock.isEmpty)
+        if !mine.isEmpty {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { buttons(mine) }
+                VStack(alignment: .leading, spacing: 10) { buttons(mine) }
+            }
+        }
+    }
+
+    private func buttons(_ all: [PcOption]) -> some View {
+        ForEach(all) { o in
+            let away = o.step == "drop" || o.step == "gone"
+            Button(role: away ? .destructive : nil) { desk.send(model, o.key, o.value) } label: {
+                Label(o.name, systemImage: ["up": "arrow.up", "down": "arrow.down", "add": "plus"][o.step] ?? "trash").lineLimit(1)
+            }
+            .buttonStyle(.bordered).controlSize(.small) // with a plain style the whole row would be one button
+        }
+    }
+}
+
 /// One page: its sections, and what is meant for experts folded away as in the window.
 private struct OptionPageView: View {
     @Environment(AppModel.self) private var model
@@ -112,7 +155,9 @@ private struct OptionPageView: View {
     private func parts(_ all: [OptionPage.Part]) -> some View {
         ForEach(Array(all.enumerated()), id: \.offset) { _, part in
             Section {
-                ForEach(part.options) { OptionRow(option: $0, desk: desk) }
+                ForEach(OptionPage.rows(part.options), id: \.[0].id) { row in
+                    if row[0].step.isEmpty { OptionRow(option: row[0], desk: desk) } else { StepRow(steps: row, desk: desk) }
+                }
             } header: { if !part.title.isEmpty { Text(part.title) } } footer: { if !part.hint.isEmpty { Text(part.hint) } }
             .listRowBackground(RowBackground())
         }

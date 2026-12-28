@@ -445,9 +445,11 @@ PT_ORDER_MOST_LEFT = "most_left"
 PT_ORDER_NAME_ASC = "name_asc"
 PT_ORDER_NAME_DESC = "name_desc"
 PT_ORDER_RANDOM = "random"
+PT_ORDER_MOST_DONE = "most_done"     # v3.1.7: the largest part of its target behind it first
 PT_ORDER_MODES = (
     PT_ORDER_LEAST_LEFT,
     PT_ORDER_MOST_LEFT,
+    PT_ORDER_MOST_DONE,
     PT_ORDER_NAME_ASC,
     PT_ORDER_NAME_DESC,
     PT_ORDER_RANDOM,
@@ -490,6 +492,13 @@ AI_LIMITS = (("ai_max_page", 10, 1000, 200), ("ai_lock_tries", 3, 100, 10), ("ai
 
 @dataclass
 class Settings:
+    def __getattr__(self, name: str) -> Any:
+        """v3.1.7: "plan.<plan>.<block>.<key>" is a value of the Playtime plan, see :func:`plans.value`."""
+        if name.startswith("plan."):
+            from . import plans
+            return plans.value(self, name)
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}")
+
     api_key: str = ""
     steam_id: str = ""
     hours_per_game: float = 12.0
@@ -790,6 +799,9 @@ class Settings:
     touch_games: str = "all"              # all | free_first | paid_first | free | paid
     touch_extra_minutes: int = 1          # runs this much longer, Steam counts whole minutes and a little late
     touch_parallel: int = 0               # games at the same time, 0 = as many as the settings say
+    # v3.1.7: the Playtime plan, block after block (plans.py explains it); the keys above only count while there is none
+    plans: list = field(default_factory=list)
+    plan_active: str = ""                 # the id of a plan
     # v3.1.6: what "Save" does to a running Playtime run
     run_save_restart: str = "all"         # all (stop every game, then begin again) | needed (only games whose time changes)
     # v3.0.3: the list a view begins with (list_start.py explains the values)
@@ -2039,8 +2051,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, chase, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*chase.options_from(settings).items(), *game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, chase, dlc_sets, family, free_dlc, game_dice, licence, list_start, milestones, plans, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*chase.options_from(settings).items(), *game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *plans.options_from(settings).items(), *list_start.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *milestones.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

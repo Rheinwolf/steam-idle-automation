@@ -20,10 +20,10 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PasswordLineEdit, ProgressBar, PushButton, ScrollArea, StrongBodyLabel,
                                 SubtitleLabel)
 
-from .. import account_switch, autostart, cache_manager, setup_guide as sg, window_choice
+from .. import account_switch, autostart, cache_manager, plans, setup_guide as sg, window_choice
 from ..i18n import Translator
 from ..library import find_steam_folder
-from . import designs, settings_fields as sf
+from . import designs, plan_fields, settings_fields as sf
 from .common import Radio, keep_ltr, mnemonic_safe, plain, tell
 from .part_ai import ConnectDialog
 from .part_pair import PairPart
@@ -184,8 +184,8 @@ class GuideDialog(MessageBoxBase):
         lay.addStretch(1)
         return area
 
-    def _row(self, name: str, key: str, body: QWidget, lay: QVBoxLayout) -> Row:
-        row = Row(self, _field(key), body)
+    def _row(self, name: str, key: "str | sf.Field", body: QWidget, lay: QVBoxLayout) -> Row:
+        row = Row(self, _field(key) if isinstance(key, str) else key, body)
         keep_ltr(row.control)
         self.syncs[name].append(row.sync)
         lay.addWidget(row)
@@ -255,8 +255,11 @@ class GuideDialog(MessageBoxBase):
         return True
 
     def _make_goal(self, body: QWidget, lay: QVBoxLayout) -> None:
-        for key in ("hours_per_game", "max_parallel"):
-            self._row("goal", key, body, lay)
+        for block in plan_fields.blocks(self.t, self.s)[:1]:        # how many hours; everything else is on the Playtime page
+            for f in block.basic:
+                if isinstance(f, sf.Field) and f.key.endswith(".hours"):
+                    self._row("goal", f, body, lay)
+        self._row("goal", "max_parallel", body, lay)
 
     def _make_look(self, body: QWidget, lay: QVBoxLayout) -> None:
         from .window import DesignTile
@@ -418,7 +421,12 @@ class GuideDialog(MessageBoxBase):
             self.win.set_option(key, value)
             QTimer.singleShot(0, self._speak)           # the box that said so goes with the old page
             return
-        self.win.settings_page.change(key, value)
+        if plans.is_draft(key):
+            for name, new in plans.drafted(self.s, {key: value}).items():
+                self.win.set_option(name, new)
+            self.win.overview.sync_playlists()
+        else:
+            self.win.settings_page.change(key, value)
         self.sync()
 
     def complain(self, name: str) -> None:

@@ -741,6 +741,8 @@ pcset_open_hint	저장하기 전에는 PC에서 아무것도 바뀌지 않습니
 pcset_drop	취소
 pcset_sure	변경
 pcset_many	더 있습니다. 검색어를 하나 더 넣으세요.
+play_plan	무엇을 얼마나 플레이할지
+play_plan_sub	어떤 게임을, 몇 시간, 어떤 순서로
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자

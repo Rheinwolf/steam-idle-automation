@@ -90,7 +90,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             if (name == "invite" && it == 40) runBlocking { m.invite("control", 10, 1) }
             if (it == 25) spoken[name]?.let(m::understand)
             if (name == "pcsettings-end" && it == 50) rule.onNode(hasScrollToNodeAction()).performSemanticsAction(SemanticsActions.ScrollBy) { by -> by(0f, 100_000f) } // all the way down
-            if (name == "options-save" && it == 30) m.viewModelScope.launch { m.setOption("touch_minutes", 1L); m.setOption("skip_above_hours", 7L) }
+            if (name == "options-save" && it == 30) m.viewModelScope.launch { m.setOption("plan_active", "new:mix") }
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
@@ -130,7 +130,7 @@ private val backs = mapOf(
 
 private val chats = setOf(Page.Chats, Page.Talk("pc"), Page.ChatSettings, Page.ChatSafe, Page.Same)
 
-private val options = setOf(Page.Options, Page.OptionGroup("run", "Spielzeit"), Page.OptionGroup("remote", "Handy"), Page.OptionGroup("net", "Netz"), Page.OptionGroup("look", "Design"))
+private val options = setOf(Page.Options, Page.OptionGroup("run", "Was wie lange laufen soll"), Page.OptionGroup("remote", "Handy"), Page.OptionGroup("net", "Netz"), Page.OptionGroup("look", "Design"))
 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
@@ -144,5 +144,5 @@ private val pages = listOf(
     arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe), arrayOf("same", Page.Same),
     arrayOf("voice", Page.Voice), arrayOf("voice-game", Page.Voice), arrayOf("voice-doubt", Page.Voice), arrayOf("voice-ach", Page.Voice), arrayOf("voice-status", Page.Voice),
     *options.zip(listOf("options", "options-run", "options-remote", "options-net", "options-look")) { page, name -> arrayOf<Any>(name, page) }.toTypedArray(),
-    arrayOf("options-save", Page.OptionGroup("run", "Spielzeit")),
+    arrayOf("options-save", Page.OptionGroup("run", "Was wie lange laufen soll")),
 )

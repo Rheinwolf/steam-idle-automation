@@ -1,4 +1,5 @@
 """Changing the Steam account behind the Qt window: order, locks, following another app."""
+import json
 import sys
 import threading
 import time
@@ -8,7 +9,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from steam_idle import account_switch as acc, config as cfg, engine_accounts as ea, safe_store
+from steam_idle import account_switch as acc, config as cfg, engine_accounts as ea, plans, playtime_dice, safe_store
 from steam_idle.engine_extras import CARDS, ExtrasMixin
 from steam_idle.engine_lifecycle import LifecycleMixin
 from steam_idle.free_engine import FreeEngine
@@ -116,6 +117,27 @@ class SwitchTest(Base):
         self.assertEqual((e.done, e.settings.api_key, e.settings.max_parallel), ({1, 2}, "KEY-A", 7))
         self.assertEqual(self.client.calls, ["close", "start silent"])
         self.assertFalse(e.account_moved())
+
+    def test_the_plan_the_finished_games_and_the_dice_belong_to_the_account(self):
+        e = self.make()
+        self.addCleanup(plans.other_account, frozenset())
+        plans.adopt(self.settings)
+        mine, place = self.settings.plan_active, playtime_dice.dice().of(730)
+        e.switch_account(B, lists_only=True)
+        e.until_free()
+        self.assertEqual(set(plans._done), set())
+        self.assertNotEqual(playtime_dice.dice().of(730), place, "another account looks like another person")
+        path = acc.ProfileStore(self.data).file(A, "settings.json")
+        old = json.loads(path.read_text(encoding="utf-8"))       # as v3.1.6 put it away: no plan yet
+        for key in plans.KEYS:
+            old["settings"].pop(key)
+        old["settings"]["skip_above_hours"] = 77
+        path.write_text(json.dumps(old), encoding="utf-8")
+        self.settings.plans[0]["blocks"][0]["hours"] = 5
+        e.switch_account(A, lists_only=True)
+        e.until_free()
+        self.assertEqual((set(plans._done), playtime_dice.dice().of(730)[0]), ({1, 2}, round(place[0], 9)))
+        self.assertEqual((e.settings.plan_active, e.settings.plans[0]["blocks"][0]["hours"]), (mine, 77))
 
     def test_carries_on_when_wanted(self):
         self.settings.account_after = "same"

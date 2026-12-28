@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -234,11 +234,17 @@ class Engine(BoomMixin, RankMixin):
     def _apply_overrides(self) -> None:
         for key, value in self.options.overrides.items():
             setattr(self.settings, key, value)
+        plans.follow(self.settings, self.options.overrides, self._plan_name)     # --playlist, --hours … mean this run's blocks
+
+    def _plan_name(self, ident: str) -> str:
+        return playlists.label(self.t, self.settings, ident)
 
     def reload_settings(self) -> None:
         """Take over a changed config.json (``steam-idle config set``) while running."""
         fresh = cfg.load_settings()
-        lists = any(getattr(fresh, key) != getattr(self.settings, key) for key in playlists.KEYS)
+        if playlists.has_plan(self.settings):       # another account, or somebody edited the file by hand
+            plans.adopt(fresh, self._plan_name)
+        lists = any(getattr(fresh, key) != getattr(self.settings, key) for key in (*playlists.KEYS, *plans.KEYS))
         for f in dataclasses.fields(fresh):  # in place: the running schedulers hold this object
             setattr(self.settings, f.name, getattr(fresh, f.name))
         self._apply_overrides()
@@ -268,6 +274,8 @@ class Engine(BoomMixin, RankMixin):
             setattr(disk, key, value)
             if key not in self.options.overrides:
                 setattr(self.settings, key, value)
+        plans.follow(disk, values, self._plan_name)     # v3.1.7: an older phone app sets the keys of before
+        plans.follow(self.settings, values, self._plan_name)
         try:
             cfg.save_settings(disk)
         except (OSError, RuntimeError) as exc:
@@ -478,7 +486,7 @@ class Engine(BoomMixin, RankMixin):
                 runner.take_back(less)
             self.tripwire.taken_back(less)
             short = {g.appid for g in games if g.appid in less and g.appid in self.done
-                     and game_target(g.appid, self.run_settings) > 0 and not at_target(g, self.run_settings)}
+                     and game_target(g.appid, self.run_settings, g.playtime_hours) > 0 and not at_target(g, self.run_settings)}
             if short:
                 self.done -= short
                 self._save_done(self.done, cfg.DONE_FILE)
@@ -625,6 +633,7 @@ class Engine(BoomMixin, RankMixin):
             safe_store.forget(path)
         self.reload_settings()
         self.done, self.ach_done = cfg.load_done(), cfg.load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        plans.other_account(self.done)
         self.games, self.kept = None, kept.Library()
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
@@ -797,8 +806,11 @@ class Engine(BoomMixin, RankMixin):
                     found = fetch_achievement_progress(s.api_key, s.steam_id, ids, steam_path=s.steam_path,
                                                        log=self._show) if ids else {}
                     games = apply_achievement_progress(games, found) if found else games
-                targets = self._prices(games, s)
-                paid = self._paid_games(games, s) if playlists.needs_prices(s) else None
+                planned = playlists.has_plan(s)
+                # with a plan every block has a goal of its own, so the one of the settings counts for nothing
+                targets = self._prices(games, dataclasses.replace(s, target_mode="hours") if planned else s)
+                ready = self._plan_needs(games, s) if planned else None
+                paid = self._paid_games(games, s) if not planned and playlists.needs_prices(s) else None
             except LibraryError as exc:
                 text = str(exc)
                 self.post(lambda: self._load_failed(text))
@@ -806,15 +818,19 @@ class Engine(BoomMixin, RankMixin):
                 text = f"The library could not be loaded: {exc.__class__.__name__}"
                 self.post(lambda: self._load_failed(text))
             else:
-                self.post(lambda: answer(games, targets, paid))
+                self.post(lambda: answer(games, targets, paid, ready))
                 kept.save_library(s, games)
 
-        def answer(games: list[Game], targets: Optional[dict], paid: Optional[tuple]) -> None:
+        def answer(games: list[Game], targets: Optional[dict], paid: Optional[tuple], ready: Optional[Callable[[], None]]) -> None:
+            if ready is not None:
+                plans.learn(games)
+                ready()
             if paid is not None:
                 playlists.set_paid(paid[0])
                 playlists.set_groups(paid[1])
             if all(getattr(s, k) == getattr(self.settings, k) for k in LOAD_KEYS) \
-                    and (paid is not None or not playlists.needs_prices(self.settings)):
+                    and not plans.waits(self.settings) \
+                    and (paid is not None or not playlists.needs_prices(self.settings) or playlists.has_plan(self.settings)):
                 self._loaded(games, targets, silent)
                 return
             self.loading = False   # v1.7.0: changed meanwhile, so these targets are no longer the wanted ones
@@ -842,6 +858,23 @@ class Engine(BoomMixin, RankMixin):
         self._show(text)
         return targets
 
+    def _plan_needs(self, games: list[Game], s: cfg.Settings) -> Callable[[], None]:
+        """v3.1.7: the prices and playthrough times the blocks of the plan ask for."""
+        times = beat_times.load_cache(cfg.CACHE_DIR / beat_times.CACHE_FILE_NAME)
+        playtime_dice.learn_beat({a: e.main or e.extra or 0.0 for a, e in times.items()})
+
+        def prices(source: str) -> dict:
+            ids = [g.appid for g in games if g.kind not in ("free", "family")]
+            return price_target.refresh_prices(ids, cfg.CACHE_DIR, source=source, country=s.price_country, itad_key=s.itad_key,
+                                               log=self._show, max_age=price_target.CACHE_MAX_AGE)
+
+        def beat() -> tuple[dict, dict]:
+            result = beat_times.refresh([g.appid for g in games], cfg.CACHE_DIR, cfg.DATA_DIR, s, log=self._show)
+            self._show(beat_times.status(self.t, result))
+            return result.times, result.own
+
+        return plans.compute(s, games, prices, lambda: price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME), beat)
+
     def _paid_games(self, games: list[Game], s: cfg.Settings) -> tuple[frozenset[int], dict[int, str]]:
         """v2.0.8: the games that cost money, for "paid games only" (asks Steam for missing prices).
         v3.0.3: also the side of every game, for free and paid games one after the other."""
@@ -851,6 +884,22 @@ class Engine(BoomMixin, RankMixin):
                                             itad_key=s.itad_key, log=self._show, max_age=price_target.CACHE_MAX_AGE)
         return (playlists.paid_ids(games, store, own, playlists.normalize_paid(s.playlist_paid)["unsold"]),
                 playlists.group_all(games, store, own, playlists.normalize_split(s.playlist_split)))
+
+    @property
+    def done(self) -> set[int]:
+        """The games that are through (done.json). The plan reads the same set."""
+        return self._done
+
+    @done.setter
+    def done(self, games: set[int]) -> None:
+        self._done = games
+        plans.use_done(games)
+
+    def roll_again(self) -> None:
+        """v3.1.7: new random hours for every game, also for a run that is on."""
+        plans.roll_again()
+        self.log(self.t("plan_rolled"))
+        self._playlist_changed()
 
     @property
     def run_settings(self) -> Any:
@@ -868,14 +917,15 @@ class Engine(BoomMixin, RankMixin):
             runner = self.runners.get(PLAYTIME)
             if runner is None or runner.fixed_seconds is not None or runner._stop.is_set():
                 return
-            if playlists.active(self.settings) is None:
+            if not playlists.chosen(self.settings):
                 self.log(self.t("pl_back"))
             else:
                 snap = runner.snapshot()
                 self.log(playlists.start_text(self.t, self.settings, len(snap.running) + len(snap.pending),
                                               slot_share.playtime_slots(self.run_settings)))
 
-        if playlists.needs_prices(self.settings) and self.games is not None and not loaded:
+        missing = plans.waits(self.settings) if playlists.has_plan(self.settings) else playlists.needs_prices(self.settings)
+        if missing and self.games is not None and not loaded:
             self._load_library(go, silent=True)
         else:
             go()
@@ -909,6 +959,7 @@ class Engine(BoomMixin, RankMixin):
         callbacks, self._after_load = self._after_load, []
         for cb in callbacks:
             cb(self.games)
+        playtime_dice.dice().save()             # games that were rolled for the first time
 
     def _merge(self, fresh: list[Game]) -> list[Game]:
         """Steam's fresh numbers never fall behind what was idled here (Steam reports late)."""
@@ -1112,14 +1163,16 @@ class Engine(BoomMixin, RankMixin):
         pool = self._wanted_games(games)
         if mode == PLAYTIME:
             s = self.run_settings
+            plans.begin()
             sel = select_games(pool, self.done, s, random_seed=self._seed)
+            playtime_dice.dice().save()
             if not sel.todo and not watch and not self._handed_over(mode):
-                self.log(t("nothing") if playlists.active(self.settings) is None
+                self.log(t("nothing") if not playlists.chosen(self.settings)
                          else t("pl_nothing", name=playlists.label(t, self.settings)))
                 return
             if not sel.todo:
                 self.log(t("standby_started_playtime"))
-            elif playlists.active(self.settings) is not None:
+            elif playlists.chosen(self.settings):
                 self.log(playlists.start_text(t, s, len(sel.todo), slot_share.playtime_slots(s)))
             elif is_endless_mode(s):
                 self.log(t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
@@ -1520,7 +1573,7 @@ class Engine(BoomMixin, RankMixin):
     def _row(self, row) -> dict:
         total = row.total_achievements
         return {"appid": row.appid, "name": row.name, "state": self._state(row.state), "hours": row.played_hours,
-                "target_hours": row.target or float(self.run_settings.skip_above_hours or 0), "progress": row.fraction,
+                "target_hours": row.target or (0.0 if playlists.has_plan(self.settings) else float(self.run_settings.skip_above_hours or 0)), "progress": row.fraction,
                 "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
                 "ach_tab": achievement_tab_of(row.state)}
 
@@ -1660,7 +1713,7 @@ class Engine(BoomMixin, RankMixin):
     def presses(self) -> dict[str, Callable[[], None]]:
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
-            "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "net:net_read": lambda: self.net.mark_read(),
+            "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
             "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
@@ -1781,6 +1834,7 @@ class Engine(BoomMixin, RankMixin):
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}
         self.by_hand(PLAYTIME)
+        plans.restart(appid)
         if appid in self.done:
             self.done.discard(appid)
             cfg.save_done(self.done)

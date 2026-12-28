@@ -1,5 +1,19 @@
 # Tempo de jogo ⏱
 
+## O tempo de jogo é montado com blocos, na própria página (3.1.7)
+
+Um plano é feito de blocos que rodam um depois do outro. Cada bloco diz quais jogos, por quanto tempo e em que ordem.
+
+- **Quais jogos?** Todos os jogos / Jogos pagos / Jogos gratuitos
+- **Por quanto tempo?** Fixo: até cada jogo ter … horas / Ao acaso: cada jogo com suas horas, de … a … / Cada jogo … horas, tenha o que tiver / Até o preço por hora ficar baixo / Preço por hora, fixo para jogos sem preço / O tempo para zerar o jogo / Só alguns minutos, para nenhum ficar “nunca jogado” / Até eu parar
+- **E depois?** Próximo bloco só quando todos terminarem / O próximo bloco já usa as vagas livres
+
+- **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
+- **Horas ao acaso que parecem reais:** cada jogo recebe a própria meta entre dois números que você escolhe, de 1 minuto a 1 milhão de horas. Quem sorteia é uma pequena rede neural que aprendeu com tempos de jogo reais: a maioria dos jogos fica perto do valor menor e poucos viram favoritos. Ela também conhece o tempo de jogo habitual de 4.623 jogos. Está tudo dentro do programa, nada é perguntado na internet.
+- **Nova ordem:** maior progresso primeiro, em porcentagem da meta.
+- **Suas configurações se mudam sozinhas:** a primeira inicialização as transforma em um plano que faz o mesmo que antes. O arquivo antigo fica ao lado como `config.before-plans.json`. Cada conta Steam tem os próprios dados.
+- **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
+
 ## Como funciona
 
 Para cada jogo, o programa abre um pequeno processo invisível. Ele diz à Steam «sou o jogo 12345» pela própria biblioteca da Steam – a Steam mostra o jogo *em execução* e conta tempo de jogo. O jogo real nunca é aberto, nada é baixado, o jogo nem precisa estar instalado.

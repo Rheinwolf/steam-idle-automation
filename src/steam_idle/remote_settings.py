@@ -16,13 +16,16 @@ What a phone sends back is checked here as strictly as the window's own controls
 * Where the window asks first, the phone gets the same question and has to say yes (``sure``).
 * What builds the list of a run anew (``settings_fields.SAVE_KEYS``, v3.1.6) waits for the Save button of the app. Until then
   ``try`` shows the page as it would be, and nothing is stored; ``values`` stores all of it at once, or nothing if one is wrong.
+* The Playtime page (``run``, v3.1.7) is made from the plan: its keys look like ``plan.plan1.b2.goal`` (:mod:`plans`), and which
+  there are depends on what else the phone has changed, so what the page no longer has is left out without a word.
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 from typing import Any, Callable, Mapping, NamedTuple, Optional
 
-from . import phones as ph
+from . import phones as ph, plans
 from .config import Settings
 from .i18n import LANGUAGE_NAMES, Translator
 from .plain_text import plain, title
@@ -43,7 +46,7 @@ BUTTONS = {
     "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "prices": ("price_reload",),
     "beat_times": ("beat_reload",), "family": ("fam_refresh",), "catalog": ("catalog_update_btn",), "push_own": ("pp_test",),
     "push": ("pp_test",), "out_discord": ("pp_test",), "out_telegram": ("pp_test",), "out_home": ("pp_test",),
-    "out_web": ("pp_test",), "relay_tools": ("rl_test",),
+    "out_web": ("pp_test",), "relay_tools": ("rl_test",), "plan_dice": ("plan_roll",),
 }
 # What stays on the PC: keys, sign-ins, files, deleting, long lists, and whatever needs a look at the PC's screen.
 HERE_ONLY = {
@@ -81,6 +84,7 @@ class Asker(NamedTuple):
     name: str = ""
     parts: bool = False         # does its app know "action" and "pc" (v3.1.5)? An older one would show an empty line
     saves: bool = False         # does its app have a Save button (v3.1.6)? An older one changes everything at once
+    steps: bool = False         # does its app know buttons with a value (v3.1.7)? Then the Playtime page has the blocks to move
 
 
 def _fields() -> Any:
@@ -100,7 +104,13 @@ class Desk:
         self.t = Translator(language if language in LANGUAGE_NAMES else settings.language)
         self.t_log = Translator(log_language or settings.language)
         self.sf = _fields()
-        self.groups = (*self.sf.GROUPS, self.sf.LOOK)
+        from .qt_ui import plan_fields
+        self.pf = plan_fields
+
+    @property
+    def groups(self) -> tuple:
+        """All pages; the one of Playtime as the plan is right now."""
+        return (*(self.pf.run_group(self.t, self.s) if g.key == "run" else g for g in self.sf.GROUPS), self.sf.LOOK)
 
     # -- what the phone sees ------------------------------------------------------------
     def _lock(self, group: str, f: Any, who: Asker) -> str:
@@ -125,7 +135,7 @@ class Desk:
         lock = self._lock(group, f, who)
         out: dict[str, Any] = {"key": f.key, "kind": f.kind, "name": title(t(f.text)), "hint": plain(t(f.hint)) if f.hint else "",
                                "lock": lock, "on": f.needs is None or bool(f.needs(self.s))}
-        if who.saves and not lock and f.key in sf.SAVE_KEYS:
+        if who.saves and not lock and sf.waits(f.key):
             out["save"] = True
         if f.kind == sf.SECRET or f.key in HIDDEN:
             return {**out, "kind": sf.SECRET, "set": bool(value)}
@@ -157,6 +167,10 @@ class Desk:
                 text = item.text(self.t, self.s)
                 if text:
                     out.append({"kind": "note", "text": plain(text), "warn": item.warn is not None and bool(item.warn(self.s))})
+            elif isinstance(item, self.pf.Step):
+                if who.steps:
+                    out.append({"kind": "action", "step": item.word, "key": item.key, "value": item.value, "save": True, "name": title(self.t(item.text)),
+                                "lock": "" if who.may else "look"})
             elif who.parts:
                 out += self._part(item, who)
         return out
@@ -179,6 +193,8 @@ class Desk:
         sf, areas, hidden = self.sf, [], 0
         for heading, keys in sf.AREAS:
             rows = []
+            if heading == "nav_idle" and not who.steps:         # a newer app has them on its Playtime page
+                keys = (*self.pf.PAGES, *keys)
             for g in (g for key in keys for g in self.groups if g.key == key):
                 if not who.parts and not any(isinstance(item, sf.Field) for _s, item in g.items()):
                     continue
@@ -201,16 +217,24 @@ class Desk:
             raise Refused(403, "only_admin", self.t("rs_only_admin"))
         return found
 
+    @staticmethod
+    def _home(key: str, who: Asker) -> str:
+        return "run" if key == "boom" and who.steps else key
+
     def page(self, key: str, who: Asker) -> dict[str, Any]:
         """One page. ``rest`` tells an older app that the window has more on it than options: tables, sign-ins, buttons."""
-        g = self._group(key, who)
+        g = self._group(self._home(key, who), who)
         sections = []
-        for section in sorted(g.sections, key=lambda s: bool(s.advanced)):      # the same order as in the window
-            items = self._items(g, section, who)
+        shown = [(g, s, bool(s.advanced)) for s in g.sections]
+        if g.key == "run" and who.steps:        # one page for all of Playtime, like in the window
+            boom = self._group("boom", who)
+            shown += [(boom, dataclasses.replace(s, title=s.title or "plan_boom_options"), True) for s in boom.sections]
+        for home, section, rare in sorted(shown, key=lambda x: x[2]):       # the same order as in the window
+            items = self._items(home, section, who)
             if items:
-                sections.append({"title": plain(self.t(section.title)) if section.title else "",
+                sections.append({"title": plain(self.sf.choice_text(self.t, section.title)) if section.title else "",
                                  "hint": plain(self.t(section.hint)) if section.hint else "",
-                                 "advanced": bool(section.advanced), "items": items})
+                                 "advanced": rare, "items": items})
         return {"ok": True, "key": g.key, "title": self._title(g), "hint": plain(self.t(g.hint)) if g.hint else "",
                 "change": who.may, "sections": sections, "rest": not who.parts and any(isinstance(i, self.sf.Part) for _s, i in g.items())}
 
@@ -286,6 +310,8 @@ class Desk:
         if "try" in body or "values" in body:
             return self._several(body, who)
         sf, t = self.sf, self.t
+        if plans.is_draft(str(body.get("key"))):
+            return self._several({"values": {str(body.get("key")): body.get("value")}, "group": "run"}, who)
         group, f, value = self._checked(body.get("key"), body.get("value"), who)
         old, out = getattr(self.s, f.key), {}
         if value != old:
@@ -303,18 +329,22 @@ class Desk:
     def _several(self, body: dict[str, Any], who: Asker) -> dict[str, Any]:
         """``{"try": {key: value}, "group": page}`` or ``{"values": …}``. ``open`` in the answer: what still waits to be saved."""
         raw, saving = body.get("values", body.get("try")), "values" in body
-        if not isinstance(raw, dict) or not all(key in self.sf.SAVE_KEYS for key in raw):
+        if not isinstance(raw, dict) or not all(self.sf.waits(key) for key in raw):
             raise Refused(400, "invalid", "only settings with a Save button")
-        checked = [self._checked(key, value, who) for key, value in raw.items()]
-        new = {f.key: (f, value) for _g, f, value in checked if value != getattr(self.s, f.key)}
+        new = self._plan({key: value for key, value in raw.items() if plans.is_draft(key)}, who)
+        checked = [self._checked(key, value, who) for key, value in raw.items() if not plans.is_draft(key)]
+        new.update({f.key: (f, value) for _g, f, value in checked if value != getattr(self.s, f.key)})
         values = {key: value for key, (_f, value) in new.items()}
-        shown = str(body.get("group") or (checked[0][0].key if checked else ""))
+        shown = str(body.get("group") or (checked[0][0].key if checked else "run" if raw else ""))
         self._group(shown, who)
         if saving:
             if values:
-                self.save(values)
+                self.save(self.sf.resolved(self.s, values))
                 for f, value in new.values():
-                    self._note(f, value, who)
+                    if f is not None:
+                        self._note(f, value, who)
+                if any(f is None for f, _value in new.values()):
+                    self._log("plan_title", plans.name(self.t_log, plans.active(self.s), self.s), who)
             return {**self.page(shown, who), "open": [], "message": self.t("save_done_phone" if self.playing() and self.s.run_save_restart == "all" else "save_done_idle") if values else ""}
         real, self.s = self.s, self.sf.drafted(self.s, values)
         try:
@@ -322,9 +352,42 @@ class Desk:
         finally:
             self.s = real
 
+    def _plan(self, raw: dict[str, Any], who: Asker) -> dict[str, tuple[Any, Any]]:
+        """The changes of the plan: key -> (field, value), the field is ``None`` for blocks that come, go or move."""
+        if not raw:
+            return {}
+        if not who.may:
+            raise Refused(403, "no_settings", self.t("ph_no_settings"))
+        real, out = self.s, {}
+        for key, value in raw.items():
+            built = key == "plan_active" or key.endswith(".blocks")
+            if built and not (isinstance(value, str) and len(value) <= TEXT_MAX) or key.endswith(".gone") and value is not True:
+                raise Refused(400, "invalid", self.t("rs_invalid", name=self.t("plan_title")))
+        self.s = shown = self.sf.drafted(real, raw)
+        try:
+            fields = {f.key: f for _s, f in self.pf.run_group(self.t, shown).items() if isinstance(f, self.sf.Field)}
+            for key, value in raw.items():
+                f = None
+                if key != "plan_active" and not key.endswith((".blocks", ".gone")):
+                    if (f := fields.get(key)) is None:
+                        continue
+                    try:
+                        value = self._read(f, value)
+                    except (ValueError, TypeError, OverflowError):
+                        raise Refused(400, "invalid", self.t("rs_invalid", name=title(self.t(f.text)))) from None
+                elif plans.is_lost(real, shown, key):
+                    continue
+                if value != getattr(real, key, None):
+                    out[key] = f, value
+        finally:
+            self.s = real
+        return out
+
     def _note(self, f: Any, value: Any, who: Asker) -> None:
-        shown = self.sf.value_text(self.t_log, f, value)
-        self.log(self.t_log("rs_log", phone=who.name or self.t_log("ph_shared"), name=title(self.t_log(f.text)),
+        self._log(f.text, self.sf.value_text(self.t_log, f, value), who)
+
+    def _log(self, name: str, shown: str, who: Asker) -> None:
+        self.log(self.t_log("rs_log", phone=who.name or self.t_log("ph_shared"), name=title(self.t_log(name)),
                             value=shown if len(shown) <= 80 else shown[:80] + " …"))
 
     def _checked(self, key: Any, raw: Any, who: Asker) -> tuple[Any, Any, Any]:

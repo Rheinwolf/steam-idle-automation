@@ -738,6 +738,7 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
     settings = playlists.still(settings)
     opts = options_from(settings)
     chosen = select_games(games, done, settings)
+    plan = playlists.plan(settings)
     left = 0.0
 
     def mine(g: Any) -> bool:
@@ -746,11 +747,15 @@ def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
     for g in chosen.todo:
         if only is not None and not mine(g):
             continue
-        target = game_target(g.appid, settings)
-        hours = target - g.playtime_hours + buffer_hours(settings) if target > 0 else float(settings.hours_per_game or 0)
+        if plan is not None:        # v3.1.7: all blocks the game still goes through
+            seconds = plan.seconds(g.appid, g.playtime_hours, 0.1)
+            hours = 0.0 if seconds <= 0 else (seconds + sum(n for _b, n in plan.further(g.appid, g.playtime_hours, 0.1))) / 3600
+        else:
+            target = game_target(g.appid, settings)
+            hours = target - g.playtime_hours + buffer_hours(settings) if target > 0 else float(settings.hours_per_game or 0)
         if hours <= 0:
             return None, []
         if mine(g):
             left += hours
     pool = [g.playtime_hours for g in [*chosen.todo, *chosen.skipped[SKIP_PLAYTIME]] if mine(g)]
-    return total + left, pool if settings.skip_above_hours > 0 else []
+    return total + left, pool if (settings.skip_above_hours > 0 if plan is None else not plan.endless) else []

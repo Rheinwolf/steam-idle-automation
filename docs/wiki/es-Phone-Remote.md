@@ -194,6 +194,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Botón Guardar:** los ajustes que rehacen la lista en marcha (minutos por juego, objetivo, orden, exclusiones y más) ahora esperan hasta que pulses «Guardar». Al guardar se detienen todos los juegos en marcha y se empieza de nuevo con los nuevos ajustes. El tiempo transcurrido cuenta.
 - **Android y iPhone:** los mismos ajustes tienen allí el mismo botón. Varios cambios van juntos al PC.
 
+## El tiempo de juego se arma con bloques, en su propia página (3.1.7)
+
+- **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
+- **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
+
 ## App para Android: probarla sin PC (2.9.0)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.

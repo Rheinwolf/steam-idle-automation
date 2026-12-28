@@ -242,6 +242,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `touch_extra_minutes` | `1` | Ek dakika, 0–30. Steam tam dakikaları ve biraz gecikmeyle sayar. Küçük bir payla hedefe kesin ulaşılır. (3.0.3) |
 | `touch_parallel` | `0` | Her oyunu birkaç dakika oyna: Aynı anda oyun (0 = otomatik), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | Oyunlar çalışırken kaydedince: `all` = Tüm oyunları durdur, sonra yeniden başla / `needed` = Yalnızca süresi değişen oyunları yeniden başlat. Kaydet düğmesi olan ayarlar için geçerlidir. Geçen süre her durumda sayılır. (3.1.6) |
+| `plan_active` | `""` | Hangi plan çalışsın: `id` (3.1.7) |
+| `plans` | `[]` | Bir plan, art arda çalışan bloklardan oluşur. Her blok hangi oyunların, ne kadar ve hangi sırayla çalışacağını söyler. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | Bir görünümün ilk listesi: `all` = Tümü / `open` = Açık / `done` = Bitti / `skipped` = Atlananlar (3.0.3) |
 | `list_start_when` | `switch` | Ne zaman seçilsin: `switch` = Bir görünüme her geçişte / `start` = Yalnızca program açılışında, sonra her görünüm listesini hatırlar (3.0.3) |
 | `list_start_playtime` | `""` | Bir görünümün ilk listesi – Oynama süresi: `""` = Tüm görünümlerle aynı (3.0.3) |

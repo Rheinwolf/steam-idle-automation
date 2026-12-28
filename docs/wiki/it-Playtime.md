@@ -1,5 +1,19 @@
 # Ore di gioco ⏱
 
+## Il tempo di gioco si compone di blocchi, sulla sua pagina (3.1.7)
+
+Un piano è fatto di blocchi che girano uno dopo l'altro. Ogni blocco dice quali giochi, per quanto e in quale ordine.
+
+- **Quali giochi?** Tutti i giochi / Giochi a pagamento / Giochi gratuiti
+- **Per quanto?** Fisso: finché ogni gioco ha … ore / A caso: a ogni gioco le sue ore, da … a … / Ogni gioco … ore, qualunque cosa abbia / Finché il prezzo all'ora è abbastanza basso / Prezzo all'ora, fisso per i giochi senza prezzo / Quanto serve per finire il gioco / Solo pochi minuti, così nessuno resta «mai giocato» / Finché non fermo
+- **E poi?** Blocco successivo solo quando tutti hanno finito / Il blocco successivo usa subito i posti liberi
+
+- **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
+- **Ore a caso che sembrano vere:** ogni gioco riceve il suo obiettivo tra due numeri che scegli tu, da 1 minuto a 1 milione di ore. Lo estrae una piccola rete neurale che ha imparato da tempi di gioco reali: la maggior parte dei giochi resta vicina al valore basso, pochi diventano i preferiti. Conosce anche il tempo di gioco abituale di 4.623 giochi. Tutto è dentro il programma, su Internet non si chiede nulla.
+- **Nuovo ordine:** prima il più avanzato, in percentuale dell'obiettivo.
+- **Le tue impostazioni si spostano da sole:** il primo avvio le trasforma in un piano che fa le stesse cose di prima. Il vecchio file resta accanto come `config.before-plans.json`. Ogni account Steam ha i suoi dadi.
+- **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
+
 ## Come funziona
 
 Per ogni gioco il programma avvia un piccolo processo invisibile, che dice a Steam «sono il gioco 12345» tramite la libreria di Steam – Steam mostra il gioco *in esecuzione* e conta le ore. Il gioco vero non viene mai avviato, non si scarica nulla, il gioco non deve nemmeno essere installato.

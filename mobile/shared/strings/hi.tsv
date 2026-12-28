@@ -741,6 +741,8 @@ pcset_open_hint	सहेजने से पहले PC पर कुछ न�
 pcset_drop	छोड़ दें
 pcset_sure	बदलें
 pcset_many	और भी हैं। खोज में एक शब्द जोड़ें।
+play_plan	क्या और कितनी देर चले
+play_plan_sub	कौन से गेम, कितने घंटे और किस क्रम में
 fleet_role_read	केवल देखना
 fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन

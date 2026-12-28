@@ -16,7 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 isDarkTheme, themeColor)
 
 from .. import config as cfg
-from .. import price_target, stats_dashboard
+from .. import plans, price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
@@ -293,7 +293,7 @@ class StatsPage(ScrollArea):
         in_background(self, lambda: self._count(source), done)
 
     def source(self) -> str:
-        return price_target.normalize_source(self.win.settings.price_source)
+        return plans.price_options(self.win.settings)[0]
 
     def _count(self, source: str) -> tuple:
         """(numbers, are there prices, their source); ``None`` for the numbers = no games. Any thread."""

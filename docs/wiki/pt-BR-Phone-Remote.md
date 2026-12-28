@@ -194,6 +194,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Botão Salvar:** as configurações que refazem a lista em execução (minutos por jogo, meta, ordem, exclusões e mais) agora esperam até você tocar em “Salvar”. Salvar para todos os jogos em execução e recomeça com as novas configurações. O tempo já rodado conta.
 - **Android e iPhone:** as mesmas configurações têm lá o mesmo botão. Várias alterações vão juntas para o PC.
 
+## O tempo de jogo é montado com blocos, na própria página (3.1.7)
+
+- **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
+- **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
+
 ## App Android: experimente sem PC (2.9.0)
 
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.

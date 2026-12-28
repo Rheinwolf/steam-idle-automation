@@ -228,7 +228,7 @@ class QuickTest(WindowCase):
         page = self.win.settings_page
         self.win.switchTo(page)
         with mock.patch.object(sp, "BUILD_S", 0.0):
-            page.open("run")
+            page.open("achievements")
             shown = page.stack.currentWidget()
             self.assertIsNotNone(shown.unmade)
             self.assertEqual(len(shown.cards), 1)

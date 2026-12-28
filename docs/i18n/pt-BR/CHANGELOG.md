@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Novo – O tempo de jogo é montado com blocos, na própria página
+- **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
+- **Horas ao acaso que parecem reais:** cada jogo recebe a própria meta entre dois números que você escolhe, de 1 minuto a 1 milhão de horas. Quem sorteia é uma pequena rede neural que aprendeu com tempos de jogo reais: a maioria dos jogos fica perto do valor menor e poucos viram favoritos. Ela também conhece o tempo de jogo habitual de 4.623 jogos. Está tudo dentro do programa, nada é perguntado na internet.
+- **Nova ordem:** maior progresso primeiro, em porcentagem da meta.
+- **Suas configurações se mudam sozinhas:** a primeira inicialização as transforma em um plano que faz o mesmo que antes. O arquivo antigo fica ao lado como `config.before-plans.json`. Cada conta Steam tem os próprios dados.
+- **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
+
 ## [3.1.6] – 2026-12-27
 
 ### Novo – Um botão Salvar em vez de mudar tudo na hora

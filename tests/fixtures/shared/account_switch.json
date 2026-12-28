@@ -138,7 +138,9 @@
    "touch_minutes",
    "touch_games",
    "touch_extra_minutes",
-   "touch_parallel"
+   "touch_parallel",
+   "plans",
+   "plan_active"
   ],
   "library": [
    "excluded",
@@ -167,7 +169,8 @@
  "part_files": {
   "lists": [
    "done.json",
-   "achievements_done.json"
+   "achievements_done.json",
+   "playtime_dice.json"
   ],
   "free": [
    "claimed_free.json",

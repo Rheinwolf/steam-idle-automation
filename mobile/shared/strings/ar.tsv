@@ -741,6 +741,8 @@ pcset_open_hint	لا يتغير شيء على الكمبيوتر قبل الحف
 pcset_drop	تجاهل
 pcset_sure	تغيير
 pcset_many	هناك المزيد. أضف كلمة إلى البحث.
+play_plan	ما الذي يعمل وكم من الوقت
+play_plan_sub	أي ألعاب، ولكم ساعة، وبأي ترتيب
 fleet_role_read	عرض فقط
 fleet_role_control	تحكم
 fleet_role_admin	مشرف

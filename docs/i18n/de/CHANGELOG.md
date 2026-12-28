@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.1.7] – 2026-12-28
+
+### Neu – Spielzeit aus Bausteinen, auf ihrer eigenen Seite
+- **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
+- **Zufällige Stunden, die echt aussehen:** Jedes Spiel bekommt sein eigenes Ziel zwischen zwei Zahlen, die du wählst, von 1 Minute bis 1 Million Stunden. Gewürfelt wird von einem kleinen neuronalen Netz, das echte Spielzeiten gelernt hat: Die meisten Spiele bleiben nahe am unteren Ende, wenige werden Lieblingsspiele. Es kennt auch die übliche Spielzeit von 4.623 Spielen. Alles steckt im Programm, im Internet wird nichts gefragt.
+- **Neue Reihenfolge:** meister Fortschritt zuerst, gerechnet in Prozent vom Ziel.
+- **Deine Einstellungen ziehen von selbst um:** Der erste Start macht daraus einen Plan, der dasselbe tut wie vorher. Die alte Datei bleibt als `config.before-plans.json` daneben liegen. Jedes Steam-Konto würfelt für sich.
+- **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
+
 ## [3.1.6] – 2026-12-27
 
 ### Neu – Ein Speichern-Knopf, statt alles sofort zu ändern

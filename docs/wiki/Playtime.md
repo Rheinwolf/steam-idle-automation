@@ -1,5 +1,19 @@
 # Playtime ⏱
 
+## Playtime is built from blocks, on its own page (3.1.7)
+
+A plan is made of blocks that run one after the other. Every block says which games, how long and in which order.
+
+- **Which games?** All games / Paid games / Free games
+- **How long?** Fixed: until every game has … hours / Random: every game its own hours from … to … / Every game … hours, whatever it has / Until the price per hour is low enough / Price per hour, games without a price fixed / As long as it takes to finish the game / Only a few minutes, so none stays “never played” / Until I stop it
+- **And then?** Next block only when all are finished / Next block uses free places at once
+
+- **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
+- **Random hours that look real:** every game gets its own target between two numbers you choose, from 1 minute to 1 million hours. A small neural network that learned from real playtimes rolls it: most games stay near the lower end, a few become favourites. It also knows the usual playtime of 4,623 games. Everything is inside the program, nothing is asked on the internet.
+- **New order:** most progress first, counted in percent of the target.
+- **Your settings move along by themselves:** the first start turns them into a plan that does the same as before. The old file stays beside it as `config.before-plans.json`. Each Steam account has its own dice.
+- **Android and iPhone:** the same blocks open from the Playtime page of the app.
+
 ## How it works
 
 For every game the program starts a small invisible helper process. The helper tells Steam "I am game 12345" through Steam's own library – Steam shows the game as *running* and counts playtime. The real game is never started, nothing is downloaded, the game doesn't even have to be installed.

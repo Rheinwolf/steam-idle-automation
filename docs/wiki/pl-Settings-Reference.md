@@ -242,6 +242,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `touch_extra_minutes` | `1` | Dodatkowe minuty, 0–30. Steam liczy pełne minuty i z lekkim opóźnieniem. Mały zapas daje pewność osiągnięcia celu. (3.0.3) |
 | `touch_parallel` | `0` | Każda gra przez kilka minut: Gry jednocześnie (0 = automatycznie), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | Gdy zapisujesz, a gry działają: `all` = Zatrzymaj wszystkie gry i zacznij od nowa / `needed` = Uruchom ponownie tylko gry, których czas się zmienia. Dotyczy ustawień z przyciskiem Zapisz. Czas działania liczy się tak czy inaczej. (3.1.6) |
+| `plan_active` | `""` | Który plan działa: `id` (3.1.7) |
+| `plans` | `[]` | Plan składa się z bloków, które działają po kolei. Każdy blok mówi, które gry, jak długo i w jakiej kolejności. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | Pierwsza lista widoku: `all` = Wszystkie / `open` = Otwarte / `done` = Gotowe / `skipped` = Pominięte (3.0.3) |
 | `list_start_when` | `switch` | Kiedy ją wybrać: `switch` = Przy każdym przełączeniu widoku / `start` = Tylko przy starcie programu, potem każdy widok pamięta swoją listę (3.0.3) |
 | `list_start_playtime` | `""` | Pierwsza lista widoku – Czas gry: `""` = Jak dla wszystkich widoków (3.0.3) |

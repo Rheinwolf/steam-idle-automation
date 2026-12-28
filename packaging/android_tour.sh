@@ -29,6 +29,8 @@ adb install -r "$apks/app/build/outputs/apk/release/app-release.apk"
 adb install -r "$apks/tour/build/outputs/apk/release/tour-release.apk"
 # Google's Messenger likes to crash on the old emulator and lays its window over the app
 adb shell pm disable-user --user 0 com.google.android.apps.messaging > /dev/null 2>&1 || true
+# A slow emulator says "System UI isn't responding" and lays that over the app (v3.1.4). Our own app would still fail its test.
+adb shell settings put global hide_error_dialogs 1 > /dev/null 2>&1 || true
 adb logcat -c || true
 run() { # NAME OF THE TEST, then the arguments
   local test="$1"; shift

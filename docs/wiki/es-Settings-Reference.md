@@ -242,6 +242,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `touch_extra_minutes` | `1` | Minutos extra, 0–30. Steam cuenta minutos enteros y con algo de retraso. Con una pequeña reserva se alcanza seguro el objetivo. (3.0.3) |
 | `touch_parallel` | `0` | Jugar unos minutos a cada juego: Juegos a la vez (0 = automático), 0–32 (3.0.3) |
 | `run_save_restart` | `all` | Al guardar mientras hay juegos en marcha: `all` = Detener todos los juegos y empezar de nuevo / `needed` = Reiniciar solo los juegos cuyo tiempo cambia. Para los ajustes con botón Guardar. El tiempo transcurrido cuenta en ambos casos. (3.1.6) |
+| `plan_active` | `""` | Qué plan se ejecuta: `id` (3.1.7) |
+| `plans` | `[]` | Un plan se compone de bloques que van uno tras otro. Cada bloque dice qué juegos, cuánto tiempo y en qué orden. `name`, `blocks`: `games` = `all` / `paid` / `free` / `list:id`; `goal` = `hours` / `random` / `each` / `price` / `combo` / `beat` / `touch` / `list` / `endless`; `hours`, `cap`, `low`, `high`, `share`, `minutes`, `parallel`, `order`, `wait`, `remember` (3.1.7) |
 | `list_start_tab` | `all` | Primera lista de una vista: `all` = Todos / `open` = Pendientes / `done` = Terminados / `skipped` = Omitidos (3.0.3) |
 | `list_start_when` | `switch` | Cuándo se selecciona: `switch` = Cada vez que cambies de vista / `start` = Solo al iniciar el programa; después cada vista recuerda su lista (3.0.3) |
 | `list_start_playtime` | `""` | Primera lista de una vista – Tiempo de juego: `""` = Como en todas las vistas (3.0.3) |
