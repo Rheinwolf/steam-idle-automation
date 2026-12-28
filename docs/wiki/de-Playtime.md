@@ -183,6 +183,7 @@ Der Würfel sucht etwas aus deiner eigenen Bibliothek aus, damit du auch mal spi
 Der PC schläft nicht von allein ein, solange etwas läuft. Ist alles fertig, geht er auf Wunsch schlafen.
 
 - **Kein Einnicken mehr:** Solange Spielzeit, Achievements, Free Packages oder Sammelkarten laufen, schläft der PC nicht von allein ein. Der Bildschirm darf trotzdem ausgehen, und sobald die Arbeit endet, darf der PC wie gewohnt schlafen. Im Akkubetrieb ist das aus.
+- **Ein Verkauf zählt auch (3.2.8):** Solange dein Inventar auf dem Markt eingestellt wird, schläft der PC ebenfalls nicht ein und schaltet sich nicht aus.
 - **Und danach auf Wunsch Licht aus:** Ist alles fertig, kann der PC Energie sparen, in den Ruhezustand gehen oder herunterfahren. Standardmäßig aus (*Einstellungen → PC-Schlaf*), und nach einem Mal schaltet es sich selbst wieder ab, außer du willst es jedes Mal.
 - **Nichts geht verloren:** Erst darf 10 Minuten lang niemand Maus und Tastatur anfassen, dann zählt ein Fenster vor allen anderen 2 Minuten herunter: abbrechen, später oder jetzt. Kein Programm wird erzwungen geschlossen; ist etwas ungespeichert, fragt Windows nach und der PC bleibt an.
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.

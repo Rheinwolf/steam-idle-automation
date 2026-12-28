@@ -4,6 +4,15 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.2.8] – 2026-12-29
+
+### Opgelost – Lange lijsten springen niet meer terug
+- **Nieuws op Android en iPhone:** was je ver naar beneden gescrold terwijl de pc Steam bevroeg, dan sprong de lijst terug of laadde hij niet verder. Nu blijft hij waar je bent.
+- **Een game op de telefoon verbergen:** moeten verborgen games met rust gelaten worden, dan stoppen nu ook de ruilkaarten ervan meteen.
+- **Pauzes van meer dan een uur** bij een verkoop staan er als 2:00:00 in plaats van 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

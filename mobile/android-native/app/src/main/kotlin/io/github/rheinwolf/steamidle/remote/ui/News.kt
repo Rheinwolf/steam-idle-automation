@@ -55,7 +55,7 @@ private val side = Modifier.padding(horizontal = 16.dp)
 fun NewsPage(m: AppModel, page: Page.News, padding: PaddingValues, open: (Page) -> Unit) {
     val ask = m.newsAsk; val news = m.news; val one = page.appid > 0
     LaunchedEffect(page.appid) { m.showNews(if (ask.appid == page.appid) ask else NewsAsk(page.appid)) }
-    LaunchedEffect(news?.running) { while (news?.running == true) { delay(3000); m.showNews() } }
+    LaunchedEffect(news?.running) { while (news?.running == true) { delay(3000); m.followNews() } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         item {
             Column(side.padding(bottom = 12.dp), Arrangement.spacedBy(8.dp)) {

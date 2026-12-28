@@ -26,6 +26,7 @@ import io.github.rheinwolf.steamidle.remote.ui.cardState
 import io.github.rheinwolf.steamidle.remote.ui.hoursMinutes
 import io.github.rheinwolf.steamidle.remote.ui.portrait
 import io.github.rheinwolf.steamidle.remote.ui.small
+import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.ui.wide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -155,6 +156,11 @@ class DemoTest {
         assertTrue(api.news(NewsAsk(view = "patch"), 0, 40).items.all { it.kind == "patch" })
         val two = api.news(NewsAsk(), 0, 2)
         assertEquals(all.items, api.news(NewsAsk(), 1, 40).after(two).items) // the pieces overlap, nothing comes twice
+        // v3.2.8: while the PC reads, the first piece comes again; what was loaded behind it stays, also when a new post moved everything
+        assertEquals(all.items, two.again(all, NewsAsk()).items); assertEquals(all.items, two.copy(items = all.items.take(3)).again(all.copy(items = all.items.drop(1)), NewsAsk()).items)
+        assertEquals(two.items, two.again(all.copy(items = all.items.map { it.copy(read = true) }), NewsAsk(unread = true)).items)
+        assertEquals(all.items.take(3), two.copy(total = 3).again(all, NewsAsk()).items); assertEquals(two.items, two.again(null, NewsAsk()).items)
+        assertEquals(listOf("0:09", "2:00", "59:59", "2:00:05"), listOf(9L, 120, 3599, 7205).map(::timer))
         val first = all.items.first(); val text = api.newsPost(first.appid, first.id)
         assertEquals(first.title, text.post.title); assertTrue(text.blocks.any { it.kind == "li" }); assertTrue(text.opens)
         api.markNews("read", "appid" to first.appid, "id" to first.id)

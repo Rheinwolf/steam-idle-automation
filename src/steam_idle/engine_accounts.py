@@ -22,6 +22,7 @@ from .library import find_steam_folder
 
 STOP_SECONDS = 90.0         # how long running functions may take to stop
 GAMES = ("playtime", "achievements")
+TOOLS = ("inventory", "packs", "cart", "card_buy", "friends", "friend_ach")      # these act or read in the name of the account
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ class AccountsMixin:
     settings: cfg.Settings
     runners: dict
     free: Any
+    stop_tools: dict[str, Any] = {}     # the window fills one of its own
 
     def _accounts_init(self) -> None:
         self.account_busy = False
@@ -88,11 +90,17 @@ class AccountsMixin:
     def _account_stop_all(self) -> None:
         for mode in list(self.runners):
             self.stop_cards() if mode == CARDS else self._stop_mode(mode)
+        for name in TOOLS:              # a sale would go on listing things of the account that is about to leave
+            if name in self.stop_tools:
+                self.stop_tools[name][0]()
         self.free.hold(True)
+
+    def _account_tools(self) -> bool:
+        return any(self.stop_tools[name][1]() for name in TOOLS if name in self.stop_tools)
 
     def _account_unfinished(self) -> bool:
         return bool(self.runners or self.loading or self.free.working or self._card_loading or self._wish_busy
-                    or self._other_busy or self._account_waits())
+                    or self._other_busy or self._account_tools() or self._account_waits())
 
     def _accounts_tick(self) -> None:
         """Once a second while a switch runs."""
@@ -210,6 +218,9 @@ class AccountsMixin:
         self._other_next_check = self._next_schedule = 0.0
         self._potential = None
         self.free.account_changed()
+        self.perfect.other_account()
+        self.releases.options_changed()
+        self.milestones.options_changed()
         self._account = acc.ProfileStore(cfg.DATA_DIR).active()
         self._cards_changed()
 
@@ -228,7 +239,7 @@ class AccountsMixin:
             return
         if self.loading:
             return
-        if self.runners or self.free.working:
+        if self.runners or self.free.working or self._account_tools():
             self._want = []
             self._account_stop_all()        # it belongs to the other account; load once it ended
             return

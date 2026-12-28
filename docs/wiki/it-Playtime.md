@@ -183,6 +183,7 @@ Il dado sceglie qualcosa dalla tua libreria, così per una volta giochi invece d
 Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto è finito, può andare a dormire se vuoi.
 
 - **Basta colpi di sonno:** finché girano tempo di gioco, obiettivi, pacchetti gratuiti o carte, il PC non va in sospensione da solo. Lo schermo può comunque spegnersi e, appena il lavoro finisce, il PC può dormire come al solito. A batteria è disattivato.
+- **Conta anche una vendita (3.2.8):** mentre il tuo inventario viene messo in vendita sul mercato, il PC non si addormenta e non si spegne.
 - **E poi, se vuoi, luci spente:** quando tutto è finito, il PC può sospendersi, ibernarsi o spegnersi. Disattivato in partenza (*Impostazioni → Sospensione del PC*); dopo una volta si disattiva da solo, a meno che tu non lo voglia sempre.
 - **Non si perde nulla:** prima nessuno deve toccare mouse e tastiera per 10 minuti, poi una finestra davanti a tutto conta 2 minuti: annulla, più tardi o adesso. Nessun programma viene chiuso a forza; con lavoro non salvato Windows chiede e il PC resta acceso.
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.

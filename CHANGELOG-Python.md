@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.2.8] – 2026-12-29
+
+### Fixed – A sale is no longer cut off
+- **Selling the inventory:** while your things are being listed, the PC stays on, updates wait and quitting asks first. Before you change the Steam account, the sale is ended properly.
+- **Time left of a sale:** it stands still while you pause the sale or have to confirm listings first. Before, it kept running down.
+- **Hidden games stay out of messages:** news and lost 100 % no longer name them, and the numbers on the buttons match the lists.
+- **Achievements of friends:** friends who hide their hours are read again in full, so new achievements show up. An empty answer from Steam no longer counts as “no achievements”.
+- **News:** an old post can be set back to unread, also with thousands of posts.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Fixed – The change log shows the right texts again

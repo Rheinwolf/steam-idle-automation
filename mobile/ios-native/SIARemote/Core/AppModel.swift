@@ -172,7 +172,7 @@ final class AppModel {
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
-        newsTask?.cancel(); news = nil; newsAsk = NewsAsk()
+        newsTask?.cancel(); news = nil; newsAsk = NewsAsk(); newsShown = nil
         dropBasket()
         await refresh()
         await loadPing()
@@ -754,6 +754,10 @@ final class AppModel {
     private(set) var newsBusy = false
     private(set) var newsFailed = false
     @ObservationIgnored private var newsTask: Task<Void, Never>?
+    /// What `news` answers; nil = another filter, its answer is on the way.
+    @ObservationIgnored private var newsShown: NewsAsk?
+    /// Every question has a number, so an old one that ends does not say that nothing runs any more.
+    @ObservationIgnored private var newsTurn = 0
 
     /// The page comes up: another game or another filter starts anew, otherwise what is there stays until the answer comes.
     func showNews(_ ask: NewsAsk) {
@@ -761,6 +765,7 @@ final class AppModel {
         same.words = newsAsk.words
         let typed = same == newsAsk && ask != newsAsk && news != nil, fresh = ask != newsAsk || news == nil
         if ask.appid != newsAsk.appid { news = nil }
+        if ask != newsAsk { newsShown = nil }
         newsAsk = ask
         newsTask?.cancel()
         newsTask = Task {
@@ -775,19 +780,22 @@ final class AppModel {
     func loadNews() async { await fetchNews(0, shownNews) }
 
     func moreNews() {
-        guard let n = news, n.items.count < n.total, !newsBusy else { return }
+        guard let n = news, newsShown == newsAsk, n.items.count < n.total, !newsBusy else { return }
         newsTask = Task { await fetchNews(n.items.count, NewsAsk.page) }
     }
 
     private func fetchNews(_ offset: Int, _ limit: Int) async {
         guard let pc = current else { return }
         let ask = newsAsk
+        newsTurn += 1
+        let turn = newsTurn
         newsBusy = true; newsFailed = false
-        defer { newsBusy = false }
+        defer { if turn == newsTurn { newsBusy = false } }
         do {
             let page = try await api(pc).news(ask, offset: offset, limit: limit)
             guard ask == newsAsk, openId == pc.id, !Task.isCancelled else { return }
-            news = offset == 0 ? page : page.after(news)
+            news = offset > 0 ? page.after(news) : newsShown == ask ? page.again(news, ask) : page
+            newsShown = ask
             newsFailed = offset > 0 && page.items.isEmpty
         } catch {
             guard ask == newsAsk, !Task.isCancelled else { return }

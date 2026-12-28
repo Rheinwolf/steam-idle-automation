@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.8] – 2026-12-29
+
+### Corrigé – Une vente n'est plus interrompue
+- **Vente de l'inventaire :** tant que vos objets sont mis en vente, le PC reste allumé, les mises à jour attendent et une question s'affiche avant de quitter. Avant un changement de compte Steam, la vente est arrêtée proprement.
+- **Temps restant d'une vente :** il s'arrête quand vous mettez la vente en pause ou devez d'abord confirmer des annonces. Avant, il continuait à diminuer.
+- **Les jeux masqués restent hors des messages :** les actualités et les 100 % perdus ne les nomment plus, et les nombres sur les boutons correspondent aux listes.
+- **Succès des amis :** les amis qui cachent leurs heures sont relus en entier, les nouveaux succès apparaissent donc. Une réponse vide de Steam ne compte plus comme « aucun succès ».
+- **Actualités :** un ancien article peut être remis en non lu, même avec des milliers d'articles.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Corrigé – Le journal des modifications affiche de nouveau les bons textes

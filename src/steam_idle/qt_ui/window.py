@@ -947,7 +947,7 @@ class MainWindow(FluentWindow):
             return
         if not self._leaving and not app.isSavingSession():     # signing out of the system: no questions
             if self.background.closing() != "quit" or (
-                    self.live.busy() and not MessageBox(self.t("title"), self.t("confirm_quit"), self).exec()):
+                    self.live.busy() and not MessageBox(self.t("title"), self.live.quit_question(), self).exec()):
                 e.ignore()
                 return
         self._leaving = True
@@ -962,7 +962,7 @@ class MainWindow(FluentWindow):
 
     def leave(self, *, ask_first: bool = True) -> None:
         """End the program, whatever the X would do."""
-        if self._leaving or (ask_first and self.live.busy() and not ask(self, self.t("confirm_quit"))):
+        if self._leaving or (ask_first and self.live.busy() and not ask(self, self.live.quit_question())):
             return
         self._leaving = True
         self.close()

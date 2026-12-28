@@ -4,6 +4,15 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.2.8] – 2026-12-29
+
+### Corregido – Las listas largas ya no saltan hacia atrás
+- **Noticias en Android y iPhone:** si habías bajado mucho mientras el PC consultaba a Steam, la lista saltaba hacia atrás o dejaba de cargar. Ahora se queda donde estás.
+- **Ocultar un juego desde el móvil:** si los juegos ocultos deben dejarse en paz, sus cromos ahora también paran al momento.
+- **Las pausas de más de una hora** en una venta se muestran como 2:00:00 en lugar de 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

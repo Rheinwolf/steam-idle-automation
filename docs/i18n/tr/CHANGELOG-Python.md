@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.8] – 2026-12-29
+
+### Düzeltildi – Satış artık yarıda kesilmiyor
+- **Envanteri satma:** eşyaların satışa çıkarılırken bilgisayar açık kalır, güncellemeler bekler ve çıkarken önce sorulur. Steam hesabı değişmeden önce satış düzgünce sonlandırılır.
+- **Satışın kalan süresi:** satışı duraklattığında veya önce ilanları onaylaman gerektiğinde durur. Önceden azalmaya devam ediyordu.
+- **Gizli oyunlar bildirimlere girmez:** haberler ve kaybedilen %100'ler artık onların adını vermez, düğmelerdeki sayılar da listelerle aynıdır.
+- **Arkadaşların başarımları:** saatlerini gizleyen arkadaşlar yeniden tam olarak okunur, böylece yeni başarımlar görünür. Steam'in boş yanıtı artık “başarım yok” sayılmaz.
+- **Haberler:** eski bir gönderi, binlerce gönderi olsa da yeniden okunmadı yapılabilir.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Düzeltildi – Değişiklik günlüğü yeniden doğru metinleri gösteriyor

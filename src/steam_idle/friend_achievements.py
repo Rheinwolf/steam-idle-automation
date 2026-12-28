@@ -390,7 +390,7 @@ class Desk(fh.Reader):
         if opts["fa_most"] and not only:
             wanted = wanted[:opts["fa_most"] + (wanted[:1] == people[:1])]
         self.total, self._asked = len(wanted), False
-        self._kept.clear()
+        self._kept = {}
         with self._looks_lock:
             self._looks = {k: None for k, v in self._looks.items() if v is None}
         client = self._client(self._key())
@@ -441,7 +441,8 @@ class Desk(fh.Reader):
         every = is_me or opts["fa_unplayed"] or shelf.state == fh.NO_HOURS
         games = {a: p.minutes for a, p in shelf.games.items() if (every or p.minutes) and (is_me or book.totals.get(a) != 0)}
         kept = {a: g for a, g in old.games.items() if a in shelf.games}
-        ask = [a for a, m in games.items() if is_me or all_games or old.state != OK or a not in kept or kept[a][1] != m]
+        blind = shelf.state == fh.NO_HOURS      # no minutes that could tell what was played since
+        ask = [a for a, m in games.items() if is_me or all_games or blind or old.state != OK or a not in kept or kept[a][1] != m]
         ask.sort(key=lambda a: (-games[a], a))
         try:
             for start in range(0, len(ask), BATCH):
@@ -449,6 +450,8 @@ class Desk(fh.Reader):
                     return False
                 part = ask[start:start + BATCH]
                 found = client.counts(steam_id, part)
+                if not found and any(book.totals.get(a) for a in part):
+                    raise mk.MarketError("unknown", "empty answer")     # never take that for "no achievements"
                 for appid in part:              # a game Steam leaves out has no achievements
                     unlocked, total = found.get(appid, (0, 0))
                     if total or is_me or appid not in book.totals:
@@ -495,9 +498,10 @@ class Desk(fh.Reader):
         client = self._client(key)
 
         def ask(what: tuple, fn: Callable[[], Any]) -> Any:
-            if again or what not in self._kept:
-                self._kept[what] = fn()
-            return self._kept[what]
+            kept = self._kept               # a reading may put an empty one in its place meanwhile
+            if again or what not in kept:
+                kept[what] = fn()
+            return kept[what]
         try:
             rows = tuple(ask(("list", appid, language), lambda: client.achievements(appid, language)))
             if not rows:

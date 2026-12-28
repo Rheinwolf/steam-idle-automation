@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.8] – 2026-12-29
+
+### Corretto – Una vendita non viene più interrotta
+- **Vendere l'inventario:** mentre i tuoi oggetti vengono messi in vendita, il PC resta acceso, gli aggiornamenti aspettano e all'uscita arriva una domanda. Prima di un cambio di account Steam, la vendita viene chiusa correttamente.
+- **Tempo rimanente di una vendita:** resta fermo mentre metti in pausa la vendita o devi prima confermare gli annunci. Prima continuava a scendere.
+- **I giochi nascosti restano fuori dai messaggi:** le notizie e i 100 % persi non li nominano più, e i numeri sui pulsanti corrispondono agli elenchi.
+- **Obiettivi degli amici:** gli amici che nascondono le ore vengono riletti per intero, così compaiono i nuovi obiettivi. Una risposta vuota di Steam non conta più come «nessun obiettivo».
+- **Notizie:** un vecchio articolo può tornare da leggere, anche con migliaia di articoli.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Corretto – Il registro delle modifiche mostra di nuovo i testi giusti

@@ -107,6 +107,15 @@ _ROWS = {
     "sp_sale": (
         "Selling the inventory", "Inventar verkaufen", "Vente de l'inventaire", "Venta del inventario", "Vendita dell'inventario", "Venda do inventário", "Inventaris verkopen", "Sprzedaż ekwipunku", "Продажа инвентаря", "Продаж інвентарю", "Envanter satışı", "インベントリの販売",
         "出售库存", "出售物品庫", "인벤토리 판매", "بيع المخزون", "इन्वेंटरी की बिक्री"),
+    "sp_quit": (
+        "Things from your inventory are still being listed. Stop that and quit?", "Es wird gerade noch Inventar verkauft. Beenden und schließen?",
+        "Des objets de votre inventaire sont encore en cours de mise en vente. Arrêter et quitter ?", "Todavía se están poniendo a la venta objetos de tu inventario. ¿Detener y salir?",
+        "Oggetti del tuo inventario sono ancora in fase di messa in vendita. Interrompere e uscire?", "Itens do seu inventário ainda estão sendo colocados à venda. Parar e sair?",
+        "Er worden nog items uit je inventaris te koop gezet. Stoppen en afsluiten?", "Przedmioty z ekwipunku są jeszcze wystawiane na sprzedaż. Zatrzymać i zamknąć?",
+        "Предметы из инвентаря ещё выставляются на продажу. Остановить и выйти?", "Предмети з інвентарю ще виставляються на продаж. Зупинити й вийти?",
+        "Envanterindeki eşyalar hâlâ satışa çıkarılıyor. Durdurup çıkılsın mı?", "インベントリの出品がまだ続いています。中止して終了しますか？",
+        "库存物品仍在上架出售。要停止并退出吗？", "物品庫的物品仍在上架出售。要停止並結束嗎？", "인벤토리 아이템을 아직 판매 등록하는 중입니다. 중지하고 종료할까요?",
+        "لا تزال عناصر من مخزونك تُعرض للبيع. هل تريد الإيقاف والخروج؟", "आपकी इन्वेंटरी की चीज़ें अभी बिक्री पर डाली जा रही हैं। रोककर बंद करें?"),
     "sp_hint": (
         "How fast listings go to the market. You confirm every one of them yourself in the Steam app; choose a speed you can keep up with. Changes count at once, even while a sale is running.",
         "Wie schnell Angebote auf den Markt gehen. Bestätigen musst du jedes selbst in der Steam-App, also nimm ein Tempo, bei dem du mitkommst. Änderungen gelten sofort, auch mitten im Verkauf.",

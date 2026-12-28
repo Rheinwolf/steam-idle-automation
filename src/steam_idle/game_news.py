@@ -25,7 +25,7 @@ from dataclasses import dataclass, replace
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, NamedTuple, Optional
+from typing import Any, Callable, Collection, Iterable, Mapping, NamedTuple, Optional
 
 from . import cache_store, market as mk, safe_store
 from .debug_log import dlog_warn
@@ -532,24 +532,27 @@ class Marks:
         self.path = path
         data = safe_store.read_json(path, {}, expect=dict) or {}
         self.new = not data
-        read, stars, hidden = (data.get(k) for k in ("read", "stars", "hidden"))
+        read, stars, hidden, unread = (data.get(k) for k in ("read", "stars", "hidden", "unread"))
         self.all_until = int(mk.to_number(data.get("all_until"), 0))        # everything up to here counts as read
         self.read = {str(k): int(mk.to_number(v, 0)) for k, v in read.items()} if isinstance(read, dict) else {}
+        self.unread = {str(k): int(mk.to_number(v, 0)) for k, v in unread.items()} if isinstance(unread, dict) else {}    # by hand, in spite of the day
         self.stars = {a for a in stars if isinstance(a, int) and a > 0} if isinstance(stars, list) else set()
         self.hidden = {a for a in hidden if isinstance(a, int) and a > 0} if isinstance(hidden, list) else set()
 
     def save(self) -> None:
-        if len(self.read) > READ_MAX:           # the oldest go first
-            self.read = dict(sorted(self.read.items(), key=lambda kv: -kv[1])[:READ_MAX])
+        for box in (self.read, self.unread):
+            for gid in sorted(box, key=lambda k: -box[k])[READ_MAX:]:       # the oldest go first
+                del box[gid]
         self.read = {k: v for k, v in self.read.items() if not 0 < v <= self.all_until}
         try:
             safe_store.atomic_write_json(self.path, {"version": VERSION, "all_until": self.all_until, "read": self.read,
+                                                     **({"unread": self.unread} if self.unread else {}),
                                                      "stars": sorted(self.stars), "hidden": sorted(self.hidden)})
         except OSError as exc:
             dlog_warn("news", f"marks not saved: {exc.__class__.__name__}")
 
     def is_read(self, p: Post) -> bool:
-        return p.date <= self.all_until or p.gid in self.read
+        return p.gid not in self.unread and (p.date <= self.all_until or p.gid in self.read)
 
 
 # -- whose turn it is --------------------------------------------------------------------------------
@@ -611,13 +614,14 @@ class Row:
 
 
 def rows(games: Iterable[Owned], shelves: Mapping[int, Shelf], marks: Marks, opts: Mapping[str, Any], now: float, *,
-         view: str = ALL, unread: bool = False, stars: bool = False, appid: int = 0, words: str = "") -> list[Row]:
-    """The posts, newest first. ``appid``: only this game, then also a hidden one."""
+         view: str = ALL, unread: bool = False, stars: bool = False, appid: int = 0, words: str = "",
+         skip: Collection[int] = ()) -> list[Row]:
+    """The posts, newest first. ``appid``: only this game, then also a hidden one. ``skip``: AppIDs that stay out of the list of all."""
     names = {g.appid: g.name for g in games}
     oldest, words = now - opts["gn_keep_days"] * DAY, words.casefold().strip()
     out = []
     for a, shelf in (((appid, shelves[appid]),) if appid in shelves else () if appid else list(shelves.items())):
-        if not appid and (a in marks.hidden or names and a not in names or stars and a not in marks.stars):
+        if not appid and (a in marks.hidden or a in skip or names and a not in names or stars and a not in marks.stars):
             continue
         name = names.get(a) or shelf.name or f"App {a}"
         for p in shelf.posts:
@@ -649,5 +653,5 @@ def merge_marks(theirs: dict, ours: dict, _newer: bool = True) -> dict:
     def part(side: dict, key: str, kind: type) -> Any:
         return side[key] if isinstance(side.get(key), kind) else kind()
     return {"version": VERSION, "all_until": max(int(mk.to_number(s.get("all_until"), 0)) for s in (theirs, ours)),
-            "read": {**part(theirs, "read", dict), **part(ours, "read", dict)},
+            "read": {**part(theirs, "read", dict), **part(ours, "read", dict)}, "unread": {**part(theirs, "unread", dict), **part(ours, "unread", dict)},
             **{k: sorted({a for s in (theirs, ours) for a in part(s, k, list) if isinstance(a, int)}) for k in ("stars", "hidden")}}

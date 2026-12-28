@@ -183,6 +183,7 @@ The die picks something from your own library, so that you can play for once ins
 The PC does not fall asleep by itself while something runs. When everything is finished, it can go to sleep on request.
 
 - **No more nodding off:** as long as playtime, achievements, free packages or trading cards are running, the PC does not fall asleep by itself. The screen may still turn off, and the moment the work ends the PC may sleep as usual. On battery this is off.
+- **A sale counts, too (3.2.8):** while your inventory is being listed on the market, the PC does not fall asleep or switch itself off either.
 - **And then lights out, on request:** when everything is finished, the PC can sleep, hibernate or shut down. Off by default (*Settings → PC sleep*), and after one time it switches itself off again unless you want it every time.
 - **Nothing gets lost:** first nobody may touch mouse and keyboard for 10 minutes, then a window in front of everything counts down from 2 minutes: cancel, later or now. No program is ever forced to close; if something is unsaved, Windows asks and the PC stays on.
 - **Considerate:** it waits while you play, while another program keeps the PC awake (film, download) and, if you like, for certain hours. Runs you stopped yourself do not count as finished. “Stop everything” on the phone cancels it as well.

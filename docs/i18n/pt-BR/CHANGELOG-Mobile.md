@@ -4,6 +4,15 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.2.8] – 2026-12-29
+
+### Corrigido – Listas longas não voltam mais para trás
+- **Notícias no Android e no iPhone:** se você tinha descido bastante enquanto o PC consultava o Steam, a lista voltava ou parava de carregar. Agora ela fica onde você está.
+- **Ocultar um jogo pelo celular:** se os jogos ocultos devem ser deixados em paz, as cartas dele agora também param na hora.
+- **Pausas de mais de uma hora** em uma venda aparecem como 2:00:00 em vez de 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

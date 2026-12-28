@@ -25,7 +25,7 @@ def status_text(t, desk) -> str:
     view = desk.view
     if view.running:
         return t("perfect_looking")
-    lines = [t("perfect_sum", n=f"{view.perfect:,}", lost=f"{view.open:,}") + " · "
+    lines = [t("perfect_sum", n=f"{view.perfect:,}", lost=f"{desk.open_for(hidden_games.TOOLS):,}") + " · "
              + t("gw_checked", date=time.strftime("%Y-%m-%d %H:%M", time.localtime(view.good)))] if view.good else []
     if view.error:
         lines.append(t(ERRORS[view.error]))

@@ -183,6 +183,7 @@ De dobbelsteen kiest iets uit je eigen bibliotheek, zodat je ook eens speelt in 
 De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat hij op verzoek slapen.
 
 - **Geen knikkebollen meer:** zolang speeltijd, prestaties, gratis pakketten of kaarten draaien, valt de pc niet vanzelf in slaap. Het scherm mag wel uit, en zodra het werk stopt mag de pc gewoon slapen. Op de accu staat dit uit.
+- **Een verkoop telt ook (3.2.8):** zolang je inventaris op de markt wordt gezet, valt de pc ook niet in slaap en gaat hij niet uit.
 - **En daarna op verzoek het licht uit:** is alles klaar, dan kan de pc in de slaapstand, in de sluimerstand of uit. Standaard uit (*Instellingen → Slaapstand pc*); na één keer schakelt het zichzelf weer uit, tenzij je het elke keer wilt.
 - **Er gaat niets verloren:** eerst mag 10 minuten lang niemand muis en toetsenbord aanraken, dan telt een venster vóór alles 2 minuten af: annuleren, later of nu. Geen programma wordt geforceerd gesloten; is er iets niet opgeslagen, dan vraagt Windows het en blijft de pc aan.
 - **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.

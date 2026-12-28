@@ -191,7 +191,7 @@ class Engine(BoomMixin, RankMixin):
         self.tailscale_check = relay_setup.TailscaleCheck(lambda: self.t, lambda: self._remote)
         self.tripwire = TripwireDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._tripwire_running,
-            shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
+            shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views(True)[0].rows},
             restart=self._tripwire_restart, catch_up=self._tripwire_catch_up,
             outages=lambda: self.net_history.history(20)["outages"], store=self._store, changed=lambda: self._emit("tripwire", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
@@ -400,7 +400,7 @@ class Engine(BoomMixin, RankMixin):
 
     def _believed(self, appids: Iterable[int]) -> list[Game]:
         """These games with the hours the app shows."""
-        hours = {r.appid: r.played_hours for r in self._views()[0].rows}
+        hours = {r.appid: r.played_hours for r in self._views(True)[0].rows}
         return [dataclasses.replace(g, playtime_minutes=round(hours.get(g.appid, g.playtime_hours) * 60))
                 for g in self.games or [] if g.appid in set(appids)]
 
@@ -450,7 +450,7 @@ class Engine(BoomMixin, RankMixin):
                 for j in runner.snapshot().running if j.state == "running"}
 
     def _net_unlocks(self) -> dict[int, tuple[str, int]]:
-        return {} if self.games is None else {r.appid: (r.name, r.unlocked) for r in self._views()[1].rows}
+        return {} if self.games is None else {r.appid: (r.name, r.unlocked) for r in self._views(True)[1].rows}
 
     def _net_waiting(self) -> bool:
         """Does Free Packages have to wait? Only behind a window."""
@@ -1588,11 +1588,13 @@ class Engine(BoomMixin, RankMixin):
             self.log(f"{self.t('remote_port_busy', port=s.browser_port)} ({exc})", LVL_WARN)
 
     # RemoteBridge – same answers as the window, so phone, AI and command line see no difference
-    def _views(self):
+    def _views(self, every: bool = False):
+        """``every``: with the hidden games, also when they do not count in the sums of the phones."""
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
-        games = hidden_games.counted(self._wanted_games(self.games or []), self.settings, hidden_games.PHONE,
-                                     hidden_games.running(snap_p, snap_a))
+        games = self._wanted_games(self.games or [])
+        if not every:
+            games = hidden_games.counted(games, self.settings, hidden_games.PHONE, hidden_games.running(snap_p, snap_a))
         return (build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
                            random_seed=self._seed, other=snap_a),
                 build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
@@ -1688,7 +1690,7 @@ class Engine(BoomMixin, RankMixin):
         if runner is not None:
             snap.busy = snap.playing | {j.game.appid for j in list(runner.jobs)}
         if appid and self.games is not None:
-            pt_view, ach_view, snap_p, snap_a = self._views()
+            pt_view, ach_view, snap_p, snap_a = self._views(True)
             for mode, view, run in ((PLAYTIME, pt_view, snap_p), (ACHIEVEMENTS, ach_view, snap_a)):
                 row = next((r for r in view.rows if r.appid == appid), None)
                 if row is not None:
@@ -1709,7 +1711,7 @@ class Engine(BoomMixin, RankMixin):
         if list_name == "free" or self.games is None:
             return remote_server.page([], offset, limit)
         q = (query or "").strip().lower()
-        pt_view, ach_view, snap_p, snap_a = self._views()
+        pt_view, ach_view, snap_p, snap_a = self._views(flt == hidden_games.EVERY)
         if list_name == "hidden":               # v3.2.2
             return remote_server.page(self._hidden_rows(q), offset, limit)
         rows, gone = [], self._gone(snap_p, snap_a) if flt != hidden_games.EVERY else hidden_games.NONE
@@ -1742,6 +1744,8 @@ class Engine(BoomMixin, RankMixin):
     def hide_games(self, appids: Iterable[int], hide: bool = True) -> None:
         self._store(hidden_games=hidden_games.with_game(self.settings, appids, hide))
         self._hidden_changed({"hidden_games"})
+        if self.settings.hide_alone and hasattr(self, "_extras_options"):
+            self._extras_options({"hide_alone"})        # the trading cards leave it alone as well
         if self.games is not None:
             self._emit("library", self.games)       # the window shows its list again
 

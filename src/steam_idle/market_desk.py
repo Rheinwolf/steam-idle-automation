@@ -733,7 +733,7 @@ class MarketDesk:
                 p.why, p.left, p.waited = "", 0.0, 0.0
                 return
             changed = why != p.why
-            p.why, p.left, p.waited = why, max(0.0, left), waited
+            p.why, p.left, p.waited = why, max(0.0, left), min(waited, sp.gap(number, opts))    # while it is held or full the time that is left stands still
             if changed:
                 self.changed()
             self.pause(step)

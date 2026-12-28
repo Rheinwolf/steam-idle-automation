@@ -243,7 +243,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Armed(["count": 41, "what": "real", "real": 41]).warning, t("boom_warning_real", "41"))
         XCTAssertEqual(Armed(["count": 900, "what": "both", "real": 41]).warning, t("boom_warning_both", 900.formatted(), "41"))
         XCTAssertTrue(b.before?.facts.contains("47 s") == true)
-        XCTAssertEqual([120, 9].map(fmtTimer), ["2:00", "0:09"])
+        XCTAssertEqual([120, 9, 3599, 7205].map(fmtTimer), ["2:00", "0:09", "59:59", "2:00:05"])
 
         let api = API(pc: Demo.pc()), mine = try await api.arm()
         XCTAssertGreaterThan(mine.count, 0)
@@ -1407,6 +1407,11 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(patches.items.allSatisfy { $0.kind == "patch" })
         let two = try await api.news(NewsAsk(), offset: 0, limit: 2), rest = try await api.news(NewsAsk(), offset: 1, limit: 40)
         XCTAssertEqual(rest.after(two).items, all.items) // the pieces overlap, nothing comes twice
+        // v3.2.8: while the PC reads, the first piece comes again; what was loaded behind it stays, also when a new post moved everything
+        var moved = two, older = all, short = two
+        moved.items = Array(all.items.prefix(3)); older.items = Array(all.items.dropFirst()); short.total = 3
+        XCTAssertEqual(two.again(all, NewsAsk()).items, all.items); XCTAssertEqual(moved.again(older, NewsAsk()).items, all.items)
+        XCTAssertEqual(short.again(all, NewsAsk()).items, Array(all.items.prefix(3))); XCTAssertEqual(two.again(nil, NewsAsk()).items, two.items)
         let first = try XCTUnwrap(all.items.first), text = try await api.newsPost(first.appid, first.id)
         XCTAssertEqual(text.post.title, first.title); XCTAssertTrue(text.blocks.contains { $0.kind == "li" }); XCTAssertTrue(text.opens)
         try await api.markNews("unread", ["appid": first.appid, "id": first.id]) // the demo is the same one for every test

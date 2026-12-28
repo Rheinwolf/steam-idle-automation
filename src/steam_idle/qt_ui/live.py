@@ -239,6 +239,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         elif self._free_was and self.free.claim_stop.is_set():
             self.power.stopped("free")
         self._free_was = self.free.claiming
+        if self.selling():          # the PC is not put to sleep in the middle of a sale
+            out[pc_power.SALE] = pc_power.TEST
         return out
 
     def _net_waiting(self) -> bool:
@@ -374,6 +376,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         why = self.update_catalog()
         if why:
             self.log(why)
+
+    def selling(self) -> bool:
+        """Things of the inventory are being listed one after the other. Any thread."""
+        desk = self.sale_desk()
+        return desk is not None and desk.busy in desk.PACED
 
     def _sale_action(self, action: str, body: dict) -> dict:
         """A phone may slow a running sale down, pause or stop it. Starting one needs the list at the PC."""
@@ -966,15 +973,19 @@ class Live(QObject):
             self._sweeper.stop()
 
     def busy(self) -> bool:
-        return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))
+        return self.engine.account_busy or self.engine.free.claiming or self.engine.selling() or any(r.is_alive() for r in list(self.engine.runners.values()))
+
+    def quit_question(self) -> str:
+        """What to ask before the program ends while :meth:`busy`."""
+        return self.engine.t("sp_quit" if self.engine.selling() and not self.playing() else "confirm_quit")
 
     def playing(self) -> int:
         """Games that run right now."""
         return sum(len(r.snapshot().running) for r in list(self.engine.runners.values()) if r.is_alive())
 
     def tied_up(self) -> bool:
-        """Something runs that a new version could not carry on with: an account change, a test, cards."""
-        return self.engine.account_busy or self.engine.stop_quitting or any(
+        """Something runs that a new version could not carry on with: an account change, a test, cards, a sale."""
+        return self.engine.account_busy or self.engine.stop_quitting or self.engine.selling() or any(
             r.is_alive() and (mode not in ("playtime", "achievements") or r.fixed_seconds is not None)
             for mode, r in list(self.engine.runners.items()))
 
