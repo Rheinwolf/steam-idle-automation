@@ -652,6 +652,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `fc_pause` | 1 | Comparer avec les amis – Pause entre deux questions (secondes) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Comparer avec les amis – Les heures des amis restent valables ce nombre d'heures [1–720] (3.1.2) |
 | `fc_hidden` | [] | Comparer avec les amis – Ne jamais demander à cette personne (3.1.2) |
+| `fa_by` | `unlocked` | Comparer les succès – Les places comptent: `unlocked` = succès débloqués / `perfect` = jeux à 100 % / `average` = progression moyenne (3.2.6) |
+| `fa_view` | `friends` | Comparer les succès – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (3.2.6) |
+| `fa_show` | `all` | Comparer les succès – Pour un ami, montrer: `all` = tous les jeux / `theirs` = votre ami en a plus / `mine` = vous en avez plus (3.2.6) |
+| `fa_open` | activé | Comparer les succès – Lire ce qui est trop ancien à l'ouverture de la page (3.2.6) |
+| `fa_secret` | désactivé | Comparer les succès – Montrer le texte des succès cachés (3.2.6) |
+| `fa_started` | désactivé | Comparer les succès – Seulement les jeux commencés par les deux (3.2.6) |
+| `fa_min_total` | 0 | Comparer les succès – Jeux : à partir de ce nombre de succès (0 = tous) [0–5000] (3.2.6) |
+| `fa_unplayed` | désactivé | Comparer les succès – Demander aussi les jeux sans temps de jeu (plus de requêtes à Steam) (3.2.6) |
+| `fa_most` | 0 | Comparer les succès – Au plus ce nombre d'amis à la fois (0 = tous) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Comparer les succès – Pause entre deux questions (secondes) [0–60] (3.2.6) |
+| `fa_single` | 50 | Comparer les succès – Si Steam ne répond que jeu par jeu : au plus ce nombre de jeux par ami (0 = aucun) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Comparer les succès – Les succès des amis restent valables pendant ce nombre d'heures [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (2.6.6) |
 | `boom_what` | `idle` | Mode autodestruction – Type d'autodestruction. « Pour de vrai » : Steam lance le jeu comme si vous aviez cliqué sur Jouer. Les logiciels, les outils, les jeux à mettre à jour et tout ce que les protections écartent restent dehors. Les jeux passant par un autre lanceur devront peut-être être fermés à la main. `idle` = Toute la bibliothèque en idle / `real` = Tous les jeux installés, pour de vrai / `both` = Les deux : installés pour de vrai, le reste en idle (3.0.2) |
 | `boom_phone` | off | Mode autodestruction – Les téléphones peuvent lancer ce mode. Désactivé (recommandé) : aucun téléphone ne peut le lancer, pas même un téléphone admin. L'arrêt marche toujours. Ce réglage ne se change qu'ici, sur le PC. (3.0.2) |
@@ -714,6 +726,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_control_settings` (2.9.8) | activé | Les téléphones avec « Commande » peuvent modifier les réglages du programme. Les pages sur l'accès, les connexions et les autres services exigent toujours un téléphone admin. |
 | `remote_sync_phones` (3.1.5) | activé | Les téléphones associés autorisés à modifier les réglages partagent ceux de ce PC |
 | `remote_friends` (3.2.1) | `all` | Les téléphones peuvent voir la comparaison avec les amis: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms et les heures de vos amis vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Le téléphone n'en enregistre rien. |
+| `remote_friend_achievements` (3.2.6) | `same` | Les téléphones peuvent voir la comparaison des succès: `same` = Comme pour les heures / `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms de vos amis et leurs succès vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien. |
 | `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
 | `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
 | `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |

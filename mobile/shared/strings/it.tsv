@@ -774,6 +774,32 @@ fc_search	Cerca per nome
 fc_show_ahead	Ne hai di più tu
 fc_show_behind	Ne ha di più l'amico
 fc_phone_note	Il PC legge questi dati da Steam, che li mostra a tutti. Questo telefono li mostra soltanto e non ne salva nulla.
+fa_title	Confronta gli obiettivi
+fa_col_unlocked	Sbloccati
+fa_col_perfect	Giochi al 100 %%
+fa_col_average	Media
+fa_col_started	Iniziati
+fa_col_best	Miglior amico qui
+fa_col_rare	Nel mondo
+fa_by_unlocked	obiettivi sbloccati
+fa_by_perfect	giochi al 100 %%
+fa_by_average	completamento medio
+fa_started	Solo giochi iniziati da entrambi
+fa_line_above	Subito sopra di te: %1$s (+%2$s).
+fa_line_below	Subito sotto di te: %1$s (−%2$s).
+fa_line_two	Giochi in comune: %1$s. Tu hai più obiettivi in %2$s, %3$s in %4$s.
+fa_done	Amici con obiettivi: %1$s. Senza: %2$s.
+fa_why_private	%1$s non mostra a tutti gli obiettivi. Solo %1$s può cambiarlo, nelle impostazioni sulla privacy di Steam.
+fa_yes	sì
+fa_loading	Lettura degli obiettivi …
+fa_no_achievements	Questo gioco non ha obiettivi.
+fa_line_game	Su %1$s obiettivi tu ne hai %2$s e %3$s ne ha %4$s. In comune: %5$s.
+fa_mine_closed	Steam non mostra i tuoi: il tuo profilo è aperto per i giochi?
+fa_has_all	tutti gli obiettivi
+fa_has_theirs	solo il tuo amico
+fa_has_mine	solo tu
+fa_has_both	entrambi
+fa_has_nobody	nessuno dei due
 fc_state_new	non ancora letto
 fc_state_error	non leggibile
 fc_err_limit	Steam dice: troppe richieste. Riprova più tardi.
@@ -783,6 +809,7 @@ fc_loading	Carico la lista amici …
 fc_checked	Ultimo controllo: %s
 fc_profile	Apri profilo Steam
 fc_again	Leggi di nuovo
+fa_secret	(obiettivo nascosto)
 fleet_role_read	Solo lettura
 fleet_role_control	Controllo
 fleet_role_admin	Admin

@@ -774,6 +774,32 @@ fc_search	Ada göre ara
 fc_show_ahead	Sende daha fazla
 fc_show_behind	Arkadaşta daha fazla
 fc_phone_note	PC bunu Steam'den okur, Steam de herkese gösterir. Bu telefon yalnızca gösterir, hiçbirini kaydetmez.
+fa_title	Başarımları karşılaştır
+fa_col_unlocked	Açılan
+fa_col_perfect	%%100 oyunlar
+fa_col_average	Ortalama
+fa_col_started	Başlanan
+fa_col_best	Buradaki en iyi arkadaş
+fa_col_rare	Dünya geneli
+fa_by_unlocked	açılan başarımlar
+fa_by_perfect	%%100 olan oyunlar
+fa_by_average	ortalama ilerleme
+fa_started	Yalnızca ikinizin de başladığı oyunlar
+fa_line_above	Hemen üstünde: %1$s (+%2$s).
+fa_line_below	Hemen altında: %1$s (−%2$s).
+fa_line_two	Ortak oyunlar: %1$s. Senin başarımın %2$s oyunda, %3$s adlı kişininki %4$s oyunda daha fazla.
+fa_done	Başarımları görünen arkadaşlar: %1$s. Görünmeyen: %2$s.
+fa_why_private	%1$s başarımlarını herkese göstermiyor. Bunu yalnızca %1$s, Steam'in gizlilik ayarlarından değiştirebilir.
+fa_yes	evet
+fa_loading	Başarımlar okunuyor …
+fa_no_achievements	Bu oyunda başarım yok.
+fa_line_game	Toplam başarım: %1$s. Sende %2$s, %3$s adlı kişide %4$s, ortak: %5$s.
+fa_mine_closed	Steam seninkileri göstermiyor: Profilin oyunlar için açık mı?
+fa_has_all	tüm başarımlar
+fa_has_theirs	yalnızca arkadaşında
+fa_has_mine	yalnızca sende
+fa_has_both	ikinizde de
+fa_has_nobody	hiçbirinizde
 fc_state_new	henüz okunmadı
 fc_state_error	okunamadı
 fc_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
@@ -783,6 +809,7 @@ fc_loading	Arkadaş listesi yükleniyor …
 fc_checked	Son bakış: %s
 fc_profile	Steam profilini aç
 fc_again	Yeniden oku
+fa_secret	(gizli başarım)
 fleet_role_read	Yalnızca bakma
 fleet_role_control	Kumanda
 fleet_role_admin	Yönetici

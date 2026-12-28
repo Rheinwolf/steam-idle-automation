@@ -9,6 +9,7 @@ import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
+import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.NewsAsk
@@ -108,6 +109,7 @@ class PcTest {
         assertEquals("ready", r.replay?.state)
         assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
         assertEquals(r.year - 1, a.review(r.year - 1).year)
+        refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -128,6 +130,21 @@ class PcTest {
         assertEquals(listOf("no_hours", "private"), p.people.takeLast(2).map { it.state })
         val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
         assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
+        a.manage("leave")
+    }
+
+    /** v3.2.6: the same people, down to the achievements of one game. */
+    @Test fun friendsAndTheirAchievements() = runBlocking {
+        val a = joined("SIA_FAKE_PC_TLS").api
+        assertTrue(a.ping().has("friend_ach") && a.status().me?.friendAch == true)
+        var p = a.friendAch(AchAsk(), opened = true)
+        repeat(50) { if (p.reading.running || p.reading.at == 0L) { delay(200); p = a.friendAch(AchAsk()) } }
+        assertEquals(6, p.people.size); assertEquals("Captain Toast", p.people[0].name); assertEquals("private", p.people.last().state)
+        val both = a.friendAch(AchAsk(FriendAsk.TOGETHER, with = p.people[0].id))
+        assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
+        val ask = AchAsk(AchAsk.GAME, with = p.people[0].id, appid = both.games[0].appid); var g = a.friendAch(ask)
+        repeat(30) { if (g.loading) { delay(200); g = a.friendAch(ask) } }
+        assertEquals(p.people[0].id, g.friendId); assertEquals(both.games[0].theirs, g.theirs); assertEquals(both.games[0].mine, g.mine); assertEquals(g.all, g.lines.size)
         a.manage("leave")
     }
 

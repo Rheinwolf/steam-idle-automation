@@ -194,6 +194,10 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Botón Guardar:** los ajustes que rehacen la lista en marcha (minutos por juego, objetivo, orden, exclusiones y más) ahora esperan hasta que pulses «Guardar». Al guardar se detienen todos los juegos en marcha y se empieza de nuevo con los nuevos ajustes. El tiempo transcurrido cuenta.
 - **Android y iPhone:** los mismos ajustes tienen allí el mismo botón. Varios cambios van juntos al PC.
 
+## Comparar logros (3.2.6)
+
+- **También en Android y iPhone:** «Comparar logros» en la página de estadísticas de la aplicación y en la página de cada juego: la clasificación, un amigo y cada logro de un juego con su fecha. En el PC decides qué móviles pueden verlo (`remote_friend_achievements`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Va cifrado por el camino y el móvil no guarda nada.
+
 ## Compara tu tiempo de juego con amigos también en el móvil (3.2.1)
 
 - **Android y iPhone:** la comparación con tus amigos de Steam se abre ahora desde la página de estadísticas de la aplicación: tu puesto, quién está justo por encima y por debajo, todos en orden y cada juego junto al amigo que más lo ha jugado. Todas las horas o las dos últimas semanas, con búsqueda.

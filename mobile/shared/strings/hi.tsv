@@ -774,6 +774,32 @@ fc_search	नाम से खोजें
 fc_show_ahead	आपके ज़्यादा हैं
 fc_show_behind	दोस्त के ज़्यादा हैं
 fc_phone_note	PC इसे Steam से पढ़ता है, और Steam इसे सबको दिखाता है। यह फ़ोन केवल दिखाता है और कुछ भी सहेजता नहीं।
+fa_title	उपलब्धियों की तुलना
+fa_col_unlocked	अनलॉक
+fa_col_perfect	100 %% गेम
+fa_col_average	औसत
+fa_col_started	शुरू किए
+fa_col_best	यहाँ सबसे आगे दोस्त
+fa_col_rare	दुनिया भर में
+fa_by_unlocked	अनलॉक की गई उपलब्धियाँ
+fa_by_perfect	100 %% वाले गेम
+fa_by_average	औसत प्रगति
+fa_started	केवल वे गेम जो दोनों ने शुरू किए हैं
+fa_line_above	आपसे ठीक ऊपर: %1$s (+%2$s)।
+fa_line_below	आपसे ठीक नीचे: %1$s (−%2$s)।
+fa_line_two	साझा गेम: %1$s। आपकी उपलब्धियाँ %2$s में ज़्यादा हैं, %3$s की %4$s में।
+fa_done	उपलब्धियाँ दिखाने वाले दोस्त: %1$s। न दिखाने वाले: %2$s।
+fa_why_private	%1$s अपनी उपलब्धियाँ सबको नहीं दिखाते। इसे केवल %1$s ही Steam की गोपनीयता सेटिंग्स में बदल सकते हैं।
+fa_yes	हाँ
+fa_loading	उपलब्धियाँ पढ़ी जा रही हैं …
+fa_no_achievements	इस गेम में कोई उपलब्धि नहीं है।
+fa_line_game	%1$s उपलब्धियों में से आपके पास %2$s और %3$s के पास %4$s हैं। दोनों के पास: %5$s।
+fa_mine_closed	Steam आपकी अपनी उपलब्धियाँ नहीं दिखाता: क्या आपकी प्रोफ़ाइल गेम के लिए खुली है?
+fa_has_all	सभी उपलब्धियाँ
+fa_has_theirs	केवल दोस्त के पास
+fa_has_mine	केवल आपके पास
+fa_has_both	दोनों के पास
+fa_has_nobody	दोनों में से किसी के पास नहीं
 fc_state_new	अभी नहीं पढ़ा गया
 fc_state_error	पढ़ा नहीं जा सका
 fc_err_limit	Steam कहता है: बहुत अधिक अनुरोध। कृपया बाद में कोशिश करें।
@@ -783,6 +809,7 @@ fc_loading	दोस्तों की सूची लोड हो रही 
 fc_checked	पिछली बार देखा: %s
 fc_profile	Steam प्रोफ़ाइल खोलें
 fc_again	फिर से पढ़ें
+fa_secret	(छिपी उपलब्धि)
 fleet_role_read	केवल देखना
 fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन

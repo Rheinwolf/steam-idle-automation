@@ -198,7 +198,7 @@ class TextTests(unittest.TestCase):
     def test_the_phone_apps_have_the_texts(self):
         import friends_l10n
         for path in friends_l10n.PHONE.glob("*.tsv"):
-            have = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("fc_")]
+            have = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith(friends_l10n.OURS)]
             self.assertEqual(have, friends_l10n.rows(path.stem), f"{path.name}: run python packaging/friends_l10n.py")
 
 

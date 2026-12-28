@@ -52,6 +52,7 @@ CAPABILITIES = (
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
+    "friend_ach", "action:friend_ach_load", "action:friend_ach_stop",
     "news",
     "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace",
 )
@@ -425,6 +426,10 @@ class Checked(NamedTuple):
     signed_out: bool = False
 
 
+def _may_compare(server: Any, who: ph.Who, answers: str, allowed: str) -> bool:
+    return server.encrypted and hasattr(server.bridge, answers) and allowed != "off" and ph.may(who.role, ph.READ if allowed == "all" else allowed)
+
+
 class RemoteServer:
     """Runs the HTTP server in a background thread. ``bridge`` methods are called
     from that thread: the Tk app wraps them so they run on the UI thread."""
@@ -566,14 +571,20 @@ class RemoteServer:
     def may_friends(self, who: ph.Who) -> bool:
         """v3.2.1: names and hours of other people, so never over an open line and only for whom the PC allows it."""
         allowed = self.phones.options()["remote_friends"] if self.phones is not None else "all"
-        return self.encrypted and hasattr(self.bridge, "remote_friends") and allowed != "off" \
-            and ph.may(who.role, ph.READ if allowed == "all" else allowed)
+        return _may_compare(self, who, "remote_friends", allowed)
+
+    def may_friend_ach(self, who: ph.Who) -> bool:
+        """v3.2.6: the same for their achievements, with a choice of its own."""
+        opts = self.phones.options() if self.phones is not None else {}
+        allowed = opts.get("remote_friend_achievements", "same")
+        return _may_compare(self, who, "remote_friend_ach", opts.get("remote_friends", "all") if allowed == "same" else allowed)
 
     def me(self, who: ph.Who) -> dict:
         """What this phone may do, so the app can show only that. ``road`` changes with its key to the mailbox."""
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
-                "settings": self.may_set(who), "friends": self.may_friends(who), "road": road(who.id) if road is not None else ""}
+                "settings": self.may_set(who), "friends": self.may_friends(who),
+                "friend_ach": self.may_friend_ach(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -897,6 +908,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
             elif method == "GET" and endpoint == "friends":
                 self._json(200, bridge.remote_friends({k: v[0][:200] for k, v in query.items() if v}))     # v3.2.1
+            elif endpoint == "friend_ach" and not server.may_friend_ach(who):
+                self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
+            elif method == "GET" and endpoint == "friend_ach":
+                self._json(200, bridge.remote_friend_ach({k: v[0][:200] for k, v in query.items() if v}))      # v3.2.6
             elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
                 self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v3.1.1: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
@@ -993,7 +1008,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 if action.startswith("steam_login") and not server.may_login(who):
                     self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
                     return
-                if action.startswith("friends_") and not server.may_friends(who):
+                if action.startswith("friends_") and not server.may_friends(who) \
+                        or action.startswith("friend_ach_") and not server.may_friend_ach(who):
                     self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
                     return
                 if action.startswith("steam_login"):
@@ -1112,6 +1128,9 @@ class UiThreadBridge:
 
     def remote_friends(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_friends(ask)  # type: ignore[attr-defined]    # its desk may be used from any thread
+
+    def remote_friend_ach(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_friend_ach(ask)  # type: ignore[attr-defined]    # so may this one
 
     def remote_game(self, appid: int) -> Optional[dict]:
         return remote_details.game(self._snapshot(appid), appid)

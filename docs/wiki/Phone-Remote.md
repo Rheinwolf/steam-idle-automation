@@ -194,6 +194,10 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Save button:** settings that build the running list anew (minutes per game, target, order, exclusions and more) now wait until you press “Save”. Saving stops all running games and starts again with the new settings. The time they ran counts.
 - **Android and iPhone:** the same settings have the same button there. Several changes go to the PC together.
 
+## Compare achievements (3.2.6)
+
+- **On Android and iPhone too:** “Compare achievements” on the statistics page of the app and on the page of each game: the ranking, one friend and every achievement of a game with the date. You decide on the PC which phones may see it (`remote_friend_achievements`): as for the hours, all, those with “Control”, only admin phones or none. It is encrypted on the way, and the phone stores none of it.
+
 ## Compare your playtime with friends on the phone too (3.2.1)
 
 - **Android and iPhone:** the comparison with your Steam friends now opens from the statistics page of the app: your place, who is just above and below you, everybody in order, and every game beside the friend who played it most. All hours or the last two weeks, with a search.

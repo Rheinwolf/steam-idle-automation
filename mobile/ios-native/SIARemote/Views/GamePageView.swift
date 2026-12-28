@@ -26,6 +26,7 @@ struct GamePageView: View {
                     playtime
                     hiding
                     if model.ping?.canNews == true { PageLink(route: .news(appid: appid, name: title), title: t("nw_game"), icon: "newspaper.fill") }
+                    if model.friendAchOn, let all = list?.items, !all.isEmpty { PageLink(route: .gameFeats(appid: appid, name: title, with: ""), title: t("fa_title"), icon: "trophy.fill") }
                     if let g = game { more(g) }
                     achievements
                     OldPCNote()

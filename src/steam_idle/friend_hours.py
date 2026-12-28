@@ -321,27 +321,71 @@ def by_game(mine: Mapping[int, Played], friends: Iterable[Friend], shelves: Mapp
 
 
 # -- reading ---------------------------------------------------------------------------------------
-class Desk:
-    """Reads the friends of one account. ``changed`` is called from the reading thread."""
+class Reader:
+    """A reading thread that can be stopped. ``changed`` is called from it. The rest says :meth:`_work`."""
+    thread_name = "friends"
 
-    def __init__(self, path: Path, steam_id: str, settings: Callable[[], Any], live: Callable[[], Iterable[Any]] = tuple,
-                 client: Callable[[str], Any] = Client, clock: Callable[[], float] = time.time) -> None:
-        self.book = Book(path, steam_id)
-        self._settings, self._live, self._client, self._clock = settings, live, client, clock
+    def __init__(self) -> None:
         self.changed: Callable[[], Any] = lambda: None
         self.done = self.total = 0
         self.error = ""                 # key | closed | limit | offline | unknown
         self._halt = threading.Event()
         self._thread: Optional[threading.Thread] = None
+
+    @property
+    def running(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
+    def start(self, everything: bool = False, only: Iterable[str] = ()) -> bool:
+        """``everything``: also what is still fresh; ``only``: just these people."""
+        if self.running:
+            return False
+        self._halt.clear()
+        self.done = self.total = 0
+        self.error = ""
+        self._thread = threading.Thread(target=self._run, args=(everything, tuple(only)), name=self.thread_name, daemon=True)
+        self._thread.start()
+        return True
+
+    def stop(self) -> None:
+        self._halt.set()
+
+    def join(self, seconds: float = 30.0) -> None:
+        thread = self._thread           # the thread itself clears it at its end
+        if thread is not None:
+            thread.join(seconds)
+
+    def _run(self, everything: bool, only: tuple[str, ...]) -> None:
+        try:
+            self._work(everything, only)
+        except FriendsClosed:
+            self.error = "closed"
+        except mk.MarketError as exc:
+            self.error = exc.code if exc.code in ("limit", "offline") else "unknown"
+        except Exception:  # noqa: BLE001 - a broken answer must not leave the page waiting for ever
+            self.error = "unknown"
+        finally:
+            self._thread = None
+            self.changed()
+
+    def _work(self, everything: bool, only: tuple[str, ...]) -> None:
+        raise NotImplementedError
+
+
+class Desk(Reader):
+    """Reads the friends of one account."""
+    thread_name = "friend-hours"
+
+    def __init__(self, path: Path, steam_id: str, settings: Callable[[], Any], live: Callable[[], Iterable[Any]] = tuple,
+                 client: Callable[[str], Any] = Client, clock: Callable[[], float] = time.time) -> None:
+        super().__init__()
+        self.book = Book(path, steam_id)
+        self._settings, self._live, self._client, self._clock = settings, live, client, clock
         self._rules = mk.Cleaned(options_from, DEFAULTS)
 
     @property
     def options(self) -> dict[str, Any]:
         return self._rules(self._settings())
-
-    @property
-    def running(self) -> bool:
-        return self._thread is not None and self._thread.is_alive()
 
     @property
     def me(self) -> str:
@@ -370,38 +414,6 @@ class Desk:
         self.book.look_again()
         return self.book.free == self.options["fc_free"] and self.young(self.book.friends_time) and all(
             self.known(i) for i in (self.me, *(f.id for f in self.friends())))
-
-    def start(self, everything: bool = False, only: Iterable[str] = ()) -> bool:
-        """``everything``: also what is still fresh; ``only``: just these people."""
-        if self.running:
-            return False
-        self._halt.clear()
-        self.done = self.total = 0
-        self.error = ""
-        self._thread = threading.Thread(target=self._run, args=(everything, tuple(only)), name="friend-hours", daemon=True)
-        self._thread.start()
-        return True
-
-    def stop(self) -> None:
-        self._halt.set()
-
-    def join(self, seconds: float = 30.0) -> None:
-        thread = self._thread           # the thread itself clears it at its end
-        if thread is not None:
-            thread.join(seconds)
-
-    def _run(self, everything: bool, only: tuple[str, ...]) -> None:
-        try:
-            self._work(everything, only)
-        except FriendsClosed:
-            self.error = "closed"
-        except mk.MarketError as exc:
-            self.error = exc.code if exc.code in ("limit", "offline") else "unknown"
-        except Exception:  # noqa: BLE001 - a broken answer must not leave the page waiting for ever
-            self.error = "unknown"
-        finally:
-            self._thread = None
-            self.changed()
 
     def _work(self, everything: bool, only: tuple[str, ...]) -> None:
         book, opts = self.book, self.options

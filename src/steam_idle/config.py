@@ -34,7 +34,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "game_news.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "game_news.json", "friend_achievements.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -879,6 +879,7 @@ class Settings:
     remote_control_settings: bool = True  # … and change the settings of this program (v2.9.8); off = only admin phones
     remote_read_log: bool = True          # phones that may only look see the log too
     remote_friends: str = "all"           # which phones see the comparison with friends (v3.2.1): all | control | admin | off
+    remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
     remote_relay_pair: bool = True        # a new phone may be paired through the mailbox (v2.7.2)
@@ -1230,6 +1231,19 @@ class Settings:
     gn_unread: bool = False                # … and with unread posts only
     gn_desktop: bool = True                # message on the PC
     gn_phone: bool = True                  # message on the phone
+    # v3.2.6 achievements compared with friends (see friend_achievements.py); fc_private, fc_skip_games and fc_hidden count there, too
+    fa_by: str = "unlocked"                # places by: unlocked | perfect (games at 100 %) | average (completion of started games)
+    fa_view: str = "friends"               # opens with: friends | together | games
+    fa_show: str = "all"                   # one friend: all | theirs (the friend has more) | mine (you have more)
+    fa_open: bool = True                   # opening the page reads what is too old
+    fa_started: bool = False               # only games both have started
+    fa_min_total: int = 0                  # games from so many achievements, 0-5000
+    fa_unplayed: bool = False              # also ask about games without playtime
+    fa_secret: bool = False                # show the text of hidden achievements
+    fa_single: int = 50                    # if Steam only answers game by game: so many per friend, 0-500
+    fa_most: int = 0                       # friends read in one go, 0-2000, 0 = all
+    fa_pause: int = 1                      # seconds between two questions, 0-60
+    fa_hours: int = 72                     # what was read counts this long, 1-720
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)
@@ -2036,9 +2050,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_swap, friend_hours, hidden_games, inventory
+    from . import card_swap, friend_achievements, friend_hours, hidden_games, inventory
     for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)
-                       | hidden_games.options_from(settings)).items():
+                       | hidden_games.options_from(settings)
+                       | friend_achievements.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

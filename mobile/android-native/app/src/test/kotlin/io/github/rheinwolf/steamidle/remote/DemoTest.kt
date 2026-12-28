@@ -4,6 +4,7 @@ import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.NewsAsk
@@ -83,6 +84,28 @@ class DemoTest {
         assertEquals(12, api.voiceHints().size); assertEquals("stop_all", api.voice(t("vo_ex_all"), "de").kind)
         for (action in listOf("steam_login", "push", "relay")) assertFalse(ping.has(action))
         assertFalse(ping.can("steam_login")); assertFalse(ping.can("push_on"))
+    }
+
+    /** v3.2.6: the achievements of the same friends, down to a single game. */
+    @Test fun achievementsToCompareWith() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.friendAch); assertTrue(api.ping().has("friend_ach") && api.ping().can("friend_ach_load"))
+        for (by in listOf("unlocked", "perfect", "average")) {
+            val p = api.friendAch(AchAsk(by = by)); val counted = p.people.filter { it.place > 0 }
+            assertEquals(by, p.by); assertEquals(p.counted, counted.size); assertEquals(counted.map { it.value(by) }.sortedDescending(), counted.map { it.value(by) }); assertTrue(p.me!!.me)
+        }
+        val games = api.friendAch(AchAsk(FriendAsk.GAMES, played = true))
+        assertTrue(games.games.isNotEmpty() && games.games.all { it.mine in 1..it.all && it.bestCount in 1..it.all && it.bestId.isNotEmpty() })
+        val one = AchAsk(FriendAsk.TOGETHER, with = "toast"); val all = api.friendAch(one)
+        assertEquals("ok", all.friend!!.first); assertEquals(all.common, all.games.size)
+        assertEquals(all.more, api.friendAch(one.copy(show = "ahead")).total); assertEquals(all.less, api.friendAch(one.copy(show = "behind")).total)
+        assertEquals("private", api.friendAch(one.copy(with = "ghost")).friend!!.first)
+        val game = AchAsk(AchAsk.GAME, appid = all.games[0].appid); val g = api.friendAch(game)
+        assertEquals(g.owners.maxOf { it.unlocked }, g.theirs); assertEquals(g.all, g.lines.size)
+        assertEquals(g.all, listOf("theirs", "mine", "both", "nobody").sumOf { api.friendAch(game.copy(has = it)).total })
+        assertEquals(g.both, g.lines.count { it.mine != null && it.theirs != null }); assertTrue(g.lines.filter { it.secret }.all { it.text.isEmpty() && it.mine == null })
+        api.action("friend_ach_load"); assertTrue(api.friendAch(AchAsk()).reading.running)
+        api.action("friend_ach_stop"); assertFalse(api.friendAch(AchAsk()).reading.running)
     }
 
     /** v3.2.1: the ranking, the games and one friend, in the same words as a PC. */

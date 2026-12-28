@@ -172,6 +172,15 @@ Your playtime next to that of your Steam friends: all hours, the last two weeks 
 - **The same rule for everybody:** your own hours are asked the same way as those of your friends, so nobody gets a head start. While games run, your hours keep growing in the list.
 - **Where to find it:** the button “Compare with friends” on the page *Statistics*. The app asks for one friend after the other, once a day at most unless you want it sooner. Single people can be left out, single games as well.
 
+## 🏅 Compare achievements (3.2.6)
+Your achievements next to those of your Steam friends: all together, friend by friend and game by game, down to the single achievement. The app only sees what Steam shows to everybody. What it reads stays on this PC; besides that, only your paired phones can show it.
+
+- **Three views:** “Friends” ranks everybody by unlocked achievements, games at 100 % or average completion. “One friend” puts you next to one person, game by game, and can show only the games where one of you has more. “Game by game” shows your place in each game and who has the most.
+- **Down to the single achievement:** double-click a game to see every achievement, what to do for it, how rare it is worldwide and since when each of you has it. What only your friend has comes first. Texts of hidden achievements stay hidden unless you want to see them.
+- **Easy on Steam:** one question covers up to 100 games, and later only games with new playtime are asked again, every three days at most unless you want it sooner. Pause, number of friends and age can be set.
+- **Where to find it:** the button “Compare achievements” on the page *Statistics*. Friends and games you left out of the hours comparison are left out here as well.
+- **On Android and iPhone too:** “Compare achievements” on the statistics page of the app and on the page of each game: the ranking, one friend and every achievement of a game with the date. You decide on the PC which phones may see it (`remote_friend_achievements`): as for the hours, all, those with “Control”, only admin phones or none. It is encrypted on the way, and the phone stores none of it.
+
 ## 🔎 Store search (1.4.9)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

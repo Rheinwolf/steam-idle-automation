@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import friend_hours, game_news, idle_review, note_bundle, plans, play_history, remote_details, remote_friends, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import friend_achievements, friend_hours, game_news, idle_review, note_bundle, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -62,6 +62,20 @@ class FakeSteam:
         return ({appid: friend_hours.Played(minutes := factor * ((i * 37 + lot * 53) % 90) * 60, min(minutes, 45 * factor))
                  for i, (appid, _) in enumerate(GAMES) if (i + lot) % 5 or steam_id == ME}, dict(GAMES) if names else {})
 
+    # v3.2.6: made-up achievements for the same people; who has played longer has more of them
+    def achievements(self, appid: int, language: str) -> list:
+        return [friend_achievements.Achievement(f"A{n}", f"Made-up feat {n + 1}", "Do it without looking.", n % 9 == 8, max(0.4, 92 - n * 7.3))
+                for n in range(10 + appid % 31)]
+
+    def unlocked(self, steam_id: str, appid: int) -> dict[str, int]:
+        lot = int(steam_id[-3:])
+        chance = min(97, 12 + 11 * (self.IDS[steam_id] or 0))
+        return {a.name: 0 if n % 7 == 6 else 1_760_000_000 + (n * 5 + lot * 3) * 86_400
+                for n, a in enumerate(self.achievements(appid, "en")) if (n * 37 + lot * 29 + appid) % 100 < chance}
+
+    def counts(self, steam_id: str, appids) -> dict[int, tuple[int, int]]:
+        return {a: (len(self.unlocked(steam_id, a)), len(self.achievements(a, "en"))) for a in appids}
+
 
 class FakeBridge:
     def __init__(self) -> None:
@@ -89,8 +103,9 @@ class FakeBridge:
         self.net_history = self._net_history()
         self.feed = LogFeed()
         self.settings = Settings(language="en")
-        account = Settings(steam_id=ME, api_key="made-up", fc_pause=0)
+        account = Settings(steam_id=ME, api_key="made-up", fc_pause=0, fa_pause=0)
         self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
+        self.friend_ach = friend_achievements.Desk(Path(self.folder.name) / friend_achievements.DOC_FILE, self.friends, lambda: account, client=lambda key: FakeSteam())
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -423,10 +438,15 @@ class FakeBridge:
     def remote_friends(self, ask: dict) -> dict:
         return remote_friends.answer(self.friends, ask)
 
+    def remote_friend_ach(self, ask: dict) -> dict:
+        return remote_friend_ach.answer(self.friend_ach, ask)
+
     def remote_action(self, action: str, body: dict) -> dict:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
         if action.startswith("friends_"):
             return remote_friends.action(self.friends, action, body, True, lambda key, /, **_: key)
+        if action.startswith("friend_ach_"):
+            return remote_friends.action(self.friend_ach, action, body, True, lambda key, /, **_: key, "friend_ach_")
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
         if action in ("boom_arm", "boom_start") and self.boom_phone == "no":

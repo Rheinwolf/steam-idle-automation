@@ -1274,6 +1274,53 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
     }
 
+    // v3.2.6: the same for the achievements
+    func testFriendsAndTheirAchievements() {
+        XCTAssertEqual(AchAsk().query(offset: 0, limit: 50, opened: true), "offset=0&limit=50&open=1")
+        XCTAssertEqual(AchAsk(view: "together", by: "average", played: true, with: "7", show: "behind", words: " a&b ").query(offset: 50, limit: 50, opened: false),
+                       "view=together&by=average&played=1&with=7&show=behind&q=a%26b&offset=50&limit=50")
+        XCTAssertEqual(AchAsk(view: AchAsk.game, appid: 620, has: "theirs").query(offset: 0, limit: 50, opened: false, again: true),
+                       "view=game&appid=620&has=theirs&lang=\(L10n.language.replacingOccurrences(of: "-", with: "%2D"))&offset=0&limit=50&again=1")
+        let rows: [JSON] = [["id": "76561190000000001", "name": "A", "state": "ok", "place": 1, "unlocked": 90, "perfect": 2, "average": 41.5, "ahead": -3.5], ["id": "x/../y", "name": "B", "state": "odd"]]
+        let p = AchPage(["view": "friends", "by": "odd", "reading": ["error": "boom"] as JSON, "total": 2, "me": NSNull(), "items": rows])
+        XCTAssertEqual(p.by, "unlocked"); XCTAssertEqual(p.reading.error, "unknown"); XCTAssertNil(p.me); XCTAssertEqual(p.people.map(\.state), ["ok", "error"])
+        XCTAssertEqual(p.people.map(\.profile), [URL(string: "https://steamcommunity.com/profiles/76561190000000001"), nil])
+        XCTAssertEqual(["unlocked", "perfect", "average"].map { p.people[0].value($0) }, [90, 2, 41.5]); XCTAssertEqual(p.people[0].ahead, -3.5)
+        let feats: [JSON] = [["name": "X", "percent": -1, "mine": -1, "theirs": 0], ["name": "Y", "percent": 4.5, "mine": 9]], owners: [JSON] = [["id": "1", "name": "A", "unlocked": 3]]
+        let g = AchPage(["view": "game", "error": "odd", "friends": owners, "items": feats])
+        XCTAssertEqual(g.error, "unknown"); XCTAssertEqual(g.owners.map(\.unlocked), [3])
+        XCTAssertEqual(g.lines.map(\.mine), [nil, 9]); XCTAssertEqual(g.lines.map(\.theirs), [0, nil]); XCTAssertEqual(g.lines.map(\.percent), [nil, 4.5])
+        let none = AchPage([:]); XCTAssertTrue(none.people.isEmpty && none.games.isEmpty && none.lines.isEmpty && !none.loading && none.error.isEmpty)
+        XCTAssertEqual(Route(url: Route.feats.url), .feats); XCTAssertEqual(Route.friendFeats(p.people[0]).url, Route.feats.url)
+        XCTAssertEqual(Route(url: Route.gameFeats(appid: 620, name: "Portal 2", with: "7").url), .gameFeats(appid: 620, name: "", with: ""))
+        XCTAssertFalse(Me(["id": "a", "role": "admin", "friends": true]).friendAch)
+    }
+
+    func testAchievementsOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.friendAch, true); XCTAssertTrue(ping.canFriendAch && ping.can("friend_ach_load"))
+        for by in ["unlocked", "perfect", "average"] {
+            let p = try await api.friendAch(AchAsk(by: by)), counted = p.people.filter { $0.place > 0 }.map { $0.value(by) }
+            XCTAssertEqual(p.by, by); XCTAssertEqual(p.counted, counted.count); XCTAssertEqual(counted, counted.sorted(by: >)); XCTAssertEqual(p.me?.me, true)
+        }
+        let games = try await api.friendAch(AchAsk(view: FriendAsk.games, played: true))
+        XCTAssertFalse(games.games.isEmpty); XCTAssertTrue(games.games.allSatisfy { (1...$0.all).contains($0.mine) && (1...$0.all).contains($0.bestCount) && !$0.bestId.isEmpty })
+        var one = AchAsk(view: FriendAsk.together, with: "toast")
+        let all = try await api.friendAch(one)
+        XCTAssertEqual(all.friend?.state, "ok"); XCTAssertEqual(all.common, all.games.count)
+        one.show = "ahead"; let more = try await api.friendAch(one); XCTAssertEqual(more.total, all.more)
+        let hidden = try await api.friendAch(AchAsk(view: FriendAsk.together, with: "ghost")); XCTAssertEqual(hidden.friend?.state, "private")
+        var ask = AchAsk(view: AchAsk.game, appid: all.games.first?.appid ?? 0)
+        let g = try await api.friendAch(ask)
+        XCTAssertEqual(g.theirs, g.owners.map(\.unlocked).max()); XCTAssertEqual(g.all, g.lines.count); XCTAssertEqual(g.both, g.lines.filter { $0.mine != nil && $0.theirs != nil }.count)
+        XCTAssertTrue(g.lines.filter(\.secret).allSatisfy { $0.text.isEmpty && $0.mine == nil })
+        var sum = 0
+        for has in ["theirs", "mine", "both", "nobody"] { ask.has = has; sum += try await api.friendAch(ask).total }
+        XCTAssertEqual(sum, g.all)
+        try await api.action("friend_ach_load"); let busy = try await api.friendAch(AchAsk()); XCTAssertTrue(busy.reading.running)
+        try await api.action("friend_ach_stop"); let still = try await api.friendAch(AchAsk()); XCTAssertFalse(still.reading.running)
+    }
+
     // v3.2.1: what the page asks for, and what a PC may send
     func testFriendsAndTheirHours() {
         XCTAssertEqual(FriendAsk().query(offset: 0, limit: 50, opened: true), "offset=0&limit=50&open=1")

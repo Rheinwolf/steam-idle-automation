@@ -28,6 +28,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `market_history.db` (2.4.4) | Pazarın fiyat geçmişleri: Steam pazarındaki her eşyanın eskiden ne kadar tuttuğu, ayrı bir dosyada (market_history.db). Yenilemek eksikleri yüklemeye devam eder. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Arkadaş listen ve karşılaştırdığın kişilerin kartları. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Arkadaş listen ve arkadaşlarının oyunlarındaki saatleri, Steam'in herkese gösterdiği biçimde. Arkadaşlarının adları ve saatleri bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Telefon hiçbirini kaydetmez. (3.2.1) |
+| `friend_achievements` / `steam_cache.db` (3.2.6) | Arkadaşlarının oyunlarında kaç başarımı olduğu, Steam'in herkese gösterdiği haliyle. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
 | `game_news` / `steam_cache.db` (3.2.4) | oyunların hakkındaki en yeni yazıların başlıkları ve ilk sözcükleri. Boşaltılırsa kendiliğinden yeniden dolar; okundu işaretleri ve yıldızlar kalır. |
 | `market_watch.json` (2.6.1) | İzleme listesi / Fiyat alarmı |
 | `own_games.json` (1.7.2) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |

@@ -774,6 +774,32 @@ fc_search	Buscar por nome
 fc_show_ahead	Você tem mais
 fc_show_behind	O amigo tem mais
 fc_phone_note	O PC lê isto na Steam, e a Steam mostra a todos. Este celular só exibe e não guarda nada.
+fa_title	Comparar conquistas
+fa_col_unlocked	Desbloqueadas
+fa_col_perfect	Jogos com 100 %%
+fa_col_average	Média
+fa_col_started	Começados
+fa_col_best	Melhor amigo aqui
+fa_col_rare	No mundo
+fa_by_unlocked	conquistas desbloqueadas
+fa_by_perfect	jogos com 100 %%
+fa_by_average	progresso médio
+fa_started	Só jogos que os dois começaram
+fa_line_above	Logo acima de você: %1$s (+%2$s).
+fa_line_below	Logo abaixo de você: %1$s (−%2$s).
+fa_line_two	Jogos em comum: %1$s. Você tem mais conquistas em %2$s, %3$s em %4$s.
+fa_done	Amigos com conquistas: %1$s. Sem conquistas: %2$s.
+fa_why_private	%1$s não mostra as conquistas a todos. Só %1$s pode mudar isso, nas configurações de privacidade do Steam.
+fa_yes	sim
+fa_loading	Lendo as conquistas …
+fa_no_achievements	Este jogo não tem conquistas.
+fa_line_game	De %1$s conquistas, você tem %2$s e %3$s tem %4$s. Em comum: %5$s.
+fa_mine_closed	O Steam não mostra as suas: seu perfil está aberto para jogos?
+fa_has_all	todas as conquistas
+fa_has_theirs	só seu amigo tem
+fa_has_mine	só você tem
+fa_has_both	os dois têm
+fa_has_nobody	nenhum dos dois tem
 fc_state_new	ainda não lido
 fc_state_error	não foi possível ler
 fc_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
@@ -783,6 +809,7 @@ fc_loading	Carregando lista de amigos …
 fc_checked	Última verificação: %s
 fc_profile	Abrir perfil do Steam
 fc_again	Ler de novo
+fa_secret	(conquista oculta)
 fleet_role_read	Só ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

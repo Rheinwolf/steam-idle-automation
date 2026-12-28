@@ -194,6 +194,10 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
 - **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
 
+## Başarımları karşılaştır (3.2.6)
+
+- **Android ve iPhone'da da:** uygulamanın istatistik sayfasında ve her oyunun sayfasında “Başarımları karşılaştır”: sıralama, tek bir arkadaş ve bir oyunun her başarımı tarihiyle birlikte. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_friend_achievements`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Yolda şifrelidir ve telefon hiçbirini kaydetmez.
+
 ## Oyun süreni telefonda da arkadaşlarınla karşılaştır (3.2.1)
 
 - **Android ve iPhone:** Steam arkadaşlarınla karşılaştırma artık uygulamanın istatistik sayfasından açılıyor: sıran, hemen üstünde ve altında kim olduğu, sırayla herkes ve her oyunun yanında onu en çok oynayan arkadaşın. Tüm saatler ya da son iki hafta, arama ile.

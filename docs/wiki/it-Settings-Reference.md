@@ -652,6 +652,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `fc_pause` | 1 | Confronta con gli amici – Pausa tra due domande (secondi) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Confronta con gli amici – Le ore degli amici valgono come attuali per queste ore [1–720] (3.1.2) |
 | `fc_hidden` | [] | Confronta con gli amici – Non chiedere mai a questa persona (3.1.2) |
+| `fa_by` | `unlocked` | Confronta gli obiettivi – I posti contano: `unlocked` = obiettivi sbloccati / `perfect` = giochi al 100 % / `average` = completamento medio (3.2.6) |
+| `fa_view` | `friends` | Confronta gli obiettivi – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (3.2.6) |
+| `fa_show` | `all` | Confronta gli obiettivi – Di un amico, mostra: `all` = tutti i giochi / `theirs` = il tuo amico ne ha di più / `mine` = tu ne hai di più (3.2.6) |
+| `fa_open` | sì | Confronta gli obiettivi – All'apertura della pagina leggi ciò che è troppo vecchio (3.2.6) |
+| `fa_secret` | no | Confronta gli obiettivi – Mostra il testo degli obiettivi nascosti (3.2.6) |
+| `fa_started` | no | Confronta gli obiettivi – Solo giochi iniziati da entrambi (3.2.6) |
+| `fa_min_total` | 0 | Confronta gli obiettivi – Giochi: solo da questo numero di obiettivi (0 = tutti) [0–5000] (3.2.6) |
+| `fa_unplayed` | no | Confronta gli obiettivi – Chiedi anche dei giochi senza tempo di gioco (più richieste a Steam) (3.2.6) |
+| `fa_most` | 0 | Confronta gli obiettivi – Al massimo questi amici alla volta (0 = tutti) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Confronta gli obiettivi – Pausa tra due domande (secondi) [0–60] (3.2.6) |
+| `fa_single` | 50 | Confronta gli obiettivi – Se Steam risponde solo gioco per gioco: al massimo questi giochi per amico (0 = nessuno) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Confronta gli obiettivi – Gli obiettivi degli amici valgono come attuali per queste ore [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Modalità autodistruzione – Timer di sicurezza (secondi, almeno 120) (2.6.6) |
 | `boom_what` | `idle` | Modalità autodistruzione – Tipo di autodistruzione. "Davvero" significa: Steam avvia il gioco come se avessi cliccato Gioca. Restano fuori programmi, strumenti, giochi da aggiornare e tutto ciò che le protezioni escludono. I giochi che usano un altro launcher potresti doverli chiudere tu. `idle` = Tutta la libreria in idle / `real` = Tutti i giochi installati, davvero / `both` = Entrambi: installati davvero, il resto in idle (3.0.2) |
 | `boom_phone` | off | Modalità autodistruzione – I telefoni possono avviare questa modalità. Spento (consigliato): nessun telefono può avviarla, nemmeno uno admin. Fermare funziona sempre. Si cambia solo qui sul PC. (3.0.2) |
@@ -714,6 +726,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_control_settings` (2.9.8) | sì | I telefoni con «Controllo» possono cambiare le impostazioni del programma. Le pagine su accesso, login e altri servizi richiedono sempre un telefono admin. |
 | `remote_sync_phones` (3.1.5) | sì | I telefoni associati che possono cambiare le impostazioni condividono quelle di questo PC |
 | `remote_friends` (3.2.1) | `all` | I telefoni possono vedere il confronto con gli amici: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi e le ore dei tuoi amici vanno allora da questo PC al telefono, sempre sulla linea cifrata. Il telefono non ne salva nulla. |
+| `remote_friend_achievements` (3.2.6) | `same` | I telefoni possono vedere il confronto degli obiettivi: `same` = Come per le ore / `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi dei tuoi amici e i loro obiettivi vanno allora da questo PC al telefono, sempre sulla linea cifrata. Steam mostra comunque entrambi a tutti, e il telefono non ne salva nulla. |
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |

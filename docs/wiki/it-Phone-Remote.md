@@ -194,6 +194,10 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Pulsante Salva:** le impostazioni che ricostruiscono l'elenco in corso (minuti per gioco, obiettivo, ordine, esclusioni e altro) ora aspettano finché non premi «Salva». Salvando, tutti i giochi in corso si fermano e si riparte con le nuove impostazioni. Il tempo trascorso conta.
 - **Android e iPhone:** le stesse impostazioni hanno lì lo stesso pulsante. Più modifiche arrivano insieme al PC.
 
+## Confronta gli obiettivi (3.2.6)
+
+- **Anche su Android e iPhone:** «Confronta gli obiettivi» nella pagina delle statistiche dell'app e nella pagina di ogni gioco: la classifica, un amico e ogni achievement di un gioco con la data. Sul PC decidi quali telefoni possono vederlo (`remote_friend_achievements`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. In viaggio è cifrato e il telefono non salva nulla.
+
 ## Confronta il tempo di gioco con gli amici anche sul telefono (3.2.1)
 
 - **Android e iPhone:** il confronto con i tuoi amici di Steam si apre ora dalla pagina delle statistiche dell'app: il tuo posto, chi è appena sopra e appena sotto, tutti in ordine e ogni gioco accanto all'amico che ci ha giocato di più. Tutte le ore o le ultime due settimane, con la ricerca.

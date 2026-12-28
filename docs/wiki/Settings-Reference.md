@@ -652,6 +652,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (3.1.2) |
 | `fc_hidden` | [] | Compare with friends – Never ask this person (3.1.2) |
+| `fa_by` | `unlocked` | Compare achievements – The places count: `unlocked` = unlocked achievements / `perfect` = games at 100 % / `average` = average completion (3.2.6) |
+| `fa_view` | `friends` | Compare achievements – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.2.6) |
+| `fa_show` | `all` | Compare achievements – Show from one friend: `all` = all games / `theirs` = your friend has more / `mine` = you have more (3.2.6) |
+| `fa_open` | on | Compare achievements – Read what is too old when the page opens (3.2.6) |
+| `fa_secret` | off | Compare achievements – Show the text of hidden achievements (3.2.6) |
+| `fa_started` | off | Compare achievements – Only games both have started (3.2.6) |
+| `fa_min_total` | 0 | Compare achievements – Games: only from so many achievements (0 = all) [0–5000] (3.2.6) |
+| `fa_unplayed` | off | Compare achievements – Also ask about games without playtime (more questions to Steam) (3.2.6) |
+| `fa_most` | 0 | Compare achievements – At most this many friends in one go (0 = all) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Compare achievements – Pause between two questions (seconds) [0–60] (3.2.6) |
+| `fa_single` | 50 | Compare achievements – If Steam only answers game by game: ask about at most so many games per friend (0 = none) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Compare achievements – Achievements of friends count as current for so many hours [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (2.6.6) |
 | `boom_what` | `idle` | Self-destruct mode – Kind of self-destruct. "For real" means: Steam starts the game as if you had clicked Play. Programs, tools and games that still need an update stay out, and so does everything the protections keep out. Games that run through another launcher you may have to close yourself. `idle` = The whole library idles / `real` = All installed games for real / `both` = Both: installed ones for real, the rest idles (3.0.2) |
 | `boom_phone` | off | Self-destruct mode – Phones may start this mode. Off (recommended): no phone can start it, not even an admin phone. Stopping always works. This switch can only be changed here on the PC. (3.0.2) |
@@ -714,6 +726,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_control_settings` (2.9.8) | on | Phones with “Control” may change the program's settings. Pages about access, sign-ins and other services always need an admin phone. |
 | `remote_sync_phones` (3.1.5) | on | Paired phones that may change settings share the settings of this PC |
 | `remote_friends` (3.2.1) | `all` | Phones may see the comparison with friends: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. |
+| `remote_friend_achievements` (3.2.6) | `same` | Phones may see the comparison of achievements: `same` = Same as for the hours / `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |

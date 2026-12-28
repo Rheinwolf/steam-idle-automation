@@ -521,6 +521,7 @@ steam-idle serve playtime
 | 3.2.3 | Estensione del browser: prezzo e prezzo più basso nel negozio | ✅ |
 | 3.2.4 | Novità e note sulle patch dei tuoi giochi | ✅ |
 | 3.2.5 | Vendere tutto l'inventario al proprio ritmo | ✅ |
+| 3.2.6 | Confronta i tuoi obiettivi con quelli dei tuoi amici di Steam | ✅ |
 
 ## Comunità
 

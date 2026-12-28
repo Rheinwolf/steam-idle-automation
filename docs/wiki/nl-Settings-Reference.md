@@ -652,6 +652,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (3.1.2) |
 | `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (3.1.2) |
+| `fa_by` | `unlocked` | Achievements vergelijken – De plaatsen tellen: `unlocked` = ontgrendelde achievements / `perfect` = spellen op 100 % / `average` = gemiddelde voortgang (3.2.6) |
+| `fa_view` | `friends` | Achievements vergelijken – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (3.2.6) |
+| `fa_show` | `all` | Achievements vergelijken – Van één vriend tonen: `all` = alle spellen / `theirs` = je vriend heeft er meer / `mine` = jij hebt er meer (3.2.6) |
+| `fa_open` | aan | Achievements vergelijken – Bij het openen van de pagina lezen wat te oud is (3.2.6) |
+| `fa_secret` | uit | Achievements vergelijken – Tekst van verborgen achievements tonen (3.2.6) |
+| `fa_started` | uit | Achievements vergelijken – Alleen spellen die jullie allebei zijn begonnen (3.2.6) |
+| `fa_min_total` | 0 | Achievements vergelijken – Spellen: pas vanaf zoveel achievements (0 = alle) [0–5000] (3.2.6) |
+| `fa_unplayed` | uit | Achievements vergelijken – Ook vragen naar spellen zonder speeltijd (meer vragen aan Steam) (3.2.6) |
+| `fa_most` | 0 | Achievements vergelijken – Hoogstens zoveel vrienden per keer (0 = alle) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Achievements vergelijken – Pauze tussen twee vragen (seconden) [0–60] (3.2.6) |
+| `fa_single` | 50 | Achievements vergelijken – Als Steam alleen spel voor spel antwoordt: hoogstens zoveel spellen per vriend (0 = geen) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Achievements vergelijken – Achievements van vrienden gelden zoveel uur als actueel [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (2.6.6) |
 | `boom_what` | `idle` | Zelfvernietigingsmodus – Soort zelfvernietiging. "Echt" betekent: Steam start de game alsof je op Spelen klikte. Programma's, tools, games die nog een update nodig hebben en alles wat de beveiligingen weren, doen niet mee. Games via een andere launcher moet je misschien zelf sluiten. `idle` = De hele bibliotheek in idle / `real` = Alle geïnstalleerde games, echt / `both` = Allebei: geïnstalleerde echt, de rest in idle (3.0.2) |
 | `boom_phone` | off | Zelfvernietigingsmodus – Telefoons mogen deze modus starten. Uit (aanbevolen): geen enkele telefoon kan hem starten, ook geen beheerderstelefoon. Stoppen werkt altijd. Alleen hier op de pc te wijzigen. (3.0.2) |
@@ -714,6 +726,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_control_settings` (2.9.8) | aan | Telefoons met "Bedienen" mogen de instellingen van het programma wijzigen. Pagina's over toegang, aanmeldingen en andere diensten vereisen altijd een beheerderstelefoon. |
 | `remote_sync_phones` (3.1.5) | aan | Gekoppelde telefoons die instellingen mogen wijzigen, delen de instellingen van deze pc |
 | `remote_friends` (3.2.1) | `all` | Telefoons mogen de vergelijking met vrienden zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen en uren van je vrienden gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. De telefoon bewaart er niets van. |
+| `remote_friend_achievements` (3.2.6) | `same` | Telefoons mogen de vergelijking van achievements zien: `same` = Zelfde als bij de uren / `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |

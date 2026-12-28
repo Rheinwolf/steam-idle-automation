@@ -652,6 +652,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `fc_pause` | 1 | Mit Freunden vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Mit Freunden vergleichen – Stunden von Freunden gelten so viele Stunden als aktuell [1–720] (3.1.2) |
 | `fc_hidden` | [] | Mit Freunden vergleichen – Diese Person nie fragen (3.1.2) |
+| `fa_by` | `unlocked` | Achievements vergleichen – Die Plätze zählen: `unlocked` = freigeschaltete Achievements / `perfect` = Spiele mit 100 % / `average` = durchschnittlicher Fortschritt (3.2.6) |
+| `fa_view` | `friends` | Achievements vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (3.2.6) |
+| `fa_show` | `all` | Achievements vergleichen – Bei einem Freund zeigen: `all` = alle Spiele / `theirs` = dein Freund hat mehr / `mine` = du hast mehr (3.2.6) |
+| `fa_open` | an | Achievements vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (3.2.6) |
+| `fa_secret` | aus | Achievements vergleichen – Text versteckter Achievements zeigen (3.2.6) |
+| `fa_started` | aus | Achievements vergleichen – Nur Spiele, die beide begonnen haben (3.2.6) |
+| `fa_min_total` | 0 | Achievements vergleichen – Spiele: erst ab so vielen Achievements (0 = alle) [0–5000] (3.2.6) |
+| `fa_unplayed` | aus | Achievements vergleichen – Auch nach Spielen ohne Spielzeit fragen (mehr Anfragen an Steam) (3.2.6) |
+| `fa_most` | 0 | Achievements vergleichen – Höchstens so viele Freunde auf einmal (0 = alle) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Achievements vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (3.2.6) |
+| `fa_single` | 50 | Achievements vergleichen – Falls Steam nur Spiel für Spiel antwortet: höchstens nach so vielen Spielen je Freund fragen (0 = gar nicht) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Achievements vergleichen – Achievements von Freunden gelten so viele Stunden als aktuell [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (2.6.6) |
 | `boom_what` | `idle` | Selbstzerstörungsmodus – Art der Selbstzerstörung. „In echt“ heißt: Steam startet das Spiel, als hättest du auf Spielen geklickt. Programme, Werkzeuge und Spiele, die noch ein Update brauchen, bleiben draußen, ebenso alles, was die Schutzregeln aussperren. Spiele, die über einen anderen Launcher laufen, musst du eventuell selbst schließen. `idle` = Die ganze Bibliothek im Idle / `real` = Alle installierten Spiele in echt / `both` = Beides: Installierte in echt, der Rest im Idle (3.0.2) |
 | `boom_phone` | off | Selbstzerstörungsmodus – Handys dürfen diesen Modus starten. Aus (empfohlen): Kein Handy kann ihn starten, auch kein Admin-Handy. Stoppen geht immer. Diesen Schalter kann man nur hier am PC ändern. (3.0.2) |
@@ -714,6 +726,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_control_settings` (2.9.8) | an | Handys mit „Steuern“ dürfen die Einstellungen des Programms ändern. Seiten zu Zugriff, Anmeldungen und anderen Diensten brauchen immer ein Admin-Handy. |
 | `remote_sync_phones` (3.1.5) | an | Gekoppelte Handys, die Einstellungen ändern dürfen, teilen die Einstellungen dieses PCs |
 | `remote_friends` (3.2.1) | `all` | Handys dürfen den Freunde-Vergleich sehen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen und Stunden deiner Freunde gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. |
+| `remote_friend_achievements` (3.2.6) | `same` | Handys dürfen den Achievement-Vergleich sehen: `same` = Wie beim Stundenvergleich / `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen deiner Freunde und ihre Achievements gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Steam zeigt beides ohnehin allen, und das Handy speichert nichts davon. |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |

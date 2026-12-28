@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Novo – Compare suas conquistas com as dos seus amigos do Steam
+- Suas conquistas ao lado das dos seus amigos do Steam: todas juntas, amigo por amigo e jogo por jogo, até cada conquista. O app só vê o que o Steam mostra a todos. O que ele lê fica neste PC; além dele, só os seus celulares pareados podem mostrar.
+- **Três visões:** “Amigos” ordena todos por conquistas desbloqueadas, por jogos com 100 % ou por progresso médio. “Um amigo” coloca você ao lado de uma pessoa, jogo por jogo, e pode mostrar só os jogos em que um de vocês tem mais. “Jogo a jogo” mostra sua posição em cada jogo e quem tem mais.
+- **Até cada conquista:** um clique duplo em um jogo mostra cada conquista, o que fazer, o quanto ela é rara no mundo e desde quando cada um a tem. O que só seu amigo tem vem primeiro. O texto das conquistas ocultas continua oculto até você querer ver.
+- **Leve para o Steam:** uma consulta cobre até 100 jogos, e depois só se pergunta de novo por jogos com novo tempo de jogo, no máximo a cada três dias, a não ser que você queira antes. Pausa, número de amigos e idade dos dados são ajustáveis.
+- **Onde fica:** o botão “Comparar conquistas” na página *Estatísticas*. Amigos e jogos que você deixou de fora da comparação de horas também ficam de fora aqui.
+- **Também no Android e no iPhone:** “Comparar conquistas” na página de estatísticas do aplicativo e na página de cada jogo: o ranking, um amigo e cada conquista de um jogo com a data. No PC você decide quais celulares podem ver (`remote_friend_achievements`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. No caminho tudo é criptografado, e o celular não guarda nada.
+
 ## [3.2.5] – 2026-12-29
 
 ### Novo – Vender o inventário inteiro no seu ritmo

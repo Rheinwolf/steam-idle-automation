@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Nowość – Porównaj swoje osiągnięcia z osiągnięciami znajomych ze Steam
+- Twoje osiągnięcia obok osiągnięć znajomych ze Steam: wszystkie razem, znajomy po znajomym i gra po grze, aż do pojedynczego osiągnięcia. Aplikacja widzi tylko to, co Steam pokazuje wszystkim. To, co odczyta, zostaje na tym PC; poza nim mogą to pokazać tylko Twoje sparowane telefony.
+- **Trzy widoki:** „Znajomi” porządkuje wszystkich według odblokowanych osiągnięć, gier na 100 % albo średniego postępu. „Jeden znajomy” stawia Cię obok jednej osoby, gra po grze, i może pokazać tylko gry, w których ktoś z Was ma więcej. „Gra po grze” pokazuje Twoje miejsce w każdej grze i kto ma najwięcej.
+- **Aż do pojedynczego osiągnięcia:** kliknij grę dwukrotnie, aby zobaczyć każde osiągnięcie, co trzeba zrobić, jak rzadkie jest na świecie i od kiedy je macie. Najpierw widać to, co ma tylko znajomy. Opisy ukrytych osiągnięć pozostają ukryte, dopóki nie zechcesz ich zobaczyć.
+- **Oszczędnie dla Steam:** jedno zapytanie obejmuje do 100 gier, a później pytania dotyczą tylko gier z nowym czasem gry, najwyżej co trzy dni, chyba że chcesz wcześniej. Przerwę, liczbę znajomych i wiek danych można ustawić.
+- **Gdzie to jest:** przycisk „Porównaj osiągnięcia” na stronie *Statystyki*. Znajomi i gry pominięte w porównaniu godzin są pominięci także tutaj.
+- **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
+
 ## [3.2.5] – 2026-12-29
 
 ### Nowość – Sprzedaż całego ekwipunku we własnym tempie

@@ -4,6 +4,12 @@
 
 Если версии здесь нет, в этой программе ничего не менялось.
 
+## [3.2.6] – 2026-12-29
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +54 (`tests/test_friend_achievements.py`, `tests/test_qt_friend_achievements.py`, `tests/test_remote_friend_ach.py`)
+
 ## [3.2.4] – 2026-12-29
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).

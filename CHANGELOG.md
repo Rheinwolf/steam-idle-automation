@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Added – Compare your achievements with your Steam friends
+- Your achievements next to those of your Steam friends: all together, friend by friend and game by game, down to the single achievement. The app only sees what Steam shows to everybody. What it reads stays on this PC; besides that, only your paired phones can show it.
+- **Three views:** “Friends” ranks everybody by unlocked achievements, games at 100 % or average completion. “One friend” puts you next to one person, game by game, and can show only the games where one of you has more. “Game by game” shows your place in each game and who has the most.
+- **Down to the single achievement:** double-click a game to see every achievement, what to do for it, how rare it is worldwide and since when each of you has it. What only your friend has comes first. Texts of hidden achievements stay hidden unless you want to see them.
+- **Easy on Steam:** one question covers up to 100 games, and later only games with new playtime are asked again, every three days at most unless you want it sooner. Pause, number of friends and age can be set.
+- **Where to find it:** the button “Compare achievements” on the page *Statistics*. Friends and games you left out of the hours comparison are left out here as well.
+- **On Android and iPhone too:** “Compare achievements” on the statistics page of the app and on the page of each game: the ranking, one friend and every achievement of a game with the date. You decide on the PC which phones may see it (`remote_friend_achievements`): as for the hours, all, those with “Control”, only admin phones or none. It is encrypted on the way, and the phone stores none of it.
+
 ## [3.2.5] – 2026-12-29
 
 ### Added – Sell the whole inventory at your own speed

@@ -774,6 +774,32 @@ fc_search	Пошук за назвою
 fc_show_ahead	У вас більше
 fc_show_behind	У друга більше
 fc_phone_note	ПК читає це у Steam, а Steam показує це всім. Телефон лише відображає дані й нічого з них не зберігає.
+fa_title	Порівняти досягнення
+fa_col_unlocked	Відкрито
+fa_col_perfect	Ігри на 100 %%
+fa_col_average	У середньому
+fa_col_started	Розпочато
+fa_col_best	Найкращий друг тут
+fa_col_rare	У світі
+fa_by_unlocked	відкриті досягнення
+fa_by_perfect	ігри на 100 %%
+fa_by_average	середній поступ
+fa_started	Лише ігри, які розпочали обоє
+fa_line_above	Одразу над вами: %1$s (+%2$s).
+fa_line_below	Одразу під вами: %1$s (−%2$s).
+fa_line_two	Спільних ігор: %1$s. У вас більше досягнень у %2$s, у %3$s в %4$s.
+fa_done	Друзів із досягненнями: %1$s. Без досягнень: %2$s.
+fa_why_private	%1$s не показує досягнення всім. Змінити це може лише %1$s у налаштуваннях приватності Steam.
+fa_yes	так
+fa_loading	Читання досягнень …
+fa_no_achievements	У цій грі немає досягнень.
+fa_line_game	Усього досягнень: %1$s. У вас %2$s, у %3$s %4$s, спільних: %5$s.
+fa_mine_closed	Ваші Steam не показує: чи відкритий ваш профіль для ігор?
+fa_has_all	усі досягнення
+fa_has_theirs	лише в друга
+fa_has_mine	лише у вас
+fa_has_both	в обох
+fa_has_nobody	ні в кого з вас
 fc_state_new	ще не прочитано
 fc_state_error	не вдалося прочитати
 fc_err_limit	Steam повідомляє: забагато запитів. Спробуйте пізніше.
@@ -783,6 +809,7 @@ fc_loading	Завантаження списку друзів …
 fc_checked	Остання перевірка: %s
 fc_profile	Відкрити профіль Steam
 fc_again	Прочитати знову
+fa_secret	(приховане досягнення)
 fleet_role_read	Лише перегляд
 fleet_role_control	Керування
 fleet_role_admin	Адмін

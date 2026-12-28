@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Neu – Deine Achievements mit denen deiner Steam-Freunde vergleichen
+- Deine Achievements neben denen deiner Steam-Freunde: alle zusammen, Freund für Freund und Spiel für Spiel, bis hin zum einzelnen Achievement. Die App sieht nur, was Steam allen zeigt. Was sie liest, bleibt auf diesem PC; außer ihm können es nur deine gekoppelten Handys anzeigen.
+- **Drei Ansichten:** „Freunde“ sortiert alle nach freigeschalteten Achievements, nach Spielen mit 100 % oder nach durchschnittlichem Fortschritt. „Ein Freund“ stellt dich Spiel für Spiel neben eine Person und zeigt auf Wunsch nur Spiele, in denen einer von euch mehr hat. „Spiel für Spiel“ zeigt je Spiel deinen Platz und wer die meisten hat.
+- **Bis zum einzelnen Achievement:** Ein Doppelklick auf ein Spiel zeigt jedes Achievement, was dafür zu tun ist, wie selten es weltweit ist und seit wann ihr es habt. Was nur dein Freund hat, steht oben. Texte versteckter Achievements bleiben verdeckt, bis du sie sehen willst.
+- **Schonend für Steam:** Eine Anfrage deckt bis zu 100 Spiele ab, und später fragt die App nur noch nach Spielen mit neuer Spielzeit, höchstens alle drei Tage, außer du willst es früher. Pause, Zahl der Freunde und Alter sind einstellbar.
+- **Wo du es findest:** Knopf „Achievements vergleichen“ auf der Seite *Statistik*. Freunde und Spiele, die du beim Stundenvergleich ausgelassen hast, fehlen auch hier.
+- **Auch auf Android und iPhone:** „Achievements vergleichen“ auf der Statistik-Seite der App und auf der Seite jedes Spiels: die Rangliste, ein Freund und jedes Achievement eines Spiels mit Datum. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_friend_achievements`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Unterwegs ist es verschlüsselt, und das Handy speichert nichts davon.
+
 ## [3.2.5] – 2026-12-29
 
 ### Neu – Das ganze Inventar im eigenen Tempo verkaufen

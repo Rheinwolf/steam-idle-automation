@@ -774,6 +774,32 @@ fc_search	Rechercher un nom
 fc_show_ahead	Vous en avez plus
 fc_show_behind	L'ami en a plus
 fc_phone_note	Le PC lit ces données chez Steam, qui les montre à tout le monde. Ce téléphone ne fait que les afficher et n'en enregistre rien.
+fa_title	Comparer les succès
+fa_col_unlocked	Débloqués
+fa_col_perfect	Jeux à 100 %%
+fa_col_average	Moyenne
+fa_col_started	Commencés
+fa_col_best	Meilleur ami ici
+fa_col_rare	Dans le monde
+fa_by_unlocked	succès débloqués
+fa_by_perfect	jeux à 100 %%
+fa_by_average	progression moyenne
+fa_started	Seulement les jeux commencés par les deux
+fa_line_above	Juste au-dessus de vous : %1$s (+%2$s).
+fa_line_below	Juste en dessous de vous : %1$s (−%2$s).
+fa_line_two	Jeux en commun : %1$s. Vous avez plus de succès dans %2$s, %3$s dans %4$s.
+fa_done	Amis avec succès : %1$s. Sans : %2$s.
+fa_why_private	%1$s ne montre pas ses succès à tout le monde. Seul %1$s peut le changer, dans les paramètres de confidentialité de Steam.
+fa_yes	oui
+fa_loading	Lecture des succès …
+fa_no_achievements	Ce jeu n'a pas de succès.
+fa_line_game	Sur %1$s succès, vous en avez %2$s et %3$s en a %4$s. En commun : %5$s.
+fa_mine_closed	Steam ne montre pas les vôtres : votre profil est-il ouvert pour les jeux ?
+fa_has_all	tous les succès
+fa_has_theirs	seulement votre ami
+fa_has_mine	seulement vous
+fa_has_both	tous les deux
+fa_has_nobody	aucun des deux
 fc_state_new	pas encore lu
 fc_state_error	illisible
 fc_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
@@ -783,6 +809,7 @@ fc_loading	Chargement de la liste d'amis …
 fc_checked	Dernière vérification : %s
 fc_profile	Ouvrir le profil Steam
 fc_again	Relire
+fa_secret	(succès caché)
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin

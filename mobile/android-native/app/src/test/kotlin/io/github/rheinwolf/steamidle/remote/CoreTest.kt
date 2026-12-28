@@ -54,6 +54,8 @@ import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.AchAsk
+import io.github.rheinwolf.steamidle.remote.core.AchPage
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendPage
 import io.github.rheinwolf.steamidle.remote.core.YearReview
@@ -582,6 +584,26 @@ class CoreTest {
             "history":{"keep":true,"total":2,"seconds":880,"longest":820,"outages":[{"start":2000,"end":2060,"seconds":60,"verdict":""},{"start":100,"end":920,"seconds":820,"verdict":"good"},{"start":1,"verdict":"new"}]}}"""))
         assertEquals(listOf(Address("192.168.1.5", "lan", "Ethernet")), b.addresses); assertNull(b.public); assertTrue(b.asks && b.keep)
         assertEquals(listOf("1 min", "13 min · alles angekommen", "0 s"), b.outages.map(::outageLine))
+    }
+
+    /** v3.2.6: the same for the achievements. */
+    @Test fun friendsAndTheirAchievements() {
+        assertEquals(mapOf("offset" to "0", "limit" to "50", "open" to "1"), AchAsk().query(0, 50, true))
+        assertEquals(
+            mapOf("view" to "together", "by" to "average", "played" to "1", "with" to "7", "show" to "behind", "q" to "a b", "offset" to "50", "limit" to "50"),
+            AchAsk("together", "average", true, "7", "behind", " a b ").query(50, 50, false),
+        )
+        val one = AchAsk(AchAsk.GAME, appid = 620, has = "theirs").query(0, 50, false, again = true)
+        assertEquals("620", one["appid"]); assertEquals("theirs", one["has"]); assertEquals("1", one["again"]); assertTrue("lang" in one && "with" !in one && "show" !in one)
+        val p = AchPage(JSONObject("""{"view":"friends","by":"odd","reading":{"error":"boom"},"total":2,"me":null,
+            "items":[{"id":"76561190000000001","name":"A","state":"ok","place":1,"unlocked":90,"perfect":2,"average":41.5,"ahead":-3.5},{"id":"x/../y","name":"B","state":"odd"}]}"""))
+        assertEquals("unlocked", p.by); assertEquals("unknown", p.reading.error); assertNull(p.me); assertEquals("error", p.people[1].state)
+        assertEquals(listOf("https://steamcommunity.com/profiles/76561190000000001", null), p.people.map { it.profile })
+        assertEquals(listOf(90.0, 2.0, 41.5), listOf("unlocked", "perfect", "average").map(p.people[0]::value)); assertEquals(-3.5, p.people[0].ahead, 0.0)
+        val g = AchPage(JSONObject("""{"view":"game","error":"odd","friends":[{"id":"1","name":"A","unlocked":3}],"items":[{"name":"X","percent":-1,"mine":-1,"theirs":0},{"name":"Y","percent":4.5,"mine":9}]}"""))
+        assertEquals("unknown", g.error); assertEquals(3, g.owners.single().unlocked)
+        assertEquals(listOf(null, 9L), g.lines.map { it.mine }); assertEquals(listOf(0L, null), g.lines.map { it.theirs }); assertEquals(listOf(null, 4.5), g.lines.map { it.percent })
+        val none = AchPage(JSONObject("{}")); assertTrue(none.people.isEmpty() && none.games.isEmpty() && none.lines.isEmpty() && !none.loading && none.error.isEmpty())
     }
 
     /** v3.2.1: what the page asks for, and what a PC may send. */

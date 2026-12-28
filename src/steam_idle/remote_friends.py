@@ -15,7 +15,7 @@ PAGE_MAX = 200
 SHOWN = ("all", "ahead", "behind")      # one friend: every game, those I have more hours in, those the friend has
 
 
-def _switch(ask: Mapping[str, str], key: str, default: bool) -> bool:
+def switch(ask: Mapping[str, str], key: str, default: bool) -> bool:
     return {"1": True, "0": False}.get(ask.get(key, ""), default)
 
 
@@ -29,7 +29,7 @@ def _number(text: Any, default: int) -> int:
 def options(opts: Mapping[str, Any], ask: Mapping[str, str]) -> dict[str, Any]:
     """The options of the PC with what this one question wants differently."""
     by = ask.get("by", "")
-    return {**opts, "fc_by": by if by in fh.MEASURES else opts["fc_by"], "fc_played": _switch(ask, "played", opts["fc_played"])}
+    return {**opts, "fc_by": by if by in fh.MEASURES else opts["fc_by"], "fc_played": switch(ask, "played", opts["fc_played"])}
 
 
 def reading(desk: Optional[fh.Desk]) -> dict[str, Any]:
@@ -82,6 +82,11 @@ def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True
             shown = ask.get("show") if ask.get("show") in SHOWN else "all"
             rows = [{"appid": g.appid, "name": g.name, "mine": g.mine, "theirs": g.theirs} for g in games if g.appid not in gone
                     and (shown == "all" or (g.ahead > 0 if shown == "ahead" else g.ahead < 0))]
+    return paged(out, rows, ask)
+
+
+def paged(out: dict[str, Any], rows: list[dict[str, Any]], ask: Mapping[str, str]) -> dict[str, Any]:
+    """The answer with the part of the rows that was asked for: the search, then the page."""
     words = ask.get("q", "").strip().casefold()
     if words:
         rows = [r for r in rows if words in r["name"].casefold()]
@@ -89,13 +94,13 @@ def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True
     return {**out, "total": len(rows), "offset": offset, "items": rows[offset:offset + limit]}
 
 
-def action(desk: Optional[fh.Desk], name: str, body: Mapping[str, Any], has_key: bool, t: Any) -> dict[str, Any]:
-    """``friends_load`` (everybody, or only ``with``) and ``friends_stop``."""
-    if name == "friends_stop":
+def action(desk: Any, name: str, body: Mapping[str, Any], has_key: bool, t: Any, start: str = "friends_") -> dict[str, Any]:
+    """``friends_load`` (everybody, or only ``with``) and ``friends_stop``; ``friend_ach_…`` for the achievements (v3.2.6)."""
+    if name == start + "stop":
         if desk is not None:
             desk.stop()
         return {"ok": True, "message": ""}
-    if name != "friends_load":
+    if name != start + "load":
         return {"ok": False, "error": "unknown action"}
     if desk is None or not has_key:
         return {"ok": False, "error": t("fc_err_key")}

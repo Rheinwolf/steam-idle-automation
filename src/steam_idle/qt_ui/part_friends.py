@@ -7,6 +7,7 @@ import io
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import FluentIcon as FIF
 
+from .friend_ach_dialog import open_friend_achievements
 from .friends_dialog import open_friends
 from .part_base import Part
 
@@ -26,3 +27,9 @@ class FriendHours(Part):
     def show_all(self) -> None:
         self.win.set_option("fc_hidden", [])
         self.sync()
+
+
+class FriendAchievements(Part):
+    """v3.2.6"""
+    def build(self) -> None:
+        self.row(self.button("fa_title", lambda: open_friend_achievements(self.win), FIF.CERTIFICATE, primary=True))

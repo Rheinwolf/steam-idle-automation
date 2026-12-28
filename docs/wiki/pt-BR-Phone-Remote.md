@@ -194,6 +194,10 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Botão Salvar:** as configurações que refazem a lista em execução (minutos por jogo, meta, ordem, exclusões e mais) agora esperam até você tocar em “Salvar”. Salvar para todos os jogos em execução e recomeça com as novas configurações. O tempo já rodado conta.
 - **Android e iPhone:** as mesmas configurações têm lá o mesmo botão. Várias alterações vão juntas para o PC.
 
+## Comparar conquistas (3.2.6)
+
+- **Também no Android e no iPhone:** “Comparar conquistas” na página de estatísticas do aplicativo e na página de cada jogo: o ranking, um amigo e cada conquista de um jogo com a data. No PC você decide quais celulares podem ver (`remote_friend_achievements`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. No caminho tudo é criptografado, e o celular não guarda nada.
+
 ## Compare o tempo de jogo com amigos também no celular (3.2.1)
 
 - **Android e iPhone:** a comparação com seus amigos do Steam agora abre na página de estatísticas do app: sua posição, quem está logo acima e logo abaixo, todos em ordem e cada jogo ao lado do amigo que mais jogou. Todas as horas ou as últimas duas semanas, com busca.

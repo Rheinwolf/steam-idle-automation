@@ -424,6 +424,8 @@ enum Route: Hashable {
     case widget
     /// The comparison with friends (v3.2.1), and one of them.
     case friends, friend(FriendRow)
+    /// Their achievements (v3.2.6): the ranking, one friend, one game.
+    case feats, friendFeats(AchPerson), gameFeats(appid: Int, name: String, with: String)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -447,8 +449,13 @@ enum Route: Hashable {
         case "chats": self = .chats
         case "widget": self = .widget
         case "friends": self = .friends
+        case "feats": self = .feats
+        case "gamefeats":
+            guard let id = Int(url.lastPathComponent), id > 0 else { return nil }
+            self = .gameFeats(appid: id, name: "", with: "")
         #if DEBUG
         case "friend": self = .friend(FriendRow(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "minutes": 14495, "recent": 4831, "games": 10, "shared": 10, "ahead": 6180])) // only for the pictures of the simulator: a friend of the demo
+        case "friendfeats": self = .friendFeats(AchPerson(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "unlocked": 171, "perfect": 0, "average": 61.4, "started": 8, "shared": 10, "ahead": 22])) // the same
         #endif
         case "news": self = .news(appid: Int(url.lastPathComponent) ?? 0, name: "")
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
@@ -471,6 +478,8 @@ enum Route: Hashable {
         case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links
+        case .friendFeats: return URL(string: "steamidle://feats")!
+        case .gameFeats(let id, _, _): return URL(string: "steamidle://gamefeats/\(id)")!
         default: return URL(string: "steamidle://\(self)")!
         }
     }
