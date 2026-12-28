@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Un diario de lo que jugaste de verdad (3.4.1)
+
+- **También en Android y iPhone:** la página «Diario de juego» de la biblioteca muestra las mismas listas. El móvil no guarda nada y no puede borrar nada.
+- El móvil recibe cuándo y cuánto has jugado a cada juego, y las horas reales de tu biblioteca. Desde el móvil no se puede cambiar ni borrar nada.
+
 ## Qué juegos pueden irse cuando una unidad está llena (3.4.0)
 
 - **También en Android y iPhone:** la página «Hacer sitio» de la biblioteca muestra cada unidad y la misma lista. Los móviles que pueden controlar el PC pueden proteger un juego. Desde el móvil no se puede desinstalar nada.

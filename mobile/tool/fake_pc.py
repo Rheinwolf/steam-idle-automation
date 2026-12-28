@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -140,6 +140,7 @@ class FakeBridge:
         self.save_guard = self._guard()
         self.shots = self._shots()
         self.room = self._room()
+        self.diary = self._diary()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -553,6 +554,21 @@ class FakeBridge:
     def remote_room(self, ask: dict) -> dict:
         return remote_room.answer(self.room, ask)
 
+    def _diary(self) -> diary_desk.DiaryDesk:
+        """v3.4.1: a hundred invented evenings; the first game runs right now, and the second was mostly idled."""
+        now, sid = int(time.time()), str(savegames.STEAMID64_BASE + 7)
+        s = Settings(language="en", steam_id=sid)
+        runs = {f"{now - 7200 - n * 80_000}-{GAMES[n * 3 % len(GAMES)][0]}": now - 7200 - n * 80_000 + 1500 + n * 137 % 97 * 90 for n in range(100)}
+        play_diary.save(Path(self.folder.name) / play_diary.FILE_NAME, {"accounts": {sid: {"since": now - 101 * 86_400, "runs": runs, "told": {}}}, "names": {str(a): n for a, n in GAMES}}, 0, now)
+        engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n, playtime_minutes=900 + 700 * i) for i, (a, n) in enumerate(GAMES)])
+        desk = diary_desk.DiaryDesk(engine, lambda: {GAMES[0][0]}, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
+        desk._path = lambda: Path(self.folder.name) / play_diary.FILE_NAME      # type: ignore[method-assign]
+        desk.tick(time.monotonic())
+        return desk
+
+    def remote_diary(self, ask: dict) -> dict:
+        return remote_diary.answer(self.diary, ask)
+
     def remote_shots(self, ask: dict, pictures: bool) -> dict:
         return remote_shots.answer(self.shots, ask, pictures)
 
@@ -585,6 +601,8 @@ class FakeBridge:
             return self.level.action(action, body)
         if action.startswith("room_"):
             return self.room.action(action, body)
+        if action.startswith("diary_"):
+            return self.diary.action(action)
         if action.startswith("shots_"):
             return self.shots.action(action)
         if action.startswith("saves_"):

@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Un journal de ce à quoi tu as vraiment joué (3.4.1)
+
+- **Aussi sur Android et iPhone :** la page « Journal de jeu » de la bibliothèque montre les mêmes listes. Le téléphone n'en garde rien et ne peut rien supprimer.
+- Le téléphone reçoit quand et combien de temps tu as joué à quel jeu, et les heures réelles de ta bibliothèque. Rien ne peut être modifié ou supprimé depuis le téléphone.
+
 ## Quels jeux peuvent partir quand un disque est plein (3.4.0)
 
 - **Aussi sur Android et iPhone :** la page « Faire de la place » de la bibliothèque montre chaque disque et la même liste. Les téléphones autorisés à commander le PC peuvent protéger un jeu. Rien ne peut être désinstallé depuis le téléphone.

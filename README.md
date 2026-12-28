@@ -546,6 +546,7 @@ steam-idle serve playtime
 | 3.3.8 | Screenshots copied into your own folder by themselves | ✅ |
 | 3.3.9 | Safer screenshot copies and a gentler Steam check | ✅ |
 | 3.4.0 | Which games can go when a drive is full | ✅ |
+| 3.4.1 | A diary of what you really played | ✅ |
 
 ## For developers
 

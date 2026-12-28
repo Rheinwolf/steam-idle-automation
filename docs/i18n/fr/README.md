@@ -536,6 +536,7 @@ steam-idle serve playtime
 | 3.3.8 | Les captures d'écran se copient toutes seules dans ton dossier | ✅ |
 | 3.3.9 | Copies de captures plus sûres et un contrôle de Steam plus discret | ✅ |
 | 3.4.0 | Quels jeux peuvent partir quand un disque est plein | ✅ |
+| 3.4.1 | Un journal de ce à quoi tu as vraiment joué | ✅ |
 
 ## Communauté
 

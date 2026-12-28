@@ -3640,6 +3640,12 @@ from .i18n_room import TEXTS as _ROOM_TEXTS  # noqa: E402
 for _lang, _texts in _ROOM_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.4.1: the diary of what was really played, also in its own file (all 17 languages)
+from .i18n_diary import TEXTS as _DIARY_TEXTS  # noqa: E402
+
+for _lang, _texts in _DIARY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.3.1: the card watch, also in its own file (all 17 languages)
 from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
 

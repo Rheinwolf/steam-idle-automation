@@ -1479,6 +1479,36 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "room_look"]); XCTAssertTrue(try page().busy)
     }
 
+    // v3.4.1: the play diary; what the PC does not know is not zero
+    func testThePlayDiary() {
+        XCTAssertEqual(DiaryAsk(show: DiaryAsk.days, period: DiaryAsk.year, words: " a b ").query(offset: 50, limit: 9), "show=days&q=a%20b&offset=50&limit=9&period=year")
+        let items: [JSON] = [["appid": 7, "name": "X", "seconds": 7200, "own": 0], ["day": "2026-12-29", "name": "X, Y", "seconds": 60]], playing: [JSON] = [["appid": 7, "name": "X", "start": 9]]
+        let p = DiaryPage(["on": true, "watch": false, "loaded": true, "since": 5, "playing": playing, "sum": ["seconds": 7200, "days": 1, "longest": 3600, "before": 0] as JSON,
+                           "counts": ["games": 1, "days": 2, "sessions": 3, "library": 4] as JSON, "library": ["total": 600, "idled": 90] as JSON, "total": 2, "items": items])
+        XCTAssertTrue(p.on && !p.watch && !p.busy); XCTAssertEqual(DiaryAsk.shows.map { p.counts[$0] }, [1, 2, 3, 4]); XCTAssertEqual(p.before, 0); XCTAssertEqual(p.playing[0].start, 9); XCTAssertEqual(p.libraryIdled, 90)
+        XCTAssertEqual(p.items[0].own, 0); XCTAssertEqual(p.items[1].own, -1); XCTAssertNotEqual(p.items[0].id, p.items[1].id); XCTAssertEqual(p.items[0].noon, 0)
+        XCTAssertEqual(Calendar.current.component(.day, from: Date(timeIntervalSince1970: TimeInterval(p.items[1].noon))), 29)
+        XCTAssertTrue(DiaryPage([:]).busy); XCTAssertEqual(DiaryPage([:]).before, -1); XCTAssertFalse(DiaryPage(["failed": true]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).diary)
+        XCTAssertEqual(Route(url: Route.diary.url), .diary)
+    }
+
+    func testTheDiaryOfTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: DiaryAsk = DiaryAsk()) throws -> DiaryPage { DiaryPage(try own.answer("GET", "diary?" + ask.query(offset: 0, limit: 200), nil)) }
+        for period in DiaryAsk.periods {
+            for show in DiaryAsk.shows {
+                let p = try page(DiaryAsk(show: show, period: period))
+                XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(Set(p.items.map(\.id)).count, p.total)
+                if show != DiaryAsk.library { XCTAssertEqual(p.items.reduce(0) { $0 + $1.seconds }, p.seconds) }
+            }
+        }
+        XCTAssertGreaterThan(try page().before, 0); XCTAssertEqual(try page(DiaryAsk(period: DiaryAsk.year)).before, -1)
+        let library = try page(DiaryAsk(show: DiaryAsk.library))
+        XCTAssertEqual(library.items.reduce(0) { $0 + $1.own }, library.libraryTotal - library.libraryIdled)
+        XCTAssertEqual(try page(DiaryAsk(show: DiaryAsk.library, words: "GOAT")).items.map(\.name), ["Goat Accountant"])
+        _ = try own.answer("POST", "action", ["action": "diary_look"]); XCTAssertTrue(try page().busy)
+    }
+
     // v3.3.8: the screenshots of the PC; the number of a game that is not from Steam does not fit into an Int
     func testTheScreenshots() {
         XCTAssertEqual(ShotAsk(show: ShotAsk.open, words: " a&b ").query(offset: 50, limit: 9), "show=open&q=a%26b&offset=50&limit=9")

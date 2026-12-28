@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Gerçekten oynadıklarının günlüğü (3.4.1)
+
+- **Android ve iPhone'da da:** kütüphanedeki “Oyun günlüğü” sayfası aynı listeleri gösterir. Telefon bunlardan hiçbirini saklamaz ve hiçbir şeyi silemez.
+- Telefon, hangi oyunu ne zaman ve ne kadar oynadığını ve kütüphanenin gerçek saatlerini alır. Telefondan hiçbir şey değiştirilemez veya silinemez.
+
 ## Sürücü dolunca hangi oyunlar gidebilir (3.4.0)
 
 - **Android ve iPhone'da da:** kitaplıktaki “Yer aç” sayfası her sürücüyü ve aynı listeyi gösterir. Bilgisayarı yönetebilen telefonlar bir oyunu koruyabilir. Telefondan hiçbir şey kaldırılamaz.

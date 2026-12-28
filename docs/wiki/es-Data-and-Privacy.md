@@ -36,6 +36,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `steam_check.json` (3.3.7) | Qué pasó con cada pregunta a Steam, cuánto tardó la respuesta, cuándo estuvo bien por última vez y para qué cuenta de Steam. Nunca lo que dicen las respuestas. Se queda en este PC. |
 | `shot_guard.json` (3.3.8) | Qué capturas se copiaron, con qué nombres, y la carpeta de cada juego. Ninguna imagen. Se queda en este PC. |
 | `room_guard.json` (3.4.0) | Qué unidades se avisaron como casi llenas, y cuándo. Se queda en este PC. |
+| `play_diary.json` (3.4.1) | A qué juegos jugaste tú, desde cuándo y hasta cuándo. Se queda en este PC; los móviles vinculados pueden verlo si no lo desactivas. |
 | `friend_status.json` (3.2.9) | Tu estado de Steam anterior a la sesión, por cada cuenta de Steam, para que vuelva incluso tras un bloqueo. Se queda en este PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Tus insignias, sus cromos y lo que cuestan en el mercado los que faltan. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos y primeras palabras de los últimos artículos sobre tus juegos. Si se vacía, se llena solo de nuevo; las marcas de lectura y las estrellas se conservan. |

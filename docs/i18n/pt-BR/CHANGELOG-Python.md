@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.1] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_diary.py`, `tests/test_qt_diary.py`)
+
 ## [3.4.0] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

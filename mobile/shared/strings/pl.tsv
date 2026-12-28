@@ -1459,6 +1459,37 @@ rm_on	Twój PC obserwuje swoje dyski.
 rm_off	Twój PC nie obserwuje swoich dysków. Możesz to włączyć w jego ustawieniach.
 rm_err_failed	Nie udało się odczytać dysków. Dziennik na PC mówi dlaczego.
 rm_phone	Twój PC wysyła nazwy dysków, wolne miejsce oraz dla każdej gry nazwę, rozmiar, własne godziny, ostatnią grę i kopię zapisów. Żadnych folderów, a ten telefon nic z tego nie zapisuje. Gry odinstalowuje tylko Steam na PC.
+dy_title	Dziennik gry
+dy_look	Przelicz prawdziwe godziny
+dy_reading	Obliczanie prawdziwych godzin …
+dy_off	Dziennik jest wyłączony, nic nie jest zapisywane.
+dy_watch	W tym systemie Steam nie mówi, która gra działa, więc sesji nie da się zapisywać. Prawdziwe godziny biblioteki działają mimo to.
+dy_now	Teraz działa: %1$s, od %2$s (%3$s)
+dy_since	Dziennik prowadzony od %1$s.
+dy_empty	W tym czasie nic nie było grane osobiście.
+dy_sum	Grane osobiście: %1$s
+dy_days	dni z graniem: %1$s
+dy_most	najdłuższa sesja: %1$s
+dy_before	w poprzednim okresie: %1$s
+dy_library	Cała biblioteka: Steam podaje %1$s h, z tego %2$s h to idling, zostaje %3$s h naprawdę grane.
+dy_unknown	Idling sprzed %1$s nie jest znany i liczy się jako granie.
+dy_sessions	Sesje
+dy_longest	Najdłuższa
+dy_last	Ostatnio grane
+dy_own	Prawdziwe godziny łącznie
+dy_idled	W tym idling
+dy_steam	Godziny na Steam
+dy_played	Zagrane
+dy_period_today	Dziś
+dy_period_week	7 dni
+dy_period_month	30 dni
+dy_period_year	Rok
+dy_period_all	Wszystko
+dy_show_games	Gry
+dy_show_days	Dni
+dy_show_sessions	Sesje
+dy_show_library	Prawdziwe godziny biblioteki
+dy_phone	Twój PC wysyła, kiedy i jak długo grasz w którą grę, oraz godziny biblioteki. Ten telefon nic z tego nie zapisuje. Sesje można usunąć tylko na PC.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -232,6 +232,16 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Niets geschat:** Steam telt van 1 januari tot en met 14 december op al je apparaten, de app alleen wat hij op deze pc heeft gestart. Dat staat ook op de pagina. Geeft Steam geen cijfers, dan staat er waarom, en een knop opent de Replay op de pagina van Steam.
 - **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
 
+## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
+
+- **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.
+- **Je echte uren, vanaf de eerste dag:** de lijst “Echte uren van de bibliotheek” trekt het idlen dat dit programma kent af van Steams uren, per game en voor je hele bibliotheek.
+- **Vier lijsten en een grafiek:** games, dagen, sessies en echte uren, voor vandaag, 7 dagen, 30 dagen, een jaar of alles, naast dezelfde periode ervoor. Je kunt erin zoeken en ze opslaan als CSV-tabel.
+- **Jouw regels:** te korte sessies tellen niet, en sessies die zo lang zijn dat je de game vast vergat te sluiten ook niet; korte pauzes horen bij de sessie; een nacht spelen kan bij de avond ervoor horen; losse games blijven erbuiten. Je kunt sessies verwijderen, of oude vanzelf laten vergeten.
+- **Meldingen, als je wilt:** een herinnering aan een pauze, een seintje als je daglimiet is bereikt en elke week of maand een samenvatting. Ze staan uit tot je ze aanzet.
+- **Ook op Android en iPhone:** de pagina “Speeldagboek” in de bibliotheek toont dezelfde lijsten. De telefoon bewaart er niets van en kan niets verwijderen.
+- Je opent het met de knop “Speeldagboek” op de pagina “Statistieken”; de opties staan onder “Speeldagboek” in de instellingen. Sessies worden op Windows en Linux genoteerd zolang het programma draait. Op een Mac zegt Steam niet welke game draait, dus daar werken alleen de echte uren. Idlen van voor de notities van het programma is niet bekend en telt als gespeeld.
+
 ## 👥 Vergelijken met vrienden (3.1.2)
 Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken en elk gezamenlijk spel. De app ziet alleen wat Steam aan iedereen toont; gesloten profielen staan als privé in de lijst. Wat ze leest, blijft op deze pc.
 

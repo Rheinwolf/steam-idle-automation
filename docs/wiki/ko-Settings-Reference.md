@@ -667,6 +667,20 @@
 | `room_again` | 7 | 가득 찬 드라이브 공간 확보 – … 일 후 다시 알림 (0 = 한 번만) [0–365] (3.4.0) |
 | `room_desktop` | 켜짐 | 가득 찬 드라이브 공간 확보 – 이 PC에 메시지 표시 (3.4.0) |
 | `room_phone` | 켜짐 | 가득 찬 드라이브 공간 확보 – 휴대폰에 메시지 표시 (3.4.0) |
+| `diary_on` | 켜짐 | 플레이 일기 – 일기 쓰기 (3.4.1) |
+| `diary_min` | 3 | 플레이 일기 – 이보다 짧은 세션은 세지 않음(분) [0–120] (3.4.1) |
+| `diary_gap` | 10 | 플레이 일기 – …분 이하의 휴식은 같은 세션 [0–240]. 재시작이나 충돌을 위한 설정입니다. 휴식 자체는 세지 않습니다. (3.4.1) |
+| `diary_break` | 0 | 플레이 일기 – …분 후 휴식 알림(0 = 안 함) [0–1440] (3.4.1) |
+| `diary_limit` | 0 | 플레이 일기 – 하루에 …분 플레이하면 알림(0 = 안 함) [0–1440] (3.4.1) |
+| `diary_report` | `none` | 플레이 일기 – 요약 보내기: `none` = 안 함 / `week` = 매주 월요일 / `month` = 매월 1일 (3.4.1) |
+| `diary_max` | 24 | 플레이 일기 – 이보다 긴 세션은 세지 않음(시간) [0–168]. 누군가 게임 끄는 것을 잊은 경우입니다. 0 = 모든 세션을 셉니다. (3.4.1) |
+| `diary_day` | 0 | 플레이 일기 – 하루의 시작 시각(…시) [0–12]. 5로 하면 새벽 4시까지 논 밤은 전날 저녁에 속합니다. (3.4.1) |
+| `diary_never` | `[]` | 플레이 일기 – 일기에 쓰지 않을 게임. 쉼표로 구분한 AppID: 예를 들어 하루 종일 켜 두는 Steam 프로그램. (3.4.1) |
+| `diary_keep` | 0 | 플레이 일기 – …일 후 세션 잊기 [0–36500]. 0 = 영원히 보관. 잊은 것은 되돌릴 수 없습니다. (3.4.1) |
+| `diary_break_again` | 30 | 플레이 일기 – … 이후 …분마다 다시(0 = 한 번만) [0–1440] (3.4.1) |
+| `diary_hour` | 9 | 플레이 일기 – 요약은 …시 이후 [0–23] (3.4.1) |
+| `diary_desktop` | 켜짐 | 플레이 일기 – 이 PC에 메시지 표시 (3.4.1) |
+| `diary_phone` | 켜짐 | 플레이 일기 – 휴대폰에 메시지 표시 (3.4.1) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
@@ -865,6 +879,7 @@
 | `remote_shots` (3.3.8) | `all` | 스크린샷 수를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 게임 이름, 개수, 날짜, 크기만 전송됩니다. 제어할 수 있는 휴대폰은 새 사진을 복사하게 할 수도 있습니다. |
 | `remote_shot_pics` (3.3.8) | `off` | 스크린샷 미리보기를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 스크린샷에 채팅이나 이름이 보일 수 있어 직접 켤 때까지 꺼져 있습니다. 약 200픽셀 너비의 Steam 미리보기만 암호화된 연결로, 앱에서 게임을 열 때만 전송됩니다. 휴대폰은 저장하지 않습니다. |
 | `remote_room` (3.4.0) | `all` | 드라이브와 설치된 게임을 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 각 드라이브의 짧은 이름과 여유 공간, 게임별 이름, 크기, 직접 플레이한 시간, 마지막 플레이, 세이브 백업 시점을 받습니다. 폴더는 보내지 않습니다. 휴대폰에서는 아무것도 제거할 수 없습니다. |
+| `remote_diary` (3.4.1) | `all` | 플레이 일기를 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 어떤 게임을 언제 얼마나 플레이했는지와 라이브러리의 실제 시간을 받습니다. 휴대폰에서는 아무것도 바꾸거나 지울 수 없습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -908,7 +923,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

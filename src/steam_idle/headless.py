@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -44,6 +44,7 @@ from .save_guard_desk import GuardDesk
 from .steam_check_desk import CheckDesk
 from .shot_guard_desk import ShotDesk
 from .room_desk import RoomDesk
+from .diary_desk import DiaryDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -270,6 +271,11 @@ class Engine(BoomMixin, RankMixin):
             self, log=self.log, post=self.post, changed=lambda: self._emit("room", None), store=lambda ids: self._store(room_never=ids),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("room", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self._diary_games = play_detect.PlayDetector()
+        self.diary = DiaryDesk(
+            self, self._diary_playing, log=self.log, post=self.post, changed=lambda: self._emit("diary", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("diary", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.level = LevelDesk(
             lambda: self.settings, lambda: self.t, self.card_buy, log=self.log, post=self.post, changed=lambda: self._emit("level", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("level", *note),
@@ -329,6 +335,7 @@ class Engine(BoomMixin, RankMixin):
         self.save_guard.options_changed()
         self.shot_guard.options_changed()
         self.room.options_changed()
+        self.diary.options_changed()
         self.level.options_changed()
         self.steam_check.options_changed()
         self.power.options_changed()
@@ -507,6 +514,11 @@ class Engine(BoomMixin, RankMixin):
         self._guard_games.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
         return self._guard_games.foreign(self.slot_pool.active_appids())
 
+    def _diary_playing(self) -> set[int]:
+        """v3.4.1: the same for the diary. A game that shall not pause the idling is played all the same; the self-destruct mode plays nothing."""
+        found = self._diary_games.foreign(self.slot_pool.active_appids())
+        return set() if self.boom_phase else found
+
     # -- internet outage (v2.5.1) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
@@ -620,6 +632,7 @@ class Engine(BoomMixin, RankMixin):
         self.save_guard.close()
         self.shot_guard.close()
         self.room.stop()
+        self.diary.close()
         self.level.stop()
         self.steam_check.stop()
         for th in threads:
@@ -683,6 +696,7 @@ class Engine(BoomMixin, RankMixin):
         self.save_guard.tick(now)
         self.shot_guard.tick(now)
         self.room.tick(now)
+        self.diary.tick(now)
         self.power.tick(now)
         self.invisible.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
@@ -748,6 +762,7 @@ class Engine(BoomMixin, RankMixin):
         self.save_guard.other_account()
         self.shot_guard.other_account()
         self.room.other_account()
+        self.diary.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.log(self.t("acc_external", name=active))
@@ -1820,6 +1835,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.4.0, any thread: the drives and what could go, see ``remote_room``."""
         return remote_room.answer(self.room, ask)
 
+    def remote_diary(self, ask: dict[str, str]) -> dict:
+        """v3.4.1, any thread: what was really played, see ``remote_diary``."""
+        return remote_diary.answer(self.diary, ask)
+
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         """v3.3.7, any thread: the Steam check, see ``remote_steam_check``."""
         return remote_steam_check.answer(self.steam_check, ask, self.settings.language)
@@ -1957,7 +1976,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "room:room_look": lambda: self.room.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -2060,6 +2079,8 @@ class Engine(BoomMixin, RankMixin):
             return self.shot_guard.action(action)
         if action.startswith("room_"):          # v3.4.0
             return self.room.action(action, body)
+        if action.startswith("diary_"):         # v3.4.1
+            return self.diary.action(action)
         if action.startswith("level_"):         # v3.3.5
             return self.level.action(action, body)
         if action.startswith("check_"):         # v3.3.7

@@ -63,6 +63,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/steamcheck?lang=…` (3.3.7) | ✔ | does Steam still answer the PC as expected, and what needs each answer (see below) |
 | GET | `/api/v1/shots?show=…&q=…&offset=…&limit=…` (3.3.8) | ✔ | which game has how many screenshots and copies of them; with `game=…` those of one game (see below) |
 | GET | `/api/v1/room?show=…&drive=…&q=…&offset=…&limit=…` (3.4.0) | ✔ | how full the drives are and which installed games could go (see below) |
+| GET | `/api/v1/diary?show=…&period=…&q=…&offset=…&limit=…` (3.4.1) | ✔ | what was really played, without the idling (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -157,7 +158,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -278,6 +279,33 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/diary` (3.4.1)
+
+Announced as `diary` in `capabilities`. Only over an encrypted line and only while `me.diary` in the status is `true` (`remote_diary` = `all`, `control`, `admin` or `off`; `all` unless the person
+chose otherwise), else `403`. `show` = `games`, `days`, `sessions` or `library`, `period` = `today`, `week` (unless given), `month`, `year` or `all`, `q` searches the names. Hidden games are not in it.
+While `running` is `true`, or `loaded` and `failed` are both `false`, the PC still reads the library: ask again soon.
+
+```jsonc
+{"on": true,                 // the PC keeps the diary
+ "watch": true,              // false = this system does not say which game is running, so there are no sessions
+ "loaded": true, "running": false, "failed": false,   // the hours of the library
+ "now": 1798700100, "since": 1798000000,              // the diary began then, 0 = not yet
+ "idle_since": 1790000000,                            // idling from before that is not known and counts as played
+ "show": "games", "period": "week",
+ "playing": [{"appid": 1245620, "name": "ELDEN RING", "start": 1798697000}],
+ "sum": {"seconds": 27120, "sessions": 6, "days": 4, "longest": 9300,
+         "before": 19800},                            // the same time before, -1 = the diary does not reach that far back
+ "counts": {"games": 3, "days": 4, "sessions": 6, "library": 412},
+ "library": {"total": 1204000, "idled": 1098000},     // minutes
+ "total": 3, "offset": 0,
+ "items": [{"appid": 1245620, "name": "ELDEN RING", "seconds": 16200, "sessions": 3, "longest": 9300,
+            "end": 1798700100,                        // last played
+            "own": 5520}]}                            // real hours in all, in minutes, -1 = unknown
+```
+
+The lines of the other lists: `days` `{"day": "2026-12-29", "name": "ELDEN RING, Hades", "seconds": 9300}`, `sessions` `{"appid", "name", "start", "end", "seconds"}` (`seconds` is less than the
+time between them when there was a break), `library` `{"appid", "name", "total_min", "idled", "own"}` in minutes, `own` = `total_min` − `idled`. A day begins at the hour set on the PC (`diary_day`).
 
 ### `GET /api/v1/room` (3.4.0)
 
@@ -842,6 +870,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `shots_save` (3.3.8) | – | the PC copies the screenshots that have no copy yet into the folder chosen there; watch `running`. Refused while it is copying |
 | `room_look` (3.4.0) | – | the PC reads the drives and the installed games again; watch `running` |
 | `room_keep` (3.4.0) | `appid`, `on` | `on` = `true`: never suggest this game, `false`: do it again. A game can only be uninstalled at the PC |
+| `diary_look` (3.4.1) | – | the PC works out the real hours of the library again; watch `running`. Sessions can only be deleted at the PC |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1202,7 +1231,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

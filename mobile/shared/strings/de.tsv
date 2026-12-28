@@ -1459,6 +1459,37 @@ rm_on	Dein PC beobachtet seine Laufwerke.
 rm_off	Dein PC beobachtet seine Laufwerke nicht. Das lässt sich in seinen Einstellungen einschalten.
 rm_err_failed	Die Laufwerke ließen sich nicht lesen. Warum, steht im Protokoll am PC.
 rm_phone	Dein PC schickt die Namen seiner Laufwerke, den freien Platz und je Spiel Name, Größe, eigene Stunden, letztes Spielen und Spielstand-Backup. Keine Ordner, und dieses Handy speichert nichts davon. Deinstalliert wird nur am PC, und zwar von Steam.
+dy_title	Spieltagebuch
+dy_look	Echte Stunden neu ausrechnen
+dy_reading	Die echten Stunden werden ausgerechnet …
+dy_off	Das Tagebuch ist ausgeschaltet, es wird nichts mitgeschrieben.
+dy_watch	Auf diesem System verrät Steam nicht, welches Spiel läuft, deshalb lassen sich keine Sitzungen mitschreiben. Die echten Stunden der Bibliothek gehen trotzdem.
+dy_now	Läuft gerade: %1$s, seit %2$s Uhr (%3$s)
+dy_since	Das Tagebuch läuft seit %1$s.
+dy_empty	In dieser Zeit nichts selbst gespielt.
+dy_sum	Selbst gespielt: %1$s
+dy_days	Tage mit Spielen: %1$s
+dy_most	längste Sitzung: %1$s
+dy_before	im gleichen Zeitraum davor: %1$s
+dy_library	Deine ganze Bibliothek: Steam sagt %1$s h, davon sind %2$s h geidlet, übrig bleiben %3$s h wirklich gespielt.
+dy_unknown	Idlen vor dem %1$s ist nicht bekannt und zählt als gespielt.
+dy_sessions	Sitzungen
+dy_longest	Längste Sitzung
+dy_last	Zuletzt gespielt
+dy_own	Echte Stunden gesamt
+dy_idled	Davon geidlet
+dy_steam	Stunden bei Steam
+dy_played	Gespielt
+dy_period_today	Heute
+dy_period_week	7 Tage
+dy_period_month	30 Tage
+dy_period_year	Ein Jahr
+dy_period_all	Alles
+dy_show_games	Spiele
+dy_show_days	Tage
+dy_show_sessions	Sitzungen
+dy_show_library	Echte Stunden der Bibliothek
+dy_phone	Dein PC schickt, wann du welches Spiel wie lange gespielt hast, und die Stunden deiner Bibliothek. Dieses Handy speichert nichts davon. Löschen kannst du Sitzungen nur am PC.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Een dagboek van wat je echt hebt gespeeld (3.4.1)
+
+- **Ook op Android en iPhone:** de pagina “Speeldagboek” in de bibliotheek toont dezelfde lijsten. De telefoon bewaart er niets van en kan niets verwijderen.
+- De telefoon krijgt wanneer je welke game hoelang hebt gespeeld, en de echte uren van je bibliotheek. Vanaf de telefoon kan niets worden veranderd of verwijderd.
+
 ## Welke games weg kunnen als een schijf vol is (3.4.0)
 
 - **Ook op Android en iPhone:** de pagina “Ruimte maken” in de bibliotheek toont elke schijf en dezelfde lijst. Telefoons die de pc mogen bedienen, kunnen een game beschermen. Vanaf de telefoon kun je niets verwijderen.

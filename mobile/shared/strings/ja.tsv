@@ -1459,6 +1459,37 @@ rm_on	PC がドライブを見守っています。
 rm_off	PC はドライブを見守っていません。PC の設定でオンにできます。
 rm_err_failed	ドライブを読み込めませんでした。理由は PC のログにあります。
 rm_phone	PC から届くのは、ドライブの名前と空き容量、ゲームごとの名前・サイズ・自分のプレイ時間・最後のプレイ・セーブのバックアップです。フォルダーは送られず、このスマホにも保存されません。アンインストールは PC で Steam が行います。
+dy_title	プレイ日記
+dy_look	実際の時間を計算し直す
+dy_reading	実際の時間を計算しています …
+dy_off	日記はオフです。何も記録していません。
+dy_watch	このシステムでは、どのゲームが動いているかを Steam が教えないため、セッションを記録できません。ライブラリの実際の時間は使えます。
+dy_now	プレイ中：%1$s、%2$s から（%3$s）
+dy_since	日記の開始日：%1$s
+dy_empty	この期間に自分で遊んだゲームはありません。
+dy_sum	自分で遊んだ時間：%1$s
+dy_days	遊んだ日数：%1$s
+dy_most	最長セッション：%1$s
+dy_before	その前の同じ期間：%1$s
+dy_library	ライブラリ全体：Steam の表示は %1$s 時間、うち放置が %2$s 時間、実際に遊んだのは %3$s 時間です。
+dy_unknown	%1$s より前の放置は不明なため、プレイとして数えます。
+dy_sessions	回数
+dy_longest	最長
+dy_last	最後のプレイ
+dy_own	実際の合計時間
+dy_idled	うち放置
+dy_steam	Steam での時間
+dy_played	プレイ時間
+dy_period_today	今日
+dy_period_week	7 日間
+dy_period_month	30 日間
+dy_period_year	1 年
+dy_period_all	すべて
+dy_show_games	ゲーム
+dy_show_days	日
+dy_show_sessions	セッション
+dy_show_library	ライブラリの実際の時間
+dy_phone	PC から届くのは、どのゲームをいつどれだけ遊んだかと、ライブラリの時間です。このスマホには保存されません。セッションの削除は PC でのみできます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

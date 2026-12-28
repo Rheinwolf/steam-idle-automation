@@ -1459,6 +1459,37 @@ rm_on	PC가 드라이브를 지켜보고 있습니다.
 rm_off	PC가 드라이브를 지켜보지 않습니다. PC 설정에서 켤 수 있습니다.
 rm_err_failed	드라이브를 읽을 수 없습니다. 이유는 PC의 로그에 있습니다.
 rm_phone	PC는 드라이브 이름, 여유 공간, 게임별 이름, 크기, 직접 플레이한 시간, 마지막 플레이, 세이브 백업을 보냅니다. 폴더는 보내지 않으며 이 휴대폰은 저장하지 않습니다. 게임은 PC에서 Steam으로만 제거됩니다.
+dy_title	플레이 일기
+dy_look	실제 시간 다시 계산
+dy_reading	실제 시간을 계산하는 중 …
+dy_off	일기가 꺼져 있어 아무것도 기록하지 않습니다.
+dy_watch	이 시스템에서는 Steam이 어떤 게임이 실행 중인지 알려 주지 않아 세션을 기록할 수 없습니다. 라이브러리의 실제 시간은 그대로 볼 수 있습니다.
+dy_now	실행 중: %1$s, %2$s부터(%3$s)
+dy_since	일기 시작일: %1$s
+dy_empty	이 기간에 직접 플레이한 게임이 없습니다.
+dy_sum	직접 플레이: %1$s
+dy_days	플레이한 날: %1$s
+dy_most	가장 긴 세션: %1$s
+dy_before	이전 같은 기간: %1$s
+dy_library	전체 라이브러리: Steam은 %1$s시간, 그중 방치 %2$s시간, 실제 플레이는 %3$s시간입니다.
+dy_unknown	%1$s 이전의 방치는 알 수 없어 플레이로 셉니다.
+dy_sessions	세션
+dy_longest	가장 긴 세션
+dy_last	마지막 플레이
+dy_own	실제 총 시간
+dy_idled	그중 방치
+dy_steam	Steam 시간
+dy_played	플레이
+dy_period_today	오늘
+dy_period_week	7일
+dy_period_month	30일
+dy_period_year	1년
+dy_period_all	전체
+dy_show_games	게임
+dy_show_days	날짜
+dy_show_sessions	세션
+dy_show_library	라이브러리의 실제 시간
+dy_phone	PC는 어떤 게임을 언제 얼마나 플레이했는지와 라이브러리의 시간을 보냅니다. 이 휴대폰은 저장하지 않습니다. 세션은 PC에서만 삭제할 수 있습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

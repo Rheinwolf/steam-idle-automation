@@ -106,6 +106,7 @@ sealed interface Page {
     data object Shots : Page
     data class ShotsOf(val game: String, val name: String) : Page
     data object Room : Page
+    data object Diary : Page
     data object Level : Page
     data object SteamCheck : Page
     data class OneFriendAch(val who: AchPerson) : Page
@@ -247,6 +248,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Shots -> ShotsPage(m, pad, open)
                             is Page.ShotsOf -> ShotsOfPage(m, page.game, pad)
                             Page.Room -> RoomScreen(m, pad)
+                            Page.Diary -> DiaryScreen(m, pad)
                             Page.Level -> LevelScreen(m, pad, open)
                             Page.SteamCheck -> SteamCheckPage(m, pad)
                             is Page.OneFriendAch -> OneFriendAchPage(m, page.who, pad, open)
@@ -330,7 +332,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Party -> t("pty_window"); Page.Friends -> t("fc_title"); is Page.OneFriend -> page.who.name; Page.FriendAch -> t("fa_title"); Page.Paid -> t("pay_title"); Page.Wishes -> t("wp_title"); Page.Saves -> t("sv_title"); Page.Shots -> t("sh_title"); is Page.ShotsOf -> page.name; Page.Room -> t("rm_title"); Page.Level -> t("sl_title"); Page.SteamCheck -> t("ck_title"); is Page.OneFriendAch -> page.who.name; is Page.GameAch -> page.name; Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Buy -> t("buy_title"); is Page.BuyOne -> page.name; Page.Perfect -> t("pf_title"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
+                Page.Rank -> t("d_hours"); Page.Party -> t("pty_window"); Page.Friends -> t("fc_title"); is Page.OneFriend -> page.who.name; Page.FriendAch -> t("fa_title"); Page.Paid -> t("pay_title"); Page.Wishes -> t("wp_title"); Page.Saves -> t("sv_title"); Page.Shots -> t("sh_title"); is Page.ShotsOf -> page.name; Page.Room -> t("rm_title"); Page.Diary -> t("dy_title"); Page.Level -> t("sl_title"); Page.SteamCheck -> t("ck_title"); is Page.OneFriendAch -> page.who.name; is Page.GameAch -> page.name; Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Buy -> t("buy_title"); is Page.BuyOne -> page.name; Page.Perfect -> t("pf_title"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
                 Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); Page.Hidden -> t("hide_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")

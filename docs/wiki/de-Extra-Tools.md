@@ -232,6 +232,16 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Nichts geschätzt:** Steam zählt vom 1. Januar bis zum 14. Dezember auf allen deinen Geräten, die App nur, was sie auf diesem PC gestartet hat. Das steht auch auf dem Blatt. Liefert Steam keine Zahlen, steht dort der Grund, und ein Knopf öffnet den Replay auf der Seite von Steam.
 - **Ehrlicher Hinweis:** Das Auslesen ist mit echten öffentlichen Replays getestet. Ein privater Replay braucht deine Steam-Anmeldung oder deinen Web-API-Key; das ist bisher nur mit einem nachgebauten Steam getestet.
 
+## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
+
+- **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.
+- **Deine echten Stunden, ab dem ersten Tag:** Die Liste „Echte Stunden der Bibliothek“ zieht das Idlen, von dem dieses Programm weiß, von Steams Stunden ab, für jedes Spiel und für deine ganze Bibliothek.
+- **Vier Listen und ein Diagramm:** Spiele, Tage, Sitzungen und echte Stunden, für heute, 7 Tage, 30 Tage, ein Jahr oder alles, daneben der gleiche Zeitraum davor. Du kannst sie durchsuchen und als CSV-Tabelle speichern.
+- **Deine Regeln:** Zu kurze Sitzungen zählen nicht, und so lange, dass du wohl das Schließen vergessen hast, auch nicht; kurze Pausen gehören zur Sitzung; eine lange Nacht kann zum Abend davor gehören; einzelne Spiele bleiben draußen. Sitzungen lassen sich löschen, alte auf Wunsch von selbst vergessen.
+- **Meldungen, wenn du magst:** eine Erinnerung an die Pause, ein Hinweis, wenn deine Grenze für den Tag erreicht ist, und eine Zusammenfassung jede Woche oder jeden Monat. Sie sind aus, bis du sie einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Spieltagebuch“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon und kann nichts löschen.
+- Du öffnest es mit dem Knopf „Spieltagebuch“ auf der Seite „Statistik“; die Optionen stehen in den Einstellungen unter „Spieltagebuch“. Sitzungen werden unter Windows und Linux mitgeschrieben, solange das Programm läuft. Am Mac verrät Steam nicht, welches Spiel läuft, dort gehen nur die echten Stunden. Idlen aus der Zeit, bevor das Programm mitschrieb, ist nicht bekannt und zählt als gespielt.
+
 ## 👥 Mit Freunden vergleichen (3.1.2)
 Deine Spielzeit neben der deiner Steam-Freunde: alle Stunden, die letzten zwei Wochen und jedes gemeinsame Spiel. Die App sieht nur, was Steam allen zeigt; geschlossene Profile stehen als privat in der Liste. Was sie liest, bleibt auf diesem PC.
 

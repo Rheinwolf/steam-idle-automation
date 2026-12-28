@@ -1459,6 +1459,37 @@ rm_on	Your PC watches its drives.
 rm_off	Your PC does not watch its drives. You can turn that on in its settings.
 rm_err_failed	The drives could not be read. The log on the PC says why.
 rm_phone	Your PC sends the names of its drives, the free space, and the name, size, own hours, last play and savegame backup of each game. No folders, and this phone stores none of it. Games are only uninstalled at the PC, by Steam.
+dy_title	Play diary
+dy_look	Work out the real hours anew
+dy_reading	Working out the real hours …
+dy_off	The diary is switched off, nothing is being noted.
+dy_watch	On this system Steam does not say which game is running, so no sessions can be noted. The real hours of the library work all the same.
+dy_now	Running now: %1$s, since %2$s (%3$s)
+dy_since	The diary began on %1$s.
+dy_empty	Nothing played yourself in this time.
+dy_sum	Played yourself: %1$s
+dy_days	days with playing: %1$s
+dy_most	longest session: %1$s
+dy_before	the same time before: %1$s
+dy_library	Your whole library: Steam says %1$s h, %2$s h of that were idled, %3$s h are left as really played.
+dy_unknown	Idling before %1$s is not known and counts as played.
+dy_sessions	Sessions
+dy_longest	Longest session
+dy_last	Last played
+dy_own	Real hours in all
+dy_idled	Of that idled
+dy_steam	Hours at Steam
+dy_played	Played
+dy_period_today	Today
+dy_period_week	7 days
+dy_period_month	30 days
+dy_period_year	One year
+dy_period_all	Everything
+dy_show_games	Games
+dy_show_days	Days
+dy_show_sessions	Sessions
+dy_show_library	Real hours of the library
+dy_phone	Your PC sends when you played which game and for how long, and the hours of your library. This phone saves none of it. Sessions can only be deleted on the PC.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

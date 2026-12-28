@@ -232,6 +232,16 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Nada estimado:** Steam cuenta del 1 de enero al 14 de diciembre en todos tus dispositivos, la app solo lo que inició en este PC. La página lo indica. Si Steam no da números, explica por qué, y un botón abre el Replay en la página de Steam.
 - **Nota sincera:** la lectura se probó con Replays públicos reales. Un Replay privado necesita tu sesión de Steam o tu clave Web API; eso solo se ha probado con un Steam simulado.
 
+## 📔 Un diario de lo que jugaste de verdad (3.4.1)
+
+- **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.
+- **Tus horas reales, desde el primer día:** la lista «Horas reales de la biblioteca» resta de las horas de Steam el idle que este programa conoce, en cada juego y en toda tu biblioteca.
+- **Cuatro listas y un gráfico:** juegos, días, sesiones y horas reales, de hoy, 7 días, 30 días, un año o todo, junto al mismo periodo anterior. Puedes buscar en ellas y guardarlas como tabla CSV.
+- **Tus reglas:** no cuentan las sesiones demasiado cortas ni las tan largas que seguramente olvidaste cerrar el juego; las pausas cortas son parte de la sesión; una noche de juego puede pertenecer al día anterior; puedes dejar juegos fuera. Puedes borrar sesiones o hacer que las antiguas se olviden.
+- **Avisos, si quieres:** un recordatorio de descanso, un aviso al llegar a tu límite del día y un resumen cada semana o cada mes. Están desactivados hasta que los actives.
+- **También en Android y iPhone:** la página «Diario de juego» de la biblioteca muestra las mismas listas. El móvil no guarda nada y no puede borrar nada.
+- Se abre con el botón «Diario de juego» de la página «Estadísticas»; las opciones están en los ajustes, en «Diario de juego». Las sesiones se anotan en Windows y Linux mientras el programa está abierto. En Mac Steam no dice qué juego está en marcha, así que allí solo funcionan las horas reales. El idle anterior a las notas del programa no se conoce y cuenta como jugado.
+
 ## 👥 Comparar con amigos (3.1.2)
 Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos últimas semanas y cada juego en común. La aplicación solo ve lo que Steam muestra a todos; los perfiles cerrados aparecen como privados. Lo que lee se queda en este PC.
 

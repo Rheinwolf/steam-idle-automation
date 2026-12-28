@@ -15,6 +15,8 @@ import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
+import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
+import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -179,6 +181,21 @@ class DemoTest {
         own.answer("POST", "action", body = keep(first, false)); assertEquals(p.items, page().items)
         assertThrows(Refused::class.java) { runBlocking { own.answer("POST", "action", body = keep(5, true)) } }
         own.answer("POST", "action", body = JSONObject("""{"action":"room_look"}""")); assertTrue(page().busy)
+    }
+
+    /** v3.4.1: invented sessions; every list adds up to the same. */
+    @Test fun theDiaryOfTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.diary); assertTrue(api.ping().has("diary") && api.ping().can("diary_look")); assertEquals(1, api.diary(DiaryAsk()).playing.size)
+        suspend fun page(ask: DiaryAsk = DiaryAsk()) = DiaryPage(own.answer("GET", "diary", ask.query(0, 200)))
+        for (period in DiaryAsk.PERIODS) for (show in DiaryAsk.SHOWS) {
+            val p = page(DiaryAsk(show, period)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.map { it.id }.distinct().size)
+            if (show != DiaryAsk.LIBRARY) assertTrue(p.items.sumOf { it.seconds } - p.seconds in 0..2) // one game still runs
+        }
+        assertTrue(page().before > 0); assertEquals(-1L, page(DiaryAsk(period = DiaryAsk.YEAR)).before); assertTrue(page(DiaryAsk(period = DiaryAsk.MONTH)).seconds > page().seconds)
+        val library = page(DiaryAsk(DiaryAsk.LIBRARY)); assertEquals(library.libraryTotal - library.libraryIdled, library.items.sumOf { it.own }); assertTrue(library.items.all { it.own in 0..it.total })
+        assertEquals(listOf("Goat Accountant"), page(DiaryAsk(DiaryAsk.LIBRARY, words = "GOAT")).items.map { it.name })
+        assertFalse(page().busy); own.answer("POST", "action", body = JSONObject("""{"action":"diary_look"}""")); assertTrue(page().busy)
     }
 
     /** v3.3.8: invented screenshots with drawn pictures; copying them leaves none open. */

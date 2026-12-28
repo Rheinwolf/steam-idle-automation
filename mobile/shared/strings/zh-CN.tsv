@@ -1459,6 +1459,37 @@ rm_on	电脑正在监视它的硬盘。
 rm_off	电脑没有监视它的硬盘。可以在电脑的设置中打开。
 rm_err_failed	无法读取硬盘。原因见电脑上的日志。
 rm_phone	电脑会发来硬盘名称、剩余空间，以及每个游戏的名称、大小、自己的小时数、上次游玩和存档备份。不含文件夹，这部手机也不会保存。游戏只能在电脑上由 Steam 卸载。
+dy_title	游戏日记
+dy_look	重新计算真实时长
+dy_reading	正在计算真实时长……
+dy_off	日记已关闭，不会记录任何内容。
+dy_watch	在此系统上，Steam 不会说明正在运行哪个游戏，因此无法记录每次游玩。游戏库的真实时长仍然可用。
+dy_now	正在运行：%1$s，从 %2$s 开始（%3$s）
+dy_since	日记始于 %1$s。
+dy_empty	这段时间没有亲自玩过游戏。
+dy_sum	亲自游玩：%1$s
+dy_days	游玩天数：%1$s
+dy_most	最长一次：%1$s
+dy_before	上一个同样长的时段：%1$s
+dy_library	整个游戏库：Steam 显示 %1$s 小时，其中挂机 %2$s 小时，真正游玩的剩 %3$s 小时。
+dy_unknown	%1$s 之前的挂机未知，按游玩计算。
+dy_sessions	次数
+dy_longest	最长一次
+dy_last	上次游玩
+dy_own	真实总时长
+dy_idled	其中挂机
+dy_steam	Steam 时长
+dy_played	游玩时长
+dy_period_today	今天
+dy_period_week	7 天
+dy_period_month	30 天
+dy_period_year	一年
+dy_period_all	全部
+dy_show_games	游戏
+dy_show_days	日期
+dy_show_sessions	每次游玩
+dy_show_library	游戏库的真实时长
+dy_phone	电脑会发来你何时玩了哪个游戏、玩了多久，以及游戏库的时长。这部手机不会保存。记录只能在电脑上删除。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Un diario di ciò che hai giocato davvero (3.4.1)
+
+- **Anche su Android e iPhone:** la pagina «Diario di gioco» nella libreria mostra gli stessi elenchi. Il telefono non ne conserva nulla e non può eliminare niente.
+- Il telefono riceve quando e quanto hai giocato a ogni gioco, e le ore reali della tua libreria. Dal telefono non si può cambiare né eliminare nulla.
+
 ## Quali giochi possono andarsene quando un disco è pieno (3.4.0)
 
 - **Anche su Android e iPhone:** la pagina «Fare spazio» nella libreria mostra ogni disco e lo stesso elenco. I telefoni che possono comandare il PC possono proteggere un gioco. Dal telefono non si può disinstallare nulla.

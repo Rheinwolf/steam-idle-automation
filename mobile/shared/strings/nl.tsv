@@ -1459,6 +1459,37 @@ rm_on	Je pc houdt zijn schijven in de gaten.
 rm_off	Je pc houdt zijn schijven niet in de gaten. Je kunt dat in zijn instellingen aanzetten.
 rm_err_failed	De schijven konden niet worden gelezen. Het logboek op de pc zegt waarom.
 rm_phone	Je pc stuurt de namen van zijn schijven, de vrije ruimte en per game naam, grootte, eigen uren, laatste keer spelen en savegame-back-up. Geen mappen, en deze telefoon slaat er niets van op. Games worden alleen op de pc verwijderd, door Steam.
+dy_title	Speeldagboek
+dy_look	Echte uren opnieuw berekenen
+dy_reading	De echte uren worden berekend …
+dy_off	Het dagboek staat uit, er wordt niets genoteerd.
+dy_watch	Op dit systeem zegt Steam niet welke game draait, dus er kunnen geen sessies worden genoteerd. De echte uren van de bibliotheek werken wel.
+dy_now	Draait nu: %1$s, sinds %2$s (%3$s)
+dy_since	Het dagboek loopt sinds %1$s.
+dy_empty	In deze tijd niets zelf gespeeld.
+dy_sum	Zelf gespeeld: %1$s
+dy_days	dagen met spelen: %1$s
+dy_most	langste sessie: %1$s
+dy_before	in de periode ervoor: %1$s
+dy_library	Je hele bibliotheek: Steam zegt %1$s u, daarvan zijn %2$s u geïdled, blijft %3$s u echt gespeeld.
+dy_unknown	Idlen van vóór %1$s is niet bekend en telt als gespeeld.
+dy_sessions	Sessies
+dy_longest	Langste sessie
+dy_last	Laatst gespeeld
+dy_own	Echte uren totaal
+dy_idled	Waarvan geïdled
+dy_steam	Uren bij Steam
+dy_played	Gespeeld
+dy_period_today	Vandaag
+dy_period_week	7 dagen
+dy_period_month	30 dagen
+dy_period_year	Eén jaar
+dy_period_all	Alles
+dy_show_games	Games
+dy_show_days	Dagen
+dy_show_sessions	Sessies
+dy_show_library	Echte uren van de bibliotheek
+dy_phone	Je pc stuurt wanneer je welke game hoelang hebt gespeeld, en de uren van je bibliotheek. Deze telefoon slaat er niets van op. Sessies verwijderen kan alleen op de pc.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

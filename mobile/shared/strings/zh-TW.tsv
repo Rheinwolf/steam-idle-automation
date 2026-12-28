@@ -1459,6 +1459,37 @@ rm_on	電腦正在監看它的硬碟。
 rm_off	電腦沒有監看它的硬碟。可以在電腦的設定中開啟。
 rm_err_failed	無法讀取硬碟。原因見電腦上的記錄。
 rm_phone	電腦會傳來硬碟名稱、剩餘空間，以及每款遊戲的名稱、大小、自己的小時數、上次遊玩和存檔備份。不含資料夾，這支手機也不會儲存。遊戲只能在電腦上由 Steam 解除安裝。
+dy_title	遊戲日記
+dy_look	重新計算真實時數
+dy_reading	正在計算真實時數……
+dy_off	日記已關閉，不會記錄任何內容。
+dy_watch	在此系統上，Steam 不會說明正在執行哪款遊戲，因此無法記錄每次遊玩。遊戲庫的真實時數仍然可用。
+dy_now	正在執行：%1$s，從 %2$s 開始（%3$s）
+dy_since	日記始於 %1$s。
+dy_empty	這段時間沒有親自玩過遊戲。
+dy_sum	親自遊玩：%1$s
+dy_days	遊玩天數：%1$s
+dy_most	最長一次：%1$s
+dy_before	上一個同樣長的時段：%1$s
+dy_library	整個遊戲庫：Steam 顯示 %1$s 小時，其中掛機 %2$s 小時，真正遊玩的剩 %3$s 小時。
+dy_unknown	%1$s 之前的掛機未知，按遊玩計算。
+dy_sessions	次數
+dy_longest	最長一次
+dy_last	上次遊玩
+dy_own	真實總時數
+dy_idled	其中掛機
+dy_steam	Steam 時數
+dy_played	遊玩時數
+dy_period_today	今天
+dy_period_week	7 天
+dy_period_month	30 天
+dy_period_year	一年
+dy_period_all	全部
+dy_show_games	遊戲
+dy_show_days	日期
+dy_show_sessions	每次遊玩
+dy_show_library	遊戲庫的真實時數
+dy_phone	電腦會傳來你何時玩了哪款遊戲、玩了多久，以及遊戲庫的時數。這支手機不會儲存。記錄只能在電腦上刪除。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）
