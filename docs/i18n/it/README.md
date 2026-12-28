@@ -510,6 +510,7 @@ steam-idle serve playtime
 | 3.1.6 | Un pulsante Salva invece di cambiare tutto subito | ✅ |
 | 3.1.7 | Il tempo di gioco si compone di blocchi, sulla sua pagina | ✅ |
 | 3.1.8 | Segnalazioni di sicurezza controllate e falle chiuse | ✅ |
+| 3.1.9 | Correzioni per i piani del tempo di gioco e le app mobili | ✅ |
 
 ## Comunità
 

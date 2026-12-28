@@ -500,7 +500,7 @@ nav.tabs button.on .ico { filter: none; }
     li.appendChild(meta);
     if (list === 'playtime' && (g.state === 'running' || g.state === 'queued' || g.state === 'done')) {
       var btn = el('button', null, g.state === 'running' ? t('stopOne') : t('idleOne'));
-      btn.addEventListener('click', function () { act('game_toggle', { appid: g.appid }); });
+      btn.addEventListener('click', function () { act('game_toggle', { appid: g.appid, want: g.state === 'running' ? 'stop' : 'start' }); });
       li.appendChild(btn);
     }
     return li;

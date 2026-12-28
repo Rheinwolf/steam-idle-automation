@@ -205,7 +205,7 @@ private struct GameRows: View {
     var body: some View {
         LazyVStack(spacing: 8) {
             ForEach(games) { g in
-                GameRow(game: g, onTap: toggle && model.can("game_toggle") ? { Task { await model.action("game_toggle", ["appid": g.appid]) } } : nil)
+                GameRow(game: g, onTap: toggle && model.can("game_toggle") ? { want in Task { await model.toggle(g.appid, want) } } : nil)
             }
         }
     }

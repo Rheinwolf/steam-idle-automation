@@ -243,6 +243,18 @@ OLD_KEYS = frozenset({"playlist_active", "playlist_paid", "playlist_split", "tar
                       *BEAT, *pl.TOUCH_DEFAULTS})
 
 
+def _new_hours(settings: Any, block: Mapping[str, Any], keys: Iterable[str]) -> dict[str, Any]:
+    """One of the two hour keys was set. The other one, and the kind of target, are what the block says: the old keys beside it
+    are left over from before the plan."""
+    goal = block["goal"]
+    target = float(settings.skip_above_hours or 0) if "skip_above_hours" in keys else block["hours"] if goal == GOAL_HOURS else 0.0
+    once = float(settings.hours_per_game or 0) if "hours_per_game" in keys else \
+        block["cap"] if goal == GOAL_HOURS else block["hours"] if goal == GOAL_EACH else 0.0
+    if target > 0:
+        return {"goal": GOAL_HOURS, "hours": target, "cap": once}
+    return {"goal": GOAL_EACH, "hours": once, "cap": 0.0} if once > 0 else {"goal": GOAL_ENDLESS}
+
+
 def follow(settings: Any, keys: Iterable[str], name: Callable[[str], str] = lambda _ident: "") -> bool:
     """Somebody set one of the old keys (command line, an older phone app): the plan does what they wanted.
     ``True`` = ``plans`` or ``plan_active`` is another one now."""
@@ -264,10 +276,13 @@ def follow(settings: Any, keys: Iterable[str], name: Callable[[str], str] = lamb
     for block in plan["blocks"]:
         new, goal = dict(block), block["goal"]
         usual = goal not in (GOAL_TOUCH, GOAL_LIST, GOAL_RANDOM)
-        if usual and ("target_mode" in keys or keys & set(_HOUR_KEYS) and goal in (GOAL_HOURS, GOAL_EACH, GOAL_ENDLESS)):
+        if usual and "target_mode" in keys:
             new.update(old)
+        elif goal in (GOAL_HOURS, GOAL_EACH, GOAL_ENDLESS) and keys & set(_HOUR_KEYS):
+            new.update(_new_hours(settings, block, keys))
         elif goal in (GOAL_COMBO, GOAL_BEAT) and keys & set(_HOUR_KEYS):
-            new.update({k: old[k] for k in ("hours", "cap") if k in old})
+            new.update({mine: old[mine] for mine, theirs in (("hours", "skip_above_hours"), ("cap", "hours_per_game"))
+                        if theirs in keys and mine in old})
         if goal in PRICED:
             new.update({k: getattr(settings, k) for k in _PRICE_KEYS if k in keys})
         if goal == GOAL_BEAT:
@@ -448,6 +463,7 @@ def template(word: str, plans: Iterable[Mapping[str, Any]], name: str, like: Opt
 # -- what a run did, and what is known about the games ------------------------------------------------------
 _kept: Optional[tuple[tuple, tuple, "Compiled"]] = None         # the last answer of compiled()
 _passed: set[tuple[str, int]] = set()                           # (block, AppID) this run is through with
+_aims: dict[str, tuple] = {}                                    # block -> what "through with" meant when it was worked out last
 _kinds: dict[int, tuple[str, str]] = {}                         # AppID -> (kind, name in small letters), for the filters
 _targets: dict[tuple, Mapping[int, Optional[float]]] = {}       # what the prices or playthrough times say, see _target_key()
 _grouped: Optional[tuple[str, str]] = None                      # the options playlists._groups was made with
@@ -463,6 +479,7 @@ def _touched() -> None:
 def begin() -> None:
     """A run begins: nothing is behind it yet."""
     _passed.clear()
+    _aims.clear()
     _touched()
 
 
@@ -490,8 +507,11 @@ def restart(appid: int) -> None:
 
 
 def roll_again() -> None:
-    """New random hours for every game, from now on."""
+    """New random hours for every game, from now on. Who was through with the old ones is not through with the new ones."""
     dice.dice().again()
+    if _kept is not None:
+        rolled = {s.id for s in _kept[2].stages if s.goal == GOAL_RANDOM}
+        _passed.difference_update([key for key in tuple(_passed) if key[0] in rolled])
     _touched()
 
 
@@ -514,6 +534,7 @@ def forget() -> None:
     """For tests and another account."""
     global _grouped
     _passed.clear()
+    _aims.clear()
     _kinds.clear()
     _targets.clear()
     _grouped = None
@@ -536,33 +557,43 @@ def _target_key(block: Mapping[str, Any]) -> Optional[tuple]:
     return None
 
 
-def _needs(plan: Mapping[str, Any]) -> tuple[bool, set[str], bool]:
-    """(sides of the games?, price sources, playthrough times?) this plan has to know."""
-    return (any(b["games"] in (PAID, FREE) for b in plan["blocks"]),
-            {b["price_source"] for b in plan["blocks"] if b["goal"] in PRICED}, any(b["goal"] == GOAL_BEAT for b in plan["blocks"]))
+def _worked_out(block: Mapping[str, Any], settings: Any) -> Mapping[str, Any]:
+    """The block with the target it really has: "what the playlist says" may be the price per hour or the playthrough time."""
+    if block["goal"] != GOAL_LIST:
+        return block
+    chosen = pl.find(getattr(settings, "playlists", ()) or (), block["games"][len(LIST):])
+    return {**block, **_list_goal(chosen or pl.DEFAULTS, {**block, **_old_goal(settings)})}
+
+
+def _worked_blocks(settings: Any) -> list[Mapping[str, Any]]:
+    plan = active(settings)
+    return [_worked_out(b, settings) for b in plan["blocks"]] if plan is not None else []
+
+
+def _needs(blocks: Iterable[Mapping[str, Any]]) -> tuple[bool, set[str], bool]:
+    """(sides of the games?, price sources, playthrough times?) these blocks have to know."""
+    blocks = list(blocks)
+    return (any(b["games"] in (PAID, FREE) for b in blocks),
+            {b["price_source"] for b in blocks if b["goal"] in PRICED}, any(b["goal"] == GOAL_BEAT for b in blocks))
 
 
 def needs_prices(settings: Any) -> bool:
     """Something has to be asked before this plan can say what a game needs."""
-    plan = active(settings)
-    return plan is not None and any(map(bool, _needs(plan)))
+    return any(map(bool, _needs(_worked_blocks(settings))))
 
 
 def uses_beat(settings: Any) -> bool:
     """Do playthrough times decide how long games run?"""
-    plan = active(settings)
-    return _needs(plan)[2] if plan is not None else beat_times.is_beat(settings.target_mode)
+    return _needs(_worked_blocks(settings))[2] if active(settings) is not None else beat_times.is_beat(settings.target_mode)
 
 
 def price_sources(settings: Any) -> list[str]:
-    plan = active(settings)
-    return (sorted(_needs(plan)[1]) or [price_target.SOURCE_REGULAR]) if plan is not None else [settings.price_source]
+    return (sorted(_needs(_worked_blocks(settings))[1]) or [price_target.SOURCE_REGULAR]) if active(settings) is not None else [settings.price_source]
 
 
 def price_options(settings: Any) -> tuple[str, float, float]:
     """(source, price per hour, most hours) for pages that show prices: those of the first block that goes by prices."""
-    plan = active(settings)
-    block = next((b for b in plan["blocks"] if b["goal"] in PRICED), None) if plan is not None else None
+    block = next((b for b in _worked_blocks(settings) if b["goal"] in PRICED), None)
     source, goal, most = (block[k] for k in ("price_source", "price_goal", "price_max_hours")) if block is not None \
         else (settings.price_source, settings.price_goal, settings.price_max_hours)
     return price_target.normalize_source(source), goal, most
@@ -573,9 +604,10 @@ def waits(settings: Any) -> bool:
     plan = active(settings)
     if plan is None:
         return False
-    if _needs(plan)[0] and (pl.groups() is None or _grouped != (plan["unknown"], plan["family"])):
+    blocks = _worked_blocks(settings)
+    if _needs(blocks)[0] and (pl.groups() is None or _grouped != (plan["unknown"], plan["family"])):
         return True
-    return any(key not in _targets for key in map(_target_key, plan["blocks"]) if key is not None)
+    return any(key not in _targets for key in map(_target_key, blocks) if key is not None)
 
 
 def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping[int, Any]], own: Callable[[], Mapping[int, float]],
@@ -585,7 +617,8 @@ def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping
     plan, games = active(settings), list(games)
     if plan is None:
         return lambda: None
-    sides, sources, beat = _needs(plan)
+    blocks = _worked_blocks(settings)
+    sides, sources, beat = _needs(blocks)
     found: dict[tuple, Mapping[int, Optional[float]]] = {}
     groups: Optional[dict[int, str]] = None
     ids = [g.appid for g in games if g.kind not in ("free", "family")]
@@ -593,7 +626,7 @@ def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping
     store: Mapping[int, Any] = {}
     for source in sorted(sources) or ([price_target.SOURCE_REGULAR] if sides else []):
         store = prices(source)
-        for block in plan["blocks"]:
+        for block in blocks:
             if block["goal"] in PRICED and block["price_source"] == source:
                 found[_target_key(block)] = price_target.compute_targets(ids, store, mine, source, block["price_goal"],
                                                                          block["price_max_hours"])
@@ -601,7 +634,7 @@ def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping
         groups = pl.group_all(games, store, mine, plan)
     if beat:
         known, by_hand = times()
-        for block in plan["blocks"]:
+        for block in blocks:
             if block["goal"] == GOAL_BEAT:
                 found[_target_key(block)] = beat_times.compute_targets([g.appid for g in games], known, by_hand, block)
 
@@ -620,13 +653,13 @@ def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping
 class Stage:
     """One block, worked out."""
     __slots__ = ("id", "index", "games", "share", "goal", "hours", "cap", "low", "high", "targets", "missing", "extra", "order", "ranks",
-                 "parallel", "wait", "remember", "block")
+                 "parallel", "wait", "remember", "block", "key")
 
     def __init__(self, index: int, block: Mapping[str, Any], base: Any, excluded: frozenset[int]) -> None:
         self.block, self.index, self.id, self.games, self.share = block, index, block["id"], None, block["share"]
         self.wait, self.parallel, self.order, self.ranks = index > 0 and block["wait"], block["parallel"], block["order"], None
-        self.remember, self.extra, self.targets, self.missing = block["remember"], None, None, 0.0
-        values: Mapping[str, Any] = block
+        self.remember, self.extra, self.targets, self.missing, self.key = block["remember"], None, None, 0.0, None
+        values = _worked_out(block, base)
         if block["games"].startswith(LIST):
             chosen = pl.find(getattr(base, "playlists", ()) or (), block["games"][len(LIST):])
             games = chosen["games"] if chosen is not None else ()
@@ -634,16 +667,21 @@ class Stage:
             if block["order"] == ORDER_LIST:
                 self.ranks = {appid: i for i, appid in enumerate(games)}
             if block["goal"] == GOAL_LIST:
-                values = {**block, **_list_goal(chosen or pl.DEFAULTS, {**block, **_old_goal(base)})}
                 self.remember = values.get("remember", True)
         self.goal, self.hours, self.low, self.high = values["goal"], float(values["hours"]), *sorted((values["low"], values["high"]))
         self.cap = float(values["cap"]) if self.goal not in (GOAL_EACH, GOAL_TOUCH, GOAL_ENDLESS) else 0.0
         if self.goal == GOAL_TOUCH:
             self.hours, self.extra = values["minutes"] / 60, values["extra_minutes"] / 60
         elif self.goal in PRICED or self.goal == GOAL_BEAT:
-            self.targets = _targets.get(_target_key(values))
+            self.key = _target_key(values)
+            self.targets = _targets.get(self.key)
             if self.goal == GOAL_COMBO or self.goal == GOAL_BEAT and values["beat_missing"] == "fixed":
                 self.missing = self.hours
+
+    def aim(self, plan: str) -> tuple:
+        """What a game has to do to be through with this block. ``plan`` = its id: every plan has a "b1"."""
+        values = {GOAL_RANDOM: (self.low, self.high), GOAL_ENDLESS: ()}.get(self.goal, (self.hours,))
+        return (plan, self.goal, *values, self.key, self.missing)
 
     def target(self, appid: int) -> Optional[float]:
         """Hours the game should have, 0 = there is no such number for it, None = nobody knows yet."""
@@ -661,6 +699,8 @@ class Compiled:
 
     def __init__(self, base: Any, plan: Mapping[str, Any]) -> None:
         self.plan, self.done = plan, _done
+        # "as in the settings" of a playlist: only then the keys of before count, see compiled()
+        self.old = _old_goal(base) if any(b["goal"] == GOAL_LIST for b in plan["blocks"]) else None
         excluded = frozenset(getattr(base, "excluded", ()) or ())
         self.excluded = excluded
         self.stages = [Stage(i, b, base, excluded) for i, b in enumerate(plan["blocks"])]
@@ -855,6 +895,17 @@ class Compiled:
         return self.stages[index].parallel if 0 <= index < len(self.stages) else 0
 
 
+def _still_passed(found: Compiled) -> None:
+    """The plan was changed while a run is on: a block with another target is not behind anybody any more. A block that only
+    moved, or has other games, stays behind those who are through with it."""
+    aims = {s.id: s.aim(str(found.plan["id"])) for s in found.stages}
+    other = {ident for ident, aim in _aims.items() if aims.get(ident) != aim}
+    if other:
+        _passed.difference_update([key for key in tuple(_passed) if key[0] in other])
+    _aims.clear()
+    _aims.update(aims)
+
+
 def compiled(base: Any) -> Optional[Compiled]:
     """The active plan of these settings, looked up. Kept until one of the things it depends on is another one."""
     global _kept
@@ -865,12 +916,14 @@ def compiled(base: Any) -> Optional[Compiled]:
     values = (ident, len(base.excluded), base.max_parallel, base.name_filter, base.include_games, base.include_free, base.include_apps,
               base.include_extra, base.include_family, len(_done), base.target_mode, base.skip_above_hours, base.hours_per_game, _change)
     kept = _kept
-    if kept is not None and kept[1] == values and all(a is b for a, b in zip(kept[0], objects)):
+    if kept is not None and kept[1] == values and all(a is b for a, b in zip(kept[0], objects)) \
+            and (kept[2].old is None or kept[2].old == _old_goal(base)):
         return kept[2]
     plan = active(base)
     if plan is None:
         return None
     found = Compiled(base, plan)
+    _still_passed(found)
     _kept = (objects, values, found)
     return found
 

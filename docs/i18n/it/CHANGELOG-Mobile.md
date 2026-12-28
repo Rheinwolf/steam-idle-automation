@@ -4,6 +4,15 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.1.9] – 2026-12-29
+
+### Corretto – Un tocco non ferma più la cosa sbagliata
+- **«Chiedi prima di fermare» vale anche per un singolo gioco:** la domanda mancava nell'elenco e nella pagina di un gioco.
+- **Avvia resta avvia:** se il telefono mostrava ancora uno stato vecchio, un tocco su Avvia poteva fermare un gioco in corso. Ora il pulsante fa solo ciò che dice, anche nella pagina di controllo del browser.
+- **iPhone:** se il microfono per i comandi vocali non può partire, la musica delle altre app torna subito.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Nessuna modifica propria. Questa versione cambia solo l'app desktop.

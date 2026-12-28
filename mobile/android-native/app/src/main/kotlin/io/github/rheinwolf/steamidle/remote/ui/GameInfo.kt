@@ -87,7 +87,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
             Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                 val h = ButtonDefaults.MediumContainerHeight
                 if (m.can("game_toggle")) Button(
-                    { m.act("game_toggle", mapOf("appid" to page.appid)) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h),
+                    asking(row.running, page.name) { m.toggle(page.appid, it) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h),
                     colors = if (row.running) ButtonDefaults.buttonColors(c.error, c.onError) else ButtonDefaults.buttonColors(),
                 ) {
                     Sym(if (row.running) R.drawable.ic_stop else R.drawable.ic_play_arrow)

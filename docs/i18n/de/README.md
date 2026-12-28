@@ -514,6 +514,7 @@ steam-idle serve playtime
 | 3.1.6 | Ein Speichern-Knopf, statt alles sofort zu ändern | ✅ |
 | 3.1.7 | Spielzeit aus Bausteinen, auf ihrer eigenen Seite | ✅ |
 | 3.1.8 | Sicherheitsmeldungen geprüft und Lücken geschlossen | ✅ |
+| 3.1.9 | Korrekturen für Spielzeit-Pläne und Handy-Apps | ✅ |
 
 ## Community
 

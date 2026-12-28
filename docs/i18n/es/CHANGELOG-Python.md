@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.9] – 2026-12-29
+
+### Corregido – Los planes de tiempo de juego ya no se atascan
+- **Bloques con «Como dice la lista»:** si la lista tenía como objetivo un precio por hora o acabar el juego, el bloque esperaba para siempre y no se iniciaba nada. Ahora funciona y los ajustes muestran las opciones correspondientes.
+- **Un objetivo nuevo vale para cada juego:** tras subir las horas, cambiar de plan o volver a tirar los dados, los juegos ya superados seguían «terminados». Ahora continúan hasta el nuevo objetivo.
+- **Apps móviles antiguas y línea de comandos:** cambiar las horas solo cambia las horas. Antes el bloque podía convertirse en otro tipo.
+- **Sin ventana (servidor):** un plan enviado desde el móvil con un precio como objetivo ahora carga sus precios enseguida.
+- **Calculadora para alcanzar a otros:** se aceptan los enlaces de Steam que contienen «=».
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Seguridad – Avisos de seguridad revisados y fallos corregidos

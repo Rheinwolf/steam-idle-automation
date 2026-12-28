@@ -4,6 +4,15 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.1.9] – 2026-12-29
+
+### Naprawiono – Jedno dotknięcie nie zatrzymuje już czegoś niewłaściwego
+- **„Pytaj przed zatrzymaniem” działa też dla pojedynczych gier:** na liście i na stronie gry brakowało pytania.
+- **Start to start:** jeśli telefon pokazywał jeszcze stary stan, dotknięcie Start mogło zatrzymać działającą grę. Teraz przycisk robi tylko to, co jest na nim napisane, także na stronie sterowania w przeglądarce.
+- **iPhone:** jeśli mikrofon poleceń głosowych nie może się uruchomić, muzyka innych aplikacji od razu wraca.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.

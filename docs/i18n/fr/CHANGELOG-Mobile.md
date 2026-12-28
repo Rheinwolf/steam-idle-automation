@@ -4,6 +4,15 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.1.9] – 2026-12-29
+
+### Corrigé – Un appui n'arrête plus le mauvais jeu
+- **« Demander avant d'arrêter » vaut aussi pour un seul jeu :** la question manquait dans la liste et sur la page d'un jeu.
+- **Démarrer reste démarrer :** si le téléphone affichait un ancien état, un appui sur Démarrer pouvait arrêter un jeu en cours. Le bouton ne fait plus que ce qu'il annonce, aussi sur la page de contrôle dans le navigateur.
+- **iPhone :** si le micro des commandes vocales ne peut pas démarrer, la musique des autres applis revient aussitôt.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Aucun changement propre. Cette version ne modifie que l'application de bureau.

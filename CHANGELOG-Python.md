@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.1.9] – 2026-12-29
+
+### Fixed – Playtime plans no longer get stuck
+- **Blocks with “As the playlist says”:** if the playlist aimed for a price per hour or for finishing a game, the block waited forever and nothing started. Now it runs, and the settings show the matching options.
+- **A new target counts for every game:** after raising the hours, switching the plan or rolling the dice again, games that were already through stayed “done”. Now they go on up to the new target.
+- **Older phone apps and the command line:** changing the hours only changes the hours. Before, it could turn a block into a different kind.
+- **Without a window (server):** a plan from the phone with a price as the target now loads its prices right away.
+- **Catch-up calculator:** Steam links with a “=” in them are accepted.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Security – Security findings checked and gaps closed

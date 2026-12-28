@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.9] – 2026-12-29
+
+### Corrigé – Les plans de temps de jeu ne restent plus bloqués
+- **Blocs avec « Comme indiqué dans la playlist » :** si la playlist visait un prix par heure ou la fin du jeu, le bloc attendait sans fin et rien ne démarrait. Il tourne maintenant, et les réglages montrent les options correspondantes.
+- **Un nouvel objectif vaut pour chaque jeu :** après plus d'heures, un autre plan ou un nouveau tirage, les jeux déjà passés restaient « terminés ». Ils continuent maintenant jusqu'au nouvel objectif.
+- **Anciennes applis mobiles et ligne de commande :** changer les heures ne change que les heures. Avant, le bloc pouvait devenir d'un autre type.
+- **Sans fenêtre (serveur) :** un plan envoyé du téléphone avec un prix pour objectif charge maintenant ses prix tout de suite.
+- **Calculateur de rattrapage :** les liens Steam contenant un « = » sont acceptés.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Sécurité – Alertes de sécurité vérifiées et failles corrigées

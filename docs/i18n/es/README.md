@@ -510,6 +510,7 @@ steam-idle serve playtime
 | 3.1.6 | Un botón Guardar en lugar de cambiarlo todo al instante | ✅ |
 | 3.1.7 | El tiempo de juego se arma con bloques, en su propia página | ✅ |
 | 3.1.8 | Avisos de seguridad revisados y fallos corregidos | ✅ |
+| 3.1.9 | Correcciones para los planes de tiempo de juego y las apps móviles | ✅ |
 
 ## Comunidad
 

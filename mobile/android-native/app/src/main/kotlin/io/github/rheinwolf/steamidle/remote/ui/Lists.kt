@@ -73,7 +73,7 @@ fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         }
         itemsIndexed(m.games, key = { _, g -> "${g.appid}-${g.mode}" }) { i, g ->
             GameRow(g, i, m.games.size, Modifier.padding(horizontal = 16.dp).animateItem(),
-                toggle = if (m.list == GameList.Playtime && m.can("game_toggle")) ({ m.act("game_toggle", mapOf("appid" to g.appid)) }) else null) { open(Page.GameInfo(g.appid, g.name)) }
+                toggle = if (m.list == GameList.Playtime && m.can("game_toggle")) ({ want: String -> m.toggle(g.appid, want) }) else null) { open(Page.GameInfo(g.appid, g.name)) }
             if (i >= m.games.size - 5) LaunchedEffect(m.games.size) { m.more() } // the next page comes before the end is reached
         }
     }
@@ -91,7 +91,7 @@ fun Search(value: String, hint: String, change: (String) -> Unit) = TextField(
 
 /** A game as one part of a segmented list; the ring shows how far it is. With [toggle] the ring is a button that starts or stops the game. */
 @Composable
-fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, toggle: (() -> Unit)? = null, open: () -> Unit) {
+fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, toggle: ((String) -> Unit)? = null, open: () -> Unit) {
     val c = MaterialTheme.colorScheme; val feel = LocalHapticFeedback.current
     SegmentedListItem(
         onClick = open, shapes = ListItemDefaults.segmentedShapes(index, count), modifier = modifier,
@@ -103,8 +103,9 @@ fun GameRow(g: Game, index: Int, count: Int, modifier: Modifier = Modifier, togg
             if (g.state == "done" || g.state == "claimed") Sym(R.drawable.ic_check_circle, Modifier.size(32.dp), tint = c.primary)
             else if (toggle != null) Box(contentAlignment = Alignment.Center) {
                 val word = "${t(if (g.running) "stop" else "start")} ${g.name}"
+                val tap = asking(g.running, g.name, toggle)
                 CircularWavyProgressIndicator({ g.progress }, Modifier.size(48.dp), trackColor = c.onSurface.copy(alpha = 0.16f))
-                IconButton({ feel.performHapticFeedback(if (g.running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); toggle() }, Modifier.size(48.dp)) {
+                IconButton({ feel.performHapticFeedback(if (g.running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); tap() }, Modifier.size(48.dp)) {
                     Sym(if (g.running) R.drawable.ic_stop else R.drawable.ic_play_arrow, label = word)
                 }
             } else if (g.targetHours != null) Box(contentAlignment = Alignment.Center) {

@@ -4,6 +4,15 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.1.9] – 2026-12-29
+
+### Opgelost – Eén tik stopt niet meer het verkeerde
+- **“Vragen voor het stoppen” geldt ook voor losse games:** in de lijst en op de pagina van een game ontbrak de vraag.
+- **Start blijft start:** toonde de telefoon nog een oude stand, dan kon een tik op Start een draaiende game stoppen. Nu doet de knop alleen wat erop staat, ook op de bedieningspagina in de browser.
+- **iPhone:** kan de microfoon voor de spraakopdrachten niet starten, dan komt de muziek van andere apps meteen terug.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.

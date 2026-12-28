@@ -4,6 +4,15 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.1.9] – 2026-12-29
+
+### Corrigido – Um toque não para mais a coisa errada
+- **“Perguntar antes de parar” vale também para um único jogo:** faltava a pergunta na lista e na página de um jogo.
+- **Iniciar é iniciar:** se o celular ainda mostrava um estado antigo, tocar em Iniciar podia parar um jogo em execução. Agora o botão só faz o que diz, também na página de controle do navegador.
+- **iPhone:** se o microfone dos comandos de voz não puder iniciar, a música de outros apps volta na hora.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Sem mudanças próprias. Esta versão muda apenas o app de desktop.

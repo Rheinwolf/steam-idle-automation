@@ -145,7 +145,7 @@ def parse(text: str) -> tuple[list[Entry], list[str]]:
     good, bad = [], []
     for part in filter(None, (p.strip() for p in re.split(r"[;\n]", text))):
         name, sep, value = part.partition("=")
-        if not sep:
+        if not sep or profile_of(name):         # a link may have a "=" of its own: …/id/somebody?l=german
             name, value = "", part
         hours, profile = hours_of(value), profile_of(value)
         if hours is None and not profile:

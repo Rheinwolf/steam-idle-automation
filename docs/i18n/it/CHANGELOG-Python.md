@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.9] – 2026-12-29
+
+### Corretto – I piani del tempo di gioco non si bloccano più
+- **Blocchi con «Come dice la playlist»:** se la playlist puntava a un prezzo all'ora o a finire il gioco, il blocco aspettava per sempre e non partiva nulla. Ora funziona e le impostazioni mostrano le opzioni giuste.
+- **Un nuovo obiettivo vale per ogni gioco:** dopo aver aumentato le ore, cambiato piano o tirato di nuovo i dadi, i giochi già passati restavano «finiti». Ora proseguono fino al nuovo obiettivo.
+- **App mobili più vecchie e riga di comando:** cambiare le ore cambia solo le ore. Prima il blocco poteva diventare di un altro tipo.
+- **Senza finestra (server):** un piano inviato dal telefono con un prezzo come obiettivo ora carica subito i prezzi.
+- **Calcolo della rimonta:** i link di Steam che contengono «=» vengono accettati.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Sicurezza – Segnalazioni di sicurezza controllate e falle chiuse

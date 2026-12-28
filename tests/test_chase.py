@@ -36,6 +36,12 @@ class TypingTest(unittest.TestCase):
         self.assertEqual(good, [chase.Entry("Place 1", 17268.0), chase.Entry("", 13666.0), chase.Entry("Friend", None, "some1"), chase.Entry("", None, FRIEND)])
         self.assertEqual(bad, ["what?"])
 
+    def test_a_link_with_an_equals_sign(self):
+        """v3.1.9: copied out of the browser with the language at its end."""
+        link = "https://steamcommunity.com/id/some1?l=german"
+        self.assertEqual(chase.parse(f"{link}; Friend = {link}; https://steamcommunity.com/profiles/{FRIEND}/?xml=1"),
+                         ([chase.Entry("", None, "some1"), chase.Entry("Friend", None, "some1"), chase.Entry("", None, FRIEND)], []))
+
 
 class ReadingsTest(unittest.TestCase):
     def test_the_same_name_gets_another_reading(self):

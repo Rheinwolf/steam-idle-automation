@@ -81,6 +81,18 @@ class PhoneParity(unittest.TestCase):
         self.assertEqual([], sorted(n for n in android - iphone if not begins(n, ANDROID_TEXTS)), "the iPhone app does not have it")
         self.assertEqual([], sorted(n for n in iphone - android if not begins(n, IPHONE_TEXTS)), "the Android app does not have it")
 
+    def test_a_game_button_says_what_it_wants_and_asks_first(self) -> None:
+        """v3.1.9: with an old picture on the phone "Start" stopped the game, and single games were stopped without the question."""
+        web = (MOBILE.parent / "src/steam_idle/remote_web/index.html").read_text(encoding="utf-8")
+        for name, code, call in (("Android", self.kotlin, r'act\("game_toggle"[^\n]*'), ("iPhone", self.swift, r'action\("game_toggle"[^\n]*'), ("browser", web, r"act\('game_toggle'[^\n]*")):
+            calls = re.findall(call, code)
+            self.assertTrue(calls, name)
+            self.assertEqual([], [c for c in calls if "want" not in c], name)
+        # whoever starts or stops a game goes through the question
+        self.assertEqual(2, len(re.findall(r"asking\((?:g|row)\.running", self.kotlin)))
+        self.assertEqual(self.swift.count("@State private var askStop"), self.swift.count("model.prefs.confirmStop { askStop = true }"))
+        self.assertEqual(4, self.swift.count("isPresented: $askStop"))
+
 
 if __name__ == "__main__":
     unittest.main()

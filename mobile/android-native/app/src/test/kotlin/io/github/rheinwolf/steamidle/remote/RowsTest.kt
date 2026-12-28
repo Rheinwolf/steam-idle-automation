@@ -14,6 +14,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.Density
 import io.github.rheinwolf.steamidle.remote.core.Back
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Store
@@ -31,6 +33,8 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.ChatSettingsPage
 import io.github.rheinwolf.steamidle.remote.ui.Fact
+import io.github.rheinwolf.steamidle.remote.ui.GameRow
+import io.github.rheinwolf.steamidle.remote.ui.LocalAsksToStop
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.Rows
 import io.github.rheinwolf.steamidle.remote.ui.SamePage
@@ -135,6 +139,23 @@ class RowsTest {
         val label = box("Automatische Updates nach einem Downgrade"); val value = box("Aus, aber über neue Versionen Bescheid sagen")
         assertEquals(label.bottom, value.top, 1f); assertEquals(label.left, value.left, 1f)
         assertEquals(emptyList<String>(), rule.crushed())
+    }
+
+    /** v3.1.9: "Ask before stopping" also holds for the button of a single game, and the button says what it wants. */
+    @Test fun aSingleGameAsksBeforeItStops() {
+        Texts.load(rule.activity, Locale.GERMAN)
+        val wants = ArrayList<String>(); var asks by mutableStateOf(true); var state by mutableStateOf("running")
+        rule.setContent { AppTheme(false) { CompositionLocalProvider(LocalAsksToStop provides asks) { GameRow(Game(7, "Hades", state = state), 0, 1, toggle = { wants += it }) { } } } }
+        fun press(word: String) = rule.onNodeWithContentDescription("${t(word)} Hades").performClick()
+        press("stop")
+        rule.onNodeWithText(t("ios_stop_confirm", "Hades")).assertExists(); assertEquals(emptyList<String>(), wants)
+        rule.onNodeWithText(t("cancel")).performClick()
+        rule.onNodeWithText(t("ios_stop_confirm", "Hades")).assertDoesNotExist(); assertEquals(emptyList<String>(), wants)
+        press("stop"); rule.onNodeWithText(t("stop")).performClick()
+        assertEquals(listOf("stop"), wants)
+        rule.runOnIdle { state = "queued" }; press("start") // a start is never asked about
+        rule.runOnIdle { state = "running"; asks = false }; press("stop")
+        assertEquals(listOf("stop", "start", "stop"), wants)
     }
 
     /** SIA_SHOTS=folder: the settings with the long value. */

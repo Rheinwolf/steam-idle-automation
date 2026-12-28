@@ -67,7 +67,7 @@ KEYS = ("playlists", "playlist_active", "playlist_paid", "playlist_split", *TOUC
 def _number(value: Any, default: float, low: float, high: float) -> float:
     try:
         number = float(value.replace(",", ".") if isinstance(value, str) else value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return default
     return default if number != number else max(low, min(high, number))
 

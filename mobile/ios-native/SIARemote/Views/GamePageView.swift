@@ -10,6 +10,7 @@ struct GamePageView: View {
     @State private var list: AchievementList?
     @State private var show = "all"
     @State private var revealed: Set<String> = []
+    @State private var askStop = false
 
     private var live: Game? { model.status?.active.first { $0.appid == appid && $0.mode != "achievements" } }
     private var title: String { game?.name ?? (name.isEmpty ? "\(appid)" : name) }
@@ -82,18 +83,26 @@ struct GamePageView: View {
         return parts.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
+    private func toggle(_ want: String) {
+        Task { await model.toggle(appid, want); game = await model.gameDetails(appid) ?? game }
+    }
+
     @ViewBuilder private var controls: some View {
         let running = row.state == "running"
         HStack(spacing: 10) {
             if model.can("game_toggle") {
                 Button {
                     Haptics.tap(model.prefs)
-                    Task { await model.action("game_toggle", ["appid": appid]); game = await model.gameDetails(appid) ?? game }
+                    if !running { toggle("start") } else if model.prefs.confirmStop { askStop = true } else { toggle("stop") }
                 } label: {
                     Label(running ? t("stop") : t("start"), systemImage: running ? "stop.fill" : "play.fill")
                         .contentTransition(.symbolEffect(.replace)).frame(maxWidth: .infinity)
                 }
                 .siaProminentButton(d, tint: running ? Sia.bad.opacity(0.85) : Sia.ok.opacity(0.85))
+                .confirmationDialog(t("ios_stop_confirm", title), isPresented: $askStop, titleVisibility: .visible) {
+                    Button(t("stop"), role: .destructive) { toggle("stop") }
+                    Button(t("cancel"), role: .cancel) {}
+                }
             }
             if let url = storeURL(appid) {
                 Link(destination: url) { Label(t("d_store"), systemImage: "cart").frame(maxWidth: .infinity) }.siaButton(d)

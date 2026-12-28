@@ -4,6 +4,15 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.1.9] – 2026-12-29
+
+### Behoben – Ein Tipp stoppt nicht mehr das Falsche
+- **„Vor dem Stoppen fragen“ gilt auch für einzelne Spiele:** In der Liste und auf der Seite eines Spiels fehlte die Rückfrage.
+- **Start bleibt Start:** Zeigte das Handy noch einen alten Stand, konnte ein Tipp auf Start ein laufendes Spiel stoppen. Jetzt macht der Knopf nur, was draufsteht, auch auf der Fernsteuerungs-Seite im Browser.
+- **iPhone:** Kann das Mikrofon für die Sprachbefehle nicht starten, kommt die Musik anderer Apps sofort zurück.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Keine eigenen Änderungen. Diese Version ändert nur die Desktop-App.

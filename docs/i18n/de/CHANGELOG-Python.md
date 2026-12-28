@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.9] – 2026-12-29
+
+### Behoben – Spielzeit-Pläne bleiben nicht mehr hängen
+- **Blöcke mit „Wie es in der Playlist steht“:** Hatte die Playlist einen Preis pro Stunde oder das Durchspielen als Ziel, wartete der Block ewig und nichts startete. Jetzt läuft er, und die Einstellungen zeigen die passenden Optionen.
+- **Ein neues Ziel gilt für jedes Spiel:** Nach mehr Stunden, einem anderen Plan oder neuem Würfeln blieben Spiele, die schon durch waren, „fertig“. Jetzt laufen sie bis zum neuen Ziel weiter.
+- **Ältere Handy-Apps und Kommandozeile:** Wer die Stunden ändert, ändert nur die Stunden. Vorher konnte daraus eine andere Art von Block werden.
+- **Ohne Fenster (Server):** Ein Plan vom Handy mit einem Preis als Ziel lädt seine Preise jetzt sofort.
+- **Aufholrechner:** Steam-Links mit einem „=“ darin werden angenommen.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Sicherheit – Sicherheitsmeldungen geprüft und Lücken geschlossen

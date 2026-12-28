@@ -167,20 +167,28 @@ private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalAr
 /** The user wants to be asked before something is stopped (v3.1.4). */
 val LocalAsksToStop = compositionLocalOf { false }
 
+/** What a tap on a start/stop button does: [act] with "start" or "stop", and before a stop the question if the user wants it. */
+@Composable
+fun asking(running: Boolean, what: String, act: (String) -> Unit): () -> Unit {
+    val asks = LocalAsksToStop.current
+    var sure by remember { mutableStateOf(false) }
+    if (sure) AlertDialog(
+        onDismissRequest = { sure = false }, icon = { Sym(R.drawable.ic_stop) }, title = { Text(t("ios_stop_confirm", what)) },
+        confirmButton = { TextButton({ sure = false; act("stop") }) { Text(t("stop"), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton({ sure = false }) { Text(t("cancel")) } },
+    )
+    return { if (!running) act("start") else if (asks) sure = true else act("stop") }
+}
+
 /** Start and stop: round while it waits, square while it runs. */
 @Composable
 fun Run(running: Boolean, what: String, big: Boolean = false, can: Boolean = true, enabled: Boolean = true, act: () -> Unit) {
     if (!can) return // the PC does not offer it
-    val feel = LocalHapticFeedback.current; val asks = LocalAsksToStop.current
+    val feel = LocalHapticFeedback.current
     val label = "${t(if (running) "stop" else "start")} $what"
-    var sure by remember { mutableStateOf(false) }
-    if (sure) AlertDialog(
-        onDismissRequest = { sure = false }, icon = { Sym(R.drawable.ic_stop) }, title = { Text(t("ios_stop_confirm", what)) },
-        confirmButton = { TextButton({ sure = false; act() }) { Text(t("stop"), color = MaterialTheme.colorScheme.error) } },
-        dismissButton = { TextButton({ sure = false }) { Text(t("cancel")) } },
-    )
+    val tap = asking(running, what) { act() }
     FilledIconToggleButton(
-        running, { feel.performHapticFeedback(if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); if (running && asks) sure = true else act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
+        running, { feel.performHapticFeedback(if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); tap() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
         shapes = IconButtonDefaults.toggleableShapes(),
     ) { Sym(if (running) R.drawable.ic_stop else R.drawable.ic_play_arrow, Modifier.size(if (big) 32.dp else 24.dp)) }
 }
