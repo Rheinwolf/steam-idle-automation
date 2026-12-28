@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.3.9] – 2026-12-30
+
+### Düzeltildi – Bilgisayarın ayarları kendiliğinden geliyor
+- **Tüm bilgisayar ayarları:** sayfa açılırken bağlantı yoksa uygulama yeniden denediğini yazıyor ama denemiyordu. Artık ayarlar gelene kadar gerçekten deniyor (Android ve iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

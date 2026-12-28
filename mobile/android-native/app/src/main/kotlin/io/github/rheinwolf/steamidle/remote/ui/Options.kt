@@ -62,7 +62,7 @@ private val gap = Arrangement.spacedBy(16.dp)
 @Composable
 fun OptionMenuPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     var words by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(m.openId, m.rights) { m.loadOptionMenu() }
+    LaunchedEffect(m.openId, m.rights) { m.openOptionMenu() }
     LaunchedEffect(m.openId, words) { if (words.isNotBlank()) delay(350); m.findOptions(words) } // while somebody is still typing, nothing is asked
     val change = changer(m)
     val menu = m.optionMenu ?: return Waiting(m.optionError, padding)
@@ -111,7 +111,7 @@ private fun WithSave(m: AppModel, group: String, padding: PaddingValues, page: @
 @Composable
 fun OptionGroupPage(m: AppModel, key: String, padding: PaddingValues) {
     var advanced by rememberSaveable(key) { mutableStateOf(false) }
-    LaunchedEffect(m.openId, m.rights, key) { m.loadOptions(key) }
+    LaunchedEffect(m.openId, m.rights, key) { m.openOptions(key) }
     val change = changer(m)
     val page = m.optionPages[key] ?: return Waiting(m.optionError, padding)
     val (more, plain) = page.sections.partition { it.advanced }

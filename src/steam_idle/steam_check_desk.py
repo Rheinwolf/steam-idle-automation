@@ -15,6 +15,7 @@ from .give_way import breathe
 
 LOOK_SECONDS = 30.0         # how often to ask whether something is due
 FIRST_SECONDS = 180.0       # the start of the program has more important things to do
+QUIET = 900.0               # so long a house of Steam that said "too many questions" is not asked again, by nobody
 RETRY = 3600.0              # after a stop, without a connection, and to make sure that something is really different
 
 
@@ -49,6 +50,8 @@ class CheckDesk:
         self._stop = threading.Event()
         self._next: Optional[float] = None
         self._again = 0.0           # not before that
+        self._quiet: dict[str, float] = {}      # house of Steam: not before that
+        self._on = False
         self._asking = ("", 0, 0)
         self.view = View(sc.shown(self._book, sc.IDS))
 
@@ -86,12 +89,24 @@ class CheckDesk:
         if not o["sc_on"] or not o["sc_probes"]:
             return
         book, at = self._read(), self._clock()
-        wait = min(RETRY, o["sc_hours"] * 3600) if book.unsure(o["sc_sure"]) else o["sc_hours"] * 3600
-        if at >= self._again and not 0 <= at - book.at < wait:      # also when the clock was set back
+        if at < self._again:
+            return
+        if not 0 <= at - book.at < o["sc_hours"] * 3600:            # also when the clock was set back
             self._begin(o["sc_probes"], False)
+            return
+        unsure = book.unsure(o["sc_sure"], o["sc_probes"], o["sc_tell"])
+        if unsure and not 0 <= at - max(book.row(i).at for i in unsure) < RETRY:
+            also = {sc.NEEDS[i] for i in unsure if i in sc.NEEDS}
+            self._again = at + RETRY
+            self._begin([i for i in sc.IDS if i in also or i in unsure], False)     # only these, not everything once more
 
     def options_changed(self) -> None:
-        self._again, self._next = 0.0, 0.0
+        on = self.options["sc_on"]
+        if on and not self._on:
+            self._again = 0.0               # just switched on; any other setting does not cancel "Stop everything"
+        self._on = on
+        if self._next is not None:          # the first look after the start keeps its distance
+            self._next = 0.0
         self._show()
 
     def other_account(self) -> None:
@@ -101,6 +116,7 @@ class CheckDesk:
         with self._lock:
             self._read().of("")
             self._save()
+        self._again = 0.0
         self.options_changed()
 
     def stop(self) -> None:
@@ -128,6 +144,10 @@ class CheckDesk:
         self._stop = stop
         seconds, whole = self.options["sc_pause"], set(wanted) >= set(self.options["sc_probes"])
 
+        now = self._clock()
+        quiet = {host for host, until in self._quiet.items() if 0 < until - now <= QUIET}
+        full: set[str] = set()
+
         def work() -> tuple[str, dict[str, sc.Found]]:
             breathe()
             account = self._owner(s)        # reads a file of Steam
@@ -135,7 +155,12 @@ class CheckDesk:
             def step(ident: str, n: int, of: int) -> None:
                 self.post(lambda: self._step(thread, (ident, n, of)))
 
-            return account, self._look(sc.access_from(s, account), wanted, pause=stop.wait, seconds=seconds, stopped=stop.is_set, step=step)
+            access = sc.access_from(s, account)
+            access.full |= quiet
+            try:
+                return account, self._look(access, wanted, pause=stop.wait, seconds=seconds, stopped=stop.is_set, step=step)
+            finally:
+                full.update(access.full - quiet)
 
         def body() -> None:
             try:
@@ -145,6 +170,8 @@ class CheckDesk:
                 account, found = "", {}
 
             def finish() -> None:
+                until = self._clock() + QUIET
+                self._quiet.update(dict.fromkeys(full, until))      # whoever has asked, it was this connection
                 if self._thread is not thread:
                     return                  # something newer has taken over
                 self._thread, self._asking = None, ("", 0, 0)

@@ -30,7 +30,7 @@ struct OptionsView: View {
             .modifier(OptionDialogs(desk: desk, active: path.isEmpty))
         }
         .presentationBackground(.ultraThinMaterial)
-        .task(id: model.rights) { await model.loadOptionMenu() }
+        .task(id: model.rights) { await model.openOptionMenu() }
         .task(id: words) {
             if searching { // while somebody is still typing, nothing is asked
                 try? await Task.sleep(for: .milliseconds(350))
@@ -148,7 +148,7 @@ private struct OptionPageView: View {
         .navigationTitle(model.optionPages[page.key]?.title ?? page.title)
         .navigationBarTitleDisplayMode(.inline)
         .modifier(OptionSaveBar(desk: desk, group: page.key))
-        .task(id: model.rights) { await model.loadOptions(page.key) }
+        .task(id: model.rights) { await model.openOptions(page.key) }
         .modifier(OptionDialogs(desk: desk, active: true))
     }
 

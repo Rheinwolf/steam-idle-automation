@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.3.9] – 2026-12-30
+
+### Behoben – Die Einstellungen des PCs kommen von selbst
+- **Alle PC-Einstellungen:** War die Verbindung beim Öffnen der Seite weg, stand dort „versuche es weiter“, es geschah aber nichts. Jetzt versucht die App es wirklich, bis die Einstellungen da sind (Android und iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.3.9] – 2026-12-30
+
+### Fixed – The settings of the PC come by themselves
+- **All PC settings:** if the connection was gone when you opened the page, it said “trying again” but never did. Now it really does, until the settings are there (Android and iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

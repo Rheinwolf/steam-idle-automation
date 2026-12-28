@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.9] – 2026-12-30
+
+### Naprawiono – Bezpieczniejsze kopie zrzutów ekranu i delikatniejsza kontrola Steam
+- **Nic nigdy nie jest zastępowane:** kopia powstaje obok swojego miejsca, jest porównywana z oryginałem i dopiero wtedy dostaje nazwę. Jeśli w tej samej chwili inny program umieści tam plik o tej nazwie, zostają oba.
+- **Jeden uszkodzony obraz niczego nie zatrzyma:** zrzut, którego nie da się odczytać, albo gra, której folder nie przyjmuje plików, nie wstrzymuje już obrazów z innych gier. Pełny dysk jest teraz podawany jako przyczyna.
+- **Folder:** „Skopiuj brakujące ponownie” najpierw sprawdza, czy folder jest dostępny, zanim o czymkolwiek zapomni. Folder wewnątrz folderu Steam jest rozpoznawany także pod inną nazwą, na przykład przez dowiązanie.
+- **Kontrola Steam pyta delikatnie:** między dwoma zapytaniami zawsze jest przerwa. Jeśli Steam powie, że to za dużo, ten adres ma spokój przez 15 minut, nawet gdy uruchomisz kontrolę ręcznie.
+- **Drugie spojrzenie** pyta tylko o to, co budziło wątpliwości, a nie o wszystko od nowa. Pytanie przerwane w połowie nie liczy się już jako „Steam coś zmienił”.
+- **„Zatrzymaj wszystko”** utrzymuje kontrolę Steam zatrzymaną, nawet jeśli zaraz potem zmienisz jedną z jej opcji.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

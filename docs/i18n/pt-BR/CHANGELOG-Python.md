@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.9] – 2026-12-30
+
+### Corrigido – Cópias de capturas mais seguras e uma verificação do Steam mais discreta
+- **Nada é substituído, nunca:** a cópia é escrita ao lado do lugar dela, comparada com o original e só então recebe o nome. Se outro programa colocar ali, no mesmo instante, um arquivo com esse nome, os dois ficam.
+- **Uma imagem ruim não para nada:** uma captura que não pode ser lida, ou um jogo cuja pasta recusa arquivos, não segura mais as imagens dos outros jogos. Um disco cheio agora é citado como motivo.
+- **A pasta:** “Copiar de novo o que falta” primeiro confirma que a pasta está acessível antes de esquecer qualquer coisa. Uma pasta dentro da pasta do Steam também é reconhecida com outro nome, por exemplo por um link.
+- **A verificação do Steam pergunta com calma:** há sempre uma pausa entre dois pedidos. Se o Steam disser que é demais, esse endereço fica em paz por 15 minutos, mesmo que você inicie a verificação à mão.
+- **A segunda olhada** só pergunta o que estava em dúvida, não tudo de novo. Uma pergunta interrompida no meio não conta mais como “o Steam mudou alguma coisa”.
+- **“Parar tudo”** mantém a verificação do Steam parada mesmo que você mude uma das opções dela logo depois.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

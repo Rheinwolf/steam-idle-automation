@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.9] – 2026-12-30
+
+### Opgelost – Veiligere kopieën van screenshots en een rustigere Steam-check
+- **Er wordt nooit iets vervangen:** een kopie wordt naast haar plek geschreven, met het origineel vergeleken en krijgt pas dan haar naam. Zet een ander programma daar op hetzelfde moment een bestand met die naam neer, dan blijven beide.
+- **Eén kapotte afbeelding houdt niets tegen:** een screenshot die niet te lezen is, of een game waarvan de map bestanden weigert, houdt de afbeeldingen van de andere games niet meer op. Een volle schijf wordt nu als reden genoemd.
+- **De map:** ‘Ontbrekende opnieuw kopiëren’ controleert eerst of de map bereikbaar is voordat er iets wordt vergeten. Een map binnen die van Steam wordt ook onder een andere naam herkend, bijvoorbeeld via een koppeling.
+- **De Steam-check vraagt rustig:** tussen twee verzoeken zit altijd een pauze. Zegt Steam dat het te veel wordt, dan wordt dat adres 15 minuten met rust gelaten, ook als je de check met de hand start.
+- **De tweede blik** vraagt alleen wat twijfelachtig was, niet alles opnieuw. Een vraag die halverwege is afgebroken, telt niet meer als ‘Steam heeft iets veranderd’.
+- **‘Alles stoppen’** houdt de Steam-check ook gestopt als je direct daarna een van de opties wijzigt.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.3.9] – 2026-12-30
+
+### Corrigido – As configurações do PC chegam sozinhas
+- **Todas as configurações do PC:** se a conexão tinha caído ao abrir a página, o app dizia que continuava tentando, mas não tentava. Agora ele tenta de verdade, até as configurações chegarem (Android e iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

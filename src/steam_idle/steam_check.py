@@ -92,13 +92,25 @@ class _Answer:
 class Ear:
     """Stands between a reader and the network. Most readers turn every trouble into "nothing": this knows what it was.
 
-    It never keeps an address, because keys and tokens stand in some of them."""
+    It never keeps an address, because keys and tokens stand in some of them. Some readers ask several times: ``rest`` lies between
+    two requests (False = the look was stopped), and after "too many questions" no further one goes out."""
 
-    def __init__(self) -> None:
+    def __init__(self, rest: Callable[[], bool] = lambda: True) -> None:
         self.code, self.body, self.size, self.lost, self.asked, self.at_login = 0, b"", 0, False, 0, False
+        self.rest, self.enough, self.cut, self.waited = rest, False, False, 0.0
 
     def on(self, opener: Callable[..., Any]) -> Callable[..., Any]:
         def ask(request: Any, *args: Any, **kw: Any) -> _Answer:
+            if self.enough or self.asked and self.busy:
+                self.enough = True
+                raise OSError("Steam has had enough")
+            if self.asked:
+                start = time.monotonic()
+                go = self.rest()
+                self.waited += time.monotonic() - start
+                if self.cut or not go:
+                    self.cut = True
+                    raise OSError("stopped")
             self.code, self.body, self.size, self.lost = 0, b"", 0, False
             self.asked += 1
             try:
@@ -114,6 +126,11 @@ class Ear:
             self.at_login = "/login" in answer.geturl()
             return answer
         return ask
+
+    @property
+    def busy(self) -> bool:
+        """Did the last answer say "not now"? In the shop Steam does that with an answer that holds nothing."""
+        return not self.lost and (self.code == 429 or self.code == 200 and self.body.strip() in (b"", b"null"))
 
     @property
     def text(self) -> str:
@@ -141,7 +158,7 @@ def why(ear: Ear, group: str) -> str:
     """The reader came back with nothing: was that Steam's change or something else?"""
     if ear.lost or not ear.asked:
         return NET
-    if ear.code == 429 or group == PUBLIC and ear.code in (401, 403):
+    if ear.busy or group == PUBLIC and ear.code in (401, 403):
         return BUSY                     # without a login a "no" is about this connection
     if ear.code in (401, 403):
         return KEY if group == WITH_KEY else LOGIN
@@ -149,8 +166,6 @@ def why(ear: Ear, group: str) -> str:
         return DOWN
     if ear.at_login:
         return LOGIN
-    if ear.code == 200 and ear.body.strip() in (b"", b"null"):
-        return BUSY                     # Steam's way of saying "not now" in the shop
     if ear.kind == "page" and _SORRY.search(ear.text):
         return REFUSED
     return CHANGED
@@ -170,6 +185,8 @@ class Access:
     community: Any = None       # … and of the community
     apps: list[int] = field(default_factory=list)       # own games, filled by the probe of the library
     good: set[str] = field(default_factory=set)         # what has answered as expected in this look
+    full: set[str] = field(default_factory=set)         # the houses that said "too many questions": nobody asks there
+    rest: Callable[[], bool] = lambda: True             # between two requests, False = stopped
 
     @property
     def me(self) -> int:
@@ -204,7 +221,7 @@ def _each(ear: Ear, ask: Callable[[int], int], samples: Iterable[int] = SAMPLES)
         found = ask(appid)
         if found:
             return OK, found
-        if ear.lost or ear.code != 200:
+        if ear.lost or ear.busy or ear.code != 200:
             break                       # not the fault of the game: asking for another one helps nobody
     return "", 0
 
@@ -446,6 +463,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("devices", WITH_LOGIN, API, ("od_title",), _devices),
 )
 IDS = tuple(p.id for p in PROBES)
+NEEDS = {"licences": "owned", "friends": "library"}     # only together with that one it can be told what a "nothing" means
 BY_ID = {p.id: p for p in PROBES}
 
 
@@ -485,11 +503,11 @@ class Found:
 
 
 def ask(probe: Probe, access: Access, clock: Callable[[], float] = time.monotonic) -> Found:
-    """Asks one question. Never raises: an error is an answer, too."""
+    """Asks one question. Never raises: an error is an answer, too. ``NEW``: it was stopped halfway."""
     missing = access.can(probe.group)
     if missing:
         return Found(missing)
-    ear, start = Ear(), clock()
+    ear, start = Ear(access.rest), clock()
     state, n = "", 0
     try:
         state, n = probe.run(access, ear)
@@ -497,36 +515,52 @@ def ask(probe: Probe, access: Access, clock: Callable[[], float] = time.monotoni
         state = {"login": LOGIN, "private": PRIVATE, "refused": REFUSED if ear.code == 200 else ""}.get(exc.code, "")
     except Exception:  # noqa: BLE001 - every reader has its own errors; what happened stands in ``ear``
         pass
-    state = state or why(ear, probe.group)
+    if ear.cut:
+        return Found()
+    state = BUSY if ear.enough else state or why(ear, probe.group)
     if state in GOOD:
         access.good.add(probe.id)
-    return Found(state, n, ear.code, ear.kind, ear.size, max(0, round((clock() - start) * 1000)))
+    if ear.busy and state == BUSY:
+        access.full.add(probe.host)
+    return Found(state, n, ear.code, ear.kind, ear.size, max(0, round((clock() - start - ear.waited) * 1000)))
 
 
 def look(access: Access, wanted: Iterable[str], *, pause: Callable[[float], None], seconds: float = PAUSE[0], stopped: Callable[[], bool] = lambda: False,
          step: Callable[[str, int, int], None] = lambda _id, _n, _all: None, done: Callable[[str, Found], None] = lambda _id, _f: None) -> dict[str, Found]:
-    """Asks one question after the other. After "too many questions" that house of Steam is left alone for the rest of the look."""
+    """Asks one question after the other. After "too many questions" that house of Steam is left alone for the rest of the look, and
+    after a "no" to somebody without a login the other questions of that kind are not asked there either.
+
+    ``access.full``: the houses to leave alone from the start, and afterwards all that had enough."""
     chosen = [p for p in PROBES if p.id in set(wanted)]
     out = {p.id: Found(missing) for p in chosen if (missing := access.can(p.group))}
     todo = [p for p in chosen if p.id not in out]
-    full: set[str] = set()
+    closed: set[str] = set()
     lost = 0
+
+    def rest() -> bool:
+        pause(seconds)
+        return not stopped()
+
+    access.rest = rest
+    asked = False
     for number, probe in enumerate(todo):
         if stopped():
             break
-        if lost >= NET_STOP or probe.host in full:
+        if lost >= NET_STOP or probe.host in access.full or probe.group == PUBLIC and probe.host in closed:
             out[probe.id] = Found(NET if lost >= NET_STOP else BUSY)
             done(probe.id, out[probe.id])
             continue
-        if number:
-            pause(seconds)
-            if stopped():
-                break
+        if asked and not rest():
+            break
+        asked = True
         step(probe.id, number + 1, len(todo))
-        found = out[probe.id] = ask(probe, access)
+        found = ask(probe, access)
+        if found.state == NEW:
+            break
+        out[probe.id] = found
         lost = lost + 1 if found.state == NET else 0
-        if found.state == BUSY and found.code == 429:
-            full.add(probe.host)
+        if found.state == BUSY:
+            closed.add(probe.host)
         done(probe.id, found)
     return out
 
@@ -594,9 +628,11 @@ class Book:
                 bad.append(ident)
         return bad, fine
 
-    def unsure(self, sure: int) -> bool:
-        """Something looks wrong, but not often enough yet to say so."""
-        return any(r.found.state in (CHANGED, DOWN) and r.streak < sure for r in self.rows.values())
+    def unsure(self, sure: int, chosen: Iterable[str] = IDS, tell: str = T_ALL) -> list[str]:
+        """What looks wrong, but not often enough yet to say so, among the questions that are still asked and worth a message."""
+        states = {T_CHANGED: (CHANGED,), T_ALL: (CHANGED, DOWN)}.get(tell, ())
+        wanted = set(chosen)
+        return [i for i in IDS if i in wanted and i in self.rows and self.rows[i].found.state in states and self.rows[i].streak < sure]
 
 
 def _whole(value: Any) -> int:
@@ -637,7 +673,7 @@ def save(path: Path, book: Book) -> None:
 def merge(theirs: Any, ours: Any, newer: bool) -> dict[str, Any]:
     """Two data folders become one: the later look counts, never half of two."""
     a, b = book_from(theirs), book_from(ours)
-    return book_to(a if a.at > b.at or a.at == b.at and newer else b)
+    return book_to(a if a.at > b.at or a.at == b.at and not newer else b)
 
 
 def shown(book: Book, chosen: Iterable[str]) -> dict[str, Row]:

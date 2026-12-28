@@ -77,6 +77,7 @@ import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.passes
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
@@ -369,18 +370,28 @@ class AppModel(
     /** Changes when this phone gets other rights: then the PC shows it other settings. */
     val rights get() = current?.phone to status?.me?.role
 
-    private suspend fun options(work: suspend (Api) -> Unit) {
-        val pc = current ?: return
+    /** true = no answer came through, so it is worth another try. A "no" of the PC stays one. */
+    private suspend fun options(work: suspend (Api) -> Unit): Boolean {
+        val pc = current ?: return false
         try {
             work(api(pc))
             if (openId == pc.id) optionError = ""
         } catch (e: ApiError) {
-            if (openId == pc.id) { optionError = reason(e); if (e is SignedOut) failed(e) }
+            if (openId == pc.id) { optionError = reason(e); if (e is SignedOut) failed(e); return e.passes }
         }
+        return false
     }
 
-    suspend fun loadOptionMenu() { val id = openId; options { api -> val got = api.optionMenu(); if (openId == id) optionMenu = got } }
-    suspend fun loadOptions(key: String) { val id = openId; options { api ->
+    /** v3.3.9: a page that says "trying again" does so, as long as it is open: after 3 seconds, then less and less often. */
+    private suspend fun untilAnswered(load: suspend () -> Boolean) {
+        var wait = 3_000L
+        while (load()) { delay(wait); wait = (wait * 2).coerceAtMost(30_000) }
+    }
+    suspend fun openOptionMenu() = untilAnswered { loadOptionMenu() }
+    suspend fun openOptions(key: String) = untilAnswered { loadOptions(key) }
+
+    suspend fun loadOptionMenu(): Boolean { val id = openId; return options { api -> val got = api.optionMenu(); if (openId == id) optionMenu = got } }
+    suspend fun loadOptions(key: String): Boolean { val id = openId; return options { api ->
         val waiting = optionDrafts
         val got = if (waiting.isEmpty()) null else try { api.sendOptions(waiting, key, false) } catch (_: Refused) { null }
         val page = got?.page ?: api.optionPage(key)

@@ -1,7 +1,9 @@
 """Screenshots that are copied by themselves (v3.3.8): the rules, the desk and what a phone gets. Every Steam folder is made up."""
 import base64
+import errno
 import json
 import os
+import shutil
 import tempfile
 import threading
 import time
@@ -103,7 +105,7 @@ class RuleTest(Base):
         book, _got = self.copy()
         (self.out / self.copies()[0]).unlink()
         self.assertEqual(self.copy(book)[1].count, 0)
-        self.assertEqual(book.forget_missing(), 1)
+        self.assertEqual(book.forget_missing(map(sg.key_of, self.shots())), 1)
         self.assertEqual(self.copy(book)[1].count, 1)
 
     def test_which_ones(self):
@@ -131,7 +133,83 @@ class RuleTest(Base):
     def test_a_copy_that_breaks_off_leaves_no_half_file(self):
         with mock.patch.object(sg, "_same", return_value=False):
             book, got = self.copy()
-        self.assertEqual((got.count, len(got.problems), self.copies(), book.files), (0, sg.GIVE_UP, [], {}))
+        self.assertEqual((got.count, len(got.problems), self.copies(), book.files), (0, 4, [], {}))
+
+    def test_a_file_that_comes_up_in_between_stays(self):
+        """v3.3.9: a cloud service puts its file there while ours is being written."""
+        theirs = self.out / "Half-Life 2/Half-Life 2 2026-01-02 03-04-05.jpg"
+        real = sg.filecmp.clear_cache
+
+        def meanwhile():
+            if os.path.exists(f"{theirs}{sg.PART}") and not theirs.exists():
+                theirs.write_bytes(b"theirs")
+            real()
+        for link in (os.link, mock.Mock(side_effect=OSError(errno.EPERM, "no hard links here"))):
+            with mock.patch.object(sg.filecmp, "clear_cache", meanwhile), mock.patch.object(sg.os, "link", link):
+                _book, got = self.copy()
+            self.assertEqual((got.count, got.problems, theirs.read_bytes()), (4, [], b"theirs"))
+            self.assertEqual([p for p in self.copies() if sg.PART in p], [])
+            shutil.rmtree(self.out)
+
+    def test_an_unfinished_copy_of_somebody_else_is_not_written_to(self):
+        """v3.3.9: not even if it is a link that leads to a picture of Steam."""
+        before = self.before()
+        folder = self.out / "Half-Life 2"
+        folder.mkdir(parents=True)
+        original = next(s.path for s in self.shots() if s.path.name == "20260102030406_1.jpg")
+        link = folder / ("Half-Life 2 2026-01-02 03-04-05.jpg" + sg.PART)
+        try:
+            link.symlink_to(original)
+        except OSError:
+            self.skipTest("Windows only lets administrators make links")
+        other = folder / ("Half-Life 2 2026-01-02 03-04-06.jpg" + sg.PART)
+        other.write_bytes(b"of another PC")
+        self.assertEqual(self.copy()[1].count, 4)
+        self.assertEqual(self.before(), before)
+        self.assertEqual((link.is_symlink(), other.read_bytes()), (True, b"of another PC"))
+
+    def test_what_a_crash_left_behind_goes(self):
+        left = self.out / "My Emulator" / ("My Emulator 2024-01-01 00-00-00.jpg" + sg.PART)
+        left.parent.mkdir(parents=True)
+        left.write_bytes(b"half")
+        with mock.patch.object(sg, "STALE", -1.0):
+            self.copy()
+        self.assertEqual([p for p in self.copies() if sg.PART in p], [])
+
+    def test_bad_pictures_do_not_hold_up_the_others(self):
+        """v3.3.9: three pictures nobody can read were the oldest ones, and nothing newer was ever copied."""
+        self.add("20270101000000_1.jpg", game=LONG)
+        real = sg.copy_one
+
+        def one(shot, *a):
+            if shot.game == "220":
+                raise OSError("unreadable")
+            return real(shot, *a)
+        with mock.patch.object(sg, "copy_one", one):
+            _book, got = self.copy()
+        self.assertEqual((got.count, len(got.problems), got.bad), (2, 3, {"220"}))
+
+    def test_a_drive_that_is_full_all_the_same(self):
+        for keep in (0, 1):
+            with mock.patch.object(sg, "copy_one", side_effect=OSError(errno.ENOSPC, "No space left on device")):
+                _book, got = self.copy(ssg_free_mb=keep)
+            self.assertEqual((got.full, got.problems), (True, []))
+        self.assertIn("is full", sd.error_text(Translator("en"), sd.FULL, "", options(ssg_free_mb=0)))
+        self.assertIn("5 MB", sd.error_text(Translator("en"), sd.FULL, "", options(ssg_free_mb=5)))
+
+    def test_where_the_copies_go(self):
+        with mock.patch.object(sg, "pictures_folder", lambda: self.root / "Pictures"):
+            self.assertEqual(sg.target(options(ssg_dir="")), self.root / "Pictures" / sg.FOLDER)
+            self.assertEqual(sg.target(options(ssg_dir="my shots")), self.root / "Pictures/my shots")     # not where the program was started
+            somebody = sg.target(options(ssg_dir="~nobody-of-that-name/x"))
+            self.assertEqual((somebody.is_absolute(), somebody.name), (True, "x"))
+        self.assertEqual(sg.target(options(ssg_dir=str(self.out))), self.out)
+
+    def test_the_folder_of_steam_is_seen_whatever_it_is_called(self):
+        real = os.path.samefile
+        with mock.patch.object(sg.os.path, "samefile", lambda a, b: real(str(a).replace("STEAM", "steam"), b)):     # as a Mac answers
+            self.assertTrue(sg.within(Path(str(self.steam).replace("steam", "STEAM")) / "userdata/7/new", self.steam / "userdata"))
+        self.assertFalse(sg.within(self.out, self.steam / "userdata"))
 
     def test_folders_keep_their_name(self):
         book = sg.Book()
@@ -240,6 +318,44 @@ class DeskTest(Base):
         self.assertEqual(len(self.copies()), 3)
         self.by_hand(again=True)
         self.assertEqual(len(self.copies()), 4)
+
+    def test_again_without_the_drive_forgets_nothing(self):
+        self.by_hand()
+        book = sg.load(self.desk._book())
+        self.out.rename(self.root / "pulled out")
+        self.out.write_text("")
+        self.by_hand(again=True)
+        self.assertEqual(self.desk.view.error, sd.FAILED)
+        self.assertEqual(sg.load(self.desk._book()), book)
+        self.out.unlink()
+        (self.root / "pulled out").rename(self.out)
+        gone = next(s for s in self.shots() if s.path.suffix == ".png")
+        gone.path.unlink()
+        (self.out / book.files[sg.key_of(gone)]).rename(self.root / "moved.png")
+        self.by_hand(again=True)
+        self.assertIn(sg.key_of(gone), sg.load(self.desk._book()).files)         # it cannot be made again anyway
+
+    def test_the_pc_stays_on_for_a_picture_that_is_still_being_written(self):
+        self.desk._first = False
+        self.add("20260505050505_1.jpg", age=0.5)
+        self.desk.tick(100)
+        self.run_jobs()
+        self.assertEqual((len(self.copies()), self.desk.pending), (4, True))
+        self.add("20260505050505_1.jpg")
+        self.desk.tick(200)
+        self.run_jobs()
+        self.assertEqual((len(self.copies()), self.desk.pending), (5, False))
+
+    def test_a_list_that_could_not_be_read_does_not_swallow_the_report(self):
+        self.s.ssg_tell = "trouble"
+        with mock.patch.object(media_tools, "find_steam_folder", lambda _p: None):
+            self.desk.wake()
+            self.run_jobs()
+            self.assertEqual(self.pc, [])
+            self.desk._first = False
+            self.desk.tick(100)
+            self.run_jobs()
+        self.assertEqual((self.desk.view.error, len(self.pc)), (sd.NO_STEAM, 1))
 
     def test_never_into_steams_own_folder(self):
         self.s.ssg_dir = str(self.steam / "userdata/7/760/remote")

@@ -9,9 +9,11 @@ is already there (from another PC, or because the book was lost) is recognised b
 """
 from __future__ import annotations
 
+import errno
 import filecmp
 import os
 import shutil
+import stat
 import sys
 import time
 from dataclasses import dataclass, field
@@ -33,7 +35,9 @@ FOLDER = "Steam-Screenshots"
 PART = ".sia-part"
 MB = 1024 * 1024
 FRESH = 3.0             # a file changed this recently may still be written by Steam
-GIVE_UP = 3             # so many failures in a row: the drive is gone, not the picture
+GIVE_UP = 3             # so many failures in a row: the rest of this game waits; so many games: the drive is gone, not the pictures
+STALE = 86400.0         # an unfinished copy this old was left behind by a crash
+NO_ROOM = {errno.ENOSPC, getattr(errno, "EDQUOT", errno.ENOSPC)}
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -75,16 +79,32 @@ def pictures_folder() -> Path:
 
 
 def target(o: dict[str, Any]) -> Path:
-    """Where the copies go."""
-    return Path(o["ssg_dir"]).expanduser() if o["ssg_dir"] else pictures_folder() / FOLDER
+    """Where the copies go. A name without a drive is a folder below the pictures, not one below wherever the program was started."""
+    if not o["ssg_dir"]:
+        return pictures_folder() / FOLDER
+    folder = Path(o["ssg_dir"])
+    try:
+        folder = folder.expanduser()
+    except RuntimeError:        # "~somebody" nobody knows
+        pass
+    return folder if folder.is_absolute() else pictures_folder() / folder.relative_to(folder.anchor)
 
 
 def within(folder: Path, other: Path) -> bool:
-    """Is ``folder`` the same as ``other`` or below it?"""
+    """Is ``folder`` the same as ``other`` or below it? Asks the drive as well: on a Mac "steam" and "Steam" are one folder."""
     try:
-        return Path(os.path.realpath(folder)).is_relative_to(os.path.realpath(other))
+        real = Path(os.path.realpath(folder))
+        if real.is_relative_to(os.path.realpath(other)):
+            return True
     except (OSError, ValueError):
         return False
+    for place in (real, *real.parents):
+        try:
+            if os.path.samefile(place, other):
+                return True
+        except (OSError, ValueError):
+            pass                # not there yet
+    return False
 
 
 def key_of(shot: ml.Shot) -> str:
@@ -105,9 +125,9 @@ class Book:
         if self.root != str(root):
             self.root, self.files, self.folders = str(root), {}, {}
 
-    def forget_missing(self) -> int:
-        """Copies that are no longer there may be made again. How many?"""
-        gone = [k for k, rel in self.files.items() if not os.path.exists(os.path.join(self.root, *rel.split("/")))]
+    def forget_missing(self, here: Iterable[str]) -> int:
+        """Copies that are no longer there may be made again, if Steam still has the picture (``here``). How many?"""
+        gone = [k for k in here if k in self.files and not os.path.lexists(os.path.join(self.root, *self.files[k].split("/")))]
         for key in gone:
             del self.files[key]
         return len(gone)
@@ -209,36 +229,110 @@ def _same(a: Path, b: str) -> bool:
     return os.path.isfile(b) and os.path.getsize(b) == a.stat().st_size and filecmp.cmp(a, b, shallow=False)
 
 
+def _write(source: Path, file: str) -> str:
+    """The whole picture beside its later name. Only ever into a file that did not exist before: neither one of somebody else's nor
+    one at the end of a link is written to."""
+    for n in range(1, 1000):
+        part = f"{file}{PART}" if n == 1 else f"{file}.{n}{PART}"
+        try:
+            out = open(part, "xb")
+        except FileExistsError:
+            try:
+                left = os.lstat(part)
+                if stat.S_ISREG(left.st_mode) and time.time() - max(left.st_mtime, left.st_ctime) > STALE:
+                    os.unlink(part)         # a crash left it behind
+            except OSError:
+                pass
+            continue
+        try:
+            with out, open(source, "rb") as src:
+                shutil.copyfileobj(src, out, MB)
+                out.flush()
+                os.fsync(out.fileno())      # really on the drive before the book says so
+            filecmp.clear_cache()
+            if not _same(source, part):
+                raise OSError(f"{part}: the copy differs from the picture")
+            try:
+                seen = source.stat()
+                os.utime(part, ns=(seen.st_atime_ns, seen.st_mtime_ns))
+            except OSError:
+                pass                        # some drives in the network keep their own time
+        except BaseException:
+            _drop(part)
+            raise
+        return part
+    raise FileExistsError(errno.EEXIST, "too many unfinished copies", file)
+
+
+def _drop(part: str) -> None:
+    try:
+        os.unlink(part)
+    except OSError:
+        pass
+
+
+def _name(part: str, file: str) -> None:
+    """Gives the finished copy its name. FileExistsError if somebody else, a cloud service for example, was faster: their file stays."""
+    if sys.platform != "win32":             # there renaming would replace it without a word
+        try:
+            os.link(part, file)
+        except FileExistsError:
+            raise
+        except OSError:                     # a drive without hard links
+            if os.path.lexists(file):
+                raise FileExistsError(errno.EEXIST, "already there", file) from None
+        else:
+            _drop(part)
+            return
+    os.rename(part, file)
+
+
 def copy_one(shot: ml.Shot, root: Path, rel: str) -> tuple[str, bool]:
     """(where the copy is, was it made now?). Written beside its name, compared, then renamed: a half file is never seen."""
     head, tail = os.path.splitext(rel)
-    i = 1
-    while True:
-        name = rel if i == 1 else f"{head} ({i}){tail}"
-        file = safe_store.inside(root, name)
-        if not os.path.lexists(file):
-            break
-        if _same(shot.path, file):
-            return name, False
-        i += 1
-    os.makedirs(os.path.dirname(file), exist_ok=True)
-    part = file + PART
+    i, part = 1, ""
     try:
-        shutil.copy2(shot.path, part)
-        filecmp.clear_cache()
-        if not _same(shot.path, part):
-            raise OSError(f"{part}: the copy differs from the picture")
-        os.replace(part, file)
+        while True:
+            name = rel if i == 1 else f"{head} ({i}){tail}"
+            file = safe_store.inside(root, name)
+            if os.path.lexists(file):
+                if _same(shot.path, file):
+                    return name, False
+                i += 1
+                continue
+            if not part:
+                os.makedirs(os.path.dirname(file), exist_ok=True)
+                part = _write(shot.path, file)
+            try:
+                _name(part, file)
+            except FileExistsError:
+                if os.path.lexists(file):
+                    continue                # looked at like any other file that is there
+                raise
+            part = ""
+            return name, True
     finally:
-        if os.path.lexists(part):
-            os.unlink(part)
-    return name, True
+        if part:
+            _drop(part)
+
+
+def _readable(path: Path) -> bool:
+    try:
+        with open(path, "rb") as f:
+            while f.read(MB):
+                pass
+        return True
+    except OSError:
+        return False
 
 
 def copy_all(shots: Iterable[ml.Shot], book: Book, name: Callable[[str], str], o: dict[str, Any], *, stopped: Callable[[], bool] = lambda: False,
              free: Callable[[Path], int] = lambda p: shutil.disk_usage(p).free) -> Result:
-    """Copies one after the other and writes each into the book. Raises OSError if the target cannot be reached at all."""
-    out, root, row = Result(), Path(book.root), 0
+    """Copies one after the other and writes each into the book. Raises OSError if the target cannot be reached at all.
+
+    A picture that cannot be read, or a game whose folder cannot be written to, does not hold up the others."""
+    out, root = Result(), Path(book.root)
+    row: dict[str, int] = {}        # game: failures in a row
     shots = list(shots)
     if not shots:
         return out
@@ -247,21 +341,29 @@ def copy_all(shots: Iterable[ml.Shot], book: Book, name: Callable[[str], str], o
     for shot in shots:
         if stopped():
             break
+        if row.get(shot.game, 0) >= GIVE_UP:
+            continue
         try:
             if o["ssg_free_mb"] and room < shot.size:
                 out.full = True
                 break
             rel, new = copy_one(shot, root, place(shot, book.folder(shot.game, name(shot.game)), o))
         except OSError as exc:
+            if exc.errno in NO_ROOM:
+                out.full = True
+                break
             if not shot.path.exists():
                 continue                    # deleted in Steam meanwhile
             out.problems.append(f"{shot.path.name}: {exc}")
             out.bad.add(shot.game)
-            row += 1
-            if row >= GIVE_UP:
-                break
+            if not root.is_dir():
+                break                       # pulled out
+            if _readable(shot.path):
+                row[shot.game] = row.get(shot.game, 0) + 1
+                if sum(n >= GIVE_UP for n in row.values()) >= GIVE_UP:
+                    break
             continue
-        row = 0
+        row.pop(shot.game, None)
         book.files[key_of(shot)] = rel
         if new:
             out.done[shot.game] = out.done.get(shot.game, 0) + 1

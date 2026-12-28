@@ -1804,4 +1804,22 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(hits.groups[0].options.map(\.value), [.number(1)])
         XCTAssertEqual(OptionMenu(["change": false, "hidden": 3, "areas": [["title": "Idle", "groups": [["key": "run", "title": "Playtime"]]]]]).areas[0].pages.map(\.key), ["run"])
     }
+
+    /// v3.3.9: a page that says "trying again" does so, until an answer came or the page is closed.
+    @MainActor func testAPageTriesAgain() async {
+        var asked = 0
+        await AppModel.untilAnswered(first: 0.01, most: 0.02) { asked += 1; return asked < 4 }
+        XCTAssertEqual(asked, 4)
+
+        asked = 0
+        await AppModel.untilAnswered(first: 0.01) { asked += 1; return false } // answered, or a "no" that stays one
+        XCTAssertEqual(asked, 1)
+
+        asked = 0
+        let page = Task { @MainActor in await AppModel.untilAnswered(first: 60) { asked += 1; return true } }
+        while asked == 0 { await Task.yield() }
+        page.cancel() // the page is closed: nobody asks behind its back
+        await page.value
+        XCTAssertEqual(asked, 1)
+    }
 }

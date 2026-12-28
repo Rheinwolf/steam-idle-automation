@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.9] – 2026-12-30
+
+### Behoben – Sicherere Screenshot-Kopien und ein rücksichtsvollerer Steam-Check
+- **Nichts wird je ersetzt:** Eine Kopie wird neben ihrem Platz geschrieben, mit dem Original verglichen und bekommt erst dann ihren Namen. Legt ein anderes Programm im selben Moment eine Datei mit diesem Namen dorthin, bleiben beide.
+- **Ein kaputtes Bild hält nichts auf:** Ein Screenshot, der sich nicht lesen lässt, oder ein Spiel, dessen Ordner keine Dateien annimmt, hält die Bilder der anderen Spiele nicht mehr auf. Eine volle Festplatte wird jetzt als Grund genannt.
+- **Der Ordner:** „Fehlende noch einmal kopieren“ stellt erst sicher, dass der Ordner erreichbar ist, bevor es etwas vergisst. Ein Ordner innerhalb von Steams eigenem wird auch erkannt, wenn er anders heißt, zum Beispiel über eine Verknüpfung.
+- **Der Steam-Check fragt rücksichtsvoll:** Zwischen zwei Anfragen liegt immer eine Pause. Sagt Steam, dass es zu viel wird, bleibt diese Adresse 15 Minuten in Ruhe, auch wenn du den Check von Hand startest.
+- **Der zweite Blick** fragt nur noch das Zweifelhafte, nicht alles noch einmal. Eine Frage, die mittendrin abgebrochen wurde, zählt nicht mehr als „Steam hat etwas umgebaut“.
+- **„Alles stoppen“** hält den Steam-Check auch dann an, wenn du gleich danach eine seiner Optionen änderst.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

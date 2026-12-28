@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.9] – 2026-12-30
+
+### Düzeltildi – Daha güvenli ekran görüntüsü kopyaları ve daha nazik Steam kontrolü
+- **Hiçbir şey asla değiştirilmez:** kopya yerinin yanına yazılır, aslıyla karşılaştırılır ve adını ancak ondan sonra alır. Aynı anda başka bir program oraya bu adla bir dosya koyarsa ikisi de kalır.
+- **Tek bir bozuk resim hiçbir şeyi durdurmaz:** okunamayan bir ekran görüntüsü ya da klasörü dosya kabul etmeyen bir oyun, diğer oyunların resimlerini artık bekletmez. Dolu disk artık neden olarak söylenir.
+- **Klasör:** “Eksikleri yeniden kopyala” bir şeyi unutmadan önce klasöre ulaşılabildiğinden emin olur. Steam'in kendi klasörünün içindeki bir klasör, örneğin bir bağlantı yüzünden başka adla görünse de tanınır.
+- **Steam kontrolü nazikçe sorar:** iki istek arasında her zaman bir ara vardır. Steam bunun fazla olduğunu söylerse, kontrolü elle başlatsanız bile o adres 15 dakika rahat bırakılır.
+- **İkinci bakış** yalnızca şüpheli olanı sorar, her şeyi baştan sormaz. Yarıda kesilen bir soru artık “Steam bir şeyi değiştirdi” sayılmaz.
+- **“Her şeyi durdur”**, hemen ardından seçeneklerinden birini değiştirseniz bile Steam kontrolünü durmuş tutar.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

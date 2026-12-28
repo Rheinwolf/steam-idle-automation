@@ -3,6 +3,7 @@ import importlib.util
 import os
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -151,9 +152,13 @@ class QtLevelTest(unittest.TestCase):
         d.refresh()
         self.assertFalse(d.table.model.rows()[0].current)
         self.steam.price = 12
+        go, offers = threading.Event(), self.steam.offers       # Steam answers only after the look at the window (v3.3.9)
+        self.addCleanup(go.set)
+        self.steam.offers = lambda name: go.wait(20) and offers(name)
         with mock.patch.object(d, "preview", return_value=True) as asked:
             d.cart_btn.click()
             asked.assert_not_called()
+            go.set()
             self.settle(d)
         self.assertIn("0.12", asked.call_args[0][1])
         self.web.open.assert_called_once()

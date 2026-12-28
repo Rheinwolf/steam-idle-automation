@@ -277,22 +277,37 @@ final class AppModel {
     /// Changes when this phone gets other rights: then the PC shows it other settings.
     var rights: String { "\(openId ?? "") \(status?.me?.id ?? "") \(status?.me?.role ?? "")" }
 
-    private func options(_ work: (API) async throws -> Void) async {
-        guard let pc = current else { return }
+    /// true = no answer came through, so it is worth another try. A "no" of the PC stays one.
+    private func options(_ work: (API) async throws -> Void) async -> Bool {
+        guard let pc = current else { return false }
         do {
             try await work(api(pc))
             if openId == pc.id { optionError = "" }
+            return false
         } catch {
-            guard openId == pc.id, !Task.isCancelled else { return }
+            guard openId == pc.id, !Task.isCancelled else { return false }
             optionError = Self.reason(error)
             if case ApiError.signedOut = error { out() }
+            return (error as? ApiError)?.passes ?? true
         }
     }
 
-    func loadOptionMenu() async { let id = openId; await options { let got = try await $0.optionMenu(); if openId == id { optionMenu = got } } }
-    func loadOptions(_ key: String) async {
+    /// v3.3.9: a page that says "trying again" does so, as long as it is open: after 3 seconds, then less and less often.
+    static func untilAnswered(first: Double = 3, most: Double = 30, _ load: () async -> Bool) async {
+        var wait = first
+        while await load() {
+            try? await Task.sleep(for: .seconds(wait))
+            if Task.isCancelled { return }
+            wait = min(wait * 2, most)
+        }
+    }
+    func openOptionMenu() async { await Self.untilAnswered { await loadOptionMenu() } }
+    func openOptions(_ key: String) async { await Self.untilAnswered { await loadOptions(key) } }
+
+    @discardableResult func loadOptionMenu() async -> Bool { let id = openId; return await options { let got = try await $0.optionMenu(); if openId == id { optionMenu = got } } }
+    @discardableResult func loadOptions(_ key: String) async -> Bool {
         let id = openId
-        await options { api in
+        return await options { api in
             let waiting = optionDrafts
             var page: OptionPage?, open: [String] = []
             if !waiting.isEmpty {
@@ -327,7 +342,7 @@ final class AppModel {
         let id = openId, words = words.trimmingCharacters(in: .whitespacesAndNewlines)
         searched = words
         if words.isEmpty { optionHits = nil; optionError = ""; return }
-        await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
+        _ = await options { let got = try await $0.findOptions(words); if openId == id && !Task.isCancelled { optionHits = got } }
     }
 
     /// Presses a button of the PC's settings page (v3.1.5). What comes back is something for the person.
