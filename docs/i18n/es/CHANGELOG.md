@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Nuevo – Invisible para los amigos
+- Mientras los juegos corren, Steam te muestra desconectado ante tus amigos. Después vuelve tu estado anterior. Tu perfil no cambia: las horas y los juegos recientes siguen visibles allí, según tus ajustes de privacidad.
+- **Oculto antes de que empiece el primer juego:** primero cambia tu estado y después arrancan los juegos. Tras el último juego vuelve tu estado anterior, aunque el programa se haya bloqueado o cerrado entretanto.
+- **Desactivado hasta que lo actives:** *Ajustes → Invisible para los amigos*. Eliges invisible o desconectado, el estado de después, para qué modos y entre qué horas. Un estado que cambies tú se queda.
+- «Como antes» solo funciona si Steam le dice tu estado al programa. Si no, no se oculta nada y el registro lo indica. Un estado fijo funciona siempre.
+- **También en Android y iPhone:** las páginas de tiempo de juego y logros muestran si estás oculto, y «Mostrarme ahora» o «Ocultarme de nuevo» lo cambia para esta sesión. Todos los ajustes están también en el móvil.
+
 ## [3.2.7] – 2026-12-29
 
 ### Nuevo – Comprar los cromos que faltan en un solo paquete

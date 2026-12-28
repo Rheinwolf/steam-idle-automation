@@ -712,6 +712,14 @@ final class AppModel {
         }
     }
 
+    /// Steam needs a few seconds for a new status, so the details are read twice.
+    func setInvisible(show: Bool) async {
+        await action(show ? "inv_show" : "inv_hide")
+        await loadDetails()
+        try? await Task.sleep(for: .seconds(6))
+        await loadDetails()
+    }
+
     func actPerfect(_ name: String, _ extra: JSON) async {
         await action(name, extra)
         await loadDetails()

@@ -29,6 +29,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `card_swaps` / `steam_cache.db` (2.6.5) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Je vriendenlijst en de uren van je vrienden in hun spellen, zoals Steam ze aan iedereen toont. Namen en uren van je vrienden gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. De telefoon bewaart er niets van. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Hoeveel achievements je vrienden in hun spellen hebben, zoals Steam ze aan iedereen toont. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
+| `friend_status.json` (3.2.9) | Je Steam-status van vóór de sessie, per Steam-account, zodat die ook na een crash terugkomt. Dit blijft op deze pc. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Je badges, de kaarten daarin en wat de ontbrekende op de markt kosten. |
 | `game_news` / `steam_cache.db` (3.2.4) | titels en eerste woorden van de nieuwste berichten over je games. Als hij leeg is, vult hij zichzelf weer; leesmarkeringen en sterren blijven. |
 | `market_watch.json` (2.6.1) | Volglijst / Prijsalarm |

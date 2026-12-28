@@ -214,6 +214,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.
 - Chez Steam, vérifiez les prix puis appuyez sur le bouton. Steam place des ordres d'achat et il faut assez d'argent dans votre porte-monnaie Steam. Les cartes achetées ne peuvent être ni vendues ni échangées pendant une semaine. Les ordres d'achat encore ouverts ne sont pas comptés ici.
 
+## Invisible pour les amis (3.2.9)
+
+- **Aussi sur Android et iPhone :** les pages du temps de jeu et des succès montrent si vous êtes caché, et « Me montrer maintenant » ou « Me cacher à nouveau » le change pour cette session. Tous les réglages sont aussi sur le téléphone.
+- Pendant que des jeux tournent, Steam vous montre hors ligne à vos amis. Ensuite, votre ancien statut revient. Votre profil ne change pas : les heures et les jeux récents y restent visibles, selon vos réglages de confidentialité.
+
 ## Vendre tout l'inventaire à votre rythme (3.2.5)
 
 - **Android et iPhone :** pendant que le PC vend, la page d'accueil montre la même chose avec pause, arrêt et rythme. Le téléphone ne lance jamais une vente et n'en confirme aucune.

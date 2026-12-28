@@ -189,6 +189,15 @@ De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat
 - **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.
 - **Goed om te weten:** het deksel dichtdoen of zelf de slaapstand kiezen werkt altijd. Op Linux werkt afsluiten alleen met GNOME en KDE, omdat andere bureaubladen open programma’s niet eerst vragen; macOS kent geen sluimerstand.
 
+## Onzichtbaar voor vrienden (3.2.9)
+
+- Terwijl er spellen draaien, toont Steam je als offline aan je vrienden. Daarna komt je oude status terug. Aan je profiel verandert niets: de uren en recent gespeelde spellen blijven daar zichtbaar, volgens je privacy-instellingen.
+- **Verborgen voordat het eerste spel start:** eerst verandert je status, dan volgen de spellen. Na het laatste spel komt je oude status terug, ook als het programma tussendoor is vastgelopen of afgesloten.
+- **Uit totdat je het aanzet:** *Instellingen → Onzichtbaar voor vrienden*. Je kiest onzichtbaar of offline, de status daarna, voor welke modi en tussen welke uren. Een status die je zelf wijzigt, blijft staan.
+- ‘Zoals eerst’ werkt alleen als Steam het programma je status vertelt. Zo niet, dan wordt niets verborgen en staat dat in het logboek. Een vaste status werkt altijd.
+- **Ook op Android en iPhone:** de pagina's voor speeltijd en achievements laten zien of je verborgen bent, en ‘Nu tonen’ of ‘Weer verbergen’ verandert dat voor deze sessie. Alle instellingen staan ook op de telefoon.
+- Anders wacht het eerste spel hooguit 12 seconden en start het ook als Steam niet meewerkt. (*Spellen pas starten als ik verborgen ben*)
+
 ## Wat idlen aan stroom kost (3.0.9)
 
 - **Een gewoon bedrag in plaats van een gevoel:** de statistiekpagina op de pc en de pagina voor speeltijd op de telefoon tonen wat idlen vandaag, in 7 dagen, deze maand, dit jaar en in totaal kost. Al vastgelegde uren tellen mee. Veel games tegelijk blijven één pc, dus zijn stroom telt maar één keer.

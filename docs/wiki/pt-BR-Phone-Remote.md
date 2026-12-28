@@ -214,6 +214,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.
 - No Steam, confira os preços e aperte o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
 
+## Invisível para os amigos (3.2.9)
+
+- **Também no Android e no iPhone:** as páginas de tempo de jogo e conquistas mostram se você está oculto, e “Me mostrar agora” ou “Me esconder de novo” muda isso nesta sessão. Todas as configurações também estão no celular.
+- Enquanto os jogos rodam, o Steam mostra você offline para os amigos. Depois, seu status anterior volta. O perfil não muda: as horas e os jogos recentes continuam visíveis lá, conforme suas configurações de privacidade.
+
 ## Vender o inventário inteiro no seu ritmo (3.2.5)
 
 - **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.

@@ -115,7 +115,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private fun missing(): Nothing = throw Refused(404, "not found")
     private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -430,6 +430,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 lost.filter { !body.has("appid") || it.row.appid == body.optInt("appid") }.forEach { lostFree += it.row.appid }
             }
             "perfect_mute" -> body.optInt("appid").let { if (body.optBoolean("value", true)) lostMuted += it else lostMuted -= it }
+            "inv_show", "inv_hide" -> shown = name == "inv_show"
             "friends_load" -> friendsAt = clock()
             "friends_stop" -> friendsAt = 0
             "friend_ach_load" -> friendAchAt = clock()
@@ -622,7 +623,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "animate" to true, "humor" to true, "picture" to j("form" to "square", "look" to "auto", "name" to "", "date" to true, "days" to true, "games" to true),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
-            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "perfect" to perfect(), "cost" to cost(),
+            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "perfect" to perfect(), "invisible" to invisible(), "cost" to cost(),
         )
     }
 
@@ -715,6 +716,17 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                     "back" to if (r.ach == r.total) today - 20 * 86_400L else 0, "free" to if (r.appid in lostFree) today else 0, "muted" to (r.appid in lostMuted))
             },
         )
+    }
+
+    private var shown = false // on request, until the run is over
+
+    /** Hidden from the friends as long as something idles. */
+    private fun invisible(): JSONObject {
+        val runs = playtimeOn || achievementsOn
+        if (!runs) shown = false
+        val hidden = runs && !shown
+        return j("on" to true, "phase" to if (hidden) "hidden" else "idle", "status" to if (hidden) "invisible" else "", "before" to if (hidden) "online" else "",
+            "sure" to hidden, "why" to "", "skip" to shown, "since" to if (hidden) clock() / 1000 - 5400 else 0, "left" to 0)
     }
 
     /** 60 W for 14 hours a day since 40 days. */

@@ -1239,6 +1239,24 @@ sp_hold	Pauzeren
 sp_go_on	Doorgaan
 sp_every	één per %1$s s
 sp_title	Tempo
+iv_title	Onzichtbaar voor vrienden
+iv_show	Nu tonen
+iv_hide	Weer verbergen
+iv_unsure	(Steam bevestigt het niet.)
+iv_st_idle	Klaar: je status verandert zodra er iets draait.
+iv_st_busy	Je status wordt gewijzigd …
+iv_st_hidden	Verborgen voor je vrienden. Steam-status: %1$s.
+iv_st_back	De oude komt over %1$s s terug.
+iv_st_skip	Je bent zichtbaar tot deze ronde klaar is. Bij de volgende word je weer verborgen.
+iv_why_unknown	Steam vertelt je huidige status niet, dus is er niets verborgen: niemand zou hem kunnen terugzetten. Kies een vaste status voor daarna.
+iv_why_refused	Steam nam de status niet over. Je vrienden zien de spellen misschien.
+iv_why_open	Steam was niet bereikbaar om je status te wijzigen. Je vrienden zien de spellen misschien.
+iv_why_stuck	Je Steam-status kon niet worden teruggezet. Kies zelf %1$s in de vriendenlijst.
+iv_s_invisible	Onzichtbaar
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Afwezig
+iv_s_busy	Bezig
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

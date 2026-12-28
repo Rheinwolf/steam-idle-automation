@@ -175,6 +175,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `awake_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Wakker houden voor: `playtime` = Speeltijd, `achievements` = Prestaties, `free` = Gratis pakketten, `cards` = Kaarten farmen |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | uit / aan / uit / uit | Slaapstand pc – Ook het scherm aan laten / Ook als iets alleen wacht (eigen spel, schema, internet, Steam) / Ook als er alleen op nieuwe spellen wordt gewacht / Ook op de accu |
 | `awake_battery_min` | 30 | Slaapstand pc – Op de accu alleen tot (procent) [5–100] |
+| `inv_on` | uit | Onzichtbaar voor vrienden – Verberg me voor vrienden terwijl spellen draaien (3.2.9) |
+| `inv_status` | `invisible` | Onzichtbaar voor vrienden – Status intussen: `invisible` = Onzichtbaar, chat blijft werken (aanbevolen) / `offline` = Offline, zonder chat (3.2.9) |
+| `inv_after` | `before` | Onzichtbaar voor vrienden – Status daarna: `before` = Zoals eerst (aanbevolen) / `online` = Online / `away` = Afwezig / `busy` = Bezig / `nothing` = Verborgen blijven (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Onzichtbaar voor vrienden – Verberg me tijdens: `playtime` = Speeltijd / `achievements` = Prestaties / `cards` = Kaarten farmen (3.2.9) |
+| `inv_paused` | aan | Onzichtbaar voor vrienden – Ook tijdens pauzes verborgen blijven (3.2.9) |
+| `inv_own` | uit | Onzichtbaar voor vrienden – Toon me als ik zelf speel (3.2.9) |
+| `inv_delay` | 60 | Onzichtbaar voor vrienden – Terug na het laatste spel (seconden) [0–3600] (3.2.9) |
+| `inv_respect` | aan | Onzichtbaar voor vrienden – Mijn status met rust laten als ik hem intussen heb gewijzigd (3.2.9) |
+| `inv_strict` | uit | Onzichtbaar voor vrienden – Spellen pas starten als ik verborgen ben (3.2.9) |
+| `inv_window` | uit | Onzichtbaar voor vrienden – Alleen op bepaalde uren (3.2.9) |
+| `inv_from` | 8 | Onzichtbaar voor vrienden – Van (uur) [0–23] (3.2.9) |
+| `inv_to` | 18 | Onzichtbaar voor vrienden – Tot (uur) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Onzichtbaar voor vrienden – Melding op pc en telefoon: `trouble` = Alleen als er iets misgaat / `all` = Elke keer / `none` = Nooit (3.2.9) |
 | `after_action` | `none` | Slaapstand pc – Als alles klaar is: `none` = Aan blijven, `sleep` = Slaapstand, `hibernate` = Sluimerstand, `shutdown` = Afsluiten |
 | `after_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Dit moet klaar zijn |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Slaapstand pc – Niemand aan muis en toetsenbord sinds (minuten, 0 = negeren) [0–240] / Aftelling om te annuleren (seconden) [30–3600] / "Later" wacht (minuten) [5–480] |

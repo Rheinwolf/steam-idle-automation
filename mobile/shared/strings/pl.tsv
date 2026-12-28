@@ -1239,6 +1239,24 @@ sp_hold	Wstrzymaj
 sp_go_on	Kontynuuj
 sp_every	jeden co %1$s s
 sp_title	Tempo
+iv_title	Niewidoczny dla znajomych
+iv_show	Pokaż mnie teraz
+iv_hide	Ukryj mnie znowu
+iv_unsure	(Steam tego nie potwierdza.)
+iv_st_idle	Gotowe: status zmieni się, gdy coś zacznie nabijać czas.
+iv_st_busy	Zmieniam twój status …
+iv_st_hidden	Ukryty przed znajomymi. Status Steam: %1$s.
+iv_st_back	Poprzedni wróci za %1$s s.
+iv_st_skip	Jesteś widoczny do końca tego przebiegu. Przy następnym znów cię ukryje.
+iv_why_unknown	Steam nie podaje obecnego statusu, więc nic nie ukryto: nie dałoby się go przywrócić. Wybierz stały status na potem.
+iv_why_refused	Steam nie przyjął statusu. Znajomi mogą widzieć gry.
+iv_why_open	Nie udało się połączyć ze Steam, by zmienić status. Znajomi mogą widzieć gry.
+iv_why_stuck	Nie udało się przywrócić statusu Steam. Wybierz %1$s na liście znajomych.
+iv_s_invisible	Niewidoczny
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Zaraz wracam
+iv_s_busy	Zajęty
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

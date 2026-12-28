@@ -175,6 +175,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `awake_parts` | `playtime, achievements, free, cards` | Uśpienie komputera – Nie usypiaj dla: `playtime` = Czas gry, `achievements` = Osiągnięcia, `free` = Darmowe pakiety, `cards` = Farmienie kart |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | wył. / wł. / wył. / wył. | Uśpienie komputera – Zostaw też włączony ekran / Także gdy coś tylko czeka (własna gra, harmonogram, internet, Steam) / Także gdy czeka już tylko na nowe gry / Także na baterii |
 | `awake_battery_min` | 30 | Uśpienie komputera – Na baterii tylko do (procent) [5–100] |
+| `inv_on` | wył. | Niewidoczny dla znajomych – Ukryj mnie przed znajomymi, gdy gry nabijają czas (3.2.9) |
+| `inv_status` | `invisible` | Niewidoczny dla znajomych – Status w tym czasie: `invisible` = Niewidoczny, czat działa dalej (zalecane) / `offline` = Offline, bez czatu (3.2.9) |
+| `inv_after` | `before` | Niewidoczny dla znajomych – Status potem: `before` = Jak wcześniej (zalecane) / `online` = Online / `away` = Zaraz wracam / `busy` = Zajęty / `nothing` = Pozostań ukryty (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Niewidoczny dla znajomych – Ukrywaj mnie podczas: `playtime` = Czas gry / `achievements` = Osiągnięcia / `cards` = Farmienie kart (3.2.9) |
+| `inv_paused` | wł. | Niewidoczny dla znajomych – Pozostań ukryty także podczas przerw (3.2.9) |
+| `inv_own` | wył. | Niewidoczny dla znajomych – Pokazuj mnie, gdy sam gram (3.2.9) |
+| `inv_delay` | 60 | Niewidoczny dla znajomych – Powrót po ostatniej grze (sekundy) [0–3600] (3.2.9) |
+| `inv_respect` | wł. | Niewidoczny dla znajomych – Nie ruszaj mojego statusu, jeśli go w międzyczasie zmienię (3.2.9) |
+| `inv_strict` | wył. | Niewidoczny dla znajomych – Uruchamiaj gry dopiero, gdy jestem ukryty (3.2.9) |
+| `inv_window` | wył. | Niewidoczny dla znajomych – Tylko w określonych godzinach (3.2.9) |
+| `inv_from` | 8 | Niewidoczny dla znajomych – Od (godzina) [0–23] (3.2.9) |
+| `inv_to` | 18 | Niewidoczny dla znajomych – Do (godzina) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Niewidoczny dla znajomych – Powiadomienie na PC i telefonie: `trouble` = Tylko gdy coś się nie uda / `all` = Za każdym razem / `none` = Nigdy (3.2.9) |
 | `after_action` | `none` | Uśpienie komputera – Gdy wszystko się skończy: `none` = Pozostać włączony, `sleep` = Uśpienie, `hibernate` = Hibernacja, `shutdown` = Wyłączenie |
 | `after_parts` | `playtime, achievements, free, cards` | Uśpienie komputera – To musi być skończone |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Uśpienie komputera – Nikt przy myszy i klawiaturze od (minuty, 0 = pomiń) [0–240] / Odliczanie na anulowanie (sekundy) [30–3600] / „Później” czeka (minuty) [5–480] |

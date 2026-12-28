@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -39,6 +39,7 @@ from .game_news_desk import NewsDesk
 from .release_desk import ReleaseDesk
 from .milestone_desk import MilestoneDesk
 from .perfect_desk import PerfectDesk
+from .real_games import open_link
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -240,6 +241,12 @@ class Engine(BoomMixin, RankMixin):
             again=self.perfect_back, log=self.log, post=self.post, changed=lambda: self._emit("perfect", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("perfect", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self.invisible = friend_status.InvisibleDesk(
+            lambda: self.settings, lambda: self.t, book=friend_status.Book(Path(cfg.DATA_DIR) / friend_status.FILE_NAME),
+            work=self._power_work, read=lambda: steam_state.persona(self.settings.steam_path), send=self._friend_status,
+            account=lambda: detect_local_steam_id(find_steam_folder(self.settings.steam_path)),
+            playing=self._power_playing, ready=lambda: self._ready() and not self.net.offline, log=self.log, post=self.post,
+            changed=lambda view: self._emit("invisible", view), desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note)
         self.power = pc_power.PowerDesk(
             lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
             log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
@@ -281,6 +288,7 @@ class Engine(BoomMixin, RankMixin):
         self.milestones.options_changed()
         self.perfect.options_changed()
         self.power.options_changed()
+        self.invisible.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
         self.outlets.options_changed()
@@ -436,6 +444,10 @@ class Engine(BoomMixin, RankMixin):
             out[PLAYTIME] = pc_power.TEST
         return out
 
+    def _friend_status(self, status: str) -> None:
+        """v3.2.9, on a thread of its own: Steam's own link, like a click in the friends list."""
+        open_link(friend_status.LINK.format(status), find_steam_folder(self.settings.steam_path))
+
     def _power_paused(self, mode: str) -> str:
         other = self._steam_down or self._detector.paused or mode in self._other_paused()
         return pc_power.SCHEDULE if mode in self._schedule_paused and not other else pc_power.PAUSED
@@ -557,6 +569,7 @@ class Engine(BoomMixin, RankMixin):
         for th in threads:
             th.join(timeout=self.stop_wait + 15)
         self._boom_close()
+        self.invisible.close(update=self._handing_over)
         for server in (self._remote, self._ai, self._browser):
             if server is not None:
                 server.stop()
@@ -576,6 +589,7 @@ class Engine(BoomMixin, RankMixin):
                 desk.tick(now)
             self.phones.tick()
             self.power.tick(now)
+            self.invisible.tick(now)
             return
         if self._boom_reload and now >= self._boom_reload and not self.loading:
             self._boom_reload = 0.0
@@ -604,6 +618,7 @@ class Engine(BoomMixin, RankMixin):
             self.perfect.tick(now)
             self.news.tick(now)
         self.power.tick(now)
+        self.invisible.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:
             self._start_wanted()
@@ -1243,6 +1258,7 @@ class Engine(BoomMixin, RankMixin):
 
     def _run(self, mode: str, runner: Scheduler) -> None:
         runner.playtime_seed = self._seed
+        runner.hold = lambda: self.invisible.hold(mode)
         self.runners[mode] = runner
         self._seen_history[mode] = 0
         self._next_refresh = time.monotonic() + max(1, self.settings.auto_refresh_minutes) * 60
@@ -1684,7 +1700,7 @@ class Engine(BoomMixin, RankMixin):
         """v2.0.5: for the detail views of the phone, see ``remote_details``."""
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
                                        self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone(),
-                                       perfect=self.perfect.for_phone())
+                                       perfect=self.perfect.for_phone(), invisible=self.invisible.for_phone())
         snap.extras = getattr(self, "extras", None)
         runner = self.runners.get(PLAYTIME)
         if runner is not None:
@@ -1835,7 +1851,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -1926,6 +1942,8 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action.startswith("tripwire_"):      # v2.8.6
             return self.tripwire.action(action, body)
+        if action.startswith("inv_"):           # v3.2.9
+            return self.invisible.action(action)
         if action.startswith("perfect_"):       # v3.2.0
             return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0

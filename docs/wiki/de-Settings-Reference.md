@@ -175,6 +175,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `awake_parts` | `playtime, achievements, free, cards` | PC-Schlaf – Wach halten für: `playtime` = Spielzeit, `achievements` = Achievements, `free` = Free Packages, `cards` = Sammelkarten |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | aus / an / aus / aus | PC-Schlaf – Auch den Bildschirm anlassen / Auch wenn etwas nur wartet (eigenes Spiel, Zeitplan, Internet, Steam) / Auch wenn nur noch auf neue Spiele gewartet wird / Auch im Akkubetrieb |
 | `awake_battery_min` | 30 | PC-Schlaf – Im Akkubetrieb nur bis (Prozent) [5–100] |
+| `inv_on` | aus | Für Freunde unsichtbar – Beim Idlen vor Freunden verbergen (3.2.9) |
+| `inv_status` | `invisible` | Für Freunde unsichtbar – Status beim Idlen: `invisible` = Unsichtbar, Chat geht weiter (empfohlen) / `offline` = Offline, ohne Chat (3.2.9) |
+| `inv_after` | `before` | Für Freunde unsichtbar – Status danach: `before` = Wie vorher (empfohlen) / `online` = Online / `away` = Abwesend / `busy` = Beschäftigt / `nothing` = Verborgen bleiben (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Für Freunde unsichtbar – Verbergen bei: `playtime` = Spielzeit / `achievements` = Achievements / `cards` = Sammelkarten (3.2.9) |
+| `inv_paused` | an | Für Freunde unsichtbar – Auch in Pausen verborgen bleiben (3.2.9) |
+| `inv_own` | aus | Für Freunde unsichtbar – Zeigen, wenn ich selbst etwas spiele (3.2.9) |
+| `inv_delay` | 60 | Für Freunde unsichtbar – Zurück nach dem letzten Spiel (Sekunden) [0–3600] (3.2.9) |
+| `inv_respect` | an | Für Freunde unsichtbar – Status in Ruhe lassen, wenn ich ihn zwischendurch geändert habe (3.2.9) |
+| `inv_strict` | aus | Für Freunde unsichtbar – Spiele erst starten, wenn ich verborgen bin (3.2.9) |
+| `inv_window` | aus | Für Freunde unsichtbar – Nur zu bestimmten Uhrzeiten (3.2.9) |
+| `inv_from` | 8 | Für Freunde unsichtbar – Von (Uhr) [0–23] (3.2.9) |
+| `inv_to` | 18 | Für Freunde unsichtbar – Bis (Uhr) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Für Freunde unsichtbar – Meldung auf PC und Handy: `trouble` = Nur wenn etwas nicht klappt / `all` = Jedes Mal / `none` = Nie (3.2.9) |
 | `after_action` | `none` | PC-Schlaf – Wenn alles fertig ist: `none` = Anbleiben, `sleep` = Energie sparen, `hibernate` = Ruhezustand, `shutdown` = Herunterfahren |
 | `after_parts` | `playtime, achievements, free, cards` | PC-Schlaf – Das muss fertig sein |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC-Schlaf – Niemand an Maus und Tastatur seit (Minuten, 0 = nicht beachten) [0–240] / Countdown zum Abbrechen (Sekunden) [30–3600] / "Später" wartet (Minuten) [5–480] |

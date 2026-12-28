@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Nowość – Niewidoczny dla znajomych
+- Gdy gry nabijają czas, Steam pokazuje cię znajomym jako offline. Potem wraca twój poprzedni status. Profil się nie zmienia: godziny i ostatnio uruchamiane gry są tam nadal widoczne, zgodnie z ustawieniami prywatności.
+- **Ukrycie jeszcze przed startem pierwszej gry:** najpierw zmienia się twój status, potem ruszają gry. Po ostatniej grze wraca poprzedni status, nawet jeśli program w międzyczasie się zawiesił lub został zamknięty.
+- **Wyłączone, dopóki tego nie włączysz:** *Ustawienia → Niewidoczny dla znajomych*. Wybierasz niewidoczny lub offline, status po zakończeniu, dla których trybów i w jakich godzinach. Status zmieniony przez ciebie pozostaje.
+- „Jak wcześniej” działa tylko, gdy Steam poda programowi twój status. Jeśli nie, nic nie zostanie ukryte, a dziennik o tym powie. Stały status działa zawsze.
+- **Także na Androidzie i iPhonie:** strony czasu gry i osiągnięć pokazują, czy jesteś ukryty, a „Pokaż mnie teraz” lub „Ukryj mnie znowu” zmienia to na czas tej sesji. Wszystkie ustawienia są też w telefonie.
+
 ## [3.2.7] – 2026-12-29
 
 ### Nowość – Kupowanie brakujących kart w jednym pakiecie

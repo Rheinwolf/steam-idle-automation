@@ -266,6 +266,33 @@ struct LadderAsk: Equatable {
     func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }
 }
 
+/// "invisible" in the details of the PC (v3.2.9): what the Steam friends see while games idle.
+struct Invisible: Equatable {
+    /// `phase`: idle, hiding, hidden, back (the old status comes back in `left` seconds), showing or failed (`why`).
+    var phase = "idle", status = "", why = "", left = 0
+    /// `sure`: Steam has confirmed the status. `skip`: the person wants to be seen until this run is over.
+    var on = false, sure = false, skip = false
+    init(_ j: JSON) {
+        on = J.b(j["on"]); phase = J.s(j["phase"], "idle"); status = J.s(j["status"]); why = J.s(j["why"]); left = J.i(j["left"])
+        sure = J.b(j["sure"]); skip = J.b(j["skip"])
+    }
+    var hidden: Bool { phase == "hidden" || phase == "back" }
+    var failed: Bool { phase == "failed" }
+    /// Steam shows the odd ones (trade, play) as online too.
+    private var name: String { t("iv_s_\(["invisible", "offline", "away", "busy"].contains(status) ? status : "online")") }
+    /// One or two sentences for the page.
+    var text: String {
+        if failed { return why == "stuck" ? t("iv_why_stuck", name) : t("iv_why_\(["unknown", "refused"].contains(why) ? why : "open")") }
+        if hidden, !status.isEmpty {
+            let first = t("iv_st_hidden", name)
+            if phase == "back" { return first + " " + t("iv_st_back", "\(left)") }
+            return sure ? first : first + " " + t("iv_unsure")
+        }
+        if phase != "idle" { return t("iv_st_busy") }
+        return t(skip ? "iv_st_skip" : "iv_st_idle")
+    }
+}
+
 /// What idling costs in electricity (PC v3.0.9+). The PC estimates it, the phone only shows it.
 struct PowerCost: Equatable {
     struct Period: Identifiable, Equatable { var id = "", cost = 0.0, kwh = 0.0 }
@@ -288,6 +315,8 @@ struct PowerCost: Equatable {
 }
 
 struct Details: Equatable {
+    /// Hidden from the Steam friends? nil = switched off on the PC, or a PC before v3.2.9.
+    var invisible: Invisible?
     /// What idling costs in electricity; nil = switched off on the PC, or a PC older than v3.0.9.
     var cost: PowerCost?
     var stats: LibraryStats?
@@ -331,6 +360,7 @@ struct Details: Equatable {
         cards = (j["cards"] as? JSON).map(TradingCards.init)
         perfect = (j["perfect"] as? JSON).map(PerfectGames.init)
         cost = (j["cost"] as? JSON).map(PowerCost.init)
+        invisible = (j["invisible"] as? JSON).map { Invisible($0) }.flatMap { $0.on ? $0 : nil }
     }
 }
 

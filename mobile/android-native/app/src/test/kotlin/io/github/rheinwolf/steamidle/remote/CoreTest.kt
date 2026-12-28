@@ -42,6 +42,7 @@ import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Cost
+import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -385,6 +386,20 @@ class CoreTest {
         for (form in Party.Form.entries) for (dark in listOf(true, false)) io.github.rheinwolf.steamidle.remote.ui.partyPicture(words, form, dark).let { assertEquals(form.wide to form.high, it.width to it.height) }
         assertNull(Party(JSONObject("{}")).newest) // a PC that says nothing useful
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(partySeen = mapOf("a" to 7L)).json()).partySeen)
+    }
+
+    @Test fun hiddenFromTheFriends() { // v3.2.9
+        fun say(json: String) = io.github.rheinwolf.steamidle.remote.ui.invisibleText(Invisible(JSONObject(json)))
+        fun word(key: String, vararg gaps: Any) = io.github.rheinwolf.steamidle.remote.core.t(key, *gaps)
+        assertEquals(word("iv_st_idle"), say("""{"on":true,"phase":"idle"}"""))
+        assertEquals(word("iv_st_skip"), say("""{"on":true,"phase":"idle","skip":true}"""))
+        assertEquals(word("iv_st_busy"), say("""{"on":true,"phase":"hiding","status":"invisible"}"""))
+        assertEquals(word("iv_st_hidden", word("iv_s_offline")), say("""{"on":true,"phase":"hidden","status":"offline","sure":true}"""))
+        assertEquals(word("iv_st_hidden", word("iv_s_invisible")) + " " + word("iv_unsure"), say("""{"on":true,"phase":"hidden","status":"invisible"}"""))
+        assertEquals(word("iv_st_hidden", word("iv_s_invisible")) + " " + word("iv_st_back", "42"), say("""{"on":true,"phase":"back","status":"invisible","left":42}"""))
+        assertEquals(word("iv_why_refused"), say("""{"on":true,"phase":"failed","why":"refused"}"""))
+        assertEquals(word("iv_why_open"), say("""{"on":true,"phase":"failed","why":"something new"}"""))
+        assertEquals(word("iv_why_stuck", word("iv_s_online")), say("""{"on":true,"phase":"failed","why":"stuck","status":"trade"}"""))
     }
 
     @Test fun electricityCosts() { // v3.0.9

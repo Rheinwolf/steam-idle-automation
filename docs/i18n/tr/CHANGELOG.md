@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.9] – 2026-12-29
+
+### Yeni – Arkadaşlara görünmez
+- Oyunlar çalışırken Steam sizi arkadaşlarınıza çevrimdışı gösterir. Sonra eski durumunuz geri gelir. Profiliniz değişmez: saatler ve son oynanan oyunlar, gizlilik ayarlarınızın izin verdiği kadar orada görünür kalır.
+- **İlk oyun başlamadan gizlenir:** önce durumun değişir, oyunlar ardından gelir. Son oyundan sonra eski durumun geri gelir; program arada çökse veya kapatılsa bile.
+- **Sen açana kadar kapalı:** *Ayarlar → Arkadaşlara görünmez*. Görünmez veya çevrimdışı olmayı, sonraki durumu, hangi modlarda ve hangi saatler arasında çalışacağını sen seçersin. Kendi değiştirdiğin durum öyle kalır.
+- “Önceki gibi” yalnızca Steam programa durumunuzu söylerse çalışır. Söylemezse hiçbir şey gizlenmez ve günlük bunu yazar. Sabit bir durum her zaman çalışır.
+- **Android ve iPhone'da da:** oynama süresi ve başarım sayfaları gizli olup olmadığını gösterir; “Beni şimdi göster” veya “Beni yeniden gizle” bunu bu oturum için değiştirir. Tüm ayarlar telefonda da var.
+
 ## [3.2.7] – 2026-12-29
 
 ### Yeni – Eksik kartları tek paket hâlinde satın alma

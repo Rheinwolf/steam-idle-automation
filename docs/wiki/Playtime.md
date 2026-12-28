@@ -189,6 +189,15 @@ The PC does not fall asleep by itself while something runs. When everything is f
 - **Considerate:** it waits while you play, while another program keeps the PC awake (film, download) and, if you like, for certain hours. Runs you stopped yourself do not count as finished. “Stop everything” on the phone cancels it as well.
 - **Good to know:** closing the lid or choosing sleep yourself always works. On Linux, shutting down works on GNOME and KDE only, because other desktops do not ask open programs first; macOS has no hibernation.
 
+## Invisible to friends (3.2.9)
+
+- While games idle, Steam shows you as offline to your friends. Afterwards your old status comes back. It changes nothing about your profile: the hours and the recently played games stay visible there, as your privacy settings allow.
+- **Hidden before the first game starts:** your status changes first, the games follow. After the last game your old status comes back, even if the program crashed or was closed in between.
+- **Off until you switch it on:** *Settings → Invisible to friends*. You choose invisible or offline, the status afterwards, for which modes and between which hours. A status you change yourself stays.
+- “As before” only works if Steam tells the program your status. If it does not, nothing is hidden and the log says so. A fixed status always works.
+- **On Android and iPhone, too:** the pages for playtime and achievements show whether you are hidden, and “Show me now” or “Hide me again” changes it for this run. All settings are on the phone as well.
+- Otherwise the first game waits 12 seconds at most and starts even if Steam does not play along. (*Start games only once I am hidden*)
+
 ## What idling costs in electricity (3.0.9)
 
 - **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.

@@ -175,6 +175,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `awake_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar için uyanık tut: `playtime` = Oynama süresi, `achievements` = Başarımlar, `free` = Ücretsiz paketler, `cards` = Kart toplama |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | kapalı / açık / kapalı / kapalı | Bilgisayar uykusu – Ekranı da açık tut / Bir şey yalnızca beklerken de (kendi oyununuz, zamanlama, internet, Steam) / Yalnızca yeni oyun beklerken de / Pilde de |
 | `awake_battery_min` | 30 | Bilgisayar uykusu – Pilde yalnızca şuna kadar (yüzde) [5–100] |
+| `inv_on` | kapalı | Arkadaşlara görünmez – Oyunlar çalışırken beni arkadaşlardan gizle (3.2.9) |
+| `inv_status` | `invisible` | Arkadaşlara görünmez – Bu sıradaki durum: `invisible` = Görünmez, sohbet çalışır (önerilen) / `offline` = Çevrimdışı, sohbet yok (3.2.9) |
+| `inv_after` | `before` | Arkadaşlara görünmez – Sonraki durum: `before` = Önceki gibi (önerilen) / `online` = Çevrimiçi / `away` = Dışarıda / `busy` = Meşgul / `nothing` = Gizli kal (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Arkadaşlara görünmez – Şunlarda gizle: `playtime` = Oynama süresi / `achievements` = Başarımlar / `cards` = Kart toplama (3.2.9) |
+| `inv_paused` | açık | Arkadaşlara görünmez – Duraklatmalarda da gizli kal (3.2.9) |
+| `inv_own` | kapalı | Arkadaşlara görünmez – Kendim oynarken beni göster (3.2.9) |
+| `inv_delay` | 60 | Arkadaşlara görünmez – Son oyundan sonra dönüş (saniye) [0–3600] (3.2.9) |
+| `inv_respect` | açık | Arkadaşlara görünmez – Bu arada durumumu değiştirdiysem dokunma (3.2.9) |
+| `inv_strict` | kapalı | Arkadaşlara görünmez – Oyunları yalnızca gizlendiğimde başlat (3.2.9) |
+| `inv_window` | kapalı | Arkadaşlara görünmez – Yalnızca belirli saatlerde (3.2.9) |
+| `inv_from` | 8 | Arkadaşlara görünmez – Başlangıç (saat) [0–23] (3.2.9) |
+| `inv_to` | 18 | Arkadaşlara görünmez – Bitiş (saat) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Arkadaşlara görünmez – Bilgisayar ve telefonda bildirim: `trouble` = Yalnızca sorun olursa / `all` = Her seferinde / `none` = Hiçbir zaman (3.2.9) |
 | `after_action` | `none` | Bilgisayar uykusu – Her şey bitince: `none` = Açık kalsın, `sleep` = Uyku, `hibernate` = Hazırda beklet, `shutdown` = Kapat |
 | `after_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar bitmiş olmalı |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Bilgisayar uykusu – Fare ve klavyeye dokunulmayan süre (dakika, 0 = bakma) [0–240] / İptal için geri sayım (saniye) [30–3600] / "Sonra" bekleme süresi (dakika) [5–480] |

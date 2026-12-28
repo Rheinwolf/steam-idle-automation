@@ -655,7 +655,7 @@ class SelfDestructRun(Scheduler):
     # -- launching ----------------------------------------------------------------------------------------------
     def _fill(self) -> None:
         """One wave after the other. The lock is free in between, so "Stop" and the window never wait."""
-        while self.pending and not self._stop.is_set():
+        while self.pending and not self._stop.is_set() and not self.hold():
             waiting = 0
             for _n in range(min(self.opts["boom_wave"], len(self.pending))):
                 if self._stop.is_set():

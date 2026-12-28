@@ -1239,6 +1239,24 @@ sp_hold	Pausar
 sp_go_on	Continuar
 sp_every	um a cada %1$s s
 sp_title	Velocidade
+iv_title	Invisível para os amigos
+iv_show	Me mostrar agora
+iv_hide	Me esconder de novo
+iv_unsure	(O Steam não confirma.)
+iv_st_idle	Pronto: seu status muda assim que algo começar a rodar.
+iv_st_busy	Mudando seu status …
+iv_st_hidden	Escondido dos seus amigos. Status do Steam: %1$s.
+iv_st_back	O anterior volta em %1$s s.
+iv_st_skip	Você aparece até esta rodada terminar. Na próxima, será escondido de novo.
+iv_why_unknown	O Steam não informa seu status atual, então nada foi escondido: ninguém poderia restaurá-lo. Escolha um status fixo para depois.
+iv_why_refused	O Steam não aceitou o status. Seus amigos talvez vejam os jogos.
+iv_why_open	Não foi possível falar com o Steam para mudar seu status. Seus amigos talvez vejam os jogos.
+iv_why_stuck	Não foi possível restaurar seu status do Steam. Escolha %1$s na lista de amigos.
+iv_s_invisible	Invisível
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Ausente
+iv_s_busy	Ocupado
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

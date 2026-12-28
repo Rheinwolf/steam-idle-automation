@@ -175,6 +175,19 @@
 | `awake_parts` | `playtime, achievements, free, cards` | 电脑睡眠 – 为以下功能保持唤醒: `playtime` = 游戏时长, `achievements` = 成就, `free` = 免费包, `cards` = 挂卡 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 关 / 开 / 关 / 关 | 电脑睡眠 – 同时保持屏幕常亮 / 仅在等待时也保持唤醒（自己的游戏、计划、网络、Steam） / 只等待新游戏时也保持唤醒 / 使用电池时也保持 |
 | `awake_battery_min` | 30 | 电脑睡眠 – 使用电池时的下限（%） [5–100] |
+| `inv_on` | 关 | 对好友隐身 – 挂机时对好友隐藏我 (3.2.9) |
+| `inv_status` | `invisible` | 对好友隐身 – 挂机时的状态: `invisible` = 隐身，聊天仍可用（推荐） / `offline` = 离线，无聊天 (3.2.9) |
+| `inv_after` | `before` | 对好友隐身 – 之后的状态: `before` = 和之前一样（推荐） / `online` = 在线 / `away` = 离开 / `busy` = 忙碌 / `nothing` = 保持隐藏 (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | 对好友隐身 – 在以下功能运行时隐藏: `playtime` = 游戏时长 / `achievements` = 成就 / `cards` = 挂卡 (3.2.9) |
+| `inv_paused` | 开 | 对好友隐身 – 暂停期间也保持隐藏 (3.2.9) |
+| `inv_own` | 关 | 对好友隐身 – 我自己玩游戏时显示我 (3.2.9) |
+| `inv_delay` | 60 | 对好友隐身 – 最后一个游戏结束后恢复（秒） [0–3600] (3.2.9) |
+| `inv_respect` | 开 | 对好友隐身 – 如果我中途改过状态，就不再更改 (3.2.9) |
+| `inv_strict` | 关 | 对好友隐身 – 隐藏后才启动游戏 (3.2.9) |
+| `inv_window` | 关 | 对好友隐身 – 仅在特定时段 (3.2.9) |
+| `inv_from` | 8 | 对好友隐身 – 从（点） [0–23] (3.2.9) |
+| `inv_to` | 18 | 对好友隐身 – 到（点） [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | 对好友隐身 – 电脑和手机上的通知: `trouble` = 仅在出错时 / `all` = 每次 / `none` = 从不 (3.2.9) |
 | `after_action` | `none` | 电脑睡眠 – 全部完成后: `none` = 保持开机, `sleep` = 睡眠, `hibernate` = 休眠, `shutdown` = 关机 |
 | `after_parts` | `playtime, achievements, free, cards` | 电脑睡眠 – 以下功能必须完成 |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | 电脑睡眠 – 鼠标键盘无人操作（分钟，0 = 不检查） [0–240] / 可取消的倒计时（秒） [30–3600] / “稍后”等待（分钟） [5–480] |

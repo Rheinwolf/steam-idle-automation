@@ -189,6 +189,15 @@ Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto �
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
 - **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
 
+## Invisibile agli amici (3.2.9)
+
+- Mentre i giochi girano, Steam ti mostra offline agli amici. Poi torna il tuo stato precedente. Il profilo non cambia: le ore e i giochi recenti restano visibili lì, secondo le tue impostazioni di privacy.
+- **Nascosto prima che parta il primo gioco:** prima cambia il tuo stato, poi partono i giochi. Dopo l'ultimo gioco torna il tuo stato di prima, anche se nel frattempo il programma si è bloccato o è stato chiuso.
+- **Disattivato finché non lo attivi:** *Impostazioni → Invisibile agli amici*. Scegli invisibile o offline, lo stato successivo, per quali modalità e tra quali ore. Uno stato cambiato da te resta com'è.
+- «Come prima» funziona solo se Steam comunica il tuo stato al programma. Altrimenti non viene nascosto nulla e il registro lo dice. Uno stato fisso funziona sempre.
+- **Anche su Android e iPhone:** le pagine del tempo di gioco e degli achievement mostrano se sei nascosto, e «Mostrami ora» o «Nascondimi di nuovo» lo cambia per questa sessione. Tutte le impostazioni ci sono anche sul telefono.
+- Altrimenti il primo gioco aspetta al massimo 12 secondi e parte anche se Steam non collabora. (*Avviare i giochi solo quando sono nascosto*)
+
 ## Quanto costa l'idle in elettricità (3.0.9)
 
 - **Un importo semplice invece di una sensazione:** la pagina delle statistiche sul PC e quella del tempo di gioco sul telefono mostrano quanto costa l'idle oggi, in 7 giorni, questo mese, quest'anno e in totale. Contano anche le ore già registrate. Molti giochi insieme restano un solo PC, quindi la sua corrente si conta una volta sola.

@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Novo – Invisível para os amigos
+- Enquanto os jogos rodam, o Steam mostra você offline para os amigos. Depois, seu status anterior volta. O perfil não muda: as horas e os jogos recentes continuam visíveis lá, conforme suas configurações de privacidade.
+- **Oculto antes de o primeiro jogo começar:** primeiro muda o seu status, depois vêm os jogos. Após o último jogo, o status anterior volta, mesmo que o programa tenha travado ou sido fechado no meio.
+- **Desligado até você ligar:** *Configurações → Invisível para os amigos*. Você escolhe invisível ou offline, o status depois, para quais modos e entre quais horários. Um status que você mesmo mudar permanece.
+- “Como antes” só funciona se o Steam informar seu status ao programa. Se não, nada é escondido e o registro avisa. Um status fixo sempre funciona.
+- **Também no Android e no iPhone:** as páginas de tempo de jogo e conquistas mostram se você está oculto, e “Me mostrar agora” ou “Me esconder de novo” muda isso nesta sessão. Todas as configurações também estão no celular.
+
 ## [3.2.7] – 2026-12-29
 
 ### Novo – Comprar as cartas que faltam em um só pacote

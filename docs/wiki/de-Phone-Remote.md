@@ -214,6 +214,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Auch auf Android und iPhone:** „Fehlende Karten kaufen“ in der Statistik und auf der Seite der Sammelkarten. Gerechnet wird am PC, das Handy öffnet Steams Seite in seinem Browser. Dort musst du angemeldet sein.
 - Prüfe bei Steam die Preise und drücke dort den Knopf. Steam legt Kaufaufträge an und braucht genug Guthaben im Steam-Konto. Gekaufte Karten kannst du eine Woche lang nicht verkaufen oder tauschen. Noch offene Kaufaufträge sind hier nicht mitgezählt.
 
+## Für Freunde unsichtbar (3.2.9)
+
+- **Auch auf Android und iPhone:** Die Seiten für Spielzeit und Achievements zeigen, ob du verborgen bist, und „Jetzt zeigen“ oder „Wieder verbergen“ ändert es für diesen Lauf. Alle Einstellungen gibt es auch am Handy.
+- Während Spiele idlen, zeigt Steam dich deinen Freunden als offline an. Danach kommt dein alter Status zurück. An deinem Profil ändert das nichts: Stunden und zuletzt gespielte Spiele bleiben dort sichtbar, so wie deine Privatsphäre-Einstellungen es erlauben.
+
 ## Das ganze Inventar im eigenen Tempo verkaufen (3.2.5)
 
 - **Android und iPhone:** Während der PC verkauft, zeigt die Startseite dasselbe mit Pause, Stopp und Tempo. Das Handy startet nie einen Verkauf und bestätigt auch keinen.

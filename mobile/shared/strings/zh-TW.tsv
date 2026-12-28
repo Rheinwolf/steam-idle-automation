@@ -1239,6 +1239,24 @@ sp_hold	暫停
 sp_go_on	繼續
 sp_every	每 %1$s 秒一件
 sp_title	速度
+iv_title	對好友隱身
+iv_show	立即顯示我
+iv_hide	再次隱藏我
+iv_unsure	（Steam 未確認）
+iv_st_idle	就緒：一開始掛機就會變更您的狀態。
+iv_st_busy	正在變更您的狀態 …
+iv_st_hidden	已對好友隱藏。Steam 狀態：%1$s。
+iv_st_back	%1$s 秒後恢復原狀態。
+iv_st_skip	本次執行結束前您可見，下次會再次隱藏。
+iv_why_unknown	Steam 未提供您目前的狀態，因此沒有隱藏，否則無法恢復。請為之後選擇一個固定狀態。
+iv_why_refused	Steam 未接受該狀態，好友可能會看到遊戲。
+iv_why_open	無法聯絡 Steam 變更狀態，好友可能會看到遊戲。
+iv_why_stuck	無法恢復您的 Steam 狀態。請在好友名單中自行選擇%1$s。
+iv_s_invisible	隱身
+iv_s_offline	離線
+iv_s_online	線上
+iv_s_away	離開
+iv_s_busy	忙碌
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

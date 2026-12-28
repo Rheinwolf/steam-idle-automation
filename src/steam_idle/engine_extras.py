@@ -299,7 +299,7 @@ class ExtrasMixin:
             return True
 
         def start(game: cf.CardGame) -> Optional[Job]:
-            if not place(game):
+            if not self.invisible.wait(CARDS, lambda: farmer.stopping or farmer.paused) or not place(game):
                 return None
             try:
                 return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir, lambda _job, _line: None,

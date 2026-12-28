@@ -311,6 +311,7 @@ class BoomMixin:
                                  on_time=lambda: self.log(self.t("boom_log_time")))
         self._boom_before, self._boom_plan, self._boom_watch = plan.modes, None, _Watch(time.monotonic() + STEAM_SECONDS)
         self.boom = self.runners[PLAYTIME] = run
+        run.hold = lambda: self.invisible.hold(PLAYTIME)
         self._seen_history[PLAYTIME] = 0
         self._failed_games.clear()
         self.log("💥 " + t("boom_log_started", count=len(games), file=box.path.name))

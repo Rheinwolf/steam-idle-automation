@@ -1466,6 +1466,20 @@ class Settings:
     net_keep_short: bool = True            # also those shorter than net_min_minutes
     net_keep_days: int = 365               # 0 = for good
     net_public_ip: bool = True             # ask Cloudflare for the address the internet sees
+    # v3.2.9 invisible to the Steam friends while games idle (see friend_status.py)
+    inv_on: bool = False
+    inv_status: str = "invisible"          # invisible | offline (without the chat)
+    inv_after: str = "before"              # before = as it was | online | away | busy | nothing = stays hidden
+    inv_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements", "cards"])
+    inv_paused: bool = True                # also while the games are paused
+    inv_own: bool = False                  # visible while you play a game of your own
+    inv_delay: int = 60                    # seconds after the last game, 0-3600
+    inv_respect: bool = True               # a status changed by hand stays
+    inv_strict: bool = False               # start no game before Steam has taken the status
+    inv_window: bool = False               # only between these hours
+    inv_from: int = 8                      # 0-23
+    inv_to: int = 18                       # 0-23
+    inv_tell: str = "trouble"              # message on PC and phone: trouble | all | none
     # v2.7.9 keep the PC awake while it idles, put it to sleep when everything is finished (see pc_power.py)
     awake_on: bool = True
     awake_parts: list[str] = field(default_factory=lambda: ["playtime", "achievements", "free", "cards"])
@@ -2086,9 +2100,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import game_news, giveaways, net_watch, pc_power, perfect_games, power_cost, release_calendar, tripwire
+    from . import friend_status, game_news, giveaways, net_watch, pc_power, perfect_games, power_cost, release_calendar, tripwire
     for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
-                       **pc_power.options_from(settings), **perfect_games.options_from(settings), **power_cost.options_from(settings)}.items():
+                       **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

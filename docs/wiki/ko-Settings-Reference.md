@@ -175,6 +175,19 @@
 | `awake_parts` | `playtime, achievements, free, cards` | PC 절전 – 깨어 있게 할 기능: `playtime` = 플레이 시간, `achievements` = 도전 과제, `free` = 무료 패키지, `cards` = 카드 파밍 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 꺼짐 / 켜짐 / 꺼짐 / 꺼짐 | PC 절전 – 화면도 켜 두기 / 대기 중일 때도 (직접 하는 게임, 일정, 인터넷, Steam) / 새 게임만 기다릴 때도 / 배터리 사용 중에도 |
 | `awake_battery_min` | 30 | PC 절전 – 배터리 하한(%) [5–100] |
+| `inv_on` | 꺼짐 | 친구에게 숨기기 – 방치 중에는 친구에게 숨기기 (3.2.9) |
+| `inv_status` | `invisible` | 친구에게 숨기기 – 방치 중 상태: `invisible` = 숨김, 채팅은 계속 가능 (권장) / `offline` = 오프라인, 채팅 없음 (3.2.9) |
+| `inv_after` | `before` | 친구에게 숨기기 – 이후 상태: `before` = 이전과 같게 (권장) / `online` = 온라인 / `away` = 자리 비움 / `busy` = 다른 용무 중 / `nothing` = 계속 숨김 (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | 친구에게 숨기기 – 숨길 기능: `playtime` = 플레이 시간 / `achievements` = 도전 과제 / `cards` = 카드 파밍 (3.2.9) |
+| `inv_paused` | 켜짐 | 친구에게 숨기기 – 일시 정지 중에도 숨김 유지 (3.2.9) |
+| `inv_own` | 꺼짐 | 친구에게 숨기기 – 직접 게임할 때는 보이기 (3.2.9) |
+| `inv_delay` | 60 | 친구에게 숨기기 – 마지막 게임 후 복귀 (초) [0–3600] (3.2.9) |
+| `inv_respect` | 켜짐 | 친구에게 숨기기 – 그사이 내가 바꾼 상태는 그대로 두기 (3.2.9) |
+| `inv_strict` | 꺼짐 | 친구에게 숨기기 – 숨겨진 뒤에만 게임 시작 (3.2.9) |
+| `inv_window` | 꺼짐 | 친구에게 숨기기 – 특정 시간대에만 (3.2.9) |
+| `inv_from` | 8 | 친구에게 숨기기 – 시작(시) [0–23] (3.2.9) |
+| `inv_to` | 18 | 친구에게 숨기기 – 끝(시) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | 친구에게 숨기기 – PC와 휴대폰 알림: `trouble` = 문제가 있을 때만 / `all` = 매번 / `none` = 안 함 (3.2.9) |
 | `after_action` | `none` | PC 절전 – 모두 끝나면: `none` = 켜 두기, `sleep` = 절전, `hibernate` = 최대 절전 모드, `shutdown` = 종료 |
 | `after_parts` | `playtime, achievements, free, cards` | PC 절전 – 끝나야 하는 기능 |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC 절전 – 마우스·키보드 미사용 시간(분, 0 = 확인 안 함) [0–240] / 취소용 카운트다운(초) [30–3600] / "나중에" 대기 시간(분) [5–480] |

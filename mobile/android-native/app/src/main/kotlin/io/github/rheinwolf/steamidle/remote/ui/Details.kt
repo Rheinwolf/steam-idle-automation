@@ -53,6 +53,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
 import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Rank
@@ -103,6 +104,7 @@ fun PlaytimePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item { Schedule(m, "playtime") }
+        m.invisible?.let { v -> item { Hidden(m, v) } }
         m.details?.optJSONObject("cost")?.let { c -> item { Electricity(Cost(c)) } }
         item { Active(m.status?.active.orEmpty().filter { it.mode != "achievements" }, open) }
         item { OldPc(m) }
@@ -117,6 +119,16 @@ private fun Active(games: List<Game>, open: (Page) -> Unit) {
         games.forEachIndexed { i, g -> GameRow(g, i, games.size) { open(Page.GameInfo(g.appid, g.name)) } }
     }
 }
+
+/** What the Steam friends see right now, and one button to change it. */
+@Composable
+private fun Hidden(m: AppModel, v: Invisible) = Rows(t("iv_title")) {
+    note(invisibleText(v), warn = v.phase == "failed")
+    if (v.skip) { if (m.can("inv_hide")) row(t("iv_hide"), icon = R.drawable.ic_visibility_off, end = 0) { m.invisible(false) } }
+    else if (v.hidden && m.can("inv_show")) row(t("iv_show"), icon = R.drawable.ic_visibility, end = 0) { m.invisible(true) }
+}
+
+fun invisibleText(v: Invisible) = v.lines.joinToString(" ") { (key, gap) -> if (gap.isEmpty()) t(key) else t(key, if (gap.startsWith("iv_")) t(gap) else gap) }
 
 /** What idling costs in electricity, always as an estimate. */
 @Composable
@@ -157,6 +169,7 @@ fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
         }
         m.perfect?.let { p -> item { Rows { row(t("pf_title"), perfectLine(p), R.drawable.ic_trophy) { open(Page.Perfect) } } } }
         item { Schedule(m, "achievements") }
+        m.invisible?.let { v -> item { Hidden(m, v) } }
         item { Active(m.status?.active.orEmpty().filter { it.mode == "achievements" }, open) }
         item { OldPc(m) }
     }

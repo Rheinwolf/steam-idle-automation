@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Nouveau – Invisible pour les amis
+- Pendant que des jeux tournent, Steam vous montre hors ligne à vos amis. Ensuite, votre ancien statut revient. Votre profil ne change pas : les heures et les jeux récents y restent visibles, selon vos réglages de confidentialité.
+- **Caché avant le lancement du premier jeu :** votre statut change d'abord, les jeux suivent. Après le dernier jeu, votre ancien statut revient, même si le programme a planté ou a été fermé entre-temps.
+- **Désactivé tant que vous ne l'activez pas :** *Paramètres → Invisible pour les amis*. Vous choisissez invisible ou hors ligne, le statut d'après, pour quels modes et entre quelles heures. Un statut que vous changez vous-même reste.
+- « Comme avant » ne marche que si Steam indique votre statut au programme. Sinon, rien n'est caché et le journal le dit. Un statut fixe marche toujours.
+- **Aussi sur Android et iPhone :** les pages du temps de jeu et des succès montrent si vous êtes caché, et « Me montrer maintenant » ou « Me cacher à nouveau » le change pour cette session. Tous les réglages sont aussi sur le téléphone.
+
 ## [3.2.7] – 2026-12-29
 
 ### Nouveau – Acheter les cartes manquantes en un seul lot

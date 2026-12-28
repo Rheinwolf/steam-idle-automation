@@ -189,6 +189,15 @@ Le PC ne se met pas en veille tout seul tant que quelque chose tourne. Quand tou
 - **Plein d'égards :** il attend tant que vous jouez, tant qu'un autre programme garde le PC éveillé (film, téléchargement) et, au choix, certaines heures. Ce que vous arrêtez vous-même ne compte pas comme terminé. « Tout arrêter » sur le téléphone l'annule aussi.
 - **Bon à savoir :** fermer le capot ou choisir la veille soi-même marche toujours. Sous Linux, l'arrêt ne fonctionne qu'avec GNOME et KDE, car les autres bureaux ne demandent rien aux programmes ouverts ; macOS n'a pas de veille prolongée.
 
+## Invisible pour les amis (3.2.9)
+
+- Pendant que des jeux tournent, Steam vous montre hors ligne à vos amis. Ensuite, votre ancien statut revient. Votre profil ne change pas : les heures et les jeux récents y restent visibles, selon vos réglages de confidentialité.
+- **Caché avant le lancement du premier jeu :** votre statut change d'abord, les jeux suivent. Après le dernier jeu, votre ancien statut revient, même si le programme a planté ou a été fermé entre-temps.
+- **Désactivé tant que vous ne l'activez pas :** *Paramètres → Invisible pour les amis*. Vous choisissez invisible ou hors ligne, le statut d'après, pour quels modes et entre quelles heures. Un statut que vous changez vous-même reste.
+- « Comme avant » ne marche que si Steam indique votre statut au programme. Sinon, rien n'est caché et le journal le dit. Un statut fixe marche toujours.
+- **Aussi sur Android et iPhone :** les pages du temps de jeu et des succès montrent si vous êtes caché, et « Me montrer maintenant » ou « Me cacher à nouveau » le change pour cette session. Tous les réglages sont aussi sur le téléphone.
+- Sinon, le premier jeu attend 12 secondes au plus et démarre même si Steam ne suit pas. (*Ne lancer les jeux qu'une fois caché*)
+
 ## Ce que l'idle coûte en électricité (3.0.9)
 
 - **Un montant simple au lieu d'une impression :** la page des statistiques sur le PC et la page du temps de jeu sur le téléphone montrent ce que coûte l'idle aujourd'hui, en 7 jours, ce mois-ci, cette année et au total. Les heures déjà enregistrées comptent aussi. Plusieurs jeux à la fois restent un seul PC, son courant n'est donc compté qu'une fois.

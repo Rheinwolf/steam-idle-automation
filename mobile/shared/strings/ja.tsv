@@ -1239,6 +1239,24 @@ sp_hold	一時停止
 sp_go_on	再開
 sp_every	%1$s秒に1つ
 sp_title	速度
+iv_title	フレンドから見えなくする
+iv_show	今すぐ表示する
+iv_hide	もう一度隠す
+iv_unsure	（Steamからの確認はありません）
+iv_st_idle	準備完了：放置が始まると状態が変わります。
+iv_st_busy	状態を変更しています …
+iv_st_hidden	フレンドから隠れています。Steamの状態：%1$s。
+iv_st_back	%1$s秒後に元に戻ります。
+iv_st_skip	今回の実行が終わるまで表示されます。次回はまた隠れます。
+iv_why_unknown	Steamが現在の状態を伝えないため、隠しませんでした。元に戻せなくなるからです。終わった後の状態を固定で選んでください。
+iv_why_refused	Steamが状態を受け付けませんでした。フレンドにゲームが見えるかもしれません。
+iv_why_open	Steamに接続できず、状態を変えられませんでした。フレンドにゲームが見えるかもしれません。
+iv_why_stuck	Steamの状態を戻せませんでした。フレンドリストで「%1$s」を選んでください。
+iv_s_invisible	ログイン状態を隠す
+iv_s_offline	オフライン
+iv_s_online	オンライン
+iv_s_away	退席中
+iv_s_busy	取り込み中
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

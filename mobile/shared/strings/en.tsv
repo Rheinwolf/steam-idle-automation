@@ -1239,6 +1239,24 @@ sp_hold	Pause
 sp_go_on	Continue
 sp_every	one every %1$s s
 sp_title	Speed
+iv_title	Invisible to friends
+iv_show	Show me now
+iv_hide	Hide me again
+iv_unsure	(Steam does not confirm it.)
+iv_st_idle	Ready: your status changes as soon as something idles.
+iv_st_busy	Your status is being changed …
+iv_st_hidden	Hidden from your friends. Steam status: %1$s.
+iv_st_back	The old one comes back in %1$s s.
+iv_st_skip	You are shown until this run is over. After that it hides you again.
+iv_why_unknown	Steam does not tell your current status, so nothing was hidden: nobody could put it back. Choose a fixed status for afterwards.
+iv_why_refused	Steam did not take the status. Your friends may see the games.
+iv_why_open	Steam could not be reached to change your status. Your friends may see the games.
+iv_why_stuck	Your Steam status could not be put back. Please choose %1$s in the friends list yourself.
+iv_s_invisible	Invisible
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Away
+iv_s_busy	Busy
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)
