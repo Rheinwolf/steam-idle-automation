@@ -9,6 +9,7 @@ import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
@@ -640,6 +641,16 @@ class CoreTest {
         assertEquals("net", p.error); assertEquals(-1.0, p.perHour, 0.0); assertEquals("EUR", p.currency); assertEquals(listOf(2026 to 1234L), p.years)
         assertEquals(0.5, p.items[0].perHour, 0.0); assertTrue(p.items[0].guess && p.items[0].known)
         assertTrue(PaidPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).paid)
+    }
+
+    /** v3.3.5: the Steam level and the way to the next one. */
+    @Test fun theLevel() {
+        val p = LevelPage(JSONObject("""{"at":9,"level":58,"xp":20100,"into":300,"span":600,"error":"boom","trouble":"odd","job":"prices","goal":60,"need":9,"steps":2,"cost":120,"total":1,"items":[{"key":"7","appid":7,"name":"X","level":2,"more":2,"cost":120,"pieces":9,"current":true}]}"""))
+        assertEquals("net", p.error); assertEquals("unknown", p.trouble); assertEquals(300, p.left); assertTrue(p.busy && !p.login); assertEquals("EUR", p.currency)
+        assertEquals(listOf("7", 2, 120), p.items[0].let { listOf(it.key, it.more, it.cents) })
+        val none = LevelPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.busy && none.items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).level)
+        assertEquals(listOf(60, 70), listOf(57, 60).map(LevelPage::ten)); assertEquals(LevelPage.GOALS, listOf(58, 60, 80).map { LevelPage.kind(it, 57) }); assertEquals("next", LevelPage.kind(60, 59))
+        assertEquals(listOf(80, null, null, null), listOf(" 80 ", "0", "5001", "x").map(LevelPage::typed))
     }
 
     /** v3.3.4: the savegame backups of the PC. */

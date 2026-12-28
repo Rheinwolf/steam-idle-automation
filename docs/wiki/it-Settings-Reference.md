@@ -609,6 +609,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `asv_tell` | `trouble` | Backup automatico dei salvataggi – Messaggi sui backup automatici: `trouble` = Solo se qualcosa è andato storto / `all` = Dopo ogni backup / `none` = Mai (3.3.4) |
 | `asv_desktop` | sì | Backup automatico dei salvataggi – Messaggio su questo PC (3.3.4) |
 | `asv_phone` | sì | Backup automatico dei salvataggi – Messaggio sul telefono (3.3.4) |
+| `lv_on` | no | Livello Steam – Controlla il mio livello regolarmente (3.3.5) |
+| `lv_hours` | 12 | Livello Steam – Controlla ogni (ore) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Livello Steam – Obiettivo: `next` = Il prossimo livello / `ten` = La prossima decina (nuova vetrina) / `own` = Un livello scelto da me (3.3.5) |
+| `lv_own` | 100 | Livello Steam – Il mio obiettivo: livello [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Livello Steam – Crea medaglie fino a questo livello [1–5] (3.3.5) |
+| `lv_foil` | no | Livello Steam – Anche medaglie brillanti (costose) (3.3.5) |
+| `lv_skip_drops` | sì | Livello Steam – Escludi i giochi che danno ancora carte gratis (3.3.5) |
+| `lv_step` | 0 | Livello Steam – Massimo per un livello di medaglia (0 = nessun limite) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Livello Steam – Massimo in totale (0 = nessun limite) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Livello Steam – Calcola tanti set alla volta [1–200] (3.3.5) |
+| `lv_tell` | `up` | Livello Steam – Avvisami: `up` = A ogni nuovo livello / `goal` = Solo quando raggiungo il mio obiettivo / `none` = Mai (3.3.5) |
+| `lv_desktop` | sì | Livello Steam – Messaggio su questo PC (3.3.5) |
+| `lv_phone` | sì | Livello Steam – Messaggio sul telefono (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Cerca anche i loro salvataggi (consigliato) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Giochi che hai aggiunto tu a Steam (2.5.5) |
@@ -802,6 +815,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_paid` (3.3.0) | `admin` | Quali telefoni possono vedere i prezzi pagati: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. Ciò che hai comprato e quanto è costato va allora da questo PC a quei telefoni, solo sulla linea cifrata. Nessun dato di pagamento viene letto o inviato. |
 | `remote_wishes` (3.3.3) | `all` | Quali telefoni possono vedere la lista dei desideri: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. La lista, i prezzi e i tuoi desideri vanno allora da questo PC a quei telefoni, solo sulla linea cifrata. Per cambiare un desiderio serve un telefono che può comandare. |
 | `remote_saves` (3.3.4) | `all` | Quali telefoni possono vedere i backup dei salvataggi: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. A quei telefoni vanno solo i nomi dei giochi e la data e la dimensione dei backup, mai un file. Un telefono che può comandare può anche avviare un backup. |
+| `remote_level` (3.3.5) | `all` | Quali telefoni possono vedere il livello Steam: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. A quei telefoni vanno il tuo livello, i tuoi XP e le medaglie della via più economica. Un telefono che può comandare può anche far chiedere di nuovo al PC. |
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
@@ -845,7 +859,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Notizie su Discord, Telegram e altro – Invia qui le notizie (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `giveaway` = Giochi gratis di altri negozi, `release` = Calendario delle uscite, `news` = Novità dei tuoi giochi, `power` = Sospensione del PC, `started` = È stato avviato qualcosa, `paid` = Prezzi pagati (3.3.0), `cards` = Controllo carte (3.3.1), `wish` = Lista dei desideri e allarme offerte (3.3.3), `saves` = Backup automatico dei salvataggi (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `giveaway` = Giochi gratis di altri negozi, `release` = Calendario delle uscite, `news` = Novità dei tuoi giochi, `power` = Sospensione del PC, `started` = È stato avviato qualcosa, `paid` = Prezzi pagati (3.3.0), `cards` = Controllo carte (3.3.1), `wish` = Lista dei desideri e allarme offerte (3.3.3), `saves` = Backup automatico dei salvataggi (3.3.4), `level` = Livello Steam (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sì | Indica i nomi dei giochi |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Arrivano sempre senza suono |
 | `out_discord_url` / `out_discord_card` | – / sì | Discord: URL del webhook (tienilo segreto) / Come scheda colorata invece di testo semplice |

@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Seu nível Steam e o caminho mais barato para subir (3.3.5)
+
+- **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.
+- Para esses celulares vão seu nível, seus XP e as insígnias do caminho mais barato. Um celular que pode controlar também pode fazer o PC perguntar de novo ao Steam.
+
 ## Os jogos salvos fazem backup sozinhos (3.3.4)
 
 - **Também no Android e no iPhone:** a página “Saves” na biblioteca mostra quais jogos têm backups, de quando são e o tamanho. Celulares que podem controlar o PC podem iniciar um backup ali. Nenhum arquivo vai para o celular, e a restauração é feita só no PC.

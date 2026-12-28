@@ -540,6 +540,7 @@ steam-idle serve playtime
 | 3.3.2 | Fixes for the card watch, stopping and changing accounts | ✅ |
 | 3.3.3 | Wish prices for your wishlist | ✅ |
 | 3.3.4 | Savegames backed up by themselves | ✅ |
+| 3.3.5 | Your Steam level and the cheapest way up | ✅ |
 
 ## For developers
 

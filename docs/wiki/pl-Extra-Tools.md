@@ -83,6 +83,15 @@ Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwi
 - **Gdzie to jest:** przycisk „Kup brakujące karty” w ekwipunku, wśród darmowych narzędzi i w oknie *Ekwipunek, odznaki i rynek*. „Do koszyka w Steam” otwiera wypełnioną stronę Steam; jeśli wszystko nie mieści się na jednej, strony otwierają się po kolei.
 - **Także na Androidzie i iPhonie:** „Kup brakujące karty” w statystykach i na stronie kart. Liczy komputer, a telefon otwiera stronę Steam w przeglądarce, w której trzeba być zalogowanym.
 
+## 🏅 Twój poziom Steam i najtańsza droga w górę (3.3.5)
+
+- **Gdzie jesteś:** okno „Poziom Steam” w karcie Free Packages pokazuje twój poziom, twoje XP i ile jeszcze brakuje. Mówi też, skąd pochodzą twoje XP i co daje wyższy poziom: więcej miejsca na liście znajomych, nową gablotkę co dziesięć poziomów i częstsze pakiety kart.
+- **Najtańsza droga w górę:** wybierz następny poziom, następną pełną dziesiątkę albo własny poziom. Program wybiera odznaki, których brakujące karty kosztują najmniej, zaczyna od tych, które zrobisz za darmo z posiadanych kart, i podlicza cenę.
+- **Twoje zasady:** limit ceny za jeden poziom odznaki i drugi za wszystko razem, do jakiego poziomu może dojść odznaka, z kartami foliowanymi albo bez. Gry, z których należą ci się jeszcze karty, są pomijane, chyba że chcesz je uwzględnić.
+- **Nic nie kupuje się samo:** otwiera się strona Steam z brakującymi kartami, a przycisk naciskasz tam ty. Przed następnym zakupem ten zestaw jest czytany na nowo, żeby nic nie zostało kupione dwa razy.
+- **Także na Androidzie i iPhonie:** strona „Poziom Steam” w bibliotece pokazuje poziom, cel i listę. Telefony, które mogą sterować komputerem, mogą kazać mu ponownie zapytać Steam i poszukać tańszych zestawów. Na komputerze wybierasz, które telefony to widzą.
+- Potrzebny jest twój klucz Steam Web API i publiczny profil, a do drogi przez karty także logowanie na stronie Steam. Jeśli chcesz, program sprawdza regularnie i zgłasza każdy nowy poziom; domyślnie jest to wyłączone.
+
 ## 💖 Lista życzeń i alarm promocji (0.7.5)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

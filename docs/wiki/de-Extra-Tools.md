@@ -83,6 +83,15 @@ Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level no
 - **Wo du es findest:** Knopf „Fehlende Karten kaufen“ im Inventar, bei den Gratis-Werkzeugen und im Fenster *Inventar, Abzeichen und Markt*. „Bei Steam in den Korb“ öffnet Steams Seite fertig ausgefüllt; passt nicht alles auf eine Seite, kommen die Seiten nacheinander.
 - **Auch auf Android und iPhone:** „Fehlende Karten kaufen“ in der Statistik und auf der Seite der Sammelkarten. Gerechnet wird am PC, das Handy öffnet Steams Seite in seinem Browser. Dort musst du angemeldet sein.
 
+## 🏅 Dein Steam-Level und der billigste Weg nach oben (3.3.5)
+
+- **Wo du stehst:** Das Fenster „Steam-Level“ im Tab Free Packages zeigt dein Level, deine XP und wie viele noch fehlen. Es sagt auch, woher deine XP kommen und was ein höheres Level bringt: mehr Platz in der Freundesliste, alle zehn Level eine neue Vitrine und öfter Booster-Packs.
+- **Der billigste Weg nach oben:** Wähle das nächste Level, den nächsten vollen Zehner oder ein eigenes Level. Das Programm sucht die Abzeichen aus, deren fehlende Karten am wenigsten kosten, nimmt zuerst die, die du mit vorhandenen Karten umsonst herstellen kannst, und rechnet den Preis zusammen.
+- **Deine Regeln:** eine Preisgrenze für eine Abzeichen-Stufe und eine für alles zusammen, wie hoch ein Abzeichen werden darf, mit oder ohne Glanzkarten. Spiele, aus denen dir noch Karten zustehen, bleiben draußen, außer du willst sie dabeihaben.
+- **Gekauft wird nichts von selbst:** Es öffnet sich Steams eigene Seite mit den fehlenden Karten, und den Knopf dort drückst du. Vor dem nächsten Kauf wird dieses Set neu gelesen, damit nichts doppelt gekauft wird.
+- **Auch auf Android und iPhone:** Die Seite „Steam-Level“ in der Bibliothek zeigt Level, Ziel und Liste. Handys, die den PC steuern dürfen, können ihn neu bei Steam nachsehen und billigere Sets suchen lassen. Am PC wählst du, welche Handys das sehen.
+- Dafür braucht es deinen Steam-Web-API-Schlüssel und ein öffentliches Profil, für den Weg über Karten auch deine Anmeldung bei Steams Webseite. Auf Wunsch sieht das Programm regelmäßig nach und meldet jedes neue Level; das ist aus, bis du es einschaltest.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (0.7.5)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 

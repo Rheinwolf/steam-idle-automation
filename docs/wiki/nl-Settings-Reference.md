@@ -609,6 +609,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `asv_tell` | `trouble` | Savegames automatisch back-uppen – Meldingen over automatische back-ups: `trouble` = Alleen als er iets misging / `all` = Na elke back-up / `none` = Nooit (3.3.4) |
 | `asv_desktop` | aan | Savegames automatisch back-uppen – Melding op deze pc (3.3.4) |
 | `asv_phone` | aan | Savegames automatisch back-uppen – Melding op de telefoon (3.3.4) |
+| `lv_on` | uit | Steam-level – Regelmatig naar mijn level kijken (3.3.5) |
+| `lv_hours` | 12 | Steam-level – Kijken elke (uren) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Steam-level – Doel: `next` = Het volgende level / `ten` = Het volgende tiental (nieuwe vitrine) / `own` = Een eigen level (3.3.5) |
+| `lv_own` | 100 | Steam-level – Mijn doel: level [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Steam-level – Badges maken tot dit level [1–5] (3.3.5) |
+| `lv_foil` | uit | Steam-level – Ook glimmende badges (duur) (3.3.5) |
+| `lv_skip_drops` | aan | Steam-level – Games overslaan die nog gratis kaarten geven (3.3.5) |
+| `lv_step` | 0 | Steam-level – Hoogstens voor één badgelevel (0 = geen grens) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Steam-level – Hoogstens in totaal (0 = geen grens) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Steam-level – Zoveel sets in één keer uitrekenen [1–200] (3.3.5) |
+| `lv_tell` | `up` | Steam-level – Laat het me weten: `up` = Bij elk nieuw level / `goal` = Alleen als mijn eigen doel is bereikt / `none` = Nooit (3.3.5) |
+| `lv_desktop` | aan | Steam-level – Melding op deze pc (3.3.5) |
+| `lv_phone` | aan | Steam-level – Melding op de telefoon (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Ook hun savegames zoeken (aanbevolen) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Spellen die je zelf aan Steam hebt toegevoegd (2.5.5) |
@@ -802,6 +815,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_paid` (3.3.0) | `admin` | Welke telefoons de betaalde prijzen mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd. |
 | `remote_wishes` (3.3.3) | `all` | Welke telefoons de verlanglijst mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. De lijst, de prijzen en je wensen gaan dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Een wens wijzigen kan alleen een telefoon die mag bedienen. |
 | `remote_saves` (3.3.4) | `all` | Welke telefoons de back-ups van savegames mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Alleen de namen van de games en de datum en grootte van de back-ups gaan naar die telefoons, nooit een bestand. Een telefoon die mag bedienen kan ook een back-up starten. |
+| `remote_level` (3.3.5) | `all` | Welke telefoons het Steam-level mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Je level, je XP en de badges van de goedkoopste weg gaan naar die telefoons. Een telefoon die mag bedienen kan de pc ook opnieuw bij Steam laten kijken. |
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
@@ -845,7 +859,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart, `paid` = Betaalde prijzen (3.3.0), `cards` = Kaartenwacht (3.3.1), `wish` = Verlanglijst en aanbiedingsalarm (3.3.3), `saves` = Savegames automatisch back-uppen (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart, `paid` = Betaalde prijzen (3.3.0), `cards` = Kaartenwacht (3.3.1), `wish` = Verlanglijst en aanbiedingsalarm (3.3.3), `saves` = Savegames automatisch back-uppen (3.3.4), `level` = Steam-level (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

@@ -103,6 +103,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "paid" -> paid(query)
             "wishes" -> wishes(query)
             "saves" -> saves(query)
+            "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
@@ -116,9 +117,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "level", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "level_look", "level_prices", "level_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -151,7 +152,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "level" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -540,6 +541,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "paid_look" -> paidAt = clock()
             "wish_look" -> wishAt = clock()
             "saves_look" -> {}
+            "level_look" -> levelAt = clock()
+            "level_prices" -> { shopJob = "prices"; shopAt = clock(); shopKeys = shelf.filter { !it.foil && (!it.priced || it.opened > 0) }.map(::key).toSet() }
+            "level_stop" -> shopJob = ""
             "saves_all" -> backUp(900000101)
             "saves_one" -> backUp(body.optInt("appid"))
             "wish_set" -> {
@@ -793,6 +797,31 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         }
         val found = shelf.filter { rows[it.row].name.contains(words.trim(), ignoreCase = true) }
         return all.put("rows", found.size).put("offset", offset).put("items", plain(found.drop(offset).take(limit).map(::json)))
+    }
+
+    // the Steam level (v3.3.5): an invented one, and the cheapest steps over the same shelf
+    private var levelAt = 0L // Steam was asked; the invented answer takes three seconds
+    private class DemoStep(val set: DemoSet, val number: Int, val cost: Int, val pieces: Int)
+    private fun level(wanted: Int, offset: Int, limit: Int): JSONObject {
+        shop("", "", 0, 0) // a reading that is over ends here, too
+        fun xp(level: Int) = (level / 10).let { tens -> 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
+        val level = 58; val have = 20_100; val goal = if (wanted > 0) minOf(wanted, LevelPage.TOP) else LevelPage.ten(level); val need = maxOf(0, xp(goal) - have + 99) / 100
+        val steps = offered().flatMap { s ->
+            (1..s.target - s.level).takeWhile { n -> (0 until s.total).all { s.sold(it) || n <= s.owned(it) } }
+                .map { n -> (0 until s.total).filter { n > s.owned(it) }.let { missing -> DemoStep(s, n, missing.sumOf { s.cents + it * 2 }, missing.size) } }
+        }.sortedWith(compareBy({ it.cost }, { it.number })).take(need)
+        val lines = steps.groupBy { it.set }.map { (s, own) ->
+            j("key" to key(s), "appid" to rows[s.row].appid, "name" to rows[s.row].name, "foil" to false, "level" to s.level, "more" to own.size, "cost" to own.sumOf { it.cost }, "pieces" to own.sumOf { it.pieces }, "current" to true)
+        }
+        val after = have + 100 * steps.size; val job = shopJob
+        return j(
+            "ok" to true, "at" to maxOf(began - 2400, levelAt / 1000), "now" to now, "running" to (clock() - levelAt < 3000), "error" to "", "level" to level, "xp" to have, "into" to have - xp(level), "span" to xp(level + 1) - xp(level),
+            "gained" to 1500, "days" to 24, "on" to "", "goal" to goal, "need_xp" to maxOf(0, xp(goal) - have), "need" to need, "steps" to steps.size, "free" to 0, "cost" to steps.sumOf { it.cost }, "pieces" to steps.sumOf { it.pieces },
+            "short" to need - steps.size, "reaches" to (level..LevelPage.TOP).last { xp(it) <= after }, "held" to false, "unpriced" to shelf.count { !it.foil && (!it.priced || it.opened > 0) }, "opened" to shelf.count { it.opened > 0 },
+            "friends" to 5 * goal, "showcases" to goal / 10, "booster" to goal / 10 * 20, "badges" to 91, "cards_xp" to 9200, "foil_xp" to 700, "other_xp" to have - 9900, "rare" to rows[3].name, "rare_people" to 412,
+            "login" to true, "job" to job, "done" to if (job.isEmpty()) 0 else ((clock() - shopAt) / 700).toInt(), "of" to if (job == "prices") shopKeys.size else 0, "wait" to 0, "trouble" to "", "cards_at" to now - 1800, "currency" to "EUR",
+            "total" to lines.size, "offset" to offset, "items" to lines.drop(offset).take(limit),
+        )
     }
 
     private fun order(b: JSONObject): JSONObject {

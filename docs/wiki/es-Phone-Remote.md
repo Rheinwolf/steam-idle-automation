@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Tu nivel de Steam y el camino más barato para subir (3.3.5)
+
+- **También en Android y iPhone:** la página «Nivel de Steam» de la biblioteca muestra nivel, objetivo y lista. Los teléfonos que pueden controlar el PC pueden hacer que pregunte de nuevo a Steam y busque sets más baratos. En el PC eliges qué teléfonos la ven.
+- A esos móviles van tu nivel, tus XP y las insignias del camino más barato. Un móvil que puede controlar también puede hacer que el PC pregunte de nuevo a Steam.
+
 ## Las partidas guardadas se copian solas (3.3.4)
 
 - **También en Android y iPhone:** la página «Partidas» de la biblioteca muestra qué juegos tienen copias, de cuándo son y cuánto ocupan. Los teléfonos que pueden controlar el PC pueden iniciar una copia allí. Al teléfono nunca llega ningún archivo, y las copias solo se restauran en el PC.

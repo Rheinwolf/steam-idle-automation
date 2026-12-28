@@ -882,6 +882,7 @@ class Settings:
     remote_paid: str = "admin"            # … and what was paid for the games (v3.3.0): all | control | admin | off
     remote_wishes: str = "all"            # … and the wishlist with its prices (v3.3.3): all | control | admin | off
     remote_saves: str = "all"             # … and which games have savegame backups (v3.3.4): all | control | admin | off
+    remote_level: str = "all"             # … and the Steam level with the way to the next one (v3.3.5): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1018,6 +1019,20 @@ class Settings:
     asv_tell: str = "trouble"              # messages: trouble | all | none
     asv_desktop: bool = True               # message on the PC
     asv_phone: bool = True                 # message on the phone
+    # v3.3.5 the Steam level and the cheapest way to the next one (see steam_level.py)
+    lv_on: bool = False                    # ask Steam by itself
+    lv_hours: int = 12                     # … every … hours, 1-168
+    lv_goal: str = "next"                  # next = one level more | ten = the next full ten | own
+    lv_own: int = 100                      # own: this level, 1-5000
+    lv_badge: int = 5                      # badges are made up to this level, 1-5
+    lv_foil: bool = False                  # buy foil cards, too
+    lv_skip_drops: bool = True             # buy nothing for games that still drop cards
+    lv_step: float = 0.0                   # one badge level costs this at most, 0 = never mind
+    lv_budget: float = 0.0                 # … and all of them together
+    lv_sets: int = 10                      # sets whose prices are read in one go, 1-200
+    lv_tell: str = "up"                    # messages: up = every new level | goal = only the own goal | none
+    lv_desktop: bool = True                # message on the PC
+    lv_phone: bool = True                  # message on the phone
     # v1.3.9: save places from the open Ludusavi manifest (see ludusavi.py)
     savegame_ludusavi: bool = True         # use the Ludusavi database (downloaded on demand, ~18 MB)
     savegame_ludusavi_scope: str = "library"  # library | installed | cloud (= Steam Cloud folders only)
@@ -1426,7 +1441,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1434,7 +1449,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1445,7 +1460,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1454,7 +1469,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -2149,8 +2164,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_watch, friend_status, game_news, giveaways, net_watch, paid_prices, pc_power, perfect_games, power_cost, release_calendar, save_guard, tripwire, wish_prices
-    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import card_watch, friend_status, game_news, giveaways, net_watch, paid_prices, pc_power, perfect_games, power_cost, release_calendar, save_guard, steam_level, tripwire, wish_prices
+    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **steam_level.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **card_watch.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

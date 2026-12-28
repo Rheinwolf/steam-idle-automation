@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Votre niveau Steam et le chemin le moins cher pour monter (3.3.5)
+
+- **Aussi sur Android et iPhone :** la page « Niveau Steam » dans la bibliothèque montre le niveau, l'objectif et la liste. Les téléphones autorisés à piloter le PC peuvent lui faire réinterroger Steam et chercher des séries moins chères. Sur le PC, vous choisissez quels téléphones la voient.
+- Votre niveau, vos XP et les badges du chemin le moins cher vont à ces téléphones. Un téléphone qui peut commander peut aussi faire réinterroger Steam par le PC.
+
 ## Les sauvegardes de jeu se copient toutes seules (3.3.4)
 
 - **Aussi sur Android et iPhone :** la page « Sauvegardes » dans la bibliothèque montre quels jeux ont des copies, de quand elles datent et leur taille. Les téléphones autorisés à piloter le PC peuvent y lancer une copie. Aucun fichier ne va sur le téléphone, et la restauration se fait seulement sur le PC.

@@ -609,6 +609,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `asv_tell` | `trouble` | Spielstände automatisch sichern – Meldungen über automatische Sicherungen: `trouble` = Nur wenn etwas schiefging / `all` = Nach jeder Sicherung / `none` = Nie (3.3.4) |
 | `asv_desktop` | an | Spielstände automatisch sichern – Meldung auf diesem PC (3.3.4) |
 | `asv_phone` | an | Spielstände automatisch sichern – Meldung auf dem Handy (3.3.4) |
+| `lv_on` | aus | Steam-Level – Regelmäßig nach meinem Level sehen (3.3.5) |
+| `lv_hours` | 12 | Steam-Level – Nachschauen alle (Stunden) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Steam-Level – Ziel: `next` = Das nächste Level / `ten` = Der nächste volle Zehner (neue Vitrine) / `own` = Ein eigenes Level (3.3.5) |
+| `lv_own` | 100 | Steam-Level – Mein Ziel: Level [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Steam-Level – Abzeichen bis zu dieser Stufe herstellen [1–5] (3.3.5) |
+| `lv_foil` | aus | Steam-Level – Auch Glanzabzeichen (teuer) (3.3.5) |
+| `lv_skip_drops` | an | Steam-Level – Spiele auslassen, die noch gratis Karten abwerfen (3.3.5) |
+| `lv_step` | 0 | Steam-Level – Höchstens für eine Abzeichen-Stufe (0 = egal) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Steam-Level – Höchstens insgesamt (0 = egal) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Steam-Level – So viele Sets auf einmal ausrechnen [1–200] (3.3.5) |
+| `lv_tell` | `up` | Steam-Level – Bescheid sagen: `up` = Bei jedem neuen Level / `goal` = Nur wenn mein eigenes Ziel erreicht ist / `none` = Nie (3.3.5) |
+| `lv_desktop` | an | Steam-Level – Meldung auf diesem PC (3.3.5) |
+| `lv_phone` | an | Steam-Level – Meldung auf dem Handy (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Auch deren Spielstände suchen (empfohlen) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Spiele, die du selbst in Steam eingetragen hast (2.5.5) |
@@ -802,6 +815,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_paid` (3.3.0) | `admin` | Welche Handys die bezahlten Preise sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet. |
 | `remote_wishes` (3.3.3) | `all` | Welche Handys die Wunschliste sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Die Liste, ihre Preise und deine Wünsche gehen dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Einen Wunsch ändern darf nur ein Handy, das steuern darf. |
 | `remote_saves` (3.3.4) | `all` | Welche Handys die Spielstand-Sicherungen sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. An diese Handys gehen nur die Namen der Spiele sowie Datum und Größe der Sicherungen, nie eine Datei. Ein Handy, das steuern darf, kann auch eine Sicherung starten. |
+| `remote_level` (3.3.5) | `all` | Welche Handys das Steam-Level sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. An diese Handys gehen dein Level, deine XP und die Abzeichen des billigsten Weges. Ein Handy, das steuern darf, kann den PC auch neu bei Steam nachsehen lassen. |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
@@ -845,7 +859,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | aus | Meldungen an Discord, Telegram und mehr – Meldungen hierhin schicken (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet, `paid` = Bezahlte Preise (3.3.0), `cards` = Kartenwächter (3.3.1), `wish` = Wunschliste und Angebots-Alarm (3.3.3), `saves` = Spielstände automatisch sichern (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet, `paid` = Bezahlte Preise (3.3.0), `cards` = Kartenwächter (3.3.1), `wish` = Wunschliste und Angebots-Alarm (3.3.3), `saves` = Spielstände automatisch sichern (3.3.4), `level` = Steam-Level (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | an | Namen der Spiele nennen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | aus | Immer ohne Ton ankommen |
 | `out_discord_url` / `out_discord_card` | – / an | Discord: Webhook-URL (geheim halten) / Als farbige Karte statt als einfacher Text |

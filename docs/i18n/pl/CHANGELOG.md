@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Nowość – Twój poziom Steam i najtańsza droga w górę
+- **Gdzie jesteś:** okno „Poziom Steam” w karcie Free Packages pokazuje twój poziom, twoje XP i ile jeszcze brakuje. Mówi też, skąd pochodzą twoje XP i co daje wyższy poziom: więcej miejsca na liście znajomych, nową gablotkę co dziesięć poziomów i częstsze pakiety kart.
+- **Najtańsza droga w górę:** wybierz następny poziom, następną pełną dziesiątkę albo własny poziom. Program wybiera odznaki, których brakujące karty kosztują najmniej, zaczyna od tych, które zrobisz za darmo z posiadanych kart, i podlicza cenę.
+- **Twoje zasady:** limit ceny za jeden poziom odznaki i drugi za wszystko razem, do jakiego poziomu może dojść odznaka, z kartami foliowanymi albo bez. Gry, z których należą ci się jeszcze karty, są pomijane, chyba że chcesz je uwzględnić.
+- **Nic nie kupuje się samo:** otwiera się strona Steam z brakującymi kartami, a przycisk naciskasz tam ty. Przed następnym zakupem ten zestaw jest czytany na nowo, żeby nic nie zostało kupione dwa razy.
+- **Także na Androidzie i iPhonie:** strona „Poziom Steam” w bibliotece pokazuje poziom, cel i listę. Telefony, które mogą sterować komputerem, mogą kazać mu ponownie zapytać Steam i poszukać tańszych zestawów. Na komputerze wybierasz, które telefony to widzą.
+- Potrzebny jest twój klucz Steam Web API i publiczny profil, a do drogi przez karty także logowanie na stronie Steam. Jeśli chcesz, program sprawdza regularnie i zgłasza każdy nowy poziom; domyślnie jest to wyłączone.
+
 ## [3.3.4] – 2026-12-30
 
 ### Nowość – Zapisy gier kopiują się same

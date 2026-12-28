@@ -1339,6 +1339,37 @@ sv_err_nosteam	Cartella di Steam non trovata.
 sv_playing	Un gioco è in esecuzione. Il backup arriva quando smetti.
 sv_err_failed	Impossibile leggere o scrivere i backup. Il registro del PC dice perché.
 sv_phone	Dal PC arrivano solo nomi, date e dimensioni, sempre tramite la connessione cifrata, mai un file. Il ripristino si fa sul PC.
+sl_title	Livello Steam
+sl_goal	Obiettivo
+sl_goal_next	Il prossimo livello
+sl_goal_ten	La prossima decina (nuova vetrina)
+sl_goal_own	Un livello scelto da me
+sl_own	Il mio obiettivo: livello
+sl_look	Chiedi a Steam ora
+sl_prices	Cerca set più economici
+sl_reading	Chiedo a Steam il tuo livello …
+sl_now	Livello %1$s · %2$s XP
+sl_left	Ancora %1$s XP al livello %2$s
+sl_pace	+%1$s XP in %2$s giorni
+sl_when	di questo passo livello %1$s il %2$s
+sl_gives	Livello %1$s: %2$s posti in più per gli amici rispetto al livello 0, vetrine: %3$s, bustine il %4$s %% più spesso.
+sl_from	%1$s medaglie: %2$s XP dalle carte, %3$s XP dalle carte foil, %4$s XP da tutto il resto
+sl_rare	La tua medaglia più rara: %1$s, ce l'hanno in %2$s
+sl_need	Livelli di medaglia mancanti per il livello %1$s: %2$s
+sl_reached	Il livello %1$s è raggiunto.
+sl_plan	Nell'elenco: %1$s, di cui %2$s senza comprare nulla. Costo: %3$s. Così arrivi al livello %4$s.
+sl_held	L'elenco si ferma al tuo limite di spesa.
+sl_opened	Set di cui è stata aperta la pagina di Steam: %1$s. Vengono riletti prima del prossimo acquisto, così non si compra nulla due volte.
+sl_unknown	Set di cui non si sa il prezzo: %1$s. Uno potrebbe costare meno.
+sl_first	Le tue carte non sono ancora state lette. Lo fa “Cerca set più economici”.
+sl_login	La via con le carte richiede l'accesso al sito di Steam sul PC (scheda dei pacchetti gratuiti).
+sl_free	niente da comprare, creala su Steam
+sl_old	prezzo vecchio
+sl_err_noid	Non si sa di quale account Steam si tratti. Inserisci il tuo SteamID64 (Impostazioni → Account).
+sl_err_key	Steam non accetta la chiave Web API.
+sl_err_net	Steam non ha risposto. Il programma riproverà più tardi.
+sl_err_private	Steam non mostra medaglie per questo account. Il profilo deve essere pubblico.
+sl_err_nokey	Serve la tua chiave Steam Web API (Impostazioni → Account).
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

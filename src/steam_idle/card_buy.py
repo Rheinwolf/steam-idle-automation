@@ -494,10 +494,10 @@ class Desk:
         """Read the badges."""
         return self._begin(LOAD, self._load)
 
-    def ask_prices(self, keys: Iterable[str]) -> bool:
-        """Read these sets and what their missing cards cost."""
+    def ask_prices(self, keys: Iterable[str], level: int = 0) -> bool:
+        """Read these sets and what their missing cards cost, up to this badge level (0 = as the options say)."""
         wanted = list(dict.fromkeys(keys))
-        return bool(wanted) and self._begin(PRICES, lambda: self._ask_sets(wanted))
+        return bool(wanted) and self._begin(PRICES, lambda: self._ask_sets(wanted, level))
 
     def stop(self) -> None:
         self._halt.set()
@@ -578,7 +578,7 @@ class Desk:
         book.sets = {k: s for k, s in book.sets.items() if k in book.badges}
         self._save()
 
-    def _ask_sets(self, keys: list[str]) -> None:
+    def _ask_sets(self, keys: list[str], level_wanted: int = 0) -> None:
         self._asked = False
         if not self.fresh:
             self.job = LOAD
@@ -597,7 +597,7 @@ class Desk:
                     badge = book.badges[key] = replace(badge, level=level)
                 found = CardSet(with_names(cards, names, badge.appid, badge.foil, found.cards if found is not None else ()),
                                 badge.level, self._clock())
-            target = min(self.options["buy_level"], TOP_LEVEL[badge.foil])
+            target = min(level_wanted or self.options["buy_level"], TOP_LEVEL[badge.foil])
             cards_now = list(found.cards)
             try:
                 for i, card in enumerate(cards_now):

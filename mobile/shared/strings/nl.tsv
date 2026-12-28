@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam-map niet gevonden.
 sv_playing	Er draait een game. De back-up volgt als je stopt.
 sv_err_failed	De back-ups konden niet worden gelezen of geschreven. Het logboek op de pc zegt waarom.
 sv_phone	Van je pc komen alleen namen, datums en groottes, altijd via de versleutelde verbinding, nooit een bestand. Terugzetten doe je op de pc zelf.
+sl_title	Steam-level
+sl_goal	Doel
+sl_goal_next	Het volgende level
+sl_goal_ten	Het volgende tiental (nieuwe vitrine)
+sl_goal_own	Een eigen level
+sl_own	Mijn doel: level
+sl_look	Nu bij Steam kijken
+sl_prices	Goedkopere sets zoeken
+sl_reading	Steam naar je level vragen …
+sl_now	Level %1$s · %2$s XP
+sl_left	Nog %1$s XP tot level %2$s
+sl_pace	+%1$s XP in %2$s dagen
+sl_when	in dit tempo level %1$s op %2$s
+sl_gives	Level %1$s: %2$s plaatsen meer op de vriendenlijst dan bij level 0, vitrines: %3$s, boosterpakketten %4$s %% vaker.
+sl_from	%1$s badges: %2$s XP uit kaarten, %3$s XP uit foilkaarten, %4$s XP uit al het andere
+sl_rare	Je zeldzaamste badge: %1$s, in bezit van %2$s mensen
+sl_need	Ontbrekende badgelevels voor level %1$s: %2$s
+sl_reached	Level %1$s is bereikt.
+sl_plan	In de lijst: %1$s, waarvan %2$s zonder iets te kopen. Kosten: %3$s. Dat wordt level %4$s.
+sl_held	De lijst stopt bij je uitgavenlimiet.
+sl_opened	Sets waarvan de pagina van Steam al open was: %1$s. Ze worden vóór de volgende aankoop opnieuw gelezen, zodat niets dubbel wordt gekocht.
+sl_unknown	Sets zonder bekende prijs: %1$s. Er kan een goedkopere bij zijn.
+sl_first	Je kaarten zijn nog niet gelezen. Dat doet “Goedkopere sets zoeken”.
+sl_login	Voor de weg met kaarten moet je op de pc bij de website van Steam zijn aangemeld (tabblad gratis pakketten).
+sl_free	niets te kopen, maak hem bij Steam
+sl_old	prijs is oud
+sl_err_noid	Het is niet bekend om welk Steam-account het gaat. Vul je SteamID64 in (Instellingen → Account).
+sl_err_key	Steam accepteert de Web API-sleutel niet.
+sl_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw.
+sl_err_private	Steam toont geen badges voor dit account. Het profiel moet openbaar zijn.
+sl_err_nokey	Hiervoor is je Steam Web API-sleutel nodig (Instellingen → Account).
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

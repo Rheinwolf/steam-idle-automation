@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Novo – Seu nível Steam e o caminho mais barato para subir
+- **Onde você está:** a janela “Nível Steam” na aba Free Packages mostra seu nível, seus XP e quantos faltam. Também diz de onde vêm seus XP e o que um nível mais alto traz: mais espaço na lista de amigos, uma nova vitrine a cada dez níveis e pacotes de cartas com mais frequência.
+- **O caminho mais barato:** escolha o próximo nível, a próxima dezena ou um nível seu. O programa escolhe as insígnias cujas cartas que faltam custam menos, começa pelas que você pode criar de graça com as cartas que já tem e soma o preço.
+- **Suas regras:** um limite de preço por nível de insígnia e outro para tudo junto, até onde uma insígnia pode ir, com ou sem cartas brilhantes. Jogos que ainda dão cartas para você ficam de fora, a não ser que você queira incluí-los.
+- **Nada é comprado sozinho:** a página do Steam abre com as cartas que faltam, e é você quem aperta o botão. Antes da próxima compra esse conjunto é lido de novo, para nada ser comprado duas vezes.
+- **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.
+- É preciso ter sua chave da Steam Web API e um perfil público, e para o caminho com cartas seu login no site do Steam. Se quiser, o programa verifica regularmente e avisa a cada novo nível; vem desligado.
+
 ## [3.3.4] – 2026-12-30
 
 ### Novo – Os jogos salvos fazem backup sozinhos

@@ -530,6 +530,7 @@ steam-idle serve playtime
 | 3.3.2 | Kart nöbetçisi, durdurma ve hesap değiştirme için düzeltmeler | ✅ |
 | 3.3.3 | İstek listen için istek fiyatları | ✅ |
 | 3.3.4 | Oyun kayıtları kendiliğinden yedeklenir | ✅ |
+| 3.3.5 | Steam seviyen ve yukarı çıkmanın en ucuz yolu | ✅ |
 
 ## Topluluk
 

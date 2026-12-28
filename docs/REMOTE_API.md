@@ -59,6 +59,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/paid?show=…` (3.3.0) | ✔ | what was paid for the games, from the Steam purchase history (see below) |
 | GET | `/api/v1/wishes?show=…` (3.3.3) | ✔ | the Steam wishlist with today's prices, lowest prices and wish prices (see below) |
 | GET | `/api/v1/saves?show=…` (3.3.4) | ✔ | which games have savegame backups, from when and how large (see below) |
+| GET | `/api/v1/level?goal=…` (3.3.5) | ✔ | the Steam level and the cheapest badges on the way to the next one (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -153,7 +154,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -274,6 +275,38 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/level` (3.3.5)
+
+Announced as `level` in `capabilities`. Only over an encrypted line and only while `me.level` in the status is `true` (`remote_level` = `all`, `control`, `admin` or `off`;
+`all` unless the person chose otherwise), else `403`. The phone only gets the result: no key, no sign-in and no SteamID. Nothing can be bought through it. Hidden games are left out as in the other lists.
+
+| query | values |
+| --- | --- |
+| `goal` | the wanted level, 1–5000; left out or 0 = the goal chosen on the PC. It changes no option there |
+| `open` | `1` = the page has just been opened: the PC may ask Steam again when its answer is too old |
+| `offset`, `limit` | as for `/api/v1/friends` |
+
+```jsonc
+{"at": 1798700000,           // when Steam answered last, 0 = never
+ "now": 1798700100, "running": false,
+ "error": "",                // nokey, noid, key (not accepted), net, private, or empty
+ "level": 58, "xp": 20100, "into": 300, "span": 600,       // 300 of the 600 XP between level 58 and 59
+ "gained": 1500, "days": 24, "on": "2027-02-14",           // XP of the last days, and when the goal is reached at this pace
+ "goal": 60, "need_xp": 900, "need": 9,                    // so many badge levels are missing, 100 XP each
+ "steps": 9, "free": 2, "cost": 889, "pieces": 61,         // what the list holds: badge levels, those without buying, price in cents, cards
+ "short": 0, "reaches": 60, "held": false,                 // still missing after the list, the level it leads to, true = the price limit ends it
+ "unpriced": 1, "opened": 0,                               // sets without a price, sets whose page at Steam was opened and not read again
+ "friends": 300, "showcases": 6, "booster": 120,           // what the goal gives; booster packs in % more often
+ "badges": 91, "cards_xp": 9200, "foil_xp": 700, "other_xp": 10200, "rare": "Portal 2", "rare_people": 412,
+ "login": true,              // the PC is signed in at Steam's website; without it there is no list
+ "job": "", "done": 0, "of": 0, "wait": 0, "trouble": "",  // reading cards and prices, as in `/api/v1/buy`
+ "cards_at": 1798690000, "currency": "EUR",
+ "total": 4, "offset": 0,
+ "items": [{"key": "620", "appid": 620, "name": "Portal 2", "foil": false, "level": 1, "more": 2, "cost": 32, "pieces": 2, "current": true}]}
+```
+
+`key` names the set for `/api/v1/buy`. `more` = how many levels this badge goes up, `cost` 0 = the cards are already there, `current` = its prices are young enough to buy by them.
 
 ### `GET /api/v1/saves` (3.3.4)
 
@@ -717,6 +750,9 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `saves_look` (3.3.4) | – | the PC reads the list of its savegame backups again |
 | `saves_all` (3.3.4) | – | backs up every game whose savegames have changed; watch `running` and `last` of `/api/v1/saves` |
 | `saves_one` (3.3.4) | `appid` | the same for one game; refused while a backup is running |
+| `level_look` (3.3.5) | – | the PC asks Steam for the level again; watch `running` and `error` of `/api/v1/level` |
+| `level_prices` (3.3.5) | `goal` | reads the badges and the prices of sets that may be cheaper on the way to `goal` (left out or 0 = the goal chosen on the PC); watch `job` |
+| `level_stop` (3.3.5) | – | stops that reading; what has been read stays |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1077,7 +1113,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

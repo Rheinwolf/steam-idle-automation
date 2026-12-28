@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam folder not found.
 sv_playing	A game is running. Its savegames are backed up when you stop playing.
 sv_err_failed	The backups could not be read or written. The log on the PC says why.
 sv_phone	Only names, dates and sizes come from your PC, always over the encrypted line, never a file. You put a backup back on the PC itself.
+sl_title	Steam level
+sl_goal	Goal
+sl_goal_next	The next level
+sl_goal_ten	The next full ten (new showcase)
+sl_goal_own	A level of my own
+sl_own	My goal: level
+sl_look	Ask Steam now
+sl_prices	Look for cheaper sets
+sl_reading	Asking Steam for your level …
+sl_now	Level %1$s · %2$s XP
+sl_left	%1$s XP to level %2$s
+sl_pace	+%1$s XP in %2$s days
+sl_when	at this pace level %1$s on %2$s
+sl_gives	Level %1$s means: %2$s more places on the friends list than at level 0, showcases: %3$s, booster packs %4$s %% more often.
+sl_from	%1$s badges: %2$s XP from cards, %3$s XP from foil cards, %4$s XP from everything else
+sl_rare	Your rarest badge: %1$s, owned by %2$s people
+sl_need	Badge levels missing for level %1$s: %2$s
+sl_reached	Level %1$s is reached.
+sl_plan	In the list: %1$s, of which %2$s without buying anything. Cost: %3$s. That makes level %4$s.
+sl_held	Your spending limit ends the list here.
+sl_opened	Sets whose page at Steam was opened: %1$s. They are read again before the next purchase, so nothing is bought twice.
+sl_unknown	Sets without a known price: %1$s. One of them may be cheaper.
+sl_first	Your cards have not been read yet. “Look for cheaper sets” does that.
+sl_login	The way with cards needs your sign-in at Steam's website on the PC (Free Packages tab).
+sl_free	nothing to buy, make it at Steam
+sl_old	price is old
+sl_err_noid	It is not known whose Steam account this is. Enter your SteamID64 (Settings → Account).
+sl_err_key	Steam does not accept the Web API key.
+sl_err_net	Steam did not answer. The program tries again later.
+sl_err_private	Steam shows no badges for this account. The profile must be public.
+sl_err_nokey	This needs your Steam Web API key (Settings → Account).
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

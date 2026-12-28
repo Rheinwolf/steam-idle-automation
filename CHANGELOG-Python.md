@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.5] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.3.4] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

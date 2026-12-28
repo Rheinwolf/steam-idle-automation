@@ -530,6 +530,7 @@ steam-idle serve playtime
 | 3.3.2 | Correções para o vigia de cartas, a parada e a troca de conta | ✅ |
 | 3.3.3 | Preços desejados para sua lista de desejos | ✅ |
 | 3.3.4 | Os jogos salvos fazem backup sozinhos | ✅ |
+| 3.3.5 | Seu nível Steam e o caminho mais barato para subir | ✅ |
 
 ## Comunidade
 

@@ -32,6 +32,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `purchases.json` (3.3.0) | Deine Käufe bei Steam: Tag, Name, Preis und Nummer des Vorgangs, dazu welches Spiel du für einen Namen gewählt hast. Keine Zahlungsdaten. Es bleibt auf diesem PC. |
 | `card_watch.json` (3.3.1) | Je Steam-Konto: wann der Kartenwächter zuletzt nachgeschaut hat, welche Spiele noch Karten hatten und welche du von Hand gestoppt hast. Es bleibt auf diesem PC. |
 | `wish_prices.json` (3.3.3) | Je Steam-Konto: deine Wunschpreise, die Tiefstpreise der Spiele auf deiner Wunschliste und welche Angebote schon gemeldet wurden. Es bleibt auf diesem PC. |
+| `steam_level.json` (3.3.5) | Je Steam-Konto: dein Level, deine XP Tag für Tag und wie viele Abzeichen du hast. Es bleibt auf diesem PC. |
 | `friend_status.json` (3.2.9) | Dein Steam-Status von vor dem Lauf, je Steam-Konto, damit er auch nach einem Absturz zurückkommt. Er bleibt auf diesem PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Deine Abzeichen, die Karten darin und was die fehlenden auf dem Markt kosten. |
 | `game_news` / `steam_cache.db` (3.2.4) | Titel und erste Worte der neuesten Beiträge zu deinen Spielen. Geleert füllt er sich von selbst wieder; Gelesen-Marken und Sterne bleiben. |

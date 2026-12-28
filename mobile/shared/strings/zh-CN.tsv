@@ -1339,6 +1339,37 @@ sv_err_nosteam	找不到 Steam 文件夹。
 sv_playing	游戏正在运行。结束后会进行备份。
 sv_err_failed	无法读取或写入备份。原因见电脑上的日志。
 sv_phone	电脑只会发来名称、日期和大小，始终通过加密连接，绝不发送文件。恢复备份只能在电脑上进行。
+sl_title	Steam 等级
+sl_goal	目标
+sl_goal_next	下一级
+sl_goal_ten	下一个整十级（新展柜）
+sl_goal_own	自定等级
+sl_own	我的目标等级
+sl_look	立即询问 Steam
+sl_prices	查找更便宜的套牌
+sl_reading	正在向 Steam 询问您的等级…
+sl_now	%1$s 级 · %2$s XP
+sl_left	距离 %2$s 级还差 %1$s XP
+sl_pace	%2$s 天内 +%1$s XP
+sl_when	按此速度将于 %2$s 达到 %1$s 级
+sl_gives	%1$s 级：好友上限比 0 级多 %2$s 位，展柜 %3$s 个，补充包掉率提高 %4$s %%。
+sl_from	%1$s 枚徽章：卡牌 %2$s XP，闪亮卡牌 %3$s XP，其他 %4$s XP
+sl_rare	您最稀有的徽章：%1$s，有 %2$s 人拥有
+sl_need	升到 %1$s 级还差的徽章级数：%2$s
+sl_reached	已达到 %1$s 级。
+sl_plan	列表中：%1$s，其中 %2$s 无需购买。费用：%3$s。完成后为 %4$s 级。
+sl_held	列表在您的花费上限处结束。
+sl_opened	已为 %1$s 套打开过 Steam 页面。下次购买前会重新读取，避免重复购买。
+sl_unknown	尚不知价格的套牌：%1$s。其中可能有更便宜的。
+sl_first	尚未读取您的卡牌。点击“查找更便宜的套牌”即可读取。
+sl_login	卡牌方案需要在电脑上登录 Steam 网站（免费礼包标签页）。
+sl_free	无需购买，在 Steam 制作
+sl_old	价格已旧
+sl_err_noid	不清楚是哪个 Steam 帐户。请填写您的 SteamID64（设置 → 帐户）。
+sl_err_key	Steam 不接受该 Web API 密钥。
+sl_err_net	Steam 没有响应。程序稍后会重试。
+sl_err_private	Steam 没有显示此帐户的徽章。个人资料必须公开。
+sl_err_nokey	这需要你的 Steam Web API 密钥（设置 → 账户）。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, save_guard, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, save_guard, steam_level, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -783,6 +783,27 @@ GROUPS: tuple[Group, ...] = (
             switch("wp_phone", "ev_phone", needs=_wishes_on),
         ), advanced=True),
     )),
+    # v3.3.5
+    Group("level", "lv_title", "CERTIFICATE", (
+        Section(items=(
+            choice("lv_goal", _pairs("lv_goal_", steam_level.GOALS)),
+            number("lv_own", *steam_level.LIMITS["lv_own"][1:], needs=lambda s: s.lv_goal == steam_level.OWN),
+            switch("lv_on"),
+            choice("lv_tell", _pairs("lv_tell_", steam_level.TELL), needs=on("lv_on")),
+            Part("level", ("lv_look", "lv_open")),
+        ), hint="lv_hint"),
+        Section(items=(
+            number("lv_hours", *steam_level.LIMITS["lv_hours"][1:], label="gw_hours", needs=on("lv_on")),
+            number("lv_badge", *steam_level.LIMITS["lv_badge"][1:]),
+            switch("lv_foil", "buy_foil"),
+            switch("lv_skip_drops", "buy_skip_drops"),
+            number("lv_step", *steam_level.MONEY["lv_step"][1:], 0.1, digits=2),
+            number("lv_budget", *steam_level.MONEY["lv_budget"][1:], digits=2),
+            number("lv_sets", *steam_level.LIMITS["lv_sets"][1:], hint="lv_sets_hint"),
+            switch("lv_desktop", "ev_desktop", needs=on("lv_on")),
+            switch("lv_phone", "ev_phone", needs=on("lv_on")),
+        ), advanced=True),
+    )),
     # v3.3.4
     Group("save_guard", "asv_title", "SAVE", (
         Section(items=(
@@ -1410,6 +1431,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
             choice("remote_wishes", _pairs("ph_friends_", phones.FRIENDS), "ph_wishes", "ph_wishes_hint"),
             choice("remote_saves", _pairs("ph_friends_", phones.FRIENDS), "ph_saves", "ph_saves_hint"),
+            choice("remote_level", _pairs("ph_friends_", phones.FRIENDS), "ph_level", "ph_level_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
@@ -1896,7 +1918,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
     ("set_area_library", ("library", "folders", "save_guard", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

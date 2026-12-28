@@ -609,6 +609,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `asv_tell` | `trouble` | Oyun kayıtlarını otomatik yedekle – Otomatik yedekler hakkında bildirimler: `trouble` = Yalnızca bir sorun olursa / `all` = Her yedekten sonra / `none` = Asla (3.3.4) |
 | `asv_desktop` | açık | Oyun kayıtlarını otomatik yedekle – Bu bilgisayarda ileti (3.3.4) |
 | `asv_phone` | açık | Oyun kayıtlarını otomatik yedekle – Telefonda ileti (3.3.4) |
+| `lv_on` | kapalı | Steam seviyesi – Seviyeme düzenli olarak bak (3.3.5) |
+| `lv_hours` | 12 | Steam seviyesi – Bakma aralığı (saat) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Steam seviyesi – Hedef: `next` = Bir sonraki seviye / `ten` = Sonraki tam onluk (yeni vitrin) / `own` = Kendi seçtiğim seviye (3.3.5) |
+| `lv_own` | 100 | Steam seviyesi – Hedefim: seviye [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Steam seviyesi – Rozetleri bu seviyeye kadar yap [1–5] (3.3.5) |
+| `lv_foil` | kapalı | Steam seviyesi – Parlak rozetler de (pahalı) (3.3.5) |
+| `lv_skip_drops` | açık | Steam seviyesi – Hâlâ ücretsiz kart düşüren oyunları atla (3.3.5) |
+| `lv_step` | 0 | Steam seviyesi – Bir rozet seviyesi için en fazla (0 = sınır yok) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Steam seviyesi – Toplamda en fazla (0 = sınır yok) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Steam seviyesi – Bir seferde bu kadar set hesapla [1–200] (3.3.5) |
+| `lv_tell` | `up` | Steam seviyesi – Bana haber ver: `up` = Her yeni seviyede / `goal` = Yalnızca kendi hedefime ulaşınca / `none` = Hiçbir zaman (3.3.5) |
+| `lv_desktop` | açık | Steam seviyesi – Bu bilgisayarda ileti (3.3.5) |
+| `lv_phone` | açık | Steam seviyesi – Telefonda ileti (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Onların kayıtlarını da ara (önerilir) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Steam'e kendi eklediğin oyunlar (2.5.5) |
@@ -802,6 +815,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_paid` (3.3.0) | `admin` | Ödenen fiyatları hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez. |
 | `remote_wishes` (3.3.3) | `all` | İstek listesini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Liste, fiyatlar ve istekleriniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Bir isteği yalnızca kontrol edebilen telefon değiştirebilir. |
 | `remote_saves` (3.3.4) | `all` | Oyun kaydı yedeklerini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Bu telefonlara yalnızca oyunların adları ile yedeklerin tarihi ve boyutu gider, asla bir dosya gitmez. Kontrol edebilen bir telefon yedekleme de başlatabilir. |
+| `remote_level` (3.3.5) | `all` | Steam seviyesini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Bu telefonlara seviyen, XP'n ve en ucuz yolun rozetleri gider. Kontrol edebilen bir telefon PC'nin Steam'e yeniden sormasını da sağlayabilir. |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
@@ -845,7 +859,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3), `saves` = Oyun kayıtlarını otomatik yedekle (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3), `saves` = Oyun kayıtlarını otomatik yedekle (3.3.4), `level` = Steam seviyesi (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

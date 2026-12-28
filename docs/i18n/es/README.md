@@ -530,6 +530,7 @@ steam-idle serve playtime
 | 3.3.2 | Correcciones para la vigilancia de cromos, la parada y el cambio de cuenta | ✅ |
 | 3.3.3 | Precios deseados para tu lista de deseados | ✅ |
 | 3.3.4 | Las partidas guardadas se copian solas | ✅ |
+| 3.3.5 | Tu nivel de Steam y el camino más barato para subir | ✅ |
 
 ## Comunidad
 

@@ -579,6 +579,10 @@ class AppModel(
     /** The savegame backups, for the phones the PC allows it (v3.3.4). */
     val savesOn get() = has("saves") && status?.me?.saves == true
     suspend fun saves(ask: SaveAsk, offset: Int = 0, limit: Int = 50) = ask { it.saves(ask, offset, limit) }
+
+    /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
+    val levelOn get() = has("level") && status?.me?.level == true
+    suspend fun level(goal: Int, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.level(goal, offset, limit, opened) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
 
     // ---- news of the own games (v3.2.4) ----
