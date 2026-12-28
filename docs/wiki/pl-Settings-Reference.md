@@ -194,6 +194,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `include_games` / `include_free` / `include_apps` / `include_extra` | wł. | co liczy się do biblioteki |
 | `extra_appids` | puste | ręcznie dodane AppID |
 | `excluded` | gry z anty-cheatem | nigdy nie uruchamiane |
+| `hidden_games` | `[]` | Ukryte gry (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Ukrywaj w: `library` = Czas gry i osiągnięcia, `tools` = Statystyki, raporty i narzędzia, `files` = Zapisy gier, zrzuty ekranu i Warsztat, `phone` = Aplikacje na telefon, głos i AI (3.2.2) |
+| `hide_running` | off | Pokazuj ukrytą grę, dopóki jest uruchomiona (3.2.2) |
+| `hide_alone` | off | Nie nabijaj godzin i nie odblokowuj osiągnięć w ukrytych grach (3.2.2) |
+| `hide_sums` | on | Wliczaj ukryte gry do sum i postępu (3.2.2) |
+| `hide_note` | on | Pokazuj pod listą, ile gier jest ukrytych (3.2.2) |
 | `auto_refresh_minutes` | 3 | przeładowanie biblioteki w trakcie, 0 = wył. |
 | `watch_for_new_games` | wł. | czuwanie zamiast kończenia |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | wł. / wł. / wł. | Obrazki gier – Pokazuj obrazki na liście biblioteki / Wyszukuj w Steam obrazki nowszych gier / Uzupełniaj braki z SteamGridDB (1.6.8) |

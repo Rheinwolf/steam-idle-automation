@@ -513,6 +513,7 @@ steam-idle serve playtime
 | 3.1.9 | Correzioni per i piani del tempo di gioco e le app mobili | ✅ |
 | 3.2.0 | 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi | ✅ |
 | 3.2.1 | Confronta il tempo di gioco con gli amici anche sul telefono | ✅ |
+| 3.2.2 | Nascondere singoli giochi in tutti gli elenchi | ✅ |
 
 ## Comunità
 

@@ -14,6 +14,13 @@ Um plano é feito de blocos que rodam um depois do outro. Cada bloco diz quais j
 - **Suas configurações se mudam sozinhas:** a primeira inicialização as transforma em um plano que faz o mesmo que antes. O arquivo antigo fica ao lado como `config.before-plans.json`. Cada conta Steam tem os próprios dados.
 - **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
 
+## Ocultar jogos avulsos em todas as listas (3.2.2)
+
+- **Fora de vista:** clique em um jogo com o botão direito e escolha “Ocultar jogo”. Ele some das listas e, por alguns segundos, um clique o traz de volta. Uma linha abaixo da lista diz quantos jogos estão ocultos e abre uma página para ocultar ou mostrar vários de uma vez.
+- **Ele continua rodando:** um jogo oculto ainda acumula horas e ainda conta nos totais. Essa é a diferença para a lista de exclusão, que para um jogo mas continua mostrando.
+- **Você escolhe:** ocultar só em alguns lugares (tempo de jogo e conquistas; estatísticas, relatórios e ferramentas; jogos salvos, capturas de tela e Oficina; celular, voz e IA), mostrar um jogo oculto enquanto ele roda, deixar os jogos ocultos totalmente em paz ou tirá-los dos totais. Cada conta Steam tem os próprios jogos ocultos.
+- **Android e iPhone:** toque em um jogo e depois em “Ocultar jogo”. A página *Listas* mostra quantos estão ocultos e traz de volta um ou todos.
+
 ## Como funciona
 
 Para cada jogo, o programa abre um pequeno processo invisível. Ele diz à Steam «sou o jogo 12345» pela própria biblioteca da Steam – a Steam mostra o jogo *em execução* e conta tempo de jogo. O jogo real nunca é aberto, nada é baixado, o jogo nem precisa estar instalado.

@@ -1133,6 +1133,13 @@ pf_checked	Son bakış: %1$s
 pf_mute	Bu oyun için haber verme
 pf_unmute	Bu oyun için yeniden haber ver
 pf_muted	sessiz
+hide_title	Gizli oyunlar
+hide_btn	Oyunu gizle
+hide_back	Yeniden göster
+hide_back_all	Hepsini yeniden göster
+hide_none	Gizli oyun yok.
+hide_count	Gizli: %1$d
+hide_hint	Bu oyunlar listelerde görünmez. PC ayarlarında aksi belirtilmedikçe saat kazanmaya ve sayılmaya devam ederler.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

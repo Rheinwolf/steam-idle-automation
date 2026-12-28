@@ -205,6 +205,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
 - **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
 
+## Ocultar jogos avulsos em todas as listas (3.2.2)
+
+- **Android e iPhone:** toque em um jogo e depois em “Ocultar jogo”. A página *Listas* mostra quantos estão ocultos e traz de volta um ou todos.
+- **Ele continua rodando:** um jogo oculto ainda acumula horas e ainda conta nos totais. Essa é a diferença para a lista de exclusão, que para um jogo mas continua mostrando.
+
 ## App Android: experimente sem PC (2.9.0)
 
 - **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.

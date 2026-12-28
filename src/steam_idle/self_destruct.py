@@ -30,7 +30,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import family, licence, real_games, refund_guard
+from . import family, hidden_games, licence, real_games, refund_guard
 from .debug_log import dlog_error, dlog_warn
 from .library import Game
 from .safe_store import inside
@@ -83,7 +83,7 @@ def pick(games: Iterable[Game], settings: Any) -> list[Game]:
     could still be refunded, borrowed games somebody else may need and games without a licence stay out."""
     opts = options_from(settings)
     kinds = set(opts["boom_kinds"])
-    excluded = set() if opts["boom_excluded"] else set(settings.excluded)
+    excluded = set() if opts["boom_excluded"] else set(hidden_games.left_alone(settings))
     return [g for g in games if g.kind in kinds and g.appid not in excluded and not licence.held(g.appid)
             and not family.held(g.appid) and not refund_guard.is_held(g.appid)]
 

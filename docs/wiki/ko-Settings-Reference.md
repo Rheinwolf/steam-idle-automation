@@ -194,6 +194,12 @@
 | `include_games` / `include_free` / `include_apps` / `include_extra` | 켜짐 | 라이브러리로 칠 것 |
 | `extra_appids` | 비어 있음 | 직접 추가한 AppID |
 | `excluded` | 안티치트 게임 | 절대 시작 안 함 |
+| `hidden_games` | `[]` | 숨긴 게임 (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | 숨길 위치: `library` = 플레이 시간과 도전 과제, `tools` = 통계, 보고서, 도구, `files` = 세이브, 스크린샷, 창작마당, `phone` = 휴대폰 앱, 음성, AI (3.2.2) |
+| `hide_running` | off | 숨긴 게임도 실행 중에는 표시 (3.2.2) |
+| `hide_alone` | off | 숨긴 게임은 시간을 쌓지 않고 도전 과제도 달성하지 않기 (3.2.2) |
+| `hide_sums` | on | 숨긴 게임도 합계와 진행률에 포함 (3.2.2) |
+| `hide_note` | on | 숨긴 게임 수를 목록 아래에 표시 (3.2.2) |
 | `auto_refresh_minutes` | 3 | 실행 중 라이브러리 다시 불러오기, 0 = 끔 |
 | `watch_for_new_games` | 켜짐 | 종료 대신 대기 모드 |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 켜짐 / 켜짐 / 켜짐 | 게임 이미지 – 라이브러리 목록에 이미지 표시 / 최신 게임의 이미지를 Steam에서 찾기 / 빠진 이미지를 SteamGridDB에서 채우기 (1.6.8) |

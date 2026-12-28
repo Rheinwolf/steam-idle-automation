@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, card_log, config as cfg, kept, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, card_log, config as cfg, hidden_games, kept, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
@@ -25,7 +25,7 @@ from .scheduler import Job, Snapshot
 CARDS, FREE = "cards", "free"
 CARD_OPTIONS = {"cards_mode", "cards_sweep_hours", "cards_quick_minutes", "cards_skip_hours", "cards_hold_others",
                 "cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours", "cards_warmup_parallel",
-                "excluded"}
+                "excluded", "hide_alone"}
 PLACE_SECONDS = 30.0        # so long the other functions may take to close their games
 PHONE_GAMES, PHONE_CAME = 200, 30
 
@@ -156,7 +156,7 @@ class ExtrasMixin:
             run.wanted, farmer.warmup_hours, run.warmup = self._card_plan()
             run.set_schedule_cap(0)
             farmer.check_seconds = cf.normalize_check_minutes(s.cards_check_minutes) * 60
-            farmer.excluded, farmer.order = set(s.excluded), s.cards_order
+            farmer.excluded, farmer.order = set(hidden_games.left_alone(s)), s.cards_order
             farmer.quick_seconds, farmer.skip_hours = s.cards_quick_minutes * 60, s.cards_skip_hours
             farmer.new_round()
             self._apply_pauses()
@@ -206,7 +206,7 @@ class ExtrasMixin:
         farmer = run.farmer if run is not None else None
         games = tuple(farmer.todo) if farmer is not None and farmer.rounds else self._card_games
         came = tuple(reversed(self._card_log()))
-        order = tuple(cf.with_drops(games, self.settings.excluded, self.settings.cards_order))
+        order = tuple(cf.with_drops(games, hidden_games.left_alone(self.settings), self.settings.cards_order))
         if farmer is None:
             account = str(cf.steamid_from_login_secure(self.settings.free_steam_login_secure) or "")
             pace, (parallel, hours, warmup) = card_log.pace(self._card_log(), account), self._card_plan()
@@ -225,8 +225,8 @@ class ExtrasMixin:
         def whole(minutes: Optional[float]) -> Optional[int]:
             return None if minutes is None else round(minutes)
 
-        games = []
-        for g in st.games[:PHONE_GAMES]:
+        games, gone = [], hidden_games.gone(s, hidden_games.PHONE, st.running)
+        for g in [g for g in st.games if g.appid not in gone][:PHONE_GAMES]:
             p = st.progress.get(g.appid, cf.Progress())
             state = "waiting" if g.appid not in st.running else "warming" if p.warm is not None else "running"
             games.append({"appid": g.appid, "name": g.name, "drops": g.drops, "hours": round(g.hours, 1), "state": state,
@@ -236,7 +236,7 @@ class ExtrasMixin:
                 "ready": self._card_login()[0] is not None, "mode": s.cards_mode, "hold": s.cards_hold_others, "held": st.held,
                 "games": games, "count": len(st.games), "drops": st.drops, "minutes": whole(st.minutes), "pace": round(st.pace),
                 "arrived": st.now, "today": card_log.today(st.came),
-                "came": [{k: r[k] for k in ("at", "appid", "name", "card", "left")} for r in st.came[:PHONE_CAME]]}
+                "came": [{k: r[k] for k in ("at", "appid", "name", "card", "left")} for r in [r for r in st.came if r["appid"] not in gone][:PHONE_CAME]]}
 
     def _cards_changed(self) -> None:
         self._emit("cards", self.card_status())
@@ -333,7 +333,7 @@ class ExtrasMixin:
         parallel, hours, warmup = self._card_plan()
         farmer = cf.CardFarmer(lambda: cf.fetch_card_games(session, steamid), start,
                                lambda game: self.slot_pool.release(game.appid), on_event,
-                               max_parallel=parallel, check_minutes=s.cards_check_minutes, excluded=s.excluded,
+                               max_parallel=parallel, check_minutes=s.cards_check_minutes, excluded=hidden_games.left_alone(s),
                                order=s.cards_order, warmup_hours=hours, warmup_parallel=warmup,
                                seed=random.randrange(1, 1 << 31),
                                look=lambda game: cf.fetch_game(session, steamid, game.appid),

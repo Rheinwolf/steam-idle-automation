@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QStackedWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import Action, BodyLabel, ComboBox, FluentIcon as FIF, RoundMenu, SegmentedWidget, getFont
 
-from .. import friend_hours as fh
+from .. import friend_hours as fh, hidden_games
 from ..i18n import decimal_comma
 from ..stats_dashboard import hours_text
 from .common import add_tabs, guard_wheel, mnemonic_safe, plain, tell
@@ -229,7 +229,8 @@ class FriendsDialog(ToolDialog):
         elif self.view == fh.TOGETHER:
             self._fill_together(friends, mine, opts)
         else:
-            self.games.set_rows(fh.by_game(mine.games, friends, desk.book.shelves, desk.book.names, opts))
+            rows = fh.by_game(mine.games, friends, desk.book.shelves, desk.book.names, opts)
+            self.games.set_rows(hidden_games.shown(rows, self.s, hidden_games.TOOLS))
             self.line.setText("")
         self.line.setVisible(bool(self.line.text()))
         self.status.setText(status_text(self.t, desk))
@@ -241,7 +242,7 @@ class FriendsDialog(ToolDialog):
         shelf = self.desk.book.shelf(self.friend)
         rows = fh.together(mine.games, shelf.games, self.desk.book.names, opts) if shelf.state == fh.OK else []
         self.shared.set_title(THEIRS, who.title if who else t("sw_col_person"))
-        self.shared.set_rows(rows)
+        self.shared.set_rows(hidden_games.shown(rows, self.s, hidden_games.TOOLS))
         if who is None:
             text = ""
         elif shelf.state == fh.OK:

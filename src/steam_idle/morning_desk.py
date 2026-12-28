@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 from pathlib import Path
-from typing import Any, Callable, Iterable, Optional
+from typing import Any, Callable, Collection, Iterable, Optional
 
 from . import config as cfg, freepackages, morning_report as mr, problems
 from .card_farming import steamid_from_login_secure
@@ -30,10 +30,10 @@ def claimed_now(path: Path) -> frozenset[str]:
     return frozenset([*(f"a{a}" for a in history.appids), *(f"s{s}" for s in history.subids)])
 
 
-def games_now(playtime_rows: Iterable[Any], achievement_rows: Iterable[Any]) -> dict[int, mr.GameNow]:
+def games_now(playtime_rows: Iterable[Any], achievement_rows: Iterable[Any], hidden: Collection[int] = ()) -> dict[int, mr.GameNow]:
     """The rows of both lists (``progress.Row``): the hours and counts the window shows, runs included."""
     known = {r.appid: r.unlocked for r in achievement_rows if r.total_achievements is not None}
-    return {r.appid: mr.GameNow(r.name, r.played_hours * 60, known.get(r.appid)) for r in playtime_rows}
+    return {r.appid: mr.GameNow(r.name, r.played_hours * 60, known.get(r.appid), r.appid in hidden) for r in playtime_rows}
 
 
 class MorningDesk:

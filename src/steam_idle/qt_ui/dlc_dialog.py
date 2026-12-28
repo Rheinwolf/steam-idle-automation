@@ -12,7 +12,7 @@ from typing import Any, Optional
 from PySide6.QtCore import QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 
-from .. import dlc_sets
+from .. import dlc_sets, hidden_games
 from .common import mnemonic_safe, tell
 from .tables import Column
 from .tool_dialogs import GREEN, GREY, ToolDialog, show
@@ -52,7 +52,7 @@ class DlcDialog(ToolDialog):
         self.fill()
 
     def fill(self) -> None:
-        games = {g.appid: g.name for g in self.win.live.engine.games or ()}
+        games = {g.appid: g.name for g in hidden_games.shown(self.win.live.engine.games or (), self.s, hidden_games.TOOLS)}
         self.all = dlc_sets.rows(games, self.only)
         shown = [m for m in self.all if m.free or not self.free_only.isChecked()]
         self.table.set_rows(shown)

@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Nouveau – Masquer certains jeux dans toutes les listes
+- **Hors de vue :** faites un clic droit sur un jeu et choisissez « Masquer le jeu ». Il disparaît des listes, et pendant quelques secondes un clic le ramène. Une ligne sous la liste indique combien de jeux sont masqués et ouvre une page où vous en masquez ou affichez plusieurs à la fois.
+- **Il continue à tourner :** un jeu masqué tourne et compte toujours dans les totaux. C'est la différence avec la liste d'exclusion, qui arrête un jeu mais continue à l'afficher.
+- **À vous de choisir :** masquer seulement à certains endroits (temps de jeu et succès ; statistiques, rapports et outils ; sauvegardes, captures d'écran et Workshop ; téléphone, voix et IA), afficher un jeu masqué tant qu'il tourne, laisser les jeux masqués tout à fait tranquilles ou les retirer des totaux. Chaque compte Steam a ses propres jeux masqués.
+- **Android et iPhone :** touchez un jeu, puis « Masquer le jeu ». La page *Listes* indique combien sont masqués et en ramène un ou tous.
+
 ## [3.2.1] – 2026-12-29
 
 ### Nouveau – Comparer aussi son temps de jeu avec ses amis sur le téléphone

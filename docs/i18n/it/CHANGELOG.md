@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Novità – Nascondere singoli giochi in tutti gli elenchi
+- **Lontano dagli occhi:** fai clic destro su un gioco e scegli «Nascondi gioco». Sparisce dagli elenchi e per qualche secondo un clic lo riporta indietro. Una riga sotto l'elenco dice quanti giochi sono nascosti e apre una pagina per nasconderne o mostrarne molti insieme.
+- **Continua a girare:** un gioco nascosto accumula ancora ore e conta ancora nei totali. È la differenza rispetto all'elenco delle esclusioni, che ferma un gioco ma continua a mostrarlo.
+- **Scegli tu:** nascondere solo in alcuni punti (tempo di gioco e obiettivi; statistiche, rapporti e strumenti; salvataggi, screenshot e Workshop; telefono, voce e IA), mostrare un gioco nascosto mentre è in esecuzione, lasciare del tutto in pace i giochi nascosti o toglierli dai totali. Ogni account Steam ha i propri giochi nascosti.
+- **Android e iPhone:** tocca un gioco, poi «Nascondi gioco». La pagina *Elenchi* mostra quanti sono nascosti e ne riporta uno o tutti.
+
 ## [3.2.1] – 2026-12-29
 
 ### Novità – Confronta il tempo di gioco con gli amici anche sul telefono

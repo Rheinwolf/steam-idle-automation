@@ -194,6 +194,12 @@
 | `include_games` / `include_free` / `include_apps` / `include_extra` | 开 | 哪些算作库 |
 | `extra_appids` | 空 | 手动添加的 AppID |
 | `excluded` | 反作弊游戏 | 永不启动 |
+| `hidden_games` | `[]` | 已隐藏的游戏 (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | 隐藏位置： `library` = 游戏时长和成就, `tools` = 统计、报告和工具, `files` = 存档、截图和创意工坊, `phone` = 手机应用、语音和 AI (3.2.2) |
+| `hide_running` | off | 隐藏的游戏在运行时仍然显示 (3.2.2) |
+| `hide_alone` | off | 不为隐藏的游戏挂时长，也不解锁成就 (3.2.2) |
+| `hide_sums` | on | 将隐藏的游戏计入总计和进度 (3.2.2) |
+| `hide_note` | on | 在列表下方显示隐藏了多少游戏 (3.2.2) |
 | `auto_refresh_minutes` | 3 | 运行时重新加载库，0 = 关 |
 | `watch_for_new_games` | 开 | 待机而不是结束 |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 开 / 开 / 开 | 游戏图片 – 在库列表中显示图片 / 在 Steam 查找较新游戏的图片 / 用 SteamGridDB 补全缺失图片 (1.6.8) |

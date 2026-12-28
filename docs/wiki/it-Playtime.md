@@ -14,6 +14,13 @@ Un piano è fatto di blocchi che girano uno dopo l'altro. Ogni blocco dice quali
 - **Le tue impostazioni si spostano da sole:** il primo avvio le trasforma in un piano che fa le stesse cose di prima. Il vecchio file resta accanto come `config.before-plans.json`. Ogni account Steam ha i suoi dadi.
 - **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
 
+## Nascondere singoli giochi in tutti gli elenchi (3.2.2)
+
+- **Lontano dagli occhi:** fai clic destro su un gioco e scegli «Nascondi gioco». Sparisce dagli elenchi e per qualche secondo un clic lo riporta indietro. Una riga sotto l'elenco dice quanti giochi sono nascosti e apre una pagina per nasconderne o mostrarne molti insieme.
+- **Continua a girare:** un gioco nascosto accumula ancora ore e conta ancora nei totali. È la differenza rispetto all'elenco delle esclusioni, che ferma un gioco ma continua a mostrarlo.
+- **Scegli tu:** nascondere solo in alcuni punti (tempo di gioco e obiettivi; statistiche, rapporti e strumenti; salvataggi, screenshot e Workshop; telefono, voce e IA), mostrare un gioco nascosto mentre è in esecuzione, lasciare del tutto in pace i giochi nascosti o toglierli dai totali. Ogni account Steam ha i propri giochi nascosti.
+- **Android e iPhone:** tocca un gioco, poi «Nascondi gioco». La pagina *Elenchi* mostra quanti sono nascosti e ne riporta uno o tutti.
+
 ## Come funziona
 
 Per ogni gioco il programma avvia un piccolo processo invisibile, che dice a Steam «sono il gioco 12345» tramite la libreria di Steam – Steam mostra il gioco *in esecuzione* e conta le ore. Il gioco vero non viene mai avviato, non si scarica nulla, il gioco non deve nemmeno essere installato.

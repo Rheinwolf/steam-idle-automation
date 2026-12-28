@@ -18,7 +18,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, chase, config as cfg, idle_review, plans, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
+from . import ach_extras, beat_times, chase, config as cfg, hidden_games, idle_review, plans, power_cost, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, asking, make_views
@@ -89,13 +89,15 @@ def _stats(snap: Snapshot) -> Optional[dict]:
     if not snap.games:
         return None
     source = plans.price_options(snap.settings)[0]
-    st = stats_dashboard.compute(snap.games, *_prices(snap, [g.appid for g in snap.games]), source)
+    hidden = hidden_games.gone(snap.settings, hidden_games.PHONE, snap.busy)
+    games = hidden_games.counted(snap.games, snap.settings, hidden_games.PHONE, snap.busy)
+    st = stats_dashboard.compute(games, *_prices(snap, [g.appid for g in games]), source, hidden)
     limits = {key: (low, high) for key, low, high in stats_dashboard.BUCKETS}
     return {
         "games": st.total, "by_kind": st.by_kind, "played": st.played, "unplayed": st.unplayed,
         "hours": round(st.total_hours, 6), "avg_hours": round(st.avg_hours, 2),
         "median_hours": round(st.median_hours, 2),
-        "recent_hours": round(sum(g.recent_minutes for g in snap.games) / 60, 1),
+        "recent_hours": round(sum(g.recent_minutes for g in games) / 60, 1),
         "buckets": [{"key": key, "from": limits[key][0], "to": limits[key][1], "count": n} for key, n in st.buckets],
         "top": [{"appid": a, "name": name, "hours": round(h, 1)} for a, name, h in st.top_played],
         "achievements": {"games": st.ach_games, "unlocked": st.ach_unlocked, "total": st.ach_total,
@@ -181,7 +183,7 @@ def game(snap: Snapshot, appid: int) -> Optional[dict]:
             "achievements": ({**snap.rows["achievements"], "run": snap.runs.get("achievements")}
                              if snap.rows.get("achievements") else None),
             "price": _price(snap, g, hours), "beat": _beat(snap.settings, appid), "proton": _proton(appid),
-            "chase": _chase(snap.settings, g, hours)}
+            "chase": _chase(snap.settings, g, hours), "hidden": appid in hidden_games.ids(snap.settings)}
 
 
 def _price(snap: Snapshot, g: Any, hours: float) -> Optional[dict]:

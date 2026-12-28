@@ -205,6 +205,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
 - **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
 
+## Ocultar juegos sueltos en todas las listas (3.2.2)
+
+- **Android y iPhone:** toca un juego y luego «Ocultar juego». La página *Listas* muestra cuántos están ocultos y recupera uno o todos.
+- **Sigue en marcha:** un juego oculto sigue acumulando horas y contando en los totales. Esa es la diferencia con la lista de exclusión, que detiene un juego pero lo sigue mostrando.
+
 ## App para Android: probarla sin PC (2.9.0)
 
 - **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.

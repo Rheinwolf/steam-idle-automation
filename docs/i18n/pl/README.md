@@ -513,6 +513,7 @@ steam-idle serve playtime
 | 3.1.9 | Poprawki planów czasu gry i aplikacji na telefon | ✅ |
 | 3.2.0 | Utracone 100 %: ukończone gry, które dostały nowe osiągnięcia | ✅ |
 | 3.2.1 | Porównanie czasu gry ze znajomymi także na telefonie | ✅ |
+| 3.2.2 | Ukrywanie pojedynczych gier na wszystkich listach | ✅ |
 
 ## Społeczność
 

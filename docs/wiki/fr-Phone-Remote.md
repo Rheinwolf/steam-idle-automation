@@ -205,6 +205,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.
 - **Android et iPhone :** les mêmes blocs s'ouvrent depuis la page Temps de jeu de l'application.
 
+## Masquer certains jeux dans toutes les listes (3.2.2)
+
+- **Android et iPhone :** touchez un jeu, puis « Masquer le jeu ». La page *Listes* indique combien sont masqués et en ramène un ou tous.
+- **Il continue à tourner :** un jeu masqué tourne et compte toujours dans les totaux. C'est la différence avec la liste d'exclusion, qui arrête un jeu mais continue à l'afficher.
+
 ## App Android : l'essayer sans PC (2.9.0)
 
 - **Démo:** *Essayer la démo* sur la page d'accueil vide (ou tout en bas des réglages de l'app) ouvre un PC inventé avec des jeux inventés. Chaque page s'ouvre et s'utilise, rien n'est envoyé. L'app iPhone le propose depuis un moment.

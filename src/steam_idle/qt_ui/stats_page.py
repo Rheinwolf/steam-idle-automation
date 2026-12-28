@@ -16,7 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 isDarkTheme, themeColor)
 
 from .. import config as cfg
-from .. import plans, price_target, stats_dashboard
+from .. import hidden_games, plans, price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
@@ -310,7 +310,8 @@ class StatsPage(ScrollArea):
     def _count(self, source: str) -> tuple:
         """(numbers, are there prices, their source); ``None`` for the numbers = no games. Any thread."""
         engine = self.win.live.engine
-        games = engine.rank_games() + engine.demo       # with the hours of right now, like the rank hunter above
+        s, playing = self.win.settings, engine.rank_playing()
+        games = hidden_games.counted(engine.rank_games() + engine.demo, s, hidden_games.TOOLS, playing)       # with the hours of right now, like the rank hunter above
         if not games:
             return None, False, source
         try:
@@ -319,7 +320,7 @@ class StatsPage(ScrollArea):
             own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
         except Exception:  # noqa: BLE001 – a broken cache file must not break the page
             store, own = {}, {}
-        return stats_dashboard.compute(games, store, own, source), bool(store), source
+        return stats_dashboard.compute(games, store, own, source, hidden_games.gone(s, hidden_games.TOOLS, playing)), bool(store), source
 
     def _show_stats(self, st, store: bool, source: str) -> None:
         t = self.win.t

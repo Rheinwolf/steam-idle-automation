@@ -13,19 +13,19 @@ from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):
-    from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, InfoBar,
+    from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, HyperlinkButton, InfoBar,
                                 InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel,
                                 TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, list_start, plans, playlists, slot_share
+from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, hidden_games, licence, list_start, plans, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, perfect_dialog, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, perfect_dialog, hidden_dialog, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -293,6 +293,10 @@ class OverviewPage(QWidget):
         bottom = QHBoxLayout()
         self.count_label = CaptionLabel("", self)
         bottom.addWidget(self.count_label)
+        self.hidden_btn = HyperlinkButton(self)         # v3.2.2
+        self.hidden_btn.clicked.connect(lambda: hidden_dialog.open_hidden(win))
+        self.hidden_btn.hide()
+        bottom.addWidget(self.hidden_btn)
         bottom.addStretch(1)
         self.render_label = CaptionLabel("", self)
         bottom.addWidget(self.render_label)
@@ -586,8 +590,8 @@ class OverviewPage(QWidget):
             self.overall_text.setText(t("library_missing") if snap and not snap.loading else t("library_loading"))
         else:
             state = self._state(self.mode)
-            waiting = state.queued if state.on else sum(1 for r in view.rows if r.counts and r.fraction < 1.0
-                                                         and r.state in ("open", "waiting"))
+            waiting = state.queued if state.on else snap.hidden_open + sum(1 for r in view.rows if r.counts and r.fraction < 1.0
+                                                                            and r.state in ("open", "waiting"))
             self.card_running.set(t("standby_card_value") if state.standby else f"{state.active} / {state.slots}")
             self.card_queue.set(number(waiting))
             self.card_done.set(f"{number(view.done)} / {number(view.counted)}", f"{view.fraction * 100:.1f} %")
@@ -618,6 +622,9 @@ class OverviewPage(QWidget):
         self._show_perfect()
         self.count_label.setText(t("qt_rows_shown", shown=number(sum(m.rowCount() for m in self.models())),
                                    total=number(len(every))))
+        hidden = snap.hidden if snap and self.win.settings.hide_note else 0
+        self.hidden_btn.setText(t("hide_count_line", n=number(hidden)))
+        self.hidden_btn.setVisible(hidden > 0)
         self._show_heads()
         total = snap.total if snap else None
         self.total_text.setVisible(bool(total and total.why))
@@ -930,6 +937,10 @@ class OverviewPage(QWidget):
                 menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
                                       triggered=lambda *_a: self.win.open_cheats(row.appid)))
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
+        if row.appid in hidden_games.ids(self.win.settings):        # it runs, so it is shown all the same
+            add(FIF.VIEW, "hide_back", lambda: hidden_dialog.set_hidden(self.win, [row.appid], False))
+        else:
+            add(FIF.HIDE, "hide_btn", lambda: hidden_dialog.hide_game(self.win, row.appid, row.name))
         add(FIF.COPY, "lib_ctx_copy_appid", lambda: self._copy(str(row.appid)), appid=row.appid)
         return menu
 

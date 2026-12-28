@@ -162,6 +162,9 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
 
+**Hidden games** (3.2.2, offered when `capabilities` contains `action:game_hide`): games hidden for phones are missing in every list, in `active` and among the top games of `details`; the sums count them unless the person wants it otherwise. `status` has `"hidden": 3` (how many), `game` has `"hidden": true`, and
+`list=hidden` returns `{"appid", "name", "hours"}` for each of them, also for games that left the library (`filter` is ignored, `q` works).
+
 ### `GET /api/v1/friends` (3.2.1)
 
 Announced as `friends` in `capabilities`. Names of other people, so only for a paired phone on an encrypted line, and only when the PC allows it to this phone
@@ -509,6 +512,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `friends_stop` (3.2.1) | – | stops the reading |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
+| `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
+| `game_unhide` (3.2.2) | `"appid": 440`, or `"all": true` | shows one game again, or all of them |
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `perfect_look`, `perfect_again`, `perfect_mute` (3.2.0) | see `perfect` in the details | games that lost their 100 % |

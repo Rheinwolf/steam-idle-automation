@@ -196,8 +196,12 @@ struct ListsView: View {
                     }
                 }
 
-                Text(t("list_count", model.total)).font(.footnote).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack {
+                    Text(t("list_count", model.total)).foregroundStyle(.secondary)
+                    Spacer()
+                    if let n = model.status?.hidden, n > 0, model.canHide { NavigationLink(value: Route.hidden) { Text(t("hide_count", n)) } }
+                }
+                .font(.footnote)
 
                 LazyVStack(spacing: 8) {
                     ForEach(model.items) { g in

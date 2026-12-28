@@ -399,7 +399,7 @@ class Artist:
                                             ("rv_rp_new", self.num(s.new_games)))):
             self.fact(QRectF(x + i * w / 3, y, w / 3 - 12, 50), t(label), value)
         y += 58
-        listed = s.top[:int(self.opts["review_steam_top"])]
+        listed = [x for x in s.top if x[0] not in r.skip][:int(self.opts["review_steam_top"])]
         note = SHEET.bottom() - 62
         if self.opts["review_steam_months"]:
             high, slot = 74.0, w / 12

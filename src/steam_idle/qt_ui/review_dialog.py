@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QFileDialog, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, ComboBox
 
-from .. import config as cfg, idle_review, play_history, steam_replay
+from .. import config as cfg, hidden_games, idle_review, play_history, steam_replay
 from .common import flow_row, guard_wheel, in_background, mnemonic_safe, plain, tell
 from .extras_view import ReadBar, account
 from .review_pages import H, PAGES, SHEET, W, Artist, draw, pages, spoken, tab_rect
@@ -235,7 +235,8 @@ class ReviewDialog(ToolDialog):
             return
         history, times, names, total = self.data
         year = int(self.pick.currentText())
-        review = idle_review.build(history, times, year, time.time(), self.opts, names, total)
+        review = idle_review.build(history, times, year, time.time(), self.opts, names, total,
+                                   hidden_games.gone(self.win.settings, hidden_games.TOOLS))
         if self.opts["review_steam"]:
             asked = year in self.replays
             review.replay = self.replays.setdefault(year, steam_replay.Replay(year))

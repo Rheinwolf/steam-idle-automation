@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.2] – 2026-12-29
+
+### Yeni – Tek tek oyunları tüm listelerde gizleme
+- **Gözden uzak:** bir oyuna sağ tıklayıp “Oyunu gizle”yi seçin. Oyun listelerden kaybolur ve birkaç saniye boyunca tek tıkla geri gelir. Listenin altındaki satır kaç oyunun gizli olduğunu söyler ve birçok oyunu birden gizleyip gösterebileceğiniz bir sayfa açar.
+- **Çalışmaya devam eder:** gizli bir oyun yine saat kazanır ve toplamlarda yine sayılır. Hariç tutma listesinden farkı budur: o liste oyunu durdurur ama göstermeye devam eder.
+- **Seçim sizin:** yalnızca bazı yerlerde gizleyin (oynama süresi ve başarımlar; istatistikler, raporlar ve araçlar; kayıtlar, ekran görüntüleri ve Atölye; telefon, ses ve yapay zekâ), gizli bir oyunu çalıştığı sürece gösterin, gizli oyunlara hiç dokunmayın ya da onları toplamlardan çıkarın. Her Steam hesabının kendi gizli oyunları vardır.
+- **Android ve iPhone:** bir oyuna, sonra “Oyunu gizle”ye dokunun. *Listeler* sayfası kaçının gizli olduğunu gösterir ve birini ya da hepsini geri getirir.
+
 ## [3.2.1] – 2026-12-29
 
 ### Yeni – Oyun süreni telefonda da arkadaşlarınla karşılaştır

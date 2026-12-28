@@ -14,6 +14,13 @@ Een plan bestaat uit blokken die na elkaar draaien. Elk blok zegt welke games, h
 - **Je instellingen verhuizen vanzelf:** de eerste start maakt er een plan van dat hetzelfde doet als voorheen. Het oude bestand blijft ernaast staan als `config.before-plans.json`. Elk Steam-account gooit zijn eigen dobbelstenen.
 - **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
 
+## Losse games in alle lijsten verbergen (3.2.2)
+
+- **Uit het zicht:** klik met rechts op een game en kies ‘Game verbergen’. Hij verdwijnt uit de lijsten en een paar seconden lang haalt één klik hem terug. Een regel onder de lijst zegt hoeveel games verborgen zijn en opent een pagina waar je er veel tegelijk verbergt of toont.
+- **Hij blijft draaien:** een verborgen game draait nog steeds en telt nog mee in de totalen. Dat is het verschil met de uitsluitlijst, die een game stopt maar hem wel blijft tonen.
+- **Jij kiest:** alleen op sommige plekken verbergen (speeltijd en prestaties; statistieken, rapporten en hulpmiddelen; savegames, screenshots en Workshop; telefoon, spraak en AI), een verborgen game tonen zolang die draait, verborgen games helemaal met rust laten of ze uit de totalen halen. Elk Steam-account heeft eigen verborgen games.
+- **Android en iPhone:** tik op een game en dan op ‘Game verbergen’. De pagina *Lijsten* toont hoeveel er verborgen zijn en haalt er één of alle terug.
+
 ## Hoe het werkt
 
 Voor elke game start het programma een klein onzichtbaar hulpproces. Dat zegt via Steams eigen bibliotheek tegen Steam „ik ben game 12345” – Steam toont de game als *actief* en telt speeltijd. De echte game wordt nooit gestart, er wordt niets gedownload, de game hoeft niet eens geïnstalleerd te zijn.

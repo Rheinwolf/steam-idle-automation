@@ -39,6 +39,7 @@ class GameNow:
     name: str
     minutes: float
     unlocked: Optional[int] = None      # None = not asked yet, which is not the same as 0
+    hidden: bool = False                # counts, but its name is not mentioned (v3.2.2)
 
 
 @dataclass(frozen=True)
@@ -226,9 +227,9 @@ class Diary:
         old = page.get("claimed")
         claimed = now.claimed - {str(x) for x in old} if isinstance(old, list) else frozenset()
         apps, subs = ({c[1:] for c in claimed if c[0] == kind} for kind in "as")
-        known = sorted(games[int(a)].name for a in apps if int(a) in games)
+        known = sorted(games[int(a)].name for a in apps if int(a) in games and not games[int(a)].hidden)
         errors = page.get("errors")
-        top = sorted(gained, key=lambda a: (-gained[a], games[a].name.lower()))
+        top = sorted((a for a in gained if not games[a].hidden), key=lambda a: (-gained[a], games[a].name.lower()))
         return Report(
             since, until, round(sum(gained.values()), 1), len(gained),
             tuple((games[a].name, round(gained[a], 1)) for a in top[:LIMITS["morning_top"][2]]),

@@ -10,7 +10,7 @@ import datetime as _dt
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Optional
+from typing import Any, Collection, Iterable, Mapping, Optional
 
 from . import play_history as ph, steam_replay
 
@@ -71,6 +71,7 @@ class Review:
     unlock_total: int = 0                       # games that have unlocked achievements
     free: int = 0
     names: Mapping[int, str] = field(default_factory=dict)      # of every game the app knows
+    skip: Collection[int] = ()                  # hidden games, no list names them (v3.2.2)
     replay: Optional[steam_replay.Replay] = None    # what Steam says about the same year, None = not asked
 
     @property
@@ -119,11 +120,12 @@ def years(history: ph.History, times: Mapping[int, Mapping[str, int]], now: floa
 
 
 def build(history: ph.History, times: Mapping[int, Mapping[str, int]], year: int, now: float, opts: Mapping,
-          names: Optional[Mapping[int, str]] = None, unlock_total: int = 0) -> Review:
+          names: Optional[Mapping[int, str]] = None, unlock_total: int = 0, skip: Collection[int] = ()) -> Review:
+    """``skip``: AppIDs that no list names (v3.2.2); their hours still count."""
     first, last = bounds(year)
     last = min(last, now)
     known = {**history.names, **(names or {})}
-    out = Review(year, until=last, names=known)
+    out = Review(year, until=last, names=known, skip=skip)
 
     kinds = ph.KINDS if opts.get("review_ach_runs", True) else (ph.IDLE,)
     games: dict[int, list[tuple[float, float]]] = {}
@@ -147,7 +149,7 @@ def build(history: ph.History, times: Mapping[int, Mapping[str, int]], year: int
     if every:
         out.longest = max(((appid, e - s) for appid, spans in games.items() for s, e in spans), key=lambda x: x[1])
     out.top = [(appid, known.get(appid, f"App {appid}"), seconds)
-               for appid, seconds in sorted(totals.items(), key=lambda x: (-x[1], x[0]))[:int(opts["review_top"])]]
+               for appid, seconds in sorted(((a, n) for a, n in totals.items() if a not in skip), key=lambda x: (-x[1], x[0]))[:int(opts["review_top"])]]
     for start, end in every:
         for local, seconds in _hours(start, end):
             day = _dt.date(local.tm_year, local.tm_mon, local.tm_mday)

@@ -194,6 +194,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `include_games` / `include_free` / `include_apps` / `include_extra` | sim | o que conta como biblioteca |
 | `extra_appids` | vazio | AppIDs adicionados à mão |
 | `excluded` | jogos com anti-cheat | nunca abertos |
+| `hidden_games` | `[]` | Jogos ocultos (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Ocultar em: `library` = Tempo de jogo e conquistas, `tools` = Estatísticas, relatórios e ferramentas, `files` = Jogos salvos, capturas de tela e Oficina, `phone` = Apps do celular, voz e IA (3.2.2) |
+| `hide_running` | off | Mostrar um jogo oculto enquanto ele estiver em execução (3.2.2) |
+| `hide_alone` | off | Não acumular horas nem desbloquear conquistas nos jogos ocultos (3.2.2) |
+| `hide_sums` | on | Contar os jogos ocultos nos totais e no progresso (3.2.2) |
+| `hide_note` | on | Mostrar abaixo da lista quantos jogos estão ocultos (3.2.2) |
 | `auto_refresh_minutes` | 3 | recarregar biblioteca durante a execução, 0 = não |
 | `watch_for_new_games` | sim | espera em vez de encerrar |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | sim / sim / sim | Imagens dos jogos – Mostrar imagens na lista da biblioteca / Procurar na Steam a imagem de jogos recentes / Preencher as lacunas com o SteamGridDB (1.6.8) |

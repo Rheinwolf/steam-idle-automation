@@ -24,7 +24,7 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import key_vault
+from . import hidden_games, key_vault
 from .ai_server import JsonHandler, LocalServer, host_allowed
 
 DEFAULT_PORT = 8767
@@ -115,7 +115,7 @@ class BrowserServer(LocalServer):
                 for row in self.bridge.remote_list("free", "all", "", 0, ALL_ROWS).get("items") or []:
                     if row.get("appid"):
                         rows[int(row["appid"])] = {"free": str(row.get("state") or ""), "owned": False}
-                for row in self.bridge.remote_list("playtime", "all", "", 0, ALL_ROWS).get("items") or []:
+                for row in self.bridge.remote_list("playtime", hidden_games.EVERY, "", 0, ALL_ROWS).get("items") or []:
                     rows[int(row["appid"])] = {"owned": True, **_pick(row, *_ROW)}
                 self._rows, self._rows_at = rows, time.monotonic()
             return self._rows

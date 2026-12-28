@@ -434,6 +434,22 @@ final class CoreTests: XCTestCase {
     }
 
     /// v3.2.0: games that lost their 100 %.
+    /// Hidden games (v3.2.2) leave the lists, but they go on running and there is a way back.
+    func testHideAndShowAgain() async throws {
+        let api = API(pc: Demo.pc()), id = 900_000_012 // the last one, so that no other test misses it
+        let ping = try await api.ping(), before = try await api.games(.playtime, filter: "all", query: "", offset: 0)
+        XCTAssertTrue(ping.capabilities.contains("action:game_hide"))
+        _ = try await api.action("game_hide", ["appid": id])
+        let hidden = try await api.hidden(), left = try await api.games(.playtime, filter: "all", query: "", offset: 0), status = try await api.status(), game = try await api.game(id)
+        XCTAssertEqual(hidden.map(\.appid), [id]); XCTAssertEqual(left.total, before.total - 1); XCTAssertEqual(status.hidden, 1); XCTAssertEqual(game.hidden, true)
+        XCTAssertFalse(status.active.contains { $0.appid == id })
+        _ = try await api.action("game_unhide", ["all": true])
+        let after = try await api.hidden(), shown = try await api.game(id)
+        XCTAssertTrue(after.isEmpty); XCTAssertEqual(shown.hidden, false)
+        XCTAssertNil(GameDetails(["appid": 1]).hidden) // an older PC: no button
+        XCTAssertEqual(Route(url: URL(string: "steamidle://hidden")!), .hidden)
+    }
+
     func testGamesThatLostTheir100Percent() async throws {
         let at = 1_798_000_000
         func game(_ id: Int, _ kind: String, _ more: JSON = [:]) -> JSON {

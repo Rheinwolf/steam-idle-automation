@@ -205,6 +205,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
 - **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
 
+## Einzelne Spiele in allen Listen ausblenden (3.2.2)
+
+- **Android und iPhone:** Tipp ein Spiel an, dann „Spiel ausblenden“. Die Seite *Listen* zeigt, wie viele ausgeblendet sind, und holt eins oder alle zurück.
+- **Es läuft weiter:** Ein ausgeblendetes Spiel wird weiter geidlet und zählt weiter in den Summen. Das ist der Unterschied zur Ausschlussliste: Die hält ein Spiel an, zeigt es aber weiter.
+
 ## Android-App: ohne PC ausprobieren (2.9.0)
 
 - **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.

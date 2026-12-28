@@ -68,6 +68,14 @@ class QtPerfectTest(unittest.TestCase):
         self.assertIn("At 100 %: 2, lost: 3", dialog.status.text())
         self.assertEqual(len(dialog.game_menu(rows[0]).menuActions()), 3)
 
+    def test_hidden_games_stay_away(self):
+        self.win.settings.hidden_games = [1]
+        dialog = self.dialog()
+        self.assertEqual([r.name for r in dialog.table.model.rows()], ["Beta", "Gamma", "Delta"])
+        with mock.patch.object(self.pd, "ask", return_value=True), mock.patch.object(self.pd, "tell"):
+            dialog.unlock()                         # "all" are the ones in the list
+        self.assertEqual([r.appid for r in self.desk.view.rows if r.free], [2, 3])
+
     def test_unlock_again_asks_first(self):
         dialog = self.dialog()
         with mock.patch.object(self.pd, "ask", return_value=False) as asked, mock.patch.object(self.pd, "tell"):

@@ -205,6 +205,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
 - **Android and iPhone:** the same blocks open from the Playtime page of the app.
 
+## Hide single games in every list (3.2.2)
+
+- **Android and iPhone:** tap a game, then “Hide game”. The page *Lists* shows how many are hidden and brings back one or all of them.
+- **It goes on running:** a hidden game still idles and still counts in the totals. That is the difference to the exclusion list, which stops a game but keeps showing it.
+
 ## Android app: try it without a PC (2.9.0)
 
 - **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.

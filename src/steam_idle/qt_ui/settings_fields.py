@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, release_calendar, card_swap, friend_hours, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, release_calendar, card_swap, friend_hours, hidden_games, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -211,7 +211,7 @@ TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal"
 
 # v3.1.6: every one of these builds the list of a run anew. They wait for the Save button, all of them together, and the
 # run then stops and begins again. Nothing else on the pages has to be saved.
-SAVE_KEYS = frozenset({*plans.KEYS, *TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "extra_appids", "family_enabled",
+SAVE_KEYS = frozenset({*plans.KEYS, *TARGET_KEYS, *playlists.TOUCH_DEFAULTS, "playtime_order", "excluded", "hide_alone", "extra_appids", "family_enabled",
                        "include_family", "family_show_all", "family_idle", "family_achievements", "family_quiet_days", "family_max_parallel",
                        "family_min_copies", "family_skip_members", "family_guard_own_days", "family_playtime"})
 
@@ -984,6 +984,14 @@ GROUPS: tuple[Group, ...] = (
             Field("extra_appids", IDS, hint="hint_extra_appids", clean=cfg.parse_excluded),
             Part("done_lists", ("reset",)),
         )),
+        Section("hide_title", (
+            Part("hidden", ("hide_title", "hide_back_all")),
+            Field("hide_places", MULTI, choices=_pairs("hide_place_", hidden_games.PLACES)),
+            switch("hide_running"),
+            switch("hide_alone"),
+            switch("hide_sums"),
+            switch("hide_note"),
+        ), hint="hide_hint"),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),

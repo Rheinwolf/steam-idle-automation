@@ -13,6 +13,7 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from typing import Any, Iterable, Optional
 
+from . import hidden_games
 from .voice_words import WORDS, language
 
 MAX_TEXT = 200
@@ -171,7 +172,7 @@ def _match(asked: str, name: str, same: SequenceMatcher) -> float:
 def _state(snap: Any, appid: int) -> str:
     if appid in snap.playing or appid in snap.busy:
         return "running"
-    return "excluded" if appid in set(snap.settings.excluded) else "done" if appid in snap.done else ""
+    return "excluded" if appid in hidden_games.left_alone(snap.settings) else "done" if appid in snap.done else ""
 
 
 def find(asked: Iterable[str], snap: Any, table: _Table, running_first: bool = False) -> list[tuple[float, Any]]:
@@ -279,4 +280,5 @@ def hints(snap: Any) -> dict:
 
 
 def answer(snap: Any, heard: str, lang: str) -> dict:
+    snap.games = hidden_games.shown(snap.games, snap.settings, hidden_games.PHONE, snap.playing | snap.busy)      # v3.2.2
     return understand(heard, lang or snap.language, snap) if heard.strip() else hints(snap)

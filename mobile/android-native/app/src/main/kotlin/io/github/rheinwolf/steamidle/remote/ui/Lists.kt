@@ -27,6 +27,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ToggleButton
@@ -68,7 +69,11 @@ fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                     m.list.filters.forEach { f -> FilterChip(m.filter == f, { m.show(f = f) }, { Text(t("f_$f")) }) }
                 }
-                Text(t("list_count", m.found), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    Text(t("list_count", m.found), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                    val hidden = m.status?.hidden ?: 0
+                    if (hidden > 0 && m.canHide) TextButton({ open(Page.Hidden) }) { Text(t("hide_count", hidden)) }
+                }
             }
         }
         itemsIndexed(m.games, key = { _, g -> "${g.appid}-${g.mode}" }) { i, g ->

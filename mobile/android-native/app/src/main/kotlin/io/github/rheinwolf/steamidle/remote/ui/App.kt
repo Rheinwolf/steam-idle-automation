@@ -106,6 +106,7 @@ sealed interface Page {
     data object Fleet : Page
     data object Options : Page
     data object Voice : Page
+    data object Hidden : Page
     data class OptionGroup(val key: String, val title: String) : Page
     data class GameInfo(val appid: Int, val name: String) : Page
     data object Chats : Page
@@ -228,6 +229,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Fleet -> FleetPage(m, pad)
                             Page.Options -> OptionMenuPage(m, pad, open)
                             Page.Voice -> VoicePage(m, pad, open)
+                            Page.Hidden -> HiddenPage(m, pad, open)
                             is Page.OptionGroup -> OptionGroupPage(m, page.key, pad)
                             Page.Chats -> ChatsPage(m, pad, open)
                             is Page.Talk -> TalkPage(m, page.id, back) { Banner(m) }
@@ -294,7 +296,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
                 Page.Rank -> t("d_hours"); Page.Party -> t("pty_window"); Page.Friends -> t("fc_title"); is Page.OneFriend -> page.who.name; Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Perfect -> t("pf_title"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
-                Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); is Page.OptionGroup -> page.title
+                Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); Page.Hidden -> t("hide_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")
                 is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""

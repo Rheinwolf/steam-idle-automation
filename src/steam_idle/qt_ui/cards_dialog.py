@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, CaptionLabel, ComboBox, ScrollArea, StrongBodyLabel
 
-from .. import card_farming as cf
+from .. import card_farming as cf, hidden_games
 from ..eta import format_eta_duration
 from ..i18n import decimal_comma
 from .common import DecimalBox, IntBox, apply_scrolling, guard_wheel, plain
@@ -222,8 +222,9 @@ class CardsDialog(ToolDialog):
             return
         self.st = st
         self.sum.setText(summary(self.t, st))
-        self.table.set_rows(st.games)
-        self.came.set_rows(st.came)
+        gone = hidden_games.gone(self.s, hidden_games.TOOLS, st.running)
+        self.table.set_rows([g for g in st.games if g.appid not in gone])
+        self.came.set_rows([r for r in st.came if r["appid"] not in gone])
         self.came_title.setText(self.t("cards_came") if st.came else self.t("cards_came_none"))
         self.came.setVisible(bool(st.came))
         self.status.setText(self.t("cards_hold_note") if self.s.cards_hold_others else "")

@@ -7,7 +7,7 @@ paging happen here: a friend can have thousands of games. Contract: ``docs/REMOT
 from __future__ import annotations
 
 import time
-from typing import Any, Mapping, Optional
+from typing import Any, Collection, Mapping, Optional
 
 from . import friend_hours as fh
 
@@ -49,8 +49,9 @@ def _row(r: Optional[fh.Row]) -> Optional[dict[str, Any]]:
         "minutes": r.minutes, "recent": r.recent, "games": r.games, "shared": r.shared, "ahead": r.ahead}
 
 
-def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True) -> dict[str, Any]:
-    """Answer of ``GET /api/v1/friends``. ``open=1``: the page has just been opened, so what is too old is read again."""
+def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True, gone: Collection[int] = ()) -> dict[str, Any]:
+    """Answer of ``GET /api/v1/friends``. ``open=1``: the page has just been opened, so what is too old is read again.
+    ``gone``: hidden games (v3.2.2); they count in the sums, but have no line."""
     if desk is not None and ask.get("open") == "1" and has_key and desk.options["fc_open"] and not desk.running and not desk.fresh:
         desk.start()
     base = desk.options if desk is not None else fh.options_from({})
@@ -71,7 +72,7 @@ def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True
             rows = [_row(r) or {} for r in people]
         elif view == fh.GAMES:
             rows = [{"appid": g.appid, "name": g.name, "mine": g.mine, "place": g.place if g.mine else 0, "owners": g.owners,
-                     "best": g.best, "best_minutes": g.best_minutes} for g in fh.by_game(mine.games, friends, shelves, names, opts)]
+                     "best": g.best, "best_minutes": g.best_minutes} for g in fh.by_game(mine.games, friends, shelves, names, opts) if g.appid not in gone]
         else:
             who = next((f for f in friends if f.id == ask.get("with")), None)
             shelf = shelves.get(who.id, fh.Shelf()) if who is not None else fh.Shelf()
@@ -79,8 +80,8 @@ def answer(desk: Optional[fh.Desk], ask: Mapping[str, str], has_key: bool = True
             out.update(friend=None if who is None else {"id": who.id, "name": who.title, "state": shelf.state, "at": int(shelf.time)},
                        common=len(games), more=sum(g.ahead > 0 for g in games), less=sum(g.ahead < 0 for g in games))
             shown = ask.get("show") if ask.get("show") in SHOWN else "all"
-            rows = [{"appid": g.appid, "name": g.name, "mine": g.mine, "theirs": g.theirs} for g in games
-                    if shown == "all" or (g.ahead > 0 if shown == "ahead" else g.ahead < 0)]
+            rows = [{"appid": g.appid, "name": g.name, "mine": g.mine, "theirs": g.theirs} for g in games if g.appid not in gone
+                    and (shown == "all" or (g.ahead > 0 if shown == "ahead" else g.ahead < 0))]
     words = ask.get("q", "").strip().casefold()
     if words:
         rows = [r for r in rows if words in r["name"].casefold()]

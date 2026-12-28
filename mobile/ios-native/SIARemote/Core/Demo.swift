@@ -31,7 +31,7 @@ final class Demo: @unchecked Sendable {
         return pc
     }
 
-    private struct Row { let appid: Int; let name: String; var hours: Double; let target: Double; var picked: Bool; let ach: Int; let achTotal: Int }
+    private struct Row { let appid: Int; let name: String; var hours: Double; let target: Double; var picked: Bool; let ach: Int; let achTotal: Int; var hidden = false }
 
     private let lock = NSLock()
     private var playtimeOn = true, achievementsOn = false, freeOn = false
@@ -61,7 +61,7 @@ final class Demo: @unchecked Sendable {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
-                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "voice", "action:stop_all",
+                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
@@ -201,7 +201,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -216,9 +216,11 @@ final class Demo: @unchecked Sendable {
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
         let run = Set(running())
-        var items: [JSON] = rows.indices.map { i in
+        var items: [JSON] = rows.indices.filter { rows[$0].hidden == (list == "hidden") }.map { i in
             var j = json(i, run)
-            if list == "achievements" {
+            if list == "hidden" {
+                j = ["appid": rows[i].appid, "name": rows[i].name, "hours": (rows[i].hours * 10).rounded() / 10]
+            } else if list == "achievements" {
                 j["mode"] = "achievements"
                 j["state"] = rows[i].achTotal < 0 ? "skipped" : (rows[i].ach >= rows[i].achTotal ? "done" : "open")
             } else if list == "free" {
@@ -247,7 +249,7 @@ final class Demo: @unchecked Sendable {
             }.count
             return ["key": key, "from": from, "to": to.map { $0 as Any } ?? NSNull(), "count": n]
         }
-        let ranked: [JSON] = sorted.map { ["appid": $0.appid, "name": $0.name, "hours": $0.hours, "price": 9.99, "per_hour": 9.99 / max(1, $0.hours)] }
+        let ranked: [JSON] = sorted.filter { !$0.hidden }.map { ["appid": $0.appid, "name": $0.name, "hours": $0.hours, "price": 9.99, "per_hour": 9.99 / max(1, $0.hours)] }
         let ach = rows.filter { $0.achTotal > 0 }
         let unlocked = ach.reduce(0) { $0 + $1.ach }, total = ach.reduce(0) { $0 + $1.achTotal }
         let value = 9.99 * Double(rows.count)
@@ -451,7 +453,7 @@ final class Demo: @unchecked Sendable {
                          "price": ["currency": "EUR", "free": false, "regular": 19.99, "current": 9.99, "lowest": 4.99, "chosen": 9.99,
                                    "per_hour": 9.99 / max(1, r.hours), "target_hours": r.target] as JSON,
                          "beat": ["main": 12.0, "extra": 20.0, "full": 35.0] as JSON, "proton": ["tier": "gold", "reports": 42] as JSON,
-                         "chase": chase(r.hours)]
+                         "chase": chase(r.hours), "hidden": r.hidden]
         if r.achTotal > 0 { out["achievements"] = ach }
         return out
     }
@@ -505,6 +507,9 @@ final class Demo: @unchecked Sendable {
             let want = J.s(body["want"])
             for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked = want.isEmpty ? !rows[i].picked : want == "start" }
             if want == "start" { playtimeOn = true }
+        case "game_hide", "game_unhide":
+            let hide = name == "game_hide", all = !hide && J.b(body["all"])
+            for i in rows.indices where all || rows[i].appid == J.i(body["appid"]) { rows[i].hidden = hide }
         case "stop_all": playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = nil; cardsDone = cardsNow; cardsAt = nil
         case "library_reload", "cards_load", "perfect_look": break
         case "perfect_again":

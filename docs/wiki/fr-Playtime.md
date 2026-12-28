@@ -14,6 +14,13 @@ Un plan se compose de blocs qui passent l'un après l'autre. Chaque bloc dit que
 - **Vos réglages suivent tout seuls :** le premier démarrage en fait un plan qui se comporte comme avant. L'ancien fichier reste à côté sous le nom `config.before-plans.json`. Chaque compte Steam a ses propres dés.
 - **Android et iPhone :** les mêmes blocs s'ouvrent depuis la page Temps de jeu de l'application.
 
+## Masquer certains jeux dans toutes les listes (3.2.2)
+
+- **Hors de vue :** faites un clic droit sur un jeu et choisissez « Masquer le jeu ». Il disparaît des listes, et pendant quelques secondes un clic le ramène. Une ligne sous la liste indique combien de jeux sont masqués et ouvre une page où vous en masquez ou affichez plusieurs à la fois.
+- **Il continue à tourner :** un jeu masqué tourne et compte toujours dans les totaux. C'est la différence avec la liste d'exclusion, qui arrête un jeu mais continue à l'afficher.
+- **À vous de choisir :** masquer seulement à certains endroits (temps de jeu et succès ; statistiques, rapports et outils ; sauvegardes, captures d'écran et Workshop ; téléphone, voix et IA), afficher un jeu masqué tant qu'il tourne, laisser les jeux masqués tout à fait tranquilles ou les retirer des totaux. Chaque compte Steam a ses propres jeux masqués.
+- **Android et iPhone :** touchez un jeu, puis « Masquer le jeu ». La page *Listes* indique combien sont masqués et en ramène un ou tous.
+
 ## Fonctionnement
 
 Pour chaque jeu, le programme lance un petit processus invisible. Celui-ci dit à Steam « je suis le jeu 12345 » via la bibliothèque de Steam – Steam affiche le jeu comme *en cours* et compte le temps de jeu. Le vrai jeu n'est jamais lancé, rien n'est téléchargé, le jeu n'a même pas besoin d'être installé.

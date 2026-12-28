@@ -194,6 +194,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `include_games` / `include_free` / `include_apps` / `include_extra` | sí | qué cuenta como biblioteca |
 | `extra_appids` | vacío | AppIDs añadidos a mano |
 | `excluded` | juegos con antitrampas | nunca se inician |
+| `hidden_games` | `[]` | Juegos ocultos (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Ocultar en: `library` = Tiempo de juego y logros, `tools` = Estadísticas, informes y herramientas, `files` = Partidas guardadas, capturas y Workshop, `phone` = Apps del móvil, voz e IA (3.2.2) |
+| `hide_running` | off | Mostrar un juego oculto mientras se ejecuta (3.2.2) |
+| `hide_alone` | off | No acumular horas ni desbloquear logros en los juegos ocultos (3.2.2) |
+| `hide_sums` | on | Contar los juegos ocultos en los totales y el progreso (3.2.2) |
+| `hide_note` | on | Mostrar bajo la lista cuántos juegos están ocultos (3.2.2) |
 | `auto_refresh_minutes` | 3 | recargar biblioteca durante la ejecución, 0 = no |
 | `watch_for_new_games` | sí | espera en vez de finalizar |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | sí / sí / sí | Imágenes de los juegos – Mostrar imágenes en la lista de la biblioteca / Buscar en Steam la imagen de juegos recientes / Completar lo que falta con SteamGridDB (1.6.8) |
