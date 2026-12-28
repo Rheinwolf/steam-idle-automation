@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.4] – 2026-12-29
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.2.3] – 2026-12-29
 
 ### Ajouté – Extension de navigateur : prix et prix le plus bas dans le magasin

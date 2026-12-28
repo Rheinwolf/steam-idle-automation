@@ -515,6 +515,7 @@ steam-idle serve playtime
 | 3.2.1 | Porównanie czasu gry ze znajomymi także na telefonie | ✅ |
 | 3.2.2 | Ukrywanie pojedynczych gier na wszystkich listach | ✅ |
 | 3.2.3 | Rozszerzenie przeglądarki: cena i najniższa cena w sklepie | ✅ |
+| 3.2.4 | Nowości i opisy łatek Twoich własnych gier | ✅ |
 
 ## Społeczność
 

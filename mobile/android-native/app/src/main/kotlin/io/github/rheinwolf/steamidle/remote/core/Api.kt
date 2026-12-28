@@ -164,6 +164,16 @@ class Api(
     suspend fun review(year: Int) = YearReview(call("GET", "review", if (year > 0) mapOf("year" to "$year") else emptyMap()))
     /** The hours of the friends beside the own ones (PC v3.2.1+). */
     suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = FriendPage(call("GET", "friends", ask.query(offset, limit, opened)))
+    /** News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark. */
+    suspend fun news(ask: NewsAsk, offset: Int, limit: Int) = NewsPage(call("GET", "news", buildMap {
+        put("view", ask.view); put("offset", "$offset"); put("limit", "$limit")
+        if (ask.words.isNotBlank()) put("q", ask.words.trim())
+        if (ask.appid > 0) put("appid", "${ask.appid}")
+        if (ask.unread) put("unread", "1")
+        if (ask.stars) put("stars", "1")
+    }))
+    suspend fun newsPost(appid: Int, id: String) = NewsText(call("GET", "news", mapOf("appid" to "$appid", "id" to id)))
+    suspend fun markNews(what: String, vararg more: Pair<String, Any>) { call("POST", "news", body = JSONObject(mapOf("do" to what, *more))) }
     suspend fun game(appid: Int) = call("GET", "game", mapOf("appid" to "$appid"))
     suspend fun achievements(appid: Int) = call("GET", "achievements", mapOf("appid" to "$appid")).list("items")
     suspend fun games(list: GameList, filter: String, query: String, offset: Int = 0, limit: Int = 50): Pair<Int, List<Game>> {

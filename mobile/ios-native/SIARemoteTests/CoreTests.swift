@@ -1288,6 +1288,37 @@ final class CoreTests: XCTestCase {
         try await api.action("friends_stop"); let still = try await api.friends(FriendAsk()); XCTAssertFalse(still.reading.running)
     }
 
+    // v3.2.4: the news of the own games
+    @MainActor func testNewsOfTheGames() async throws {
+        let api = API(pc: Demo.pc()), can = try await api.ping()
+        XCTAssertTrue(can.canNews)
+        let all = try await api.news(NewsAsk(), offset: 0, limit: 40)
+        XCTAssertEqual(all.total, all.items.count); XCTAssertEqual(all.line, ""); XCTAssertTrue(zip(all.items, all.items.dropFirst()).allSatisfy { $0.date >= $1.date })
+        let patches = try await api.news(NewsAsk(view: "patch"), offset: 0, limit: 40)
+        XCTAssertTrue(patches.items.allSatisfy { $0.kind == "patch" })
+        let two = try await api.news(NewsAsk(), offset: 0, limit: 2), rest = try await api.news(NewsAsk(), offset: 1, limit: 40)
+        XCTAssertEqual(rest.after(two).items, all.items) // the pieces overlap, nothing comes twice
+        let first = try XCTUnwrap(all.items.first), text = try await api.newsPost(first.appid, first.id)
+        XCTAssertEqual(text.post.title, first.title); XCTAssertTrue(text.blocks.contains { $0.kind == "li" }); XCTAssertTrue(text.opens)
+        try await api.markNews("unread", ["appid": first.appid, "id": first.id]) // the demo is the same one for every test
+        let before = try await api.news(NewsAsk(), offset: 0, limit: 40)
+        try await api.markNews("read", ["appid": first.appid, "id": first.id])
+        let left = try await api.news(NewsAsk(unread: true), offset: 0, limit: 40)
+        XCTAssertEqual(left.unread, before.unread - 1); XCTAssertEqual(left.total, left.unread)
+        var marked = before
+        marked.mark(first.id, true); marked.mark(first.id, true)
+        XCTAssertEqual(marked.unread, left.unread)
+        let other = try XCTUnwrap(all.items.first { !$0.star })
+        try await api.markNews("star", ["appid": other.appid, "on": true])
+        let own = try await api.news(NewsAsk(appid: other.appid), offset: 0, limit: 40)
+        XCTAssertTrue(own.star); XCTAssertTrue(own.items.allSatisfy { $0.appid == other.appid && $0.star })
+        do { _ = try await api.newsPost(1, "demo99"); XCTFail("no error") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 404) }
+        XCTAssertEqual(NewsPage(["running": true, "done": 4, "all": 9]).line, t("nw_reading", "5", "9"))
+        XCTAssertEqual(NewsPage(["error": "net", "games": 9, "read": 3]).line, t("nw_err_net")); XCTAssertEqual(NewsPage(["games": 9, "read": 3]).line, t("nw_progress", "3", "9"))
+        XCTAssertNil(NewsPost(["url": "javascript:alert(1)"]).url)
+        XCTAssertEqual(Route(url: Route.news(appid: 620, name: "x").url), .news(appid: 620, name: "")); XCTAssertEqual(Route(url: URL(string: "steamidle://news")!), .news(appid: 0, name: ""))
+    }
+
     // v3.0.7: the party at a goal
     @MainActor func testPartyAtAGoal() async throws {
         XCTAssertNil(Details([:]).party); XCTAssertNil(Details(["party": NSNull()]).party); XCTAssertNil(Details(["party": ["reached": [JSON]()] as JSON]).party)

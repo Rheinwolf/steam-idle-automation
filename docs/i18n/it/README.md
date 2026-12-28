@@ -515,6 +515,7 @@ steam-idle serve playtime
 | 3.2.1 | Confronta il tempo di gioco con gli amici anche sul telefono | ✅ |
 | 3.2.2 | Nascondere singoli giochi in tutti gli elenchi | ✅ |
 | 3.2.3 | Estensione del browser: prezzo e prezzo più basso nel negozio | ✅ |
+| 3.2.4 | Novità e note sulle patch dei tuoi giochi | ✅ |
 
 ## Comunità
 

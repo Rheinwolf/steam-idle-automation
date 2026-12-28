@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, release_calendar, card_swap, friend_hours, hidden_games, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, release_calendar, card_swap, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -276,6 +276,10 @@ def _lowest(s: Settings) -> bool:
     return price_target.SOURCE_LOWEST in plans.price_sources(s)
 
 
+def _news_told(s: Settings) -> bool:
+    return s.gn_on and s.gn_notify != game_news.OFF
+
+
 def _beat(s: Settings) -> bool:
     return plans.uses_beat(s)
 
@@ -368,6 +372,10 @@ def _swap(key: str, step: float = 1, **kw) -> Field:
 
 def _friends(key: str, step: float = 1, **kw) -> Field:
     return number(key, *friend_hours.LIMITS[key], step, **kw)
+
+
+def _news(key: str, step: float = 1, label: str = "", needs: When = None) -> Field:
+    return number(key, *game_news.LIMITS[key][1:], step, label, needs=needs)
 
 
 def _country(text: str) -> bool:
@@ -680,6 +688,27 @@ GROUPS: tuple[Group, ...] = (
             choice("cal_week", _pairs("cal_week_", release_calendar.WEEK_STARTS)),
             switch("cal_desktop", "ev_desktop", needs=on("cal_on")),
             switch("cal_phone", "ev_phone", needs=on("cal_on")),
+        ), advanced=True),
+    )),
+    # v3.2.4
+    Group("news", "gn_title", "DOCUMENT", (
+        Section(items=(
+            switch("gn_on"),
+            choice("gn_games", _pairs("gn_games_", game_news.WHICH), needs=on("gn_on")),
+            choice("gn_notify", _pairs("gn_notify_", game_news.NOTIFY), needs=on("gn_on")),
+            Field("gn_tell", MULTI, "gw_tell", choices=_pairs("gn_view_", game_news.VIEWS[1:]), needs=_news_told),
+            Part("news", ("cal_look", "gn_title", "gn_unhide")),
+        ), hint="gn_hint"),
+        Section(items=(
+            *(_news(key, needs=on("gn_on")) for key in ("gn_hours_recent", "gn_hours_played", "gn_hours_rest")),
+            _news("gn_most_hour", 10, needs=on("gn_on")),
+            _news("gn_pause", label="mkt_pause"),
+            _news("gn_each"),
+            _news("gn_bundle", 5, needs=_news_told),
+            *(switch(key) for key in ("gn_press", "gn_guess", "gn_translate", "gn_open_reads", "gn_unread")),
+            choice("gn_view", _pairs("gn_view_", game_news.VIEWS), "fc_view"),
+            switch("gn_desktop", "ev_desktop", needs=_news_told),
+            switch("gn_phone", "ev_phone", needs=_news_told),
         ), advanced=True),
     )),
     Group("morning", "mr_title", "MAIL", (
@@ -1567,6 +1596,7 @@ GROUPS: tuple[Group, ...] = (
             number("proton_cache_days", 1, 365, label="ss_opt_proton_days"),
             number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
             _extra("ach_rates_days", "xt_rates_days"),
+            _news("gn_keep_days"),
             number("dlc_price_hours", *dlc_sets.LIMITS["dlc_price_hours"], needs=lambda s: s.dlc_check and s.dlc_prices),
         )),
         Section("cache_sec_facts", (number("proton_pause_ms", 100, 5000, 100, "ss_opt_proton_pause"),), advanced=True),
@@ -1690,7 +1720,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "tripwire", "net", "power", "cost", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

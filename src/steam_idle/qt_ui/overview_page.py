@@ -32,6 +32,7 @@ from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tel
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .list_size import Room
+from .news_dialog import open_news
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
@@ -930,6 +931,7 @@ class OverviewPage(QWidget):
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
+            add(FIF.DOCUMENT, "gn_open", lambda: open_news(self.win, row.appid, row.name))
         add(FIF.GLOBE, "free_ctx_open_steam", lambda: self._open_store(row))
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.EDIT, "sed_open_btn", lambda: self.win.open_saves(row.appid, True))

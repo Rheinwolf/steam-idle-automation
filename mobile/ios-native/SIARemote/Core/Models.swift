@@ -141,6 +141,8 @@ struct Ping {
     var canReview: Bool { capabilities.contains("review") }
     /// The PC compares the hours with those of the friends (v3.2.1+).
     var canFriends: Bool { capabilities.contains("friends") }
+    /// The PC collects the news of the own games (v3.2.4+).
+    var canNews: Bool { capabilities.contains("news") }
     /// The PC keeps a history of the pings and measures the way to the phone (v2.3.3+).
     var canPings: Bool { capabilities.contains("pings") }
     /// The PC keeps a history of its outages and tells its addresses (v2.8.5+).

@@ -515,6 +515,7 @@ steam-idle serve playtime
 | 3.2.1 | Compara tu tiempo de juego con amigos también en el móvil | ✅ |
 | 3.2.2 | Ocultar juegos sueltos en todas las listas | ✅ |
 | 3.2.3 | Extensión del navegador: precio y precio más bajo en la tienda | ✅ |
+| 3.2.4 | Novedades y notas del parche de tus propios juegos | ✅ |
 
 ## Comunidad
 

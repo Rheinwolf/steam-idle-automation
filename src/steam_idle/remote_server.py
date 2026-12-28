@@ -52,10 +52,11 @@ CAPABILITIES = (
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
+    "news",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)
-READ_POSTS = {"pings", "net", "phones"}       # what a phone that may only look can post; "phones" checks for itself
+READ_POSTS = {"pings", "net", "phones", "news"}       # what a phone that may only look can post; "phones" and "news" check for themselves
 CHAT = "chat/"                          # so does the messenger (v2.5.8)
 CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
@@ -957,6 +958,27 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 res = bridge.remote_net().post(who.id, self._body(length))
                 self._json(200 if res["ok"] else 400, res)
+            elif endpoint == "news" and method in ("GET", "POST") and hasattr(bridge, "remote_news"):
+                # v3.2.4: news of the own games; the desk has its own lock and may ask Steam here
+                desk = bridge.remote_news()
+                if method == "GET" and q("id"):
+                    self._json(*desk.answer_article(_int(q("appid"), 0), q("id")[:40]))
+                    return
+                if method == "GET":
+                    res = desk.answer(q("view", "all"), q("q")[:200], _int(q("offset"), 0), _int(q("limit"), 40),
+                                      _int(q("appid"), 0), q("unread") == "1", q("stars") == "1")
+                    self._json(200 if res["ok"] else 404, res)
+                    return
+                length = _int(self.headers.get("Content-Length", "0"), 0)
+                if length > 4096:
+                    self._json(413, {"error": "too large"})
+                    return
+                body = self._body(length)
+                if body.get("do") not in ("read", "unread") and not ph.may(who.role, ph.CONTROL):     # stars decide what is asked
+                    self._denied(who, "ph_only_read", "this phone may only look")
+                    return
+                res = desk.change(body)
+                self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
                 if length > 4096:
@@ -1070,6 +1092,9 @@ class UiThreadBridge:
 
     def remote_pings(self) -> ping_history.PingHistory:
         return self.inner.remote_pings()  # type: ignore[attr-defined]    # it has its own lock
+
+    def remote_news(self) -> Any:
+        return self.inner.remote_news()  # type: ignore[attr-defined]    # it has its own lock
 
     def remote_net(self) -> net_history.NetHistory:
         return self.inner.remote_net()  # type: ignore[attr-defined]    # it has its own lock

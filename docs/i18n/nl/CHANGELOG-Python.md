@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.4] – 2026-12-29
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.2.3] – 2026-12-29
 
 ### Toegevoegd – Browserextensie: prijs en laagste prijs op winkelpagina's

@@ -418,6 +418,8 @@ enum Route: Hashable {
     case chats, talk(id: String)
     /// The year in review (v2.7.7), open at one of its sheets.
     case review(ReviewSheet)
+    /// News of the own games (v3.2.4); `appid` 0 = of all. And one of the posts.
+    case news(appid: Int, name: String), post(NewsPost)
     /// What the widgets can do and why one may be empty (v3.1.3).
     case widget
     /// The comparison with friends (v3.2.1), and one of them.
@@ -448,6 +450,7 @@ enum Route: Hashable {
         #if DEBUG
         case "friend": self = .friend(FriendRow(["id": "toast", "name": "Captain Toast", "state": "ok", "place": 1, "minutes": 14495, "recent": 4831, "games": 10, "shared": 10, "ahead": 6180])) // only for the pictures of the simulator: a friend of the demo
         #endif
+        case "news": self = .news(appid: Int(url.lastPathComponent) ?? 0, name: "")
         case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent
@@ -463,6 +466,8 @@ enum Route: Hashable {
     var url: URL {
         switch self {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
+        case .news(let id, _): return URL(string: "steamidle://news/\(id)")!
+        case .post(let p): return URL(string: "steamidle://news/\(p.appid)")!
         case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links

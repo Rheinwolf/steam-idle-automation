@@ -71,6 +71,14 @@ Mostra quando saem os jogos da sua lista de desejos do Steam e avisa antes. De a
 - **Nunca inventa um dia:** se o Steam só informa mês, trimestre ou ano, o jogo fica abaixo do mês e não em uma data inventada.
 - **Para levar:** todos os dias exatos podem ser salvos como arquivo de calendário para Google Agenda, Outlook ou celular. Não é preciso entrar na conta, mas a lista precisa ser pública ou ter uma chave Web API informada.
 
+## 📰 Novidades dos seus jogos (3.2.4)
+Notas de atualização e novidades dos criadores dos seus jogos, como o Steam as publica. Não é preciso login nem chave. O Steam é consultado jogo por jogo: muitas vezes sobre o que você joga, raramente sobre o resto.
+
+- **Uma lista para todos os seus jogos:** o botão “Novidades dos seus jogos” na página *Estatísticas* mostra as notas de atualização e os anúncios dos jogos que você tem, os mais novos primeiro. Só notas de atualização, só não lidos, só jogos com estrela ou com busca. O texto é lido direto no app, no seu idioma quando os criadores o traduziram. Um clique direito em um jogo em andamento abre as novidades dele.
+- **Avisa se você quiser:** dê uma estrela aos seus jogos favoritos e receba uma mensagem quando surgir algo novo, no PC, no celular e, se quiser, no Discord e similares. Várias publicações são reunidas em uma só mensagem.
+- **Leve para o Steam:** sem login e sem chave. O app pergunta jogo por jogo, no máximo 240 vezes por hora: com frequência para o que você joga, raramente para o resto. Com uma biblioteca grande, leva um ou dois dias até cada jogo ser consultado uma vez. Dá para ajustar a frequência e os jogos.
+- **Android e iPhone:** a mesma lista abre na página *Biblioteca* do app, e cada página de jogo leva às novidades dele. O que você lê em um aparelho fica lido em todos.
+
 ## 🔑 Ativar chaves (0.7.4)
 Cole várias chaves Steam de uma vez; o programa ativa uma por uma respeitando o limite da Steam. A lista de resultados (`keys_redeemed.json`) guarda as chaves só **mascaradas**.
 

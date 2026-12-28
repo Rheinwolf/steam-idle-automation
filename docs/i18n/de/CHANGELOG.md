@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.4] – 2026-12-29
+
+### Neu – Neuigkeiten und Patchnotes deiner eigenen Spiele
+- **Eine Liste für alle deine Spiele:** Der Knopf „Neuigkeiten deiner Spiele“ auf der Seite *Statistik* zeigt Patchnotes und Ankündigungen der Spiele, die du besitzt, das Neueste zuerst. Nur Patchnotes, nur Ungelesenes, nur Spiele mit Stern oder mit Suche. Den Text liest du direkt in der App, auf Deutsch, wo die Entwickler ihn übersetzt haben. Ein Rechtsklick auf ein laufendes Spiel öffnet dessen eigene Neuigkeiten.
+- **Sagt Bescheid, wenn du willst:** Gib deinen Lieblingsspielen einen Stern, dann bekommst du eine Meldung, sobald es etwas Neues gibt, am PC, am Handy und auf Wunsch bei Discord und Co. Mehrere Beiträge kommen gesammelt in einer Meldung.
+- **Schonend für Steam:** ohne Anmeldung und ohne Schlüssel. Die App fragt Spiel für Spiel, höchstens 240-mal pro Stunde: oft für das, was du spielst, selten für den Rest. Bei einer großen Bibliothek dauert es ein bis zwei Tage, bis jedes Spiel einmal dran war. Wie oft und für welche Spiele, lässt sich einstellen.
+- **Android und iPhone:** Dieselbe Liste öffnet sich in der App auf der Seite *Bibliothek*, und jede Spielseite führt zu ihren eigenen Neuigkeiten. Was du auf einem Gerät gelesen hast, gilt auf allen als gelesen.
+
 ## [3.2.2] – 2026-12-29
 
 ### Neu – Einzelne Spiele in allen Listen ausblenden

@@ -34,7 +34,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "game_news.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1205,6 +1205,27 @@ class Settings:
     hide_alone: bool = False               # neither idled nor unlocked, like ``excluded``
     hide_sums: bool = True                 # count in totals and progress
     hide_note: bool = True                 # say under the list how many are hidden
+    # v3.2.4 news and patch notes of the own games (see game_news.py)
+    gn_on: bool = True                     # look by itself
+    gn_games: str = "all"                  # look at: all | played | recent
+    gn_notify: str = "star"                # message for: off | star | recent | played | all
+    gn_tell: list[str] = field(default_factory=lambda: ["patch", "news"])     # + press
+    gn_hours_recent: int = 6               # games with a star or of the last two weeks: every … hours, 1-168
+    gn_hours_played: int = 24              # other played games: every … hours, 1-720
+    gn_hours_rest: int = 168               # the rest: every … hours, 6-2160
+    gn_most_hour: int = 240                # questions to Steam per hour at most, 10-1200
+    gn_pause: int = 2                      # seconds between two questions, 1-60
+    gn_each: int = 5                       # newest posts per game, 1-20
+    gn_keep_days: int = 90                 # older posts leave the list, 7-730
+    gn_bundle: int = 60                    # minutes: news are collected into one message, 0-1440
+    gn_press: bool = False                 # also articles of the press
+    gn_guess: bool = True                  # "Update 1.2" counts as patch notes, also without Steam's mark
+    gn_translate: bool = True              # show the translated text where there is one
+    gn_open_reads: bool = True             # opening a post marks it as read
+    gn_view: str = "all"                   # opens with: all | patch | news | press
+    gn_unread: bool = False                # … and with unread posts only
+    gn_desktop: bool = True                # message on the PC
+    gn_phone: bool = True                  # message on the phone
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)
@@ -1320,7 +1341,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1328,7 +1349,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1339,7 +1360,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1348,7 +1369,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -2028,8 +2049,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import giveaways, net_watch, pc_power, perfect_games, power_cost, release_calendar, tripwire
-    for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import game_news, giveaways, net_watch, pc_power, perfect_games, power_cost, release_calendar, tripwire
+    for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **perfect_games.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

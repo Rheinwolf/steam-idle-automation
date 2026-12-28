@@ -1140,6 +1140,32 @@ hide_back_all	Show all again
 hide_none	No game is hidden.
 hide_count	Hidden: %1$d
 hide_hint	These games are missing from the lists. They still idle and count unless your PC settings say otherwise.
+nw_title	News of your games
+nw_game	News of this game
+nw_look	Look now
+nw_read_all	Mark all as read
+nw_unread	Unread only
+nw_stars	Only games with a star
+nw_all	Everything
+nw_patch	Patch notes
+nw_news	News
+nw_press	Press
+nw_web	Open on Steam
+nw_star	Give this game a star
+nw_unstar	Take the star away
+nw_mark_read	Mark as read
+nw_mark_unread	Mark as unread
+nw_sum	Posts: %1$s, unread: %2$s
+nw_progress	Games asked so far: %1$s of %2$s
+nw_reading	Asking Steam: %1$s of %2$s …
+nw_empty	Nothing here yet. A large library needs a day or two until every game was asked once. "Look now" starts with the games you play.
+nw_none	Steam has no news for this game.
+nw_loading	Loading the text …
+nw_no_text	There is no text for this post here. The page on Steam shows it.
+nw_cut	The post is longer. The rest is on Steam.
+nw_err_net	Steam cannot be reached, trying again later
+nw_err_busy	Steam gives no answer at the moment, the program waits for a while
+nw_err_changed	Steam answers differently than expected
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

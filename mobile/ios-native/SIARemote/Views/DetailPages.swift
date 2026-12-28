@@ -24,6 +24,8 @@ struct RoutePage: View {
         case .changelog: ChangeLogView()
         case .voice: VoiceView()
         case .hidden: DetailScroll(title: t("hide_title"), small: true) { HiddenPage() }
+        case .news(let appid, let name): NewsView(appid: appid, name: name)
+        case .post(let post): PostView(first: post)
         case .review(let sheet): ReviewView(sheet: sheet)
         case .friends: FriendsView()
         case .friend(let who): OneFriendView(who: who)
@@ -290,11 +292,11 @@ private struct FreePage: View {
 
 // MARK: - library
 
-private struct LibraryPage: View {
-    @Environment(AppModel.self) private var model
+/// A card that only leads to another page.
+struct PageLink: View {
     @Environment(\.design) private var d
-
-    private func way(_ route: Route, _ title: String, _ icon: String) -> some View {
+    var route: Route, title: String, icon: String
+    var body: some View {
         NavigationLink(value: route) {
             HStack {
                 Label(title, systemImage: icon).font(.headline)
@@ -306,11 +308,17 @@ private struct LibraryPage: View {
         .buttonStyle(.plain)
         .siaCard(d)
     }
+}
+
+private struct LibraryPage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
 
     var body: some View {
         let lib = model.status?.library ?? Library()
-        if model.ping?.canReview == true { way(.review(.cover), t("rv_button"), "folder.fill") }
-        if model.friendsOn { way(.friends, t("fc_title"), "person.2.fill") }
+        if model.ping?.canNews == true { PageLink(route: .news(appid: 0, name: ""), title: t("nw_title"), icon: "newspaper.fill") }
+        if model.ping?.canReview == true { PageLink(route: .review(.cover), title: t("rv_button"), icon: "folder.fill") }
+        if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))

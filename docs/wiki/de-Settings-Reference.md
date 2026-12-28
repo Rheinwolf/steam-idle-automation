@@ -122,6 +122,26 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cal_hours` / `cal_past_days` | 12 / 30 | Erscheinungskalender – Nachschauen alle (Stunden) [1–168] / Erschienene Spiele noch zeigen (Tage) [0–365] |
 | `cal_view` | `month` | Erscheinungskalender – Der Kalender öffnet sich als: `month` = Monat, `list` = Liste |
 | `cal_week` | `auto` | Erscheinungskalender – Die Woche beginnt am: `auto` = Wie im System, `monday` = Montag, `sunday` = Sonntag |
+| `gn_on` | an | Neuigkeiten deiner Spiele – Neuigkeiten meiner Spiele sammeln (3.2.4) |
+| `gn_games` | `all` | Neuigkeiten deiner Spiele – Nachschauen bei: `all` = allen Spielen der Bibliothek / `played` = Spielen, die ich gespielt habe / `recent` = Spielen der letzten zwei Wochen (3.2.4) |
+| `gn_notify` | `star` | Neuigkeiten deiner Spiele – Melden bei Neuigkeiten von: `off` = keinem Spiel / `star` = Spielen mit Stern / `recent` = Spielen der letzten zwei Wochen und mit Stern / `played` = allen Spielen, die ich gespielt habe / `all` = allen Spielen (3.2.4) |
+| `gn_tell` | `patch, news` | Neuigkeiten deiner Spiele – Melden bei: `patch` = Patchnotes / `news` = Neuigkeiten / `press` = Presse (3.2.4) |
+| `gn_hours_recent` | 6 | Neuigkeiten deiner Spiele – Spiele mit Stern und der letzten zwei Wochen: alle (Stunden) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | Neuigkeiten deiner Spiele – Andere gespielte Spiele: alle (Stunden) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | Neuigkeiten deiner Spiele – Der ganze Rest: alle (Stunden) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | Neuigkeiten deiner Spiele – Höchstens so viele Fragen an Steam pro Stunde [10–1200] (3.2.4) |
+| `gn_pause` | 2 | Neuigkeiten deiner Spiele – Pause zwischen zwei Fragen (Sekunden) [1–60] (3.2.4) |
+| `gn_each` | 5 | Neuigkeiten deiner Spiele – Neueste Beiträge je Spiel [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | Neuigkeiten deiner Spiele – Beiträge verschwinden aus der Liste nach (Tagen) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | Neuigkeiten deiner Spiele – Neuigkeiten für eine Meldung sammeln (Minuten, 0 = sofort) [0–1440] (3.2.4) |
+| `gn_press` | aus | Neuigkeiten deiner Spiele – Auch Artikel der Presse (3.2.4) |
+| `gn_guess` | an | Neuigkeiten deiner Spiele – Titel wie „Update 1.2“ zählen als Patchnotes, auch ohne Kennzeichen von Steam (3.2.4) |
+| `gn_translate` | an | Neuigkeiten deiner Spiele – Den übersetzten Text zeigen, wo es einen gibt (3.2.4) |
+| `gn_open_reads` | an | Neuigkeiten deiner Spiele – Öffnen markiert einen Beitrag als gelesen (3.2.4) |
+| `gn_unread` | aus | Neuigkeiten deiner Spiele – Mit ungelesenen Beiträgen beginnen (3.2.4) |
+| `gn_view` | `all` | Neuigkeiten deiner Spiele – Zuerst zeigen: `all` = Alles / `patch` = Patchnotes / `news` = Neuigkeiten / `press` = Presse (3.2.4) |
+| `gn_desktop` | an | Neuigkeiten deiner Spiele – Meldung auf diesem PC (3.2.4) |
+| `gn_phone` | an | Neuigkeiten deiner Spiele – Meldung auf dem Handy (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | an / an / an | Stolperdraht – Spielzeit überwachen (empfohlen) / Melden, wenn Steam keine Spielzeit dazuzählt / Melden, wenn App und Steam verschiedene Stunden zeigen |
 | `tripwire_minutes` | 120 | Stolperdraht – Minuten ohne neue Spielzeit bis zur Meldung (30–1440, empfohlen 120) |
 | `tripwire_diff_hours` | 3 | Stolperdraht – Erlaubter Unterschied in Stunden (0,5–100, empfohlen 3) |
@@ -733,7 +753,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | aus | Meldungen an Discord, Telegram und mehr – Meldungen hierhin schicken (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `power` = PC-Schlaf, `started` = Etwas wurde gestartet |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | an | Namen der Spiele nennen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | aus | Immer ohne Ton ankommen |
 | `out_discord_url` / `out_discord_card` | – / an | Discord: Webhook-URL (geheim halten) / Als farbige Karte statt als einfacher Text |

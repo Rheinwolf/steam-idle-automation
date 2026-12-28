@@ -91,6 +91,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "details" -> details()
             "game" -> game(n("appid"))
             "review" -> review(n("year"))
+            "news" -> if (post) marked(b) else if (q("id").isNotEmpty()) wholePost(q("id")) else posts(n("appid"), q("view"), q("q"), q("unread") == "1", q("stars") == "1", n("offset"), n("limit", 40))
             "achievements" -> achievements(n("appid"))
             "friends" -> friends(query)
             "voice" -> voice(q("q"))
@@ -105,7 +106,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop",
     ).map { "action:$it" }
@@ -251,6 +252,53 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         val good = pals.count { it.state == "ok" }; val offset = maxOf(0, q("offset").toIntOrNull() ?: 0)
         out.put("reading", j("running" to running, "done" to minOf(done, pals.size), "total" to pals.size, "error" to "", "at" to at, "open" to good, "closed" to pals.size - good))
         return out.put("total", items.size).put("offset", offset).put("items", JSONArray(items.drop(offset).take(q("limit").toIntOrNull() ?: 50)))
+    }
+
+    // ---- news of the games (invented as well; the same ones as on the iPhone) ----
+    private class DemoPost(val row: Int, val days: Int, val kind: String, val title: String, vararg val blocks: Pair<String, String>) { var read = days > 7 }
+    private val stories = listOf(
+        DemoPost(0, 1, "patch", "Update 1.4: The potatoes strike back", "p" to "The harvest was too easy. We have talked to the potatoes.", "h" to "Changes", "li" to "Potatoes now need a day off after 14 hours of growing.", "li" to "The tractor no longer drives through the bank.", "li" to "The bank no longer drives through the tractor."),
+        DemoPost(1, 2, "patch", "Hotfix 2.0.7", "li" to "Deadlines no longer move while you look at them.", "li" to "The dragon hands in its tax return on time."),
+        DemoPost(4, 3, "news", "The missing sock has been found", "p" to "After 412 days of searching, a player found the second sock behind the dryer. It does not fit.", "q" to "I have no more goals in life. (The player)"),
+        DemoPost(3, 5, "news", "Oat milk comes to the deep sea", "p" to "From next week on, all submarines serve oat milk. The sharks were asked and said nothing."),
+        DemoPost(2, 8, "patch", "Version 0.9: Goats can now divide", "p" to "Until now the goats could only add and eat.", "li" to "New: long division, short temper.", "li" to "Fixed: receipts were eaten before they were booked."),
+        DemoPost(5, 12, "news", "The big race takes place in 2031", "p" to "Our snails have started. We will keep you informed about every centimetre."),
+        DemoPost(7, 20, "patch", "Patch 3.3.3", "li" to "The traffic light turns green now. Sometimes.", "li" to "Removed the horn. You know why."),
+        DemoPost(6, 33, "news", "Office hours over the holidays", "p" to "The tax office stays closed. The interest does not."),
+        DemoPost(10, 47, "patch", "Service Pack 1", "li" to "Row 1,048,577 is no longer a boss fight.", "li" to "The final boss accepts CSV files."),
+    )
+    private val stars = mutableSetOf(FIRST)
+
+    private fun json(p: DemoPost) = j(
+        "appid" to rows[p.row].appid, "game" to rows[p.row].name, "id" to "demo${stories.indexOf(p)}", "title" to p.title, "date" to began - p.days * 86_400L, "kind" to p.kind,
+        "source" to "Demo", "text" to p.blocks[0].second, "url" to "", "read" to p.read, "star" to (rows[p.row].appid in stars),
+    )
+
+    private fun posts(appid: Int, view: String, words: String, unread: Boolean, starred: Boolean, offset: Int, limit: Int): JSONObject {
+        val found = stories.filter {
+            val r = rows[it.row]
+            (appid == 0 || r.appid == appid) && (view.isEmpty() || view == "all" || it.kind == view) && (!unread || !it.read) && (!starred || r.appid in stars) &&
+                (it.title.contains(words, true) || r.name.contains(words, true) || words == "${r.appid}")
+        }
+        return j(
+            "ok" to true, "total" to found.size, "offset" to offset, "unread" to stories.count { !it.read }, "press" to false, "items" to found.drop(maxOf(0, offset)).take(maxOf(0, limit)).map(::json),
+            "games" to rows.size, "read" to rows.size, "running" to false, "done" to 0, "all" to 0, "last" to now, "error" to "", "star" to (appid in stars), "on" to true, "open_reads" to true,
+        )
+    }
+
+    private fun wholePost(id: String): JSONObject {
+        val p = stories.getOrNull(id.removePrefix("demo").toIntOrNull() ?: -1) ?: missing()
+        return json(p).put("ok", true).put("blocks", JSONArray(p.blocks.map { JSONArray(listOf(it.first, it.second)) })).put("cut", false).put("translated", false).put("open_reads", true)
+    }
+
+    private fun marked(b: JSONObject): JSONObject {
+        val what = b.text("do")
+        when {
+            what == "read" && b.optBoolean("all") -> stories.forEach { it.read = true }
+            what == "read" || what == "unread" -> (stories.getOrNull(b.text("id").removePrefix("demo").toIntOrNull() ?: -1) ?: missing()).read = what == "read"
+            what == "star" -> if (b.optBoolean("on", true)) stars += b.optInt("appid") else stars -= b.optInt("appid")
+        }
+        return j("ok" to true)
     }
 
     // ---- voice commands ----

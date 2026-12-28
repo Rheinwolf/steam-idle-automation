@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.4] – 2026-12-29
+
+### Nieuw – Nieuws en patchnotes van je eigen games
+- **Eén lijst voor al je games:** de knop ‘Nieuws over je games’ op de pagina *Statistieken* toont patchnotes en aankondigingen van de games die je hebt, het nieuwste eerst. Alleen patchnotes, alleen ongelezen, alleen games met een ster, of met een zoekveld. Je leest de tekst direct in de app, in jouw taal als de makers hem vertaald hebben. Rechtsklikken op een lopende game opent het eigen nieuws daarvan.
+- **Geeft een seintje als je wilt:** geef je favoriete games een ster en je krijgt een melding zodra er iets nieuws is, op de pc, op de telefoon en, als je wilt, op Discord en dergelijke. Meerdere berichten worden in één melding verzameld.
+- **Zuinig met Steam:** zonder aanmelding en zonder sleutel. De app vraagt game voor game, hooguit 240 keer per uur: vaak voor wat je speelt, zelden voor de rest. Bij een grote bibliotheek duurt het een tot twee dagen tot elke game één keer aan de beurt was. Hoe vaak en voor welke games is in te stellen.
+- **Android en iPhone:** dezelfde lijst open je vanaf de pagina *Bibliotheek* van de app, en elke gamepagina leidt naar het eigen nieuws. Wat je op het ene apparaat leest, is overal gelezen.
+
 ## [3.2.2] – 2026-12-29
 
 ### Nieuw – Losse games in alle lijsten verbergen

@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 @Composable
-fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit) {
+fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit, open: (Page) -> Unit) {
     var info by remember { mutableStateOf<JSONObject?>(null) }
     var list by remember { mutableStateOf<List<JSONObject>?>(null) }
     var show by rememberSaveable { mutableStateOf("all") }
@@ -135,6 +135,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                 Text(t(if (away) "hide_back" else "hide_btn"))
             }
         }
+        if (m.has("news")) item { Rows { row(t("nw_game"), icon = R.drawable.ic_library_books) { open(Page.News(page.appid, page.name)) } } }
         val p = info?.obj("price"); val cur = p?.text("currency").orEmpty().ifEmpty { "EUR" }
         if (p != null && (p.num("regular") ?: p.num("chosen")) != null) item {
             Block(t("d_price"), Modifier.padding(horizontal = 16.dp), p.num("per_hour")?.let { "${money(it, cur)} / h" }.orEmpty()) {

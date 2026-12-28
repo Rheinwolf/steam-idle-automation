@@ -515,6 +515,7 @@ steam-idle serve playtime
 | 3.2.1 | Speeltijd ook op de telefoon met vrienden vergelijken | ✅ |
 | 3.2.2 | Losse games in alle lijsten verbergen | ✅ |
 | 3.2.3 | Browserextensie: prijs en laagste prijs op winkelpagina's | ✅ |
+| 3.2.4 | Nieuws en patchnotes van je eigen games | ✅ |
 
 ## Community
 

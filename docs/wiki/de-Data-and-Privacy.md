@@ -28,6 +28,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `market_history.db` (2.4.4) | Preisverläufe des Markts: Was jeder Gegenstand auf dem Steam-Markt früher gekostet hat, in einer eigenen Datei (market_history.db). Aktualisieren lädt weiter, was noch fehlt. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Deine Freundesliste und die Sammelkarten der Leute, mit denen du verglichen hast. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Deine Freundesliste und die Stunden deiner Freunde in ihren Spielen, so wie Steam sie allen zeigt. Namen und Stunden deiner Freunde gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. (3.2.1) |
+| `game_news` / `steam_cache.db` (3.2.4) | Titel und erste Worte der neuesten Beiträge zu deinen Spielen. Geleert füllt er sich von selbst wieder; Gelesen-Marken und Sterne bleiben. |
 | `market_watch.json` (2.6.1) | Merkliste / Preisalarm |
 | `own_games.json` (1.7.2) | deine eigenen Spiele der letzten Minuten, damit das nächste Programm sie nicht für ein anderes Gerät hält |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
@@ -38,6 +39,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `rank_hunter.json` (1.9.5) | gemessene Gesamtspielzeit und die letzte Antwort von Steam Ladder; dein Platz bei jedem Blick (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | Gedächtnis von Wächter und Schnäppchen-Alarm |
 | `release_calendar.json` (2.8.1) | Termine des Erscheinungskalenders, bereits Gemeldetes, stumme Spiele |
+| `news_marks.json` (3.2.4) | Neuigkeiten deiner Spiele: welche Beiträge du gelesen hast, Spiele mit Stern und ausgeblendete Spiele |
 | `perfect_games.json` (3.2.0) | Spiele mit 100 % samt Zahl ihrer Achievements, und welche davon sie verloren haben |
 | `free_live.json` (1.8.4) | Live-Funde und noch nicht erschienene Gratis-Pakete (Steams Änderungsliste) |
 | `phone_push.json` (1.8.8) | wartende Push-Meldungen, Zähler für heute und Zeitpunkt des Offline-Alarms |

@@ -1140,6 +1140,32 @@ hide_back_all	Mostra di nuovo tutti
 hide_none	Nessun gioco è nascosto.
 hide_count	Nascosti: %1$d
 hide_hint	Questi giochi non compaiono negli elenchi. Continuano ad accumulare ore e a contare, salvo diversa impostazione sul PC.
+nw_title	Novità dei tuoi giochi
+nw_game	Novità di questo gioco
+nw_look	Controlla ora
+nw_read_all	Segna tutto come letto
+nw_unread	Solo non letti
+nw_stars	Solo giochi con stella
+nw_all	Tutto
+nw_patch	Note sulle patch
+nw_news	Novità
+nw_press	Stampa
+nw_web	Apri su Steam
+nw_star	Dai una stella a questo gioco
+nw_unstar	Togli la stella
+nw_mark_read	Segna come letto
+nw_mark_unread	Segna come non letto
+nw_sum	Articoli: %1$s, non letti: %2$s
+nw_progress	Giochi chiesti finora: %1$s di %2$s
+nw_reading	Chiedo a Steam: %1$s di %2$s …
+nw_empty	Qui non c'è ancora nulla. Con una libreria grande servono uno o due giorni perché ogni gioco sia stato chiesto una volta. «Controlla ora» comincia dai giochi a cui giochi.
+nw_none	Steam non ha novità per questo gioco.
+nw_loading	Carico il testo …
+nw_no_text	Qui non c'è un testo per questo articolo. La pagina su Steam lo mostra.
+nw_cut	L'articolo è più lungo. Il resto è su Steam.
+nw_err_net	Steam non è raggiungibile, nuovo tentativo più tardi
+nw_err_busy	Steam al momento non risponde, il programma aspetta un po'
+nw_err_changed	Steam risponde in modo diverso dal previsto
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

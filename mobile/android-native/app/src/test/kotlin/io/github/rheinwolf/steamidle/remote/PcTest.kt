@@ -11,6 +11,7 @@ import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
+import io.github.rheinwolf.steamidle.remote.core.NewsAsk
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Option
@@ -128,6 +129,24 @@ class PcTest {
         val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
         assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
         a.manage("leave")
+    }
+
+    /** v3.2.4: the news of the games, read by the real desk of the PC program. */
+    @Test fun newsOfTheGames() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().has("news"))
+        var all = a.news(NewsAsk(), 0, 5)
+        repeat(30) { if (all.running || all.total == 0) { delay(200); all = a.news(NewsAsk(), 0, 5) } }
+        assertEquals(5, all.items.size); assertTrue(all.total > 5)
+        val patches = a.news(NewsAsk(view = "patch"), 0, 5).items; assertTrue(patches.isNotEmpty() && patches.all { it.kind == "patch" })
+        val one = a.news(NewsAsk(620, words = "Portal"), 0, 40)
+        assertEquals(setOf(620), one.items.map { it.appid }.toSet())
+        val text = a.newsPost(620, one.items.last().id)
+        assertEquals(listOf("h", "p", "li", "li"), text.blocks.map { it.kind }); assertEquals("Doors open now", text.blocks[2].text)
+        a.markNews("read", "appid" to 620, "id" to one.items.last().id)
+        assertTrue(a.news(NewsAsk(620), 0, 40).items.last().read)
+        refuses<Refused> { a.markNews("nonsense") }
+        Unit
     }
 
     /** v2.8.5: the outages and addresses, and a report marked as read. */

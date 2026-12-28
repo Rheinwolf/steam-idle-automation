@@ -122,6 +122,26 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cal_hours` / `cal_past_days` | 12 / 30 | Releasekalender – Kijken elke (uren) [1–168] / Uitgekomen games nog tonen (dagen) [0–365] |
 | `cal_view` | `month` | Releasekalender – De kalender opent als: `month` = Maand, `list` = Lijst |
 | `cal_week` | `auto` | Releasekalender – De week begint op: `auto` = Zoals in het systeem, `monday` = Maandag, `sunday` = Zondag |
+| `gn_on` | aan | Nieuws over je games – Nieuws over mijn games verzamelen (3.2.4) |
+| `gn_games` | `all` | Nieuws over je games – Kijken bij: `all` = alle games van de bibliotheek / `played` = games die ik heb gespeeld / `recent` = games van de laatste twee weken (3.2.4) |
+| `gn_notify` | `star` | Nieuws over je games – Melden bij nieuws over: `off` = geen game / `star` = games met een ster / `recent` = games van de laatste twee weken en met een ster / `played` = alle games die ik heb gespeeld / `all` = alle games (3.2.4) |
+| `gn_tell` | `patch, news` | Nieuws over je games – Melden bij: `patch` = Patchnotes / `news` = Nieuws / `press` = Pers (3.2.4) |
+| `gn_hours_recent` | 6 | Nieuws over je games – Games met een ster en van de laatste twee weken: elke (uren) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | Nieuws over je games – Andere gespeelde games: elke (uren) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | Nieuws over je games – Al het andere: elke (uren) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | Nieuws over je games – Hoogstens zoveel vragen aan Steam per uur [10–1200] (3.2.4) |
+| `gn_pause` | 2 | Nieuws over je games – Pauze tussen twee vragen (seconden) [1–60] (3.2.4) |
+| `gn_each` | 5 | Nieuws over je games – Nieuwste berichten per game [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | Nieuws over je games – Berichten verdwijnen uit de lijst na (dagen) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | Nieuws over je games – Nieuws voor één melding verzamelen (minuten, 0 = meteen) [0–1440] (3.2.4) |
+| `gn_press` | uit | Nieuws over je games – Ook artikelen van de pers (3.2.4) |
+| `gn_guess` | aan | Nieuws over je games – Titels als "Update 1.2" tellen als patchnotes, ook zonder het merkteken van Steam (3.2.4) |
+| `gn_translate` | aan | Nieuws over je games – De vertaalde tekst tonen waar die er is (3.2.4) |
+| `gn_open_reads` | aan | Nieuws over je games – Openen markeert een bericht als gelezen (3.2.4) |
+| `gn_unread` | uit | Nieuws over je games – Beginnen met alleen ongelezen berichten (3.2.4) |
+| `gn_view` | `all` | Nieuws over je games – Eerst tonen: `all` = Alles / `patch` = Patchnotes / `news` = Nieuws / `press` = Pers (3.2.4) |
+| `gn_desktop` | aan | Nieuws over je games – Melding op deze pc (3.2.4) |
+| `gn_phone` | aan | Nieuws over je games – Melding op de telefoon (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | aan / aan / aan | Struikeldraad – Speeltijd bewaken (aanbevolen) / Melden als Steam geen speeltijd bijtelt / Melden als app en Steam verschillende uren tonen |
 | `tripwire_minutes` | 120 | Struikeldraad – Minuten zonder nieuwe speeltijd tot de melding (30–1440, aanbevolen 120) |
 | `tripwire_diff_hours` | 3 | Struikeldraad – Toegestaan verschil in uren (0,5–100, aanbevolen 3) |
@@ -733,7 +753,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `power` = Slaapstand pc, `started` = Er is iets gestart |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

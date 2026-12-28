@@ -28,6 +28,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `market_history.db` (2.4.4) | Pazarın fiyat geçmişleri: Steam pazarındaki her eşyanın eskiden ne kadar tuttuğu, ayrı bir dosyada (market_history.db). Yenilemek eksikleri yüklemeye devam eder. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Arkadaş listen ve karşılaştırdığın kişilerin kartları. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Arkadaş listen ve arkadaşlarının oyunlarındaki saatleri, Steam'in herkese gösterdiği biçimde. Arkadaşlarının adları ve saatleri bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Telefon hiçbirini kaydetmez. (3.2.1) |
+| `game_news` / `steam_cache.db` (3.2.4) | oyunların hakkındaki en yeni yazıların başlıkları ve ilk sözcükleri. Boşaltılırsa kendiliğinden yeniden dolar; okundu işaretleri ve yıldızlar kalır. |
 | `market_watch.json` (2.6.1) | İzleme listesi / Fiyat alarmı |
 | `own_games.json` (1.7.2) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
@@ -38,6 +39,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `rank_hunter.json` (1.9.5) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı; her bakıştaki sıran (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `release_calendar.json` (2.8.1) | çıkış takviminin tarihleri, daha önce bildirilenler, sessize alınan oyunlar |
+| `news_marks.json` (3.2.4) | Oyunlarının haberleri: hangi yazıları okuduğun, yıldızlı oyunlar ve gizlenen oyunlar |
 | `perfect_games.json` (3.2.0) | %100 olan oyunlar ve başarım sayıları, hangilerinin bunu kaybettiği |
 | `free_live.json` (1.8.4) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `phone_push.json` (1.8.8) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.4] – 2026-12-29
+
+### Novità – Novità e note sulle patch dei tuoi giochi
+- **Un solo elenco per tutti i tuoi giochi:** il pulsante «Novità dei tuoi giochi» nella pagina *Statistiche* mostra le note sulle patch e gli annunci dei giochi che possiedi, prima i più recenti. Solo note sulle patch, solo non letti, solo giochi con la stella, oppure con la ricerca. Il testo si legge direttamente nell'app, nella tua lingua dove gli sviluppatori l'hanno tradotto. Un clic destro su un gioco in corso apre le sue novità.
+- **Ti avvisa se vuoi:** dai una stella ai tuoi giochi preferiti e ricevi un messaggio quando c'è qualcosa di nuovo, sul PC, sul telefono e, se vuoi, su Discord e simili. Più articoli vengono raccolti in un solo messaggio.
+- **Con riguardo per Steam:** senza accesso e senza chiave. L'app chiede gioco per gioco, al massimo 240 volte l'ora: spesso per ciò che giochi, di rado per il resto. Con una libreria grande servono uno o due giorni perché ogni gioco sia stato chiesto una volta. Quanto spesso e per quali giochi si può impostare.
+- **Android e iPhone:** lo stesso elenco si apre dalla pagina *Libreria* dell'app, e ogni pagina di gioco porta alle sue novità. Ciò che leggi su un dispositivo risulta letto su tutti.
+
 ## [3.2.2] – 2026-12-29
 
 ### Novità – Nascondere singoli giochi in tutti gli elenchi

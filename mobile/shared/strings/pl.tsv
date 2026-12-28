@@ -1140,6 +1140,32 @@ hide_back_all	Pokaż ponownie wszystkie
 hide_none	Żadna gra nie jest ukryta.
 hide_count	Ukryte: %1$d
 hide_hint	Tych gier nie ma na listach. Nadal nabijają godziny i się liczą, chyba że ustawienia na PC mówią inaczej.
+nw_title	Nowości o twoich grach
+nw_game	Nowości o tej grze
+nw_look	Sprawdź teraz
+nw_read_all	Oznacz wszystko jako przeczytane
+nw_unread	Tylko nieprzeczytane
+nw_stars	Tylko gry z gwiazdką
+nw_all	Wszystko
+nw_patch	Opisy łatek
+nw_news	Nowości
+nw_press	Prasa
+nw_web	Otwórz na Steam
+nw_star	Daj tej grze gwiazdkę
+nw_unstar	Zabierz gwiazdkę
+nw_mark_read	Oznacz jako przeczytane
+nw_mark_unread	Oznacz jako nieprzeczytane
+nw_sum	Wpisy: %1$s, nieprzeczytane: %2$s
+nw_progress	Dotąd sprawdzone gry: %1$s z %2$s
+nw_reading	Pytam Steam: %1$s z %2$s …
+nw_empty	Na razie nic tu nie ma. Duża biblioteka potrzebuje dnia lub dwóch, zanim każda gra zostanie raz sprawdzona. „Sprawdź teraz” zaczyna od gier, w które grasz.
+nw_none	Steam nie ma nowości o tej grze.
+nw_loading	Wczytuję tekst …
+nw_no_text	Nie ma tu tekstu tego wpisu. Pokazuje go strona na Steam.
+nw_cut	Wpis jest dłuższy. Reszta jest na Steam.
+nw_err_net	Steam jest nieosiągalny, ponowna próba później
+nw_err_busy	Steam teraz nie odpowiada, program chwilę zaczeka
+nw_err_changed	Steam odpowiada inaczej, niż oczekiwano
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

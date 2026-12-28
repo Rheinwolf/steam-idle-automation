@@ -43,7 +43,7 @@ ROAD_KEYS = frozenset({"remote_relay_actions", "remote_relay_admin"})
 # Part of a page -> its buttons a phone may press. "part:button" is what goes over the line.
 BUTTONS = {
     "tripwire": ("tw_check",), "net": ("net_check", "net_read"), "power": ("pw_cancel",), "market_watch": ("mw_look", "mw_test"),
-    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "prices": ("price_reload",),
+    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "news": ("cal_look",), "prices": ("price_reload",),
     "beat_times": ("beat_reload",), "family": ("fam_refresh",), "catalog": ("catalog_update_btn",), "push_own": ("pp_test",),
     "push": ("pp_test",), "out_discord": ("pp_test",), "out_telegram": ("pp_test",), "out_home": ("pp_test",),
     "out_web": ("pp_test",), "relay_tools": ("rl_test",), "plan_dice": ("plan_roll",),
@@ -51,7 +51,7 @@ BUTTONS = {
 # What stays on the PC: keys, sign-ins, files, deleting, long lists, and whatever needs a look at the PC's screen.
 HERE_ONLY = {
     "steam_login": ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn"), "accounts": ("acc_switch", "acc_lists_only"),
-    "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",),
+    "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",), "news": ("gn_unhide",),
     "prices": ("itad_get_key", "price_import_csv"), "beat_times": ("igdb_get_key", "beat_import_csv"), "pace_friend": ("pace_check",),
     "rank_key": ("rk_key_btn",), "done_lists": ("reset",), "hidden": ("hide_title", "hide_back_all"), "rgb": ("rgb_search", "rgb_devices"), "tray_icon": ("tray_taskbar_btn",),
     "setup_guide": ("sg_again",), "autostart": ("autostart",), "steam_tools": ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open"),

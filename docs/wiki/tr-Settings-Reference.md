@@ -122,6 +122,26 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cal_hours` / `cal_past_days` | 12 / 30 | Çıkış takvimi – Bakma aralığı (saat) [1–168] / Çıkan oyunları şu kadar gün daha göster [0–365] |
 | `cal_view` | `month` | Çıkış takvimi – Takvim şöyle açılır: `month` = Ay, `list` = Liste |
 | `cal_week` | `auto` | Çıkış takvimi – Hafta şu günle başlar: `auto` = Sistemdeki gibi, `monday` = Pazartesi, `sunday` = Pazar |
+| `gn_on` | açık | Oyunlarının haberleri – Oyunlarımın haberlerini topla (3.2.4) |
+| `gn_games` | `all` | Oyunlarının haberleri – Bakılacak oyunlar: `all` = kütüphanedeki tüm oyunlar / `played` = oynadığım oyunlar / `recent` = son iki haftanın oyunları (3.2.4) |
+| `gn_notify` | `star` | Oyunlarının haberleri – Haberlerini bildir: `off` = hiçbir oyunun / `star` = yıldızlı oyunların / `recent` = son iki haftanın ve yıldızlı oyunların / `played` = oynadığım tüm oyunların / `all` = tüm oyunların (3.2.4) |
+| `gn_tell` | `patch, news` | Oyunlarının haberleri – Bildirilecekler: `patch` = Yama notları / `news` = Haberler / `press` = Basın (3.2.4) |
+| `gn_hours_recent` | 6 | Oyunlarının haberleri – Yıldızlı ve son iki haftanın oyunları: her (saat) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | Oyunlarının haberleri – Oynadığım diğer oyunlar: her (saat) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | Oyunlarının haberleri – Geri kalan hepsi: her (saat) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | Oyunlarının haberleri – Steam'e saatte en fazla soru [10–1200] (3.2.4) |
+| `gn_pause` | 2 | Oyunlarının haberleri – İki soru arasındaki ara (saniye) [1–60] (3.2.4) |
+| `gn_each` | 5 | Oyunlarının haberleri – Oyun başına en yeni yazılar [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | Oyunlarının haberleri – Yazılar listeden şu kadar sonra çıkar (gün) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | Oyunlarının haberleri – Haberleri tek mesajda topla (dakika, 0 = hemen) [0–1440] (3.2.4) |
+| `gn_press` | kapalı | Oyunlarının haberleri – Basın yazıları da (3.2.4) |
+| `gn_guess` | açık | Oyunlarının haberleri – "Update 1.2" gibi başlıklar Steam işareti olmasa da yama notu sayılır (3.2.4) |
+| `gn_translate` | açık | Oyunlarının haberleri – Varsa çevrilmiş metni göster (3.2.4) |
+| `gn_open_reads` | açık | Oyunlarının haberleri – Açmak yazıyı okundu sayar (3.2.4) |
+| `gn_unread` | kapalı | Oyunlarının haberleri – Yalnızca okunmamışlarla başla (3.2.4) |
+| `gn_view` | `all` | Oyunlarının haberleri – İlk gösterilecek: `all` = Tümü / `patch` = Yama notları / `news` = Haberler / `press` = Basın (3.2.4) |
+| `gn_desktop` | açık | Oyunlarının haberleri – Bu bilgisayarda ileti (3.2.4) |
+| `gn_phone` | açık | Oyunlarının haberleri – Telefonda ileti (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | açık / açık / açık | Tuzak teli – Oyun süresini izle (önerilir) / Steam oyun süresi eklemezse haber ver / Uygulama ve Steam farklı saat gösterirse haber ver |
 | `tripwire_minutes` | 120 | Tuzak teli – Uyarıdan önce yeni süre olmadan geçen dakika (30–1440, önerilen 120) |
 | `tripwire_diff_hours` | 3 | Tuzak teli – İzin verilen saat farkı (0,5–100, önerilen 3) |
@@ -733,7 +753,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

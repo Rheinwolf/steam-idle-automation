@@ -28,6 +28,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `market_history.db` (2.4.4) | Historie cen rynku: Ile kosztował dawniej każdy przedmiot na rynku Steam, w osobnym pliku (market_history.db). Odświeżanie wczytuje dalej to, czego brakuje. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Twoja lista znajomych i karty osób, z którymi porównano. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Twoja lista znajomych i godziny znajomych w ich grach, tak jak Steam pokazuje je wszystkim. Nazwy i godziny znajomych trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Telefon niczego z tego nie zapisuje. (3.2.1) |
+| `game_news` / `steam_cache.db` (3.2.4) | tytuły i pierwsze słowa najnowszych wpisów o twoich grach. Po opróżnieniu wypełni się sama; oznaczenia przeczytania i gwiazdki zostają. |
 | `market_watch.json` (2.6.1) | Obserwowane / Alarm cenowy |
 | `own_games.json` (1.7.2) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
@@ -38,6 +39,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `rank_hunter.json` (1.9.5) | zmierzony łączny czas gry i ostatnia odpowiedź Steam Ladder; twoje miejsce przy każdym sprawdzeniu (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | pamięć strażnika i alarmu promocji |
 | `release_calendar.json` (2.8.1) | daty kalendarza premier, co już zgłoszono, wyciszone gry |
+| `news_marks.json` (3.2.4) | Nowości o twoich grach: które wpisy zostały przeczytane, gry z gwiazdką i gry ukryte |
 | `perfect_games.json` (3.2.0) | gry ze 100 % i liczbą osiągnięć oraz te, które je straciły |
 | `free_live.json` (1.8.4) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (1.8.8) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |

@@ -1140,6 +1140,32 @@ hide_back_all	Tout afficher de nouveau
 hide_none	Aucun jeu n’est masqué.
 hide_count	Masqués : %1$d
 hide_hint	Ces jeux n’apparaissent pas dans les listes. Ils continuent à tourner et à compter, sauf indication contraire dans les réglages du PC.
+nw_title	Actualités de vos jeux
+nw_game	Actualités de ce jeu
+nw_look	Vérifier maintenant
+nw_read_all	Tout marquer comme lu
+nw_unread	Non lus seulement
+nw_stars	Seulement les jeux avec étoile
+nw_all	Tout
+nw_patch	Notes de patch
+nw_news	Actualités
+nw_press	Presse
+nw_web	Ouvrir sur Steam
+nw_star	Donner une étoile à ce jeu
+nw_unstar	Retirer l'étoile
+nw_mark_read	Marquer comme lu
+nw_mark_unread	Marquer comme non lu
+nw_sum	Articles : %1$s, non lus : %2$s
+nw_progress	Jeux interrogés jusqu'ici : %1$s sur %2$s
+nw_reading	Interrogation de Steam : %1$s sur %2$s …
+nw_empty	Rien pour l'instant. Avec une grande bibliothèque, il faut un jour ou deux pour interroger chaque jeu une fois. « Vérifier maintenant » commence par les jeux auxquels vous jouez.
+nw_none	Steam n'a pas d'actualités pour ce jeu.
+nw_loading	Chargement du texte …
+nw_no_text	Il n'y a pas de texte ici pour cet article. La page sur Steam l'affiche.
+nw_cut	L'article est plus long. La suite est sur Steam.
+nw_err_net	Steam est injoignable, nouvel essai plus tard
+nw_err_busy	Steam ne répond pas pour le moment, le programme attend un peu
+nw_err_changed	Steam répond autrement que prévu
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

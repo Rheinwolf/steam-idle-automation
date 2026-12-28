@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.1 | Compare your playtime with friends on the phone too | ✅ |
 | 3.2.2 | Hide single games in every list | ✅ |
 | 3.2.3 | Browser extension: price and lowest price on store pages | ✅ |
+| 3.2.4 | News and patch notes of your own games | ✅ |
 
 ## For developers
 

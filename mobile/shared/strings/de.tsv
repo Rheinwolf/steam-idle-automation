@@ -1140,6 +1140,32 @@ hide_back_all	Alle wieder einblenden
 hide_none	Kein Spiel ist ausgeblendet.
 hide_count	Ausgeblendet: %1$d
 hide_hint	Diese Spiele fehlen in den Listen. Sie laufen und zählen trotzdem weiter, solange in den PC-Einstellungen nichts anderes steht.
+nw_title	Neuigkeiten deiner Spiele
+nw_game	Neuigkeiten zu diesem Spiel
+nw_look	Jetzt nachschauen
+nw_read_all	Alles als gelesen markieren
+nw_unread	Nur Ungelesenes
+nw_stars	Nur Spiele mit Stern
+nw_all	Alles
+nw_patch	Patchnotes
+nw_news	Neuigkeiten
+nw_press	Presse
+nw_web	Auf Steam öffnen
+nw_star	Diesem Spiel einen Stern geben
+nw_unstar	Stern wegnehmen
+nw_mark_read	Als gelesen markieren
+nw_mark_unread	Als ungelesen markieren
+nw_sum	Beiträge: %1$s, ungelesen: %2$s
+nw_progress	Bisher gefragte Spiele: %1$s von %2$s
+nw_reading	Frage Steam: %1$s von %2$s …
+nw_empty	Hier ist noch nichts. Eine große Bibliothek braucht ein bis zwei Tage, bis jedes Spiel einmal dran war. „Jetzt nachschauen“ beginnt mit den Spielen, die du spielst.
+nw_none	Steam hat keine Neuigkeiten zu diesem Spiel.
+nw_loading	Lade den Text …
+nw_no_text	Zu diesem Beitrag gibt es hier keinen Text. Die Seite auf Steam zeigt ihn.
+nw_cut	Der Beitrag ist länger. Der Rest steht auf Steam.
+nw_err_net	Steam ist nicht erreichbar, neuer Versuch folgt
+nw_err_busy	Steam gibt gerade keine Auskunft, das Programm wartet eine Weile
+nw_err_changed	Steam antwortet anders als erwartet
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

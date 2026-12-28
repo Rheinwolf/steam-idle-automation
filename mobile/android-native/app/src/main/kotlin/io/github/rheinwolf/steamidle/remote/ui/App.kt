@@ -72,6 +72,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.Conn
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.FriendRow
+import io.github.rheinwolf.steamidle.remote.core.NewsPost
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -97,6 +98,9 @@ sealed interface Page {
     data class Review(val first: Sheet = Sheet.Cover) : Page
     data object Friends : Page
     data class OneFriend(val who: FriendRow) : Page
+    /** News of the own games, [appid] > 0: of one game. */
+    data class News(val appid: Int = 0, val name: String = "") : Page
+    data class Post(val post: NewsPost) : Page
     data object Tripwire : Page
     data object Events : Page
     data object Cards : Page
@@ -220,6 +224,8 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             is Page.Review -> ReviewPage(m, pad, page.first)
                             Page.Friends -> FriendsPage(m, pad, open)
                             is Page.OneFriend -> OneFriendPage(m, page.who, pad, open)
+                            is Page.News -> NewsPage(m, page, pad, open)
+                            is Page.Post -> PostPage(m, page.post, pad)
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
                             Page.Cards -> CardsPage(m, pad)
@@ -236,7 +242,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.ChatSettings -> ChatSettingsPage(m, pad, open)
                             Page.ChatSafe -> ChatSafePage(pad)
                             Page.Same -> SamePage(m, pad)
-                            is Page.GameInfo -> GameInfoPage(m, page, pad, back)
+                            is Page.GameInfo -> GameInfoPage(m, page, pad, back, open)
                             Page.Pcs -> PcsPage(m, pad)
                             Page.Settings -> SettingsPage(m, pad, open)
                             Page.ChangeLog -> ChangeLogPage(m, pad)
@@ -299,7 +305,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); Page.Hidden -> t("hide_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")
-                is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
+                is Page.Review -> t("rv_button"); is Page.News -> page.name.ifEmpty { t("nw_title") }; is Page.Post -> page.post.game; is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
             // a long title gets smaller before it is cut off
             autoSize = LocalTextStyle.current.fontSize.let { TextAutoSize.StepBased(it * 0.6f, it, 1.sp) }, maxLines = 1, overflow = TextOverflow.Ellipsis,

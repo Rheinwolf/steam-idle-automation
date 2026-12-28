@@ -60,7 +60,7 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
@@ -72,6 +72,9 @@ final class Demo: @unchecked Sendable {
         case "details": return details()
         case "game": return try game(J.i(q("appid")))
         case "review": return review(Int(q("year")) ?? 0)
+        case "news" where method == "POST": return try markPost(body ?? [:])
+        case "news" where !q("id").isEmpty: return try wholePost(q("id"))
+        case "news": return posts(J.i(q("appid")), q("view"), q("q"), q("unread") == "1", q("stars") == "1", J.i(q("offset")), J.i(q("limit"), 40))
         case "achievements": return try achievements(J.i(q("appid")))
         case "friends": return friends(q)
         case "voice": return voice(q("q"))
@@ -397,6 +400,62 @@ final class Demo: @unchecked Sendable {
         for (key, n) in days { periods[key] = ["cost": n * perDay * 0.373, "kwh": n * perDay, "seconds": Int(n * 50_400), "game_seconds": Int(n * 705_600)] as JSON }
         return ["currency": "EUR", "main": "month", "typical": true, "since": Int(Date().timeIntervalSince1970) - 40 * 86_400, "watts": 60, "price": 0.373,
                 "extra_watts": NSNull(), "around": 0.06 * 24 * 30 * 0.373, "per_thousand": 1.6, "periods": periods]
+    }
+
+    // MARK: news of the games (invented as well; the same ones as on Android)
+    private typealias DemoPost = (row: Int, days: Int, kind: String, title: String, blocks: [[String]])
+    private static let stories: [DemoPost] = [
+        (0, 1, "patch", "Update 1.4: The potatoes strike back", [["p", "The harvest was too easy. We have talked to the potatoes."], ["h", "Changes"], ["li", "Potatoes now need a day off after 14 hours of growing."], ["li", "The tractor no longer drives through the bank."], ["li", "The bank no longer drives through the tractor."]]),
+        (1, 2, "patch", "Hotfix 2.0.7", [["li", "Deadlines no longer move while you look at them."], ["li", "The dragon hands in its tax return on time."]]),
+        (4, 3, "news", "The missing sock has been found", [["p", "After 412 days of searching, a player found the second sock behind the dryer. It does not fit."], ["q", "I have no more goals in life. (The player)"]]),
+        (3, 5, "news", "Oat milk comes to the deep sea", [["p", "From next week on, all submarines serve oat milk. The sharks were asked and said nothing."]]),
+        (2, 8, "patch", "Version 0.9: Goats can now divide", [["p", "Until now the goats could only add and eat."], ["li", "New: long division, short temper."], ["li", "Fixed: receipts were eaten before they were booked."]]),
+        (5, 12, "news", "The big race takes place in 2031", [["p", "Our snails have started. We will keep you informed about every centimetre."]]),
+        (7, 20, "patch", "Patch 3.3.3", [["li", "The traffic light turns green now. Sometimes."], ["li", "Removed the horn. You know why."]]),
+        (6, 33, "news", "Office hours over the holidays", [["p", "The tax office stays closed. The interest does not."]]),
+        (10, 47, "patch", "Service Pack 1", [["li", "Row 1,048,577 is no longer a boss fight."], ["li", "The final boss accepts CSV files."]]),
+    ]
+    private lazy var readPosts: Set<Int> = Set(Self.stories.indices.filter { Self.stories[$0].days > 7 })
+    private var stars: Set<Int> = [Demo.firstId]
+
+    private func post(_ n: Int) -> JSON {
+        let p = Self.stories[n], r = rows[p.row]
+        return ["appid": r.appid, "game": r.name, "id": "demo\(n)", "title": p.title, "date": began - p.days * 86_400, "kind": p.kind, "source": "Demo",
+                "text": p.blocks[0][1], "url": "", "read": readPosts.contains(n), "star": stars.contains(r.appid)]
+    }
+
+    private func posts(_ appid: Int, _ view: String, _ words: String, _ unread: Bool, _ starred: Bool, _ offset: Int, _ limit: Int) -> JSON {
+        let found = Self.stories.indices.filter { n in
+            let p = Self.stories[n], r = rows[p.row]
+            if appid != 0 && r.appid != appid { return false }
+            if !view.isEmpty && view != "all" && p.kind != view { return false }
+            if unread && readPosts.contains(n) || starred && !stars.contains(r.appid) { return false }
+            return words.isEmpty || p.title.localizedCaseInsensitiveContains(words) || r.name.localizedCaseInsensitiveContains(words) || words == "\(r.appid)"
+        }
+        let items = found.dropFirst(max(0, offset)).prefix(max(0, limit)).map(post)
+        return ["ok": true, "total": found.count, "offset": offset, "unread": Self.stories.count - readPosts.count, "press": false, "items": Array(items), "games": rows.count, "read": rows.count,
+                "running": false, "done": 0, "all": 0, "last": Int(Date().timeIntervalSince1970), "error": "", "star": stars.contains(appid), "on": true, "open_reads": true]
+    }
+
+    private func storyNumber(_ id: String) throws -> Int {
+        guard id.hasPrefix("demo"), let n = Int(id.dropFirst(4)), Self.stories.indices.contains(n) else { throw ApiError.server(code: 404, text: "not found") }
+        return n
+    }
+
+    private func wholePost(_ id: String) throws -> JSON {
+        let n = try storyNumber(id)
+        return post(n).merging(["ok": true, "blocks": Self.stories[n].blocks, "cut": false, "translated": false, "open_reads": true]) { $1 }
+    }
+
+    private func markPost(_ body: JSON) throws -> JSON {
+        switch J.s(body["do"]) {
+        case "read" where J.b(body["all"]): readPosts = Set(Self.stories.indices)
+        case "read": readPosts.insert(try storyNumber(J.s(body["id"])))
+        case "unread": readPosts.remove(try storyNumber(J.s(body["id"])))
+        case "star": if J.b(body["on"], true) { stars.insert(J.i(body["appid"])) } else { stars.remove(J.i(body["appid"])) }
+        default: break
+        }
+        return ["ok": true]
     }
 
     /// A made-up year that always looks the same: 200 nights with a break in spring.
