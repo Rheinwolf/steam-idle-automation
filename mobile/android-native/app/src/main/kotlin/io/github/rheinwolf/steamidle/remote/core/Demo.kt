@@ -100,6 +100,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "achievements" -> achievements(n("appid"))
             "friends" -> friends(query)
             "friend_ach" -> friendAch(query)
+            "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
             "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
@@ -112,7 +113,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
@@ -642,6 +643,62 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
             "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
         )
+    }
+
+    // ---- missing trading cards: invented sets, and no page of Steam's opens ----
+    private class DemoSet(val row: Int, val level: Int, val have: Int, val total: Int, val cents: Int, val foil: Boolean = false, val gone: Int = 0, var priced: Boolean = true) {
+        var opened = 0L
+        val target = if (foil) 1 else 5
+        fun owned(card: Int) = if (card < have) 1 else 0
+        fun need(card: Int) = target - level - owned(card)
+        fun cost(card: Int) = need(card) * (cents + card * 2)
+        fun sold(card: Int) = card >= gone
+        val need = (0 until total).sumOf(::need)
+        val cost = (0 until total).filter(::sold).sumOf(::cost)
+    }
+    private val shelf = listOf(DemoSet(1, 2, 6, 8, 4), DemoSet(0, 0, 5, 10, 5), DemoSet(3, 1, 4, 6, 7, gone = 1), DemoSet(10, 0, 3, 9, 11), DemoSet(9, 0, 6, 7, 38, foil = true), DemoSet(5, 0, 1, 12, 6, priced = false))
+    private var shopJob = ""; private var shopAt = 0L; private var shopKeys = emptySet<String>()
+    private fun key(s: DemoSet) = "${rows[s.row].appid}" + if (s.foil) "f" else ""
+    private fun offered() = shelf.filter { it.priced && it.opened == 0L && !it.foil }
+
+    private fun json(s: DemoSet) = rows[s.row].let { r ->
+        j("key" to key(s), "appid" to r.appid, "name" to r.name, "foil" to s.foil, "level" to s.level, "target" to s.target, "have" to s.have, "total" to s.total, "drops" to 0, "hours" to round(r.hours * 10) / 10,
+            "need" to s.need, "cost" to if (s.priced) s.cost else null, "nowhere" to s.gone, "current" to (s.priced && s.opened == 0L), "opened" to s.opened, "take" to (s in offered()))
+    }
+
+    private fun shop(one: String, words: String, offset: Int, limit: Int): JSONObject {
+        val many = if (shopJob == "prices") shopKeys.size else shelf.size; val done = ((clock() - shopAt) / 700).toInt()
+        if (shopJob.isNotEmpty() && done >= many) { if (shopJob == "prices") shelf.filter { key(it) in shopKeys }.forEach { it.priced = true; it.opened = 0 }; shopJob = "" }
+        val take = offered()
+        val all = j("ok" to true, "login" to true, "job" to shopJob, "done" to if (shopJob.isEmpty()) 0 else done, "total" to if (shopJob.isEmpty()) 0 else many, "wait" to 0, "error" to "", "at" to now - 1800, "now" to now,
+            "currency" to "EUR", "level" to 5, "sets" to shelf.size, "library" to true, "suggest" to j("sets" to take.size, "pieces" to take.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cost" to take.sumOf { it.cost }))
+        if (one.isNotEmpty()) {
+            val s = shelf.firstOrNull { key(it) == one }
+            return all.put("set", plain(s?.let(::json))).put("cards", plain(s?.let { x -> List(x.total) { i ->
+                j("name" to "${rows[x.row].name} #${i + 1}", "owned" to x.owned(i), "need" to x.need(i), "cost" to if (x.priced && x.sold(i)) x.cost(i) else null, "gone" to (x.priced && !x.sold(i)))
+            } }.orEmpty()))
+        }
+        val found = shelf.filter { rows[it.row].name.contains(words.trim(), ignoreCase = true) }
+        return all.put("rows", found.size).put("offset", offset).put("items", plain(found.drop(offset).take(limit).map(::json)))
+    }
+
+    private fun order(b: JSONObject): JSONObject {
+        val keys = b.optJSONArray("keys")?.let { a -> List(a.length()) { a.optString(it) } }
+        val chosen = if (keys == null) offered() else shelf.filter { key(it) in keys }
+        when (b.text("do")) {
+            "load", "prices" -> { shopJob = b.text("do"); shopAt = clock(); shopKeys = chosen.map(::key).toSet() }
+            "stop" -> shopJob = ""
+            "opened" -> chosen.forEach { it.opened = now }
+            "cart" -> {
+                val old = chosen.filter { !it.priced || it.opened > 0 }
+                if (old.isNotEmpty()) return j("ok" to true, "ready" to false, "missing" to old.map(::key), "pages" to emptyList<Any>())
+                return j("ok" to true, "ready" to true, "missing" to emptyList<Any>(), "currency" to "EUR", "pages" to chosen.chunked(2).map { part ->
+                    j("url" to "${BuyBasket.STEAM}appid=753", "pieces" to part.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cards" to part.sumOf { it.total }, "cost" to part.sumOf { it.cost }, "keys" to part.map(::key))
+                })
+            }
+            else -> missing()
+        }
+        return j("ok" to true)
     }
 
     // ---- games that lost their 100 %: row, kind, achievements back then, days ago ----

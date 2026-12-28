@@ -640,6 +640,23 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (2.6.5) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (2.6.5) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (2.6.5) |
+| `buy_level` | 5 | Acheter les cartes manquantes – Réunir les cartes jusqu'à ce niveau de badge [1–5] (3.2.7) |
+| `buy_foil` | désactivé | Acheter les cartes manquantes – Aussi les badges brillants (chers) (3.2.7) |
+| `buy_min_have` | 1 | Acheter les cartes manquantes – Seulement les séries avec au moins ce nombre de cartes différentes (0 = aussi celles jamais commencées) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Acheter les cartes manquantes – Seulement les séries complètes à au moins ce pourcentage [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Acheter les cartes manquantes – Seulement les jeux avec au moins ce nombre d'heures [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Acheter les cartes manquantes – Nombre de séries en une fois (0 = toutes) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Acheter les cartes manquantes – Quelles séries d'abord: `fewest` = le moins de cartes manquantes / `cheap` = les moins chères / `played` = plus joués d'abord / `name` = par nom (3.2.7) |
+| `buy_max_card` | 0 | Acheter les cartes manquantes – Écarter les séries dont une carte coûte plus de (0 = sans limite) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Acheter les cartes manquantes – Écarter les séries qui coûtent plus au total que (0 = sans limite) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Acheter les cartes manquantes – Ne pas dépasser ce montant en une fois (0 = sans limite) [0–100000] (3.2.7) |
+| `buy_skip_drops` | désactivé | Acheter les cartes manquantes – Écarter les jeux qui donnent encore des cartes gratuites (3.2.7) |
+| `buy_skip_games` | – | Acheter les cartes manquantes – Ignorer ces jeux (AppID) (3.2.7) |
+| `buy_again_days` | 1 | Acheter les cartes manquantes – Ne plus proposer une série ouverte chez Steam pendant ce nombre de jours [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Acheter les cartes manquantes – Cartes différentes sur une page Steam [1–100] (3.2.7) |
+| `buy_open` | activé | Acheter les cartes manquantes – Lire ce qui est trop ancien à l'ouverture de la page (3.2.7) |
+| `buy_pause` | 3 | Acheter les cartes manquantes – Pause entre deux questions (secondes) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Acheter les cartes manquantes – Cartes et prix sont considérés à jour pendant ce nombre d'heures [1–720] (3.2.7) |
 | `fc_by` | `total` | Comparer avec les amis – Les places comptent: `total` = toutes les heures / `recent` = les deux dernières semaines (3.1.2) |
 | `fc_view` | `friends` | Comparer avec les amis – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (3.1.2) |
 | `fc_open` | activé | Comparer avec les amis – Lire ce qui est trop ancien à l'ouverture de la page (3.1.2) |

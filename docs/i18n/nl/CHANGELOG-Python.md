@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.7] – 2026-12-29
+
+### Opgelost – De wijzigingen tonen weer de juiste teksten
+- **Na de overstap vanaf een oude 5.x:** het venster toonde de teksten van oudere versies die vroeger hetzelfde nummer hadden. Het programma herkent zulke resten nu zelf en laadt de juiste teksten. Ook automatische updates blijven niet meer uitgeschakeld door een oude notitie.
+- **De melding “staat er in het Engels”** verschijnt alleen nog bij versies waar echt iets in het Engels staat.
+- **Nieuwe knop “Wissen en opnieuw opbouwen”** onder de lijst met versies: hij wist alleen de opgeslagen teksten van de wijzigingen en laadt ze opnieuw. Instellingen en speeltijden blijven onaangeroerd, en zonder internet blijven de oude teksten staan.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

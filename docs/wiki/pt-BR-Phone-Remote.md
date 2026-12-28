@@ -209,6 +209,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
 - **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
 
+## Comprar cartas que faltam (3.2.7)
+
+- **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.
+- No Steam, confira os preços e aperte o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
+
 ## Vender o inventário inteiro no seu ritmo (3.2.5)
 
 - **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.

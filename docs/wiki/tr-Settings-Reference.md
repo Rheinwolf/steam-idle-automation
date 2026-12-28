@@ -640,6 +640,23 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (2.6.5) |
 | `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
+| `buy_level` | 5 | Eksik kartları satın al – Bu rozet seviyesine kadar kart topla [1–5] (3.2.7) |
+| `buy_foil` | kapalı | Eksik kartları satın al – Parlak rozetler de (pahalı) (3.2.7) |
+| `buy_min_have` | 1 | Eksik kartları satın al – Yalnızca en az bu kadar farklı kartı olan setler (0 = hiç başlanmamışlar da) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Eksik kartları satın al – Yalnızca en az bu yüzdede tamamlanmış setler [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Eksik kartları satın al – Yalnızca en az bu kadar saat oynanmış oyunlar [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Eksik kartları satın al – Bir seferde bu kadar set (0 = tümü) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Eksik kartları satın al – Önce hangi setler: `fewest` = en az eksik kart / `cheap` = en ucuz / `played` = önce en çok oynananlar / `name` = ada göre (3.2.7) |
+| `buy_max_card` | 0 | Eksik kartları satın al – İçinde bundan pahalı kart olan setleri atla (0 = sınır yok) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Eksik kartları satın al – Toplamı bundan pahalı setleri atla (0 = sınır yok) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Eksik kartları satın al – Bir seferde bu tutarı aşma (0 = sınır yok) [0–100000] (3.2.7) |
+| `buy_skip_drops` | kapalı | Eksik kartları satın al – Hâlâ ücretsiz kart düşüren oyunları atla (3.2.7) |
+| `buy_skip_games` | – | Eksik kartları satın al – Bu oyunları atla (AppID) (3.2.7) |
+| `buy_again_days` | 1 | Eksik kartları satın al – Steam'de açılan bir seti bu kadar gün yeniden önerme [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Eksik kartları satın al – Bir Steam sayfasındaki farklı kart sayısı [1–100] (3.2.7) |
+| `buy_open` | açık | Eksik kartları satın al – Sayfa açılınca eskimiş olanları oku (3.2.7) |
+| `buy_pause` | 3 | Eksik kartları satın al – İki soru arasındaki ara (saniye) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Eksik kartları satın al – Kartlar ve fiyatlar bu kadar saat güncel sayılır [1–720] (3.2.7) |
 | `fc_by` | `total` | Arkadaşlarla karşılaştır – Sıralama ölçüsü: `total` = tüm saatler / `recent` = son iki hafta (3.1.2) |
 | `fc_view` | `friends` | Arkadaşlarla karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (3.1.2) |
 | `fc_open` | açık | Arkadaşlarla karşılaştır – Sayfa açılınca eskimiş olanları oku (3.1.2) |

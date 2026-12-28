@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.7] – 2026-12-29
+
+### Yeni – Eksik kartları tek paket hâlinde satın alma
+- Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesaplar ve Steam sayfasını doğru adetlerle açar. Oradaki düğmeye siz basarsınız; program asla bir şey satın almaz.
+- **Her karttan doğru sayıda:** 5. seviye rozet için her karttan beş tane gerekir. 10 karttan 5'i sendeyse bu, eksik olanlardan beşer, sende olanlardan dörder tane demektir. Fazla kartlar ve rozetinin zaten ulaştığı seviyeler düşülür.
+- **Tek set veya birçoğu birden:** setleri elle seç ya da öneriyi al; örneğin yalnızca başlanmış setler, yalnızca belli bir saatin üzerindeki oyunlar, yalnızca şu kadar set veya yalnızca bir bütçeye kadar. Çok pahalı bir kartı olan setleri atlayabilirsin.
+- Steam'de fiyatları kontrol edin ve oradaki düğmeye basın. Steam satın alma emirleri oluşturur ve Steam Cüzdanınızda yeterli bakiye gerekir. Aldığınız kartlar bir hafta satılamaz veya takas edilemez. Hâlâ açık satın alma emirleri burada sayılmaz.
+- **Nerede:** envanterde, ücretsiz araçların arasında ve *Envanter, rozetler ve pazar* penceresinde “Eksik kartları satın al” düğmesi. “Steam'de sepete” Steam'in sayfasını doldurulmuş olarak açar; hepsi tek sayfaya sığmazsa sayfalar art arda gelir.
+- **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.
+
 ## [3.2.6] – 2026-12-29
 
 ### Yeni – Başarımlarını Steam arkadaşlarınınkilerle karşılaştır

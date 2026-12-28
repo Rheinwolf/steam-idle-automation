@@ -209,6 +209,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
 - **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
 
+## Compra le carte mancanti (3.2.7)
+
+- **Anche su Android e iPhone:** «Compra le carte mancanti» nelle statistiche e nella pagina delle carte. Il PC fa i conti, il telefono apre la pagina di Steam nel suo browser, dove devi aver effettuato l'accesso.
+- Su Steam controlla i prezzi e premi lì il pulsante. Steam crea ordini di acquisto e serve abbastanza credito nel Portafoglio di Steam. Le carte comprate non si possono vendere né scambiare per una settimana. Gli ordini di acquisto ancora aperti qui non sono contati.
+
 ## Vendere tutto l'inventario al proprio ritmo (3.2.5)
 
 - **Android e iPhone:** mentre il PC vende, la pagina iniziale mostra lo stesso con pausa, stop e ritmo. Il telefono non avvia mai una vendita e non ne conferma nessuna.

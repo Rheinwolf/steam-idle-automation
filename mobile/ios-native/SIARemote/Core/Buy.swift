@@ -1,0 +1,71 @@
+import Foundation
+
+// Missing trading cards: `/api/v1/buy` (PC v3.2.7+). The PC reads badges and prices and makes the addresses of Steam's pages.
+// Nobody but the person buys: the phone only opens the page, the button on it stands at Steam.
+
+/// How many sets and cards, and about how much; nil = not every price is known.
+struct BuySum: Equatable {
+    var sets = 0, pieces: Int?, cents: Int?
+    init(_ j: JSON) { sets = J.i(j["sets"]); pieces = J.dn(j["pieces"]).map { Int($0) }; cents = J.dn(j["cost"]).map { Int($0) } }
+}
+
+/// One set. `need` cards are missing up to level `target`, nil = unknown. `nowhere`: that many of them nobody sells. `take`: part of the PC's suggestion.
+struct BuySet: Identifiable, Hashable {
+    var key = "", appid = 0, name = "", foil = false, level = 0, target = 0, have = 0, total = 0, hours: Double?
+    var need: Int?, cents: Int?, nowhere = 0, current = false, opened = 0, take = false
+    var id: String { key }
+    init(_ j: JSON) {
+        key = J.s(j["key"]); appid = J.i(j["appid"]); name = J.s(j["name"]); foil = J.b(j["foil"]); level = J.i(j["level"]); target = J.i(j["target"])
+        have = J.i(j["have"]); total = J.i(j["total"]); hours = J.dn(j["hours"]); need = J.dn(j["need"]).map { Int($0) }; cents = J.dn(j["cost"]).map { Int($0) }
+        nowhere = J.i(j["nowhere"]); current = J.b(j["current"]); opened = J.i(j["opened"]); take = J.b(j["take"])
+    }
+}
+
+struct BuyCard: Equatable {
+    var name = "", owned = 0, need = 0, cents: Int?, gone = false
+    init(_ j: JSON) { name = J.s(j["name"]); owned = J.i(j["owned"]); need = J.i(j["need"]); cents = J.dn(j["cost"]).map { Int($0) }; gone = J.b(j["gone"]) }
+}
+
+/// One answer: how far the PC is, its suggestion, and a part of the list or the cards of one set. `job`: "", load or prices. `at` 0 = never read.
+struct BuyList {
+    var job = "", done = 0, total = 0, wait = 0, error = "", at = 0, currency = "EUR", sets = 0, library = true
+    var suggest: BuySum
+    var rows = 0, items: [BuySet] = [], set: BuySet?, cards: [BuyCard] = []
+    var busy: Bool { !job.isEmpty }
+    init(_ j: JSON) {
+        job = J.s(j["job"]); done = J.i(j["done"]); total = J.i(j["total"]); wait = J.i(j["wait"]); at = J.i(j["at"]); currency = J.s(j["currency"], "EUR")
+        let why = J.s(j["error"])
+        error = ["", "login", "limit", "offline", "refused", "unknown"].contains(why) ? why : "unknown"
+        sets = J.i(j["sets"]); library = J.b(j["library"], true); suggest = BuySum(J.m(j["suggest"]))
+        rows = J.i(j["rows"]); items = J.ml(j["items"]).map(BuySet.init); set = (j["set"] as? JSON).map(BuySet.init); cards = J.ml(j["cards"]).map(BuyCard.init)
+    }
+    static func query(words: String, offset: Int, limit: Int, key: String, opened: Bool) -> String {
+        var all: [(String, String)] = key.isEmpty ? [("offset", "\(offset)"), ("limit", "\(limit)")] : [("key", key)]
+        let q = words.trimmingCharacters(in: .whitespaces)
+        if key.isEmpty, !q.isEmpty { all.append(("q", q)) }
+        if opened { all.append(("open", "1")) } // the PC may read again what is too old
+        return all.map { "\($0.0)=\($0.1.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")" }.joined(separator: "&")
+    }
+}
+
+/// One of Steam's pages with the right numbers filled in.
+struct BuySheet: Equatable { var url: URL, pieces: Int, cents: Int, keys: [String] }
+
+/// What the PC put together. Not `ready`: the prices of the sets in `missing` have to be asked first.
+struct BuyBasket: Equatable {
+    static let steam = "https://steamcommunity.com/market/multibuy?"
+    var ready = false, currency = "EUR", missing: [String] = []
+    /// Only Steam's own page for buying several items, and never any other address.
+    var pages: [BuySheet] = []
+    init(_ j: JSON) {
+        ready = J.b(j["ready"]); currency = J.s(j["currency"], "EUR"); missing = j["missing"] as? [String] ?? []
+        pages = J.ml(j["pages"]).compactMap { p in
+            let link = J.s(p["url"])
+            guard link.hasPrefix(Self.steam), let url = URL(string: link) else { return nil }
+            return BuySheet(url: url, pieces: J.i(p["pieces"]), cents: J.i(p["cost"]), keys: p["keys"] as? [String] ?? [])
+        }
+    }
+    var pieces: Int { pages.reduce(0) { $0 + $1.pieces } }
+    var cents: Int { pages.reduce(0) { $0 + $1.cents } }
+    var sets: Int { Set(pages.flatMap(\.keys)).count }
+}

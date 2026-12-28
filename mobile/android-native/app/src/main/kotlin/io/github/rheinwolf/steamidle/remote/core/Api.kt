@@ -176,6 +176,12 @@ class Api(
     }))
     suspend fun newsPost(appid: Int, id: String) = NewsText(call("GET", "news", mapOf("appid" to "$appid", "id" to id)))
     suspend fun markNews(what: String, vararg more: Pair<String, Any>) { call("POST", "news", body = JSONObject(mapOf("do" to what, *more))) }
+    /** Missing trading cards (PC v3.2.7+): a piece of the list, the cards of one set, or something to do for the PC. Nothing of it buys. */
+    suspend fun buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Boolean = false) = BuyList(call("GET", "buy", buildMap {
+        if (key.isNotEmpty()) put("key", key) else { put("offset", "$offset"); put("limit", "$limit"); if (words.isNotBlank()) put("q", words.trim()) }
+        if (opened) put("open", "1") // the PC may read again what is too old
+    }))
+    suspend fun buyDo(what: String, keys: List<String>? = null) = call("POST", "buy", body = JSONObject().put("do", what).apply { if (keys != null) put("keys", JSONArray(keys)) })
     suspend fun game(appid: Int) = call("GET", "game", mapOf("appid" to "$appid"))
     suspend fun achievements(appid: Int) = call("GET", "achievements", mapOf("appid" to "$appid")).list("items")
     suspend fun games(list: GameList, filter: String, query: String, offset: Int = 0, limit: Int = 50): Pair<Int, List<Game>> {

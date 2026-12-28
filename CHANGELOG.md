@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Added – Buy missing trading cards as one parcel
+- Works out how many of each card you still need up to the badge level you chose, and opens Steam's page with the right numbers filled in. You press the button there yourself; the program never buys anything.
+- **The right number of each card:** for a level 5 badge you need five of each. With 5 of 10 cards you get five of each missing one and four of each you already have. Extra copies and the levels your badge already has are taken off.
+- **One set or many at once:** pick sets by hand or take the suggestion, for example only sets you have started, only games with a certain number of hours, only so many sets, or only up to a budget. Sets with one very expensive card can be left out.
+- At Steam, check the prices and press the button there. Steam places buy orders and needs enough money in your Steam Wallet. Cards you buy cannot be sold or traded for a week. Buy orders that are still open are not counted here.
+- **Where to find it:** the button “Buy missing cards” in the inventory, among the free tools and in the window *Inventory, badges and market*. “Into the basket at Steam” opens Steam's page with everything filled in; if it does not fit on one page, the pages follow one after another.
+- **On Android and iPhone, too:** “Buy missing cards” in the statistics and on the page of the trading cards. The PC does the sums, the phone opens Steam's page in its browser, where you have to be signed in.
+
 ## [3.2.6] – 2026-12-29
 
 ### Added – Compare your achievements with your Steam friends

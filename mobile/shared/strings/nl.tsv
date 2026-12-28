@@ -743,6 +743,41 @@ pcset_sure	Wijzigen
 pcset_many	Er is meer. Voeg een woord toe aan de zoekopdracht.
 play_plan	Wat er speelt, en hoelang
 play_plan_sub	Welke games, hoeveel uur en in welke volgorde
+buy_title	Ontbrekende kaarten kopen
+buy_hint	Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en opent de Steam-pagina met de juiste aantallen. Op de knop daar druk je zelf; het programma koopt nooit iets.
+buy_load	Mijn badges inlezen
+buy_prices	Prijzen uitrekenen
+buy_cart	Bij Steam in het mandje
+buy_next	Volgende pagina openen (%1$s van %2$s)
+buy_col_need	Te kopen
+buy_col_cost	Ongeveer
+buy_col_owned	Je hebt
+buy_sum	Passende sets: %1$s. Voorstel: %2$s sets, %3$s kaarten, ongeveer %4$s.
+buy_picked	Geselecteerd: %1$s sets, %2$s kaarten, ongeveer %3$s.
+buy_never	Nog niet ingelezen. Het programma bekijkt eerst je badges en vraagt alleen prijzen op waar jij dat wilt.
+buy_reading	Kaarten en prijzen lezen: %1$s van %2$s …
+buy_none	Geen set past bij deze instellingen.
+buy_nothing	Niemand verkoopt nu de ontbrekende kaarten van deze sets.
+buy_confirm	De Steam-pagina met %1$s kaarten uit %2$s sets voor ongeveer %3$s openen?
+buy_yes	Openen bij Steam
+buy_pages	Dat past niet op één pagina. Het worden %s pagina's, na elkaar.
+buy_note	Controleer bij Steam de prijzen en druk daar op de knop. Steam plaatst kooporders en heeft genoeg saldo in je Steam Wallet nodig. Gekochte kaarten kun je een week lang niet verkopen of ruilen. Kooporders die nog openstaan zijn hier niet meegeteld.
+buy_opened	Steam staat open in de browser. Of je koopt, bepaal je zelf.
+buy_state_new	prijs onbekend
+buy_state_ready	klaar
+buy_state_short	niet te koop: %s
+buy_state_opened	geopend op %s
+buy_gone	niet te koop
+buy_library	Laad eerst je bibliotheek: zonder is het aantal uren van je games onbekend.
+buy_err_login	De Steam Community ziet je login niet. Log opnieuw in op het tabblad Gratis pakketten.
+buy_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
+buy_err_offline	Geen verbinding met Steam.
+buy_err_refused	Steam weigerde:
+buy_err_unknown	Steam gaf geen bruikbaar antwoord.
+buy_waiting	Steam meldt: te veel verzoeken. Ik wacht %s min., daarna gaat het verder.
+buy_loading	Steam wordt gevraagd …
+buy_level	Niveau
+buy_foil	Glimmende kaart
 fc_title	Vergelijken met vrienden
 fc_view_friends	Vrienden
 fc_view_games	Spel voor spel

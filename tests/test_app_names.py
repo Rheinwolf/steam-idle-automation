@@ -116,17 +116,15 @@ class ReleasePageTests(unittest.TestCase):
     def test_only_desktop_app_and_phone_app(self):
         text = release_notes.build("2.4.1", "o/r")
         seen = [h.partition("<!--")[0].rstrip() for h in re.findall(r"^## (.*)$", text, re.M)]
-        self.assertEqual(seen, ["⬇️ Downloads", "✨ Desktop app + phone app", "🖥️ Desktop app", "📱 Phone app"])
-        self.assertEqual(text.count("both programs"), 1)      # only the hidden word for older updaters
-        self.assertIn("**desktop app** (Windows, Linux, macOS)", text)
+        self.assertEqual(seen, ["🖥️ Desktop app (Windows, Linux, macOS)", "📱 Phone app (Android, iPhone)", "⬇️ Downloads"])
+        self.assertNotIn("both programs", text)
 
     def test_installed_updaters_still_find_their_parts(self):
         body = release_notes.build("2.4.1", "o/r")
-        self.assertIn("- **", updater._section(body, "in both programs")[1])      # words of every version since v1.2.1
-        self.assertIn("test_app_names", updater.edition_notes(body, "python"))
         notes = updater.release_notes(body)
-        self.assertTrue(notes.startswith("## ✨ Desktop app + phone app\n"))
-        self.assertIn("## 🖥️ Desktop app\n", notes)
+        self.assertIn("- **", notes)
+        self.assertEqual(notes, updater.edition_notes(body, "python"))
+        self.assertNotIn("Downloads", notes)
         self.assertNotIn("<!--", notes)
 
 

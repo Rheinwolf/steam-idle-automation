@@ -522,6 +522,7 @@ steam-idle serve playtime
 | 3.2.4 | Novedades y notas del parche de tus propios juegos | ✅ |
 | 3.2.5 | Vender todo el inventario a tu ritmo | ✅ |
 | 3.2.6 | Compara tus logros con los de tus amigos de Steam | ✅ |
+| 3.2.7 | Comprar los cromos que faltan en un solo paquete | ✅ |
 
 ## Comunidad
 

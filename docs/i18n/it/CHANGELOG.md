@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Novità – Comprare le carte mancanti in un unico pacchetto
+- Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto e apre la pagina di Steam con le quantità giuste. Il pulsante lì lo premi tu; il programma non compra mai nulla.
+- **Il numero giusto di ogni carta:** una medaglia di livello 5 richiede cinque copie di ogni carta. Con 5 carte su 10 ne servono cinque di ogni mancante e quattro di ognuna che hai già. I doppioni e i livelli già raggiunti vengono sottratti.
+- **Un set o molti insieme:** scegli i set a mano o prendi il suggerimento, per esempio solo set iniziati, solo giochi con un certo numero di ore, solo un certo numero di set o solo fino a un budget. I set con una carta molto cara si possono escludere.
+- Su Steam controlla i prezzi e premi lì il pulsante. Steam crea ordini di acquisto e serve abbastanza credito nel Portafoglio di Steam. Le carte comprate non si possono vendere né scambiare per una settimana. Gli ordini di acquisto ancora aperti qui non sono contati.
+- **Dove si trova:** il pulsante «Compra le carte mancanti» nell'inventario, tra gli strumenti gratuiti e nella finestra *Inventario, medaglie e mercato*. «Nel carrello su Steam» apre la pagina di Steam già compilata; se non entra tutto in una pagina, le pagine arrivano una dopo l'altra.
+- **Anche su Android e iPhone:** «Compra le carte mancanti» nelle statistiche e nella pagina delle carte. Il PC fa i conti, il telefono apre la pagina di Steam nel suo browser, dove devi aver effettuato l'accesso.
+
 ## [3.2.6] – 2026-12-29
 
 ### Novità – Confronta i tuoi obiettivi con quelli dei tuoi amici di Steam

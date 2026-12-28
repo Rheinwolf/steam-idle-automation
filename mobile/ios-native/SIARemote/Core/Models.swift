@@ -143,6 +143,8 @@ struct Ping {
     var canFriends: Bool { capabilities.contains("friends") }
     /// The same for the achievements (v3.2.6+).
     var canFriendAch: Bool { capabilities.contains("friend_ach") }
+    /// The PC puts missing trading cards together (v3.2.7+).
+    var canBuy: Bool { capabilities.contains("buy") }
     /// The PC collects the news of the own games (v3.2.4+).
     var canNews: Bool { capabilities.contains("news") }
     /// The PC keeps a history of the pings and measures the way to the phone (v2.3.3+).

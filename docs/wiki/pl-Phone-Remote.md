@@ -209,6 +209,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
 - **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
 
+## Kup brakujące karty (3.2.7)
+
+- **Także na Androidzie i iPhonie:** „Kup brakujące karty” w statystykach i na stronie kart. Liczy komputer, a telefon otwiera stronę Steam w przeglądarce, w której trzeba być zalogowanym.
+- W Steam sprawdź ceny i naciśnij tam przycisk. Steam składa zlecenia kupna i potrzebuje wystarczających środków w portfelu Steam. Kupionych kart nie można przez tydzień sprzedać ani wymienić. Otwarte zlecenia kupna nie są tu wliczone.
+
 ## Sprzedaż całego ekwipunku we własnym tempie (3.2.5)
 
 - **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.

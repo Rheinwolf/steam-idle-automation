@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.7] – 2026-12-29
+
+### Behoben – Das Änderungsprotokoll zeigt wieder die richtigen Texte
+- **Nach dem Umstieg von einer alten 5.x:** Das Fenster zeigte die Texte älterer Versionen, die früher dieselbe Nummer hatten. Das Programm erkennt solche Reste jetzt von selbst und lädt die richtigen Texte. Auch automatische Updates bleiben nicht mehr wegen einer alten Notiz ausgeschaltet.
+- **Der Hinweis „steht auf Englisch da“** erscheint nur noch bei Versionen, bei denen wirklich etwas auf Englisch dasteht.
+- **Neuer Knopf „Löschen und neu aufbauen“** unter der Versionsliste: Er löscht nur die gespeicherten Texte des Änderungsprotokolls und lädt sie neu. Einstellungen und Spielzeiten fasst er nicht an, und ohne Internet bleiben die alten Texte.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

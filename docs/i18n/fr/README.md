@@ -522,6 +522,7 @@ steam-idle serve playtime
 | 3.2.4 | Actualités et notes de patch de vos propres jeux | ✅ |
 | 3.2.5 | Vendre tout l'inventaire à votre rythme | ✅ |
 | 3.2.6 | Comparer vos succès avec ceux de vos amis Steam | ✅ |
+| 3.2.7 | Acheter les cartes manquantes en un seul lot | ✅ |
 
 ## Communauté
 

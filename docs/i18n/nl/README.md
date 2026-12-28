@@ -522,6 +522,7 @@ steam-idle serve playtime
 | 3.2.4 | Nieuws en patchnotes van je eigen games | ✅ |
 | 3.2.5 | De hele inventaris verkopen in je eigen tempo | ✅ |
 | 3.2.6 | Vergelijk je achievements met die van je Steam-vrienden | ✅ |
+| 3.2.7 | Ontbrekende ruilkaarten als één pakket kopen | ✅ |
 
 ## Community
 

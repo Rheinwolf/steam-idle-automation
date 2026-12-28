@@ -2,6 +2,9 @@ package io.github.rheinwolf.steamidle.remote
 
 import io.github.rheinwolf.steamidle.remote.ui.countryName
 import io.github.rheinwolf.steamidle.remote.ui.outageLine
+import io.github.rheinwolf.steamidle.remote.core.BuyBasket
+import io.github.rheinwolf.steamidle.remote.core.BuyList
+import io.github.rheinwolf.steamidle.remote.core.BuySum
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.NetBook
@@ -604,6 +607,20 @@ class CoreTest {
         assertEquals("unknown", g.error); assertEquals(3, g.owners.single().unlocked)
         assertEquals(listOf(null, 9L), g.lines.map { it.mine }); assertEquals(listOf(0L, null), g.lines.map { it.theirs }); assertEquals(listOf(null, 4.5), g.lines.map { it.percent })
         val none = AchPage(JSONObject("{}")); assertTrue(none.people.isEmpty() && none.games.isEmpty() && none.lines.isEmpty() && !none.loading && none.error.isEmpty())
+    }
+
+    /** v3.2.7: missing cards. Unknown is not zero, and only Steam's own page for several items is ever opened. */
+    @Test fun missingCards() {
+        val p = BuyList(JSONObject("""{"job":"","error":"boom","at":5,"sets":2,"suggest":{"sets":1,"pieces":null,"cost":null},"rows":2,
+            "items":[{"key":"10","appid":10,"name":"A","level":0,"target":5,"have":5,"total":10,"hours":1.5,"need":45,"cost":230,"nowhere":0,"current":true,"opened":0,"take":true},{"key":"20f","need":null,"cost":null}]}"""))
+        assertEquals("unknown", p.error); assertEquals("EUR", p.currency); assertFalse(p.busy); assertEquals(BuySum(1, null, null), p.suggest)
+        assertEquals(listOf(45, null), p.items.map { it.need }); assertEquals(listOf(230, null), p.items.map { it.cents }); assertNull(p.items[1].hours); assertNull(p.set)
+        val none = BuyList(JSONObject("{}")); assertTrue(none.items.isEmpty() && none.cards.isEmpty() && none.error.isEmpty() && none.library)
+        val good = BuyBasket.STEAM + "appid=753&items%5B%5D=10-A&qty%5B%5D=5"
+        val b = BuyBasket(JSONObject("""{"ready":true,"currency":"USD","pages":[{"url":"$good","pieces":5,"cost":50,"keys":["10","20"]},{"url":"https://evil.example/?x=https://steamcommunity.com/market/multibuy?","pieces":9,"cost":9,"keys":["30"]},
+            {"url":"$good","pieces":2,"cost":7,"keys":["20"]}]}"""))
+        assertEquals(listOf(good, good), b.pages.map { it.url }); assertEquals(listOf(7, 57, 2), listOf(b.pieces, b.cents, b.sets)); assertEquals("USD", b.currency)
+        assertEquals(listOf("10", "20f"), BuyBasket(JSONObject("""{"ready":false,"missing":["10","20f"],"pages":[]}""")).missing)
     }
 
     /** v3.2.1: what the page asks for, and what a PC may send. */

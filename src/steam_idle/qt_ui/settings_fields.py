@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, sale_pace, release_calendar, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -368,6 +368,10 @@ def _watch(key: str, step: float = 1, label: str = "") -> Field:
 
 def _swap(key: str, step: float = 1, **kw) -> Field:
     return number(key, *card_swap.RANGES[key], step, **kw)
+
+
+def _buy(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *card_buy.RANGES[key], step, **kw)
 
 
 def _friends(key: str, step: float = 1, **kw) -> Field:
@@ -1542,6 +1546,30 @@ GROUPS: tuple[Group, ...] = (
             switch("swap_only"),
         )),
     ), hint="sw_hint"),
+    Group("buy", "buy_title", "SHOPPING_CART", (
+        Section(items=(
+            Part("card_buy", ("buy_btn",)),
+            _buy("buy_level"),
+            _buy("buy_min_have"),
+            _buy("buy_min_hours", digits=1),
+            _buy("buy_max_sets"),
+            choice("buy_order", (("fewest", "buy_order_fewest"), ("cheap", "buy_order_cheap"), ("played", "cards_order_most_played"),
+                                 ("name", "buy_order_name"))),
+            _buy("buy_budget", digits=2),
+        )),
+        Section(advanced=True, items=(
+            _buy("buy_min_share", 5),
+            _buy("buy_max_card", 0.05, digits=2),
+            _buy("buy_max_set", 0.5, digits=2),
+            switch("buy_foil"),
+            switch("buy_skip_drops"),
+            Field("buy_skip_games", TEXT, "swap_skip_games", clean=str.strip),
+            _buy("buy_again_days"),
+            _buy("buy_per_page"),
+            _buy("buy_pause", label="mkt_pause"),
+            switch("buy_open", "fc_open"),
+        )),
+    ), hint="buy_hint"),
     Group("friends", "fc_title", "PEOPLE", (
         Section(items=(
             Part("friends", ("fc_title",)),
@@ -1633,6 +1661,7 @@ GROUPS: tuple[Group, ...] = (
             *(number(key, *market._RANGES[key], label="mk_opt_" + key.removeprefix("market_"))
               for key, _kind in market_desk.CACHE_OPTIONS),
             _swap("swap_hours"),
+            _buy("buy_hours"),
             _friends("fc_hours"),
             _friend_ach("fa_hours", 12),
         ), "cache_inv_hint"),
@@ -1750,7 +1779,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
-    ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "editor")),
+    ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

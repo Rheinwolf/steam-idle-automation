@@ -53,12 +53,12 @@ CAPABILITIES = (
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
     "friend_ach", "action:friend_ach_load", "action:friend_ach_stop",
-    "news",
+    "news", "buy",
     "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)
-READ_POSTS = {"pings", "net", "phones", "news"}       # what a phone that may only look can post; "phones" and "news" check for themselves
+READ_POSTS = {"pings", "net", "phones", "news", "buy"}    # what a phone that may only look can post; the last three check for themselves
 CHAT = "chat/"                          # so does the messenger (v2.5.8)
 CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
@@ -995,6 +995,22 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 res = desk.change(body)
                 self._json(200 if res["ok"] else 400, res)
+            elif endpoint == "buy" and method in ("GET", "POST") and hasattr(bridge, "remote_buy"):
+                # v3.2.7: missing trading cards; the seat has its own lock, Steam is asked on a thread of its own
+                control = ph.may(who.role, ph.CONTROL)
+                if method == "GET":
+                    ask = {k: q(k)[:200] for k in ("q", "offset", "limit", "key", "open")}
+                    self._json(200, bridge.remote_buy().answer(ask if control else {**ask, "open": ""}))
+                    return
+                if not control:
+                    self._denied(who, "ph_only_read", "this phone may only look")
+                    return
+                length = _int(self.headers.get("Content-Length", "0"), 0)
+                if length > 8192:                   # the keys of up to 500 sets
+                    self._json(413, {"error": "too large"})
+                    return
+                res = bridge.remote_buy().change(self._body(length))
+                self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
                 if length > 4096:
@@ -1112,6 +1128,9 @@ class UiThreadBridge:
 
     def remote_news(self) -> Any:
         return self.inner.remote_news()  # type: ignore[attr-defined]    # it has its own lock
+
+    def remote_buy(self) -> Any:
+        return self.inner.remote_buy()  # type: ignore[attr-defined]    # it has its own lock
 
     def remote_net(self) -> net_history.NetHistory:
         return self.inner.remote_net()  # type: ignore[attr-defined]    # it has its own lock

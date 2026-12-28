@@ -640,6 +640,23 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (2.6.5) |
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (2.6.5) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (2.6.5) |
+| `buy_level` | 5 | Fehlende Karten kaufen – Karten sammeln bis zu diesem Abzeichen-Level [1–5] (3.2.7) |
+| `buy_foil` | aus | Fehlende Karten kaufen – Auch Glanzabzeichen (teuer) (3.2.7) |
+| `buy_min_have` | 1 | Fehlende Karten kaufen – Nur Sets mit mindestens so vielen verschiedenen Karten (0 = auch nie begonnene) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Fehlende Karten kaufen – Nur Sets, die mindestens zu so viel Prozent voll sind [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Fehlende Karten kaufen – Nur Spiele mit mindestens so vielen Stunden [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Fehlende Karten kaufen – So viele Sets auf einmal (0 = alle) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Fehlende Karten kaufen – Welche Sets zuerst kommen: `fewest` = wenigste fehlende Karten / `cheap` = günstigste / `played` = am meisten gespielt zuerst / `name` = nach Name (3.2.7) |
+| `buy_max_card` | 0 | Fehlende Karten kaufen – Sets auslassen, in denen eine Karte mehr kostet als (0 = egal) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Fehlende Karten kaufen – Sets auslassen, die insgesamt mehr kosten als (0 = egal) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Fehlende Karten kaufen – Auf einmal nicht mehr ausgeben als (0 = egal) [0–100000] (3.2.7) |
+| `buy_skip_drops` | aus | Fehlende Karten kaufen – Spiele auslassen, die noch gratis Karten abwerfen (3.2.7) |
+| `buy_skip_games` | – | Fehlende Karten kaufen – Diese Spiele auslassen (AppIDs) (3.2.7) |
+| `buy_again_days` | 1 | Fehlende Karten kaufen – Ein bei Steam geöffnetes Set so viele Tage nicht wieder vorschlagen [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Fehlende Karten kaufen – Verschiedene Karten auf einer Steam-Seite [1–100] (3.2.7) |
+| `buy_open` | an | Fehlende Karten kaufen – Beim Öffnen der Seite einlesen, was zu alt ist (3.2.7) |
+| `buy_pause` | 3 | Fehlende Karten kaufen – Pause zwischen zwei Fragen (Sekunden) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Fehlende Karten kaufen – Karten und Preise gelten so viele Stunden als aktuell [1–720] (3.2.7) |
 | `fc_by` | `total` | Mit Freunden vergleichen – Die Plätze zählen: `total` = alle Stunden / `recent` = die letzten zwei Wochen (3.1.2) |
 | `fc_view` | `friends` | Mit Freunden vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (3.1.2) |
 | `fc_open` | an | Mit Freunden vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (3.1.2) |

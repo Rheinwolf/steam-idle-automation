@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Nouveau – Acheter les cartes manquantes en un seul lot
+- Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de badge choisi et ouvre la page de Steam avec les bonnes quantités. C'est vous qui appuyez sur le bouton là-bas ; le programme n'achète jamais rien.
+- **Le bon nombre de chaque carte :** un badge de niveau 5 demande cinq exemplaires de chaque carte. Avec 5 cartes sur 10, il en faut cinq de chaque carte manquante et quatre de chaque carte que vous avez déjà. Les doubles et les niveaux déjà atteints sont déduits.
+- **Un set ou plusieurs à la fois :** choisissez les sets à la main ou prenez la suggestion, par exemple seulement les sets commencés, les jeux avec un certain nombre d'heures, un nombre limité de sets ou un budget. Les sets avec une carte très chère peuvent être écartés.
+- Chez Steam, vérifiez les prix puis appuyez sur le bouton. Steam place des ordres d'achat et il faut assez d'argent dans votre porte-monnaie Steam. Les cartes achetées ne peuvent être ni vendues ni échangées pendant une semaine. Les ordres d'achat encore ouverts ne sont pas comptés ici.
+- **Où le trouver :** le bouton « Acheter les cartes manquantes » dans l'inventaire, parmi les outils gratuits et dans la fenêtre *Inventaire, badges et marché*. « Dans le panier chez Steam » ouvre la page de Steam déjà remplie ; si tout ne tient pas sur une page, les pages se suivent.
+- **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.
+
 ## [3.2.6] – 2026-12-29
 
 ### Nouveau – Comparer vos succès avec ceux de vos amis Steam

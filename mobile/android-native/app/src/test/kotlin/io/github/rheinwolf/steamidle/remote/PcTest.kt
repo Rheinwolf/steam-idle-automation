@@ -4,6 +4,8 @@ import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
+import io.github.rheinwolf.steamidle.remote.core.BuyBasket
+import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
@@ -146,6 +148,20 @@ class PcTest {
         repeat(30) { if (g.loading) { delay(200); g = a.friendAch(ask) } }
         assertEquals(p.people[0].id, g.friendId); assertEquals(both.games[0].theirs, g.theirs); assertEquals(both.games[0].mine, g.mine); assertEquals(g.all, g.lines.size)
         a.manage("leave")
+    }
+
+    /** v3.2.7: missing cards, from the real desk of the PC program with made-up offers. Nothing can be bought there. */
+    @Test fun missingCards() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().has("buy"))
+        suspend fun ready(): BuyList { var p = a.buy(); repeat(50) { if (p.busy) { delay(100); p = a.buy() } }; return p }
+        a.buyDo("load"); val p = ready(); assertTrue(p.sets > 0 && p.items.size == p.sets && p.at > 0)
+        val key = p.items[0].key; var b = BuyBasket(a.buyDo("cart", listOf(key)))
+        if (!b.ready) { assertEquals(listOf(key), b.missing); a.buyDo("prices", b.missing); ready(); b = BuyBasket(a.buyDo("cart", listOf(key))) }
+        assertTrue(b.ready && b.pages.isNotEmpty() && b.pieces > 0 && b.cents > 0); assertEquals(1, b.sets)
+        val one = a.buy(key = key); assertEquals(b.pieces, one.cards.filter { !it.gone }.sumOf { it.need })
+        a.buyDo("opened", listOf(key)); assertTrue(a.buy(key = key).set!!.opened > 0)
+        assertEquals(400, refuses<Refused> { a.buyDo("buy") }.code)
     }
 
     /** v3.2.4: the news of the games, read by the real desk of the PC program. */

@@ -743,6 +743,41 @@ pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
 play_plan	玩什麼，玩多久
 play_plan_sub	哪些遊戲、多少小時、依什麼順序
+buy_title	購買缺少的卡片
+buy_hint	計算到所選徽章等級為止每張卡片還缺多少，並開啟已填好數量的 Steam 頁面。那裡的按鈕由你自己按；本程式絕不會購買任何東西。
+buy_load	讀取我的徽章
+buy_prices	計算價格
+buy_cart	放入 Steam 購物籃
+buy_next	開啟下一頁（%1$s / %2$s）
+buy_col_need	需購買
+buy_col_cost	約
+buy_col_owned	已有
+buy_sum	符合的套組：%1$s。推薦：%2$s 套，%3$s 張，約 %4$s。
+buy_picked	已選擇：%1$s 套，%2$s 張，約 %3$s。
+buy_never	尚未讀取。程式會先查看你的徽章，只在你需要的地方查詢價格。
+buy_reading	正在讀取卡片和價格：%1$s / %2$s …
+buy_none	沒有套組符合這些設定。
+buy_nothing	目前沒有人出售這些套組缺少的卡片。
+buy_confirm	開啟 Steam 頁面：%2$s 套共 %1$s 張卡片，約 %3$s？
+buy_yes	在 Steam 開啟
+buy_pages	一頁放不下。將分成 %s 頁，依次開啟。
+buy_note	請在 Steam 核對價格，然後按那裡的按鈕。Steam 會建立訂購單，你的 Steam 錢包需要有足夠餘額。買到的卡片一週內不能出售或交易。尚未成交的訂購單未計算在內。
+buy_opened	Steam 已在瀏覽器中開啟。是否購買由你決定。
+buy_state_new	價格未知
+buy_state_ready	就緒
+buy_state_short	無人出售：%s
+buy_state_opened	於 %s 開啟
+buy_gone	無人出售
+buy_library	請先載入你的遊戲庫：否則無法得知遊戲時數。
+buy_err_login	Steam 社群未辨識你的登入。請在「免費套件」分頁重新登入。
+buy_err_limit	Steam 提示：請求過多。請稍後再試。
+buy_err_offline	無法連線到 Steam。
+buy_err_refused	Steam 已拒絕：
+buy_err_unknown	Steam 沒有給出可用的回覆。
+buy_waiting	Steam 提示：請求過多。等待 %s 分鐘後繼續。
+buy_loading	正在詢問 Steam …
+buy_level	等級
+buy_foil	閃亮卡片
 fc_title	與好友比較
 fc_view_friends	好友
 fc_view_games	逐款遊戲

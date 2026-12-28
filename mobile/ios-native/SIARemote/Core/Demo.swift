@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "buy",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -81,6 +81,7 @@ final class Demo: @unchecked Sendable {
         case "achievements": return try achievements(J.i(q("appid")))
         case "friends": return friends(q)
         case "friend_ach": return friendAch(q)
+        case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
@@ -295,6 +296,77 @@ final class Demo: @unchecked Sendable {
                           "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
                 "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "perfect": perfect(), "cost": cost()]
+    }
+
+    // MARK: missing trading cards: invented sets, and no page of Steam's opens
+    private struct Shelf {
+        let row: Int, level: Int, have: Int, total: Int, cents: Int
+        var foil = false, gone = 0, priced = true, opened = 0
+        var target: Int { foil ? 1 : 5 }
+        func owned(_ card: Int) -> Int { card < have ? 1 : 0 }
+        func need(_ card: Int) -> Int { target - level - owned(card) }
+        func cost(_ card: Int) -> Int { need(card) * (cents + card * 2) }
+        func sold(_ card: Int) -> Bool { card >= gone }
+        var need: Int { (0..<total).reduce(0) { $0 + need($1) } }
+        var onSale: Int { (gone..<total).reduce(0) { $0 + need($1) } }
+        var cost: Int { (gone..<total).reduce(0) { $0 + cost($1) } }
+    }
+    private var shelf = [Shelf(row: 1, level: 2, have: 6, total: 8, cents: 4), Shelf(row: 0, level: 0, have: 5, total: 10, cents: 5), Shelf(row: 3, level: 1, have: 4, total: 6, cents: 7, gone: 1),
+                         Shelf(row: 10, level: 0, have: 3, total: 9, cents: 11), Shelf(row: 9, level: 0, have: 6, total: 7, cents: 38, foil: true), Shelf(row: 5, level: 0, have: 1, total: 12, cents: 6, priced: false)]
+    private var shopJob = "", shopAt = Date(), shopKeys: Set<String> = []
+    private func key(_ s: Shelf) -> String { "\(rows[s.row].appid)" + (s.foil ? "f" : "") }
+    private func offered(_ s: Shelf) -> Bool { s.priced && s.opened == 0 && !s.foil }
+
+    private func json(_ s: Shelf) -> JSON {
+        let r = rows[s.row], cost: Any = s.priced ? s.cost as Any : NSNull()
+        return ["key": key(s), "appid": r.appid, "name": r.name, "foil": s.foil, "level": s.level, "target": s.target, "have": s.have, "total": s.total, "drops": 0,
+                "hours": (r.hours * 10).rounded() / 10, "need": s.need, "cost": cost, "nowhere": s.gone, "current": s.priced && s.opened == 0, "opened": s.opened, "take": offered(s)]
+    }
+
+    private func shop(_ q: (String) -> String) -> JSON {
+        let many = shopJob == "prices" ? shopKeys.count : shelf.count, done = Int(Date().timeIntervalSince(shopAt) / 0.7), now = Int(Date().timeIntervalSince1970)
+        if !shopJob.isEmpty, done >= many {
+            if shopJob == "prices" { for i in shelf.indices where shopKeys.contains(key(shelf[i])) { shelf[i].priced = true; shelf[i].opened = 0 } }
+            shopJob = ""
+        }
+        let take = shelf.filter(offered), busy = !shopJob.isEmpty
+        let sum: JSON = ["sets": take.count, "pieces": take.reduce(0) { $0 + $1.onSale }, "cost": take.reduce(0) { $0 + $1.cost }]
+        var out: JSON = ["ok": true, "login": true, "job": shopJob, "done": busy ? done : 0, "total": busy ? many : 0, "wait": 0, "error": "", "at": now - 1800, "now": now,
+                         "currency": "EUR", "level": 5, "sets": shelf.count, "library": true, "suggest": sum]
+        if !q("key").isEmpty {
+            guard let s = shelf.first(where: { key($0) == q("key") }) else { out["set"] = NSNull(); out["cards"] = [JSON](); return out }
+            var cards: [JSON] = []
+            for i in 0..<s.total {
+                let cost: Any = s.priced && s.sold(i) ? s.cost(i) as Any : NSNull()
+                cards.append(["name": "\(rows[s.row].name) #\(i + 1)", "owned": s.owned(i), "need": s.need(i), "cost": cost, "gone": s.priced && !s.sold(i)])
+            }
+            out["set"] = json(s); out["cards"] = cards
+            return out
+        }
+        let found = shelf.filter { q("q").isEmpty || rows[$0.row].name.localizedCaseInsensitiveContains(q("q")) }, from = min(max(0, Int(q("offset")) ?? 0), found.count)
+        out["rows"] = found.count; out["offset"] = from; out["items"] = found[from...].prefix(max(0, Int(q("limit")) ?? 50)).map(json)
+        return out
+    }
+
+    private func order(_ b: JSON) throws -> JSON {
+        let keys = b["keys"] as? [String]
+        let chosen = shelf.indices.filter { i in keys.map { $0.contains(key(shelf[i])) } ?? offered(shelf[i]) }
+        switch J.s(b["do"]) {
+        case "load", "prices": shopJob = J.s(b["do"]); shopAt = Date(); shopKeys = Set(chosen.map { key(shelf[$0]) })
+        case "stop": shopJob = ""
+        case "opened": for i in chosen { shelf[i].opened = Int(Date().timeIntervalSince1970) }
+        case "cart":
+            let old = chosen.filter { !shelf[$0].priced || shelf[$0].opened > 0 }.map { key(shelf[$0]) }
+            if !old.isEmpty { return ["ok": true, "ready": false, "missing": old, "pages": [JSON]()] }
+            var pages: [JSON] = []
+            for start in stride(from: 0, to: chosen.count, by: 2) {
+                let part = chosen[start..<min(start + 2, chosen.count)].map { shelf[$0] }
+                pages.append(["url": BuyBasket.steam + "appid=753", "pieces": part.reduce(0) { $0 + $1.onSale }, "cards": part.reduce(0) { $0 + $1.total }, "cost": part.reduce(0) { $0 + $1.cost }, "keys": part.map(key)])
+            }
+            return ["ok": true, "ready": true, "missing": [String](), "currency": "EUR", "pages": pages]
+        default: throw ApiError.server(code: 404, text: "not found")
+        }
+        return ["ok": true]
     }
 
     // MARK: games that lost their 100 %: row, kind, achievements back then, days ago

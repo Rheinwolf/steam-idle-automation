@@ -640,6 +640,23 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `swap_hours` | 12 | Trocar cartas – As cartas dos amigos valem como atuais por tantas horas (2.6.5) |
 | `swap_people` | [] | Trocar cartas – Adicionar pessoa (2.6.5) |
 | `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (2.6.5) |
+| `buy_level` | 5 | Comprar cartas que faltam – Juntar cartas até este nível de insígnia [1–5] (3.2.7) |
+| `buy_foil` | não | Comprar cartas que faltam – Também insígnias brilhantes (caras) (3.2.7) |
+| `buy_min_have` | 1 | Comprar cartas que faltam – Só conjuntos com pelo menos esta quantidade de cartas diferentes (0 = também os nunca iniciados) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Comprar cartas que faltam – Só conjuntos completos em pelo menos esta porcentagem [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Comprar cartas que faltam – Só jogos com pelo menos estas horas [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Comprar cartas que faltam – Conjuntos de uma vez (0 = todos) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Comprar cartas que faltam – Quais conjuntos vêm primeiro: `fewest` = menos cartas faltando / `cheap` = mais baratos / `played` = mais jogados primeiro / `name` = por nome (3.2.7) |
+| `buy_max_card` | 0 | Comprar cartas que faltam – Deixar de fora conjuntos com uma carta mais cara que (0 = sem limite) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Comprar cartas que faltam – Deixar de fora conjuntos que custem no total mais que (0 = sem limite) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Comprar cartas que faltam – Não passar deste valor de uma vez (0 = sem limite) [0–100000] (3.2.7) |
+| `buy_skip_drops` | não | Comprar cartas que faltam – Deixar de fora jogos que ainda dão cartas de graça (3.2.7) |
+| `buy_skip_games` | – | Comprar cartas que faltam – Pular estes jogos (AppIDs) (3.2.7) |
+| `buy_again_days` | 1 | Comprar cartas que faltam – Não sugerir de novo um conjunto aberto no Steam por estes dias [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Comprar cartas que faltam – Cartas diferentes em uma página do Steam [1–100] (3.2.7) |
+| `buy_open` | sim | Comprar cartas que faltam – Ao abrir a página, ler o que estiver antigo demais (3.2.7) |
+| `buy_pause` | 3 | Comprar cartas que faltam – Pausa entre duas perguntas (segundos) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Comprar cartas que faltam – Cartas e preços valem como atuais por estas horas [1–720] (3.2.7) |
 | `fc_by` | `total` | Comparar com amigos – As posições contam: `total` = todas as horas / `recent` = as últimas duas semanas (3.1.2) |
 | `fc_view` | `friends` | Comparar com amigos – Mostrar primeiro: `friends` = Amigos / `together` = Um amigo / `games` = Jogo a jogo (3.1.2) |
 | `fc_open` | sim | Comparar com amigos – Ao abrir a página, ler o que estiver antigo demais (3.1.2) |

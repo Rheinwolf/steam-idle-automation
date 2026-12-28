@@ -743,6 +743,41 @@ pcset_sure	Değiştir
 pcset_many	Daha fazlası var. Aramaya bir kelime ekle.
 play_plan	Ne, ne kadar süre çalışsın
 play_plan_sub	Hangi oyunlar, kaç saat ve hangi sırayla
+buy_title	Eksik kartları satın al
+buy_hint	Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesaplar ve Steam sayfasını doğru adetlerle açar. Oradaki düğmeye siz basarsınız; program asla bir şey satın almaz.
+buy_load	Rozetlerimi oku
+buy_prices	Fiyatları hesapla
+buy_cart	Steam'de sepete
+buy_next	Sonraki sayfayı aç (%1$s / %2$s)
+buy_col_need	Alınacak
+buy_col_cost	Yaklaşık
+buy_col_owned	Sizde
+buy_sum	Uyan setler: %1$s. Öneri: %2$s set, %3$s kart, yaklaşık %4$s.
+buy_picked	Seçilen: %1$s set, %2$s kart, yaklaşık %3$s.
+buy_never	Henüz okunmadı. Program önce rozetlerinize bakar ve yalnızca istediğiniz yerde fiyat sorar.
+buy_reading	Kartlar ve fiyatlar okunuyor: %1$s / %2$s …
+buy_none	Bu ayarlara uyan set yok.
+buy_nothing	Bu setlerin eksik kartlarını şu anda kimse satmıyor.
+buy_confirm	Steam sayfası %2$s setten %1$s kartla, yaklaşık %3$s için açılsın mı?
+buy_yes	Steam'de aç
+buy_pages	Bu tek sayfaya sığmıyor. Art arda %s sayfa olacak.
+buy_note	Steam'de fiyatları kontrol edin ve oradaki düğmeye basın. Steam satın alma emirleri oluşturur ve Steam Cüzdanınızda yeterli bakiye gerekir. Aldığınız kartlar bir hafta satılamaz veya takas edilemez. Hâlâ açık satın alma emirleri burada sayılmaz.
+buy_opened	Steam tarayıcıda açık. Satın alıp almamak size kalmış.
+buy_state_new	fiyat bilinmiyor
+buy_state_ready	hazır
+buy_state_short	satışta yok: %s
+buy_state_opened	%s tarihinde açıldı
+buy_gone	satışta yok
+buy_library	Lütfen önce kütüphanenizi yükleyin: onsuz oyunlarınızın saatleri bilinmez.
+buy_err_login	Steam Topluluğu oturumunu görmüyor. Ücretsiz Paketler sekmesinde yeniden giriş yap.
+buy_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
+buy_err_offline	Steam'e bağlantı yok.
+buy_err_refused	Steam reddetti:
+buy_err_unknown	Steam kullanılabilir bir yanıt vermedi.
+buy_waiting	Steam diyor ki: çok fazla istek. %s dk bekleniyor, sonra devam edilecek.
+buy_loading	Steam'e soruluyor …
+buy_level	Seviye
+buy_foil	Parlak kart
 fc_title	Arkadaşlarla karşılaştır
 fc_view_friends	Arkadaşlar
 fc_view_games	Oyun oyun

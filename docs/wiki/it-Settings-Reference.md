@@ -640,6 +640,23 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (2.6.5) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (2.6.5) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (2.6.5) |
+| `buy_level` | 5 | Compra le carte mancanti – Raccogli carte fino a questo livello di medaglia [1–5] (3.2.7) |
+| `buy_foil` | no | Compra le carte mancanti – Anche medaglie brillanti (costose) (3.2.7) |
+| `buy_min_have` | 1 | Compra le carte mancanti – Solo set con almeno questo numero di carte diverse (0 = anche quelli mai iniziati) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Compra le carte mancanti – Solo set completi almeno a questa percentuale [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Compra le carte mancanti – Solo giochi con almeno queste ore [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Compra le carte mancanti – Quanti set in una volta (0 = tutti) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Compra le carte mancanti – Quali set per primi: `fewest` = meno carte mancanti / `cheap` = più economici / `played` = prima i più giocati / `name` = per nome (3.2.7) |
+| `buy_max_card` | 0 | Compra le carte mancanti – Escludi i set con una carta più cara di (0 = nessun limite) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Compra le carte mancanti – Escludi i set che costano in totale più di (0 = nessun limite) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Compra le carte mancanti – Non superare questo importo in una volta (0 = nessun limite) [0–100000] (3.2.7) |
+| `buy_skip_drops` | no | Compra le carte mancanti – Escludi i giochi che danno ancora carte gratis (3.2.7) |
+| `buy_skip_games` | – | Compra le carte mancanti – Salta questi giochi (AppID) (3.2.7) |
+| `buy_again_days` | 1 | Compra le carte mancanti – Non riproporre un set aperto su Steam per questi giorni [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Compra le carte mancanti – Carte diverse in una pagina di Steam [1–100] (3.2.7) |
+| `buy_open` | sì | Compra le carte mancanti – All'apertura della pagina leggi ciò che è troppo vecchio (3.2.7) |
+| `buy_pause` | 3 | Compra le carte mancanti – Pausa tra due domande (secondi) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Compra le carte mancanti – Carte e prezzi valgono come aggiornati per queste ore [1–720] (3.2.7) |
 | `fc_by` | `total` | Confronta con gli amici – I posti contano: `total` = tutte le ore / `recent` = le ultime due settimane (3.1.2) |
 | `fc_view` | `friends` | Confronta con gli amici – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (3.1.2) |
 | `fc_open` | sì | Confronta con gli amici – All'apertura della pagina leggi ciò che è troppo vecchio (3.1.2) |

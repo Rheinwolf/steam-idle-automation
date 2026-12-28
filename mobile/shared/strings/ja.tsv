@@ -743,6 +743,41 @@ pcset_sure	変更する
 pcset_many	ほかにもあります。検索に言葉を足してください。
 play_plan	何をどれだけプレイするか
 play_plan_sub	どのゲームを、何時間、どの順番で
+buy_title	足りないカードを買う
+buy_hint	選んだバッジレベルまでに各カードがあと何枚必要かを計算し、正しい枚数を入れた Steam のページを開きます。そこでボタンを押すのはあなたです。プログラムが購入することはありません。
+buy_load	バッジを読み込む
+buy_prices	価格を計算
+buy_cart	Steam のカートへ
+buy_next	次のページを開く（%1$s / %2$s）
+buy_col_need	購入枚数
+buy_col_cost	およそ
+buy_col_owned	所持
+buy_sum	該当セット：%1$s。提案：%2$s セット、%3$s 枚、約 %4$s。
+buy_picked	選択中：%1$s セット、%2$s 枚、約 %3$s。
+buy_never	まだ読み込んでいません。まずバッジを確認し、価格は必要なところだけ問い合わせます。
+buy_reading	カードと価格を読み込み中：%1$s / %2$s …
+buy_none	この設定に合うセットはありません。
+buy_nothing	これらのセットの足りないカードは現在誰も出品していません。
+buy_confirm	%2$s セット、%1$s 枚、約 %3$s の Steam ページを開きますか？
+buy_yes	Steam で開く
+buy_pages	1 ページに収まりません。%s ページを順番に開きます。
+buy_note	Steam で価格を確認し、そこのボタンを押してください。Steam は買い注文を出すため、Steam ウォレットに十分な残高が必要です。買ったカードは 1 週間、売却もトレードもできません。まだ成立していない買い注文はここでは数えません。
+buy_opened	ブラウザーで Steam を開きました。購入するかどうかはあなた次第です。
+buy_state_new	価格不明
+buy_state_ready	準備完了
+buy_state_short	出品なし：%s
+buy_state_opened	%s に開いた
+buy_gone	出品なし
+buy_library	先にライブラリを読み込んでください。ないとゲームの時間がわかりません。
+buy_err_login	Steamコミュニティがログインを認識していません。無料パッケージのタブでログインし直してください。
+buy_err_limit	Steamの応答：リクエストが多すぎます。後でもう一度お試しください。
+buy_err_offline	Steamに接続できません。
+buy_err_refused	Steamが拒否しました：
+buy_err_unknown	Steamから使える応答がありませんでした。
+buy_waiting	Steamの応答：リクエストが多すぎます。%s分待ってから続けます。
+buy_loading	Steamに問い合わせ中 …
+buy_level	レベル
+buy_foil	フォイルカード
 fc_title	フレンドと比較
 fc_view_friends	フレンド
 fc_view_games	ゲームごと

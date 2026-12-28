@@ -1,0 +1,232 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package io.github.rheinwolf.steamidle.remote.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.rheinwolf.steamidle.remote.AppModel
+import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.BuyList
+import io.github.rheinwolf.steamidle.remote.core.BuySet
+import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.joined
+import io.github.rheinwolf.steamidle.remote.core.t
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private val side = Modifier.padding(horizontal = 16.dp)
+private fun price(cents: Int?, currency: String) = if (cents == null) "?" else money(cents / 100.0, currency)
+private fun pieces(n: Int?) = if (n == null) "?" else number(n)
+
+/** What the PC said about the sets, as long as the page is open. */
+private class Sets(private val m: AppModel, private val key: String) {
+    var page by mutableStateOf<BuyList?>(null); private set
+    var items by mutableStateOf<List<BuySet>>(emptyList()); private set
+    /** counts what was started here: the page looks at once */
+    var round by mutableIntStateOf(0); private set
+    /** every set that was on the screen once, for the sum of the ticked ones */
+    val seen = HashMap<String, BuySet>()
+    private var asked = ""
+    private var shown: String? = null
+    private var opened = false
+
+    suspend fun load(words: String, offset: Int = 0): BuyList? {
+        asked = words
+        val same = shown == words
+        val got = m.buy(words, offset, if (offset == 0 && same) items.size.coerceIn(50, 200) else 50, key, !opened) ?: return null
+        if (asked != words) return null // something else is wanted by now
+        opened = true; shown = words
+        got.items.forEach { seen[it.key] = it }
+        items = joined(if (same) items else emptyList(), got.items, offset, got.rows) { it.key }
+        page = got
+        return got
+    }
+
+    suspend fun more() { val words = shown ?: return; if (words == asked && items.size < (page?.rows ?: 0)) load(words, items.size) }
+    suspend fun tell(what: String, keys: List<String>? = null) { if (m.buyDo(what, keys) != null) round++ }
+}
+
+/** Asks when the page opens or wants something else, and again and again while the PC reads. */
+@Composable
+private fun asking(m: AppModel, words: String = "", key: String = ""): Sets {
+    val sets = remember(m.openId, key) { Sets(m, key) }
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(sets, words, sets.round, m.buyOn, m.basketBusy, m.basketAt) {
+        if (m.buyOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (words.isNotEmpty()) delay(250) // still typing
+            while (sets.load(words)?.busy != false || m.basketBusy) delay(if (m.reach == Reach.Cloudflare) 6000 else 2000)
+        }
+    }
+    return sets
+}
+
+/** How far the PC is, and what went wrong. */
+private fun RowsScope.state(p: BuyList) {
+    if (p.wait > 0) note(t("buy_waiting", number(p.wait)))
+    else if (p.busy) note(if (p.total > 0) t("buy_reading", number(p.done), number(p.total)) else t("buy_loading"))
+    else if (p.error.isNotEmpty()) note(t("buy_err_${p.error}"), warn = true)
+}
+
+/** The basket: ticked sets, one set, or the PC's suggestion. Once a page is open, the next one. */
+private fun RowsScope.basket(m: AppModel, p: BuyList, keys: List<String>?, some: Boolean, go: (String) -> Boolean) {
+    val b = m.basket
+    if (b != null && m.basketAt > 0) {
+        row(t("buy_next", number(m.basketAt + 1), number(b.pages.size)), icon = R.drawable.ic_shopping_cart) { m.openBasket(go) }
+        row(t("cancel"), end = 0) { m.dropBasket() }
+    } else if (some && !p.busy && !m.basketBusy) row(t("buy_cart"), icon = R.drawable.ic_shopping_cart) { m.fillBasket(keys) }
+}
+
+/** Says what would be in it, before anything opens. */
+@Composable
+private fun Sure(m: AppModel, go: (String) -> Boolean) {
+    val b = m.basket ?: return
+    if (m.basketAt > 0) return
+    AlertDialog(
+        onDismissRequest = { m.dropBasket() }, title = { Text(t("buy_title")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
+                Text(t("buy_confirm", number(b.pieces), number(b.sets), price(b.cents, b.currency)))
+                if (b.pages.size > 1) Text(t("buy_pages", number(b.pages.size)))
+                Text(t("buy_note"), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = { TextButton({ m.openBasket(go) }, shapes = ButtonDefaults.shapes()) { Text(t("buy_yes")) } },
+        dismissButton = { TextButton({ m.dropBasket() }, shapes = ButtonDefaults.shapes()) { Text(t("cancel")) } },
+    )
+}
+
+/** Every set with missing cards, and what the PC would buy (v3.2.7). */
+@Composable
+fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
+    var words by rememberSaveable { mutableStateOf("") }
+    var ticked by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val sets = asking(m, words); val p = sets.page
+    val scope = rememberCoroutineScope(); val context = LocalContext.current
+    val go: (String) -> Boolean = { context.go(it) }
+    Sure(m, go)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        item { Column(side.padding(bottom = 12.dp)) { Search(words, t("fc_search")) { words = it } } }
+        item {
+            Rows(modifier = side.padding(bottom = 12.dp)) {
+                if (p == null) return@Rows note(t("buy_loading"))
+                state(p)
+                val mine = ticked.map { sets.seen[it] }
+                if (mine.isNotEmpty()) note(t("buy_picked", number(mine.size), pieces(mine.sum { it?.need }), price(mine.sum { it?.cents }, p.currency)))
+                else if (p.sets > 0) note(t("buy_sum", number(p.sets), number(p.suggest.sets), pieces(p.suggest.pieces), price(p.suggest.cents, p.currency)))
+                else if (!p.busy && p.error.isEmpty()) note(t(if (p.at == 0L) "buy_never" else if (!p.library) "buy_library" else "buy_none"))
+                if (!m.mayBuy || p.error == "login") return@Rows
+                basket(m, p, ticked.ifEmpty { null }, p.sets > 0, go)
+                if (p.busy || m.basketBusy) row(t("stop"), icon = R.drawable.ic_stop, end = 0) { m.dropBasket(); scope.launch { sets.tell("stop") } }
+                else {
+                    if (p.sets > 0) row(t("buy_prices"), icon = R.drawable.ic_search, end = 0) { scope.launch { sets.tell("prices", ticked.ifEmpty { null }) } }
+                    row(t("buy_load"), icon = R.drawable.ic_refresh, end = 0) { scope.launch { sets.tell("load") } }
+                }
+            }
+        }
+        if (p != null) itemsIndexed(sets.items, key = { _, r -> r.key }) { i, r ->
+            SetRow(r, p.currency, i, sets.items.size, if (m.mayBuy) r.key in ticked else null, { on -> ticked = if (on) ticked + r.key else ticked - r.key }) { open(Page.BuyOne(r.key, r.name)) }
+            if (i >= sets.items.size - 5) LaunchedEffect(sets.items.size) { sets.more() }
+        }
+        item { Column(side.padding(top = 12.dp), Arrangement.spacedBy(8.dp)) { Note(t("buy_hint")); Note(t("buy_note")) } }
+    }
+}
+
+/** null as soon as one of them is unknown. */
+private fun List<BuySet?>.sum(of: (BuySet?) -> Int?): Int? = fold(0 as Int?) { all, x -> of(x)?.let { all?.plus(it) } }
+
+private fun stateOf(r: BuySet) = when {
+    r.opened > 0 && !r.current -> t("buy_state_opened", day(r.opened))
+    r.cents == null || !r.current -> t("buy_state_new")
+    r.nowhere > 0 -> t("buy_state_short", number(r.nowhere))
+    else -> t("buy_state_ready")
+}
+
+@Composable
+private fun SetRow(r: BuySet, currency: String, index: Int, count: Int, ticked: Boolean?, tick: (Boolean) -> Unit, open: () -> Unit) = SegmentedListItem(
+    onClick = open, shapes = ListItemDefaults.segmentedShapes(index, count), modifier = side, colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    leadingContent = { if (ticked == null) Art(small(r.appid), r.name, Modifier.width(80.dp).height(38.dp).clip(MaterialTheme.shapes.medium)) else Checkbox(ticked, tick) },
+    supportingContent = { Text(listOfNotNull("${r.have} / ${r.total}", r.hours?.let(::shortTime), if (r.foil) t("buy_foil") else null, stateOf(r)).joinToString(" · ")) },
+    trailingContent = {
+        Column(horizontalAlignment = Alignment.End) {
+            Text(price(r.cents, currency), style = MaterialTheme.typography.titleMedium)
+            Text("${pieces(r.need)} ×", style = MaterialTheme.typography.bodyMedium)
+        }
+    },
+) { Text(r.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+
+/** The cards of one set: how many there are and how many are missing. */
+@Composable
+fun BuyOnePage(m: AppModel, key: String, padding: PaddingValues, open: (Page) -> Unit) {
+    val sets = asking(m, key = key); val p = sets.page; val r = p?.set
+    val scope = rememberCoroutineScope(); val context = LocalContext.current
+    val go: (String) -> Boolean = { context.go(it) }
+    Sure(m, go)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Rows {
+                if (p == null) return@Rows note(t("buy_loading"))
+                state(p)
+                if (r == null) return@Rows note(t("buy_none"))
+                free {
+                    Fact(t("buy_level"), "${r.level} → ${r.target}")
+                    Fact(t("buy_col_need"), pieces(r.need))
+                    Fact(t("buy_col_cost"), price(r.cents, p.currency))
+                    Note(stateOf(r))
+                }
+                if (m.mayBuy) {
+                    basket(m, p, listOf(key), true, go)
+                    if (p.busy || m.basketBusy) row(t("stop"), icon = R.drawable.ic_stop, end = 0) { m.dropBasket(); scope.launch { sets.tell("stop") } }
+                    else row(t("buy_prices"), icon = R.drawable.ic_search, end = 0) { scope.launch { sets.tell("prices", listOf(key)) } }
+                }
+                row(r.name, icon = R.drawable.ic_library_books) { open(Page.GameInfo(r.appid, r.name)) }
+            }
+        }
+        if (p != null && p.cards.isNotEmpty()) item {
+            Rows {
+                p.cards.forEach { c ->
+                    free {
+                        Fact(c.name, if (c.need > 0) "${number(c.need)} ×" else "✓")
+                        Note(listOfNotNull("${t("buy_col_owned")}: ${number(c.owned)}", if (c.gone) t("buy_gone") else c.cents?.takeIf { c.need > 0 }?.let { price(it, p.currency) }).joinToString(" · "), warn = c.gone)
+                    }
+                }
+            }
+        }
+        item { Note(t("buy_note"), modifier = side) }
+    }
+}

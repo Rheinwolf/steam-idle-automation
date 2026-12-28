@@ -209,6 +209,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
 - **Android and iPhone:** the same blocks open from the Playtime page of the app.
 
+## Buy missing cards (3.2.7)
+
+- **On Android and iPhone, too:** “Buy missing cards” in the statistics and on the page of the trading cards. The PC does the sums, the phone opens Steam's page in its browser, where you have to be signed in.
+- At Steam, check the prices and press the button there. Steam places buy orders and needs enough money in your Steam Wallet. Cards you buy cannot be sold or traded for a week. Buy orders that are still open are not counted here.
+
 ## Sell the whole inventory at your own speed (3.2.5)
 
 - **Android and iPhone:** while the PC is selling, the home page shows the same with pause, stop and speed. The phone never starts a sale and never confirms one.

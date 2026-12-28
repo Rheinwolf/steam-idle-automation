@@ -1,0 +1,300 @@
+import Observation
+import SwiftUI
+
+private func price(_ cents: Int?, _ currency: String) -> String { cents.map { fmtMoney(Double($0) / 100, currency) } ?? "?" }
+private func pieces(_ n: Int?) -> String { n?.formatted() ?? "?" }
+/// nil as soon as one of them is unknown.
+private func sum(_ all: [Int?]) -> Int? { all.reduce(Int?(0)) { so, x in so.flatMap { a in x.map { a + $0 } } } }
+
+private func stateText(_ r: BuySet) -> String {
+    if r.opened > 0, !r.current { return t("buy_state_opened", fmtDay(r.opened)) }
+    if r.cents == nil || !r.current { return t("buy_state_new") }
+    return r.nowhere > 0 ? t("buy_state_short", r.nowhere.formatted()) : t("buy_state_ready")
+}
+
+/// What the PC said about the sets, as long as the page is open.
+@MainActor @Observable final class BuyTable {
+    private(set) var page: BuyList?
+    private(set) var items: [BuySet] = []
+    /// Counts what was started here: the page looks at once.
+    private(set) var round = 0
+    /// Every set that was on the screen once, for the sum of the ticked ones.
+    @ObservationIgnored private(set) var seen: [String: BuySet] = [:]
+    @ObservationIgnored private var asked = ""
+    @ObservationIgnored private var shown: String?
+    @ObservationIgnored private var opened = false
+
+    @discardableResult
+    func load(_ model: AppModel, _ words: String, key: String = "", offset: Int = 0) async -> BuyList? {
+        asked = words
+        let same = shown == words
+        let answer = await model.buy(words: words, offset: offset, limit: offset == 0 && same ? min(200, max(50, items.count)) : 50, key: key, opened: !opened)
+        guard let got = answer, asked == words else { return nil } // something else is wanted by now
+        opened = true; shown = words
+        for r in got.items { seen[r.key] = r }
+        items = joined(same ? items : [], got.items, offset: offset, total: got.rows)
+        page = got
+        return got
+    }
+
+    /// The next part comes before the end is reached.
+    func more(_ model: AppModel, at index: Int) async {
+        guard index == items.count - 5 || index == items.count - 1, let words = shown, words == asked, items.count < page?.rows ?? 0 else { return }
+        await load(model, words, offset: items.count)
+    }
+
+    /// Asks when the page opens or wants something else, and again and again while the PC reads.
+    func follow(_ model: AppModel, _ words: String, key: String = "") async {
+        if !words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        while !Task.isCancelled, model.buyOn {
+            if let p = await load(model, words, key: key), !p.busy, !model.basketBusy { return }
+            try? await Task.sleep(for: .milliseconds(model.reach == .cloudflare ? 6000 : 2000))
+        }
+    }
+
+    func tell(_ model: AppModel, _ what: String, _ keys: [String]? = nil) async {
+        if await model.buyDo(what, keys) != nil { round += 1 }
+    }
+}
+
+/// What starts the question anew.
+private struct Wanted: Hashable { var words: String, round: Int, on: Bool, busy: Bool, at: Int }
+
+/// Every set with missing cards, and what the PC would buy (v3.2.7).
+struct BuyView: View {
+    @Environment(AppModel.self) private var model
+    @State private var table = BuyTable()
+    @State private var words = ""
+    @State private var ticked: [String] = []
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(spacing: 10) {
+                standing
+                ForEach(Array(table.items.enumerated()), id: \.element.id) { i, r in
+                    SetRow(row: r, currency: table.page?.currency ?? "EUR", ticked: model.mayBuy ? ticked.contains(r.key) : nil) {
+                        if let at = ticked.firstIndex(of: r.key) { ticked.remove(at: at) } else { ticked.append(r.key) }
+                    }
+                    .onAppear { Task { await table.more(model, at: i) } }
+                }
+                BuyNotes(keys: ["buy_hint", "buy_note"])
+            }
+            .padding()
+        }
+        .scrollContentBackground(.hidden)
+        .siaRehearsalScroll()
+        .refreshable { await table.load(model, words) }
+        .background { PageBackdrop() }
+        .navigationTitle(t("buy_title"))
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $words, prompt: t("fc_search"))
+        .buyQuestion()
+        .task(id: Wanted(words: words, round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, words) }
+    }
+
+    private var line: String {
+        guard let p = table.page else { return t("buy_loading") }
+        if !ticked.isEmpty {
+            let mine = ticked.map { table.seen[$0] }
+            return t("buy_picked", mine.count.formatted(), pieces(sum(mine.map { $0?.need })), price(sum(mine.map { $0?.cents }), p.currency))
+        }
+        if p.sets > 0 { return t("buy_sum", p.sets.formatted(), p.suggest.sets.formatted(), pieces(p.suggest.pieces), price(p.suggest.cents, p.currency)) }
+        if p.busy || !p.error.isEmpty { return "" }
+        return t(p.at == 0 ? "buy_never" : p.library ? "buy_none" : "buy_library")
+    }
+
+    @ViewBuilder private var standing: some View {
+        let keys = ticked.isEmpty ? nil : ticked
+        DetailCard(title: "") {
+            if let p = table.page { BuyState(page: p) }
+            if !line.isEmpty { Text(line).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true) }
+            if let p = table.page, model.mayBuy, p.error != "login" {
+                BuyButtons(table: table, page: p, keys: keys, some: p.sets > 0, badges: true)
+            }
+        }
+    }
+}
+
+/// The cards of one set: how many there are and how many are missing.
+struct BuySetView: View {
+    @Environment(AppModel.self) private var model
+    @State private var table = BuyTable()
+    var key: String, name: String
+
+    var body: some View {
+        let p = table.page
+        ScrollView {
+            LazyVStack(spacing: 10) {
+                DetailCard(title: "") {
+                    if let p {
+                        BuyState(page: p)
+                        if let r = p.set {
+                            FactRow(label: t("buy_level"), value: "\(r.level) → \(r.target)", icon: "star")
+                            FactRow(label: t("buy_col_need"), value: pieces(r.need), icon: "square.stack")
+                            FactRow(label: t("buy_col_cost"), value: price(r.cents, p.currency), icon: "eurosign.circle")
+                            Text(stateText(r)).font(.footnote).foregroundStyle(Color.soft)
+                            if model.mayBuy { BuyButtons(table: table, page: p, keys: [key], some: true, badges: false) }
+                        } else {
+                            Text(t("buy_none")).font(.subheadline)
+                        }
+                    } else {
+                        HStack(spacing: 10) { ProgressView(); Text(t("buy_loading")).font(.subheadline) }
+                    }
+                }
+                if let p, !p.cards.isEmpty {
+                    DetailCard(title: "") { ForEach(Array(p.cards.enumerated()), id: \.offset) { _, c in CardLine(card: c, currency: p.currency) } }
+                }
+                if let r = p?.set { PageLink(route: .game(appid: r.appid, name: r.name), title: r.name, icon: "gamecontroller.fill") }
+                BuyNotes(keys: ["buy_note"])
+            }
+            .padding()
+        }
+        .scrollContentBackground(.hidden)
+        .siaRehearsalScroll()
+        .refreshable { await table.load(model, "", key: key) }
+        .background { PageBackdrop() }
+        .navigationTitle(name.isEmpty ? p?.set?.name ?? "" : name)
+        .navigationBarTitleDisplayMode(.inline)
+        .buyQuestion()
+        .task(id: Wanted(words: "", round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, "", key: key) }
+    }
+}
+
+/// How far the PC is, and what went wrong.
+private struct BuyState: View {
+    var page: BuyList
+    var body: some View {
+        if page.wait > 0 {
+            Text(t("buy_waiting", page.wait.formatted())).font(.footnote).foregroundStyle(Color.soft)
+        } else if page.busy {
+            HStack(spacing: 10) {
+                ProgressView()
+                Text(page.total > 0 ? t("buy_reading", page.done.formatted(), page.total.formatted()) : t("buy_loading")).font(.footnote).foregroundStyle(Color.soft)
+            }
+        } else if !page.error.isEmpty {
+            Label(t("buy_err_\(page.error)"), systemImage: "exclamationmark.triangle").font(.subheadline).foregroundStyle(Sia.warn)
+        }
+    }
+}
+
+/// The basket for the ticked sets, one set or the PC's suggestion. Once a page is open, the next one.
+private struct BuyButtons: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    @Environment(\.openURL) private var openURL
+    var table: BuyTable, page: BuyList, keys: [String]?, some: Bool, badges: Bool
+
+    var body: some View {
+        let busy = page.busy || model.basketBusy
+        if let b = model.basket, model.basketAt > 0 {
+            Button(t("buy_next", (model.basketAt + 1).formatted(), b.pages.count.formatted()), systemImage: "cart.fill") { model.openBasket { openURL($0) } }.siaButton(d, tint: d.accent)
+            Button(t("cancel"), systemImage: "xmark") { model.dropBasket() }.siaButton(d)
+        } else if some, !busy {
+            Button(t("buy_cart"), systemImage: "cart.fill") { model.fillBasket(keys) }.siaButton(d, tint: d.accent)
+        }
+        if busy {
+            Button(t("stop"), systemImage: "stop.fill") { model.dropBasket(); Task { await table.tell(model, "stop") } }.siaButton(d)
+        } else {
+            if some { Button(t("buy_prices"), systemImage: "eurosign.circle") { Task { await table.tell(model, "prices", keys) } }.siaButton(d) }
+            if badges { Button(t("buy_load"), systemImage: "arrow.clockwise") { Task { await table.tell(model, "load") } }.siaButton(d) }
+        }
+    }
+}
+
+private struct SetRow: View {
+    @Environment(\.design) private var d
+    var row: BuySet, currency: String
+    /// nil = this phone may only look.
+    var ticked: Bool?
+    var tick: () -> Void
+
+    private var below: String {
+        var all = ["\(row.have) / \(row.total)"]
+        if let h = row.hours { all.append(shortTime(h)) }
+        if row.foil { all.append(t("buy_foil")) }
+        all.append(stateText(row))
+        return all.joined(separator: " · ")
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            if let ticked {
+                Button(action: tick) {
+                    Image(systemName: ticked ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(ticked ? d.accent : .secondary).frame(minWidth: 32, minHeight: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(row.name).accessibilityAddTraits(ticked ? .isSelected : [])
+            }
+            NavigationLink(value: Route.buySet(key: row.key, name: row.name)) {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(row.name).font(.subheadline.weight(.semibold)).lineLimit(2)
+                        Text(below).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                    VStack(alignment: .trailing, spacing: 3) {
+                        Text(price(row.cents, currency)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                        Text("\(pieces(row.need)) ×").font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary).accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(12)
+        .siaCard(d, tint: ticked == true ? d.accent : nil, radius: max(12, d.radius - 6))
+    }
+}
+
+private struct CardLine: View {
+    var card: BuyCard, currency: String
+
+    private var below: String {
+        var all = ["\(t("buy_col_owned")): \(card.owned.formatted())"]
+        if card.gone { all.append(t("buy_gone")) } else if card.need > 0, let c = card.cents { all.append(price(c, currency)) }
+        return all.joined(separator: " · ")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            FactRow(label: card.name, value: card.need > 0 ? "\(card.need.formatted()) ×" : "✓")
+            Text(below).font(.footnote).foregroundStyle(card.gone ? Sia.warn : Color.soft)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct BuyNotes: View {
+    var keys: [String]
+    var body: some View {
+        ForEach(keys, id: \.self) { key in
+            Text(t(key)).font(.footnote).foregroundStyle(Color.soft).frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+/// Says what would be in the basket, before anything opens.
+private struct BuyQuestion: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+
+    private func text(_ b: BuyBasket) -> String {
+        var all = [t("buy_confirm", b.pieces.formatted(), b.sets.formatted(), price(b.cents, b.currency))]
+        if b.pages.count > 1 { all.append(t("buy_pages", b.pages.count.formatted())) }
+        all.append(t("buy_note"))
+        return all.joined(separator: "\n\n")
+    }
+
+    func body(content: Content) -> some View {
+        content.alert(t("buy_title"), isPresented: Binding(get: { model.basket != nil && model.basketAt == 0 }, set: { _ in }), presenting: model.basket) { _ in
+            Button(t("buy_yes")) { model.openBasket { openURL($0) } }
+            Button(t("cancel"), role: .cancel) { model.dropBasket() }
+        } message: { Text(text($0)) }
+    }
+}
+
+private extension View {
+    func buyQuestion() -> some View { modifier(BuyQuestion()) }
+}

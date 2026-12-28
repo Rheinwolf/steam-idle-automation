@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Novo – Comprar as cartas que faltam em um só pacote
+- Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido e abre a página do Steam com as quantidades certas. Quem aperta o botão lá é você; o programa nunca compra nada.
+- **A quantidade certa de cada carta:** uma insígnia de nível 5 pede cinco de cada. Com 5 de 10 cartas, são cinco de cada uma que falta e quatro de cada uma que você já tem. As repetidas e os níveis que sua insígnia já tem são descontados.
+- **Um set ou vários de uma vez:** escolha os sets à mão ou aceite a sugestão, por exemplo só sets começados, só jogos com certo número de horas, só alguns sets ou só até um orçamento. Sets com uma carta muito cara podem ficar de fora.
+- No Steam, confira os preços e aperte o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
+- **Onde fica:** o botão “Comprar cartas que faltam” no inventário, entre as ferramentas gratuitas e na janela *Inventário, insígnias e mercado*. “Para o carrinho no Steam” abre a página do Steam já preenchida; se não couber tudo em uma página, elas vêm uma após a outra.
+- **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.
+
 ## [3.2.6] – 2026-12-29
 
 ### Novo – Compare suas conquistas com as dos seus amigos do Steam

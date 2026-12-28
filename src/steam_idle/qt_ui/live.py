@@ -160,6 +160,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._free_was = False
         self._stop_init()
         self.stop_tools["friends"] = (self.friends.stop, lambda: self.friends.running)
+        self.stop_tools["card_buy"] = (self.card_buy.stop, lambda: self.card_buy.running)
         self.stop_tools["friend_ach"] = (self.friend_ach.stop, lambda: self.friend_ach.running)
 
     # The window has already opened the log file, so this is Engine.run() without that part.

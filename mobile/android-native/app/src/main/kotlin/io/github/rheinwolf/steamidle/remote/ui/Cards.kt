@@ -34,7 +34,7 @@ fun cardLine(c: Cards): String = when {
 
 /** Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived. */
 @Composable
-fun CardsPage(m: AppModel, padding: PaddingValues) {
+fun CardsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val c = m.cards ?: return
     LaunchedEffect(m.openId) { m.followCards() }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -68,6 +68,11 @@ fun CardsPage(m: AppModel, padding: PaddingValues) {
                 c.came.forEach { x -> free { Fact(x.card.ifEmpty { x.name }, recent(x.at), if (x.at >= m.cardsSince) MaterialTheme.colorScheme.primary else Color.Unspecified); if (x.card.isNotEmpty()) Note(x.name) } }
             }
         }
-        item { Rows { note(t("cards_hint")) } }
+        item {
+            Rows {
+                if (m.buyOn) row(t("buy_title"), icon = R.drawable.ic_shopping_cart) { open(Page.Buy) }
+                note(t("cards_hint"))
+            }
+        }
     }
 }

@@ -743,6 +743,41 @@ pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 play_plan	Was wie lange laufen soll
 play_plan_sub	Welche Spiele, wie viele Stunden und in welcher Reihenfolge
+buy_title	Fehlende Karten kaufen
+buy_hint	Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level noch fehlen, und öffnet Steams Seite mit den richtigen Stückzahlen. Den Knopf dort drückst du selbst; das Programm kauft nie etwas.
+buy_load	Meine Abzeichen einlesen
+buy_prices	Preise ausrechnen
+buy_cart	Bei Steam in den Korb
+buy_next	Nächste Seite öffnen (%1$s von %2$s)
+buy_col_need	Zu kaufen
+buy_col_cost	Ungefähr
+buy_col_owned	Du hast
+buy_sum	Passende Sets: %1$s. Vorschlag: %2$s Sets, %3$s Karten, etwa %4$s.
+buy_picked	Ausgewählt: %1$s Sets, %2$s Karten, etwa %3$s.
+buy_never	Noch nicht eingelesen. Das Programm schaut sich zuerst deine Abzeichen an und fragt nur dort nach Preisen, wo du willst.
+buy_reading	Lese Karten und Preise: %1$s von %2$s …
+buy_none	Kein Set passt zu diesen Einstellungen.
+buy_nothing	Die fehlenden Karten dieser Sets verkauft gerade niemand.
+buy_confirm	Steams Seite mit %1$s Karten aus %2$s Sets für etwa %3$s öffnen?
+buy_yes	Bei Steam öffnen
+buy_pages	Das passt nicht auf eine Seite. Es werden %s Seiten, eine nach der anderen.
+buy_note	Prüfe bei Steam die Preise und drücke dort den Knopf. Steam legt Kaufaufträge an und braucht genug Guthaben im Steam-Konto. Gekaufte Karten kannst du eine Woche lang nicht verkaufen oder tauschen. Noch offene Kaufaufträge sind hier nicht mitgezählt.
+buy_opened	Steam ist im Browser offen. Ob du kaufst, entscheidest du.
+buy_state_new	Preis unbekannt
+buy_state_ready	bereit
+buy_state_short	nicht im Angebot: %s
+buy_state_opened	geöffnet am %s
+buy_gone	nicht im Angebot
+buy_library	Bitte zuerst deine Bibliothek laden: Ohne sie sind die Stunden deiner Spiele unbekannt.
+buy_err_login	Die Steam Community sieht deinen Login nicht. Melde dich im Gratis-Pakete-Tab neu an.
+buy_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
+buy_err_offline	Keine Verbindung zu Steam.
+buy_err_refused	Steam hat abgelehnt:
+buy_err_unknown	Steam hat keine brauchbare Antwort gegeben.
+buy_waiting	Steam meldet: zu viele Anfragen. Ich warte %s Min., dann geht es weiter.
+buy_loading	Frage Steam …
+buy_level	Stufe
+buy_foil	Glanzkarte
 fc_title	Mit Freunden vergleichen
 fc_view_friends	Freunde
 fc_view_games	Spiel für Spiel

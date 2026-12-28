@@ -67,6 +67,15 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **İstediğin an duraklat:** bir çubuk neyin satışa konduğunu, sıradaki eşyanın ne zaman geleceğini ve ne kadar süre kaldığını gösterir. Ortasında duraklatabilir, sürdürebilir, durdurabilir veya hızı değiştirebilirsin. Satışa konmuş olan satışta kalır.
 - **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.
 
+## 🧩 Eksik kartları satın al (3.2.7)
+Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesaplar ve Steam sayfasını doğru adetlerle açar. Oradaki düğmeye siz basarsınız; program asla bir şey satın almaz.
+
+- **Her karttan doğru sayıda:** 5. seviye rozet için her karttan beş tane gerekir. 10 karttan 5'i sendeyse bu, eksik olanlardan beşer, sende olanlardan dörder tane demektir. Fazla kartlar ve rozetinin zaten ulaştığı seviyeler düşülür.
+- **Tek set veya birçoğu birden:** setleri elle seç ya da öneriyi al; örneğin yalnızca başlanmış setler, yalnızca belli bir saatin üzerindeki oyunlar, yalnızca şu kadar set veya yalnızca bir bütçeye kadar. Çok pahalı bir kartı olan setleri atlayabilirsin.
+- Steam'de fiyatları kontrol edin ve oradaki düğmeye basın. Steam satın alma emirleri oluşturur ve Steam Cüzdanınızda yeterli bakiye gerekir. Aldığınız kartlar bir hafta satılamaz veya takas edilemez. Hâlâ açık satın alma emirleri burada sayılmaz.
+- **Nerede:** envanterde, ücretsiz araçların arasında ve *Envanter, rozetler ve pazar* penceresinde “Eksik kartları satın al” düğmesi. “Steam'de sepete” Steam'in sayfasını doldurulmuş olarak açar; hepsi tek sayfaya sığmazsa sayfalar art arda gelir.
+- **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.
+
 ## 💖 İstek listesi ve indirim alarmı (0.7.5)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

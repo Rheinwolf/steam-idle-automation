@@ -22,6 +22,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import inventory as inv, inventory_log as il, market as mk, market_desk as md, price_history as ph, sale_pace as sp
 from ..cache_manager import age_text
 from ..engine_catalog import num
+from .card_buy_dialog import open_card_buy
 from .common import (DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, in_background, mnemonic_safe, plain,
                      show_path, tell)
 from .inventory_log_view import LogDialog, LogView
@@ -288,9 +289,10 @@ class InventoryPage(QWidget):
         self.badges_btn, self.listings_btn = (
             self._button(icon, key, lambda name=tab: self.open_market(name)) for icon, key, tab in (
                 (FIF.CERTIFICATE, "mk_tab_badges", "badges"), (FIF.TAG, "mk_tab_listings", "listings")))
+        self.buy_btn = self._button(FIF.SHOPPING_CART, "buy_btn", lambda: open_card_buy(self.win))
         self.export_btn = self._button(FIF.SAVE_AS, "ss_export", self.export)
         self.top_pairs: list[tuple[PushButton, ToolButton]] = []
-        for btn, icon in ((self.badges_btn, FIF.CERTIFICATE), (self.listings_btn, FIF.TAG),
+        for btn, icon in ((self.badges_btn, FIF.CERTIFICATE), (self.buy_btn, FIF.SHOPPING_CART), (self.listings_btn, FIF.TAG),
                           (self.export_btn, FIF.SAVE_AS)):
             small = ToolButton(icon, self)
             small.setToolTip(btn.text().replace("&&", "&"))

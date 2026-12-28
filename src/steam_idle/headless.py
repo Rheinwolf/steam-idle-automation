@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
+from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
                control, dlc_sets, family, friend_achievements, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
@@ -173,6 +173,7 @@ class Engine(BoomMixin, RankMixin):
         self.friends = friend_hours.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / friend_hours.DOC_FILE)
         self.friend_ach = friend_achievements.Seat(lambda: self.settings, self.friends.get, lambda: cfg.CACHE_DIR / friend_achievements.DOC_FILE,
                                                    lambda sid, appid: ach_extras.read_local_times(find_steam_folder(self.settings.steam_path), sid, appid))
+        self.card_buy = card_buy.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / card_buy.DOC_FILE)
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
         self.chat = ChatDesk(
@@ -1791,6 +1792,9 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_net(self) -> net_history.NetHistory:
         return self.net_history
+
+    def remote_buy(self) -> card_buy.Seat:
+        return self.card_buy
 
     def remote_news(self) -> NewsDesk:
         return self.news

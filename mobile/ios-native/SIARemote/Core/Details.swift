@@ -426,6 +426,8 @@ enum Route: Hashable {
     case friends, friend(FriendRow)
     /// Their achievements (v3.2.6): the ranking, one friend, one game.
     case feats, friendFeats(AchPerson), gameFeats(appid: Int, name: String, with: String)
+    /// Missing trading cards (v3.2.7), and the cards of one set.
+    case buy, buySet(key: String, name: String)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -450,6 +452,11 @@ enum Route: Hashable {
         case "widget": self = .widget
         case "friends": self = .friends
         case "feats": self = .feats
+        case "buy": self = .buy
+        case "buyset":
+            let key = url.lastPathComponent
+            guard key.range(of: #"\A[0-9]{1,10}f?\z"#, options: .regularExpression) != nil else { return nil }
+            self = .buySet(key: key, name: "")
         case "gamefeats":
             guard let id = Int(url.lastPathComponent), id > 0 else { return nil }
             self = .gameFeats(appid: id, name: "", with: "")
@@ -478,6 +485,7 @@ enum Route: Hashable {
         case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         case .friend: return URL(string: "steamidle://friends")! // names of other people stay out of links
+        case .buySet(let key, _): return URL(string: "steamidle://buyset/\(key)") ?? Route.buy.url
         case .friendFeats: return URL(string: "steamidle://feats")!
         case .gameFeats(let id, _, _): return URL(string: "steamidle://gamefeats/\(id)")!
         default: return URL(string: "steamidle://\(self)")!

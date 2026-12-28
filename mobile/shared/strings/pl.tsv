@@ -743,6 +743,41 @@ pcset_sure	Zmień
 pcset_many	Jest więcej. Dodaj słowo do wyszukiwania.
 play_plan	W co grać i jak długo
 play_plan_sub	Które gry, przez ile godzin i w jakiej kolejności
+buy_title	Kup brakujące karty
+buy_hint	Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwiera stronę Steam z właściwymi liczbami. Przycisk na niej naciskasz samodzielnie; program nigdy niczego nie kupuje.
+buy_load	Wczytaj moje odznaki
+buy_prices	Oblicz ceny
+buy_cart	Do koszyka w Steam
+buy_next	Otwórz następną stronę (%1$s z %2$s)
+buy_col_need	Do kupienia
+buy_col_cost	Około
+buy_col_owned	Masz
+buy_sum	Pasujące zestawy: %1$s. Propozycja: zestawy: %2$s, karty: %3$s, około %4$s.
+buy_picked	Wybrano: zestawy: %1$s, karty: %2$s, około %3$s.
+buy_never	Jeszcze nie wczytano. Program najpierw ogląda twoje odznaki, a o ceny pyta tylko tam, gdzie chcesz.
+buy_reading	Wczytywanie kart i cen: %1$s z %2$s …
+buy_none	Żaden zestaw nie pasuje do tych ustawień.
+buy_nothing	Nikt teraz nie sprzedaje brakujących kart z tych zestawów.
+buy_confirm	Otworzyć stronę Steam (karty: %1$s, zestawy: %2$s) za około %3$s?
+buy_yes	Otwórz w Steam
+buy_pages	To nie mieści się na jednej stronie. Liczba stron: %s, jedna po drugiej.
+buy_note	W Steam sprawdź ceny i naciśnij tam przycisk. Steam składa zlecenia kupna i potrzebuje wystarczających środków w portfelu Steam. Kupionych kart nie można przez tydzień sprzedać ani wymienić. Otwarte zlecenia kupna nie są tu wliczone.
+buy_opened	Steam jest otwarty w przeglądarce. O zakupie decydujesz ty.
+buy_state_new	cena nieznana
+buy_state_ready	gotowe
+buy_state_short	brak ofert: %s
+buy_state_opened	otwarto %s
+buy_gone	brak ofert
+buy_library	Najpierw wczytaj bibliotekę: bez niej godziny w grach są nieznane.
+buy_err_login	Społeczność Steam nie widzi twojego logowania. Zaloguj się ponownie na karcie Darmowe pakiety.
+buy_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
+buy_err_offline	Brak połączenia ze Steam.
+buy_err_refused	Steam odmówił:
+buy_err_unknown	Steam nie dał użytecznej odpowiedzi.
+buy_waiting	Steam zgłasza: zbyt wiele zapytań. Czekam %s min, potem kontynuuję.
+buy_loading	Pytam Steam …
+buy_level	Poziom
+buy_foil	Karta foliowana
 fc_title	Porównaj ze znajomymi
 fc_view_friends	Znajomi
 fc_view_games	Gra po grze
