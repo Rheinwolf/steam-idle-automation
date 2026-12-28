@@ -526,6 +526,7 @@ steam-idle serve playtime
 | 3.2.8 | Correzioni per vendite, amici, notizie e giochi nascosti | ✅ |
 | 3.2.9 | Invisibile agli amici | ✅ |
 | 3.3.0 | Prezzi pagati | ✅ |
+| 3.3.1 | Controllo carte | ✅ |
 
 ## Comunità
 

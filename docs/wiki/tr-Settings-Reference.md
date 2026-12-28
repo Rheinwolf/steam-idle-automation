@@ -508,6 +508,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cards_skip_hours` | 6.0 | Koleksiyon kartları – Kartsız kaç saat sonra diğerleri öne geçer (3.0.4) |
 | `cards_hold_others` | açık | Koleksiyon kartları – Bu sırada Oynama süresi ve Başarımları duraklat (3.0.4) |
 | `cards_tell` | `card` | Koleksiyon kartları – Telefona bildirim: `card` = her kartta / `game` = biten her oyunda / `end` = yalnızca hepsi bitince / `off` = asla (3.0.4) |
+| `cw_on` | kapalı | Kart nöbetçisi – Kalan kartları kendiliğinden ara (3.3.1) |
+| `cw_hours` | 12 | Kart nöbetçisi – Şu kadar saatte bir bak [1–168] (3.3.1) |
+| `cw_do` | `start` | Kart nöbetçisi – Kart kaldığında: `start` = Topla / `tell` = Yalnızca haber ver (3.3.1) |
+| `cw_which` | `all` | Kart nöbetçisi – Hangi kartlar sayılır: `all` = Kalan tüm kartlar / `new` = Yalnızca son bakıştan beri eklenenler (3.3.1) |
+| `cw_only` | kapalı | Kart nöbetçisi – Yalnızca yeni kartı olan oyunlar (3.3.1) |
+| `cw_min` | 1 | Kart nöbetçisi – Ancak bu kadar kart olunca başla [1–100] (3.3.1) |
+| `cw_busy` | `now` | Kart nöbetçisi – Oyun süresi veya başarımlar çalışıyorsa: `now` = Kartları yine de başlat / `wait` = Bitmelerini bekle (3.3.1) |
+| `cw_refund` | açık | Kart nöbetçisi – Hâlâ iade edilebilen oyunlara dokunma (3.3.1) |
+| `cw_desktop` | açık | Kart nöbetçisi – Bu bilgisayarda ileti (3.3.1) |
+| `cw_phone` | açık | Kart nöbetçisi – Telefonda ileti (3.3.1) |
 | `market_sell_enabled` | off | Satışa izin ver (her zaman önizleme ve soruyla) (1.6.1) |
 | `market_strategy` | lowest | Fiyat kuralı: `lowest` en ucuz teklifle aynı, `undercut` en ucuz teklifin hemen altı, `median` son satışların medyanı, `higher` teklif ve medyanın yüksek olanı (1.6.1) |
 | `market_undercut` | 1 | Şu kadar altına in (kuruş) (1.6.1) |
@@ -814,7 +824,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

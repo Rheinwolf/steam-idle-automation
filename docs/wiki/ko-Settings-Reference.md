@@ -508,6 +508,16 @@
 | `cards_skip_hours` | 6.0 | 트레이딩 카드 – 카드가 없으면 다른 게임을 먼저 할 시간 (3.0.4) |
 | `cards_hold_others` | 켜짐 | 트레이딩 카드 – 그동안 플레이 시간과 도전 과제 일시정지 (3.0.4) |
 | `cards_tell` | `card` | 트레이딩 카드 – 휴대폰 알림: `card` = 카드마다 / `game` = 게임이 끝날 때마다 / `end` = 모두 끝났을 때만 / `off` = 안 함 (3.0.4) |
+| `cw_on` | 꺼짐 | 카드 지킴이 – 남은 카드를 자동으로 찾기 (3.3.1) |
+| `cw_hours` | 12 | 카드 지킴이 – 확인 간격(시간) [1–168] (3.3.1) |
+| `cw_do` | `start` | 카드 지킴이 – 카드가 남아 있으면: `start` = 모으기 / `tell` = 알려 주기만 (3.3.1) |
+| `cw_which` | `all` | 카드 지킴이 – 어떤 카드를 셀지: `all` = 남은 카드 전부 / `new` = 지난 확인 이후 늘어난 카드만 (3.3.1) |
+| `cw_only` | 꺼짐 | 카드 지킴이 – 새 카드가 있는 게임만 진행 (3.3.1) |
+| `cw_min` | 1 | 카드 지킴이 – 카드가 이만큼 모이면 시작 [1–100] (3.3.1) |
+| `cw_busy` | `now` | 카드 지킴이 – 플레이 시간이나 도전 과제가 실행 중이면: `now` = 그래도 카드 시작 / `wait` = 끝날 때까지 기다리기 (3.3.1) |
+| `cw_refund` | 켜짐 | 카드 지킴이 – 아직 환불할 수 있는 게임은 건드리지 않기 (3.3.1) |
+| `cw_desktop` | 켜짐 | 카드 지킴이 – 이 PC에 메시지 표시 (3.3.1) |
+| `cw_phone` | 켜짐 | 카드 지킴이 – 휴대폰에 메시지 표시 (3.3.1) |
 | `market_sell_enabled` | off | 판매 허용 (항상 미리보기와 확인) (1.6.1) |
 | `market_strategy` | lowest | 가격 규칙: `lowest` 최저 제안과 같게, `undercut` 최저 제안보다 조금 낮게, `median` 최근 판매의 중앙값, `higher` 제안과 중앙값 중 높은 쪽 (1.6.1) |
 | `market_undercut` | 1 | 낮출 금액 (1/100 단위) (1.6.1) |
@@ -814,7 +824,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

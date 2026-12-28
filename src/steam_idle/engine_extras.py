@@ -7,6 +7,7 @@ another device, schedule, Steam gone – and the clean shutdown apply to it with
 
 from __future__ import annotations
 
+import datetime as _dt
 import random
 import shutil
 import tempfile
@@ -16,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, card_log, config as cfg, hidden_games, kept, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, card_log, card_watch, config as cfg, hidden_games, kept, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
@@ -138,6 +139,12 @@ class ExtrasMixin:
         self._card_loading = False
         self._card_error = ""
         self._card_rows: Optional[list[dict]] = None        # what has arrived, read when it is asked for
+        self._card_page: tuple[cf.CardGame, ...] = ()       # v3.3.1: the last whole badges page a run has read
+        self._cw_next: Optional[float] = None
+        self.card_watch = card_watch.CardWatch(
+            lambda: self.settings, lambda: self.t, lambda: str(self._card_login()[1] or ""), log=self.log,
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("cards", *note))
         self._wish_busy = False
         self._wish_last: Optional[float] = None
         self._wish_next = 0.0
@@ -148,10 +155,21 @@ class ExtrasMixin:
         if now >= self._wish_next:
             self._wish_next = now + 60.0
             self._maybe_check_wishlist()
+        if self._cw_next is None:
+            self._cw_next = now + card_watch.FIRST_SECONDS
+        if now >= self._cw_next:
+            self._cw_next = now + card_watch.LOOK_SECONDS
+            self._watch_cards()
 
     def _extras_options(self, keys: Iterable[str]) -> None:
+        keys = set(keys)
+        if keys & {"free_sessionid", "free_steam_login_secure"} or any(k.startswith("cw_") for k in keys):
+            self.card_watch.options_changed()
+            if self._cw_next is not None:
+                self._cw_next = 0.0         # not in the first minutes after the start
+            self._cards_changed()
         run = self.runners.get(CARDS)
-        if run is not None and CARD_OPTIONS & set(keys):
+        if run is not None and CARD_OPTIONS & keys:
             s, farmer = self.settings, run.farmer
             run.wanted, farmer.warmup_hours, run.warmup = self._card_plan()
             run.set_schedule_cap(0)
@@ -236,18 +254,63 @@ class ExtrasMixin:
                 "ready": self._card_login()[0] is not None, "mode": s.cards_mode, "hold": s.cards_hold_others, "held": st.held,
                 "games": games, "count": len(st.games), "drops": st.drops, "minutes": whole(st.minutes), "pace": round(st.pace),
                 "arrived": st.now, "today": card_log.today(st.came),
+                "watch": self._watch_block(),
                 "came": [{k: r[k] for k in ("at", "appid", "name", "card", "left")} for r in [r for r in st.came if r["appid"] not in gone][:PHONE_CAME]]}
 
     def _cards_changed(self) -> None:
         self._emit("cards", self.card_status())
 
-    def load_cards(self) -> None:
-        """Which games still have card drops, without farming them."""
+    # -- the watch: looks by itself and starts a run (v3.3.1) ------------------------------------------
+    def _watch_state(self) -> tuple[bool, bool]:
+        """(playtime or achievements are running, the schedule keeps the cards closed)."""
+        s = self.settings
+        rules = schedule.normalize_rules(s.schedule_rules) if s.schedule_enabled else []
+        return bool(set(self.runners) - {CARDS}), bool(rules) and not schedule.is_allowed(rules, CARDS, _dt.datetime.now())
+
+    def _watch_cards(self) -> None:
+        if CARDS in self.runners or self._card_loading or self.net.offline or self._holds(CARDS) or self.boom_phase:
+            return
+        if self.card_watch.look_due():
+            self.load_cards(watch=True)
+        elif self.card_watch.ready(*self._watch_state()):
+            problem = self.start_cards(watch=True)
+            if problem:
+                self.log(f"{self.t('cw_title')}: {problem}")
+                self.card_watch.ended(True)
+
+    def _watch_took(self, games: Iterable[cf.CardGame], quiet: bool) -> None:
+        """Somebody has read the badges page (any thread). ``quiet``: the person is looking at the list already."""
+        self.card_watch.take(games)
+
+        def news() -> None:
+            if self.settings.cw_on:
+                rows = self.card_watch.news()
+                self.card_watch.tell([] if quiet else rows)
+
+        self.post(news)
+
+    def card_watch_text(self) -> str:
+        """What the watch is doing, for the settings and the window."""
+        if not self.settings.cw_on:
+            return ""
+        if self._card_loading:
+            return self.t("cards_loading")
+        text = self.card_watch.state_text(self.card_watch.view(*self._watch_state()))
+        return f"{self._card_error}\n{text}" if self._card_error else text
+
+    def _watch_block(self) -> dict:
+        view = self.card_watch.view(*self._watch_state())
+        return {"on": view.on, "do": self.card_watch.options["cw_do"], "at": int(view.at), "next": int(view.next), "games": view.games,
+                "drops": view.drops, "why": view.why, "min": self.card_watch.options["cw_min"], "which": self.card_watch.options["cw_which"]}
+
+    def load_cards(self, watch: bool = False) -> None:
+        """Which games still have card drops, without farming them. ``watch``: nobody asked, so say what was found."""
         session, steamid = self._card_login()
         if self._card_loading:
             return
         if session is None or steamid is None:
             self._card_error = self.t("free_need_cookies")
+            self.card_watch.failed()
             self._cards_changed()
             return
         self._card_loading, self._card_error = True, ""
@@ -265,14 +328,17 @@ class ExtrasMixin:
                 self._card_loading, self._card_error = False, error
                 if games is not None:
                     self._card_games, self._card_known = tuple(games), True
+                    self._watch_took(games, quiet=not watch)
+                else:
+                    self.card_watch.failed()
                 self._cards_changed()
 
             self.post(done)
 
         threading.Thread(target=work, name="cards-list", daemon=True).start()
 
-    def start_cards(self) -> str:
-        """Farm trading cards. Returns "" or what is missing, as a text."""
+    def start_cards(self, watch: bool = False) -> str:
+        """Farm trading cards. Returns "" or what is missing, as a text. ``watch``: started by the watch, which may leave games out."""
         t, s = self.t, self.settings
         if CARDS in self.runners:
             return ""
@@ -330,8 +396,16 @@ class ExtrasMixin:
                 run.ended()
             self.post(self._cards_changed)
 
+        def fetch() -> Optional[list[cf.CardGame]]:       # the farmer's thread
+            games = cf.fetch_card_games(session, steamid)
+            if games is None:
+                return None
+            self._card_page = tuple(games)
+            self._watch_took(games, quiet=not watch and not farmer.rounds)
+            return self.card_watch.wants(games) if watch else games
+
         parallel, hours, warmup = self._card_plan()
-        farmer = cf.CardFarmer(lambda: cf.fetch_card_games(session, steamid), start,
+        farmer = cf.CardFarmer(fetch, start,
                                lambda game: self.slot_pool.release(game.appid), on_event,
                                max_parallel=parallel, check_minutes=s.cards_check_minutes, excluded=hidden_games.left_alone(s),
                                order=s.cards_order, warmup_hours=hours, warmup_parallel=warmup,
@@ -341,6 +415,7 @@ class ExtrasMixin:
                                pace=card_log.pace(self._card_log(), str(steamid)), room=self.slot_pool.free,
                                on_alone=lambda: self.post(self._apply_pauses))
         run = CardRun(farmer, stop_dir, parallel, warmup)
+        self._card_page = ()
         self.runners[CARDS] = run
         self._apply_pauses()          # started outside a schedule window: begins paused
         run.start()
@@ -358,13 +433,22 @@ class ExtrasMixin:
             self.log(self.t("cards_stopping"))
             self._cards_changed()
 
+    def stop_cards_by_hand(self) -> None:
+        """The person wants quiet: the watch leaves these games alone until more cards come."""
+        if CARDS in self.runners:
+            self.card_watch.rest()
+        self.stop_cards()
+
     def _reap_cards(self) -> None:
         run = self.runners.get(CARDS)
         if run is not None and not run.is_alive():
             if run.farmer.rounds:       # an empty list means that every card is there
-                self._card_games, self._card_known = tuple(run.farmer.todo), True
+                left = {g.appid: g for g in run.farmer.todo}
+                self._card_games = tuple(left.get(g.appid, g) for g in self._card_page) or tuple(run.farmer.todo)      # with the games the watch left out
+                self._card_known = True
             if run.farmer.stopping:
                 self.power.stopped(CARDS)
+            self.card_watch.ended(not run.farmer.stopping and (bool(run.farmer.todo) or not run.farmer.rounds or run.farmer.auth_failed))
             del self.runners[CARDS]
             self._apply_pauses()          # playtime and achievements go on
             self._cards_changed()

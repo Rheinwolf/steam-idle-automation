@@ -30,6 +30,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `friend_hours` / `steam_cache.db` (3.1.2) | Tu lista de amigos y las horas de tus amigos en sus juegos, tal como Steam las muestra a todos. Los nombres y las horas de tus amigos van entonces de este PC al móvil, siempre por la línea cifrada. El móvil no guarda nada. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Cuántos logros tienen tus amigos en sus juegos, tal como Steam los muestra a todos. Los nombres de tus amigos y sus logros van entonces de este PC al móvil, siempre por la línea cifrada. Steam muestra ambas cosas a todo el mundo de todos modos, y el móvil no guarda nada. |
 | `purchases.json` (3.3.0) | Tus compras en Steam: día, nombre, precio y número de la transacción, y qué juego elegiste para un nombre. Ningún dato de pago. Se queda en este PC. |
+| `card_watch.json` (3.3.1) | Por cada cuenta de Steam: cuándo se miró por última vez, qué juegos tenían cromos y cuáles detuviste a mano. Se queda en este PC. |
 | `friend_status.json` (3.2.9) | Tu estado de Steam anterior a la sesión, por cada cuenta de Steam, para que vuelva incluso tras un bloqueo. Se queda en este PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Tus insignias, sus cromos y lo que cuestan en el mercado los que faltan. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos y primeras palabras de los últimos artículos sobre tus juegos. Si se vacía, se llena solo de nuevo; las marcas de lectura y las estrellas se conservan. |

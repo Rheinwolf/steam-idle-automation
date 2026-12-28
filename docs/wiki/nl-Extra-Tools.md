@@ -14,6 +14,13 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Speeltijd en achievements wachten zolang** en gaan daarna vanzelf verder; in die tijd verzamelen ze dus geen uren. Wil je dat niet, zet dan “Speeltijd en Prestaties zolang pauzeren” uit; de kaarten komen dan langzamer.
 - **Je eigen getallen blijven:** had je het aantal games of het opwarmen al veranderd, dan is “Eigen waarden” gekozen. Alle anderen krijgen “In één keer (aanbevolen)” in plaats van vier games tegelijk.
 
+### Kaartenwacht (3.3.1)
+
+- Een nieuwe game brengt vaak ruilkaarten mee, en die blijven liggen tot iemand op start drukt. De kaartenwacht leest om de paar uur je badgepagina en begint zelf met halen. Daarvoor is de weblogin nodig (sessionid en steamLoginSecure). Stop je met de hand, dan blijven die games met rust tot er meer kaarten komen.
+- **Uit tot je hem wilt:** kies hoe vaak hij kijkt, of hij haalt of alleen een seintje geeft, of alle open kaarten tellen of alleen nieuwe, hoeveel het er moeten zijn en of lopende speeltijd voorgaat.
+- Kaarten hebben vaak meer dan twee uur speeltijd nodig, en dan kan de game niet meer terug. Staat de terugbetaalbescherming aan, dan wacht de kaartenwacht; met de hand starten neemt altijd alle games.
+- **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
+
 ## 🛒 Inventaris & markt (1.6.1)
 - **Inventaris & markt** (naast de ruilkaarten): al je Steam-voorwerpen met het goedkoopste aanbod, wat je krijgt na de kosten van Steam, hun waarde in edelstenen en of verkopen of edelstenen meer oplevert. Bij badges zie je welke kaarten ontbreken en wat ze kosten. Je eigen aanbiedingen worden vergeleken met de goedkoopste.
 - **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod. één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`). (1.9.1)

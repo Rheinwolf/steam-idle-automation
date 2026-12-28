@@ -508,6 +508,16 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cards_skip_hours` | 6.0 | Cartes à échanger – Heures sans carte avant de passer aux autres (3.0.4) |
 | `cards_hold_others` | activé | Cartes à échanger – Mettre Temps de jeu et Succès en pause pendant ce temps (3.0.4) |
 | `cards_tell` | `card` | Cartes à échanger – Message sur le téléphone: `card` = à chaque carte / `game` = à chaque jeu terminé / `end` = seulement à la fin / `off` = jamais (3.0.4) |
+| `cw_on` | désactivé | Veille des cartes – Chercher les cartes restantes automatiquement (3.3.1) |
+| `cw_hours` | 12 | Veille des cartes – Vérifier toutes les (heures) [1–168] (3.3.1) |
+| `cw_do` | `start` | Veille des cartes – Quand il reste des cartes: `start` = Les récupérer / `tell` = Seulement me prévenir (3.3.1) |
+| `cw_which` | `all` | Veille des cartes – Quelles cartes comptent: `all` = Toutes les cartes restantes / `new` = Seulement celles ajoutées depuis la dernière vérification (3.3.1) |
+| `cw_only` | désactivé | Veille des cartes – Ne parcourir que les jeux avec de nouvelles cartes (3.3.1) |
+| `cw_min` | 1 | Veille des cartes – Ne démarrer qu'à partir de ce nombre de cartes [1–100] (3.3.1) |
+| `cw_busy` | `now` | Veille des cartes – Si temps de jeu ou succès sont en cours: `now` = Démarrer quand même les cartes / `wait` = Attendre qu'ils soient terminés (3.3.1) |
+| `cw_refund` | activé | Veille des cartes – Ne pas toucher aux jeux encore remboursables (3.3.1) |
+| `cw_desktop` | activé | Veille des cartes – Message sur ce PC (3.3.1) |
+| `cw_phone` | activé | Veille des cartes – Message sur le téléphone (3.3.1) |
 | `market_sell_enabled` | off | Autoriser la vente (toujours avec aperçu et question) (1.6.1) |
 | `market_strategy` | lowest | Règle de prix: `lowest` comme l'offre la moins chère, `undercut` juste sous l'offre la moins chère, `median` médiane des ventes récentes, `higher` le plus élevé entre offre et médiane (1.6.1) |
 | `market_undercut` | 1 | Passer sous l'offre de (centimes) (1.6.1) |
@@ -814,7 +824,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | désactivé | Messages vers Discord, Telegram et plus – Envoyer les messages ici (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `price` = Alerte de prix, `giveaway` = Jeux gratuits d'autres boutiques, `release` = Calendrier des sorties, `news` = Actualités de vos jeux, `power` = Veille du PC, `started` = Quelque chose a démarré, `paid` = Prix payés (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `price` = Alerte de prix, `giveaway` = Jeux gratuits d'autres boutiques, `release` = Calendrier des sorties, `news` = Actualités de vos jeux, `power` = Veille du PC, `started` = Quelque chose a démarré, `paid` = Prix payés (3.3.0), `cards` = Veille des cartes (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | activé | Mentionner le nom des jeux |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | désactivé | Toujours arriver sans son |
 | `out_discord_url` / `out_discord_card` | – / activé | Discord: URL du webhook (à garder secrète) / Sous forme de carte colorée plutôt que de texte simple |

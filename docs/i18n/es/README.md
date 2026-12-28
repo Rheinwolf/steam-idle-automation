@@ -526,6 +526,7 @@ steam-idle serve playtime
 | 3.2.8 | Correcciones para ventas, amigos, noticias y juegos ocultos | ✅ |
 | 3.2.9 | Invisible para los amigos | ✅ |
 | 3.3.0 | Precios pagados | ✅ |
+| 3.3.1 | Vigilancia de cromos | ✅ |
 
 ## Comunidad
 

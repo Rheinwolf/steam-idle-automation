@@ -1280,6 +1280,17 @@ pay_kind_gift	送給他人的禮物
 pay_kind_ingame	遊戲內購買
 pay_checked	上次查看：%1$s
 pay_phone	你買了什麼、花了多少錢會從這台電腦傳到這些手機，僅透過加密線路。不會讀取或傳送付款資訊。
+cw_title	卡片看守
+cw_next	下次查看：%1$s
+cw_soon	幾分鐘後進行第一次查看。
+cw_none_new	上次查看後沒有新卡片。
+cw_why_play	時數和成就結束後開始。
+cw_why_schedule	等待時間表。
+cw_why_refund	等待中：這些遊戲仍可退款。
+cw_why_few	等到有 %1$s 張卡片。
+cw_why_stopped	已手動停止：在出現新卡片或你自己開始之前，這些遊戲休息。
+cw_checked	上次查看：%1$s
+cw_off	已關閉。可在電腦設定的集換式卡片中開啟。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

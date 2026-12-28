@@ -508,6 +508,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_skip_hours` | 6.0 | Trading cards – Hours without a card until the others go first (3.0.4) |
 | `cards_hold_others` | on | Trading cards – Pause Playtime and Achievements meanwhile (3.0.4) |
 | `cards_tell` | `card` | Trading cards – Message to the phone: `card` = for every card / `game` = for every finished game / `end` = only when everything is done / `off` = never (3.0.4) |
+| `cw_on` | off | Card watch – Look for open trading cards by itself (3.3.1) |
+| `cw_hours` | 12 | Card watch – Look every (hours) [1–168] (3.3.1) |
+| `cw_do` | `start` | Card watch – When cards are open: `start` = Collect them / `tell` = Only tell me (3.3.1) |
+| `cw_which` | `all` | Card watch – Which cards count: `all` = All open cards / `new` = Only cards added since the last look (3.3.1) |
+| `cw_only` | off | Card watch – Collect only from the games with new cards (3.3.1) |
+| `cw_min` | 1 | Card watch – Start only from this many open cards [1–100] (3.3.1) |
+| `cw_busy` | `now` | Card watch – If playtime or achievements are running: `now` = Start the cards anyway / `wait` = Wait until they have finished (3.3.1) |
+| `cw_refund` | on | Card watch – Leave games alone that can still be refunded (3.3.1) |
+| `cw_desktop` | on | Card watch – Message on this PC (3.3.1) |
+| `cw_phone` | on | Card watch – Message on the phone (3.3.1) |
 | `market_sell_enabled` | off | Allow selling (always with a preview and a question) (1.6.1) |
 | `market_strategy` | lowest | Price rule: `lowest` same as the cheapest offer, `undercut` just below the cheapest offer, `median` median of the recent sales, `higher` the higher of offer and median (1.6.1) |
 | `market_undercut` | 1 | Undercut by (cents) (1.6.1) |
@@ -814,7 +824,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

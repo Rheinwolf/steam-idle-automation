@@ -14,6 +14,13 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **El tiempo de juego y los logros esperan mientras tanto** y luego siguen solos, así que en ese tiempo no suman horas. Si no lo quieres, desactiva «Pausar Tiempo de juego y Logros mientras tanto»; entonces los cromos llegan más despacio.
 - **Tus propios números se quedan:** si ya habías cambiado el número de juegos o el calentamiento, está elegido «Mis propios valores». Los demás reciben «De una pasada (recomendado)» en lugar de cuatro juegos a la vez.
 
+### Vigilancia de cromos (3.3.1)
+
+- Un juego nuevo suele traer cromos, y nadie los recoge hasta que alguien pulsa iniciar. La vigilancia lee tu página de insignias cada pocas horas y empieza a conseguirlos sola. Necesita el inicio de sesión web (sessionid y steamLoginSecure). Si la detienes a mano, esos juegos quedan en paz hasta que haya más cromos.
+- **Desactivada hasta que la quieras:** elige cada cuánto mira, si consigue los cromos o solo avisa, si cuentan todos o solo los nuevos, cuántos debe haber y si el tiempo de juego en marcha va primero.
+- Los cromos suelen necesitar más de dos horas de juego, y con eso se pierde la devolución. Con la protección de reembolso activa, la vigilancia espera; al empezar a mano entran siempre todos los juegos.
+- **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
+
 ## 🛒 Inventario y mercado (1.6.1)
 - **Inventario y mercado** (junto a los cromos): todos tus objetos de Steam con la oferta más barata, lo que recibes tras las comisiones de Steam, su valor en gemas y si rinde más vender o convertir en gemas. Las insignias muestran qué cromos faltan y cuánto cuestan. Tus propias ofertas se comparan con la más barata.
 - **Cromos que faltan en el bot de intercambio:** la lista de insignias muestra qué cromos que faltan tiene el bot de SteamCardExchange. Al abrir un conjunto, cada cromo que falta muestra sus existencias y su precio en créditos. Solo se muestra y se enlaza, el programa nunca envía una oferta de intercambio. una sola consulta sirve para todos los juegos y vale 6 horas. Solo se hace cuando la pides, sin inicio de sesión ni datos de la cuenta. El filtro, los límites y la consulta automática se pueden ajustar (`market_trade_*`). (1.9.1)

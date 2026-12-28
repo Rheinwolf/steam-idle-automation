@@ -1280,6 +1280,17 @@ pay_kind_gift	Cadeau voor iemand
 pay_kind_ingame	In een game gekocht
 pay_checked	Laatst gekeken: %1$s
 pay_phone	Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd.
+cw_title	Kaartenwacht
+cw_next	Volgende keer: %1$s
+cw_soon	De eerste keer komt over een paar minuten.
+cw_none_new	Geen nieuwe ruilkaarten sinds de vorige keer.
+cw_why_play	Start zodra speeltijd en achievements klaar zijn.
+cw_why_schedule	Wacht op het schema.
+cw_why_refund	Wacht: deze games kunnen nog terug.
+cw_why_few	Wacht tot er %1$s kaarten openstaan.
+cw_why_stopped	Met de hand gestopt: deze games rusten tot er meer kaarten komen of je zelf start.
+cw_checked	Laatst gekeken: %1$s
+cw_off	Uit. Je zet hem aan in de instellingen van de pc, bij Ruilkaarten.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

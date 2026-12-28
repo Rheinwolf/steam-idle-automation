@@ -1280,6 +1280,17 @@ pay_kind_gift	Prezent dla kogoś
 pay_kind_ingame	Kupione w grze
 pay_checked	Ostatnio sprawdzono: %1$s
 pay_phone	To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane.
+cw_title	Strażnik kart
+cw_next	Następne sprawdzenie: %1$s
+cw_soon	Pierwsze sprawdzenie za kilka minut.
+cw_none_new	Brak nowych kart od ostatniego sprawdzenia.
+cw_why_play	Ruszy, gdy skończą się czas gry i osiągnięcia.
+cw_why_schedule	Czeka na harmonogram.
+cw_why_refund	Czeka: te gry można jeszcze zwrócić.
+cw_why_few	Czeka, aż będzie %1$s kart.
+cw_why_stopped	Zatrzymano ręcznie: te gry odpoczywają, aż przybędzie kart lub sam(a) je uruchomisz.
+cw_checked	Ostatnio sprawdzono: %1$s
+cw_off	Wyłączony. Włączysz go w ustawieniach komputera, w części o kartach.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

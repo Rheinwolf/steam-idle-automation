@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Nieuw – Kaartenwacht
+- Een nieuwe game brengt vaak ruilkaarten mee, en die blijven liggen tot iemand op start drukt. De kaartenwacht leest om de paar uur je badgepagina en begint zelf met halen. Daarvoor is de weblogin nodig (sessionid en steamLoginSecure). Stop je met de hand, dan blijven die games met rust tot er meer kaarten komen.
+- **Uit tot je hem wilt:** kies hoe vaak hij kijkt, of hij haalt of alleen een seintje geeft, of alle open kaarten tellen of alleen nieuwe, hoeveel het er moeten zijn en of lopende speeltijd voorgaat.
+- Kaarten hebben vaak meer dan twee uur speeltijd nodig, en dan kan de game niet meer terug. Staat de terugbetaalbescherming aan, dan wacht de kaartenwacht; met de hand starten neemt altijd alle games.
+- **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
+
 ## [3.3.0] – 2026-12-29
 
 ### Nieuw – Betaalde prijzen

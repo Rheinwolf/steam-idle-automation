@@ -3606,6 +3606,12 @@ from .i18n_paid import TEXTS as _PAID_TEXTS  # noqa: E402
 for _lang, _texts in _PAID_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.3.1: the card watch, also in its own file (all 17 languages)
+from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _CARD_WATCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.7.8: the browser extension, also in its own file (all 17 languages)
 from .i18n_browser import TEXTS as _BROWSER_TEXTS  # noqa: E402
 

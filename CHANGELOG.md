@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Added – Card watch
+- A new game often brings trading cards along, and nobody collects them until somebody presses start. The card watch reads your badges page every few hours and starts the collecting itself. It needs the web login (sessionid and steamLoginSecure). If you stop it by hand, those games stay alone until more cards come.
+- **Off until you want it:** choose how often it looks, whether it collects or only tells you, whether all open cards count or only new ones, how many must be waiting and whether running playtime comes first.
+- Cards need more than two hours of playtime, and that ends the right to a refund. With the refund protection on, the watch waits; starting by hand always takes every game.
+- **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
+
 ## [3.3.0] – 2026-12-29
 
 ### Added – Paid prices

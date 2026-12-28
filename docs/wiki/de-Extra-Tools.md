@@ -14,6 +14,13 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 - **Spielzeit und Achievements pausieren so lange** und laufen danach von selbst weiter, in dieser Zeit sammeln sie also keine Stunden. Wer das nicht möchte, schaltet „Spielzeit und Achievements so lange pausieren“ aus; die Karten kommen dann langsamer.
 - **Deine eigenen Zahlen bleiben:** Hattest du die Anzahl der Spiele oder das Aufwärmen schon geändert, ist „Eigene Zahlen“ ausgewählt. Alle anderen bekommen „In einem Rutsch (empfohlen)“ statt vier Spielen gleichzeitig.
 
+### Kartenwächter (3.3.1)
+
+- Ein neues Spiel bringt oft Sammelkarten mit, und die liegen herum, bis jemand auf Start drückt. Der Kartenwächter liest alle paar Stunden deine Abzeichen-Seite und startet das Holen selbst. Dafür braucht es den Web-Login (sessionid und steamLoginSecure). Stoppst du von Hand, lässt er diese Spiele in Ruhe, bis neue Karten dazukommen.
+- **Aus, bis du ihn willst:** Du wählst, wie oft er nachschaut, ob er holt oder nur Bescheid sagt, ob alle offenen Karten zählen oder nur neue, wie viele es mindestens sein müssen und ob laufende Spielzeit Vorrang hat.
+- Karten brauchen oft mehr als zwei Stunden Spielzeit, und damit ist die Rückgabe weg. Ist der Refund-Schutz an, wartet der Wächter so lange. Ein Start von Hand nimmt immer alle Spiele.
+- **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
+
 ## 🛒 Inventar & Markt (1.6.1)
 - **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
 - **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot. Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`). (1.9.1)

@@ -508,6 +508,16 @@
 | `cards_skip_hours` | 6.0 | ट्रेडिंग कार्ड – इतने घंटे कार्ड न मिले तो दूसरे गेम पहले (3.0.4) |
 | `cards_hold_others` | चालू | ट्रेडिंग कार्ड – इस दौरान प्लेटाइम और अचीवमेंट रोकें (3.0.4) |
 | `cards_tell` | `card` | ट्रेडिंग कार्ड – फ़ोन पर सूचना: `card` = हर कार्ड पर / `game` = हर पूरे हुए गेम पर / `end` = केवल सब पूरा होने पर / `off` = कभी नहीं (3.0.4) |
+| `cw_on` | बंद | कार्ड पहरेदार – बचे हुए कार्ड अपने आप खोजें (3.3.1) |
+| `cw_hours` | 12 | कार्ड पहरेदार – इतने घंटे में देखें [1–168] (3.3.1) |
+| `cw_do` | `start` | कार्ड पहरेदार – कार्ड बाकी होने पर: `start` = इकट्ठा करें / `tell` = सिर्फ़ बताएँ (3.3.1) |
+| `cw_which` | `all` | कार्ड पहरेदार – कौन से कार्ड गिनें: `all` = सभी बचे कार्ड / `new` = सिर्फ़ पिछली बार के बाद जुड़े कार्ड (3.3.1) |
+| `cw_only` | बंद | कार्ड पहरेदार – सिर्फ़ नए कार्ड वाले गेम (3.3.1) |
+| `cw_min` | 1 | कार्ड पहरेदार – इतने कार्ड होने पर ही शुरू करें [1–100] (3.3.1) |
+| `cw_busy` | `now` | कार्ड पहरेदार – प्लेटाइम या उपलब्धियाँ चल रही हों तो: `now` = फिर भी कार्ड शुरू करें / `wait` = उनके खत्म होने तक रुकें (3.3.1) |
+| `cw_refund` | चालू | कार्ड पहरेदार – जो गेम अभी लौटाए जा सकते हैं उन्हें छोड़ दें (3.3.1) |
+| `cw_desktop` | चालू | कार्ड पहरेदार – इस PC पर संदेश (3.3.1) |
+| `cw_phone` | चालू | कार्ड पहरेदार – फ़ोन पर संदेश (3.3.1) |
 | `market_sell_enabled` | off | बेचने की अनुमति दें (हमेशा पूर्वावलोकन और पुष्टि के साथ) (1.6.1) |
 | `market_strategy` | lowest | मूल्य नियम: `lowest` सबसे सस्ते प्रस्ताव जितना, `undercut` सबसे सस्ते प्रस्ताव से थोड़ा कम, `median` हाल की बिक्री का माध्यक, `higher` प्रस्ताव और माध्यक में से अधिक (1.6.1) |
 | `market_undercut` | 1 | इतना कम रखें (सौवाँ भाग) (1.6.1) |
@@ -814,7 +824,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0), `cards` = कार्ड पहरेदार (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

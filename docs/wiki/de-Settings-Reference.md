@@ -508,6 +508,16 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cards_skip_hours` | 6.0 | Sammelkarten – Stunden ohne Karte, bis andere vorgehen (3.0.4) |
 | `cards_hold_others` | an | Sammelkarten – Spielzeit und Achievements so lange pausieren (3.0.4) |
 | `cards_tell` | `card` | Sammelkarten – Meldung ans Handy: `card` = bei jeder Karte / `game` = bei jedem fertigen Spiel / `end` = nur wenn alles fertig ist / `off` = nie (3.0.4) |
+| `cw_on` | aus | Kartenwächter – Von selbst nach offenen Sammelkarten schauen (3.3.1) |
+| `cw_hours` | 12 | Kartenwächter – Nachschauen alle (Stunden) [1–168] (3.3.1) |
+| `cw_do` | `start` | Kartenwächter – Wenn Karten offen sind: `start` = Holen / `tell` = Nur Bescheid sagen (3.3.1) |
+| `cw_which` | `all` | Kartenwächter – Welche Karten zählen: `all` = Alle offenen Karten / `new` = Nur seit dem letzten Blick dazugekommene (3.3.1) |
+| `cw_only` | aus | Kartenwächter – Nur die Spiele mit neuen Karten abarbeiten (3.3.1) |
+| `cw_min` | 1 | Kartenwächter – Erst ab so vielen offenen Karten starten [1–100] (3.3.1) |
+| `cw_busy` | `now` | Kartenwächter – Wenn gerade Spielzeit oder Achievements laufen: `now` = Karten trotzdem starten / `wait` = Warten, bis sie fertig sind (3.3.1) |
+| `cw_refund` | an | Kartenwächter – Spiele in Ruhe lassen, die man noch zurückgeben kann (3.3.1) |
+| `cw_desktop` | an | Kartenwächter – Meldung auf diesem PC (3.3.1) |
+| `cw_phone` | an | Kartenwächter – Meldung auf dem Handy (3.3.1) |
 | `market_sell_enabled` | off | Verkaufen erlauben (immer mit Vorschau und Rückfrage) (1.6.1) |
 | `market_strategy` | lowest | Preisregel: `lowest` wie das günstigste Angebot, `undercut` knapp unter dem günstigsten Angebot, `median` Median der letzten Verkäufe, `higher` der höhere Wert aus Angebot und Median (1.6.1) |
 | `market_undercut` | 1 | Unterbieten um (Cent) (1.6.1) |
@@ -814,7 +824,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | aus | Meldungen an Discord, Telegram und mehr – Meldungen hierhin schicken (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet, `paid` = Bezahlte Preise (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet, `paid` = Bezahlte Preise (3.3.0), `cards` = Kartenwächter (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | an | Namen der Spiele nennen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | aus | Immer ohne Ton ankommen |
 | `out_discord_url` / `out_discord_card` | – / an | Discord: Webhook-URL (geheim halten) / Als farbige Karte statt als einfacher Text |

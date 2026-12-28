@@ -404,10 +404,12 @@ final class Demo: @unchecked Sendable {
         let arrived: [JSON] = deal.prefix(came).enumerated().map { n, i in
             ["at": now - (came - 1 - n) * 30, "appid": rows[i].appid, "name": rows[i].name, "card": "\(rows[i].name) #\(n + 1)", "left": deal.dropFirst(n + 1).filter { $0 == i }.count]
         }
+        let watch: JSON = ["on": true, "do": "start", "at": now - 3 * 3600, "next": now + 9 * 3600, "games": on ? 0 : open.count, "drops": on ? 0 : left.count,
+                           "why": on || left.isEmpty ? "" : "play", "min": 1, "which": "all"]
         let minutes = left.count * 30 - (on ? 30 - next : 0)
         return ["on": on, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "", "ready": true, "mode": "sweep", "hold": true, "held": on,
                 "games": open, "count": open.count, "drops": left.count, "minutes": left.isEmpty ? NSNull() : minutes as Any, "pace": 30, "arrived": came, "today": came,
-                "came": Array(arrived.reversed())]
+                "came": Array(arrived.reversed()), "watch": watch]
     }
 
     // MARK: the friends: invented people, and so are their hours

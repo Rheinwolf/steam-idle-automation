@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Neu – Kartenwächter
+- Ein neues Spiel bringt oft Sammelkarten mit, und die liegen herum, bis jemand auf Start drückt. Der Kartenwächter liest alle paar Stunden deine Abzeichen-Seite und startet das Holen selbst. Dafür braucht es den Web-Login (sessionid und steamLoginSecure). Stoppst du von Hand, lässt er diese Spiele in Ruhe, bis neue Karten dazukommen.
+- **Aus, bis du ihn willst:** Du wählst, wie oft er nachschaut, ob er holt oder nur Bescheid sagt, ob alle offenen Karten zählen oder nur neue, wie viele es mindestens sein müssen und ob laufende Spielzeit Vorrang hat.
+- Karten brauchen oft mehr als zwei Stunden Spielzeit, und damit ist die Rückgabe weg. Ist der Refund-Schutz an, wartet der Wächter so lange. Ein Start von Hand nimmt immer alle Spiele.
+- **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
+
 ## [3.3.0] – 2026-12-29
 
 ### Neu – Bezahlte Preise

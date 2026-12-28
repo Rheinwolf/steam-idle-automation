@@ -214,6 +214,7 @@ class AccountsMixin:
         self._feed_at = self._reload_at = 0.0
         self._protected_retry = set()
         self._card_games, self._card_known, self._card_error = (), False, ""
+        self.card_watch.options_changed()       # it keeps a book per account
         self._other_watch.reset()
         self._other_next_check = self._next_schedule = 0.0
         self._potential = None
@@ -259,13 +260,13 @@ class AccountsMixin:
                 thread.join(0.2)
 
     # -- closed while a switch runs ------------------------------------------------------------------
-    def start_cards(self) -> str:
-        return self.t("acc_busy") if self.account_busy else super().start_cards()  # type: ignore[misc]
+    def start_cards(self, watch: bool = False) -> str:
+        return self.t("acc_busy") if self.account_busy else super().start_cards(watch)  # type: ignore[misc]
 
     def check_wishlist(self, manual: bool = False) -> None:
         if not self.account_busy:
             super().check_wishlist(manual)  # type: ignore[misc]
 
-    def load_cards(self) -> None:
+    def load_cards(self, watch: bool = False) -> None:
         if not self.account_busy:
-            super().load_cards()  # type: ignore[misc]
+            super().load_cards(watch)  # type: ignore[misc]

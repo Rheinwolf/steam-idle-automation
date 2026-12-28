@@ -209,6 +209,10 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
 - **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
 
+## Kaartenwacht (3.3.1)
+
+- **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
+
 ## Ontbrekende kaarten kopen (3.2.7)
 
 - **Ook op Android en iPhone:** ‘Ontbrekende kaarten kopen’ bij de statistieken en op de pagina van de ruilkaarten. De pc rekent, de telefoon opent Steams pagina in de browser, waar je ingelogd moet zijn.

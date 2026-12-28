@@ -370,7 +370,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return super().remote_action(action, body)
 
     def _more_presses(self) -> dict[str, Callable[[], Any]]:
-        return {"market_watch:mw_look": self.look_at_prices, "market_watch:mw_test": self.watch_test, "prices:price_reload": self.reload_prices,
+        return {"card_watch:gw_look": self.load_cards, "market_watch:mw_look": self.look_at_prices, "market_watch:mw_test": self.watch_test, "prices:price_reload": self.reload_prices,
                 "beat_times:beat_reload": self.reload_beat, "family:fam_refresh": self.reload_family,
                 "events:ev_check": lambda: self.steam_events.start(False), "catalog:catalog_update_btn": self._press_catalog}
 
@@ -409,7 +409,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if action == "cards_start":
             missing = self.start_cards_by_hand() if not self.stop_event.is_set() else "closing"
         elif action == "cards_stop":
-            self.stop_cards()
+            self.stop_cards_by_hand()
         elif action == "cards_load":
             self.load_cards()
         else:
@@ -444,6 +444,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if self.boom_phase:
             return self.t("boom_busy")
         self.by_hand("cards")
+        self.card_watch.by_hand()
         return self.start_cards()
 
     def _check_schedule(self, now: float) -> None:

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Nowość – Strażnik kart
+- Nowa gra często ma karty kolekcjonerskie i nikt ich nie zbiera, dopóki ktoś nie naciśnie startu. Strażnik co kilka godzin czyta twoją stronę odznak i sam zaczyna zbierać. Potrzebne jest logowanie webowe (sessionid i steamLoginSecure). Po ręcznym zatrzymaniu te gry mają spokój, aż przybędzie kart.
+- **Wyłączony, dopóki go nie chcesz:** wybierasz, jak często sprawdza, czy zbiera, czy tylko powiadamia, czy liczą się wszystkie karty, czy tylko nowe, ile musi ich być i czy trwające nabijanie czasu ma pierwszeństwo.
+- Karty często wymagają ponad dwóch godzin gry, a to kończy prawo do zwrotu. Przy włączonej ochronie zwrotów strażnik czeka; ręczny start zawsze bierze wszystkie gry.
+- **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
+
 ## [3.3.0] – 2026-12-29
 
 ### Nowość – Zapłacone ceny

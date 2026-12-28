@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Nouveau – Veille des cartes
+- Un nouveau jeu apporte souvent des cartes, et personne ne les récupère tant qu'on n'appuie pas sur démarrer. La veille lit votre page de badges toutes les quelques heures et lance la collecte elle-même. Il faut la connexion web (sessionid et steamLoginSecure). Si vous l'arrêtez à la main, ces jeux restent tranquilles jusqu'à l'arrivée d'autres cartes.
+- **Désactivée tant que vous ne la voulez pas :** choisissez la fréquence, si elle récupère ou prévient seulement, si toutes les cartes comptent ou seulement les nouvelles, combien il en faut et si le temps de jeu en cours passe d'abord.
+- Les cartes demandent souvent plus de deux heures de jeu, ce qui met fin au droit au remboursement. Si la protection est active, la veille attend ; un démarrage à la main prend toujours tous les jeux.
+- **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
+
 ## [3.3.0] – 2026-12-29
 
 ### Nouveau – Prix payés

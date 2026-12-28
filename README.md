@@ -536,6 +536,7 @@ steam-idle serve playtime
 | 3.2.8 | Fixes for selling, friends, news and hidden games | ✅ |
 | 3.2.9 | Invisible to friends | ✅ |
 | 3.3.0 | Paid prices | ✅ |
+| 3.3.1 | Card watch | ✅ |
 
 ## For developers
 

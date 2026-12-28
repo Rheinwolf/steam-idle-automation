@@ -508,6 +508,16 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cards_skip_hours` | 6.0 | Cromos – Horas sin cromo hasta que pasen los demás (3.0.4) |
 | `cards_hold_others` | sí | Cromos – Pausar Tiempo de juego y Logros mientras tanto (3.0.4) |
 | `cards_tell` | `card` | Cromos – Aviso al móvil: `card` = con cada cromo / `game` = con cada juego terminado / `end` = solo al terminar todo / `off` = nunca (3.0.4) |
+| `cw_on` | no | Vigilancia de cromos – Buscar cromos pendientes automáticamente (3.3.1) |
+| `cw_hours` | 12 | Vigilancia de cromos – Mirar cada (horas) [1–168] (3.3.1) |
+| `cw_do` | `start` | Vigilancia de cromos – Cuando haya cromos pendientes: `start` = Conseguirlos / `tell` = Solo avisarme (3.3.1) |
+| `cw_which` | `all` | Vigilancia de cromos – Qué cromos cuentan: `all` = Todos los cromos pendientes / `new` = Solo los añadidos desde la última consulta (3.3.1) |
+| `cw_only` | no | Vigilancia de cromos – Recorrer solo los juegos con cromos nuevos (3.3.1) |
+| `cw_min` | 1 | Vigilancia de cromos – Empezar solo a partir de tantos cromos [1–100] (3.3.1) |
+| `cw_busy` | `now` | Vigilancia de cromos – Si hay tiempo de juego o logros en marcha: `now` = Empezar los cromos igualmente / `wait` = Esperar a que terminen (3.3.1) |
+| `cw_refund` | sí | Vigilancia de cromos – No tocar los juegos que aún se pueden devolver (3.3.1) |
+| `cw_desktop` | sí | Vigilancia de cromos – Mensaje en este PC (3.3.1) |
+| `cw_phone` | sí | Vigilancia de cromos – Mensaje en el teléfono (3.3.1) |
 | `market_sell_enabled` | off | Permitir vender (siempre con vista previa y pregunta) (1.6.1) |
 | `market_strategy` | lowest | Regla de precio: `lowest` igual que la oferta más barata, `undercut` justo por debajo de la oferta más barata, `median` mediana de las ventas recientes, `higher` el mayor entre oferta y mediana (1.6.1) |
 | `market_undercut` | 1 | Rebajar en (céntimos) (1.6.1) |
@@ -814,7 +824,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Avisos a Discord, Telegram y más – Enviar avisos aquí (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `news` = Novedades de tus juegos, `power` = Reposo del PC, `started` = Algo se ha iniciado, `paid` = Precios pagados (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `news` = Novedades de tus juegos, `power` = Reposo del PC, `started` = Algo se ha iniciado, `paid` = Precios pagados (3.3.0), `cards` = Vigilancia de cromos (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sí | Mencionar los nombres de los juegos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Llegar siempre sin sonido |
 | `out_discord_url` / `out_discord_card` | – / sí | Discord: URL del webhook (mantenla en secreto) / Como tarjeta de color en vez de texto simple |

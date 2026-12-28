@@ -14,6 +14,13 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **Playtime and achievements wait meanwhile** and then go on by themselves, so they collect no hours in that time. If you do not want that, switch off “Pause Playtime and Achievements meanwhile”; the cards then come more slowly.
 - **Your own numbers stay:** if you had changed the number of games or the warm-up before, “My own numbers” is selected. Everyone else gets “In one sweep (recommended)” instead of four games at once.
 
+### Card watch (3.3.1)
+
+- A new game often brings trading cards along, and nobody collects them until somebody presses start. The card watch reads your badges page every few hours and starts the collecting itself. It needs the web login (sessionid and steamLoginSecure). If you stop it by hand, those games stay alone until more cards come.
+- **Off until you want it:** choose how often it looks, whether it collects or only tells you, whether all open cards count or only new ones, how many must be waiting and whether running playtime comes first.
+- Cards need more than two hours of playtime, and that ends the right to a refund. With the refund protection on, the watch waits; starting by hand always takes every game.
+- **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
+
 ## 🛒 Inventory & market (1.6.1)
 - **Inventory & market** (next to the trading cards): all your Steam items with the cheapest offer, what you get after Steam's fees, their gem value and whether selling or gems bring more. Badges show which cards are missing and what they cost. Your own listings are compared with the cheapest offer.
 - **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer. one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`). (1.9.1)

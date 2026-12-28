@@ -677,6 +677,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "on" to on, "stopping" to false, "paused" to false, "loading" to false, "loaded" to true, "error" to "", "ready" to true, "mode" to "sweep", "hold" to true, "held" to on,
             "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
             "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
+            "watch" to j("on" to true, "do" to "start", "at" to now - 3 * 3600, "next" to now + 9 * 3600, "games" to if (on) 0 else open.size, "drops" to if (on) 0 else left.size, "why" to if (on || left.isEmpty()) "" else "play", "min" to 1, "which" to "all"),
         )
     }
 

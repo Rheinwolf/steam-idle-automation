@@ -1280,6 +1280,17 @@ pay_kind_gift	他の人へのギフト
 pay_kind_ingame	ゲーム内で購入
 pay_checked	最終確認: %1$s
 pay_phone	購入したものとその金額が、この PC からそれらのスマホへ暗号化された回線でのみ送られます。支払い情報は読み取らず、送信もしません。
+cw_title	カード見張り
+cw_next	次の確認: %1$s
+cw_soon	最初の確認は数分後です。
+cw_none_new	前回の確認以降、新しいカードはありません。
+cw_why_play	プレイ時間と実績が終わり次第始まります。
+cw_why_schedule	スケジュールを待っています。
+cw_why_refund	待機中：これらのゲームはまだ返金できます。
+cw_why_few	%1$s 枚になるまで待っています。
+cw_why_stopped	手動で停止しました。カードが増えるか自分で開始するまで、これらのゲームは休みます。
+cw_checked	最終確認: %1$s
+cw_off	オフです。PC の設定のトレーディングカードでオンにできます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -508,6 +508,16 @@
 | `cards_skip_hours` | 6.0 | 集換式卡牌 – 多少小時沒有卡片就先換其他遊戲 (3.0.4) |
 | `cards_hold_others` | 開 | 集換式卡牌 – 期間暫停遊戲時數和成就 (3.0.4) |
 | `cards_tell` | `card` | 集換式卡牌 – 手機通知: `card` = 每張卡片 / `game` = 每個完成的遊戲 / `end` = 僅在全部完成時 / `off` = 從不 (3.0.4) |
+| `cw_on` | 關 | 卡片看守 – 自動尋找剩餘卡片 (3.3.1) |
+| `cw_hours` | 12 | 卡片看守 – 查看間隔（小時） [1–168] (3.3.1) |
+| `cw_do` | `start` | 卡片看守 – 有剩餘卡片時: `start` = 收集 / `tell` = 僅通知我 (3.3.1) |
+| `cw_which` | `all` | 卡片看守 – 計入哪些卡片: `all` = 所有剩餘卡片 / `new` = 僅上次查看後新增的 (3.3.1) |
+| `cw_only` | 關 | 卡片看守 – 只收集有新卡片的遊戲 (3.3.1) |
+| `cw_min` | 1 | 卡片看守 – 達到這麼多張卡片才開始 [1–100] (3.3.1) |
+| `cw_busy` | `now` | 卡片看守 – 正在掛時數或成就時: `now` = 仍然開始收集卡片 / `wait` = 等它們結束 (3.3.1) |
+| `cw_refund` | 開 | 卡片看守 – 不動仍可退款的遊戲 (3.3.1) |
+| `cw_desktop` | 開 | 卡片看守 – 在這台電腦上顯示訊息 (3.3.1) |
+| `cw_phone` | 開 | 卡片看守 – 在手機上顯示訊息 (3.3.1) |
 | `market_sell_enabled` | off | 允許出售（一律有預覽和確認） (1.6.1) |
 | `market_strategy` | lowest | 價格規則: `lowest` 與最低報價相同, `undercut` 略低於最低報價, `median` 近期成交的中位數, `higher` 報價與中位數中較高者 (1.6.1) |
 | `market_undercut` | 1 | 低於最低價（百分之一單位） (1.6.1) |
@@ -814,7 +824,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

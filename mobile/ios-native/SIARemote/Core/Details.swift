@@ -162,13 +162,23 @@ struct TradingCards: Equatable {
         var at = 0, name = "", card = "", left = 0
         init(_ j: JSON) { at = J.i(j["at"]); name = J.s(j["name"]); card = J.s(j["card"]); left = J.i(j["left"]) }
     }
+    /// The card watch of the PC (v3.3.1). at and next in Unix seconds, 0 = not yet; why: play, schedule, refund, few, stopped or empty; least: cards it waits for.
+    struct Watch: Equatable {
+        var on = false, at = 0, next = 0, games = 0, drops = 0, why = "", least = 1, onlyNew = false
+        init(_ j: JSON) {
+            on = J.b(j["on"]); at = J.i(j["at"]); next = J.i(j["next"]); games = J.i(j["games"]); drops = J.i(j["drops"])
+            why = J.s(j["why"]); least = max(1, J.i(j["min"])); onlyNew = J.s(j["which"]) == "new"
+        }
+    }
     var on = false, stopping = false, paused = false, loading = false, loaded = false, ready = false, hold = false, error = ""
+    var watch: Watch? // nil: a PC before v3.3.1
     var games: [Entry] = [], count = 0, drops = 0, minutes: Int?, arrived = 0, came: [Came] = []
     init(_ j: JSON) {
         on = J.b(j["on"]); stopping = J.b(j["stopping"]); paused = J.b(j["paused"]); loading = J.b(j["loading"]); loaded = J.b(j["loaded"])
         ready = J.b(j["ready"]); hold = J.b(j["hold"]); error = J.s(j["error"])
         games = J.ml(j["games"]).map(Entry.init); count = J.i(j["count"]); drops = J.i(j["drops"]); minutes = J.dn(j["minutes"]).map { Int($0) }
         arrived = J.i(j["arrived"]); came = J.ml(j["came"]).map(Came.init)
+        watch = (j["watch"] as? JSON).map(Watch.init)
     }
     /// The next card comes from this one.
     var now: Entry? {

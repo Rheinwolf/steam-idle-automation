@@ -1280,6 +1280,17 @@ pay_kind_gift	Cadeau offert
 pay_kind_ingame	Acheté en jeu
 pay_checked	Dernière vérification : %1$s
 pay_phone	Vos achats et leurs prix vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Aucune donnée de paiement n'est lue ni envoyée.
+cw_title	Veille des cartes
+cw_next	Prochaine vérification : %1$s
+cw_soon	La première vérification arrive dans quelques minutes.
+cw_none_new	Aucune nouvelle carte depuis la dernière vérification.
+cw_why_play	Démarre dès que temps de jeu et succès sont terminés.
+cw_why_schedule	Attend le planning.
+cw_why_refund	Attend : ces jeux sont encore remboursables.
+cw_why_few	Attend qu'il y ait %1$s cartes.
+cw_why_stopped	Arrêté à la main : ces jeux se reposent jusqu'à l'arrivée d'autres cartes ou votre propre démarrage.
+cw_checked	Dernière vérification : %1$s
+cw_off	Désactivée. Vous pouvez l'activer dans les réglages du PC, sous Cartes à échanger.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

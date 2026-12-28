@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.CardGame
+import io.github.rheinwolf.steamidle.remote.core.CardWatch
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.t
 
@@ -31,6 +32,13 @@ fun cardLine(c: Cards): String = when {
     c.drops > 0 -> t("cards_sum", number(c.count), number(c.drops))
     else -> t("cards_title")
 }
+
+/** What the card watch of the PC says: when it looked, when it looks again, what it found and why it waits. */
+fun watchLines(w: CardWatch): List<String> = if (!w.on) listOf(t("cw_off")) else listOfNotNull(
+    listOfNotNull(if (w.at > 0) t("cw_checked", moment(w.at)) else null, if (w.next > 0) t("cw_next", moment(w.next)) else null).joinToString(" · ").ifEmpty { t("cw_soon") },
+    when { w.games > 0 -> t("cards_sum", number(w.games), number(w.drops)); w.at > 0 && w.why != "stopped" -> t(if (w.onlyNew) "cw_none_new" else "cards_none"); else -> null },
+    if (w.why in listOf("play", "schedule", "refund", "few", "stopped")) t("cw_why_${w.why}", number(w.min)) else null,
+)
 
 /** Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived. */
 @Composable
@@ -57,6 +65,7 @@ fun CardsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 if (c.on && c.hold) note(t("cards_hold_note"))
             }
         }
+        c.watch?.let { w -> item { Rows(t("cw_title")) { note(watchLines(w).joinToString("\n")) } } }
         if (c.games.isNotEmpty()) item {
             Rows(t("cards_col_drops")) {
                 c.games.forEach { g -> free { Fact(g.name, number(g.drops)); if (c.on) Note(cardState(g)) } }

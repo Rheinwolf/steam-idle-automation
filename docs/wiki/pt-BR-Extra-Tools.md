@@ -14,6 +14,13 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **Tempo de jogo e conquistas esperam enquanto isso** e depois continuam sozinhos, então não somam horas nesse tempo. Se você não quer isso, desligue “Pausar Tempo de jogo e Conquistas enquanto isso”; as cartas então chegam mais devagar.
 - **Seus próprios números ficam:** se você já tinha mudado o número de jogos ou o aquecimento, “Meus próprios valores” está escolhido. Todos os outros recebem “De uma vez só (recomendado)” em vez de quatro jogos ao mesmo tempo.
 
+### Vigia de cartas (3.3.1)
+
+- Um jogo novo costuma trazer cartas, e ninguém as coleta até alguém apertar iniciar. O vigia lê sua página de insígnias a cada poucas horas e começa a coleta sozinho. Precisa do login web (sessionid e steamLoginSecure). Se você parar manualmente, esses jogos ficam em paz até surgirem mais cartas.
+- **Desligado até você querer:** escolha de quanto em quanto tempo ele olha, se coleta ou só avisa, se contam todas as cartas ou só as novas, quantas precisa haver e se o tempo de jogo em andamento vem primeiro.
+- As cartas costumam exigir mais de duas horas de jogo, e com isso o reembolso se perde. Com a proteção de reembolso ligada, o vigia espera; ao iniciar manualmente entram sempre todos os jogos.
+- **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
+
 ## 🛒 Inventário e mercado (1.6.1)
 - **Inventário e mercado** (ao lado das cartas colecionáveis): todos os seus itens do Steam com a oferta mais barata, o que você recebe depois das taxas do Steam, o valor em gemas e se vender ou virar gemas rende mais. As insígnias mostram quais cartas faltam e quanto custam. Suas próprias ofertas são comparadas com a mais barata.
 - **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca. uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`). (1.9.1)

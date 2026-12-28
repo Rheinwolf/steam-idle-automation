@@ -1280,6 +1280,17 @@ pay_kind_gift	Regalo per qualcuno
 pay_kind_ingame	Acquistato in gioco
 pay_checked	Ultimo controllo: %1$s
 pay_phone	Ciò che hai comprato e quanto è costato va allora da questo PC a quei telefoni, solo sulla linea cifrata. Nessun dato di pagamento viene letto o inviato.
+cw_title	Controllo carte
+cw_next	Prossimo controllo: %1$s
+cw_soon	Il primo controllo arriva tra qualche minuto.
+cw_none_new	Nessuna carta nuova dall'ultimo controllo.
+cw_why_play	Parte appena finiscono tempo di gioco e obiettivi.
+cw_why_schedule	Aspetta la pianificazione.
+cw_why_refund	Aspetta: questi giochi sono ancora rimborsabili.
+cw_why_few	Aspetta che ci siano %1$s carte.
+cw_why_stopped	Fermato a mano: questi giochi riposano finché arrivano altre carte o li avvii tu.
+cw_checked	Ultimo controllo: %1$s
+cw_off	Disattivato. Puoi attivarlo nelle impostazioni del PC, alla voce Carte.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

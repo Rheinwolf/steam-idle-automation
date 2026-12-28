@@ -455,6 +455,16 @@ again after that.
 
 The actions `cards_start`, `cards_stop` and `cards_load` (reads the list without starting) answer at once; the PC works on a thread of its own, so read the details again.
 
+`cards.watch` (3.3.1) is the card watch, which looks for open cards by itself. `at` and `next` are Unix seconds, `0` = not yet. `games` and `drops` count what the last look found:
+
+```jsonc
+"watch": {"on": true, "do": "start", "which": "all", "min": 1,        // do: start or tell; which: all or new; min: so many cards must be open
+          "at": 1798370000, "next": 1798413200, "games": 3, "drops": 9,
+          "why": "play"}   // what it waits for: play (playtime or achievements run), schedule, refund, few (less than min), stopped (by hand) or ""
+```
+
+`cards_load` makes it look at once, `cards_stop` leaves those games alone until more cards come.
+
 `cost` (3.0.9) is what idling costs in electricity: running time × `watts` × `price` per kWh. It is always an estimate, so show it as one.
 `main`: the period to show first. `week`: today and the six days before. `seconds`: the PC was running games, `game_seconds`: the same, every game for
 itself. `typical`: nobody has entered own values yet. `extra_watts`: what counts while the PC would be on anyway, `null` = it only runs for idling.
