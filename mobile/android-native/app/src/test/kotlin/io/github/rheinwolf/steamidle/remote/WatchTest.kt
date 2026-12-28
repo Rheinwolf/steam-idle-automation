@@ -50,7 +50,9 @@ class WatchTest {
     private val demo get() = Demo.pc().copy(notify = true)
 
     @Before fun texts() = Texts.load(app)
-    @After fun end() = scope.cancel()
+    /** All tests share one demo: another class may have stopped everything there, and what is stopped here must run for the next one. */
+    @Before fun running() { kotlinx.coroutines.runBlocking { Demo.one.answer("POST", "action", body = JSONObject().put("action", "playtime_start")) } }
+    @After fun end() { scope.cancel(); running() }
 
     private fun wait(until: () -> Boolean) { for (i in 0 until 300) { ShadowLooper.idleMainLooper(); if (until()) return; Thread.sleep(20) }; assertTrue(until()) }
     private fun Store.ids() = inView().filter { it.watched }.map { it.id }

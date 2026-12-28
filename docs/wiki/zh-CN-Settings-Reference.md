@@ -595,6 +595,20 @@
 | `wp_desktop` | 开 | 愿望单和打折提醒 – 在这台电脑上显示消息 (3.3.3) |
 | `wp_phone` | 开 | 愿望单和打折提醒 – 在手机上显示消息 (3.3.3) |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
+| `asv_on` | 关 | 自动备份存档 – 游戏结束后备份 (3.3.4) |
+| `asv_keep` | 5 | 自动备份存档 – 每个游戏的自动备份数（0 = 全部） [0–999] (3.3.4) |
+| `asv_scope` | `all` | 自动备份存档 – 哪些游戏: `all` = 我玩的所有游戏 / `only` = 仅列表中的游戏 / `except` = 除列表外的所有游戏 (3.3.4) |
+| `asv_games` | `[]` | 自动备份存档 – 游戏列表（AppID） (3.3.4) |
+| `asv_wait` | 20 | 自动备份存档 – 游戏结束后等待的秒数 [5–600] (3.3.4) |
+| `asv_start` | 关 | 自动备份存档 – 游戏启动时也备份 (3.3.4) |
+| `asv_every` | 0 | 自动备份存档 – 游戏过程中也每隔 … 分钟（0 = 否） [0–240] (3.3.4) |
+| `asv_min` | 0 | 自动备份存档 – 仅在至少玩了 … 分钟后 [0–120] (3.3.4) |
+| `asv_days` | 0 | 自动备份存档 – … 天后删除自动备份（0 = 从不） [0–3650] (3.3.4) |
+| `asv_max_mb` | 500 | 自动备份存档 – 跳过存档超过 … MB 的游戏 [1–100000] (3.3.4) |
+| `asv_total_mb` | 0 | 自动备份存档 – 所有自动备份的总空间，MB（0 = 不限） [0–10000000] (3.3.4) |
+| `asv_tell` | `trouble` | 自动备份存档 – 关于自动备份的消息: `trouble` = 仅在出错时 / `all` = 每次备份后 / `none` = 从不 (3.3.4) |
+| `asv_desktop` | 开 | 自动备份存档 – 在这台电脑上显示消息 (3.3.4) |
+| `asv_phone` | 开 | 自动备份存档 – 在手机上显示消息 (3.3.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (2.5.5) |
@@ -787,6 +801,7 @@
 | `remote_friend_achievements` (3.2.6) | `same` | 手机可以查看成就比较: `same` = 与时长比较相同 / `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 这样，好友的名字和成就会从这台电脑传到手机，始终通过加密线路。这两样 Steam 本来就向所有人公开，手机也不会保存任何内容。 |
 | `remote_paid` (3.3.0) | `admin` | 哪些手机可以查看实付价格: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 你买了什么、花了多少钱会从本机发送到这些手机，仅通过加密线路。不会读取或发送付款信息。 |
 | `remote_wishes` (3.3.3) | `all` | 哪些手机可以查看愿望单: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 列表、价格和您的心愿会从本机发送到这些手机，仅通过加密线路。只有可以控制的手机才能修改心愿。 |
+| `remote_saves` (3.3.4) | `all` | 哪些手机可以查看存档备份: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 只会向这些手机发送游戏名称以及备份的日期和大小，绝不发送文件。可以控制的手机还能启动备份。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
@@ -830,7 +845,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

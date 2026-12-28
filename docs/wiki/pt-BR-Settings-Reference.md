@@ -595,6 +595,20 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `wp_desktop` | sim | Lista de desejos e alerta de ofertas – Mensagem neste PC (3.3.3) |
 | `wp_phone` | sim | Lista de desejos e alerta de ofertas – Mensagem no celular (3.3.3) |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
+| `asv_on` | não | Backup automático dos jogos salvos – Fazer backup depois de jogar (3.3.4) |
+| `asv_keep` | 5 | Backup automático dos jogos salvos – Backups automáticos por jogo (0 = todos) [0–999] (3.3.4) |
+| `asv_scope` | `all` | Backup automático dos jogos salvos – Quais jogos: `all` = Todos os que eu jogo / `only` = Só os da lista / `except` = Todos, menos os da lista (3.3.4) |
+| `asv_games` | `[]` | Backup automático dos jogos salvos – Lista de jogos (AppIDs) (3.3.4) |
+| `asv_wait` | 20 | Backup automático dos jogos salvos – Segundos de espera depois que o jogo fecha [5–600] (3.3.4) |
+| `asv_start` | não | Backup automático dos jogos salvos – Fazer backup também quando um jogo começa (3.3.4) |
+| `asv_every` | 0 | Backup automático dos jogos salvos – Também durante o jogo, a cada … minutos (0 = não) [0–240] (3.3.4) |
+| `asv_min` | 0 | Backup automático dos jogos salvos – Só depois de pelo menos … minutos de jogo [0–120] (3.3.4) |
+| `asv_days` | 0 | Backup automático dos jogos salvos – Apagar backups automáticos depois de … dias (0 = nunca) [0–3650] (3.3.4) |
+| `asv_max_mb` | 500 | Backup automático dos jogos salvos – Pular jogos com jogos salvos acima de … MB [1–100000] (3.3.4) |
+| `asv_total_mb` | 0 | Backup automático dos jogos salvos – Espaço para todos os backups automáticos em MB (0 = sem limite) [0–10000000] (3.3.4) |
+| `asv_tell` | `trouble` | Backup automático dos jogos salvos – Avisos sobre os backups automáticos: `trouble` = Só quando algo deu errado / `all` = Depois de cada backup / `none` = Nunca (3.3.4) |
+| `asv_desktop` | sim | Backup automático dos jogos salvos – Mensagem neste PC (3.3.4) |
+| `asv_phone` | sim | Backup automático dos jogos salvos – Mensagem no celular (3.3.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Procurar também os saves deles (recomendado) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Jogos que você mesmo adicionou à Steam (2.5.5) |
@@ -787,6 +801,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_friend_achievements` (3.2.6) | `same` | Celulares podem ver a comparação de conquistas: `same` = Igual às horas / `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes dos seus amigos e as conquistas deles vão então deste PC para o celular, sempre pela linha criptografada. O Steam já mostra os dois a todo mundo, e o celular não guarda nada. |
 | `remote_paid` (3.3.0) | `admin` | Quais celulares podem ver os preços pagos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O que você comprou e quanto custou vai então deste PC para esses celulares, só pela linha criptografada. Nenhum dado de pagamento é lido ou enviado. |
 | `remote_wishes` (3.3.3) | `all` | Quais celulares podem ver a lista de desejos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. A lista, os preços e os seus desejos vão então deste PC para esses celulares, só pela linha criptografada. Para mudar um desejo, o celular precisa poder controlar. |
+| `remote_saves` (3.3.4) | `all` | Quais celulares podem ver os backups dos jogos salvos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Para esses celulares vão só os nomes dos jogos e a data e o tamanho dos backups, nunca um arquivo. Um celular que pode controlar também pode iniciar um backup. |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
 | `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |
@@ -830,7 +845,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | não | Avisos no Discord, Telegram e mais – Enviar avisos para cá (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `release` = Calendário de lançamentos, `news` = Novidades dos seus jogos, `power` = Suspensão do PC, `started` = Algo foi iniciado, `paid` = Preços pagos (3.3.0), `cards` = Vigia de cartas (3.3.1), `wish` = Lista de desejos e alerta de ofertas (3.3.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `release` = Calendário de lançamentos, `news` = Novidades dos seus jogos, `power` = Suspensão do PC, `started` = Algo foi iniciado, `paid` = Preços pagos (3.3.0), `cards` = Vigia de cartas (3.3.1), `wish` = Lista de desejos e alerta de ofertas (3.3.3), `saves` = Backup automático dos jogos salvos (3.3.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sim | Mencionar os nomes dos jogos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | não | Chegar sempre sem som |
 | `out_discord_url` / `out_discord_card` | – / sim | Discord: URL do webhook (mantenha em segredo) / Como cartão colorido em vez de texto simples |

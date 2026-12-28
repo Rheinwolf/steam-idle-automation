@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Added – Savegames backed up by themselves
+- **Play, stop, saved:** when you stop playing a game, the program copies its savegames. It compares them with the last backup first, so nothing is copied twice when nothing has changed.
+- **It tidies up after itself:** five automatic backups per game stay, or as many as you like. You can also set an age and a limit for the space they take. The newest one always stays, and backups you made by hand are never deleted by this.
+- **Your rules:** all games, only some, or all but some. If you like, it also backs up when a game starts or every few minutes while you play. The button “Back up what has changed” does it at once for all games. You hear about it only when something goes wrong, after every backup, or never.
+- **On Android and iPhone, too:** the page “Savegames” in the library shows which games have backups, from when and how large. Phones that may control the PC can start a backup there. No file ever goes to the phone, and backups are put back only on the PC.
+- It works while the program is running, for games you start through Steam. On a Mac, Steam does not say which game is running, so there only the button works. It is off until you turn it on in the settings.
+
 ## [3.3.3] – 2026-12-30
 
 ### Added – Wish prices for your wishlist

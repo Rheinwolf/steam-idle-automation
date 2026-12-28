@@ -62,7 +62,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `version_backups/`, `version_back_*.json` (2.2.0) | Eski sürüme dönüş: Eski sürüme dönmeden önce ayarları ve listeleri kopyala |
 | `screenshots/` (1.6.3) | silinen ekran görüntülerinin yedekleri (`shots_backup_dir` klasörü değiştirir). Atölye öğelerinin adları hesabın olmadan Steam'e sorulur ve önbelleğe alınır |
 | `control_….json` (1.5.5) | komut satırının çalışan programı nasıl bulduğu (bağlantı noktası ve tek kullanımlık anahtar, yalnızca siz okuyabilirsiniz, kapanışta silinir) |
-| `savegames/`, `collections_backup/` | yedekler |
+| `savegames/`, `collections_backup/` | yedekler, otomatik olanlar da (3.3.4) |
 | `location.json` (kullanıcı başına) | hangi veri klasörünün etkin olduğu |
 
 ## Okunabilir, sıralı dosyalar (1.1.7)

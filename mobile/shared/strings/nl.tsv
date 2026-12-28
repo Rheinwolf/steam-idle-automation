@@ -1317,6 +1317,28 @@ wp_err_empty	Verlanglijst is leeg of privé – maak hem openbaar in Steam › P
 wp_err_noid	Geen SteamID64 gevonden – vul hem in bij Instellingen.
 wp_checked	Laatst gekeken: %1$s
 wp_phone	De lijst komt van je pc via de versleutelde verbinding en de telefoon bewaart er niets van. Er wordt nooit iets gekocht.
+sv_title	Savegames
+sv_off	Automatische back-ups staan uit. Je kunt ze aanzetten in de instellingen van de pc.
+sv_show_all	Alle
+sv_show_auto	Automatisch
+sv_show_hand	Met de hand
+sv_count	Back-ups: %1$s, automatisch: %2$s
+sv_files	Bestanden: %1$s
+sv_none	Er zijn nog geen back-ups.
+sv_one	Nu een back-up van deze game
+sv_now	Back-up maken van wat veranderd is
+sv_running	Back-up van savegames wordt gemaakt …
+sv_waits	Wacht tot je een game speelt.
+sv_cannot	Op dit systeem zegt Steam niet welke game draait, dus back-ups worden alleen met de knop gemaakt.
+sv_result	Geback-upt: %1$s (%2$s), ongewijzigd: %3$s
+sv_problems	problemen: %1$s
+sv_tag_auto	Automatisch
+sv_tag_manual	Back-up
+sv_tag_before	Vóór terugzetten
+sv_err_nosteam	Steam-map niet gevonden.
+sv_playing	Er draait een game. De back-up volgt als je stopt.
+sv_err_failed	De back-ups konden niet worden gelezen of geschreven. Het logboek op de pc zegt waarom.
+sv_phone	Van je pc komen alleen namen, datums en groottes, altijd via de versleutelde verbinding, nooit een bestand. Terugzetten doe je op de pc zelf.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

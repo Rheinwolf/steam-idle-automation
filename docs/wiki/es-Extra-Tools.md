@@ -133,6 +133,14 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 - **Registro restaurado con seguridad:** Antes de restaurar se copian ahora también las claves actuales del registro, y la pregunta muestra las claves. Solo se escriben las que la base de datos asigna a este juego; todo lo demás de una copia queda fuera. Si una parte de la copia está dañada, no se cambia nada.
 - **Sin valores a medias:** Los juegos de Unity guardan algunos números de una forma poco común que las copias cortaban por la mitad. Ahora se conservan byte a byte. Opciones nuevas: claves de todos los usuarios, conservar valores más nuevos o restaurar con exactitud, límite de tamaño. Todavía no se incluyen las partidas en el registro de juegos que funcionan con Proton en Linux.
 
+### Las partidas guardadas se copian solas (3.3.4)
+
+- **Juegas, paras, guardado:** cuando dejas de jugar, el programa copia las partidas guardadas del juego. Antes las compara con la última copia, para no copiar nada dos veces si no ha cambiado nada.
+- **Recoge lo suyo:** se conservan cinco copias automáticas por juego, o las que quieras. También puedes fijar una antigüedad máxima y un límite de espacio. La más reciente se queda siempre, y las copias hechas a mano nunca se borran por esto.
+- **Tus reglas:** todos los juegos, solo algunos o todos menos algunos. Si quieres, también copia al iniciar un juego o cada pocos minutos mientras juegas. El botón «Copiar lo que ha cambiado» lo hace al momento para todos los juegos. Te avisa solo si algo sale mal, después de cada copia o nunca.
+- **También en Android y iPhone:** la página «Partidas» de la biblioteca muestra qué juegos tienen copias, de cuándo son y cuánto ocupan. Los teléfonos que pueden controlar el PC pueden iniciar una copia allí. Al teléfono nunca llega ningún archivo, y las copias solo se restauran en el PC.
+- Funciona mientras el programa está en marcha, con juegos iniciados desde Steam. En Mac, Steam no dice qué juego está abierto, así que allí solo funciona el botón. Viene desactivado; se activa en los ajustes.
+
 ## 💽 Espacio en disco e instalaciones (0.7.6)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 

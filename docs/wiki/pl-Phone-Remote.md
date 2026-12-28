@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Zapisy gier kopiują się same (3.3.4)
+
+- **Także na Androidzie i iPhonie:** strona „Zapisy gier” w bibliotece pokazuje, które gry mają kopie, z kiedy i jak duże. Telefony, które mogą sterować komputerem, mogą tam uruchomić kopię. Na telefon nigdy nie trafia żaden plik, a przywracanie działa tylko na komputerze.
+- Na te telefony trafiają tylko nazwy gier oraz data i rozmiar kopii, nigdy plik. Telefon, który może sterować, może też uruchomić kopię.
+
 ## Ceny życzeń dla twojej listy życzeń (3.3.3)
 
 - **Także na Androidzie i iPhonie:** strona „Lista życzeń i alarm promocji” w bibliotece pokazuje ceny, najniższe ceny i koniec ofert, z wyszukiwaniem i filtrami. Telefony, które mogą sterować PC, mogą tam ustawiać ceny życzeń. Na PC wybierasz, które telefony widzą listę, a telefon niczego nie zapisuje.

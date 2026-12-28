@@ -133,6 +133,14 @@ Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhi
 - **Registro restaurado com segurança:** Antes de restaurar, as chaves atuais do registro agora também são salvas, e a pergunta mostra as chaves. Só são gravadas as chaves que o banco de dados atribui a este jogo; todo o resto de um backup fica de fora. Se uma parte do backup estiver danificada, nada é alterado.
 - **Sem valores pela metade:** Jogos em Unity guardam alguns números em um formato incomum que os backups cortavam ao meio. Agora eles são mantidos byte a byte. Novas opções: chaves de todos os usuários, manter valores mais novos ou restaurar exatamente, limite de tamanho. Os saves no registro de jogos executados pelo Proton no Linux ainda não estão incluídos.
 
+### Os jogos salvos fazem backup sozinhos (3.3.4)
+
+- **Jogou, parou, está salvo:** quando você para de jogar, o programa copia os jogos salvos. Antes ele compara com o último backup, para não copiar nada duas vezes se nada mudou.
+- **Ele mesmo arruma:** ficam cinco backups automáticos por jogo, ou quantos você quiser. Também dá para definir uma idade máxima e um limite de espaço. O mais recente sempre fica, e os backups feitos à mão nunca são apagados por isso.
+- **Suas regras:** todos os jogos, só alguns ou todos menos alguns. Se quiser, ele também faz backup ao iniciar um jogo ou a cada poucos minutos enquanto você joga. O botão “Fazer backup do que mudou” faz isso na hora para todos os jogos. O aviso vem só quando algo dá errado, depois de cada backup ou nunca.
+- **Também no Android e no iPhone:** a página “Saves” na biblioteca mostra quais jogos têm backups, de quando são e o tamanho. Celulares que podem controlar o PC podem iniciar um backup ali. Nenhum arquivo vai para o celular, e a restauração é feita só no PC.
+- Funciona enquanto o programa está aberto, com jogos iniciados pelo Steam. No Mac, o Steam não informa qual jogo está aberto, por isso lá só o botão funciona. Vem desligado; você liga nas configurações.
+
 ## 💽 Espaço em disco e instalações (0.7.6)
 Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
 

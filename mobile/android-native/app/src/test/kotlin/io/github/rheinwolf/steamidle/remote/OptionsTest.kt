@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
@@ -58,7 +59,8 @@ class OptionsTest {
         draw()
     }
 
-    private fun draw() = repeat(4) { ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(200) }
+    // told by hand: whether Compose hears of a change by itself depends on the test classes that ran before
+    private fun draw() = repeat(4) { Snapshot.sendApplyNotifications(); ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(200) }
 
     private fun model(): AppModel {
         val at = System.getenv("SIA_FAKE_PC_ADMIN")

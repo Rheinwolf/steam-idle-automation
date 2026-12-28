@@ -24,6 +24,7 @@ class Engine(headless.Engine):
         self.t = lambda key, **_kw: key
         self.paid = mock.Mock()
         self.wishes = mock.Mock()
+        self.save_guard = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

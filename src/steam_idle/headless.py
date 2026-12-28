@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_relay, remote_server, remote_settings, remote_tls, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_relay, remote_saves, remote_server, remote_settings, remote_tls, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -40,6 +40,7 @@ from .release_desk import ReleaseDesk
 from .milestone_desk import MilestoneDesk
 from .paid_desk import PaidDesk
 from .wish_desk import WishDesk
+from .save_guard_desk import GuardDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
 from .net_desk import NetDesk
@@ -252,6 +253,11 @@ class Engine(BoomMixin, RankMixin):
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, changed=lambda: self._emit("wishes", None),
             found=lambda res: self._emit("wishlist", res), desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("wish", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self._guard_games = play_detect.PlayDetector()
+        self.save_guard = GuardDesk(
+            self, self._guard_playing, log=self.log, post=self.post, changed=lambda: self._emit("save_guard", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("saves", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.invisible = friend_status.InvisibleDesk(
             lambda: self.settings, lambda: self.t, book=friend_status.Book(Path(cfg.DATA_DIR) / friend_status.FILE_NAME),
             work=self._power_work, read=lambda: steam_state.persona(self.settings.steam_path), send=self._friend_status,
@@ -300,6 +306,7 @@ class Engine(BoomMixin, RankMixin):
         self.perfect.options_changed()
         self.paid.options_changed()
         self.wishes.options_changed()
+        self.save_guard.options_changed()
         self.power.options_changed()
         self.invisible.options_changed()
         self._sync_servers()
@@ -469,6 +476,11 @@ class Engine(BoomMixin, RankMixin):
         """Is a game of the person's own running? Asked anew: the pause for own games may be off."""
         return not play_detect.env_disabled() and bool(self._power_games.foreign(self.slot_pool.active_appids()))
 
+    def _guard_playing(self) -> set[int]:
+        """v3.3.4: the person's own games that run now."""
+        self._guard_games.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
+        return self._guard_games.foreign(self.slot_pool.active_appids())
+
     # -- internet outage (v2.5.1) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
@@ -579,6 +591,7 @@ class Engine(BoomMixin, RankMixin):
         self.perfect.stop()
         self.paid.stop()
         self.wishes.stop()
+        self.save_guard.close()
         for th in threads:
             th.start()
         for th in threads:
@@ -635,6 +648,7 @@ class Engine(BoomMixin, RankMixin):
             self.news.tick(now)
         if not self.net.offline and not self._holds("scans"):
             self.wishes.tick(now)
+        self.save_guard.tick(now)
         self.power.tick(now)
         self.invisible.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
@@ -697,6 +711,7 @@ class Engine(BoomMixin, RankMixin):
         self.perfect.other_account()
         self.paid.other_account()
         self.wishes.other_account()
+        self.save_guard.other_account()
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -1751,6 +1766,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.3.3, any thread: the wishlist, see ``remote_wishes``."""
         return remote_wishes.answer(self.wishes, ask)
 
+    def remote_saves(self, ask: dict[str, str]) -> dict:
+        """v3.3.4, any thread: the savegame backups, see ``remote_saves``."""
+        return remote_saves.answer(self.save_guard, ask)
+
     def remote_friend_ach(self, ask: dict[str, str]) -> dict:
         """v3.2.6, any thread: the achievements of the friends, see ``remote_friend_ach``."""
         return remote_friend_ach.answer(self.friend_ach.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE),
@@ -1884,7 +1903,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -1981,6 +2000,8 @@ class Engine(BoomMixin, RankMixin):
             return self.paid.action(action)
         if action.startswith("wish_"):          # v3.3.3
             return self.wishes.action(action, body)
+        if action.startswith("saves_"):         # v3.3.4
+            return self.save_guard.action(action, body)
         if action.startswith("perfect_"):       # v3.2.0
             return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0

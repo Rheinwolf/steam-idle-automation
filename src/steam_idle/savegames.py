@@ -22,6 +22,8 @@ registry keys as ``registry/<n>.reg``.
 
 v2.5.5: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
 game are read or written (see :mod:`reg_saves`). Games that are not from Steam use the same backups.
+
+v3.3.4: backups the program makes by itself (tag ``auto``, see :mod:`save_guard`) are counted apart from the manual ones.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ import json
 import os
 import time
 import zipfile
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Callable, Iterable, Optional
@@ -39,6 +42,7 @@ STEAMID64_BASE = 76561197960265728
 DEFAULT_KEEP = 10
 MANIFEST = "backup.json"
 TAG_MANUAL = "manual"
+TAG_AUTO = "auto"
 TAG_BEFORE_RESTORE = "before-restore"
 # userdata folders that are Steam's own, not a game's saves
 SKIP_APPIDS = {7, 760, 241100}
@@ -146,8 +150,8 @@ def accounts(steam: Optional[Path]) -> list[int]:
 
 
 def scan(steam: Optional[Path], account: int = 0,
-         names: Optional[Callable[[int], str]] = None) -> list[SaveSet]:
-    """All cloud-save folders with at least one file; account 0 = every account."""
+         names: Optional[Callable[[int], str]] = None, only: Optional[set[int]] = None) -> list[SaveSet]:
+    """All cloud-save folders with at least one file; account 0 = every account, ``only``: just these games."""
     result: list[SaveSet] = []
     if steam is None:
         return result
@@ -158,7 +162,7 @@ def scan(steam: Optional[Path], account: int = 0,
         except OSError:
             continue
         for entry in entries:
-            if not entry.name.isdigit() or int(entry.name) in SKIP_APPIDS:
+            if not entry.name.isdigit() or int(entry.name) in SKIP_APPIDS or (only is not None and int(entry.name) not in only):
                 continue
             remote = entry / "remote"
             if not remote.is_dir():
@@ -301,9 +305,55 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
         raise
     tmp.replace(target)
     if keep > 0:
-        prune(dest_root, save.appid, keep)
+        prune(dest_root, save.appid, keep, TAG_AUTO if tag == TAG_AUTO else TAG_MANUAL)
     return Backup(target, save.appid, now, files, size, tag, save.name, locations, reg_meta,
                   save.path is not None, missed)
+
+
+def _crc(path: Path) -> int:
+    crc = 0
+    with open(path, "rb") as f:
+        while part := f.read(1 << 20):
+            crc = zlib.crc32(part, crc)
+    return crc
+
+
+def same_as(save: SaveSet, old: Backup, *, registry: bool = True) -> bool:
+    """Does ``old`` hold exactly what is on the disk now? Compares contents, so a new date alone is no change.
+
+    What cannot be read counts as a change: the backup itself then says what is wrong."""
+    portable = {_loc_n(loc): str(loc.get("portable", "")) for loc in old.locations}
+    keys = {_loc_n(key): str(key.get("key", "")) for key in old.registry}
+    stored: dict[tuple[str, str], tuple[int, int]] = {}
+    texts: dict[str, bytes] = {}
+    try:
+        with zipfile.ZipFile(old.path) as zf:
+            for info in zf.infolist():
+                head, _, rest = info.filename.partition("/")
+                if head == "remote":
+                    stored["remote", rest] = info.file_size, info.CRC
+                elif head == "files":
+                    n, _, rel = rest.partition("/")
+                    stored[portable.get(int(n), n), rel] = info.file_size, info.CRC
+                elif head == "registry":
+                    texts[keys.get(int(rest.partition(".")[0]), rest)] = zf.read(info)
+        now: dict[tuple[str, str], Path] = {}
+        if save.path is not None:
+            now.update((("remote", p.relative_to(save.path).as_posix()), p) for p in _iter_files(save.path))
+        for loc in save.locations:
+            now.update(((loc.portable, rel), p) for p, rel in _location_files(loc))
+        if now.keys() != stored.keys() or any(p.stat().st_size != stored[k][0] for k, p in now.items()):
+            return False
+        reg = reg_saves.registry() if registry else None
+        if reg is not None:
+            if {key.key for key in save.registry} != texts.keys():
+                return False
+            for key in save.registry:
+                if reg_saves.to_reg(reg_saves.sections(reg, key)) != texts[key.key]:
+                    return False
+        return all(_crc(p) == stored[k][1] for k, p in now.items())
+    except (OSError, ValueError, zipfile.BadZipFile):
+        return False
 
 
 def read_backup(path: Path) -> Optional[Backup]:
@@ -340,11 +390,11 @@ def list_backups(dest_root: Path, appid: int = 0) -> list[Backup]:
     return found
 
 
-def prune(dest_root: Path, appid: int, keep: int) -> list[Path]:
-    """Delete manual backups of one game beyond the newest ``keep``."""
+def prune(dest_root: Path, appid: int, keep: int, tag: str = TAG_MANUAL) -> list[Path]:
+    """Delete backups of one game and one kind beyond the newest ``keep``."""
     removed: list[Path] = []
-    manual = [b for b in list_backups(dest_root, appid) if b.tag == TAG_MANUAL]
-    for old in manual[keep:]:
+    kind = [b for b in list_backups(dest_root, appid) if b.tag == tag]
+    for old in kind[keep:]:
         try:
             old.path.unlink()
             removed.append(old.path)

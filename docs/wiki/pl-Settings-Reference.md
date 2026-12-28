@@ -595,6 +595,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `wp_desktop` | wł. | Lista życzeń i alarm promocji – Wiadomość na tym komputerze (3.3.3) |
 | `wp_phone` | wł. | Lista życzeń i alarm promocji – Wiadomość na telefonie (3.3.3) |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
+| `asv_on` | wył. | Automatyczne kopie zapisów gier – Kopia po zakończeniu gry (3.3.4) |
+| `asv_keep` | 5 | Automatyczne kopie zapisów gier – Automatyczne kopie na grę (0 = wszystkie) [0–999] (3.3.4) |
+| `asv_scope` | `all` | Automatyczne kopie zapisów gier – Które gry: `all` = Wszystkie, w które gram / `only` = Tylko te z listy / `except` = Wszystkie oprócz tych z listy (3.3.4) |
+| `asv_games` | `[]` | Automatyczne kopie zapisów gier – Lista gier (AppID) (3.3.4) |
+| `asv_wait` | 20 | Automatyczne kopie zapisów gier – Sekundy oczekiwania po zakończeniu gry [5–600] (3.3.4) |
+| `asv_start` | wył. | Automatyczne kopie zapisów gier – Kopia także przy uruchomieniu gry (3.3.4) |
+| `asv_every` | 0 | Automatyczne kopie zapisów gier – Także w trakcie gry, co … minut (0 = nie) [0–240] (3.3.4) |
+| `asv_min` | 0 | Automatyczne kopie zapisów gier – Dopiero po co najmniej … minutach gry [0–120] (3.3.4) |
+| `asv_days` | 0 | Automatyczne kopie zapisów gier – Usuwaj automatyczne kopie po … dniach (0 = nigdy) [0–3650] (3.3.4) |
+| `asv_max_mb` | 500 | Automatyczne kopie zapisów gier – Pomijaj gry z zapisami powyżej … MB [1–100000] (3.3.4) |
+| `asv_total_mb` | 0 | Automatyczne kopie zapisów gier – Miejsce na wszystkie automatyczne kopie w MB (0 = bez limitu) [0–10000000] (3.3.4) |
+| `asv_tell` | `trouble` | Automatyczne kopie zapisów gier – Powiadomienia o automatycznych kopiach: `trouble` = Tylko gdy coś poszło nie tak / `all` = Po każdej kopii / `none` = Nigdy (3.3.4) |
+| `asv_desktop` | wł. | Automatyczne kopie zapisów gier – Wiadomość na tym komputerze (3.3.4) |
+| `asv_phone` | wł. | Automatyczne kopie zapisów gier – Wiadomość na telefonie (3.3.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Szukaj też ich zapisów (zalecane) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Gry dodane do Steam przez ciebie (2.5.5) |
@@ -787,6 +801,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_friend_achievements` (3.2.6) | `same` | Telefony mogą widzieć porównanie osiągnięć: `same` = Tak jak przy godzinach / `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy znajomych i ich osiągnięcia trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Steam i tak pokazuje jedno i drugie wszystkim, a telefon niczego z tego nie zapisuje. |
 | `remote_paid` (3.3.0) | `admin` | Które telefony mogą widzieć zapłacone ceny: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane. |
 | `remote_wishes` (3.3.3) | `all` | Które telefony mogą widzieć listę życzeń: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Lista, ceny i twoje życzenia trafiają wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Życzenie może zmienić tylko telefon, który może sterować. |
+| `remote_saves` (3.3.4) | `all` | Które telefony mogą widzieć kopie zapisów gier: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Na te telefony trafiają tylko nazwy gier oraz data i rozmiar kopii, nigdy plik. Telefon, który może sterować, może też uruchomić kopię. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
@@ -830,7 +845,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono, `paid` = Zapłacone ceny (3.3.0), `cards` = Strażnik kart (3.3.1), `wish` = Lista życzeń i alarm promocji (3.3.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono, `paid` = Zapłacone ceny (3.3.0), `cards` = Strażnik kart (3.3.1), `wish` = Lista życzeń i alarm promocji (3.3.3), `saves` = Automatyczne kopie zapisów gier (3.3.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
 | `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |

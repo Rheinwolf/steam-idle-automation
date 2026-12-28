@@ -1317,6 +1317,28 @@ wp_err_empty	Wishlist is empty or private – make it public in Steam › Profil
 wp_err_noid	No SteamID64 found – enter it in Settings.
 wp_checked	Last looked: %1$s
 wp_phone	The list comes from your PC over the encrypted line, and the phone keeps nothing of it. Nothing is ever bought.
+sv_title	Savegames
+sv_off	Automatic backups are off. You can turn them on in the settings of the PC.
+sv_show_all	All
+sv_show_auto	Automatic
+sv_show_hand	By hand
+sv_count	Backups: %1$s, automatic: %2$s
+sv_files	Files: %1$s
+sv_none	There are no backups yet.
+sv_one	Back up this game now
+sv_now	Back up what has changed
+sv_running	Backing up savegames …
+sv_waits	Waiting for you to play a game.
+sv_cannot	On this system Steam does not say which game is running, so backups are only made with the button.
+sv_result	Backed up: %1$s (%2$s), unchanged: %3$s
+sv_problems	problems: %1$s
+sv_tag_auto	Automatic
+sv_tag_manual	Backup
+sv_tag_before	Before restore
+sv_err_nosteam	Steam folder not found.
+sv_playing	A game is running. Its savegames are backed up when you stop playing.
+sv_err_failed	The backups could not be read or written. The log on the PC says why.
+sv_phone	Only names, dates and sizes come from your PC, always over the encrypted line, never a file. You put a backup back on the PC itself.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

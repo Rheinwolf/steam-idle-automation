@@ -52,6 +52,7 @@ CAPABILITIES = (
     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
     "paid", "action:paid_look",
     "wishes", "action:wish_look", "action:wish_set",
+    "saves", "action:saves_look", "action:saves_all", "action:saves_one",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
@@ -590,12 +591,16 @@ class RemoteServer:
         """v3.3.3: the wishlist with its prices."""
         return _may_compare(self, who, "remote_wishes", self.phones.options().get("remote_wishes", "all") if self.phones is not None else "all")
 
+    def may_saves(self, who: ph.Who) -> bool:
+        """v3.3.4: which games have savegame backups."""
+        return _may_compare(self, who, "remote_saves", self.phones.options().get("remote_saves", "all") if self.phones is not None else "all")
+
     def me(self, who: ph.Who) -> dict:
         """What this phone may do, so the app can show only that. ``road`` changes with its key to the mailbox."""
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
-                "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "road": road(who.id) if road is not None else ""}
+                "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -931,6 +936,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_wishes", "this phone may not see the wishlist")
             elif method == "GET" and endpoint == "wishes":
                 self._json(200, bridge.remote_wishes({k: v[0][:200] for k, v in query.items() if v}))   # v3.3.3
+            elif endpoint == "saves" and not server.may_saves(who):
+                self._denied(who, "ph_no_saves", "this phone may not see the savegame backups")
+            elif method == "GET" and endpoint == "saves":
+                self._json(200, bridge.remote_saves({k: v[0][:200] for k, v in query.items() if v}))    # v3.3.4
             elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
                 self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v3.1.1: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
@@ -1176,6 +1185,9 @@ class UiThreadBridge:
 
     def remote_wishes(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_wishes(ask)  # type: ignore[attr-defined]    # the same here
+
+    def remote_saves(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_saves(ask)  # type: ignore[attr-defined]    # and here
 
     def remote_friend_ach(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_friend_ach(ask)  # type: ignore[attr-defined]    # so may this one

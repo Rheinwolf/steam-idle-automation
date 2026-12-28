@@ -1317,6 +1317,28 @@ wp_err_empty	願望單為空或已隱藏 – 請在 Steam › 個人資料 › �
 wp_err_noid	找不到 SteamID64 – 請在設定中指定。
 wp_checked	上次查看：%1$s
 wp_phone	清單透過加密連線來自你的電腦，手機不會儲存其中任何內容。絕不會購買任何東西。
+sv_title	存檔
+sv_off	自動備份已關閉。可在電腦的設定中開啟。
+sv_show_all	全部
+sv_show_auto	自動
+sv_show_hand	手動
+sv_count	備份：%1$s，自動：%2$s
+sv_files	檔案：%1$s
+sv_none	還沒有備份。
+sv_one	立即備份此遊戲
+sv_now	備份已變更的存檔
+sv_running	正在備份存檔 …
+sv_waits	正在等待您玩遊戲。
+sv_cannot	在此系統上，Steam 不會告知正在執行哪個遊戲，因此只能透過按鈕備份。
+sv_result	已備份：%1$s（%2$s），未變更：%3$s
+sv_problems	問題：%1$s
+sv_tag_auto	自動
+sv_tag_manual	備份
+sv_tag_before	恢復前
+sv_err_nosteam	找不到 Steam 資料夾。
+sv_playing	遊戲正在執行。結束後會進行備份。
+sv_err_failed	無法讀取或寫入備份。原因見電腦上的記錄。
+sv_phone	電腦只會傳來名稱、日期和大小，始終透過加密連線，絕不傳送檔案。還原備份只能在電腦上進行。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

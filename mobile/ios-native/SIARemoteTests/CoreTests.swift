@@ -1402,6 +1402,31 @@ final class CoreTests: XCTestCase {
         try await api.action("paid_look"); let busy = try await api.paid(PaidAsk()); XCTAssertTrue(busy.running)
     }
 
+    // v3.3.4: the savegame backups of the PC
+    func testTheSavegames() {
+        XCTAssertEqual(SaveAsk(show: SaveAsk.auto, words: " a&b ").query(offset: 50, limit: 9), "show=auto&q=a%26b&offset=50&limit=9")
+        let copies: [JSON] = [["at": 9, "tag": "auto", "files": 2, "size": 2000], ["at": 4, "tag": "before-restore"], ["at": 3, "tag": "new kind"]]
+        let row: JSON = ["appid": 7, "name": "X", "last": 9, "n": 60, "auto": 1, "size": 2048, "copies": copies]
+        let p = SavePage(["on": true, "loaded": true, "error": "boom", "last": ["at": 5, "same": 3, "bad": 2] as JSON, "total": 1, "items": [row] as [JSON]])
+        XCTAssertEqual(p.error, "failed"); XCTAssertTrue(p.on && p.watch && !p.busy); XCTAssertEqual(p.last.same, 3); XCTAssertEqual(p.last.bad, 2)
+        XCTAssertEqual(p.items.first?.copies.map(\.tag), ["sv_tag_auto", "sv_tag_before", "sv_tag_manual"]); XCTAssertEqual(p.items.first?.count, 60)
+        XCTAssertTrue(SavePage([:]).busy); XCTAssertFalse(SavePage(["error": "nosteam"]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).saves)
+        XCTAssertEqual([-5, 1024].map(sizeText), ["0 B", "1 KB"]); XCTAssertTrue(["1.5 MB", "1,5 MB"].contains(sizeText(1_572_864))); XCTAssertEqual(Route(url: Route.saves.url), .saves)
+    }
+
+    func testTheSavegamesOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.saves, true); XCTAssertTrue(ping.canSaves && ping.can("saves_all") && ping.can("saves_one"))
+        let p = try await api.saves(SaveAsk())
+        XCTAssertEqual(p.games, p.items.count); XCTAssertFalse(p.busy); XCTAssertEqual(p.items.map(\.last), p.items.map(\.last).sorted(by: >))
+        for (show, n) in [(SaveAsk.auto, p.auto), (SaveAsk.hand, p.hand)] { let part = try await api.saves(SaveAsk(show: show)); XCTAssertEqual(part.total, n); XCTAssertTrue(n > 0 && n < p.games) }
+        let old = try XCTUnwrap(p.items.last)
+        try await api.action("saves_one", ["appid": old.appid]); let more = try await api.saves(SaveAsk())
+        XCTAssertTrue(more.running); XCTAssertEqual(more.items.first?.appid, old.appid); XCTAssertEqual(more.items.first?.count, old.count + 1)
+        do { try await api.action("saves_all"); XCTFail("two at once") } catch is ApiError {}
+        let found = try await api.saves(SaveAsk(words: old.name.uppercased())); XCTAssertEqual(found.items.map(\.appid), [old.appid])
+    }
+
     // v3.3.3: the wishlist and what a game may cost
     func testTheWishlist() {
         XCTAssertEqual(WishAsk(show: WishAsk.fits, words: " a&b ").query(offset: 50, limit: 9), "show=fits&q=a%26b&offset=50&limit=9")

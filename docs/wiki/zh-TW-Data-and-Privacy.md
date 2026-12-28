@@ -62,7 +62,7 @@
 | `version_backups/`, `version_back_*.json` (2.2.0) | 降級: 降級前複製設定和清單 |
 | `screenshots/` (1.6.3) | 已刪除螢幕擷圖的備份（`shots_backup_dir` 可變更資料夾）。工作坊物品的名稱在不使用你帳戶的情況下向 Steam 查詢並快取 |
 | `control_….json` (1.5.5) | 命令列如何找到正在執行的程式（連接埠和一次性金鑰，只有你能讀取，程式結束時刪除） |
-| `savegames/`、`collections_backup/` | 備份 |
+| `savegames/`、`collections_backup/` | 備份，包括自動備份 (3.3.4) |
 | `location.json`（每個使用者） | 當前使用哪個資料資料夾 |
 
 ## 易讀且已排序的檔案 (1.1.7)

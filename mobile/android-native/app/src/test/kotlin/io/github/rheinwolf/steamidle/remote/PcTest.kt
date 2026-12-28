@@ -4,6 +4,8 @@ import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
+import io.github.rheinwolf.steamidle.remote.core.SaveAsk
+import io.github.rheinwolf.steamidle.remote.core.SavePage
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
@@ -117,6 +119,7 @@ class PcTest {
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
+        refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -160,6 +163,19 @@ class PcTest {
         assertEquals(listOf(Wish(2000, "EUR", 0, true)), p.items.map { it.wish }); assertEquals("wish", p.items[0].why); assertEquals(2, p.fits)
         refuses<Refused> { a.action("wish_set", Wish(1).body(1)) }
         a.action("wish_set", Wish().body(r.appid)); assertEquals(0, a.wishes(WishAsk()).own)
+        a.manage("leave")
+    }
+
+    /** v3.3.4: the savegame backups, made by the program of the PC in a folder of its own. */
+    @Test fun theSavegames() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("saves") && a.status().me?.saves == true)
+        suspend fun rest(): SavePage { var p = a.saves(SaveAsk()); repeat(50) { if (p.busy) { delay(200); p = a.saves(SaveAsk()) } }; return p }
+        assertEquals(0, rest().games); refuses<Refused> { a.action("saves_one", mapOf("appid" to 0)) }
+        a.action("saves_one", mapOf("appid" to 1245620)); var p = rest()
+        assertEquals(listOf(1245620), p.items.map { it.appid }); assertEquals(1, p.items[0].copies.single().files); assertEquals("sv_tag_manual", p.items[0].copies[0].tag); assertTrue(p.on)
+        a.action("saves_all"); p = rest()
+        assertEquals(2, p.games); assertEquals(1, p.last.done); assertEquals(1, p.last.same); assertEquals(0, a.saves(SaveAsk(SaveAsk.AUTO)).total)
         a.manage("leave")
     }
 

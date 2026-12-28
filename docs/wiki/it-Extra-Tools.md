@@ -133,6 +133,14 @@ Elenca ogni gioco con salvataggi Steam Cloud su questo PC. Fai il backup dei gio
 - **Registro ripristinato in sicurezza:** Prima di un ripristino ora viene salvato anche lo stato attuale delle chiavi di registro, e la domanda mostra le chiavi. Vengono scritte solo le chiavi che il database assegna a questo gioco; tutto il resto di un backup resta fuori. Se una parte del backup è danneggiata, non viene modificato nulla.
 - **Niente più valori a metà:** I giochi Unity salvano alcuni numeri in una forma insolita che i backup tagliavano a metà. Ora restano identici byte per byte. Nuove opzioni: chiavi per tutti gli utenti, mantenere i valori più recenti o ripristinare esattamente, limite di dimensione. I salvataggi nel registro dei giochi avviati con Proton su Linux non sono ancora inclusi.
 
+### I salvataggi si copiano da soli (3.3.4)
+
+- **Giochi, smetti, al sicuro:** quando chiudi un gioco, il programma copia i suoi salvataggi. Prima li confronta con l'ultima copia, così non copia nulla due volte se non è cambiato niente.
+- **Fa ordine da solo:** restano cinque copie automatiche per gioco, o quante ne vuoi. Puoi anche fissare un'età massima e un limite di spazio. La più recente resta sempre, e le copie fatte a mano non vengono mai eliminate da questa pulizia.
+- **Le tue regole:** tutti i giochi, solo alcuni o tutti tranne alcuni. Se vuoi, copia anche all'avvio di un gioco o ogni pochi minuti mentre giochi. Il pulsante «Backup di ciò che è cambiato» lo fa subito per tutti i giochi. Ti avvisa solo se qualcosa va storto, dopo ogni copia oppure mai.
+- **Anche su Android e iPhone:** la pagina «Salvataggi» nella libreria mostra quali giochi hanno copie, di quando sono e quanto pesano. I telefoni che possono controllare il PC possono avviare lì una copia. Sul telefono non arriva mai alcun file, e il ripristino si fa solo sul PC.
+- Funziona mentre il programma è in esecuzione, per i giochi avviati tramite Steam. Su Mac Steam non dice quale gioco è aperto, quindi lì funziona solo il pulsante. All'inizio è disattivato; si attiva nelle impostazioni.
+
 ## 💽 Spazio su disco e installazioni (0.7.6)
 Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dimensione e ultima partita, *Apri cartella*, *Disinstalla in Steam*. Gli **avanzi** (cache degli shader, file workshop, download abbandonati di giochi non più presenti) finiscono solo nel **cestino** – mai cancellati definitivamente, mai una cartella di gioco.
 

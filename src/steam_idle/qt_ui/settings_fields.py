@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, save_guard, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -250,6 +250,14 @@ def _wishes_on(s: Settings) -> bool:
 
 def _wishes_all(s: Settings) -> bool:
     return s.wp_scope == "all"
+
+
+def _guards_some(s: Settings) -> bool:
+    return s.asv_on and s.asv_scope != save_guard.ALL
+
+
+def _guard_tells(s: Settings) -> bool:
+    return s.asv_on and s.asv_tell != save_guard.NONE
 
 
 def _after(s: Settings) -> bool:
@@ -773,6 +781,28 @@ GROUPS: tuple[Group, ...] = (
                   clean=lambda x: x.strip().upper()),
             switch("wp_desktop", "ev_desktop", needs=_wishes_on),
             switch("wp_phone", "ev_phone", needs=_wishes_on),
+        ), advanced=True),
+    )),
+    # v3.3.4
+    Group("save_guard", "asv_title", "SAVE", (
+        Section(items=(
+            switch("asv_on"),
+            number("asv_keep", *save_guard.LIMITS["asv_keep"][1:], needs=on("asv_on")),
+            choice("asv_scope", _pairs("asv_scope_", save_guard.SCOPES), needs=on("asv_on")),
+            Field("asv_games", IDS, hint="asv_games_hint", clean=play_detect.parse_ignore_list, needs=_guards_some),
+            Part("save_guard", ("asv_now", "asv_open")),
+        ), hint="asv_hint"),
+        Section(items=(
+            number("asv_wait", *save_guard.LIMITS["asv_wait"][1:], 5, needs=on("asv_on")),
+            switch("asv_start", needs=on("asv_on")),
+            number("asv_every", *save_guard.LIMITS["asv_every"][1:], 5, hint="asv_every_hint", needs=on("asv_on")),
+            number("asv_min", *save_guard.LIMITS["asv_min"][1:], needs=on("asv_on")),
+            number("asv_days", *save_guard.LIMITS["asv_days"][1:], hint="asv_days_hint", needs=on("asv_on")),
+            number("asv_max_mb", *save_guard.LIMITS["asv_max_mb"][1:], 100, needs=on("asv_on")),
+            number("asv_total_mb", *save_guard.LIMITS["asv_total_mb"][1:], 1024, needs=on("asv_on")),
+            choice("asv_tell", _pairs("asv_tell_", save_guard.TELL), needs=on("asv_on")),
+            switch("asv_desktop", "ev_desktop", needs=_guard_tells),
+            switch("asv_phone", "ev_phone", needs=_guard_tells),
         ), advanced=True),
     )),
     # v3.2.4
@@ -1379,6 +1409,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
             choice("remote_wishes", _pairs("ph_friends_", phones.FRIENDS), "ph_wishes", "ph_wishes_hint"),
+            choice("remote_saves", _pairs("ph_friends_", phones.FRIENDS), "ph_saves", "ph_saves_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
@@ -1866,7 +1897,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

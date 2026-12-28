@@ -58,6 +58,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/friend_ach?view=…` (3.2.6) | ✔ | the achievements beside those of the Steam friends (see below) |
 | GET | `/api/v1/paid?show=…` (3.3.0) | ✔ | what was paid for the games, from the Steam purchase history (see below) |
 | GET | `/api/v1/wishes?show=…` (3.3.3) | ✔ | the Steam wishlist with today's prices, lowest prices and wish prices (see below) |
+| GET | `/api/v1/saves?show=…` (3.3.4) | ✔ | which games have savegame backups, from when and how large (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -152,7 +153,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -273,6 +274,36 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/saves` (3.3.4)
+
+Announced as `saves` in `capabilities`. Only over an encrypted line and only while `me.saves` in the status is `true` (`remote_saves` = `all`, `control`, `admin` or `off`;
+`all` unless the person chose otherwise), else `403`. Names, dates and sizes only: no file and no folder is ever sent, and nothing can be restored or deleted from the phone.
+Hidden games are left out as in the other lists.
+
+| query | values |
+| --- | --- |
+| `show` | `all`, `auto` (games with automatic backups) or `hand` (games with others) |
+| `q` | part of the name |
+| `offset`, `limit` | as for `/api/v1/friends` |
+
+```jsonc
+{"on": true,                 // the PC backs up after playing (`asv_on`)
+ "watch": true,              // it can tell which game is running; false on a Mac, where only the button works
+ "loaded": true,             // the list has been read; false = ask again in a moment
+ "running": false,           // a backup is being made right now
+ "error": "",                // nosteam (no Steam folder), failed, or empty
+ "now": 1798700100, "show": "all",
+ "playing": 1,               // so many games are running
+ "games": 12, "auto": 9, "hand": 4, "size": 48213004,
+ "last": {"at": 1798700000, "done": 2, "same": 10, "none": 0, "size": 1204000, "bad": 0},   // the last round; at 0 = none since the start
+ "total": 12, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "last": 1798700000, "n": 6, "auto": 5, "size": 7340032,
+            "copies": [{"at": 1798700000, "tag": "auto", "files": 14, "size": 1223338}]}]}
+```
+
+`size` is in bytes. `copies` holds the newest 50, `n` counts all of them. `tag`: `auto` = made by itself, `before-restore` = made in front of a restore, `manual` or anything else = by hand.
+In `last`, `same` games had not changed, `none` had no savegames on the PC and `bad` could not be backed up.
 
 ### `GET /api/v1/wishes` (3.3.3)
 
@@ -683,6 +714,9 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `paid_look` (3.3.0) | – | the PC reads the purchase history from Steam; watch `running` of `/api/v1/paid` |
 | `wish_look` (3.3.3) | – | the PC asks Steam for the wishlist and its prices; watch `running` of `/api/v1/wishes` |
 | `wish_set` (3.3.3) | `appid`, `most` (cents), `cut` (%), `low`, `mute` | what a game of the wishlist may cost; what is left out is 0 or `false`, and all of them empty removes the wish |
+| `saves_look` (3.3.4) | – | the PC reads the list of its savegame backups again |
+| `saves_all` (3.3.4) | – | backs up every game whose savegames have changed; watch `running` and `last` of `/api/v1/saves` |
+| `saves_one` (3.3.4) | `appid` | the same for one game; refused while a backup is running |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1043,7 +1077,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

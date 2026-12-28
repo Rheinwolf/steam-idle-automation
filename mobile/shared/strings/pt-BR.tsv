@@ -1317,6 +1317,28 @@ wp_err_empty	A lista de desejos está vazia ou privada – deixe-a pública em S
 wp_err_noid	Nenhum SteamID64 encontrado – informe-o nas Configurações.
 wp_checked	Última verificação: %1$s
 wp_phone	A lista vem do seu PC pela conexão criptografada, e o celular não guarda nada dela. Nada é comprado, nunca.
+sv_title	Saves
+sv_off	O backup automático está desligado. Você pode ligá-lo nas configurações do PC.
+sv_show_all	Todos
+sv_show_auto	Automáticos
+sv_show_hand	À mão
+sv_count	Backups: %1$s, automáticos: %2$s
+sv_files	Arquivos: %1$s
+sv_none	Ainda não há backups.
+sv_one	Fazer backup deste jogo agora
+sv_now	Fazer backup do que mudou
+sv_running	Fazendo backup dos jogos salvos …
+sv_waits	Esperando você jogar alguma coisa.
+sv_cannot	Neste sistema o Steam não informa qual jogo está aberto, então o backup só é feito pelo botão.
+sv_result	Copiados: %1$s (%2$s), sem mudança: %3$s
+sv_problems	problemas: %1$s
+sv_tag_auto	Automático
+sv_tag_manual	Backup
+sv_tag_before	Antes de restaurar
+sv_err_nosteam	Pasta da Steam não encontrada.
+sv_playing	Um jogo está aberto. O backup é feito quando você parar.
+sv_err_failed	Não foi possível ler ou gravar os backups. O registro do PC diz por quê.
+sv_phone	Do PC vêm só nomes, datas e tamanhos, sempre pela conexão criptografada, nunca um arquivo. A restauração é feita no próprio PC.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

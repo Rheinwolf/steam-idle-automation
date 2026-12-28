@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.3.4] – 2026-12-30
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +25 (`tests/test_save_guard.py`, `tests/test_qt_save_guard.py`)
+
 ## [3.3.3] – 2026-12-30
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

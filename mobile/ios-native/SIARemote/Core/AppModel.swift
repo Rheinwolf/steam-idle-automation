@@ -881,6 +881,21 @@ final class AppModel {
     }
 
     /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
+    /// The savegame backups, for the phones the PC allows it (v3.3.4).
+    var savesOn: Bool { ping?.canSaves == true && status?.me?.saves == true }
+
+    func saves(_ ask: SaveAsk, offset: Int, limit: Int) async -> SavePage? {
+        guard let pc = current, savesOn, let p = try? await api(pc).saves(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func backUpSaves(_ appid: Int) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action(appid > 0 ? "saves_one" : "saves_all", appid > 0 ? ["appid": appid] : [:]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     func tellFriends(_ name: String, with: String) async -> Bool {
         guard let pc = current else { return false }
         do { _ = try await api(pc).action(name, with.isEmpty ? [:] : ["with": with]) } catch let e as ApiError { sorry(e); return false } catch { return false }

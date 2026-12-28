@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Spielstände sichern sich von selbst (3.3.4)
+
+- **Auch auf Android und iPhone:** Die Seite „Spielstände“ in der Bibliothek zeigt, welche Spiele Sicherungen haben, von wann und wie groß. Handys, die den PC steuern dürfen, können dort eine Sicherung starten. Auf das Handy kommt nie eine Datei, und zurückgespielt wird nur am PC.
+- An diese Handys gehen nur die Namen der Spiele sowie Datum und Größe der Sicherungen, nie eine Datei. Ein Handy, das steuern darf, kann auch eine Sicherung starten.
+
 ## Wunschpreise für deine Wunschliste (3.3.3)
 
 - **Auch auf Android und iPhone:** Die Seite „Wunschliste und Angebots-Alarm“ in der Bibliothek zeigt Preise, Tiefstpreise und das Ende der Angebote, mit Suche und Filtern. Handys, die den PC steuern dürfen, können dort Wunschpreise setzen. Am PC wählst du, welche Handys die Liste sehen, und das Handy speichert nichts.

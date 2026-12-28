@@ -62,7 +62,7 @@
 | `version_backups/`, `version_back_*.json` (2.2.0) | 이전 버전으로 되돌리기: 되돌리기 전에 설정과 목록 복사 |
 | `screenshots/` (1.6.3) | 삭제한 스크린샷의 백업(`shots_backup_dir`로 폴더 변경). 창작마당 항목 이름은 내 계정 없이 Steam에 물어보고 캐시에 저장합니다 |
 | `control_….json` (1.5.5) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
-| `savegames/`, `collections_backup/` | 백업 |
+| `savegames/`, `collections_backup/` | 백업, 자동 백업 포함 (3.3.4) |
 | `location.json` (사용자별) | 어떤 데이터 폴더가 활성인지 |
 
 ## 읽기 쉽고 정렬된 파일 (1.1.7)

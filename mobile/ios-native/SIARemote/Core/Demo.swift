@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -83,6 +83,7 @@ final class Demo: @unchecked Sendable {
         case "friend_ach": return friendAch(q)
         case "paid": return paid(q)
         case "wishes": return wishes(q)
+        case "saves": return saves(q)
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
@@ -211,7 +212,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -571,6 +572,44 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the savegame backups (v3.3.4): invented games, and nothing is ever written
+    private var saveAt: Date? // a backup was asked for; the invented one takes three seconds
+    private var saveLast: JSON?
+    private lazy var saveCopies: [Int: [JSON]] = {
+        let games: [[(String, Int)]] = [[("auto", 1), ("auto", 26), ("manual", 90), ("auto", 170)], [("auto", 50), ("before-restore", 52)], [("manual", 400)], [("auto", 700), ("auto", 720)]]
+        var out: [Int: [JSON]] = [:]
+        for (i, all) in games.enumerated() {
+            out[900000101 + i] = all.enumerated().map { n, c in ["at": began - c.1 * 3600 - 1800, "tag": c.0, "files": 3 + i * 4, "size": 1_840_000 * (i + 1) - n * 21_000] }
+        }
+        return out
+    }()
+
+    private func backUp(_ appid: Int) throws {
+        guard let old = saveCopies[appid], var copy = old.first else { throw ApiError.server(code: 400, text: "unknown game") }
+        if let saveAt, Date().timeIntervalSince(saveAt) < 3 { throw ApiError.server(code: 409, text: "busy") }
+        saveAt = Date(); copy["at"] = Int(Date().timeIntervalSince1970); copy["tag"] = "manual"
+        saveCopies[appid] = [copy] + old
+        saveLast = ["at": copy["at"] ?? 0, "done": 1, "same": saveCopies.count - 1, "none": 0, "size": copy["size"] ?? 0, "bad": 0]
+    }
+
+    private func saves(_ q: (String) -> String) -> JSON {
+        var all: [JSON] = saveCopies.map { appid, own in
+            var j: JSON = ["appid": appid, "name": wished.first { J.i($0["appid"]) == appid }?["name"] ?? "", "last": own.first?["at"] ?? 0, "n": own.count, "copies": own]
+            j["auto"] = own.filter { J.s($0["tag"]) == "auto" }.count; j["size"] = own.reduce(0) { $0 + J.i($1["size"]) }
+            return j
+        }
+        all.sort { J.i($0["last"]) > J.i($1["last"]) }
+        let auto = all.filter { J.i($0["auto"]) > 0 }, hand = all.filter { J.i($0["auto"]) < J.i($0["n"]) }
+        var shown = q("show") == SaveAsk.auto ? auto : q("show") == SaveAsk.hand ? hand : all
+        if !q("q").isEmpty { shown = shown.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), now = Date()
+        var out: JSON = ["ok": true, "on": true, "watch": true, "loaded": true, "running": saveAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": "", "now": Int(now.timeIntervalSince1970), "playing": 0]
+        out["last"] = saveLast ?? ["at": began - 5400, "done": 1, "same": 0, "none": 0, "size": 1_840_000, "bad": 0] as JSON
+        out["games"] = all.count; out["auto"] = auto.count; out["hand"] = hand.count; out["size"] = all.reduce(0) { $0 + J.i($1["size"]) }
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(shown[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -872,6 +911,9 @@ final class Demo: @unchecked Sendable {
         case "friend_ach_stop": friendAchAt = nil
         case "paid_look": paidAt = Date()
         case "wish_look": wishAt = Date()
+        case "saves_look": break
+        case "saves_all": try backUp(900000101)
+        case "saves_one": try backUp(J.i(body["appid"]))
         case "wish_set":
             let appid = J.i(body["appid"])
             guard wished.contains(where: { J.i($0["appid"]) == appid }) else { throw ApiError.server(code: 400, text: "unknown game") }

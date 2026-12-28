@@ -133,6 +133,14 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 - **Bezpieczne przywracanie rejestru:** Przed przywróceniem powstaje teraz także kopia obecnych kluczy rejestru, a pytanie wymienia te klucze. Zapisywane są tylko klucze, które baza przypisuje tej grze; cała reszta kopii jest pomijana. Jeśli część kopii jest uszkodzona, nic nie zostanie zmienione.
 - **Koniec z uciętymi wartościami:** Gry na silniku Unity zapisują niektóre liczby w nietypowej postaci, którą kopie dotąd ucinały w połowie. Teraz zostają zachowane bajt po bajcie. Nowe opcje: także klucze dla wszystkich użytkowników, zachowanie nowszych wartości lub dokładne przywrócenie, limit rozmiaru. Zapisy w rejestrze gier działających przez Proton w Linuksie nie są jeszcze obsługiwane.
 
+### Zapisy gier kopiują się same (3.3.4)
+
+- **Grasz, kończysz, zapisane:** gdy kończysz grę, program kopiuje jej zapisy. Najpierw porównuje je z ostatnią kopią, więc nic nie jest kopiowane dwa razy, jeśli nic się nie zmieniło.
+- **Sam po sobie sprząta:** zostaje pięć automatycznych kopii na grę albo tyle, ile chcesz. Możesz też ustawić maksymalny wiek i limit miejsca. Najnowsza zostaje zawsze, a kopii zrobionych ręcznie to nigdy nie usuwa.
+- **Twoje zasady:** wszystkie gry, tylko niektóre albo wszystkie oprócz niektórych. Jeśli chcesz, kopia powstaje też przy uruchomieniu gry lub co kilka minut podczas grania. Przycisk „Skopiuj to, co się zmieniło” robi to od razu dla wszystkich gier. Powiadomienie przychodzi tylko, gdy coś poszło nie tak, po każdej kopii albo nigdy.
+- **Także na Androidzie i iPhonie:** strona „Zapisy gier” w bibliotece pokazuje, które gry mają kopie, z kiedy i jak duże. Telefony, które mogą sterować komputerem, mogą tam uruchomić kopię. Na telefon nigdy nie trafia żaden plik, a przywracanie działa tylko na komputerze.
+- Działa, gdy program jest uruchomiony, dla gier włączanych przez Steam. Na Macu Steam nie mówi, która gra działa, więc tam jest tylko przycisk. Domyślnie wyłączone; włączysz to w ustawieniach.
+
 ## 💽 Miejsce na dysku i instalacje (0.7.6)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 

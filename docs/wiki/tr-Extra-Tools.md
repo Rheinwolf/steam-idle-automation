@@ -133,6 +133,14 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 - **Kayıt defteri güvenle geri yüklenir:** Geri yüklemeden önce artık mevcut kayıt defteri anahtarları da yedeklenir ve soru bu anahtarları gösterir. Yalnızca veritabanının bu oyuna verdiği anahtarlar yazılır; yedekteki diğer her şey dışarıda kalır. Yedeğin bir parçası bozuksa hiçbir şey değiştirilmez.
 - **Yarım değer yok:** Unity oyunları bazı sayıları, yedeklerin eskiden ortadan kestiği alışılmadık bir biçimde saklar. Artık bayt bayt korunurlar. Yeni seçenekler: tüm kullanıcıların anahtarları, yeni değerleri koruma ya da tam geri yükleme, boyut sınırı. Linux'ta Proton ile çalışan oyunların kayıt defterindeki kayıtları henüz kapsanmıyor.
 
+### Oyun kayıtları kendiliğinden yedeklenir (3.3.4)
+
+- **Oyna, bırak, güvende:** Bir oyunu kapattığında program onun kayıtlarını kopyalar. Önce son yedekle karşılaştırır, böylece hiçbir şey değişmediyse hiçbir şey iki kez kopyalanmaz.
+- **Kendi arkasını toplar:** Oyun başına beş otomatik yedek kalır, ya da kaç tane istersen. En yüksek yaşı ve kaplayacağı alanın sınırını da belirleyebilirsin. En yenisi her zaman kalır; elle yaptığın yedekler bu sırada asla silinmez.
+- **Kurallar senin:** tüm oyunlar, yalnızca bazıları ya da bazıları dışında hepsi. İstersen bir oyun başlarken veya oynarken birkaç dakikada bir de yedeklenir. “Değişenleri yedekle” düğmesi bunu tüm oyunlar için hemen yapar. Yalnızca bir şey ters gittiğinde, her yedekten sonra ya da hiç haber verilmez; seçim senin.
+- **Android ve iPhone'da da:** Kitaplıktaki “Kayıtlar” sayfası hangi oyunların yedeği olduğunu, tarihini ve boyutunu gösterir. Bilgisayarı yönetebilen telefonlar oradan yedek başlatabilir. Telefona hiçbir zaman dosya gitmez, geri yükleme yalnızca bilgisayarda yapılır.
+- Program çalıştığı sürece ve Steam üzerinden başlattığın oyunlarda işler. Mac'te Steam hangi oyunun çalıştığını söylemez, bu yüzden orada yalnızca düğme vardır. Başlangıçta kapalıdır; ayarlardan açabilirsin.
+
 ## 💽 Disk alanı ve kurulumlar (0.7.6)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 

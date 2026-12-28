@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Les sauvegardes de jeu se copient toutes seules (3.3.4)
+
+- **Aussi sur Android et iPhone :** la page « Sauvegardes » dans la bibliothèque montre quels jeux ont des copies, de quand elles datent et leur taille. Les téléphones autorisés à piloter le PC peuvent y lancer une copie. Aucun fichier ne va sur le téléphone, et la restauration se fait seulement sur le PC.
+- Seuls les noms des jeux, la date et la taille des copies vont à ces téléphones, jamais un fichier. Un téléphone qui peut commander peut aussi lancer une copie.
+
 ## Prix souhaités pour votre liste de souhaits (3.3.3)
 
 - **Aussi sur Android et iPhone :** la page « Liste de souhaits et alerte bonnes affaires » dans la bibliothèque montre les prix, les prix les plus bas et la fin des offres, avec recherche et filtres. Les téléphones autorisés à piloter le PC peuvent y fixer des prix souhaités. Vous choisissez sur le PC quels téléphones voient la liste, et le téléphone ne garde rien.

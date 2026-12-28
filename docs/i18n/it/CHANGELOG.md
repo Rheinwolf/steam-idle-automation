@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Novità – I salvataggi si copiano da soli
+- **Giochi, smetti, al sicuro:** quando chiudi un gioco, il programma copia i suoi salvataggi. Prima li confronta con l'ultima copia, così non copia nulla due volte se non è cambiato niente.
+- **Fa ordine da solo:** restano cinque copie automatiche per gioco, o quante ne vuoi. Puoi anche fissare un'età massima e un limite di spazio. La più recente resta sempre, e le copie fatte a mano non vengono mai eliminate da questa pulizia.
+- **Le tue regole:** tutti i giochi, solo alcuni o tutti tranne alcuni. Se vuoi, copia anche all'avvio di un gioco o ogni pochi minuti mentre giochi. Il pulsante «Backup di ciò che è cambiato» lo fa subito per tutti i giochi. Ti avvisa solo se qualcosa va storto, dopo ogni copia oppure mai.
+- **Anche su Android e iPhone:** la pagina «Salvataggi» nella libreria mostra quali giochi hanno copie, di quando sono e quanto pesano. I telefoni che possono controllare il PC possono avviare lì una copia. Sul telefono non arriva mai alcun file, e il ripristino si fa solo sul PC.
+- Funziona mentre il programma è in esecuzione, per i giochi avviati tramite Steam. Su Mac Steam non dice quale gioco è aperto, quindi lì funziona solo il pulsante. All'inizio è disattivato; si attiva nelle impostazioni.
+
 ## [3.3.3] – 2026-12-30
 
 ### Novità – Prezzi desiderati per la tua lista dei desideri

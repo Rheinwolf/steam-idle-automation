@@ -210,7 +210,7 @@ private struct WishEditor: View {
 }
 
 /// One of several, side by side; the row scrolls when the words are long.
-private struct WishPicks: View {
+struct WishPicks: View {
     @Environment(\.design) private var d
     var keys: [String]
     var label: (String) -> String

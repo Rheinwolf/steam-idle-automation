@@ -62,7 +62,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `version_backups/`, `version_back_*.json` (2.2.0) | Ritorno a una versione precedente: Copia impostazioni ed elenchi prima di tornare indietro |
 | `screenshots/` (1.6.3) | backup degli screenshot eliminati (`shots_backup_dir` cambia la cartella). I nomi degli elementi del Workshop vengono chiesti a Steam senza il tuo account e messi in cache |
 | `control_….json` (1.5.5) | come la riga di comando trova il programma in esecuzione (porta e chiave monouso, leggibile solo da te, eliminato alla chiusura) |
-| `savegames/`, `collections_backup/` | backup |
+| `savegames/`, `collections_backup/` | copie di sicurezza, anche quelle automatiche (3.3.4) |
 | `location.json` (per utente) | quale cartella dati è attiva |
 
 ## File leggibili e ordinati (1.1.7)

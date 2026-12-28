@@ -62,7 +62,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `version_backups/`, `version_back_*.json` (2.2.0) | Downgrade: Vor einem Downgrade Einstellungen und Listen kopieren |
 | `screenshots/` (1.6.3) | Sicherungen gelöschter Screenshots (`shots_backup_dir` ändert den Ordner). Namen von Workshop-Inhalten werden ohne dein Konto bei Steam erfragt und zwischengespeichert |
 | `control_….json` (1.5.5) | wie die Kommandozeile das laufende Programm findet (Port und Einmal-Schlüssel, nur für dich lesbar, wird beim Beenden gelöscht) |
-| `savegames/`, `collections_backup/` | Sicherungen |
+| `savegames/`, `collections_backup/` | Sicherungen, auch die automatischen (3.3.4) |
 | `location.json` (pro Benutzer) | welcher Datenordner aktiv ist |
 
 ## Lesbare, sortierte Dateien (1.1.7)

@@ -123,6 +123,21 @@ class SaveTools:
         others, found = self._others(steam, account, opts)
         return Saves(savegames.merge(saves, found), savegames.list_backups(self.folder()), others)
 
+    def find_only(self, appids: Iterable[int]) -> list:
+        """The saves of single Steam games, without looking at all the others."""
+        wanted = set(appids)
+        steam = self.steam()
+        account, name, opts = self.account(steam), self.namer(), ludusavi.options_from(self.s)
+        saves = savegames.scan(steam, account, name, wanted)
+        if not opts.enabled or opts.scope == ludusavi.SCOPE_OFF:
+            return saves
+        try:
+            found = self._places(steam, account, opts, name, None, wanted)
+        except Exception as exc:  # noqa: BLE001 - the cloud saves are still worth a backup
+            self.engine.log(self.engine.t("lud_update_failed", detail=str(exc)))
+            return saves
+        return savegames.merge(saves if opts.include_cloud else [], found, account)
+
     def _other_games(self, steam: Path, account: int) -> dict[int, nonsteam.Game]:
         return nonsteam.collect(nonsteam.options_from(self.s), steam, [account] if account else savegames.accounts(steam),
                                 lambda text: self.engine.log(self.engine.t("nst_unreadable", detail=text)))
@@ -135,7 +150,7 @@ class SaveTools:
         return [g for g in games.values() if g.shown], found
 
     def _places(self, steam: Path, account: int, opts: ludusavi.Options, name: Callable[[int], str],
-                progress: Optional[Callable[[int, int], None]]) -> list:
+                progress: Optional[Callable[[int, int], None]], only: Optional[set[int]] = None) -> list:
         manifest = self.engine.ludusavi_manifest()
         if manifest.count == 0 or manifest.due():
             try:
@@ -149,6 +164,8 @@ class SaveTools:
         appids = set(installed)
         if opts.scope == ludusavi.SCOPE_LIBRARY:
             appids |= {g.appid for g in self.engine.games or []}
+        if only is not None:
+            appids = only
         skip = []
         if opts.include_cloud:
             skip = [str(steam / "userdata" / str(a)) for a in ([account] if account else savegames.accounts(steam))]
@@ -156,12 +173,14 @@ class SaveTools:
                              account=account, names=name, skip=skip, progress=progress)
 
     # -- backups ----------------------------------------------------------------------------------------
-    def back_up(self, saves: Iterable[Any], tag: str = savegames.TAG_MANUAL) -> BackupRun:
+    def back_up(self, saves: Iterable[Any], tag: str = savegames.TAG_MANUAL, *, keep: Optional[int] = None, max_mb: int = 0) -> BackupRun:
+        """``keep`` and ``max_mb`` replace what the settings say for backups made by hand."""
         t, log, opts, run = self.engine.t, self.engine.log, ludusavi.options_from(self.s), BackupRun()
+        keep, limit = self.s.savegame_keep if keep is None else keep, min(max_mb or opts.max_mb, opts.max_mb)
         for save in saves:
             try:
-                made = savegames.backup(save, self.folder(), tag=tag, keep=self.s.savegame_keep, registry=opts.registry,
-                                        max_reg_bytes=opts.registry_max_kb * 1024, max_files=opts.max_files, max_bytes=opts.max_mb * 1024 * 1024)
+                made = savegames.backup(save, self.folder(), tag=tag, keep=keep, registry=opts.registry,
+                                        max_reg_bytes=opts.registry_max_kb * 1024, max_files=opts.max_files, max_bytes=limit * 1024 * 1024)
             except savegames.TooBigError as exc:
                 run.problems.append(t("lud_too_big", name=save.name, appid=save.appid, detail=str(exc)))
             except OSError as exc:

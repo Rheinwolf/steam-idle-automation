@@ -529,6 +529,7 @@ steam-idle serve playtime
 | 3.3.1 | Kaartenwacht | ✅ |
 | 3.3.2 | Verbeteringen voor kaartenwacht, stoppen en van account wisselen | ✅ |
 | 3.3.3 | Wensprijzen voor je verlanglijst | ✅ |
+| 3.3.4 | Savegames maken vanzelf een back-up | ✅ |
 
 ## Community
 

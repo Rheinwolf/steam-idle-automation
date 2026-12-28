@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Nouveau – Les sauvegardes de jeu se copient toutes seules
+- **Jouer, arrêter, c'est à l'abri :** quand vous arrêtez un jeu, le programme copie ses sauvegardes. Il les compare d'abord avec la dernière copie, pour ne rien copier deux fois si rien n'a changé.
+- **Il fait le ménage :** cinq copies automatiques par jeu sont gardées, ou autant que vous voulez. Vous pouvez aussi fixer un âge maximal et une limite d'espace. La plus récente reste toujours, et les copies faites à la main ne sont jamais supprimées par ce nettoyage.
+- **Vos règles :** tous les jeux, seulement certains, ou tous sauf certains. Si vous le souhaitez, une copie se fait aussi au lancement d'un jeu ou toutes les quelques minutes pendant la partie. Le bouton « Sauvegarder ce qui a changé » le fait tout de suite pour tous les jeux. Vous êtes prévenu seulement en cas de problème, après chaque copie, ou jamais.
+- **Aussi sur Android et iPhone :** la page « Sauvegardes » dans la bibliothèque montre quels jeux ont des copies, de quand elles datent et leur taille. Les téléphones autorisés à piloter le PC peuvent y lancer une copie. Aucun fichier ne va sur le téléphone, et la restauration se fait seulement sur le PC.
+- Cela marche tant que le programme tourne, pour les jeux lancés via Steam. Sur Mac, Steam ne dit pas quel jeu est en cours : seul le bouton y fonctionne. Tout est désactivé au départ ; vous l'activez dans les réglages.
+
 ## [3.3.3] – 2026-12-30
 
 ### Nouveau – Prix souhaités pour votre liste de souhaits

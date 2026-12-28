@@ -529,6 +529,7 @@ steam-idle serve playtime
 | 3.3.1 | Veille des cartes | ✅ |
 | 3.3.2 | Corrections pour la veille des cartes, l'arrêt et le changement de compte | ✅ |
 | 3.3.3 | Prix souhaités pour votre liste de souhaits | ✅ |
+| 3.3.4 | Les sauvegardes de jeu se copient toutes seules | ✅ |
 
 ## Communauté
 

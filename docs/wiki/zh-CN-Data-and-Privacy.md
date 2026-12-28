@@ -62,7 +62,7 @@
 | `version_backups/`, `version_back_*.json` (2.2.0) | 降级: 降级前复制设置和列表 |
 | `screenshots/` (1.6.3) | 已删除截图的备份（`shots_backup_dir` 可更改文件夹）。创意工坊物品的名称在不使用你账户的情况下向 Steam 查询并缓存 |
 | `control_….json` (1.5.5) | 命令行如何找到正在运行的程序（端口和一次性密钥，只有你能读取，程序结束时删除） |
-| `savegames/`、`collections_backup/` | 备份 |
+| `savegames/`、`collections_backup/` | 备份，包括自动备份 (3.3.4) |
 | `location.json`（每个用户） | 当前使用哪个数据文件夹 |
 
 ## 易读且已排序的文件 (1.1.7)

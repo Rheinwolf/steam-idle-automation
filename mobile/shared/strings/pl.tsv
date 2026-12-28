@@ -1317,6 +1317,28 @@ wp_err_empty	Lista życzeń jest pusta lub prywatna – ustaw ją jako publiczn�
 wp_err_noid	Nie znaleziono SteamID64 – wpisz go w Ustawieniach.
 wp_checked	Ostatnio sprawdzono: %1$s
 wp_phone	Lista pochodzi z twojego komputera przez szyfrowane połączenie, a telefon niczego z niej nie zapisuje. Nic nigdy nie jest kupowane.
+sv_title	Zapisy gier
+sv_off	Automatyczne kopie są wyłączone. Włączysz je w ustawieniach PC.
+sv_show_all	Wszystkie
+sv_show_auto	Automatyczne
+sv_show_hand	Ręczne
+sv_count	Kopie: %1$s, automatyczne: %2$s
+sv_files	Pliki: %1$s
+sv_none	Nie ma jeszcze kopii.
+sv_one	Skopiuj teraz tę grę
+sv_now	Skopiuj to, co się zmieniło
+sv_running	Kopiowanie zapisów gier …
+sv_waits	Czeka, aż w coś zagrasz.
+sv_cannot	W tym systemie Steam nie podaje, która gra działa, więc kopie powstają tylko przyciskiem.
+sv_result	Skopiowane: %1$s (%2$s), bez zmian: %3$s
+sv_problems	problemy: %1$s
+sv_tag_auto	Automatyczna
+sv_tag_manual	Kopia
+sv_tag_before	Przed przywróceniem
+sv_err_nosteam	Nie znaleziono folderu Steam.
+sv_playing	Trwa gra. Kopia powstanie, gdy skończysz.
+sv_err_failed	Nie udało się odczytać lub zapisać kopii. Powód podaje dziennik na PC.
+sv_phone	Z komputera przychodzą tylko nazwy, daty i rozmiary, zawsze przez szyfrowane połączenie, nigdy plik. Kopię przywrócisz na samym komputerze.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

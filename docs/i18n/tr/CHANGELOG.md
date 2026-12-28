@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.4] – 2026-12-30
+
+### Yeni – Oyun kayıtları kendiliğinden yedeklenir
+- **Oyna, bırak, güvende:** Bir oyunu kapattığında program onun kayıtlarını kopyalar. Önce son yedekle karşılaştırır, böylece hiçbir şey değişmediyse hiçbir şey iki kez kopyalanmaz.
+- **Kendi arkasını toplar:** Oyun başına beş otomatik yedek kalır, ya da kaç tane istersen. En yüksek yaşı ve kaplayacağı alanın sınırını da belirleyebilirsin. En yenisi her zaman kalır; elle yaptığın yedekler bu sırada asla silinmez.
+- **Kurallar senin:** tüm oyunlar, yalnızca bazıları ya da bazıları dışında hepsi. İstersen bir oyun başlarken veya oynarken birkaç dakikada bir de yedeklenir. “Değişenleri yedekle” düğmesi bunu tüm oyunlar için hemen yapar. Yalnızca bir şey ters gittiğinde, her yedekten sonra ya da hiç haber verilmez; seçim senin.
+- **Android ve iPhone'da da:** Kitaplıktaki “Kayıtlar” sayfası hangi oyunların yedeği olduğunu, tarihini ve boyutunu gösterir. Bilgisayarı yönetebilen telefonlar oradan yedek başlatabilir. Telefona hiçbir zaman dosya gitmez, geri yükleme yalnızca bilgisayarda yapılır.
+- Program çalıştığı sürece ve Steam üzerinden başlattığın oyunlarda işler. Mac'te Steam hangi oyunun çalıştığını söylemez, bu yüzden orada yalnızca düğme vardır. Başlangıçta kapalıdır; ayarlardan açabilirsin.
+
 ## [3.3.3] – 2026-12-30
 
 ### Yeni – İstek listen için istek fiyatları
