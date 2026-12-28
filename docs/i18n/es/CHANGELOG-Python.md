@@ -4,6 +4,18 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.2] – 2026-12-30
+
+### Corregido – «Hacer sitio» y «Diario de juego» dicen lo mismo, y nada se va sin preguntar
+- **Las mismas horas reales en todas partes:** «Hacer sitio», «Diario de juego» y «¿A qué juego hoy?» descuentan ahora el idling de la misma manera. Un juego con idling desde que se cargó la biblioteca tenía antes muy pocas horas reales, o parecía recién jugado.
+- **Primero jugado, después idling:** Steam solo guarda la última fecha. «Hacer sitio» pregunta ahora al diario cuándo jugaste de verdad, y ese juego ya no se propone como olvidado.
+- **Siempre una pregunta antes:** las dos listas de juegos instalados preguntan antes de pasar nada a Steam, aunque haya una copia. Una copia incompleta de las partidas ya no cuenta. Steam sigue preguntando después.
+- **«Detener todo» se respeta:** una página abierta en el móvil ya no vuelve a iniciar la lectura enseguida. Una lista de más de diez minutos se lee de nuevo al mirarla, y una biblioteca que Steam conoce con dos nombres cuenta una vez.
+- **El diario** encuentra tu cuenta aunque se conozca más tarde, quita al momento las sesiones demasiado antiguas y se llena en cuanto se carga la biblioteca.
+- **Móviles:** un móvil que no puede ver una página tampoco puede pulsar ya sus botones. Vale para «Hacer sitio», «Diario de juego», partidas, capturas, nivel de Steam, revisión de Steam, precios y lista de deseados.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

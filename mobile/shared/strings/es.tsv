@@ -1444,6 +1444,7 @@ rm_date_lately	en las últimas 2 semanas
 rm_date_idled	desconocido, en idle desde entonces
 rm_date_none	nunca, que se sepa
 rm_err_nosteam	No se encontró la carpeta de Steam.
+rm_err_stopped	Aún no se ha mirado.
 rm_show_picks	Propuestas
 rm_show_could	Todo lo que podría irse
 rm_show_all	Todos los juegos instalados
@@ -1462,6 +1463,7 @@ rm_phone	Tu PC envía los nombres de sus unidades, el espacio libre y, por juego
 dy_title	Diario de juego
 dy_look	Recalcular las horas reales
 dy_reading	Calculando las horas reales …
+dy_failed	Las horas de tu biblioteca aún no están. Carga la lista de juegos en el PC y vuelve a mirar.
 dy_off	El diario está desactivado, no se anota nada.
 dy_watch	En este sistema Steam no dice qué juego está abierto, así que no se pueden anotar sesiones. Las horas reales de la biblioteca funcionan igualmente.
 dy_now	En marcha: %1$s, desde las %2$s (%3$s)

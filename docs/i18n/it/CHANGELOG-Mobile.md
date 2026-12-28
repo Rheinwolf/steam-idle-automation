@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.4.2] – 2026-12-30
+
+### Corretto – Le pagine dicono che cosa manca
+- **«Diario di gioco» e «Fare spazio»:** se le ore della libreria non ci sono ancora, o qualcuno ha fermato la lettura, la pagina lo dice invece di aspettare all'infinito. Dopo un po' un PC che non risponde viene interrogato solo ogni 30 secondi (Android e iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

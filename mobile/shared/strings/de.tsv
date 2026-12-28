@@ -1444,6 +1444,7 @@ rm_date_lately	in den letzten 2 Wochen
 rm_date_idled	unbekannt, seitdem geidlet
 rm_date_none	nie, soweit bekannt
 rm_err_nosteam	Steam-Ordner nicht gefunden.
+rm_err_stopped	Noch nicht nachgesehen.
 rm_show_picks	Vorschläge
 rm_show_could	Alles, was weg könnte
 rm_show_all	Alle installierten Spiele
@@ -1462,6 +1463,7 @@ rm_phone	Dein PC schickt die Namen seiner Laufwerke, den freien Platz und je Spi
 dy_title	Spieltagebuch
 dy_look	Echte Stunden neu ausrechnen
 dy_reading	Die echten Stunden werden ausgerechnet …
+dy_failed	Die Stunden deiner Bibliothek sind noch nicht da. Lade am PC die Spieleliste und sieh dann noch einmal nach.
 dy_off	Das Tagebuch ist ausgeschaltet, es wird nichts mitgeschrieben.
 dy_watch	Auf diesem System verrät Steam nicht, welches Spiel läuft, deshalb lassen sich keine Sitzungen mitschreiben. Die echten Stunden der Bibliothek gehen trotzdem.
 dy_now	Läuft gerade: %1$s, seit %2$s Uhr (%3$s)

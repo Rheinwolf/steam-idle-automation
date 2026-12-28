@@ -12,12 +12,13 @@ import os
 import shutil
 from dataclasses import dataclass, replace
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Callable, Collection, Iterable, Mapping, Optional
 
 from . import safe_store
 from .game_dice import FORTNIGHT, IDLE_EDGE, PLAYED_LATELY, _overlap
 from .library import SYSTEM_APPIDS, SYSTEM_NAME, Game
-from .play_history import History, merge_spans
+from .play_history import History, idled, idled_minutes
 from .storage import InstalledApp, StorageReport
 
 GB, PERCENT = MODES = ("gb", "percent")
@@ -148,23 +149,27 @@ class Item:
     running: bool = False
     keep: str = ""                      # why it is not suggested (KEEPS)
     pick: bool = False                  # it is one of those that make the room
+    library: str = ""                   # the Steam library it is in
 
     @property
     def key(self) -> tuple[str, int]:
         return self.path, self.appid
 
 
-def item_of(app: InstalledApp, drive: str, game: Optional[Game], played: int, history: Optional[History], running: bool, now: float) -> Item:
-    """``history`` None = believe Steam. ``played``: Steam's date for this account, beside the one of the installation."""
-    spans = [] if history is None else merge_spans([*history.runs["idle"].get(app.appid, ()), *history.runs["ach"].get(app.appid, ())])
+def item_of(app: InstalledApp, drive: str, game: Optional[Game], played: int, history: Optional[History], running: bool, now: float, seen: int = 0) -> Item:
+    """``history`` None = believe Steam. ``played``: Steam's date for this account, beside the one of the installation.
+    ``seen``: when the diary saw it being played last; Steam only keeps the last date, and that may be the idling after it."""
+    spans = idled(history, app.appid)
     dates = [d for d in (app.last_played, played) if 86400 < d <= now + DAY]
     real = [d for d in dates if not any(a - IDLE_EDGE <= d <= b + IDLE_EDGE for a, b in spans)]
+    if DAY < seen <= now + DAY:
+        real.append(seen)
     minutes = recent = None
     if game is not None:
-        minutes = max(0, round(game.playtime_minutes - sum(b - a for a, b in spans) / 60))
+        minutes = game.playtime_minutes - idled_minutes(game.playtime_minutes, spans)
         recent = game.recent_minutes - _overlap(spans, now - FORTNIGHT, now) / 60
     return Item(app.appid, app.name, max(0, app.size), drive, str(app.path), max(real, default=0), minutes, recent is not None and recent >= PLAYED_LATELY,
-                bool(dates) and not real, app.last_updated, app.updating, running)
+                bool(dates) and not real, app.last_updated, app.updating, running, library=str(app.library))
 
 
 def why_keep(g: Item, o: Mapping[str, Any], now: float) -> str:
@@ -260,11 +265,11 @@ def plan(place: Place, items: Iterable[Item], left: int, o: Mapping[str, Any], n
 
 
 def read(report: StorageReport, found: Iterable[Place], games: Iterable[Game], played: Mapping[int, int], history: Optional[History],
-         running: Collection[int], now: float) -> tuple[tuple[Item, ...], dict[str, int]]:
+         running: Collection[int], now: float, seen: Mapping[int, int] = MappingProxyType({})) -> tuple[tuple[Item, ...], dict[str, int]]:
     """The games, and the bytes of the leftovers per drive."""
     drive = {library: p.path for p in found for library in p.libraries}
     own = {g.appid: g for g in games}
-    items = tuple(item_of(a, drive[str(a.library)], own.get(a.appid), played.get(a.appid, 0), history, a.appid in running, now)
+    items = tuple(item_of(a, drive[str(a.library)], own.get(a.appid), played.get(a.appid, 0), history, a.appid in running, now, seen.get(a.appid, 0))
                   for a in report.apps if str(a.library) in drive)
     left: dict[str, int] = {}
     for x in report.leftovers:

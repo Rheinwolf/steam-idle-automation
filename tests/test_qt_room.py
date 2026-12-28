@@ -130,17 +130,54 @@ class QtRoomTest(unittest.TestCase):
         self.assertFalse(d.room.timer.isActive())
         self.assertEqual((self.names(d), d.apps.model.rowCount()), (["Beta"], 2))
 
-    def test_a_backup_needs_no_second_question(self):
+    def test_it_always_asks_and_only_a_whole_backup_counts(self):
         d = self.dialog()
         from steam_idle.qt_ui import room_tab
         d.room.table.select(lambda g: g.appid == 20)
-        with mock.patch.object(room_tab.savegames, "list_backups", lambda _f: [mock.Mock(appid=20)]):
+        self.answer = False
+        with mock.patch.object(room_tab.savegames, "list_backups", lambda _f: [mock.Mock(appid=20, whole=True)]):
             d.uninstall()
-        self.assertEqual((self.links, self.asked), (["steam://uninstall/20"], []))
+            self.assertEqual((self.links, len(self.asked)), ([], 1))
+            self.assertIn("Beta", self.asked[0])
+            self.assertNotIn("no savegame backup", self.asked[0])
+            self.answer = True
+            d.uninstall()
+        self.assertEqual((self.links, len(self.asked)), (["steam://uninstall/20"], 2))
+        with mock.patch.object(room_tab.savegames, "list_backups", lambda _f: [mock.Mock(appid=20, whole=False)]):
+            d.uninstall()
+        self.assertIn("no savegame backup of Beta", self.asked[2])
         started = []
         with mock.patch.object(self.guard, "start", lambda ids: started.append(ids) or False):
             d.save_btn.click()
         self.assertEqual((started, len(self.said)), ([[20]], 1))
+
+    def test_the_list_of_installed_games_asks_too(self):
+        d = self.dialog()
+        d.open_tab(0)
+        d.uninstall()
+        self.assertEqual((self.links, self.asked), ([], []))            # nothing is marked
+        d.apps.select(lambda a: a.appid == 10)
+        self.answer = False
+        d.remove_btn.click()
+        self.assertEqual((self.links, len(self.asked)), ([], 1))
+        self.assertIn("Alpha", self.asked[0])
+        self.answer = True
+        d.remove_btn.click()
+        self.assertEqual(self.links, ["steam://uninstall/10"])
+
+    def test_the_file_steam_deletes_is_found_whatever_the_folder_is_called(self):
+        from steam_idle.qt_ui import room_tab
+        for folder in ("", "Alpha", "a/b"):
+            app = room_desk.storage.InstalledApp(10, "Alpha", self.steam, folder)
+            self.assertTrue(room_tab.manifest(rg.item_of(app, "D", None, 0, None, False, 1.8e9)).is_file(), folder)
+
+    def test_opening_the_tab_reads_again_after_a_stop(self):
+        d = self.dialog()
+        self.desk.view = room_desk.View()
+        self.desk.stop()
+        d.open_tab(2)
+        self.run_jobs()
+        self.assertTrue(self.desk.view.loaded)
 
     def test_closing_leaves_nothing_behind(self):
         d = self.dialog()

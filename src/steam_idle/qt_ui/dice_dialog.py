@@ -21,6 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import collection_rules as cr, dlc_sets, game_dice as gd, hidden_games
 from ..collection_extras import Run
 from ..dice_desk import Desk
+from ..rank_engine import played_now
 from ..i18n import decimal_comma, steam_language
 from ..library import Game
 from . import playlists_dialog
@@ -555,6 +556,6 @@ def open_dice(win) -> None:
     if not engine.games:
         tell(win, win.t("coll_need_games"), error=True)
         return
-    desk = Desk(win.settings, win.t, hidden_games.shown(engine.games, win.settings, hidden_games.TOOLS), lambda: engine.tags,
+    desk = Desk(win.settings, win.t, hidden_games.shown(played_now(engine), win.settings, hidden_games.TOOLS), lambda: engine.tags,
                 engine.catalog.apps if engine.catalog is not None else {}, win.store_facts)
     show(DiceDialog(win, desk))

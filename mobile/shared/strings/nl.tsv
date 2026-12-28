@@ -1444,6 +1444,7 @@ rm_date_lately	in de laatste 2 weken
 rm_date_idled	onbekend, sindsdien geïdled
 rm_date_none	nooit, voor zover bekend
 rm_err_nosteam	Steam-map niet gevonden.
+rm_err_stopped	Nog niet gekeken.
 rm_show_picks	Voorstellen
 rm_show_could	Alles wat weg zou kunnen
 rm_show_all	Alle geïnstalleerde games
@@ -1462,6 +1463,7 @@ rm_phone	Je pc stuurt de namen van zijn schijven, de vrije ruimte en per game na
 dy_title	Speeldagboek
 dy_look	Echte uren opnieuw berekenen
 dy_reading	De echte uren worden berekend …
+dy_failed	De uren van je bibliotheek zijn er nog niet. Laad de gamelijst op de pc en kijk dan opnieuw.
 dy_off	Het dagboek staat uit, er wordt niets genoteerd.
 dy_watch	Op dit systeem zegt Steam niet welke game draait, dus er kunnen geen sessies worden genoteerd. De echte uren van de bibliotheek werken wel.
 dy_now	Draait nu: %1$s, sinds %2$s (%3$s)

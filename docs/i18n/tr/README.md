@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Daha güvenli ekran görüntüsü kopyaları ve daha nazik Steam kontrolü | ✅ |
 | 3.4.0 | Sürücü dolunca hangi oyunlar gidebilir | ✅ |
 | 3.4.1 | Gerçekten oynadıklarının günlüğü | ✅ |
+| 3.4.2 | “Yer aç” ve “Oyun günlüğü” aynı şeyi söylüyor, sormadan hiçbir şey gitmiyor | ✅ |
 
 ## Topluluk
 

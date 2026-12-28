@@ -149,6 +149,16 @@ def load(folder: Path, account: str) -> History:
     return out
 
 
+def idled(history: Optional[History], appid: int) -> list[tuple[float, float]]:
+    """When this program ran the game, for hours or for achievements; time that both ran counts once (v3.4.2)."""
+    return [] if history is None else merge_spans([*history.runs[IDLE].get(appid, ()), *history.runs[ACH].get(appid, ())])
+
+
+def idled_minutes(playtime: int, spans: Iterable[tuple[float, float]]) -> int:
+    """How much of Steam's minutes that was. Whoever shows real hours subtracts exactly this, so every page says the same."""
+    return min(max(0, playtime), round(sum(b - a for a, b in spans) / 60))
+
+
 # ------------------------------------------------------------------------------ old runs from the log
 
 def read_log(paths: Iterable[Path], account: str, until: float) -> dict[int, dict]:

@@ -42,7 +42,24 @@ def played_text(t: Any, g: rg.Item) -> str:
 
 def manifest(g: rg.Item) -> Path:
     """The file Steam deletes when the game is gone."""
-    return Path(g.path).parent.parent / f"appmanifest_{g.appid}.acf"
+    return Path(g.library) / "steamapps" / f"appmanifest_{g.appid}.acf"
+
+
+def let_uninstall(win: Any, games: list[Any]) -> bool:
+    """Asks first, always, and says which savegames would have no backup; then Steam asks once more for each game (v3.4.2)."""
+    if not games:
+        return False
+    try:                                        # read now: the list may be older than the last backup
+        safe = {b.appid for b in savegames.list_backups(SaveTools(win.live.engine).folder()) if b.whole}
+    except OSError:
+        safe = set()
+    bare = [g.name for g in games if g.appid not in safe]
+    text = win.t("room_ask", names=", ".join(g.name for g in games)) + (" " + win.t("room_ask_bare", bare=", ".join(bare)) if bare else "")
+    if not ask(win, text, win.t("room_title")):
+        return False
+    for g in games:
+        webbrowser.open(f"steam://uninstall/{g.appid}")
+    return True
 
 
 class RoomPage(QWidget):
@@ -152,19 +169,10 @@ class RoomPage(QWidget):
 
     def uninstall(self) -> None:
         games = self.marked()
-        if not games:
-            return
-        try:                                    # read now: the list may be older than the last backup
-            safe = {b.appid for b in savegames.list_backups(SaveTools(self.win.live.engine).folder())}
-        except OSError:
-            safe = set()
-        bare = [g.name for g in games if g.appid not in safe]
-        if bare and not ask(self.win, self.t("room_ask", names=", ".join(g.name for g in games), bare=", ".join(bare)), self.t("room_title")):
+        if not let_uninstall(self.win, games):
             return
         now = time.monotonic()
-        for g in games:
-            webbrowser.open(f"steam://uninstall/{g.appid}")
-            self.waiting[manifest(g)] = now
+        self.waiting.update((manifest(g), now) for g in games)
         self.dialog.status.setText(self.t("room_opened"))
         self.timer.start()
 
@@ -177,7 +185,7 @@ class RoomPage(QWidget):
             self.timer.stop()
         if gone:
             self.dialog.load()
-            self.win.live.post(self.desk.start)
+            self.win.live.post(self.desk.reread)
 
 
 class Room(Part):

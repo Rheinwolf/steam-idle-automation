@@ -127,7 +127,7 @@ class RuleTest(unittest.TestCase):
     def test_the_real_hours(self):
         games = [Game(1, "Idled", 600), Game(2, "Played", 300), Game(3, "Never", 0), Game(4, "Both", 100)]
         runs = {"idle": {1: [(0, 500 * MIN), (400 * MIN, 590 * MIN)], 4: [(0, 900 * MIN)], 3: [(0, 60)]}, "ach": {1: [(0, 10 * MIN)]}}
-        self.assertEqual([(g.name, g.idled, g.own) for g in pd.owned(games, runs)], [("Played", 0, 300), ("Idled", 590, 10), ("Both", 100, 0)])
+        self.assertEqual([(g.name, g.idled, g.own) for g in pd.owned(games, play_history.History(runs))], [("Played", 0, 300), ("Idled", 590, 10), ("Both", 100, 0)])
 
 
 class DeskTest(unittest.TestCase):
@@ -350,6 +350,77 @@ class DeskTest(unittest.TestCase):
         self.engine.games = []
         self.assertFalse(self.desk.start())
         self.assertTrue(self.desk.view.failed and not self.desk.view.loaded and not self.desk.view.running)
+
+    def test_a_failure_is_not_repeated_at_every_question(self):
+        reads = []
+        with mock.patch.object(play_history, "load", side_effect=lambda *_a: reads.append(1) or 1 / 0):
+            for _ in range(5):
+                remote_diary.answer(self.desk, {})
+                self.run_jobs()
+            self.assertEqual((len(reads), self.desk.view.failed), (1, True))
+            self.assertTrue(self.desk.action("diary_look")["ok"])       # by hand it tries again at once
+            self.run_jobs()
+            self.wall += dd.RETRY
+            self.desk.wake()
+            self.run_jobs()
+        self.assertEqual(len(reads), 3)
+
+    def test_the_library_comes_later(self):
+        games, self.engine.games = self.engine.games, []
+        self.desk.wake()
+        self.assertIn("not there yet", self.desk.action("diary_look")["error"])
+        self.go(1)
+        self.assertFalse(self.desk.view.loaded)
+        self.engine.games = games
+        self.go(1)
+        self.run_jobs()
+        self.assertEqual((self.desk.view.loaded, self.desk.view.failed, len(self.desk.view.library)), (True, False, 2))
+
+    def test_the_account_becomes_known_later(self):
+        with mock.patch.object(play_history, "account_of", lambda _s: ""):
+            self.go(10, 10)
+        self.assertEqual(set(pd.load(self.file)["accounts"]) - {"unknown"}, set())
+        self.go(10, 10)
+        self.go(1)
+        self.desk.close()
+        self.assertEqual([(r[0], (r[2] - r[1]) // 60) for r in self.make_and_read()], [(10, 20)])
+        there = pd.load(self.file)["accounts"]
+        self.assertEqual((set(there["unknown"]["runs"].values()), there[SID]["since"]), ({0}, NOW))
+
+    def make_and_read(self):
+        again = self.make()
+        again.wake()
+        return again.view.runs
+
+    def test_another_steam_account_gets_its_own_diary(self):
+        self.go(10, 10)
+        other = str(STEAMID64_BASE + 8)
+        self.s.steam_id = other                             # nobody called other_account()
+        self.go(5, 20)
+        self.desk.close()
+        there = pd.load(self.file)["accounts"]
+        self.assertEqual(set(there), {SID, other})
+        self.assertGreater(sum(end - int(k.split("-")[0]) for k, end in there[other]["runs"].items()), 3 * MIN)
+        with mock.patch.object(play_history, "account_of", lambda _s: ""):      # Steam is away for a moment
+            self.go(3, 20)
+        self.assertEqual(self.desk._account, other)
+
+    def test_what_is_too_old_leaves_the_page_too(self):
+        old = NOW - 100 * DAY
+        pd.save(self.file, {"accounts": {SID: {"since": 1, "runs": {f"{old}-10": old + HOUR}, "told": {}}}, "names": {}}, 0, NOW)
+        self.desk.options_changed()
+        self.go(1)
+        self.assertEqual(len(self.desk.view.runs), 1)
+        self.s.diary_keep = 50
+        self.desk.options_changed()
+        self.go(6)
+        self.assertEqual(self.desk.view.runs, ())
+
+    def test_when_a_game_was_played_last(self):
+        self.go(10, 10, 20)
+        self.go(1)
+        self.s.diary_never, self.s.hidden_games = [20], [10]    # it only counts, nobody sees it
+        self.assertEqual(self.desk.last_played(), {10: NOW + 10 * MIN, 20: NOW + 10 * MIN})
 
     def test_a_mac_notes_nothing_and_says_so(self):
         self.watch = False

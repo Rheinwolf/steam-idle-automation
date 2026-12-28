@@ -55,7 +55,7 @@ struct RoomPage: Equatable {
     var on = false, loaded = false, running = false, error = "", drives: [RoomDrive] = [], counts: [String: Int] = [:], total = 0, offset = 0, items: [RoomRow] = []
     init(_ j: JSON) {
         on = J.b(j["on"]); loaded = J.b(j["loaded"]); running = J.b(j["running"])
-        let e = J.s(j["error"]); error = e.isEmpty || e == "nosteam" ? e : "failed"
+        let e = J.s(j["error"]); error = ["", "nosteam", "stopped"].contains(e) ? e : "failed"
         drives = (j["drives"] as? [JSON] ?? []).map(RoomDrive.init)
         let n = j["counts"] as? JSON ?? [:]
         for show in RoomAsk.shows { counts[show] = J.i(n[show]) }

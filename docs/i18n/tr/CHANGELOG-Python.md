@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.2] – 2026-12-30
+
+### Düzeltildi – “Yer aç” ve “Oyun günlüğü” aynı şeyi söylüyor, sormadan hiçbir şey gitmiyor
+- **Her yerde aynı gerçek saatler:** “Yer aç”, “Oyun günlüğü” ve “Bugün ne oynasam?” artık boşta çalıştırmayı aynı şekilde düşüyor. Kütüphane yüklendikten sonra boşta çalıştırılan bir oyunun gerçek saatleri eksik çıkıyor ya da oyun az önce oynanmış görünüyordu.
+- **Önce oynandı, sonra boşta çalıştı:** Steam yalnızca son tarihi tutar. “Yer aç” artık gerçekten ne zaman oynadığınızı günlükten soruyor; böyle bir oyun unutulmuş diye önerilmiyor.
+- **Her zaman önce soru:** yüklü oyunların iki listesi de yedek olsa bile Steam'e bir şey vermeden önce soruyor. Eksik bir kayıt yedeği artık yedek sayılmıyor. Steam sonrasında yine kendisi sorar.
+- **“Her şeyi durdur” geçerli:** telefonda açık bir sayfa okumayı artık hemen yeniden başlatmıyor. On dakikadan eski bir liste bakıldığında yeniden okunuyor ve Steam'in iki adla bildiği bir kütüphane bir kez sayılıyor.
+- **Günlük**, hesabınız sonradan belli olsa bile onu buluyor, çok eski oturumları hemen çıkarıyor ve kütüphane yüklenir yüklenmez doluyor.
+- **Telefonlar:** bir sayfayı göremeyen telefon artık onun düğmelerine de basamıyor. Bu, “Yer aç”, “Oyun günlüğü”, kayıtlar, ekran görüntüleri, Steam seviyesi, Steam kontrolü, fiyatlar ve istek listesi için geçerli.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

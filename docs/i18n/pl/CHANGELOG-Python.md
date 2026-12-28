@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.2] – 2026-12-30
+
+### Naprawiono – „Zwolnij miejsce” i „Dziennik gry” mówią to samo, a nic nie znika bez pytania
+- **Wszędzie te same prawdziwe godziny:** „Zwolnij miejsce”, „Dziennik gry” i „W co dziś zagram?” odejmują teraz idling w ten sam sposób. Gra idlowana od wczytania biblioteki miała wcześniej za mało prawdziwych godzin albo wyglądała na dopiero co graną.
+- **Najpierw grana, potem idlowana:** Steam pamięta tylko ostatnią datę. „Zwolnij miejsce” pyta teraz dziennik, kiedy naprawdę grano, i taka gra nie jest już proponowana jako zapomniana.
+- **Zawsze najpierw pytanie:** obie listy zainstalowanych gier pytają, zanim przekażą cokolwiek Steam, nawet gdy jest kopia. Niepełna kopia zapisów już się nie liczy. Steam nadal pyta potem sam.
+- **„Zatrzymaj wszystko” obowiązuje:** otwarta strona w telefonie nie uruchamia już od razu odczytu. Lista starsza niż dziesięć minut jest odczytywana ponownie, gdy na nią patrzysz, a biblioteka znana Steam pod dwiema nazwami liczy się raz.
+- **Dziennik** znajduje konto także wtedy, gdy staje się znane później, od razu usuwa zbyt stare sesje i wypełnia się, gdy tylko biblioteka jest wczytana.
+- **Telefony:** telefon, który nie może widzieć strony, nie może też już używać jej przycisków. Dotyczy to „Zwolnij miejsce”, „Dziennik gry”, zapisów, zrzutów ekranu, poziomu Steam, kontroli Steam, cen i listy życzeń.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

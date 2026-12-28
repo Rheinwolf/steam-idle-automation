@@ -1444,6 +1444,7 @@ rm_date_lately	w ostatnich 2 tygodniach
 rm_date_idled	nieznane, potem idling
 rm_date_none	nigdy, o ile wiadomo
 rm_err_nosteam	Nie znaleziono folderu Steam.
+rm_err_stopped	Jeszcze nie sprawdzono.
 rm_show_picks	Propozycje
 rm_show_could	Wszystko, co może zniknąć
 rm_show_all	Wszystkie zainstalowane gry
@@ -1462,6 +1463,7 @@ rm_phone	Twój PC wysyła nazwy dysków, wolne miejsce oraz dla każdej gry nazw
 dy_title	Dziennik gry
 dy_look	Przelicz prawdziwe godziny
 dy_reading	Obliczanie prawdziwych godzin …
+dy_failed	Godzin twojej biblioteki jeszcze nie ma. Wczytaj listę gier na PC i sprawdź ponownie.
 dy_off	Dziennik jest wyłączony, nic nie jest zapisywane.
 dy_watch	W tym systemie Steam nie mówi, która gra działa, więc sesji nie da się zapisywać. Prawdziwe godziny biblioteki działają mimo to.
 dy_now	Teraz działa: %1$s, od %2$s (%3$s)

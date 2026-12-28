@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.2] – 2026-12-30
+
+### Corrigido – “Liberar espaço” e “Diário de jogo” dizem o mesmo, e nada sai sem perguntar
+- **As mesmas horas reais em todo lugar:** “Liberar espaço”, “Diário de jogo” e “O que eu jogo hoje?” agora descontam o idling do mesmo jeito. Um jogo com idling desde que a biblioteca foi carregada tinha horas reais de menos, ou parecia ter sido jogado agora.
+- **Primeiro jogado, depois idling:** o Steam só guarda a última data. “Liberar espaço” agora pergunta ao diário quando você jogou de verdade, e um jogo assim não é mais sugerido como esquecido.
+- **Sempre uma pergunta antes:** as duas listas de jogos instalados perguntam antes de passar qualquer coisa ao Steam, mesmo com backup. Um backup incompleto dos saves não conta mais. O Steam continua perguntando depois.
+- **“Parar tudo” vale:** uma página aberta no celular não reinicia mais a leitura na hora. Uma lista com mais de dez minutos é lida de novo quando você olha, e uma biblioteca que o Steam conhece por dois nomes conta uma vez.
+- **O diário** encontra sua conta mesmo que ela só seja conhecida depois, tira na hora as sessões antigas demais e se preenche assim que a biblioteca é carregada.
+- **Celulares:** um celular que não pode ver uma página também não pode mais apertar os botões dela. Vale para “Liberar espaço”, “Diário de jogo”, saves, capturas, nível Steam, verificação do Steam, preços e lista de desejos.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

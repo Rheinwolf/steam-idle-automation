@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Copie degli screenshot più sicure e un controllo di Steam più discreto | ✅ |
 | 3.4.0 | Quali giochi possono andarsene quando un disco è pieno | ✅ |
 | 3.4.1 | Un diario di ciò che hai giocato davvero | ✅ |
+| 3.4.2 | «Fare spazio» e «Diario di gioco» dicono la stessa cosa, e niente se ne va senza chiedere | ✅ |
 
 ## Comunità
 

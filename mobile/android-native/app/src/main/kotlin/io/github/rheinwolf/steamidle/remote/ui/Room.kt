@@ -98,7 +98,12 @@ fun RoomScreen(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, ask, table.round, m.roomOn) {
         if (m.roomOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (true) delay(if (table.load(ask)?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            var missed = 0
+            while (true) {
+                val got = table.load(ask)
+                missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
+                delay(if (got?.busy == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            }
         }
     }
     LaunchedEffect(p, drive) { if (drive.isNotEmpty() && p != null && p.loaded && p.drives.none { it.name == drive }) drive = "" } // unplugged

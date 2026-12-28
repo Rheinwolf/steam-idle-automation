@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.2] – 2026-12-30
+
+### Behoben – „Platz schaffen“ und „Spieltagebuch“ sagen dasselbe, und nichts geht ohne Nachfrage
+- **Überall dieselben echten Stunden:** „Platz schaffen“, „Spieltagebuch“ und „Was spiele ich heute?“ ziehen das Idlen jetzt auf dieselbe Weise ab. Ein Spiel, das seit dem Laden der Bibliothek geidlet wurde, hatte vorher zu wenige echte Stunden oder sah aus wie gerade gespielt.
+- **Erst gespielt, dann geidlet:** Steam merkt sich nur das letzte Datum. „Platz schaffen“ fragt jetzt das Tagebuch, wann du wirklich gespielt hast. So ein Spiel wird nicht mehr als unberührt vorgeschlagen.
+- **Immer erst eine Nachfrage:** Beide Listen der installierten Spiele fragen jetzt, bevor sie etwas an Steam geben, auch wenn es ein Backup gibt. Ein unvollständiges Spielstand-Backup zählt nicht mehr als Backup. Steam fragt danach weiterhin selbst.
+- **„Alles stoppen“ gilt:** Eine offene Seite am Handy startet das Lesen nicht mehr sofort neu. Eine Liste, die älter als zehn Minuten ist, wird beim Ansehen neu gelesen, und eine Bibliothek, die Steam unter zwei Namen kennt, zählt einmal.
+- **Das Tagebuch** findet dein Konto auch, wenn es erst später bekannt wird, lässt zu alte Sitzungen sofort weg und füllt sich, sobald die Bibliothek geladen ist.
+- **Handys:** Ein Handy, das eine Seite nicht sehen darf, kann jetzt auch ihre Knöpfe nicht mehr drücken. Das gilt für „Platz schaffen“, „Spieltagebuch“, Spielstände, Screenshots, Steam-Level, Steam-Check, Kaufpreise und Wunschliste.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

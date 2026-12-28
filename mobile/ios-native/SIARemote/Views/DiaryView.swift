@@ -33,9 +33,11 @@ import SwiftUI
     /// Asks when the page opens or wants something else, soon again while the PC works, else every half minute.
     func follow(_ model: AppModel, _ ask: DiaryAsk) async {
         if !ask.words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        var missed = 0
         while !Task.isCancelled, model.diaryOn {
             let p = await load(model, ask)
-            try? await Task.sleep(for: .milliseconds(p?.busy == false ? 30_000 : model.reach == .cloudflare ? 6000 : 2000))
+            missed = p == nil ? missed + 1 : 0 // a PC that does not answer is not asked every other second for ever
+            try? await Task.sleep(for: .milliseconds(p?.busy == false || missed >= 10 ? 30_000 : model.reach == .cloudflare ? 6000 : 2000))
         }
     }
 
@@ -44,7 +46,7 @@ import SwiftUI
     }
 }
 
-private func played(_ seconds: Int) -> String { fmtHM(seconds / 60) }
+private func played(_ seconds: Int) -> String { seconds < 60 ? "\(seconds) s" : fmtHM(seconds / 60) }
 private func inHours(_ minutes: Int) -> String { fmtHours2(Double(minutes) / 60, 1) }
 
 /// The numbers of one period in one line, worded as at the PC.
@@ -119,6 +121,7 @@ struct DiaryView: View {
 
     @ViewBuilder private func facts(_ p: DiaryPage) -> some View {
         if !p.on || !p.watch { Label(t(p.on ? "dy_watch" : "dy_off"), systemImage: "exclamationmark.triangle").font(.subheadline).foregroundStyle(Sia.warn) }
+        if p.failed, !p.loaded { Label(t("dy_failed"), systemImage: "exclamationmark.triangle").font(.subheadline).foregroundStyle(Sia.warn) }
         ForEach(p.playing) { g in
             Text(t("dy_now", g.name, fmtMoment(g.start), played(max(0, p.now - g.start)))).font(.subheadline)
         }

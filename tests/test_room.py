@@ -297,6 +297,51 @@ class DeskTest(unittest.TestCase):
         text = rd.status_text(Translator("en"), self.desk.view, self.desk.plans("tools"), self.desk.options)
         self.assertEqual(text, "The drives could not be read: pulled out")
 
+    def test_a_stop_is_not_undone_by_a_phone_that_keeps_asking(self):
+        wall = [NOW]
+        self.desk._clock = lambda: wall[0]
+        self.desk.stop()
+        for _ in range(3):
+            got = remote_room.answer(self.desk, {})
+            self.run_jobs()
+        self.assertEqual((got["loaded"], got["running"], got["error"]), (False, False, "stopped"))
+        self.assertTrue(self.desk.action("room_look", {})["ok"])        # by hand at once
+        self.run_jobs()
+        self.assertTrue(self.desk.view.loaded)
+        self.desk.view = rd.View()
+        self.desk.stop()
+        wall[0] += rd.RETRY
+        remote_room.answer(self.desk, {})
+        self.run_jobs()
+        self.assertTrue(self.desk.view.loaded)
+
+    def test_an_old_list_is_read_again(self):
+        wall = [NOW]
+        self.desk._clock = lambda: wall[0]
+        self.by_hand()
+        (self.steam / "steamapps/appmanifest_10.acf").unlink()
+        remote_room.answer(self.desk, {})
+        self.run_jobs()
+        self.assertEqual(len(self.desk.view.items), 3)
+        wall[0] += rd.STALE_SECONDS + 1
+        remote_room.answer(self.desk, {})
+        self.run_jobs()
+        self.assertEqual(len(self.desk.view.items), 2)
+
+    def test_a_game_that_goes_while_the_list_is_read(self):
+        self.desk.start()
+        self.desk.reread()
+        (self.steam / "steamapps/appmanifest_10.acf").unlink()
+        self.run_jobs()
+        self.assertEqual(len(self.desk.view.items), 2)
+
+    def test_switched_off_during_the_look_says_nothing(self):
+        self.desk._first = False
+        self.desk.tick(0)
+        self.s.room_on = False
+        self.run_jobs()
+        self.assertEqual(self.said, [])
+
     def test_never_suggest(self):
         self.by_hand()
         self.assertTrue(self.desk.action("room_keep", {"appid": 10, "on": True})["ok"])

@@ -22,15 +22,14 @@ def _row(g: rg.Item, drive: str, backups: Optional[Mapping[int, float]]) -> dict
 def answer(desk: RoomDesk, ask: Mapping[str, str]) -> dict[str, Any]:
     """Answer of ``GET /api/v1/room``. Any thread."""
     view, plans, backups = desk.view, [p for p in desk.plans(hidden_games.PHONE) if not p.skip], desk.backups()
-    if not view.loaded and not view.error:
-        desk.post(desk.wake)
+    desk.post(desk.wake)
     if backups is None:
         desk.post(desk.engine.save_guard.wake)
     show = ask.get("show", "") if ask.get("show") in SHOWN else SHOWN[0]
     drive = ask.get("drive", "")
     keep = {"picks": lambda g: g.pick, "could": lambda g: not g.keep, "all": lambda g: True}
     here = [(g, p.place.label) for p in plans if drive in ("", p.place.label) for g in p.items]
-    out = {"on": desk.options["room_on"], "loaded": view.loaded, "running": view.running, "error": view.error, "now": int(time.time()), "at": int(view.looked),
+    out = {"on": desk.options["room_on"], "loaded": view.loaded, "running": view.running, "error": desk.trouble, "now": int(time.time()), "at": int(view.looked),
            "show": show, "drive": drive, "counts": {k: sum(keep[k](g) for g, _d in here) for k in SHOWN},
            "drives": [{"name": p.place.label, "total": p.place.total, "free": p.place.free, "low": p.low, "goal": p.goal, "need": p.need, "left": p.left,
                        "picks": len(p.picks), "gain": p.gain, "games": len(p.items), "size": sum(g.size for g in p.items)} for p in plans]}

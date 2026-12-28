@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.2] – 2026-12-30
+
+### Fixed – “Make room” and “Play diary” say the same, and nothing goes without a question
+- **The same real hours everywhere:** “Make room”, “Play diary” and “What do I play today?” now take the idling off in the same way. A game that was idled since the library was loaded had too few real hours before, or looked as if it had just been played.
+- **Played first, idled later:** Steam only keeps the last date. “Make room” now asks the diary when you really played, so such a game is no longer suggested as untouched.
+- **Always a question first:** both lists of installed games now ask before they send anything to Steam, even if there is a backup. An incomplete savegame backup no longer counts as one. Steam still asks itself afterwards.
+- **“Stop everything” stays:** an open page on the phone no longer starts the reading again right away. A list older than ten minutes is read again when you look at it, and a library that Steam knows by two names counts once.
+- **The diary** finds your account even if it only becomes known later, drops sessions that are too old at once, and fills itself as soon as the library is loaded.
+- **Phones:** a phone that may not see a page can no longer press its buttons either. That goes for “Make room”, “Play diary”, savegames, screenshots, Steam level, Steam check, prices and wishlist.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

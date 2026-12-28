@@ -14,12 +14,15 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import config as cfg, folder_move, hidden_games, play_detect, play_history, room_guard as rg, storage
 from .debug_log import dlog_warn
 from .library import library_folders, read_last_played
+from .rank_engine import played_now
 from .save_tools import NoSteam, SaveTools
 from .storage import human_size
 
 SETTLE_SECONDS = 10.0           # after an option was changed; a number is typed digit by digit
+STALE_SECONDS = 600.0           # so long a list is good enough for somebody who looks again
+RETRY = 900.0                   # after a stop or a failure: a phone that keeps asking does not start it over and over
 START_SECONDS = 90.0            # the first look after the start; Steam and the library come first
-NO_STEAM, FAILED = "nosteam", "failed"
+NO_STEAM, FAILED, STOPPED = "nosteam", "failed", "stopped"
 ERRORS = {NO_STEAM: "save_no_steam", FAILED: "room_failed"}
 NAMES = 4                       # so many games are named in one message
 
@@ -66,7 +69,7 @@ class RoomDesk:
         self._stop = threading.Event()
         self._full = False              # the games are being read, not only the free space
         self._again = False
-        self._next = 0.0
+        self._next = self._rest = 0.0   # when to look again, and until when only by hand
         self._first = True
         self._soon = False
         self._seen: dict[str, Any] = {}
@@ -116,12 +119,13 @@ class RoomDesk:
     def other_account(self) -> None:
         """Another person is signed in to Steam now: when this one played what says nothing any more."""
         self._stop.set()
-        self._thread, self._again, self._next = None, False, 0.0
+        self._thread, self._again, self._next, self._rest = None, False, 0.0, 0.0
         self._show(View())
 
     def stop(self) -> None:
         """"Stop everything", and quitting."""
         self._again = False
+        self._rest = self._clock() + RETRY
         self._stop.set()
 
     # -- the thread ----------------------------------------------------------------------------------
@@ -129,6 +133,7 @@ class RoomDesk:
         """By hand: read everything again."""
         if self.running or self._waits:
             return False
+        self._rest = 0.0
         if self._thread is not None:            # only the free space is being asked for; the list comes right after it
             self._again = True
             self._show(dataclasses.replace(self.view, running=True))
@@ -136,12 +141,29 @@ class RoomDesk:
         self._look(True)
         return True
 
-    def wake(self) -> None:
-        """A phone or a window wants to see the list: read it unless it is there."""
-        if not self.view.loaded:
+    def wake(self, by_hand: bool = False) -> None:
+        """A phone or a window wants to see the list: read it unless it is there and still good. ``by_hand``: somebody has just
+        opened the page, so a stop from before does not count any more."""
+        now = self._clock()
+        if not by_hand and now < self._rest <= now + RETRY:
+            return
+        if not self.view.loaded or not 0 <= now - self.view.looked <= STALE_SECONDS:
             self.start()
 
-    def _work(self, o: dict[str, Any], games: list, stop: threading.Event, full: bool) -> _Answer:
+    def reread(self) -> None:
+        """A game is gone: what is being read right now may still have it."""
+        if self.running:
+            self._again = True
+        else:
+            self.start()
+
+    @property
+    def trouble(self) -> str:
+        """Why there is no list, for the phone; ``""`` also while it is on its way."""
+        view = self.view
+        return view.error or (STOPPED if not view.loaded and not view.running and self._clock() < self._rest else "")
+
+    def _work(self, o: dict[str, Any], games: list, seen: Mapping[int, int], stop: threading.Event, full: bool) -> _Answer:
         steam, now = self.tools.steam(), self._clock()
         found = rg.places(library_folders(steam))
         answer = _Answer(found)
@@ -158,8 +180,10 @@ class RoomDesk:
 
         account = self.tools.account(steam)
         played = read_last_played(steam / "userdata" / str(account) / "config" / "localconfig.vdf") if account else {}
+        if o["room_real"]:
+            play_history.flush()                # what was idled a minute ago is not playing either
         history = play_history.load(cfg.DATA_DIR, play_history.account_of(self.engine.settings)) if o["room_real"] else None
-        answer.games = rg.read(storage.scan(steam, size_of=size_of), found, games, played, history, play_detect.running_appids(), now)
+        answer.games = rg.read(storage.scan(steam, size_of=size_of), found, games, played, history, play_detect.running_appids(), now, seen if o["room_real"] else {})
         return answer
 
     @staticmethod
@@ -167,12 +191,14 @@ class RoomDesk:
         return Path(cfg.DATA_DIR) / rg.FILE_NAME
 
     def _look(self, full: bool) -> None:
-        o, games, stop = self.options, list(self.engine.games or []), threading.Event()
+        o, games, stop = self.options, played_now(self.engine), threading.Event()
+        diary = getattr(self.engine, "diary", None)
+        seen = diary.last_played() if diary is not None else {}
         self._stop = stop
 
         def body() -> None:
             try:
-                answer = self._work(o, games, stop, full)
+                answer = self._work(o, games, seen, stop, full)
             except Stopped:
                 answer = _Answer()
             except NoSteam:
@@ -193,12 +219,14 @@ class RoomDesk:
             return                              # something newer has taken over
         self._thread = None
         view = dataclasses.replace(self.view, running=False, places=a.places or self.view.places)
+        if a.error:
+            self._rest = self._clock() + RETRY
         if full or not a.error:
             view = dataclasses.replace(view, error=a.error, detail=a.detail)
         if a.games is not None:
             view = dataclasses.replace(view, items=a.games[0], left=a.games[1], loaded=True, looked=self._clock())
         self._show(view)
-        if a.notes is not None and not self._waits:
+        if a.notes is not None and not self._waits and self.options["room_on"]:     # maybe switched off meanwhile
             self._tell(a.news, a.notes)
         if self._again:
             self._again = False

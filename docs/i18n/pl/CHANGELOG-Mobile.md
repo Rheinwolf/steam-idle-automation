@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.4.2] – 2026-12-30
+
+### Naprawiono – Strony mówią, czego brakuje
+- **„Dziennik gry” i „Zwolnij miejsce”:** jeśli godzin biblioteki jeszcze nie ma albo ktoś zatrzymał odczyt, strona to mówi, zamiast czekać bez końca. Komputer, który nie odpowiada, po chwili jest pytany tylko co 30 sekund (Android i iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

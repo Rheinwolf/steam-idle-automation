@@ -99,7 +99,12 @@ fun DiaryScreen(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, ask, table.round, m.diaryOn) {
         if (m.diaryOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (true) delay(if (table.load(ask)?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            var missed = 0
+            while (true) {
+                val got = table.load(ask)
+                missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
+                delay(if (got?.busy == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            }
         }
     }
     one?.let { r -> OneGame(r) { one = null } }
@@ -119,6 +124,7 @@ fun DiaryScreen(m: AppModel, padding: PaddingValues) {
             Rows(modifier = side.padding(bottom = 12.dp)) {
                 if (p == null) return@Rows note("…")
                 if (!p.on) note(t("dy_off"), warn = true) else if (!p.watch) note(t("dy_watch"), warn = true)
+                if (p.failed && !p.loaded) note(t("dy_failed"), warn = true)
                 for (g in p.playing) note(t("dy_now", g.name, clock(g.start), played(maxOf(0, p.now - g.start))))
                 if (show != DiaryAsk.LIBRARY) note(diaryText(p, period))
                 if (p.libraryTotal > 0) note(t("dy_library", hours(p.libraryTotal / 60.0), hours(p.libraryIdled / 60.0), hours((p.libraryTotal - p.libraryIdled) / 60.0)) + if (p.idleSince > 0) " " + t("dy_unknown", day(p.idleSince)) else "")

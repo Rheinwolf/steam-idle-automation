@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.4.2] – 2026-12-30
+
+### Behoben – Die Seiten sagen, was fehlt
+- **„Spieltagebuch“ und „Platz schaffen“:** Sind die Stunden der Bibliothek noch nicht da oder hat jemand das Lesen gestoppt, steht das jetzt dort, statt ewig zu warten. Ein PC, der nicht antwortet, wird nach einer Weile nur noch alle 30 Sekunden gefragt (Android und iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

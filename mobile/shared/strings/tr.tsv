@@ -1444,6 +1444,7 @@ rm_date_lately	son 2 haftada
 rm_date_idled	bilinmiyor, sonrasında idle
 rm_date_none	bilindiği kadarıyla hiç
 rm_err_nosteam	Steam klasörü bulunamadı.
+rm_err_stopped	Henüz bakılmadı.
 rm_show_picks	Öneriler
 rm_show_could	Gidebilecek her şey
 rm_show_all	Tüm yüklü oyunlar
@@ -1462,6 +1463,7 @@ rm_phone	Bilgisayarın sürücü adlarını, boş alanı ve her oyun için ad, b
 dy_title	Oyun günlüğü
 dy_look	Gerçek saatleri yeniden hesapla
 dy_reading	Gerçek saatler hesaplanıyor …
+dy_failed	Kütüphanenin saatleri henüz yok. Bilgisayarda oyun listesini yükle, sonra tekrar bak.
 dy_off	Günlük kapalı, hiçbir şey not edilmiyor.
 dy_watch	Bu sistemde Steam hangi oyunun çalıştığını söylemez, bu yüzden oturumlar not edilemez. Kütüphanenin gerçek saatleri yine de çalışır.
 dy_now	Şu an çalışıyor: %1$s, %2$s saatinden beri (%3$s)

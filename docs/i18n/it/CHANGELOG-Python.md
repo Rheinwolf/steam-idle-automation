@@ -4,6 +4,18 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.2] – 2026-12-30
+
+### Corretto – «Fare spazio» e «Diario di gioco» dicono la stessa cosa, e niente se ne va senza chiedere
+- **Ovunque le stesse ore reali:** «Fare spazio», «Diario di gioco» e «A cosa gioco oggi?» tolgono ora l'idling allo stesso modo. Un gioco in idling dopo il caricamento della libreria aveva prima troppo poche ore reali, o sembrava appena giocato.
+- **Prima giocato, poi in idling:** Steam conserva solo l'ultima data. «Fare spazio» chiede ora al diario quando hai giocato davvero, e un gioco così non viene più proposto come dimenticato.
+- **Sempre prima una domanda:** entrambi gli elenchi dei giochi installati chiedono prima di passare qualcosa a Steam, anche se c'è un backup. Un backup incompleto dei salvataggi non conta più. Steam continua a chiedere dopo.
+- **«Ferma tutto» vale:** una pagina aperta sul telefono non fa più ripartire subito la lettura. Un elenco più vecchio di dieci minuti viene riletto quando lo guardi, e una libreria che Steam conosce con due nomi conta una volta.
+- **Il diario** trova il tuo account anche se diventa noto più tardi, toglie subito le sessioni troppo vecchie e si riempie appena la libreria è caricata.
+- **Telefoni:** un telefono che non può vedere una pagina non può più nemmeno premerne i pulsanti. Vale per «Fare spazio», «Diario di gioco», salvataggi, screenshot, livello Steam, controllo di Steam, prezzi e lista dei desideri.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
