@@ -244,6 +244,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.stop()
             self.giveaways.stop()
             self.releases.stop()
+            self.perfect.stop()
             self.phone_login.stop()
             self.power.rest()
             self._reap()
@@ -487,6 +488,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.giveaways.options_changed()
         if "steam_id" in keys or any(k.startswith("cal_") for k in keys):
             self.releases.options_changed()
+        if "steam_id" in keys or any(k.startswith("perfect_") for k in keys):
+            self.perfect.options_changed()
         if "steam_id" in keys or any(k.startswith(("party_", "rank_count_")) or k in ("rank_goals", "rank_far_goal", "rank_goal_mode") for k in keys):
             self.milestones.options_changed()
         if any(k.startswith("push_") for k in keys):
@@ -671,6 +674,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         if not ach:
             plans.restart(appid)
+        else:
+            self.perfect.taken([appid])
         if appid in done:
             done.discard(appid)
             self._save_done(done, file)
@@ -694,6 +699,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return 0
         licence.retry(wanted)
         dlc_sets.retry(wanted)
+        self.perfect.taken(wanted)
         self.ach_done.difference_update(wanted)
         self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         if protected:
@@ -852,6 +858,7 @@ class Live(QObject):
     releases = Signal(object)         # release calendar of the wishlist: something has changed
     party = Signal(object)            # a goal is reached and may be celebrated now: milestones.Reached
     milestones = Signal(object)       # the list of reached goals changed
+    perfect = Signal(object)          # lost 100 %: the list changed
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
@@ -883,7 +890,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "party": self.party, "milestones": self.milestones,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "party": self.party, "milestones": self.milestones, "perfect": self.perfect,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

@@ -38,6 +38,7 @@
 | `rank_hunter.json` (1.9.5) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆; 每次查看時的名次 (2.9.2) |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `release_calendar.json` (2.8.1) | 發售日曆的日期、已通知的內容、已靜音的遊戲 |
+| `perfect_games.json` (3.2.0) | 達到 100 % 的遊戲及其成就數量，以及哪些遊戲失去了 100 % |
 | `free_live.json` (1.8.4) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `phone_push.json` (1.8.8) | 待傳送的推播訊息、今日計數和離線警報的時間 |
 | `morning_report.json` (1.9.6) | 用於早安報告的遊戲庫快照，以及上一份報告 |

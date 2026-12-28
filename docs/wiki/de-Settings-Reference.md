@@ -393,6 +393,16 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_table_have` | an | Spalte mit dem, was du schon hast (2.2.1) |
 | `ach_table_gone` | aus | Auch Spiele zählen, die es nicht mehr zu kaufen gibt (2.2.1) |
 | `ach_table_only_games` | aus | „Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software (2.2.1) |
+| `perfect_on` | `true` | Spiele mit 100 % im Blick behalten (3.2.0) |
+| `perfect_hours` | `12` | Nachschauen alle (Stunden) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Melden bei: `new` Neue Achievements kamen dazu / `gone` Achievements wurden zurückgesetzt / `back` Ein Spiel hat wieder 100 % (3.2.0) |
+| `perfect_min` | `1` | Erst ab so vielen neuen Achievements melden (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Wann der Erfolge-Modus die neuen freischaltet: `run` Sobald er das nächste Mal läuft / `wait` Erst nach einigen Tagen / `hand` Nur wenn ich es sage (3.2.0) |
+| `perfect_wait_days` | `7` | So viele Tage warten (1–90) (3.2.0) |
+| `perfect_family` | `false` | Auch geliehene Spiele aus der Steam-Familie (3.2.0) |
+| `perfect_keep_days` | `365` | Spiele mit wieder 100 % in der Liste behalten (Tage) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Meldung auf diesem PC (3.2.0) |
+| `perfect_phone` | `true` | Meldung auf dem Handy (3.2.0) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (1.1.9) |
 | `cache_dir` | leer | eigener Ordner für alle Caches; leer = `<Datenordner>\cache` (1.1.9) |
 | `log_dir` | leer | eigener Ordner für die Protokolldateien; leer = Datenordner (1.8.3) |

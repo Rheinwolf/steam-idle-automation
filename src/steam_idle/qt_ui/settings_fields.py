@@ -13,7 +13,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, friend_hours, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -796,6 +796,21 @@ GROUPS: tuple[Group, ...] = (
             Note(pacing),
             choice("achievements_order", _ACH_ORDER, hint="hint_ach_order"),
         )),
+        Section("perfect_title", (
+            switch("perfect_on"),
+            Field("perfect_tell", MULTI, "gw_tell", choices=_pairs("perfect_tell_", perfect_games.NOTICES), needs=on("perfect_on")),
+            choice("perfect_again", _pairs("perfect_again_", perfect_games.AGAIN), hint="perfect_again_hint", needs=on("perfect_on")),
+            number("perfect_wait_days", *perfect_games.LIMITS["perfect_wait_days"][1:], when=lambda s: s.perfect_again == perfect_games.WAIT, needs=on("perfect_on")),
+            Part("perfect", ("perfect_look", "perfect_show")),
+        ), "perfect_hint"),
+        Section("perfect_title", (
+            number("perfect_hours", *perfect_games.LIMITS["perfect_hours"][1:], label="gw_hours", needs=on("perfect_on")),
+            number("perfect_min", *perfect_games.LIMITS["perfect_min"][1:], needs=on("perfect_on")),
+            number("perfect_keep_days", *perfect_games.LIMITS["perfect_keep_days"][1:], hint="perfect_keep_hint"),
+            switch("perfect_family", needs=on("perfect_on")),
+            switch("perfect_desktop", "ev_desktop", needs=on("perfect_on")),
+            switch("perfect_phone", "ev_phone", needs=on("perfect_on")),
+        ), advanced=True),
         Section("dlcs_title", (
             switch("dlc_check", hint="dlc_check_hint"),
             switch("dlc_archived", needs=on("dlc_check")),

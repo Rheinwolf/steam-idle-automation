@@ -511,6 +511,7 @@ steam-idle serve playtime
 | 3.1.7 | Speeltijd bestaat uit blokken, op een eigen pagina | ✅ |
 | 3.1.8 | Beveiligingsmeldingen gecontroleerd en lekken gedicht | ✅ |
 | 3.1.9 | Verbeteringen voor speeltijdplannen en de telefoon-apps | ✅ |
+| 3.2.0 | Verloren 100 %: voltooide games die nieuwe achievements kregen | ✅ |
 
 ## Community
 

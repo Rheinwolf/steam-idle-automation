@@ -34,6 +34,16 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 - **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
 - **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
 
+## 100 % perdidos: juegos terminados que recibieron logros nuevos (3.2.0)
+
+Un desarrollador añade logros a un juego que terminaste hace tiempo, y el juego baja del 100 % sin avisar. El programa recuerda tus juegos perfectos, los compara con Steam y te avisa. Con una clave de Web API se pregunta directamente a Steam; sin ella solo se leen los archivos del cliente de Steam de este PC y algunos cambios se notan tarde.
+
+- **El programa vigila tus juegos perfectos:** cuando un desarrollador añade logros a un juego que terminaste hace tiempo, o se restablecen algunos, el juego baja del 100 % sin avisar. Ahora recibes un mensaje, y una lista muestra qué juego fue, cuándo ocurrió y cuántos logros faltan.
+- **De vuelta al 100 %:** eliges si el modo Logros toma esos juegos enseguida, espera unos días o te los deja a ti. Un botón de la lista le entrega un juego o todos, tras una pregunta.
+- **Corregido:** el modo Logros no volvía a mirar un juego terminado una vez, así que los logros posteriores quedaban bloqueados para siempre.
+- **Todo ajustable:** cada cuánto mira, qué se avisa y a partir de cuántos logros nuevos, juegos de la familia de Steam, mensajes en el PC y en el teléfono.
+- **Android y iPhone:** la misma lista con los mismos botones, en la página Logros y en la primera página en cuanto haya un juego abierto.
+
 ## 100 % más rápidos, búsqueda de guías y logros a lo largo del tiempo (1.6.5)
 
 - **¿Qué juego está casi terminado?** *100 % más rápidos …* en el resumen y en las estadísticas ordena tus juegos sin terminar según lo que aún falta, a partir de los porcentajes mundiales de desbloqueo de los logros que te faltan. El esfuerzo es una puntuación para comparar juegos, no un número de horas.

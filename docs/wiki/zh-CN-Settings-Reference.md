@@ -393,6 +393,16 @@
 | `ach_table_have` | 开 | 显示已获得列 (2.2.1) |
 | `ach_table_gone` | 关 | 也计算已停售的游戏 (2.2.1) |
 | `ach_table_only_games` | 关 | “Steam 上的所有游戏”：只算真正的游戏，不含试玩版和软件 (2.2.1) |
+| `perfect_on` | `true` | 关注已达 100 % 的游戏 (3.2.0) |
+| `perfect_hours` | `12` | 查看间隔（小时） (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | 通知内容： `new` 新增了成就 / `gone` 成就被重置 / `back` 游戏重新达到 100 % (3.2.0) |
+| `perfect_min` | `1` | 新成就达到此数量才通知 (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | 成就模式何时解锁新成就： `run` 下次运行时 / `wait` 几天之后 / `hand` 仅在我指定时 (3.2.0) |
+| `perfect_wait_days` | `7` | 等待天数 (1–90) (3.2.0) |
+| `perfect_family` | `false` | 也包括从 Steam 家庭借用的游戏 (3.2.0) |
+| `perfect_keep_days` | `365` | 重新达到 100 % 的游戏保留在列表中（天） (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | 在这台电脑上显示消息 (3.2.0) |
+| `perfect_phone` | `true` | 在手机上显示消息 (3.2.0) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (1.1.9) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (1.1.9) |
 | `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (1.8.3) |

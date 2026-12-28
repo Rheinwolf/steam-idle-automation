@@ -1071,6 +1071,28 @@ net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
 net_old_pc	Le programme PC doit être en v2.8.5 ou plus récent.
+pf_title	100 %% perdus
+pf_hint	Un développeur ajoute des succès à un jeu terminé depuis longtemps, et le jeu passe discrètement sous les 100 %%. Le programme retient vos jeux parfaits, les compare avec Steam et vous prévient. Avec une clé Web API, Steam est interrogé directement ; sans clé, seuls les fichiers du client Steam sur ce PC sont lus, et certains changements apparaissent tard.
+pf_sum	À 100 %% : %1$s, perdus : %2$s
+pf_none	Aucun jeu n'a perdu ses 100 %%. Les développeurs se tiennent bien.
+pf_never	Pas encore vérifié. La première fois, le programme note seulement ce qui est à 100 %% aujourd'hui ; la suite sera signalée.
+pf_look	Vérifier maintenant
+pf_looking	Steam est interrogé sur vos jeux parfaits …
+pf_net	Steam n'a pas répondu. Nouvel essai plus tard.
+pf_hidden	Steam n'affiche aucun succès débloqué. Le profil est-il privé ? Rien n'a été modifié.
+pf_unlock	Débloquer à nouveau
+pf_ask	À confier au mode succès : %1$s. Il débloque vraiment les succès manquants sur Steam, tout de suite s'il tourne, sinon à son prochain démarrage.
+pf_what_new	Nouveaux succès
+pf_what_gone	Réinitialisés
+pf_what_old	Ouvert depuis avant la surveillance
+pf_state_back	De nouveau 100 %% depuis le %1$s
+pf_state_free	Chez le mode succès
+pf_state_wait	Attend jusqu'au %1$s
+pf_state_hand	Vous attend
+pf_checked	Dernière vérification : %1$s
+pf_mute	Plus de messages sur ce jeu
+pf_unmute	Me prévenir à nouveau pour ce jeu
+pf_muted	en sourdine
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

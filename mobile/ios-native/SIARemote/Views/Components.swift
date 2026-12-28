@@ -265,6 +265,10 @@ func fmtMoment(_ unix: Int) -> String {
     return Calendar.current.isDateInToday(at) ? at.formatted(date: .omitted, time: .shortened) : fmtWhen(unix)
 }
 
+func fmtDay(_ unix: Int) -> String {
+    Date(timeIntervalSince1970: TimeInterval(unix)).formatted(date: .abbreviated, time: .omitted)
+}
+
 func fmtWhen(_ unix: Int) -> String {
     Date(timeIntervalSince1970: TimeInterval(unix)).formatted(date: .abbreviated, time: .shortened)
 }

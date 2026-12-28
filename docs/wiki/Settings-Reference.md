@@ -393,6 +393,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_table_have` | on | Column with what you already have (2.2.1) |
 | `ach_table_gone` | off | Also count games that are no longer sold (2.2.1) |
 | `ach_table_only_games` | off | "Every game on Steam": only real games, no demos or software (2.2.1) |
+| `perfect_on` | `true` | Watch the games that are at 100 % (3.2.0) |
+| `perfect_hours` | `12` | Look every (hours) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Tell me about: `new` New achievements were added / `gone` Achievements were reset / `back` A game is at 100 % again (3.2.0) |
+| `perfect_min` | `1` | Report from this many new achievements on (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | When the achievements mode unlocks the new ones: `run` The next time it runs / `wait` Only after some days / `hand` Only when I say so (3.2.0) |
+| `perfect_wait_days` | `7` | Wait this many days (1–90) (3.2.0) |
+| `perfect_family` | `false` | Also games borrowed from the Steam family (3.2.0) |
+| `perfect_keep_days` | `365` | Keep games that are at 100 % again in the list (days) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Message on this PC (3.2.0) |
+| `perfect_phone` | `true` | Message on the phone (3.2.0) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (1.1.9) |
 | `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (1.1.9) |
 | `log_dir` | empty | own folder for the log files; empty = data folder (1.8.3) |

@@ -1071,6 +1071,28 @@ net_ip_copied	Endereço copiado
 net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
 net_ip_share	Mostrar os endereços deste celular no PC
 net_old_pc	Para isso, o programa do PC precisa da v2.8.5 ou mais nova.
+pf_title	100 %% perdidos
+pf_hint	Um desenvolvedor adiciona conquistas a um jogo que você terminou há muito tempo, e o jogo cai abaixo de 100 %% sem aviso. O programa lembra seus jogos perfeitos, compara com o Steam e avisa você. Com uma chave Web API o próprio Steam é consultado; sem ela, só os arquivos do cliente Steam neste PC são lidos, e algumas mudanças aparecem tarde.
+pf_sum	Com 100 %%: %1$s, perdidos: %2$s
+pf_none	Nenhum jogo perdeu seus 100 %%. Os desenvolvedores estão se comportando.
+pf_never	Ainda não verificado. Na primeira vez só se anota o que está em 100 %% hoje; depois disso tudo é avisado.
+pf_look	Verificar agora
+pf_looking	Consultando o Steam sobre seus jogos perfeitos …
+pf_net	O Steam não respondeu. Nova tentativa mais tarde.
+pf_hidden	O Steam não mostra nenhuma conquista desbloqueada. O perfil é privado? Nada foi alterado.
+pf_unlock	Desbloquear de novo
+pf_ask	Entregar ao modo de conquistas: %1$s. Ele desbloqueia de verdade as conquistas que faltam no Steam, na hora se estiver rodando, senão na próxima vez que você o iniciar.
+pf_what_new	Novas conquistas
+pf_what_gone	Redefinidas
+pf_what_old	Aberto desde antes
+pf_state_back	100 %% de novo desde %1$s
+pf_state_free	Com o modo de conquistas
+pf_state_wait	Aguarda até %1$s
+pf_state_hand	Aguarda você
+pf_checked	Última verificação: %1$s
+pf_mute	Não avisar mais sobre este jogo
+pf_unmute	Voltar a avisar sobre este jogo
+pf_muted	silenciado
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

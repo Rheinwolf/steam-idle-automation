@@ -115,6 +115,9 @@ struct HomeView: View {
             if let c = model.details?.cards {
                 Strip(route: .cards, icon: "rectangle.stack.fill", color: d.accent, title: t("cards_open"), text: cardLine(c))
             }
+            if let p = model.details?.perfect, p.open > 0 { // only when a game has lost its 100 %
+                Strip(route: .perfect, icon: "trophy.fill", color: Sia.warn, title: t("pf_title"), text: perfectLine(p))
+            }
             if model.chatOn || model.chat?.state.chats.isEmpty == false {
                 let unread = model.chat?.state.unread ?? 0
                 Strip(route: .chats, icon: unread > 0 ? "message.badge.filled.fill" : "message.fill", color: unread > 0 ? Sia.bad : d.accent, title: t("ch_title"),

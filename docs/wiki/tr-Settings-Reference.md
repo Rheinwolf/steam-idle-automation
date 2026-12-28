@@ -393,6 +393,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_table_have` | açık | Sende olanlar sütunu (2.2.1) |
 | `ach_table_gone` | kapalı | Artık satılmayan oyunları da say (2.2.1) |
 | `ach_table_only_games` | kapalı | "Steam'deki tüm oyunlar": yalnızca gerçek oyunlar, demo ve yazılım yok (2.2.1) |
+| `perfect_on` | `true` | %100 olan oyunları takip et (3.2.0) |
+| `perfect_hours` | `12` | Bakma aralığı (saat) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Bildirilecekler: `new` Yeni başarımlar eklendi / `gone` Başarımlar sıfırlandı / `back` Bir oyun yeniden %100 oldu (3.2.0) |
+| `perfect_min` | `1` | En az bu kadar yeni başarımda haber ver (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Başarım modu yenileri ne zaman açsın: `run` Bir sonraki çalışmasında / `wait` Ancak birkaç gün sonra / `hand` Yalnızca ben söyleyince (3.2.0) |
+| `perfect_wait_days` | `7` | Bu kadar gün bekle (1–90) (3.2.0) |
+| `perfect_family` | `false` | Steam ailesinden ödünç oyunlar da (3.2.0) |
+| `perfect_keep_days` | `365` | Yeniden %100 olan oyunları listede tut (gün) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Bu bilgisayarda ileti (3.2.0) |
+| `perfect_phone` | `true` | Telefonda ileti (3.2.0) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (1.1.9) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (1.1.9) |
 | `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (1.8.3) |

@@ -393,6 +393,16 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_table_have` | attivo | Colonna con quelli che hai già (2.2.1) |
 | `ach_table_gone` | disattivato | Conta anche i giochi non più in vendita (2.2.1) |
 | `ach_table_only_games` | disattivato | "Tutti i giochi su Steam": solo giochi veri, niente demo né software (2.2.1) |
+| `perfect_on` | `true` | Tenere d'occhio i giochi al 100 % (3.2.0) |
+| `perfect_hours` | `12` | Controlla ogni (ore) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Avvisami per: `new` Sono stati aggiunti nuovi obiettivi / `gone` Gli obiettivi sono stati azzerati / `back` Un gioco è di nuovo al 100 % (3.2.0) |
+| `perfect_min` | `1` | Avvisa da tanti nuovi obiettivi in su (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Quando la modalità obiettivi sblocca i nuovi: `run` Alla prossima esecuzione / `wait` Solo dopo alcuni giorni / `hand` Solo quando lo dico io (3.2.0) |
+| `perfect_wait_days` | `7` | Attendi tanti giorni (1–90) (3.2.0) |
+| `perfect_family` | `false` | Anche i giochi presi in prestito dalla famiglia Steam (3.2.0) |
+| `perfect_keep_days` | `365` | Tieni nell'elenco i giochi tornati al 100 % (giorni) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Messaggio su questo PC (3.2.0) |
+| `perfect_phone` | `true` | Messaggio sul telefono (3.2.0) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (1.1.9) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (1.1.9) |
 | `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (1.8.3) |

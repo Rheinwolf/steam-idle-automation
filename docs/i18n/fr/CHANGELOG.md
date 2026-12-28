@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Nouveau – 100 % perdus : des jeux terminés qui ont reçu de nouveaux succès
+- **Le programme surveille vos jeux parfaits :** quand un développeur ajoute des succès à un jeu terminé depuis longtemps, ou en réinitialise, le jeu passe discrètement sous les 100 %. Vous recevez maintenant un message, et une liste montre quel jeu, quand et combien de succès manquent.
+- **Retour à 100 % :** vous choisissez si le mode Succès prend ces jeux tout de suite, attend quelques jours ou vous les laisse. Un bouton de la liste lui confie un jeu ou tous, après une question.
+- **Corrigé :** le mode Succès ne regardait plus jamais un jeu terminé une fois, les succès ajoutés ensuite restaient donc verrouillés pour toujours.
+- **Tout est réglable :** la fréquence, ce qui est signalé et à partir de combien de nouveaux succès, les jeux de la famille Steam, les messages sur le PC et le téléphone.
+- **Android et iPhone :** la même liste avec les mêmes boutons, sur la page Succès et sur la première page dès qu'un jeu est ouvert.
+
 ## [3.1.7] – 2026-12-28
 
 ### Nouveau – Le temps de jeu se compose de blocs, sur sa propre page

@@ -18,6 +18,7 @@ struct RoutePage: View {
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .cards: DetailScroll(title: t("cards_open")) { CardsPage() }
+        case .perfect: DetailScroll(title: t("pf_title")) { PerfectPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
@@ -216,6 +217,7 @@ private struct GameRows: View {
 private struct AchievementsPage: View {
     @Environment(AppModel.self) private var model
     var openList: (GameList, String) -> Void
+    @Environment(\.design) private var d
     @State private var ask = false
 
     var body: some View {
@@ -238,6 +240,20 @@ private struct AchievementsPage: View {
                     FactRow(label: t("d_started"), value: s.started.formatted(), icon: "flag")
                     FactRow(label: t("d_ach_avg"), value: "\(s.achPercent.formatted(.number.precision(.fractionLength(1)))) %", icon: "chart.pie")
                 }
+            }
+            if let p = model.details?.perfect {
+                NavigationLink(value: Route.perfect) {
+                    HStack(spacing: 10) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(t("pf_title")).font(.subheadline.weight(.semibold))
+                            Text(perfectLine(p)).font(.footnote).foregroundStyle(Color.soft)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .padding(14).contentShape(Rectangle()).siaCard(d, tint: nil)
+                }
+                .buttonStyle(.plain)
             }
             if let s = model.details?.schedule, let m = s.modes["achievements"] { ScheduleCard(mode: m) }
             GameRows(games: st.active.filter { $0.mode == "achievements" })
@@ -706,6 +722,78 @@ private struct CardsPage: View {
             Task { await model.actCards(action); busy = false }
         } label: { Label(t(title), systemImage: icon).frame(maxWidth: .infinity) }
             .siaButton(d, tint: d.accent).controlSize(.large).disabled(busy)
+    }
+}
+
+/// The line on the first page.
+func perfectLine(_ p: PerfectGames) -> String { t("pf_sum", p.count.formatted(), p.open.formatted()) }
+
+func lostWhat(_ g: PerfectGames.Lost) -> String {
+    switch g.kind {
+    case "new": "\(t("pf_what_new")) (+\((g.total - g.before).formatted()))"
+    case "gone": t("pf_what_gone")
+    default: t("pf_what_old")
+    }
+}
+
+/// What becomes of this game.
+func lostState(_ p: PerfectGames, _ g: PerfectGames.Lost) -> String {
+    let until = p.until(g)
+    let state = g.back > 0 ? t("pf_state_back", fmtDay(g.back)) : g.free > 0 ? t("pf_state_free") : until > 0 ? t("pf_state_wait", fmtDay(until)) : t("pf_state_hand")
+    return g.muted ? "\(state) · \(t("pf_muted"))" : state
+}
+
+/// Games that had 100 % and lost it (PC v3.2.0): what happened, and back to the achievements mode.
+private struct PerfectPage: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    @State private var ask = false
+    @State private var asked: [PerfectGames.Lost] = []
+
+    var body: some View {
+        if let p = model.details?.perfect {
+            let waiting = p.games.filter(\.waits), busy = p.busy || model.lookingPerfect
+            VStack(spacing: 12) {
+                if p.good > 0 {
+                    Text(perfectLine(p)).font(.headline).multilineTextAlignment(.center)
+                    quiet(t("pf_checked", fmtMoment(p.good)))
+                } else { quiet(t("pf_never")) }
+                if busy { quiet(t("pf_looking")) } else if !p.error.isEmpty {
+                    Text(t(p.error == "hidden" ? "pf_hidden" : "pf_net")).foregroundStyle(Sia.warn).multilineTextAlignment(.center)
+                }
+                if p.good > 0, p.games.isEmpty { quiet(t("pf_none")) }
+                if model.can("perfect_again"), waiting.count > 1 { button("\(t("pf_unlock")) (\(waiting.count.formatted()))", "trophy.fill") { asked = waiting; ask = true } }
+                if model.can("perfect_look") { button(t("pf_look"), "arrow.clockwise") { Task { await model.lookPerfect() } }.disabled(busy) }
+            }
+            .padding(20).frame(maxWidth: .infinity).siaCard(d, tint: nil)
+            .alert(t("pf_unlock"), isPresented: $ask) {
+                Button(t("pf_unlock"), role: .destructive) {
+                    // one game by its number; without a number the PC takes every one
+                    let extra: JSON = asked.count == 1 ? ["appid": asked[0].id, "confirm": true] : ["confirm": true]
+                    Task { await model.actPerfect("perfect_again", extra) }
+                }
+                Button(t("cancel"), role: .cancel) {}
+            } message: { Text(t("pf_ask", asked.count == 1 ? asked[0].name : asked.count.formatted())) }
+            ForEach(p.games) { g in
+                DetailCard(title: g.name, trailing: "\(g.unlocked.formatted()) / \(g.total.formatted())") {
+                    FactRow(label: lostWhat(g), value: fmtDay(g.at))
+                    Text(lostState(p, g)).font(.footnote).foregroundStyle(g.back > 0 ? Sia.ok : Color.soft)
+                    if g.waits, model.can("perfect_again") { button(t("pf_unlock"), "trophy.fill") { asked = [g]; ask = true } }
+                    if g.back == 0, model.can("perfect_mute") {
+                        button(t(g.muted ? "pf_unmute" : "pf_mute"), g.muted ? "bell" : "bell.slash") {
+                            Task { await model.actPerfect("perfect_mute", ["appid": g.id, "value": !g.muted]) }
+                        }
+                    }
+                }
+            }
+            quiet(t("pf_hint"))
+        }
+    }
+
+    private func quiet(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center) }
+
+    private func button(_ title: String, _ icon: String, _ act: @escaping () -> Void) -> some View {
+        Button(action: act) { Label(title, systemImage: icon).frame(maxWidth: .infinity) }.siaButton(d, tint: d.accent).controlSize(.large)
     }
 }
 

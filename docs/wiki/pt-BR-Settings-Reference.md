@@ -393,6 +393,16 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_table_have` | ligado | Coluna com o que você já tem (2.2.1) |
 | `ach_table_gone` | desligado | Contar também jogos que não são mais vendidos (2.2.1) |
 | `ach_table_only_games` | desligado | "Todos os jogos da Steam": só jogos de verdade, sem demos nem software (2.2.1) |
+| `perfect_on` | `true` | Acompanhar os jogos com 100 % (3.2.0) |
+| `perfect_hours` | `12` | Verificar a cada (horas) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Avisar sobre: `new` Novas conquistas foram adicionadas / `gone` Conquistas foram redefinidas / `back` Um jogo voltou a 100 % (3.2.0) |
+| `perfect_min` | `1` | Avisar a partir de tantas conquistas novas (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Quando o modo de conquistas desbloqueia as novas: `run` Na próxima vez que rodar / `wait` Só depois de alguns dias / `hand` Só quando eu mandar (3.2.0) |
+| `perfect_wait_days` | `7` | Esperar tantos dias (1–90) (3.2.0) |
+| `perfect_family` | `false` | Também jogos emprestados da família Steam (3.2.0) |
+| `perfect_keep_days` | `365` | Manter na lista os jogos que voltaram a 100 % (dias) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Mensagem neste PC (3.2.0) |
+| `perfect_phone` | `true` | Mensagem no celular (3.2.0) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (1.1.9) |
 | `cache_dir` | vazio | pasta própria para todos os caches; vazio = `<pasta de dados>\cache` (1.1.9) |
 | `log_dir` | vazio | pasta própria para os registros; vazio = pasta de dados (1.8.3) |

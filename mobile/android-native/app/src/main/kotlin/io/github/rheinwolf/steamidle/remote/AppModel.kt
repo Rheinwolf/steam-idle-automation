@@ -31,6 +31,7 @@ import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Heard
 import io.github.rheinwolf.steamidle.remote.core.Order
@@ -501,6 +502,27 @@ class AppModel(
             val soon = cards?.run { loading || stopping } == true || System.currentTimeMillis() - cardsPressed < 10_000
             delay(if (soon) 2_000 else 30_000)
             loadDetails()
+        }
+    }
+
+    /** null on a PC before v3.2.0 */
+    val perfect get() = details?.optJSONObject("perfect")?.let(::Perfect)
+    var lookingPerfect by mutableStateOf(false); private set
+
+    fun actPerfect(name: String, extra: Map<String, Any>) { viewModelScope.launch { if (command(name, extra)) loadDetails() } }
+
+    /** The PC asks Steam on a thread of its own, so the answer is in one of the next details. */
+    fun lookPerfect() {
+        if (lookingPerfect) return
+        lookingPerfect = true
+        viewModelScope.launch {
+            try {
+                if (command("perfect_look", quiet = true)) for (i in 1..40) {
+                    delay(1500)
+                    loadDetails()
+                    if (perfect?.busy != true) break
+                }
+            } finally { lookingPerfect = false }
         }
     }
 

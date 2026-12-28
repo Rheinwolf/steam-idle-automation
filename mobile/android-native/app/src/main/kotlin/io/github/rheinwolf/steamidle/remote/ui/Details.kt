@@ -155,6 +155,7 @@ fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
                 Fact(t("d_ach_avg"), "${hours(x.num("percent") ?: 0.0)} %")
             }
         }
+        m.perfect?.let { p -> item { Rows { row(t("pf_title"), perfectLine(p), R.drawable.ic_trophy) { open(Page.Perfect) } } } }
         item { Schedule(m, "achievements") }
         item { Active(m.status?.active.orEmpty().filter { it.mode == "achievements" }, open) }
         item { OldPc(m) }

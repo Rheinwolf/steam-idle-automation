@@ -1071,6 +1071,28 @@ net_ip_copied	Adresse kopiert
 net_ip_ask	Adresse im Internet ermitteln (fragt Cloudflare)
 net_ip_share	Adressen dieses Handys am PC zeigen
 net_old_pc	Dafür braucht das PC-Programm v2.8.5 oder neuer.
+pf_title	Verlorene 100 %%
+pf_hint	Ein Entwickler reicht Achievements nach, und ein längst fertiges Spiel fällt still und leise unter 100 %%. Das Programm merkt sich deine perfekten Spiele, vergleicht sie mit Steam und sagt dir Bescheid. Mit einem Web-API-Key wird Steam direkt gefragt; ohne Key werden nur die Dateien des Steam-Clients auf diesem PC gelesen, dann fällt manche Änderung erst spät auf.
+pf_sum	Mit 100 %%: %1$s, verloren: %2$s
+pf_none	Kein Spiel hat seine 100 %% verloren. Die Entwickler benehmen sich.
+pf_never	Noch nicht nachgeschaut. Beim ersten Mal merkt sich das Programm nur, was heute 100 %% hat; alles danach wird gemeldet.
+pf_look	Jetzt nachschauen
+pf_looking	Frage Steam nach deinen perfekten Spielen …
+pf_net	Steam hat nicht geantwortet. Später noch einmal.
+pf_hidden	Steam zeigt gar keine freigeschalteten Achievements. Ist das Profil privat? Es wurde nichts verändert.
+pf_unlock	Wieder freischalten
+pf_ask	An den Erfolge-Modus übergeben: %1$s. Er schaltet die fehlenden Achievements wirklich bei Steam frei, sofort, wenn er läuft, sonst beim nächsten Start.
+pf_what_new	Neue Achievements
+pf_what_gone	Zurückgesetzt
+pf_what_old	Schon vorher offen
+pf_state_back	Wieder 100 %% seit %1$s
+pf_state_free	Beim Erfolge-Modus
+pf_state_wait	Wartet bis %1$s
+pf_state_hand	Wartet auf dich
+pf_checked	Zuletzt nachgeschaut: %1$s
+pf_mute	Zu diesem Spiel nichts mehr melden
+pf_unmute	Dieses Spiel wieder melden
+pf_muted	stumm
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

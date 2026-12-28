@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Nieuw – Verloren 100 %: voltooide games die nieuwe achievements kregen
+- **Het programma houdt je perfecte games in de gaten:** voegt een ontwikkelaar achievements toe aan een game die je allang af had, of worden er teruggezet, dan zakt die stilletjes onder de 100 %. Nu krijg je een melding, en een lijst toont welke game het was, wanneer het gebeurde en hoeveel achievements er ontbreken.
+- **Terug naar 100 %:** je kiest of de achievementsmodus zulke games meteen oppakt, een paar dagen wacht of ze aan jou overlaat. Een knop in de lijst geeft één game of allemaal door, na een vraag.
+- **Opgelost:** de achievementsmodus keek nooit meer naar een game die één keer af was, dus latere achievements bleven voor altijd vergrendeld.
+- **Alles instelbaar:** hoe vaak wordt gekeken, wat wordt gemeld en vanaf hoeveel nieuwe achievements, games uit de Steam-familie, meldingen op de pc en de telefoon.
+- **Android en iPhone:** dezelfde lijst met dezelfde knoppen, op de achievementspagina en op de eerste pagina zodra er een game openstaat.
+
 ## [3.1.7] – 2026-12-28
 
 ### Nieuw – Speeltijd bestaat uit blokken, op een eigen pagina

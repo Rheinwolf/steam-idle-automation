@@ -694,6 +694,27 @@ final class AppModel {
         }
     }
 
+    /// The PC asks Steam about the games with 100 % on a thread of its own as well.
+    private(set) var lookingPerfect = false
+
+    func lookPerfect() async {
+        guard let pc = current, !lookingPerfect else { return }
+        lookingPerfect = true
+        defer { lookingPerfect = false }
+        do { _ = try await api(pc).action("perfect_look") } catch let e as ApiError { sorry(e); return } catch { return }
+        Haptics.success(prefs)
+        for _ in 0..<40 {
+            try? await Task.sleep(for: .milliseconds(1500))
+            await loadDetails()
+            if openId != pc.id || details?.perfect?.busy != true { return }
+        }
+    }
+
+    func actPerfect(_ name: String, _ extra: JSON) async {
+        await action(name, extra)
+        await loadDetails()
+    }
+
     private var cardsPressed = Date.distantPast
 
     func actCards(_ name: String) async {

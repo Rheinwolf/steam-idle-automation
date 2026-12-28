@@ -37,7 +37,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import ach_sets, dlc_sets, family, handoff, licence, pace_templates, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import ach_sets, dlc_sets, family, handoff, licence, pace_templates, perfect_games, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -535,7 +535,7 @@ def select_achievement_games(
             selection.skipped[SKIP_LICENCE].append(game)
         elif family.held(game.appid, True):
             selection.skipped[SKIP_FAMILY].append(game)
-        elif game.appid in done or game.achievements_reachable_done or dlc_sets.held(game.appid):
+        elif game.appid in done or game.achievements_reachable_done or dlc_sets.held(game.appid) or perfect_games.held(game):
             selection.skipped[SKIP_DONE].append(game)
         elif not game.has_achievements:
             selection.skipped[SKIP_NO_STATS].append(game)

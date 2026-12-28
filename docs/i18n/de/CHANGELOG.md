@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Neu – Verlorene 100 %: fertige Spiele, die neue Achievements bekommen haben
+- **Das Programm behält deine perfekten Spiele im Blick:** Reicht ein Entwickler bei einem längst fertigen Spiel Achievements nach oder werden welche zurückgesetzt, fällt es still unter 100 %. Jetzt bekommst du eine Meldung, und eine Liste zeigt, welches Spiel es war, wann es passiert ist und wie viele Achievements fehlen.
+- **Zurück auf 100 %:** Du wählst, ob der Erfolge-Modus solche Spiele sofort übernimmt, einige Tage wartet oder sie dir überlässt. Ein Knopf in der Liste übergibt ein Spiel oder alle, nach einer Rückfrage.
+- **Behoben:** Ein einmal fertiges Spiel hat sich der Erfolge-Modus nie wieder angesehen, spätere Achievements blieben also für immer gesperrt.
+- **Alles einstellbar:** wie oft nachgeschaut wird, was gemeldet wird und ab wie vielen neuen Achievements, Spiele aus der Steam-Familie, Meldungen am PC und am Handy.
+- **Android und iPhone:** dieselbe Liste mit denselben Knöpfen, auf der Erfolge-Seite und auf der Startseite, sobald ein Spiel offen ist.
+
 ## [3.1.7] – 2026-12-28
 
 ### Neu – Spielzeit aus Bausteinen, auf ihrer eigenen Seite

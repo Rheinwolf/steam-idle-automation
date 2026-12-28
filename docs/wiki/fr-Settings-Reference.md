@@ -393,6 +393,16 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_table_have` | activé | Colonne avec ce que tu as déjà (2.2.1) |
 | `ach_table_gone` | désactivé | Compter aussi les jeux qui ne sont plus en vente (2.2.1) |
 | `ach_table_only_games` | désactivé | « Tous les jeux sur Steam » : seulement de vrais jeux, sans démos ni logiciels (2.2.1) |
+| `perfect_on` | `true` | Surveiller les jeux à 100 % (3.2.0) |
+| `perfect_hours` | `12` | Vérifier toutes les (heures) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Me prévenir pour : `new` De nouveaux succès ont été ajoutés / `gone` Des succès ont été réinitialisés / `back` Un jeu est de nouveau à 100 % (3.2.0) |
+| `perfect_min` | `1` | Prévenir à partir de ce nombre de nouveaux succès (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Quand le mode succès débloque les nouveaux : `run` À sa prochaine exécution / `wait` Seulement après quelques jours / `hand` Seulement quand je le demande (3.2.0) |
+| `perfect_wait_days` | `7` | Attendre ce nombre de jours (1–90) (3.2.0) |
+| `perfect_family` | `false` | Aussi les jeux empruntés à la famille Steam (3.2.0) |
+| `perfect_keep_days` | `365` | Garder dans la liste les jeux revenus à 100 % (jours) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Message sur ce PC (3.2.0) |
+| `perfect_phone` | `true` | Message sur le téléphone (3.2.0) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (1.1.9) |
 | `cache_dir` | vide | dossier dédié à tous les caches ; vide = `<dossier de données>\cache` (1.1.9) |
 | `log_dir` | vide | dossier propre aux journaux ; vide = dossier de données (1.8.3) |

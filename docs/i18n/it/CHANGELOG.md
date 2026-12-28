@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Novità – 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi
+- **Il programma tiene d'occhio i tuoi giochi perfetti:** quando uno sviluppatore aggiunge obiettivi a un gioco finito da tempo, o alcuni vengono azzerati, il gioco scende in silenzio sotto il 100 %. Ora ricevi un messaggio, e un elenco mostra quale gioco è, quando è successo e quanti obiettivi mancano.
+- **Di nuovo al 100 %:** scegli se la modalità Obiettivi prende subito questi giochi, aspetta qualche giorno o li lascia a te. Un pulsante nell'elenco le affida un gioco o tutti, dopo una domanda.
+- **Corretto:** la modalità Obiettivi non guardava mai più un gioco finito una volta, quindi gli obiettivi successivi restavano bloccati per sempre.
+- **Tutto regolabile:** ogni quanto controlla, che cosa viene segnalato e da quanti nuovi obiettivi in poi, giochi della famiglia Steam, messaggi sul PC e sul telefono.
+- **Android e iPhone:** lo stesso elenco con gli stessi pulsanti, nella pagina Obiettivi e nella prima pagina appena un gioco è aperto.
+
 ## [3.1.7] – 2026-12-28
 
 ### Novità – Il tempo di gioco si compone di blocchi, sulla sua pagina

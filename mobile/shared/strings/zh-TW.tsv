@@ -1071,6 +1071,28 @@ net_ip_copied	位址已複製
 net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
 net_ip_share	在電腦上顯示這支手機的位址
 net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
+pf_title	失去的 100 %%
+pf_hint	開發者為你早已完成的遊戲新增了成就，遊戲就悄悄掉到 100 %% 以下。程式會記住你的完美遊戲，與 Steam 比對，並在發生時告訴你。有 Web API 金鑰時直接詢問 Steam；沒有金鑰時只讀取本機 Steam 用戶端的檔案，有些變化會較晚才發現。
+pf_sum	達到 100 %%：%1$s，失去：%2$s
+pf_none	沒有遊戲失去 100 %%。開發者們很乖。
+pf_never	尚未查看。第一次只記錄今天達到 100 %% 的遊戲，之後的變化都會通知。
+pf_look	立即查看
+pf_looking	正在向 Steam 查詢你的完美遊戲 …
+pf_net	Steam 沒有回應，稍後重試。
+pf_hidden	Steam 沒有顯示任何已解鎖的成就。個人檔案是私人的嗎？沒有做任何變更。
+pf_unlock	重新解鎖
+pf_ask	交給成就模式：%1$s。它會在 Steam 上真正解鎖缺少的成就；正在執行則立即進行，否則在下次啟動時進行。
+pf_what_new	新成就
+pf_what_gone	已重設
+pf_what_old	關注之前就未完成
+pf_state_back	%1$s 起重新達到 100 %%
+pf_state_free	已交給成就模式
+pf_state_wait	等待至 %1$s
+pf_state_hand	等你決定
+pf_checked	上次查看：%1$s
+pf_mute	不再通知此遊戲
+pf_unmute	重新通知此遊戲
+pf_muted	已靜音
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

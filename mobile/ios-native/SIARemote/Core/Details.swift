@@ -176,6 +176,28 @@ struct TradingCards: Equatable {
     }
 }
 
+/// "perfect" in the details of the PC (v3.2.0): games that lost their 100 %. All times in Unix seconds.
+struct PerfectGames: Equatable {
+    /// kind: new (more achievements), gone (reset) or old (open since before the PC began to watch); back and free: 0 = no.
+    struct Lost: Identifiable, Equatable {
+        var id = 0, name = "", kind = "", before = 0, total = 0, unlocked = 0, at = 0, back = 0, free = 0, muted = false
+        init(_ j: JSON) {
+            id = J.i(j["appid"]); name = J.s(j["name"]); kind = J.s(j["kind"]); before = J.i(j["before"]); total = J.i(j["total"]); unlocked = J.i(j["unlocked"])
+            at = J.i(j["at"]); back = J.i(j["back"]); free = J.i(j["free"]); muted = J.b(j["muted"])
+        }
+        /// The achievements mode of the PC can still be told to take it.
+        var waits: Bool { back == 0 && free == 0 }
+    }
+    /// good: when Steam answered last.
+    var on = false, count = 0, open = 0, good = 0, busy = false, error = "", again = "", waitDays = 0, games: [Lost] = []
+    init(_ j: JSON) {
+        on = J.b(j["on"]); count = J.i(j["perfect"]); open = J.i(j["open"]); good = J.i(j["good"]); busy = J.b(j["busy"])
+        error = J.s(j["error"]); again = J.s(j["again"]); waitDays = J.i(j["wait_days"]); games = J.ml(j["games"]).map(Lost.init)
+    }
+    /// Until when the PC waits with this game; 0 = it waits for the person.
+    func until(_ g: Lost) -> Int { on && again == "wait" && g.kind != "old" ? g.at + waitDays * 86_400 : 0 }
+}
+
 struct SteamEvents: Equatable {
     struct Entry: Identifiable, Equatable {
         var kind = "", name = "", start = 0, end = 0, now = false
@@ -287,6 +309,8 @@ struct Details: Equatable {
     var schedule = ScheduleInfo()
     /// nil = a PC older than v3.0.4.
     var cards: TradingCards?
+    /// nil = a PC older than v3.2.0.
+    var perfect: PerfectGames?
     /// The year the PC looks back on, only around New Year (v2.7.7); else 0.
     var review = 0
     /// The goals that are behind (PC v3.0.7+), nil = none yet.
@@ -305,6 +329,7 @@ struct Details: Equatable {
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
         party = (j["party"] as? JSON).map { Party($0) }.flatMap { $0.reached.isEmpty ? nil : $0 }
         cards = (j["cards"] as? JSON).map(TradingCards.init)
+        perfect = (j["perfect"] as? JSON).map(PerfectGames.init)
         cost = (j["cost"] as? JSON).map(PowerCost.init)
     }
 }
@@ -385,7 +410,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, party, tripwire, events, cards, ping, internet, changelog, voice
+    case playtime, achievements, free, library, rank, party, tripwire, events, cards, perfect, ping, internet, changelog, voice
     case game(appid: Int, name: String)
     /// The messenger (v2.5.8): all chats, and one of them.
     case chats, talk(id: String)
@@ -407,6 +432,7 @@ enum Route: Hashable {
         case "tripwire": self = .tripwire
         case "events": self = .events
         case "cards": self = .cards
+        case "perfect": self = .perfect
         case "ping": self = .ping
         case "internet": self = .internet
         case "changelog": self = .changelog

@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Novo – 100 % perdidos: jogos terminados que ganharam novas conquistas
+- **O programa acompanha seus jogos perfeitos:** quando um desenvolvedor adiciona conquistas a um jogo que você terminou há muito tempo, ou algumas são zeradas, o jogo cai abaixo de 100 % sem aviso. Agora você recebe uma mensagem, e uma lista mostra qual foi o jogo, quando aconteceu e quantas conquistas faltam.
+- **De volta aos 100 %:** você escolhe se o modo Conquistas pega esses jogos na hora, espera alguns dias ou deixa com você. Um botão na lista entrega um jogo ou todos, depois de uma pergunta.
+- **Corrigido:** o modo Conquistas nunca mais olhava um jogo já terminado, então as conquistas adicionadas depois ficavam bloqueadas para sempre.
+- **Tudo ajustável:** com que frequência verifica, o que é avisado e a partir de quantas conquistas novas, jogos da família Steam, mensagens no PC e no celular.
+- **Android e iPhone:** a mesma lista com os mesmos botões, na página Conquistas e na primeira página assim que houver um jogo aberto.
+
 ## [3.1.7] – 2026-12-28
 
 ### Novo – O tempo de jogo é montado com blocos, na própria página

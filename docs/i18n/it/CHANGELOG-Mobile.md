@@ -4,6 +4,10 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.2.0] – 2026-12-29
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.1.9] – 2026-12-29
 
 ### Corretto – Un tocco non ferma più la cosa sbagliata

@@ -34,6 +34,16 @@ Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'
 - **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
 - **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
 
+## 100 % perdus : des jeux terminés qui ont reçu de nouveaux succès (3.2.0)
+
+Un développeur ajoute des succès à un jeu terminé depuis longtemps, et le jeu passe discrètement sous les 100 %. Le programme retient vos jeux parfaits, les compare avec Steam et vous prévient. Avec une clé Web API, Steam est interrogé directement ; sans clé, seuls les fichiers du client Steam sur ce PC sont lus, et certains changements apparaissent tard.
+
+- **Le programme surveille vos jeux parfaits :** quand un développeur ajoute des succès à un jeu terminé depuis longtemps, ou en réinitialise, le jeu passe discrètement sous les 100 %. Vous recevez maintenant un message, et une liste montre quel jeu, quand et combien de succès manquent.
+- **Retour à 100 % :** vous choisissez si le mode Succès prend ces jeux tout de suite, attend quelques jours ou vous les laisse. Un bouton de la liste lui confie un jeu ou tous, après une question.
+- **Corrigé :** le mode Succès ne regardait plus jamais un jeu terminé une fois, les succès ajoutés ensuite restaient donc verrouillés pour toujours.
+- **Tout est réglable :** la fréquence, ce qui est signalé et à partir de combien de nouveaux succès, les jeux de la famille Steam, les messages sur le PC et le téléphone.
+- **Android et iPhone :** la même liste avec les mêmes boutons, sur la page Succès et sur la première page dès qu'un jeu est ouvert.
+
 ## 100 % les plus rapides, recherche de guides et succès au fil du temps (1.6.5)
 
 - **Quel jeu est presque terminé ?** *100 % les plus rapides …* dans l'aperçu et dans les statistiques classe tes jeux inachevés selon ce qui reste à faire, d'après les taux de déblocage mondiaux des succès qui te manquent. L'effort est un nombre de points pour comparer les jeux, pas un nombre d'heures.

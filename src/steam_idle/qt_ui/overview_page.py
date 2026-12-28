@@ -25,7 +25,7 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
+from . import boom, cards_dialog, chase_dialog, dice_dialog, dlc_dialog, gpu_guard, perfect_dialog, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -237,6 +237,11 @@ class OverviewPage(QWidget):
         self.dlc_btn.clicked.connect(lambda: dlc_dialog.open_missing(win))
         self.dlc_btn.hide()
         bar.addWidget(self.dlc_btn)
+        self.perfect_btn = PushButton(FIF.CERTIFICATE, t("perfect_btn", n=0), self)
+        self.perfect_btn.clicked.connect(lambda: perfect_dialog.open_perfect(win))
+        self.perfect_btn.hide()
+        bar.addWidget(self.perfect_btn)
+        win.live.perfect.connect(lambda _none: self._show_perfect())
         bar.addStretch(1)
         self.ach_table_btn = ToggleButton(FIF.CERTIFICATE, t("ar_btn"), self)
         self.ach_table_btn.setToolTip(t("ach_table_on"))
@@ -424,6 +429,12 @@ class OverviewPage(QWidget):
         self._show_ach_table()
         self.refresh()
 
+    def _show_perfect(self) -> None:
+        """The button is only there when a game has lost its 100 %."""
+        lost = self.win.live.engine.perfect.view.open if self.mode == ACHIEVEMENTS else 0
+        self.perfect_btn.setText(self.win.t("perfect_btn", n=f"{lost:,}"))
+        self.perfect_btn.setVisible(lost > 0)
+
     def _show_ach_table(self) -> None:
         """Library, free packages, all of Steam. In a low window the list needs the place, unless somebody asks."""
         achievements, card = self.mode == ACHIEVEMENTS, self.ach_table
@@ -604,6 +615,7 @@ class OverviewPage(QWidget):
         missing = sum(1 for r in every if r.blocked) if achievements and self.win.settings.dlc_button else 0
         self.dlc_btn.setText(t("dlcs_btn", n=number(missing)))
         self.dlc_btn.setVisible(missing > 0)
+        self._show_perfect()
         self.count_label.setText(t("qt_rows_shown", shown=number(sum(m.rowCount() for m in self.models())),
                                    total=number(len(every))))
         self._show_heads()

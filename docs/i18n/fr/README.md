@@ -511,6 +511,7 @@ steam-idle serve playtime
 | 3.1.7 | Le temps de jeu se compose de blocs, sur sa propre page | ✅ |
 | 3.1.8 | Alertes de sécurité vérifiées et failles corrigées | ✅ |
 | 3.1.9 | Corrections pour les plans de temps de jeu et les applis mobiles | ✅ |
+| 3.2.0 | 100 % perdus : des jeux terminés qui ont reçu de nouveaux succès | ✅ |
 
 ## Communauté
 

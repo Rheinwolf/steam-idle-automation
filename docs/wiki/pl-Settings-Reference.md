@@ -393,6 +393,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_table_have` | wł. | Kolumna z tym, co już masz (2.2.1) |
 | `ach_table_gone` | wył. | Licz także gry, których nie można już kupić (2.2.1) |
 | `ach_table_only_games` | wył. | „Wszystkie gry na Steam”: tylko prawdziwe gry, bez dem i programów (2.2.1) |
+| `perfect_on` | `true` | Pilnuj gier ukończonych w 100 % (3.2.0) |
+| `perfect_hours` | `12` | Sprawdzaj co (godziny) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Powiadamiaj o: `new` Doszły nowe osiągnięcia / `gone` Osiągnięcia zostały zresetowane / `back` Gra ma znów 100 % (3.2.0) |
+| `perfect_min` | `1` | Powiadamiaj od tylu nowych osiągnięć (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Kiedy tryb osiągnięć odblokuje nowe: `run` Przy najbliższym uruchomieniu / `wait` Dopiero po kilku dniach / `hand` Tylko gdy o to poproszę (3.2.0) |
+| `perfect_wait_days` | `7` | Czekaj tyle dni (1–90) (3.2.0) |
+| `perfect_family` | `false` | Także gry pożyczone z rodziny Steam (3.2.0) |
+| `perfect_keep_days` | `365` | Trzymaj na liście gry, które wróciły do 100 % (dni) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Wiadomość na tym komputerze (3.2.0) |
+| `perfect_phone` | `true` | Wiadomość na telefonie (3.2.0) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (1.1.9) |
 | `cache_dir` | puste | własny folder na wszystkie cache; puste = `<folder danych>\cache` (1.1.9) |
 | `log_dir` | puste | własny folder na dzienniki; puste = folder danych (1.8.3) |

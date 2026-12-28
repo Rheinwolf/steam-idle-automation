@@ -38,6 +38,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `rank_hunter.json` (1.9.5) | gemeten totale speeltijd en het laatste antwoord van Steam Ladder; je plaats bij elke blik (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `release_calendar.json` (2.8.1) | datums van de releasekalender, wat al gemeld is, gedempte games |
+| `perfect_games.json` (3.2.0) | games met 100 % en hun aantal achievements, en welke die kwijt zijn |
 | `free_live.json` (1.8.4) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (1.8.8) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `morning_report.json` (1.9.6) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |

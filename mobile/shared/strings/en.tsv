@@ -1071,6 +1071,28 @@ net_ip_copied	Address copied
 net_ip_ask	Look up the address on the internet (asks Cloudflare)
 net_ip_share	Show the addresses of this phone on the PC
 net_old_pc	The PC program needs v2.8.5 or newer for this.
+pf_title	Lost 100 %%
+pf_hint	A developer adds achievements to a game you finished long ago, and the game quietly drops below 100 %%. The program remembers your perfect games, compares them with Steam and tells you when that happens. With a Web API key Steam itself is asked; without one only the files of the Steam client on this PC are read, so some changes show up late.
+pf_sum	At 100 %%: %1$s, lost: %2$s
+pf_none	No game has lost its 100 %%. The developers are behaving.
+pf_never	Not looked yet. The first look only takes note of what is at 100 %% today; everything after that is reported.
+pf_look	Look now
+pf_looking	Asking Steam about your perfect games …
+pf_net	Steam did not answer. Trying again later.
+pf_hidden	Steam shows no unlocked achievements at all. Is the profile private? Nothing was changed.
+pf_unlock	Unlock again
+pf_ask	Hand over to the achievements mode: %1$s. It really unlocks the missing achievements on Steam, right away if it is running, else the next time you start it.
+pf_what_new	New achievements
+pf_what_gone	Reset
+pf_what_old	Open since before the watch
+pf_state_back	100 %% again since %1$s
+pf_state_free	With the achievements mode
+pf_state_wait	Waits until %1$s
+pf_state_hand	Waits for you
+pf_checked	Last looked: %1$s
+pf_mute	No messages about this game
+pf_unmute	Tell me about this game again
+pf_muted	muted
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

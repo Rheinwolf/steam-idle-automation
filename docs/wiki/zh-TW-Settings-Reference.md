@@ -393,6 +393,16 @@
 | `ach_table_have` | 開 | 顯示已獲得欄 (2.2.1) |
 | `ach_table_gone` | 關 | 也計算已停售的遊戲 (2.2.1) |
 | `ach_table_only_games` | 關 | 「Steam 上的所有遊戲」：只算真正的遊戲，不含試玩版和軟體 (2.2.1) |
+| `perfect_on` | `true` | 關注已達 100 % 的遊戲 (3.2.0) |
+| `perfect_hours` | `12` | 查看間隔（小時） (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | 通知內容： `new` 新增了成就 / `gone` 成就被重設 / `back` 遊戲重新達到 100 % (3.2.0) |
+| `perfect_min` | `1` | 新成就達到此數量才通知 (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | 成就模式何時解鎖新成就： `run` 下次執行時 / `wait` 幾天之後 / `hand` 僅在我指定時 (3.2.0) |
+| `perfect_wait_days` | `7` | 等待天數 (1–90) (3.2.0) |
+| `perfect_family` | `false` | 也包括從 Steam 家庭借用的遊戲 (3.2.0) |
+| `perfect_keep_days` | `365` | 重新達到 100 % 的遊戲保留在清單中（天） (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | 在這台電腦上顯示訊息 (3.2.0) |
+| `perfect_phone` | `true` | 在手機上顯示訊息 (3.2.0) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (1.1.9) |
 | `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (1.1.9) |
 | `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (1.8.3) |

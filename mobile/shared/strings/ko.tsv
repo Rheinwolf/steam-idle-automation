@@ -1071,6 +1071,28 @@ net_ip_copied	주소를 복사했습니다
 net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
 net_ip_share	이 휴대폰의 주소를 PC에 표시
 net_old_pc	이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.
+pf_title	잃어버린 100 %%
+pf_hint	개발자가 오래전에 끝낸 게임에 도전 과제를 추가하면 게임이 조용히 100 %% 아래로 떨어집니다. 프로그램이 완벽하게 끝낸 게임을 기억해 Steam과 비교하고 알려 줍니다. Web API 키가 있으면 Steam에 직접 묻고, 없으면 이 PC의 Steam 클라이언트 파일만 읽으므로 일부 변화는 늦게 보입니다.
+pf_sum	100 %%: %1$s, 잃음: %2$s
+pf_none	100 %%를 잃은 게임이 없습니다. 개발자들이 얌전하네요.
+pf_never	아직 확인하지 않았습니다. 처음에는 오늘 100 %%인 게임만 기록하고, 그 뒤의 변화를 알립니다.
+pf_look	지금 확인
+pf_looking	Steam에 완벽한 게임을 묻는 중 …
+pf_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.
+pf_hidden	Steam이 해제된 도전 과제를 하나도 보여 주지 않습니다. 프로필이 비공개인가요? 아무것도 바꾸지 않았습니다.
+pf_unlock	다시 해제
+pf_ask	도전 과제 모드에 넘길 게임: %1$s. 빠진 도전 과제를 Steam에서 실제로 해제합니다. 실행 중이면 바로, 아니면 다음에 시작할 때입니다.
+pf_what_new	새 도전 과제
+pf_what_gone	초기화됨
+pf_what_old	지켜보기 전부터 미완료
+pf_state_back	%1$s부터 다시 100 %%
+pf_state_free	도전 과제 모드에 있음
+pf_state_wait	%1$s까지 대기
+pf_state_hand	당신을 기다리는 중
+pf_checked	마지막 확인: %1$s
+pf_mute	이 게임 알림 끄기
+pf_unmute	이 게임 다시 알림
+pf_muted	알림 끔
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

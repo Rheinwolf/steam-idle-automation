@@ -56,6 +56,7 @@ class FakeBridge:
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
         self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
+        self.freed, self.hushed = set(), set()          # v3.2.0
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
@@ -179,8 +180,18 @@ class FakeBridge:
                       "animate": True, "humor": True,
                       "picture": {"form": "square", "look": "auto", "name": "", "date": True, "days": True, "games": True}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
-            "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
+            "tripwire": self._tripwire(), "steam_events": self._events(), "perfect": self._perfect(), "review": time.localtime().tm_year,
         }
+
+    def _perfect(self) -> dict:
+        """v3.2.0: games that lost their 100 %."""
+        now = int(self.start)
+        rows = ((1245620, "ELDEN RING", "new", 42, 45, 42, 1), (620, "Portal 2", "gone", 51, 51, 37, 6), (413150, "Stardew Valley", "old", 40, 49, 40, 0),
+                (367520, "Hollow Knight", "new", 57, 63, 63, 30))
+        return {"on": True, "perfect": 146, "open": 3, "good": now - 3600, "busy": False, "error": "", "again": "wait", "wait_days": 14, "games": [
+            {"appid": appid, "name": name, "kind": kind, "before": before, "total": total, "unlocked": got, "at": now - days * 86400,
+             "back": now - 20 * 86400 if got == total else 0, "free": now if appid in self.freed else 0, "muted": appid in self.hushed}
+            for appid, name, kind, before, total, got, days in rows]}
 
     def _ladder_ask(self) -> dict:
         """v3.0.0: a look takes three seconds here, and new hours are possible in two."""
@@ -369,6 +380,14 @@ class FakeBridge:
             self.boom = 0.0
         elif action == "ladder_ask":
             self.asked = time.time()
+        elif action == "perfect_look":
+            pass
+        elif action == "perfect_again":
+            if not body.get("confirm"):
+                return {"ok": False, "error": "confirm required"}
+            self.freed |= {body["appid"]} if body.get("appid") else {g["appid"] for g in self._perfect()["games"] if not g["back"]}
+        elif action == "perfect_mute":
+            (self.hushed.add if body.get("value", True) else self.hushed.discard)(body.get("appid"))
         elif action == "boom_seen":
             self.crashed = False
         elif action in ("playtime_start", "playtime_stop"):
