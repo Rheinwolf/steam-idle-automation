@@ -1870,3 +1870,6 @@ ng_sort_liked	الأفضل تقييمًا أولًا
 ng_sort_name	حسب الاسم
 ng_sort_price	الأرخص أولًا
 ng_me	أنا
+dialect	لهجة
+dialects	اللهجات
+dialects_hint	قليل من المرح على الهامش. لا يقترحها البرنامج من تلقاء نفسه أبدًا.

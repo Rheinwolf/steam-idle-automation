@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "packaging"), str(ROOT / "src")]
 
 import languages  # noqa: E402
-from steam_idle import i18n  # noqa: E402
+from steam_idle import i18n, language_files  # noqa: E402
 
 
 class I18nConsistencyTest(unittest.TestCase):
@@ -25,6 +25,21 @@ class I18nConsistencyTest(unittest.TestCase):
         was called "Price history" for a while, because two tables used the same key)."""
         self.assertGreater(len(i18n.TEXTS["en"]), 7000)
         self.assertEqual(languages.problems(), [])
+
+    def test_dialects(self):
+        """v3.6.9: complete like every language, behind all of them, and never picked by itself."""
+        rows = languages.catalog()
+        dialects = [row for row in rows if row["dialect_of"]]
+        self.assertEqual([row["code"] for row in dialects], languages.dialects())
+        self.assertLessEqual({"bar", "nds", "gsw"}, set(languages.dialects()))
+        self.assertEqual(rows[-len(dialects):], dialects)
+        for code, parent in ((row["code"], row["dialect_of"]) for row in dialects):
+            with self.subTest(code):
+                self.assertIn(parent, languages.codes())
+                self.assertEqual((i18n.language_from_locale(f"{code}_DE"), i18n.Translator(code).language), ("", code))
+                self.assertEqual((language_files.dialect_of(code), i18n.decimal_comma(code)), (parent, i18n.decimal_comma(parent)))
+                own, whole = (languages.flat(languages.load(c)) for c in (code, parent))
+                self.assertLess(sum(own.get(key) == text for key, text in whole.items()), len(whole) // 5, "is this a translation?")
 
     def test_no_texts_in_the_code_any_more(self):
         """v3.6.0: a new i18n_….py goes into the language files with: python packaging/languages.py fold"""

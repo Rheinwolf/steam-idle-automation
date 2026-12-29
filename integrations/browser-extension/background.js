@@ -1,6 +1,7 @@
 // The only part that knows the key and talks to the program (http://127.0.0.1, nowhere else).
 // The browser stops this script whenever it likes, so everything worth keeping is in the storage.
 import { badgeOf, cleanSettings, isNewer, parseCode } from "./lib/core.js";
+import { DIALECTS } from "./lib/dialects.js";
 
 const api = globalThis.browser ?? chrome;
 const VERSION = api.runtime.getManifest().version;
@@ -108,7 +109,7 @@ async function fromPage(message) {
   if (message.type === "games") {
     const settings = await readSettings();
     const list = appids(message.appids);
-    return { ...(list.length ? await ask("games", { appids: list }) : { ok: true, games: {} }), settings };
+    return { ...(list.length ? await ask("games", { appids: list }) : { ok: true, games: {} }), settings, dialect: DIALECTS[settings.dialect] ?? null };
   }
   if (message.type === "price") {
     const [appid] = appids([message.appid]);

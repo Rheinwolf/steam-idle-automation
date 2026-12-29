@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Nuevo – Tres dialectos: bávaro, bajo alemán y alemán de Suiza
+- **Idlear como en los pastos alpinos:** el programa ahora también habla Boarisch, Plattdüütsch, Schwyzerdütsch. También las apps para Android y iPhone, la extensión del navegador y el plugin de Claude, y cada dialecto tiene su propio README.
+- **En su propio rincón:** los encuentras en «Idiomas», en el grupo «Dialectos». El Setup no pregunta por ellos y a nadie se le sugiere ninguno. Los números y las fechas se escriben como en alemán; la wiki y los registros de cambios siguen en alemán.
+- **Con humor, pero no en las advertencias:** todo lo que afecta a tu cuenta, tu dinero o tus partidas guardadas está dicho con la misma claridad que en alemán. Ningún hablante nativo ha revisado aún los textos, así que avísanos si algo suena raro.
+
 ## [3.6.7] – 2026-12-31
 
 ### Nuevo – Una noche de juegos con tus amigos de Steam

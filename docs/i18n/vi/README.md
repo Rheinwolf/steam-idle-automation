@@ -576,6 +576,7 @@ steam-idle serve playtime
 | 3.6.6 | Xúc xắc phông chữ: cứ vài phút, giờ, ngày, tuần hoặc tháng lại một phông khác | ✅ |
 | 3.6.7 | Tối chơi game cùng bạn bè trên Steam | ✅ |
 | 3.6.8 | Cập nhật im lặng giữ lại lối tắt trên màn hình nền, bộ cài đặt thất bại sẽ báo rõ | ✅ |
+| 3.6.9 | Ba phương ngữ: tiếng Bayern, tiếng Hạ Đức và tiếng Đức Thụy Sĩ | ✅ |
 
 ## Dành cho nhà phát triển
 

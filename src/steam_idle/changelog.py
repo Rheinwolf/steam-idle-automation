@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import __version__, cache_store, updater
+from . import __version__, cache_store, language_files, updater
 from .debug_log import dlog_info, dlog_warn
 
 RAW_URL = f"https://raw.githubusercontent.com/{updater.REPO}/v{{version}}/{{path}}"
@@ -156,7 +156,9 @@ def _read_cache(path: Path) -> tuple[str, dict[str, str]]:
 
 
 def _language(settings: object, app_language: str) -> str:
-    return updater.options_from(settings)["update_log_language"] or app_language
+    """A dialect has no change logs of its own (v3.6.9): those of its language."""
+    language = updater.options_from(settings)["update_log_language"] or app_language
+    return language_files.dialect_of(language) or language
 
 
 def keep(settings: object, version: str, app_language: str, cache_dir: Path,

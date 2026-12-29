@@ -10,6 +10,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import FluentIcon as FIF
 
 from . import font_use
+from .common import locale_of
 from .font_dice import BACK_KEY
 from .part_base import Part
 
@@ -39,5 +40,5 @@ class DicePart(Part):
 
     def sync(self) -> None:
         dice = self.win.font_dice
-        when = QLocale(self.t.language).toString(QDateTime.fromSecsSinceEpoch(int(dice.next_time())), QLocale.FormatType.ShortFormat)
+        when = locale_of(self.t.language).toString(QDateTime.fromSecsSinceEpoch(int(dice.next_time())), QLocale.FormatType.ShortFormat)
         self.say(self.now, self.t("fonts_shuffle_state", name=", ".join(dice.names), time=when) if dice.names else "")

@@ -26,7 +26,10 @@ echo y | env -u DISPLAY -u WAYLAND_DISPLAY LC_ALL=de_DE.UTF-8 sh "$run" | tee "$
 grep -q "Neuinstallation ($v)" "$work/first.txt" || fail "German system, but the Setup does not speak German"
 test -x "$app/SteamIdleAutomation"
 # v3.6.0: the language of the system and English, one file each
-languages() { (cd "$app/languages" && echo *.json); }
+# v3.6.9: the dialects are there too, but nobody is asked about them
+dialects="$(grep -l '"dialect_of"' "$app"/languages/*.json | xargs -n1 basename)"
+[ -n "$dialects" ] || fail "no dialect was installed"
+languages() { (cd "$app/languages" && ls *.json | grep -vxF "$dialects" | xargs); }
 [ "$(languages)" = "de.json en.json" ] || fail "German system, but the languages are: $(languages)"
 
 echo "== animated window: updates the program by itself"
@@ -45,6 +48,11 @@ test -f "$data/applications/steam-idle-automation.desktop"
 [ "$(languages)" = "de.json en.json" ] || fail "an update changed the languages: $(languages)"
 sh "$run" --yes --languages fr,zh-TW > /dev/null
 [ "$(languages)" = "en.json fr.json zh-TW.json" ] || fail "chosen fr and zh-TW, there: $(languages)"
+one="$(echo "$dialects" | head -n1)"
+rm "$app/languages/$one"
+sh "$run" --yes > /dev/null
+[ ! -e "$app/languages/$one" ] || fail "an update brought back a dialect that was removed"
+[ "$(grep -l '"dialect_of"' "$app"/languages/*.json | wc -l)" = "$(($(echo "$dialects" | wc -l) - 1))" ] || fail "an update lost a dialect"
 
 echo "== without questions the desktop stays as it is"
 icon="$H/Desktop/steam-idle-automation.desktop"

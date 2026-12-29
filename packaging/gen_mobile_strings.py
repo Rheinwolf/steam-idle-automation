@@ -9,6 +9,7 @@ Output: mobile/ios-native/Localized/<lang>.lproj/*.strings  (Siri, Shortcuts, wi
 Run it after every change to a .tsv file:  python packaging/gen_mobile_strings.py
 English (en.tsv) is the reference: a key missing in another language falls back to English,
 and every translation must use the same placeholders as English (checked here).
+Dialects (dialects.txt, v3.6.9) are only checked: iOS and Android do not know them, so the apps carry nothing but their table.
 """
 from __future__ import annotations
 
@@ -49,6 +50,11 @@ def read(lang: str) -> dict[str, str]:
 
 def placeholders(text: str) -> list[str]:
     return sorted(m.group(0) for m in PLACEHOLDER.finditer(text) if m.group(2) != "%")
+
+
+def dialects() -> set[str]:
+    path = SRC / "dialects.txt"
+    return {line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines() if line} if path.is_file() else set()
 
 
 def apple(tables: dict[str, dict[str, str]]) -> None:
@@ -99,8 +105,10 @@ def main() -> int:
             print(f"note: {lang}: {len(missing)} keys fall back to English: {', '.join(missing[:5])}")
         tables[lang] = {k: v for k, v in table.items() if k in en}
 
-    apple(tables)
-    android(tables)
+    spoken = dialects()
+    system = {lang: table for lang, table in tables.items() if lang not in spoken}
+    apple(system)
+    android(system)
     print(f"{len(langs)} languages, {len(en)} texts -> {APPLE.relative_to(ROOT)}")
     return 1 if problems else 0
 

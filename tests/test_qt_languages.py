@@ -142,20 +142,22 @@ class LanguagesWindowTest(BuiltProgram):
         from steam_idle.i18n import language_files, language_from_locale
         self.page()
         dialects = self.win.settings_page.pages["languages"].parts()["dialects"]
-        self.assertEqual((dialects.codes(), dialects.shown()), ([], False))
-        (self.data / "bar.json").write_text('{"about": {"name": "Boarisch", "english": "Bavarian", "dialect_of": "de", "locales": ["bar"]}, '
+        ours = dialects.codes()                 # v3.6.9: the program brings some along
+        self.assertLessEqual({"bar", "nds", "gsw"}, set(ours))
+        self.assertTrue(all(lf.dialect_of(code) == "de" for code in ours))
+        (self.data / "pfl.json").write_text('{"about": {"name": "Pälzisch", "english": "Palatine", "dialect_of": "de", "locales": ["pfl"]}, '
                                             '"texts": {"a": {"lang_title": "Sprochn"}}}', "utf-8")
         box = self.page()
-        self.assertEqual((dialects.codes(), dialects.shown(), dialects.isHidden()), (["bar"], True, False))
-        self.assertNotIn("bar", box.codes())
-        self.assertEqual((list(LANGUAGE_NAMES)[-1], lf.dialect_of("bar"), lf.dialect_of("de"), lf.dialect_of("xx")), ("bar", "de", "", ""))
-        self.assertNotIn("bar", [code for _prefix, code in language_files.prefixes()])
-        self.assertNotEqual(language_from_locale("bar_DE"), "bar")
+        self.assertEqual((dialects.codes(), dialects.shown(), dialects.isHidden()), (sorted([*ours, "pfl"], key=lambda c: LANGUAGE_NAMES[c].casefold()), True, False))
+        self.assertFalse({*ours, "pfl"} & set(box.codes()))
+        self.assertEqual(("pfl" if "pfl" in LANGUAGE_NAMES else "", lf.dialect_of("pfl"), lf.dialect_of("de"), lf.dialect_of("xx")), ("pfl", "de", "", ""))
+        self.assertFalse({*ours, "pfl"} & {code for _prefix, code in language_files.prefixes()})
+        self.assertNotEqual(language_from_locale("pfl_DE"), "pfl")
         choice = next(f for _s, f in sf.group("languages").items() if getattr(f, "key", "") == "language")
-        self.assertEqual(sf.choice_text(self.win.t, choice.choices[-1][1]), "Dialect: Boarisch")
-        dialects.table.select(lambda code: True)
+        self.assertIn("Dialect: Pälzisch", [sf.choice_text(self.win.t, text) for _value, text in choice.choices])
+        dialects.table.select(lambda code: code == "pfl")
         dialects.remove()
-        self.assertIn("Boarisch is a file of yours", dialects.status.text())
+        self.assertIn("Pälzisch is a file of yours", dialects.status.text())
 
     def test_the_picked_language_says_when_it_is_there(self):
         self.s.language = "fr"

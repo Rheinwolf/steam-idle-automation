@@ -105,6 +105,8 @@ final class AppModel {
     @ObservationIgnored var drafts: [String: String] = [:]
 
     private let store = Store.shared
+    /// v3.6.9: "" = the language of the phone. Every page is built anew with it.
+    var dialect = L10n.dialect { didSet { L10n.dialect = dialect; WidgetDesk.share(store) } }
     /// For Shortcuts and tapped notifications, which arrive from outside the views.
     static weak var running: AppModel?
 

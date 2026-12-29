@@ -1,15 +1,16 @@
 // What the background, the small window and the settings page share. No browser API at the top level, so that
 // it can be tested with Node.
+import { DIALECTS } from "./dialects.js";
 
 export const DEFAULTS = Object.freeze({
   store: true, community: true, lists: true,
   progress: true, achievements: true, button: true, free: true, price: true, priceOwned: false, priceNear: 5,
   market: true, marketSigns: true, marketAmount: "net", marketFrom: 0, inventory: true, cards: true,
-  place: "page", signs: "all", hideDone: false, confirmStop: false, refresh: 15, badge: "running",
+  place: "page", signs: "all", hideDone: false, confirmStop: false, refresh: 15, badge: "running", dialect: "",
 });
 
 const CHOICES = { place: ["page", "right", "left"], signs: ["all", "open", "running"], badge: ["running", "open", "off"],
-                  marketAmount: ["net", "price"] };
+                  marketAmount: ["net", "price"], dialect: ["", ...Object.keys(DIALECTS)] };
 export const REFRESH = { min: 5, max: 600 };
 export const NEAR = { min: 0, max: 100 };
 export const FROM = { min: 0, max: 1000 };

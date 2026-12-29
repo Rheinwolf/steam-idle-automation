@@ -48,9 +48,15 @@ export const WORDS: Record<string, Words> = {
   th: row(`โหลดแล้วและกำลังรัน|ปิดอยู่หรือกำลังอัปเดต – เชื่อมต่อใหม่เอง|ไม่ว่าง กำลังลองใหม่|คลิก "เชื่อมต่อ Claude" ในโปรแกรมหนึ่งครั้ง|คีย์เปลี่ยนแล้ว – คลิก "เชื่อมต่อ Claude" อีกครั้ง|เวลาเล่น|รางวัลความสำเร็จ|Free Packages|{n} ตอนนี้|{n} ใหม่|ตอนนี้ไม่มีอะไรปั่นเวลาอยู่|บรรทัดสถานะของ Steam Idle Automation: แสดง ซ่อน ปรับแต่ง|บันทึกแล้ว|บรรทัดสถานะเหนือช่องพิมพ์ เปลี่ยนได้ด้วย /sia-bar ตามด้วย:|reset = ค่าที่แนะนำ`),
   bn: row(`লোড হয়েছে ও চলছে|বন্ধ বা আপডেট হচ্ছে – নিজে থেকেই আবার যুক্ত হবে|ব্যস্ত, আবার চেষ্টা হচ্ছে|প্রোগ্রামে একবার “Claude যুক্ত করুন” ক্লিক করুন|কী বদলেছে – আবার “Claude যুক্ত করুন” ক্লিক করুন|খেলার সময়|অ্যাচিভমেন্ট|Free Packages|এখন {n}টি|নতুন {n}টি|এখন কিছুই আইডল হচ্ছে না|Steam Idle Automation-এর স্ট্যাটাস লাইন: দেখান, লুকান, বদলান|সংরক্ষিত।|লেখার ঘরের ওপরে স্ট্যাটাস লাইন। বদলাতে /sia-bar লিখে তারপর:|reset = প্রস্তাবিত মান`),
   ur: row(`لوڈ ہو گیا اور چل رہا ہے|بند ہے یا اپ ڈیٹ ہو رہا ہے – خود دوبارہ جڑ جاتا ہے|مصروف، دوبارہ کوشش ہو رہی ہے|پروگرام میں ایک بار ”Claude کو جوڑیں“ پر کلک کریں|کلید بدل گئی – دوبارہ ”Claude کو جوڑیں“ پر کلک کریں|کھیل کا وقت|اچیومنٹس|Free Packages|ابھی {n}|{n} نئے|ابھی کچھ آئیڈل نہیں ہو رہا|Steam Idle Automation کی حالت کی لائن: دکھائیں، چھپائیں، بدلیں|محفوظ ہو گیا۔|ان پٹ کے اوپر حالت کی لائن۔ اسے /sia-bar اور اس کے بعد ان میں سے کچھ لکھ کر بدلیں:|reset = تجویز کردہ قدریں`),
+  bar: row(`gladn und lafft|zua oda im Update – vabindt si vo selba wieda|beschäftigt, neia Vasuach kimmt glei|oamoi im Programm auf „Claude vabindn“ klickn|Schlüssl gändert – no amoi „Claude vabindn“ klickn|Spuizeit|Achievements|Free Packages|{n} grod|{n} nei|grod idlt nix|Statuszeiln vo Steam Idle Automation: zoagn, ausblendn, opassn|Gspeichert.|Statuszeiln üba da Eigab. Ändern mid /sia-bar und dahinta:|reset = empfohlne Werte`),
+  nds: row(`laadt un löppt|to oder in’t Update – verbinnt sik vun sülvst wedder|hett to doon, nieg Versöök kummt|eenmal in’t Programm op „Claude verbinnen“ klicken|Slötel ännert – nochmal „Claude verbinnen“ klicken|Speeltied|Achievements|Free Packages|{n} jüst|{n} nieg|jüst idelt nix|Statusreeg vun Steam Idle Automation: wiesen, utblennen, anpassen|Spiekert.|Statusreeg över de Ingaav. Ännern mit /sia-bar un dorachter:|reset = anraadte Weerten`),
+  gsw: row(`glade und lauft|zue oder im Update – verbindt sich vo sälber wider|beschäftiget, neue Versuech chunnt|eimal im Programm uf „Claude verbinde“ klicke|Schlüssel gänderet – namal „Claude verbinde“ klicke|Spielziit|Achievements|Free Packages|{n} grad|{n} neu|grad idlet nüt|Statusziile vo Steam Idle Automation: zeige, usblände, aapasse|Gspeicheret.|Statusziile über de Iigab. Ändere mit /sia-bar und dehinder:|reset = empfoleni Wärt`),
 }
 
 /** "de-AT" → de, "zh-Hant-HK" → zh-TW, "pt" → pt-BR; unknown → en. */
+/** How a dialect writes its numbers. */
+export const DIALECT_OF: Record<string, string> = { bar: 'de', nds: 'de', gsw: 'de' }
+
 export function languageOf(tag: string | undefined): string {
   const t = (tag ?? '').replace('_', '-')
   if (WORDS[t]) return t

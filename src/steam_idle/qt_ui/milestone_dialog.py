@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import milestones as ms
 from ..milestone_desk import days_text, goal_text, joke, message
 from ..rank_words import Words
-from .common import guard_wheel, mnemonic_safe, plain, tell
+from .common import guard_wheel, locale_of, mnemonic_safe, plain, tell
 from .part_base import Part
 from .tool_dialogs import ToolDialog, show
 
@@ -36,7 +36,7 @@ def date_text(t, at: float) -> str:
     """The day as this language writes it, without the weekday; "" when nobody knows."""
     if at <= 0:
         return ""
-    day, locale = time.localtime(at), QLocale(t.language.replace("-", "_"))
+    day, locale = time.localtime(at), locale_of(t.language)
     form = re.sub(r"\s*[,،]?\s*dddd\s*[,،]?\s*", "", locale.dateFormat(QLocale.FormatType.LongFormat))
     return locale.toString(QDate(day.tm_year, day.tm_mon, day.tm_mday), form)
 

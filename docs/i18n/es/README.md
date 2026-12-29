@@ -564,6 +564,7 @@ steam-idle serve playtime
 | 3.6.6 | El dado de fuentes: otra letra cada pocos minutos, horas, días, semanas o meses | ✅ |
 | 3.6.7 | Una noche de juegos con tus amigos de Steam | ✅ |
 | 3.6.8 | Las actualizaciones silenciosas conservan el acceso directo y un Setup fallido lo dice | ✅ |
+| 3.6.9 | Tres dialectos: bávaro, bajo alemán y alemán de Suiza | ✅ |
 
 ## Comunidad
 

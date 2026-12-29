@@ -1870,3 +1870,6 @@ ng_sort_liked	평가가 좋은 순
 ng_sort_name	이름순
 ng_sort_price	싼 순
 ng_me	나
+dialect	방언
+dialects	방언
+dialects_hint	작은 재미입니다. 프로그램이 먼저 권하는 일은 없습니다.

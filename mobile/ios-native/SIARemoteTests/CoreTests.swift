@@ -279,6 +279,24 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    /// v3.6.9: only who picks a dialect gets one, and what it lacks is said in the language it belongs to.
+    func testDialects() throws {
+        defer { L10n.setUp(preferred: ["en"], dialect: "") }
+        L10n.setUp(preferred: ["bar-DE", "gsw-CH", "nds", "de"], dialect: "")
+        XCTAssertEqual(L10n.language, "de")
+        XCTAssertEqual(L10n.dialects.map(\.code), ["bar", "nds", "gsw"])
+        for d in L10n.dialects {
+            XCTAssertFalse(L10n.languages.contains(d.code))
+            L10n.setUp(preferred: ["fr"], dialect: d.code)
+            XCTAssertEqual(L10n.language, d.code); XCTAssertEqual(L10n.known, "de"); XCTAssertEqual(d.of, "de")
+            XCTAssertNotEqual(t("dialects_hint"), L10n.load("de", bundle: .main)["dialects_hint"])
+            XCTAssertEqual(Voice.spoken(AppPrefs(), phone: "fr-FR"), "de-DE")
+            XCTAssertEqual(Voice.spoken(AppPrefs(), phone: "de-AT"), "de-AT")
+        }
+        L10n.setUp(preferred: ["fr"], dialect: "klingon")
+        XCTAssertEqual(L10n.language, "fr")
+    }
+
     func testStatusParsingIsLenient() {
         let s = Status(["host": "PC", "playtime": ["running": true, "slots": "32", "progress": 0.5],
                         "active": [["appid": 440, "name": "TF2", "hours": 1.5, "unknown": [1]]]])

@@ -21,7 +21,7 @@ from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from . import font_use
 from .ach_table import AchTable
 from .chase_dialog import open_chase
-from .common import add_tabs, in_background, mnemonic_safe, plain
+from .common import add_tabs, in_background, locale_of, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
 
@@ -231,7 +231,7 @@ class RankCard(SimpleCardWidget):
         t = self.t
         self.words, self.on_total = Words(t), on_total
         self.hours = self.words.hours
-        self.locale_ = QLocale(t.language.replace("-", "_"))
+        self.locale_ = locale_of(t.language)
         self.views: Optional[Views] = None
         self.report: Optional[rh.Report] = None     # of the chosen view
         self._read_at = 0.0

@@ -92,8 +92,9 @@ class TextsTest(unittest.TestCase):
     def test_all_languages_written_and_complete(self):
         spoken = {p.stem for p in (ROOT / "mobile" / "shared" / "strings").glob("*.tsv")}     # a new language comes to the program first
         self.assertEqual({lang.replace("_", "-") for lang in browser_l10n.TEXTS}, spoken & set(TEXTS))
-        self.assertEqual({p.name for p in (SOURCE / "_locales").iterdir()}, set(browser_l10n.TEXTS))
-        for lang in browser_l10n.TEXTS:
+        self.assertEqual({p.name for p in (SOURCE / "_locales").iterdir()}, set(browser_l10n.in_browsers()))
+        self.assertEqual((SOURCE / "lib" / "dialects.js").read_bytes().replace(b"\r\n", b"\n"), browser_l10n.dialects())
+        for lang in browser_l10n.in_browsers():
             raw = (SOURCE / "_locales" / lang / "messages.json").read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(raw, browser_l10n.messages(lang), f"{lang}: run python packaging/browser_l10n.py")
             words = {k: v["message"] for k, v in json.loads(raw).items()}
@@ -125,6 +126,7 @@ assert.ok(isNewer("5.1.10", "2.8.1") && isNewer("6.0.0", "5.9.9"));
 for (const [a, b] of [["2.7.8", "2.7.8"], ["2.7.7", "2.7.8"], ["", "2.7.8"], [undefined, "2.7.8"], ["5.2", "2.7.8"]]) assert.ok(!isNewer(a, b), a);
 const status = { active: [{}, {}], playtime: { total: 12345, done: 45 } };
 assert.deepEqual(["running", "open", "off"].map((w) => badgeOf(status, w)), ["2", "12k", ""]);
+assert.deepEqual(["bar", "de", "xx"].map((d) => cleanSettings({ dialect: d }).dialect), ["bar", "", ""]);
 assert.equal(badgeOf(null, "running"), "");
 assert.equal(errorText("key"), "e_key");
 assert.equal(errorText("whatever"), "e_failed");
@@ -136,7 +138,9 @@ class LogicTest(unittest.TestCase):
     def test_core(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "test.mjs"
-            shutil.copy(SOURCE / "lib" / "core.js", Path(folder) / "core.mjs")      # .mjs: every Node knows it is a module
+            for name in ("core", "dialects"):
+                text = (SOURCE / "lib" / f"{name}.js").read_text(encoding="utf-8").replace("./dialects.js", "./dialects.mjs")
+                (Path(folder) / f"{name}.mjs").write_text(text, encoding="utf-8")      # .mjs: every Node knows it is a module
             path.write_text(NODE_TEST, encoding="utf-8")
             done = subprocess.run(["node", str(path)], capture_output=True, text=True, timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)

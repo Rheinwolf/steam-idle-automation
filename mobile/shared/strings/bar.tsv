@@ -1,0 +1,1875 @@
+app_name	SIA: Remote Control
+pcs_title	Deine PCs
+pcs_empty	No koa PC koppelt. Mach am PC Einstellunga → Handy-Fernbedienung auf, schoit's ei und scann den QR-Code.
+add_pc	PC dazuadoa
+pair_title	PC koppln
+pair_scan	QR-Code scannen
+pair_or_manual	…oda vo Hand eigebn
+pair_link	Link vom PC (http://…/?t=…)
+pair_host	Adress (IP oda Nama)
+pair_port	Port
+pair_code	Kopplungscode
+pair_connect	Vabindn
+pair_checking	Prüf…
+pair_tailscale	Is des Handy ned im WLAN vom PC oda steht a VPN im Weg? Mach am PC Einstellunga → Handy-Fernbedienung → „Dahoam und untawegs“ auf und scann den QR-Code dort. Dafia braucht's des Postfach in deim Cloudflare-Konto. Mid Tailscale auf boade Geräte geht aa de 100.x-Adress vom PC.
+err_offline	PC ned zum dareicha. Is er o und im gleichn Netz? Untawegs braucht's des Postfach oda Tailscale.
+err_vpn	Der PC antwort ned, und auf dem Handy is a VPN aktiv. A VPN vasperrt oft den Weg zum PC im eigna WLAN. Des huift: Suach am PC „Dahoam und untawegs“ aus und scann den QR-Code dort, oda erlaub in da VPN-App Vabindunga im lokaln Netz (LAN), oda schoit des VPN zum Koppln kurz aus. Aa a VPN auf'm PC ko schuid sei.
+err_invite	Der QR-Code gilt nimma. Mach am PC an nein.
+err_auth	Foischa Kopplungscode. Bittschön den PC nei koppln.
+err_locked	Z'vui foische Codes. Wart a Minutn und probier's no amoi.
+err_api	Der PC redt a neiane Fernbedienungs-Version. Bittschön aktualisier de App.
+err_server	Der PC antwort: %1$s
+err_link	Des schaugt ned noch am Kopplungs-Link oda ana Adress aus.
+err_scan	Da Scanner geht grod ned. Gib den Link oda den Code vo Hand ei.
+tab_home	Übasicht
+tab_lists	Listn
+tab_log	Protokoll
+tab_settings	Einstellunga
+sec_playtime	Spuizeit
+sec_achievements	Erfolge
+sec_free	Gratis-Pakete
+sec_library	Bibliothek
+state_live	lafft
+state_standby	Standby
+state_idle	gstoppt
+k_active	Laffa
+k_open	Offn
+k_eta	Restzeit
+k_waiting	Wartn
+k_claimed	Ghoit
+k_session	Der Lauf
+progress_done	%1$d %% · %2$d vo %3$d fertig
+ach_progress	%1$d / %2$d freigschoit
+start	Start
+stop	Stopp
+reload_library	Bibliothek nei ladn
+lib_titles	%1$d Titel
+lib_loading	ladt…
+lib_source	Quelle: %1$s
+free_no_session	Da Steam-Login is am PC no ned eigricht.
+free_pause_until	bis %1$s
+active_title	Lafft grod
+nothing_running	Grod lafft nix.
+ach_confirm_title	Erfolge freischoitn?
+ach_confirm_text	Des schoit echte Erfolge in deim Steam-Konto frei. Des ko ma ned rückgängig macha.
+ach_confirm_ok	Freischoitn
+cancel	Obbrecha
+f_all	Olle
+f_running	Laffa grod
+f_open	Offn
+f_done	Fertig
+f_checked	Prüft
+f_skipped	Übasprunga
+f_waiting	Wartn
+f_claimed	Ghoit
+f_cooldown	Obkuin
+search_hint	Nama oda App-ID
+load_more	Mehra ladn
+list_count	%1$d Eiträg
+st_running	lafft
+st_queued	wart
+st_done	fertig
+st_excluded	ausgschlossn
+st_waiting	wart no
+st_claiming	werd ghoit
+st_cooldown	kuit ob
+st_claimed	ghoit
+st_skipped	übasprunga
+hours_of	%1$s / %2$s Std.
+hours	%1$s Std.
+ach_of	%1$d / %2$d Erfolge
+slots	Spui gleichzeitig
+notifications	Benachrichtigunga
+notifications_text	Frogt den PC ungefähr olle 15 Minutn ob und meidt, wenn wos fertig werd oda stoppt.
+forget_pc	Den PC wegdoa
+forget_confirm	%1$s vo dem Handy wegdoa? Du kannst'n jedazeit nei koppln.
+remove	Wegdoa
+offline_banner	Vabindung weg – probier's weida…
+sent	Gschickt
+game_toggle	Des Spui startn oda stoppn
+about	Info
+app_version	App-Version %1$s · Fernbedienungs-API v1
+pc_program	PC-Programm
+app_desktop	Desktop-App
+app_phone	Handy-App
+n_channel	PC-Aktivität
+n_started	%1$s gstart
+n_finished	%1$s fertig – nix mehr zum Doa
+n_stopped	%1$s gstoppt, es is no wos übrig
+n_standby	%1$s wart auf neie Spui
+n_game_finished	%1$s hod sei Zui dareicht
+n_free_claimed	%1$d neie Gratis-Pakete dazuado
+n_free_many	%1$d neie Gratis-Pakete san do 💸
+n_games_many	%1$d Spui ham eana Zui dareicht 🎮
+nt_direct	Direkt vo deim PC in de App, du brauchst koa andere.
+nt_what	Üba wos wuist wos hörn?
+nt_free	Neie Gratis-Pakete
+nt_game	A Spui hod sei Zui dareicht
+nt_done	Ois fertig, nix mehr zum Doa
+nt_stopped	Gstoppt, obwoi no wos übrig is
+nt_standby	Wart auf neie Spui
+nt_started	Irgendwos is gstart worn
+nt_news	Sonstigs vom PC: Steam-Events, Preis, Internet-Ausfäi …
+nt_when_hint	Fia neie Gratis-Pakete und fertige Spui. Bündelt hoaßt: oa Meidung, zum Beispui „29 neie Gratis-Pakete san do 💸“. Gilt fia olle Handys an dem PC; ois andere kimmt sofort.
+nt_other_android	Auf Android brauchst des ned: De App meidt ois selba. ntfy is bloß fia olle, de de Meidunga ohne de App ham woin.
+nt_other_ios	Auf'm iPhone bloß nötig, wenn Meidunga sofort kemma miassn: iOS lasst de App bloß ob und zua nochschaugn.
+nt_when	Wann soi de Meidung kemma?
+nt_way_calm	Bündlt, sobald nix Neis mehr dazuakimmt (empfohln)
+nt_way_every	Bündlt, in festm Obstand
+nt_way_daily	Bündlt, oamoi am Dog
+nt_way_each	Sofort, jede oanzln (vui Meidunga)
+nt_quiet	Nix Neis seit (Minutn)
+nt_max	Aba höchstns wartn (Minutn)
+nt_every	Obstand (Minutn)
+nt_hour	Um wia vui Uhr (0–23)
+err_cert	Des Zertifikat vom PC passt ned zum QR-Code. Bittschön den aktuelln QR-Code am PC nei scannen.
+conn_cert	Der PC zoagt a neis Zertifikat, des des Handy ned prüfn ko. Bittschön den PC nei koppln (PC dazuadoa).
+fp_title	Fingaobdruck vagleicha
+fp_text	Der PC zoagt sein Fingaobdruck unta Einstellunga → Handy-Fernbedienung. Bloß weidamacha, wenn er gnauso ofangt:
+fp_ok	Gleich – vabindn
+enc_on	Verschlüsslt
+enc_off	Ned verschlüsslt (am PC „Verschlüssln“ eischoitn)
+offline_alarm_text	Alarm, wenn der PC offline geht: Er hod vorher gantwort und is dann nimma zum dareicha (Stromausfoi, Obsturz, Neistart durch Windows-Update).
+offline_after	Alarm noch
+minutes_n	%1$d Min.
+n_offline	Seit %1$d Minutn ned zum dareicha – lafft der PC no?
+n_back	Wieda zum dareicha
+n_channel_offline	PC-Offline-Alarm
+settings_title	App-Einstellunga
+start_title	Startbuidschirm
+start_hint	Mid wejcha Seitn de App start.
+start_auto	Automatisch – direkt der PC, wenn bloß oana ozoagt werd
+start_overview	Oiwei de PC-Übasicht
+start_last	Der PC, der zletzt dro war
+start_pc	%1$s direkt aufmacha
+ov_show	PC-Übasicht ozoagn
+ov_hint	Ausgschoit macht de App oiwei direkt dein Haupt-PC auf, und da Pfeil obn links vaschwindt. Deine andern PCs und „PC dazuadoa“ stenga dann im Reita „Einstellunga“.
+main_pc	Haupt-PC
+via_home	Hoamnetz
+via_direct	Direkt
+via_now	Vabundn üba: %1$s
+shown_title	PCs in da Übasicht
+shown_hint	Ausblendte PCs bleibn koppelt und meidn si weida.
+hidden_show	%1$d ausblendte PCs zoagn
+hidden_hide	Wieda ausblendn
+ios_recommended	(empfohln)
+ios_stop_confirm	%1$s wirklich stoppn?
+ios_design	Design
+ios_design_hint	So schaugt de App aus. Nix is vorgebn – de empfohlna Werte san bloß markiert.
+ios_advanced	Erweitert
+ios_look	Darstellung
+ios_look_auto	Automatisch
+ios_look_glass	Liquid Glass
+ios_look_material	Milliglas
+ios_look_solid	Feste Kartn
+ios_look_glass_note	Liquid Glass braucht iOS 26. Des iPhone hod iOS %1$s, drum werd Milliglas hergnumma.
+ios_glass_variant	Glas
+ios_glass_regular	Normal
+ios_glass_clear	Klar
+ios_tint	Glas in da Statusfarb töna
+ios_accent	Akzentfarb
+ios_acc_steam	Steam-Blau
+ios_acc_purple	Lila
+ios_acc_green	Grea
+ios_acc_orange	Orange
+ios_acc_pink	Pink
+ios_acc_teal	Türkis
+ios_background	Hintagrund
+ios_bg_aurora	Animierts Polarliacht
+ios_bg_gradient	Ruhiga Verlauf
+ios_bg_art	Buidl vo am laffadn Spui
+ios_bg_plain	Oafarbig
+ios_scheme	Ausseng
+ios_scheme_dark	Dunkl
+ios_scheme_light	Hell
+ios_scheme_system	Wia des iPhone
+ios_haptics	Vibration beim Tippn
+ios_interactive	Glas reagiert auf Berührung
+ios_morph	Glas-Animationen, de vaschmejzn
+ios_radius	Eckenradius
+ios_spacing	Obstand zwischn de Kartn
+ios_bg_speed	Tempo vo da Hintagrund-Animation
+ios_tab_minimize	Tab-Leistn beim Scrolln kloana macha (iOS 26)
+ios_accessory	Statusleistn üba de Tabs (iOS 26)
+ios_covers	Spuibuidl zoagn
+ios_progress	Fortschrittsozeig
+ios_progress_ring	Ring
+ios_progress_bar	Boikn
+ios_refresh	Auffrischn olle
+ios_seconds_n	%1$d s
+ios_log_lines	Protokollzeiln
+ios_log_size	Schriftgröß im Protokoll
+ios_confirm_stop	Vor'm Stoppn frogn
+ios_reset_design	Design auf de Empfehlung zrucksetzn
+ios_preview	Vorschau
+ios_done	Fertig
+d_store	Store-Seitn
+d_share	Store-Link teiln
+notify_blocked_ios	iOS blockiert de Mitteilunga vo dera App. Bittschön erlaub's in de Einstellunga.
+d_old_pc	Dei PC lafft no mid Version %1$s. Noch am Update siehgst do olle Details.
+d_done_of	%1$d vo %2$d fertig
+d_of_n	vo %1$s
+d_games	Spui
+d_games_n	%1$d Spui
+d_hours	Gesamtstund
+d_tripwire	Stolperdraht
+d_events	Steam-Events
+d_wait_own	Wart: du spuist grod selba
+d_wait_device	Wart: dei Konto spuit auf am andern Gerät
+d_wait_schedule	Wart auf'n Zeitplan
+d_wait_steam	Wart auf Steam
+d_tw_ok	Steam zoit richtig (%1$d Spui prüft)
+d_tw_bad	Steam zoit weniga ois erwart
+d_tw_no_key	Braucht an Steam-Web-API-Key am PC
+d_tw_error	Steam hod bei da letztn Prüfung ned gantwort
+d_tw_wait	De erste Prüfung lafft no
+d_tw_off	Ausgschoit
+d_tw_idle	Prüft, sobald Spui laffa
+d_tw_hint	Der PC vagleicht sei eigne Uhr mid da Spuizeit, de Steam meidt. Laffa de zwoa ausanand, siehgst as do.
+d_ev_items	%1$d vo %2$d Gegnständ gsammlt
+d_ev_none	Grod koa Event
+d_ev_dates	Termine
+d_rate	%1$d Stund Spuizeit pro Stund
+d_schedule	Zeitplan
+d_sched_on	Erlaubt bis
+d_sched_off	Pause bis
+d_stats	Statistik
+d_perfect	Komplett gschafft
+d_started	Ogfangt
+d_ach_avg	Durchschnitt
+d_played_sub	%1$s gspuit, %2$s nia gstart
+d_buckets	Spui noch Spuizeit
+d_buckets_unit	Gspuite Stund
+d_nonstop	Am Stück gspuit
+d_days_n	%1$s Dog
+d_two_weeks	Letzte zwoa Wocha
+d_avg	Durchschnitt pro Spui
+d_value	Wert vo da Bibliothek
+d_regular	Normalpreis
+d_now	Preis heid
+d_lowest	Diafsta Preis
+d_shame	Nia gspuit
+d_per_hour	Preis pro Stund
+d_at_goal	Spui am Preiszui
+d_top	Am meistn gspuit
+d_closest	Kurz vor'm Preiszui
+d_worst	Deierste Stund
+d_more	Mehra zoagn
+d_less	Weniga zoagn
+d_per_day	rund %1$s Stund am Dog
+d_goals	Nächste Ziele
+d_rank_all	Gesamt
+d_rank_paid	Bloß zoite Spui
+d_rank_now	%1$d Spui zoin grod mid
+d_checked	Letzte Prüfung
+d_goal	Zui
+d_left	No
+d_price	Preis
+d_paid	Du host zoit
+d_zero_at	Preiszui dareicht bei
+d_length	Durchspuizeit
+d_beat_main	Hauptgschicht
+d_beat_extra	Gschicht und Extras
+d_beat_full	Ois
+d_own	Dei eigna Wert
+d_proton_native	Lafft nativ
+d_proton_platinum	Platin
+d_proton_gold	Goid
+d_proton_silver	Suiba
+d_proton_bronze	Bronze
+d_proton_borked	Lafft ned
+d_reports	%1$d Berichte vo Spuia
+d_kind_free	Gratis-Spui
+d_kind_app	Programm
+d_kind_family	Aus da Familie
+d_protected	%1$d san vo Steam gschützt, de ko ma ned freischoitn
+d_ach_all	Olle
+d_ach_got	Gschafft
+d_ach_open	Offn
+d_ach_hidden	Vasteckta Erfoig
+d_ach_none	Do gibt's koane Erfolge
+d_tap_reveal	Otippn zum Aufdecka
+ios_app_name	SIA: Remote Control
+ios_not_valve	Koa offiziells Produkt vo Valve. Steam is a Markn vo da Valve Corporation.
+ios_what_title	Wos de App macht
+ios_what_text	Des is de Fernbedienung fia des kostnlose Programm Steam Idle Automation auf deim eigna PC. Des Programm lasst Steam Spuizeit fia deine Spui zoin, ohne dass sie wer spuit, ko Erfolge freischoitn und Gratis-Spui obhoin. De App zoagt, wos's grod duat, und start oda stoppt's.
+ios_terms_text	Steams Regln erlaubn so a Automatik ned. Steam ko dei Konto eischränkn. Du nimmst as auf eigne Gfahr her.
+ios_demo_start	Demo ausprobiern
+ios_demo_hint	Zoagt olle Seitn mid am ausdenktn PC und dafundne Spui. Nix geht an Steam oda an an echtn PC, und oa Sekundn zoit ois oa Minutn.
+ios_demo_banner	Demo · dafundne Datn
+ios_demo_pc	Demo-PC
+ios_demo_done	Daledigt (bloß in da Demo)
+ios_privacy	Datnschutzerklärung
+ios_source	Quellcode auf GitHub
+login_title	Steam-Omeidung übas Handy
+login_plain	Des Omeidn übas Handy geht bloß üba de verschlüsslte Vabindung. Schoit am PC de Verschlüsslung vo da Handy-Fernbedienung ei.
+login_needed	„%1$s“ is bei Steam obgmeidt und Free Packages wart.
+login_none	„%1$s“ is ned bei Steam ogmeidt.
+login_open	In da Steam-App bestätign
+login_again	Steam-App no amoi aufmacha
+login_renew	Steam-Omeidung daneian
+login_starting	Der PC frogt bei Steam noch …
+login_wait	Wart auf dei Bestätigung in da Steam-App …
+login_check	Steam zoagt des Gerät „%1$s“. Bestätig bloß, wennst grod selba do tippt host.
+login_scanned	In da Steam-App aufgmacht. Jetz dort bestätign.
+login_finishing	Bestätigt. Der PC meidt si o …
+login_done	Gschafft, „%1$s“ is wieda bei Steam ogmeidt.
+login_offline	Der PC dareicht Steam grod ned und probiert's weida.
+login_noapp	De Steam-App is ned aufganga. Installier's, meid di dort o und tipp no amoi.
+lv_title	Sperrbuidschirm und Dynamic Island
+lv_on	Live-Aktivität zoagn, solang der PC lafft
+lv_button	Stopp-Knopf
+lv_clock	Laffade Uhr vom nächstn Spui
+lv_hint	Sie start, wennst in de App schaugst, und bleibt bis zu acht Stund. De Uhr zoit vo alloa. De andern Zoin ziagn noch, wenn iOS de App nochschaugn lasst, meistns a paarmoi pro Stund.
+lv_sentence	%1$s steht bei %2$d Prozent, %3$d vo %4$d Spui san fertig.
+lv_left	No ungefähr %1$s.
+lv_nothing	Grod lafft nix.
+lv_stop	Ois stoppn
+lv_old	Stand %1$s
+ios_haptic_strength	Stärkn vo da Vibration
+w_title	Fortschritt
+w_text	Wia weit dei PC is und wejche Spui laffa.
+w_choice	Wos ozoagt werd
+w_covers	Cover zoagn
+w_open_once	Mach de App oamoi auf, dann fuit si des Widget.
+w_no_group	De Kopie vo da App is ohne gmeinsams Fach fia App und Widgets signiert worn, a Widget bleibt drum wahrscheinlich laar. Des is bei Sideloadly mid kostnlosa Apple-ID normal. Mid AltStore oda SideStore installiert soitad des Fach do sei, üba TestFlight is's des oiwei. Live-Aktivität, Siri und Kontrollzentrum genga trotzdem.
+w_group_ok	Widgets san bereit: Hoit a freie Stell auf'm Home-Buidschirm druckt und suach noch dera App.
+in_part	Bereich
+in_on	O
+in_no_pc	No koa PC koppelt. Mach zerst de App auf und koppl oan.
+in_stop_all	Ois stoppn
+in_stop_all_text	Stoppt Spuizeit, Erfolge und Gratis-Pakete am PC.
+in_switch_playtime	Spuizeit o oda aus
+in_switch_free	Gratis-Pakete o oda aus
+in_start	Startn
+in_start_text	Start Spuizeit, Erfolge oda Gratis-Pakete am PC.
+in_start_sum	%1$s startn
+in_stop	Stoppn
+in_stop_text	Stoppt Spuizeit, Erfolge oda Gratis-Pakete am PC.
+in_stop_sum	%1$s stoppn
+in_status	Wia weit is mei PC?
+in_status_text	Sogt, wia vui gschafft is, wos lafft und wia lang's no dauert.
+in_slots	Ozoi vo de gleichzeitign Spui setzn
+in_slots_text	Ändert, wia vui Spui gleichzeitig Spuizeit sammln.
+in_number	Ozoi
+in_game	Spui
+in_open_game	Spui aufmacha
+in_open_game_text	Macht de Seitn vo am Spui in da App auf.
+in_start_playtime	Spuizeit startn
+in_stop_playtime	Spuizeit stoppn
+say_status	Wia weit is %1$s
+say_status2	Status vo %1$s
+say_start	Start de Spuizeit mid %1$s
+say_start2	Start %1$s
+say_stop	Stopp de Spuizeit mid %1$s
+say_stop_all	Stopp ois mid %1$s
+say_stop_all2	Stopp %1$s
+say_game	Mach a Spui in %1$s auf
+# v2.2.6
+ping_title	Ping zum PC
+ping_go	Ping!
+ping_hint	Drucka, wartn, und scho siehgst, wia vui Millisekundn dei PC fia de Antwort braucht.
+ping_wait	Untawegs …
+ping_none	Koa Antwort. Der PC is aus, schlafft oda stellt si dod.
+ping_avg	Durchschnitt aus %1$s
+ping_history	Letzte Messunga
+ping_best	Schnellste
+ping_mean	Durchschnitt
+ping_slowest	Langsamste
+ping_what	Wos werd gmessn?
+ping_what_text	Da ganze Weg: Des Handy ruaft beim PC o, boade einign si auf de Verschlüsslung, des PC-Programm antwort, und de Antwort kimmt zruck. Gnau den Weg nimmt jeda Tippa in dera App. A Ping in am Spui is kloana, wei dort de Leitung scho steht.
+ping_far_text	Grod lafft's üba dei Postfach bei Cloudflare. Der PC hoit dohi dauernd a Leitung offn, da Briaf werd oiso sofort durchgreicht und liegt ned rum. De Zeit geht fia'n Umweg drauf, und a VPN auf Handy oda PC hängt no oan dro.
+ping_options	Optionen
+ping_count	Messunga pro Drucka
+ping_jokes	Lustige Kommentare
+ping_j1	Schnella ois a Augnblinzeln. Hockst du auf'm PC?
+ping_j2	Recht flott. Am PC war offensichtlich langweilig.
+ping_j3	Guad. Ungefähr so lang braucht a Mensch zum Daschrecka.
+ping_j4	Geht scho. Des Signal hod de Panoramastraß gnumma.
+ping_j5	Zaach. Irgendwo vaschnauft grod a Briaftaubn.
+ping_j6	Autsch. De Briaftaubn is gstorm, mia schickan de Erbn.
+cl_title	Wos is nei
+cl_installed	auf dem Handy
+cl_on_pc	auf'm PC
+cl_offline	GitHub is grod ned zum dareicha. Du siehgst, wos des Handy scho hod.
+cl_nothing	In dera Version hod si bloß an da Desktop-App wos gändert.
+cl_others	Aa de Desktop-App zoagn
+cl_tests	Aa de Test-Zeiln zoagn
+cl_search	Änderunga durchsuacha
+cl_new	nei
+cl_preview	Vorschau
+cl_loading	Änderungsprotokoll werd gladn…
+cl_english	A Teil is grod ned in deina Sproch do und steht drum auf Englisch do.
+cl_empty	Nix gfundn.
+# v2.3.3
+ping_up	Handy zum PC
+ping_down	PC zum Handy
+ping_dir	Richtung
+ping_dir_both	Boade
+ping_period	Zeitraum
+ping_day	24 Stund
+ping_week	7 Dog
+ping_everything	Ois
+ping_both	Aa vom PC zum Handy messn
+ping_both_text	Boade Zoin san Hi- und Rückweg. De erste stoppt des Handy. De zwoate stoppt der PC: Er schmeißt am Handy an Boi zua und wart, bis er zruckkimmt. Fia an oanzlna Weg miassatn zwoa Uhrn auf de Millisekundn gleich geh, und des dean's nia.
+ping_kept	Auf'm PC gspeichert: %1$s
+ping_list	Oanzlne Messunga
+ping_empty	In dera Zeit no nix gmessn.
+ping_off	Der PC schreibt grod nix mid. Des is in seine Einstellunga ausgschoit.
+push_title	A andera Weg: de App ntfy
+push_hint	Kimmt aa o, wenn de Handy-App zua is oda du untawegs bist. De kostnlose App ntfy zoagt de Meidunga o. Sie laffa üba dene eanan Server, der's lesn ko und de Internetadress vo dem PC siehgt.
+push_enable	Meidunga aufs Handy schicka
+push_topic	Privata Kanal (ghoam hoitn wia a Passwort)
+push_copy	Kanal kopiern
+push_test	Test schicka
+push_step1	1. De kostnlose App ntfy hoin.
+push_step2	2. Den Kanal kopiern, in ntfy auf + tippn und eifüng.
+push_step3	3. An Test schicka.
+push_get	ntfy hoin
+push_open	Kanal in ntfy aufmacha
+push_copied	Kanal kopiert
+push_plain	Da Kanal is ghoam und werd bloß üba de verschlüsslte Vabindung ozoagt. Schoit am PC de Verschlüsslung ei oda les'n dort ob.
+push_twice	De eigna Benachrichtigunga vo dera App fia den PC san jetz aus, damit nix doppelt kimmt.
+push_own_text	Meidt, wenn wos fertig werd oda stoppt.
+push_own_ios	Meidt, wenn wos fertig werd oda stoppt. iOS entscheidt, wann de App nochschaugn derf, drum ko de Meidung späta kemma. Sofort geht's erst, wenn de App Apples Push-Zuagang hod.
+push_own_on	ntfy is aus. De App meidt si wieda selba.
+push_double	ntfy is aa no o, drum kimmt ois doppelt.
+push_live	Sofort meidn
+push_live_hint	De App hoit a Leitung zum PC offn. Android zoagt dafia a kloane stumme Meidung, de'st in de Systemeinstellunga vo dera App ausblendn kannst. Ohne des schaugt de App bloß ungefähr olle 15 Minutn noch.
+push_live_road	Aa untawegs, üba dei Postfach
+push_live_every	Untawegs ohne offne Leitung nochschaugn olle
+push_live_awake	Prozessor wach hoitn (am sichastn, braucht mehra Akku)
+push_battery	Android kappt de Leitung vielleicht, um Akku zum Sparn, vor oim in da Nocht. Erlaub dera App a Ausnahm, damit Meidunga sofort kemman.
+push_battery_allow	Ausnahm erlaubn
+push_line	Offne Leitung zum PC
+push_line_on	Hört zua: %1$s
+push_line_wait	Ned zum dareicha: %1$s
+term_way	Weg zum PC: %1$s
+term_sealed	Verschlüsslung: %1$s
+term_unsealed	koane
+term_answer	Der PC hod noch %1$s ms gantwort
+term_found	Zeiln auf'm PC: %1$s, lad %2$s
+term_done	Zeiln gladn: %1$s in %2$s s
+term_failed	Ned gladn: %1$s
+term_gone	Beim Ladn obgrissn: %1$s
+term_back	Vabindung wieda do, es geht noch Zeiln %1$s weida
+term_go_on	Weidaladn
+term_live	live
+term_reload	Nei ladn
+term_pause	Nimma midlaffa
+term_resume	Zua neiestn Zeiln
+term_copy	Protokoll kopiern
+term_title	Protokoll ois Terminal
+term_replay	Ladn und durchrauschn
+term_once	Oamoi je Bsuach beim PC
+term_always	Jeds Moi beim Aufmacha
+term_speed	Tempo
+term_slow	Zum Midlesn
+term_normal	Rauschad
+term_fast	Matrix
+term_instant	Sofort, ohne Show
+term_color	Farbn
+term_green	Hacker-Grea
+term_amber	Bernstoa wia 1983
+term_white	Weiß
+term_app	Farb vo da App
+term_wrap	Lange Zeiln umbrecha
+term_all	Olle
+term_all_long	Ois aus da Logdatei
+term_source	Glesn werd
+term_src_file	De ganze Logdatei
+term_src_app	Bloß de Zeiln im Programmfensta
+term_new	Neie Zeiln
+term_now	Live, in Echtzeit
+term_every_s	Olle %1$s Sekundn
+term_by_hand	Bloß wenn i nei lad
+term_file	Logdatei: %1$s MB
+term_important	Der PC schreibt bloß wichtige Zeiln nei
+term_no_file	Der PC schreibt koa Logdatei, des san de Zeiln aus seim Fensta
+term_copied	Zeiln kopiert: %1$s
+# v2.5.0
+back	Zruck
+allow	Erlaubn
+pair_again	De App is vo Grund auf nei baut worn. Bittschön koppl dein PC oamoi nei: Mach am PC Einstellunga → Handy-Fernbedienung auf und scann den QR-Code. Am PC bleibt ois, wia's is.
+upd_title	App-Updates
+upd_auto	Vo selba installiern (empfohln)
+upd_load	Ladn, dann frogn
+upd_tell	Bloß Bscheid song
+upd_off	Aus
+upd_new	Version %1$s is do
+upd_current	De App is aktuell
+upd_checked	Zletzt nochgschaugt: %1$s
+upd_look	Jetz noschaung
+upd_looking	Suach noch ana nein Version …
+upd_get	Ladn und installiern
+upd_loading	Ladt … %1$s
+upd_ready	Gladn und prüft
+upd_install	Jetz installiern
+upd_installing	Installiert … De App geht kurz zua.
+upd_skip	De Version übaspringa
+upd_allow	Damit si de App selba aktualisiern ko, erlaub iara oamoi, Apps zum Installiern.
+upd_silent	Danoch frogt Android nimma.
+upd_asks	De Android-Version frogt trotzdem vor jedm Update.
+upd_tap	Version %1$s is gladn. Tipp drauf zum Installiern.
+upd_done	De App hod si auf Version %1$s aktualisiert.
+upd_every	Nochschaugn olle
+upd_wifi	Bloß im WLAN ladn
+upd_when	Vo selba installiern
+upd_unused	Sobald'st de App ned hernimmst
+upd_night	In da Nocht vo 2 bis 5 Uhr
+upd_charging	Bloß beim Ladn vom Akku installiern
+upd_tell_after	Noch am Update Bescheid sogn
+upd_err_net	GitHub is grod ned zum dareicha.
+upd_err_file	De gladne Datei is ned echt oda kaputt. Sie is glöscht worn.
+upd_err_space	Fia des Update is ned gnua Speicha frei.
+upd_err_install	Android hod des Update ned installiert. %1$s
+upd_iphone	A iPhone lasst ned zua, dass si a App vom Computer selba aktualisiert. Lad de Datei am Computer und installier's wia beim erstn Moi, zum Beispui mid Sideloadly. Deine koppeltn PCs bleibn.
+upd_file	Datei hoin
+upd_tell_new	Neie App-Versionen meidn
+back_btn	Downgrade auf v%1$s …
+back_head	Wirklich vo v%1$s auf v%2$s zruck?
+back_looking	Suach v%1$s auf GitHub …
+back_next	Weida
+back_updates	Automatische Updates noch am Downgrade
+back_updates_stay	Aus, aba üba neie Versionen Bescheid sogn
+back_updates_quiet	Aus, und aa ned noch neie Versionen suacha
+back_updates_keep	So lassn, wia's san (hoit vielleicht sofort wieda de neieste Version)
+back_data	De oide Version kennt neiane Einstellunga vielleicht ned. Sie ko manche übageh, wos Foischs ozoagn oda ned richtig startn.
+back_swap	De App ladt v%1$s und ersetzt si damid selba. Deine koppeltn PCs, Einstellunga und Nochrichtn bleibn. Dabei geht de App zua.
+back_note	Vorher schreibt si de App deine Einstellunga auf. Gehst zu v%1$s oda neiana zruck, ergänzt sie ois, wos de oide Version vagessn hod.
+back_gone	Android lasst v%1$s ned üba de App installiern, des geht erst ob v%2$s. De App muaß vorher deinstalliert wern. Des löscht OLLE iare Datn auf dem Handy: koppelte PCs, Einstellunga und Nochrichtn.
+back_again	Danoch koppelst jedn PC nei mid seim QR-Code. Am PC selba ändert si nix: Spui, Spuizeitn und Einstellunga dort bleibn.
+back_climb	v%1$s aktualisiert si wieda selba, sobald'st iara erlaubst, Apps zum Installiern. Wuist dort bleibn, stell in iara „App-Updates“ auf „Aus“.
+back_missing	Auf GitHub gibt's koa fertige Android-Datei vo v%1$s.
+back_ready	v%1$s: no drei Schritt
+back_step_file	De prüfte Datei %1$s liegt im Ordna „Downloads“ vo dem Handy. Sie bleibt dort, wenn de App weg is.
+back_step_web	Dei Browser ladt de Datei %1$s. Wart, bis sie vollständig do is.
+back_step_remove	Deinstallier de App mid'm Knopf untn. Les vorher Schritt 3, wei de Seitn zam mid da App vaschwindt.
+back_step_open	Mach de Dateien-App vo deim Handy auf, geh zu „Downloads“, tipp auf de Datei und erlaub de Installation. Koppl danoch deine PCs nei.
+back_remove	App deinstalliern
+back_retry	No amoi probiern
+back_done	De App is zruck auf Version %1$s.
+notify_blocked	Android blockiert de Mitteilunga vo dera App. Bittschön erlaub's in de Einstellunga vom Handy.
+live_update	Fortschritt live
+live_update_hint	Zoagt in da Statusleistn und auf'm Sperrbuidschirm, wia weit der PC is, solang Spui laffa. Aus: Es bleibt bloß de kloane stumme Meidung vo „Sofort meidn“.
+wallpaper	Farbn vom Hintagrundbuidl
+scheme_system	Wia des Handy
+d_rank_known	Zoit fia Steam
+d_rank_learning	%1$d Spui, de Steam no kennalernt, zoin do ned mid.
+name_title	Nama vo dem Gerät
+name_auto	Automatisch: Nama aus de Einstellunga, sonst des Modell
+name_model	Oiwei des Modell
+name_own	Eigna Nama
+name_maker	Hersteller vor'm Modell ozoagn
+name_maker_off	Ändert grod nix, wei ned des Modell ozoagt werd.
+name_hint	So steht des Gerät in da Listn am PC. A Nama, der am PC vagebn worn is, geht vor.
+name_sys	Nama aus de Einstellunga
+name_none	no unbekannt
+name_why	Apple varat Apps statt'm echtn Nama bloß „iPhone“. De App Kurzbefehle derf'n aba lesn und weidagebn. Damit er vo selba aktuell bleibt, leg in Kurzbefehle a Automation o: App, de App do, Wird geöffnet, Sofort ausführen, dann den Kurzbefehl.
+name_step1	Nein Kurzbefehl olegn (Knopf untn).
+name_step2	Aktion „Gerätedetails abrufen“ dazuadoa und „Gerätename“ aussuacha.
+name_step3	Drunta „Nama vo dem Gerät übanehma“ aus dera App dazuadoa und den Gerätenama in des Feld setzn.
+name_step4	Oamoi auf Obspuin tippn. Fertig.
+name_open	Kurzbefehle aufmacha
+name_forget	Den Nama vagessn
+in_name	Nama vo dem Gerät übanehma
+in_name_text	Übanimmt den Nama vo dem Gerät aus da Aktion davor, damit am PC ned bloß „iPhone“ steht.
+in_name_is	Nama
+in_name_sum	Des Gerät %1$s nenna
+rv_button	Johresrückblick
+rv_title	Personalaktn %s
+rv_year	Johr:
+rv_file	PERSONALAKTN
+rv_name	Nama
+rv_name_value	Dei PC
+rv_dept	Abteilung
+rv_dept_value	Nochtschicht
+rv_since	Aktnkundig seit
+rv_hours_big	%s Stund
+rv_hours_sub	Spuizeit gsammlt, olle Spui zam
+rv_clock_sub	in %s wirklich vaganganen Stund
+rv_note_none	Fia des Johr san koane Läuf aufzeichnet.
+rv_note_since	De Stund zoin ob'm %s. Davor hod de App nix aufzeichnet, drum kimmt aa nix dazua.
+rv_note_log	De äitastn Läuf kemman aus'm Protokoll.
+rv_tab_card	Stechkartn
+rv_tab_shift	Schichtn
+rv_tab_duty	Eisätz
+rv_tab_medal	Ehrunga
+rv_tab_letter	Zeignis
+rv_card_less	wenig
+rv_card_more	vui
+rv_card_none	koa Aufzeichnung
+rv_best_day	Fleißigsta Dog
+rv_day_hours	%1$s Stund am %2$s
+rv_days_worked	Dog im Dienst
+rv_shift_hint	Gsammlte Stund noch Uhrzeit
+rv_most	Meiste Spui gleichzeitig
+rv_factor	Stund pro echte Stund
+rv_longest	Längste Schicht ohne Pause
+rv_games	Spui im Eisatz
+rv_game_n	Spui %s
+rv_unlocked	Achievements freigschoit
+rv_unlock_games	In Spui
+rv_unlock_day	Besta Dog
+rv_unlock_value	%1$s am %2$s
+rv_unlock_read	Datn vo Steam, glesn fia %1$s vo %2$s Spui.
+rv_free	Gratis-Pakete obghoit
+rv_letter_title	Arbatszeignis
+rv_l_start	Dei PC war vom %1$s bis zum %2$s in unsana Abteilung Nochtschicht ogstellt.
+rv_l_hours	In dera Zeit hod er %1$s Stund gleist, obwoi bloß %2$s Stund vaganga san. Wia er des macht, hamma liaba ned gfrogt.
+rv_l_most	Er hod bis zu %s Spui gleichzeitig betreut und koa oanzigs davo gspuit.
+rv_l_long	Sei längste Schicht ohne Pause hod %s Stund dauert. Da Betriebsrat woaß Bescheid.
+rv_l_unlocked	In da Aktn stenga %s Achievements. Wer's vadeant hod, des is ned unsa Abteilung.
+rv_l_free	Nebnbei hod er %s Gratis-Pakete mid hoam gnumma. Zoit hod er nia, beschwert hod si neamad.
+rv_l_end	Er hod oiwei zu unsana voistn Zfriednheit garbat und war dabei recht stad, vom Lüfta obgseng.
+rv_sign	De Gschäftsleitung (hod derweil gschlaffa)
+rv_stamp	VALÄNGERT
+rv_tab_replay	Steam Replay
+rv_rp_from	Zoit ob
+rv_rp_hours	Stund vo olle Spui
+rv_rp_games	Spui
+rv_rp_ach	Achievements
+rv_rp_streak	Dog am Stück
+rv_rp_sessions	Moi gstart
+rv_rp_new	Neie Spui
+rv_rp_months	Stund pro Monat, vo Steam zoit
+rv_rp_top	Am meistn gspuit, vo Steam zoit
+rv_rp_note	Steam zoit vom 1. Januar bis zum 14. Dezemba auf olle deine Geräte, ohne Offline-Zeit und private Spui. De App zoit bloß, wos sie auf dem PC gstart hod. Drum san de Zoin ned gleich.
+rv_rp_loading	Steam werd gfrogt …
+rv_rp_signin	Steam zoagt dein Replay bloß dia selba. Meid di auf da Seitn „Free Packages“ bei Steam o und mach de Aktn danoch nei auf. Da Knopf untn macht den Replay auf da Seitn vo Steam auf.
+rv_rp_none	Steam liefert fia des Johr koan Replay. Entweda gibt's koan, oda Steam zoagt'n da App ned. Da Knopf untn macht de Seitn vo Steam auf.
+rv_rp_network	Steam is grod ned zum dareicha. Bittschön probier's späta no amoi.
+rv_rp_changed	Steam hod anders gantwort, ois de App's kennt. Da Knopf untn macht de Seitn vo Steam auf.
+rv_rp_open	Steam Replay aufmacha
+tw_missing	Bei Steam fehln %s
+tw_count_app	In da App
+tw_count_steam	Bei Steam
+tw_offset	Vasatz
+tw_since	Steam zoit nimma seit
+tw_why	Wahrscheinliche Ursach
+tw_why_outage	Des Internet war vo %1$s bis %2$s weg. Des Spui is weidaglaffa, dareicht Steam seitdem aba wahrscheinlich nimma.
+tw_why_one	Steam zoit de andern Spui, bloß des ned. Wahrscheinlich hod's de Vabindung zu Steam valorn.
+tw_why_all	Steam zoit grod koans vo de laffadn Spui. Entweda is Steam recht spät dro, oda Steam am PC hod koa Vabindung.
+tw_why_ahead	Steam hod mehra, ois de App zoagt. Es feid nix, de Bibliothek muaß bloß nei gladn wern.
+tw_what	Wos huift
+tw_help_auto	De App beendt des Spui, start's nei und hoit de fehlade Zeit noch. Des macht sie vo selba.
+tw_help_you	Des Spui oamoi beendn und nei startn. Da Knopf macht des und hoit de fehlade Zeit noch.
+tw_help_ended	Des Spui is scho beendt. De App ko's no amoi gnau so lang laffa lassn, wia Zeit feid.
+tw_help_tried	%1$s× repariert. Jetz wart de App auf Steams nächste Meidung, des ko bis zu %2$s dauern.
+tw_help_gave_up	%s Vasuach ham ned ghoifa. Steam am PC ganz beendn, nei startn und's dann do no amoi probiern.
+tw_fix	Spui nei startn
+tw_fix_ended	Zeit nochhoin
+tw_fix_all	Olle repariern
+tw_never	Des Spui nia prüfn
+tw_auto	Vo selba repariern
+tw_fixed	Zletzt repariert
+tw_fixed_restart	nei gstart
+tw_fixed_time	hoit %s noch
+tw_fixed_ok	Steam zoit wieda
+tw_fixed_wait	wart auf Steam
+tw_unknown	Ned zum Prüfn, Steam nennt koa Zoi: %s
+tw_wait_hint	Steam meidt vaspät und in Schüb. Drum kimmt a Alarm erst noch %s ohne neie Minutn.
+tw_check	Jetz prüfn
+vo_title	Sprochbefehl
+vo_say	Sog, wos der PC doa soi
+vo_examples	Zum Beispui
+vo_ex_start	Start %1$s
+vo_ex_stop	Stopp %1$s
+vo_ex_all	Stopp ois
+vo_ex_part	Start de Spuizeit
+vo_ex_slots	12 Spui gleichzeitig
+vo_ex_open	Zoag ma %1$s
+vo_ex_status	Wia lang no?
+vo_speak	Redn
+vo_again	No amoi redn
+vo_type	Oda eitippn
+vo_heard	Ghört
+vo_listening	I hör zua …
+vo_slots	Spui gleichzeitig: %1$s
+vo_open	%1$s ozoagn
+vo_unknown	Des hob i ned vastandn.
+vo_else	Oda host gmoant
+vo_running	Lafft scho.
+vo_idle	Lafft grod ned.
+vo_excluded	Des Spui is ausgschlossn. Es start erst, wennst as am PC wieda erlaubst.
+vo_go	Ausführn
+vo_in	Start in %1$s s
+vo_none	Des Handy hod koa Sprocherkennung. Du kannst den Befehl eitippn.
+vo_nothing	I hob nix ghört. Probier's no amoi.
+vo_denied	De App derf des Mikrofon oda de Sprocherkennung ned hernehma. Boads kannst in de iPhone-Einstellunga erlaubn, oda du tippst den Befehl ei.
+vo_button	Mikrofon-Knopf in da Übasicht
+vo_ask	Bevor a Befehl lafft
+vo_ask_always	Oiwei frogn
+vo_ask_soon	3 Sekundn wartn, dann ausführn
+vo_ask_unsure	Bloß frogn, wenn's unsicha is
+vo_ask_hint	Beim Freischoitn vo Erfolge werd oiwei gfrogt, wei ma des ned rückgängig macha ko.
+vo_auto	Beim Aufmacha sofort zuahörn
+vo_lang	Sproch, de'st redst
+vo_lang_app	Wia de App
+vo_local	Wenn's geht auf'm Handy dakenna
+vo_local_hint	Dann bleibt dei Stimm auf'm Handy. Es vasteht vielleicht a bissl weniga, und de Sproch muaß dort gladn sei.
+vo_privacy	Zuahörn duat de Sprocherkennung vo deim Handy. De App hod koan Zuagriff auf des Mikrofon: Sie kriagt bloß den Text und schickt'n an dein PC.
+vo_privacy_ios	Apples Sprocherkennung macht aus deina Stimm Text, auf'm iPhone oda bei Apple. De App bhoit koa Aufnahm und schickt bloß den Text an dein PC.
+vo_mic	De App hört zua, während'st an Befehl fia dein PC sogst. Sie bhoit koa Aufnahm.
+vo_speech	Dei gsprochna Befehl werd zu Text, damit'n dei PC vasteht.
+in_voice	Sprochbefehl
+in_voice_text	Sog oda tipp, wos der PC doa soi, zum Beispui „Start Portal 2“. Vor'm Ausführn werd gfrogt.
+in_voice_say	Befehl
+in_voice_ask	Wos soi der PC doa?
+in_voice_no	„%1$s“ hob i ned vastandn.
+say_voice	Befehl fia %1$s
+pcset_title	Olle PC-Einstellunga
+pcset_sub	De Einstellunga vom PC-Programm vo do aus ändern
+pcset_search	Einstellunga durchsuacha
+pcset_none	Koa Einstellung gfundn.
+pcset_only_pc	Bloß am PC zum Ändern
+pcset_only_admin	Bloß Admin-Handys derfan des ändern
+pcset_look	Des Handy derf do bloß lesn. Seine Rechte legt der PC oda a Admin-Handy fest.
+pcset_hidden	Seitn bloß fia Admin-Handys: %1$s
+pcset_rest	Tabelln, Omeidunga und Knöpf vo dera Seitn gibt's no bloß am PC.
+pcset_long	Z'lang fias Handy, bittschön am PC ändern
+pcset_set	Hintalegt
+pcset_unset	Laar
+pcset_default	Empfohln: %1$s
+pcset_back	Empfehlung nehma
+pcset_more	Erweitert
+pcset_old	Dafia braucht der PC Version 2.9.8 oda neiana.
+pcset_range	Vo %1$s bis %2$s
+pcset_save	Speichan
+pcset_open	No ned gspeichert: %1$s
+pcset_open_hint	Bis zum Speichan ändert si am PC nix.
+pcset_drop	Vawerfn
+pcset_sure	Ändern
+pcset_many	Es gibt no mehra. Dua a Wort in da Suach dazua.
+play_plan	Wos wia lang laffa soi
+play_plan_sub	Wejche Spui, wia vui Stund und in wejcha Reihnfoig
+buy_title	Fehlende Kartn kaffa
+buy_hint	Rechnt aus, wia vui vo jeda Kartn dir bis zum gwähltn Abzeichn-Level no fein, und macht Steams Seitn mid de richtign Stückzoin auf. An Knopf durt druckst selba; des Programm kafft nia wos.
+buy_load	Meine Abzeichn eilesn
+buy_prices	Preis ausrechna
+buy_cart	Bei Steam in Korb
+buy_next	Nächste Seitn aufmacha (%1$s vo %2$s)
+buy_col_need	Zum Kaffa
+buy_col_cost	Ungefähr
+buy_col_owned	Host
+buy_sum	Passende Sets: %1$s. Vorschlag: %2$s Sets, %3$s Kartn, ungefähr %4$s.
+buy_picked	Ausgsuacht: %1$s Sets, %2$s Kartn, ungefähr %3$s.
+buy_never	No ned eiglesn. Des Programm schaugt si zerst deine Abzeichn o und frogt bloß durt noch Preis, wo'st wuist.
+buy_reading	Les Kartn und Preis: %1$s vo %2$s …
+buy_none	Koa Set passt zu de Einstellunga.
+buy_nothing	De fehlenden Kartn vo de Sets vakafft grod neamad.
+buy_confirm	Steams Seitn mid %1$s Kartn aus %2$s Sets fia ungefähr %3$s aufmacha?
+buy_yes	Bei Steam aufmacha
+buy_pages	Des passt ned auf oa Seitn. Es wern %s Seitn, oane noch da andern.
+buy_note	Prüf bei Steam de Preis und druck durt an Knopf. Steam legt Kaufaufträg o und braucht gnua Guthabn im Steam-Konto. Kaffte Kartn kannst a Woch lang ned vakaffa oda tauschn. No offne Kaufaufträg san do ned mitzoit.
+buy_opened	Steam is im Browser offn. Ob du kaffst, entscheidst du.
+buy_state_new	Preis unbekannt
+buy_state_ready	fertig
+buy_state_short	ned im Ogebot: %s
+buy_state_opened	aufgmacht am %s
+buy_gone	ned im Ogebot
+buy_library	Bittschön zerst dei Bibliothek ladn: Ohne de woaß ma d'Stund vo deine Spui ned.
+buy_err_login	De Steam Community siehgt dein Login ned. Meid di im Gratis-Pakete-Tab nei o.
+buy_err_limit	Steam sogt: z'vui Ofrong. Bittschön späta no amoi probiern.
+buy_err_offline	Koa Vabindung zu Steam.
+buy_err_refused	Steam hod obglehnt:
+buy_err_unknown	Steam hod koa brauchbare Antwort gebn.
+buy_waiting	Steam sogt: z'vui Ofrong. I wart %s Min., dann geht's weida.
+buy_loading	Frog Steam …
+buy_level	Stufn
+buy_foil	Glanzkartn
+fc_title	Mid Freind vagleicha
+fc_view_friends	Freind
+fc_view_games	Spui fia Spui
+fc_load	Nei eilesn
+fc_col_total	Gesamtstund
+fc_col_recent	Letzte 2 Wocha
+fc_col_games	Spui
+fc_col_shared	Gemeinsam
+fc_col_ahead	Vaglicha mid dir
+fc_col_best	Meiste Stund
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	vasteckt de Stund
+fc_line_place	Du bist auf Platz %1$s vo %2$s.
+fc_line_above	%1$s liegt %2$s vor dir.
+fc_line_below	%1$s liegt %2$s hinta dir.
+fc_line_two	Gemeinsame Spui: %1$s. Mehra Stund host du in %2$s, %3$s in %4$s.
+fc_reading	Les %1$s vo %2$s …
+fc_done	Freind mid Stund: %1$s. Ohne: %2$s.
+fc_never	No nix glesn. „Nei eilesn“ start's.
+fc_err_key	Dafia braucht's dein Steam-Web-API-Schlüssl (Einstellunga → Konto).
+fc_err_closed	Steam gibt dei Freindeslistn ned her. Is sie öffentlich und da Web-API-Schlüssl richtig?
+fc_why_private	%1$s zoagt Spui und Stund ned olle. Ändern ko des bloß %1$s selba, in de Privatsphäre-Einstellunga vo Steam.
+fc_why_no_hours	%s zoagt de Spui, vasteckt aba de Stund.
+fc_by_total	olle Stund
+fc_by_recent	de letztn zwoa Wocha
+fc_played	Bloß Spui, de boade gspuit ham
+fc_search	Noch Nama suacha
+fc_show_ahead	Du host mehra
+fc_show_behind	Da andere hod mehra
+fc_phone_note	Da PC liest des bei Steam, und Steam zoagt's olle. Des Handy zoagt's bloß o und speichat nix davo.
+fa_title	Achievements vagleicha
+fa_col_unlocked	Freigschoit
+fa_col_perfect	100-%%-Spui
+fa_col_average	Schnitt
+fa_col_started	Ogfangt
+fa_col_best	Besta Freind do
+fa_col_rare	Wejtweit
+fa_by_unlocked	freigschoite Achievements
+fa_by_perfect	Spui mid 100 %%
+fa_by_average	durchschnittlicha Fortschritt
+fa_started	Bloß Spui, de boade ogfangt ham
+fa_line_above	Direkt üba dir: %1$s (+%2$s).
+fa_line_below	Direkt unta dir: %1$s (−%2$s).
+fa_line_two	Gemeinsame Spui: %1$s. Mehra Achievements host du in %2$s, %3$s in %4$s.
+fa_done	Freind mid Achievements: %1$s. Ohne: %2$s.
+fa_why_private	%1$s zoagt Achievements ned olle. Ändern ko des bloß %1$s selba, in de Privatsphäre-Einstellunga vo Steam.
+fa_yes	jo
+fa_loading	Les de Achievements …
+fa_no_achievements	Des Spui hod koane Achievements.
+fa_line_game	Vo %1$s Achievements host du %2$s und %3$s hod %4$s. Boade ham %5$s.
+fa_mine_closed	Deine eigna zoagt Steam ned: Is dei Profil fia Spui offn?
+fa_has_all	olle Achievements
+fa_has_theirs	hod bloß dei Freind
+fa_has_mine	host bloß du
+fa_has_both	ham boade
+fa_has_nobody	hod koana
+fc_state_new	no ned glesn
+fc_state_error	ned zum Lesn
+fc_err_limit	Steam sogt: z'vui Ofrong. Bittschön späta no amoi probiern.
+fc_err_offline	Koa Vabindung zu Steam.
+fc_err_unknown	Steam hod koa brauchbare Antwort gebn.
+fc_loading	Lad de Freindeslistn …
+fc_checked	Zletzt nochgschaugt: %s
+fc_profile	Steam-Profil aufmacha
+fc_again	Nei lesn
+fa_secret	(vastecktes Achievement)
+fleet_role_read	Bloß lesn
+fleet_role_control	Steuan
+fleet_role_admin	Admin
+fleet_roles	Bloß lesn: siehgt ois, ändert nix. Steuan: start und stoppt Sachan auf dem PC. Admin: derf zuasätzlich de andern Handys vawoitn.
+fleet_shared	Browser oda äitane App (gmeinsama Code)
+fleet_seen	Zletzt gseng %1$s · %2$s
+fleet_never	No ned gseng
+fleet_rename	Umbenenna
+fleet_name	Nama vo dem Handy
+fleet_remove	Obmeidn
+fleet_remove_ask	%1$s obmeidn? Es is sofort draußn, aa untawegs. De andern Handys bleibn. Da Kopplungscode werd nei, Browser und äitane Apps brauchan oiso den nein.
+fleet_shared_ask	Den gmeinsama Code daneian? Browser und äitane Apps brauchan dann den nein. Handys mid eignm Schlüssl bleibn.
+fleet_removed	%1$s is obgmeidt.
+fleet_admin_ask	%1$s zum Admin macha? Es derf dann andere Handys obmeidn und eanane Rechte ändern.
+fleet_way_home	WLAN (dahoam)
+fleet_way_other	a anders Netz
+fleet_add_left	Gültig bis %1$s. So vui Handys lasst er no eina: %2$s.
+fleet_add_used	Des Handy is koppelt. Der QR-Code lasst neamad mehr nei.
+fleet_add_end	QR-Code ungültig macha
+fleet_out_title	Des Handy is obgmeidt worn
+fleet_out_text	%1$s lasst des Handy nimma eina. Hi is nix: Koppl's nei, wannst mogst, oda dua den PC do weg.
+fleet_title	Handys vawoitn
+fleet_mine	Rechte vo dem Handy
+fleet_me	des Handy
+fleet_add	No a Handy koppln
+fleet_add_hint	Des Handy macht an QR-Code, der no oans eina lasst, vo überoi üba dei Cloudflare-Postfach. Am PC muaß neamad hocka. Zum Admin machst des neie Handy, wenn's nötig is, danoch untn in da Listn.
+fleet_add_scan	Am andern Handy: de App aufmacha, auf „PC dazuadoa“ tippn und den QR-Code scannen. Liegt's ned nebn dir, schick eam den Link, der dort eigfügt werd. Gib'n bloß Leit, dene'st vatraust, wei er lasst a Handy eina.
+fleet_add_role	Rechte vom nein Handy
+fleet_add_minutes	Gültig fia (Minutn)
+fleet_add_count	So vui Handys lasst er eina
+fleet_add_go	QR-Code macha
+fleet_add_send	Link schicka
+d_places	Nächste Plätz
+d_place_up	▲ %1$s seit %2$s
+d_place_down	▼ %1$s seit %2$s
+d_place_same	gleich bliebn seit %1$s
+d_place_estimated	Gschätzt aus deim Platz, deine Stund und de Spuia an da Spitzn. Sobald'st an Dog lang kraxlt bist, zoit dei echts Tempo.
+d_place_measured	Ausgrechnet aus deim echtn Aufstieg seit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder am %1$s: kennt %2$s vo dir.
+d_ladder_ask	Steam Ladder nei obfrogn
+d_ladder_fresh	Neie Stund liest Steam Ladder erst ob %1$s wieda ei.
+d_ladder_wait	Obfrong geht wieda ob %1$s.
+d_ladder_asking	Steam Ladder werd gfrogt …
+d_ladder_limit	Grenz: %1$s vo %2$s Ofrong in da letztn Stund.
+d_ladder_key	Steam Ladder nimmt den Schlüssl ned o.
+d_ladder_unknown	Steam Ladder kennt des Profil ned. Mach's oamoi auf steamladder.com auf.
+d_ladder_throttled	Steam Ladder bitt um a Pause. De App probiert's späta no amoi.
+d_ladder_network	Steam Ladder is grod ned zum dareicha.
+boom_name	Selbstzerstörungsmodus
+boom_warning	OBACHT! Der Modus start dei GANZE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
+boom_warning_real	OBACHT! Der Modus start OLLE INSTALLIERTN SPUI IN ECHT, OLLE GLEICHZEITIG!! (Bei dir: %1$s Spui)
+boom_warning_both	OBACHT! Der Modus start dei GANZE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps, davo %2$s IN ECHT)
+boom_real_note	Echte Spui genga mid Fensta, Grafik und Ton auf. Beim Stoppn wern's zuagmacht, wenn's sei muaß mid Gwoit: Ned gspeicherta Fortschritt is weg.
+boom_safe_title	Puh, Massl ghobt!
+boom_safe_text	Du kannst den Modus ned aus da Fern startn. Dei PC lebt weida.
+boom_safe_how	Wer's wirklich wui, muaß's am PC erlaubn: Einstellunga → Spuizeit → Selbstzerstörungsmodus.
+boom_safe_ok	Lebn lassn
+boom_text	Des is koa Simulator. Dei Spuizeit werd womöglich gspeichert, aba da PC ko eifriern oda mid am Bluescreen obstürzn. Speicha ois und mach olle andern Programme zua, BEVOR du startst.
+boom_unproven	Bekannt is, dass Steam 32 Spui gleichzeitig zoit. Ob's mehra zoit, is ned bewiesn. Ausgschlossne, ausglehnte und no zruckgebbare Spui bleibn draußn.
+boom_ram	So vui Arbatsspeicha braucht's: ungefähr %1$s GB. Grod frei: %2$s vo %3$s GB.
+boom_wait	„Startn“ werd in %1$s freigebn. Nutz de Zeit und speicha ois.
+boom_open	„Startn“ is freigebn. Is wirklich ois gspeichert?
+boom_go	Ois startn
+boom_stop	Selbstzerstörung beendn
+boom_live	%1$s vo %2$s laffa, %3$s gscheitert, %4$s GB Arbatsspeicha frei
+boom_clearing	Vorbereitung: Laffade Spui hern auf, Einstellunga wern gsichert …
+boom_stopping	De Selbstzerstörung hert auf. Olle Spui genga zua …
+boom_crash_pc	Beim letztn Moi hod's da PC ned übalebt.
+boom_crash_app	Beim letztn Moi hod's des Programm ned übalebt.
+boom_crash_facts	Start %1$s, durchghoitn %2$s, bis zu %3$s vo %4$s Spui san glaffa, zletzt freia Arbatsspeicha: %5$s, zletzt gstart: %6$s.
+boom_seen	Vastandn
+cards_open	Sammlkartn
+cards_start	Farmen startn
+cards_stop	Farmen stoppn
+cards_title	Olle offna Sammlkartn hoin
+cards_loading	Les dei Abzeichn-Seitn …
+cards_stopping	Kartn-Farmen werd gstoppt …
+cards_hint	Arbat olle Spui ob, bei dene no Sammlkartn offn san, macht jeds mid seina letztn Kartn zua und start des nächste. Solang mehrare Spui laffa, ruckt Steam kaam Kartn raus, drum kimmt oans noch'm andern dro.
+cards_hold_note	Spuizeit und Achievements pausiern, solang Kartn gsammlt wern, und laffa danoch vo selba weida.
+cards_state_warm	lafft si warm, no %1$s
+cards_state_next	nächste Kartn in ungefähr %1$s
+cards_state_soon	nächste Kartn jedn Moment
+cards_state_wait	wart
+cards_sum	Spui: %1$s · Kartn offn: %2$s
+cards_sum_time	ois fertig in ungefähr %1$s
+cards_sum_now	in dem Lauf okemma: %1$s
+cards_sum_paused	pausiert
+cards_came	Okemmane Kartn
+cards_came_none	No is koa Kartn okemma.
+cards_none	Koane Sammlkartn offn.
+cards_paused	Pausiert, solang Sammlkartn ghoit wern
+cards_login	Da PC is no ned bei Steam im Web ogmeidt. Des geht unta Gratis-Pakete.
+cards_col_drops	Drops übrig
+pty_title	%1$s gschafft!
+pty_joke_0	Da PC hod garbat. Den Ruhm kriagst du.
+pty_joke_1	De Stromrechnung is dazua ned gfrogt worn.
+pty_joke_2	Irgendwo beantragt grod a Grafikkartn Urlaub.
+pty_line	%1$s dareicht am %2$s
+pty_line_old	%1$s dareicht
+pty_show	Buidl zoagn
+pty_window	Dareichte Ziele
+pty_hint	Jeds Zui werd genau oamoi gfeiat. Des Buidl bleibt auf dem Gerät, bis'd as speichast oda teilst.
+pty_share	Buidl teiln
+pty_none	No koa Zui dareicht. De erste Feier kimmt erst no.
+pty_pic_total	Gesamtspuizeit auf Steam
+pty_pic_days	%1$s am Stück
+pty_pic_games	%1$s Spui gspuit
+pty_form_wide	broad
+pty_form_square	quadratisch
+pty_form_story	hochkant
+pty_day	1 Dog
+pty_days	%1$s Dog
+d_chase	Aufhoirechna
+d_chase_pace	Meine Stund am Dog
+d_chase_still	Wenn er aufhert
+d_chase_same	Wenn er so weidamacht
+d_chase_nonstop	Wenn er 24/7 lafft
+d_chase_passed	scho übahoit
+d_chase_keeps	nia, da Obstand bleibt
+d_chase_grows	nia, da Obstand wachst
+d_chase_unknown	Tempo unbekannt
+d_cost	Stromkostn
+d_cost_today	Heid
+d_cost_week	Letzte 7 Dog
+d_cost_month	Den Monat
+d_cost_year	Des Johr
+d_cost_all	Ois Aufgschriebne
+d_cost_estimate	Gschätzt mid %1$s W und %2$s pro kWh.
+d_cost_typical	Des san typische Werte, ned deine. Trog deine eigna in de Einstellunga ei.
+d_cost_since	Aufzeichnt seit %1$s.
+d_cost_none	No koa Laufzeit aufgschriebn.
+d_cost_around	Dog und Nocht waarn des ungefähr %1$s in 30 Dog.
+d_cost_thousand	1.000 Spuistund kostn ungefähr %1$s.
+d_cost_extra	Solang der PC sowieso o waar, zoin bloß %1$s W.
+wg_title	Widget fia'n Startbuidschirm
+wg_hint	Zoagt auf'm Startbuidschirm, wos dei PC grod macht, ohne dass'd de App aufmachst. Du kannst dort aa a freie Stell druckt hoitn, auf Widgets tippn und noch SIA Remote suacha.
+wg_add	Widget dazuadoa
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Ois auf oan Blick
+wg_main	Haupt-PC
+wg_button	Knopf zum Startn und Stoppn
+wg_button_ach	Erfolge ko des Widget bloß stoppn. Gstart wern's in da App, wei de vorher nochfrogt.
+wg_clear	Durchsichtigkeit
+wg_size	Schriftgröß
+wg_games	Höchstns so vui Spui
+wg_order	Reihnfoig vo de Spui
+wg_order_soon	Fast fertige zerst
+wg_order_far	Wenig Fortschritt zerst
+wg_order_pc	Wia am PC
+wg_value	Zoi nebn jedm Spui
+wg_value_share	Prozent
+wg_value_hours	Stund und Zui
+wg_value_left	Stund übrig
+wg_fill	Cover fuin si mid'm Fortschritt
+wg_name	Nama vom PC
+wg_time	Uhrzeit vo de Zoin
+wg_refresh	Knopf zum Auffrischn
+wg_now	Jetz auffrischn
+wg_tap	Otippn macht auf
+wg_tap_page	De passade Seitn
+wg_tap_home	De Startseitn
+wg_every	Neie Zoin hoin
+wg_every_hint	Android vaschiabt des manchmoi a bissl, um Akku zum Sparn. San Sofort-Meidunga o, hoitn aa de des Widget aktuell.
+wg_never	Bloß beim Otippn
+wg_spare	Pause bei schwachm Akku
+wg_off	PC ned zum dareicha
+wg_as_of	Stand: %1$s
+wg_loading	Werd gladn …
+wi_closed	Koa Zuagriff auf de Datn vo da App. Otippn zoagt den Grund.
+wi_like_app	Wia de App
+wi_spare	Pause im Stromsparmodus
+wi_how	Hoit a freie Stell auf'm Home-Buidschirm druckt, tipp auf Bearbeiten, dann auf Widget hinzufügen, und suach noch SIA Remote. Späta des Widget druckt hoitn und „Widget bearbeiten“ wähln: Jeds Widget hod eigne Einstellunga.
+wi_buttons	De Knöpf genga, ohne dass'd de App aufmachst. Erfolge ko des Widget bloß stoppn. Gstart wern's in da App, wei de vorher nochfrogt.
+wi_every_hint	Des Widget frogt dein PC selba, olle 30 Minutn oda wia'st as eistellst. Den gnaun Moment bestimmt iOS. Is de App offn, gibt sie iare Zoin weida.
+wi_ready	Bereit
+wi_unsure	Bleibt vielleicht laar
+ch_title	Messenger
+ch_hint	Vom PC ans Handy schreibn und zruck, oanzln oda ois Gruppn. Braucht koa Mensch. Is trotzdem do.
+ch_empty	No neamad do. Koppl a Handy und mach durt oamoi an Messenger auf.
+ch_no_msgs	No nix do. Sog wos Historischs.
+ch_input	Nachricht
+ch_send	Schicka
+ch_secret	Streng ghoam
+ch_covered	Streng ghoam. Odippn zum Lesn.
+ch_burn	Selbstzerstörung
+ch_burn_0	Nia
+ch_burn_10	10 Sekundn
+ch_burn_60	1 Minutn
+ch_burn_3600	1 Stund
+ch_burn_86400	1 Dog
+ch_day_7	7 Dog
+ch_day_14	14 Dog
+ch_day_30	30 Dog
+ch_day_90	90 Dog
+ch_day_365	1 Johr
+ch_waiting	Wart
+ch_sent	Gschickt
+ch_failed	Ned zuagstellt
+ch_read	Glesn
+ch_group_new	Neie Gruppn
+ch_group_name	Nama vo da Gruppn
+ch_group_edit	Gruppn bearbatn
+ch_group_left	Du bist nimma in dera Gruppn.
+ch_group_owner	Ändern ko de Gruppn bloß des Gerät, des's oglegt hod, oda oans, des de gleichn Einstellunga mid eam teilt.
+ch_delete_chat	Chat löschn
+ch_delete_chat_ask	Den Chat auf dem Gerät löschn? De andern bhoitn eanan. A Gruppn valasst damit.
+ch_delete_msg	Nachricht löschn
+ch_delete_msg_ask	De Nachricht löschn? A eigne vaschwindt aa bei de andern.
+ch_copy	Kopiern
+ch_you	Du
+ch_gone	Des Gerät is nimma koppelt. Lesn geht no.
+ch_no_rights	Da PC lasst des Handy ned schreibn.
+ch_number	Sicherheitsnumma
+ch_number_hint	Vagleich de Ziffern auf boade Geräte. San's gleich, hockt neamad dazwischn.
+ch_number_same	De Nummern san gleich
+ch_unchecked	Verschlüsslt, Numma no ned vaglicha
+ch_checked	Verschlüsslt und vagleicha
+ch_key_new	%1$s zoagt an nein Schlüssl. Noch ana Neiinstallation is des normal, sonst vadächtig. Bis'd zuastimmst, geht nix naus.
+ch_key_accept	Nein Schlüssl onehma
+ch_safe	Wos gschützt is
+ch_safe_1	Jede Nachricht werd auf'm Gerät vom Obsenda vasieglt und geht bloß beim Empfänga wieda auf (HPKE mid X25519 und AES-256, untaschriebn mid Ed25519). Mitlesn ko weda Cloudflare no, zwischn zwoa Handys, da PC in da Mittn.
+ch_safe_2	Da PC siehgt, wer wem wann schreibt und ungefähr wia vui. Cloudflare siehgt bloß, dass wos vorbeikimmt.
+ch_safe_3	De Briafschlüssl wern regelmäßig dasetzt und weggschmissn. Wos heid wer mitschneidt, geht noch a paar Wocha nimma auf, aa ned mid am gstohlna Gerät.
+ch_safe_4	Ned gschützt: a entsperrts oda vaseichts Gerät, Screenshots, Leit, de dir üba d'Schuita schaung. Bis'd de Sicherheitsnumma vagleichst, gilt da erste Schlüssl auf Vatraun. Künftige Quantncomputa kanntn mitgschniddne Briaf aufmacha.
+ch_safe_5	Koa externa Fachmo hod den Messenger prüft. Fia echte Atomcodes bittschön weida des rote Telefon hernehma.
+ch_off_pc	Da Messenger is am PC ausgschoit.
+ch_missing	Da PC bietet an Messenger ned o. Er braucht Version 2.5.8 oda neia, a verschlüsslte Vabindung und den eigschoitn Messenger in de Einstellunga.
+ch_note_one	Neie Nachricht
+ch_note_from	Neie Nachricht vo %1$s
+ch_note_many	Neie Nachrichtn: %1$s
+ch_wipe	Olle Nachrichtn vernichtn
+ch_wipe_ask	Olle Nachrichtn auf dem Gerät löschn? Es gibt koa Zruck, aa ned fia Spion.
+ch_earlier	Friahane Nachrichtn
+chat_note	Meidung bei neie Nachrichtn
+chat_note_off	Koane
+chat_note_some	Bloß dass oane do is
+chat_note_name	Wer schreibt
+chat_note_full	Aa den Text
+chat_receipts	De andern zoagn, wos i glesn hob
+chat_secret	Neie Nachrichtn vadecka (streng ghoam)
+chat_burn	Neie Nachrichtn zerstörn si noch'm Lesn
+chat_key_days	Neia Briafschlüssl noch
+chat_keep_days	Nachrichtn auf dem Gerät löschn noch
+ch_sync	Gleiche Einstellunga auf olle Geräte
+ch_sync_hint	Änderst du do a Einstellung, ändert sa si aa auf de andern: im Messenger und bei oim, wos'd untn aussuachst. Design, Farbn, Omeidunga und Ordna bleibn oiwei bei jedm Gerät. Zwischn deim PC und seine Handys is des ab Werk o (empfohln), jeds andere Gerät frogt di oamoi. Am Ofang geitn de Einstellunga vo dem Gerät, auf dem du des eischoitst. Braucht übaroi Version 2.9.7.
+ch_sync_ask	„%1$s“ mecht auf olle Geräte de gleichn Einstellunga. Mid dem Gerät mitmacha? De Einstellunga do kenna si dabei ändern, des Design ned.
+ch_sync_new	Des Handy hod jetz de gleichn Einstellunga wia dei PC. Design und Farbn bleibn do, wia's san.
+ch_sync_ok	Passt, so lassn
+ch_sync_undo	Zruck, ned mitmacha
+chat_sync_pick	Aussuacha, wos teilt werd
+chat_sync_pick_sub	Und sehng, wejche Geräte mitmachan
+ch_sync_yes	Mitmacha
+ch_sync_no	Na, dangschee
+ch_sync_in	Macht mid
+ch_sync_wait	Wart durt auf dei Ja
+ch_sync_out	Macht ned mid
+ch_sync_invite	Frong
+chat_sync_what	Aus'm Messenger teilt
+chat_sync_more	Aus de übrign Einstellunga teilt
+ch_sync_more	Nebn dem Messenger kenna jetz aa de übrign Einstellunga übaroi gleich sei, zum Beispui de fia'n Änderungsverlauf und de Updates. Teilt's scho a anders Gerät, geitn do dem seine Einstellunga.
+ch_sync_more_yes	Übrige Einstellunga dazuanehma
+ch_sync_need	Des lafft üba'n Messenger. Mach an PC auf, bei dem da Messenger eigschoit is.
+ch_sync_groups	Gruppn vo jedm Gerät aus ändern
+ch_sync_sent	De Änderung geht an „%1$s“, wo de Gruppn oglegt worn is, und gilt, sobald's durt okemma is.
+ch_safe_6	Bei gleiche Einstellunga auf olle Geräte song si de beteiligtn Geräte eanane Einstellunga, vasieglt wia jede Nachricht. Ohne a Ja auf'm Gerät selba macht koans mid. Wer mitmacht, ko aba aa fia de andern wos ändern, zum Beispui, wann oide Nachrichtn glöscht wern.
+ch_day_1	1 Dog
+ch_shut	Da Schlüsslbund gibt den Schlüssl zu deine Chats grod ned raus. Entsperr des iPhone und mach de App no amoi auf. Valorn is nix.
+chat_shots	Koane Screenshots vo Chats
+chat_shade	Chats in da App-Übasicht vadecka
+net_ask	Android frogt noch, bevor a App Geräte in deim Heimnetz dareicha derf. Ohne de Erlaubnis findt de App dein PC dahoam ned.
+net_state_offline	Seit %s koa Internet. De Spui laffa weida.
+net_good	Da PC war offline, aba ois guad
+net_good_sub	De Spui ham ned amoi wos gmerkt.
+net_partly	Da PC war offline, und Steam hod wos vapasst
+net_partly_sub	Steam hod blinzlt. De App ned.
+net_unsure	Da PC war offline, und Steam sogt nix dazua
+net_unsure_sub	Ned ois hod si nochprüfn lassn.
+net_off_for	%s offline
+net_li_games	Spui san weidaglaffa: %s
+net_li_time_ok	Spuizeit is bei Steam okemma
+net_li_time_wait	Spuizeit, de Steam no ned gmeidt hod, Spui: %s
+net_li_time_missing	Spuizeit, de ned okemma is, Minutn: %s
+net_li_time_unsure	Spuizeit ned zum Nochprüfn, Spui: %s
+net_li_time_short	Z'kurz, um de Spuizeit nochzummessn
+net_li_time_nokey	Spuizeit ned prüft: koa Steam-Web-API-Schlüssl
+net_li_ach_ok	Achievements okemma: %s
+net_li_ach_wait	Achievements no untawegs: %s
+net_li_ach_missing	Achievements ned okemma: %s
+net_li_ach_unsure	Achievements ned zum Nochprüfn: %s
+net_li_catch_up	Wos feid, hoit de App noch
+net_li_free	Free Packages hod gwart und macht weida
+net_close	Passt scho
+net_checking	Da PC war offline. Vagleich mid Steam lafft …
+net_title	Internet-Ausfoi
+net_group	Internet und IP-Adressn
+net_read	Ois glesn markiern
+net_hist	Bisherige Ausfäi
+net_hist_none	No koa Ausfoi aufgschriebn.
+net_hist_count	Ausfäi
+net_hist_total	Zam offline
+net_hist_long	Längsta Ausfoi
+net_hist_off	Da PC schreibt grod nix auf. Da Schoita steht im PC-Programm in de Einstellunga unta Cache.
+net_hist_all	Olle zoagn
+net_res_good	ois okemma
+net_res_partly	irgendwos hod gfeid
+net_res_unsure	ned zum Nochprüfn
+net_res_checking	werd no vaglicha
+net_ip_title	IP-Adressn
+net_ip_pc	PC
+net_ip_phone	Des Handy
+net_ip_wifi	WLAN
+net_ip_lan	Netzwerkkabl
+net_ip_home	Hoamnetz
+net_ip_mobile	Mobuifunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Andera Adapta
+net_ip_public	Im Internet
+net_ip_hint	„Im Internet“ is de Adress, de Webseitn seng. Mid am VPN ghört's dem VPN-Server und ned dem eigna Oschluss. De andern Adressn geitn bloß im eigna Netz. Otippn kopiert a Adress.
+net_ip_none	ned gfundn
+net_ip_copied	Adress kopiert
+net_ip_ask	Adress im Internet rausfindn (frogt Cloudflare)
+net_ip_share	Adressn vo dem Handy am PC zoagn
+net_old_pc	Dafia braucht's des PC-Programm v2.8.5 oda neia.
+pf_title	Valorne 100 %%
+pf_hint	A Entwickla schiabt Achievements noch, und a längst fertigs Spui foit stad und hoamlich unta 100 %%. Des Programm merkt si deine perfektn Spui, vagleicht's mid Steam und sogt dir Bescheid. Mid am Web-API-Key werd Steam direkt gfrogt; ohne Key wern bloß de Dateien vom Steam-Client auf dem PC glesn, dann foit manche Änderung erst spät auf.
+pf_sum	Mid 100 %%: %1$s, valorn: %2$s
+pf_none	Koa Spui hod seine 100 %% valorn. De Entwickla benehma si.
+pf_never	No ned nochgschaugt. Beim erstn Moi merkt si des Programm bloß, wos heid 100 %% hod; ois danoch werd gmeidt.
+pf_look	Jetz nochschaugn
+pf_looking	Frog Steam noch deine perfektn Spui …
+pf_net	Steam hod ned gantwort. Späta no amoi.
+pf_hidden	Steam zoagt gar koane freigschoitn Achievements. Is des Profil privat? Es is nix gändert worn.
+pf_unlock	Wieda freischoitn
+pf_ask	An den Erfolge-Modus übagebn: %1$s. Er schoit de fehladn Achievements wirklich bei Steam frei, sofort, wenn er lafft, sonst beim nächstn Start.
+pf_what_new	Neie Achievements
+pf_what_gone	Zruckgsetzt
+pf_what_old	Scho vorher offn
+pf_state_back	Wieda 100 %% seit %1$s
+pf_state_free	Beim Erfoig-Modus
+pf_state_wait	Wart bis %1$s
+pf_state_hand	Wart auf di
+pf_checked	Zletzt nochgschaugt: %1$s
+pf_mute	Zu dem Spui nix mehr meidn
+pf_unmute	Des Spui wieda meidn
+pf_muted	stumm
+hide_title	Ausblendte Spui
+hide_btn	Spui ausblendn
+hide_back	Wieda eiblendn
+hide_back_all	Olle wieda eiblendn
+hide_none	Koa Spui is ausblendt.
+hide_count	Ausblendt: %1$d
+hide_hint	De Spui fehln in de Listn. Sie laffa und zoin trotzdem weida, solang in de PC-Einstellunga nix anders steht.
+nw_title	Neiigkeitn vo deine Spui
+nw_game	Neiigkeitn zu dem Spui
+nw_look	Jetz nochschaugn
+nw_read_all	Ois ois glesn markiern
+nw_unread	Bloß Ungelesns
+nw_stars	Bloß Spui mid Stern
+nw_all	Ois
+nw_patch	Patchnotes
+nw_news	Neiigkeitn
+nw_press	Press
+nw_web	Auf Steam aufmacha
+nw_star	Dem Spui an Stern gebn
+nw_unstar	Stern wegnehma
+nw_mark_read	Ois glesn markiern
+nw_mark_unread	Ois ungelesn markiern
+nw_sum	Beiträg: %1$s, ungelesn: %2$s
+nw_progress	Bis jetz gfrogte Spui: %1$s vo %2$s
+nw_reading	Frog Steam: %1$s vo %2$s …
+nw_empty	Do is no nix. A große Bibliothek braucht oan bis zwoa Dog, bis jeds Spui oamoi dro war. „Jetz nochschaugn“ fangt mid de Spui o, de'st spuist.
+nw_none	Steam hod koane Neiigkeitn zu dem Spui.
+nw_loading	Lad den Text …
+nw_no_text	Zu dem Beitrag gibt's do koan Text. De Seitn auf Steam zoagt'n.
+nw_cut	Da Beitrag is länga. Da Rest steht auf Steam.
+nw_err_net	Steam is ned zum dareicha, neia Vasuach kimmt
+nw_err_busy	Steam gibt grod koa Auskunft, des Programm wart a Zeitl
+nw_err_changed	Steam antwort anders ois gmoant
+sp_sale	Inventar vakaffa
+sp_state	%1$s vo %2$s eigstellt
+sp_next	nächsts in %1$s
+sp_rest	macht Pause, weida in %1$s
+sp_full	wart auf di: %1$s Ogebote in da Steam-App bestätign, weida geht's unta %2$s
+sp_held	pausiert
+sp_left	no ungefähr %1$s
+sp_hold	Pause macha
+sp_go_on	Weida
+sp_every	oans olle %1$s s
+sp_title	Tempo
+iv_title	Fia Freind unsichtbar
+iv_show	Jetz zoagn
+iv_hide	Wieda vasteckn
+iv_unsure	(Steam bestätigt's ned.)
+iv_st_idle	Bereit: Dei Status wechslt, sobald wos idlt.
+iv_st_busy	Dei Status werd grod gändert …
+iv_st_hidden	Vor deine Freind vasteckt. Steam-Status: %1$s.
+iv_st_back	Der oide kimmt in %1$s s zruck.
+iv_st_skip	Du werst zoagt, bis da Lauf vorbei is. Beim nächstn werst wieda vasteckt.
+iv_why_unknown	Steam varat dein jetzign Status ned, oiso is nix vasteckt worn: Neamad kannt'n zruckhoin. Suach fia danoch an festn Status aus.
+iv_why_refused	Steam hod den Status ned übanumma. Deine Freind seng de Spui vielleicht.
+iv_why_open	Steam war ned zum dareicha, um dein Status z'ändern. Deine Freind seng de Spui vielleicht.
+iv_why_stuck	Dei Steam-Status hod si ned zruckstelln lassn. Wähl in da Freindeslistn bittschön selba %1$s.
+iv_s_invisible	Unsichtbar
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Obwesend
+iv_s_busy	Beschäftigt
+pay_title	Zoite Preis
+pay_hint	Liest dei eigne Kaufhistorie bei Steam, damit da Preis pro Stund mid dem rechnet, wos'd wirklich zoit host. Dafia braucht's den Web-Login (sessionid und steamLoginSecure). Des Programm liest bloß: Es kafft nix, gibt nix zruck, und de Listn bleibt auf dem PC.
+pay_never	De Kaufhistorie is no ned eiglesn worn.
+pay_look	Kaufhistorie eilesn
+pay_looking	Kaufhistorie werd glesn …
+pay_sum	%1$s ausgebn · Preis bekannt bei %2$s Spui
+pay_refunded	%1$s zruckzoit
+pay_per_hour	%1$s je gspuite Stund
+pay_unknown	%1$s Nama koam Spui zuagordnet
+pay_err_login	Steam kennt den Web-Login ned. Bittschön in de Einstellunga nei omeidn (sessionid und steamLoginSecure).
+pay_err_page	Steams Seitn schaugt anders aus ois erwart. De bis jetz glesna Kaif bleibn erhoitn.
+pay_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.
+pay_err_other	Da Web-Login ghört zu am andern Steam-Konto ois de Bibliothek.
+pay_refundable	Rückgab meglich
+pay_state_until	Ruckgab bis %1$s
+pay_state_back	Zruckkriagt
+pay_state_unknown	Spui ned gfundn
+pay_state_none	Koa Spui vo mia
+pay_state_extra	Extra zu %1$s
+pay_kind_gift	Gschenk fia wen
+pay_kind_ingame	Im Spui kafft
+pay_checked	Zletzt nochgschaugt: %1$s
+pay_phone	Wos'd kafft host und wos's kost hod, geht dann vo dem PC an de Handys, bloß üba de verschlüsslte Leitung. Zahlungsdatn wern weda glesn no gschickt.
+cw_title	Kartnwächta
+cw_next	Nächsta Blick: %1$s
+cw_soon	Da erste Blick kimmt in a paar Minutn.
+cw_none_new	Seit'm letztn Blick koane nein Sammlkartn.
+cw_why_play	Start, sobald Spuizeit und Achievements fertig san.
+cw_why_schedule	Wart auf'n Zeitplan.
+cw_why_refund	Wart: De Spui ko ma no zruckgebn.
+cw_why_few	Wart, bis %1$s Kartn offn san.
+cw_why_stopped	Vo Hand gstoppt: De Spui ham a Ruah, bis neie Kartn dazuakemman oda du selba startst.
+cw_checked	Zletzt nochgschaugt: %1$s
+cw_off	Aus. Eischoitn kannst'n in de Einstellunga vom PC, unta Sammlkartn.
+wp_sum	%1$s Spui, %2$s im Ogebot, %3$s passn
+wp_until	bis %1$s
+wp_today	Heid: %1$s
+wp_low_ever	Diafstpreis vo olle Zeitn: %1$s
+wp_low_seen	Diafstpreis, gseng seit %1$s: %2$s
+wp_col_low	Diafstpreis
+wp_set	Wunschpreis
+wp_most	Höchstns
+wp_cut	Ob dem Rabatt in %%
+wp_at_low	Beim Diafstpreis
+wp_mute	Zu dem Spui nia wos meidn
+wp_own_hint	Oans davo reicht, 0 hoaßt: zoit ned. A Spui mid eignm Wunsch foigt nimma de Regln fia olle Spui.
+wp_clear	Wunsch wegdoa
+wp_silent	stumm
+wp_show_all	Olle
+wp_show_sale	Im Ogebot
+wp_show_fits	Passt
+wp_show_own	Mid Wunsch
+wp_title	Wunschlistn und Ogebots-Alarm
+wp_look	Jetz prüfn
+wp_looking	lad Wunschlistn und Preis …
+wp_err_net	Wunschlistn hod ned gladn wern kenna (Netzwerk?).
+wp_err_empty	Wunschlistn is laar oda privat – in Steam › Profil › Privatsphäre öffentlich stelln oda an Web-API-Key eitrogn.
+wp_err_noid	Koa SteamID64 gfundn – bittschön in de Einstellunga eitrogn.
+wp_checked	Zletzt nochgschaugt: %1$s
+wp_phone	De Listn kimmt vo deim PC, oiwei üba de verschlüsslte Leitung. Des Handy speichert nix davo. Kafft werd nia wos.
+sv_title	Spuiständ
+sv_off	Automatischs Sichern is aus. Eischoitn kannst as in de Einstellunga vom PC.
+sv_show_all	Olle
+sv_show_auto	Automatisch
+sv_show_hand	Vo Hand
+sv_count	Sicherunga: %1$s, davo automatisch: %2$s
+sv_files	Dateien: %1$s
+sv_none	Es gibt no koane Sicherunga.
+sv_one	Des Spui jetz sichern
+sv_now	Wos si gändert hod, jetz sichern
+sv_running	Spuiständ wern gsichert …
+sv_waits	Wart drauf, dass'd wos spuist.
+sv_cannot	Auf dem System varat Steam ned, wejchs Spui lafft. Gsichert werd do bloß üba den Knopf.
+sv_result	Gsichert: %1$s (%2$s), gleich bliebn: %3$s
+sv_problems	Probleme: %1$s
+sv_tag_auto	Automatisch
+sv_tag_manual	Sicherung
+sv_tag_before	Vor'm Zruckspuin
+sv_err_nosteam	Steam-Ordna ned gfundn.
+sv_playing	Grod lafft a Spui. Gsichert werd, wennst aufhörst.
+sv_err_failed	De Sicherunga ham ned glesn oda gschriebn wern kenna. Warum, steht im Protokoll am PC.
+sv_phone	Vom PC kemman bloß Nama, Datn und Größn, oiwei üba de verschlüsslte Leitung, nia a Datei. Zruckspuin kannst a Sicherung bloß am PC selba.
+sl_title	Steam-Level
+sl_goal	Zui
+sl_goal_next	Des nächste Level
+sl_goal_ten	Da nächste volle Zehna (neie Vitrine)
+sl_goal_own	A eigns Level
+sl_own	Mei Zui: Level
+sl_look	Jetz bei Steam nochschaugn
+sl_prices	Billigane Sets suacha
+sl_reading	Frog Steam noch deim Level …
+sl_now	Level %1$s · %2$s XP
+sl_left	No %1$s XP bis Level %2$s
+sl_pace	+%1$s XP in %2$s Dog
+sl_when	in dem Tempo Level %1$s am %2$s
+sl_gives	Level %1$s hoaßt: %2$s Plätz mehra in da Freindeslistn ois mid Level 0, Vitrinen: %3$s, Booster-Packs %4$s %% öfta.
+sl_from	%1$s Obzeichn: %2$s XP aus Kartn, %3$s XP aus Glanzkartn, %4$s XP aus oim andern
+sl_rare	Dei seltnsts Obzeichn: %1$s, des ham bloß %2$s Leit
+sl_need	Fia Level %1$s fehlade Obzeichn-Stufn: %2$s
+sl_reached	Level %1$s is dareicht.
+sl_plan	In da Listn: %1$s, davo %2$s ganz ohne Kauf. Kostn: %3$s. Damit bist Level %4$s.
+sl_held	Do hört de Listn an deina Ausgabngrenz auf.
+sl_opened	Sets, wo de Seitn bei Steam scho offn war: %1$s. Vor'm nächstn Kauf wern's nei glesn, damit nix doppelt kafft werd.
+sl_unknown	Sets, wo den Preis no koana kennt: %1$s. Drunta ko a billigers sei.
+sl_first	Deine Kartn san no ned eiglesn. Des macht „Billigane Sets suacha“.
+sl_login	Fia den Weg üba Kartn braucht's dei Omeidung bei Steams Webseitn am PC (Gratis-Pakete-Tab).
+sl_free	nix zum Kaffa, bei Steam herstelln
+sl_old	Preis is oid
+sl_err_noid	Es is ned bekannt, um wejchs Steam-Konto's geht. Trog dei SteamID64 ei (Einstellunga → Konto).
+sl_err_key	Steam nimmt den Web-API-Schlüssl ned o.
+sl_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.
+sl_err_private	Steam zoagt fia des Konto koane Obzeichn. Des Profil muaß öffentlich sei.
+sl_err_nokey	Dafia braucht's dein Steam-Web-API-Schlüssl (Einstellunga → Konto).
+ck_title	Steam-Check
+ck_hint	Steam baut seine Seitn manchmoi um, ohne wos zum Sogn, und dann bleibt in dem Programm irgendwos laar. Da Check stellt Steam jede Frog, de des Programm sonst aa stellt, und sogt da, wejche Antwort anders worn is. Er liest bloß: Es werd nix kafft, vakafft oda obghoit.
+ck_look	Jetz prüfn
+ck_copy	Bericht kopiern
+ck_running	Steam werd gfrogt …
+ck_step	Frog %1$s vo %2$s: %3$s
+ck_sum_good	%1$s vo %2$s Antwortn san wia erwart
+ck_sum_changed	anders worn: %1$s
+ck_sum_trouble	ohne brauchbare Antwort: %1$s
+ck_sum_skipped	ned gfrogt: %1$s
+ck_col_uses	Wer des braucht
+ck_col_good	Zletzt in Ordnung
+ck_slow_tag	langsam
+ck_s_new	No ned gfrogt
+ck_p_price	Preis im Shop
+ck_p_search	Suach noch Gratis-Spui
+ck_p_market	Preis auf'm Markt
+ck_p_library	Deine Spui mid Stund
+ck_p_level	Dei Level und deine Obzeichn
+ck_p_friends	Dei Freindeslistn
+ck_p_history	Dei Kaufverlauf
+ck_p_badges	Dei Obzeichnseitn mid Kartn
+ck_s_ok	Wia erwart
+ck_s_changed	Steam antwort anders
+ck_s_down	Steam hod a Störung
+ck_w_changed	Steam hod wahrscheinlich wos umbaut. Wos de Antwort braucht, bleibt vielleicht laar, bis's a Update vom Programm gibt. Da kopierte Bericht huift beim Repariern.
+ck_w_down	Da Fehla liegt bei Steam. Vor oim am Deanstog wart Steam seine Server.
+ck_g_public	Fia jedn offn
+ck_g_key	Mid deim Web-API-Key
+ck_g_login	Mid deina Omeidung auf Steams Website
+ck_at	Zletzt nochgschaugt: %1$s
+ck_phone	De Seitn zoagt bloß, wejche Antwortn wia erwart san, nia, wos drin steht.
+sh_title	Screenshots
+sh_off	Automatischs Kopiern is aus. Eischoitn kannst as in de Einstellunga vom PC.
+sh_show_all	Olle
+sh_show_open	No ned kopiert
+sh_show_saved	Kopiert
+sh_count	In Steam: %1$s, davo kopiert: %2$s
+sh_kept	In Steam glöscht, aba no ois Kopie do: %1$s
+sh_none	Es gibt no koane Screenshots. In am Spui macht Steam mid F12 oan.
+sh_now	Neie Buidl jetz kopiern
+sh_running	Screenshots wern kopiert …
+sh_result	Kopiert: %1$s (%2$s)
+sh_problems	Probleme: %1$s
+sh_sum	Screenshots in Steam: %1$s, davo kopiert: %2$s
+sh_err_nosteam	Steam-Ordna ned gfundn.
+sh_err_account	Es is ned klar, zu wejchm Steam-Konto de Buidl ghörn. Bittschön trog dei SteamID in de Einstellunga ei.
+sh_on	Dei PC kopiert neie Screenshots vo selba.
+sh_err_full	Des Laufwerk fia de Kopien is fast voi, drum werd nix mehr kopiert.
+sh_err_failed	De Screenshots ham ned kopiert wern kenna. Warum, steht im Protokoll am PC.
+sh_phone	Vom PC kemman bloß Nama, Ozoi, Datum und Größ. Kloane Vorschaubuidl kannst am PC unta „Handy-Fernbedienung“ erlaubn.
+sh_phone_pics	Vom PC kemman bloß kloane Vorschaubuidl, üba de verschlüsslte Leitung, und des Handy speichert's ned. De großn bleibn am PC.
+sh_no_pics	Dei PC bhoit de Buidl fia si. Kloane Vorschaubuidl kannst dort unta „Handy-Fernbedienung“ erlaubn.
+rm_title	Platz schaffa
+rm_look	Jetz noschaung
+rm_reading	Installierte Spui wern glesn …
+rm_all_drives	Olle Laufwerke
+rm_drive	%1$s: %2$s frei vo %3$s
+rm_need	%1$s fehln bis %2$s
+rm_fine	nix muaß weg, %1$s soin frei sei
+rm_left	Restln: %1$s
+rm_picks	markierte Spui: %1$s (%2$s)
+rm_short	des san oiwei no %1$s z'weng
+rm_pick	Kannt weg
+rm_never	Nia vorschlogn
+rm_again	Wieda vorschlogn
+rm_played	Zletzt wirklich gspuit
+rm_hours	Eigne Stund
+rm_backup	Spuistand-Backup
+rm_backup_none	koans
+rm_date_lately	in de letztn 2 Wocha
+rm_date_idled	unbekannt, seitdem gidlt
+rm_date_none	nia, soweit bekannt
+rm_err_nosteam	Steam-Ordna ned gfundn.
+rm_err_stopped	No ned nogschaugt.
+rm_show_picks	Vorschläg
+rm_show_could	Ois, wos weg kannt
+rm_show_all	Olle installiertn Spui
+rm_keep_tool	Bleibt: Steam braucht's
+rm_keep_running	Bleibt: lafft grod
+rm_keep_updating	Bleibt: werd grod aktualisiert
+rm_keep_never	Bleibt: du wuist as so
+rm_keep_recent	Bleibt: erst vor kurzm gspuit
+rm_keep_fresh	Bleibt: nei, no ned probiert
+rm_keep_hours	Bleibt: vui eigne Stund
+rm_keep_small	Bleibt: z'kloa, bringt nix
+rm_on	Dei PC hod seine Laufwerke im Aug.
+rm_off	Dei PC hod seine Laufwerke ned im Aug. Des lasst si in seine Einstellunga eischoitn.
+rm_err_failed	De Laufwerke ham si ned lesn lassn. Warum, steht im Protokoll am PC.
+rm_phone	Dei PC schickt de Nama vo seine Laufwerke, den freia Platz und je Spui Nama, Größ, eigne Stund, wann's zletzt gspuit worn is und des Spuistand-Backup. Koane Ordna, und des Handy speichert nix davo. Deinstalliert werd bloß am PC, und zwar vo Steam.
+dy_title	Spuidogbuach
+dy_look	Echte Stund nei ausrechna
+dy_reading	De echtn Stund wern ausgrechnt …
+dy_failed	De Stund vo deina Bibliothek san no ned do. Lad am PC de Spuilistn und schaug dann no amoi noch.
+dy_off	Des Dogbuach is ausgschoit, es werd nix mitgschriebn.
+dy_watch	Auf dem System varat Steam ned, wejchs Spui lafft, drum lassn si koane Sitzunga mitschreibn. De echtn Stund vo da Bibliothek genga trotzdem.
+dy_now	Lafft grod: %1$s, seit %2$s Uhr (%3$s)
+dy_since	Des Dogbuach lafft seit %1$s.
+dy_empty	In dera Zeit nix selba gspuit.
+dy_sum	Selba gspuit: %1$s
+dy_days	Dog mid Spuin: %1$s
+dy_most	längste Sitzung: %1$s
+dy_before	im gleichn Zeitraum davor: %1$s
+dy_library	Dei ganze Bibliothek: Steam sogt %1$s h, davo san %2$s h gidlt, übrig bleibn %3$s h wirklich gspuit.
+dy_unknown	Idln vor'm %1$s is ned bekannt und zoit ois gspuit.
+dy_sessions	Sitzunga
+dy_longest	Längste Sitzung
+dy_last	Zletzt gspuit
+dy_own	Echte Stund insgsamt
+dy_idled	Davo im Idle
+dy_steam	Stund bei Steam
+dy_played	Gspuit
+dy_period_today	Heid
+dy_period_week	7 Dog
+dy_period_month	30 Dog
+dy_period_year	A Johr
+dy_period_all	Ois
+dy_show_games	Spui
+dy_show_days	Dog
+dy_show_sessions	Sitzunga
+dy_show_library	Echte Stund vo da Bibliothek
+dy_phone	Dei PC schickt, wann'st wejchas Spui wia lang gspuit host, und de Stund vo deina Bibliothek. Des Handy speichert nix davo. Löschn kannst Sitzunga bloß am PC.
+tr_title	Trophäenschrank
+tr_points	De seltnstn Achievements vo deina ganzn Bibliothek. Steam sogt, wia vui Prozent vo olle Spuia jeds davo ham. Je seltna, desto mehra Punkte: 1 Punkt, wenn's jeda hod, 100 Punkte bei 1 %%, 1000 Punkte ob 0,1 %% obwärts.
+tr_look	Jetz bei Steam nochschaugn
+tr_reading	Steam werd gfrogt …
+tr_progress	Steam werd gfrogt: %1$s vo %2$s Spui
+tr_at	Stand: %1$s.
+tr_never	Steam is no ned gfrogt worn.
+tr_sum	Achievements: %1$s · Punkte: %2$s · Spui: %3$s · davo auf 100 %%: %4$s
+tr_first	bis %1$s
+tr_step	%1$s bis %2$s
+tr_left_out	Durch de Optionen weglassne Spui: %1$s
+tr_empty	Do steht no nix.
+tr_own	Bloß Spui ohne Huif vo dem Programm
+tr_own_hint	Lasst jeds Spui weg, in dem da Achievements-Modus jemois glaffa is oda des er ogschlossn hod, soweit si des Programm erinnert.
+tr_rare	Seltn (bis 5 %%)
+tr_rarest	Des seltnste
+tr_col_points	Punkte
+tr_show_rarest	Seltnste Achievements
+tr_show_games	Spui
+tr_show_news	Zletzt dazuakemma
+tr_err_nokey	Dafia braucht's dein Steam-Web-API-Schlüssl (Einstellunga → Konto).
+tr_err_noid	Es is ned bekannt, um wejchs Steam-Konto's geht. Trog dei SteamID64 ei (Einstellunga → Konto).
+tr_err_nogames	De Bibliothek is no ned gladn.
+tr_err_key	Steam nimmt den Web-API-Schlüssl ned o.
+tr_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.
+tr_err_limit	Steam hod fia den Moment gnua Frong. In 15 Minutn geht's weida.
+tr_err_changed	Steam antwort, sogt aba nimma, wia seltn de Achievements san.
+tr_err_private	Steam zoagt koane Achievements. Stell "Spieldetails" in deine Steam-Privatsphäre-Einstellunga auf öffentlich.
+tr_phone	Dei PC frogt Steam und schickt de Listn. Des Handy speichert nix davo.
+pl_title	Stapl vo da Schand
+pl_look	Nei ausrechna
+pl_reading	Da Stapl werd zoit …
+pl_failed	De Stund vo deina Bibliothek san no ned do. Lad am PC de Spuilistn und schaug dann no amoi noch.
+pl_empty	Da Stapl is laar. Entweda bist fertig, oda du zoist ned ehrlich.
+pl_sum	Spui auf'm Stapl: %1$s, Restzeit: %2$s
+pl_unknown	ohne bekannte Zeit: %1$s
+pl_pace	bei %1$s h pro Woch dauert des %2$s
+pl_never	bei deim jetzign Tempo: nia
+pl_trend	seit %1$s: %2$s Spui
+pl_share	Gschafft: %1$s %%
+pl_no_times	No san koane Durchspuizeitn bekannt. Trog in de Einstellunga vo da Bibliothek an kostnlosn IGDB-Schlüssl ei, oda tipp de Zeit per Rechtsklick auf a Spui selba ei.
+pl_order	Reihnfoig: %1$s. Ändern kannst as in de Einstellunga.
+pl_own	Eigne Stund
+pl_need	Durchspuizeit
+pl_left	Restzeit
+pl_played	Zletzt wirklich gspuit
+pl_mark	Stand setzn …
+pl_date_lately	in de letztn 2 Wocha
+pl_date_idled	unbekannt, seitdem gidlt
+pl_date_none	nia, soweit bekannt
+pl_order_near	Am weitestn gspuit zerst
+pl_order_short	Am schnellstn fertig zerst
+pl_order_old	Am längstn wartad zerst
+pl_order_long	Größte Brockn zerst
+pl_show_next	Wos ois Nächsts durchspuin
+pl_show_all	Olle Spui
+pl_state_new	Nia oglangt
+pl_state_going	Spui i grod
+pl_state_stalled	Liegn bliebn
+pl_state_done	Durchgspuit
+pl_state_full	Gmoastat
+pl_state_dropped	Aufgebn
+pl_state_endless	Hört nia auf
+pl_state_auto	Automatisch bestimma
+pl_phone	Dei PC schickt, wejche Spui du nia oglangt oda nia fertig gspuit host und wia lang's dauern daadn. Des Handy speichert nix davo.
+dn_title	Steam-Downloads
+dn_look	Jetz noschaung
+dn_failed	Steams Download-Dateien ham si ned lesn lassn.
+dn_none	Ois aktuell, Steam hod nix zum Ladn.
+dn_open	Offn: %1$s
+dn_of	%1$s vo %2$s
+dn_left	no %1$s
+dn_off	Neamad schaugt auf de Downloads; des is in de Einstellunga ausgschoit.
+dn_wait	Macht Platz fia Steams Downloads
+dn_way_on	Des Idlen macht Platz.
+dn_way_until	Spätestns bis %1$s Uhr.
+dn_way_now	Jetz Platz macha
+dn_way_stop	Weida idlen
+dn_held_now	Steam wart, wei wos lafft.
+dn_rule_yes	Steam derf ladn, wenn a Spui lafft.
+dn_rule_no	Steam ladt ned, wenn a Spui lafft. Erlaubn kannst es in Steam unta Einstellungen, Downloads.
+dn_rule_hours	Updates bloß zwischn %1$s und %2$s Uhr.
+dn_rule_limit	In Steam auf %1$s begrenzt.
+dn_done_sum	Fertig: %1$s · %2$s insgsamt · am größtn: %3$s (%4$s)
+dn_done_none	Seit'm Ofang vo dera Listn is no nix fertig worn.
+dn_state_running	Ladt
+dn_state_unpacking	Werd installiert
+dn_state_held	Zruckghoitn: Es lafft wos
+dn_state_waiting	Wart
+dn_state_paused	In Steam oghoitn
+dn_planned	Vo Steam plant fia %1$s
+dn_install	Nei
+dn_update	Update
+dn_phone	Dei PC schickt de Nama und Größn vo dem, wos Steam ladt und gladn hod. Des Handy speichert nix davo.
+go_title	Nimma zum Kaffa
+go_hint	Spui vo dia, de aus Steams Shop vaschwundn san. Du bhoitst sie und kannst weidaspuin, aba sonst ko's dort neamad mehr kaffa. Steam sogt ned, wann des war. Des Datum is drum da Dog, an dem's dem Programm aufgfoin is.
+go_look	Jetz bei Steam nochschaugn
+go_reading	Steam werd gfrogt …
+go_progress	Steam werd gfrogt: %1$s vo %2$s Spui
+go_at	Stand: %1$s.
+go_never	Steam is no ned gfrogt worn.
+go_empty	Do steht no nix.
+go_sum	Nimma zum Kaffa: %1$s vo %2$s Spui.
+go_waiting	Fehln grod, a zwoata Blick entscheidt: %1$s.
+go_since	Seit
+go_before	vor'm %1$s
+go_wish	auf deina Wunschlistn
+go_show_all	Olle
+go_show_news	Zletzt gmerkt
+go_state_unsold	Nimma im Vakauf
+go_state_page	Shopseitn weg
+go_state_region	Ned in deim Land
+go_state_back	Wieda zum Kaffa
+go_err_nogames	De Bibliothek is no ned gladn.
+go_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.
+go_err_limit	Steam hod fia den Moment gnua Frong. In 15 Minutn geht's weida.
+go_err_changed	Steams Shop sogt grod fast nix zu deine Spui oda dass de meistn weg san. Des is ziemlich sicha a Aussetza, drum is nix aufgschriebn worn.
+go_phone	Dei PC frogt Steam und schickt de Listn. Des Handy speichert nix davo.
+ad_title	DLCs vo deine Spui
+ad_hint	Zoagt, wejche DLCs deine Spui fein, wos heid kostn und wejche im Ogebot san. Des Programm kafft nia wos, es macht bloß de Shopseitn auf.
+ad_progress	Steam werd gfrogt: %1$s vo %2$s Spui und DLCs
+ad_sum	Fehlade DLCs: %1$s in %2$s Spui, davo %3$s im Ogebot.
+ad_sum_cost	Olle zam: %1$s.
+ad_sum_save	Olle zam: %1$s statt %2$s.
+ad_unsure	Der PC woaß ned, wejche DLCs dir ghörn, wei Steams Lizenzlistn feid. Drum stengan aa wejche in da Listn, de'st scho host.
+ad_show_all	Olle, de fein
+ad_show_sale	Im Ogebot
+ad_show_free	Gratis
+ad_show_news	Nei
+ad_show_games	Spui
+ad_state_free	gratis
+ad_state_soon	okündigt
+ad_state_off	ned zum Kaffa
+ad_have	%1$s vo %2$s
+ad_left	Fein
+ad_err_changed	Steams Shop sogt grod fast nix zu de DLCs. Des is ziemlich gwiß bloß a Aussetza, drum bleibt de letzte bekannte Listn steh.
+ln_title	Startoptionen
+ln_hint	Steams Startoptionen vo olle deine Spui in oana Listn, zum Lesn, Ändern und Zruckhoin. Sie stenga bloß auf dem PC, a neia PC fangt oiso ohne sie o. Steam schreibt de Datei beim Beendn selba, drum wart a Änderung, bis Steam zua is.
+ln_phone	Bloß zum Lesn: Startoptionen kenna jeds Programm startn, drum ändert ma's bloß am PC. Passwörta und Schlüssl drin san gschwärzt, ausblendte Spui bleibn draußn.
+ln_look	Nei eilesn
+ln_reading	Steams Datei werd glesn …
+ln_at	Stand: %1$s.
+ln_never	Steams Datei is no ned glesn worn.
+ln_empty	Koa Spui in dera Listn.
+ln_sum	%1$s vo %2$s Spui ham Startoptionen
+ln_waits	Wartade Änderunga: %1$s. Sie wern gschriebn, sobald Steam zua is.
+ln_waits_hand	Wartade Änderunga: %1$s. Mach Steam zua und druck dann „Jetz schreibn“.
+ln_will	werd zu: %1$s
+ln_will_none	kimmt weg
+ln_show_set	Mid Startoptionen
+ln_show_planned	Wart
+ln_show_odd	Auffällig
+ln_hint_quote	a Oführungszeichn is offn
+ln_hint_twice	a Wort steht doppelt do
+ln_hint_command	%%command%% feid
+ln_hint_linux	wirkt bloß unta Linux
+ln_err_nosteam	Steam-Ordna ned gfundn.
+ln_err_noaccount	An dem PC hod si no neamad bei Steam ogmeidt.
+ln_err_nofile	Steams Datei mid de Startoptionen feid oda lasst si ned lesn.
+ln_err_changed	Steams Datei schaugt anders aus ois erwart. Sie is unogrührt bliebn.
+ln_err_write	Steams Datei hod si ned schreibn lassn. Sie is unvaändert, de Änderung wart weida.
+ln_err_running	Steam lafft no. Beend's zerst, sonst übaschreibt's de Änderung wieda.
+pn_title	Spuiazoin
+pn_hint	Wia vui Leit auf da ganzn Welt deine Spui in dem Moment spuin. Steam varat oiwei bloß de aktuelle Zoi. Wos üblich is und da Höchstwert kemman aus de eigna Notizn vo dem Programm und wern drum mid jedm Dog bessa.
+pn_look	Jetz bei Steam nochschaugn
+pn_reading	Steam werd gfrogt …
+pn_progress	Steam werd gfrogt: %1$s vo %2$s Spui
+pn_at	Stand: %1$s.
+pn_never	Steam is no ned gfrogt worn.
+pn_empty	Do steht no nix.
+pn_sum	Spuia grod: %1$s in %2$s vo deine Spui.
+pn_sum_empty	Spui ohne a Menschnseel: %1$s.
+pn_sum_alone	Spui, wo dei PC de ganze Community is: %1$s.
+pn_waiting	Weit weg vom Üblichn, a zwoata Blick entscheidt: %1$s.
+pn_usual	Üblich
+pn_peak	Höchstwert
+pn_show_all	Olle
+pn_show_news	Zletzt gmerkt
+pn_state_crowd	Voi's Haus
+pn_state_alive	Lebendig
+pn_state_tiny	Kaam wer
+pn_state_alone	Bloß du
+pn_state_empty	Neamad
+pn_state_unknown	Steam zoit ned mid
+pn_state_wake	Wacht auf
+pn_state_fall	Schlafft ei
+pn_err_nogames	De Bibliothek is no ned gladn.
+pn_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.
+pn_err_limit	Steam hod fia den Moment gnua Frong. In 15 Minutn geht's weida.
+pn_err_changed	Steam hod anders gantwort, ois des Programm's vasteht. Es probiert's späta no amoi.
+pn_phone	Dei PC frogt Steam und schickt de Listn. Des Handy speichert nix davo.
+cf_title	Spuiständ in da Steam-Cloud
+cf_hint	Vui Spui leng eanane Spuiständ auf Steams Server ob. Do siehgst, wejche des san, wia vui Dateien und wia groß, aa bei Spui, de ned installiert san. Des Programm ko Kopien davo in an Ordna auf dem PC leng. Es liest bloß: In da Cloud werd nix gändert, glöscht oda naufgladn.
+cf_sum	In da Cloud: %1$s Spui, %2$s Dateien, %3$s. Mid aktuella Kopie: %4$s.
+cf_progress	Werd kopiert: %1$s vo %2$s Spui. %3$s
+cf_now	Neie Dateien jetz kopiern
+cf_these	Dateien vo dem Spui kopiern
+cf_copy	Kopie
+cf_none	no koane
+cf_new	%1$s, seitdem gändert
+cf_show_all	Olle Spui
+cf_show_open	Ohne aktuelle Kopie
+cf_show_absent	Ned installiert
+cf_show_gone	Bloß no in meine Kopien
+cf_err_page	Steams Seitn schaugt anders aus ois gmoant. Es is nix verändert worn.
+cf_err_failed	Beim Kopiern aus da Steam-Cloud is wos schiefganga. Des Genaue steht im Protokoll am PC.
+cf_phone	Handys sehng de Spui mid Ozoi und Größ vo de Dateien, nia Dateinama oda Inhalte. De Kopien landn oiwei auf dem PC. Ausblendte Spui bleibn draußn.
+jo_title	Merkzettl
+jo_hint	Schreib auf, wo'st aufghört host, gib dem Spui a Notn und sog, ob'st damid fertig bist. De Notizn bleibn im Ordna vo dem Programm und genga nia an Steam.
+jo_empty	No koane Notizn. Nimm „Olle“, suach da a Spui aus und schreib de erste.
+jo_sum	Spui mid Notiz: %1$s
+jo_sum_rated	benotet: %1$s, im Schnitt %2$s
+jo_show_noted	Mid Notiz
+jo_show_pinned	Oghefte
+jo_show_rated	Mid Notn
+jo_show_open	Fertig, no ohne Notn
+jo_text	Wo host aufghört? Wos wuist ois Nächsts doa?
+jo_no_rating	Koa Notn
+jo_pin	Obn oheftn
+jo_date	Datum eifüagn
+jo_clear	Notiz und Notn löschn
+jo_letters	%1$s vo %2$s Zeichn
+jo_show_all	Olle
+jo_note	Notiz
+jo_rating	Notn
+jo_at	Gändert
+jo_state	Stand
+jo_auto	Automatisch bestimma
+jo_phone	Deine Notizn liegn auf deim PC. Des Handy zoagt's und speichert nix davo.
+jo_failed	Der PC hod des ned gspeichert. Dei Text steht no do: Kopier'n, bevor'st de Notiz nei aufmachst.
+jo_demo_1	Aufghört an da Bruckn mid de zwoa Wachn. Ois Nächsts: den Schlüssl im Keller suacha.
+jo_demo_2	Vor'm Boss speichan. Wirklich.
+jo_demo_3	Durchgspuit. Des End macht koan Sinn, de Goaßn warn pfundig.
+os_title	Spui aus andere Lädn
+os_hint	Zoagt, wos'd bei Epic, GOG, Amazon und andere host, und wos davo'd aa auf Steam host oda dort no kaffa wuist. Glesn wern bloß de Dateien vo de Launcher auf dem PC: koa Omeidung, koa Internet, und dort werd nix gändert.
+os_look	Jetz nei eilesn
+os_reading	De Dateien vo de Launcher wern glesn …
+os_at	Stand: %1$s.
+os_never	Es is no nix eiglesn worn.
+os_failed	Des Eilesn is schiefganga. De oide Listn bleibt.
+os_empty	Do steht no nix.
+os_sum	%1$s Spui aus andere Lädn, %2$s davo aa auf Steam, %3$s auf deina Steam-Wunschlistn.
+os_library	in deina Bibliothek
+os_wish	auf deina Wunschlistn
+os_maybe	woi %1$s
+os_here	Installiert
+os_show_all	Olle
+os_show_steam	Aa auf Steam
+os_show_wish	Auf da Steam-Wunschlistn
+os_show_only	Bloß in andere Lädn
+os_show_twice	In mehrare andere Lädn
+os_show_here	Installiert
+os_state_ok	%1$s Spui
+os_state_missing	auf dem PC ned gfundn
+os_state_broken	grod ned lesbar, %1$s Spui vom letztn Moi
+os_phone	Dei PC liest de Dateien und schickt de Listn. Des Handy speichert nix davo.
+cp_title	Programme zu deine Spui
+cp_hint	Aufnahme, Sprochchat, Mod-Manager: De Programme startn, wennst wirklich spuist, und genga wieda zua, wennst fertig bist. Spui, de bloß im Idle laffa, zoin ned. Zuagmacht werd bloß, wos vo do gstart worn is.
+cp_no_watch	Auf dem System varat Steam ned, wejchs Spui lafft, drum start nix vo selba. Vo Hand kannst de Programme trotzdem startn.
+cp_paused	In de Einstellunga ausgschoit: Es start nix vo selba.
+cp_more	und %1$s weidane
+cp_games_but	Olle Spui außa %1$s
+cp_games_none	No koa Spui ausgsuacht
+cp_after	%1$s s späta
+cp_state_running	lafft
+cp_state_ready	fertig
+cp_state_off	aus
+cp_when_start	Mid'm Spui zam
+cp_when_stop	Noch'm Spui
+cp_end_leave	Offn lassn
+cp_end_close	Höflich zuamacha
+cp_end_force	Zuamacha, wenn's sei muaß mid Gwoit
+cp_what_started	gstart
+cp_what_there	is scho glaffa
+cp_what_closed	zuagmacht
+cp_what_forced	mid Gwoit zuagmacht
+cp_what_stays	hod ned zuageh woin
+cp_what_missing	Datei oda Ordna ned gfundn
+cp_what_denied	des System lasst's ned zua
+cp_what_admin	verlangt Administratorrechte
+cp_what_args	in de Startoptionen feid a Ofüahrungszeichn
+cp_what_broken	is ned aufganga
+cp_games_all	Olle Spui
+cp_past	Verlauf
+cp_state_waiting	wart
+cp_state_failed	is ned aufganga
+cp_empty	No koane Programme. Dazuado wern's am PC unta „Programme zu deine Spui“.
+cp_phone	Dateien und Ordna bleibn auf deim PC. Des Handy ko a Programm ei- und ausschoitn, aba koans startn.
+mo_title	Workshop-Mods
+mo_hint	Wejche vo deine Mods a Update ham und wejche aus'm Workshop vaschwundn san. Vaschwindt dort a Mod, löscht's Steam friahra oda späta aa vo dem PC. Des Programm ko vorher Kopien vo deine Mods in an Ordna legn. Es kopiert bloß, wos Steam scho obagladn hod, und ändert nix in Steams Ordna.
+mo_sum	Auf dem PC: %1$s Mods fia %2$s Spui, %3$s. Aus'm Workshop vaschwundn: %4$s. Mid aktuella Kopie: %5$s.
+mo_progress	Werd kopiert: %1$s vo %2$s Mods. %3$s
+mo_now	Neie Mods jetz kopiern
+mo_this	De Mod kopiern
+mo_web	Workshop-Seitn
+mo_none	Auf dem PC liegn koane Mods aus'm Workshop. Manche äitan Spui legn eanane in an eigna Ordna, de siehgt des Programm ned.
+mo_show_all	Olle Mods
+mo_show_gone	Vaschwundn
+mo_show_waits	Update no ned do
+mo_show_fresh	Frisch aufgfrischt
+mo_show_since	Seit'm letztn Spuin gändert
+mo_show_left	Bloß no in meine Kopien
+mo_state_gone	vaschwundn
+mo_state_unsure	grod ned zum Findn
+mo_state_lost	vaschwundn, aa vo dem PC
+mo_state_waits	Update do, auf dem PC no ned
+mo_state_fresh	frisch aufgfrischt
+mo_state_unknown	no ned gfrogt
+mo_state_ok	aktuell
+mo_state_left	nimma abonniert
+mo_err_page	Steams Antwort schaugt anders aus ois erwart. Es is nix gändert worn.
+mo_err_doubt	Steam behaupt, olle deine Mods warn auf oan Schlog vaschwundn. Des is ziemlich sicha a Aussetza, drum bleibt de Listn, wia's war.
+mo_err_nosteam	Steam-Ordna ned gfundn.
+mo_err_failed	Beim Kopiern vo de Mods is wos schiefganga. Gnauas steht im Protokoll am PC.
+mo_phone	Handys seng de Mods mid Stand und Größ, nia an Ordna vo dem PC. De Kopien landn oiwei auf'm PC. Ausblendte Spui bleibn ausblendt.
+road_title	Handy-Fernbedienung untawegs (ohne VPN)
+road_hint	Dahoam redt de App direkt mid'm PC. Untawegs nimmt sie des Postfach in deim eigna Cloudflare-Konto; lesn kenna bloß des Handy und der PC, wos dort durchgeht.
+road_auto	Selba wähln (empfohln)
+road_home	Bloß direkt (Heimnetz oda VPN)
+road_only	Bloß üba des Postfach
+road_none	Am PC no ned eigricht: Einstellunga → „Dahoam und untawegs“.
+road_ready	Des Handy kennt den Weg und derf aus'm Haus.
+road_direct	Direkt vabundn.
+road_relay	Üba dei Postfach vabundn.
+road_offline	Des Postfach antwort, der PC aba ned. Er is aus oda hod koa Internet.
+road_key	Der PC hod an nein Kopplungscode. Mach de App oamoi dahoam auf oda koppl den PC nei.
+road_limit	Des kostnlose Dogeslimit vo deim Postfach is aufbraucht. Um Mittanocht (UTC) geht's weida.
+road_gone	Des Postfach is weg oda is nei eigricht worn. Mach de App oamoi dahoam auf, dann kennt sie des neie. Oda scann am PC den QR-Code „Dahoam und untawegs“.
+ng_title	Spuieabend
+ng_hint	Hak o, wer heit midspuit, und de Listn zoagt, wos ihr olle habts. De App sigt bloß, wos Steam olle zoagt, und an Shop frogt's noch Spui, nia noch Leit.
+ng_who	Wer spuit mid?
+ng_groups	Gspeicherte Gruppn
+ng_save	Gruppn speichan
+ng_save_name	Nam vo da Gruppn
+ng_forget	Gruppn löschn
+ng_find	Freind suacha
+ng_pick_one	Hak mindestns oan Freind o.
+ng_full	Mehra ois %s Freind auf oamoi genga ned.
+ng_unknown	Steam zoagt de Spui vo %s ned. De Leit zoin do ned mid, sonst miassat de App ratn.
+ng_kind	Wos's ko
+ng_show	Wer's hod
+ng_played	Bis jetz gspuit
+ng_sort	Reihnfoig
+ng_no_max	Steam varrat ned, wia vui Leit in a Spui neipassn. A Blick auf d'Shopseitn klärt des, bevor's olle installiert ham.
+ng_state_all	Olle ham's
+ng_state_share	Oa Exemplar glangt
+ng_lacks	Feid: %s
+ng_free_game	gratis
+ng_sum	Olle ham's: %1$s. Oa Exemplar glangt: %2$s. Oam feid's: %3$s.
+ng_left	Spui, de weng da Grenz in de Einstellunga weglassn worn san: %s.
+ng_reading_store	Frog an Shop noch Spui: %1$s vo %2$s …
+ng_reading_prices	Frog an Shop noch Preis: %1$s vo %2$s …
+ng_draw	Spui auslosn
+ng_drawn	Heit auf d'Nocht: %s.
+ng_copy	Ois Text kopiern
+ng_copied	De Listn liegt in da Zwischnoblog. Füg's in eiern Chat ei.
+ng_phone	Dei PC liest des bei Steam, und Steam zoagt's olle. Des Handy speichert nix davo. Bloß gspeicherte Gruppn bleim, und de lieng auf'm PC.
+ng_col_hours	Stundn zam
+ng_col_reviews	Bewertunga
+ng_kind_any	Olle Mehrspuia-Spui
+ng_kind_online	Online
+ng_kind_coop	Zam (Koop)
+ng_kind_versus	Gegananand
+ng_kind_couch	Auf oam Kanapee
+ng_kind_lan	Im lokaln Netzwerk
+ng_show_any	Ois, wos geht
+ng_show_all	Olle ham's
+ng_show_share	Oa Exemplar glangt
+ng_show_buy	Oam feid's
+ng_played_any	Nei und bekannt
+ng_played_new	Nei fia olle
+ng_played_known	Olle kennan's
+ng_sort_played	De meistn Stundn zam
+ng_sort_fresh	Kaum Gspuits zerscht
+ng_sort_liked	Beste Bewertunga zerscht
+ng_sort_name	Noch Nama
+ng_sort_price	Günstigsts zerscht
+ng_me	mia
+dialect	Dialekt
+dialects	Dialekte
+dialects_hint	A kloana Spaß am Rand. Des Programm schlogt's nia vo selba vor.

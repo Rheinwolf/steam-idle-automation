@@ -2,7 +2,8 @@
 
     python packaging/browser_l10n.py
 
-One line per language and text, in the order of ``KEYS``. Browsers pick the language on their own. Never edit the
+One line per language and text, in the order of ``KEYS``. Browsers pick the language on their own. No browser speaks a dialect (v3.6.9): those
+go to ``lib/dialects.js`` and are chosen in the settings of the extension. Never edit the
 ``messages.json`` files by hand; ``tests/test_browser_extension.py`` notices.
 """
 from __future__ import annotations
@@ -10,7 +11,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import languages
+
 TARGET = Path(__file__).resolve().parent.parent / "integrations" / "browser-extension" / "_locales"
+DIALECTS = TARGET.parent / "lib" / "dialects.js"
 
 KEYS = """desc running waiting done excluded hours ach start stop free_wait free_done not_linked offline e_key e_locked
 e_control e_excluded e_unknown e_failed e_code e_allow code code_help connect disconnect connected playtime start_all
@@ -19,7 +23,8 @@ o_place p_page p_right p_left o_hide_done o_confirm o_refresh o_badge b_running 
 paused saved price low_ever low_seen low_now above o_price o_price_owned o_price_near
 m_price m_net m_owned m_month m_year m_range m_sold m_pieces m_worth m_unpriced c_reading c_wait c_limit
 c_login c_none c_read c_next c_all c_full c_nowhere c_list c_open
-o_market o_market_signs o_inventory o_cards o_market_amount a_net a_price o_market_from""".split()
+o_market o_market_signs o_inventory o_cards o_market_amount a_net a_price o_market_from
+o_dialect""".split()
 
 TEXTS = {
     "en": """Shows on Steam's pages what Steam Idle Automation on your PC knows about a game, and starts or stops it.
@@ -119,7 +124,8 @@ What the missing cards cost on badge pages
 Amount on the signs
 What you get after fees
 What the buyer pays
-Signs only from this amount on""",
+Signs only from this amount on
+Dialects""",
     "de": """Zeigt auf den Steam-Seiten, was Steam Idle Automation auf deinem PC über ein Spiel weiß, und startet oder stoppt es.
 Läuft
 Wartet
@@ -217,7 +223,8 @@ Was die fehlenden Karten kosten, auf Abzeichen-Seiten
 Betrag auf den Marken
 Was du nach Gebühren bekommst
 Was der Käufer zahlt
-Marken erst ab diesem Betrag""",
+Marken erst ab diesem Betrag
+Dialekte""",
     "fr": """Montre sur les pages Steam ce que Steam Idle Automation sait d'un jeu sur votre PC, et le lance ou l'arrête.
 En cours
 En attente
@@ -315,7 +322,8 @@ Prix des cartes manquantes sur les pages de badges
 Montant sur les marques
 Ce que vous recevez après frais
 Ce que paie l'acheteur
-Marques seulement à partir de ce montant""",
+Marques seulement à partir de ce montant
+Dialectes""",
     "es": """Muestra en las páginas de Steam lo que Steam Idle Automation sabe de un juego en tu PC, y lo inicia o detiene.
 En marcha
 En espera
@@ -413,7 +421,8 @@ Lo que cuestan los cromos que faltan, en las páginas de insignias
 Importe en las marcas
 Lo que recibes tras las comisiones
 Lo que paga el comprador
-Marcas solo a partir de este importe""",
+Marcas solo a partir de este importe
+Dialectos""",
     "it": """Mostra sulle pagine di Steam cosa sa di un gioco Steam Idle Automation sul tuo PC, e lo avvia o lo ferma.
 In corso
 In attesa
@@ -511,7 +520,8 @@ Quanto costano le carte mancanti, nelle pagine delle medaglie
 Importo sui segni
 Quello che ricevi dopo le commissioni
 Quello che paga chi compra
-Segni solo a partire da questo importo""",
+Segni solo a partire da questo importo
+Dialetti""",
     "pt_BR": """Mostra nas páginas da Steam o que o Steam Idle Automation no seu PC sabe sobre um jogo, e o inicia ou para.
 Em execução
 Aguardando
@@ -609,7 +619,8 @@ Quanto custam as cartas que faltam, nas páginas de insígnias
 Valor nas marcas
 O que você recebe após as taxas
 O que o comprador paga
-Marcas só a partir deste valor""",
+Marcas só a partir deste valor
+Dialetos""",
     "nl": """Toont op de Steam-pagina's wat Steam Idle Automation op je pc over een game weet, en start of stopt hem.
 Actief
 Wacht
@@ -707,7 +718,8 @@ Wat de ontbrekende kaarten kosten, op badgepagina's
 Bedrag op de labels
 Wat je na kosten krijgt
 Wat de koper betaalt
-Labels pas vanaf dit bedrag""",
+Labels pas vanaf dit bedrag
+Dialecten""",
     "pl": """Pokazuje na stronach Steam, co Steam Idle Automation na Twoim komputerze wie o grze, i uruchamia ją lub zatrzymuje.
 Działa
 Czeka
@@ -805,7 +817,8 @@ Ile kosztują brakujące karty, na stronach odznak
 Kwota na znacznikach
 Ile dostajesz po opłatach
 Ile płaci kupujący
-Znaczniki dopiero od tej kwoty""",
+Znaczniki dopiero od tej kwoty
+Dialekty""",
     "ru": """Показывает на страницах Steam, что Steam Idle Automation на вашем ПК знает об игре, и запускает или останавливает её.
 Запущена
 Ждёт
@@ -903,7 +916,8 @@ Steam не показывает для этой игры значка с кар�
 Сумма на метках
 Сколько вы получите после комиссии
 Сколько платит покупатель
-Метки только от этой суммы""",
+Метки только от этой суммы
+Диалекты""",
     "uk": """Показує на сторінках Steam, що Steam Idle Automation на вашому ПК знає про гру, і запускає або зупиняє її.
 Запущена
 Чекає
@@ -1001,7 +1015,8 @@ Steam не показує для цієї гри значка з карткам�
 Сума на позначках
 Скільки ви отримаєте після комісії
 Скільки платить покупець
-Позначки лише від цієї суми""",
+Позначки лише від цієї суми
+Діалекти""",
     "tr": """Steam sayfalarında, PC'nizdeki Steam Idle Automation'ın bir oyun hakkında bildiklerini gösterir; oyunu başlatır veya durdurur.
 Çalışıyor
 Bekliyor
@@ -1099,7 +1114,8 @@ Rozet sayfalarında eksik kartların fiyatı
 İşaretlerdeki tutar
 Kesintilerden sonra alacağın
 Alıcının ödediği
-İşaretler yalnızca bu tutardan itibaren""",
+İşaretler yalnızca bu tutardan itibaren
+Lehçeler""",
     "ja": """PC の Steam Idle Automation が知っているゲームの状況を Steam のページに表示し、開始・停止もできます。
 実行中
 待機中
@@ -1197,7 +1213,8 @@ Steamの購入ページを開く
 印に表示する金額
 手数料を引いた受取額
 購入者が払う金額
-この金額以上だけに印を付ける""",
+この金額以上だけに印を付ける
+方言""",
     "zh_CN": """在 Steam 页面上显示你电脑中的 Steam Idle Automation 所掌握的游戏情况，并可启动或停止它。
 运行中
 等待中
@@ -1295,7 +1312,8 @@ Steam 没有列出这款游戏的卡牌徽章。
 标记上的金额
 扣除手续费后你得到的
 买家支付的
-只在达到此金额时显示标记""",
+只在达到此金额时显示标记
+方言""",
     "zh_TW": """在 Steam 頁面上顯示你電腦中的 Steam Idle Automation 所掌握的遊戲情況，並可啟動或停止它。
 執行中
 等待中
@@ -1393,7 +1411,8 @@ Steam 沒有列出這款遊戲的卡片徽章。
 標記上的金額
 扣除手續費後你得到的
 買家支付的
-只在達到此金額時顯示標記""",
+只在達到此金額時顯示標記
+方言""",
     "ko": """PC의 Steam Idle Automation이 게임에 대해 아는 내용을 Steam 페이지에 보여 주고, 게임을 시작하거나 중지합니다.
 실행 중
 대기 중
@@ -1491,7 +1510,8 @@ Steam 구매 페이지 열기
 표시에 보일 금액
 수수료를 뺀 수령액
 구매자가 내는 금액
-이 금액부터만 표시""",
+이 금액부터만 표시
+방언""",
     "ar": """تعرض على صفحات Steam ما يعرفه Steam Idle Automation على حاسوبك عن اللعبة، وتشغّلها أو توقفها.
 تعمل
 تنتظر
@@ -1589,7 +1609,8 @@ Steam 구매 페이지 열기
 المبلغ على العلامات
 ما تحصل عليه بعد الرسوم
 ما يدفعه المشتري
-العلامات بدءًا من هذا المبلغ فقط""",
+العلامات بدءًا من هذا المبلغ فقط
+اللهجات""",
     "hi": """Steam के पेजों पर दिखाता है कि आपके PC का Steam Idle Automation किसी गेम के बारे में क्या जानता है, और उसे शुरू या बंद करता है।
 चल रहा है
 इंतज़ार में
@@ -1687,7 +1708,8 @@ Steam का खरीद पेज खोलें
 निशानों पर रकम
 फ़ीस के बाद आपको जो मिलेगा
 खरीदार जो देता है
-निशान सिर्फ़ इस रकम से""",
+निशान सिर्फ़ इस रकम से
+बोलियाँ""",
     "id": """Menampilkan di Steam apa yang diketahui Steam Idle Automation di PC-mu tentang sebuah game, dan memulai atau menghentikannya.
 Berjalan
 Menunggu
@@ -1785,7 +1807,8 @@ Biaya kartu yang kurang di halaman lencana
 Jumlah pada tanda
 Yang kamu terima setelah biaya
 Yang dibayar pembeli
-Tanda hanya mulai dari jumlah ini""",
+Tanda hanya mulai dari jumlah ini
+Dialek""",
     "vi": """Cho thấy trên trang Steam những gì Steam Idle Automation trên PC của bạn biết về một game, và chạy hoặc dừng nó.
 Đang chạy
 Đang chờ
@@ -1883,7 +1906,8 @@ Tiền mua thẻ còn thiếu trên trang huy hiệu
 Số tiền trên dấu
 Số bạn nhận sau phí
 Số người mua trả
-Chỉ hiện dấu từ số tiền này""",
+Chỉ hiện dấu từ số tiền này
+Phương ngữ""",
     "th": """แสดงบนหน้าของ Steam ว่า Steam Idle Automation บนพีซีของคุณรู้อะไรเกี่ยวกับเกม และสั่งเริ่มหรือหยุดมัน
 กำลังรัน
 รออยู่
@@ -1981,7 +2005,8 @@ Steam ไม่มีเหรียญตราที่ใช้การ์�
 จำนวนเงินบนป้าย
 ที่คุณได้รับหลังหักค่าธรรมเนียม
 ที่ผู้ซื้อจ่าย
-แสดงป้ายตั้งแต่จำนวนเงินนี้ขึ้นไป""",
+แสดงป้ายตั้งแต่จำนวนเงินนี้ขึ้นไป
+ภาษาถิ่น""",
     "bn": """আপনার পিসির Steam Idle Automation কোনো গেম সম্পর্কে যা জানে তা Steam-এর পাতায় দেখায়, আর গেমটি শুরু করে বা থামায়।
 চলছে
 অপেক্ষায়
@@ -2079,7 +2104,8 @@ Steam-এর কেনার পাতা খুলুন
 চিহ্নে যে অঙ্ক থাকবে
 ফি বাদে আপনি যা পাবেন
 ক্রেতা যা দেন
-শুধু এই অঙ্ক থেকে চিহ্ন দেখান""",
+শুধু এই অঙ্ক থেকে চিহ্ন দেখান
+উপভাষা""",
     "ur": """Steam کے صفحوں پر دکھاتا ہے کہ آپ کے PC کا Steam Idle Automation کسی گیم کے بارے میں کیا جانتا ہے، اور اسے شروع کرتا یا روکتا ہے۔
 چل رہی ہے
 انتظار میں
@@ -2177,7 +2203,305 @@ Steam کا خریداری کا صفحہ کھولیں
 نشانوں پر رقم
 جو فیس کے بعد آپ کو ملے
 جو خریدار ادا کرے
-نشان صرف اس رقم سے اوپر""",
+نشان صرف اس رقم سے اوپر
+بولیاں""",
+    "bar": """Zoagt auf de Steam-Seitn, wos Steam Idle Automation auf deim PC üba a Spui woaß, und start oda stoppt's.
+Lafft
+Wart
+Zui dareicht
+Ausgschlossn
+Stund
+Achievements
+Startn
+Stoppn
+Auf deina Gratis-Listn, no ned dazuado
+Üba dei Gratis-Listn dazuado
+No ned vabundn. Klick obn im Browser auf des Symbol vo da Erweiterung.
+Des Programm antwort ned. Is es offn, und is de Browser-Erweiterung in seine Einstellunga o?
+Da Schlüssl stimmt ned. Kopier den Vabindungscode no amoi aus'm Programm.
+Z'vui foische Schlüssl. Wart a Minutn.
+Des Programm lasst de Erweiterung bloß zuaschaugn. Des kannst in seine Einstellunga ändern.
+Du host des Spui im Programm ausgschlossn.
+Des Programm hod des Spui ned in seina Bibliothek.
+Des hod ned klappt. Im Protokoll vom Programm steht mehra.
+Des is koa Vabindungscode. Er schaugt so aus: 8767:siab_…
+Da Browser hod de Vabindung ned erlaubt. Druck no amoi auf „Vabindn“ und stimm zua.
+Vabindungscode
+Im Programm: Einstellunga, „Browser-Erweiterung“, „Kopiern“.
+Vabindn
+Trenna
+Vabundn mid Version $1
+Spuizeit
+Olle startn
+Olle stoppn
+Lafft grod
+Es lafft nix.
+Fertig in
+Bibliothek nei ladn
+Einstellunga
+Wo
+Auf Spuiseitn im Shop
+Auf Community- und Sammlkartn-Seitn
+Kloane Markn auf Buidl in Listn und in da Suach
+Wos zoagt werd
+Fortschrittsboikn
+Knopf zum Startn und Stoppn
+Ob des Spui auf da Gratis-Listn steht
+Erweitert
+Platz vom Kastn
+In da Seitn
+Eck untn rechts
+Eck untn links
+Kastn ausblendn, wenn des Zui dareicht is
+Vor'm Stoppn frogn
+Des Programm olle … Sekundn frogn
+Zoi am Symbol
+Laffade Spui
+No offne Spui
+Koane
+Markn in Listn fia
+Olle Spui
+Spui, de ned fertig san
+Wirklich stoppn?
+Pausiert
+Gspeichert
+Preis
+Diafstpreis
+Do gsengna Diafstpreis seit $1
+Jetz zum Diafstpreis
+$1 üba'm Diafstpreis
+Preis und Diafstpreis im Shop
+Preis aa bei Spui, de du host
+Herausstreicha bis … % üba'm Diafstpreis
+Auf'm Markt
+Du kriagst noch de Gebührn
+Host
+Letzte 30 Dog
+Letzts Johr
+Spanne im letztn Johr
+In 24 Stund vakafft
+Gegnständ in deim Inventar
+Wert noch Gebührn
+Gegnständ ohne Preis
+Des Programm liest de Kartn …
+Steam mog a Pause. In $1 min geht's weida.
+Steam mog a Pause. Probier's in a paar Minutn no amoi.
+Des Programm is auf da Steam-Website ned ogmeidt.
+Zu dem Spui nennt Steam koa Obzeichn mid Kartn.
+Kartnpreis hoin
+Feid fia Stufn $1
+nix, du host olle Kartn
+Feid bis Stufn $1
+Kartn, de grod koana vakafft
+Fehlende Kartn
+Kaufseitn bei Steam aufmacha
+Marktwert vom Gegnstand, wo de Seitn offn is
+Kloane Markn mid'm Wert auf Gegnständ im Markt und im Inventar
+Wert vo deim Inventar auf da Inventarseitn
+Wos de fehladn Kartn kostn, auf Obzeichn-Seitn
+Betrog auf de Markn
+Wos du noch de Gebührn kriagst
+Wos da Kaiffa zoit
+Markn erst ob dem Betrog
+Dialekte""",
+    "nds": """Wiest op de Steam-Sieden, wat Steam Idle Automation op dien PC över en Speel weet, un start’t oder stoppt dat.
+Löppt
+Töövt
+Teel tofaat
+Utslaten
+Stünnen
+Achievements
+Starten
+Stoppen
+Op dien Gratis-List, noch nich toföögt
+Över dien Gratis-List toföögt
+Noch nich verbunnen. Klick baven in’n Browser op dat Symbol vun de Verwiedern.
+Dat Programm antert nich. Is dat apen, un is de Browser-Verwiedern in sien Instellungen an?
+De Slötel stimmt nich. Koper den Verbinnen-Code nochmal ut dat Programm.
+To veel verkehrte Slötels. Tööv een Minuut.
+Dat Programm lett de Verwiedern blots tokieken. Dat kannst du in sien Instellungen ännern.
+Du hest dit Speel in’t Programm utslaten.
+Dat Programm hett dit Speel nich in sien Bibliothek.
+Dat hett nich klappt. In’t Protokoll vun dat Programm steiht mehr.
+Dat is keen Verbinnen-Code. He süht so ut: 8767:siab_…
+De Browser hett de Verbinnen nich verlööft. Drück nochmal op „Verbinnen“ un stimm to.
+Verbinnen-Code
+In’t Programm: Instellungen, „Browser-Verwiedern“, „Koperen“.
+Verbinnen
+Trennen
+Verbunnen mit Version $1
+Speeltied
+All starten
+All stoppen
+Löppt jüst
+Dor löppt nix.
+Fardig in
+Bibliothek nieg laden
+Instellungen
+Woneem
+Op Speelsieden in’n Shop
+Op Community- un Sammelkoorten-Sieden
+Lütte Marken op Biller in Listen un in de Söök
+Wat wiest warrt
+Vörankamen-Balken
+Knoop to’n Starten un Stoppen
+Wat dat Speel op de Gratis-List steiht
+Mehr
+Platz vun den Kasten
+In de Siet
+Eck ünnen rechts
+Eck ünnen links
+Kasten utblennen, wenn dat Teel tofaat is
+Vör dat Stoppen fragen
+Dat Programm all … Sekunnen fragen
+Tall an’t Symbol
+Spelen, de loopt
+Noch apen Spelen
+Keen
+Marken in Listen för
+All Spelen
+Spelen, de nich fardig sünd
+Würklich stoppen?
+Maakt Paus
+Spiekert
+Pries
+Siedst Pries
+Siedst Pries, hier sehn siet $1
+Nu to’n siedsten Pries
+$1 över den siedsten Pries
+Pries un siedst Pries in’n Shop
+Priesen ok bi Spelen, de du al hest
+Rutstrieken bet … % över den siedsten Pries
+Op den Markt
+Du kriggst na Geböhren
+Du hest
+Letzte 30 Daag
+Letzt Johr
+Vun-bet in’t letzte Johr
+In 24 Stünnen verköfft
+Saken in dien Inventar
+Weert na Geböhren
+Saken ahn Pries
+Dat Programm leest de Koorten …
+Steam will en Paus. In $1 min geiht dat wieder.
+Steam will en Paus. Versöök dat in en poor Minuten nochmal.
+Dat Programm is op de Steam-Websiet nich anmellt.
+To dit Speel nöömt Steam keen Afteken mit Koorten.
+Koortenpriesen halen
+Fehlt för Stoop $1
+nix, du hest all Koorten
+Fehlt bet Stoop $1
+Koorten, de jüst nüms verköfft
+Fehlen Koorten
+Koopsiet bi Steam opmaken
+Marktweert vun dat Deel, vun dat de Siet apen is
+Lütte Marken mit den Weert op Saken op den Markt un in’t Inventar
+Weert vun dien Inventar op de Inventarsiet
+Wat de fehlen Koorten kost, op Aftekensieden
+Bedrag op de Marken
+Wat du na Geböhren kriggst
+Wat de Köper betahlt
+Marken eerst af dissen Bedrag
+Dialekten""",
+    "gsw": """Zeigt uf de Steam-Siite, was Steam Idle Automation uf dim PC über es Spiel weiss, und startet oder stoppt s.
+Lauft
+Wartet
+Ziil erreicht
+Usgschlosse
+Stunde
+Achievements
+Starte
+Stoppe
+Uf dinere Gratis-Lischte, no nöd dezuetaa
+Über dini Gratis-Lischte dezuetaa
+No nöd verbunde. Klick obe im Browser uf s Symbol vo de Erwiiterig.
+S Programm antwortet nöd. Isch es offe, und isch d Browser-Erwiiterig i sine Iistellige aa?
+De Schlüssel stimmt nöd. Kopier de Verbindigscode namal us em Programm.
+Z vil falschi Schlüssel. Wart e Minute.
+S Programm laat d Erwiiterig nume zueluege. Das chasch i sine Iistellige ändere.
+Du häsch das Spiel im Programm usgschlosse.
+S Programm hät das Spiel nöd i sinere Bibliothek.
+Das hät nöd klappet. Im Protokoll vom Programm staat meh.
+Das isch kein Verbindigscode. Er gseet so us: 8767:siab_…
+De Browser hät d Verbindig nöd erlaubt. Druck namal uf „Verbinde“ und säg ja.
+Verbindigscode
+Im Programm: Iistellige, „Browser-Erwiiterig“, „Kopiere“.
+Verbinde
+Tränne
+Verbunde mit Version $1
+Spielziit
+Alli starte
+Alli stoppe
+Lauft grad
+Es lauft nüt.
+Fertig i
+Bibliothek neu lade
+Iistellige
+Wo
+Uf Spielsiite im Shop
+Uf Community- und Sammelcharte-Siite
+Chliini Marke uf Bilder i Lischte und i de Suechi
+Was aazeigt wird
+Fortschrittsbalke
+Chnopf zum Starte und Stoppe
+Ob s Spiel uf de Gratis-Lischte staat
+Erwiiteret
+Platz vom Chaschte
+I de Siite
+Egge une rächts
+Egge une links
+Chaschte usblände, wänn s Ziil erreicht isch
+Vor em Stoppe fröge
+S Programm alli … Sekunde fröge
+Zahl am Symbol
+Laufendi Spiel
+No offeni Spiel
+Kei
+Marke i Lischte für
+Alli Spiel
+Spiel, wo nöd fertig sind
+Würkli stoppe?
+Pausiert
+Gspeicheret
+Priis
+Tüüfschtpriis
+Da gseene Tüüfschtpriis sit $1
+Jetzt zum Tüüfschtpriis
+$1 über em Tüüfschtpriis
+Priis und Tüüfschtpriis im Shop
+Priis au bi Spiel, wo dir ghöred
+Füreheebe bis … % über em Tüüfschtpriis
+Uf em Märt
+Du überchunnsch nach Gebüüre
+Du häsch
+Letschti 30 Täg
+Letschts Jaar
+Spanne im letschte Jaar
+I 24 Stunde verchauft
+Gägeständ i dim Inventar
+Wärt nach Gebüüre
+Gägeständ ohni Priis
+S Programm list d Charte …
+Steam wott e Pause. I $1 min gaat s wiiter.
+Steam wott e Pause. Probier s i es paar Minute namal.
+S Programm isch uf de Steam-Website nöd aagmäldet.
+Zu dem Spiel nännt Steam kein Abzeiche mit Charte.
+Chartepriis hole
+Fählt für Stufe $1
+nüt, du häsch alli Charte
+Fählt bis Stufe $1
+Charte, wo grad niemer verchauft
+Fählendi Charte
+Chaufsiite bi Steam uftue
+Märtwärt vom Gägestand, wo sini Siite offe isch
+Chliini Marke mit em Wärt uf Gägeständ im Märt und im Inventar
+Wärt vo dim Inventar uf de Inventarsiite
+Was di fählende Charte choschted, uf Abzeiche-Siite
+Betrag uf de Marke
+Was du nach Gebüüre überchunnsch
+Was de Chäufer zalt
+Marke erscht ab dem Betrag
+Dialäkt""",
 }
 
 
@@ -2189,8 +2513,23 @@ def messages(lang: str) -> bytes:
     return (json.dumps({k: {"message": v} for k, v in words.items()}, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+def in_browsers() -> list[str]:
+    """The languages a browser picks on its own: all but the dialects."""
+    return [lang for lang in TEXTS if lang not in languages.dialects()]
+
+
+def dialects() -> bytes:
+    """``of`` = the language that writes its numbers and dates."""
+    about = {row["code"]: row for row in languages.catalog()}
+    rows = {c: {"name": about[c]["name"], "of": about[c]["dialect_of"], "texts": dict(zip(KEYS, TEXTS[c].split("\n"), strict=True))}
+            for c in languages.dialects() if c in TEXTS}
+    text = "// Written by packaging/browser_l10n.py.\nexport const DIALECTS = " + json.dumps(rows, indent=1, ensure_ascii=False) + ";\n"
+    return text.encode("utf-8")
+
+
 def main() -> None:
-    for lang in TEXTS:
+    DIALECTS.write_bytes(dialects())
+    for lang in in_browsers():
         path = TARGET / lang / "messages.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(messages(lang))

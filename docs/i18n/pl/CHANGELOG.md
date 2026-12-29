@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Nowość – Trzy dialekty: bawarski, dolnoniemiecki i szwajcarski niemiecki
+- **Idlowanie jak na alpejskiej hali:** program mówi teraz także w Boarisch, Plattdüütsch, Schwyzerdütsch. Potrafią to też aplikacje na Androida i iPhone'a, rozszerzenie przeglądarki i wtyczka Claude, a każdy dialekt ma własny README.
+- **We własnym kącie:** znajdziesz je w „Języki”, w grupie „Dialekty”. Setup o nie nie pyta i nikomu nie są podpowiadane. Liczby i daty wyglądają jak po niemiecku; wiki i dzienniki zmian pozostają po niemiecku.
+- **Żartem, ale nie w ostrzeżeniach:** wszystko, co dotyczy twojego konta, pieniędzy lub zapisów gry, jest napisane równie jasno jak po niemiecku. Tekstów nie sprawdził jeszcze żaden rodzimy użytkownik, więc daj znać, jeśli coś brzmi dziwnie.
+
 ## [3.6.7] – 2026-12-31
 
 ### Nowość – Wieczór gier ze znajomymi ze Steam

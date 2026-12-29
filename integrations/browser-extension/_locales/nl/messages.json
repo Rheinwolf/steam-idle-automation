@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Labels pas vanaf dit bedrag"
+ },
+ "o_dialect": {
+  "message": "Dialecten"
  }
 }

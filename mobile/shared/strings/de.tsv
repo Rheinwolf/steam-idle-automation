@@ -1870,3 +1870,6 @@ ng_sort_liked	Beste Bewertungen zuerst
 ng_sort_name	Nach Name
 ng_sort_price	Günstigstes zuerst
 ng_me	mir
+dialect	Dialekt
+dialects	Dialekte
+dialects_hint	Ein kleiner Spaß am Rande. Das Programm schlägt sie nie von selbst vor.

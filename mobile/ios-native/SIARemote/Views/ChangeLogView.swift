@@ -76,7 +76,7 @@ struct ChangeLogView: View {
 
     private func load() async {
         loading = true
-        let loader = LogLoader(), wish = self.wish, language = L10n.language
+        let loader = LogLoader(), wish = self.wish, language = L10n.known
         await show(loader.stored(), wish, language)
         let got = await loader.load(language, others: wish.others)
         guard !Task.isCancelled else { return }

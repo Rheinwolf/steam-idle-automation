@@ -21,7 +21,7 @@ from ..library import Game
 from ..rank_words import FAR_DAYS
 from ..scheduler import game_target
 from ..stats_dashboard import hours_text
-from .common import IntBox, guard_wheel, in_background, mnemonic_safe, plain, tell
+from .common import IntBox, guard_wheel, in_background, locale_of, mnemonic_safe, plain, tell
 from .side_panel import CheckLine, Fold, name_of
 from .tables import Column
 from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, show
@@ -86,7 +86,7 @@ class ChaseDialog(ToolDialog):
     def __init__(self, win, games: list[Game], appid: int = 0) -> None:
         super().__init__(win, "chase_title", "chase_hint", 1200, 700)
         self.games = {g.appid: g for g in games}
-        self.locale_ = QLocale(self.t.language.replace("-", "_"))
+        self.locale_ = locale_of(self.t.language)
         self.asking = False
         self.asked: set[tuple[int, str]] = set()       # read by itself in this window already
         self.errors: list[str] = []

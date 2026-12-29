@@ -16,7 +16,7 @@ from .. import config as cfg
 from .. import power_cost as pc
 from ..i18n import decimal_comma
 from ..stats_dashboard import hours_text, money, plain_number
-from .common import in_background, plain
+from .common import in_background, locale_of, plain
 
 GREY = ("#606060", "#a5a5a5")
 REFRESH_MS = 60_000     # the recorder writes every five minutes, midnight has no appointment
@@ -137,6 +137,6 @@ class CostCard(SimpleCardWidget):
             lines.append(t("cost_none"))
         else:
             day = _dt.date.fromtimestamp(r.since)
-            shown = QLocale(t.language.replace("-", "_")).toString(QDate(day.year, day.month, day.day), QLocale.FormatType.ShortFormat)
+            shown = locale_of(t.language).toString(QDate(day.year, day.month, day.day), QLocale.FormatType.ShortFormat)
             lines.append(t("cost_since", day=shown))
         return lines

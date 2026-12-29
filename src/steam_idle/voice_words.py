@@ -2,7 +2,7 @@
 
 Per language one block, per line one meaning and its phrases, separated by commas. Case, accents and punctuation do not matter.
 ``on`` and ``off`` are verbs that stand around the name ("mach … an"); ``fill`` is what may be left out at both ends;
-``unlock`` starts the achievements and nothing else.
+``unlock`` starts the achievements and nothing else. ``numbers`` are 1 to 12 in this order, "zwei|zwoa" are two words for one.
 ``not`` only makes the program ask again. English is understood everywhere.
 """
 from __future__ import annotations
@@ -406,6 +406,63 @@ reload: لائبریری دوبارہ لوڈ کرو, لائبریری پھر ل�
 fill: پلیز, براہ کرم, مہربانی, ذرا, اوکے, اچھا, ٹھیک ہے, سنو, ارے, ابھی, اب, کو, کا, کی, کے, یہ, وہ, والی, گیم, میری, میرے, میرا, مجھے, کیا آپ, کیا تم, سکتے ہو, سکتے ہیں, بس, اور, پی سی, پی سی پر, کمپیوٹر, کمپیوٹر پر, پر, سے, جی
 not: نہیں, نہ, مت, کبھی نہیں, نا
 numbers: ایک, دو, تین, چار, پانچ, چھ, سات, آٹھ, نو, دس, گیارہ, بارہ
+""",
+    "bar": """
+start: start, starte, starten, startn, beginne, beginnen, ofanga, fang an, fang o, idle, idl, idln, spiel, spui, schalte ein, einschalten, eischoitn, mach an, mach o, los, auf gehts, pack mas
+stop: stop, stopp, hoit o, hoid o, hoitn, mach zua, stoppe, stoppen, stoppn, beende, beenden, halte an, pausiere, pause, ausschalten, ausschoitn, schluss, schluss jetz, aufhörn, hör auf, basta, aus is
+open: öffne, öffnen, zeige, zeig, zeig mir, zoag, zoag ma, zoagn, aufmacha, mach auf, wie weit ist, wia weit is, schau, schaug
+on: schalte|ein, schalte|an, mach|an, schoit|ei, schoit|o, mach|o
+off: schalte|aus, mach|aus, schoit|aus, hoit|o, mach|zua
+all: alles, alle, alle spiele, ois, olle, olle spui, des ganze glump, de ganze blosn
+playtime: spielzeit, spielzeiten, spuizeit, stunden, stund, idlen, idln, stunden sammeln, stund sammln
+achievements: erfolge, erfolg, achievements, achievement, trophäen, erfoig, erfoige, freischalten, freischoitn
+unlock: freischalten, freischoitn, schalte frei, schoit frei
+free: gratis pakete, gratispakete, gratis spiele, gratisspiele, gratis spui, kostenlose spiele, kostnlose spui, freispui, geschenkte spiele, gschenkte spui
+slots: gleichzeitig, auf einmal, auf oamoi, parallel, nebeneinander, nebnanand, plätze, plätz
+around: spiele, spiel, spui, setze, setz, auf, ändere, änder, nimm, starte, start, mach, lass, lasse, lass laffa, laffa, anzahl, ozoi
+status: status, was läuft, wos lafft, was läuft gerade, wos lafft grod, wos laaft, wos laaft grod, wie weit, wia weit, wie lange noch, wia lang no, wie lange, wia lang, wie stehts, wia schaugts aus, wia schauts aus, wos is los, wia gehts
+reload: bibliothek neu laden, bibliothek nei ladn, lade bibliothek neu, lad bibliothek nei, spiele neu laden, spui nei ladn, bibliothek aktualisieren, bibliothek auffrischn
+fill: bitte, bittschön, bittsche, hey, he, ok, okay, jetzt, jetz, das, des, den, die, de, der, da, das spiel, des spui, spiel, spui, mein, mei, meine, kannst du, kannst, könntest du, kanntst, mir, ma, mal, moi, a moi, ein, eine, a, an, und, pc, am pc, es, mit, mid, dua, gfälligst, gell, oida
+not: nicht, ned, net, nie, nia, kein, koa
+numbers: eins|oans, zwei|zwoa, drei, vier|viere, fünf|fünfe, sechs|sechse, sieben|siebne, acht|achte, neun|neine, zehn|zehne, elf|elfe, zwölf|zwölfe
+""",
+    "nds": """
+start: starte, start, starten, startest, beginne, beginnen, spiele, spiel, spielen, anmachen, einschalten, anschalten, fang an mit, leg los mit, idle, idlen, lass laufen, weiter mit, setze fort, speel, speelen, spelen, anmaken, inschalten, fang an, legg los, legg los mit, laat lopen, lat lopen, maak wieder mit, mak wieder mit, wieder mit
+stop: stopp, stoppe, stop, stoppen, beende, beenden, halte an, anhalten, ausmachen, ausschalten, abschalten, schließe, schließen, abbrechen, hör auf mit, schluss mit, pausiere, pause, pausieren, beenn, beennen, holl an, anhollen, utmaken, utschalten, afschalten, afbreken, höör op, höör op mit, sluss mit, maak paus, mak paus, paus
+open: öffne, öffnen, zeige, zeig, zeig mir, zeige mir, anzeigen, wie weit ist, details zu, infos zu, wies, wies mi, wiesen, maak op, mak op, opmaken, wo wiet is, vertell mi wat över, kiek na
+on: mach|an, mache|an, schalte|ein, schalte|an, schalt|ein, schalt|an, wirf|an, lass|laufen, fang|an, maak|an, mak|an, schalt|in, smiet|an, laat|lopen, lat|lopen
+off: mach|aus, mache|aus, schalte|aus, schalt|aus, schalte|ab, halte|an, halt|an, brich|ab, hör|auf, maak|ut, mak|ut, schalt|ut, schalt|af, holl|an, breek|af, höör|op
+all: alles, alle, alle spiele, sämtliche spiele, jedes spiel, das ganze, komplett alles, allens, all, all spelen, all de spelen, jeed speel, dat hele, dat ganze, kumplett allens
+playtime: spielzeit, spielzeiten, stunden, stunden sammeln, idlen, idling, das idlen, spielstunden, spielzeit sammeln, speeltied, spieltied, speeltieden, stünnen, stünnen sammeln, dat idlen, tied sammeln, speelstünnen, speeltied sammeln
+achievements: erfolge, erfolg, achievements, achievement, errungenschaften, trophäen, erfolge freischalten, freischalten, freeschalten, achievements freeschalten
+unlock: freischalten, schalte|frei, schalt|frei, freischaltung, freeschalten, schalt|free
+free: gratis pakete, gratispakete, gratis spiele, gratisspiele, kostenlose pakete, kostenlose spiele, gratis lizenzen, gratis sachen, freie pakete, gratis, gratis paketen, gratispaketen, gratis spelen, gratisspelen, gratis saken, spelen för ümsünst, paketen för ümsünst, ümsünst
+slots: gleichzeitig, parallel, auf einmal, zugleich, plätze, slots, parallele, gleichzeitige, togliek, to gliek, op eenmal, op einmal, tosamen, tosammen, plätz
+around: spiele, spiel, spielen, setze, setz, stelle, stell, auf, lass, laufen, nimm, mach, starte, anzahl, zahl, die, der, idle, spelen, speel, sett, op, laat, lat, lopen, maak, mak, start, tall, de
+status: status, wie weit bist du, was läuft, was läuft gerade, wie lange noch, wie lange dauert es noch, wie ist der stand, stand, wie läufts, wie läuft es, wie weit ist es, was machst du, zwischenstand, wo lang noch, wo lange noch, wo lang duert dat noch, wo wiet büst du, wo wiet is dat, wat löppt, wat löppt jüst, woans löppt dat, wo löppt dat, wat maakst du, wat is los, wo steiht dat
+reload: bibliothek neu laden, lade bibliothek neu, bibliothek aktualisieren, aktualisiere bibliothek, spiele neu laden, lade spiele neu, bibliothek laden, spieleliste neu laden, neu laden, bibliothek nieg laden, laad bibliothek nieg, lad bibliothek nieg, bibliothek opfrischen, frisch bibliothek op, spelen nieg laden, laad spelen nieg, speellist nieg laden, nieg laden
+fill: bitte, mal, jetzt, hey, ok, okay, das, die, der, den, dem, das spiel, dem spiel, spiel, mein, meine, meinen, mir, kannst du, könntest du, würdest du, für mich, sofort, gleich, einfach, doch, und, es, pc, am pc, auf dem pc, das sammeln, sammeln, mit, von, wieder, noch, ein, eine, moin, bidde, man, nu, dat, de, dat speel, speel, mien, mi, kannst, kunnst du, för mi, foorts, gau, eenfach, un, an pc, op den pc, op pc, dat sammeln, vun, wedder, een, en, denn, du, digger
+not: nicht, kein, keine, niemals, nie, nich, keen, nix
+numbers: eins|een, zwei|twee, drei|dree, vier|veer, fünf|fief, sechs|söss, sieben|söven, acht, neun|negen, zehn|teihn, elf|ölven, zwölf|twölf
+""",
+    "gsw": """
+start: starte, start, starten, startest, startisch, beginne, beginnen, aafange, fang aa, fang aa mit, fang an mit, spiele, spiel, spielen, spil, spile, anmachen, aamache, einschalten, iischalte, anschalten, aaschalte, leg los mit, leg los, los mit, idle, idlen, lass laufen, laa laufe, weiter mit, wiiter mit, setze fort, mach wiiter mit
+stop: stopp, stoppe, stop, stoppen, beende, beenden, beänd, beände, halte an, anhalten, halt aa, aahalte, ausmachen, usmache, uusmache, ausschalten, usschalte, abschalten, abschalte, schließe, schließen, mach zu, mach zue, zuemache, abbrechen, abbräche, hör auf mit, hör uf mit, hör uf, schluss mit, schluss, fertig mit, pausiere, pause, pausieren
+open: öffne, öffnen, mach auf, mach uf, ufmache, uftue, tue uf, zeige, zeig, zeig mir, zeig mer, zeige mir, anzeigen, aazeige, lueg, lueg aa, wie weit ist, wie wiit isch, details zu, infos zu
+on: mach|an, mache|an, mach|aa, schalte|ein, schalte|an, schalt|ein, schalt|an, schalt|ii, schalt|aa, wirf|an, wirf|aa, lass|laufen, laa|laufe, fang|an, fang|aa, starte|jetzt, start|jetzt
+off: mach|aus, mache|aus, mach|us, mach|uus, schalte|aus, schalt|aus, schalt|us, schalte|ab, schalt|ab, halte|an, halt|an, halt|aa, brich|ab, hör|auf, hör|uf, mach|zu, mach|zue
+all: alles, alle, alli, alle spiele, alli spiel, sämtliche spiele, sämtlichi spiel, jedes spiel, das ganze, s ganze, alles zäme, alles miteinander, alles mitenand, komplett alles
+playtime: spielzeit, spielziit, spielzeiten, spielziite, stunden, stunde, stunden sammeln, stunde sammle, idlen, idling, das idlen, s idlen, zeit sammeln, ziit sammle, spielstunden, spielstunde, spielzeit sammeln, spielziit sammle
+achievements: erfolge, erfolg, erfölg, achievements, achievement, errungenschaften, errungeschafte, trophäen, trophäe, erfolge freischalten, erfolge freischalte, erfölg freischalte, freischalten, freischalte
+unlock: freischalten, freischalte, schalte|frei, schalt|frei, freischaltung, freischaltig
+free: gratis pakete, gratispakete, gratis paket, gratis spiele, gratis spiel, gratisspiele, gratisspiel, kostenlose pakete, kostenlose spiele, gratis lizenzen, gratis lizänze, gratis sachen, gratis sache, freie pakete, gratis züüg, gratis
+slots: gleichzeitig, gliichziitig, parallel, auf einmal, uf eimal, uf einisch, zugleich, zuglich, mitenand, plätze, plätz, slots, parallele, gleichzeitige, gliichziitigi
+around: spiele, spiel, spielen, spile, setze, setz, stelle, stell, auf, uf, lass, laa, laufen, laufe, nimm, mach, starte, start, anzahl, aazahl, zahl, die, der, de, d, idle
+status: status, wie weit bist du, wie wiit bisch, wie wiit bisch du, was läuft, was lauft, was läuft gerade, was lauft grad, wie lange noch, wie lang noch, wie lang no, wie lang gaats no, wie lange dauert es noch, wie lang duurets no, wie ist der stand, wie isch de stand, stand, wie läufts, wie laufts, wie läuft es, wie lauft es, wie weit ist es, wie wiit isch es, was machst du, was machsch, was machsch du, zwischenstand, zwüschestand
+reload: bibliothek neu laden, bibliothek neu lade, lade bibliothek neu, lad bibliothek neu, bibliothek aktualisieren, bibliothek aktualisiere, aktualisiere bibliothek, aktualisier bibliothek, spiele neu laden, spiel neu lade, lade spiele neu, lad spiel neu, bibliothek laden, bibliothek lade, spieleliste neu laden, spiellischte neu lade, neu laden, neu lade
+fill: bitte, bitti, mal, emal, mal schnell, schnäll, jetzt, hey, he, hoi, ok, okay, das, die, der, den, dem, de, d, s, em, das spiel, dem spiel, s spiel, em spiel, spiel, mein, meine, meinen, min, mini, mis, mir, mer, kannst du, könntest du, würdest du, chasch, chasch du, chönntsch, chönntsch du, für mich, für mi, sofort, gleich, einfach, eifach, doch, und, es, pc, am pc, auf dem pc, uf em pc, das sammeln, s sammle, sammeln, sammle, mit, von, vo, wieder, wider, noch, no, ein, eine, e, en, gäll, oder
+not: nicht, nöd, nid, kein, keine, kei, keis, niemals, nie
+numbers: eins|eis, zwei|zwöi, drei|drü, vier|vieri, fünf|föif, sechs|sächs, sieben|sibe, acht, neun|nüün, zehn|zäh, elf|elfi, zwölf|zwölfi
 """,
 }
 

@@ -1870,3 +1870,6 @@ ng_sort_liked	รีวิวดีสุดก่อน
 ng_sort_name	ตามชื่อ
 ng_sort_price	ถูกสุดก่อน
 ng_me	ฉัน
+dialect	ภาษาถิ่น
+dialects	ภาษาถิ่น
+dialects_hint	ความสนุกเล็ก ๆ น้อย ๆ โปรแกรมจะไม่แนะนำเองเด็ดขาด

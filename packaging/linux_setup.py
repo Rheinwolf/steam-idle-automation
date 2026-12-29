@@ -36,7 +36,7 @@ def _write_exec(path: Path, text: str) -> None:
 
 SETUP_SH = r"""#!/usr/bin/env bash
 # Steam Idle Automation – Linux Setup (unpacked by the .run file).
-# Next to it: VERSION, ARCH, LANGUAGES, TEXTS, ui/ (Setup window) and python/ (the program) for this computer.
+# Next to it: VERSION, ARCH, LANGUAGES, DIALECTS, TEXTS, ui/ (Setup window) and python/ (the program) for this computer.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$(cat "$HERE/VERSION")"
@@ -166,8 +166,18 @@ known_languages() {  # "DE, fr xx" → "en,de,fr"
   echo "$out"
 }
 
-keep_languages() {  # after copying: the files that are not wanted go again
+removed_dialects() {  # v3.6.9, before copying: nobody is asked about dialects, but one that was removed in the program stays away
   local code
+  [ -f "$APP_DIR/languages/en.json" ] || return 0  # no such folder yet: nothing was removed
+  while read -r code; do
+    [ ! -f "$APP_DIR/languages/$code.json" ] && grep -qs "\"code\": \"$code\"" "$APP_DIR/_internal/languages/offers.json" && echo "$code"
+  done < "$HERE/DIALECTS"
+  return 0
+}
+
+keep_languages() {  # after copying: the files that are not wanted go again; "$1" = removed_dialects
+  local code
+  for code in $1; do rm -f "$APP_DIR/languages/$code.json"; done
   for code in $(lang_codes); do
     case ",$LANGUAGES," in *",$code,"*) ;; *) rm -f "$APP_DIR/languages/$code.json" ;; esac
   done
@@ -308,8 +318,9 @@ if [ -n "$ENGINE" ]; then
   if live_begin; then echo "@phase handover"
   elif running; then echo "@phase close"; close_running; fi
   echo "@phase copy"
+  gone="$(removed_dialects)"
   SIA_COPY_VERBOSE=1 bash "$HERE/python/install.sh" || exit 1
-  keep_languages
+  keep_languages "$gone"
   echo "@phase register"
   echo "$VERSION" > "$APP_DIR/.sia-version" || exit 1
   set_desktop "$DESKTOP"
@@ -402,11 +413,12 @@ elif running; then
   if ! ask_close; then say "$(t unchanged name="$NAME")"; exit 1; fi
   close_running
 fi
+gone="$(removed_dialects)"
 if ! bash "$HERE/python/install.sh" || ! echo "$VERSION" > "$APP_DIR/.sia-version"; then
   live_end
   say "$(t failed)"; exit 1
 fi
-keep_languages
+keep_languages "$gone"
 set_desktop "$DESKTOP"
 live_end
 say "$(t ready version="$VERSION")"
@@ -447,7 +459,7 @@ def _unpack_single_dir(tar_gz: Path, dest: Path) -> Path:
 
 
 def language_list() -> str:
-    """v3.6.0: ``code|own name|English name|locales`` for each file in ``languages``, for setup.sh."""
+    """v3.6.0: ``code|own name|English name|locales`` for each file in ``languages``, for setup.sh. Dialects are not in it (v3.6.9)."""
     rows = [row for row in languages.catalog() if row["code"] in languages.setup_codes()]
     return "".join("|".join((row["code"], row["name"], row["english"], ",".join(sorted(
         {name.lower().replace("-", "_") for name in row["locales"] if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)
@@ -473,6 +485,7 @@ def _arch_payload(version: str, arch: str, python_tar: Path, ui: Path | None, tm
     (stage / "ARCH").write_text(arch + "\n", encoding="utf-8")
     (stage / "LANGUAGES").write_text(language_list(), encoding="utf-8", newline="\n")
     (stage / "TEXTS").write_text(languages.terminal_texts(), encoding="utf-8", newline="\n")
+    (stage / "DIALECTS").write_text("".join(f"{code}\n" for code in languages.dialects()), encoding="utf-8", newline="\n")
     _write_exec(stage / "setup.sh", SETUP_SH)
     out = tmp / f"{arch}.tar.gz"
     with tarfile.open(out, mode="w:gz", compresslevel=9) as tf:

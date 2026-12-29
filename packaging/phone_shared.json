@@ -1,6 +1,9 @@
 {
   "about": "Texts the phone apps have in common with the PC: name in mobile/shared/strings -> key in languages/*.json. packaging/languages.py write fills them in.",
   "texts": {
+    "dialect": {"pc": "lang_dialect"},
+    "dialects": {"pc": "lang_dialects"},
+    "dialects_hint": {"pc": "lang_dialects_hint"},
     "app_desktop": {"pc": "app_desktop"},
     "app_phone": {"pc": "app_phone"},
     "boom_clearing": {"pc": "boom_clearing"},

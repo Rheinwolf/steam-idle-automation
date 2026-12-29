@@ -564,6 +564,7 @@ steam-idle serve playtime
 | 3.6.6 | Le dé à polices : une autre police toutes les quelques minutes, heures, jours, semaines ou mois | ✅ |
 | 3.6.7 | Une soirée jeux avec vos amis Steam | ✅ |
 | 3.6.8 | Les mises à jour silencieuses gardent le raccourci du bureau, un échec du Setup est signalé | ✅ |
+| 3.6.9 | Trois dialectes : bavarois, bas allemand et suisse allemand | ✅ |
 
 ## Communauté
 

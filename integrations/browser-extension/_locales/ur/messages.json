@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "نشان صرف اس رقم سے اوپر"
+ },
+ "o_dialect": {
+  "message": "بولیاں"
  }
 }

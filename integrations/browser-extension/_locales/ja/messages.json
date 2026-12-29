@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "この金額以上だけに印を付ける"
+ },
+ "o_dialect": {
+  "message": "方言"
  }
 }

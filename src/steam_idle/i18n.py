@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import locale
+from collections.abc import Iterator, Mapping
 
 from . import language_files
 from .language_files import Area as area  # noqa: F401 - for tests and scripts
@@ -89,26 +90,33 @@ def steam_language(lang: str) -> str:
 
 
 class Translator:
-    """``t("key")`` in the wanted language. As long as that one is not here (``wanted`` keeps it) in English, without English in any other."""
+    """``t("key")`` in the wanted language. As long as that one is not here (``wanted`` keeps it) in English, without English in any other.
+    A dialect falls back on its own language first (v3.6.9)."""
 
     def __init__(self, language: str = "") -> None:
         self.wanted = wanted_language(language)
         self._mine: dict[str, str] = {}
         self.language = language_files.RESERVE
-        for code in (self.wanted, language_files.RESERVE, *language_files.installed()):
+        for code in (self.wanted, language_files.dialect_of(self.wanted), language_files.RESERVE, *language_files.installed()):
             if mine := TEXTS.get(code):
                 self._mine, self.language = mine, code
                 break
 
     def __call__(self, key: str, **values) -> str:
-        # when the file was removed, who speaks this language keeps it until the restart
-        for texts in (TEXTS.get(self.language) or self._mine, TEXTS[language_files.RESERVE]):
+        for texts in self._tables():
             if text := texts.get(key):
                 try:
                     return text.format(**values) if values else text
                 except (KeyError, IndexError, ValueError, AttributeError, TypeError):      # a file from another version: other placeholders
                     continue
         return self._elsewhere(key, values)
+
+    def _tables(self) -> Iterator[Mapping[str, str]]:
+        # when the file was removed, who speaks this language keeps it until the restart
+        yield TEXTS.get(self.language) or self._mine
+        if parent := language_files.dialect_of(self.language):
+            yield TEXTS.get(parent) or {}
+        yield TEXTS[language_files.RESERVE]
 
     @staticmethod
     def _elsewhere(key: str, values: dict) -> str:

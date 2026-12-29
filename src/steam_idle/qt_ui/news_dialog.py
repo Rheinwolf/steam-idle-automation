@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import Action, FluentIcon as FIF, RoundMenu, SegmentedWidget, TextBrowser
 
 from .. import game_news as gn, hidden_games
-from .common import add_tabs, in_background, mnemonic_safe, plain
+from .common import add_tabs, in_background, locale_of, mnemonic_safe, plain
 from .side_panel import CheckLine
 from .tables import Column, ListTable
 from .tool_dialogs import GREY, ToolDialog, show
@@ -58,7 +58,7 @@ class NewsDialog(ToolDialog):
     def __init__(self, win, appid: int = 0, name: str = "") -> None:
         super().__init__(win, name or "gn_title", "" if appid else "gn_hint", 1180, 780)
         t, self.desk, self.appid, self.name = self.t, win.live.engine.news, appid, name
-        self.locale_ = QLocale(t.language.replace("-", "_"))
+        self.locale_ = locale_of(t.language)
         self.open_row: Optional[gn.Row] = None
         self.why = ""                   # why Steam gave nothing for this one game
         self.asking = bool(appid)

@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import inventory as inv, inventory_log as il, market as mk
 from ..engine_catalog import num
-from .common import flow_row, guard_wheel, in_background, mnemonic_safe, plain, show_path, tell
+from .common import flow_row, guard_wheel, in_background, locale_of, mnemonic_safe, plain, show_path, tell
 from .price_chart import PriceChart, span_box
 from .side_panel import name_of
 from .tables import Column, ListTable
@@ -38,7 +38,7 @@ class Words:
     """How times, prices and changes are written."""
 
     def __init__(self, t: Callable[..., str]) -> None:
-        self.t, self.locale = t, QLocale(t.language.replace("-", "_"))
+        self.t, self.locale = t, locale_of(t.language)
 
     def date(self, moment: float) -> str:
         return self.locale.toString(QDateTime.fromSecsSinceEpoch(int(moment)).date(), QLocale.FormatType.ShortFormat)

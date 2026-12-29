@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Nouveau – Trois dialectes : bavarois, bas allemand et suisse allemand
+- **Laisser tourner comme à l'alpage :** le programme parle maintenant aussi Boarisch, Plattdüütsch, Schwyzerdütsch. Les applications pour Android et iPhone, l'extension de navigateur et le plugin Claude aussi, et chaque dialecte a son propre README.
+- **Dans leur propre coin :** tu les trouves sous « Langues », dans le groupe « Dialectes ». Le Setup n'en parle pas et personne ne se les voit proposer. Les nombres et les dates s'écrivent comme en allemand ; le wiki et les journaux des modifications restent en allemand.
+- **Pour rire, mais pas avec les avertissements :** tout ce qui touche ton compte, ton argent ou tes sauvegardes est formulé aussi clairement qu'en allemand. Aucun locuteur natif n'a encore relu les textes, alors dis-nous si quelque chose sonne faux.
+
 ## [3.6.7] – 2026-12-31
 
 ### Nouveau – Une soirée jeux avec vos amis Steam

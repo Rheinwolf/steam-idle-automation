@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Nieuw – Drie dialecten: Beiers, Nederduits en Zwitserduits
+- **Idlen als op de alpenweide:** het programma spreekt nu ook Boarisch, Plattdüütsch, Schwyzerdütsch. De apps voor Android en iPhone, de browserextensie en de Claude-plug-in ook, en elk dialect heeft een eigen README.
+- **In hun eigen hoekje:** je vindt ze onder ‘Talen’ in de groep ‘Dialecten’. De Setup vraagt er niet naar en niemand krijgt er een voorgesteld. Getallen en datums zien eruit als in het Duits; de wiki en de wijzigingslogboeken blijven in het Duits.
+- **Grappig, maar niet bij waarschuwingen:** alles wat je account, je geld of je savegames raakt, is even duidelijk geformuleerd als in het Duits. Er heeft nog geen moedertaalspreker meegelezen, dus laat het weten als iets vreemd klinkt.
+
 ## [3.6.7] – 2026-12-31
 
 ### Nieuw – Een spelavond met je Steam-vrienden

@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "निशान सिर्फ़ इस रकम से"
+ },
+ "o_dialect": {
+  "message": "बोलियाँ"
  }
 }

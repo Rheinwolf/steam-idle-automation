@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import card_farming as cf, hidden_games
 from ..eta import format_eta_duration
 from ..i18n import decimal_comma
-from .common import DecimalBox, IntBox, apply_scrolling, guard_wheel, plain
+from .common import DecimalBox, IntBox, apply_scrolling, guard_wheel, locale_of, plain
 from .side_panel import CheckLine, Fold, name_of
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, cookies, show
@@ -63,7 +63,7 @@ class CardsDialog(ToolDialog):
         super().__init__(win, "cards_title", "cards_hint", 1200, 740)
         t = self.t
         self.st: Any = None
-        self.locale_ = QLocale(t.language)
+        self.locale_ = locale_of(t.language)
         self.sum = StrongBodyLabel("", self)
         self.sum.setWordWrap(True)
         self.viewLayout.addWidget(self.sum)

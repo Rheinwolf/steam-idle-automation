@@ -92,6 +92,14 @@ def github(code: str) -> list[str]:
     return out
 
 
+def readme(code: str) -> list[str]:
+    """What a dialect has on GitHub: its README, and a line in the README of its language that leads there."""
+    own, page = DOCS / code / "README.md", f"{code}/README.md)"
+    out = [f"docs/i18n/{page[:-1]}: v{v} is missing" for v in sorted(versions(ROOT / "README.md") - versions(own))]
+    parent = next((row.get("dialect_of") for row in languages.catalog() if row["code"] == code), "") or languages.RESERVE
+    return translated(ROOT / "README.md", own) + out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
+
+
 def pictures(code: str) -> list[str]:
     folder = ROOT / "docs" / "screenshots"
     return [f"docs/screenshots/{code}/{p.name} is missing" for p in sorted((folder / "de").iterdir()) if not (folder / code / p.name).is_file()]
@@ -131,6 +139,8 @@ def phones(code: str) -> list[str]:
     keys = {line.split("\t", 1)[0] for line in read(languages.STRINGS / "en.tsv").splitlines() if "\t" in line}
     own = {line.split("\t", 1)[0]: line.partition("\t")[2] for line in read(languages.STRINGS / f"{code}.tsv").splitlines()}
     out = [f"mobile/shared/strings/{code}.tsv: {key} is missing" for key in sorted(keys) if not own.get(key, "").strip()]
+    if code in languages.dialects():        # phones do not know dialects: both apps read this list, and speak like the language
+        return out + missing(languages.DIALECTS, f"{code}\t")
     for folder in (ANDROID / "res" / f"values-{gen.ANDROID_LANG.get(code, code)}", APPLE / "Localized" / f"{gen.APPLE_LANG.get(code, code)}.lproj"):
         out += [] if folder.is_dir() else [f"{folder.relative_to(ROOT).as_posix()} is missing: run packaging/gen_mobile_strings.py"]
     out += missing(ANDROID / "kotlin/io/github/rheinwolf/steamidle/remote/core/Voice.kt", f'"{code}" to "')
@@ -138,6 +148,8 @@ def phones(code: str) -> list[str]:
 
 
 def browser(code: str) -> list[str]:
+    if code in languages.dialects():        # browsers do not know dialects: they stand in one file, for the settings of the extension
+        return missing(ROOT / "integrations" / "browser-extension" / "lib" / "dialects.js", f'"{code}": {{')
     folder = ROOT / "integrations" / "browser-extension" / "_locales"
     english = json.loads(read(folder / "en" / "messages.json"))
     own = json.loads(read(folder / code.replace("-", "_") / "messages.json") or "{}")
@@ -167,6 +179,7 @@ def discord(code: str) -> list[str]:
 PLACES: dict[str, Callable[[str], list[str]]] = {
     "program": program,                         # languages/<code>.json with the Setups; packaging/setup_languages/<code>.isl if Inno Setup has none
     "github": github,                           # docs/i18n/<code>/: README, change logs and every other page; the rows of languages
+    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and nothing else there
     "pictures": pictures,                       # docs/screenshots/<code>/ for the README
     "privacy": privacy,                         # docs/PRIVACY-*.md
     "wiki": wiki,                               # docs/wiki/<code>-*.md, the side bar, the start pages, the help for AI assistants
@@ -180,8 +193,11 @@ PLACES: dict[str, Callable[[str], list[str]]] = {
 
 
 def places_of(code: str) -> set[str]:
-    """The places a language must be in to count as complete: every one."""
-    return set() if code == languages.RESERVE else set(PLACES)
+    """The places a language must be in to count as complete: every one. A dialect (v3.6.9) has no wiki, no change logs and no
+    section on Discord of its own, there its language speaks for it."""
+    if code == languages.RESERVE:
+        return set()
+    return {"program", "readme", "pictures", "phones", "browser", "claude plugin", "steam deck"} if code in languages.dialects() else set(PLACES) - {"readme"}
 
 
 def gaps(code: str) -> list[str]:

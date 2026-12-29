@@ -1,4 +1,4 @@
-"""The roadmap in the README (English + 21 translations) must stay complete.
+"""The roadmap in the README (English, its translations and the dialects) must stay complete.
 
 The READMEs of languages that are not in LANGS may begin with the version that brought them and link to the English roadmap for the rest.
 
@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur".split()
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur bar nds gsw".split()
 LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/README.md") if p.parent.name not in LANGS)
 ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
 

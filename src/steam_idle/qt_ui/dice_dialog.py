@@ -26,7 +26,7 @@ from ..i18n import decimal_comma, steam_language
 from ..library import Game
 from . import playlists_dialog
 from .collections_dialog import CondLine
-from .common import IntBox, apply_scrolling, flow_row, guard_wheel, in_background, mnemonic_safe, plain, tell
+from .common import IntBox, apply_scrolling, flow_row, guard_wheel, in_background, locale_of, mnemonic_safe, plain, tell
 from .list_pictures import read_picture
 from .side_panel import CheckLine, Fold, PickDialog, name_of
 from .tool_dialogs import ToolDialog, show
@@ -176,7 +176,7 @@ class DiceDialog(ToolDialog):
         self.run: Optional[Run] = None
         self.drawn: list[Game] = []
         self.current: Optional[Game] = None
-        self.locale_ = QLocale(self.t.language)
+        self.locale_ = locale_of(self.t.language)
         self.later = QTimer(self, singleShot=True, interval=250)
         self.later.timeout.connect(self.count)
         self.look = QTimer(self, singleShot=True)

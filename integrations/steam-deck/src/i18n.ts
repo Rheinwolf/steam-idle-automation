@@ -16,18 +16,23 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   nl: "Nederlands", pl: "Polski", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", "zh-CN": "简体中文",
   "zh-TW": "繁體中文", ko: "한국어", ar: "العربية", hi: "हिन्दी",
   id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو",
+  // dialects (DIALECT_OF) stand behind all languages, and only a click brings them up
+  bar: "Dialekt: Boarisch", nds: "Dialekt: Plattdüütsch", gsw: "Dialekt: Schwyzerdütsch",
 };
 
-/** "german", "de-DE", "pt_BR" … -> one of the 22 codes, "" when unknown. */
+/** How a dialect writes its numbers. */
+const DIALECT_OF: Record<string, string> = { bar: "de", nds: "de", gsw: "de" };
+
+/** "german", "de-DE", "pt_BR" … -> one of our codes, "" when unknown. Never a dialect: nobody gets one without asking. */
 export function languageCode(raw: unknown): string {
   const name = String(raw ?? "").trim().toLowerCase().replace("_", "-");
   if (STEAM_NAMES[name]) return STEAM_NAMES[name];
-  const exact = Object.keys(TABLES).find((code) => code.toLowerCase() === name);
+  const exact = Object.keys(TABLES).find((code) => code.toLowerCase() === name && !DIALECT_OF[code]);
   if (exact) return exact;
   const [base] = name.split("-");
   if (base === "zh") return /hant|tw|hk|mo/.test(name) ? "zh-TW" : "zh-CN";
   if (base === "pt") return "pt-BR";
-  return TABLES[base] ? base : "";
+  return DIALECT_OF[base] ?? (TABLES[base] ? base : "");
 }
 
 let steamLanguage = "en";
@@ -61,5 +66,5 @@ export function t(key: Key, values: Record<string, string | number> = {}): strin
 }
 
 export function number(value: number, digits = 0): string {
-  return value.toLocaleString(language(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return value.toLocaleString(DIALECT_OF[language()] ?? language(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import config as cfg, inventory as inv, market as mk, market_history as mh, price_history as ph
 from ..cache_manager import age_text
 from ..engine_catalog import num
-from .common import guard_wheel, in_background, plain, show_path, tell
+from .common import guard_wheel, in_background, locale_of, plain, show_path, tell
 from .tool_dialogs import ToolDialog
 
 EPOCH = _dt.date(1970, 1, 1)
@@ -35,7 +35,7 @@ class PriceChart(QWidget):
 
     def __init__(self, language: str, parent=None) -> None:
         super().__init__(parent)
-        self.locale_ = QLocale(language.replace("-", "_"))
+        self.locale_ = locale_of(language)
         self.points: list[tuple[int, int, int]] = []        # day, value, pieces (0 = no bar)
         self.money: Callable[[int], str] = str
         self.tip: Callable[[int, int, int], str] = lambda _d, v, _n: self.money(v)

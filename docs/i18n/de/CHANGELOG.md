@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Neu – Drei Dialekte: Boarisch, Plattdüütsch und Schwyzerdütsch
+- **Idlen wie auf der Alm:** Das Programm spricht jetzt auch Boarisch, Plattdüütsch, Schwyzerdütsch. Die Apps für Android und iPhone, die Browser-Erweiterung und das Claude-Plugin können es ebenfalls, und jeder Dialekt hat eine eigene README.
+- **In ihrer eigenen Ecke:** Du findest sie unter „Sprachen“ in der Gruppe „Dialekte“. Das Setup fragt nicht danach, und niemand bekommt einen vorgeschlagen. Zahlen und Datum sehen aus wie im Deutschen; Wiki und Änderungsprotokolle bleiben auf Deutsch.
+- **Spaß ja, aber nicht bei Warnungen:** Alles, was dein Konto, dein Geld oder deine Spielstände betrifft, ist genauso eindeutig formuliert wie auf Deutsch. Muttersprachler haben die Texte noch nicht gegengelesen, also sag Bescheid, wenn etwas schief klingt.
+
 ## [3.6.7] – 2026-12-31
 
 ### Neu – Ein Spieleabend mit deinen Steam-Freunden

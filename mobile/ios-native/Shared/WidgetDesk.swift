@@ -12,8 +12,11 @@ struct WidgetShare: Codable, Equatable {
     var road = "auto", covers = true, accent = "steam"
     /// When the user was last seen in the demo, nil = it is not open.
     var demo: Date?
+    /// The dialect the app speaks (v3.6.9), nil or "" = the language of the phone.
+    var dialect: String?
 
     init(pcs: [PC], prefs: AppPrefs, demo: Date?) {
+        dialect = L10n.dialect
         self.pcs = pcs.map { pc in
             var pc = pc // what changes all the time is nobody's business here
             pc.lastSeq = -1; pc.lastOkMs = 0; pc.offlineAlerted = false; pc.told = ""
@@ -59,7 +62,11 @@ enum WidgetDesk {
         if stored, old.map({ !new.looksLike($0) }) ?? true { reload() }
     }
 
-    static func share() -> WidgetShare? { SharedBox.secret("share").flatMap { try? JSONDecoder().decode(WidgetShare.self, from: $0) } }
+    static func share() -> WidgetShare? {
+        let share = SharedBox.secret("share").flatMap { try? JSONDecoder().decode(WidgetShare.self, from: $0) }
+        if SharedBox.inWidget, let share, (share.dialect ?? "") != L10n.dialect { L10n.dialect = share.dialect ?? "" }
+        return share
+    }
 
     /// The widget could read what the app wrote. Now the app knows as well.
     static func greet() {

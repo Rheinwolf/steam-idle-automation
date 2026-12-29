@@ -1870,3 +1870,6 @@ ng_sort_liked	Đánh giá tốt nhất trước
 ng_sort_name	Theo tên
 ng_sort_price	Rẻ nhất trước
 ng_me	tôi
+dialect	Phương ngữ
+dialects	Phương ngữ
+dialects_hint	Một chút vui bên lề. Chương trình không bao giờ tự gợi ý chúng.

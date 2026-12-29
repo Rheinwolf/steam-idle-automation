@@ -106,12 +106,22 @@ class SetupLanguagesTest(unittest.TestCase):
         cls.page = (PACK / "language_page.isi").read_text(encoding="utf-8-sig")
 
     def test_every_language_is_copied_only_when_wanted(self):
-        codes = languages.codes()
+        codes = languages.setup_codes()
         self.assertEqual(re.findall(r"^Source: .*\\([\w-]+)\.json\".*Check: LanguageWanted\('\1'\)$", self.rows, re.M), codes)
         self.assertEqual(re.findall(r"Check: LanguageUnwanted\('([\w-]+)'\)", self.rows), [c for c in codes if c != "en"])
-        self.assertEqual(re.findall(r"^Type: files; Name: \"\{app\}\\languages\\([\w-]+)\.json\"$", self.rows, re.M), codes)
+        self.assertEqual(re.findall(r"^Type: files; Name: \"\{app\}\\languages\\([\w-]+)\.json\"$", self.rows, re.M), codes + languages.dialects())
         self.assertNotIn("filesandordirs; Name: \"{app}\\languages\"", self.rows + self.py)      # a file of one's own stays
         self.assertIn('Excludes: "\\languages\\*"', self.py)       # else the big entry would bring them all
+
+    def test_dialects_come_along_without_a_question(self):
+        """v3.6.9: Windows cannot say that somebody speaks Bavarian, and the Setup stays short."""
+        self.assertEqual(re.findall(r"^Source: .*\\([\w-]+)\.json\".*Check: DialectWanted\('\1'\)$", self.rows, re.M), languages.dialects())
+        shown = self.rows[self.rows.index("function LanguageRow"):]
+        window = languages.WINDOW.read_text(encoding="utf-8")
+        for code in languages.dialects():
+            self.assertNotIn(f"'{code}|", shown)
+            self.assertNotIn(f"'{code}'", window)
+        self.assertIn(f"Dialects = '{','.join(languages.dialects())},'", self.rows)
 
     def test_both_setups_ask(self):
         for text in (self.update, self.combo):

@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "İşaretler yalnızca bu tutardan itibaren"
+ },
+ "o_dialect": {
+  "message": "Lehçeler"
  }
 }

@@ -24,6 +24,18 @@ class CompleteTest(unittest.TestCase):
                 with self.subTest(place=place):
                     self.assertTrue(look("xx"))
 
+    def test_a_dialect_needs_no_wiki_and_no_change_logs_but_everything_else(self):
+        self.assertEqual(languages.dialects(), ["bar", "nds", "gsw"])
+        self.assertEqual(set(complete.PLACES) - complete.places_of("bar"), {"github", "privacy", "wiki", "change log window", "discord"})
+        self.assertNotIn("readme", complete.places_of("de"))
+        self.assertEqual(languages.areas_of("de") - languages.areas_of("bar"), {languages.SETUP_AREA})
+        rows = [*languages.catalog(), {"code": "xx", "name": "Xxish", "english": "Xxish", "dialect_of": "de"}]
+        with mock.patch.object(languages, "catalog", return_value=rows), \
+                mock.patch.object(complete, "texts", return_value=["xx: in the catalog, but there is no languages/xx.json"]):
+            for place in complete.places_of("xx"):
+                with self.subTest(place=place):
+                    self.assertTrue(complete.PLACES[place]("xx"))
+
     def test_a_forgotten_english_sentence_is_found(self):
         page = ROOT / "docs" / "wiki" / "Playtime.md"
         self.assertTrue(complete.translated(page, page))

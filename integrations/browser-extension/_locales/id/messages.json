@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Tanda hanya mulai dari jumlah ini"
+ },
+ "o_dialect": {
+  "message": "Dialek"
  }
 }

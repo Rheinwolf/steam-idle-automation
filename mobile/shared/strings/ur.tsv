@@ -1870,3 +1870,6 @@ ng_sort_liked	بہترین تبصرے پہلے
 ng_sort_name	نام کے لحاظ سے
 ng_sort_price	سب سے سستا پہلے
 ng_me	میں
+dialect	بولی
+dialects	بولیاں
+dialects_hint	بس تھوڑی سی تفریح۔ پروگرام خود سے انہیں کبھی تجویز نہیں کرتا۔

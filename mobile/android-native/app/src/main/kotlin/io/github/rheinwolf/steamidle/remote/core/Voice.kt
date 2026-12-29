@@ -75,7 +75,7 @@ object Voice {
     fun language(p: Prefs) = if (p.voiceLang in languages) p.voiceLang else Texts.language
     /** With the country of the phone, if it speaks this language: `de-AT` stays Austrian. */
     fun spoken(p: Prefs, phone: Locale = Locale.getDefault()): String {
-        val lang = language(p)
+        val lang = language(p).let { Texts.dialects[it]?.of ?: it } // no phone hears a dialect
         return if (phone.country.isNotEmpty() && phone.toLanguageTag().substringBefore('-') == lang) "$lang-${phone.country}" else languages.getValue(lang)
     }
     fun name(lang: String): String = Locale.forLanguageTag(lang).let { l -> l.getDisplayName(l).replaceFirstChar { it.titlecase(l) } }

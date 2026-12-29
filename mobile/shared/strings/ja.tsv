@@ -1870,3 +1870,6 @@ ng_sort_liked	評価が高い順
 ng_sort_name	名前順
 ng_sort_price	安い順
 ng_me	自分
+dialect	方言
+dialects	方言
+dialects_hint	ちょっとしたお遊びです。プログラムが自分からすすめることはありません。

@@ -1,0 +1,1875 @@
+app_name	SIA: Remote Control
+pcs_title	Dien PCs
+pcs_empty	Noch keen PC koppelt. Maak an’n PC Instellungen → Handy-Feernbedenen op, schalt se an un scann den QR-Code.
+add_pc	PC tofögen
+pair_title	PC koppeln
+pair_scan	QR-Code scannen
+pair_or_manual	…oder vun Hand ingeven
+pair_link	Link vun’n PC (http://…/?t=…)
+pair_host	Adress (IP oder Naam)
+pair_port	Port
+pair_code	Koppelcode
+pair_connect	Verbinnen
+pair_checking	Prööv…
+pair_tailscale	Is dit Handy nich in’t WLAN vun den PC oder steiht en VPN in’n Weg? Maak an’n PC Instellungen → Handy-Feernbedenen → „Tohuus un ünnerwegens“ op un scann dissen QR-Code. Dorför bruukt dat dat Postfack in dien Cloudflare-Konto. Mit Tailscale op beide Apparaten geiht ok de 100.x-Adress vun den PC.
+err_offline	PC nich to faten to kriegen. Is he an un in datsülve Nett? Ünnerwegens bruukt dat dat Postfack oder Tailscale.
+err_vpn	De PC antert nich, un op dit Handy is en VPN aktiv. En VPN versparrt faken den Weg to’n PC in’t egen WLAN. Dat hölpt: Wähl an’n PC „Tohuus un ünnerwegens“ un scann dissen QR-Code, oder verlööv in de VPN-App Verbinnen in’t lokale Nett (LAN), oder maak dat VPN to’n Koppeln kott ut. Ok en VPN op den PC kann schuld ween.
+err_invite	Disse QR-Code gellt nich mehr. Maak an’n PC en niegen.
+err_auth	Verkehrt Koppelcode. Bitte den PC nieg koppeln.
+err_locked	To veel verkehrte Codes. Tööv een Minuut un versöök dat nochmal.
+err_api	Disse PC snackt en niegere Version vun de Feernbedenen. Bitte frisch disse App op.
+err_server	De PC antert: %1$s
+err_link	Dat süht nich na en Koppel-Link oder en Adress ut.
+err_scan	De Scanner is nich dor. Giff den Link oder den Code vun Hand in.
+tab_home	Översicht
+tab_lists	Listen
+tab_log	Protokoll
+tab_settings	Instellungen
+sec_playtime	Speeltied
+sec_achievements	Achievements
+sec_free	Gratis-Paketen
+sec_library	Bibliothek
+state_live	löppt
+state_standby	Standby
+state_idle	stoppt
+k_active	Loopt
+k_open	Apen
+k_eta	Resttied
+k_waiting	Töövt
+k_claimed	Haalt
+k_session	Disse Loop
+progress_done	%1$d %% · %2$d vun %3$d fardig
+ach_progress	%1$d / %2$d freeschalt
+start	Start
+stop	Stopp
+reload_library	Bibliothek nieg laden
+lib_titles	%1$d Titels
+lib_loading	laadt…
+lib_source	Born: %1$s
+free_no_session	De Steam-Login is an’n PC noch nich inricht.
+free_pause_until	bet %1$s
+active_title	Löppt jüst
+nothing_running	Jüst löppt nix.
+ach_confirm_title	Achievements freeschalten?
+ach_confirm_text	Dat schalt echte Achievements in dien Steam-Konto free. Dat lett sik nich trüchdreihen.
+ach_confirm_ok	Freeschalten
+cancel	Afbreken
+f_all	All
+f_running	Löppt
+f_open	Apen
+f_done	Fardig
+f_checked	Pröövt
+f_skipped	Utlaten
+f_waiting	Töövt
+f_claimed	Haalt
+f_cooldown	Afköhlen
+search_hint	Naam oder App-ID
+load_more	Mehr laden
+list_count	%1$d Indrääg
+st_running	löppt
+st_queued	töövt
+st_done	fardig
+st_excluded	utslaten
+st_waiting	töövt
+st_claiming	warrt haalt
+st_cooldown	Afköhlen
+st_claimed	haalt
+st_skipped	överspringt
+hours_of	%1$s / %2$s Stn.
+hours	%1$s Stn.
+ach_of	%1$d / %2$d Achievements
+slots	Spelen togliek
+notifications	Mellen
+notifications_text	Fraagt dissen PC so bi all 15 Minuten af un mellt, wenn wat fardig warrt oder stoppt.
+forget_pc	Dissen PC rutnehmen
+forget_confirm	%1$s vun dit Handy rutnehmen? Du kannst em jümmer nieg koppeln.
+remove	Rutnehmen
+offline_banner	Verbinnen weg – versöök dat wieder…
+sent	Sennt
+game_toggle	Dit Speel starten oder stoppen
+about	Info
+app_version	App-Version %1$s · Feernbedenen-API v1
+pc_program	PC-Programm
+app_desktop	Desktop-App
+app_phone	Handy-App
+n_channel	PC-Aktivität
+n_started	%1$s start’t
+n_finished	%1$s fardig – nix mehr to doon
+n_stopped	%1$s stoppt, dor is noch wat över
+n_standby	%1$s töövt op niege Spelen
+n_game_finished	%1$s hett sien Teel tofaat
+n_free_claimed	%1$d niege Gratis-Paketen toföögt
+n_free_many	%1$d niege Gratis-Paketen sünd dor 💸
+n_games_many	%1$d Spelen hebbt ehr Teel tofaat 🎮
+nt_direct	Direkt vun dien PC in disse App, du bruukst keen anner.
+nt_what	Worto wullt du wat hören?
+nt_free	Niege Gratis-Paketen
+nt_game	En Speel hett sien Teel tofaat
+nt_done	Allens fardig, nix mehr to doon
+nt_stopped	Stoppt, ofschoonst noch wat över is
+nt_standby	Töövt op niege Spelen
+nt_started	Wat is start’t worrn
+nt_news	Anner Kraam vun’n PC: Steam-Events, Priesen, Internet-Utfäll …
+nt_when_hint	För niege Gratis-Paketen un fardige Spelen. Bünnelt heet: een Mellen, to’n Bispeel „29 niege Gratis-Paketen sünd dor 💸“. Gellt för all Handys an dissen PC; allens anner kummt foorts.
+nt_other_android	Op Android bruukst du dat nich: Disse App mellt allens sülvst. ntfy is blots för all, de de Mellen ahn disse App hebben wüllt.
+nt_other_ios	Op dat iPhone blots nödig, wenn Mellen foorts kamen mööt: iOS lett disse App blots af un an nakieken.
+nt_when	Wannehr schall dat Mellen kamen?
+nt_way_calm	Bünnelt, sodraad nix Nieget mehr dortokummt (anraadt)
+nt_way_every	Bünnelt, in fasten Afstand
+nt_way_daily	Bünnelt, eenmal an’n Dag
+nt_way_each	Foorts, jeed enkelt (veel Mellen)
+nt_quiet	Nix Nieget siet (Minuten)
+nt_max	Aver hööchstens töven (Minuten)
+nt_every	Afstand (Minuten)
+nt_hour	To wölk Klocktied (0–23)
+err_cert	Dat Zertifikat vun den PC passt nich to den QR-Code. Bitte den aktuellen QR-Code an’n PC nieg scannen.
+conn_cert	De PC wiest en nieg Zertifikat, dat dit Handy nich pröven kann. Bitte den PC nieg koppeln (PC tofögen).
+fp_title	Fingerafdruck verglieken
+fp_text	De PC wiest sien Fingerafdruck ünner Instellungen → Handy-Feernbedenen. Blots wiedermaken, wenn he jüst so anfangt:
+fp_ok	Liek – verbinnen
+enc_on	Verslötelt
+enc_off	Nich verslötelt (an’n PC „Verslöteln“ anmaken)
+offline_alarm_text	Alarm, wenn disse PC offline geiht: He hett vörher antert un is denn nich mehr to faten to kriegen (Stroomutfall, Afstört, Niestart dörch Windows-Update).
+offline_after	Alarm na
+minutes_n	%1$d Min.
+n_offline	Siet %1$d Minuten nich to faten to kriegen – löppt de PC noch?
+n_back	Wedder to faten to kriegen
+n_channel_offline	PC-Offline-Alarm
+settings_title	App-Instellungen
+start_title	Startbildschirm
+start_hint	Mit wölk Siet de App start’t.
+start_auto	Automaatsch – direkt de PC, wenn blots een wiest warrt
+start_overview	Jümmer de PC-Översicht
+start_last	De PC, de toletzt bruukt worrn is
+start_pc	%1$s direkt opmaken
+ov_show	PC-Översicht wiesen
+ov_hint	Utmaakt geiht de App jümmer direkt mit dien Hööft-PC op, un de Piel baven links verswinnt. Dien annern PCs un „PC tofögen“ staht denn in’n Reiter „Instellungen“.
+main_pc	Hööft-PC
+via_home	Tohuus-Nett
+via_direct	Direkt
+via_now	Verbunnen över: %1$s
+shown_title	PCs in de Översicht
+shown_hint	Utblennte PCs blievt koppelt un mellt sik wieder.
+hidden_show	%1$d utblennte PCs wiesen
+hidden_hide	Wedder utblennen
+ios_recommended	(anraadt)
+ios_stop_confirm	%1$s würklich stoppen?
+ios_design	Design
+ios_design_hint	So süht de App ut. Nix is vörschreven – de anraadten Weerten sünd blots markeert.
+ios_advanced	Mehr
+ios_look	Opmaken
+ios_look_auto	Automaatsch
+ios_look_glass	Liquid Glass
+ios_look_material	Melkglas
+ios_look_solid	Faste Koorten
+ios_look_glass_note	Liquid Glass bruukt iOS 26. Dit iPhone hett iOS %1$s, dorüm warrt Melkglas nahmen.
+ios_glass_variant	Glas
+ios_glass_regular	Normaal
+ios_glass_clear	Kloor
+ios_tint	Glas in de Statusfarv infarven
+ios_accent	Akzentfarv
+ios_acc_steam	Steam-Blau
+ios_acc_purple	Lila
+ios_acc_green	Gröön
+ios_acc_orange	Orange
+ios_acc_pink	Pink
+ios_acc_teal	Türkis
+ios_background	Achtergrund
+ios_bg_aurora	Animeert Polarlicht
+ios_bg_gradient	Ruhigen Verloop
+ios_bg_art	Bild vun en Speel, dat löppt
+ios_bg_plain	Een Farv
+ios_scheme	Hell oder düüster
+ios_scheme_dark	Düüster
+ios_scheme_light	Hell
+ios_scheme_system	As dat iPhone
+ios_haptics	Vibreren bi’t Tippen
+ios_interactive	Glas reageert op Anfaten
+ios_morph	Glas-Animatschonen, de tosamenloopt
+ios_radius	Eckenradius
+ios_spacing	Afstand twüschen Koorten
+ios_bg_speed	Tempo vun de Achtergrund-Animatschoon
+ios_tab_minimize	Tab-List bi’t Scrollen lütter maken (iOS 26)
+ios_accessory	Statusreeg över de Tabs (iOS 26)
+ios_covers	Speelbiller wiesen
+ios_progress	Vörankamen wiesen as
+ios_progress_ring	Ring
+ios_progress_bar	Balken
+ios_refresh	Opfrischen all
+ios_seconds_n	%1$d s
+ios_log_lines	Protokollregen
+ios_log_size	Schriftgrött in’t Protokoll
+ios_confirm_stop	Vör dat Stoppen fragen
+ios_reset_design	Design trüchsetten op dat, wat anraadt is
+ios_preview	Vörschau
+ios_done	Fardig
+d_store	Store-Siet
+d_share	Store-Link delen
+notify_blocked_ios	iOS sparrt de Mellen vun disse App. Bitte verlööv se in de Instellungen.
+d_old_pc	Dien PC löppt noch mit Version %1$s. Na en Update sühst du hier all Details.
+d_done_of	%1$d vun %2$d fardig
+d_of_n	vun %1$s
+d_games	Spelen
+d_games_n	%1$d Spelen
+d_hours	Stünnen all
+d_tripwire	Stolperdraht
+d_events	Steam-Events
+d_wait_own	Töövt: du speelst jüst sülvst
+d_wait_device	Töövt: dien Konto speelt op en annern Apparaat
+d_wait_schedule	Töövt op den Tiedplan
+d_wait_steam	Töövt op Steam
+d_tw_ok	Steam tellt richtig (%1$d Spelen pröövt)
+d_tw_bad	Steam tellt weniger as dacht
+d_tw_no_key	Bruukt en Steam-Web-API-Key an’n PC
+d_tw_error	Steam hett bi’t letzte Pröven nich antert
+d_tw_wait	Dat eerste Pröven löppt noch
+d_tw_off	Utmaakt
+d_tw_idle	Pröövt, sodraad Spelen loopt
+d_tw_hint	De PC verglickt sien egen Klock mit de Speeltied, de Steam mellt. Loopt de beiden vun’nanner weg, sühst du dat hier.
+d_ev_items	%1$d vun %2$d Saken sammelt
+d_ev_none	Jüst keen Event
+d_ev_dates	Termins
+d_rate	%1$d Stünnen Speeltied je Stünn
+d_schedule	Tiedplan
+d_sched_on	Verlööft bet
+d_sched_off	Paus bet
+d_stats	Statistik
+d_perfect	Kumplett schafft
+d_started	Anfungen
+d_ach_avg	Dörchsnitt
+d_played_sub	%1$s speelt, %2$s nie start’t
+d_buckets	Spelen na Speeltied
+d_buckets_unit	Speelte Stünnen
+d_nonstop	An’n Stück speelt
+d_days_n	%1$s Daag
+d_two_weeks	Letzte twee Weken
+d_avg	Dörchsnitt je Speel
+d_value	Weert vun de Bibliothek
+d_regular	Normaalpries
+d_now	Pries vundaag
+d_lowest	Siedst Pries
+d_shame	Nie speelt
+d_per_hour	Pries je Stünn
+d_at_goal	Spelen an’t Priesteel
+d_top	An’n meisten speelt
+d_closest	Kott vör dat Priesteel
+d_worst	Düerste Stünnen
+d_more	Mehr wiesen
+d_less	Weniger wiesen
+d_per_day	so bi %1$s Stünnen an’n Dag
+d_goals	Nächste Telen
+d_rank_all	Tosamen
+d_rank_paid	Blots betahlte Spelen
+d_rank_now	%1$d Spelen tellt jüst mit
+d_checked	Letzt Pröven
+d_goal	Teel
+d_left	Noch
+d_price	Pries
+d_paid	Du hest betahlt
+d_zero_at	Priesteel tofaat bi
+d_length	Dörchspeeltied
+d_beat_main	Hööftgeschicht
+d_beat_extra	Geschicht un Extras
+d_beat_full	Allens
+d_own	Dien egen Weert
+d_proton_native	Löppt nativ
+d_proton_platinum	Platin
+d_proton_gold	Gold
+d_proton_silver	Sülver
+d_proton_bronze	Bronze
+d_proton_borked	Löppt nich
+d_reports	%1$d Berichten vun Spelers
+d_kind_free	Gratis-Speel
+d_kind_app	Programm
+d_kind_family	Ut de Familie
+d_protected	%1$d sünd vun Steam schuult un laat sik nich freeschalten
+d_ach_all	All
+d_ach_got	Schafft
+d_ach_open	Apen
+d_ach_hidden	Versteken Achievement
+d_ach_none	Hier gifft dat keen Achievements
+d_tap_reveal	Antippen to’n Opdecken
+ios_app_name	SIA: Remote Control
+ios_not_valve	Keen offiziell Produkt vun Valve. Steam is en Mark vun de Valve Corporation.
+ios_what_title	Wat disse App maakt
+ios_what_text	Dat is de Feernbedenen för dat Programm Steam Idle Automation op dien egen PC; dat Programm kost nix. Dat lett Steam Speeltied för dien Spelen tellen, ahn dat een se speelt, kann Achievements freeschalten un Gratis-Spelen afhalen. Disse App wiest, wat dat jüst deit, un start’t oder stoppt dat.
+ios_terms_text	De Regeln vun Steam verlöövt so’n Automatik nich. Steam kann dien Konto inschränken. Du bruukst se op egen Gefohr.
+ios_demo_start	Demo utprobeern
+ios_demo_hint	Wiest all Sieden mit en utdachten PC un utdachte Spelen. Nix geiht an Steam oder an en echten PC, un een Sekunn tellt as een Minuut.
+ios_demo_banner	Demo · utdachte Daten
+ios_demo_pc	Demo-PC
+ios_demo_done	Fardig (blots in de Demo)
+ios_privacy	Datenschutt-Verkloren
+ios_source	Bornkood op GitHub
+login_title	Steam-Anmellen över’t Handy
+login_plain	Dat Anmellen över’t Handy geiht blots över de verslötelte Verbinnen. Maak an’n PC dat Verslöteln vun de Handy-Feernbedenen an.
+login_needed	„%1$s“ is bi Steam afmellt un Free Packages töövt.
+login_none	„%1$s“ is nich bi Steam anmellt.
+login_open	In de Steam-App bestätigen
+login_again	Steam-App nochmal opmaken
+login_renew	Steam-Anmellen nieg maken
+login_starting	De PC fraagt bi Steam na …
+login_wait	Tööv op dien Bestätigen in de Steam-App …
+login_check	Steam wiest den Apparaat „%1$s“. Bestätig blots, wenn du jüst sülvst hier tippt hest.
+login_scanned	In de Steam-App opmaakt. Nu dor bestätigen.
+login_finishing	Bestätigt. De PC mellt sik an …
+login_done	Schafft, „%1$s“ is wedder bi Steam anmellt.
+login_offline	De PC kriggt Steam jüst nich to faten un versöcht dat wieder.
+login_noapp	De Steam-App güng nich op. Installeer se, mell di dor an un tipp nochmal.
+lv_title	Sperrbildschirm un Dynamic Island
+lv_on	Live-Aktivität wiesen, so lang as de PC löppt
+lv_button	Stopp-Knoop
+lv_clock	Lopen Klock vun’t nächste Speel
+lv_hint	Se start’t, wenn du in de App kiekst, un blifft bet to acht Stünnen. De Klock tellt vun alleen. De annern Tallen kaamt na, wenn iOS de App nakieken lett, mehrsttieds en poormal de Stünn.
+lv_sentence	%1$s steiht bi %2$d Perzent, %3$d vun %4$d Spelen sünd fardig.
+lv_left	Noch so bi %1$s.
+lv_nothing	Jüst löppt nix.
+lv_stop	Allens stoppen
+lv_old	Stand %1$s
+ios_haptic_strength	Woans stark dat vibreert
+w_title	Vörankamen
+w_text	Wo wiet dien PC is un wölk Spelen loopt.
+w_choice	Wat wiest warrt
+w_covers	Covers wiesen
+w_open_once	Maak de App eenmal op, denn füllt sik dat Widget.
+w_no_group	Disse Kopie vun de App is ahn gemeensam Fack för App un Widgets signeert worrn, en Widget blifft dorüm wohrschienlich leddig. Dat is bi Sideloadly mit en Apple-ID, de nix kost, normaal. Mit AltStore oder SideStore installeert schull dat Fack dor ween, över TestFlight is dat jümmer dor. Live-Aktivität, Siri un Kontrollzentrum gaht liekers.
+w_group_ok	Widgets sünd praat: Holl en fre’e Steed op den Home-Bildschirm drückt un söök na disse App.
+in_part	Rebeet
+in_on	An
+in_no_pc	Noch keen PC koppelt. Maak toeerst de App op un koppel een.
+in_stop_all	Allens stoppen
+in_stop_all_text	Stoppt Speeltied, Achievements un Gratis-Paketen an’n PC.
+in_switch_playtime	Speeltied an oder ut
+in_switch_free	Gratis-Paketen an oder ut
+in_start	Starten
+in_start_text	Start’t Speeltied, Achievements oder Gratis-Paketen an’n PC.
+in_start_sum	%1$s starten
+in_stop	Stoppen
+in_stop_text	Stoppt Speeltied, Achievements oder Gratis-Paketen an’n PC.
+in_stop_sum	%1$s stoppen
+in_status	Wo wiet is mien PC?
+in_status_text	Seggt, wo veel schafft is, wat löppt un wo lang dat noch duert.
+in_slots	Tall vun Spelen togliek setten
+in_slots_text	Ännert, wo veel Spelen togliek Speeltied sammelt.
+in_number	Tall
+in_game	Speel
+in_open_game	Speel opmaken
+in_open_game_text	Maakt de Siet vun en Speel in de App op.
+in_start_playtime	Speeltied starten
+in_stop_playtime	Speeltied stoppen
+say_status	Wo wiet is %1$s
+say_status2	Status vun %1$s
+say_start	Start de Speeltied mit %1$s
+say_start2	Start %1$s
+say_stop	Stopp de Speeltied mit %1$s
+say_stop_all	Stopp allens mit %1$s
+say_stop_all2	Stopp %1$s
+say_game	Maak en Speel in %1$s op
+# v2.2.6
+ping_title	Ping to’n PC
+ping_go	Ping!
+ping_hint	Drücken, töven, un al sühst du, wo veel Millisekunnen dien PC för de Antwoort bruukt.
+ping_wait	Ünnerwegens …
+ping_none	Keen Antwoort. De PC is ut, slöppt oder stellt sik doot.
+ping_avg	Dörchsnitt ut %1$s
+ping_history	Letzte Meten
+ping_best	Gauste
+ping_mean	Dörchsnitt
+ping_slowest	Langsamste
+ping_what	Wat warrt meten?
+ping_what_text	De hele Weg: Dat Handy röppt bi’n PC an, de beiden warrt sik över dat Verslöteln eens, dat PC-Programm antert, un de Antwoort kummt trüch. Nau dissen Weg nimmt jeed Tipp in disse App. En Ping in en Speel is lütter, wiel dor de Lien al steiht.
+ping_far_text	Jüst löppt dat över dien Postfack bi Cloudflare. De PC höllt dor jümmerto en Lien hen apen, de Breef warrt also foorts dörchreckt un liggt nich rüm. De Tied geiht för den Ümweg op, un en VPN op Handy oder PC hangt noch een an.
+ping_options	Opschonen
+ping_count	Meten je Druck
+ping_jokes	Spaßige Snacks
+ping_j1	Gauer as en Ogenplinken. Sittst du op den PC?
+ping_j2	Bannig flink. De PC harr wull Langewiel.
+ping_j3	Goot. So bi so lang bruukt en Minsch to’n Verfehren.
+ping_j4	Geiht kloor. Dat Signaal hett de Padd mit Utsicht nahmen.
+ping_j5	Taag. Jichtenswo haalt jüst en Breefduuv Luft.
+ping_j6	Autsch. De Breefduuv is dootbleven, wi schickt de Arven.
+cl_title	Wat is nieg
+cl_installed	op dit Handy
+cl_on_pc	op den PC
+cl_offline	GitHub is jüst nich to faten to kriegen. Du sühst, wat dit Handy al hett.
+cl_nothing	In disse Version hett sik blots an de Desktop-App wat ännert.
+cl_others	Ok de Desktop-App wiesen
+cl_tests	Ok de Test-Regen wiesen
+cl_search	Ännern dörsöken
+cl_new	nieg
+cl_preview	Vörschau
+cl_loading	Ännernprotokoll warrt laadt…
+cl_english	En Deel is jüst nich in dien Spraak to hebben un steiht dorüm op Engelsch dor.
+cl_empty	Nix funnen.
+# v2.3.3
+ping_up	Handy to PC
+ping_down	PC to Handy
+ping_dir	Richt
+ping_dir_both	Beide
+ping_period	Tiedruum
+ping_day	24 Stünnen
+ping_week	7 Daag
+ping_everything	Allens
+ping_both	Ok vun’n PC to’t Handy meten
+ping_both_text	Beide Tallen sünd Hen- un Trüchweeg. De eerste stoppt dat Handy af. De tweete stoppt de PC af: He smitt dat Handy en Ball to un töövt, bet he trüchkummt. För een enkelten Weg müssen twee Klocken op de Millisekunn liek gahn, un dat doot se nie.
+ping_kept	Op den PC spiekert: %1$s
+ping_list	Enkelt Meten
+ping_empty	In dissen Tiedruum noch nix meten.
+ping_off	De PC schrifft jüst nix mit. Dat is in sien Instellungen utmaakt.
+push_title	En annern Weg: de App ntfy
+push_hint	Kummt ok an, wenn de Handy-App to is oder du ünnerwegens büst. De App ntfy (ümsünst) wiest de Mellen an. Se loopt över ehr Server, de se lesen kann un de Internetadress vun dissen PC süht.
+push_enable	Mellen op’t Handy schicken
+push_topic	Privat Kanaal (geheem hollen as en Passwoort)
+push_copy	Kanaal koperen
+push_test	Test schicken
+push_step1	1. De App ntfy halen, se kost nix.
+push_step2	2. Den Kanaal koperen, in ntfy op + tippen un infögen.
+push_step3	3. En Test schicken.
+push_get	ntfy halen
+push_open	Kanaal in ntfy opmaken
+push_copied	Kanaal kopeert
+push_plain	De Kanaal is geheem un warrt blots över de verslötelte Verbinnen wiest. Maak an’n PC dat Verslöteln an oder lees em dor af.
+push_twice	De egen Mellen vun disse App för dissen PC sünd nu ut, dormit nix duppelt kummt.
+push_own_text	Mellt, wenn wat fardig warrt oder stoppt.
+push_own_ios	Mellt, wenn wat fardig warrt oder stoppt. iOS bestimmt, wannehr disse App nakieken dröff, dorüm kann de Mellen later kamen. Foorts geiht dat eerst, wenn de App den Push-Togang vun Apple hett.
+push_own_on	ntfy is ut. Disse App mellt sik wedder sülvst.
+push_double	ntfy is ok noch an, dorüm kummt allens duppelt.
+push_live	Foorts mellen
+push_live_hint	De App höllt en Lien to’n PC apen. Android wiest dorför en lütte stumme Mellen, de du in de Systeminstellungen vun disse App utblennen kannst. Ahn dat kiekt de App blots so bi all 15 Minuten na.
+push_live_road	Ok ünnerwegens, över dien Postfack
+push_live_every	Ünnerwegens ahn apen Lien nakieken all
+push_live_awake	Prozessor waak hollen (an’n sekersten, bruukt mehr Akku)
+push_battery	Android kappt de Lien villicht, üm Akku to sporen, vör allen nachts. Verlööv disse App en Utnahm, dormit Mellen foorts kaamt.
+push_battery_allow	Utnahm verlöven
+push_line	Apen Lien to’n PC
+push_line_on	Höört to: %1$s
+push_line_wait	Nich to faten to kriegen: %1$s
+term_way	Weg to’n PC: %1$s
+term_sealed	Verslöteln: %1$s
+term_unsealed	keen
+term_answer	De PC hett na %1$s ms antert
+term_found	Regen op den PC: %1$s, laad %2$s
+term_done	Regen laadt: %1$s in %2$s s
+term_failed	Nich laadt: %1$s
+term_gone	Afreten bi’t Laden: %1$s
+term_back	Verbinnen wedder dor, dat geiht na Reeg %1$s wieder
+term_go_on	Wiederladen
+term_live	live
+term_reload	Nieg laden
+term_pause	Nich mehr mitlopen
+term_resume	To de niegste Reeg
+term_copy	Protokoll koperen
+term_title	Protokoll as Terminal
+term_replay	Laden un dörchruschen
+term_once	Eenmal je Besöök bi’n PC
+term_always	Jeed Mal bi’t Opmaken
+term_speed	Tempo
+term_slow	To’n Mitlesen
+term_normal	Ruschen
+term_fast	Matrix
+term_instant	Foorts, ahn Show
+term_color	Farven
+term_green	Hacker-Gröön
+term_amber	Barnsteen as 1983
+term_white	Witt
+term_app	Farv vun de App
+term_wrap	Lange Regen ümbreken
+term_all	All
+term_all_long	Allens ut de Logdatei
+term_source	Leest warrt
+term_src_file	De hele Logdatei
+term_src_app	Blots de Regen in’t Programmfinster
+term_new	Niege Regen
+term_now	Live, in echte Tied
+term_every_s	All %1$s Sekunnen
+term_by_hand	Blots, wenn ik nieg laad
+term_file	Logdatei: %1$s MB
+term_important	De PC schrifft blots wichtige Regen rin
+term_no_file	De PC schrifft keen Logdatei, dat sünd de Regen ut sien Finster
+term_copied	Regen kopeert: %1$s
+# v2.5.0
+back	Trüch
+allow	Verlöven
+pair_again	Disse App is vun Grund op nieg boot worrn. Bitte koppel dien PC eenmal nieg: Maak an’n PC Instellungen → Handy-Feernbedenen op un scann den QR-Code. An’n PC blifft allens, as dat is.
+upd_title	App-Updates
+upd_auto	Vun sülvst installeren (anraadt)
+upd_load	Laden, denn fragen
+upd_tell	Blots Bescheed seggen
+upd_off	Ut
+upd_new	Version %1$s is dor
+upd_current	De App is op’n niegsten Stand
+upd_checked	Toletzt nakeken: %1$s
+upd_look	Nu nakieken
+upd_looking	Söök na en niege Version …
+upd_get	Laden un installeren
+upd_loading	Laadt … %1$s
+upd_ready	Laadt un pröövt
+upd_install	Nu installeren
+upd_installing	Installeert … De App geiht kott to.
+upd_skip	Disse Version överspringen
+upd_allow	Dormit sik de App sülvst opfrischen kann, verlööv ehr eenmal, Apps to installeren.
+upd_silent	Dorna fraagt Android nich mehr.
+upd_asks	Disse Android-Version fraagt liekers vör jeed Update.
+upd_tap	Version %1$s is laadt. Tipp, üm se to installeren.
+upd_done	De App hett sik op Version %1$s opfrischt.
+upd_every	Nakieken all
+upd_wifi	Blots in’t WLAN laden
+upd_when	Vun sülvst installeren
+upd_unused	Sodraad du de App nich bruukst
+upd_night	Nachts vun Klock 2 bet 5
+upd_charging	Blots bi’t Opladen vun’n Akku installeren
+upd_tell_after	Na en Update Bescheed seggen
+upd_err_net	GitHub is jüst nich to faten to kriegen.
+upd_err_file	De laadte Datei is nich echt oder twei. Se is löscht worrn.
+upd_err_space	För dat Update is nich noog Spieker free.
+upd_err_install	Android hett dat Update nich installeert. %1$s
+upd_iphone	En iPhone lett nich to, dat sik en App vun’n Computer sülvst opfrischt. Laad de Datei an’n Computer un installeer se as bi’t eerste Mal, to’n Bispeel mit Sideloadly. Dien koppelten PCs blievt.
+upd_file	Datei halen
+upd_tell_new	Niege App-Versionen mellen
+back_btn	Downgrade op v%1$s …
+back_head	Würklich vun v%1$s op v%2$s trüch?
+back_looking	Söök v%1$s op GitHub …
+back_next	Wieder
+back_updates	Automaatsche Updates na en Downgrade
+back_updates_stay	Ut, aver över niege Versionen Bescheed seggen
+back_updates_quiet	Ut, un ok nich na niege Versionen söken
+back_updates_keep	So laten, as se sünd (haalt villicht foorts wedder de niegste Version)
+back_data	Disse ole Version kennt niegere Instellungen villicht nich. Se kann welk övergahn, Verkehrtes wiesen oder nich richtig starten.
+back_swap	De App laadt v%1$s un tuuscht sik dormit sülvst ut. Dien koppelten PCs, Instellungen un Narichten blievt. Dorbi geiht de App to.
+back_note	Vörher schrifft sik de App dien Instellungen op. Kummst du to v%1$s oder nieger trüch, föögt se allens wedder to, wat de ole Version vergeten hett.
+back_gone	Android lett v%1$s nich över disse App installeren, dat geiht eerst af v%2$s. De App mutt vörher deinstalleert warrn. Dat löscht ALL ehr Daten op dit Handy: koppelte PCs, Instellungen un Narichten.
+back_again	Dorna koppelst du jeden PC nieg mit sien QR-Code. An’n PC sülvst ännert sik nix: Spelen, Speeltieden un Instellungen dor blievt.
+back_climb	v%1$s frischt sik wedder sülvst op, sodraad du ehr verlöövst, Apps to installeren. Wullt du dor blieven, stell in ehr „App-Updates“ op „Ut“.
+back_missing	Op GitHub gifft dat keen fardige Android-Datei vun v%1$s.
+back_ready	v%1$s: noch dree Schritten
+back_step_file	De pröövte Datei %1$s liggt in den Orner „Downloads“ vun dit Handy. Se blifft dor, wenn de App weg is.
+back_step_web	Dien Browser laadt de Datei %1$s. Tööv, bet se kumplett dor is.
+back_step_remove	Deinstalleer de App mit den Knoop ünnen. Lees vörher Schritt 3, denn disse Siet verswinnt tosamen mit de App.
+back_step_open	Maak de Dateien-App vun dien Handy op, gah to „Downloads“, tipp op de Datei un verlööv dat Installeren. Koppel dorna dien PCs nieg.
+back_remove	App deinstalleren
+back_retry	Nochmal versöken
+back_done	De App is trüch op Version %1$s.
+notify_blocked	Android sparrt de Mellen vun disse App. Bitte verlööv se in de Instellungen vun’t Handy.
+live_update	Vörankamen live
+live_update_hint	Wiest in de Statuslist un op den Sperrbildschirm, wo wiet de PC is, so lang as Spelen loopt. Ut: Dor blifft blots de lütte stumme Mellen vun „Foorts mellen“.
+wallpaper	Farven vun’t Achtergrundbild
+scheme_system	As dat Handy
+d_rank_known	Tellt för Steam
+d_rank_learning	%1$d Spelen, de Steam noch kennenlehrt, tellt hier nich mit.
+name_title	Naam vun dissen Apparaat
+name_auto	Automaatsch: Naam ut de Instellungen, anners dat Modell
+name_model	Jümmer dat Modell
+name_own	Egen Naam
+name_maker	Hersteller vör dat Modell wiesen
+name_maker_off	Ännert jüst nix, wiel nich dat Modell wiest warrt.
+name_hint	So steiht disse Apparaat in de List an’n PC. En Naam, de an’n PC geven worrn is, geiht vör.
+name_sys	Naam ut de Instellungen
+name_none	noch nich bekannt
+name_why	Apple verraadt Apps statts den echten Naam blots „iPhone“. De App „Kurzbefehle“ dröff em aver lesen un wiedergeven. Dormit he vun sülvst op’n niegsten Stand blifft, legg in „Kurzbefehle“ en Automation an: „App“, disse App, „Wird geöffnet“, „Sofort ausführen“, denn dissen Kurzbefehl.
+name_step1	Niegen Kurzbefehl anleggen (Knoop ünnen).
+name_step2	Akschoon „Gerätedetails abrufen“ tofögen un „Gerätename“ utsöken.
+name_step3	Dorünner „Naam vun dissen Apparaat övernehmen“ ut disse App tofögen un den „Gerätename“ in dat Feld setten.
+name_step4	Eenmal op Afspelen tippen. Fardig.
+name_open	„Kurzbefehle“ opmaken
+name_forget	Dissen Naam vergeten
+in_name	Naam vun dissen Apparaat övernehmen
+in_name_text	Övernimmt den Naam vun dissen Apparaat ut de Akschoon dorvör, dormit an’n PC nich blots „iPhone“ steiht.
+in_name_is	Naam
+in_name_sum	Dissen Apparaat %1$s nömen
+rv_button	Johrstrüchblick
+rv_title	Personalakt %s
+rv_year	Johr:
+rv_file	PERSONALAKT
+rv_name	Naam
+rv_name_value	Dien PC
+rv_dept	Afdelen
+rv_dept_value	Nachtschicht
+rv_since	In de Akten siet
+rv_hours_big	%s Stünnen
+rv_hours_sub	Speeltied sammelt, all Spelen tosamen
+rv_clock_sub	in %s würklich vergahn Stünnen
+rv_note_none	För dit Johr sünd keen Lööp opteekt.
+rv_note_since	De Stünnen tellt af den %s. Vörher hett de App nix opteekt, dorüm kummt ok nix dorto.
+rv_note_log	De öllsten Lööp kaamt ut dat Protokoll.
+rv_tab_card	Steekkoort
+rv_tab_shift	Schichten
+rv_tab_duty	Insätz
+rv_tab_medal	Ehren
+rv_tab_letter	Tüügnis
+rv_card_less	wenig
+rv_card_more	veel
+rv_card_none	nix opschreven
+rv_best_day	Flietigst Dag
+rv_day_hours	%1$s Stünnen an’n %2$s
+rv_days_worked	Daag in’n Deenst
+rv_shift_hint	Sammelte Stünnen na Klocktied
+rv_most	Meiste Spelen togliek
+rv_factor	Stünnen je echte Stünn
+rv_longest	Längste Schicht ahn Paus
+rv_games	Spelen in’n Insatz
+rv_game_n	Speel %s
+rv_unlocked	Achievements freeschalt
+rv_unlock_games	In Spelen
+rv_unlock_day	Best Dag
+rv_unlock_value	%1$s an’n %2$s
+rv_unlock_read	Daten vun Steam, leest för %1$s vun %2$s Spelen.
+rv_free	Gratis-Paketen afhaalt
+rv_letter_title	Arbeitstüügnis
+rv_l_start	Dien PC weer vun’n %1$s bet to’n %2$s in uns Afdelen Nachtschicht in’n Deenst.
+rv_l_hours	In disse Tied hett he %1$s Stünnen schafft, ofschoonst blots %2$s Stünnen vergahn sünd. Woans he dat maakt, hebbt wi lever nich fraagt.
+rv_l_most	He hett op bet to %s Spelen togliek oppasst un keen enkelt dorvun speelt.
+rv_l_long	Sien längste Schicht ahn Paus hett %s Stünnen duert. De Bedriefsraat weet Bescheed.
+rv_l_unlocked	In de Akt staht %s Achievements. Well se verdeent hett, dat is nich uns Afdelen.
+rv_l_free	Blangenbi hett he %s Gratis-Paketen mit na Huus nahmen. Betahlt hett he nie, beswert hett sik nüms.
+rv_l_end	He hett jümmer to uns vullste Tofredenheit arbeidt un weer dorbi bannig liesen, vun den Lüfter mal afsehn.
+rv_sign	De Baas (hett wieldes slapen)
+rv_stamp	VERLÄNGERT
+rv_tab_replay	Steam Replay
+rv_rp_from	Tellt af
+rv_rp_hours	Stünnen vun all Spelen
+rv_rp_games	Spelen
+rv_rp_ach	Achievements
+rv_rp_streak	Daag an’n Stück
+rv_rp_sessions	Mal start’t
+rv_rp_new	Niege Spelen
+rv_rp_months	Stünnen je Maand, vun Steam tellt
+rv_rp_top	An’n meisten speelt, vun Steam tellt
+rv_rp_note	Steam tellt vun’n 1. Januar bet to’n 14. Dezember op all dien Apparaten, ahn Offline-Tied un private Spelen. De App tellt blots, wat se op dissen PC start’t hett. Dorüm wiekt de Tallen vun’nanner af.
+rv_rp_loading	Steam warrt fraagt …
+rv_rp_signin	Steam wiest dien Replay blots di sülvst. Mell di op de Siet „Free Packages“ bi Steam an un maak de Akt dorna nieg op. De Knoop ünnen maakt den Replay op de Siet vun Steam op.
+rv_rp_none	Steam levert för dit Johr keen Replay. Entweder gifft dat keen, oder Steam wiest em de App nich. De Knoop ünnen maakt de Siet vun Steam op.
+rv_rp_network	Steam is jüst nich to faten to kriegen. Bitte versöök dat later nochmal.
+rv_rp_changed	Steam hett anners antert, as de App dat kennt. De Knoop ünnen maakt de Siet vun Steam op.
+rv_rp_open	Steam Replay opmaken
+tw_missing	Bi Steam fehlt %s
+tw_count_app	In de App
+tw_count_steam	Bi Steam
+tw_offset	Verschuuv
+tw_since	Steam tellt nich mehr siet
+tw_why	Wohrschienlich dorvun
+tw_why_outage	Dat Internet weer vun %1$s bet %2$s weg. Dat Speel leep wieder, kriggt Steam siet de Tied aver wohrschienlich nich mehr to faten.
+tw_why_one	Steam tellt de annern Spelen, blots dit nich. Wohrschienlich hett dat de Verbinnen to Steam verloren.
+tw_why_all	Steam tellt jüst keen vun de Spelen, de loopt. Entweder is Steam bannig laat, oder Steam an’n PC hett keen Verbinnen.
+tw_why_ahead	Steam hett mehr, as de App wiest. Dor fehlt nix, de Bibliothek mutt blots nieg laadt warrn.
+tw_what	Wat hölpt
+tw_help_auto	De App beennt dat Speel, start’t dat nieg un haalt de fehlen Tied na. Dat maakt se vun sülvst.
+tw_help_you	Dat Speel eenmal beennen un nieg starten. De Knoop maakt dat un haalt de fehlen Tied na.
+tw_help_ended	Dat Speel is al beennt. De App kann dat nochmal nau so lang lopen laten, as Tied fehlt.
+tw_help_tried	%1$s× heelmaakt. Nu töövt de App op de nächste Mellen vun Steam, dat kann bet to %2$s duern.
+tw_help_gave_up	%s Versöken hebbt nich holpen. Steam an’n PC heel beennen, nieg starten un dat denn hier nochmal versöken.
+tw_fix	Speel nieg starten
+tw_fix_ended	Tied nahalen
+tw_fix_all	All heelmaken
+tw_never	Dit Speel nie pröven
+tw_auto	Vun sülvst heelmaken
+tw_fixed	Toletzt heelmaakt
+tw_fixed_restart	nieg start’t
+tw_fixed_time	haalt %s na
+tw_fixed_ok	Steam tellt wedder
+tw_fixed_wait	töövt op Steam
+tw_unknown	Nich to pröven, Steam nöömt keen Tall: %s
+tw_wait_hint	Steam mellt to laat un in Schüven. Dorüm kummt en Alarm eerst na %s ahn niege Minuut.
+tw_check	Nu pröven
+vo_title	Spraakbefehl
+vo_say	Segg, wat de PC doon schall
+vo_examples	To’n Bispeel
+vo_ex_start	Start %1$s
+vo_ex_stop	Stopp %1$s
+vo_ex_all	Stopp allens
+vo_ex_part	Start de Speeltied
+vo_ex_slots	12 Spelen togliek
+vo_ex_open	Wies mi %1$s
+vo_ex_status	Wo lang noch?
+vo_speak	Snacken
+vo_again	Nochmal snacken
+vo_type	Oder intippen
+vo_heard	Höört
+vo_listening	Ik höör to …
+vo_slots	Spelen togliek: %1$s
+vo_open	%1$s wiesen
+vo_unknown	Dat heff ik nich verstahn.
+vo_else	Oder meenst du
+vo_running	Löppt al.
+vo_idle	Löppt jüst nich.
+vo_excluded	Dit Speel is utslaten. Dat start’t eerst, wenn du dat an’n PC wedder verlöövst.
+vo_go	Maken
+vo_in	Start’t in %1$s s
+vo_none	Dit Handy hett keen Spraakerkennen. Du kannst den Befehl intippen.
+vo_nothing	Ik heff nix höört. Versöök dat nochmal.
+vo_denied	De App dröff dat Mikrofon oder dat Spraakerkennen nich bruken. Beides kannst du in de iPhone-Instellungen verlöven, oder du tippst den Befehl in.
+vo_button	Mikrofon-Knoop in de Översicht
+vo_ask	Ehrdat en Befehl löppt
+vo_ask_always	Jümmer fragen
+vo_ask_soon	3 Sekunnen töven, denn maken
+vo_ask_unsure	Blots fragen, wenn nich seker
+vo_ask_hint	Bi’t Freeschalten vun Achievements warrt jümmer fraagt, denn dat lett sik nich trüchdreihen.
+vo_auto	Bi’t Opmaken foorts tohören
+vo_lang	Spraak, de du snackst
+vo_lang_app	As de App
+vo_local	Wenn’t geiht, op dat Handy erkennen
+vo_local_hint	Denn blifft dien Stimm op dat Handy. Dat versteiht villicht en beten weniger, un de Spraak mutt dor laadt ween.
+vo_privacy	Tohören deit dat Spraakerkennen vun dien Handy. Disse App hett keen Togriep op dat Mikrofon: Se kriggt blots den Text un schickt em an dien PC.
+vo_privacy_ios	Dat Spraakerkennen vun Apple maakt ut dien Stimm Text, op dat iPhone oder bi Apple. Disse App behöllt keen Opnahm un schickt blots den Text an dien PC.
+vo_mic	De App höört to, wieldes du en Befehl för dien PC seggst. Se behöllt keen Opnahm.
+vo_speech	Dien snackten Befehl warrt to Text, dormit dien PC em versteiht.
+in_voice	Spraakbefehl
+in_voice_text	Segg oder tipp, wat de PC doon schall, to’n Bispeel „Start Portal 2“. Vör dat Maken warrt fraagt.
+in_voice_say	Befehl
+in_voice_ask	Wat schall de PC doon?
+in_voice_no	„%1$s“ heff ik nich verstahn.
+say_voice	Befehl för %1$s
+pcset_title	All PC-Instellungen
+pcset_sub	De Instellungen vun dat PC-Programm vun hier ut ännern
+pcset_search	Instellungen dörsöken
+pcset_none	Keen Instellung funnen.
+pcset_only_pc	Blots an’n PC to ännern
+pcset_only_admin	Blots Admin-Handys dröfft dat ännern
+pcset_look	Dit Handy dröff hier blots lesen. Sien Rechten leggt de PC oder en Admin-Handy fast.
+pcset_hidden	Sieden blots för Admin-Handys: %1$s
+pcset_rest	Tabellen, Anmellen un Knööp vun disse Siet gifft dat noch blots an’n PC.
+pcset_long	To lang för’t Handy, bitte an’n PC ännern
+pcset_set	Achterleggt
+pcset_unset	Leddig
+pcset_default	Anraadt: %1$s
+pcset_back	Nehmen, wat anraadt is
+pcset_more	Mehr
+pcset_old	Dorför bruukt de PC Version 2.9.8 oder nieger.
+pcset_range	Vun %1$s bet %2$s
+pcset_save	Spiekern
+pcset_open	Noch nich spiekert: %1$s
+pcset_open_hint	Bet to’n Spiekern ännert sik an’n PC nix.
+pcset_drop	Wegsmieten
+pcset_sure	Ännern
+pcset_many	Dat gifft noch mehr. Föög in de Söök en Woort to.
+play_plan	Wat wo lang lopen schall
+play_plan_sub	Wölk Spelen, wo veel Stünnen un in wölk Reegfolg
+buy_title	Fehlen Koorten köpen
+buy_hint	Rekent ut, wo veel vun jede Koort di bet na dat utsöchte Afteken-Level noch fehlt, un maakt de Siet vun Steam mit de richtigen Tallen op. Den Knoop dor drückst du sülvst; dat Programm köfft nie wat.
+buy_load	Mien Afteken inlesen
+buy_prices	Priesen utreken
+buy_cart	Bi Steam in’n Korf
+buy_next	Nächste Siet opmaken (%1$s vun %2$s)
+buy_col_need	To köpen
+buy_col_cost	So bi
+buy_col_owned	Du hest
+buy_sum	Passen Sets: %1$s. Vörslag: %2$s Sets, %3$s Koorten, so bi %4$s.
+buy_picked	Utsöcht: %1$s Sets, %2$s Koorten, so bi %3$s.
+buy_never	Noch nich inleest. Dat Programm kickt sik toeerst dien Afteken an un fraagt blots dor na Priesen, wo du dat wullt.
+buy_reading	Lees Koorten un Priesen: %1$s vun %2$s …
+buy_none	Keen Set passt to disse Instellungen.
+buy_nothing	De fehlen Koorten vun disse Sets verköfft jüst keeneen.
+buy_confirm	De Siet vun Steam mit %1$s Koorten ut %2$s Sets för so bi %3$s opmaken?
+buy_yes	Bi Steam opmaken
+buy_pages	Dat passt nich op een Siet. Dat warrt %s Sieden, een na de anner.
+buy_note	Prööv bi Steam de Priesen un drück dor den Knoop. Steam leggt Koopopdrääg an un bruukt noog Geld op dat Steam-Konto. Köffte Koorten kannst du een Week lang nich verköpen oder tuschen. Koopopdrääg, de noch apen sünd, sünd hier nich mittellt.
+buy_opened	Steam is in’n Browser apen. Wat du köffst, dat is dien Saak.
+buy_state_new	Pries nich bekannt
+buy_state_ready	praat
+buy_state_short	nich in’n Anbott: %s
+buy_state_opened	opmaakt an’n %s
+buy_gone	nich in’n Anbott
+buy_library	Bitte laad toeerst dien Bibliothek: Ahn ehr sünd de Stünnen vun dien Spelen nich bekannt.
+buy_err_login	De Steam Community süht dien Login nich. Mell di in’n Gratis-Paketen-Tab nieg an.
+buy_err_limit	Steam mellt: to veel Anfragen. Bitte later nochmal versöken.
+buy_err_offline	Keen Verbinnen to Steam.
+buy_err_refused	Steam hett aflehnt:
+buy_err_unknown	Steam hett keen bruukbor Antwoort geven.
+buy_waiting	Steam mellt: to veel Anfragen. Ik tööv %s Min., denn geiht dat wieder.
+buy_loading	Fraag Steam …
+buy_level	Stoop
+buy_foil	Glanzkoort
+fc_title	Mit Frünnen verglieken
+fc_view_friends	Frünnen
+fc_view_games	Speel för Speel
+fc_load	Nieg inlesen
+fc_col_total	Stünnen all
+fc_col_recent	Letzte 2 Weken
+fc_col_games	Spelen
+fc_col_shared	Beide
+fc_col_ahead	Vergleken mit di
+fc_col_best	Meiste Stünnen
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	verstickt de Stünnen
+fc_line_place	Du büst op Platz %1$s vun %2$s.
+fc_line_above	%1$s liggt %2$s vör di.
+fc_line_below	%1$s liggt %2$s achter di.
+fc_line_two	Spelen, de beide hebbt: %1$s. Mehr Stünnen hest du in %2$s, %3$s in %4$s.
+fc_reading	Lees %1$s vun %2$s …
+fc_done	Frünnen mit Stünnen: %1$s. Ahn: %2$s.
+fc_never	Noch nix leest. „Nieg inlesen“ start’t dat.
+fc_err_key	Dorför bruukt dat dien Steam-Web-API-Slötel (Instellungen → Konto).
+fc_err_closed	Steam gifft dien Fründslist nich rut. Is se öffentlich un de Web-API-Slötel richtig?
+fc_why_private	%1$s wiest Spelen un Stünnen nich all Lüüd. Ännern kann dat blots %1$s sülvst, in de Privatsphär-Instellungen vun Steam.
+fc_why_no_hours	%s wiest de Spelen, man verstickt de Stünnen.
+fc_by_total	all Stünnen
+fc_by_recent	de letzten twee Weken
+fc_played	Blots Spelen, de beide speelt hebbt
+fc_search	Na Naams söken
+fc_show_ahead	Du hest mehr
+fc_show_behind	De anner hett mehr
+fc_phone_note	De PC leest dat bi Steam, un Steam wiest dat all Lüüd. Dit Handy wiest dat blots un spiekert nix dorvun.
+fa_title	Achievements verglieken
+fa_col_unlocked	Freeschalt
+fa_col_perfect	100-%%-Spelen
+fa_col_average	Snitt
+fa_col_started	Anfungen
+fa_col_best	Best Fründ hier
+fa_col_rare	Weltwiet
+fa_by_unlocked	freeschalte Achievements
+fa_by_perfect	Spelen mit 100 %%
+fa_by_average	Vörankamen in’n Dörsnitt
+fa_started	Blots Spelen, de beide anfungen hebbt
+fa_line_above	Jüst över di: %1$s (+%2$s).
+fa_line_below	Jüst ünner di: %1$s (−%2$s).
+fa_line_two	Spelen, de beide hebbt: %1$s. Mehr Achievements hest du in %2$s, %3$s in %4$s.
+fa_done	Frünnen mit Achievements: %1$s. Ahn: %2$s.
+fa_why_private	%1$s wiest Achievements nich all Lüüd. Ännern kann dat blots %1$s sülvst, in de Privatsphär-Instellungen vun Steam.
+fa_yes	jo
+fa_loading	Lees de Achievements …
+fa_no_achievements	Dit Speel hett keen Achievements.
+fa_line_game	Vun %1$s Achievements hest du %2$s un %3$s hett %4$s. Beide hebbt %5$s.
+fa_mine_closed	Dien egen wiest Steam nich: Is dien Profil för Spelen apen?
+fa_has_all	all Achievements
+fa_has_theirs	hett blots dien Fründ
+fa_has_mine	hest blots du
+fa_has_both	hebbt beide
+fa_has_nobody	hett keeneen
+fc_state_new	noch nich leest
+fc_state_error	nich to lesen
+fc_err_limit	Steam mellt: to veel Anfragen. Bitte later nochmal versöken.
+fc_err_offline	Keen Verbinnen to Steam.
+fc_err_unknown	Steam hett keen bruukbor Antwoort geven.
+fc_loading	Laad de Frünnenlist …
+fc_checked	Toletzt nakeken: %s
+fc_profile	Steam-Profil opmaken
+fc_again	Nieg lesen
+fa_secret	(versteken Achievement)
+fleet_role_read	Blots lesen
+fleet_role_control	Stüern
+fleet_role_admin	Admin
+fleet_roles	Blots lesen: süht allens, ännert nix. Stüern: start’t un stoppt Saken op dissen PC. Admin: dröff dorto de annern Handys verwalten.
+fleet_shared	Browser oder öllere App (gemeensam Code)
+fleet_seen	Toletzt sehn %1$s · %2$s
+fleet_never	Noch nich sehn
+fleet_rename	Ümnömen
+fleet_name	Naam vun dit Handy
+fleet_remove	Afmellen
+fleet_remove_ask	%1$s afmellen? Dat is foorts rut, ok ünnerwegens. De annern Handys blievt. De Koppelcode warrt nieg, Browser un öllere Apps bruukt also den niegen.
+fleet_shared_ask	Den gemeensamen Code nieg maken? Browsers un öllere Apps bruukt denn den niegen. Handys mit egen Slötel blievt.
+fleet_removed	%1$s is afmellt.
+fleet_admin_ask	%1$s to’n Admin maken? Dat dröff denn annere Handys afmellen un ehr Rechten ännern.
+fleet_way_home	WLAN (tohuus)
+fleet_way_other	en anner Nett
+fleet_add_left	Güllig bet %1$s. So veel Handys lett he noch rin: %2$s.
+fleet_add_used	Dat Handy is koppelt. Disse QR-Code lett nüms mehr rin.
+fleet_add_end	QR-Code ungüllig maken
+fleet_out_title	Dit Handy is afmellt worrn
+fleet_out_text	%1$s lett dit Handy nich mehr rin. Twei is nix: Koppel dat nieg, wannehr du wullt, oder nimm den PC hier rut.
+fleet_title	Handys verwalten
+fleet_mine	Rechten vun dit Handy
+fleet_me	dit Handy
+fleet_add	Noch en Handy koppeln
+fleet_add_hint	Dit Handy maakt en QR-Code, de noch een rinlett, vun överall över dien Cloudflare-Postfack. An’n PC mutt nüms sitten. To’n Admin maakst du dat niege Handy, wenn nödig, dorna ünnen in de List.
+fleet_add_scan	An dat anner Handy: disse App opmaken, op „PC tofögen“ tippen un dissen QR-Code scannen. Liggt dat nich blangen di, schick em den Link, de dor inföögt warrt. Giff em blots Lüüd, de du troost, denn he lett en Handy rin.
+fleet_add_role	Rechten vun dat niege Handy
+fleet_add_minutes	Güllig för (Minuten)
+fleet_add_count	So veel Handys lett he rin
+fleet_add_go	QR-Code maken
+fleet_add_send	Link schicken
+d_places	Nächste Plätz
+d_place_up	▲ %1$s siet %2$s
+d_place_down	▼ %1$s siet %2$s
+d_place_same	nich ännert siet %1$s
+d_place_estimated	Schätzt ut dien Platz, dien Stünnen un de Spelers heel baven. Sodraad du een Dag lang klattert büst, tellt dien echt Tempo.
+d_place_measured	Utrekent ut dat, wat du siet %1$s würklich klattert büst.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder an’n %1$s: kennt %2$s vun di.
+d_ladder_ask	Steam Ladder nieg affragen
+d_ladder_fresh	Niege Stünnen leest Steam Ladder eerst af %1$s wedder in.
+d_ladder_wait	Affragen geiht wedder af %1$s.
+d_ladder_asking	Steam Ladder warrt fraagt …
+d_ladder_limit	Limit: %1$s vun %2$s Anfragen in de letzte Stünn.
+d_ladder_key	Steam Ladder nimmt den Slötel nich an.
+d_ladder_unknown	Steam Ladder kennt dit Profil nich. Maak dat eenmal op steamladder.com op.
+d_ladder_throttled	Steam Ladder will en Paus. De App versöcht dat later nochmal.
+d_ladder_network	Steam Ladder is jüst nich to faten to kriegen.
+boom_name	Sülvstterstören-Modus
+boom_warning	WOHRSCHAU! Disse Modus start’t dien HELE BIBLIOTHEK TOGLIEK!! (Bi di: %1$s Apps)
+boom_warning_real	WOHRSCHAU! Disse Modus start’t ALL INSTALLEERTEN SPELEN IN ECHT, ALL TOGLIEK!! (Bi di: %1$s Spelen)
+boom_warning_both	WOHRSCHAU! Disse Modus start’t dien HELE BIBLIOTHEK TOGLIEK!! (Bi di: %1$s Apps, dorvun %2$s IN ECHT)
+boom_real_note	Echte Spelen gaht mit Finster, Grafik un Toon op. Bi’t Stoppen warrt se tomaakt, wenn’t nödig is mit Gewalt: Wat nich spiekert is, is weg.
+boom_safe_title	Puh, Glück hatt!
+boom_safe_text	Du kannst dissen Modus nich ut de Feern starten. Dien PC leevt wieder.
+boom_safe_how	Well dat würklich will, mutt dat an’n PC verlöven: Instellungen → Speeltied → Sülvstterstören-Modus.
+boom_safe_ok	Leven laten
+boom_text	Dit is keen Simulator. Dien Speeltied warrt villicht spiekert, man de PC kann infreren oder mit en Bluescreen afstörten. Spieker allens un maak all annern Programmen to, VÖRDAT du startst.
+boom_unproven	Bekannt is, dat Steam 32 Spelen togliek tellt. Wat dat mehr tellt, is nich bewiest. Utslatene Spelen, utlehnte un de, de een noch trüchgeven kann, blievt buten.
+boom_ram	Bruukt so bi %1$s GB Arbeitsspieker. Jüst free: %2$s vun %3$s GB.
+boom_wait	„Starten“ warrt in %1$s freegeven. Nutz de Tied un spieker allens.
+boom_open	„Starten“ is freegeven. Is würklich allens spiekert?
+boom_go	Allens starten
+boom_stop	Sülvstterstören beennen
+boom_live	%1$s vun %2$s loopt, %3$s nich start’t, %4$s GB Arbeitsspieker free
+boom_clearing	Vörbereiden: Spelen, de loopt, warrt beennt, Instellungen warrt sekert …
+boom_stopping	Dat Sülvstterstören geiht to Enn. All Spelen warrt tomaakt …
+boom_crash_pc	Dat letzte Mal hett de PC nich överleevt.
+boom_crash_app	Dat letzte Mal hett dat Programm nich överleevt.
+boom_crash_facts	Start %1$s, dörchholen %2$s, bet to %3$s vun %4$s Spelen weern an’t Lopen, toletzt free Arbeitsspieker: %5$s, toletzt start’t: %6$s.
+boom_seen	Verstahn
+cards_open	Sammelkoorten
+cards_start	Farmen starten
+cards_stop	Farmen stoppen
+cards_title	All apen Sammelkoorten halen
+cards_loading	Lees dien Afteken-Siet …
+cards_stopping	Koorten-Farmen warrt stoppt …
+cards_hint	Arbeidt all Spelen af, wo noch Sammelkoorten apen sünd, maakt jeed mit sien letzte Koort to un start’t dat nächste. So lang vele Spelen loopt, rückt Steam meist keen Koorten rut, dorüm kummt een na’t anner an de Reeg.
+cards_hold_note	Speeltied un Achievements maakt Paus, so lang Koorten sammelt warrt, un loopt dorna vun sülvst wieder.
+cards_state_warm	löppt sik warm, noch %1$s
+cards_state_next	nächste Koort in so bi %1$s
+cards_state_soon	nächste Koort jeden Momang
+cards_state_wait	töövt
+cards_sum	Spelen: %1$s · Koorten apen: %2$s
+cards_sum_time	allens fardig in so bi %1$s
+cards_sum_now	in dissen Loop ankamen: %1$s
+cards_sum_paused	maakt Paus
+cards_came	Ankamen Koorten
+cards_came_none	Noch is keen Koort ankamen.
+cards_none	Keen Sammelkoorten apen.
+cards_paused	Maakt Paus, so lang Sammelkoorten haalt warrt
+cards_login	De PC is noch nich bi Steam in’t Web anmellt. Dat geiht ünner Gratis-Paketen.
+cards_col_drops	Drops över
+pty_title	%1$s schafft!
+pty_joke_0	De PC hett arbeidt. Den Rohm kriggst du.
+pty_joke_1	De Stroomreken is dorto nich fraagt worrn.
+pty_joke_2	Jichtenswo will jüst en Grafikkoort Urlaub hebben.
+pty_line	%1$s tofaat an’n %2$s
+pty_line_old	%1$s tofaat
+pty_show	Bild wiesen
+pty_window	Telen, de tofaat sünd
+pty_hint	Jeed Teel warrt nau eenmal fiert. Dat Bild blifft op dissen Apparaat, bet du dat spiekerst oder deelst.
+pty_share	Bild delen
+pty_none	Noch keen Teel tofaat. De eerste Fier kummt noch.
+pty_pic_total	Speeltied tosamen op Steam
+pty_pic_days	%1$s an een Stück
+pty_pic_games	%1$s Spelen speelt
+pty_form_wide	breet
+pty_form_square	quadraatsch
+pty_form_story	hoochkant
+pty_day	1 Dag
+pty_days	%1$s Daag
+d_chase	Ophaalrekner
+d_chase_pace	Mien Stünnen an’n Dag
+d_chase_still	Wenn he opholen deit
+d_chase_same	Wenn he so wiedermaakt
+d_chase_nonstop	Wenn he 24/7 löppt
+d_chase_passed	al överhaalt
+d_chase_keeps	nie, de Afstand blifft
+d_chase_grows	nie, de Afstand wasst
+d_chase_unknown	Tempo nich bekannt
+d_cost	Stroomkosten
+d_cost_today	Vundaag
+d_cost_week	Letzte 7 Daag
+d_cost_month	Disse Maand
+d_cost_year	Dit Johr
+d_cost_all	Allens Opschrevene
+d_cost_estimate	Schätzt mit %1$s W un %2$s je kWh.
+d_cost_typical	Dat sünd typsche Weerten, nich dien. Dreeg dien egen in de Instellungen in.
+d_cost_since	Opteekt siet %1$s.
+d_cost_none	Noch keen Looptied opschreven.
+d_cost_around	Dag un Nacht weren dat so bi %1$s in 30 Daag.
+d_cost_thousand	1.000 Speelstünnen kost so bi %1$s.
+d_cost_extra	So lang as de PC sowieso an weer, tellt blots %1$s W.
+wg_title	Widget för den Startbildschirm
+wg_hint	Wiest op den Startbildschirm, wat dien PC jüst deit, ahn de App optomaken. Du kannst dor ok en fre’e Steed drückt hollen, op Widgets tippen un na SIA Remote söken.
+wg_add	Widget tofögen
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Allens op een Blick
+wg_main	Hööft-PC
+wg_button	Knoop to’n Starten un Stoppen
+wg_button_ach	Achievements kann dat Widget blots stoppen. Start’t warrt se in de App, wiel se vörher nafraagt.
+wg_clear	Dörsichtigkeit
+wg_size	Schriftgrött
+wg_games	Hööchstens so veel Spelen
+wg_order	Reegfolg vun de Spelen
+wg_order_soon	Meist fardige toeerst
+wg_order_far	De mit an’n wenigsten schafft toeerst
+wg_order_pc	As an’n PC
+wg_value	Tall blangen jeed Speel
+wg_value_share	Perzent
+wg_value_hours	Stünnen un Teel
+wg_value_left	Stünnen över
+wg_fill	Covers füllt sik mit dat Vörankamen
+wg_name	Naam vun den PC
+wg_time	Klocktied vun de Tallen
+wg_refresh	Knoop to’n Opfrischen
+wg_now	Nu opfrischen
+wg_tap	Antippen maakt op
+wg_tap_page	De Siet, de dorto passt
+wg_tap_home	De Startsiet
+wg_every	Niege Tallen halen
+wg_every_hint	Android schüfft dat af un an wat rüm, üm Akku to sporen. Sünd Foorts-Mellen an, hollt ok se dat Widget op’n niegsten Stand.
+wg_never	Blots bi’t Antippen
+wg_spare	Paus bi swacken Akku
+wg_off	PC nich to faten to kriegen
+wg_as_of	Stand: %1$s
+wg_loading	Warrt laadt …
+wi_closed	Keen Togriep op de Daten vun de App. Antippen wiest, worüm.
+wi_like_app	As de App
+wi_spare	Paus in’n Stroomspoormodus
+wi_how	Holl en fre’e Steed op den Home-Bildschirm drückt, tipp op „Bearbeiten“, denn op „Widget hinzufügen“, un söök na SIA Remote. Later dat Widget drückt hollen un „Widget bearbeiten“ wählen: Jeed Widget hett egen Instellungen.
+wi_buttons	De Knööp gaht, ahn de App optomaken. Achievements kann dat Widget blots stoppen. Start’t warrt se in de App, wiel se vörher nafraagt.
+wi_every_hint	Dat Widget fraagt dien PC sülvst, all 30 Minuten oder as du dat instellst. Den nauen Momang bestimmt iOS. Is de App apen, gifft se ehr Tallen wieder.
+wi_ready	Praat
+wi_unsure	Blifft villicht leddig
+ch_title	Messenger
+ch_hint	Vun’n PC an’t Handy schrieven un trüch, enkelt oder as Grupp. Bruukt keen Minsch. Is liekers dor.
+ch_empty	Noch keeneen dor. Koppel en Handy un maak dor eenmal den Messenger op.
+ch_no_msgs	Noch nix hier. Segg wat Historisches.
+ch_input	Naricht
+ch_send	Sennen
+ch_secret	Streng geheem
+ch_covered	Streng geheem. Antippen to’n Lesen.
+ch_burn	Sülvstterstören
+ch_burn_0	Nie
+ch_burn_10	10 Sekunnen
+ch_burn_60	1 Minuut
+ch_burn_3600	1 Stünn
+ch_burn_86400	1 Dag
+ch_day_7	7 Daag
+ch_day_14	14 Daag
+ch_day_30	30 Daag
+ch_day_90	90 Daag
+ch_day_365	1 Johr
+ch_waiting	Töövt
+ch_sent	Sennt
+ch_failed	Nich tostellt
+ch_read	Leest
+ch_group_new	Niege Grupp
+ch_group_name	Naam vun de Grupp
+ch_group_edit	Grupp ännern
+ch_group_left	Du büst nich mehr in disse Grupp.
+ch_group_owner	Ännern kann de Grupp blots de Apparaat, de ehr anleggt hett, oder een, de desülven Instellungen mit em deelt.
+ch_delete_chat	Chat löschen
+ch_delete_chat_ask	Dissen Chat op dissen Apparaat löschen? De annern beholt ehrn. Ut en Grupp geihst du dormit rut.
+ch_delete_msg	Naricht löschen
+ch_delete_msg_ask	Disse Naricht löschen? En egene is denn ok bi de annern weg.
+ch_copy	Koperen
+ch_you	Du
+ch_gone	Disse Apparaat is nich mehr koppelt. Lesen geiht noch.
+ch_no_rights	De PC lett dit Handy nich schrieven.
+ch_number	Sekerheitsnummer
+ch_number_hint	Vergliek disse Ziffern op beide Apparaten. Sünd se gliek, sitt dor keeneen twüschen.
+ch_number_same	De Nummern sünd gliek
+ch_unchecked	Verslötelt, Nummer noch nich vergleken
+ch_checked	Verslötelt un vergleken
+ch_key_new	%1$s wiest en niegen Slötel. Na en niege Installatschoon is dat normaal, anners is dat verdächtig. Bet du Jo seggst, geiht nix rut.
+ch_key_accept	Niegen Slötel annehmen
+ch_safe	Wat schuult is
+ch_safe_1	Jede Naricht warrt op den Apparaat vun’n Afsenner versegelt un geiht blots bi’n Empfänger wedder op (HPKE mit X25519 un AES-256, ünnerschreven mit Ed25519). Mitlesen kann Cloudflare nich, un twüschen twee Handys ok de PC in de Midd nich.
+ch_safe_2	De PC süht, well wannehr an wen schrifft un so bi wo veel. Cloudflare süht blots, dat dor wat vörbikummt.
+ch_safe_3	De Breefslötels warrt regelmatig uttuuscht un wegsmeten. Wat vundaag een mitsnitt, geiht na en poor Weken nich mehr op, ok nich mit en klaut Apparaat.
+ch_safe_4	Nich schuult: en Apparaat, de nich sparrt oder de verseucht is, Screenshots, Lüüd, de di över de Schuller kiekt. Bet du de Sekerheitsnummer verglickst, gellt de eerste Slötel op Vertruun. Quantencomputers vun morgen kunnen mitsneden Breven opmaken.
+ch_safe_5	Keen Fachmann vun buten hett dissen Messenger pröövt. För echte Atomcodes bitte wieder dat rode Telefon bruken.
+ch_off_pc	De Messenger is an’n PC utmaakt.
+ch_missing	De PC beedt den Messenger nich an. He bruukt Version 2.5.8 oder nieger, en verslötelt Verbinnen un den Messenger anmaakt in de Instellungen.
+ch_note_one	Niege Naricht
+ch_note_from	Niege Naricht vun %1$s
+ch_note_many	Niege Narichten: %1$s
+ch_wipe	All Narichten vernichten
+ch_wipe_ask	All Narichten op dissen Apparaat löschen? Dor gifft dat keen Trüch, ok nich för Spionen.
+ch_earlier	Fröhere Narichten
+chat_note	Mellung bi niege Narichten
+chat_note_off	Keen
+chat_note_some	Blots dat een dor is
+chat_note_name	Well schrifft
+chat_note_full	Ok den Text
+chat_receipts	De annern wiesen, wat ik leest heff
+chat_secret	Niege Narichten todecken (streng geheem)
+chat_burn	Niege Narichten maakt sik na’t Lesen twei
+chat_key_days	Niegen Breefslötel na
+chat_keep_days	Narichten op dissen Apparaat löschen na
+ch_sync	Glieke Instellungen op all Apparaten
+ch_sync_hint	Ännerst du hier en Instellung, ännert se sik ok op de annern: in’n Messenger un bi allens, wat du ünnen utsöchst. Design, Farven, Anmellen un Orners blievt jümmer bi jeden Apparaat. Twüschen dien PC un sien Handys is dat vun Huus ut an (anraadt), jede anner Apparaat fraagt di eenmal. An’n Anfang gellt de Instellungen vun den Apparaat, op den du dat anmaakst. Bruukt överall Version 2.9.7.
+ch_sync_ask	„%1$s“ will op all Apparaten de glieken Instellungen. Mit dissen Apparaat mitmaken? De Instellungen hier köönt sik dorbi ännern, dat Design nich.
+ch_sync_new	Dit Handy hett nu de glieken Instellungen as dien PC. Design un Farven blievt hier, so as se sünd.
+ch_sync_ok	Goot, so laten
+ch_sync_undo	Trüch, nich mitmaken
+chat_sync_pick	Utsöken, wat deelt warrt
+chat_sync_pick_sub	Un sehn, wölk Apparaten mitmaakt
+ch_sync_yes	Mitmaken
+ch_sync_no	Nee, velen Dank
+ch_sync_in	Maakt mit
+ch_sync_wait	Töövt dor op dien Jo
+ch_sync_out	Maakt nich mit
+ch_sync_invite	Fragen
+chat_sync_what	Ut den Messenger deelt
+chat_sync_more	Ut de annern Instellungen deelt
+ch_sync_more	Blangen den Messenger köönt nu ok de annern Instellungen överall gliek ween, to’n Bispeel de för den Ännern-Verloop un de Updates. Deelt en annern Apparaat se al, gellt hier de Instellungen vun em.
+ch_sync_more_yes	De annern Instellungen dortonehmen
+ch_sync_need	Dat löppt över den Messenger. Maak en PC op, wo de Messenger anmaakt is.
+ch_sync_groups	Gruppen vun jeden Apparaat ut ännern
+ch_sync_sent	De Ännern geiht an „%1$s“, wo de Grupp anleggt is, un gellt, sodraad se dor ankamen is.
+ch_safe_6	Bi glieke Instellungen op all Apparaten seggt sik de Apparaten, de mitmaakt, ehr Instellungen, versegelt so as jede Naricht. Ahn en Jo op den Apparaat sülvst maakt keeneen mit. Well mitmaakt, kann aver ok för de annern wat ännern, to’n Bispeel, wannehr ole Narichten löscht warrt.
+ch_day_1	1 Dag
+ch_shut	De Slötelbund gifft den Slötel to dien Chats jüst nich rut. Slööt dat iPhone op un maak de App nochmal op. Verloren is nix.
+chat_shots	Keen Screenshots vun Chats
+chat_shade	Chats in de App-Översicht todecken
+net_ask	Android fraagt na, ehrdat en App Apparaten in dien Tohuus-Nett to faten kriegen dröff. Ahn dit Verlööf finnt de App dien PC tohuus nich.
+net_state_offline	Siet %s keen Internet. De Spelen loopt wieder.
+net_good	De PC weer offline, aver allens goot
+net_good_sub	De Spelen hebbt nich mal wat markt.
+net_partly	De PC weer offline, un Steam hett wat verpasst
+net_partly_sub	Steam hett plinkert. De App nich.
+net_unsure	De PC weer offline, un Steam seggt dor nix to
+net_unsure_sub	Nich allens leet sik napröven.
+net_off_for	%s offline
+net_li_games	Spelen sünd wiederlopen: %s
+net_li_time_ok	Speeltied is bi Steam ankamen
+net_li_time_wait	Speeltied, de Steam noch nich mellt hett, Spelen: %s
+net_li_time_missing	Speeltied, de nich ankamen is, Minuten: %s
+net_li_time_unsure	Speeltied lett sik nich napröven, Spelen: %s
+net_li_time_short	To kott, dat een de Speeltied nameten kunn
+net_li_time_nokey	Speeltied nich pröövt: keen Steam-Web-API-Slötel
+net_li_ach_ok	Achievements ankamen: %s
+net_li_ach_wait	Achievements noch ünnerwegens: %s
+net_li_ach_missing	Achievements nich ankamen: %s
+net_li_ach_unsure	Achievements, de sik nich napröven laat: %s
+net_li_catch_up	Wat fehlt, haalt de App na
+net_li_free	Free Packages hett töövt un maakt wieder
+net_close	Allens kloor
+net_checking	De PC weer offline. Verglieken mit Steam löppt …
+net_title	Internet-Utfall
+net_group	Internet un IP-Adressen
+net_read	As leest markeren
+net_hist	Utfäll bet nu
+net_hist_none	Noch keen Utfall opschreven.
+net_hist_count	Utfäll
+net_hist_total	Tosamen offline
+net_hist_long	Längst Utfall
+net_hist_off	De PC schrifft jüst nix op. De Schalter steiht in’t PC-Programm in de Instellungen ünner Cache.
+net_hist_all	All wiesen
+net_res_good	allens ankamen
+net_res_partly	wat hett fehlt
+net_res_unsure	lett sik nich napröven
+net_res_checking	warrt noch vergleken
+net_ip_title	IP-Adressen
+net_ip_pc	PC
+net_ip_phone	Dit Handy
+net_ip_wifi	WLAN
+net_ip_lan	Nettwarkkavel
+net_ip_home	Tohuus-Nett
+net_ip_mobile	Mobilfunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Anner Adapter
+net_ip_public	In’t Internet
+net_ip_hint	„In’t Internet“ is de Adress, de Websieden seht. Mit en VPN höört se den VPN-Server un nich dien egen Ansluss. De annern Adressen gellt blots in’t egen Nett. Antippen kopeert en Adress.
+net_ip_none	nich funnen
+net_ip_copied	Adress kopeert
+net_ip_ask	Adress in’t Internet rutfinnen (fraagt Cloudflare)
+net_ip_share	Adressen vun dit Handy an’n PC wiesen
+net_old_pc	Dorför bruukt dat PC-Programm v2.8.5 oder nieger.
+pf_title	Verloren 100 %%
+pf_hint	En Entwickler leggt Achievements na, un en Speel, dat al lang fardig weer, fallt heel liesen ünner 100 %%. Dat Programm markt sik dien perfekten Spelen, verglickt se mit Steam un seggt di Bescheed. Mit en Web-API-Key warrt Steam direkt fraagt; ahn Key warrt blots de Dateien vun den Steam-Client op dissen PC leest, denn fallt mennig Ännern eerst laat op.
+pf_sum	Mit 100 %%: %1$s, verloren: %2$s
+pf_none	Keen Speel hett sien 100 %% verloren. De Entwicklers beneemt sik.
+pf_never	Noch nich nakeken. Bi’t eerste Mal markt sik dat Programm blots, wat vundaag 100 %% hett; allens dorna warrt mellt.
+pf_look	Nu nakieken
+pf_looking	Fraag Steam na dien perfekten Spelen …
+pf_net	Steam hett nich antert. Later nochmal.
+pf_hidden	Steam wiest gor keen freeschalte Achievements. Is dat Profil privat? Dor is nix ännert worrn.
+pf_unlock	Wedder freeschalten
+pf_ask	An den Achievements-Modus övergeven: %1$s. He schalt de fehlen Achievements würklich bi Steam free, foorts, wenn he löppt, anners bi’n nächsten Start.
+pf_what_new	Niege Achievements
+pf_what_gone	Trüchsett
+pf_what_old	Al vörher apen
+pf_state_back	Wedder 100 %% siet %1$s
+pf_state_free	Bi den Achievements-Modus
+pf_state_wait	Töövt bet %1$s
+pf_state_hand	Töövt op di
+pf_checked	Toletzt nakeken: %1$s
+pf_mute	To dit Speel nix mehr mellen
+pf_unmute	Dit Speel wedder mellen
+pf_muted	stumm
+hide_title	Utblennte Spelen
+hide_btn	Speel utblennen
+hide_back	Wedder inblennen
+hide_back_all	All wedder inblennen
+hide_none	Keen Speel is utblennt.
+hide_count	Utblennt: %1$d
+hide_hint	Disse Spelen fehlt in de Listen. Se loopt un tellt liekers wieder, so lang as in de PC-Instellungen nix anners steiht.
+nw_title	Nieget vun dien Spelen
+nw_game	Nieget to dit Speel
+nw_look	Nu nakieken
+nw_read_all	Allens as leest markeren
+nw_unread	Blots nich Leest
+nw_stars	Blots Spelen mit Steern
+nw_all	Allens
+nw_patch	Patchnotes
+nw_news	Nieget
+nw_press	Zeitung
+nw_web	Op Steam opmaken
+nw_star	Dit Speel en Steern geven
+nw_unstar	Steern wegnehmen
+nw_mark_read	As leest markeren
+nw_mark_unread	As nich leest markeren
+nw_sum	Bidrääg: %1$s, nich leest: %2$s
+nw_progress	Bet nu fraagte Spelen: %1$s vun %2$s
+nw_reading	Fraag Steam: %1$s vun %2$s …
+nw_empty	Hier is noch nix. En grote Bibliothek bruukt een bet twee Daag, bet jeed Speel eenmal an de Reeg weer. „Nu nakieken“ fangt mit de Spelen an, de du speelst.
+nw_none	Steam hett nix Nieget to dit Speel.
+nw_loading	Laad den Text …
+nw_no_text	To dissen Bidrag gifft dat hier keen Text. De Siet op Steam wiest em.
+nw_cut	De Bidrag is länger. De Rest steiht op Steam.
+nw_err_net	Steam is nich to faten to kriegen, en nieg Versöök kummt
+nw_err_busy	Steam gifft jüst keen Utkunft, dat Programm töövt en Tiedlang
+nw_err_changed	Steam antert anners as dacht
+sp_sale	Inventar verköpen
+sp_state	%1$s vun %2$s instellt
+sp_next	nächste in %1$s
+sp_rest	maakt Paus, wieder in %1$s
+sp_full	töövt op di: %1$s Anbotten in de Steam-App bestätigen, wieder geiht dat ünner %2$s
+sp_held	maakt Paus
+sp_left	noch so bi %1$s
+sp_hold	Paus maken
+sp_go_on	Wieder
+sp_every	een all %1$s s
+sp_title	Tempo
+iv_title	För Frünnen nich to sehn
+iv_show	Nu wiesen
+iv_hide	Wedder versteken
+iv_unsure	(Steam bestätigt dat nich.)
+iv_st_idle	Praat: Dien Status wesselt, sodraad wat idlet.
+iv_st_busy	Dien Status warrt jüst ännert …
+iv_st_hidden	Vör dien Frünnen versteken. Steam-Status: %1$s.
+iv_st_back	De ole kummt in %1$s s trüch.
+iv_st_skip	Du warrst wiest, bet disse Loop vörbi is. Bi’n nächsten warrst du wedder versteken.
+iv_why_unknown	Steam verraadt dien Status vun nu nich, also is nix versteken worrn: Nüms kunn em trüchhalen. Söök för dorna en fasten Status ut.
+iv_why_refused	Steam hett den Status nich övernahmen. Dien Frünnen seht de Spelen villicht.
+iv_why_open	Steam weer nich to faten to kriegen, dien Status is nich ännert. Dien Frünnen seht de Spelen villicht.
+iv_why_stuck	Dien Steam-Status leet sik nich trüchstellen. Söök in de Frünnenlist bitte sülvst %1$s ut.
+iv_s_invisible	Nich to sehn
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Afwesend
+iv_s_busy	Hett to doon
+pay_title	Betahlte Priesen
+pay_hint	Leest dien egen Koopverloop bi Steam, dormit de Pries je Stünn mit dat rekent, wat du würklich betahlt hest. Dorför bruukt dat den Web-Login (sessionid un steamLoginSecure). Dat Programm leest blots: Dat köfft nix, gifft nix trüch, un de List blifft op dissen PC.
+pay_never	De Koopverloop is noch nich inleest worrn.
+pay_look	Koopverloop inlesen
+pay_looking	Koopverloop warrt leest …
+pay_sum	%1$s utgeven · Pries bekannt bi %2$s Spelen
+pay_refunded	%1$s trüchbetahlt
+pay_per_hour	%1$s je speelte Stünn
+pay_unknown	%1$s Naams to keen Speel toornt
+pay_err_login	Steam kennt den Web-Login nich. Bitte in de Instellungen nieg anmellen (sessionid un steamLoginSecure).
+pay_err_page	De Siet vun Steam süht anners ut as dacht. De Ankööp, de bet nu leest sünd, blievt dor.
+pay_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.
+pay_err_other	De Web-Login höört to en anner Steam-Konto as disse Bibliothek.
+pay_refundable	Trüchgeven geiht
+pay_state_until	Trüchgeven bet %1$s
+pay_state_back	Geld trüch
+pay_state_unknown	Speel nich funnen
+pay_state_none	Keen Speel vun mi
+pay_state_extra	Extra to %1$s
+pay_kind_gift	Geschenk för een
+pay_kind_ingame	In’t Speel köfft
+pay_checked	Toletzt nakeken: %1$s
+pay_phone	Wat du köfft hest un wat dat kost’t hett, geiht denn vun dissen PC an disse Handys, blots över de verslötelte Leiden. Betahldaten warrt weder leest noch sennt.
+cw_title	Koortenwächter
+cw_next	Nächst Mal kieken: %1$s
+cw_soon	Dat eerste Kieken kummt in en poor Minuten.
+cw_none_new	Siet’t letzte Kieken keen niegen Sammelkoorten.
+cw_why_play	Start’t, sodraad Speeltied un Achievements fardig sünd.
+cw_why_schedule	Töövt op den Tiedplaan.
+cw_why_refund	Töövt: Disse Spelen kann een noch trüchgeven.
+cw_why_few	Töövt, bet %1$s Koorten apen sünd.
+cw_why_stopped	Vun Hand stoppt: Disse Spelen roht, bet niege Koorten dorto kaamt oder du sülvst startst.
+cw_checked	Toletzt nakeken: %1$s
+cw_off	Ut. Anmaken kannst du em in de Instellungen vun’n PC, ünner Sammelkoorten.
+wp_sum	%1$s Spelen, %2$s in’t Anbott, %3$s passt
+wp_until	bet %1$s
+wp_today	Vundaag: %1$s
+wp_low_ever	Siedst Pries vun all Tieden: %1$s
+wp_low_seen	Siedst Pries, sehn siet %1$s: %2$s
+wp_col_low	Siedst Pries
+wp_set	Wunschpries
+wp_most	Hööchstens
+wp_cut	Af dissen Rabatt in %%
+wp_at_low	Bi’n siedsten Pries
+wp_mute	To dit Speel nie wat mellen
+wp_own_hint	Een dorvun langt, 0 heet: tellt nich. En Speel mit egen Wunsch folgt nich mehr de Regeln för all Spelen.
+wp_clear	Wunsch rutnehmen
+wp_silent	stumm
+wp_show_all	All
+wp_show_sale	In’n Anbott
+wp_show_fits	Passt
+wp_show_own	Mit Wunsch
+wp_title	Wunschlist un Anbott-Alarm
+wp_look	Nu pröven
+wp_looking	laad Wunschlist un Priesen …
+wp_err_net	Wunschlist kunn nich laadt warrn (Nettwark?).
+wp_err_empty	Wunschlist is leddig oder privat – in Steam › Profil › Privatsphäre öffentlich stellen oder en Web-API-Key indregen.
+wp_err_noid	Keen SteamID64 funnen – bitte in de Instellungen indregen.
+wp_checked	Toletzt nakeken: %1$s
+wp_phone	De List kummt vun dien PC, jümmer över de verslötelte Lien. Dat Handy spiekert nix dorvun. Köfft warrt nie wat.
+sv_title	Speelstänn
+sv_off	Automaatsch Sekern is ut. Anmaken kannst du dat in de Instellungen vun den PC.
+sv_show_all	All
+sv_show_auto	Automaatsch
+sv_show_hand	Vun Hand
+sv_count	Sekerungen: %1$s, dorvun automaatsch: %2$s
+sv_files	Dateien: %1$s
+sv_none	Dor sünd noch keen Sekerungen.
+sv_one	Dit Speel nu sekern
+sv_now	Nu sekern, wat ännert is
+sv_running	Speelstänn warrt sekert …
+sv_waits	Töövt dorop, dat du wat speelst.
+sv_cannot	Op dit System verraadt Steam nich, wölk Speel löppt. Sekert warrt hier blots över den Knoop.
+sv_result	Sekert: %1$s (%2$s), nich ännert: %3$s
+sv_problems	Problemen: %1$s
+sv_tag_auto	Automaatsch
+sv_tag_manual	Sekerung
+sv_tag_before	Vör Trüchspelen
+sv_err_nosteam	Steam-Orner nich funnen.
+sv_playing	Jüst löppt en Speel. Sekert warrt, wenn du ophöörst.
+sv_err_failed	De Sekerungen kunnen nich leest oder schreven warrn. Worüm, steiht in’t Protokoll an’n PC.
+sv_phone	Vun’n PC kaamt blots Naams, Daten un Grötten, jümmer över de verslötelte Lien, nie en Datei. Trüchspelen kannst du en Sekerung blots an’n PC sülvst.
+sl_title	Steam-Level
+sl_goal	Teel
+sl_goal_next	Dat nächste Level
+sl_goal_ten	De nächste vulle Teihner (niege Vitrien)
+sl_goal_own	En egen Level
+sl_own	Mien Teel: Level
+sl_look	Nu bi Steam nakieken
+sl_prices	Billigere Sets söken
+sl_reading	Fraag Steam na dien Level …
+sl_now	Level %1$s · %2$s XP
+sl_left	Noch %1$s XP bet Level %2$s
+sl_pace	+%1$s XP in %2$s Daag
+sl_when	in dit Tempo Level %1$s an’n %2$s
+sl_gives	Level %1$s heet: %2$s Plätz mehr in de Frünnenlist as mit Level 0, Vitrinen: %3$s, Booster-Packs %4$s %% fakener.
+sl_from	%1$s Aftekens: %2$s XP ut Koorten, %3$s XP ut Glanzkoorten, %4$s XP ut allens anner
+sl_rare	Dien roorst Afteken: %1$s, dat hebbt blots %2$s Lüüd
+sl_need	För Level %1$s fehlt an Aftekenstopen: %2$s
+sl_reached	Level %1$s is tofaat.
+sl_plan	In de List: %1$s, dorvun %2$s heel ahn Koop. Kosten: %3$s. Dormit büst du Level %4$s.
+sl_held	Hier höört de List an dien Utgavengrenz op.
+sl_opened	Sets, vun de de Siet bi Steam al apen weer: %1$s. Vör den nächsten Koop warrt se nieg leest, dormit nix duppelt köfft warrt.
+sl_unknown	Sets, vun de noch nüms den Pries kennt: %1$s. Dor kann een mang ween, dat billiger is.
+sl_first	Dien Koorten sünd noch nich inleest. Dat maakt „Billigere Sets söken“.
+sl_login	För den Weg över Koorten bruukt dat dien Anmellen bi Steam sien Websiet an’n PC (Gratis-Paketen-Tab).
+sl_free	nix to köpen, bi Steam maken
+sl_old	Pries is oolt
+sl_err_noid	Dat is nich bekannt, üm wölk Steam-Konto dat geiht. Dreeg dien SteamID64 in (Instellungen → Konto).
+sl_err_key	Steam nimmt den Web-API-Slötel nich an.
+sl_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.
+sl_err_private	Steam wiest för dit Konto keen Aftekens. Dat Profil mutt apentlich ween.
+sl_err_nokey	Dorför bruukt dat dien Steam-Web-API-Slötel (Instellungen → Konto).
+ck_title	Steam-Check
+ck_hint	Steam boot sien Sieden af un an üm, ahn wat to seggen, un denn blifft in dit Programm wat leddig. De Check stellt Steam jede Fraag, de dat Programm anners ok stellt, un seggt di, wölk Antwoort anners worrn is. He leest blots: Dor warrt nix köfft, verköfft oder afhaalt.
+ck_look	Nu pröven
+ck_copy	Bericht koperen
+ck_running	Steam warrt fraagt …
+ck_step	Fraag %1$s vun %2$s: %3$s
+ck_sum_good	%1$s vun %2$s Antwoorten sünd so, as se schüllt
+ck_sum_changed	anners worrn: %1$s
+ck_sum_trouble	ahn en Antwoort, mit de wat antofangen is: %1$s
+ck_sum_skipped	nich fraagt: %1$s
+ck_col_uses	Well dat bruukt
+ck_col_good	Toletzt in de Reeg
+ck_slow_tag	langsam
+ck_s_new	Noch nich fraagt
+ck_p_price	Priesen in’n Shop
+ck_p_search	Söök na Gratis-Spelen
+ck_p_market	Priesen op den Markt
+ck_p_library	Dien Spelen mit Stünnen
+ck_p_level	Dien Level un dien Aftekens
+ck_p_friends	Dien Frünnenlist
+ck_p_history	Dien Koopverloop
+ck_p_badges	Dien Aftekensiet mit Koorten
+ck_s_ok	So, as dat schall
+ck_s_changed	Steam antert anners
+ck_s_down	Steam hett en Stören
+ck_w_changed	Steam hett wohrschienlich wat ümboot. Wat disse Antwoort bruukt, blifft villicht leddig, bet dat en Update vun’t Programm gifft. De kopeerte Bericht hölpt bi’t Heelmaken.
+ck_w_down	De Fehler liggt bi Steam. Vör allen dingsdags pleegt Steam sien Servers.
+ck_g_public	För jeedeen apen
+ck_g_key	Mit dien Web-API-Key
+ck_g_login	Mit dien Anmellen op Steam sien Websiet
+ck_at	Toletzt nakeken: %1$s
+ck_phone	De Siet wiest blots, wölk Antwoorten so sünd, as se schüllt, nie, wat dorin steiht.
+sh_title	Screenshots
+sh_off	Automaatsch Koperen is ut. Anmaken kannst du dat in de Instellungen vun den PC.
+sh_show_all	All
+sh_show_open	Noch nich kopeert
+sh_show_saved	Kopeert
+sh_count	In Steam: %1$s, dorvun kopeert: %2$s
+sh_kept	In Steam löscht, aver noch as Kopie dor: %1$s
+sh_none	Dat gifft noch keen Screenshots. In en Speel maakt Steam mit F12 een.
+sh_now	Niege Biller nu koperen
+sh_running	Screenshots warrt kopeert …
+sh_result	Kopeert: %1$s (%2$s)
+sh_problems	Problemen: %1$s
+sh_sum	Screenshots in Steam: %1$s, dorvun kopeert: %2$s
+sh_err_nosteam	Steam-Orner nich funnen.
+sh_err_account	Dat is nich kloor, to wölk Steam-Konto de Biller höört. Bitte dreeg dien SteamID in de Instellungen in.
+sh_on	Dien PC kopeert niege Screenshots vun sülvst.
+sh_err_full	Dat Loopwark för de Kopien is meist vull, dorüm warrt nix mehr kopeert.
+sh_err_failed	De Screenshots kunnen nich kopeert warrn. Worüm, steiht in’t Protokoll an’n PC.
+sh_phone	Vun’n PC kaamt blots Naams, Tall, Datum un Grött. Lütte Vörschaubiller kannst du an’n PC ünner „Handy-Feernbedenen“ verlöven.
+sh_phone_pics	Vun’n PC kaamt blots lütte Vörschaubiller, över de verslötelte Lien, un dit Handy spiekert se nich. De groten blievt an’n PC.
+sh_no_pics	Dien PC behöllt de Biller för sik. Lütte Vörschaubiller kannst du dor ünner „Handy-Feernbedenen“ verlöven.
+rm_title	Platz maken
+rm_look	Nu nakieken
+rm_reading	Installeerte Spelen warrt leest …
+rm_all_drives	All Loopwarken
+rm_drive	%1$s: %2$s free vun %3$s
+rm_need	%1$s fehlt bet %2$s
+rm_fine	nix mutt weg, %1$s schüllt free ween
+rm_left	Resten: %1$s
+rm_picks	markeerte Spelen: %1$s (%2$s)
+rm_short	dat sünd jümmer noch %1$s to wenig
+rm_pick	Kunn weg
+rm_never	Nie vörslahn
+rm_again	Wedder vörslahn
+rm_played	Toletzt würklich speelt
+rm_hours	Egen Stünnen
+rm_backup	Speelstand-Sekerung
+rm_backup_none	keen
+rm_date_lately	in de letzten 2 Weken
+rm_date_idled	nich bekannt, siet de Tied idelt
+rm_date_none	nie, so wiet bekannt
+rm_err_nosteam	Steam-Orner nich funnen.
+rm_err_stopped	Noch nich nakeken.
+rm_show_picks	Vörslääg
+rm_show_could	Allens, wat weg kunn
+rm_show_all	All installeerten Spelen
+rm_keep_tool	Blifft: Steam bruukt dat
+rm_keep_running	Blifft: löppt jüst
+rm_keep_updating	Blifft: warrt opfrischt
+rm_keep_never	Blifft: du wullt dat so
+rm_keep_recent	Blifft: jüst eerst speelt
+rm_keep_fresh	Blifft: nieg, noch nich utprobeert
+rm_keep_hours	Blifft: veel egen Stünnen
+rm_keep_small	Blifft: to lütt, bringt nix
+rm_on	Dien PC beluert sien Loopwarken.
+rm_off	Dien PC beluert sien Loopwarken nich. Dat lett sik in sien Instellungen anmaken.
+rm_err_failed	De Loopwarken leten sik nich lesen. Worüm, steiht in’t Protokoll an’n PC.
+rm_phone	Dien PC schickt de Naams vun sien Loopwarken, den fre’en Platz un je Speel Naam, Grött, egen Stünnen, dat letzte Spelen un de Speelstand-Sekerung. Keen Orners, un dit Handy spiekert nix dorvun. Deinstalleert warrt blots an’n PC, un dat vun Steam.
+dy_title	Speeldagbook
+dy_look	Echte Stünnen nieg utreken
+dy_reading	De echten Stünnen warrt utrekent …
+dy_failed	De Stünnen vun dien Bibliothek sünd noch nich dor. Laad an’n PC de Speellist un kiek denn nochmal na.
+dy_off	Dat Dagbook is utmaakt, dor warrt nix mitschreven.
+dy_watch	Op dit System seggt Steam nich, wölk Speel löppt, dorüm laat sik keen Törns mitschrieven. De echten Stünnen vun de Bibliothek gaht liekers.
+dy_now	Löppt jüst: %1$s, siet Klock %2$s (%3$s)
+dy_since	Dat Dagbook löppt siet %1$s.
+dy_empty	In disse Tied nix sülvst speelt.
+dy_sum	Sülvst speelt: %1$s
+dy_days	Daag mit Spelen: %1$s
+dy_most	längst Sitten: %1$s
+dy_before	in’n lieken Tiedruum dorvör: %1$s
+dy_library	Dien hele Bibliothek: Steam seggt %1$s h, dorvun sünd %2$s h idelt, över blievt %3$s h würklich speelt.
+dy_unknown	Idlen vör den %1$s is nich bekannt un tellt as speelt.
+dy_sessions	Törns
+dy_longest	Längste Törn
+dy_last	Toletzt speelt
+dy_own	Echte Stünnen tosamen
+dy_idled	Dorvun idelt
+dy_steam	Stünnen bi Steam
+dy_played	Speelt
+dy_period_today	Vundaag
+dy_period_week	7 Daag
+dy_period_month	30 Daag
+dy_period_year	Een Johr
+dy_period_all	Allens
+dy_show_games	Spelen
+dy_show_days	Daag
+dy_show_sessions	Törns
+dy_show_library	Echte Stünnen vun de Bibliothek
+dy_phone	Dien PC schickt, wannehr du wölk Speel wo lang speelt hest, un de Stünnen vun dien Bibliothek. Dit Handy spiekert nix dorvun. Indrääg löschen kannst du blots an’n PC.
+tr_title	Trophäenschapp
+tr_points	De roorsten Achievements ut dien hele Bibliothek. Steam seggt, wo veel Perzent vun all Spelers jeed dorvun hebbt. Je roorer, desto mehr Punkten: 1 Punkt, wenn dat jeedeen hett, 100 Punkten bi 1 %%, 1000 Punkten af 0,1 %% daal.
+tr_look	Nu bi Steam nakieken
+tr_reading	Steam warrt fraagt …
+tr_progress	Steam warrt fraagt: %1$s vun %2$s Spelen
+tr_at	Stand: %1$s.
+tr_never	Steam is noch nich fraagt worrn.
+tr_sum	Achievements: %1$s · Punkten: %2$s · Spelen: %3$s · dorvun op 100 %%: %4$s
+tr_first	bet %1$s
+tr_step	%1$s bet %2$s
+tr_left_out	Spelen, de dörch de Opschonen weglaten sünd: %1$s
+tr_empty	Hier steiht noch nix.
+tr_own	Blots Spelen ahn Hölp vun dit Programm
+tr_own_hint	Lett jeed Speel weg, in dat de Achievements-Modus mal leep oder dat he fardig maakt hett, so wiet as sik dat Programm erinnert.
+tr_rare	Roor (bet 5 %%)
+tr_rarest	Dat roorste
+tr_col_points	Punkten
+tr_show_rarest	Roorste Achievements
+tr_show_games	Spelen
+tr_show_news	Toletzt dortokamen
+tr_err_nokey	Dorför bruukt dat dien Steam-Web-API-Slötel (Instellungen → Konto).
+tr_err_noid	Dat is nich bekannt, üm wölk Steam-Konto dat geiht. Dreeg dien SteamID64 in (Instellungen → Konto).
+tr_err_nogames	De Bibliothek is noch nich laadt.
+tr_err_key	Steam nimmt den Web-API-Slötel nich an.
+tr_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.
+tr_err_limit	Steam hett för den Momang noog Fragen. In 15 Minuten geiht dat wieder.
+tr_err_changed	Steam antert, seggt aver nich mehr, wo roor de Achievements sünd.
+tr_err_private	Steam wiest keen Achievements. Stell "Spieldetails" in dien Steam-Instellungen to de Privatsphäre op apentlich.
+tr_phone	Dien PC fraagt Steam un schickt de List. Dit Handy spiekert nix dorvun.
+pl_title	Stapel vun de Schann
+pl_look	Nieg utreken
+pl_reading	De Stapel warrt tellt …
+pl_failed	De Stünnen vun dien Bibliothek sünd noch nich dor. Laad an’n PC de Speellist un kiek denn nochmal na.
+pl_empty	De Stapel is leddig. Entweder büst du fardig, oder du tellst nich ehrlich.
+pl_sum	Spelen op den Stapel: %1$s, Resttied: %2$s
+pl_unknown	ahn bekannte Tied: %1$s
+pl_pace	bi %1$s h de Week duert dat %2$s
+pl_never	bi dien Tempo vun nu: nie
+pl_trend	siet %1$s: %2$s Spelen
+pl_share	Schafft: %1$s %%
+pl_no_times	Noch sünd keen Dörchspeeltieden kennt. Dreeg in de Instellungen vun de Bibliothek en IGDB-Slötel in (ümsünst), oder tipp de Tied per Rechtsklick op en Speel sülvst in.
+pl_order	Reegfolg: %1$s. Ännern kannst du se in de Instellungen.
+pl_own	Egen Stünnen
+pl_need	Dörchspeeltied
+pl_left	Resttied
+pl_played	Toletzt würklich speelt
+pl_mark	Stand setten …
+pl_date_lately	in de letzten 2 Weken
+pl_date_idled	nich bekannt, siet de Tied idelt
+pl_date_none	nie, so wiet bekannt
+pl_order_near	An’n wietsten speelt toeerst
+pl_order_short	An’n gausten fardig toeerst
+pl_order_old	An’n längsten töövt toeerst
+pl_order_long	Gröttste Brocken toeerst
+pl_show_next	Wat as Nächstes dörchspelen
+pl_show_all	All Spelen
+pl_state_new	Nie anfaat
+pl_state_going	Speel ik jüst
+pl_state_stalled	Liggen bleven
+pl_state_done	Dörchspeelt
+pl_state_full	Meistert
+pl_state_dropped	Opgeven
+pl_state_endless	Hett keen Enn
+pl_state_auto	Automaatsch bestimmen
+pl_phone	Dien PC schickt, wölk Spelen du nie anfaat oder nie to Enn speelt hest un wo lang se duern worrn. Dit Handy spiekert nix dorvun.
+dn_title	Steam-Downloads
+dn_look	Nu nakieken
+dn_failed	De Download-Dateien vun Steam leten sik nich lesen.
+dn_none	Allens op’n niegsten Stand, Steam hett nix to laden.
+dn_open	Apen: %1$s
+dn_of	%1$s vun %2$s
+dn_left	noch %1$s
+dn_off	Keeneen passt op de Downloads op; dat is in de Instellungen utmaakt.
+dn_wait	Maakt Platz för de Downloads vun Steam
+dn_way_on	Dat Idlen maakt Platz.
+dn_way_until	Spätstens bet Klock %1$s.
+dn_way_now	Nu Platz maken
+dn_way_stop	Wieder idlen
+dn_held_now	Steam töövt, wiel wat löppt.
+dn_rule_yes	Steam dröff laden, wenn en Speel löppt.
+dn_rule_no	Steam laadt nich, wenn en Speel löppt. Verlöven kannst du dat in Steam ünner Einstellungen, Downloads.
+dn_rule_hours	Updates blots twüschen Klock %1$s un %2$s.
+dn_rule_limit	In Steam op %1$s begrenzt.
+dn_done_sum	Fardig: %1$s · %2$s tosamen · an’n gröttsten: %3$s (%4$s)
+dn_done_none	Siet disse List anfungen is, is noch nix fardig worrn.
+dn_state_running	Laadt
+dn_state_unpacking	Warrt installeert
+dn_state_held	Trüchholen: Dor löppt wat
+dn_state_waiting	Töövt
+dn_state_paused	In Steam anholen
+dn_planned	Vun Steam plaant för %1$s
+dn_install	Nieg
+dn_update	Update
+dn_phone	Dien PC schickt de Naams un Grötten vun dat, wat Steam laadt un laadt hett. Dit Handy spiekert nix dorvun.
+go_title	Nich mehr to köpen
+go_hint	Spelen vun di, de ut den Shop vun Steam verswunnen sünd. Du behöllst se un kannst wiederspelen, man anners kann se dor nüms mehr köpen. Steam seggt nich, wannehr dat weer. Dat Datum is dorüm de Dag, an den dit Programm dat markt hett.
+go_look	Nu bi Steam nakieken
+go_reading	Steam warrt fraagt …
+go_progress	Steam warrt fraagt: %1$s vun %2$s Spelen
+go_at	Stand: %1$s.
+go_never	Steam is noch nich fraagt worrn.
+go_empty	Hier steiht noch nix.
+go_sum	Nich mehr to köpen: %1$s vun %2$s Spelen.
+go_waiting	Fehlt jüst, en tweet Blick bringt Kloorheit: %1$s.
+go_since	Siet
+go_before	vör den %1$s
+go_wish	op dien Wunschlist
+go_show_all	All
+go_show_news	Toletzt markt
+go_state_unsold	Nich mehr to’n Verkoop
+go_state_page	Shopsiet weg
+go_state_region	Nich in dien Land
+go_state_back	Wedder to köpen
+go_err_nogames	De Bibliothek is noch nich laadt.
+go_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.
+go_err_limit	Steam hett för den Momang noog Fragen. In 15 Minuten geiht dat wieder.
+go_err_changed	De Shop vun Steam seggt jüst meist nix to dien Spelen oder dat de mehrsten weg sünd. Dat is mit bannig hoge Wohrschienlichkeit en Utsetter, dorüm is nix opschreven worrn.
+go_phone	Dien PC fraagt Steam un schickt de List. Dit Handy spiekert nix dorvun.
+ad_title	DLCs vun dien Spelen
+ad_hint	Wiest, wölk DLCs dien Spelen fehlt, wat se vundaag kost’t un wölk in’n Anbott sünd. Dat Programm köfft nie wat, dat maakt blots de Shopsiet op.
+ad_progress	Steam warrt fraagt: %1$s vun %2$s Spelen un DLCs
+ad_sum	Fehlen DLCs: %1$s in %2$s Spelen, dorvun %3$s in’t Anbott.
+ad_sum_cost	All tosamen: %1$s.
+ad_sum_save	All tosamen: %1$s statts %2$s.
+ad_unsure	Disse PC weet nich, wölk DLCs di höört, denn de Lizenzlist vun Steam fehlt. Dorüm staht ok wölk in de List, de du al hest.
+ad_show_all	All fehlen
+ad_show_sale	In’n Anbott
+ad_show_free	Ümsünst
+ad_show_news	Nieg
+ad_show_games	Spelen
+ad_state_free	ümsünst
+ad_state_soon	kummt noch
+ad_state_off	nich to köpen
+ad_have	%1$s vun %2$s
+ad_left	Fehlt
+ad_err_changed	De Shop vun Steam seggt jüst meist nix över de DLCs. Dat is wohrschienlich blots en Utsetter, dorüm blifft de letzte bekannte List stahn.
+ln_title	Startopschonen
+ln_hint	De Steam-Startopschonen vun all dien Spelen in een List, to’n Lesen, Ännern un Trüchhalen. Se staht blots op dissen PC, en niegen PC fangt also ahn se an. Steam schrifft disse Datei bi’t Beennen sülvst, dorüm töövt en Ännern, bet Steam to is.
+ln_phone	Blots to’n Lesen: Startopschonen köönt jeed Programm starten, dorüm ännert een se blots an’n PC. Passwöör un Slötels dorin sünd swart maakt, utblennte Spelen blievt buten.
+ln_look	Nieg inlesen
+ln_reading	De Steam-Datei warrt leest …
+ln_at	Stand: %1$s.
+ln_never	De Steam-Datei is noch nich leest worrn.
+ln_empty	Keen Speel in disse List.
+ln_sum	%1$s vun %2$s Spelen hebbt Startopschonen
+ln_waits	Ännern, de töövt: %1$s. Se warrt schreven, sodraad Steam to is.
+ln_waits_hand	Ännern, de töövt: %1$s. Beenn Steam un drück denn op „Nu schrieven“.
+ln_will	warrt to: %1$s
+ln_will_none	warrt rutnahmen
+ln_show_set	Mit Startopschonen
+ln_show_planned	Töövt
+ln_show_odd	Süht snaaksch ut
+ln_hint_quote	en Goosfoot is apen
+ln_hint_twice	en Woort steiht duppelt dor
+ln_hint_command	%%command%% fehlt
+ln_hint_linux	deit blots ünner Linux wat
+ln_err_nosteam	Steam-Orner nich funnen.
+ln_err_noaccount	An dissen PC hett sik noch nüms bi Steam anmellt.
+ln_err_nofile	De Steam-Datei mit de Startopschonen fehlt oder lett sik nich lesen.
+ln_err_changed	De Steam-Datei süht anners ut as dacht. Se is nich anfaat worrn.
+ln_err_write	De Steam-Datei leet sik nich schrieven. Se is nich ännert, dien Ännern töövt wieder.
+ln_err_running	Steam löppt noch. Beenn dat toeerst, anners överschrifft dat dien Ännern wedder.
+pn_title	Spelertallen
+pn_hint	Wo veel Minschen op de hele Welt dien Spelen in dissen Momang speelt. Steam verraadt jümmer blots de Tall vun nu. Wat normaal is un de Hööchstweert kaamt ut de egen Notizen vun dit Programm un warrt dorüm mit jeden Dag beter.
+pn_look	Nu bi Steam nakieken
+pn_reading	Steam warrt fraagt …
+pn_progress	Steam warrt fraagt: %1$s vun %2$s Spelen
+pn_at	Stand: %1$s.
+pn_never	Steam is noch nich fraagt worrn.
+pn_empty	Hier steiht noch nix.
+pn_sum	Spelers jüst: %1$s in %2$s vun dien Spelen.
+pn_sum_empty	Spelen ahn en Minschenseel: %1$s.
+pn_sum_alone	Spelen, in de dien PC de hele Community is: %1$s.
+pn_waiting	Wiet weg vun dat Normale, en tweet Blick bringt Kloorheit: %1$s.
+pn_usual	Normaal
+pn_peak	Hööchstweert
+pn_show_all	All
+pn_show_news	Toletzt markt
+pn_state_crowd	Vull Huus
+pn_state_alive	Lebennig
+pn_state_tiny	Meist nüms
+pn_state_alone	Blots du
+pn_state_empty	Nüms
+pn_state_unknown	Steam tellt nich mit
+pn_state_wake	Waakt op
+pn_state_fall	Slöppt in
+pn_err_nogames	De Bibliothek is noch nich laadt.
+pn_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.
+pn_err_limit	Steam hett för den Momang noog Fragen. In 15 Minuten geiht dat wieder.
+pn_err_changed	Steam hett anners antert, as dit Programm dat versteiht. Dat versöcht dat later nochmal.
+pn_phone	Dien PC fraagt Steam un schickt de List. Dit Handy spiekert nix dorvun.
+cf_title	Speelstänn in de Steam-Cloud
+cf_hint	Vele Spelen leggt ehr Speelstänn op de Servers vun Steam af. Hier sühst du, wölk dat sünd, wo veel Dateien un wo groot, ok bi Spelen, de nich installeert sünd. Dat Programm kann Kopien dorvun in en Orner op dissen PC leggen. Dat leest blots: In de Cloud warrt nix ännert, löscht oder hoochlaadt.
+cf_sum	In de Cloud: %1$s Spelen, %2$s Dateien, %3$s. Mit aktuelle Kopie: %4$s.
+cf_progress	Warrt kopeert: %1$s vun %2$s Spelen. %3$s
+cf_now	Niege Dateien nu koperen
+cf_these	Dateien vun dit Speel koperen
+cf_copy	Kopie
+cf_none	noch keen
+cf_new	%1$s, siet de Tied ännert
+cf_show_all	All Spelen
+cf_show_open	Ahn frische Kopie
+cf_show_absent	Nich installeert
+cf_show_gone	Blots noch in mien Kopien
+cf_err_page	De Siet vun Steam süht anners ut as dacht. Dor is nix ännert worrn.
+cf_err_failed	Bi’t Koperen ut de Steam-Cloud is wat scheef lopen. Mehr steiht in’t Protokoll an’n PC.
+cf_phone	Handys seht de Spelen mit Tall un Grött vun de Dateien, nie Dateinaams oder wat in is. De Kopien landt jümmer op’n PC. Utblennte Spelen blievt buten.
+jo_title	Markzeddel
+jo_hint	Schriev op, wo du ophöört hest, giff dat Speel en Zensur un segg, wat du dormit fardig büst. De Notizen blievt in’n Orner vun dit Programm un gaht nie an Steam.
+jo_empty	Noch keen Notizen. Söök „All“ ut, söök di en Speel un schriev de eerste.
+jo_sum	Spelen mit Notiz: %1$s
+jo_sum_rated	mit Zensur: %1$s, in’n Dörchsnitt %2$s
+jo_show_noted	Mit Notiz
+jo_show_pinned	Anpinnt
+jo_show_rated	Mit Zensur
+jo_show_open	Fardig, noch ahn Zensur
+jo_text	Wo hest du ophöört? Wat wullt du as Nächstes doon?
+jo_no_rating	Keen Zensur
+jo_pin	Baven anpinnen
+jo_date	Datum infögen
+jo_clear	Notiz un Zensur löschen
+jo_letters	%1$s vun %2$s Tekens
+jo_show_all	All
+jo_note	Notiz
+jo_rating	Zensur
+jo_at	Ännert
+jo_state	Stand
+jo_auto	Automaatsch bestimmen
+jo_phone	Dien Notizen liggt op dien PC. Dit Handy wiest se un spiekert nix dorvun.
+jo_failed	De PC hett dat nich spiekert. Dien Text steiht noch hier: Koper em, ehrdat du de Notiz nieg opmaakst.
+jo_demo_1	Ophöört an de Brüch mit de twee Wachen. As nächst: den Slötel in’n Keller söken.
+jo_demo_2	Vör den Boss spiekern. Würklich.
+jo_demo_3	Dörchspeelt. Dat Enn hett keen Sinn, de Zegen weren goot.
+os_title	Spelen ut annere Ladens
+os_hint	Wiest, wat du bi Epic, GOG, Amazon un annere hest, un wat dorvun du ok op Steam hest oder dor noch köpen wullt. Leest warrt blots de Dateien vun de Launchers op dissen PC: keen Anmellen, keen Internet, un dor warrt nix ännert.
+os_look	Nu nieg inlesen
+os_reading	De Dateien vun de Launchers warrt leest …
+os_at	Stand: %1$s.
+os_never	Dor is noch nix inleest worrn.
+os_failed	Dat Inlesen hett nich klappt. De ole List blifft.
+os_empty	Hier steiht noch nix.
+os_sum	%1$s Spelen ut annere Ladens, %2$s dorvun ok op Steam, %3$s op dien Steam-Wunschlist.
+os_library	in dien Bibliothek
+os_wish	op dien Wunschlist
+os_maybe	wull %1$s
+os_here	Installeert
+os_show_all	All
+os_show_steam	Ok op Steam
+os_show_wish	Op de Steam-Wunschlist
+os_show_only	Blots in annere Ladens
+os_show_twice	In mehrere annere Ladens
+os_show_here	Installeert
+os_state_ok	%1$s Spelen
+os_state_missing	op dissen PC nich funnen
+os_state_broken	jüst nich to lesen, %1$s Spelen vun’t letzte Mal
+os_phone	Dien PC leest de Dateien un schickt de List. Dit Handy spiekert nix dorvun.
+cp_title	Programmen to dien Spelen
+cp_hint	Opnahm, Spraakchat, Mod-Manager: Disse Programmen start’t, wenn du würklich speelst, un gaht wedder to, wenn du fardig büst. Spelen, de blots idelt warrt, tellt nich. Tomaakt warrt blots, wat vun hier start’t worrn is.
+cp_no_watch	Op dit System seggt Steam nich, wölk Speel löppt, dorüm start’t nix vun alleen. Vun Hand kannst du de Programmen liekers starten.
+cp_paused	In de Instellungen utmaakt: Dor start’t nix vun alleen.
+cp_more	un %1$s mehr
+cp_games_but	All Spelen buten %1$s
+cp_games_none	Noch keen Speel utsöcht
+cp_after	%1$s s later
+cp_state_running	löppt
+cp_state_ready	praat
+cp_state_off	ut
+cp_when_start	Tosamen mit dat Speel
+cp_when_stop	Na dat Speel
+cp_end_leave	Apen laten
+cp_end_close	Fründlich tomaken
+cp_end_force	Tomaken, wenn’t nödig is mit Gewalt
+cp_what_started	start’t
+cp_what_there	leep al
+cp_what_closed	tomaakt
+cp_what_forced	mit Gewalt tomaakt
+cp_what_stays	wull nich togahn
+cp_what_missing	Datei oder Orner nich funnen
+cp_what_denied	dat System verlöövt dat nich
+cp_what_admin	will Administrator-Rechten hebben
+cp_what_args	in de Startopschonen fehlt en Goosfoot
+cp_what_broken	güng nich op
+cp_games_all	All Spelen
+cp_past	Verloop
+cp_state_waiting	töövt
+cp_state_failed	güng nich op
+cp_empty	Noch keen Programmen. Toföögt warrt se an’n PC ünner „Programmen to dien Spelen“.
+cp_phone	Dateien un Orners blievt op dien PC. Dit Handy kann en Programm an- un utmaken, aver keen starten.
+mo_title	Workshop-Mods
+mo_hint	Wölk vun dien Mods en Update hebbt un wölk ut den Workshop verswunnen sünd. Verswinnt dor en Mod, löscht Steam se fröher oder later ok vun dissen PC. Dat Programm kann vörher Kopien vun dien Mods in en Orner leggen. Dat kopeert blots, wat Steam al daallaadt hett, un ännert nix in de Orners vun Steam.
+mo_sum	Op dissen PC: %1$s Mods för %2$s Spelen, %3$s. Ut den Workshop verswunnen: %4$s. Mit aktuelle Kopie: %5$s.
+mo_progress	Warrt kopeert: %1$s vun %2$s Mods. %3$s
+mo_now	Niege Mods nu koperen
+mo_this	Disse Mod koperen
+mo_web	Workshop-Siet
+mo_none	Op dissen PC liggt keen Mods ut den Workshop. Welk öllere Spelen leggt ehr Mods in en egen Orner, de süht dat Programm nich.
+mo_show_all	All Mods
+mo_show_gone	Verswunnen
+mo_show_waits	Update noch nich hier
+mo_show_fresh	Frisch opfrischt
+mo_show_since	Siet dat letzte Spelen ännert
+mo_show_left	Blots noch in mien Kopien
+mo_state_gone	verswunnen
+mo_state_unsure	jüst nich to finnen
+mo_state_lost	verswunnen, ok vun dissen PC
+mo_state_waits	Update dor, hier noch nich
+mo_state_fresh	frisch opfrischt
+mo_state_unknown	noch nich fraagt
+mo_state_ok	op’n niegsten Stand
+mo_state_left	nich mehr abonneert
+mo_err_page	De Antwoort vun Steam süht anners ut as dacht. Dor is nix ännert worrn.
+mo_err_doubt	Steam seggt, all dien Mods sünd op een Slag verswunnen. Dat is mit bannig hoge Wohrschienlichkeit en Utsetter, dorüm blifft de List, as se weer.
+mo_err_nosteam	Steam-Orner nich funnen.
+mo_err_failed	Bi’t Koperen vun de Mods is wat scheefgahn. Nauers steiht in’t Protokoll an’n PC.
+mo_phone	Handys seht de Mods mit Stand un Grött, nie en Orner vun dissen PC. De Kopien lannt jümmer op’n PC. Utblennte Spelen blievt utblennt.
+road_title	Handy-Feernbedenen ünnerwegens (ahn VPN)
+road_hint	Tohuus snackt de App direkt mit den PC. Ünnerwegens nimmt se dat Postfack in dien egen Cloudflare-Konto; lesen köönt blots dit Handy un de PC, wat dor dörchgeiht.
+road_auto	Sülvst wählen (anraadt)
+road_home	Blots direkt (Tohuus-Nett oder VPN)
+road_only	Blots över dat Postfack
+road_none	An’n PC noch nich inricht: Instellungen → „Tohuus un ünnerwegens“.
+road_ready	Dit Handy kennt den Weg un dröff ut’t Huus.
+road_direct	Direkt verbunnen.
+road_relay	Över dien Postfack verbunnen.
+road_offline	Dat Postfack antert, de PC aver nich. He is ut oder hett keen Internet.
+road_key	De PC hett en niegen Koppelcode. Maak de App eenmal tohuus op oder koppel den PC nieg.
+road_limit	Dat Dagslimit för ümsünst vun dien Postfack is opbruukt. To Middernacht (UTC) geiht dat wieder.
+road_gone	Dat Postfack is weg oder nieg inricht worrn. Maak de App eenmal tohuus op, denn kennt se dat niege. Oder scann an’n PC den QR-Code „Tohuus un ünnerwegens“.
+ng_title	Speelavend
+ng_hint	Hak an, wokeen vundaag mitspeelt, un de List wiest, wat ji all hebbt. De App süht blots, wat Steam all wiest, un den Shop fraagt se na Spelen, nie na Lüüd.
+ng_who	Wokeen speelt mit?
+ng_groups	Spiekerte Gruppen
+ng_save	Grupp spiekern
+ng_save_name	Naam vun de Grupp
+ng_forget	Grupp löschen
+ng_find	Fründ söken
+ng_pick_one	Hak tominnst een Fründ an.
+ng_full	Mehr as %s Frünnen op eenmal gaht nich.
+ng_unknown	Steam wiest de Spelen vun %s nich. Disse Lüüd tellt hier nich mit, sünst müss de App raden.
+ng_kind	Wat dat kann
+ng_show	Wokeen dat hett
+ng_played	Bet nu speelt
+ng_sort	Reegfolg
+ng_no_max	Steam verraadt nich, wo veel Lüüd in en Speel passt. En Blick op de Shopsiet klaart dat, ehrdat all dat installeert hebbt.
+ng_state_all	All hebbt dat
+ng_state_share	Een Exemplar langt
+ng_lacks	Fehlt: %s
+ng_free_game	ümsünst
+ng_sum	All hebbt dat: %1$s. Een Exemplar langt: %2$s. Een fehlt dat: %3$s.
+ng_left	Spelen, de dörch de Grenz in de Instellungen weglaten sünd: %s.
+ng_reading_store	Fraag den Shop na Spelen: %1$s vun %2$s …
+ng_reading_prices	Fraag den Shop na Priesen: %1$s vun %2$s …
+ng_draw	Speel utlosen
+ng_drawn	Vunavend: %s.
+ng_copy	As Text koperen
+ng_copied	De List liggt in de Twüschenaflaag. Sett se in jo’n Chat in.
+ng_phone	Dien PC leest dat bi Steam, un Steam wiest dat all. Dit Handy spiekert dor nix vun. Blots spiekerte Gruppen blievt, un de liggt op den PC.
+ng_col_hours	Stünnen tosamen
+ng_col_reviews	Bewerten
+ng_kind_any	All Spelen för mehr Spelers
+ng_kind_online	Online
+ng_kind_coop	Tosamen (Koop)
+ng_kind_versus	Gegen’nanner
+ng_kind_couch	Op een Sofa
+ng_kind_lan	In’t lokale Nettwark
+ng_show_any	Allens, wat geiht
+ng_show_all	All hebbt dat
+ng_show_share	Een Exemplar langt
+ng_show_buy	Een fehlt dat
+ng_played_any	Nieg un bekannt
+ng_played_new	Nieg för all
+ng_played_known	All kennt dat
+ng_sort_played	Meiste Stünnen tosamen
+ng_sort_fresh	Knapp Speeltes toeerst
+ng_sort_liked	Beste Bewerten toeerst
+ng_sort_name	Na Naam
+ng_sort_price	Billigst toeerst
+ng_me	mi
+dialect	Dialekt
+dialects	Dialekten
+dialects_hint	En lütten Spaaß an de Kant. Dat Programm sleiht se nie vun sülvst vör.
