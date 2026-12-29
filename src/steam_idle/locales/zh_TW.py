@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "在 Steam 中解除安裝 …",
     "storage_open_btn": "開啟資料夾",
     "wish_title": "願望單和打折提醒",
-    "wish_hint": "您的 Steam 願望單和今日價格。當折扣達到您的百分比，或折後價降到您的上限時（0 = 忽略此規則），程式會提醒一次該遊戲。設定檢查間隔後，程式會自行檢視並把新的折扣寫入日誌。願望單必須公開，或已輸入 Web API 金鑰。雙擊開啟商店頁面。",
     "wish_every": "每隔",
     "wish_hours_off": "小時檢查（0 = 關閉）",
     "wish_min_discount": "折扣至少 %",

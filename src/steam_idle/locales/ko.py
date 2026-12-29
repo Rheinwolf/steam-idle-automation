@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Steam에서 제거 …",
     "storage_open_btn": "폴더 열기",
     "wish_title": "찜 목록 및 할인 알림",
-    "wish_hint": "오늘 가격이 표시된 Steam 찜 목록입니다. 게임의 할인율이 설정한 비율에 도달하거나 할인 가격이 한도 이하로 내려가면 앱이 한 번 알려 줍니다 (0 = 그 규칙 무시). 확인 주기를 설정하면 앱이 스스로 확인하고 새 할인을 로그에 기록합니다. 찜 목록이 공개이거나 Web API 키가 입력되어 있어야 합니다. 더블 클릭하면 상점 페이지가 열립니다.",
     "wish_every": "확인 주기",
     "wish_hours_off": "시간 (0 = 끔)",
     "wish_min_discount": "할인율 % 이상",

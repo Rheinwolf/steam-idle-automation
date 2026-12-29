@@ -86,6 +86,13 @@ Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido 
 ## 💖 Lista de desejos e alarme de ofertas (0.7.5)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 
+### Preços desejados para sua lista de desejos (3.3.3)
+
+- **Diga quanto pode custar:** cada jogo da sua lista de desejos pode ter um preço próprio, um desconto mínimo ou “só no menor preço”. Quando isso acontece, você fica sabendo. Os outros jogos seguem suas regras gerais, e dá para silenciar jogos específicos.
+- **Está barato mesmo?** A lista mostra o menor preço ao lado do preço de hoje. Com sua própria chave gratuita do IsThereAnyDeal, é o menor preço que o Steam já teve; sem ela, o programa usa os preços que ele mesmo viu.
+- **Avisado uma vez, e a tempo:** uma mensagem no PC, no celular e, se quiser, no Discord e afins, uma única vez por oferta. Se quiser, também vem um lembrete algumas horas antes do fim. Até agora havia só uma linha no registro. O programa nunca compra nada.
+- **Também no Android e no iPhone:** a página “Lista de desejos e alerta de ofertas” na biblioteca mostra preços, menores preços e o fim das ofertas, com busca e filtros. Celulares que podem controlar o PC podem definir preços desejados ali. No PC você escolhe quais celulares veem a lista, e o celular não guarda nada.
+
 ## 📅 Calendário de lançamentos (2.8.1)
 Mostra quando saem os jogos da sua lista de desejos do Steam e avisa antes. De alguns jogos o Steam informa o dia exato, de outros só o mês, o trimestre ou o ano; esses ficam abaixo do mês, porque o calendário nunca inventa um dia. Não é preciso fazer login, mas a lista deve ser pública ou deve haver uma chave Web API.
 

@@ -86,6 +86,13 @@ Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en ope
 ## 💖 Verlanglijst en koopjesalarm (0.7.5)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 
+### Wensprijzen voor je verlanglijst (3.3.3)
+
+- **Zeg wat het mag kosten:** elk spel op je verlanglijst kan een eigen prijs krijgen, een minimale korting of “alleen voor de laagste prijs”. Is dat bereikt, dan hoor je het. Alle andere spellen volgen je algemene regels, en losse spellen kun je dempen.
+- **Is het echt goedkoop?** De lijst toont de laagste prijs naast die van vandaag. Met je eigen gratis IsThereAnyDeal-sleutel is dat de laagste prijs die Steam ooit vroeg; zonder gebruikt het programma de prijzen die het zelf heeft gezien.
+- **Eén keer gemeld, en op tijd:** een melding op de pc, op de telefoon en desgewenst op Discord en dergelijke, elke aanbieding één keer. Als je wilt, krijg je ook een herinnering een paar uur voor het einde. Tot nu toe was er alleen een regel in het logboek. Het programma koopt nooit iets.
+- **Ook op Android en iPhone:** de pagina “Verlanglijst en aanbiedingsalarm” in de bibliotheek toont prijzen, laagste prijzen en het einde van aanbiedingen, met zoeken en filters. Telefoons die de pc mogen bedienen, kunnen daar wensprijzen instellen. Op de pc kies je welke telefoons de lijst zien, en de telefoon bewaart niets.
+
 ## 📅 Releasekalender (2.8.1)
 Toont wanneer de games op je Steam-verlanglijst uitkomen en waarschuwt je vooraf. Van sommige games noemt Steam de precieze dag, van andere alleen de maand, het kwartaal of het jaar; die staan onder de maand, want de kalender verzint nooit een dag. Aanmelden is niet nodig, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
 

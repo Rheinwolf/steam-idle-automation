@@ -1291,6 +1291,32 @@ cw_why_few	Waits until %1$s cards are open.
 cw_why_stopped	Stopped by hand: these games rest until more cards come or you start them yourself.
 cw_checked	Last looked: %1$s
 cw_off	Off. You can switch it on in the settings of the PC, under trading cards.
+wp_sum	%1$s games, %2$s on sale, %3$s fit
+wp_until	until %1$s
+wp_today	Today: %1$s
+wp_low_ever	Lowest price ever: %1$s
+wp_low_seen	Lowest price seen since %1$s: %2$s
+wp_col_low	Lowest
+wp_set	Wish price
+wp_most	At most
+wp_cut	From this discount in %%
+wp_at_low	At its lowest price
+wp_mute	Never tell me about this game
+wp_own_hint	One of these is enough, 0 means it does not count. A game with a wish of its own no longer follows the rules for all games.
+wp_clear	Remove wish
+wp_silent	silent
+wp_show_all	All
+wp_show_sale	On sale
+wp_show_fits	Fits
+wp_show_own	With my wish
+wp_title	Wishlist and deal alarm
+wp_look	Check now
+wp_looking	loading wishlist and prices …
+wp_err_net	Wishlist could not be loaded (network?).
+wp_err_empty	Wishlist is empty or private – make it public in Steam › Profile › Privacy, or enter a Web API key.
+wp_err_noid	No SteamID64 found – enter it in Settings.
+wp_checked	Last looked: %1$s
+wp_phone	The list comes from your PC over the encrypted line, and the phone keeps nothing of it. Nothing is ever bought.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

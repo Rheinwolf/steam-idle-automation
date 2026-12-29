@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.3] – 2026-12-30
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_wish_prices.py`, `tests/test_qt_wish_prices.py`)
+
 ## [3.3.2] – 2026-12-29
 
 ### Naprawiono – Zatrzymane zostaje zatrzymane

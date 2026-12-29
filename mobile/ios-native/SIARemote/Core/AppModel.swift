@@ -865,6 +865,21 @@ final class AppModel {
         return p
     }
 
+    /// The wishlist with its prices, for the phones the PC allows it (v3.3.3).
+    var wishesOn: Bool { ping?.canWishes == true && status?.me?.wishes == true }
+
+    func wishes(_ ask: WishAsk, offset: Int, limit: Int) async -> WishPage? {
+        guard let pc = current, wishesOn, let p = try? await api(pc).wishes(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func setWish(_ appid: Int, _ wish: Wish) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action("wish_set", wish.body(appid)) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
     func tellFriends(_ name: String, with: String) async -> Bool {
         guard let pc = current else { return false }

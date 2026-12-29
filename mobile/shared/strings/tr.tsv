@@ -1291,6 +1291,32 @@ cw_why_few	%1$s kart olmasını bekliyor.
 cw_why_stopped	Elle durduruldu: yeni kart gelene ya da siz başlatana kadar bu oyunlar dinleniyor.
 cw_checked	Son bakış: %1$s
 cw_off	Kapalı. Bilgisayarın ayarlarında, koleksiyon kartları bölümünde açabilirsiniz.
+wp_sum	%1$s oyun, %2$s indirimde, %3$s uyuyor
+wp_until	%1$s tarihine kadar
+wp_today	Bugün: %1$s
+wp_low_ever	Tüm zamanların en düşük fiyatı: %1$s
+wp_low_seen	%1$s tarihinden beri görülen en düşük fiyat: %2$s
+wp_col_low	En düşük
+wp_set	İstek fiyatı
+wp_most	En fazla
+wp_cut	Bu indirimden itibaren, %%
+wp_at_low	En düşük fiyatında
+wp_mute	Bu oyun için asla haber verme
+wp_own_hint	Biri yeterli, 0 sayılmaz demektir. Kendi isteği olan oyun artık tüm oyunlar için olan kurallara uymaz.
+wp_clear	İsteği kaldır
+wp_silent	sessiz
+wp_show_all	Tümü
+wp_show_sale	İndirimde
+wp_show_fits	Uyuyor
+wp_show_own	İstekli
+wp_title	İstek listesi ve indirim alarmı
+wp_look	Şimdi kontrol et
+wp_looking	istek listesi ve fiyatlar yükleniyor …
+wp_err_net	İstek listesi yüklenemedi (ağ?).
+wp_err_empty	İstek listesi boş veya gizli – Steam › Profil › Gizlilik'ten herkese açın veya bir Web API anahtarı girin.
+wp_err_noid	SteamID64 bulunamadı – ayarlarda belirtin.
+wp_checked	Son bakış: %1$s
+wp_phone	Liste, şifreli bağlantı üzerinden bilgisayarından gelir ve telefon hiçbirini saklamaz. Hiçbir zaman bir şey satın alınmaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

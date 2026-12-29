@@ -528,6 +528,7 @@ steam-idle serve playtime
 | 3.3.0 | Betaalde prijzen | ✅ |
 | 3.3.1 | Kaartenwacht | ✅ |
 | 3.3.2 | Verbeteringen voor kaartenwacht, stoppen en van account wisselen | ✅ |
+| 3.3.3 | Wensprijzen voor je verlanglijst | ✅ |
 
 ## Community
 

@@ -1291,6 +1291,32 @@ cw_why_few	Espera hasta que haya %1$s cromos.
 cw_why_stopped	Detenido a mano: estos juegos descansan hasta que haya más cromos o los inicies tú.
 cw_checked	Última consulta: %1$s
 cw_off	Desactivada. Puedes activarla en los ajustes del PC, en Cromos.
+wp_sum	%1$s juegos, %2$s en oferta, %3$s encajan
+wp_until	hasta %1$s
+wp_today	Hoy: %1$s
+wp_low_ever	Precio más bajo de la historia: %1$s
+wp_low_seen	Precio más bajo visto desde %1$s: %2$s
+wp_col_low	Más bajo
+wp_set	Precio deseado
+wp_most	Como máximo
+wp_cut	Desde este descuento en %%
+wp_at_low	A su precio más bajo
+wp_mute	No avisar nunca de este juego
+wp_own_hint	Basta con uno, 0 significa que no cuenta. Un juego con su propio deseo ya no sigue las reglas para todos.
+wp_clear	Quitar deseo
+wp_silent	en silencio
+wp_show_all	Todos
+wp_show_sale	En oferta
+wp_show_fits	Encaja
+wp_show_own	Con deseo
+wp_title	Lista de deseos y alarma de ofertas
+wp_look	Comprobar ahora
+wp_looking	cargando lista de deseos y precios …
+wp_err_net	No se pudo cargar la lista de deseos (¿red?).
+wp_err_empty	La lista de deseos está vacía o es privada: hazla pública en Steam › Perfil › Privacidad, o introduce una clave Web API.
+wp_err_noid	No se encontró ningún SteamID64: introdúcelo en Ajustes.
+wp_checked	Última consulta: %1$s
+wp_phone	La lista llega de tu PC por la conexión cifrada y el teléfono no guarda nada de ella. Nunca se compra nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

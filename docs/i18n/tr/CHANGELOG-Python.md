@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.3] – 2026-12-30
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +32 (`tests/test_wish_prices.py`, `tests/test_qt_wish_prices.py`)
+
 ## [3.3.2] – 2026-12-29
 
 ### Düzeltildi – Durdurulan durmuş kalır

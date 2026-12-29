@@ -221,21 +221,28 @@ def load_cache(path: Path, appids: Optional[Iterable[int]] = None) -> dict[int, 
     if not isinstance(apps, dict):
         return out
     for key, v in apps.items():
-        if not isinstance(v, dict):
-            continue
-        try:
-            out[int(key)] = StorePrice(
-                final=_int_or_none(v.get("final")), regular=_int_or_none(v.get("regular")),
-                free=bool(v.get("free", False)), lowest=_int_or_none(v.get("lowest")),
-                currency=str(v.get("currency") or "EUR"), fetched=float(v.get("t", 0) or 0),
-                lowest_at=float(v.get("lt", 0) or 0), seen=_int_or_none(v.get("seen")),
-                seen_at=float(v.get("st", 0) or 0), seen_since=float(v.get("since", 0) or 0))
-        except (TypeError, ValueError):
-            continue
+        price = price_from(v)
+        if price is not None and str(key).isdigit():
+            out[int(key)] = price
     return out
 
 
-def _entry(p: StorePrice) -> dict[str, Any]:
+def price_from(v: Any) -> Optional[StorePrice]:
+    """What :func:`entry_of` wrote, or ``None``."""
+    if not isinstance(v, dict):
+        return None
+    try:
+        return StorePrice(
+            final=_int_or_none(v.get("final")), regular=_int_or_none(v.get("regular")),
+            free=bool(v.get("free", False)), lowest=_int_or_none(v.get("lowest")),
+            currency=str(v.get("currency") or "EUR"), fetched=float(v.get("t", 0) or 0),
+            lowest_at=float(v.get("lt", 0) or 0), seen=_int_or_none(v.get("seen")),
+            seen_at=float(v.get("st", 0) or 0), seen_since=float(v.get("since", 0) or 0))
+    except (TypeError, ValueError):
+        return None
+
+
+def entry_of(p: StorePrice) -> dict[str, Any]:
     out: dict[str, Any] = {"final": p.final, "regular": p.regular, "free": p.free,
                            "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
     if p.lowest_at:
@@ -247,12 +254,12 @@ def _entry(p: StorePrice) -> dict[str, Any]:
 
 def save_one(path: Path, appid: int, price: StorePrice) -> None:
     """v3.2.3: one price, without touching the other 160,000."""
-    if not cache_store.save_entries(path, "apps", {str(appid): _entry(price)}):
+    if not cache_store.save_entries(path, "apps", {str(appid): entry_of(price)}):
         save_cache(path, {**load_cache(path), appid: price})       # the document is still small
 
 
 def save_cache(path: Path, cache: Mapping[int, StorePrice]) -> None:
-    apps = {str(appid): _entry(p) for appid, p in sorted(cache.items())}
+    apps = {str(appid): entry_of(p) for appid, p in sorted(cache.items())}
     cache_store.save(path, {"version": 1, "apps": apps})   # v1.3.1: steam_cache.db (creates the folder)
 
 

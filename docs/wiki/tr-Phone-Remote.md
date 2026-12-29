@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## İstek listen için istek fiyatları (3.3.3)
+
+- **Android ve iPhone'da da:** Kütüphanedeki “İstek listesi ve indirim alarmı” sayfası fiyatları, en düşük fiyatları ve fırsatların bitişini arama ve filtrelerle gösterir. PC'yi yönetebilen telefonlar orada istek fiyatı belirleyebilir. Listeyi hangi telefonların göreceğini PC'de seçersin ve telefon hiçbir şey saklamaz.
+- Liste, fiyatlar ve istekleriniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Bir isteği yalnızca kontrol edebilen telefon değiştirebilir.
+
 ## Eksik kartları satın al (3.2.7)
 
 - **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.

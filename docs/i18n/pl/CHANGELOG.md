@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Nowość – Ceny życzeń dla twojej listy życzeń
+- **Powiedz, ile może kosztować:** każda gra z listy życzeń może mieć własną cenę, minimalną zniżkę albo „tylko w najniższej cenie”. Gdy warunek jest spełniony, dowiadujesz się o tym. Pozostałe gry podlegają ogólnym regułom, a pojedyncze gry można wyciszyć.
+- **Czy to naprawdę tanio?** Lista pokazuje najniższą cenę obok dzisiejszej. Z własnym darmowym kluczem IsThereAnyDeal jest to najniższa cena, jaka kiedykolwiek była na Steam; bez niego program korzysta z cen, które sam widział.
+- **Raz i na czas:** wiadomość na PC, na telefonie i, jeśli chcesz, na Discordzie i podobnych, każda oferta tylko raz. Na życzenie przychodzi też przypomnienie kilka godzin przed końcem oferty. Dotąd była tylko linia w dzienniku. Program nigdy niczego nie kupuje.
+- **Także na Androidzie i iPhonie:** strona „Lista życzeń i alarm promocji” w bibliotece pokazuje ceny, najniższe ceny i koniec ofert, z wyszukiwaniem i filtrami. Telefony, które mogą sterować PC, mogą tam ustawiać ceny życzeń. Na PC wybierasz, które telefony widzą listę, a telefon niczego nie zapisuje.
+
 ## [3.3.1] – 2026-12-29
 
 ### Nowość – Strażnik kart

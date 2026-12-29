@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "在 Steam 中卸载 …",
     "storage_open_btn": "打开文件夹",
     "wish_title": "愿望单和打折提醒",
-    "wish_hint": "您的 Steam 愿望单和今日价格。当折扣达到您的百分比，或折后价降到您的上限时（0 = 忽略此规则），程序会提醒一次该游戏。设置检查间隔后，程序会自行查看并把新的折扣写入日志。愿望单必须公开，或已输入 Web API 密钥。双击打开商店页面。",
     "wish_every": "每隔",
     "wish_hours_off": "小时检查（0 = 关闭）",
     "wish_min_discount": "折扣至少 %",

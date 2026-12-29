@@ -15,6 +15,8 @@ import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Perfect
+import io.github.rheinwolf.steamidle.remote.core.Wish
+import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.Status
@@ -126,6 +128,20 @@ class DemoTest {
         assertEquals(p.unknown, api.paid(PaidAsk(PaidAsk.UNKNOWN)).total); assertEquals(listOf(p.items[2].name), api.paid(PaidAsk(), 2, 1).items.map { it.name })
         assertEquals(listOf(true), api.paid(PaidAsk(words = "rubber")).items.map { it.back })
         api.action("paid_look"); assertTrue(api.paid(PaidAsk()).running)
+    }
+
+    /** v3.3.3: an invented wishlist; a wish changes what fits. */
+    @Test fun theWishlistOfTheDemo() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.wishes); assertTrue(api.ping().has("wishes") && api.ping().can("wish_look") && api.ping().can("wish_set"))
+        val p = api.wishes(WishAsk()); assertEquals(p.total, p.items.size); assertEquals(p.games, p.total); assertFalse(p.running)
+        for ((show, n) in listOf(WishAsk.SALE to p.sale, WishAsk.FITS to p.fits, WishAsk.OWN to p.own)) assertEquals(n, api.wishes(WishAsk(show)).also { assertTrue(it.total > 0) }.total)
+        assertTrue(api.wishes(WishAsk(WishAsk.FITS)).items.all { it.why.isNotEmpty() })
+        val dear = p.items.first { it.why.isEmpty() && it.wish.empty && it.cut == 0 }
+        api.action("wish_set", Wish(dear.price, "EUR").body(dear.appid)); assertEquals(p.fits + 1, api.wishes(WishAsk()).fits)
+        assertEquals(listOf("wish"), api.wishes(WishAsk(words = dear.name.uppercase())).items.map { it.why })
+        api.action("wish_set", Wish().body(dear.appid)); assertEquals(p.own, api.wishes(WishAsk()).own)
+        api.action("wish_look"); assertTrue(api.wishes(WishAsk()).running)
     }
 
     /** v3.2.7: sets with missing cards, their prices and the basket, in the same words as a PC. */

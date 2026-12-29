@@ -1,4 +1,4 @@
-"""Card farming, wishlist check and store tag names for the windowed engine – no window in here.
+"""Card farming, wishlist and store tag names for the windowed engine – no window in here.
 
 A mixin of :class:`headless.Engine`. Card farming joins ``runners`` like the playtime and the
 achievements run (:class:`CardRun` answers the same questions), so every pause – own play,
@@ -17,10 +17,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, card_log, card_watch, config as cfg, hidden_games, kept, refund_guard, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, card_log, card_watch, config as cfg, hidden_games, refund_guard, schedule, slot_share, store_search as ss
 from .debug_log import dlog_warn
 from .i18n import steam_language
-from .library import Game, detect_local_steam_id, find_steam_folder
+from .library import Game
 from .scheduler import Job, Snapshot
 
 CARDS, FREE = "cards", "free"
@@ -50,14 +50,6 @@ class CardStatus:
     @property
     def drops(self) -> int:
         return sum(g.drops for g in self.games)
-
-
-@dataclass(frozen=True)
-class WishResult:
-    items: list = field(default_factory=list)
-    deals: list = field(default_factory=list)
-    error: str = ""
-    fetched: float = 0.0        # when Steam said so, 0 = just now
 
 
 class CardRun:
@@ -147,16 +139,10 @@ class ExtrasMixin:
             lambda: self.settings, lambda: self.t, lambda: str(self._card_login()[1] or ""), log=self.log,
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("cards", *note))
-        self._wish_busy = False
-        self._wish_last: Optional[float] = None
-        self._wish_next = 0.0
         self.tags = ss.TagNames(cfg.CACHE_DIR / ss.TAGS_FILE)
         self._tags_busy = False
 
     def _extras_tick(self, now: float) -> None:
-        if now >= self._wish_next:
-            self._wish_next = now + 60.0
-            self._maybe_check_wishlist()
         if self._cw_next is None:
             self._cw_next = now + card_watch.FIRST_SECONDS
         if now >= self._cw_next:
@@ -498,68 +484,9 @@ class ExtrasMixin:
                 self.stop_cards() if mode == CARDS else self.free.stop_claiming()
 
     # -- wishlist ----------------------------------------------------------------------------------
-    def _maybe_check_wishlist(self) -> None:
-        hours = self.settings.wishlist_check_hours
-        if hours <= 0 or self._wish_busy or self._holds("scans"):
-            return
-        if self._wish_last is None:
-            self._wish_last = wishlist.load_last_check(cfg.DATA_DIR / wishlist.ALERTS_FILE)
-        if wishlist.is_due(self._wish_last, hours):
-            self.check_wishlist()
-
-    def kept_wishlist(self) -> Optional[WishResult]:
-        """The wishlist as it was last time (v2.1.4), to be shown before Steam is asked. Not for the window's thread."""
-        s = self.settings
-        found = kept.load_wishlist(kept.owner(s))
-        return WishResult(wishlist.sort_items(found.items), fetched=found.fetched) if found.items else None
-
     def check_wishlist(self, manual: bool = False) -> None:
-        """Wishlist with today's prices; every new deal is reported once."""
-        if self._wish_busy:
-            return
-        self._wish_busy = True
-        s, t = self.settings, self.t
-        country, language = s.wishlist_country or wishlist.default_country(), steam_language(t.language)
-        limits = s.wishlist_min_discount, s.wishlist_max_price
-        alerts = cfg.DATA_DIR / wishlist.ALERTS_FILE
-
-        def look() -> WishResult:
-            steam_id = s.steam_id.strip()
-            if not steam_id.isdigit():
-                steam_id = detect_local_steam_id(find_steam_folder(s.steam_path))
-            if not steam_id:
-                return WishResult(error=t("wish_no_steamid"))
-            wish = wishlist.fetch_wishlist(steam_id, s.api_key)
-            if not wish:
-                return WishResult(error=t("wish_error" if wish is None else "wish_empty"))
-            items = wishlist.sort_items(wishlist.merge(wish, wishlist.fetch_prices([w.appid for w in wish], country,
-                                                                                   language)))
-            kept.save_wishlist(steam_id, items)
-            deals, reported = wishlist.new_deals(items, wishlist.load_alerts(alerts), *limits)
-            wishlist.save_alerts(alerts, reported, time.time())
-            return WishResult(items, deals)
-
-        def work() -> None:
-            try:
-                res = look()
-            except Exception as exc:  # noqa: BLE001 - tried again next time
-                dlog_warn("wishlist", f"{exc.__class__.__name__}: {exc}")
-                res = WishResult(error=t("wish_error"))
-            self.post(lambda: done(res))
-
-        def done(res: WishResult) -> None:
-            self._wish_busy, self._wish_last = False, time.time()
-            if res.items:
-                self.log(t("wish_checked", total=len(res.items), sale=sum(1 for i in res.items if i.on_sale),
-                           new=len(res.deals)))
-            for d in res.deals[:25]:
-                self.log(t("wish_deal", name=d.display_name, pct=d.discount_pct, price=d.price_text,
-                           was=d.original_text or "–"))
-            if res.error and manual:
-                self.log(res.error)
-            self._emit("wishlist", res)
-
-        threading.Thread(target=work, name="wishlist", daemon=True).start()
+        """The wishlist with today's prices, see :mod:`wish_desk`. Its answer is the event ``wishlist``."""
+        self.wishes.start(manual)
 
     # -- tag names -----------------------------------------------------------------------------------
     def refresh_tags(self, force: bool = False) -> None:

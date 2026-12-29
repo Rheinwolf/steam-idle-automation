@@ -532,6 +532,7 @@ steam-idle serve playtime
 | 3.3.0 | Bezahlte Preise | ✅ |
 | 3.3.1 | Kartenwächter | ✅ |
 | 3.3.2 | Korrekturen für Kartenwächter, Stoppen und Kontowechsel | ✅ |
+| 3.3.3 | Wunschpreise für deine Wunschliste | ✅ |
 
 ## Community
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import card_farming as cf, card_log, config as cfg, engine_extras as ee, wishlist
+from steam_idle import card_farming as cf, card_log, config as cfg, engine_extras as ee
 from steam_idle.headless import Engine
 from steam_idle.i18n import Translator
 from steam_idle.scheduler import SteamSlotPool
@@ -98,8 +98,7 @@ class ExtrasTest(unittest.TestCase):
         self.cards = [cf.CardGame(10, "Ten", 3, 1.0), cf.CardGame(20, "Twenty", 1, 0.0), cf.CardGame(30, "Thirty", 2, 0.0)]
         for where, name, value in ((cfg, "DATA_DIR", root), (cfg, "CACHE_DIR", root), (ee, "Job", FakeJob),
                                    (cf, "fetch_card_games", lambda *_a: self.cards),
-                                   (cf, "fetch_game", lambda *_a: None),
-                                   (ee, "find_steam_folder", lambda _p: None)):
+                                   (cf, "fetch_game", lambda *_a: None)):
             p = mock.patch.object(where, name, value)
             p.start()
             self.addCleanup(p.stop)
@@ -234,24 +233,6 @@ class ExtrasTest(unittest.TestCase):
         e._extras_schedule()
         self.assertEqual(e.free.calls, ["start", "stop"])
         self.assertTrue(e.until(lambda: not e.runners))
-
-    def test_wishlist_reports_each_deal_once(self) -> None:
-        e = self.engine
-        item = wishlist.WishItem(appid=5, name="Bargain", discount_pct=75, final_cents=250, original_cents=1000)
-        with mock.patch.object(wishlist, "fetch_wishlist", lambda *_a, **_k: [wishlist.WishItem(appid=5)]), \
-                mock.patch.object(wishlist, "fetch_prices", lambda *_a, **_k: {5: item}):
-            for deals in (1, 0):
-                e.events.clear()
-                e.check_wishlist(manual=True)
-                self.assertTrue(e.until(lambda: e.events))
-                kind, res = e.events[0]
-                self.assertEqual((kind, len(res.items), len(res.deals), res.error), ("wishlist", 1, deals, ""))
-        self.assertTrue(any("Bargain" in line for line in e.lines))
-        with mock.patch.object(wishlist, "fetch_wishlist", side_effect=OSError("no net")):
-            e.events.clear()
-            e.check_wishlist()
-            self.assertTrue(e.until(lambda: e.events))
-            self.assertTrue(e.events[0][1].error)
 
     def test_tag_names(self) -> None:
         e = self.engine

@@ -195,12 +195,7 @@ class FreePageTest(unittest.TestCase):
         paste.box.setPlainText("freePackages = [12, 13, 12]")
         paste.apply()
         self.assertEqual(self.engine.imported, [12, 13])
-        wish = td.WishlistDialog(win)
-        item = td.wishlist.WishItem(appid=5, name="Bargain", discount_pct=90, final_cents=100, original_cents=1000)
-        from steam_idle.engine_extras import CardStatus, WishResult
-        win.live.wishlist.emit(WishResult([item], []))
-        self.assertEqual(len(wish.table.model.rows()), 1)
-        self.assertIsNotNone(win.last_wishlist)
+        from steam_idle.engine_extras import CardStatus
         from steam_idle import card_farming as cf
         from steam_idle.qt_ui import cards_dialog as cd
         cards = cd.CardsDialog(win)
@@ -218,7 +213,7 @@ class FreePageTest(unittest.TestCase):
         self.assertEqual(self.s.cards_mode, cf.OWN)
         self.assertTrue(cards.boxes["cards_parallel"].isEnabled())
         self.assertFalse(cards.boxes["cards_sweep_hours"].isEnabled())
-        for dialog in (lic, keys, wish, cards):
+        for dialog in (lic, keys, cards):
             dialog.reject()
         self.spin(0.4)
 

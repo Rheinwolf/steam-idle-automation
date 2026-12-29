@@ -528,6 +528,7 @@ steam-idle serve playtime
 | 3.3.0 | Prix payés | ✅ |
 | 3.3.1 | Veille des cartes | ✅ |
 | 3.3.2 | Corrections pour la veille des cartes, l'arrêt et le changement de compte | ✅ |
+| 3.3.3 | Prix souhaités pour votre liste de souhaits | ✅ |
 
 ## Communauté
 

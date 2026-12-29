@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Steam'de kaldır …",
     "storage_open_btn": "Klasörü aç",
     "wish_title": "İstek listesi ve indirim alarmı",
-    "wish_hint": "Bugünkü fiyatlarla Steam istek listeniz. İndirim yüzdenize ulaştığında veya indirimli fiyat sınırınıza düştüğünde uygulama bir oyunu bir kez bildirir (0 = bu kuralı yok say). Kontrol aralığıyla uygulama kendisi bakar ve yeni indirimleri günlüğe yazar. İstek listesi herkese açık olmalı veya bir Web API anahtarı girilmiş olmalı. Çift tık mağaza sayfasını açar.",
     "wish_every": "Her",
     "wish_hours_off": "sa kontrol et (0 = kapalı)",
     "wish_min_discount": "en az % indirim",

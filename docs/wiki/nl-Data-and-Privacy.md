@@ -31,6 +31,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Hoeveel achievements je vrienden in hun spellen hebben, zoals Steam ze aan iedereen toont. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
 | `purchases.json` (3.3.0) | Je aankopen op Steam: dag, naam, prijs en nummer van de transactie, en welk spel je voor een naam koos. Geen betaalgegevens. Het blijft op deze pc. |
 | `card_watch.json` (3.3.1) | Per Steam-account: wanneer er voor het laatst is gekeken, welke games nog kaarten hadden en welke je met de hand stopte. Het blijft op deze pc. |
+| `wish_prices.json` (3.3.3) | Per Steam-account: je wensprijzen, de laagste prijzen van de spellen op je verlanglijst en welke aanbiedingen al gemeld zijn. Het blijft op deze pc. |
 | `friend_status.json` (3.2.9) | Je Steam-status van vóór de sessie, per Steam-account, zodat die ook na een crash terugkomt. Dit blijft op deze pc. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Je badges, de kaarten daarin en wat de ontbrekende op de markt kosten. |
 | `game_news` / `steam_cache.db` (3.2.4) | titels en eerste woorden van de nieuwste berichten over je games. Als hij leeg is, vult hij zichzelf weer; leesmarkeringen en sterren blijven. |

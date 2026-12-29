@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.3] – 2026-12-30
+
+### Yeni – İstek listen için istek fiyatları
+- **Ne kadara olsun, sen söyle:** İstek listendeki her oyunun kendi fiyatı, en az indirimi ya da “yalnızca en düşük fiyatında” koşulu olabilir. Koşul sağlanınca haberin olur. Diğer oyunlar genel kurallarına uyar, tek tek oyunları da susturabilirsin.
+- **Gerçekten ucuz mu?** Liste bugünkü fiyatın yanında en düşük fiyatı gösterir. Kendi ücretsiz IsThereAnyDeal anahtarınla bu, Steam'de görülmüş en düşük fiyattır; anahtar yoksa program kendi gördüğü fiyatları kullanır.
+- **Bir kez ve zamanında:** PC'de, telefonda ve istersen Discord gibi yerlerde bir mesaj, her fırsat için yalnızca bir kez. İstersen fırsat bitmeden birkaç saat önce de hatırlatır. Şimdiye kadar yalnızca günlükte bir satır vardı. Program asla bir şey satın almaz.
+- **Android ve iPhone'da da:** Kütüphanedeki “İstek listesi ve indirim alarmı” sayfası fiyatları, en düşük fiyatları ve fırsatların bitişini arama ve filtrelerle gösterir. PC'yi yönetebilen telefonlar orada istek fiyatı belirleyebilir. Listeyi hangi telefonların göreceğini PC'de seçersin ve telefon hiçbir şey saklamaz.
+
 ## [3.3.1] – 2026-12-29
 
 ### Yeni – Kart nöbetçisi

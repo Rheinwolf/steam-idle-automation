@@ -1291,6 +1291,32 @@ cw_why_few	Wartet, bis %1$s Karten offen sind.
 cw_why_stopped	Von Hand gestoppt: Diese Spiele ruhen, bis neue Karten dazukommen oder du selbst startest.
 cw_checked	Zuletzt nachgeschaut: %1$s
 cw_off	Aus. Einschalten kannst du ihn in den Einstellungen des PCs, unter Sammelkarten.
+wp_sum	%1$s Spiele, %2$s im Angebot, %3$s passen
+wp_until	bis %1$s
+wp_today	Heute: %1$s
+wp_low_ever	Tiefstpreis aller Zeiten: %1$s
+wp_low_seen	Tiefstpreis, gesehen seit %1$s: %2$s
+wp_col_low	Tiefstpreis
+wp_set	Wunschpreis
+wp_most	Höchstens
+wp_cut	Ab diesem Rabatt in %%
+wp_at_low	Beim Tiefstpreis
+wp_mute	Zu diesem Spiel nie etwas melden
+wp_own_hint	Eins davon genügt, 0 heißt: zählt nicht. Ein Spiel mit eigenem Wunsch folgt nicht mehr den Regeln für alle Spiele.
+wp_clear	Wunsch entfernen
+wp_silent	stumm
+wp_show_all	Alle
+wp_show_sale	Im Angebot
+wp_show_fits	Passt
+wp_show_own	Mit Wunsch
+wp_title	Wunschliste und Angebots-Alarm
+wp_look	Jetzt prüfen
+wp_looking	lade Wunschliste und Preise …
+wp_err_net	Wunschliste konnte nicht geladen werden (Netzwerk?).
+wp_err_empty	Wunschliste ist leer oder privat – in Steam › Profil › Privatsphäre öffentlich stellen oder einen Web-API-Key eintragen.
+wp_err_noid	Keine SteamID64 gefunden – bitte in den Einstellungen eintragen.
+wp_checked	Zuletzt nachgeschaut: %1$s
+wp_phone	Die Liste kommt von deinem PC, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. Gekauft wird nie etwas.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

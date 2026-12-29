@@ -1,12 +1,10 @@
-"""Wishlist and deal alarm (checklist item E).
+"""The Steam wishlist with today's prices (checklist item E).
 
 Reads the account's Steam wishlist (``IWishlistService/GetWishlist`` – works without a
 login when the wishlist is public, the Web API key helps when it is not), asks the store
 for names and current prices (``IStoreBrowseService/GetItems``, 50 apps per request) and
-reports wishlist games whose discount reaches a chosen percentage or whose price drops
-below a chosen limit. Each deal is reported once per price: the last reported price per
-app is kept in ``wishlist_alerts.json``; when a sale ends the entry is dropped, so the next
-sale is reported again.
+knows the general rules: a discount that reaches a chosen percentage, a sale price below a chosen limit.
+What is reported when, and the wishes for single games, are in ``wish_prices`` and ``wish_desk`` (v3.3.3).
 """
 
 from __future__ import annotations
@@ -22,7 +20,6 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from .debug_log import dlog_debug
-from . import safe_store
 
 WISHLIST_URL = "https://api.steampowered.com/IWishlistService/GetWishlist/v1/"
 ITEMS_URL = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
@@ -193,9 +190,12 @@ def parse_items(data: Any) -> dict[int, WishItem]:
 
 def fetch_prices(appids: list[int], country: str, language: str = "english",
                  opener: Callable[..., Any] = urllib.request.urlopen,
-                 sleep: Callable[[float], None] = time.sleep) -> dict[int, WishItem]:
+                 sleep: Callable[[float], Any] = time.sleep,
+                 stopped: Callable[[], bool] = lambda: False) -> dict[int, WishItem]:
     out: dict[int, WishItem] = {}
     for i in range(0, len(appids), BATCH):
+        if stopped():
+            break
         chunk = appids[i:i + BATCH]
         try:
             out.update(parse_items(_get_json(items_request_url(chunk, country, language), opener)))
@@ -238,6 +238,7 @@ def sort_items(items: list[WishItem]) -> list[WishItem]:
 
 
 def load_alerts(path: Path) -> dict[int, int]:
+    """What was reported before v3.3.3, so an update does not report it again."""
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -248,36 +249,3 @@ def load_alerts(path: Path) -> dict[int, int]:
             if _int(k) > 0:
                 out[_int(k)] = _int(v)
     return out
-
-
-def load_last_check(path: Path) -> float:
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-        return float(data.get("last_check") or 0) if isinstance(data, dict) else 0.0
-    except (OSError, ValueError, TypeError):
-        return 0.0
-
-
-def save_alerts(path: Path, reported: dict[int, int], last_check: float) -> None:
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"last_check": last_check, "reported": {str(k): v for k, v in sorted(reported.items())}}
-    safe_store.atomic_write_json(path, data, indent=1)
-
-
-def new_deals(items: list[WishItem], reported: dict[int, int], min_discount: int,
-              max_price: float) -> tuple[list[WishItem], dict[int, int]]:
-    """Deals not yet reported at this price, plus the updated "reported" map.
-
-    Apps that are no longer a deal are dropped from the map, so their next sale is reported again.
-    """
-    deals = [i for i in items if is_deal(i, min_discount, max_price)]
-    fresh = [i for i in deals if reported.get(i.appid) != i.final_cents]
-    updated = {i.appid: int(i.final_cents or 0) for i in deals}
-    return sort_items(fresh), updated
-
-
-def is_due(last_check: float, hours: int, now: Optional[float] = None) -> bool:
-    if hours <= 0:
-        return False
-    return (time.time() if now is None else now) - last_check >= hours * 3600

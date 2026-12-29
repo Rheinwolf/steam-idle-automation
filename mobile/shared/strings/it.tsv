@@ -1291,6 +1291,32 @@ cw_why_few	Aspetta che ci siano %1$s carte.
 cw_why_stopped	Fermato a mano: questi giochi riposano finché arrivano altre carte o li avvii tu.
 cw_checked	Ultimo controllo: %1$s
 cw_off	Disattivato. Puoi attivarlo nelle impostazioni del PC, alla voce Carte.
+wp_sum	%1$s giochi, %2$s in offerta, %3$s vanno bene
+wp_until	fino al %1$s
+wp_today	Oggi: %1$s
+wp_low_ever	Prezzo più basso di sempre: %1$s
+wp_low_seen	Prezzo più basso visto dal %1$s: %2$s
+wp_col_low	Più basso
+wp_set	Prezzo desiderato
+wp_most	Al massimo
+wp_cut	Da questo sconto in %%
+wp_at_low	Al suo prezzo più basso
+wp_mute	Non avvisare mai per questo gioco
+wp_own_hint	Ne basta uno, 0 vuol dire che non conta. Un gioco con un suo desiderio non segue più le regole per tutti.
+wp_clear	Rimuovi desiderio
+wp_silent	muto
+wp_show_all	Tutti
+wp_show_sale	In offerta
+wp_show_fits	Va bene
+wp_show_own	Con desiderio
+wp_title	Lista dei desideri e allarme offerte
+wp_look	Controlla ora
+wp_looking	caricamento della lista dei desideri e dei prezzi …
+wp_err_net	Impossibile caricare la lista dei desideri (rete?).
+wp_err_empty	La lista dei desideri è vuota o privata – rendila pubblica in Steam › Profilo › Privacy, oppure inserisci una chiave Web API.
+wp_err_noid	Nessuno SteamID64 trovato – inseriscilo nelle Impostazioni.
+wp_checked	Ultimo controllo: %1$s
+wp_phone	La lista arriva dal tuo PC tramite la connessione cifrata e il telefono non ne conserva nulla. Non viene mai acquistato nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Odinstaluj w Steam …",
     "storage_open_btn": "Otwórz folder",
     "wish_title": "Lista życzeń i alarm promocji",
-    "wish_hint": "Twoja lista życzeń Steam z dzisiejszymi cenami. Aplikacja zgłasza grę raz, gdy jej rabat osiągnie twój procent albo cena promocyjna spadnie do twojego limitu (0 = ignoruj tę regułę). Z interwałem sprawdzania aplikacja sama patrzy i zapisuje nowe promocje w dzienniku. Lista życzeń musi być publiczna albo trzeba wpisać klucz Web API. Dwuklik otwiera stronę sklepu.",
     "wish_every": "Sprawdzaj co",
     "wish_hours_off": "h (0 = wył.)",
     "wish_min_discount": "od rabatu %",

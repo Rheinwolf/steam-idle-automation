@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Nuevo – Precios deseados para tu lista de deseados
+- **Di cuánto puede costar:** cada juego de tu lista de deseados puede tener su propio precio, un descuento mínimo o «solo a su precio más bajo». Cuando se cumple, te enteras. Los demás juegos siguen tus reglas generales, y puedes silenciar juegos sueltos.
+- **¿Es barato de verdad?** La lista muestra el precio más bajo junto al de hoy. Con tu propia clave gratuita de IsThereAnyDeal es el precio más bajo que ha habido en Steam; sin ella, el programa usa los precios que ha visto él mismo.
+- **Avisado una vez y a tiempo:** un mensaje en el PC, en el teléfono y, si quieres, en Discord y similares, una sola vez por oferta. Si lo deseas, también te lo recuerda unas horas antes de que acabe. Hasta ahora solo había una línea en el registro. El programa nunca compra nada.
+- **También en Android y iPhone:** la página «Lista de deseos y alarma de ofertas» de la biblioteca muestra precios, precios más bajos y el final de las ofertas, con búsqueda y filtros. Los teléfonos que pueden controlar el PC pueden poner precios deseados allí. En el PC eliges qué teléfonos ven la lista, y el teléfono no guarda nada.
+
 ## [3.3.1] – 2026-12-29
 
 ### Nuevo – Vigilancia de cromos

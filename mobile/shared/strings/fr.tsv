@@ -1291,6 +1291,32 @@ cw_why_few	Attend qu'il y ait %1$s cartes.
 cw_why_stopped	Arrêté à la main : ces jeux se reposent jusqu'à l'arrivée d'autres cartes ou votre propre démarrage.
 cw_checked	Dernière vérification : %1$s
 cw_off	Désactivée. Vous pouvez l'activer dans les réglages du PC, sous Cartes à échanger.
+wp_sum	%1$s jeux, %2$s en promo, %3$s conviennent
+wp_until	jusqu'au %1$s
+wp_today	Aujourd'hui : %1$s
+wp_low_ever	Prix le plus bas de tous les temps : %1$s
+wp_low_seen	Prix le plus bas vu depuis %1$s : %2$s
+wp_col_low	Plus bas
+wp_set	Prix souhaité
+wp_most	Au plus
+wp_cut	Dès cette réduction en %%
+wp_at_low	À son prix le plus bas
+wp_mute	Ne jamais prévenir pour ce jeu
+wp_own_hint	Un seul suffit, 0 veut dire : ne compte pas. Un jeu avec son propre souhait ne suit plus les règles pour tous les jeux.
+wp_clear	Retirer le souhait
+wp_silent	muet
+wp_show_all	Tous
+wp_show_sale	En promo
+wp_show_fits	Convient
+wp_show_own	Avec souhait
+wp_title	Liste de souhaits et alerte bonnes affaires
+wp_look	Vérifier maintenant
+wp_looking	chargement de la liste de souhaits et des prix …
+wp_err_net	La liste de souhaits n'a pas pu être chargée (réseau ?).
+wp_err_empty	La liste de souhaits est vide ou privée – rends-la publique dans Steam › Profil › Confidentialité, ou saisis une clé Web API.
+wp_err_noid	Aucun SteamID64 trouvé – saisis-le dans les Paramètres.
+wp_checked	Dernière vérification : %1$s
+wp_phone	La liste vient de ton PC par la liaison chiffrée, et le téléphone n'en garde rien. Rien n'est jamais acheté.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

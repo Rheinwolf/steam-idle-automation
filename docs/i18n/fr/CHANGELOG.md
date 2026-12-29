@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.3.3] – 2026-12-30
+
+### Nouveau – Prix souhaités pour votre liste de souhaits
+- **Fixez votre prix :** chaque jeu de votre liste de souhaits peut avoir son propre prix, une remise minimale ou « seulement à son prix le plus bas ». Dès que c'est atteint, vous êtes prévenu. Les autres jeux suivent vos règles générales, et vous pouvez rendre certains jeux muets.
+- **Est-ce vraiment une affaire ?** La liste montre le prix le plus bas à côté du prix du jour. Avec votre propre clé IsThereAnyDeal gratuite, c'est le prix le plus bas jamais vu sur Steam ; sans elle, le programme utilise les prix qu'il a vus lui-même.
+- **Prévenu une fois, et à temps :** un message sur le PC, sur le téléphone et, si vous voulez, sur Discord et autres, une seule fois par offre. Si vous le souhaitez, un rappel arrive quelques heures avant la fin. Jusqu'ici, il n'y avait qu'une ligne dans le journal. Le programme n'achète jamais rien.
+- **Aussi sur Android et iPhone :** la page « Liste de souhaits et alerte bonnes affaires » dans la bibliothèque montre les prix, les prix les plus bas et la fin des offres, avec recherche et filtres. Les téléphones autorisés à piloter le PC peuvent y fixer des prix souhaités. Vous choisissez sur le PC quels téléphones voient la liste, et le téléphone ne garde rien.
+
 ## [3.3.1] – 2026-12-29
 
 ### Nouveau – Veille des cartes

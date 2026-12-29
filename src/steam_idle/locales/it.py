@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Disinstalla in Steam …",
     "storage_open_btn": "Apri cartella",
     "wish_title": "Lista dei desideri e allarme offerte",
-    "wish_hint": "La tua lista dei desideri di Steam con i prezzi di oggi. L'app segnala un gioco una volta quando lo sconto raggiunge la tua percentuale o il prezzo scontato scende al tuo limite (0 = ignora quella regola). Con un intervallo di controllo l'app guarda da sola e scrive le nuove offerte nel registro. La lista dei desideri deve essere pubblica, oppure va inserita una chiave Web API. Doppio clic apre la pagina del negozio.",
     "wish_every": "Controlla ogni",
     "wish_hours_off": "h (0 = disattivato)",
     "wish_min_discount": "da sconto %",

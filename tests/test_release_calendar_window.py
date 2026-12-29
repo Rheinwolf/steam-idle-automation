@@ -151,7 +151,7 @@ class WindowTests(Folder):
         told.assert_not_called()
 
     def test_settings_and_ways_in(self):
-        from steam_idle.qt_ui import releases_dialog as rd, settings_fields as sf, tool_dialogs
+        from steam_idle.qt_ui import releases_dialog as rd, settings_fields as sf, wish_dialog
         group = next(g for g in sf.GROUPS if g.key == "releases")
         shown = {i.key for _section, i in group.items() if isinstance(i, sf.Field)}
         self.assertEqual(shown, set(rc.options_from({})))
@@ -162,7 +162,7 @@ class WindowTests(Folder):
         self.win.set_option("cal_early", False)
         self.win.live.engine.options_changed({"cal_early"})
         self.assertEqual(len(self.desk.view.rows), 3)
-        wishes = tool_dialogs.WishlistDialog(self.win)
+        wishes = wish_dialog.WishlistDialog(self.win)
         with mock.patch.object(rd, "open_releases") as opened:
             wishes.open_calendar()
         opened.assert_called_once_with(self.win)

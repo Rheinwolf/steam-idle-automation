@@ -1,10 +1,9 @@
-"""Tools around the Steam account: redeem keys, clean up licenses, wishlist."""
+"""Tools around the Steam account: redeem keys, clean up licenses."""
 from __future__ import annotations
 
 import contextlib
 import io
 import threading
-import time
 import webbrowser
 from typing import Any, Callable, Iterable, Optional
 
@@ -12,15 +11,14 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, SearchLineEdit, SubtitleLabel)
 
-from .. import config as cfg, key_redeem, license_cleanup as lc, wishlist
-from ..cache_manager import age_text
+from .. import config as cfg, key_redeem, license_cleanup as lc
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
-from .common import DecimalBox, IntBox, ask, in_background, mnemonic_safe, plain, tell
+from .common import IntBox, ask, in_background, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
 from .tables import Column, ListTable
 
@@ -338,93 +336,6 @@ class LicensesDialog(ToolDialog):
         in_background(win, work, done)
 
 
-class WishlistDialog(ToolDialog):
-    def __init__(self, win) -> None:
-        super().__init__(win, "wish_title", "wish_hint", 940, 640)
-        t, s = self.t, self.s
-        self.price = DecimalBox(self)
-        self.price.setRange(0, 10_000)
-        self.price.setValue(s.wishlist_max_price)
-        self.price.setFixedWidth(140)
-        self.price.valueChanged.connect(lambda v: self._rule("wishlist_max_price", round(float(v), 2)))
-        self.country = LineEdit(self)
-        self.country.setText(s.wishlist_country)
-        self.country.setPlaceholderText(wishlist.default_country())
-        self.country.setMaxLength(2)
-        self.country.setFixedWidth(60)
-        self.country.editingFinished.connect(self._country_changed)
-        discount = self.number("wishlist_min_discount", 0, 100, 5)
-        discount.valueChanged.connect(lambda _v: self.table.table.viewport().update())
-        self.row(t("wish_every"), self.number("wishlist_check_hours", 0, wishlist.HOURS_MAX), t("wish_hours_off"),
-                 t("wish_country"), self.country)
-        self.row(t("wish_min_discount"), discount, t("wish_max_price"), self.price)
-        self.table = self.list((
-            Column(t("wish_col_name"), lambda x: x.display_name, color=self._color),
-            Column(t("wish_col_price"), lambda x: x.price_text, 110, right=True, color=self._color),
-            Column(t("wish_col_was"), lambda x: x.original_text if x.on_sale else "", 110, right=True),
-            Column(t("wish_col_discount"), lambda x: f"-{x.discount_pct} %" if x.on_sale else "", 100,
-                   key=lambda x: x.discount_pct, right=True),
-            Column(t("wish_col_ends"), lambda x: time.strftime("%d.%m. %H:%M", time.localtime(x.discount_end))
-                   if x.discount_end else "", 130, key=lambda x: x.discount_end or 0)), lambda x: x.appid)
-        self.table.activated.connect(lambda x: webbrowser.open(x.url))
-        self.status.setText(t("wish_press_check"))
-        self.check_btn = self.button("wish_check_now", self.check, primary=True)
-        self.button("wish_open_store", self.open_store)
-        self.button("cal_btn", self.open_calendar)
-        win.live.wishlist.connect(self.show_result)
-        last = win.last_wishlist
-        if last is not None:
-            self.show_result(last)
-        else:       # v2.1.4: the list of the last time, until "Check now" is pressed
-            in_background(self, win.live.engine.kept_wishlist, self._show_kept)
-
-    def _show_kept(self, res) -> None:
-        if res is None or isinstance(res, Exception) or self.closed or self.win.last_wishlist is not None \
-                or not self.check_btn.isEnabled():
-            return
-        self.show_result(res)
-        self.status.setText(self.t("kept_from", age=age_text(res.fetched)))
-
-    def _color(self, item: wishlist.WishItem) -> str:
-        return GREEN if wishlist.is_deal(item, self.s.wishlist_min_discount, self.s.wishlist_max_price) else ""
-
-    def _rule(self, key: str, value: Any) -> None:
-        self.win.set_option(key, value)
-        self.table.table.viewport().update()
-
-    def _country_changed(self) -> None:
-        value = wishlist.normalize_country(self.country.text())
-        self.country.setText(value)
-        if value != self.s.wishlist_country:
-            self.win.set_option("wishlist_country", value)
-
-    def check(self) -> None:
-        self._country_changed()
-        self.check_btn.setEnabled(False)
-        self.status.setText(self.t("wish_loading"))
-        self.win.live.post(lambda: self.win.live.engine.check_wishlist(manual=True))
-
-    def show_result(self, res) -> None:
-        if self.closed:
-            return
-        self.check_btn.setEnabled(True)
-        if res.error:
-            self.status.setText(res.error)
-            return
-        self.table.set_rows(res.items)
-        self.status.setText(self.t("wish_checked", total=len(res.items), sale=sum(1 for x in res.items if x.on_sale),
-                                   new=len(res.deals)))
-
-    def open_store(self) -> None:
-        for item in self.table.selected():
-            webbrowser.open(item.url)
-
-    def open_calendar(self) -> None:
-        from .releases_dialog import open_releases      # that page is built on this module
-        self.done(0)
-        open_releases(self.win)
-
-
 class ImportDialog(ToolDialog):
     """Paste the SteamDB script or a list of SubIDs."""
 
@@ -509,7 +420,3 @@ def open_keys(win) -> None:
 def open_licenses(win) -> None:
     session = cookies(win)
     show(LicensesDialog(win, session) if session else None)
-
-
-def open_wishlist(win) -> None:
-    show(WishlistDialog(win))

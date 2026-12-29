@@ -538,6 +538,7 @@ steam-idle serve playtime
 | 3.3.0 | Paid prices | ✅ |
 | 3.3.1 | Card watch | ✅ |
 | 3.3.2 | Fixes for the card watch, stopping and changing accounts | ✅ |
+| 3.3.3 | Wish prices for your wishlist | ✅ |
 
 ## For developers
 

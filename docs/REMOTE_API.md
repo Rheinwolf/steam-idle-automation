@@ -57,6 +57,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/friends?view=…` (3.2.1) | ✔ | the playtime beside that of the Steam friends (see below) |
 | GET | `/api/v1/friend_ach?view=…` (3.2.6) | ✔ | the achievements beside those of the Steam friends (see below) |
 | GET | `/api/v1/paid?show=…` (3.3.0) | ✔ | what was paid for the games, from the Steam purchase history (see below) |
+| GET | `/api/v1/wishes?show=…` (3.3.3) | ✔ | the Steam wishlist with today's prices, lowest prices and wish prices (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -151,7 +152,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -272,6 +273,33 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/wishes` (3.3.3)
+
+Announced as `wishes` in `capabilities`. Only over an encrypted line and only while `me.wishes` in the status is `true` (`remote_wishes` = `all`, `control`, `admin` or `off`;
+`all` unless the person chose otherwise), else `403`. The phone keeps nothing of it. Hidden games are left out as in the other lists. The program never buys anything.
+
+| query | values |
+| --- | --- |
+| `show` | `all`, `sale`, `fits` (a wish or a rule is met today) or `own` (games with a wish of their own) |
+| `q` | part of the name |
+| `offset`, `limit` | as for `/api/v1/friends` |
+
+```jsonc
+{"at": 1798700000,           // when the PC last had prices, 0 = never
+ "running": false,           // it is asking right now
+ "error": "",                // net, empty (the wishlist is empty or private), noid (no Steam account known)
+ "now": 1798700100, "show": "all", "currency": "EUR",
+ "games": 84, "sale": 12, "fits": 2, "own": 5,
+ "total": 84, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "price": 199, "text": "1,99€", "was": "9,99€", "cut": 80, "free": false, "until": 1799000000,
+            "currency": "EUR", "lowest": 99, "low_kind": "ever", "low_at": 1735000000, "low_since": 0, "why": "wish",
+            "most": 250, "most_in": "EUR", "wish_cut": 0, "wish_low": false, "mute": false}]}
+```
+
+`price`, `lowest` and `most` are cents, `text` and `was` the prices as Steam writes them (empty = no price). `until` is the end of the offer, 0 = unknown. `low_kind`: `ever` = the
+lowest price at Steam according to IsThereAnyDeal, reached at `low_at`; `seen` = the lowest the PC saw itself since `low_since`; empty = unknown. `why` says why the game fits:
+`wish`, `cut`, `new` (lower than ever), `low` (its lowest price), `rule` (the rules for all games) or empty. A wish in another currency than today's price is never met.
 
 ### `GET · POST /api/v1/buy` (3.2.7)
 
@@ -653,6 +681,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `friends_stop` (3.2.1) | – | stops the reading |
 | `friend_ach_load`, `friend_ach_stop` (3.2.6) | as `friends_load` and `friends_stop` | the same for the achievements |
 | `paid_look` (3.3.0) | – | the PC reads the purchase history from Steam; watch `running` of `/api/v1/paid` |
+| `wish_look` (3.3.3) | – | the PC asks Steam for the wishlist and its prices; watch `running` of `/api/v1/wishes` |
+| `wish_set` (3.3.3) | `appid`, `most` (cents), `cut` (%), `low`, `mute` | what a game of the wishlist may cost; what is left out is 0 or `false`, and all of them empty removes the wish |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1013,7 +1043,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

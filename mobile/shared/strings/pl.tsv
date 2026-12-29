@@ -1291,6 +1291,32 @@ cw_why_few	Czeka, aż będzie %1$s kart.
 cw_why_stopped	Zatrzymano ręcznie: te gry odpoczywają, aż przybędzie kart lub sam(a) je uruchomisz.
 cw_checked	Ostatnio sprawdzono: %1$s
 cw_off	Wyłączony. Włączysz go w ustawieniach komputera, w części o kartach.
+wp_sum	Gry: %1$s, w promocji: %2$s, pasuje: %3$s
+wp_until	do %1$s
+wp_today	Dziś: %1$s
+wp_low_ever	Najniższa cena w historii: %1$s
+wp_low_seen	Najniższa cena widziana od %1$s: %2$s
+wp_col_low	Najniższa
+wp_set	Cena życzenia
+wp_most	Najwyżej
+wp_cut	Od tej zniżki w %%
+wp_at_low	Przy najniższej cenie
+wp_mute	Nigdy nie powiadamiaj o tej grze
+wp_own_hint	Wystarczy jedno z nich, 0 znaczy: nie liczy się. Gra z własnym życzeniem nie podlega już regułom dla wszystkich gier.
+wp_clear	Usuń życzenie
+wp_silent	wyciszona
+wp_show_all	Wszystkie
+wp_show_sale	W promocji
+wp_show_fits	Pasuje
+wp_show_own	Z życzeniem
+wp_title	Lista życzeń i alarm promocji
+wp_look	Sprawdź teraz
+wp_looking	wczytywanie listy życzeń i cen …
+wp_err_net	Nie udało się wczytać listy życzeń (sieć?).
+wp_err_empty	Lista życzeń jest pusta lub prywatna – ustaw ją jako publiczną w Steam › Profil › Prywatność albo wpisz klucz Web API.
+wp_err_noid	Nie znaleziono SteamID64 – wpisz go w Ustawieniach.
+wp_checked	Ostatnio sprawdzono: %1$s
+wp_phone	Lista pochodzi z twojego komputera przez szyfrowane połączenie, a telefon niczego z niej nie zapisuje. Nic nigdy nie jest kupowane.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

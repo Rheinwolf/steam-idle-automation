@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Precios deseados para tu lista de deseados (3.3.3)
+
+- **También en Android y iPhone:** la página «Lista de deseos y alarma de ofertas» de la biblioteca muestra precios, precios más bajos y el final de las ofertas, con búsqueda y filtros. Los teléfonos que pueden controlar el PC pueden poner precios deseados allí. En el PC eliges qué teléfonos ven la lista, y el teléfono no guarda nada.
+- La lista, sus precios y tus deseos van entonces de este PC a esos móviles, solo por la línea cifrada. Para cambiar un deseo, el móvil debe poder controlar.
+
 ## Comprar los cromos que faltan (3.2.7)
 
 - **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.

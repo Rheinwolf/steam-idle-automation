@@ -1068,7 +1068,6 @@ TEXTS = {
     "storage_uninstall_btn": "Desinstalar na Steam …",
     "storage_open_btn": "Abrir pasta",
     "wish_title": "Lista de desejos e alerta de ofertas",
-    "wish_hint": "Sua lista de desejos da Steam com os preços de hoje. O app avisa uma vez quando o desconto de um jogo chega à sua porcentagem ou o preço em promoção cai até o seu limite (0 = ignorar essa regra). Com um intervalo de verificação o app olha sozinho e grava as ofertas novas no registro. Sua lista de desejos precisa ser pública, ou uma chave da Web API precisa estar informada. Clique duplo abre a página da loja.",
     "wish_every": "Verificar a cada",
     "wish_hours_off": "h (0 = desligado)",
     "wish_min_discount": "a partir de % de desconto",

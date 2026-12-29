@@ -99,7 +99,7 @@ class AccountsMixin:
         return any(self.stop_tools[name][1]() for name in TOOLS if name in self.stop_tools)
 
     def _account_unfinished(self) -> bool:
-        return bool(self.runners or self.loading or self.free.working or self._card_loading or self._wish_busy
+        return bool(self.runners or self.loading or self.free.working or self._card_loading or self.wishes.running
                     or self._other_busy or self._account_tools() or self._account_waits())
 
     def _accounts_tick(self) -> None:
@@ -224,6 +224,7 @@ class AccountsMixin:
         self.net.forget()
         self.perfect.other_account()
         self.paid.other_account()
+        self.wishes.other_account()
         self.releases.options_changed()
         self.milestones.options_changed()
         self._account = acc.ProfileStore(cfg.DATA_DIR).active()
@@ -266,10 +267,6 @@ class AccountsMixin:
     # -- closed while a switch runs ------------------------------------------------------------------
     def start_cards(self, watch: bool = False) -> str:
         return self.t("acc_busy") if self.account_busy else super().start_cards(watch)  # type: ignore[misc]
-
-    def check_wishlist(self, manual: bool = False) -> None:
-        if not self.account_busy:
-            super().check_wishlist(manual)  # type: ignore[misc]
 
     def load_cards(self, watch: bool = False) -> None:
         if not self.account_busy:

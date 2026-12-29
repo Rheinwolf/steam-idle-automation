@@ -1291,6 +1291,32 @@ cw_why_few	Aguarda até haver %1$s cartas.
 cw_why_stopped	Parado manualmente: esses jogos descansam até surgirem mais cartas ou você iniciar.
 cw_checked	Última verificação: %1$s
 cw_off	Desligado. Você pode ligá-lo nas configurações do PC, em Cartas.
+wp_sum	%1$s jogos, %2$s em oferta, %3$s servem
+wp_until	até %1$s
+wp_today	Hoje: %1$s
+wp_low_ever	Menor preço de todos os tempos: %1$s
+wp_low_seen	Menor preço visto desde %1$s: %2$s
+wp_col_low	Menor
+wp_set	Preço desejado
+wp_most	No máximo
+wp_cut	A partir deste desconto em %%
+wp_at_low	No seu menor preço
+wp_mute	Nunca avisar sobre este jogo
+wp_own_hint	Basta um deles, 0 quer dizer que não conta. Um jogo com desejo próprio não segue mais as regras para todos.
+wp_clear	Remover desejo
+wp_silent	silencioso
+wp_show_all	Todos
+wp_show_sale	Em oferta
+wp_show_fits	Serve
+wp_show_own	Com desejo
+wp_title	Lista de desejos e alerta de ofertas
+wp_look	Verificar agora
+wp_looking	carregando lista de desejos e preços …
+wp_err_net	Não foi possível carregar a lista de desejos (rede?).
+wp_err_empty	A lista de desejos está vazia ou privada – deixe-a pública em Steam › Perfil › Privacidade, ou informe uma chave da Web API.
+wp_err_noid	Nenhum SteamID64 encontrado – informe-o nas Configurações.
+wp_checked	Última verificação: %1$s
+wp_phone	A lista vem do seu PC pela conexão criptografada, e o celular não guarda nada dela. Nada é comprado, nunca.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

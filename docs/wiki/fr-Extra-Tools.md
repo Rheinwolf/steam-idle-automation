@@ -86,6 +86,13 @@ Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de 
 ## 💖 Liste de souhaits et alerte promo (0.7.5)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 
+### Prix souhaités pour votre liste de souhaits (3.3.3)
+
+- **Fixez votre prix :** chaque jeu de votre liste de souhaits peut avoir son propre prix, une remise minimale ou « seulement à son prix le plus bas ». Dès que c'est atteint, vous êtes prévenu. Les autres jeux suivent vos règles générales, et vous pouvez rendre certains jeux muets.
+- **Est-ce vraiment une affaire ?** La liste montre le prix le plus bas à côté du prix du jour. Avec votre propre clé IsThereAnyDeal gratuite, c'est le prix le plus bas jamais vu sur Steam ; sans elle, le programme utilise les prix qu'il a vus lui-même.
+- **Prévenu une fois, et à temps :** un message sur le PC, sur le téléphone et, si vous voulez, sur Discord et autres, une seule fois par offre. Si vous le souhaitez, un rappel arrive quelques heures avant la fin. Jusqu'ici, il n'y avait qu'une ligne dans le journal. Le programme n'achète jamais rien.
+- **Aussi sur Android et iPhone :** la page « Liste de souhaits et alerte bonnes affaires » dans la bibliothèque montre les prix, les prix les plus bas et la fin des offres, avec recherche et filtres. Les téléphones autorisés à piloter le PC peuvent y fixer des prix souhaités. Vous choisissez sur le PC quels téléphones voient la liste, et le téléphone ne garde rien.
+
 ## 📅 Calendrier des sorties (2.8.1)
 Montre quand sortent les jeux de votre liste de souhaits Steam et vous prévient avant. Pour certains jeux, Steam donne le jour exact, pour d'autres seulement le mois, le trimestre ou l'année ; ceux-là figurent sous le mois, car le calendrier n'invente jamais de jour. Aucune connexion n'est nécessaire, mais la liste doit être publique ou une clé Web API saisie.
 

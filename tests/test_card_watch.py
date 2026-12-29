@@ -95,7 +95,7 @@ class WatchTest(unittest.TestCase):
         self.cards: list | None = [game(10, 3), game(20, 1)]
         self.asked = 0
         for where, name, value in ((cfg, "DATA_DIR", root), (cfg, "CACHE_DIR", root), (ee, "Job", FakeJob), (cf, "fetch_card_games", self.page),
-                                   (cf, "fetch_game", lambda *_a: None), (ee, "find_steam_folder", lambda _p: None)):
+                                   (cf, "fetch_game", lambda *_a: None)):
             p = mock.patch.object(where, name, value)
             p.start()
             self.addCleanup(p.stop)

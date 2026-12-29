@@ -86,6 +86,13 @@ Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level no
 ## 💖 Wunschliste und Schnäppchen-Alarm (0.7.5)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 
+### Wunschpreise für deine Wunschliste (3.3.3)
+
+- **Sag, was es kosten darf:** Jedes Spiel auf deiner Wunschliste kann seinen eigenen Preis bekommen, einen Mindestrabatt oder „nur beim Tiefstpreis“. Ist das erfüllt, hörst du davon. Alle anderen Spiele folgen deinen allgemeinen Regeln, und einzelne Spiele kannst du stumm schalten.
+- **Ist das wirklich billig?** Die Liste zeigt neben dem heutigen Preis den Tiefstpreis. Mit deinem eigenen kostenlosen IsThereAnyDeal-Schlüssel ist das der niedrigste Preis, den es bei Steam je gab; ohne nimmt das Programm die Preise, die es selbst gesehen hat.
+- **Einmal gesagt, und rechtzeitig:** eine Meldung am PC, am Handy und auf Wunsch bei Discord und Co., jedes Angebot nur einmal. Wenn du magst, erinnert dich das Programm auch ein paar Stunden, bevor ein Angebot endet. Bisher gab es nur eine Zeile im Protokoll. Gekauft wird nie etwas.
+- **Auch auf Android und iPhone:** Die Seite „Wunschliste und Angebots-Alarm“ in der Bibliothek zeigt Preise, Tiefstpreise und das Ende der Angebote, mit Suche und Filtern. Handys, die den PC steuern dürfen, können dort Wunschpreise setzen. Am PC wählst du, welche Handys die Liste sehen, und das Handy speichert nichts.
+
 ## 📅 Erscheinungskalender (2.8.1)
 Zeigt, wann die Spiele deiner Steam-Wunschliste erscheinen, und sagt dir vorher Bescheid. Bei manchen Spielen nennt Steam den genauen Tag, bei anderen nur Monat, Quartal oder Jahr; die stehen unter dem Monat, denn der Kalender erfindet keinen Tag. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
 

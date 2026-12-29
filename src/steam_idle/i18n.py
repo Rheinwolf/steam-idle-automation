@@ -1124,7 +1124,6 @@ TEXTS = {
         "storage_uninstall_btn": "Uninstall in Steam …",
         "storage_open_btn": "Open folder",
         "wish_title": "Wishlist and deal alarm",
-        "wish_hint": "Your Steam wishlist with today's prices. The app reports a game once when its discount reaches your percentage or its sale price drops to your limit (0 = ignore that rule). With a check interval the app looks by itself and writes new deals to the log. Your wishlist must be public, or a Web API key must be entered. Double-click opens the store page.",
         "wish_every": "Check every",
         "wish_hours_off": "h (0 = off)",
         "wish_min_discount": "from discount %",
@@ -2707,7 +2706,6 @@ TEXTS = {
         "storage_uninstall_btn": "In Steam deinstallieren …",
         "storage_open_btn": "Ordner öffnen",
         "wish_title": "Wunschliste und Angebots-Alarm",
-        "wish_hint": "Deine Steam-Wunschliste mit den heutigen Preisen. Die App meldet ein Spiel einmal, wenn sein Rabatt deinen Prozentwert erreicht oder der Angebotspreis auf deine Grenze fällt (0 = diese Regel ignorieren). Mit einem Prüf-Abstand schaut die App selbst nach und schreibt neue Angebote ins Protokoll. Die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen. Doppelklick öffnet die Store-Seite.",
         "wish_every": "Prüfen alle",
         "wish_hours_off": "Std. (0 = aus)",
         "wish_min_discount": "ab Rabatt %",
@@ -3604,6 +3602,12 @@ for _lang, _texts in _PERFECT_TEXTS.items():
 from .i18n_paid import TEXTS as _PAID_TEXTS  # noqa: E402
 
 for _lang, _texts in _PAID_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.3.3: wish prices, also in its own file (all 17 languages)
+from .i18n_wish import TEXTS as _WISH_TEXTS  # noqa: E402
+
+for _lang, _texts in _WISH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v3.3.1: the card watch, also in its own file (all 17 languages)
