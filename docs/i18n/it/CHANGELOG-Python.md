@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.8] – 2026-12-31
+
+### Corretto – Gli aggiornamenti silenziosi mantengono il collegamento sul desktop, un Setup fallito lo dice
+- **Il tuo desktop resta com'è:** quando il Setup di Windows viene eseguito senza finestra, ad esempio da uno script o da un gestore di pacchetti, un aggiornamento non elimina più il collegamento sul desktop. Neanche quello che hai eliminato tu ritorna. Gli aggiornamenti dall'interno del programma non hanno mai avuto questo errore.
+- **Un fallimento si chiama fallimento:** se l'installazione non riesce, il Setup di Windows senza finestra ora termina con un codice di errore invece di segnalare un successo. La finestra del Setup su Linux fa lo stesso.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

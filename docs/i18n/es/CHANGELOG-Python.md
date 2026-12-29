@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.8] – 2026-12-31
+
+### Corregido – Las actualizaciones silenciosas conservan el acceso directo y un Setup fallido lo dice
+- **Tu escritorio se queda como está:** cuando el Setup de Windows se ejecuta sin ventana, por ejemplo desde un script o un gestor de paquetes, una actualización ya no borra el acceso directo del escritorio. Uno que hayas borrado tú tampoco vuelve. Las actualizaciones desde el propio programa nunca tuvieron este fallo.
+- **Un fallo se llama fallo:** si la instalación no funciona, el Setup de Windows sin ventana termina ahora con un código de error en lugar de anunciar éxito. La ventana del Setup en Linux hace lo mismo.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

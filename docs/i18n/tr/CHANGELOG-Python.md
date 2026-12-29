@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.8] – 2026-12-31
+
+### Düzeltildi – Sessiz güncellemeler masaüstü kısayolunu korur, başarısız Setup bunu söyler
+- **Masaüstün olduğu gibi kalır:** Windows Setup'ı penceresiz çalıştığında, örneğin bir betikten veya paket yöneticisinden, güncelleme artık masaüstü kısayolunu silmez. Kendi sildiğin kısayol da geri gelmez. Programın içinden yapılan güncellemelerde bu hata hiç yoktu.
+- **Başarısızlığın adı başarısızlık:** Kurulum olmazsa penceresiz Windows Setup'ı artık başarı bildirmek yerine bir hata koduyla biter. Linux'taki Setup penceresi de aynısını yapar.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

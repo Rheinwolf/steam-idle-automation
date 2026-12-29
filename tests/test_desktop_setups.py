@@ -39,6 +39,7 @@ def _fake_ui(tmp: Path) -> Path:
         '[ "${FAKE_UI:-}" = crash ] && exit 139\n'
         'while [ $# -gt 0 ]; do case "$1" in --ready) echo ok > "$2" ;; --payload) P="$2" ;; esac; shift; done\n'
         '[ "${FAKE_UI:-}" = cancel ] && exit 10\n'
+        '[ "${FAKE_UI:-}" = fail ] && exit 3\n'
         'bash "$P/setup.sh" --status > "$HOME/status"\n'
         'bash "$P/setup.sh" --engine python --desktop > "$HOME/engine"\n',
         encoding="utf-8")
@@ -221,6 +222,29 @@ class LinuxRunSetupTest(unittest.TestCase):
         out = self._run(DISPLAY=":99", PATH=path, FAKE_UI="crash")
         self.assertIn("goes on without it", out)
         self.assertTrue((self.home / ".local/share/steam-idle-automation/SteamIdleAutomation").is_file())
+
+    def test_a_failed_installation_never_looks_like_a_success(self):
+        """v3.6.8: scripts only see the exit code."""
+        out = self._run(rc=1, DISPLAY=":99", FAKE_UI="fail")
+        self.assertIn("The installation failed.", out)
+        self.assertNotIn("goes on without it", out)               # the window has done its work, nothing starts over
+        apps = self.home / ".local/share/applications"
+        apps.parent.mkdir(parents=True, exist_ok=True)
+        apps.write_text("in the way")
+        self.assertIn("The installation failed.", self._run("--yes", rc=1))
+        apps.unlink()
+        self._run("--yes")
+
+    def test_without_questions_the_desktop_stays_as_it_is(self):
+        shortcut = self.home / "Desktop/steam-idle-automation.desktop"
+        self._run("--yes")
+        self.assertFalse(shortcut.exists())
+        self._run("--yes", "--desktop")
+        self._run("--yes")
+        self.assertTrue(shortcut.is_file())
+        shortcut.unlink()
+        self._run("--yes")
+        self.assertFalse(shortcut.exists())
 
     def test_running_copy_is_closed_but_not_the_ai_bridge(self):
         self._run("--yes", "--python")

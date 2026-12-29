@@ -575,6 +575,7 @@ steam-idle serve playtime
 | 3.6.5 | Ngôn ngữ và phông chữ chỉ còn phụ thuộc vào thư mục của chúng | ✅ |
 | 3.6.6 | Xúc xắc phông chữ: cứ vài phút, giờ, ngày, tuần hoặc tháng lại một phông khác | ✅ |
 | 3.6.7 | Tối chơi game cùng bạn bè trên Steam | ✅ |
+| 3.6.8 | Cập nhật im lặng giữ lại lối tắt trên màn hình nền, bộ cài đặt thất bại sẽ báo rõ | ✅ |
 
 ## Dành cho nhà phát triển
 

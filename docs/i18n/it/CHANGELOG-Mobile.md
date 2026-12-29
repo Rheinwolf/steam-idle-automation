@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.8] – 2026-12-31
+
+### Corretto – Solo il Setup dell'app desktop
+- **L'app è invariata:** questa versione corregge il Setup per Windows e Linux, sul telefono non c'è nulla da fare (Android e iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

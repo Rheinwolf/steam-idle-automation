@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.8] – 2026-12-31
+
+### Corrigido – Atualizações silenciosas mantêm o atalho da área de trabalho, e um Setup que falha avisa
+- **Sua área de trabalho fica como está:** quando o Setup do Windows roda sem janela, por exemplo a partir de um script ou gerenciador de pacotes, uma atualização não apaga mais o atalho da área de trabalho. Um atalho que você mesmo apagou também não volta. As atualizações feitas pelo próprio programa nunca tiveram esse erro.
+- **Falha é chamada de falha:** se a instalação não der certo, o Setup do Windows sem janela agora termina com um código de erro em vez de informar sucesso. A janela do Setup no Linux faz o mesmo.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -573,6 +573,7 @@ steam-idle serve playtime
 | 3.6.5 | Languages and fonts live only in their folders | ✅ |
 | 3.6.6 | The font dice: another font every few minutes, hours, days, weeks or months | ✅ |
 | 3.6.7 | A game night with your Steam friends | ✅ |
+| 3.6.8 | Silent updates keep the desktop shortcut, a failed Setup says so | ✅ |
 
 ## For developers
 

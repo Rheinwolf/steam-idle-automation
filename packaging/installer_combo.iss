@@ -119,10 +119,12 @@ Filename: "{code:InstalledExe}"; Description: "{cm:LaunchPython}"; Check: ExeExi
 const
   UninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
   UiDone = 0;
+  UiFailed = 3;
   UiCancelled = 10;
 
 var
   InstallError: String;
+  InstallCode: Integer;  { 0 = the program is installed, else the exit code of this Setup }
 
 { ---------------------------------------------------------------------- }
 { Which build fits this PC                                                }
@@ -284,7 +286,7 @@ begin
     Log('Setup window ended with code ' + IntToStr(Code));
     if Test <> '' then
       FileCopy(ExpandConstant('{tmp}\selftest.json'), Test, False);
-    Result := (Code = UiDone) or (Code = UiCancelled);
+    Result := (Code = UiDone) or (Code = UiCancelled) or (Code = UiFailed);
   except
     Log('Setup window failed: ' + GetExceptionMessage);
     Result := False;
@@ -295,6 +297,38 @@ end;
 { ---------------------------------------------------------------------- }
 { The classic wizard (fallback, and every silent run)                     }
 { ---------------------------------------------------------------------- }
+
+{ /TASKS= or /MERGETASKS=: whoever started this Setup says what is wanted. }
+function TasksGiven(): Boolean;
+var
+  I: Integer;
+  P: String;
+begin
+  Result := False;
+  for I := 1 to ParamCount do begin
+    P := Uppercase(ParamStr(I));
+    if (Pos('/TASKS=', P) = 1) or (Pos('/MERGETASKS=', P) = 1) then Result := True;
+  end;
+end;
+
+{ v3.6.8: a silent run shows no checkbox, so the desktop stays as it is: a shortcut
+  there is kept, one the user has deleted does not come back. Mode: only the desktop
+  the program Setup writes to counts. The second name: until v2.6.9. }
+function WantsDesktopIcon(const Mode: String): Boolean;
+var
+  Desktop: String;
+begin
+  if (not WizardSilent) or TasksGiven() then begin
+    Result := WizardIsTaskSelected('desktopicon');
+    exit;
+  end;
+  if Mode = 'admin' then
+    Desktop := ExpandConstant('{commondesktop}\')
+  else
+    Desktop := ExpandConstant('{userdesktop}\');
+  Result := FileExists(Desktop + 'Steam Idle Automation.lnk') or
+            FileExists(Desktop + 'Steam Idle Automation (Python-Tkinter).lnk');
+end;
 
 { Command line for the program Setup: silent, and in the same mode (all users /
   current user) as an existing installation, so an update never creates a
@@ -313,7 +347,7 @@ begin
   else
     Result := Result + ' /CURRENTUSER';
   { Ticked: create/keep the shortcut. Unticked: remove it on an update. }
-  if WizardIsTaskSelected('desktopicon') then
+  if WantsDesktopIcon(Mode) then
     Result := Result + ' /MERGETASKS="desktopicon"'
   else
     Result := Result + ' /MERGETASKS="!desktopicon"';
@@ -342,7 +376,10 @@ begin
     Ok := False
   else
     Ok := (ResultCode = 0);
-  if not Ok then begin
+  if Ok then
+    InstallCode := 0
+  else begin
+    if ResultCode <> 0 then InstallCode := ResultCode;
     LogFile := ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-python.log';
     InstallError := FmtMessage(CustomMessage('Failed'), ['{#AppName}', IntToStr(ResultCode), LogFile]);
   end;
@@ -352,10 +389,18 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then begin
     InstallError := '';
+    InstallCode := 1;  { until it has worked, whatever stops RunSub }
     RunSub();
     if InstallError <> '' then
       SuppressibleMsgBox(InstallError, mbError, MB_OK, IDOK);
   end;
+end;
+
+{ v3.6.8: this Setup itself always gets to its end. Scripts and winget only see the
+  exit code, so it is the one of the program Setup when that has failed. }
+function GetCustomSetupExitCode: Integer;
+begin
+  Result := InstallCode;
 end;
 
 { Ready page: a new installation or an update, and from which version to which. }

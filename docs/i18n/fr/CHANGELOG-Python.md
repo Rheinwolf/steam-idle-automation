@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.8] – 2026-12-31
+
+### Corrigé – Les mises à jour silencieuses gardent le raccourci du bureau, un échec du Setup est signalé
+- **Ton bureau reste tel quel :** quand le Setup Windows s'exécute sans fenêtre, par exemple depuis un script ou un gestionnaire de paquets, une mise à jour ne supprime plus le raccourci du bureau. Celui que tu as supprimé toi-même ne revient pas non plus. Les mises à jour lancées depuis le programme n'ont jamais eu ce défaut.
+- **Un échec s'appelle un échec :** si l'installation ne fonctionne pas, le Setup Windows sans fenêtre se termine désormais par un code d'erreur au lieu d'annoncer une réussite. La fenêtre du Setup sous Linux fait de même.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

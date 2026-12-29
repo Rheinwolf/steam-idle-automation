@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.8] – 2026-12-31
+
+### Behoben – Nur das Setup der Desktop-App
+- **Die App ist unverändert:** Diese Version verbessert das Setup für Windows und Linux, am Handy ist nichts zu tun (Android und iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

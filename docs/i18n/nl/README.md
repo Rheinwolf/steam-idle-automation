@@ -563,6 +563,7 @@ steam-idle serve playtime
 | 3.6.5 | Talen en lettertypen hangen alleen nog aan hun mappen | ✅ |
 | 3.6.6 | De lettertypedobbelsteen: elke paar minuten, uren, dagen, weken of maanden een ander lettertype | ✅ |
 | 3.6.7 | Een spelavond met je Steam-vrienden | ✅ |
+| 3.6.8 | Stille updates behouden de snelkoppeling op het bureaublad, een mislukte Setup zegt het | ✅ |
 
 ## Community
 

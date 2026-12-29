@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.8] – 2026-12-31
+
+### Düzeltildi – Yalnızca masaüstü uygulamasının Setup'ı
+- **Uygulama değişmedi:** Bu sürüm Windows ve Linux Setup'ını düzeltir, telefonda yapılacak bir şey yok (Android ve iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

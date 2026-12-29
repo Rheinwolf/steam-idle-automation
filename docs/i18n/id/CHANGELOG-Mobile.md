@@ -4,6 +4,11 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.6.8] – 2026-12-31
+
+### Diperbaiki – Hanya Setup aplikasi desktop
+- **Aplikasi tidak berubah:** versi ini memperbaiki Setup untuk Windows dan Linux, tidak ada yang perlu dilakukan di HP (Android dan iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

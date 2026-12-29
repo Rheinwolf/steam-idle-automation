@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.8] – 2026-12-31
+
+### Fixed – Silent updates keep the desktop shortcut, a failed Setup says so
+- **Your desktop stays as it is:** when the Windows Setup runs without a window, for example from a script or a package manager, an update no longer deletes the desktop shortcut. One you have deleted yourself does not come back either. Updates from within the program never had this fault.
+- **A failure is called a failure:** if the installation does not work, the Windows Setup without a window now ends with an error code instead of reporting success. The Setup window on Linux does the same.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 No individual changes – see the [shared change log](CHANGELOG.md).

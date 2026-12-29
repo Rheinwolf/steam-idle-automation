@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.6.8] – 2026-12-31
+
+### Diperbaiki – Pembaruan senyap mempertahankan pintasan desktop, Setup yang gagal mengatakannya
+- **Desktop kamu tetap seperti adanya:** saat Setup Windows berjalan tanpa jendela, misalnya dari skrip atau pengelola paket, pembaruan tidak lagi menghapus pintasan desktop. Pintasan yang kamu hapus sendiri juga tidak muncul lagi. Pembaruan dari dalam program tidak pernah punya masalah ini.
+- **Gagal disebut gagal:** jika pemasangan tidak berhasil, Setup Windows tanpa jendela kini berakhir dengan kode kesalahan, bukan melaporkan keberhasilan. Jendela Setup di Linux melakukan hal yang sama.
+
+- **Tes:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

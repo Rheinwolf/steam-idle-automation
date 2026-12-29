@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.8] – 2026-12-31
+
+### Corrigé – Seulement le Setup de l'application de bureau
+- **L'application est inchangée :** cette version corrige le Setup pour Windows et Linux, il n'y a rien à faire sur le téléphone (Android et iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

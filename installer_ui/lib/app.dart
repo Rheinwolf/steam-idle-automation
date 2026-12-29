@@ -126,9 +126,11 @@ class SetupHomeState extends State<SetupHome> {
     await Future<void>.delayed(wait);
     await startInstall();
     await Future<void>.delayed(wait);
-    final failed = runs.values.any((r) => r.phase != Phase.done);
-    await widget.backend.quit(failed ? 3 : 0);
+    await finish();
   }
+
+  /// Closes the last page. The Setup around the window passes the code on (v3.6.8: a failure, too).
+  Future<void> finish() => widget.backend.quit(runs.values.any((r) => r.phase != Phase.done) ? 3 : 0);
 
   Future<void> _detect() async {
     final found = await widget.backend.detect();
@@ -190,7 +192,7 @@ class SetupHomeState extends State<SetupHome> {
   Future<void> askCancel() async {
     if (installing) return;
     if (page == 4) {
-      await widget.backend.quit(0);
+      await finish();
       return;
     }
     final yes = await showGeneralDialog<bool>(
@@ -1458,7 +1460,7 @@ class DonePage extends StatelessWidget {
             ),
             _BottomBar(
               children: [
-                GlowButton(label: ok ? s.finish : s.close, icon: ok ? Icons.check_rounded : Icons.close_rounded, onPressed: () => state.widget.backend.quit(0)),
+                GlowButton(label: ok ? s.finish : s.close, icon: ok ? Icons.check_rounded : Icons.close_rounded, onPressed: state.finish),
               ],
             ),
           ],

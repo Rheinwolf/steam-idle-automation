@@ -156,7 +156,7 @@ abstract class SetupBackend {
 
   Future<void> launch(AppState app);
 
-  /// Ends the Setup window. 0 = finished, 10 = cancelled.
+  /// Ends the Setup window. 0 = finished, 3 = the installation failed, 10 = cancelled.
   Future<void> quit(int code);
 
   Future<void> minimize() async {}
