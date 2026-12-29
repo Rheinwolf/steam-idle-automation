@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.4.5] – 2026-12-30
+
+### Düzeltildi – “Utanç yığını” bilgisayarla aynı sayıları gösteriyor
+- **Aynı yüzdeler:** telefon ile bilgisayar bazen bir puan farklıydı ve telefon, geriye bir şey kalmışken %100 gösterebiliyordu. Bilgisayar zaten okurken listeyi yeniden okutmak artık hata değil. “Kupa dolabı” telefonda da başarım modu olmadan doluyor (Android ve iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

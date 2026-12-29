@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.4.5] – 2026-12-30
+
+### Opgelost – ‘Stapel der schaamte’ toont dezelfde cijfers als de pc
+- **Dezelfde percentages:** telefoon en pc verschilden soms één procent, en de telefoon kon 100 % tonen terwijl er nog iets over was. De lijst opnieuw laten lezen terwijl de pc al bezig is, is geen fout meer. Ook op de telefoon vult ‘Prijzenkast’ zich zonder de prestatiemodus (Android en iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -540,6 +540,7 @@ steam-idle serve playtime
 | 3.4.2 | “Liberar espaço” e “Diário de jogo” dizem o mesmo, e nada sai sem perguntar | ✅ |
 | 3.4.3 | Uma estante com as suas conquistas mais raras | ✅ |
 | 3.4.4 | Dar conta da pilha da vergonha | ✅ |
+| 3.4.5 | “Estante de troféus” se preenche sem o modo de conquistas, e “Pilha da vergonha” conhece seu ritmo real | ✅ |
 
 ## Comunidade
 

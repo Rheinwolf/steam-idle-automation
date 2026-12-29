@@ -27,6 +27,7 @@ VERSION = 1
 KEPT = 3000                 # so many of the rarest are remembered, and as many again of the games without help
 KEPT_PER_GAME = 50          # … of one game, so a game with thousands of achievements does not fill the cabinet
 NEWS_KEPT = 200
+NAMED = 1 << 32             # from here on the number is made from the name: Steam did not send one
 DAY = 86400.0
 STEPS = (1.0, 5.0, 10.0, 25.0, 100.0)       # up to … % of the players
 KEY, NET, LIMIT, CHANGED, PRIVATE = "key", "net", "limit", "changed", "private"
@@ -128,7 +129,7 @@ def _trophy(appid: int, a: Mapping[str, Any]) -> Optional[Trophy]:
         return None
     stat, bit = _whole(a.get("statid")), _whole(a.get("bit"))
     if not a.get("statid") or bit > 31:         # not what Steam sends today; the name tells them apart as well
-        stat, bit = zlib.crc32(name.encode("utf-8")) | 1 << 32, 0
+        stat, bit = zlib.crc32(name.encode("utf-8")) | NAMED, 0
     return Trophy(appid, stat, bit, name, str(a.get("desc") or "").strip(), bool(a.get("hidden")), percent)
 
 
@@ -194,6 +195,10 @@ class Game:
     def knows(self, x: Trophy) -> bool:
         return bool(self.seen.get(x.stat, 0) >> x.bit & 1)
 
+    def misses(self, x: Trophy) -> bool:
+        """It was not there last time. One that only its name tells apart is only missed if the names were known in this language."""
+        return not self.knows(x) and (x.stat < NAMED or not self.unlocked or any(stat >= NAMED for stat in self.seen))
+
 
 @dataclass(frozen=True)
 class News:
@@ -217,37 +222,53 @@ class Book:
             self.language = language
             for g in self.games.values():
                 g.at = 0.0
+                # without Steam's numbers the name tells them apart, and that is another one now
+                g.seen = {stat: bits for stat, bits in g.seen.items() if stat < NAMED}
 
-    def due(self, counts: Mapping[int, int], days: int, now: float, every: Collection[int] = ()) -> list[int]:
+    def due(self, counts: Mapping[int, Optional[int]], days: int, now: float, every: Collection[int] = ()) -> list[int]:
         """Games to ask about: new ones, those with another number of achievements, and all of them again after ``days`` days, as the
-        percentages change slowly. ``every``: these in any case. The oldest first, so a look that is stopped goes on there."""
+        percentages change slowly. ``every``: these in any case. The oldest first, so a look that is stopped goes on there.
+        A count of ``None``: the library does not know it, which is usual as long as the achievements mode has not run."""
         out = []
         for appid, unlocked in counts.items():
             known = self.games.get(appid)
             if known is None:
-                if unlocked > 0 or appid in every:
+                if unlocked is None or unlocked > 0 or appid in every:
                     out.append((0.0, appid))
-            elif known.lib != unlocked or appid in every or (unlocked or known.unlocked) and not 0 <= now - known.at < days * DAY:
+            elif unlocked is not None and known.lib != unlocked or appid in every or (unlocked is None or unlocked or known.unlocked) and not 0 <= now - known.at < days * DAY:
                 out.append((known.at, appid))
         return [appid for _at, appid in sorted(out)]
 
-    def learn(self, found: Mapping[int, Sheet], counts: Mapping[int, int], now: float) -> list[Trophy]:
-        """Returns what has come since the game was asked about last."""
+    def note_empty(self, totals: Mapping[int, int], now: float) -> None:
+        """Games the library knows to be without a single achievement yet. Nobody asks Steam about them, and their first one is news."""
+        for appid, total in totals.items():
+            if appid not in self.games:
+                self.games[appid] = Game(now, total=total)
+
+    def learn(self, found: Mapping[int, Sheet], counts: Mapping[int, Optional[int]], now: float, begun: Collection[int] = ()) -> list[Trophy]:
+        """Returns what has come since the game was asked about last. ``begun``: played for the first time after the last look, so
+        everything in there has come since then, too."""
         fresh: list[Trophy] = []
         taken: list[Sheet] = []
         for appid, sheet in found.items():
             before = self.games.get(appid)
-            if before is not None and before.unlocked and not sheet.unlocked and counts.get(appid):
+            count = counts.get(appid)
+            if before is not None and before.unlocked and not sheet.unlocked and (count or count is None and not sheet.total):
                 continue                        # the library says otherwise: a hiccup, and later all of them would count as new
-            if before is not None:
-                fresh += [x for x in sheet.trophies if not before.knows(x)]
-            self.games[appid] = Game.of(sheet, now, counts.get(appid, sheet.unlocked))
+            if before is None:
+                fresh += sheet.trophies if appid in begun else ()
+            elif before.total:
+                fresh += [x for x in sheet.trophies if before.misses(x)]
+            self.games[appid] = Game.of(sheet, now, sheet.unlocked if count is None else count)
             taken.append(sheet)
         gone = {sheet.appid for sheet in taken}
         self.trophies = {i: x for i, x in self.trophies.items() if i[0] not in gone}
         for sheet in taken:
-            self.trophies.update((x.id, x) for x in sorted(sheet.trophies, key=_rarity)[:KEPT_PER_GAME])
-        self.news = [News(x, now) for x in sorted(fresh, key=_rarity)] + self.news
+            rows = sorted(sheet.trophies, key=_rarity)
+            # 0.0 % can be switched off, so it must not take the place of the others
+            self.trophies.update((x.id, x) for x in (*rows[:KEPT_PER_GAME], *[x for x in rows if x.percent > 0][:KEPT_PER_GAME]))
+        again = {x.id for x in fresh}               # locked and unlocked once more: only the last time counts
+        self.news = [News(x, now) for x in sorted(fresh, key=_rarity)] + [n for n in self.news if n.trophy.id not in again]
         del self.news[NEWS_KEPT:]
         return fresh
 
@@ -393,6 +414,8 @@ def merge(theirs: Any, ours: Any, newer: bool) -> dict[str, Any]:
         if second.at > first.at or second.at == first.at and newer:
             first, second = second, first
         book = Book(first.at, first.language, dict(first.games), dict(first.trophies))
+        if first.language != second.language:        # the names of the other side are in another language, so they are asked again
+            second.speak(first.language)
         for appid, g in second.games.items():
             if appid not in first.games or g.at > first.games[appid].at:
                 book.games[appid] = g

@@ -540,6 +540,7 @@ steam-idle serve playtime
 | 3.4.2 | « Faire de la place » et « Journal de jeu » disent la même chose, et rien ne part sans question | ✅ |
 | 3.4.3 | Une vitrine avec vos succès les plus rares | ✅ |
 | 3.4.4 | Venir à bout de la pile de la honte | ✅ |
+| 3.4.5 | « Vitrine à trophées » se remplit sans le mode succès, et « Pile de la honte » connaît votre vrai rythme | ✅ |
 
 ## Communauté
 

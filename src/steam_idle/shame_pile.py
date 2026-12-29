@@ -196,6 +196,11 @@ class Row:
         """How far, 0 to 1; -1 = not known."""
         return min(1.0, self.fact.minutes / (self.fact.minutes + self.left)) if self.left > 0 else 1.0 if self.left == 0 else -1.0
 
+    @property
+    def percent(self) -> int:
+        """The same number on the PC and on the phones, and never 100 while something is left; -1 = not known."""
+        return int(self.share * 100 + 1e-9) if self.share >= 0 else -1
+
 
 def _state(f: Fact, need: int, o: Mapping[str, Any], now: float) -> str:
     if f.minutes < max(1, o["pile_touch"]):
@@ -286,8 +291,13 @@ def pace(o: Mapping[str, Any], spans: Iterable[tuple[float, float]], since: floa
     days = min(o["pile_pace_days"], (now - since) / DAY) if since else 0.0
     if days < min(14, o["pile_pace_days"]):     # the diary is too young: Steam knows two weeks, on every device
         return Pace(recent / 2, STEAM)
-    begin = now - days * DAY
-    return Pace(sum(max(0.0, min(b, now) - max(a, begin)) for a, b in spans) / 60 / days * 7, DIARY)
+    spans = list(spans)
+
+    def played(begin: float) -> float:
+        return sum(max(0.0, min(b, now) - max(a, begin)) for a, b in spans) / 60
+    # what Steam knows of the last two weeks and the diary does not was played on another device
+    elsewhere = max(0.0, recent - played(now - 14 * DAY))
+    return Pace(played(now - days * DAY) / days * 7 + elsewhere / 2, DIARY)
 
 
 def finish(left: int, p: Pace) -> Optional[float]:

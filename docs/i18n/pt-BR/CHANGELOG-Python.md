@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.5] – 2026-12-30
+
+### Corrigido – “Estante de troféus” se preenche sem o modo de conquistas, e “Pilha da vergonha” conhece seu ritmo real
+- **“Estante de troféus” não fica mais vazia:** ela só conhecia jogos cujas conquistas o modo de conquistas já tinha contado. Agora ela pergunta sobre todos os jogos, e a cada consulta pergunta de novo sobre os jogados recentemente.
+- **A primeira também conta:** a primeira conquista de um jogo, e tudo de um jogo que você acabou de começar, agora aparece entre as últimas e nos avisos. Antes, só em jogos que já tinham uma.
+- **Menos alarmes falsos:** um único jogo sobre o qual o Steam não diz nada não faz mais seu perfil parecer privado. Uma biblioteca vazia não esvazia mais a estante, e um jogo com cinquenta conquistas em 0,0 % não esconde mais as outras.
+- **“Parar tudo” vale:** mudar uma opção não reinicia mais as perguntas ao Steam. O que foi lido antes da parada é avisado mesmo assim.
+- **“Pilha da vergonha” separa as contas:** se você trocar o SteamID durante a leitura da lista, as horas de uma conta não vão mais parar nas notas da outra.
+- **Um ritmo mais fiel:** o que você jogou no Steam Deck ou em outro PC agora conta para “Pilha da vergonha”. Jogos recém-incluídos recebem a duração na hora, e uma duração digitada durante a leitura não se perde mais.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

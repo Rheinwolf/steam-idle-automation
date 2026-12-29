@@ -4,6 +4,18 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.5] – 2026-12-30
+
+### Corretto – «Bacheca dei trofei» si riempie senza la modalità obiettivi, e «Pila della vergogna» conosce il tuo vero ritmo
+- **«Bacheca dei trofei» non resta più vuota:** conosceva solo i giochi di cui la modalità obiettivi aveva già contato gli obiettivi. Ora chiede di ogni gioco, e a ogni controllo richiede quelli giocati di recente.
+- **Conta anche il primo:** il primo obiettivo di un gioco, e tutto ciò che viene da un gioco appena iniziato, compare ora tra gli ultimi e nei messaggi. Prima succedeva solo con giochi che ne avevano già uno.
+- **Meno falsi allarmi:** un solo gioco di cui Steam non dice nulla non fa più sembrare privato il tuo profilo. Una libreria vuota non svuota più la bacheca, e un gioco con cinquanta obiettivi allo 0,0 % non nasconde più gli altri.
+- **«Ferma tutto» vale:** cambiare un'opzione non fa più ripartire le domande a Steam. Quello che è stato letto prima dello stop viene comunque segnalato.
+- **«Pila della vergogna» tiene separati gli account:** se cambi SteamID mentre l'elenco viene letto, le ore di un account non finiscono più negli appunti dell'altro.
+- **Un ritmo più vero:** quello che hai giocato su Steam Deck o su un altro PC ora conta per «Pila della vergogna». I giochi appena inclusi ricevono subito la loro durata, e una durata inserita durante la lettura non va più persa.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -17,7 +17,7 @@ SHOWN = (NEXT, *sp.STATES, ALL)
 def _row(r: sp.Row) -> dict[str, Any]:
     f = r.fact
     return {"appid": f.appid, "name": f.name, "state": r.state, "hand": r.by_hand, "own": f.minutes, "need": r.need, "guess": r.guess, "left": r.left,
-            "share": round(r.share * 100) if r.share >= 0 else -1, "last": f.last, "lately": f.lately, "hidden": f.hidden, "have": f.have, "ach": f.total}
+            "share": r.percent, "last": f.last, "lately": f.lately, "hidden": f.hidden, "have": f.have, "ach": f.total}
 
 
 def answer(desk: PileDesk, ask: Mapping[str, str]) -> dict[str, Any]:

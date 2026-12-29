@@ -61,8 +61,9 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(judge(fact(minutes=150), pile_time="full").left, 2250)
         self.assertEqual(judge(fact(2)).left, 1800)         # the closest other time is better than none
         self.assertEqual(judge(fact(minutes=60), own={1: 2.0}).left, 60)
+        self.assertEqual([judge(fact(minutes=m)).percent for m in (150, 174, 399, 598, 600)], [25, 29, 66, 99, 100])       # v3.4.5: a phone said 67 and 100
         r = judge(fact(9))
-        self.assertEqual((r.need, r.left, r.share), (0, -1, -1))
+        self.assertEqual((r.need, r.left, r.share, r.percent), (0, -1, -1, -1))
         r = judge(fact(9), pile_guess=8)
         self.assertEqual((r.need, r.left, r.guess), (480, 480, True))
         self.assertEqual(judge(fact(minutes=9000)).left, 0)
@@ -119,6 +120,14 @@ class RuleTest(unittest.TestCase):
         self.assertEqual(sp.pace(options(pile_pace_days=7), week[:4], NOW - 8 * DAY, 0, NOW).minutes, 480)
         self.assertEqual(sp.finish(600, sp.Pace(300.0)), 14 * DAY)
         self.assertIsNone(sp.finish(600, sp.Pace(0.0)))
+
+    def test_playing_on_another_device_counts(self):
+        """v3.4.5: the diary only knows this PC; a fortnight on the Steam Deck was a pace of nothing."""
+        since = NOW - 90 * DAY
+        self.assertEqual(sp.pace(options(), [], since, 1200, NOW), sp.Pace(600.0, "diary"))
+        week = [(NOW - i * DAY - 2 * HOUR, NOW - i * DAY) for i in range(30)]          # 28 hours of it within the last two weeks
+        got = [round(sp.pace(options(), iter(week), since, recent, NOW).minutes) for recent in (0, 28 * 60, 30 * 60)]
+        self.assertEqual(got, [840, 840, 900])
 
     def test_how_it_develops(self):
         day, o = dt.date(2026, 6, 17), options()
@@ -333,6 +342,44 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.states()["Alpha"], "going")
         self.assertEqual(set(sp.load(self.file)["accounts"]), {SID, other})
 
+    def test_another_steamid_while_it_reads(self):
+        """v3.4.5: the hours of one person never end up in the notes of another."""
+        self.desk.start()
+        thread = self.desk._thread
+        other = self.s.steam_id = str(STEAMID64_BASE + 8)
+        self.engine.games = [Game(50, "Theirs", 60)]
+        thread.join(20)
+        self.run_jobs()
+        self.assertEqual(self.states(), {"Theirs": "stalled"})
+        self.assertEqual({k: v["days"] for k, v in sp.load(self.file)["accounts"].items() if v["days"]}, {other: {"2026-06-17": [0, 0, 1, 0, 0, 0]}})
+        self.s.steam_id = SID
+        self.desk.options_changed()                         # at once, not with the next look
+        self.assertFalse(self.desk.view.loaded)
+
+    def test_a_change_while_it_reads_is_not_lost(self):
+        """v3.4.5: a playthrough time of one's own that was typed in while the list was being read."""
+        self.desk.start()
+        self.assertFalse(self.desk.start(True))
+        with mock.patch.object(self.desk, "_work", side_effect=self.desk._work) as work:
+            self.run_jobs()
+            self.assertEqual(work.call_count, 1)
+        self.assertEqual(self.states()["Alpha"], "going")
+
+    def test_new_games_in_the_list_get_their_times(self):
+        """v3.4.5: free games that are switched on were without a time for up to six hours."""
+        with mock.patch.object(beat_times, "refresh", return_value=SimpleNamespace(times={}, own={}, error="")) as ask:
+            self.look()
+            self.s.igdb_client_id = self.s.igdb_client_secret = "x"
+            self.desk.options_changed()
+            self.run_jobs()
+            self.s.pile_free = True
+            self.desk.options_changed()
+            self.run_jobs()
+            self.s.pile_order = "old"
+            self.desk.options_changed()
+            self.run_jobs()
+        self.assertEqual([sorted(c[0][0]) for c in ask.call_args_list], [[10, 20, 30], [10, 20, 30, 40]])
+
     def test_the_account_becomes_known_later(self):
         with mock.patch.object(play_history, "account_of", lambda _s: ""):
             self.look()
@@ -405,8 +452,8 @@ class DeskTest(unittest.TestCase):
         self.assertTrue(self.desk.action("pile_mark", {"appid": 10, "state": "dropped"})["ok"])
         self.assertEqual(self.states()["Alpha"], "dropped")
         self.assertTrue(self.desk.action("pile_mark", {"appid": 10, "state": ""})["ok"])
-        self.assertTrue(self.desk.action("pile_look", {})["ok"])
-        self.assertFalse(self.desk.action("pile_look", {})["ok"])
+        for _ in range(2):                                  # v3.4.5: a look that is under way is no error
+            self.assertEqual(self.desk.action("pile_look", {}), {"ok": True, "message": ""})
         self.run_jobs()
 
     def test_every_language(self):

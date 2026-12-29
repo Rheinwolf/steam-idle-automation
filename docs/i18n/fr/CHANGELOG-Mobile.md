@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.4.5] – 2026-12-30
+
+### Corrigé – « Pile de la honte » affiche les mêmes chiffres que le PC
+- **Mêmes pourcentages :** téléphone et PC différaient parfois d'un pour cent, et le téléphone pouvait afficher 100 % alors qu'il restait quelque chose. Relancer la lecture alors que le PC s'en occupe déjà n'est plus une erreur. « Vitrine à trophées » se remplit aussi sur le téléphone sans le mode succès (Android et iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

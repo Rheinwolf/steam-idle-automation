@@ -56,12 +56,19 @@ class PileDesk:
         self._thread: Optional[threading.Thread] = None
         self._next = self._rest = 0.0
         self._first = True
-        self._seen: dict[str, Any] = {}
+        self._seen = self._now()    # the options as they were last
+        self._redo = False          # something has changed while the thread was reading
         self.view = View()
 
     @property
     def options(self) -> dict[str, Any]:
         return sp.options_from(self.engine.settings)
+
+    def _now(self) -> tuple[Any, ...]:
+        """Which games IGDB is asked about, and all options."""
+        s, o = self.engine.settings, self.options
+        asks = o["pile_igdb"] and beat_times.has_key(s) and tuple(o[k] for k in ("pile_free", "pile_family", "pile_never"))
+        return asks, o, beat_times.options_from(s)
 
     @property
     def _waits(self) -> bool:
@@ -92,15 +99,19 @@ class PileDesk:
         self._report(o, wall)
 
     def options_changed(self) -> None:
-        o = self.options, beat_times.options_from(self.engine.settings)
-        if o != self._seen:
-            if self._seen:
-                self.changed()                      # the list follows at once, nothing has to be read again
-            self._seen = o                          # type: ignore[assignment]
+        """Also called when something else in the settings was changed."""
+        before, self._seen = self._seen, self._now()
+        if self._account != play_history.UNKNOWN and (play_history.account_of(self.engine.settings) or self._account) != self._account:
+            self.other_account()
+        if before != self._seen:
+            self.changed()                          # the list follows at once
+            if self._seen[0] and self._seen[0] != before[0] and self.view.loaded:
+                self.start(True)                    # other games are in it now, and nobody has asked for their times yet
 
     def other_account(self) -> None:
         """Another person is signed in to Steam now, with a pile of their own."""
         self._doc, self._account, self._thread, self._next, self._rest = None, play_history.UNKNOWN, None, 0.0, 0.0
+        self._redo = False
         self._show(View())
 
     def close(self) -> None:
@@ -154,8 +165,12 @@ class PileDesk:
         if not self._resting(now) and (not self.view.loaded or not 0 <= now - self.view.looked <= STALE_SECONDS):
             self.start()
 
-    def start(self) -> bool:
-        if self._thread is not None or self._waits:
+    def start(self, again: bool = False) -> bool:
+        """``again``: something has changed, so a look that is under way comes too early for it and is followed by another one."""
+        if self._thread is not None:
+            self._redo = self._redo or again
+            return False
+        if self._waits:
             return False
         games = played_now(self.engine)
         if not games:                               # nothing to read yet; the next tick looks again
@@ -172,7 +187,7 @@ class PileDesk:
             except Exception as exc:  # noqa: BLE001 - the page then shows what it has
                 dlog_warn("pile", f"{exc.__class__.__name__}: {exc}")
                 answer = {"failed": True}
-            self.post(lambda: self._finish(thread, answer))
+            self.post(lambda: self._finish(thread, answer, account))
 
         thread = self._thread = threading.Thread(target=body, name="shame-pile", daemon=True)
         self._show(dataclasses.replace(self.view, running=True))
@@ -200,15 +215,20 @@ class PileDesk:
             times, own = beat_times.load_cache(cfg.CACHE_DIR / beat_times.CACHE_FILE_NAME), beat_times.load_own(cfg.DATA_DIR / beat_times.OWN_FILE_NAME)
         return {"facts": found, "times": times, "own": own, "beat_error": error, "loaded": True, "failed": False}
 
-    def _finish(self, thread: threading.Thread, answer: dict[str, Any]) -> None:
+    def _finish(self, thread: threading.Thread, answer: dict[str, Any], account: str) -> None:
         if self._thread is not thread:
             return                                  # another account, or quitting
-        self._thread, now = None, self._clock()
+        self._thread, now, again = None, self._clock(), self._redo
+        self._redo = False
+        mine = self._mine()
+        if self._account != account:                # these hours are not of the person whose notes these are
+            self._show(dataclasses.replace(self.view, running=False))
+            self.start()
+            return
         if answer["failed"]:
             self._rest = now + RETRY
             self._show(dataclasses.replace(self.view, running=False, failed=True))
             return
-        mine = self._mine()
         view = dataclasses.replace(self.view, running=False, looked=now, **answer, **self._notes())
         o = self.options
         if not self._waits and o["pile_on"]:
@@ -222,8 +242,10 @@ class PileDesk:
             self._show(view)
             if o["pile_cheer"] and news:
                 self._cheer(news)
-            return
-        self._show(view)
+        else:
+            self._show(view)
+        if again:
+            self.start()
 
     # -- what is said --------------------------------------------------------------------------------
     def _cheer(self, news: list[sp.Row]) -> None:
@@ -301,7 +323,9 @@ class PileDesk:
             if not self.engine.games:
                 self.start()
                 return {"ok": False, "error": t("diary_failed")}
-            return {"ok": True, "message": ""} if self.start() else {"ok": False, "error": t("acc_busy") if self._waits else t("pile_reading")}
+            if self._thread is not None or self.start():
+                return {"ok": True, "message": ""}      # it is under way, whoever began it
+            return {"ok": False, "error": t("acc_busy")}
         if action != "pile_mark":
             return {"ok": False, "error": "unknown action"}
         appid, state = body.get("appid"), body.get("state")

@@ -8,7 +8,7 @@ from __future__ import annotations
 import dataclasses
 import threading
 import time
-from typing import Any, Callable, Iterable, Mapping, Optional
+from typing import Any, Callable, Collection, Iterable, Mapping, Optional
 
 from . import config as cfg, hidden_games, kept, play_history, trophies as tr
 from .debug_log import dlog_warn
@@ -19,6 +19,7 @@ LOOK_SECONDS = 30.0         # how often to ask whether something is due
 FIRST_SECONDS = 150.0       # the start of the program has more important things to do
 RETRY = 3600.0              # after an error
 REST = 900.0                # after "too many questions", also for a look by hand
+SILENT = 3                  # so many games that answered before say nothing any more: the profile is private now
 YOUNG = 600.0               # opening the page asks again after so long
 SAVE_EVERY = 10             # questions between two times the file is written
 LINES = 5                   # of a message
@@ -81,10 +82,16 @@ class TrophyDesk:
         self._loaded = False        # it is known whose book it is
         self._next: Optional[float] = None
         self._again = 0.0           # not before that by itself: the last look failed …
+        self._hold = 0.0            # … nor after it was stopped, whatever option is changed …
         self._rest = 0.0            # … and not by hand either: Steam has had enough
         self._error = ""
         self._done_games = self._total = 0
         self.view = View()
+        self._seen = self._now()    # the options as they were last
+
+    def _now(self) -> tuple[Any, ...]:
+        s = self._settings()
+        return str(s.steam_id or "").strip(), s.api_key, tr.options_from(s)
 
     @property
     def running(self) -> bool:
@@ -130,11 +137,24 @@ class TrophyDesk:
             self.wake()
             return
         at = self._clock()
-        if at >= max(self._again, self._rest) and not 0 <= at - self.view.at < o["trophy_hours"] * 3600:      # also when the clock was set back
+        if at >= self._wait and not 0 <= at - self.view.at < o["trophy_hours"] * 3600:      # also when the clock was set back
             self._begin(False)
 
+    @property
+    def _wait(self) -> float:
+        """No look by itself before that."""
+        return max(self._again, self._hold, self._rest)
+
     def options_changed(self) -> None:
-        self._again, self._next = 0.0, 0.0          # not the rest: that is Steam's wish, not ours
+        """Also called when something else in the settings was changed."""
+        before, self._seen = self._seen, self._now()
+        if before[0] != self._seen[0]:
+            self.other_account()
+            return
+        if before != self._seen:
+            self._again = 0.0               # not the rest, that is Steam's wish, and not what was stopped by hand
+            if self._next is not None:      # the first look after the start keeps its distance
+                self._next = 0.0
         self._show()
 
     def other_account(self) -> None:
@@ -145,18 +165,20 @@ class TrophyDesk:
             self._account, self._ran = "", frozenset()
             self._turn += 1
         self._error, self._loaded, self._done_games, self._total = "", False, 0, 0
-        self._again, self._next = 0.0, 0.0
+        self._again, self._hold, self._seen = 0.0, 0.0, self._now()
+        if self._next is not None:
+            self._next = 0.0
         self._show()
 
     def stop(self) -> None:
         """The look ends after the question that is on its way, and the next one is not due half a minute later."""
         if self.running:
-            self._again = self._clock() + RETRY
+            self._hold = self._clock() + RETRY
         self._stop.set()
 
     def _old(self) -> bool:
         at = self._clock()
-        return not 0 <= at - self.view.at < YOUNG and at >= max(self._again, self._rest)
+        return not 0 <= at - self.view.at < YOUNG and at >= self._wait
 
     @property
     def waking(self) -> bool:
@@ -173,14 +195,14 @@ class TrophyDesk:
             return
         s = dataclasses.replace(self._settings())
 
-        def work(_stop: threading.Event) -> Callable[[], None]:
+        def work(stop: threading.Event) -> Callable[[], None]:
             account = self._owner(s)        # reads a file of Steam
             ran = self._history(account)
 
             def done() -> None:
                 self._take(account, ran)
                 self._show()
-                if look:
+                if look and not stop.is_set():
                     self.wake(True)
             return done
 
@@ -220,14 +242,13 @@ class TrophyDesk:
                 done = work(stop)
             except Exception as exc:  # noqa: BLE001 - tried again later. The text may carry an address, so only the kind
                 dlog_warn("trophies", exc.__class__.__name__)
-                done = lambda: self._failed(tr.NET, False)  # noqa: E731
+                done = lambda: None if stop.is_set() else self._failed(tr.NET, False)  # noqa: E731
 
             def finish() -> None:
                 if self._thread is not thread:
                     return                  # something newer has taken over
                 self._thread = None
-                if not stop.is_set():
-                    done()
+                done()                      # also after a stop: what was read until then counts
                 self._show()
 
             self.post(finish)
@@ -248,7 +269,7 @@ class TrophyDesk:
         def work(stop: threading.Event) -> Callable[[], None]:
             breathe()
             account = self._owner(s)
-            if rows is None or not account or not s.api_key.strip():
+            if not rows or not account or not s.api_key.strip():
                 code = NO_ID if not account else NO_KEY if not s.api_key.strip() else NO_GAMES
                 return lambda: self._failed(code, manual, account)
             ran = self._history(account)
@@ -258,29 +279,36 @@ class TrophyDesk:
                 self._take(account, ran)
                 book = self._book()
                 assert book is not None
-                at, counts = self._clock(), {a: g.achievements_unlocked for a, g in games.items()}
-                # What was played lately may have more than the library knows of; by hand that is asked, too.
-                every = {a for a, g in games.items() if g.recent_minutes > 0} if manual else set()
+                at = self._clock()
+                counts = {a: g.achievements_unlocked if g.achievements_unlocked or g.achievements_total is not None else None for a, g in games.items()}
+                # What was played lately may have more than the library knows of. By itself that is asked once in the time between two looks.
+                every = {a for a, g in games.items() if g.recent_minutes > 0
+                         and (manual or (known := book.games.get(a)) is None or not 0 <= at - known.at < o["trophy_hours"] * 3600)}
+                # Not in the book after a complete look and all its hours are of the last two weeks: it is new here.
+                begun = {a for a, g in games.items() if 0 < g.playtime_minutes <= g.recent_minutes} if book.at else set()
+                before = {a for a, g in book.games.items() if g.unlocked}
                 book.speak(language)
                 todo = book.due(counts, o["trophy_days"], at, every)
                 self._total = len(todo)
-            fresh, answered, code = self._read(book, todo, counts, s.api_key, account, language, o, stop)
-            if not code and not stop.is_set() and todo and not answered:
+            fresh, answered, code = self._read(book, todo, counts, begun, s.api_key, account, language, o, stop)
+            # Steam never says anything about some games. A look that only had those left is no private profile.
+            if not code and not stop.is_set() and todo and not answered and (not before or len(before.intersection(todo)) >= SILENT):
                 code = tr.PRIVATE
             with self._lock:                        # also when it was stopped: what was read is not asked again
                 if self._account != account:
                     return lambda: None
-                book.tidy(games, self._helpers(ran))
+                book.tidy(games or None, self._helpers(ran))
                 if not code and not stop.is_set():
                     book.at = self._clock()
+                    book.note_empty({a: games[a].achievements_total or 0 for a, n in counts.items() if n == 0}, book.at)
                 self._turn += 1
                 self._save()
-            return lambda: self._finished(fresh, manual, code, len(todo))
+            return lambda: self._finished(fresh, manual, code, len(todo), stop.is_set())
 
         self._run(work, True)
         self._show()
 
-    def _read(self, book: tr.Book, todo: list[int], counts: Mapping[int, int], key: str, account: str, language: str, o: Mapping[str, Any],
+    def _read(self, book: tr.Book, todo: list[int], counts: Mapping[int, Optional[int]], begun: Collection[int], key: str, account: str, language: str, o: Mapping[str, Any],
               stop: threading.Event) -> tuple[list[tr.Trophy], int, str]:
         """The new ones, how many games Steam answered for, and what went wrong. On the thread of the look."""
         fresh: list[tr.Trophy] = []
@@ -296,7 +324,7 @@ class TrophyDesk:
             if stop.is_set():
                 break
             with self._lock:
-                fresh += book.learn(found, counts, self._clock())
+                fresh += book.learn(found, counts, self._clock(), begun)
                 answered += len(found)
                 self._done_games = min(len(todo), start + o["trophy_batch"])
                 self._turn += 1
@@ -314,8 +342,10 @@ class TrophyDesk:
         if manual or code != before:
             self.log(f"{t('trophy_title')}: {t(ERRORS[code])}")
 
-    def _finished(self, fresh: list[tr.Trophy], manual: bool, code: str, asked: int) -> None:
-        if code:
+    def _finished(self, fresh: list[tr.Trophy], manual: bool, code: str, asked: int, stopped: bool = False) -> None:
+        if stopped and code != tr.LIMIT:            # its wish for a rest counts all the same
+            pass
+        elif code:
             self._failed(code, manual)
         else:
             self._error = ""

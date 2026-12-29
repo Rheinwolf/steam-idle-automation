@@ -540,6 +540,7 @@ steam-idle serve playtime
 | 3.4.2 | ‘Ruimte maken’ en ‘Speeldagboek’ zeggen hetzelfde, en niets gaat weg zonder vraag | ✅ |
 | 3.4.3 | Een prijzenkast met je zeldzaamste prestaties | ✅ |
 | 3.4.4 | De stapel der schaamte wegwerken | ✅ |
+| 3.4.5 | ‘Prijzenkast’ vult zich zonder de prestatiemodus, en ‘Stapel der schaamte’ kent je echte tempo | ✅ |
 
 ## Community
 

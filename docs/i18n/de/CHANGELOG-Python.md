@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.5] – 2026-12-30
+
+### Behoben – „Trophäenschrank“ füllt sich ohne Achievements-Modus, und „Stapel der Schande“ kennt dein echtes Tempo
+- **„Trophäenschrank“ bleibt nicht mehr leer:** Bisher kannte er nur Spiele, deren Achievements der Achievements-Modus vorher gezählt hatte. Jetzt fragt er nach jedem Spiel, und zuletzt gespielte Spiele fragt er bei jedem Nachsehen neu ab.
+- **Auch das erste zählt:** Das erste Achievement eines Spiels und alles aus einem gerade begonnenen Spiel steht jetzt bei den neuesten und in den Meldungen. Vorher ging das nur bei Spielen, die schon eines hatten.
+- **Weniger Fehlalarme:** Ein einzelnes Spiel, zu dem Steam nichts sagt, lässt dein Profil nicht mehr privat aussehen. Eine leere Bibliothek räumt den Schrank nicht mehr aus, und ein Spiel mit fünfzig Achievements bei 0,0 % versteckt seine übrigen nicht mehr.
+- **„Alles stoppen“ gilt:** Eine geänderte Option startet die Fragen an Steam nicht mehr neu. Was vor dem Stopp gelesen wurde, wird trotzdem gemeldet.
+- **„Stapel der Schande“ trennt die Konten:** Wechselst du die SteamID, während die Liste gelesen wird, landen die Stunden des einen Kontos nicht mehr in den Notizen des anderen.
+- **Ein ehrlicheres Tempo:** Was du auf dem Steam Deck oder einem anderen PC gespielt hast, zählt jetzt für „Stapel der Schande“ mit. Neu aufgenommene Spiele bekommen ihre Durchspielzeit sofort, und eine Zeit, die du während des Lesens einträgst, geht nicht mehr verloren.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -118,6 +118,50 @@ class BookTest(unittest.TestCase):
         self.assertEqual([(n.trophy.name, n.at) for n in book.news], [("T10-1", NOW + 9)])
         self.assertEqual(book.learn(sheets(raw(10, 5, 0.6)), {10: 2}, NOW + 10), [])
 
+    def test_the_first_ones_of_a_game_are_news(self):
+        """v3.4.5: a game without any was never asked about, so its first achievements came as if they had always been there."""
+        book = book_of(raw(10, 5))
+        book.note_empty({10: 7, 20: 6}, NOW)
+        self.assertEqual((book.games[10].unlocked, book.games[20].total, book.due({10: 1, 20: 0}, 30, NOW + 60 * tr.DAY, ())), (1, 6, [10]))
+        self.assertEqual([x.name for x in book.learn(sheets(raw(20, 2), raw(30, 3), raw(40, 4)), {20: 1, 30: 1, 40: 1}, NOW + 9, begun={30})], ["T20-0", "T30-0"])
+
+    def test_a_library_without_counts(self):
+        book = book_of(raw(10, 5))
+        self.assertEqual(book.due({10: None, 20: None}, 30, NOW + 60), [20])
+        self.assertEqual(book.due({10: None}, 30, NOW + 31 * tr.DAY), [10])
+        self.assertEqual(book.learn(sheets(raw(10, total=0)), {10: None}, NOW + 9), [])        # nobody confirms that they are gone
+        self.assertEqual(book.games[10].unlocked, 1)
+        self.assertEqual([x.name for x in book.learn(sheets(raw(10, 5, 6)), {10: None}, NOW + 9)], ["T10-1"])
+        self.assertEqual((book.games[10].lib, book.due({10: 2}, 30, NOW + 60)), (2, []))
+
+    def test_another_language_is_no_news_without_steams_numbers(self):
+        def named(*names):
+            return tr.parse(answer({"appid": 10, "total_achievements": 9, "achievements": [{"name": n, "player_percent_unlocked": 3} for n in names]}))
+        book = tr.Book(NOW, "english")
+        book.learn(named("One", "Two"), {10: 2}, NOW)
+        self.assertEqual([x.name for x in book.learn(named("One", "Two", "Three"), {10: 3}, NOW)], ["Three"])
+        book.speak("german")
+        self.assertEqual(book.learn(named("Eins", "Zwei", "Drei"), {10: 3}, NOW), [])
+        self.assertEqual([x.name for x in book.learn(named("Eins", "Zwei", "Drei", "Vier"), {10: 4}, NOW)], ["Vier"])
+
+    def test_unlocked_twice_is_one_line(self):
+        book = book_of(raw(10, 5))
+        book.learn(sheets(raw(10, 5, 1)), {10: 2}, NOW + 1)
+        book.learn(sheets(raw(10, 5)), {10: 1}, NOW + 2)
+        book.learn(sheets(raw(10, 5, 1)), {10: 2}, NOW + 3)
+        self.assertEqual([(n.trophy.name, n.at) for n in book.news], [("T10-1", NOW + 3)])
+
+    def test_a_game_full_of_zeros(self):
+        """v3.4.5: with 0.0 % switched off, nothing was left of a game that has 50 of them."""
+        book = book_of(raw(10, *[0.0] * 60, 3, 4))
+        self.assertEqual([x.percent for x in tr.cabinet(book, options(trophy_zero=False)).trophies], [3.0, 4.0])
+
+    def test_two_folders_in_two_languages(self):
+        a, b = book_of(raw(10, 5), at=NOW + 50), book_of(raw(20, 5))
+        a.language, b.language = "german", "english"
+        got = tr.books_from(tr.merge(tr.books_to({ME: a}), tr.books_to({ME: b}), True))[ME]
+        self.assertEqual((got.language, got.due({10: 1, 20: 1}, 30, NOW + 60)), ("german", [20]))
+
     def test_an_empty_answer_forgets_nothing(self):
         book = book_of(raw(10, 5, 6))
         self.assertEqual(book.learn(sheets(raw(10)), {10: 2}, NOW + 9), [])
@@ -247,6 +291,51 @@ class DeskTest(unittest.TestCase):
         self.desk.tick(600.0)
         self.assertIsNone(self.desk._thread)
 
+    def test_a_library_that_does_not_know_the_achievements(self):
+        """v3.4.5: they are only counted while the achievements mode runs. Without it the cabinet stayed empty."""
+        self.games = [Game(10, "Alpha", 60), Game(20, "Beta", 60), Game(30, "Empty", 5)]
+        self.steam[30] = raw(30)
+        self.look(False)
+        self.assertEqual((self.asked[-1][1], self.desk.cabinet(hidden_games.TOOLS).unlocked, self.desk.view.error), ((10, 20, 30), 3, ""))
+        self.now += 25 * 3600
+        self.look(False)
+        self.assertEqual(len(self.asked), 1)                # no more than before v3.4.5: nothing was played
+        self.games[2] = Game(30, "Empty", 65, recent_minutes=60)
+        self.steam[30] = raw(30, 1)
+        self.look(False)
+        self.look(False)
+        self.assertEqual([a[1] for a in self.asked[1:]], [(30,)])
+        self.assertEqual([n.trophy.name for n in self.desk.cabinet(hidden_games.TOOLS).news], ["T30-0"])
+
+    def test_a_new_game_and_an_old_one_that_turns_up(self):
+        self.look()
+        self.now += 60
+        self.steam |= {50: raw(50, 1), 60: raw(60, 2)}
+        self.games += [Game(50, "Bought", 90, recent_minutes=90), Game(60, "Borrowed", 900, recent_minutes=90)]
+        self.look()
+        self.assertEqual([n.trophy.name for n in self.desk.cabinet(hidden_games.TOOLS).news], ["T50-0"])
+
+    def test_a_game_steam_never_says_anything_about(self):
+        """v3.4.5: as soon as only that one was left, the profile counted as private, once an hour."""
+        self.games.append(Game(70, "Gone", 5, achievements_unlocked=3, achievements_total=3))
+        self.look()
+        self.now += 60
+        self.look()
+        self.assertEqual((self.asked[-1][1], self.desk.view.error, self.desk.view.at), ((70,), "", self.now))
+        self.games = [Game(a, f"G{a}", 1, achievements_unlocked=1) for a in (1, 2, 3)]
+        self.steam = {a: raw(a, a) for a in (1, 2, 3)}
+        self.look()
+        self.steam = {}
+        self.now += 31 * tr.DAY
+        self.look()
+        self.assertEqual(self.desk.view.error, tr.PRIVATE)
+
+    def test_an_empty_library_wipes_nothing(self):
+        self.look()
+        self.games = []
+        self.look()
+        self.assertEqual((self.desk.view.error, self.desk.cabinet(hidden_games.TOOLS).unlocked), (td.NO_GAMES, 3))
+
     def test_messages_name_no_hidden_game(self):
         self.s.trophy_tell, self.s.trophy_desktop = "all", True
         self.look()
@@ -334,6 +423,79 @@ class DeskTest(unittest.TestCase):
         self.run_jobs()
         self.assertEqual(self.desk.cabinet(hidden_games.TOOLS).unlocked, 0)
         self.assertFalse(any(b.games for b in tr.load(cfg.DATA_DIR / tr.FILE).values()))
+
+    def test_stopped_is_stopped(self):
+        """v3.4.5: any changed option began the look again that "Stop everything" had ended."""
+        gate, ask = threading.Event(), self.desk._fetch
+        self.desk._fetch = lambda *a: gate.wait(20) and ask(*a)
+        self.desk.tick(0.0)
+        self.desk.start()
+        self.desk.stop()
+        gate.set()
+        self.run_jobs()
+        self.desk._fetch = ask
+        self.desk.options_changed()
+        self.s.trophy_rare = 9.0
+        self.desk.options_changed()
+        for now in (200.0, 300.0):
+            self.desk.tick(now)
+            self.assertIsNone(self.desk._thread)
+        self.desk.wake(True)
+        self.assertIsNone(self.desk._thread)
+        self.assertTrue(self.look())                        # by hand at any time
+
+    def test_any_other_setting_changes_nothing(self):
+        self.desk.tick(0.0)
+        self.broken = tr.NET
+        self.look()
+        self.desk.options_changed()
+        self.assertFalse(self.desk._old())                  # an error still waits its hour
+        self.s.api_key = "OTHER"
+        self.desk.options_changed()
+        self.assertTrue(self.desk._old())
+        self.s.steam_id = OTHER
+        self.desk.options_changed()
+        self.assertFalse(self.desk._loaded)
+
+    def test_the_first_look_keeps_its_distance(self):
+        self.s.trophy_rare = 9.0
+        self.desk.options_changed()
+        self.desk.tick(0.0)
+        self.desk.tick(td.FIRST_SECONDS - 1)
+        self.assertIsNone(self.desk._thread)
+
+    def test_what_was_read_before_a_stop_is_told(self):
+        self.s.trophy_tell, self.s.trophy_batch = "all", 5
+        self.games = [Game(a, f"G{a}", 1, achievements_unlocked=1) for a in range(1, 11)]
+        self.steam = {a: raw(a, a) for a in range(1, 11)}
+        self.look()
+        self.games = [Game(a, f"G{a}", 1, achievements_unlocked=2) for a in range(1, 11)]
+        self.steam = {a: raw(a, a, 1) for a in range(1, 11)}
+        ask = self.desk._fetch
+
+        def stop_at_the_second(*args):
+            if len(self.asked) == 3:
+                self.desk.stop()
+            return ask(*args)
+
+        self.desk._fetch = stop_at_the_second
+        self.look()
+        self.assertEqual({n[0] for n in self.notes}, {"pc", "phone", "out"})
+        self.assertEqual((self.desk.view.error, len(self.desk.cabinet(hidden_games.TOOLS).news)), ("", 5))
+
+    def test_a_stop_while_the_book_is_opened(self):
+        self.desk.wake(True)
+        self.desk.stop()
+        self.run_jobs()
+        self.assertEqual((self.desk._loaded, self.asked), (True, []))
+
+    def test_steams_wish_for_a_rest_counts_after_a_stop(self):
+        def fetch(*_a):
+            self.desk.stop()
+            raise tr.TrophyError(tr.LIMIT)
+        self.desk._fetch = fetch
+        self.look()
+        self.assertTrue(self.desk.resting)
 
     def test_for_the_phone(self):
         first = remote_trophies.answer(self.desk, {"open": "1"})
