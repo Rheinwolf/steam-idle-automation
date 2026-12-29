@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Nieuw – Onzichtbaar voor vrienden
+- Terwijl er spellen draaien, toont Steam je als offline aan je vrienden. Daarna komt je oude status terug. Aan je profiel verandert niets: de uren en recent gespeelde spellen blijven daar zichtbaar, volgens je privacy-instellingen.
+- **Verborgen voordat het eerste spel start:** eerst verandert je status, dan volgen de spellen. Na het laatste spel komt je oude status terug, ook als het programma tussendoor is vastgelopen of afgesloten.
+- **Uit totdat je het aanzet:** *Instellingen → Onzichtbaar voor vrienden*. Je kiest onzichtbaar of offline, de status daarna, voor welke modi en tussen welke uren. Een status die je zelf wijzigt, blijft staan.
+- ‘Zoals eerst’ werkt alleen als Steam het programma je status vertelt. Zo niet, dan wordt niets verborgen en staat dat in het logboek. Een vaste status werkt altijd.
+- **Ook op Android en iPhone:** de pagina's voor speeltijd en achievements laten zien of je verborgen bent, en ‘Nu tonen’ of ‘Weer verbergen’ verandert dat voor deze sessie. Alle instellingen staan ook op de telefoon.
+
 ## [3.2.7] – 2026-12-29
 
 ### Nieuw – Ontbrekende ruilkaarten als één pakket kopen

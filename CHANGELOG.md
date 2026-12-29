@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Added – Invisible to friends
+- While games idle, Steam shows you as offline to your friends. Afterwards your old status comes back. It changes nothing about your profile: the hours and the recently played games stay visible there, as your privacy settings allow.
+- **Hidden before the first game starts:** your status changes first, the games follow. After the last game your old status comes back, even if the program crashed or was closed in between.
+- **Off until you switch it on:** *Settings → Invisible to friends*. You choose invisible or offline, the status afterwards, for which modes and between which hours. A status you change yourself stays.
+- “As before” only works if Steam tells the program your status. If it does not, nothing is hidden and the log says so. A fixed status always works.
+- **On Android and iPhone, too:** the pages for playtime and achievements show whether you are hidden, and “Show me now” or “Hide me again” changes it for this run. All settings are on the phone as well.
+
 ## [3.2.7] – 2026-12-29
 
 ### Added – Buy missing trading cards as one parcel

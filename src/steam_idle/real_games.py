@@ -60,7 +60,11 @@ def pick(games: Iterable[Game], ready: Mapping[int, Path]) -> list[Game]:
 
 def launch(appid: int, steam: Optional[Path]) -> None:
     """Like a click on "Play". Raises ``OSError``."""
-    link = LINK.format(int(appid))
+    open_link(LINK.format(int(appid)), steam)
+
+
+def open_link(link: str, steam: Optional[Path]) -> None:
+    """Hands a ``steam://`` link to Steam. Raises ``OSError``."""
     quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
     if sys.platform == "win32":
         exe = steam / "steam.exe" if steam is not None else None

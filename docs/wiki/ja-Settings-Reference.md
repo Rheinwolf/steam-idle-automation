@@ -175,6 +175,19 @@
 | `awake_parts` | `playtime, achievements, free, cards` | PCのスリープ – スリープを防ぐ対象: `playtime` = プレイ時間, `achievements` = 実績, `free` = 無料パッケージ, `cards` = カード集め |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | オフ / オン / オフ / オフ | PCのスリープ – 画面もつけたままにする / 待機中も防ぐ（自分のゲーム、スケジュール、ネット、Steam） / 新しいゲームを待つだけのときも防ぐ / バッテリー使用中も |
 | `awake_battery_min` | 30 | PCのスリープ – バッテリー使用中の下限（%） [5–100] |
+| `inv_on` | オフ | フレンドから見えなくする – 放置中はフレンドから隠す (3.2.9) |
+| `inv_status` | `invisible` | フレンドから見えなくする – 放置中の状態: `invisible` = ログイン状態を隠す、チャットは使える（推奨） / `offline` = オフライン、チャットなし (3.2.9) |
+| `inv_after` | `before` | フレンドから見えなくする – 終わった後の状態: `before` = 前と同じ（推奨） / `online` = オンライン / `away` = 退席中 / `busy` = 取り込み中 / `nothing` = 隠れたまま (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | フレンドから見えなくする – 隠す対象: `playtime` = プレイ時間 / `achievements` = 実績 / `cards` = カード集め (3.2.9) |
+| `inv_paused` | オン | フレンドから見えなくする – 一時停止中も隠れたままにする (3.2.9) |
+| `inv_own` | オフ | フレンドから見えなくする – 自分でプレイ中は表示する (3.2.9) |
+| `inv_delay` | 60 | フレンドから見えなくする – 最後のゲームから戻すまで（秒） [0–3600] (3.2.9) |
+| `inv_respect` | オン | フレンドから見えなくする – 途中で自分が変えた状態はそのままにする (3.2.9) |
+| `inv_strict` | オフ | フレンドから見えなくする – 隠れてからゲームを始める (3.2.9) |
+| `inv_window` | オフ | フレンドから見えなくする – 決まった時間帯のみ (3.2.9) |
+| `inv_from` | 8 | フレンドから見えなくする – 開始（時） [0–23] (3.2.9) |
+| `inv_to` | 18 | フレンドから見えなくする – 終了（時） [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | フレンドから見えなくする – PCとスマホへの通知: `trouble` = 問題があったときだけ / `all` = 毎回 / `none` = 通知しない (3.2.9) |
 | `after_action` | `none` | PCのスリープ – すべて終わったら: `none` = つけたまま, `sleep` = スリープ, `hibernate` = 休止状態, `shutdown` = シャットダウン |
 | `after_parts` | `playtime, achievements, free, cards` | PCのスリープ – 終わっている必要があるもの |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PCのスリープ – マウスとキーボードの無操作時間（分、0＝見ない） [0–240] / 中止できるカウントダウン（秒） [30–3600] / 「あとで」の待ち時間（分） [5–480] |

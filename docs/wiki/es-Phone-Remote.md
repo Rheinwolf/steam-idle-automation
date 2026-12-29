@@ -214,6 +214,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
 - En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
 
+## Invisible para los amigos (3.2.9)
+
+- **También en Android y iPhone:** las páginas de tiempo de juego y logros muestran si estás oculto, y «Mostrarme ahora» o «Ocultarme de nuevo» lo cambia para esta sesión. Todos los ajustes están también en el móvil.
+- Mientras los juegos corren, Steam te muestra desconectado ante tus amigos. Después vuelve tu estado anterior. Tu perfil no cambia: las horas y los juegos recientes siguen visibles allí, según tus ajustes de privacidad.
+
 ## Vender todo el inventario a tu ritmo (3.2.5)
 
 - **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.

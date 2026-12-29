@@ -1239,6 +1239,24 @@ sp_hold	Duraklat
 sp_go_on	Devam et
 sp_every	%1$s saniyede bir
 sp_title	Hız
+iv_title	Arkadaşlara görünmez
+iv_show	Beni şimdi göster
+iv_hide	Beni yeniden gizle
+iv_unsure	(Steam bunu doğrulamıyor.)
+iv_st_idle	Hazır: bir şey çalışır çalışmaz durumunuz değişir.
+iv_st_busy	Durumunuz değiştiriliyor …
+iv_st_hidden	Arkadaşlarınızdan gizli. Steam durumu: %1$s.
+iv_st_back	Eskisi %1$s sn içinde geri gelir.
+iv_st_skip	Bu çalışma bitene kadar görünürsünüz. Bir sonrakinde yeniden gizlenirsiniz.
+iv_why_unknown	Steam şu anki durumunuzu söylemiyor, bu yüzden hiçbir şey gizlenmedi: geri getirilemezdi. Sonrası için sabit bir durum seçin.
+iv_why_refused	Steam durumu kabul etmedi. Arkadaşlarınız oyunları görebilir.
+iv_why_open	Durumunuzu değiştirmek için Steam'e ulaşılamadı. Arkadaşlarınız oyunları görebilir.
+iv_why_stuck	Steam durumunuz geri alınamadı. Lütfen arkadaş listesinden %1$s seçin.
+iv_s_invisible	Görünmez
+iv_s_offline	Çevrimdışı
+iv_s_online	Çevrimiçi
+iv_s_away	Dışarıda
+iv_s_busy	Meşgul
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

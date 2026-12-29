@@ -1239,6 +1239,24 @@ sp_hold	Suspendre
 sp_go_on	Continuer
 sp_every	un toutes les %1$s s
 sp_title	Vitesse
+iv_title	Invisible pour les amis
+iv_show	Me montrer maintenant
+iv_hide	Me cacher à nouveau
+iv_unsure	(Steam ne le confirme pas.)
+iv_st_idle	Prêt : votre statut change dès qu'un jeu tourne.
+iv_st_busy	Changement de statut en cours …
+iv_st_hidden	Caché de vos amis. Statut Steam : %1$s.
+iv_st_back	L'ancien revient dans %1$s s.
+iv_st_skip	Vous êtes visible jusqu'à la fin de ce passage. Au prochain, vous serez de nouveau caché.
+iv_why_unknown	Steam n'indique pas votre statut actuel, rien n'a donc été caché : impossible de le rétablir. Choisissez un statut fixe pour la suite.
+iv_why_refused	Steam n'a pas accepté le statut. Vos amis voient peut-être les jeux.
+iv_why_open	Impossible de joindre Steam pour changer votre statut. Vos amis voient peut-être les jeux.
+iv_why_stuck	Votre statut Steam n'a pas pu être rétabli. Choisissez vous-même %1$s dans la liste d'amis.
+iv_s_invisible	Invisible
+iv_s_offline	Hors ligne
+iv_s_online	En ligne
+iv_s_away	Absent
+iv_s_busy	Occupé
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

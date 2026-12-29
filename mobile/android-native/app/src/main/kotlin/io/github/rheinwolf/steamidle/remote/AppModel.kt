@@ -36,6 +36,7 @@ import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Fleet
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Heard
@@ -519,6 +520,12 @@ class AppModel(
     }
 
     /** null on a PC before v3.2.0 */
+    /** Hidden from the Steam friends? Null = switched off on the PC, or a PC before v3.2.9. */
+    val invisible get() = details?.optJSONObject("invisible")?.let(::Invisible)?.takeIf { it.on }
+
+    /** Steam needs a few seconds for a new status, so the details are read twice. */
+    fun invisible(show: Boolean) { viewModelScope.launch { if (command(if (show) "inv_show" else "inv_hide")) { loadDetails(); delay(6000); loadDetails() } } }
+
     val perfect get() = details?.optJSONObject("perfect")?.let(::Perfect)
     var lookingPerfect by mutableStateOf(false); private set
 

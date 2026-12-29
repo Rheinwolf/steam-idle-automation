@@ -11,6 +11,7 @@ import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.NewsAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
@@ -249,6 +250,15 @@ class DemoTest {
         tell("action", "action" to "perfect_again", "confirm" to true); assertEquals(0, perfect().games.count { it.waits })
         tell("action", "action" to "perfect_mute", "appid" to first.appid, "value" to true); assertTrue(perfect().games.first().muted)
         tell("action", "action" to "perfect_mute", "appid" to first.appid, "value" to false); assertFalse(perfect().games.first().muted)
+    }
+
+    @Test fun hiddenFromFriendsWhileSomethingRuns() { // v3.2.9
+        fun now() = Invisible(ask("details").obj("invisible"))
+        assertTrue(now().hidden)
+        tell("action", "action" to "inv_show"); assertTrue(now().skip); assertFalse(now().hidden)
+        tell("action", "action" to "inv_hide"); assertTrue(now().hidden)
+        tell("action", "action" to "inv_show"); tell("action", "action" to "stop_all")
+        assertEquals(listOf(false, false), listOf(now().skip, now().hidden))
     }
 
     /** Every open trading card in one sweep: a card every 30 minutes of the demo clock, the rest waits for it. */

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.2.9] – 2026-12-29
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_friend_status.py`)
+
 ## [3.2.8] – 2026-12-29
 
 ### Fixed – A sale is no longer cut off

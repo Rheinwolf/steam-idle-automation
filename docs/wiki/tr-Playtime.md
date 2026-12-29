@@ -189,6 +189,15 @@ Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey biti
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
 - **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
 
+## Arkadaşlara görünmez (3.2.9)
+
+- Oyunlar çalışırken Steam sizi arkadaşlarınıza çevrimdışı gösterir. Sonra eski durumunuz geri gelir. Profiliniz değişmez: saatler ve son oynanan oyunlar, gizlilik ayarlarınızın izin verdiği kadar orada görünür kalır.
+- **İlk oyun başlamadan gizlenir:** önce durumun değişir, oyunlar ardından gelir. Son oyundan sonra eski durumun geri gelir; program arada çökse veya kapatılsa bile.
+- **Sen açana kadar kapalı:** *Ayarlar → Arkadaşlara görünmez*. Görünmez veya çevrimdışı olmayı, sonraki durumu, hangi modlarda ve hangi saatler arasında çalışacağını sen seçersin. Kendi değiştirdiğin durum öyle kalır.
+- “Önceki gibi” yalnızca Steam programa durumunuzu söylerse çalışır. Söylemezse hiçbir şey gizlenmez ve günlük bunu yazar. Sabit bir durum her zaman çalışır.
+- **Android ve iPhone'da da:** oynama süresi ve başarım sayfaları gizli olup olmadığını gösterir; “Beni şimdi göster” veya “Beni yeniden gizle” bunu bu oturum için değiştirir. Tüm ayarlar telefonda da var.
+- Aksi hâlde ilk oyun en fazla 12 saniye bekler ve Steam uymasa bile başlar. (*Oyunları yalnızca gizlendiğimde başlat*)
+
 ## Idle'ın elektrik maliyeti (3.0.9)
 
 - **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.

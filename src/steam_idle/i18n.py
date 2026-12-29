@@ -3588,6 +3588,12 @@ from .i18n_milestones import TEXTS as _MILESTONE_TEXTS  # noqa: E402
 for _lang, _texts in _MILESTONE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.2.9: invisible to the friends while games idle, also in its own file (all 17 languages)
+from .i18n_invisible import TEXTS as _INVISIBLE_TEXTS  # noqa: E402
+
+for _lang, _texts in _INVISIBLE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.2.0: games that lose their 100 %, also in its own file (all 17 languages)
 from .i18n_perfect import TEXTS as _PERFECT_TEXTS  # noqa: E402
 

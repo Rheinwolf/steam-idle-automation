@@ -524,6 +524,7 @@ steam-idle serve playtime
 | 3.2.6 | Compare suas conquistas com as dos seus amigos do Steam | ✅ |
 | 3.2.7 | Comprar as cartas que faltam em um só pacote | ✅ |
 | 3.2.8 | Correções para vendas, amigos, notícias e jogos ocultos | ✅ |
+| 3.2.9 | Invisível para os amigos | ✅ |
 
 ## Comunidade
 

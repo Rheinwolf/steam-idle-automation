@@ -175,6 +175,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `awake_parts` | `playtime, achievements, free, cards` | PC sleep – Keep awake for: `playtime` = Playtime, `achievements` = Achievements, `free` = Free Packages, `cards` = Card farming |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | off / on / off / off | PC sleep – Keep the screen on as well / Also while something only waits (own game, schedule, internet, Steam) / Also while it only waits for new games / Also on battery |
 | `awake_battery_min` | 30 | PC sleep – On battery only down to (percent) [5–100] |
+| `inv_on` | off | Invisible to friends – Hide me from friends while games idle (3.2.9) |
+| `inv_status` | `invisible` | Invisible to friends – Status while idling: `invisible` = Invisible, chat keeps working (recommended) / `offline` = Offline, without chat (3.2.9) |
+| `inv_after` | `before` | Invisible to friends – Status afterwards: `before` = As before (recommended) / `online` = Online / `away` = Away / `busy` = Busy / `nothing` = Stay hidden (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Invisible to friends – Hide me during: `playtime` = Playtime / `achievements` = Achievements / `cards` = Card farming (3.2.9) |
+| `inv_paused` | on | Invisible to friends – Stay hidden while the games are paused (3.2.9) |
+| `inv_own` | off | Invisible to friends – Show me while I play a game myself (3.2.9) |
+| `inv_delay` | 60 | Invisible to friends – Come back after the last game (seconds) [0–3600] (3.2.9) |
+| `inv_respect` | on | Invisible to friends – Leave my status alone if I changed it meanwhile (3.2.9) |
+| `inv_strict` | off | Invisible to friends – Start games only once I am hidden (3.2.9) |
+| `inv_window` | off | Invisible to friends – Only at certain hours (3.2.9) |
+| `inv_from` | 8 | Invisible to friends – From (hour) [0–23] (3.2.9) |
+| `inv_to` | 18 | Invisible to friends – To (hour) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Invisible to friends – Message on PC and phone: `trouble` = Only if something goes wrong / `all` = Every time / `none` = Never (3.2.9) |
 | `after_action` | `none` | PC sleep – When everything is finished: `none` = Stay on, `sleep` = Sleep, `hibernate` = Hibernate, `shutdown` = Shut down |
 | `after_parts` | `playtime, achievements, free, cards` | PC sleep – These have to be finished |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | PC sleep – Nobody at mouse and keyboard for (minutes, 0 = do not look) [0–240] / Countdown to cancel it (seconds) [30–3600] / "Later" waits (minutes) [5–480] |

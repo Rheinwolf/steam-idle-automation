@@ -175,6 +175,19 @@
 | `awake_parts` | `playtime, achievements, free, cards` | 電腦睡眠 – 為以下功能保持喚醒: `playtime` = 遊戲時長, `achievements` = 成就, `free` = 免費包, `cards` = 掛卡 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 關 / 開 / 關 / 關 | 電腦睡眠 – 同時保持螢幕開啟 / 僅在等待時也保持喚醒（自己的遊戲、排程、網路、Steam） / 只等待新遊戲時也保持喚醒 / 使用電池時也保持 |
 | `awake_battery_min` | 30 | 電腦睡眠 – 使用電池時的下限（%） [5–100] |
+| `inv_on` | 關 | 對好友隱身 – 掛機時對好友隱藏我 (3.2.9) |
+| `inv_status` | `invisible` | 對好友隱身 – 掛機時的狀態: `invisible` = 隱身，聊天仍可用（建議） / `offline` = 離線，無聊天 (3.2.9) |
+| `inv_after` | `before` | 對好友隱身 – 之後的狀態: `before` = 和之前一樣（建議） / `online` = 線上 / `away` = 離開 / `busy` = 忙碌 / `nothing` = 保持隱藏 (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | 對好友隱身 – 在以下功能執行時隱藏: `playtime` = 遊戲時長 / `achievements` = 成就 / `cards` = 掛卡 (3.2.9) |
+| `inv_paused` | 開 | 對好友隱身 – 暫停期間也保持隱藏 (3.2.9) |
+| `inv_own` | 關 | 對好友隱身 – 我自己玩遊戲時顯示我 (3.2.9) |
+| `inv_delay` | 60 | 對好友隱身 – 最後一個遊戲結束後恢復（秒） [0–3600] (3.2.9) |
+| `inv_respect` | 開 | 對好友隱身 – 如果我中途改過狀態，就不再變更 (3.2.9) |
+| `inv_strict` | 關 | 對好友隱身 – 隱藏後才啟動遊戲 (3.2.9) |
+| `inv_window` | 關 | 對好友隱身 – 僅在特定時段 (3.2.9) |
+| `inv_from` | 8 | 對好友隱身 – 從（點） [0–23] (3.2.9) |
+| `inv_to` | 18 | 對好友隱身 – 到（點） [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | 對好友隱身 – 電腦和手機上的通知: `trouble` = 僅在出錯時 / `all` = 每次 / `none` = 從不 (3.2.9) |
 | `after_action` | `none` | 電腦睡眠 – 全部完成後: `none` = 保持開機, `sleep` = 睡眠, `hibernate` = 休眠, `shutdown` = 關機 |
 | `after_parts` | `playtime, achievements, free, cards` | 電腦睡眠 – 以下功能必須完成 |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | 電腦睡眠 – 滑鼠鍵盤無人操作（分鐘，0 = 不檢查） [0–240] / 可取消的倒數（秒） [30–3600] / 「稍後」等待（分鐘） [5–480] |

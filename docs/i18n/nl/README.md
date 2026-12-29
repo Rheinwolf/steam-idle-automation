@@ -524,6 +524,7 @@ steam-idle serve playtime
 | 3.2.6 | Vergelijk je achievements met die van je Steam-vrienden | ✅ |
 | 3.2.7 | Ontbrekende ruilkaarten als één pakket kopen | ✅ |
 | 3.2.8 | Verbeteringen voor verkopen, vrienden, nieuws en verborgen games | ✅ |
+| 3.2.9 | Onzichtbaar voor vrienden | ✅ |
 
 ## Community
 

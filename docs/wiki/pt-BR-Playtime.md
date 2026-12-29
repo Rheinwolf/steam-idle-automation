@@ -189,6 +189,15 @@ O PC não dorme sozinho enquanto algo estiver rodando. Quando tudo terminar, ele
 - **Atencioso:** ele espera enquanto você joga, enquanto outro programa mantém o PC acordado (filme, download) e, se quiser, por certos horários. O que você mesmo parou não conta como terminado. “Parar tudo” no celular também cancela.
 - **Bom saber:** fechar a tampa ou suspender por conta própria sempre funciona. No Linux, desligar só funciona com GNOME e KDE, porque outros ambientes não perguntam antes aos programas abertos; o macOS não tem hibernação.
 
+## Invisível para os amigos (3.2.9)
+
+- Enquanto os jogos rodam, o Steam mostra você offline para os amigos. Depois, seu status anterior volta. O perfil não muda: as horas e os jogos recentes continuam visíveis lá, conforme suas configurações de privacidade.
+- **Oculto antes de o primeiro jogo começar:** primeiro muda o seu status, depois vêm os jogos. Após o último jogo, o status anterior volta, mesmo que o programa tenha travado ou sido fechado no meio.
+- **Desligado até você ligar:** *Configurações → Invisível para os amigos*. Você escolhe invisível ou offline, o status depois, para quais modos e entre quais horários. Um status que você mesmo mudar permanece.
+- “Como antes” só funciona se o Steam informar seu status ao programa. Se não, nada é escondido e o registro avisa. Um status fixo sempre funciona.
+- **Também no Android e no iPhone:** as páginas de tempo de jogo e conquistas mostram se você está oculto, e “Me mostrar agora” ou “Me esconder de novo” muda isso nesta sessão. Todas as configurações também estão no celular.
+- Caso contrário, o primeiro jogo espera no máximo 12 segundos e começa mesmo que o Steam não colabore. (*Só iniciar jogos quando eu estiver escondido*)
+
 ## Quanto o idle custa em eletricidade (3.0.9)
 
 - **Um valor simples em vez de um palpite:** a página de estatísticas no PC e a de tempo de jogo no celular mostram quanto o idle custa hoje, em 7 dias, neste mês, neste ano e no total. As horas já registradas também contam. Muitos jogos ao mesmo tempo continuam sendo um só PC, então a energia dele é contada uma vez só.

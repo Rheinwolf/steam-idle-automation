@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Novità – Invisibile agli amici
+- Mentre i giochi girano, Steam ti mostra offline agli amici. Poi torna il tuo stato precedente. Il profilo non cambia: le ore e i giochi recenti restano visibili lì, secondo le tue impostazioni di privacy.
+- **Nascosto prima che parta il primo gioco:** prima cambia il tuo stato, poi partono i giochi. Dopo l'ultimo gioco torna il tuo stato di prima, anche se nel frattempo il programma si è bloccato o è stato chiuso.
+- **Disattivato finché non lo attivi:** *Impostazioni → Invisibile agli amici*. Scegli invisibile o offline, lo stato successivo, per quali modalità e tra quali ore. Uno stato cambiato da te resta com'è.
+- «Come prima» funziona solo se Steam comunica il tuo stato al programma. Altrimenti non viene nascosto nulla e il registro lo dice. Uno stato fisso funziona sempre.
+- **Anche su Android e iPhone:** le pagine del tempo di gioco e degli achievement mostrano se sei nascosto, e «Mostrami ora» o «Nascondimi di nuovo» lo cambia per questa sessione. Tutte le impostazioni ci sono anche sul telefono.
+
 ## [3.2.7] – 2026-12-29
 
 ### Novità – Comprare le carte mancanti in un unico pacchetto

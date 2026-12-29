@@ -50,6 +50,7 @@ class FakeEngine(ee.ExtrasMixin):
         self.settings, self.t, self.runners, self.free = settings, Translator("en"), {}, FakeFree()
         self.slot_pool, self.power = SteamSlotPool(32), mock.Mock()
         self.jobs, self.lines, self.events, self.notes, self.pause = [], [], [], [], False
+        self.invisible = mock.Mock(wait=mock.Mock(return_value=True))                 # friends see nothing or do not matter
         self._extras_init()
 
     log = _show = lambda self, text: self.lines.append(text)

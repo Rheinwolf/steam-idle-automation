@@ -256,6 +256,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.news.stop()
             self.phone_login.stop()
             self.power.rest()
+            self.invisible.tick(now, leaving=True)        # the games are ending: the old status comes back while Steam still runs
             self._reap()
             self._reap_cards()
             self._accounts_tick()
@@ -521,6 +522,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.options_changed()
         if any(k.startswith(("awake_", "after_")) for k in keys):
             self.power.options_changed()
+        if any(k.startswith("inv_") for k in keys):
+            self.invisible.options_changed()
         if any(k.startswith("gw_") for k in keys):
             self.giveaways.options_changed()
         if "steam_id" in keys or any(k.startswith("cal_") for k in keys):
@@ -917,6 +920,7 @@ class Live(QObject):
     event_note = Signal(str, str)     # title, text for the tray bubble
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
+    invisible = Signal(object)        # friend_status.View: hidden from the friends or not
     power = Signal(object)            # pc_power.View: awake, waiting or counting down
     setting = Signal(object)          # a phone changes settings: {key: value}, with its Save button?, threading.Event for "done"
     boom = Signal(object)             # self-destruct mode: its new phase
@@ -941,7 +945,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
+                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "invisible": self.invisible, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.9] – 2026-12-29
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_friend_status.py`)
+
 ## [3.2.8] – 2026-12-29
 
 ### Naprawiono – Sprzedaż nie jest już przerywana

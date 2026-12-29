@@ -953,6 +953,7 @@ class Scheduler:
         self.allow_achievements = allow_achievements
         self.on_job_done = on_job_done
         self.watch_mode = bool(watch_mode)
+        self.hold: Callable[[], bool] = lambda: False     # v3.2.9: True = no game may start yet (friend_status.py)
         self.playtime_seed: Optional[int] = None  # random order seed for the Playtime queue
         self._seen_appids: set[int] = {g.appid for g in games}
         self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
@@ -1992,7 +1993,7 @@ class Scheduler:
         return min(limit, self._playtime_places(share)) if share is not None and self.mode == MODE_IDLE else limit
 
     def _fill(self) -> None:
-        if self._paused.is_set():
+        if self._paused.is_set() or self.pending and self.hold():
             return
         with self._lock:
             if self._anew:

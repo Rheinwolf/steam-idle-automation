@@ -505,6 +505,34 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(done.games.filter(\.waits).count, 0)
     }
 
+    /// v3.2.9: hidden from the Steam friends while something idles.
+    func testHiddenFromTheFriends() async throws {
+        func say(_ j: JSON) -> String { Invisible(j).text }
+        XCTAssertEqual(say(["on": true, "phase": "idle"]), t("iv_st_idle"))
+        XCTAssertEqual(say(["on": true, "phase": "idle", "skip": true]), t("iv_st_skip"))
+        XCTAssertEqual(say(["on": true, "phase": "hiding", "status": "invisible"]), t("iv_st_busy"))
+        XCTAssertEqual(say(["on": true, "phase": "hidden", "status": "offline", "sure": true]), t("iv_st_hidden", t("iv_s_offline")))
+        XCTAssertEqual(say(["on": true, "phase": "hidden", "status": "invisible"]), t("iv_st_hidden", t("iv_s_invisible")) + " " + t("iv_unsure"))
+        XCTAssertEqual(say(["on": true, "phase": "back", "status": "invisible", "left": 42]), t("iv_st_hidden", t("iv_s_invisible")) + " " + t("iv_st_back", "42"))
+        XCTAssertEqual(say(["on": true, "phase": "failed", "why": "something new"]), t("iv_why_open"))
+        XCTAssertEqual(say(["on": true, "phase": "failed", "why": "stuck", "status": "trade"]), t("iv_why_stuck", t("iv_s_online")))
+        XCTAssertNil(Details(["invisible": ["on": false, "phase": "idle"] as JSON]).invisible)
+        XCTAssertNil(Details([:]).invisible) // a PC before v3.2.9
+        let api = API(pc: Demo.pc())
+        let first = try await api.details()
+        XCTAssertEqual(first.invisible?.hidden, true)
+        try await api.action("inv_show")
+        let second = try await api.details()
+        XCTAssertEqual(second.invisible?.hidden, false); XCTAssertEqual(second.invisible?.skip, true)
+        try await api.action("inv_hide")
+        let third = try await api.details()
+        XCTAssertEqual(third.invisible?.hidden, true)
+        try await api.action("inv_show")
+        try await api.action("stop_all")
+        let last = try await api.details()
+        XCTAssertEqual(last.invisible?.skip, false)
+    }
+
     func testDemoObeysAndAsksBeforeUnlocking() async throws {
         let api = API(pc: Demo.pc())
         do { try await api.action("achievements_start"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }

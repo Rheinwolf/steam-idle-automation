@@ -534,6 +534,7 @@ steam-idle serve playtime
 | 3.2.6 | Compare your achievements with your Steam friends | ✅ |
 | 3.2.7 | Buy missing trading cards as one parcel | ✅ |
 | 3.2.8 | Fixes for selling, friends, news and hidden games | ✅ |
+| 3.2.9 | Invisible to friends | ✅ |
 
 ## For developers
 

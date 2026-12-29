@@ -1239,6 +1239,24 @@ sp_hold	Pausieren
 sp_go_on	Weiter
 sp_every	eins alle %1$s s
 sp_title	Tempo
+iv_title	Für Freunde unsichtbar
+iv_show	Jetzt zeigen
+iv_hide	Wieder verbergen
+iv_unsure	(Steam bestätigt es nicht.)
+iv_st_idle	Bereit: Dein Status wechselt, sobald etwas idlet.
+iv_st_busy	Dein Status wird gerade geändert …
+iv_st_hidden	Vor deinen Freunden verborgen. Steam-Status: %1$s.
+iv_st_back	Der alte kommt in %1$s s zurück.
+iv_st_skip	Du wirst gezeigt, bis dieser Lauf vorbei ist. Beim nächsten wirst du wieder verborgen.
+iv_why_unknown	Steam verrät deinen jetzigen Status nicht, also wurde nichts verborgen: Niemand könnte ihn zurückholen. Wähle für danach einen festen Status.
+iv_why_refused	Steam hat den Status nicht übernommen. Deine Freunde sehen die Spiele vielleicht.
+iv_why_open	Steam war nicht erreichbar, um deinen Status zu ändern. Deine Freunde sehen die Spiele vielleicht.
+iv_why_stuck	Dein Steam-Status ließ sich nicht zurückstellen. Wähle in der Freundesliste bitte selbst %1$s.
+iv_s_invisible	Unsichtbar
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Abwesend
+iv_s_busy	Beschäftigt
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

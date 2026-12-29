@@ -189,6 +189,15 @@ Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, moż
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.
 - **Warto wiedzieć:** zamknięcie pokrywy lub ręczne uśpienie działa zawsze. W Linuksie wyłączanie działa tylko w GNOME i KDE, bo inne pulpity nie pytają najpierw otwartych programów; macOS nie ma hibernacji.
 
+## Niewidoczny dla znajomych (3.2.9)
+
+- Gdy gry nabijają czas, Steam pokazuje cię znajomym jako offline. Potem wraca twój poprzedni status. Profil się nie zmienia: godziny i ostatnio uruchamiane gry są tam nadal widoczne, zgodnie z ustawieniami prywatności.
+- **Ukrycie jeszcze przed startem pierwszej gry:** najpierw zmienia się twój status, potem ruszają gry. Po ostatniej grze wraca poprzedni status, nawet jeśli program w międzyczasie się zawiesił lub został zamknięty.
+- **Wyłączone, dopóki tego nie włączysz:** *Ustawienia → Niewidoczny dla znajomych*. Wybierasz niewidoczny lub offline, status po zakończeniu, dla których trybów i w jakich godzinach. Status zmieniony przez ciebie pozostaje.
+- „Jak wcześniej” działa tylko, gdy Steam poda programowi twój status. Jeśli nie, nic nie zostanie ukryte, a dziennik o tym powie. Stały status działa zawsze.
+- **Także na Androidzie i iPhonie:** strony czasu gry i osiągnięć pokazują, czy jesteś ukryty, a „Pokaż mnie teraz” lub „Ukryj mnie znowu” zmienia to na czas tej sesji. Wszystkie ustawienia są też w telefonie.
+- W przeciwnym razie pierwsza gra czeka najwyżej 12 sekund i rusza nawet, gdy Steam nie współpracuje. (*Uruchamiaj gry dopiero, gdy jestem ukryty*)
+
 ## Ile prądu kosztuje idlowanie (3.0.9)
 
 - **Zwykła kwota zamiast przeczucia:** strona statystyk na PC i strona czasu gry na telefonie pokazują, ile idlowanie kosztuje dziś, w 7 dni, w tym miesiącu, w tym roku i łącznie. Liczą się też godziny już zapisane. Wiele gier naraz to nadal jeden PC, więc jego prąd liczony jest tylko raz.

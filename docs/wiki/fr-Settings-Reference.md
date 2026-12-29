@@ -175,6 +175,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `awake_parts` | `playtime, achievements, free, cards` | Veille du PC – Rester éveillé pour: `playtime` = Temps de jeu, `achievements` = Succès, `free` = Paquets gratuits, `cards` = Farm de cartes |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | désactivé / activé / désactivé / désactivé | Veille du PC – Laisser aussi l'écran allumé / Aussi pendant une simple attente (votre jeu, horaire, Internet, Steam) / Aussi en attendant seulement de nouveaux jeux / Aussi sur batterie |
 | `awake_battery_min` | 30 | Veille du PC – Sur batterie, seulement jusqu'à (%) [5–100] |
+| `inv_on` | désactivé | Invisible pour les amis – Me cacher des amis pendant que les jeux tournent (3.2.9) |
+| `inv_status` | `invisible` | Invisible pour les amis – Statut pendant ce temps: `invisible` = Invisible, le chat reste actif (recommandé) / `offline` = Hors ligne, sans chat (3.2.9) |
+| `inv_after` | `before` | Invisible pour les amis – Statut ensuite: `before` = Comme avant (recommandé) / `online` = En ligne / `away` = Absent / `busy` = Occupé / `nothing` = Rester caché (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Invisible pour les amis – Me cacher pendant: `playtime` = Temps de jeu / `achievements` = Succès / `cards` = Farm de cartes (3.2.9) |
+| `inv_paused` | activé | Invisible pour les amis – Rester caché pendant les pauses (3.2.9) |
+| `inv_own` | désactivé | Invisible pour les amis – Me montrer quand je joue moi-même (3.2.9) |
+| `inv_delay` | 60 | Invisible pour les amis – Retour après le dernier jeu (secondes) [0–3600] (3.2.9) |
+| `inv_respect` | activé | Invisible pour les amis – Ne pas toucher à mon statut si je l'ai changé entre-temps (3.2.9) |
+| `inv_strict` | désactivé | Invisible pour les amis – Ne lancer les jeux qu'une fois caché (3.2.9) |
+| `inv_window` | désactivé | Invisible pour les amis – Seulement à certaines heures (3.2.9) |
+| `inv_from` | 8 | Invisible pour les amis – De (heure) [0–23] (3.2.9) |
+| `inv_to` | 18 | Invisible pour les amis – À (heure) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Invisible pour les amis – Message sur PC et téléphone: `trouble` = Seulement en cas de problème / `all` = À chaque fois / `none` = Jamais (3.2.9) |
 | `after_action` | `none` | Veille du PC – Quand tout est fini: `none` = Rester allumé, `sleep` = Veille, `hibernate` = Veille prolongée, `shutdown` = Arrêter |
 | `after_parts` | `playtime, achievements, free, cards` | Veille du PC – Doivent être terminés |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Veille du PC – Personne à la souris ni au clavier depuis (minutes, 0 = ignorer) [0–240] / Compte à rebours pour annuler (secondes) [30–3600] / « Plus tard » attend (minutes) [5–480] |

@@ -214,6 +214,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.
 - Steam'de fiyatları kontrol edin ve oradaki düğmeye basın. Steam satın alma emirleri oluşturur ve Steam Cüzdanınızda yeterli bakiye gerekir. Aldığınız kartlar bir hafta satılamaz veya takas edilemez. Hâlâ açık satın alma emirleri burada sayılmaz.
 
+## Arkadaşlara görünmez (3.2.9)
+
+- **Android ve iPhone'da da:** oynama süresi ve başarım sayfaları gizli olup olmadığını gösterir; “Beni şimdi göster” veya “Beni yeniden gizle” bunu bu oturum için değiştirir. Tüm ayarlar telefonda da var.
+- Oyunlar çalışırken Steam sizi arkadaşlarınıza çevrimdışı gösterir. Sonra eski durumunuz geri gelir. Profiliniz değişmez: saatler ve son oynanan oyunlar, gizlilik ayarlarınızın izin verdiği kadar orada görünür kalır.
+
 ## Tüm envanteri kendi hızında sat (3.2.5)
 
 - **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.

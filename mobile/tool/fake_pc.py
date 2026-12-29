@@ -112,6 +112,7 @@ class FakeBridge:
         self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
         self.freed, self.hushed = set(), set()          # v3.2.0
+        self.shown = False                              # v3.2.9
         self.silent, self.mended, self.repairs = set(), set(), True     # tripwire
         self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
@@ -253,6 +254,8 @@ class FakeBridge:
                       "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
                                 "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
                       "closest": worth[:5], "worst": worth[-5:]},
+            "invisible": {"on": True, "phase": "idle" if self.shown else "hidden", "status": "" if self.shown else "invisible", "before": "" if self.shown else "online",
+                          "sure": not self.shown, "why": "", "skip": self.shown, "since": 0 if self.shown else now - 5400, "left": 0},
             "cost": {"currency": "EUR", "main": "month", "typical": False, "since": now - 40 * 86400, "watts": 85.0, "price": 0.373, "extra_watts": 5.0,
                      "around": 15.42, "per_thousand": 0.9127,
                      "periods": {key: {"cost": kwh * 0.373, "kwh": kwh, "seconds": kwh * 42353, "game_seconds": kwh * 1_300_000}
@@ -496,6 +499,8 @@ class FakeBridge:
             pass                                                  # the tests beside this one still need it
         elif action == "ladder_ask":
             self.asked = time.time()
+        elif action in ("inv_show", "inv_hide"):
+            self.shown = action == "inv_show"
         elif action == "perfect_look":
             pass
         elif action == "perfect_again":

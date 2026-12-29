@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.9] – 2026-12-29
+
+### Neu – Für Freunde unsichtbar
+- Während Spiele idlen, zeigt Steam dich deinen Freunden als offline an. Danach kommt dein alter Status zurück. An deinem Profil ändert das nichts: Stunden und zuletzt gespielte Spiele bleiben dort sichtbar, so wie deine Privatsphäre-Einstellungen es erlauben.
+- **Verborgen, bevor das erste Spiel startet:** Erst wechselt dein Status, dann kommen die Spiele. Nach dem letzten Spiel kommt dein alter Status zurück, auch wenn das Programm zwischendurch abgestürzt ist oder beendet wurde.
+- **Aus, bis du es einschaltest:** *Einstellungen → Für Freunde unsichtbar*. Du wählst unsichtbar oder offline, den Status danach, für welche Modi und zwischen welchen Uhrzeiten. Änderst du deinen Status selbst, bleibt er so.
+- „Wie vorher“ klappt nur, wenn Steam dem Programm deinen Status verrät. Tut es das nicht, wird nichts verborgen und das Protokoll sagt es dir. Ein fester Status geht immer.
+- **Auch auf Android und iPhone:** Die Seiten für Spielzeit und Achievements zeigen, ob du verborgen bist, und „Jetzt zeigen“ oder „Wieder verbergen“ ändert es für diesen Lauf. Alle Einstellungen gibt es auch am Handy.
+
 ## [3.2.7] – 2026-12-29
 
 ### Neu – Fehlende Sammelkarten als Paket kaufen

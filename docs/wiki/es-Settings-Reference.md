@@ -175,6 +175,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `awake_parts` | `playtime, achievements, free, cards` | Reposo del PC – Mantener activo para: `playtime` = Tiempo de juego, `achievements` = Logros, `free` = Paquetes gratuitos, `cards` = Farmeo de cromos |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | no / sí / no / no | Reposo del PC – Mantener también la pantalla encendida / También mientras algo solo espera (tu juego, horario, internet, Steam) / También mientras solo espera juegos nuevos / También con batería |
 | `awake_battery_min` | 30 | Reposo del PC – Con batería, solo hasta (%) [5–100] |
+| `inv_on` | no | Invisible para los amigos – Ocultarme de los amigos mientras los juegos corren (3.2.9) |
+| `inv_status` | `invisible` | Invisible para los amigos – Estado mientras tanto: `invisible` = Invisible, el chat sigue activo (recomendado) / `offline` = Desconectado, sin chat (3.2.9) |
+| `inv_after` | `before` | Invisible para los amigos – Estado después: `before` = Como antes (recomendado) / `online` = En línea / `away` = Ausente / `busy` = Ocupado / `nothing` = Seguir oculto (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Invisible para los amigos – Ocultarme durante: `playtime` = Tiempo de juego / `achievements` = Logros / `cards` = Farmeo de cromos (3.2.9) |
+| `inv_paused` | sí | Invisible para los amigos – Seguir oculto durante las pausas (3.2.9) |
+| `inv_own` | no | Invisible para los amigos – Mostrarme cuando juego yo mismo (3.2.9) |
+| `inv_delay` | 60 | Invisible para los amigos – Volver tras el último juego (segundos) [0–3600] (3.2.9) |
+| `inv_respect` | sí | Invisible para los amigos – No tocar mi estado si lo cambié entretanto (3.2.9) |
+| `inv_strict` | no | Invisible para los amigos – Iniciar juegos solo cuando esté oculto (3.2.9) |
+| `inv_window` | no | Invisible para los amigos – Solo a ciertas horas (3.2.9) |
+| `inv_from` | 8 | Invisible para los amigos – Desde (hora) [0–23] (3.2.9) |
+| `inv_to` | 18 | Invisible para los amigos – Hasta (hora) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Invisible para los amigos – Aviso en PC y móvil: `trouble` = Solo si algo falla / `all` = Cada vez / `none` = Nunca (3.2.9) |
 | `after_action` | `none` | Reposo del PC – Cuando todo termine: `none` = Seguir encendido, `sleep` = Suspender, `hibernate` = Hibernar, `shutdown` = Apagar |
 | `after_parts` | `playtime, achievements, free, cards` | Reposo del PC – Esto debe haber terminado |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Reposo del PC – Nadie al ratón ni al teclado desde hace (minutos, 0 = ignorar) [0–240] / Cuenta atrás para cancelar (segundos) [30–3600] / «Más tarde» espera (minutos) [5–480] |

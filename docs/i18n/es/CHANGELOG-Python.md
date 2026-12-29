@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.9] – 2026-12-29
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_friend_status.py`)
+
 ## [3.2.8] – 2026-12-29
 
 ### Corregido – Una venta ya no se corta

@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -555,6 +555,26 @@ GROUPS: tuple[Group, ...] = (
             switch("net_phone", "ev_phone", needs=on("net_watch")),
         )),
     ), hint="net_hint"),
+    Group("invisible", "inv_title", "HIDE", (
+        Section(items=(
+            switch("inv_on", hint="inv_about"),   # the most important thing to know, so it stands at the switch
+            choice("inv_status", _pairs("inv_status_", friend_status.STATUSES), needs=on("inv_on")),
+            choice("inv_after", _pairs("inv_after_", friend_status.AFTER), hint="inv_after_hint", needs=on("inv_on")),
+            Part("invisible", ("inv_show", "inv_hide")),
+        )),
+        Section(advanced=True, items=(
+            Field("inv_parts", MULTI, choices=_pairs("schedule_mode_", friend_status.PARTS), needs=on("inv_on")),
+            switch("inv_paused", needs=on("inv_on")),
+            switch("inv_own", hint="inv_own_hint", needs=on("inv_on")),
+            number("inv_delay", *friend_status.LIMITS["inv_delay"][1:], 10, needs=on("inv_on")),
+            switch("inv_respect", needs=on("inv_on")),
+            switch("inv_strict", hint="inv_strict_hint", needs=on("inv_on")),
+            switch("inv_window", "after_window", needs=on("inv_on")),
+            number("inv_from", *friend_status.LIMITS["inv_from"][1:], label="after_from", needs=lambda s: s.inv_on and s.inv_window),
+            number("inv_to", *friend_status.LIMITS["inv_to"][1:], label="after_to", needs=lambda s: s.inv_on and s.inv_window),
+            choice("inv_tell", _pairs("inv_tell_", friend_status.TELL), needs=on("inv_on")),
+        )),
+    )),
     Group("power", "pw_title", "QUIET_HOURS", (
         Section(items=(
             switch("awake_on"),
@@ -1778,7 +1798,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("achievements", "rank", "friends", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
+    ("nav_idle", ("achievements", "rank", "friends", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "news", "tripwire", "net", "power", "cost", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),

@@ -48,6 +48,7 @@ CAPABILITIES = (
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
     "action:ladder_ask",
+    "action:inv_show", "action:inv_hide",
     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",

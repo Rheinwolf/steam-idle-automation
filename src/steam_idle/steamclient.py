@@ -46,10 +46,12 @@ CLIENT_SLOTS = {
     "BReleaseSteamPipe": 1,
     "ConnectToGlobalUser": 2,
     "ReleaseUser": 4,
+    "GetISteamFriends": 8,
     "GetISteamUserStats": 13,
     # 14 GetISteamGameServerStats
     "GetISteamApps": 15,
 }
+FRIENDS_VERSIONS = (b"SteamFriends017", b"SteamFriends015")
 APPS_VERSION = b"STEAMAPPS_INTERFACE_VERSION008"
 APPS_SLOTS = {"BIsSubscribedApp": 6, "BIsDlcInstalled": 7}
 
@@ -238,6 +240,17 @@ class SteamClientSession(Steamworks):
             if ptr:
                 return bool(_vtable_fn(ptr, 1, c_bool)(ptr))  # 0 GetHSteamUser, 1 BLoggedOn
         raise SteamworksError("Steam refused every known ISteamUser version.")
+
+    def persona_state(self) -> int:
+        """v3.2.9: how the friends see the signed-in person (``ISteamFriends::GetPersonaState``, an EPersonaState)."""
+        if not self.initialized or not self._client:
+            raise SteamworksError("not connected")
+        get = self._client_fn("GetISteamFriends", c_void_p, [c_int32, c_int32, c_char_p])
+        for version in FRIENDS_VERSIONS:
+            ptr = get(self._client, self._user, self._pipe, version)
+            if ptr:
+                return int(_vtable_fn(ptr, 2, c_int32)(ptr))  # 0 GetPersonaName, 1 SetPersonaName, 2 GetPersonaState
+        raise SteamworksError("Steam refused every known ISteamFriends version.")
 
     # -- other apps --------------------------------------------------------
     def _apps(self) -> Optional[int]:

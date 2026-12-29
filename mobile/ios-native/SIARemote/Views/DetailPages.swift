@@ -167,12 +167,32 @@ private struct PlaytimePage: View {
                 .onAppear { slots = pt.slots }
             }
             if let s = model.details?.schedule, let m = s.modes["playtime"] { ScheduleCard(mode: m) }
+            if let v = model.details?.invisible { InvisibleCard(state: v) }
             if let cost = model.details?.cost { CostCard(cost: cost) }
             if !st.active.isEmpty {
                 DetailCard(title: t("active_title"), trailing: "\(st.active.count)") {}
                 GameRows(games: st.active.filter { $0.mode != "achievements" }, toggle: true)
             }
         }
+    }
+}
+
+/// What the Steam friends see right now, and one button to change it.
+private struct InvisibleCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    var state: Invisible
+    var body: some View {
+        DetailCard(title: t("iv_title")) {
+            Text(state.text).font(.footnote).foregroundStyle(state.failed ? Sia.warn : Color.soft).fixedSize(horizontal: false, vertical: true)
+            if state.skip {
+                if model.can("inv_hide") { button("iv_hide", "eye.slash", show: false) }
+            } else if state.hidden, model.can("inv_show") { button("iv_show", "eye", show: true) }
+        }
+    }
+
+    private func button(_ key: String, _ icon: String, show: Bool) -> some View {
+        Button { Task { await model.setInvisible(show: show) } } label: { Label(t(key), systemImage: icon).frame(maxWidth: .infinity) }.siaButton(d, tint: d.accent)
     }
 }
 
@@ -266,6 +286,7 @@ private struct AchievementsPage: View {
                 .buttonStyle(.plain)
             }
             if let s = model.details?.schedule, let m = s.modes["achievements"] { ScheduleCard(mode: m) }
+            if let v = model.details?.invisible { InvisibleCard(state: v) }
             GameRows(games: st.active.filter { $0.mode == "achievements" })
         }
     }

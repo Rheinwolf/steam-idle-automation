@@ -189,6 +189,15 @@ Der PC schläft nicht von allein ein, solange etwas läuft. Ist alles fertig, ge
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
+## Für Freunde unsichtbar (3.2.9)
+
+- Während Spiele idlen, zeigt Steam dich deinen Freunden als offline an. Danach kommt dein alter Status zurück. An deinem Profil ändert das nichts: Stunden und zuletzt gespielte Spiele bleiben dort sichtbar, so wie deine Privatsphäre-Einstellungen es erlauben.
+- **Verborgen, bevor das erste Spiel startet:** Erst wechselt dein Status, dann kommen die Spiele. Nach dem letzten Spiel kommt dein alter Status zurück, auch wenn das Programm zwischendurch abgestürzt ist oder beendet wurde.
+- **Aus, bis du es einschaltest:** *Einstellungen → Für Freunde unsichtbar*. Du wählst unsichtbar oder offline, den Status danach, für welche Modi und zwischen welchen Uhrzeiten. Änderst du deinen Status selbst, bleibt er so.
+- „Wie vorher“ klappt nur, wenn Steam dem Programm deinen Status verrät. Tut es das nicht, wird nichts verborgen und das Protokoll sagt es dir. Ein fester Status geht immer.
+- **Auch auf Android und iPhone:** Die Seiten für Spielzeit und Achievements zeigen, ob du verborgen bist, und „Jetzt zeigen“ oder „Wieder verbergen“ ändert es für diesen Lauf. Alle Einstellungen gibt es auch am Handy.
+- Sonst wartet das erste Spiel höchstens 12 Sekunden und startet auch dann, wenn Steam nicht mitspielt. (*Spiele erst starten, wenn ich verborgen bin*)
+
 ## Was das Idlen an Strom kostet (3.0.9)
 
 - **Ein schlichter Betrag statt Bauchgefühl:** Die Statistik-Seite am PC und die Seite *Spielzeit* am Handy zeigen, was das Idlen heute, in 7 Tagen, diesen Monat, dieses Jahr und insgesamt kostet. Schon erfasste Stunden zählen mit. Viele Spiele gleichzeitig sind trotzdem nur ein PC, sein Strom wird also nur einmal gezählt.

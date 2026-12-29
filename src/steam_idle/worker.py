@@ -132,6 +132,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
     parser.add_argument("--probe", action="store_true",
                         help="only ask whether Steam is running and logged in, then exit (starts no game)")
+    parser.add_argument("--persona", action="store_true",
+                        help="like --probe, and also print the friends status of the signed-in person")
     parser.add_argument("--debug", action="store_true", help="emit verbose DEBUG lines for full trace logging")
     args = parser.parse_args(argv)
     if args.appid <= 0:
@@ -388,6 +390,11 @@ def probe(args: argparse.Namespace) -> int:
             return EXIT_INIT
         try:
             online = bool(os.environ.get("SteamAppId")) or steam.logged_on()
+            if online and args.persona:
+                try:
+                    status(0, "persona", str(steam.persona_state()))
+                except SteamworksError as exc:      # Steam is there, it only does not tell
+                    say(0, f"persona: {exc}")
         finally:
             steam.shutdown()
         if not online:
@@ -720,7 +727,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     _configure_utf8_stdio()
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parse_args(argv)
-    if args.probe:
+    if args.probe or args.persona:
         return probe(args)
     if os.environ.get("SteamAppId") != str(args.appid):
         return relaunch_with_environment(argv, args.appid)

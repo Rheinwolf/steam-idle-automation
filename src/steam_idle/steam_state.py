@@ -7,6 +7,7 @@ restarting or updating itself.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -45,6 +46,20 @@ def classify(code: int, output: str) -> str:
 
 
 def _run(library: Path, timeout: float, appid: str = "") -> str:
+    return _ask(library, timeout, appid)[0]
+
+
+def persona(steam_path: str = "", timeout: float = 15.0) -> tuple[Optional[int], str]:
+    """v3.2.9: how friends see the signed-in person (EPersonaState, None = Steam does not tell) and the state of Steam."""
+    library = find_steamclient(steam_path)
+    if library is None:
+        return None, NO_LIBRARY
+    state, output = _ask(library, timeout, "", "--persona")
+    found = re.search(r"STATUS persona (\d+)", output) if state == OK else None
+    return (int(found[1]) if found else None), state
+
+
+def _ask(library: Path, timeout: float, appid: str = "", question: str = "--probe") -> tuple[str, str]:
     from .worker_launch import worker_prefix
     env = {k: v for k, v in os.environ.items() if k not in ("SteamAppId", "SteamGameId", "SteamOverlayGameId")}
     if appid:
@@ -53,12 +68,13 @@ def _run(library: Path, timeout: float, appid: str = "") -> str:
         env["PYTHONPATH"] = str(Path(__file__).resolve().parent.parent) + os.pathsep + env.get("PYTHONPATH", "")
     env["PYTHONIOENCODING"] = "utf-8"
     try:
-        res = subprocess.run([*worker_prefix(), "--appid", "480", "--probe", "--dll", str(library)], env=env,
+        res = subprocess.run([*worker_prefix(), "--appid", "480", question, "--dll", str(library)], env=env,
                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except (OSError, subprocess.TimeoutExpired):
-        return UNKNOWN
-    return classify(res.returncode, res.stdout.decode("utf-8", "replace"))
+        return UNKNOWN, ""
+    output = res.stdout.decode("utf-8", "replace")
+    return classify(res.returncode, output), output
 
 
 def second_opinion(steam_path: str = "", timeout: float = 30.0, library: Optional[Path] = None) -> str:

@@ -65,7 +65,7 @@ final class Demo: @unchecked Sendable {
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "buy",
-                                     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
+                                     "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
         case "status": return status()
@@ -295,7 +295,7 @@ final class Demo: @unchecked Sendable {
                           "animate": true, "humor": true,
                           "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
-                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "perfect": perfect(), "cost": cost()]
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "perfect": perfect(), "invisible": invisible(), "cost": cost()]
     }
 
     // MARK: missing trading cards: invented sets, and no page of Steam's opens
@@ -579,6 +579,17 @@ final class Demo: @unchecked Sendable {
         return items
     }
 
+    private var shown = false           // on request, until the run is over
+
+    /// Hidden from the friends as long as something idles.
+    private func invisible() -> JSON {
+        let runs = playtimeOn || achievementsOn
+        if !runs { shown = false }
+        let hidden = runs && !shown
+        return ["on": true, "phase": hidden ? "hidden" : "idle", "status": hidden ? "invisible" : "", "before": hidden ? "online" : "", "sure": hidden,
+                "why": "", "skip": shown, "since": hidden ? Int(Date().timeIntervalSince1970) - 5400 : 0, "left": 0]
+    }
+
     /// 60 W for 14 hours a day since 40 days.
     private func cost() -> JSON {
         let perDay = 0.06 * 14, days: [(String, Double)] = [("today", 0.5), ("week", 6.5), ("month", 20), ("year", 40), ("all", 40)]
@@ -763,6 +774,7 @@ final class Demo: @unchecked Sendable {
             lostFree.formUnion(lost.map { rows[$0.row].appid }.filter { body["appid"] == nil || $0 == J.i(body["appid"]) })
         case "perfect_mute":
             if J.b(body["value"]) { lostMuted.insert(J.i(body["appid"])) } else { lostMuted.remove(J.i(body["appid"])) }
+        case "inv_show", "inv_hide": shown = name == "inv_show"
         case "friends_load": friendsAt = Date()
         case "friends_stop": friendsAt = nil
         case "friend_ach_load": friendAchAt = Date()

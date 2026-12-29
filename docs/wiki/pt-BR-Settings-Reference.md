@@ -175,6 +175,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `awake_parts` | `playtime, achievements, free, cards` | Suspensão do PC – Manter acordado para: `playtime` = Tempo de jogo, `achievements` = Conquistas, `free` = Pacotes grátis, `cards` = Farm de cartas |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | não / sim / não / não | Suspensão do PC – Manter a tela ligada também / Também enquanto algo só espera (seu jogo, horário, internet, Steam) / Também enquanto só espera novos jogos / Também na bateria |
 | `awake_battery_min` | 30 | Suspensão do PC – Na bateria, só até (%) [5–100] |
+| `inv_on` | não | Invisível para os amigos – Me esconder dos amigos enquanto os jogos rodam (3.2.9) |
+| `inv_status` | `invisible` | Invisível para os amigos – Status enquanto isso: `invisible` = Invisível, o chat continua (recomendado) / `offline` = Offline, sem chat (3.2.9) |
+| `inv_after` | `before` | Invisível para os amigos – Status depois: `before` = Como antes (recomendado) / `online` = Online / `away` = Ausente / `busy` = Ocupado / `nothing` = Continuar escondido (3.2.9) |
+| `inv_parts` | `playtime, achievements, cards` | Invisível para os amigos – Me esconder durante: `playtime` = Tempo de jogo / `achievements` = Conquistas / `cards` = Farm de cartas (3.2.9) |
+| `inv_paused` | sim | Invisível para os amigos – Continuar escondido nas pausas (3.2.9) |
+| `inv_own` | não | Invisível para os amigos – Me mostrar quando eu mesmo jogo (3.2.9) |
+| `inv_delay` | 60 | Invisível para os amigos – Voltar após o último jogo (segundos) [0–3600] (3.2.9) |
+| `inv_respect` | sim | Invisível para os amigos – Não mexer no meu status se eu o mudei nesse meio-tempo (3.2.9) |
+| `inv_strict` | não | Invisível para os amigos – Só iniciar jogos quando eu estiver escondido (3.2.9) |
+| `inv_window` | não | Invisível para os amigos – Só em certos horários (3.2.9) |
+| `inv_from` | 8 | Invisível para os amigos – Das (hora) [0–23] (3.2.9) |
+| `inv_to` | 18 | Invisível para os amigos – Até (hora) [0–23] (3.2.9) |
+| `inv_tell` | `trouble` | Invisível para os amigos – Aviso no PC e no celular: `trouble` = Só se algo der errado / `all` = Toda vez / `none` = Nunca (3.2.9) |
 | `after_action` | `none` | Suspensão do PC – Quando tudo terminar: `none` = Continuar ligado, `sleep` = Suspender, `hibernate` = Hibernar, `shutdown` = Desligar |
 | `after_parts` | `playtime, achievements, free, cards` | Suspensão do PC – Isto precisa ter terminado |
 | `after_idle_minutes` / `after_countdown` / `after_snooze` | 10 / 120 / 30 | Suspensão do PC – Ninguém no mouse e teclado há (minutos, 0 = ignorar) [0–240] / Contagem para cancelar (segundos) [30–3600] / "Mais tarde" espera (minutos) [5–480] |

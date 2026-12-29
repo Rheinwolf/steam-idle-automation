@@ -354,6 +354,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "cards": {/* 3.0.4: every open trading card in one sweep, see below */},
   "perfect": {/* 3.2.0: games that lost their 100 %, see below */},
+  "invisible": {/* 3.2.9: hidden from the Steam friends while games idle, see below */},
   "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 3.0.9: see below; null = switched off
            "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
            "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
@@ -391,6 +392,22 @@ remembers which goal it has shown.
 `perfect_look` answers at once and asks Steam on a thread of its own, so read the details again until `busy` is false. `perfect_again` hands one game
 (`appid`) or, without a number, every open one to the achievements mode, which really unlocks what is missing. It needs `"confirm": true`, so ask the
 person first. `perfect_mute` with `appid` and `value` stops the messages about one game.
+
+`invisible` (3.2.9): whether the Steam friends see the person as offline while games idle. Missing on an older PC.
+
+```jsonc
+{"on": true,                 // the function is switched on
+ "phase": "hidden",          // idle, hiding, hidden, back (the old status comes back in `left` seconds), showing, failed
+ "status": "invisible",      // the Steam status the program has asked for: invisible, offline, online, away, busy
+ "before": "online",         // the status from before the run, empty = unknown
+ "sure": true,               // Steam has confirmed `status`
+ "why": "",                  // with failed: unknown (Steam does not tell the old status, so nothing was hidden), refused, open (no contact), stuck (the old one did not come back)
+ "skip": false,              // the person wants to be seen until this run is over
+ "since": 1798014000, "left": 0}
+```
+
+`inv_show` puts the old status back until the run is over, `inv_hide` takes that back. Both answer at once; Steam needs a few seconds, so read the details
+again after that.
 
 `cards` (3.0.4, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
 
@@ -604,6 +621,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `perfect_look`, `perfect_again`, `perfect_mute` (3.2.0) | see `perfect` in the details | games that lost their 100 % |
+| `inv_show`, `inv_hide` (3.2.9) | – | show the person to the Steam friends until this run is over, or hide them again |
 | `tripwire_check` (2.8.6) | – | asks Steam right now |
 | `tripwire_auto` (2.8.6) | `"value": true` | the PC repairs by itself, or no longer |
 | `tripwire_ignore` (2.8.6) | `"appid": 440` | never check this game again |
