@@ -73,6 +73,7 @@ class QtHiddenTest(unittest.TestCase):
         return [g.name for g in d.table.model.rows()]
 
     def test_hide_and_undo(self):
+        self.spin(0.3)                                       # a small screen (Windows runner: 1024 px) shrinks the window first
         view = self.win.live.engine.snapshot("playtime").view
         bar = self.hd.hide_game(self.win, 10, "Alpha")
         self.spin(0.6)                                       # it slides in, and "Undo" is not cut off
