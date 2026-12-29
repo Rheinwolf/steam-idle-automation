@@ -219,6 +219,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Także na Androidzie i iPhonie:** strony czasu gry i osiągnięć pokazują, czy jesteś ukryty, a „Pokaż mnie teraz” lub „Ukryj mnie znowu” zmienia to na czas tej sesji. Wszystkie ustawienia są też w telefonie.
 - Gdy gry nabijają czas, Steam pokazuje cię znajomym jako offline. Potem wraca twój poprzedni status. Profil się nie zmienia: godziny i ostatnio uruchamiane gry są tam nadal widoczne, zgodnie z ustawieniami prywatności.
 
+## Zapłacone ceny (3.3.0)
+
+- **Także na Androidzie i iPhonie:** strona „Zapłacone ceny” w bibliotece pokazuje sumy, zakupy i terminy, z wyszukiwaniem i filtrami. Widzą ją tylko telefony administratora, dopóki nie wybierzesz inaczej na PC, a telefon niczego nie zapisuje.
+- To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane.
+
 ## Sprzedaż całego ekwipunku we własnym tempie (3.2.5)
 
 - **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.

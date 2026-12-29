@@ -1257,6 +1257,29 @@ iv_s_offline	オフライン
 iv_s_online	オンライン
 iv_s_away	退席中
 iv_s_busy	取り込み中
+pay_title	支払った価格
+pay_hint	Steam の自分の購入履歴を読み取り、1 時間あたりの価格を実際に支払った金額で計算します。ウェブログイン（sessionid と steamLoginSecure）が必要です。読み取るだけで、購入も返品もしません。一覧はこの PC に残ります。
+pay_never	購入履歴はまだ読み取られていません。
+pay_look	購入履歴を読み取る
+pay_looking	購入履歴を読み取り中 …
+pay_sum	支出 %1$s · 価格が分かるゲーム %2$s 本
+pay_refunded	返金 %1$s
+pay_per_hour	プレイ 1 時間あたり %1$s
+pay_unknown	ゲームに結び付かない名前 %1$s 件
+pay_err_login	Steam がウェブログインを認識しません。設定でもう一度ログインしてください（sessionid と steamLoginSecure）。
+pay_err_page	Steam のページが想定と異なります。これまでに読み取った購入は残ります。
+pay_err_net	Steam から応答がありません。後でもう一度試します。
+pay_err_other	ウェブログインは、このライブラリとは別の Steam アカウントのものです。
+pay_refundable	返金可能
+pay_state_until	%1$s まで返金可
+pay_state_back	返金済み
+pay_state_unknown	ゲームが見つからない
+pay_state_none	自分のゲームではない
+pay_state_extra	%1$s の追加コンテンツ
+pay_kind_gift	他の人へのギフト
+pay_kind_ingame	ゲーム内で購入
+pay_checked	最終確認: %1$s
+pay_phone	購入したものとその金額が、この PC からそれらのスマホへ暗号化された回線でのみ送られます。支払い情報は読み取らず、送信もしません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -299,6 +299,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `playtime_order` | `least_left` | volgorde |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leeg | doel prijs per uur |
+| `paid_on` | uit | Betaalde prijzen – Aankoopgeschiedenis vanzelf inlezen (3.3.0) |
+| `paid_days` | 1 | Betaalde prijzen – Opnieuw inlezen na dagen [1–30] (3.3.0) |
+| `paid_else` | `regular` | Betaalde prijzen – Games zonder bekende aankoop: `regular` = Normale Steam-prijs gebruiken / `current` = Steam-prijs van vandaag gebruiken / `none` = Weglaten (3.3.0) |
+| `paid_split` | `price` | Betaalde prijzen – Meerdere games in één aankoop: `price` = Verdelen naar de normale prijzen / `even` = Gelijk verdelen (3.3.0) |
+| `paid_dlc` | uit | Betaalde prijzen – DLC's en soundtracks bij de prijs van de game tellen (3.3.0) |
+| `paid_gifts` | aan | Betaalde prijzen – Cadeaus voor anderen als uitgave tellen (3.3.0) |
+| `paid_ingame` | aan | Betaalde prijzen – Aankopen in games als uitgave tellen (3.3.0) |
+| `paid_guard` | aan | Betaalde prijzen – Terugbetaalbescherming telt vanaf de echte aankoopdag (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Betaalde prijzen – Melden bij: `deadline` = De terugbetaaltermijn loopt bijna af / `cheaper` = Een game die ik nog kan teruggeven is goedkoper (3.3.0) |
+| `paid_tell_days` | 2 | Betaalde prijzen – Dagen voor het einde melden [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Betaalde prijzen – Melden vanaf zoveel procent goedkoper [1–90] (3.3.0) |
+| `paid_desktop` | aan | Betaalde prijzen – Melding op deze pc (3.3.0) |
+| `paid_phone` | aan | Betaalde prijzen – Melding op de telefoon (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | uitspeeltijd als doel (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | toegang tot IGDB, kolom in de bibliotheek, dagen tot IGDB opnieuw wordt gevraagd (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
@@ -757,6 +770,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_sync_phones` (3.1.5) | aan | Gekoppelde telefoons die instellingen mogen wijzigen, delen de instellingen van deze pc |
 | `remote_friends` (3.2.1) | `all` | Telefoons mogen de vergelijking met vrienden zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen en uren van je vrienden gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. De telefoon bewaart er niets van. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefoons mogen de vergelijking van achievements zien: `same` = Zelfde als bij de uren / `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
+| `remote_paid` (3.3.0) | `admin` | Welke telefoons de betaalde prijzen mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd. |
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
@@ -800,7 +814,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart, `paid` = Betaalde prijzen (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

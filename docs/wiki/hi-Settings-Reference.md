@@ -299,6 +299,19 @@
 | `playtime_order` | `least_left` | क्रम |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
+| `paid_on` | बंद | चुकाई गई कीमतें – खरीद इतिहास अपने आप पढ़ें (3.3.0) |
+| `paid_days` | 1 | चुकाई गई कीमतें – इतने दिन बाद फिर पढ़ें [1–30] (3.3.0) |
+| `paid_else` | `regular` | चुकाई गई कीमतें – जिन गेम की खरीद पता नहीं: `regular` = Steam की सामान्य कीमत लें / `current` = आज की Steam कीमत लें / `none` = छोड़ दें (3.3.0) |
+| `paid_split` | `price` | चुकाई गई कीमतें – एक खरीद में कई गेम: `price` = सामान्य कीमतों के हिसाब से बाँटें / `even` = बराबर बाँटें (3.3.0) |
+| `paid_dlc` | बंद | चुकाई गई कीमतें – DLC और साउंडट्रैक गेम की कीमत में जोड़ें (3.3.0) |
+| `paid_gifts` | चालू | चुकाई गई कीमतें – दूसरों को दिए तोहफ़े खर्च में गिनें (3.3.0) |
+| `paid_ingame` | चालू | चुकाई गई कीमतें – गेम के अंदर की खरीद खर्च में गिनें (3.3.0) |
+| `paid_guard` | चालू | चुकाई गई कीमतें – रिफ़ंड सुरक्षा असली खरीद के दिन से गिने (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | चुकाई गई कीमतें – किसकी सूचना दें: `deadline` = रिफ़ंड की अवधि जल्द खत्म होगी / `cheaper` = जो गेम अभी लौटा सकता हूँ, वह सस्ता हुआ (3.3.0) |
+| `paid_tell_days` | 2 | चुकाई गई कीमतें – समय सीमा से इतने दिन पहले बताएँ [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | चुकाई गई कीमतें – इतने प्रतिशत सस्ता होने पर बताएँ [1–90] (3.3.0) |
+| `paid_desktop` | चालू | चुकाई गई कीमतें – इस PC पर संदेश (3.3.0) |
+| `paid_phone` | चालू | चुकाई गई कीमतें – फ़ोन पर संदेश (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | पूरा करने का समय लक्ष्य के रूप में (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB की पहुँच, लाइब्रेरी का कॉलम, IGDB से दोबारा पूछने तक के दिन (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
@@ -757,6 +770,7 @@
 | `remote_sync_phones` (3.1.5) | चालू | सेटिंग बदल सकने वाले जोड़े गए फ़ोन इस PC की सेटिंग साझा करते हैं |
 | `remote_friends` (3.2.1) | `all` | फ़ोन दोस्तों से तुलना देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. तब आपके दोस्तों के नाम और घंटे इस PC से फ़ोन तक जाते हैं, हमेशा एन्क्रिप्टेड लाइन से। फ़ोन इनमें से कुछ भी नहीं सहेजता। |
 | `remote_friend_achievements` (3.2.6) | `same` | फ़ोन उपलब्धियों की तुलना देख सकते हैं: `same` = घंटों की तुलना जैसा / `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. तब आपके दोस्तों के नाम और उनकी उपलब्धियाँ इस PC से फ़ोन तक जाती हैं, हमेशा एन्क्रिप्टेड लाइन से। Steam दोनों को वैसे भी सबको दिखाता है, और फ़ोन इनमें से कुछ भी नहीं सहेजता। |
+| `remote_paid` (3.3.0) | `admin` | कौन से फ़ोन चुकाई गई कीमतें देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. आपने क्या खरीदा और कितने में, यह तब इस PC से उन फ़ोन तक सिर्फ़ एन्क्रिप्टेड लाइन से जाता है। भुगतान का डेटा न पढ़ा जाता है, न भेजा जाता है। |
 | `remote_read_log` | चालू | “केवल देखना” वाले फ़ोन लॉग देख सकते हैं |
 | `remote_phone_note` | चालू | फ़ोन जुड़ने पर इस PC पर संदेश |
 | `remote_away_days` | 0 | इतने दिन न दिखे फ़ोन साइन ऑफ़ करें (0 = कभी नहीं) |
@@ -800,7 +814,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

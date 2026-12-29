@@ -29,6 +29,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `card_swaps` / `steam_cache.db` (2.6.5) | Your friend list and the trading cards of the people you compared with. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Your friend list and the hours of your friends in their games, as Steam shows them to everybody. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | How many achievements your friends have in their games, as Steam shows them to everybody. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
+| `purchases.json` (3.3.0) | Your Steam purchases: day, name, price and number of the transaction, and which game you chose for a name. No payment details. It stays on this PC. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |
 | `game_news` / `steam_cache.db` (3.2.4) | titles and first words of the latest posts about your games. Emptied, it fills itself again; read marks and stars stay. |

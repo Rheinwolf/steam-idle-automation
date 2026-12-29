@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.7 | Ontbrekende ruilkaarten als één pakket kopen | ✅ |
 | 3.2.8 | Verbeteringen voor verkopen, vrienden, nieuws en verborgen games | ✅ |
 | 3.2.9 | Onzichtbaar voor vrienden | ✅ |
+| 3.3.0 | Betaalde prijzen | ✅ |
 
 ## Community
 

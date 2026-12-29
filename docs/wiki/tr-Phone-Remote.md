@@ -219,6 +219,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Android ve iPhone'da da:** oynama süresi ve başarım sayfaları gizli olup olmadığını gösterir; “Beni şimdi göster” veya “Beni yeniden gizle” bunu bu oturum için değiştirir. Tüm ayarlar telefonda da var.
 - Oyunlar çalışırken Steam sizi arkadaşlarınıza çevrimdışı gösterir. Sonra eski durumunuz geri gelir. Profiliniz değişmez: saatler ve son oynanan oyunlar, gizlilik ayarlarınızın izin verdiği kadar orada görünür kalır.
 
+## Ödenen fiyatlar (3.3.0)
+
+- **Android ve iPhone'da da:** Kütüphanedeki “Ödenen fiyatlar” sayfası toplamları, alışverişleri ve süreleri arama ve filtrelerle gösterir. PC'de başka bir şey seçmedikçe yalnızca yönetici telefonlar görür ve telefon hiçbir şey saklamaz.
+- Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez.
+
 ## Tüm envanteri kendi hızında sat (3.2.5)
 
 - **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.

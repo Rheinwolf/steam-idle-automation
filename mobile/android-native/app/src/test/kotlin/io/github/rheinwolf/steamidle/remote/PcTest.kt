@@ -3,6 +3,7 @@ package io.github.rheinwolf.steamidle.remote
 import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.BuyBasket
 import io.github.rheinwolf.steamidle.remote.core.BuyList
@@ -112,6 +113,7 @@ class PcTest {
         assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
         assertEquals(r.year - 1, a.review(r.year - 1).year)
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
+        refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -132,6 +134,16 @@ class PcTest {
         assertEquals(listOf("no_hours", "private"), p.people.takeLast(2).map { it.state })
         val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
         assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
+        a.manage("leave")
+    }
+
+    /** v3.3.0: made-up purchases, read by the program of the PC. */
+    @Test fun whatWasPaid() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("paid") && a.status().me?.paid == true); a.action("paid_look")
+        var p = a.paid(PaidAsk()); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.paid(PaidAsk()) } }
+        assertEquals(5, p.total); assertEquals(4947L, p.spent); assertEquals(4, p.games); assertEquals("Hades", p.items[0].name)
+        assertEquals(listOf("Goat Bundle"), a.paid(PaidAsk(PaidAsk.UNKNOWN)).items.map { it.name }); assertEquals(1800L, p.items.filter { it.guess }.sumOf { it.cents })
         a.manage("leave")
     }
 

@@ -198,6 +198,14 @@ The PC does not fall asleep by itself while something runs. When everything is f
 - **On Android and iPhone, too:** the pages for playtime and achievements show whether you are hidden, and “Show me now” or “Hide me again” changes it for this run. All settings are on the phone as well.
 - Otherwise the first game waits 12 seconds at most and starts even if Steam does not play along. (*Start games only once I am hidden*)
 
+## Paid prices (3.3.0)
+
+- Reads your own purchase history from Steam, so the price per hour counts with what you really paid. It needs the web login (sessionid and steamLoginSecure). The program only reads: it never buys or returns anything, and the list stays on this PC.
+- **The price per hour finally counts with your money:** pick “What I really paid (purchase history)” as the price source, and the target and the statistics use what you paid in the sale instead of the full price. If the program does not recognize a name, you tell it once which game it is.
+- Steam only shows the total of a cart. The program shares it out and marks such prices as an estimate (≈).
+- **Refunds in view:** Steam takes a game back within 14 days and with less than 2 hours of playtime. The list shows the last day, and the program tells you before it is over or when such a game has become much cheaper. You decide and click in Steam yourself.
+- **On Android and iPhone, too:** the page “Paid prices” in the library shows sums, purchases and deadlines, with search and filters. Only admin phones see it unless you choose otherwise on the PC, and the phone keeps nothing.
+
 ## What idling costs in electricity (3.0.9)
 
 - **A plain amount instead of a feeling:** the statistics page on the PC and the *Playtime* page on the phone show what idling costs today, in 7 days, this month, this year and in total. Hours that are already recorded count as well. Many games at once are still one PC, so its power is only counted once.

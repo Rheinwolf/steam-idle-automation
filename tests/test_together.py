@@ -22,6 +22,7 @@ class Engine(headless.Engine):
         self._after_load, self.jobs, self.loaded = [], [], []
         self._family_reader, self._family_force = None, False
         self.t = lambda key, **_kw: key
+        self.paid = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

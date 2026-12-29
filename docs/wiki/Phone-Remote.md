@@ -219,6 +219,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **On Android and iPhone, too:** the pages for playtime and achievements show whether you are hidden, and “Show me now” or “Hide me again” changes it for this run. All settings are on the phone as well.
 - While games idle, Steam shows you as offline to your friends. Afterwards your old status comes back. It changes nothing about your profile: the hours and the recently played games stay visible there, as your privacy settings allow.
 
+## Paid prices (3.3.0)
+
+- **On Android and iPhone, too:** the page “Paid prices” in the library shows sums, purchases and deadlines, with search and filters. Only admin phones see it unless you choose otherwise on the PC, and the phone keeps nothing.
+- What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent.
+
 ## Sell the whole inventory at your own speed (3.2.5)
 
 - **Android and iPhone:** while the PC is selling, the home page shows the same with pause, stop and speed. The phone never starts a sale and never confirms one.

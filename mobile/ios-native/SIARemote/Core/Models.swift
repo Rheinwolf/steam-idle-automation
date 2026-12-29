@@ -142,6 +142,8 @@ struct Ping {
     /// The PC compares the hours with those of the friends (v3.2.1+).
     var canFriends: Bool { capabilities.contains("friends") }
     /// The same for the achievements (v3.2.6+).
+    /// What was paid for the games (PC v3.3.0+).
+    var canPaid: Bool { capabilities.contains("paid") }
     var canFriendAch: Bool { capabilities.contains("friend_ach") }
     /// The PC puts missing trading cards together (v3.2.7+).
     var canBuy: Bool { capabilities.contains("buy") }
@@ -206,10 +208,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true, friends = false, friendAch = false
+    var login = true, friends = false, friendAch = false, paid = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"])
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }

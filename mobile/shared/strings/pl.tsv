@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Zaraz wracam
 iv_s_busy	Zajęty
+pay_title	Zapłacone ceny
+pay_hint	Czyta twoją historię zakupów w Steam, dzięki czemu cena za godzinę liczy się z tego, co naprawdę zapłacono. Potrzebne jest logowanie webowe (sessionid i steamLoginSecure). Program tylko czyta: niczego nie kupuje ani nie zwraca, a lista zostaje na tym PC.
+pay_never	Historia zakupów nie została jeszcze wczytana.
+pay_look	Wczytaj historię zakupów
+pay_looking	Czytanie historii zakupów …
+pay_sum	Wydano %1$s · znana cena %2$s gier
+pay_refunded	Zwrócono %1$s
+pay_per_hour	%1$s za godzinę gry
+pay_unknown	Nazwy bez przypisanej gry: %1$s
+pay_err_login	Steam nie rozpoznaje logowania webowego. Zaloguj się ponownie w ustawieniach (sessionid i steamLoginSecure).
+pay_err_page	Strona Steam wygląda inaczej niż oczekiwano. Wczytane zakupy zostają.
+pay_err_net	Steam nie odpowiedział. Program spróbuje później.
+pay_err_other	Logowanie webowe należy do innego konta Steam niż ta biblioteka.
+pay_refundable	Możliwy zwrot
+pay_state_until	Zwrot do %1$s
+pay_state_back	Zwrócono
+pay_state_unknown	Nie znaleziono gry
+pay_state_none	To nie moja gra
+pay_state_extra	Dodatek do %1$s
+pay_kind_gift	Prezent dla kogoś
+pay_kind_ingame	Kupione w grze
+pay_checked	Ostatnio sprawdzono: %1$s
+pay_phone	To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

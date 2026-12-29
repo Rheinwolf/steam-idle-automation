@@ -7,7 +7,10 @@ import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.BuySum
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.PaidAsk
+import io.github.rheinwolf.steamidle.remote.core.PaidPage
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.B64
@@ -622,6 +625,15 @@ class CoreTest {
         assertEquals("unknown", g.error); assertEquals(3, g.owners.single().unlocked)
         assertEquals(listOf(null, 9L), g.lines.map { it.mine }); assertEquals(listOf(0L, null), g.lines.map { it.theirs }); assertEquals(listOf(null, 4.5), g.lines.map { it.percent })
         val none = AchPage(JSONObject("{}")); assertTrue(none.people.isEmpty() && none.games.isEmpty() && none.lines.isEmpty() && !none.loading && none.error.isEmpty())
+    }
+
+    /** v3.3.0: what the games have cost. */
+    @Test fun whatWasPaid() {
+        assertEquals(mapOf("show" to "refund", "q" to "a b", "offset" to "50", "limit" to "9"), PaidAsk(PaidAsk.REFUND, " a b ").query(50, 9))
+        val p = PaidPage(JSONObject("""{"at":5,"error":"boom","spent":1234,"per_hour":-1,"years":[{"year":2026,"cents":1234}],"total":1,"items":[{"name":"X","per_hour":0.5,"guess":true}]}"""))
+        assertEquals("net", p.error); assertEquals(-1.0, p.perHour, 0.0); assertEquals("EUR", p.currency); assertEquals(listOf(2026 to 1234L), p.years)
+        assertEquals(0.5, p.items[0].perHour, 0.0); assertTrue(p.items[0].guess && p.items[0].known)
+        assertTrue(PaidPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).paid)
     }
 
     /** v3.2.7: missing cards. Unknown is not zero, and only Steam's own page for several items is ever opened. */

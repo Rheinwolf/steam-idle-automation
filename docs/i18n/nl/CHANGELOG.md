@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Nieuw – Betaalde prijzen
+- Leest je eigen aankoopgeschiedenis bij Steam, zodat de prijs per uur rekent met wat je echt hebt betaald. Daarvoor is de weblogin nodig (sessionid en steamLoginSecure). Het programma leest alleen: het koopt niets, geeft niets terug, en de lijst blijft op deze pc.
+- **De prijs per uur rekent eindelijk met jouw geld:** kies “Wat ik echt betaalde (aankoopgeschiedenis)” als prijsbron, en het doel en de statistieken gebruiken wat je in de uitverkoop betaalde in plaats van de volle prijs. Herkent het programma een naam niet, dan vertel je het één keer welk spel het is.
+- Steam toont van een winkelwagen alleen het totaal. Het programma verdeelt het en markeert zulke prijzen als schatting (≈).
+- **Terugbetalingen in beeld:** Steam neemt een spel terug binnen 14 dagen en met minder dan 2 uur speeltijd. De lijst toont de laatste dag, en het programma waarschuwt voordat die voorbij is of als zo'n spel veel goedkoper is geworden. Jij beslist en klikt zelf in Steam.
+- **Ook op Android en iPhone:** de pagina “Betaalde prijzen” in de bibliotheek toont totalen, aankopen en termijnen, met zoeken en filters. Alleen beheerderstelefoons zien die zolang je op de pc niets anders kiest, en de telefoon bewaart niets.
+
 ## [3.2.9] – 2026-12-29
 
 ### Nieuw – Onzichtbaar voor vrienden

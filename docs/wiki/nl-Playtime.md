@@ -198,6 +198,14 @@ De pc valt niet vanzelf in slaap zolang er iets draait. Is alles klaar, dan gaat
 - **Ook op Android en iPhone:** de pagina's voor speeltijd en achievements laten zien of je verborgen bent, en ‘Nu tonen’ of ‘Weer verbergen’ verandert dat voor deze sessie. Alle instellingen staan ook op de telefoon.
 - Anders wacht het eerste spel hooguit 12 seconden en start het ook als Steam niet meewerkt. (*Spellen pas starten als ik verborgen ben*)
 
+## Betaalde prijzen (3.3.0)
+
+- Leest je eigen aankoopgeschiedenis bij Steam, zodat de prijs per uur rekent met wat je echt hebt betaald. Daarvoor is de weblogin nodig (sessionid en steamLoginSecure). Het programma leest alleen: het koopt niets, geeft niets terug, en de lijst blijft op deze pc.
+- **De prijs per uur rekent eindelijk met jouw geld:** kies “Wat ik echt betaalde (aankoopgeschiedenis)” als prijsbron, en het doel en de statistieken gebruiken wat je in de uitverkoop betaalde in plaats van de volle prijs. Herkent het programma een naam niet, dan vertel je het één keer welk spel het is.
+- Steam toont van een winkelwagen alleen het totaal. Het programma verdeelt het en markeert zulke prijzen als schatting (≈).
+- **Terugbetalingen in beeld:** Steam neemt een spel terug binnen 14 dagen en met minder dan 2 uur speeltijd. De lijst toont de laatste dag, en het programma waarschuwt voordat die voorbij is of als zo'n spel veel goedkoper is geworden. Jij beslist en klikt zelf in Steam.
+- **Ook op Android en iPhone:** de pagina “Betaalde prijzen” in de bibliotheek toont totalen, aankopen en termijnen, met zoeken en filters. Alleen beheerderstelefoons zien die zolang je op de pc niets anders kiest, en de telefoon bewaart niets.
+
 ## Wat idlen aan stroom kost (3.0.9)
 
 - **Een gewoon bedrag in plaats van een gevoel:** de statistiekpagina op de pc en de pagina voor speeltijd op de telefoon tonen wat idlen vandaag, in 7 dagen, deze maand, dit jaar en in totaal kost. Al vastgelegde uren tellen mee. Veel games tegelijk blijven één pc, dus zijn stroom telt maar één keer.

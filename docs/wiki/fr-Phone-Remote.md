@@ -219,6 +219,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Aussi sur Android et iPhone :** les pages du temps de jeu et des succès montrent si vous êtes caché, et « Me montrer maintenant » ou « Me cacher à nouveau » le change pour cette session. Tous les réglages sont aussi sur le téléphone.
 - Pendant que des jeux tournent, Steam vous montre hors ligne à vos amis. Ensuite, votre ancien statut revient. Votre profil ne change pas : les heures et les jeux récents y restent visibles, selon vos réglages de confidentialité.
 
+## Prix payés (3.3.0)
+
+- **Aussi sur Android et iPhone :** la page « Prix payés » dans la bibliothèque montre les totaux, les achats et les délais, avec recherche et filtres. Seuls les téléphones admin la voient tant que vous n'en décidez pas autrement sur le PC, et le téléphone ne garde rien.
+- Vos achats et leurs prix vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Aucune donnée de paiement n'est lue ni envoyée.
+
 ## Vendre tout l'inventaire à votre rythme (3.2.5)
 
 - **Android et iPhone :** pendant que le PC vend, la page d'accueil montre la même chose avec pause, arrêt et rythme. Le téléphone ne lance jamais une vente et n'en confirme aucune.

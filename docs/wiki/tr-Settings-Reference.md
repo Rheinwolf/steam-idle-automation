@@ -299,6 +299,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `playtime_order` | `least_left` | sıra |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |
+| `paid_on` | kapalı | Ödenen fiyatlar – Satın alma geçmişini kendiliğinden oku (3.3.0) |
+| `paid_days` | 1 | Ödenen fiyatlar – Şu kadar gün sonra yeniden oku [1–30] (3.3.0) |
+| `paid_else` | `regular` | Ödenen fiyatlar – Satın alması bilinmeyen oyunlar: `regular` = Normal Steam fiyatını kullan / `current` = Bugünkü Steam fiyatını kullan / `none` = Dışarıda bırak (3.3.0) |
+| `paid_split` | `price` | Ödenen fiyatlar – Tek alışverişte birden çok oyun: `price` = Normal fiyatlara göre böl / `even` = Eşit böl (3.3.0) |
+| `paid_dlc` | kapalı | Ödenen fiyatlar – DLC ve müzikleri oyunun fiyatına ekle (3.3.0) |
+| `paid_gifts` | açık | Ödenen fiyatlar – Başkalarına hediyeleri harcama say (3.3.0) |
+| `paid_ingame` | açık | Ödenen fiyatlar – Oyun içi alışverişleri harcama say (3.3.0) |
+| `paid_guard` | açık | Ödenen fiyatlar – İade koruması gerçek satın alma gününden sayar (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Ödenen fiyatlar – Bildirilecekler: `deadline` = İade süresi yakında bitiyor / `cheaper` = Hâlâ iade edebileceğim bir oyun ucuzladı (3.3.0) |
+| `paid_tell_days` | 2 | Ödenen fiyatlar – Süre bitmeden kaç gün önce haber ver [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Ödenen fiyatlar – Yüzde kaç ucuzlayınca haber ver [1–90] (3.3.0) |
+| `paid_desktop` | açık | Ödenen fiyatlar – Bu bilgisayarda ileti (3.3.0) |
+| `paid_phone` | açık | Ödenen fiyatlar – Telefonda ileti (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | hedef olarak bitirme süresi (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB erişimi, kütüphane sütunu, IGDB'ye yeniden sorulana kadar geçen gün (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
@@ -757,6 +770,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_sync_phones` (3.1.5) | açık | Ayarları değiştirebilen eşleştirilmiş telefonlar bu bilgisayarın ayarlarını paylaşır |
 | `remote_friends` (3.2.1) | `all` | Telefonlar arkadaş karşılaştırmasını görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve saatleri bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Telefon hiçbirini kaydetmez. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefonlar başarım karşılaştırmasını görebilir: `same` = Saatlerdeki gibi / `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
+| `remote_paid` (3.3.0) | `admin` | Ödenen fiyatları hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez. |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
@@ -800,7 +814,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

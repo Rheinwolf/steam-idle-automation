@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Ausente
 iv_s_busy	Ocupado
+pay_title	Preços pagos
+pay_hint	Lê o seu próprio histórico de compras no Steam, para o preço por hora contar com o que você realmente pagou. Precisa do login web (sessionid e steamLoginSecure). O programa só lê: não compra nem devolve nada, e a lista fica neste PC.
+pay_never	O histórico de compras ainda não foi lido.
+pay_look	Ler histórico de compras
+pay_looking	Lendo o histórico de compras …
+pay_sum	%1$s gastos · preço conhecido de %2$s jogos
+pay_refunded	%1$s reembolsados
+pay_per_hour	%1$s por hora jogada
+pay_unknown	%1$s nomes sem jogo associado
+pay_err_login	O Steam não reconhece o login web. Entre de novo nas configurações (sessionid e steamLoginSecure).
+pay_err_page	A página do Steam está diferente do esperado. As compras já lidas ficam guardadas.
+pay_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
+pay_err_other	O login web é de outra conta Steam, não desta biblioteca.
+pay_refundable	Reembolsável
+pay_state_until	Reembolso até %1$s
+pay_state_back	Reembolsado
+pay_state_unknown	Jogo não encontrado
+pay_state_none	Não é um jogo meu
+pay_state_extra	Extra de %1$s
+pay_kind_gift	Presente para alguém
+pay_kind_ingame	Comprado dentro do jogo
+pay_checked	Última verificação: %1$s
+pay_phone	O que você comprou e quanto custou vai então deste PC para esses celulares, só pela linha criptografada. Nenhum dado de pagamento é lido ou enviado.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

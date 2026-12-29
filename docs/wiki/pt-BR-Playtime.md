@@ -198,6 +198,14 @@ O PC não dorme sozinho enquanto algo estiver rodando. Quando tudo terminar, ele
 - **Também no Android e no iPhone:** as páginas de tempo de jogo e conquistas mostram se você está oculto, e “Me mostrar agora” ou “Me esconder de novo” muda isso nesta sessão. Todas as configurações também estão no celular.
 - Caso contrário, o primeiro jogo espera no máximo 12 segundos e começa mesmo que o Steam não colabore. (*Só iniciar jogos quando eu estiver escondido*)
 
+## Preços pagos (3.3.0)
+
+- Lê o seu próprio histórico de compras no Steam, para o preço por hora contar com o que você realmente pagou. Precisa do login web (sessionid e steamLoginSecure). O programa só lê: não compra nem devolve nada, e a lista fica neste PC.
+- **O preço por hora finalmente conta com o seu dinheiro:** escolha “O que realmente paguei (histórico de compras)” como fonte de preços, e a meta e as estatísticas usam o que você pagou na promoção em vez do preço cheio. Se o programa não reconhecer um nome, você diz uma vez qual é o jogo.
+- O Steam só mostra o total de um carrinho. O programa divide o valor e marca esses preços como estimativa (≈).
+- **Reembolsos à vista:** o Steam aceita um jogo de volta em até 14 dias e com menos de 2 horas jogadas. A lista mostra o último dia, e o programa avisa antes que ele passe ou quando um jogo assim ficou bem mais barato. Quem decide e clica no Steam é você.
+- **Também no Android e no iPhone:** a página “Preços pagos” na biblioteca mostra somas, compras e prazos, com busca e filtros. Só celulares de administrador a veem enquanto você não escolher outra coisa no PC, e o celular não guarda nada.
+
 ## Quanto o idle custa em eletricidade (3.0.9)
 
 - **Um valor simples em vez de um palpite:** a página de estatísticas no PC e a de tempo de jogo no celular mostram quanto o idle custa hoje, em 7 dias, neste mês, neste ano e no total. As horas já registradas também contam. Muitos jogos ao mesmo tempo continuam sendo um só PC, então a energia dele é contada uma vez só.

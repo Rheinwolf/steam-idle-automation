@@ -299,6 +299,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `playtime_order` | `least_left` | orden |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vacío | objetivo precio por hora |
+| `paid_on` | no | Precios pagados – Leer el historial de compras automáticamente (3.3.0) |
+| `paid_days` | 1 | Precios pagados – Leer de nuevo tras días [1–30] (3.3.0) |
+| `paid_else` | `regular` | Precios pagados – Juegos sin compra conocida: `regular` = Usar el precio normal de Steam / `current` = Usar el precio de Steam de hoy / `none` = Dejarlos fuera (3.3.0) |
+| `paid_split` | `price` | Precios pagados – Varios juegos en una compra: `price` = Repartir según los precios normales / `even` = Repartir por igual (3.3.0) |
+| `paid_dlc` | no | Precios pagados – Sumar DLC y bandas sonoras al precio del juego (3.3.0) |
+| `paid_gifts` | sí | Precios pagados – Contar los regalos a otros como gasto (3.3.0) |
+| `paid_ingame` | sí | Precios pagados – Contar las compras dentro de juegos como gasto (3.3.0) |
+| `paid_guard` | sí | Precios pagados – La protección de reembolso cuenta desde el día real de compra (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Precios pagados – Avisarme de: `deadline` = El plazo de reembolso termina pronto / `cheaper` = Un juego que aún puedo devolver bajó de precio (3.3.0) |
+| `paid_tell_days` | 2 | Precios pagados – Avisar días antes del plazo [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Precios pagados – Avisar desde este % más barato [1–90] (3.3.0) |
+| `paid_desktop` | sí | Precios pagados – Mensaje en este PC (3.3.0) |
+| `paid_phone` | sí | Precios pagados – Mensaje en el teléfono (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | tiempo para terminar el juego como objetivo (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | acceso a IGDB, columna de la biblioteca, días hasta volver a preguntar a IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sí / 14 / 2,0 | protección de reembolso |
@@ -757,6 +770,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_sync_phones` (3.1.5) | sí | Los móviles vinculados que pueden cambiar ajustes comparten los de este PC |
 | `remote_friends` (3.2.1) | `all` | Los móviles pueden ver la comparación con amigos: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Los nombres y las horas de tus amigos van entonces de este PC al móvil, siempre por la línea cifrada. El móvil no guarda nada. |
 | `remote_friend_achievements` (3.2.6) | `same` | Los móviles pueden ver la comparación de logros: `same` = Igual que con las horas / `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Los nombres de tus amigos y sus logros van entonces de este PC al móvil, siempre por la línea cifrada. Steam muestra ambas cosas a todo el mundo de todos modos, y el móvil no guarda nada. |
+| `remote_paid` (3.3.0) | `admin` | Qué móviles pueden ver los precios pagados: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Lo que compraste y lo que costó va entonces de este PC a esos móviles, solo por la línea cifrada. No se leen ni envían datos de pago. |
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
@@ -800,7 +814,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Avisos a Discord, Telegram y más – Enviar avisos aquí (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `news` = Novedades de tus juegos, `power` = Reposo del PC, `started` = Algo se ha iniciado |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `news` = Novedades de tus juegos, `power` = Reposo del PC, `started` = Algo se ha iniciado, `paid` = Precios pagados (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sí | Mencionar los nombres de los juegos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Llegar siempre sin sonido |
 | `out_discord_url` / `out_discord_card` | – / sí | Discord: URL del webhook (mantenla en secreto) / Como tarjeta de color en vez de texto simple |

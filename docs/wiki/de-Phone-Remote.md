@@ -219,6 +219,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Auch auf Android und iPhone:** Die Seiten für Spielzeit und Achievements zeigen, ob du verborgen bist, und „Jetzt zeigen“ oder „Wieder verbergen“ ändert es für diesen Lauf. Alle Einstellungen gibt es auch am Handy.
 - Während Spiele idlen, zeigt Steam dich deinen Freunden als offline an. Danach kommt dein alter Status zurück. An deinem Profil ändert das nichts: Stunden und zuletzt gespielte Spiele bleiben dort sichtbar, so wie deine Privatsphäre-Einstellungen es erlauben.
 
+## Bezahlte Preise (3.3.0)
+
+- **Auch auf Android und iPhone:** Die Seite „Bezahlte Preise“ in der Bibliothek zeigt Summen, Käufe und Fristen, mit Suche und Filtern. Nur Admin-Handys sehen sie, solange du am PC nichts anderes wählst, und das Handy speichert nichts.
+- Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet.
+
 ## Das ganze Inventar im eigenen Tempo verkaufen (3.2.5)
 
 - **Android und iPhone:** Während der PC verkauft, zeigt die Startseite dasselbe mit Pause, Stopp und Tempo. Das Handy startet nie einen Verkauf und bestätigt auch keinen.

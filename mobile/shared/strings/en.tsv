@@ -1257,6 +1257,29 @@ iv_s_offline	Offline
 iv_s_online	Online
 iv_s_away	Away
 iv_s_busy	Busy
+pay_title	Paid prices
+pay_hint	Reads your own purchase history from Steam, so the price per hour counts with what you really paid. It needs the web login (sessionid and steamLoginSecure). The program only reads: it never buys or returns anything, and the list stays on this PC.
+pay_never	The purchase history has not been read yet.
+pay_look	Read purchase history
+pay_looking	Reading the purchase history …
+pay_sum	%1$s spent · price known for %2$s games
+pay_refunded	%1$s refunded
+pay_per_hour	%1$s per hour played
+pay_unknown	%1$s names not matched to a game
+pay_err_login	Steam does not recognise the web login. Please sign in again under Settings (sessionid and steamLoginSecure).
+pay_err_page	Steam's page looks different than expected. The purchases read so far stay.
+pay_err_net	Steam did not answer. The program tries again later.
+pay_err_other	The web login belongs to another Steam account than this library.
+pay_refundable	Refundable
+pay_state_until	Refund until %1$s
+pay_state_back	Refunded
+pay_state_unknown	Game not found
+pay_state_none	Not a game of mine
+pay_state_extra	Extra for %1$s
+pay_kind_gift	Gift for someone
+pay_kind_ingame	Bought inside a game
+pay_checked	Last looked: %1$s
+pay_phone	What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

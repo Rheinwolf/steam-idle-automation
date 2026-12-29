@@ -198,6 +198,14 @@ Le PC ne se met pas en veille tout seul tant que quelque chose tourne. Quand tou
 - **Aussi sur Android et iPhone :** les pages du temps de jeu et des succès montrent si vous êtes caché, et « Me montrer maintenant » ou « Me cacher à nouveau » le change pour cette session. Tous les réglages sont aussi sur le téléphone.
 - Sinon, le premier jeu attend 12 secondes au plus et démarre même si Steam ne suit pas. (*Ne lancer les jeux qu'une fois caché*)
 
+## Prix payés (3.3.0)
+
+- Lit votre propre historique d'achats Steam, pour que le prix par heure compte avec ce que vous avez vraiment payé. Il faut la connexion web (sessionid et steamLoginSecure). Le programme ne fait que lire : il n'achète et ne rembourse rien, et la liste reste sur ce PC.
+- **Le prix par heure compte enfin avec votre argent :** choisissez « Ce que j'ai vraiment payé (historique d'achats) » comme source de prix, et l'objectif et les statistiques prennent ce que vous avez payé en promotion au lieu du plein tarif. Si le programme ne reconnaît pas un nom, vous lui dites une fois de quel jeu il s'agit.
+- Steam n'affiche que le total d'un panier. Le programme le répartit et marque ces prix comme estimation (≈).
+- **Les remboursements à l'œil :** Steam reprend un jeu dans les 14 jours et avec moins de 2 heures de jeu. La liste montre le dernier jour, et le programme vous prévient avant la fin ou quand un tel jeu est devenu bien moins cher. C'est vous qui décidez et cliquez dans Steam.
+- **Aussi sur Android et iPhone :** la page « Prix payés » dans la bibliothèque montre les totaux, les achats et les délais, avec recherche et filtres. Seuls les téléphones admin la voient tant que vous n'en décidez pas autrement sur le PC, et le téléphone ne garde rien.
+
 ## Ce que l'idle coûte en électricité (3.0.9)
 
 - **Un montant simple au lieu d'une impression :** la page des statistiques sur le PC et la page du temps de jeu sur le téléphone montrent ce que coûte l'idle aujourd'hui, en 7 jours, ce mois-ci, cette année et au total. Les heures déjà enregistrées comptent aussi. Plusieurs jeux à la fois restent un seul PC, son courant n'est donc compté qu'une fois.

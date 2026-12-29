@@ -456,6 +456,8 @@ enum Route: Hashable {
     case friends, friend(FriendRow)
     /// Their achievements (v3.2.6): the ranking, one friend, one game.
     case feats, friendFeats(AchPerson), gameFeats(appid: Int, name: String, with: String)
+    /// What the games have cost (v3.3.0).
+    case paid
     /// Missing trading cards (v3.2.7), and the cards of one set.
     case buy, buySet(key: String, name: String)
 
@@ -482,6 +484,7 @@ enum Route: Hashable {
         case "widget": self = .widget
         case "friends": self = .friends
         case "feats": self = .feats
+        case "paid": self = .paid
         case "buy": self = .buy
         case "buyset":
             let key = url.lastPathComponent

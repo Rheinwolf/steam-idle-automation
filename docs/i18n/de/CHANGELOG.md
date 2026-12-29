@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Neu – Bezahlte Preise
+- Liest deine eigene Kaufhistorie bei Steam, damit der Preis pro Stunde mit dem rechnet, was du wirklich bezahlt hast. Dafür braucht es den Web-Login (sessionid und steamLoginSecure). Das Programm liest nur: Es kauft nichts, gibt nichts zurück, und die Liste bleibt auf diesem PC.
+- **Der Preis pro Stunde rechnet endlich mit deinem Geld:** Wähle „Was ich wirklich bezahlt habe (Kaufhistorie)“ als Preisquelle, dann nehmen Ziel und Statistik das, was du im Sale bezahlt hast, statt des vollen Preises. Erkennt das Programm einen Namen nicht, sagst du ihm einmal, welches Spiel es ist.
+- Steam zeigt für einen Warenkorb nur die Summe. Das Programm teilt sie auf und markiert solche Preise als Schätzung (≈).
+- **Rückgaben im Blick:** Steam nimmt ein Spiel innerhalb von 14 Tagen und mit weniger als 2 Stunden Spielzeit zurück. Die Liste zeigt den letzten Tag, und das Programm meldet sich, bevor er vorbei ist oder wenn so ein Spiel deutlich billiger wurde. Entscheiden und klicken tust du selbst bei Steam.
+- **Auch auf Android und iPhone:** Die Seite „Bezahlte Preise“ in der Bibliothek zeigt Summen, Käufe und Fristen, mit Suche und Filtern. Nur Admin-Handys sehen sie, solange du am PC nichts anderes wählst, und das Handy speichert nichts.
+
 ## [3.2.9] – 2026-12-29
 
 ### Neu – Für Freunde unsichtbar

@@ -299,6 +299,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `playtime_order` | `least_left` | Reihenfolge |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leer | Ziel Preis pro Stunde |
+| `paid_on` | aus | Bezahlte Preise – Kaufhistorie von selbst einlesen (3.3.0) |
+| `paid_days` | 1 | Bezahlte Preise – Neu einlesen nach Tagen [1–30] (3.3.0) |
+| `paid_else` | `regular` | Bezahlte Preise – Spiele ohne bekannten Kauf: `regular` = Normalen Steam-Preis nehmen / `current` = Heutigen Steam-Preis nehmen / `none` = Weglassen (3.3.0) |
+| `paid_split` | `price` | Bezahlte Preise – Mehrere Spiele in einem Einkauf: `price` = Nach den normalen Preisen aufteilen / `even` = Gleichmäßig aufteilen (3.3.0) |
+| `paid_dlc` | aus | Bezahlte Preise – DLCs und Soundtracks zum Preis des Spiels zählen (3.3.0) |
+| `paid_gifts` | an | Bezahlte Preise – Geschenke für andere als Ausgabe zählen (3.3.0) |
+| `paid_ingame` | an | Bezahlte Preise – Käufe in Spielen als Ausgabe zählen (3.3.0) |
+| `paid_guard` | an | Bezahlte Preise – Rückgabe-Schutz zählt ab dem echten Kauftag (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Bezahlte Preise – Melden bei: `deadline` = Die Rückgabefrist läuft bald ab / `cheaper` = Ein Spiel, das ich noch zurückgeben kann, wurde billiger (3.3.0) |
+| `paid_tell_days` | 2 | Bezahlte Preise – Tage vor Fristende melden [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Bezahlte Preise – Melden ab so viel Prozent billiger [1–90] (3.3.0) |
+| `paid_desktop` | an | Bezahlte Preise – Meldung auf diesem PC (3.3.0) |
+| `paid_phone` | an | Bezahlte Preise – Meldung auf dem Handy (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | Durchspielzeit als Ziel (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | Zugang zu IGDB, Spalte in der Bibliothek, Tage bis zur nächsten IGDB-Anfrage (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
@@ -757,6 +770,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_sync_phones` (3.1.5) | an | Gekoppelte Handys, die Einstellungen ändern dürfen, teilen die Einstellungen dieses PCs |
 | `remote_friends` (3.2.1) | `all` | Handys dürfen den Freunde-Vergleich sehen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen und Stunden deiner Freunde gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. |
 | `remote_friend_achievements` (3.2.6) | `same` | Handys dürfen den Achievement-Vergleich sehen: `same` = Wie beim Stundenvergleich / `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen deiner Freunde und ihre Achievements gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Steam zeigt beides ohnehin allen, und das Handy speichert nichts davon. |
+| `remote_paid` (3.3.0) | `admin` | Welche Handys die bezahlten Preise sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet. |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
@@ -800,7 +814,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `push_day_max` | 100 | Höchstens so viele Meldungen am Tag |
 | `push_click` | an | Antippen einer Meldung öffnet unsere Handy-App |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | aus | Meldungen an Discord, Telegram und mehr – Meldungen hierhin schicken (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `event` = Steam-Events (Sales, Sticker, Termine), `check` = Stolperdraht: Spielzeit überwachen, `limit` = Alle Steam-Plätze sind belegt, `net` = Internet-Ausfall, `morning` = Guten-Morgen-Bericht, `price` = Preisalarm, `giveaway` = Gratis-Spiele anderer Läden, `release` = Erscheinungskalender, `news` = Neuigkeiten deiner Spiele, `power` = PC-Schlaf, `started` = Etwas wurde gestartet, `paid` = Bezahlte Preise (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | an | Namen der Spiele nennen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | aus | Immer ohne Ton ankommen |
 | `out_discord_url` / `out_discord_card` | – / an | Discord: Webhook-URL (geheim halten) / Als farbige Karte statt als einfacher Text |

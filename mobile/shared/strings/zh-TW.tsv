@@ -1257,6 +1257,29 @@ iv_s_offline	離線
 iv_s_online	線上
 iv_s_away	離開
 iv_s_busy	忙碌
+pay_title	實付價格
+pay_hint	讀取你自己的 Steam 購買記錄，讓每小時價格按你實際支付的金額計算。需要網頁登入（sessionid 和 steamLoginSecure）。程式只讀取：不會購買或退回任何東西，清單只保存在這台電腦。
+pay_never	尚未讀取購買記錄。
+pay_look	讀取購買記錄
+pay_looking	正在讀取購買記錄 …
+pay_sum	已花費 %1$s · 已知 %2$s 款遊戲的價格
+pay_refunded	已退款 %1$s
+pay_per_hour	每遊玩一小時 %1$s
+pay_unknown	%1$s 個名稱未配對到遊戲
+pay_err_login	Steam 無法識別網頁登入。請在設定中重新登入（sessionid 和 steamLoginSecure）。
+pay_err_page	Steam 頁面與預期不同。已讀取的購買記錄會保留。
+pay_err_net	Steam 沒有回應。程式稍後會重試。
+pay_err_other	網頁登入屬於另一個 Steam 帳號，與此收藏庫不同。
+pay_refundable	可退款
+pay_state_until	可退款至 %1$s
+pay_state_back	已退款
+pay_state_unknown	找不到遊戲
+pay_state_none	不是我的遊戲
+pay_state_extra	%1$s 的附加內容
+pay_kind_gift	送給他人的禮物
+pay_kind_ingame	遊戲內購買
+pay_checked	上次查看：%1$s
+pay_phone	你買了什麼、花了多少錢會從這台電腦傳到這些手機，僅透過加密線路。不會讀取或傳送付款資訊。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

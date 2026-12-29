@@ -299,6 +299,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `playtime_order` | `least_left` | order |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
+| `paid_on` | off | Paid prices – Read the purchase history by itself (3.3.0) |
+| `paid_days` | 1 | Paid prices – Read again after days [1–30] (3.3.0) |
+| `paid_else` | `regular` | Paid prices – Games without a known purchase: `regular` = Use the normal Steam price / `current` = Use today's Steam price / `none` = Leave them out (3.3.0) |
+| `paid_split` | `price` | Paid prices – Several games in one purchase: `price` = Share by normal prices / `even` = Share evenly (3.3.0) |
+| `paid_dlc` | off | Paid prices – Add DLCs and soundtracks to the price of their game (3.3.0) |
+| `paid_gifts` | on | Paid prices – Count gifts for others as spent (3.3.0) |
+| `paid_ingame` | on | Paid prices – Count purchases inside games as spent (3.3.0) |
+| `paid_guard` | on | Paid prices – Refund protection counts from the real day of purchase (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Paid prices – Tell me about: `deadline` = The refund period ends soon / `cheaper` = A game I can still return got cheaper (3.3.0) |
+| `paid_tell_days` | 2 | Paid prices – Tell me days before the deadline [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Paid prices – Tell me from this many percent cheaper [1–90] (3.3.0) |
+| `paid_desktop` | on | Paid prices – Message on this PC (3.3.0) |
+| `paid_phone` | on | Paid prices – Message on the phone (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | playthrough time as the target (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
@@ -757,6 +770,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_sync_phones` (3.1.5) | on | Paired phones that may change settings share the settings of this PC |
 | `remote_friends` (3.2.1) | `all` | Phones may see the comparison with friends: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. |
 | `remote_friend_achievements` (3.2.6) | `same` | Phones may see the comparison of achievements: `same` = Same as for the hours / `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
+| `remote_paid` (3.3.0) | `admin` | Which phones may see the paid prices: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -800,7 +814,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

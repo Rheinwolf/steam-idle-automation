@@ -198,6 +198,14 @@ Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey biti
 - **Android ve iPhone'da da:** oynama süresi ve başarım sayfaları gizli olup olmadığını gösterir; “Beni şimdi göster” veya “Beni yeniden gizle” bunu bu oturum için değiştirir. Tüm ayarlar telefonda da var.
 - Aksi hâlde ilk oyun en fazla 12 saniye bekler ve Steam uymasa bile başlar. (*Oyunları yalnızca gizlendiğimde başlat*)
 
+## Ödenen fiyatlar (3.3.0)
+
+- Steam'deki kendi satın alma geçmişinizi okur; böylece saat başına fiyat gerçekten ödediğinizle hesaplanır. Web girişi gerekir (sessionid ve steamLoginSecure). Program yalnızca okur: hiçbir şey satın almaz veya iade etmez, liste bu PC'de kalır.
+- **Saat başına fiyat sonunda senin paranla hesaplanıyor:** Fiyat kaynağı olarak “Gerçekten ödediğim (satın alma geçmişi)” seç; hedef ve istatistikler tam fiyat yerine indirimde ödediğini kullanır. Program bir adı tanımazsa hangi oyun olduğunu bir kez söylersin.
+- Steam bir sepetin yalnızca toplamını gösterir. Program bunu bölüştürür ve bu fiyatları tahmin (≈) olarak işaretler.
+- **İadeler göz önünde:** Steam bir oyunu 14 gün içinde ve 2 saatten az oynandıysa geri alır. Liste son günü gösterir; program süre dolmadan ya da böyle bir oyun epey ucuzladığında haber verir. Kararı sen verir, Steam'de kendin tıklarsın.
+- **Android ve iPhone'da da:** Kütüphanedeki “Ödenen fiyatlar” sayfası toplamları, alışverişleri ve süreleri arama ve filtrelerle gösterir. PC'de başka bir şey seçmedikçe yalnızca yönetici telefonlar görür ve telefon hiçbir şey saklamaz.
+
 ## Idle'ın elektrik maliyeti (3.0.9)
 
 - **Tahmin yürütmek yerine sade bir tutar:** PC'deki istatistik sayfası ve telefondaki oynama süresi sayfası, idle'ın bugün, 7 günde, bu ay, bu yıl ve toplamda ne kadara mal olduğunu gösterir. Önceden kaydedilen saatler de sayılır. Aynı anda birçok oyun yine tek bir PC'dir, bu yüzden elektriği yalnızca bir kez sayılır.

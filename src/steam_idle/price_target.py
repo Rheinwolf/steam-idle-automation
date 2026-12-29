@@ -6,13 +6,15 @@ after just over 98 hours, a 1.79 EUR game after 358 hours. Free games have no
 price per hour and are left out of this mode, and so are games without a known
 price.
 
-Steam does not tell third-party tools what was paid for a game, so the price
-comes from one of four sources (setting ``price_source``):
+The price comes from one of five sources (setting ``price_source``):
 
 * ``regular`` – the normal Steam price without discount (default),
 * ``current`` – today's Steam price, a running sale included,
 * ``lowest``  – the lowest Steam price ever seen, from IsThereAnyDeal
   (needs the user's own free ITAD API key; without one ``regular`` is used),
+* ``paid``    – what was really paid, out of Steam's purchase history (v3.3.0, see
+  ``paid_prices``; needs the web login). Games without a known purchase use the price
+  chosen in ``paid_else``,
 * ``own``     – only prices the user entered (right click or CSV import).
 
 A price the user entered for a game always wins over the other sources.
@@ -53,8 +55,9 @@ TARGET_MODES = (TARGET_HOURS, TARGET_PRICE, TARGET_COMBO, TARGET_BEAT)
 SOURCE_REGULAR = "regular"
 SOURCE_CURRENT = "current"
 SOURCE_LOWEST = "lowest"
+SOURCE_PAID = "paid"
 SOURCE_OWN = "own"
-SOURCES = (SOURCE_REGULAR, SOURCE_CURRENT, SOURCE_LOWEST, SOURCE_OWN)
+SOURCES = (SOURCE_REGULAR, SOURCE_CURRENT, SOURCE_LOWEST, SOURCE_PAID, SOURCE_OWN)
 
 CACHE_FILE_NAME = "prices_cache.json"
 OWN_FILE_NAME = "own_prices.json"
@@ -69,6 +72,13 @@ USER_AGENT = "SteamIdleAutomation"
 # appid -> target hours (None = no price, not idled in price mode); set by the app
 _targets: dict[int, Optional[float]] = {}
 _active = False
+# v3.3.0: (appid -> what was paid, the source for all other games or "none"); set by ``paid_prices``
+_paid: tuple[Mapping[int, float], str] = ({}, SOURCE_REGULAR)
+
+
+def set_paid(prices: Mapping[int, float], otherwise: str = SOURCE_REGULAR) -> None:
+    global _paid
+    _paid = (dict(prices), otherwise if otherwise != SOURCE_PAID else SOURCE_REGULAR)
 
 
 def normalize_mode(value: object) -> str:
@@ -135,6 +145,13 @@ def choose_price(appid: int, store: Optional[StorePrice], own: Mapping[int, floa
     if appid in own and own[appid] > 0:
         return float(own[appid])
     source = normalize_source(source)
+    if source == SOURCE_PAID:
+        known, instead = _paid
+        if appid in known:
+            return known[appid] or None
+        if instead not in SOURCES:
+            return None
+        source = instead
     if source == SOURCE_OWN or store is None or store.free:
         return None
     cents: Optional[int]

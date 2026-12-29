@@ -198,6 +198,14 @@ Il PC non va in sospensione da solo finché qualcosa è in corso. Quando tutto �
 - **Anche su Android e iPhone:** le pagine del tempo di gioco e degli achievement mostrano se sei nascosto, e «Mostrami ora» o «Nascondimi di nuovo» lo cambia per questa sessione. Tutte le impostazioni ci sono anche sul telefono.
 - Altrimenti il primo gioco aspetta al massimo 12 secondi e parte anche se Steam non collabora. (*Avviare i giochi solo quando sono nascosto*)
 
+## Prezzi pagati (3.3.0)
+
+- Legge la tua cronologia acquisti di Steam, così il prezzo all'ora conta con quanto hai pagato davvero. Serve l'accesso web (sessionid e steamLoginSecure). Il programma legge soltanto: non compra e non restituisce nulla, e l'elenco resta su questo PC.
+- **Il prezzo all'ora conta finalmente con i tuoi soldi:** scegli «Quanto ho pagato davvero (cronologia acquisti)» come fonte dei prezzi, e l'obiettivo e le statistiche usano quello che hai pagato in saldo invece del prezzo pieno. Se il programma non riconosce un nome, gli dici una volta di quale gioco si tratta.
+- Steam mostra solo il totale di un carrello. Il programma lo ripartisce e segna questi prezzi come stima (≈).
+- **I rimborsi sott'occhio:** Steam riprende un gioco entro 14 giorni e con meno di 2 ore di gioco. L'elenco mostra l'ultimo giorno, e il programma ti avvisa prima che passi o quando un gioco così costa molto meno. Decidi e fai clic tu su Steam.
+- **Anche su Android e iPhone:** la pagina «Prezzi pagati» nella libreria mostra totali, acquisti e scadenze, con ricerca e filtri. La vedono solo i telefoni amministratore finché non scegli altro sul PC, e il telefono non conserva nulla.
+
 ## Quanto costa l'idle in elettricità (3.0.9)
 
 - **Un importo semplice invece di una sensazione:** la pagina delle statistiche sul PC e quella del tempo di gioco sul telefono mostrano quanto costa l'idle oggi, in 7 giorni, questo mese, quest'anno e in totale. Contano anche le ore già registrate. Molti giochi insieme restano un solo PC, quindi la sua corrente si conta una volta sola.

@@ -100,6 +100,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "achievements" -> achievements(n("appid"))
             "friends" -> friends(query)
             "friend_ach" -> friendAch(query)
+            "paid" -> paid(query)
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
@@ -113,9 +114,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -148,7 +149,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -222,6 +223,38 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private val own = Pal("me", "", "ok")
     private fun Pal.has(i: Int, a: Int): Boolean = if (this === own) a < rows[i].ach else minutes[i] > 0 && rows[i].total > 0 && (a * 37 + i * 11 + id.length * 29) % 100 < minOf(100, 8 + minutes[i] / 40)
     private fun Pal.count(i: Int) = (0 until maxOf(0, rows[i].total)).count { has(i, it) }
+
+    // what the games have cost (v3.3.0): invented prices, and nobody has bought anything
+    private var paidAt = 0L // "Read" was tapped; the invented reading takes three seconds
+    private fun paid(ask: Map<String, String>): JSONObject {
+        val today = now / 86_400 * 86_400
+        fun line(name: String, appid: Int, days: Int, cents: Int, kind: String = "buy", of: String = "", guess: Boolean = false, back: Boolean = false, known: Boolean = true): JSONObject {
+            val r = rows.firstOrNull { it.appid == appid && kind == "buy" }; val counts = r != null && of.isEmpty() && !back
+            return j(
+                "appid" to (r?.appid ?: 0), "name" to name, "of" to of, "at" to today - days * 86_400L, "kind" to kind, "cents" to cents, "currency" to "EUR", "guess" to guess, "back" to back,
+                "extra" to of.isNotEmpty(), "known" to known, "hours" to (r?.hours ?: 0.0), "per_hour" to if (counts) cents / 100.0 / maxOf(1.0, r!!.hours) else -1.0,
+                "until" to if (days < 14 && counts && r!!.hours < 2) today + (14 - days) * 86_400L else 0,
+            )
+        }
+        val all = rows.sortedBy { it.hours }.mapIndexed { i, r -> line( // the newest is the least played
+            r.name, r.appid, 5 + i * 97, listOf(1999, 499, 1249, 749)[i % 4], guess = i % 4 == 2) } + listOf(
+            line("${rows[1].name} - Soundtrack", rows[1].appid, 60, 399, of = rows[1].name), line("Goat Bundle", 0, 210, 899, known = false),
+            line(rows[2].name, 0, 340, 999, "gift"), line("Rubber Duck DLC", 0, 420, 299, back = true),
+        )
+        val sorted = all.sortedByDescending { it.optLong("at") }; val counted = all.filter { !it.optBoolean("back") }
+        val years = counted.groupBy { GregorianCalendar().run { timeInMillis = it.optLong("at") * 1000; get(GregorianCalendar.YEAR) } }.toSortedMap(reverseOrder())
+        val priced = all.filter { it.optDouble("per_hour") >= 0 }
+        val shown = sorted.filter {
+            when (ask["show"]) { PaidAsk.REFUND -> it.optLong("until") > 0; PaidAsk.UNKNOWN -> !it.optBoolean("known"); else -> true } && it.text("name").contains(ask["q"].orEmpty(), true)
+        }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        return j(
+            "ok" to true, "at" to maxOf(began - 3600, paidAt / 1000), "running" to (clock() - paidAt < 3000), "error" to "", "now" to now, "currency" to "EUR", "spent" to counted.sumOf { it.optInt("cents") }, "refunded" to 299,
+            "games" to priced.size, "unknown" to 1, "refundable" to all.count { it.optLong("until") > 0 }, "per_hour" to priced.sumOf { it.optInt("cents") } / 100.0 / maxOf(1.0, priced.sumOf { it.optDouble("hours") }),
+            "years" to years.map { (year, of) -> j("year" to year, "cents" to of.sumOf { it.optInt("cents") }) },
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
 
     private fun friendAch(ask: Map<String, String>): JSONObject {
         fun q(name: String) = ask[name].orEmpty()
@@ -435,6 +468,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friends_stop" -> friendsAt = 0
             "friend_ach_load" -> friendAchAt = clock()
             "friend_ach_stop" -> friendAchAt = 0
+            "paid_look" -> paidAt = clock()
             "cards_start" -> if (cardsAt == 0L) cardsAt = clock()
             "cards_stop" -> { cardsDone = cardsNow(); cardsAt = 0 }
             "boom_arm" -> {

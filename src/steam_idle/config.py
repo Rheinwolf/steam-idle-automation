@@ -879,6 +879,7 @@ class Settings:
     remote_control_settings: bool = True  # … and change the settings of this program (v2.9.8); off = only admin phones
     remote_read_log: bool = True          # phones that may only look see the log too
     remote_friends: str = "all"           # which phones see the comparison with friends (v3.2.1): all | control | admin | off
+    remote_paid: str = "admin"            # … and what was paid for the games (v3.3.0): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1025,7 +1026,7 @@ class Settings:
     collections_auto_rules: list = field(default_factory=list)   # v1.5.3: own rules (see collection_rules.py)
     collections_min_size: int = 2          # v1.5.3: built-in rules leave out smaller collections
     target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
-    price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | own
+    price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | paid (v3.3.0, see paid_prices.py) | own
     price_goal: float = 0.0                # price per hour to reach, rounded to cents (0.00 = below 0.005)
     price_max_hours: float = 0.0           # 0 = no upper limit for the per-game target
     price_country: str = "DE"              # store country for prices (currency)
@@ -1345,6 +1346,20 @@ class Settings:
     perfect_keep_days: int = 365           # games at 100 % again stay listed this many days, 0-3650, 0 = always
     perfect_desktop: bool = True           # message on the PC
     perfect_phone: bool = True             # message on the phone
+    # v3.3.0 what was really paid, out of Steam's purchase history (see paid_prices.py)
+    paid_on: bool = False                  # read it by itself (needs the web login); the button always works
+    paid_days: int = 1                     # read it every … days, 1-30
+    paid_else: str = "regular"             # price source "paid", game without a known purchase: regular | current | none
+    paid_split: str = "price"              # a cart with one total: price = in proportion of the normal prices | even
+    paid_dlc: bool = False                 # what extras (DLC, soundtrack) have cost counts for the game
+    paid_gifts: bool = True                # gifts for others count as spent
+    paid_ingame: bool = True               # so does what was bought inside games
+    paid_guard: bool = True                # the refund protection counts from the real day of the purchase
+    paid_tell: list[str] = field(default_factory=lambda: ["deadline", "cheaper"])
+    paid_tell_days: int = 2                # say so this many days before the deadline, 1-13
+    paid_cheaper: int = 20                 # say so when a game that can still be returned is this many percent cheaper today, 1-90
+    paid_desktop: bool = True              # message on the PC
+    paid_phone: bool = True                # message on the phone
     # v2.9.6 one message in the phone app instead of many (see note_bundle.py)
     nb_kinds: list[str] = field(default_factory=lambda: ["free", "game"])      # + other (events, prices, internet …)
     nb_way: str = "calm"                   # calm = once nothing new comes | every = every … minutes | daily = once a day | each = every single one at once
@@ -1377,7 +1392,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1385,7 +1400,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1396,7 +1411,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1405,7 +1420,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -2100,9 +2115,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import friend_status, game_news, giveaways, net_watch, pc_power, perfect_games, power_cost, release_calendar, tripwire
+    from . import friend_status, game_news, giveaways, net_watch, paid_prices, pc_power, perfect_games, power_cost, release_calendar, tripwire
     for key, value in {**giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
-                       **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **power_cost.options_from(settings)}.items():
+                       **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

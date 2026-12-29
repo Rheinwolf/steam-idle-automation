@@ -299,6 +299,19 @@
 | `playtime_order` | `least_left` | 順序 |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |
+| `paid_on` | 關 | 實付價格 – 自動讀取購買記錄 (3.3.0) |
+| `paid_days` | 1 | 實付價格 – 幾天後重新讀取 [1–30] (3.3.0) |
+| `paid_else` | `regular` | 實付價格 – 沒有已知購買記錄的遊戲: `regular` = 使用 Steam 原價 / `current` = 使用今天的 Steam 價格 / `none` = 不計入 (3.3.0) |
+| `paid_split` | `price` | 實付價格 – 一次購買多個遊戲: `price` = 按原價比例分攤 / `even` = 平均分攤 (3.3.0) |
+| `paid_dlc` | 關 | 實付價格 – 將 DLC 和原聲帶計入遊戲價格 (3.3.0) |
+| `paid_gifts` | 開 | 實付價格 – 把送給他人的禮物計入支出 (3.3.0) |
+| `paid_ingame` | 開 | 實付價格 – 把遊戲內購買計入支出 (3.3.0) |
+| `paid_guard` | 開 | 實付價格 – 退款保護從實際購買日算起 (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | 實付價格 – 通知內容: `deadline` = 退款期限即將結束 / `cheaper` = 仍可退款的遊戲降價了 (3.3.0) |
+| `paid_tell_days` | 2 | 實付價格 – 到期前幾天提醒 [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | 實付價格 – 便宜多少百分比時提醒 [1–90] (3.3.0) |
+| `paid_desktop` | 開 | 實付價格 – 在這台電腦上顯示訊息 (3.3.0) |
+| `paid_phone` | 開 | 實付價格 – 在手機上顯示訊息 (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | 以破關時間為目標 (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
@@ -757,6 +770,7 @@
 | `remote_sync_phones` (3.1.5) | 開 | 可以更改設定的已配對手機與此電腦共用設定 |
 | `remote_friends` (3.2.1) | `all` | 手機可以查看與好友的比較: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 這樣，好友的名字和時數會從這台電腦傳到手機，一律透過加密線路。手機不會儲存任何內容。 |
 | `remote_friend_achievements` (3.2.6) | `same` | 手機可以查看成就比較: `same` = 與時數比較相同 / `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 這樣，好友的名字和成就會從這台電腦傳到手機，一律透過加密線路。這兩樣 Steam 本來就向所有人公開，手機也不會儲存任何內容。 |
+| `remote_paid` (3.3.0) | `admin` | 哪些手機可以查看實付價格: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 你買了什麼、花了多少錢會從這台電腦傳到這些手機，僅透過加密線路。不會讀取或傳送付款資訊。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -800,7 +814,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

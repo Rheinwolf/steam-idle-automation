@@ -10,6 +10,7 @@ import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.NewsAsk
+import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Perfect
@@ -111,6 +112,18 @@ class DemoTest {
         assertEquals(g.both, g.lines.count { it.mine != null && it.theirs != null }); assertTrue(g.lines.filter { it.secret }.all { it.text.isEmpty() && it.mine == null })
         api.action("friend_ach_load"); assertTrue(api.friendAch(AchAsk()).reading.running)
         api.action("friend_ach_stop"); assertFalse(api.friendAch(AchAsk()).reading.running)
+    }
+
+    /** v3.3.0: invented purchases, in the same words as a PC. */
+    @Test fun whatWasPaidInTheDemo() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.paid); assertTrue(api.ping().has("paid") && api.ping().can("paid_look"))
+        val p = api.paid(PaidAsk()); assertEquals(p.total, p.items.size); assertEquals(p.items.map { it.at }.sortedDescending(), p.items.map { it.at }); assertFalse(p.running)
+        assertEquals(p.spent, p.items.filter { !it.back }.sumOf { it.cents }); assertEquals(p.spent, p.years.sumOf { it.second })
+        val back = api.paid(PaidAsk(PaidAsk.REFUND)); assertEquals(p.refundable, back.total); assertTrue(back.total > 0 && back.items.all { it.until > 0 })
+        assertEquals(p.unknown, api.paid(PaidAsk(PaidAsk.UNKNOWN)).total); assertEquals(listOf(p.items[2].name), api.paid(PaidAsk(), 2, 1).items.map { it.name })
+        assertEquals(listOf(true), api.paid(PaidAsk(words = "rubber")).items.map { it.back })
+        api.action("paid_look"); assertTrue(api.paid(PaidAsk()).running)
     }
 
     /** v3.2.7: sets with missing cards, their prices and the basket, in the same words as a PC. */

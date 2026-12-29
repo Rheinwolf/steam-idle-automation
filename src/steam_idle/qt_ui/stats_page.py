@@ -19,6 +19,7 @@ from .. import config as cfg
 from .. import hidden_games, plans, price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
+from ..paid_desk import cash
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
 from .cost_view import CostCard
@@ -28,6 +29,7 @@ from .friends_dialog import open_friends
 from .news_dialog import open_news
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
+from .paid_dialog import open_paid
 from .perfect_dialog import open_perfect
 from .review_dialog import open_review, reminder
 
@@ -198,6 +200,10 @@ class StatsPage(ScrollArea):
         self.perfect_line.hide()
         root.addWidget(self.perfect_line, 0, Qt.AlignmentFlag.AlignLeft)
         win.live.perfect.connect(lambda _none: self._show_perfect())
+        self.paid_line = HyperlinkButton(body)          # what was spent, opens the purchases
+        self.paid_line.clicked.connect(lambda: open_paid(self.win))
+        root.addWidget(self.paid_line, 0, Qt.AlignmentFlag.AlignLeft)
+        win.live.paid.connect(lambda _none: self._show_paid(True))
         self.cost = CostCard(win, body)
         root.addWidget(self.cost)
         self.cards: dict[str, NumberCard] = {}
@@ -277,12 +283,20 @@ class StatsPage(ScrollArea):
         self.review_line.setVisible(bool(line))
         self._show_party()
         self._show_perfect()
+        self._show_paid()
         self.render_soon()
 
     def _show_perfect(self) -> None:
         lost = self.win.live.engine.perfect.open_for(hidden_games.TOOLS)
         self.perfect_line.setText(self.win.t("perfect_btn", n=f"{lost:,}"))
         self.perfect_line.setVisible(lost > 0)
+
+    def _show_paid(self, news: bool = False) -> None:
+        view = self.win.live.engine.paid.view
+        text = self.win.t("paid_btn", spent=cash(self.win.t, view.sum.spent, view.sum.currency)) if view.lines else self.win.t("paid_title") + " …"
+        self.paid_line.setText(text)
+        if news and not view.running and self.source() == price_target.SOURCE_PAID and self.isVisible():
+            self.render_soon()          # "Value for money" counts with these prices
 
     def _show_party(self) -> None:
         rows = self.win.live.engine.milestones.rows

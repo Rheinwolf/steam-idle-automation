@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.0] – 2026-12-29
+
+### Novo – Preços pagos
+- Lê o seu próprio histórico de compras no Steam, para o preço por hora contar com o que você realmente pagou. Precisa do login web (sessionid e steamLoginSecure). O programa só lê: não compra nem devolve nada, e a lista fica neste PC.
+- **O preço por hora finalmente conta com o seu dinheiro:** escolha “O que realmente paguei (histórico de compras)” como fonte de preços, e a meta e as estatísticas usam o que você pagou na promoção em vez do preço cheio. Se o programa não reconhecer um nome, você diz uma vez qual é o jogo.
+- O Steam só mostra o total de um carrinho. O programa divide o valor e marca esses preços como estimativa (≈).
+- **Reembolsos à vista:** o Steam aceita um jogo de volta em até 14 dias e com menos de 2 horas jogadas. A lista mostra o último dia, e o programa avisa antes que ele passe ou quando um jogo assim ficou bem mais barato. Quem decide e clica no Steam é você.
+- **Também no Android e no iPhone:** a página “Preços pagos” na biblioteca mostra somas, compras e prazos, com busca e filtros. Só celulares de administrador a veem enquanto você não escolher outra coisa no PC, e o celular não guarda nada.
+
 ## [3.2.9] – 2026-12-29
 
 ### Novo – Invisível para os amigos

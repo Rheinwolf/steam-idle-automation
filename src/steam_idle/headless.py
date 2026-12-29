@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -38,6 +38,7 @@ from .giveaway_desk import GiveawayDesk
 from .game_news_desk import NewsDesk
 from .release_desk import ReleaseDesk
 from .milestone_desk import MilestoneDesk
+from .paid_desk import PaidDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
 from .net_desk import NetDesk
@@ -241,6 +242,11 @@ class Engine(BoomMixin, RankMixin):
             again=self.perfect_back, log=self.log, post=self.post, changed=lambda: self._emit("perfect", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("perfect", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self.paid = PaidDesk(
+            lambda: self.settings, lambda: self.t, games=lambda: None if self.loading else self.games, live=self.rank_games,
+            log=self.log, post=self.post, changed=lambda: self._emit("paid", None), again=self._paid_again,
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("paid", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.invisible = friend_status.InvisibleDesk(
             lambda: self.settings, lambda: self.t, book=friend_status.Book(Path(cfg.DATA_DIR) / friend_status.FILE_NAME),
             work=self._power_work, read=lambda: steam_state.persona(self.settings.steam_path), send=self._friend_status,
@@ -287,6 +293,7 @@ class Engine(BoomMixin, RankMixin):
         self.news.options_changed()
         self.milestones.options_changed()
         self.perfect.options_changed()
+        self.paid.options_changed()
         self.power.options_changed()
         self.invisible.options_changed()
         self._sync_servers()
@@ -564,6 +571,7 @@ class Engine(BoomMixin, RankMixin):
         self.news.stop()
         self.milestones.close()
         self.perfect.stop()
+        self.paid.stop()
         for th in threads:
             th.start()
         for th in threads:
@@ -616,6 +624,7 @@ class Engine(BoomMixin, RankMixin):
             self.giveaways.tick(now)
             self.releases.tick(now)
             self.perfect.tick(now)
+            self.paid.tick(now)
             self.news.tick(now)
         self.power.tick(now)
         self.invisible.tick(now)
@@ -677,6 +686,7 @@ class Engine(BoomMixin, RankMixin):
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self.net.forget()
         self.perfect.other_account()
+        self.paid.other_account()
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -845,6 +855,7 @@ class Engine(BoomMixin, RankMixin):
                     found = fetch_achievement_progress(s.api_key, s.steam_id, ids, steam_path=s.steam_path,
                                                        log=self._show) if ids else {}
                     games = apply_achievement_progress(games, found) if found else games
+                self.paid.learn(games, s)           # v3.3.0: before anybody asks for a price or for the refund protection
                 planned = playlists.has_plan(s)
                 # with a plan every block has a goal of its own, so the one of the settings counts for nothing
                 targets = self._prices(games, dataclasses.replace(s, target_mode="hours") if planned else s)
@@ -1040,6 +1051,10 @@ class Engine(BoomMixin, RankMixin):
             self.games = with_achievement_count(self.games, appid, unlocked, total)
         self.perfect.own_doing(appid, unlocked, total)
 
+    def _paid_again(self) -> None:
+        """v3.3.0: other prices are known, so every game needs other hours."""
+        self._load_library(lambda _games: self._retarget(), silent=True)
+
     def perfect_back(self, found: dict[int, tuple[int, int]]) -> None:
         """v3.2.0: these games were at 100 % and have open achievements again. Once ticked off, the achievements
         mode would never look at them again."""
@@ -1068,7 +1083,7 @@ class Engine(BoomMixin, RankMixin):
             self.log(f"first_seen.json: {exc.__class__.__name__}", LVL_WARN)
             first = {}
         s = self.settings
-        held = refund_guard.compute_held(games, first, days=s.refund_guard_days,
+        held = refund_guard.compute_held(games, paid_prices.first_days(first), days=s.refund_guard_days,
                                          hours=s.refund_guard_hours) if s.refund_guard else {}
         refund_guard.set_held(held)
         if held and announce:
@@ -1718,6 +1733,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.2.1, any thread: the hours of the friends, see ``remote_friends``."""
         return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE))
 
+    def remote_paid(self, ask: dict[str, str]) -> dict:
+        """v3.3.0, any thread: what the games have cost, see ``remote_paid``."""
+        return remote_paid.answer(self.paid, ask)
+
     def remote_friend_ach(self, ask: dict[str, str]) -> dict:
         """v3.2.6, any thread: the achievements of the friends, see ``remote_friend_ach``."""
         return remote_friend_ach.answer(self.friend_ach.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE),
@@ -1851,7 +1870,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -1944,6 +1963,8 @@ class Engine(BoomMixin, RankMixin):
             return self.tripwire.action(action, body)
         if action.startswith("inv_"):           # v3.2.9
             return self.invisible.action(action)
+        if action.startswith("paid_"):          # v3.3.0
+            return self.paid.action(action)
         if action.startswith("perfect_"):       # v3.2.0
             return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0

@@ -299,6 +299,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `playtime_order` | `least_left` | kolejność |
 | `target_mode` | `hours` | `hours`, `price`, `combo`, `beat` |
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
+| `paid_on` | wył. | Zapłacone ceny – Samodzielnie czytaj historię zakupów (3.3.0) |
+| `paid_days` | 1 | Zapłacone ceny – Czytaj ponownie po dniach [1–30] (3.3.0) |
+| `paid_else` | `regular` | Zapłacone ceny – Gry bez znanego zakupu: `regular` = Użyj zwykłej ceny Steam / `current` = Użyj dzisiejszej ceny Steam / `none` = Pomiń je (3.3.0) |
+| `paid_split` | `price` | Zapłacone ceny – Kilka gier w jednym zakupie: `price` = Podziel według zwykłych cen / `even` = Podziel po równo (3.3.0) |
+| `paid_dlc` | wył. | Zapłacone ceny – Doliczaj DLC i ścieżki dźwiękowe do ceny gry (3.3.0) |
+| `paid_gifts` | wł. | Zapłacone ceny – Licz prezenty dla innych jako wydatek (3.3.0) |
+| `paid_ingame` | wł. | Zapłacone ceny – Licz zakupy w grach jako wydatek (3.3.0) |
+| `paid_guard` | wł. | Zapłacone ceny – Ochrona zwrotu liczy się od prawdziwego dnia zakupu (3.3.0) |
+| `paid_tell` | `deadline, cheaper` | Zapłacone ceny – Powiadamiaj o: `deadline` = Termin zwrotu wkrótce mija / `cheaper` = Gra, którą mogę jeszcze zwrócić, staniała (3.3.0) |
+| `paid_tell_days` | 2 | Zapłacone ceny – Powiadom dni przed terminem [1–13] (3.3.0) |
+| `paid_cheaper` | 20 | Zapłacone ceny – Powiadom od tylu procent taniej [1–90] (3.3.0) |
+| `paid_desktop` | wł. | Zapłacone ceny – Wiadomość na tym komputerze (3.3.0) |
+| `paid_phone` | wł. | Zapłacone ceny – Wiadomość na telefonie (3.3.0) |
 | `beat_kind` / `beat_next_best` / `beat_factor` / `beat_extra_hours` / `beat_min_hours` / `beat_max_hours` / `beat_min_reports` / `beat_missing` | `main` / `true` / 100 / 0 / 0 / 0 / 1 / `skip` | czas ukończenia jako cel (1.6.4) |
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
@@ -757,6 +770,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_sync_phones` (3.1.5) | wł. | Sparowane telefony, które mogą zmieniać ustawienia, dzielą ustawienia tego komputera |
 | `remote_friends` (3.2.1) | `all` | Telefony mogą widzieć porównanie ze znajomymi: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy i godziny znajomych trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Telefon niczego z tego nie zapisuje. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefony mogą widzieć porównanie osiągnięć: `same` = Tak jak przy godzinach / `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy znajomych i ich osiągnięcia trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Steam i tak pokazuje jedno i drugie wszystkim, a telefon niczego z tego nie zapisuje. |
+| `remote_paid` (3.3.0) | `admin` | Które telefony mogą widzieć zapłacone ceny: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
@@ -800,7 +814,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono, `paid` = Zapłacone ceny (3.3.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
 | `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |

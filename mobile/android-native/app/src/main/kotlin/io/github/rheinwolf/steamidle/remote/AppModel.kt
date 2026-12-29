@@ -30,6 +30,7 @@ import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.OptionHits
 import io.github.rheinwolf.steamidle.remote.core.OptionMenu
 import io.github.rheinwolf.steamidle.remote.core.OptionPage
+import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
@@ -566,6 +567,9 @@ class AppModel(
     /** The same for the achievements, with a switch of its own on the PC (v3.2.6). */
     val friendAchOn get() = has("friend_ach") && status?.me?.friendAch == true
     suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = ask { it.friendAch(ask, offset, limit, opened, again) }
+    /** What the games have cost, for the phones the PC allows it (v3.3.0). */
+    val paidOn get() = has("paid") && status?.me?.paid == true
+    suspend fun paid(ask: PaidAsk, offset: Int = 0, limit: Int = 50) = ask { it.paid(ask, offset, limit) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
 
     // ---- news of the own games (v3.2.4) ----

@@ -1257,6 +1257,29 @@ iv_s_offline	Desconectado
 iv_s_online	En línea
 iv_s_away	Ausente
 iv_s_busy	Ocupado
+pay_title	Precios pagados
+pay_hint	Lee tu propio historial de compras de Steam para que el precio por hora cuente con lo que pagaste de verdad. Necesita el inicio de sesión web (sessionid y steamLoginSecure). El programa solo lee: no compra ni devuelve nada, y la lista se queda en este PC.
+pay_never	El historial de compras aún no se ha leído.
+pay_look	Leer historial de compras
+pay_looking	Leyendo el historial de compras …
+pay_sum	%1$s gastados · precio conocido de %2$s juegos
+pay_refunded	%1$s reembolsados
+pay_per_hour	%1$s por hora jugada
+pay_unknown	%1$s nombres sin juego asignado
+pay_err_login	Steam no reconoce el inicio de sesión web. Vuelve a iniciar sesión en los ajustes (sessionid y steamLoginSecure).
+pay_err_page	La página de Steam no es como se esperaba. Las compras ya leídas se conservan.
+pay_err_net	Steam no respondió. El programa lo intentará más tarde.
+pay_err_other	El inicio de sesión web es de otra cuenta de Steam que esta biblioteca.
+pay_refundable	Reembolsable
+pay_state_until	Reembolso hasta %1$s
+pay_state_back	Reembolsado
+pay_state_unknown	Juego no encontrado
+pay_state_none	No es un juego mío
+pay_state_extra	Extra de %1$s
+pay_kind_gift	Regalo para alguien
+pay_kind_ingame	Comprado dentro de un juego
+pay_checked	Última consulta: %1$s
+pay_phone	Lo que compraste y lo que costó va entonces de este PC a esos móviles, solo por la línea cifrada. No se leen ni envían datos de pago.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

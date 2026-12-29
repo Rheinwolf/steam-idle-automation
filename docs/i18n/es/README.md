@@ -525,6 +525,7 @@ steam-idle serve playtime
 | 3.2.7 | Comprar los cromos que faltan en un solo paquete | ✅ |
 | 3.2.8 | Correcciones para ventas, amigos, noticias y juegos ocultos | ✅ |
 | 3.2.9 | Invisible para los amigos | ✅ |
+| 3.3.0 | Precios pagados | ✅ |
 
 ## Comunidad
 
