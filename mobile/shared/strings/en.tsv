@@ -1699,6 +1699,32 @@ cf_show_gone	Only in my copies
 cf_err_page	Steam's page looks different than expected. Nothing was changed.
 cf_err_failed	Something went wrong while copying from the Steam Cloud. The log on the PC has the details.
 cf_phone	Phones see the games with the number and size of their files, never file names or contents. The copies always go to the PC. Hidden games stay out.
+jo_title	Game notes
+jo_hint	Write down where you stopped, rate the game and say whether you are done with it. The notes stay in this program's folder and are never sent to Steam.
+jo_empty	No notes yet. Choose "All", pick a game and write the first one.
+jo_sum	Games with a note: %1$s
+jo_sum_rated	rated: %1$s, on average %2$s
+jo_show_noted	With a note
+jo_show_pinned	Pinned
+jo_show_rated	Rated
+jo_show_open	Finished, not rated yet
+jo_text	Where did you stop? What do you want to do next?
+jo_no_rating	No rating
+jo_pin	Pin at the top
+jo_date	Insert date
+jo_clear	Delete note and rating
+jo_letters	%1$s of %2$s characters
+jo_show_all	All
+jo_note	Note
+jo_rating	Rating
+jo_at	Changed
+jo_state	State
+jo_auto	Decide automatically
+jo_phone	Your notes are on your PC. This phone shows them and saves none of them.
+jo_failed	The PC did not save this. Your text is still here: copy it before you open the note again.
+jo_demo_1	Stopped at the bridge with the two guards. Next: find the key in the cellar.
+jo_demo_2	Save before the boss. I mean it.
+jo_demo_3	Finished. The ending makes no sense, the goats were great.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

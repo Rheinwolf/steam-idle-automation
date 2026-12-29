@@ -306,6 +306,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo, und ein Knopf, mit dem der PC ein Spiel oder alle kopiert. Die Kopien landen immer auf dem PC, und Dateinamen sieht das Handy nicht.
 - Du öffnest sie mit dem Knopf „Spielstände in der Steam-Cloud“ auf der Seite „Statistik“. Benutzt wird der Web-Login, den du schon für die Gratis-Pakete eingerichtet hast. Nachsehen kostet eine Anfrage an Steam, Kopieren eine weitere für jedes Spiel, bei dem es etwas Neues gibt.
 
+## 📌 Eigene Notizen, Noten und Stand für jedes Spiel (3.5.5)
+
+- **Wo war ich noch gleich?** „Merkzettel“ merkt sich zu jedem Spiel eine Notiz: wo du aufgehört hast, was als Nächstes kommt und welche Tür du nie wieder öffnen solltest. Mit Suche in Namen und Texten, Filtern, angehefteten Spielen ganz oben und als CSV-Tabelle.
+- **Deine Note, dein Urteil:** fünf Sterne mit halben, 1 bis 10 oder 1 bis 100; die Skala lässt sich jederzeit wechseln, ohne dass etwas verloren geht. An derselben Stelle sagst du, ob ein Spiel fertig, pausiert oder abgebrochen ist, und „Stapel der Schande“ weiß es sofort. Eine Liste zeigt, was du durchgespielt, aber nie benotet hast.
+- **Erinnerung im richtigen Moment:** Auf Wunsch erscheint die Notiz, wenn du ein Spiel startest, und am Ende wirst du gefragt, wo du aufgehört hast. Geidlete Spiele zählen nicht. Ab Werk aus.
+- **Privat:** Die Notizen bleiben im Ordner des Programms. Steam sieht sie nie, sie stehen nicht im Protokoll, und Meldungen ans Handy sagen nur, dass es eine Notiz gibt, nicht was darin steht.
+- **Auf Android und iPhone:** lesen, schreiben, benoten und anheften vom Sofa aus, auch in der Demo. Wurde die Notiz inzwischen am PC geändert, wird nichts überschrieben, sondern du erfährst es. Das Handy behält keine Kopie, und du bestimmst, welche Handys die Notizen sehen.
+- Du öffnest ihn mit dem Knopf „Merkzettel“ auf der Seite „Statistik“ oder mit „Notiz und Note“ im Menü eines Spiels. Für Erinnerungen muss bekannt sein, welches Spiel läuft; wo Steam das nicht verrät, gehen die Notizen trotzdem.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

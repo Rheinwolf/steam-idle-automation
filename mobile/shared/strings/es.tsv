@@ -1699,6 +1699,32 @@ cf_show_gone	Solo en mis copias
 cf_err_page	La página de Steam es distinta de lo esperado. No se ha cambiado nada.
 cf_err_failed	Algo falló al copiar desde Steam Cloud. Los detalles están en el registro del PC.
 cf_phone	Los móviles ven los juegos con el número y tamaño de sus archivos, nunca nombres ni contenidos. Las copias van siempre al PC. Los juegos ocultos quedan fuera.
+jo_title	Notas de juegos
+jo_hint	Apunta dónde lo dejaste, puntúa el juego y di si ya lo has terminado. Las notas se quedan en la carpeta de este programa y nunca se envían a Steam.
+jo_empty	Aún no hay notas. Elige «Todos», escoge un juego y escribe la primera.
+jo_sum	Juegos con nota: %1$s
+jo_sum_rated	puntuados: %1$s, de media %2$s
+jo_show_noted	Con nota
+jo_show_pinned	Fijados
+jo_show_rated	Puntuados
+jo_show_open	Terminados, sin puntuar
+jo_text	¿Dónde lo dejaste? ¿Qué quieres hacer después?
+jo_no_rating	Sin puntuación
+jo_pin	Fijar arriba
+jo_date	Insertar fecha
+jo_clear	Borrar nota y puntuación
+jo_letters	%1$s de %2$s caracteres
+jo_show_all	Todos
+jo_note	Nota
+jo_rating	Puntuación
+jo_at	Cambiado
+jo_state	Estado
+jo_auto	Decidir automáticamente
+jo_phone	Tus notas están en tu PC. Este móvil las muestra y no guarda ninguna.
+jo_failed	El PC no lo ha guardado. Tu texto sigue aquí: cópialo antes de volver a abrir la nota.
+jo_demo_1	Me quedé en el puente con los dos guardias. Luego: buscar la llave en el sótano.
+jo_demo_2	Guardar antes del jefe. En serio.
+jo_demo_3	Terminado. El final no tiene sentido, las cabras eran geniales.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

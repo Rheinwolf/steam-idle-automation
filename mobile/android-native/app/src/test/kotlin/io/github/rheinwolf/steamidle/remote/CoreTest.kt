@@ -21,6 +21,10 @@ import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
+import io.github.rheinwolf.steamidle.remote.core.JotterAsk
+import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.JotterRow
+import io.github.rheinwolf.steamidle.remote.core.Rating
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -754,6 +758,19 @@ class CoreTest {
         assertEquals(listOf(null, "", "-b"), p.items.map { it.planned }); assertEquals(listOf("twice"), p.items[0].hints); assertEquals("", p.items[2].text); assertTrue(p.items[1].hints.isEmpty())
         val none = LaunchPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.auto && none.items.isEmpty() && none.error.isEmpty()); assertEquals("nofile", LaunchPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).launch)
+    }
+
+    /** v3.5.5: the own notes. Only what was changed travels, and a rating of 83 stays 83 although it is shown as four stars. */
+    @Test fun theOwnNotes() {
+        assertEquals(mapOf("show" to "all", "q" to "a b", "offset" to "50", "limit" to "9"), JotterAsk(JotterAsk.ALL, " a b ").query(50, 9))
+        assertEquals(listOf("", "½", "½", "★★½", "★★★★", "★★★★★"), listOf(0, 1, 10, 50, 83, 100).map { Rating.text(it, "stars") }); assertEquals(listOf("1/10", "9/10", "83/100"), listOf(Rating.text(4, "ten"), Rating.text(85, "ten"), Rating.text(83, "hundred")))
+        for (scale in Rating.SCALES) for (n in 0..Rating.most(scale)) assertEquals(n, Rating.step(Rating.points(n, scale), scale))
+        val p = JotterPage(JSONObject("""{"loaded":true,"scale":"ten","average":70,"max":1500,"counts":{"noted":2,"all":9},"total":2,"items":[{"appid":7,"name":"X","text":" \n first \nsecond","rating":83,"pin":true,"at":5,"minutes":90,"here":true,"state":"done","hand":true},{"appid":8,"rating":900,"state":"odd","here":false}]}"""))
+        assertTrue(p.loaded); assertEquals(listOf("ten", 70, 1500, 2, 0, 9), listOf(p.scale, p.average, p.max, p.count("noted"), p.count("rated"), p.count("all")))
+        val r = p.items[0]; assertEquals("first", r.line); assertEquals(r, JotterRow(r.json())); assertEquals(listOf(100, "", false), p.items[1].run { listOf(rating, state, here) })
+        assertEquals(emptyMap<String, Any>(), r.copy(text = "a").changes("a\n", 83, true, "done")); assertEquals(mapOf("pin" to false, "appid" to 7, "seen" to 5L), r.copy(text = "a").changes("a", 83, false, null)); assertEquals("", r.copy(text = "a").changes("a", 83, true, "")["state"])
+        assertEquals("done", r.copy(text = "a", hand = false).changes("a", 83, true, "done")["state"]); assertTrue(r.copy(text = "a", hand = false).changes("a", 83, true, "").isEmpty())
+        val none = JotterPage(JSONObject("{}")); assertTrue(!none.loaded && none.items.isEmpty() && none.scale == "stars" && none.max == 2000); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).jotter)
     }
 
     /** v3.5.2: how many people are playing. Nobody, not counted and not known yet are three different things. */

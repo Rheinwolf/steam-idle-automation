@@ -797,6 +797,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cl_tell` | `trouble` | Jogos salvos na Nuvem Steam – Mensagens sobre arquivos copiados: `trouble` = Só quando algo deu errado / `all` = Sempre que algo for copiado / `none` = Nunca (3.5.3) |
 | `cl_desktop` | sim | Jogos salvos na Nuvem Steam – Mensagem neste PC (3.5.3) |
 | `cl_phone` | sim | Jogos salvos na Nuvem Steam – Mensagem no celular (3.5.3) |
+| `jot_tell` | `none` | Notas dos jogos – Lembrar: `none` = Nunca / `start` = Quando um jogo começa / `stop` = Quando um jogo termina / `both` = Ambos. Ao iniciar um jogo, a nota dele aparece; no fim, você é perguntado onde parou. Jogos que este programa mantém abertos não contam. (3.5.5) |
+| `jot_scale` | `stars` | Notas dos jogos – Avaliações em: `stars` = Cinco estrelas, com meias / `ten` = 1 a 10 / `hundred` = 1 a 100 (3.5.5) |
+| `jot_order` | `changed` | Notas dos jogos – Ordem da lista: `changed` = Alterados por último primeiro / `name` = Por nome / `rating` = Melhor avaliação primeiro / `hours` = Primeiro os mais jogados (3.5.5) |
+| `jot_pinned` | não | Notas dos jogos – Lembrar só dos jogos fixados (3.5.5) |
+| `jot_known` | não | Notas dos jogos – No fim, perguntar só se o jogo já tiver uma nota (3.5.5) |
+| `jot_after` | 10 | Notas dos jogos – Perguntar só depois de tantos minutos de jogo [0–600] (3.5.5) |
+| `jot_again` | 60 | Notas dos jogos – Mostrar a mesma nota de novo só depois de … minutos [0–1440] (3.5.5) |
+| `jot_show` | 300 | Notas dos jogos – Caracteres da nota em um aviso [20–1000] (3.5.5) |
+| `jot_never` | `[]` | Notas dos jogos – Nunca lembrar destes jogos (AppIDs separados por vírgulas) (3.5.5) |
+| `jot_desktop` | sim | Notas dos jogos – Mensagem neste PC (3.5.5) |
+| `jot_phone` | não | Notas dos jogos – Mensagem no celular. O aviso traz o nome do jogo e diz que há uma nota. O que você escreveu não aparece. (3.5.5) |
 | `dl_on` | sim | Downloads do Steam – Ficar de olho nos downloads do Steam. Lê o que o Steam já grava neste PC e mantém uma lista do que terminou. Nada é perguntado on-line ao Steam. (3.4.6) |
 | `dl_yield` | não | Downloads do Steam – O idle dá lugar aos downloads. Só quando o Steam segura um download por causa do idle. Tempo de jogo, conquistas e cartas pausam até tudo ser baixado e depois continuam sozinhos. Se você permite downloads durante o jogo no Steam, isso não é necessário. (3.4.6) |
 | `dl_power` | `wait` | Downloads do Steam – Downloads e suspensão do PC: `off` = Não têm nada a ver um com o outro / `wait` = O PC fica acordado até tudo ser baixado (recomendado) / `alone` = … e só os downloads também podem desligá-lo depois. O que acontece no fim você decide em “Suspensão do PC”; enquanto nada for escolhido lá, o PC só fica acordado. Downloads que você pausou ou que o Steam planejou para depois não contam. (3.4.6) |
@@ -1021,6 +1032,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_launch` (3.5.0) | `control` | Opções de inicialização nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Só para ler: uma opção pode iniciar qualquer programa, por isso elas só mudam no PC. Senhas e chaves aparecem ocultas, jogos ocultos ficam de fora. |
 | `remote_players` (3.5.2) | `all` | Número de jogadores nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes dos seus jogos, quantas pessoas jogam e suas horas. Jogos ocultos ficam de fora. |
 | `remote_cloud` (3.5.3) | `all` | Nuvem Steam nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os celulares veem os jogos com a quantidade e o tamanho dos arquivos, nunca nomes ou conteúdo. As cópias vão sempre para o PC. Jogos ocultos ficam de fora. |
+| `remote_jotter` (3.5.5) | `control` | Notas dos jogos nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe tudo o que você escreveu, suas avaliações, os estados e suas horas, sempre criptografados. Ele não guarda nada. Celulares que podem controlar também podem escrever. Jogos ocultos ficam de fora. |
 | `remote_downloads` (3.4.6) | `all` | Quem vê os downloads do Steam: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe o nome e o tamanho do que o Steam baixa e baixou, a velocidade e se o idle dá lugar. Nenhuma pasta. Um celular com permissão de controle pode fazer o idle dar lugar ou continuar. |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |

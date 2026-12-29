@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Added – Your own notes, ratings and states for every game
+- **Where was I again?** “Game notes” keeps a note for each game: where you stopped, what comes next, which door you should never open again. With a search through names and texts, filters, pinned games at the top and as a CSV table.
+- **Your rating, your verdict:** five stars with halves, 1 to 10 or 1 to 100; you can change the scale at any time and nothing is lost. In the same place you say whether a game is finished, on hold or dropped, and “Pile of shame” knows it at once. A list shows what you finished but never rated.
+- **A reminder at the right moment:** if you like, the note appears when you start a game, and at the end you are asked where you stopped. Idled games do not count. Off unless you switch it on.
+- **Private:** the notes stay in the folder of the program. Steam never sees them, they are not written to the log, and messages to the phone only say that there is a note, not what is in it.
+- **On Android and iPhone:** read, write, rate and pin on the couch, also in the demo. If the note was changed on the PC in the meantime, nothing is overwritten; you are told instead. The phone keeps no copy, and you decide which phones may see the notes.
+- You open it with the button “Game notes” on the page “Statistics”, or with “Note and rating” in the menu of a game. Reminders need to know which game is running; where Steam does not tell, the notes work all the same.
+
 ## [3.5.3] – 2026-12-30
 
 ### Added – See the savegames in your Steam Cloud and copy them to your PC

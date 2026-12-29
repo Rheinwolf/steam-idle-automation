@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Nouveau – Tes propres notes, évaluations et états pour chaque jeu
+- **Où en étais-je déjà ?** « Notes de jeu » garde une note pour chaque jeu : où tu t'es arrêté, ce qui vient ensuite, quelle porte ne plus jamais ouvrir. Avec une recherche dans les noms et les textes, des filtres, les jeux épinglés en haut et en tableau CSV.
+- **Ta note, ton verdict :** cinq étoiles avec demi-étoiles, 1 à 10 ou 1 à 100 ; tu peux changer d'échelle à tout moment sans rien perdre. Au même endroit, tu dis si un jeu est terminé, en pause ou abandonné, et « Pile de la honte » le sait aussitôt. Une liste montre ce que tu as terminé sans jamais l'évaluer.
+- **Un rappel au bon moment :** si tu veux, la note apparaît quand tu lances un jeu, et à la fin on te demande où tu t'es arrêté. Les jeux idlés ne comptent pas. Désactivé par défaut.
+- **Privé :** les notes restent dans le dossier du programme. Steam ne les voit jamais, elles ne figurent pas dans le journal, et les messages au téléphone disent seulement qu'il y a une note, pas ce qu'elle contient.
+- **Sur Android et iPhone :** lire, écrire, évaluer et épingler depuis le canapé, aussi dans la démo. Si la note a été modifiée entre-temps sur le PC, rien n'est écrasé et tu en es informé. Le téléphone ne garde aucune copie, et tu choisis quels téléphones voient les notes.
+- Tu l'ouvres avec le bouton « Notes de jeu » sur la page « Statistiques », ou avec « Note et évaluation » dans le menu d'un jeu. Pour les rappels, il faut savoir quel jeu tourne ; là où Steam ne le dit pas, les notes fonctionnent quand même.
+
 ## [3.5.3] – 2026-12-30
 
 ### Nouveau – Voir les sauvegardes de ton Steam Cloud et les copier sur ton PC

@@ -1699,6 +1699,32 @@ cf_show_gone	自分のコピーのみ
 cf_err_page	Steam のページが想定と異なります。何も変更していません。
 cf_err_failed	Steam クラウドからのコピー中に問題が起きました。詳細は PC のログにあります。
 cf_phone	スマホに表示されるのはゲームとファイルの数、大きさだけで、ファイル名や中身は送られません。コピーは常に PC に保存されます。非表示のゲームは送られません。
+jo_title	ゲームメモ
+jo_hint	どこまで進めたかを書き、ゲームを評価し、もう終わったかどうかを記録できます。メモはこのプログラムのフォルダーに残り、Steam に送られることはありません。
+jo_empty	まだメモはありません。「すべて」を選び、ゲームを選んで最初のメモを書いてください。
+jo_sum	メモのあるゲーム: %1$s
+jo_sum_rated	評価済み: %1$s、平均 %2$s
+jo_show_noted	メモあり
+jo_show_pinned	固定
+jo_show_rated	評価済み
+jo_show_open	クリア済み・未評価
+jo_text	どこまで進みましたか？次に何をしますか？
+jo_no_rating	評価なし
+jo_pin	一番上に固定
+jo_date	日付を入れる
+jo_clear	メモと評価を削除
+jo_letters	%1$s / %2$s 文字
+jo_show_all	すべて
+jo_note	メモ
+jo_rating	評価
+jo_at	変更日
+jo_state	状態
+jo_auto	自動で判定
+jo_phone	メモは PC にあります。このスマホは表示するだけで、保存しません。
+jo_failed	PC が保存できませんでした。入力した文はまだ残っています。メモを開き直す前にコピーしてください。
+jo_demo_1	衛兵が2人いる橋で中断。 次は地下室の鍵を探す。
+jo_demo_2	ボスの前にセーブ。絶対に。
+jo_demo_3	クリア。結末は意味不明、ヤギは最高。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

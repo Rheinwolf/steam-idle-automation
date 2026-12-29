@@ -494,6 +494,8 @@ enum Route: Hashable {
     case players
     /// The savegames in the Steam Cloud (v3.5.3).
     case cloud
+    /// The own notes about the games (v3.5.5).
+    case jotter
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -541,6 +543,7 @@ enum Route: Hashable {
         case "launch": self = .launch
         case "players": self = .players
         case "cloud": self = .cloud
+        case "jotter": self = .jotter
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

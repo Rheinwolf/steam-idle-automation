@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Eigene Notizen, Noten und Stand für jedes Spiel (3.5.5)
+
+- **Auf Android und iPhone:** lesen, schreiben, benoten und anheften vom Sofa aus, auch in der Demo. Wurde die Notiz inzwischen am PC geändert, wird nichts überschrieben, sondern du erfährst es. Das Handy behält keine Kopie, und du bestimmst, welche Handys die Notizen sehen.
+- Das Handy bekommt alles, was du geschrieben hast, dazu deine Noten, den Stand und deine Stunden, immer verschlüsselt. Es speichert nichts davon. Handys, die steuern dürfen, können auch schreiben. Ausgeblendete Spiele bleiben draußen.
+
 ## Spielstände in der Steam-Cloud ansehen und auf den PC sichern (3.5.3)
 
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo, und ein Knopf, mit dem der PC ein Spiel oder alle kopiert. Die Kopien landen immer auf dem PC, und Dateinamen sieht das Handy nicht.

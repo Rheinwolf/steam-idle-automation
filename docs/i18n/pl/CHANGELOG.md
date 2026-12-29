@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Nowość – Własne notatki, oceny i stany dla każdej gry
+- **Na czym to ja skończyłem?** „Notatki o grach” przechowuje notatkę do każdej gry: gdzie przerwano, co dalej i których drzwi nigdy więcej nie otwierać. Z wyszukiwaniem w nazwach i tekstach, filtrami, przypiętymi grami na górze i jako tabela CSV.
+- **Twoja ocena, twój werdykt:** pięć gwiazdek z połówkami, od 1 do 10 albo od 1 do 100; skalę można zmienić w każdej chwili i nic nie przepada. W tym samym miejscu zaznaczasz, czy gra jest ukończona, wstrzymana czy porzucona, a „Kupka wstydu” wie o tym od razu. Lista pokazuje gry ukończone, ale nigdy nieocenione.
+- **Przypomnienie we właściwej chwili:** jeśli chcesz, notatka pojawia się przy starcie gry, a na końcu program pyta, gdzie przerwano. Gry idlowane się nie liczą. Domyślnie wyłączone.
+- **Prywatnie:** notatki zostają w folderze programu. Steam nigdy ich nie widzi, nie trafiają do dziennika, a powiadomienia na telefonie mówią tylko, że notatka istnieje, a nie co zawiera.
+- **Na Androidzie i iPhonie:** czytanie, pisanie, ocenianie i przypinanie z kanapy, także w wersji demo. Jeśli notatkę zmieniono w międzyczasie na komputerze, nic nie zostanie nadpisane i dowiesz się o tym. Telefon nie zachowuje kopii, a ty decydujesz, które telefony widzą notatki.
+- Otwierasz je przyciskiem „Notatki o grach” na stronie „Statystyki” albo pozycją „Notatka i ocena” w menu gry. Do przypomnień trzeba wiedzieć, która gra działa; tam, gdzie Steam tego nie podaje, notatki i tak działają.
+
 ## [3.5.3] – 2026-12-30
 
 ### Nowość – Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer

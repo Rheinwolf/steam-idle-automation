@@ -306,6 +306,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo, en een knop waarmee de pc één game of alle games kopieert. De kopieën komen altijd op de pc, en de telefoon ziet geen bestandsnamen.
 - Je opent het met de knop “Savegames in de Steam Cloud” op de pagina “Statistieken”. Het gebruikt de weblogin die je al voor de gratis pakketten hebt ingesteld. Kijken kost één vraag aan Steam, kopiëren nog één voor elke game met iets nieuws.
 
+## 📌 Je eigen notities, cijfers en status voor elke game (3.5.5)
+
+- **Waar was ik ook alweer?** “Gamenotities” bewaart een notitie bij elke game: waar je stopte, wat er daarna komt en welke deur je nooit meer moet openen. Met zoeken in namen en teksten, filters, vastgezette games bovenaan en als CSV-tabel.
+- **Jouw cijfer, jouw oordeel:** vijf sterren met halve, 1 tot 10 of 1 tot 100; je kunt de schaal altijd wisselen zonder iets te verliezen. Op dezelfde plek zeg je of een game klaar, gepauzeerd of opgegeven is, en “Stapel der schaamte” weet het meteen. Een lijst toont wat je hebt uitgespeeld maar nooit beoordeeld.
+- **Een herinnering op het juiste moment:** als je wilt verschijnt de notitie zodra je een game start, en aan het eind wordt gevraagd waar je stopte. Geïdlede games tellen niet mee. Standaard uit.
+- **Privé:** de notities blijven in de map van het programma. Steam ziet ze nooit, ze staan niet in het logboek, en meldingen op de telefoon zeggen alleen dát er een notitie is, niet wat erin staat.
+- **Op Android en iPhone:** lezen, schrijven, beoordelen en vastzetten vanaf de bank, ook in de demo. Is de notitie intussen op de pc gewijzigd, dan wordt niets overschreven en hoor je het. De telefoon bewaart geen kopie, en jij bepaalt welke telefoons de notities zien.
+- Je opent het met de knop “Gamenotities” op de pagina “Statistieken” of met “Notitie en cijfer” in het menu van een game. Voor herinneringen moet bekend zijn welke game draait; waar Steam dat niet zegt, werken de notities toch.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

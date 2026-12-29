@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.5] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`)
+
 ## [3.5.4] – 2026-12-30
 
 ### Corregido – Steam Cloud se copia de verdad y el número de jugadores sabe qué es lo habitual

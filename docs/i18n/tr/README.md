@@ -550,6 +550,7 @@ steam-idle serve playtime
 | 3.5.2 | Şu anda oyunlarını kaç kişi oynuyor | ✅ |
 | 3.5.3 | Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala | ✅ |
 | 3.5.4 | Steam Cloud gerçekten kopyalanıyor, oyuncu sayıları da neyin olağan olduğunu biliyor | ✅ |
+| 3.5.5 | Her oyun için kendi notların, puanların ve durumun | ✅ |
 
 ## Topluluk
 

@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Novità – Note, voti e stati tuoi per ogni gioco
+- **Dov'ero rimasto?** «Note sui giochi» conserva una nota per ogni gioco: dove ti sei fermato, che cosa viene dopo e quale porta non aprire mai più. Con ricerca in nomi e testi, filtri, giochi fissati in alto e come tabella CSV.
+- **Il tuo voto, il tuo verdetto:** cinque stelle con le mezze, da 1 a 10 o da 1 a 100; puoi cambiare scala in ogni momento senza perdere nulla. Nello stesso punto dici se un gioco è finito, in pausa o abbandonato, e «Pila della vergogna» lo sa subito. Un elenco mostra ciò che hai finito ma mai votato.
+- **Un promemoria al momento giusto:** se vuoi, la nota appare quando avvii un gioco e alla fine ti viene chiesto dove ti sei fermato. I giochi in idle non contano. Spento di fabbrica.
+- **Privato:** le note restano nella cartella del programma. Steam non le vede mai, non finiscono nel registro e i messaggi al telefono dicono solo che c'è una nota, non che cosa contiene.
+- **Su Android e iPhone:** leggere, scrivere, votare e fissare dal divano, anche nella demo. Se nel frattempo la nota è stata cambiata sul PC, nulla viene sovrascritto e vieni avvisato. Il telefono non ne tiene copia, e decidi tu quali telefoni vedono le note.
+- Si apre con il pulsante «Note sui giochi» nella pagina «Statistiche» o con «Nota e voto» nel menu di un gioco. Per i promemoria bisogna sapere quale gioco è in esecuzione; dove Steam non lo dice, le note funzionano lo stesso.
+
 ## [3.5.3] – 2026-12-30
 
 ### Novità – Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC

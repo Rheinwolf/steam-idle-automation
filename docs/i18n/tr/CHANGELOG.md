@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.5] – 2026-12-30
+
+### Yeni – Her oyun için kendi notların, puanların ve durumun
+- **Nerede kalmıştım?** “Oyun notları” her oyun için bir not saklar: nerede bıraktığın, sırada ne olduğu ve hangi kapıyı bir daha asla açmaman gerektiği. Adlarda ve metinlerde arama, filtreler, en üstte sabitlenmiş oyunlar ve CSV tablosu ile.
+- **Senin puanın, senin kararın:** yarımlarla beş yıldız, 1–10 veya 1–100; ölçeği istediğin zaman değiştirebilirsin, hiçbir şey kaybolmaz. Aynı yerde oyunun bittiğini, beklemede olduğunu veya bırakıldığını söylersin, “Utanç yığını” bunu hemen bilir. Bir liste, bitirip hiç puanlamadıklarını gösterir.
+- **Doğru anda hatırlatma:** istersen bir oyunu başlattığında notu görünür, sonunda da nerede kaldığın sorulur. Idle edilen oyunlar sayılmaz. Varsayılan olarak kapalı.
+- **Özel:** notlar programın klasöründe kalır. Steam onları asla görmez, günlüğe yazılmaz ve telefondaki bildirimler yalnızca bir not olduğunu söyler, içeriğini değil.
+- **Android ve iPhone'da:** kanepeden okumak, yazmak, puanlamak ve sabitlemek, demoda da. Not bu arada bilgisayarda değiştirildiyse hiçbir şeyin üzerine yazılmaz, sana haber verilir. Telefon kopya saklamaz ve notları hangi telefonların göreceğine sen karar verirsin.
+- “İstatistikler” sayfasındaki “Oyun notları” düğmesiyle veya bir oyunun menüsündeki “Not ve puan” ile açılır. Hatırlatmalar için hangi oyunun çalıştığının bilinmesi gerekir; Steam bunu söylemediğinde notlar yine de çalışır.
+
 ## [3.5.3] – 2026-12-30
 
 ### Yeni – Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala

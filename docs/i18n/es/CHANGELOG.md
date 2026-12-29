@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Nuevo – Tus propias notas, valoraciones y estados para cada juego
+- **¿Por dónde iba?** «Notas de juegos» guarda una nota para cada juego: dónde lo dejaste, qué viene después y qué puerta no deberías volver a abrir. Con búsqueda en nombres y textos, filtros, juegos fijados arriba y como tabla CSV.
+- **Tu valoración, tu veredicto:** cinco estrellas con medias, de 1 a 10 o de 1 a 100; puedes cambiar la escala cuando quieras sin perder nada. En el mismo sitio dices si un juego está terminado, en pausa o abandonado, y «Pila de la vergüenza» lo sabe al instante. Una lista muestra lo que terminaste pero nunca valoraste.
+- **Un recordatorio en el momento justo:** si quieres, la nota aparece al iniciar un juego y al final se te pregunta dónde lo dejaste. Los juegos en idle no cuentan. Desactivado de fábrica.
+- **Privado:** las notas se quedan en la carpeta del programa. Steam nunca las ve, no aparecen en el registro y los avisos al móvil solo dicen que hay una nota, no lo que pone.
+- **En Android y iPhone:** leer, escribir, valorar y fijar desde el sofá, también en la demo. Si la nota se cambió mientras tanto en el PC, no se sobrescribe nada y se te avisa. El móvil no guarda ninguna copia y tú decides qué móviles ven las notas.
+- Lo abres con el botón «Notas de juegos» en la página «Estadísticas» o con «Nota y puntuación» en el menú de un juego. Para los recordatorios hay que saber qué juego está en marcha; donde Steam no lo dice, las notas funcionan igual.
+
 ## [3.5.3] – 2026-12-30
 
 ### Nuevo – Ver las partidas de tu Steam Cloud y copiarlas a tu PC

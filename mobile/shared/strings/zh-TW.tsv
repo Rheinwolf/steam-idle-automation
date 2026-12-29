@@ -1699,6 +1699,32 @@ cf_show_gone	僅在我的副本中
 cf_err_page	Steam 的頁面與預期不同。沒有變更任何內容。
 cf_err_failed	從 Steam 雲端複製時出了問題。詳情見電腦上的記錄。
 cf_phone	手機只能看到遊戲及其檔案的數量和大小，看不到檔名或內容。副本始終儲存到電腦。隱藏的遊戲不會傳送。
+jo_title	遊戲筆記
+jo_hint	記下你玩到哪裡，為遊戲評分，並標明是否已經玩完。筆記只保存在本程式的資料夾裡，絕不會傳送給 Steam。
+jo_empty	還沒有筆記。選擇「全部」，挑一款遊戲寫下第一則。
+jo_sum	有筆記的遊戲：%1$s
+jo_sum_rated	已評分：%1$s，平均 %2$s
+jo_show_noted	有筆記
+jo_show_pinned	已釘選
+jo_show_rated	已評分
+jo_show_open	已破關，未評分
+jo_text	玩到哪裡了？接下來想做什麼？
+jo_no_rating	未評分
+jo_pin	釘選到最上方
+jo_date	插入日期
+jo_clear	刪除筆記和評分
+jo_letters	%1$s / %2$s 字
+jo_show_all	全部
+jo_note	筆記
+jo_rating	評分
+jo_at	修改時間
+jo_state	狀態
+jo_auto	自動判斷
+jo_phone	筆記保存在電腦上。這支手機只顯示，不儲存。
+jo_failed	電腦沒有儲存。你的文字還在這裡：重新開啟筆記前請先複製。
+jo_demo_1	停在有兩個守衛的橋邊。 接下來：找地下室的鑰匙。
+jo_demo_2	打頭目前先存檔。真的。
+jo_demo_3	破關了。結局莫名其妙，山羊很棒。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

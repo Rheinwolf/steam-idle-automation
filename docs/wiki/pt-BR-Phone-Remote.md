@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Suas próprias notas, avaliações e estados para cada jogo (3.5.5)
+
+- **No Android e no iPhone:** ler, escrever, avaliar e fixar do sofá, também na demonstração. Se a nota foi alterada no PC nesse meio-tempo, nada é sobrescrito e você é avisado. O celular não guarda cópia, e você decide quais celulares veem as notas.
+- O celular recebe tudo o que você escreveu, suas avaliações, os estados e suas horas, sempre criptografados. Ele não guarda nada. Celulares que podem controlar também podem escrever. Jogos ocultos ficam de fora.
+
 ## Ver os jogos salvos na sua Nuvem Steam e copiá-los para o PC (3.5.3)
 
 - **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração, e um botão para o PC copiar um jogo ou todos. As cópias sempre ficam no PC, e o celular não vê nomes de arquivos.

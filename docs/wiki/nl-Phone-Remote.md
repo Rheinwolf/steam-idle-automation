@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Je eigen notities, cijfers en status voor elke game (3.5.5)
+
+- **Op Android en iPhone:** lezen, schrijven, beoordelen en vastzetten vanaf de bank, ook in de demo. Is de notitie intussen op de pc gewijzigd, dan wordt niets overschreven en hoor je het. De telefoon bewaart geen kopie, en jij bepaalt welke telefoons de notities zien.
+- De telefoon krijgt alles wat je geschreven hebt, je cijfers, de standen en je uren, altijd versleuteld. Hij bewaart er niets van. Telefoons die mogen bedienen, kunnen ook schrijven. Verborgen games blijven erbuiten.
+
 ## De savegames in je Steam Cloud bekijken en naar je pc kopiëren (3.5.3)
 
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo, en een knop waarmee de pc één game of alle games kopieert. De kopieën komen altijd op de pc, en de telefoon ziet geen bestandsnamen.

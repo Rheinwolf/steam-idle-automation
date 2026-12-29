@@ -896,6 +896,7 @@ class Settings:
     remote_cloud: str = "all"             # … and the savegames in the Steam Cloud (v3.5.3): all | control | admin | off
     remote_launch: str = "control"        # … and Steam's launch options, to read only (v3.5.0): all | control | admin | off
     remote_players: str = "all"           # … and how many people are playing the own games (v3.5.2): all | control | admin | off
+    remote_jotter: str = "control"        # … and the own notes about the games (v3.5.5): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1223,6 +1224,18 @@ class Settings:
     players_keep: int = 60                 # keep the numbers of each day for … days, 7-365
     players_desktop: bool = True           # message on the PC
     players_phone: bool = True             # message on the phone
+    # v3.5.5 the own notes about the games (see jotter.py)
+    jot_tell: str = "none"                 # remind: none | start (show the note) | stop (ask where the person stopped) | both
+    jot_scale: str = "stars"               # ratings as stars (five, with halves) | ten | hundred; always stored as 1-100
+    jot_order: str = "changed"             # changed | name | rating | hours; pinned games come first
+    jot_pinned: bool = False               # remind only about pinned games
+    jot_known: bool = False                # at the end ask only when the game has a note already
+    jot_after: int = 10                    # … and only after … minutes of play, 0-600
+    jot_again: int = 60                    # show the same note again after … minutes at the earliest, 0-1440
+    jot_show: int = 300                    # characters of the note in a message, 20-1000
+    jot_never: list[int] = field(default_factory=list)      # never remind about these games
+    jot_desktop: bool = True               # message on the PC
+    jot_phone: bool = False                # message on the phone, without what was written
     # v3.5.0 Steam's launch options of every game (see launch_options.py)
     lo_on: bool = True                     # look by itself, so options that vanish are noticed
     lo_minutes: int = 60                   # … every … minutes, 5-1440
@@ -2401,8 +2414,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import addons, card_watch, cloud_saves, downloads, friend_status, game_news, giveaways, gone_games, launch_options, net_watch, paid_prices, pc_power, perfect_games, play_diary, players_now, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
-    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **cloud_saves.options_from(settings), **launch_options.options_from(settings), **players_now.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import addons, card_watch, cloud_saves, downloads, friend_status, game_news, giveaways, gone_games, jotter, launch_options, net_watch, paid_prices, pc_power, perfect_games, play_diary, players_now, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
+    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **cloud_saves.options_from(settings), **launch_options.options_from(settings), **players_now.options_from(settings), **jotter.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **card_watch.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

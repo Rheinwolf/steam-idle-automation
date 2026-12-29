@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Note, voti e stati tuoi per ogni gioco (3.5.5)
+
+- **Su Android e iPhone:** leggere, scrivere, votare e fissare dal divano, anche nella demo. Se nel frattempo la nota è stata cambiata sul PC, nulla viene sovrascritto e vieni avvisato. Il telefono non ne tiene copia, e decidi tu quali telefoni vedono le note.
+- Il telefono riceve tutto quello che hai scritto, i voti, gli stati e le tue ore, sempre cifrati. Non conserva nulla. I telefoni che possono comandare possono anche scrivere. I giochi nascosti restano fuori.
+
 ## Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC (3.5.3)
 
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo, e un pulsante con cui il PC copia un gioco o tutti. Le copie finiscono sempre sul PC, e il telefono non vede nomi di file.

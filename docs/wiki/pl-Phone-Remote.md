@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Własne notatki, oceny i stany dla każdej gry (3.5.5)
+
+- **Na Androidzie i iPhonie:** czytanie, pisanie, ocenianie i przypinanie z kanapy, także w wersji demo. Jeśli notatkę zmieniono w międzyczasie na komputerze, nic nie zostanie nadpisane i dowiesz się o tym. Telefon nie zachowuje kopii, a ty decydujesz, które telefony widzą notatki.
+- Telefon dostaje wszystko, co napisałeś, twoje oceny, stany i godziny, zawsze zaszyfrowane. Nic z tego nie zachowuje. Telefony, które mogą sterować, mogą też pisać. Ukryte gry pozostają poza listą.
+
 ## Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer (3.5.3)
 
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo, oraz przycisk, którym komputer kopiuje jedną grę lub wszystkie. Kopie zawsze trafiają na komputer, a telefon nie widzi nazw plików.

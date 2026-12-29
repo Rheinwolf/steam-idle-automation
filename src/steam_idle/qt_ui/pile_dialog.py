@@ -22,6 +22,7 @@ from ..pile_desk import count_text, last_text, left_text, state_text, status_tex
 from ..remote_pile import ALL, NEXT, SHOWN
 from .common import in_background, mnemonic_safe, plain, show_path, tell
 from .extras_view import DayChart
+from .jotter_dialog import open_note
 from .part_base import Part
 from .tables import Column, ListTable
 from .tool_dialogs import ToolDialog, show
@@ -122,6 +123,7 @@ class PileDialog(ToolDialog):
         if len(rows) == 1:
             menu.addSeparator()
             item(FIF.EDIT, t("beat_ctx_own"), lambda: self.own_time(rows[0]))
+            item(FIF.PENCIL_INK, t("jot_open"), lambda: open_note(self.win, rows[0].appid))
             item(FIF.GLOBE, t("free_ctx_open_steam"), lambda: webbrowser.open(f"https://store.steampowered.com/app/{rows[0].appid}/"))
         return menu
 

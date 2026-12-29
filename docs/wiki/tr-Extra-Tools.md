@@ -306,6 +306,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var, ayrıca bilgisayarın bir oyunu veya hepsini kopyalamasını sağlayan bir düğme. Kopyalar her zaman bilgisayara gider ve telefon dosya adlarını görmez.
 - “İstatistikler” sayfasındaki “Steam Cloud'daki kayıtlar” düğmesiyle açarsın. Ücretsiz paketler için zaten kurduğun web oturumunu kullanır. Bakmak Steam'e bir soruya, kopyalamak yeni bir şey olan her oyun için bir soruya daha mal olur.
 
+## 📌 Her oyun için kendi notların, puanların ve durumun (3.5.5)
+
+- **Nerede kalmıştım?** “Oyun notları” her oyun için bir not saklar: nerede bıraktığın, sırada ne olduğu ve hangi kapıyı bir daha asla açmaman gerektiği. Adlarda ve metinlerde arama, filtreler, en üstte sabitlenmiş oyunlar ve CSV tablosu ile.
+- **Senin puanın, senin kararın:** yarımlarla beş yıldız, 1–10 veya 1–100; ölçeği istediğin zaman değiştirebilirsin, hiçbir şey kaybolmaz. Aynı yerde oyunun bittiğini, beklemede olduğunu veya bırakıldığını söylersin, “Utanç yığını” bunu hemen bilir. Bir liste, bitirip hiç puanlamadıklarını gösterir.
+- **Doğru anda hatırlatma:** istersen bir oyunu başlattığında notu görünür, sonunda da nerede kaldığın sorulur. Idle edilen oyunlar sayılmaz. Varsayılan olarak kapalı.
+- **Özel:** notlar programın klasöründe kalır. Steam onları asla görmez, günlüğe yazılmaz ve telefondaki bildirimler yalnızca bir not olduğunu söyler, içeriğini değil.
+- **Android ve iPhone'da:** kanepeden okumak, yazmak, puanlamak ve sabitlemek, demoda da. Not bu arada bilgisayarda değiştirildiyse hiçbir şeyin üzerine yazılmaz, sana haber verilir. Telefon kopya saklamaz ve notları hangi telefonların göreceğine sen karar verirsin.
+- “İstatistikler” sayfasındaki “Oyun notları” düğmesiyle veya bir oyunun menüsündeki “Not ve puan” ile açılır. Hatırlatmalar için hangi oyunun çalıştığının bilinmesi gerekir; Steam bunu söylemediğinde notlar yine de çalışır.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

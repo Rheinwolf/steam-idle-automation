@@ -65,6 +65,7 @@ CAPABILITIES = (
     "launch", "action:launch_look",
     "players", "action:players_look", "action:players_stop",
     "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop",
+    "jotter", "action:jot_set",
     "steamcheck", "action:check_look", "action:check_stop",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
@@ -78,6 +79,7 @@ EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in o
 READ_POSTS = {"pings", "net", "phones", "news", "buy"}    # what a phone that may only look can post; the last three check for themselves
 CHAT = "chat/"                          # so does the messenger (v2.5.8)
 CHAT_MAX = 16384                        # bytes of one of its requests
+ACTION_MAX = 12288                      # bytes of one action: a note of 2,000 letters has up to four each (v3.5.5)
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
 EVENT_WAIT_STEP = 30.0
 LOG_WAITERS = 16                        # phones that wait for the next line of the log (v2.7.4)
@@ -642,6 +644,10 @@ class RemoteServer:
         """v3.5.2: how many people are playing the own games."""
         return _may_compare(self, who, "remote_players", self.phones.options().get("remote_players", "all") if self.phones is not None else "all")
 
+    def may_jotter(self, who: ph.Who) -> bool:
+        """v3.5.5: the own notes about the games."""
+        return _may_compare(self, who, "remote_jotter", self.phones.options().get("remote_jotter", "control") if self.phones is not None else "control")
+
     def may_addons(self, who: ph.Who) -> bool:
         """v3.4.9: which DLCs the own games are missing."""
         return _may_compare(self, who, "remote_addons", self.phones.options().get("remote_addons", "all") if self.phones is not None else "all")
@@ -672,7 +678,7 @@ class RemoteServer:
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
                 "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
-                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "gone": self.may_gone(who), "addons": self.may_addons(who), "launch": self.may_launch(who), "players": self.may_players(who), "cloud": self.may_cloud(who), "road": road(who.id) if road is not None else ""}
+                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "gone": self.may_gone(who), "addons": self.may_addons(who), "launch": self.may_launch(who), "players": self.may_players(who), "cloud": self.may_cloud(who), "jotter": self.may_jotter(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -1036,6 +1042,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_players", "this phone may not see the player numbers")
             elif method == "GET" and endpoint == "players":
                 self._json(200, bridge.remote_players({k: v[0][:200] for k, v in query.items() if v}))    # v3.5.2
+            elif endpoint == "jotter" and not server.may_jotter(who):
+                self._denied(who, "ph_no_jotter", "this phone may not see the game notes")
+            elif method == "GET" and endpoint == "jotter":
+                self._json(200, bridge.remote_jotter({k: v[0][:200] for k, v in query.items() if v}))    # v3.5.5
             elif endpoint == "addons" and not server.may_addons(who):
                 self._denied(who, "ph_no_addons", "this phone may not see the DLCs of the games")
             elif method == "GET" and endpoint == "addons":
@@ -1165,7 +1175,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
-                if length > 4096:
+                if length > ACTION_MAX:
                     self._json(413, {"error": "too large"})
                     return
                 body = self._body(length)
@@ -1194,6 +1204,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                         ("down_", server.may_downloads, "ph_no_downloads", "this phone may not see Steam's downloads"),
                         ("gone_", server.may_gone, "ph_no_gone", "this phone may not see the games that are no longer for sale"),
                         ("players_", server.may_players, "ph_no_players", "this phone may not see the player numbers"),
+                        ("jot_", server.may_jotter, "ph_no_jotter", "this phone may not see the game notes"),
                         ("addon_", server.may_addons, "ph_no_addons", "this phone may not see the DLCs of the games"),
                         ("launch_", server.may_launch, "ph_no_launch", "this phone may not see the launch options"),
                         ("cloud_", server.may_cloud, "ph_no_cloud", "this phone may not see the Steam Cloud")):
@@ -1350,6 +1361,9 @@ class UiThreadBridge:
 
     def remote_players(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_players(ask)  # type: ignore[attr-defined]    # and here
+
+    def remote_jotter(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_jotter(ask)  # type: ignore[attr-defined]    # and here
 
     def remote_addons(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_addons(ask)  # type: ignore[attr-defined]    # and here

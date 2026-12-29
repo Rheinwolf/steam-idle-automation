@@ -306,6 +306,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone:** the same list with search and filter, also in the demo, and a button that makes the PC copy one game or all of them. The copies always land on the PC, and the phone sees no file names.
 - You open it with the button “Savegames in the Steam Cloud” on the page “Statistics”. It uses the web login you already set up for the free packages. Looking costs one question to Steam; copying costs one more for each game with something new.
 
+## 📌 Your own notes, ratings and states for every game (3.5.5)
+
+- **Where was I again?** “Game notes” keeps a note for each game: where you stopped, what comes next, which door you should never open again. With a search through names and texts, filters, pinned games at the top and as a CSV table.
+- **Your rating, your verdict:** five stars with halves, 1 to 10 or 1 to 100; you can change the scale at any time and nothing is lost. In the same place you say whether a game is finished, on hold or dropped, and “Pile of shame” knows it at once. A list shows what you finished but never rated.
+- **A reminder at the right moment:** if you like, the note appears when you start a game, and at the end you are asked where you stopped. Idled games do not count. Off unless you switch it on.
+- **Private:** the notes stay in the folder of the program. Steam never sees them, they are not written to the log, and messages to the phone only say that there is a note, not what is in it.
+- **On Android and iPhone:** read, write, rate and pin on the couch, also in the demo. If the note was changed on the PC in the meantime, nothing is overwritten; you are told instead. The phone keeps no copy, and you decide which phones may see the notes.
+- You open it with the button “Game notes” on the page “Statistics”, or with “Note and rating” in the menu of a game. Reminders need to know which game is running; where Steam does not tell, the notes work all the same.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

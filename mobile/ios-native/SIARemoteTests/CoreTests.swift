@@ -1617,6 +1617,44 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "launch_look"]); XCTAssertTrue(try page().running)
     }
 
+    // v3.5.5: the own notes; only what was changed travels, and a rating of 83 stays 83 although it is shown as four stars
+    func testTheOwnNotes() {
+        XCTAssertEqual(JotterAsk(show: JotterAsk.all, words: " a b ").query(offset: 50, limit: 9), "show=all&q=a%20b&offset=50&limit=9")
+        XCTAssertEqual([0, 1, 10, 50, 83, 100].map { Rating.text($0, "stars") }, ["", "½", "½", "★★½", "★★★★", "★★★★★"]); XCTAssertEqual([Rating.text(4, "ten"), Rating.text(85, "ten"), Rating.text(83, "hundred")], ["1/10", "9/10", "83/100"])
+        for scale in Rating.scales { for n in 0...Rating.most(scale) { XCTAssertEqual(Rating.step(Rating.points(n, scale), scale), n) } }
+        let items: [JSON] = [["appid": 7, "name": "X", "text": " \n first \nsecond", "rating": 83, "pin": true, "at": 5, "minutes": 90, "here": true, "state": "done", "hand": true], ["appid": 8, "rating": 900, "state": "odd", "here": false]]
+        let p = JotterPage(["loaded": true, "scale": "ten", "average": 70, "max": 1500, "counts": ["noted": 2, "all": 9] as JSON, "total": 2, "items": items])
+        XCTAssertTrue(p.loaded); XCTAssertEqual(p.scale, "ten"); XCTAssertEqual([p.average, p.max, p.total], [70, 1500, 2]); XCTAssertEqual(JotterAsk.shows.map { p.counts[$0] }, [2, 0, 0, 0, 9])
+        XCTAssertEqual(p.items[0].line, "first"); XCTAssertEqual(JotterRow(p.items[0].json), p.items[0]); XCTAssertEqual(p.items[1].rating, 100); XCTAssertEqual(p.items[1].state, ""); XCTAssertFalse(p.items[1].here)
+        var r = p.items[0]; r.text = "a"
+        XCTAssertTrue(r.changes(text: "a\n", rating: 83, pin: true, state: "done").isEmpty)
+        let c = r.changes(text: "a", rating: 83, pin: false, state: nil)
+        XCTAssertEqual(Set(c.keys), ["pin", "appid", "seen"]); XCTAssertEqual(J.i(c["seen"]), 5); XCTAssertFalse(J.b(c["pin"], true)); XCTAssertEqual(r.changes(text: "a", rating: 83, pin: true, state: "")["state"] as? String, "")
+        r.hand = false
+        XCTAssertTrue(r.changes(text: "a", rating: 83, pin: true, state: "").isEmpty); XCTAssertEqual(r.changes(text: "a", rating: 83, pin: true, state: "done")["state"] as? String, "done")
+        let none = JotterPage([:]); XCTAssertFalse(none.loaded); XCTAssertEqual(none.max, 2000); XCTAssertEqual(none.scale, "stars"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).jotter)
+        XCTAssertEqual(Route(url: Route.jotter.url), .jotter)
+    }
+
+    func testTheNotesInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: JotterAsk = JotterAsk()) throws -> JotterPage { JotterPage(try own.answer("GET", "jotter?" + ask.query(offset: 0, limit: 200), nil)) }
+        func set(_ changes: JSON) throws { var body = changes; body["action"] = "jot_set"; _ = try own.answer("POST", "action", body) }
+        for show in JotterAsk.shows { let p = try page(JotterAsk(show: show)); XCTAssertEqual(p.total, p.counts[show]) }
+        let all = try page(JotterAsk(show: JotterAsk.all))
+        XCTAssertEqual(all.items.first?.pin, true); XCTAssertGreaterThan(all.average, 0); XCTAssertTrue(all.items.allSatisfy { !$0.state.isEmpty }); XCTAssertGreaterThan(all.counts[JotterAsk.noted] ?? 0, 0)
+        let r = try XCTUnwrap(all.items.first(where: \.isEmpty))
+        try set(r.changes(text: "Hello", rating: 70, pin: false, state: "dropped"))
+        let found = try page(JotterAsk(show: JotterAsk.all, words: "hello")).items
+        XCTAssertEqual(found.count, 1)
+        let now = try XCTUnwrap(found.first)
+        XCTAssertEqual(now.appid, r.appid); XCTAssertEqual(now.rating, 70); XCTAssertEqual(now.state, "dropped"); XCTAssertTrue(now.hand)
+        try set(now.changes(text: "", rating: 0, pin: false, state: ""))
+        let back = try page(JotterAsk(show: JotterAsk.all)).items.first { $0.appid == r.appid }
+        XCTAssertEqual(back?.isEmpty, true); XCTAssertEqual(back?.state, r.state)
+        XCTAssertThrowsError(try set(["appid": 1, "text": "x"]))
+    }
+
     // v3.5.2: how many people are playing; nobody, not counted and not known yet are three different things
     func testHowManyArePlaying() {
         XCTAssertEqual(PlayersAsk(show: PlayersAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")

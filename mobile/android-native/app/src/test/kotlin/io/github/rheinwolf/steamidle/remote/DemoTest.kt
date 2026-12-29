@@ -25,6 +25,8 @@ import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
+import io.github.rheinwolf.steamidle.remote.core.JotterAsk
+import io.github.rheinwolf.steamidle.remote.core.JotterPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -260,6 +262,20 @@ class DemoTest {
         for (show in LaunchAsk.SHOWS) { val p = page(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.items.all { if (show == LaunchAsk.WAITING) it.planned != null else if (show == LaunchAsk.ODD) it.hints.isNotEmpty() else it.text.isNotEmpty() || it.planned != null }) }
         val all = page(); assertEquals(all.using, all.items.count { it.text.isNotEmpty() }); assertTrue(all.games > all.total && all.items.any { it.planned == "" } && all.items.any { it.text.isEmpty() }); assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name })
         assertEquals(listOf("Goat Accountant"), page(LaunchAsk(words = "GOAT")).items.map { it.name }); assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"launch_look"}""")); assertTrue(page().running)
+    }
+
+    /** v3.5.5: invented notes; what is written stays as long as the demo runs. */
+    @Test fun theNotesInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.jotter); assertTrue(api.ping().has("jotter") && api.ping().can("jot_set")); assertTrue(api.jotter(JotterAsk()).items.isNotEmpty())
+        suspend fun page(ask: JotterAsk = JotterAsk()) = JotterPage(own.answer("GET", "jotter", ask.query(0, 200)))
+        suspend fun set(changes: Map<String, Any>) = own.answer("POST", "action", body = JSONObject(changes).put("action", "jot_set"))
+        for (show in JotterAsk.SHOWS) { val p = page(JotterAsk(show)); assertEquals(show, p.count(show), p.total) }
+        val all = page(JotterAsk(JotterAsk.ALL)); assertTrue(all.items.first().pin && all.average in 1..100 && all.items.all { it.state.isNotEmpty() })
+        val r = all.items.first { it.empty }; set(r.changes("Hello", 70, false, "dropped"))
+        val now = page(JotterAsk(JotterAsk.ALL, "hello")).items.single(); assertEquals(listOf(r.appid, "Hello", 70, "dropped", true), listOf(now.appid, now.text, now.rating, now.state, now.hand)); assertTrue(now.at > 0)
+        set(now.changes("", 0, false, "")); val back = page(JotterAsk(JotterAsk.ALL)).items.first { it.appid == r.appid }; assertTrue(back.empty && !back.hand); assertEquals(r.state, back.state)
+        assertTrue(runCatching { set(mapOf("appid" to 1, "text" to "x")) }.isFailure)
     }
 
     /** v3.5.2: invented player numbers; every list says the same. */
