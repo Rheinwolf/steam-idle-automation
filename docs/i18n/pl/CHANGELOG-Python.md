@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.4] – 2026-12-30
+
+### Dodano – Rozszerzenie przeglądarki: wartości rynkowe na stronach Steam
+- **Ile są warte przedmioty:** w wyszukiwarce rynku i w twoim ekwipunku mała etykieta na każdym przedmiocie pokazuje, ile dostaniesz za niego po opłatach i ile sztuk masz. Wartości pochodzą z tego, co program już wie, więc pełna strona nie kosztuje Steam ani jednego zapytania. „≈” oznacza przybliżoną wartość z listy całego rynku.
+- **Przedmiot, którego strona jest otwarta:** cena, kwota po opłatach, ile sztuk masz, zmiana w ciągu 30 dni i roku, zakres z ostatniego roku i sprzedaż z ostatnich 24 godzin.
+- **Twój ekwipunek:** strona ekwipunku pokazuje, ile masz przedmiotów i ile przyniosą po opłatach.
+- **Odznaki:** na stronie odznaki jedno kliknięcie pobiera koszt brakujących kart do następnego i do najwyższego poziomu. Kolejny przycisk otwiera stronę zakupu Steam z tymi kartami.
+- **Tylko podgląd:** rozszerzenie nigdy niczego nie kupuje, nie sprzedaje ani nie potwierdza, robisz to samodzielnie na Steam. Każdą część można wyłączyć, a ty wybierasz, jaką kwotę pokazują etykiety i od jakiej kwoty się pojawiają.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

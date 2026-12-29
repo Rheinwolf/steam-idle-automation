@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.4] – 2026-12-30
+
+### Toegevoegd – Browserextensie: marktwaarden op de pagina's van Steam
+- **Wat dingen waard zijn:** in de marktzoekfunctie en in je inventaris toont een klein label op elk voorwerp wat je er na kosten voor krijgt en hoeveel je er hebt. De waarden komen uit wat het programma al weet, dus een volle pagina kost Steam geen enkele vraag. '≈' staat voor een geschatte waarde uit de lijst van de hele markt.
+- **Het voorwerp waarvan de pagina open is:** prijs, wat je na kosten krijgt, hoeveel je er hebt, de verandering over 30 dagen en een jaar, de bandbreedte van het afgelopen jaar en de verkopen van de laatste 24 uur.
+- **Je inventaris:** de inventarispagina toont hoeveel voorwerpen je hebt en wat ze na kosten opbrengen.
+- **Badges:** op de pagina van een badge haalt één klik op wat de ontbrekende kaarten voor het volgende en voor het hoogste niveau kosten. De volgende knop opent Steams eigen aankooppagina met precies die kaarten.
+- **Alleen kijken:** de extensie koopt, verkoopt of bevestigt nooit iets, dat doe je zelf op Steam. Elk onderdeel kan uit, en je kiest welk bedrag de labels tonen en vanaf welk bedrag ze verschijnen.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

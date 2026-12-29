@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Resaltar hasta un … % por encima del precio más bajo"
+ },
+ "m_price": {
+  "message": "En el mercado"
+ },
+ "m_net": {
+  "message": "Recibes tras las comisiones"
+ },
+ "m_owned": {
+  "message": "Tienes"
+ },
+ "m_month": {
+  "message": "Últimos 30 días"
+ },
+ "m_year": {
+  "message": "Último año"
+ },
+ "m_range": {
+  "message": "Rango en el último año"
+ },
+ "m_sold": {
+  "message": "Vendidos en 24 horas"
+ },
+ "m_pieces": {
+  "message": "Artículos en tu inventario"
+ },
+ "m_worth": {
+  "message": "Valor tras las comisiones"
+ },
+ "m_unpriced": {
+  "message": "Artículos sin precio"
+ },
+ "c_reading": {
+  "message": "El programa está leyendo los cromos…"
+ },
+ "c_wait": {
+  "message": "Steam pide una pausa. Sigue en $1 min."
+ },
+ "c_limit": {
+  "message": "Steam pide una pausa. Inténtalo de nuevo en unos minutos."
+ },
+ "c_login": {
+  "message": "El programa no ha iniciado sesión en la web de Steam."
+ },
+ "c_none": {
+  "message": "Steam no indica ninguna insignia con cromos para este juego."
+ },
+ "c_read": {
+  "message": "Obtener precios de los cromos"
+ },
+ "c_next": {
+  "message": "Falta para el nivel $1"
+ },
+ "c_all": {
+  "message": "nada, tienes todos los cromos"
+ },
+ "c_full": {
+  "message": "Falta hasta el nivel $1"
+ },
+ "c_nowhere": {
+  "message": "Cromos que nadie vende ahora mismo"
+ },
+ "c_list": {
+  "message": "Cromos que faltan"
+ },
+ "c_open": {
+  "message": "Abrir la página de compra de Steam"
+ },
+ "o_market": {
+  "message": "Valor de mercado del artículo cuya página está abierta"
+ },
+ "o_market_signs": {
+  "message": "Pequeñas marcas con el valor en los artículos del mercado y del inventario"
+ },
+ "o_inventory": {
+  "message": "Valor de tu inventario en la página del inventario"
+ },
+ "o_cards": {
+  "message": "Lo que cuestan los cromos que faltan, en las páginas de insignias"
+ },
+ "o_market_amount": {
+  "message": "Importe en las marcas"
+ },
+ "a_net": {
+  "message": "Lo que recibes tras las comisiones"
+ },
+ "a_price": {
+  "message": "Lo que paga el comprador"
+ },
+ "o_market_from": {
+  "message": "Marcas solo a partir de este importe"
  }
 }

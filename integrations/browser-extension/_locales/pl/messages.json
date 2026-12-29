@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Wyróżniaj do … % powyżej najniższej ceny"
+ },
+ "m_price": {
+  "message": "Na rynku"
+ },
+ "m_net": {
+  "message": "Dostajesz po opłatach"
+ },
+ "m_owned": {
+  "message": "Masz"
+ },
+ "m_month": {
+  "message": "Ostatnie 30 dni"
+ },
+ "m_year": {
+  "message": "Ostatni rok"
+ },
+ "m_range": {
+  "message": "Zakres w ostatnim roku"
+ },
+ "m_sold": {
+  "message": "Sprzedane w 24 godziny"
+ },
+ "m_pieces": {
+  "message": "Przedmioty w twoim ekwipunku"
+ },
+ "m_worth": {
+  "message": "Wartość po opłatach"
+ },
+ "m_unpriced": {
+  "message": "Przedmioty bez ceny"
+ },
+ "c_reading": {
+  "message": "Program czyta karty…"
+ },
+ "c_wait": {
+  "message": "Steam chce przerwy. Dalej za $1 min."
+ },
+ "c_limit": {
+  "message": "Steam chce przerwy. Spróbuj ponownie za kilka minut."
+ },
+ "c_login": {
+  "message": "Program nie jest zalogowany na stronie Steam."
+ },
+ "c_none": {
+  "message": "Steam nie podaje dla tej gry odznaki z kartami."
+ },
+ "c_read": {
+  "message": "Pobierz ceny kart"
+ },
+ "c_next": {
+  "message": "Brakuje do poziomu $1"
+ },
+ "c_all": {
+  "message": "niczego, masz wszystkie karty"
+ },
+ "c_full": {
+  "message": "Brakuje aż do poziomu $1"
+ },
+ "c_nowhere": {
+  "message": "Karty, których nikt teraz nie sprzedaje"
+ },
+ "c_list": {
+  "message": "Brakujące karty"
+ },
+ "c_open": {
+  "message": "Otwórz stronę zakupu Steam"
+ },
+ "o_market": {
+  "message": "Wartość rynkowa przedmiotu, którego strona jest otwarta"
+ },
+ "o_market_signs": {
+  "message": "Małe znaczniki z wartością na przedmiotach na rynku i w ekwipunku"
+ },
+ "o_inventory": {
+  "message": "Wartość twojego ekwipunku na stronie ekwipunku"
+ },
+ "o_cards": {
+  "message": "Ile kosztują brakujące karty, na stronach odznak"
+ },
+ "o_market_amount": {
+  "message": "Kwota na znacznikach"
+ },
+ "a_net": {
+  "message": "Ile dostajesz po opłatach"
+ },
+ "a_price": {
+  "message": "Ile płaci kupujący"
+ },
+ "o_market_from": {
+  "message": "Znaczniki dopiero od tej kwoty"
  }
 }

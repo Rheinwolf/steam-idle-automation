@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.4] – 2026-12-30
+
+### Añadido – Extensión del navegador: valores del mercado en las páginas de Steam
+- **Cuánto valen las cosas:** en la búsqueda del mercado y en tu inventario, una pequeña etiqueta en cada artículo muestra lo que recibirías tras las comisiones y cuántos tienes. Los valores salen de lo que el programa ya sabe, así que una página llena no le cuesta a Steam ni una consulta. «≈» indica un valor aproximado de la lista de todo el mercado.
+- **El artículo cuya página está abierta:** precio, lo que recibes tras las comisiones, cuántos tienes, el cambio en 30 días y en un año, el rango del último año y las ventas de las últimas 24 horas.
+- **Tu inventario:** la página del inventario muestra cuántos artículos tienes y cuánto dan tras las comisiones.
+- **Insignias:** en la página de una insignia, un clic obtiene lo que cuestan los cromos que faltan para el siguiente nivel y para el nivel máximo. El botón siguiente abre la página de compra de Steam con esos cromos.
+- **Solo mirar:** la extensión nunca compra, vende ni confirma nada; eso lo haces tú en Steam. Cada parte se puede desactivar, y tú eliges qué importe muestran las etiquetas y a partir de qué importe aparecen.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

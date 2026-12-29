@@ -472,6 +472,8 @@
       "bx_failed": "Klasör yazılamadı: {error}",
       "bx_intro": "Tarayıcınızdaki Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir: saat, hedef, başarımlar, çalışıyor mu. Tek tıkla başlatır veya durdurur.",
       "bx_log_on": "Tarayıcı uzantısı: 127.0.0.1:{port} üzerinden bağlanabilir (yalnızca bu PC).",
+      "bx_market": "Steam sayfalarında pazar değerleri",
+      "bx_market_hint": "Uzantı, pazar ve envanter sayfalarında eşyaların ne ettiğini ve kesintilerden sonra ne kaldığını, rozet sayfalarında ise eksik kartların fiyatını gösterir. Sayılar programın pazar listelerinden gelir; Steam'e yalnızca sayfası açık olan eşya için ve oturum açmadan sorar. Burada hiçbir şey satılmaz ya da alınmaz.",
       "bx_new_confirm": "Yeni anahtar oluşturulsun mu? Yeni bağlantı kodunu yapıştırana kadar uzantı giremez.",
       "bx_not_seen": "Başlangıçtan beri hiçbir uzantı bağlanmadı.",
       "bx_on": "Tarayıcı uzantısına izin ver",

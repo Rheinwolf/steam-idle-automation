@@ -4,6 +4,17 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.6.4] – 2026-12-30
+
+### Đã thêm – Tiện ích trình duyệt: giá thị trường trên các trang Steam
+- **Đồ của bạn đáng giá bao nhiêu:** khi tìm kiếm trên chợ và trong kho đồ của bạn, một dấu nhỏ trên mỗi vật phẩm cho biết bạn nhận được bao nhiêu sau phí và bạn có mấy món. Các giá trị lấy từ những gì chương trình đã biết, nên một trang đầy vật phẩm cũng không tốn của Steam một lượt hỏi nào. “≈” là giá trị ước chừng từ danh sách toàn bộ chợ.
+- **Vật phẩm có trang đang mở:** giá, số bạn nhận sau phí, số lượng bạn có, thay đổi trong 30 ngày và trong một năm, khoảng giá của một năm qua và số lượng bán trong 24 giờ gần nhất.
+- **Kho đồ của bạn:** trang kho đồ cho biết bạn có bao nhiêu vật phẩm và chúng mang lại bao nhiêu sau phí.
+- **Huy hiệu:** trên trang của một huy hiệu, một cú nhấp sẽ lấy số tiền cần cho các thẻ còn thiếu để lên cấp tiếp theo và cấp cao nhất. Nút tiếp theo mở trang mua của chính Steam với đúng những thẻ đó.
+- **Chỉ xem:** tiện ích không bao giờ mua, bán hay xác nhận bất cứ thứ gì, việc đó bạn tự làm trên Steam. Mỗi phần đều tắt được, và bạn chọn dấu hiện số tiền nào và từ số tiền bao nhiêu thì dấu xuất hiện.
+
+- **Kiểm thử:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

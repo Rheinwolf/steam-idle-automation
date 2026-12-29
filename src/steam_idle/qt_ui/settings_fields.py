@@ -2088,6 +2088,7 @@ GROUPS: tuple[Group, ...] = (
             switch("browser_enabled", "bx_on"),
             switch("browser_control", "bx_control", hint="bx_control_hint", needs=on("browser_enabled")),
             switch("browser_prices", "bx_prices", hint="bx_prices_hint", needs=on("browser_enabled")),
+            switch("browser_market", "bx_market", hint="bx_market_hint", needs=on("browser_enabled")),
             Part("browser", ("bx_setup", "bx_code", "ai_new_key")),
         ), hint="bx_intro"),
         Section(items=(

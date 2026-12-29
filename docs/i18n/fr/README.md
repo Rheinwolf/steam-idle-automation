@@ -559,6 +559,7 @@ steam-idle serve playtime
 | 3.6.1 | La police de ton choix : 60 incluses, plus de 1 800 autres à la demande | ✅ |
 | 3.6.2 | Les langues restent, les mods débranchés ne sont pas perdus, les programmes démarrent à coup sûr | ✅ |
 | 3.6.3 | Cinq nouvelles langues : indonésien, vietnamien, thaï, bengali et ourdou | ✅ |
+| 3.6.4 | Extension de navigateur : valeurs du marché sur les pages de Steam | ✅ |
 
 ## Communauté
 

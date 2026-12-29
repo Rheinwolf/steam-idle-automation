@@ -559,6 +559,7 @@ steam-idle serve playtime
 | 3.6.1 | Kies je lettertype: 60 inbegrepen, ruim 1.800 andere met één klik | ✅ |
 | 3.6.2 | Talen blijven, losgekoppelde mods zijn niet kwijt, programma's starten betrouwbaar | ✅ |
 | 3.6.3 | Vijf nieuwe talen: Indonesisch, Vietnamees, Thai, Bengaals en Urdu | ✅ |
+| 3.6.4 | Browserextensie: marktwaarden op de pagina's van Steam | ✅ |
 
 ## Community
 

@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "高出历史最低价不超过 … % 时突出显示"
+ },
+ "m_price": {
+  "message": "市场价格"
+ },
+ "m_net": {
+  "message": "扣除手续费后你得到"
+ },
+ "m_owned": {
+  "message": "你拥有"
+ },
+ "m_month": {
+  "message": "最近 30 天"
+ },
+ "m_year": {
+  "message": "最近一年"
+ },
+ "m_range": {
+  "message": "最近一年的价格区间"
+ },
+ "m_sold": {
+  "message": "24 小时内售出"
+ },
+ "m_pieces": {
+  "message": "你库存中的物品"
+ },
+ "m_worth": {
+  "message": "扣除手续费后的价值"
+ },
+ "m_unpriced": {
+  "message": "没有价格的物品"
+ },
+ "c_reading": {
+  "message": "程序正在读取卡牌……"
+ },
+ "c_wait": {
+  "message": "Steam 需要休息一下，$1 分钟后继续。"
+ },
+ "c_limit": {
+  "message": "Steam 需要休息一下，请几分钟后再试。"
+ },
+ "c_login": {
+  "message": "程序没有登录 Steam 网站。"
+ },
+ "c_none": {
+  "message": "Steam 没有列出这款游戏的卡牌徽章。"
+ },
+ "c_read": {
+  "message": "获取卡牌价格"
+ },
+ "c_next": {
+  "message": "升到 $1 级还缺"
+ },
+ "c_all": {
+  "message": "不缺，你已有全部卡牌"
+ },
+ "c_full": {
+  "message": "一直到 $1 级还缺"
+ },
+ "c_nowhere": {
+  "message": "目前没有人出售的卡牌"
+ },
+ "c_list": {
+  "message": "缺少的卡牌"
+ },
+ "c_open": {
+  "message": "打开 Steam 的购买页面"
+ },
+ "o_market": {
+  "message": "当前打开页面的物品的市场价值"
+ },
+ "o_market_signs": {
+  "message": "在市场和库存的物品上用小标记显示价值"
+ },
+ "o_inventory": {
+  "message": "在库存页面显示你的库存价值"
+ },
+ "o_cards": {
+  "message": "在徽章页面显示缺少的卡牌要多少钱"
+ },
+ "o_market_amount": {
+  "message": "标记上的金额"
+ },
+ "a_net": {
+  "message": "扣除手续费后你得到的"
+ },
+ "a_price": {
+  "message": "买家支付的"
+ },
+ "o_market_from": {
+  "message": "只在达到此金额时显示标记"
  }
 }

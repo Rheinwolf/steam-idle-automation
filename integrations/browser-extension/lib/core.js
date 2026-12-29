@@ -4,12 +4,15 @@
 export const DEFAULTS = Object.freeze({
   store: true, community: true, lists: true,
   progress: true, achievements: true, button: true, free: true, price: true, priceOwned: false, priceNear: 5,
+  market: true, marketSigns: true, marketAmount: "net", marketFrom: 0, inventory: true, cards: true,
   place: "page", signs: "all", hideDone: false, confirmStop: false, refresh: 15, badge: "running",
 });
 
-const CHOICES = { place: ["page", "right", "left"], signs: ["all", "open", "running"], badge: ["running", "open", "off"] };
+const CHOICES = { place: ["page", "right", "left"], signs: ["all", "open", "running"], badge: ["running", "open", "off"],
+                  marketAmount: ["net", "price"] };
 export const REFRESH = { min: 5, max: 600 };
 export const NEAR = { min: 0, max: 100 };
+export const FROM = { min: 0, max: 1000 };
 
 const whole = (value, { min, max }, best) => {
   const number = Math.round(Number(value ?? best));
@@ -25,6 +28,8 @@ export function cleanSettings(raw) {
     else if (CHOICES[key]?.includes(value)) out[key] = value;
   }
   out.refresh = whole(raw?.refresh, REFRESH, DEFAULTS.refresh);
+  const from = Number(raw?.marketFrom ?? DEFAULTS.marketFrom);
+  out.marketFrom = Number.isFinite(from) ? Math.min(FROM.max, Math.max(FROM.min, Math.round(from * 100) / 100)) : DEFAULTS.marketFrom;
   out.priceNear = whole(raw?.priceNear, NEAR, DEFAULTS.priceNear);
   return out;
 }

@@ -4,6 +4,10 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.4] – 2026-12-30
+
+Nessuna modifica propria. Questa versione cambia solo l'app desktop.
+
 ## [3.6.3] – 2026-12-30
 
 ### Novità – Altre cinque lingue da leggere e da parlare

@@ -4,6 +4,10 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.4] – 2026-12-30
+
+Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.
+
 ## [3.6.3] – 2026-12-30
 
 ### Yeni – Okumak ve konuşmak için beş dil daha

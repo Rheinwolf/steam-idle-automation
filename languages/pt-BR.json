@@ -472,6 +472,8 @@
       "bx_failed": "Não foi possível gravar a pasta: {error}",
       "bx_intro": "Mostra nas páginas da Steam no navegador como está um jogo aqui: horas, meta, conquistas, em execução ou não. Um clique inicia ou para.",
       "bx_log_on": "Extensão do navegador: pode se conectar em 127.0.0.1:{port} (só este PC).",
+      "bx_market": "Valores de mercado nas páginas da Steam",
+      "bx_market_hint": "Nas páginas do mercado e do inventário, a extensão mostra quanto valem os itens e o que sobra após as taxas; nas de insígnias, quanto custam as cartas que faltam. Os números vêm das listas de mercado do programa; ele só pergunta à Steam, sem entrar na conta, sobre o item cuja página está aberta. Nada é vendido ou comprado aqui.",
       "bx_new_confirm": "Criar uma nova chave? A extensão fica bloqueada até você colar nela o novo código de conexão.",
       "bx_not_seen": "Nenhuma extensão apareceu desde o início.",
       "bx_on": "Deixar a extensão do navegador entrar",

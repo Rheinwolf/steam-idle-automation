@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.4] – 2026-12-30
+
+### Ajouté – Extension de navigateur : valeurs du marché sur les pages de Steam
+- **Ce que valent les objets :** dans la recherche du marché et dans votre inventaire, une petite étiquette sur chaque objet indique ce que vous en tireriez après les frais et combien vous en avez. Les valeurs viennent de ce que le programme sait déjà : une page pleine ne coûte aucune requête à Steam. « ≈ » signale une valeur approximative tirée de la liste de tout le marché.
+- **L'objet dont la page est ouverte :** prix, ce que vous recevez après les frais, nombre d'exemplaires, évolution sur 30 jours et sur un an, fourchette de la dernière année et ventes des dernières 24 heures.
+- **Votre inventaire :** la page de l'inventaire indique combien d'objets vous avez et ce qu'ils rapportent après les frais.
+- **Badges :** sur la page d'un badge, un clic récupère le coût des cartes manquantes pour le niveau suivant et pour le niveau maximal. Le bouton suivant ouvre la page d'achat de Steam avec ces cartes.
+- **Regarder seulement :** l'extension n'achète, ne vend et ne confirme jamais rien, c'est vous qui le faites sur Steam. Chaque partie peut être désactivée, et vous choisissez le montant affiché sur les étiquettes et à partir de quel montant elles apparaissent.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

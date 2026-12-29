@@ -472,6 +472,8 @@
       "bx_failed": "Impossible d'écrire le dossier : {error}",
       "bx_intro": "Montre sur les pages Steam du navigateur où en est un jeu ici : heures, objectif, succès, en cours ou non. Un clic le lance ou l'arrête.",
       "bx_log_on": "Extension de navigateur : connexion possible sur 127.0.0.1:{port} (ce PC uniquement).",
+      "bx_market": "Valeurs du marché sur les pages Steam",
+      "bx_market_hint": "Sur les pages du marché et de l'inventaire, l'extension montre la valeur des objets et ce qui reste après les frais ; sur les pages de badges, le prix des cartes manquantes. Les chiffres viennent des listes de marché du programme ; il n'interroge Steam, sans se connecter, que pour l'objet dont la page est ouverte. Rien n'est vendu ni acheté ici.",
       "bx_new_confirm": "Créer une nouvelle clé ? L'extension est bloquée jusqu'à ce que vous y colliez le nouveau code de connexion.",
       "bx_not_seen": "Aucune extension ne s'est présentée depuis le démarrage.",
       "bx_on": "Laisser entrer l'extension de navigateur",

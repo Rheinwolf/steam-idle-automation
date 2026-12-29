@@ -5,7 +5,7 @@ game and may start or stop it. Same rules as for the AI endpoint, and stricter w
 
 * ``127.0.0.1`` only, its own key, a lock after too many wrong keys. The key is not the phone's or the AI's.
 * Web pages are refused: only requests of a browser extension (or without ``Origin``) get as far as the key.
-* The answers hold games, hours, achievements and store prices, never the log, keys, cookies or the Steam sign-in.
+* The answers hold games, hours, achievements, store prices and market values (v3.6.4), never the log, keys, cookies or the Steam sign-in.
 * It can start and stop playtime. Unlocking achievements is not possible from here at all.
 
 Contract: ``docs/BROWSER_API.md``. The second half of this file puts the extension's files into a folder the
@@ -68,13 +68,14 @@ class BrowserServer(LocalServer):
 
     def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
                  language: Callable[[], str] = lambda: "en",
-                 prices: Callable[[int], Optional[dict]] = lambda _appid: None) -> None:
+                 prices: Callable[[int], Optional[dict]] = lambda _appid: None, market: Any = None) -> None:
         super().__init__()
         self.bridge = bridge
         self.version = version
         self.control_allowed = control_allowed
         self.language = language
         self.prices = prices      # v3.2.3, see price_lookup.py
+        self.market = market      # v3.6.4, see market_lookup.py; None = there is none
         self.last_client = ""     # "chrome/2.7.8", shown in the settings
         self.last_seen = 0.0
         self._rows: dict[int, dict] = {}
@@ -101,9 +102,18 @@ class BrowserServer(LocalServer):
             return {"ok": True, "control": bool(self.control_allowed()), "games": self._games(body.get("appids"))}
         if what == "price":
             return {"ok": True, "price": self.prices(_appid(body))}
+        if what in ("market", "thing", "cards"):
+            return {"ok": True, what: None if self.market is None else self._worth(what, body)}
         if what == "action":
             return self._action(str(body.get("action") or ""), body)
         raise ValueError("unknown question")
+
+    def _worth(self, what: str, body: dict) -> Optional[dict]:
+        if what == "market":
+            return self.market.things(body.get("things", []), body.get("assets", []), body.get("inventory") is True)
+        if what == "thing":
+            return self.market.thing(body.get("app"), body.get("name"))
+        return self.market.cards(_appid(body), body.get("foil") is True, str(body.get("do") or ""))
 
     def _status(self) -> dict:
         st = self.bridge.remote_status()

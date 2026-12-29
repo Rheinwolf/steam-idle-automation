@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Evidenzia fino al … % sopra il prezzo più basso"
+ },
+ "m_price": {
+  "message": "Sul mercato"
+ },
+ "m_net": {
+  "message": "Ricevi dopo le commissioni"
+ },
+ "m_owned": {
+  "message": "Ne hai"
+ },
+ "m_month": {
+  "message": "Ultimi 30 giorni"
+ },
+ "m_year": {
+  "message": "Ultimo anno"
+ },
+ "m_range": {
+  "message": "Intervallo nell'ultimo anno"
+ },
+ "m_sold": {
+  "message": "Venduti in 24 ore"
+ },
+ "m_pieces": {
+  "message": "Oggetti nel tuo inventario"
+ },
+ "m_worth": {
+  "message": "Valore dopo le commissioni"
+ },
+ "m_unpriced": {
+  "message": "Oggetti senza prezzo"
+ },
+ "c_reading": {
+  "message": "Il programma sta leggendo le carte…"
+ },
+ "c_wait": {
+  "message": "Steam vuole una pausa. Si continua tra $1 min."
+ },
+ "c_limit": {
+  "message": "Steam vuole una pausa. Riprova tra qualche minuto."
+ },
+ "c_login": {
+  "message": "Il programma non ha eseguito l'accesso al sito di Steam."
+ },
+ "c_none": {
+  "message": "Steam non indica medaglie con carte per questo gioco."
+ },
+ "c_read": {
+  "message": "Ottieni i prezzi delle carte"
+ },
+ "c_next": {
+  "message": "Mancano per il livello $1"
+ },
+ "c_all": {
+  "message": "nulla, hai tutte le carte"
+ },
+ "c_full": {
+  "message": "Mancano fino al livello $1"
+ },
+ "c_nowhere": {
+  "message": "Carte che nessuno vende al momento"
+ },
+ "c_list": {
+  "message": "Carte mancanti"
+ },
+ "c_open": {
+  "message": "Apri la pagina di acquisto di Steam"
+ },
+ "o_market": {
+  "message": "Valore di mercato dell'oggetto la cui pagina è aperta"
+ },
+ "o_market_signs": {
+  "message": "Piccoli segni con il valore sugli oggetti del mercato e dell'inventario"
+ },
+ "o_inventory": {
+  "message": "Valore del tuo inventario nella pagina dell'inventario"
+ },
+ "o_cards": {
+  "message": "Quanto costano le carte mancanti, nelle pagine delle medaglie"
+ },
+ "o_market_amount": {
+  "message": "Importo sui segni"
+ },
+ "a_net": {
+  "message": "Quello che ricevi dopo le commissioni"
+ },
+ "a_price": {
+  "message": "Quello che paga chi compra"
+ },
+ "o_market_from": {
+  "message": "Segni solo a partire da questo importo"
  }
 }

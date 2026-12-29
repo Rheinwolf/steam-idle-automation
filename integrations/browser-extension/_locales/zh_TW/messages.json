@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "高出歷史最低價不超過 … % 時醒目顯示"
+ },
+ "m_price": {
+  "message": "市集價格"
+ },
+ "m_net": {
+  "message": "扣除手續費後你得到"
+ },
+ "m_owned": {
+  "message": "你擁有"
+ },
+ "m_month": {
+  "message": "最近 30 天"
+ },
+ "m_year": {
+  "message": "最近一年"
+ },
+ "m_range": {
+  "message": "最近一年的價格區間"
+ },
+ "m_sold": {
+  "message": "24 小時內售出"
+ },
+ "m_pieces": {
+  "message": "你物品庫中的物品"
+ },
+ "m_worth": {
+  "message": "扣除手續費後的價值"
+ },
+ "m_unpriced": {
+  "message": "沒有價格的物品"
+ },
+ "c_reading": {
+  "message": "程式正在讀取卡片……"
+ },
+ "c_wait": {
+  "message": "Steam 需要休息一下，$1 分鐘後繼續。"
+ },
+ "c_limit": {
+  "message": "Steam 需要休息一下，請幾分鐘後再試。"
+ },
+ "c_login": {
+  "message": "程式沒有登入 Steam 網站。"
+ },
+ "c_none": {
+  "message": "Steam 沒有列出這款遊戲的卡片徽章。"
+ },
+ "c_read": {
+  "message": "取得卡片價格"
+ },
+ "c_next": {
+  "message": "升到 $1 級還缺"
+ },
+ "c_all": {
+  "message": "不缺，你已有全部卡片"
+ },
+ "c_full": {
+  "message": "一直到 $1 級還缺"
+ },
+ "c_nowhere": {
+  "message": "目前沒有人出售的卡片"
+ },
+ "c_list": {
+  "message": "缺少的卡片"
+ },
+ "c_open": {
+  "message": "開啟 Steam 的購買頁面"
+ },
+ "o_market": {
+  "message": "目前開啟頁面的物品的市場價值"
+ },
+ "o_market_signs": {
+  "message": "在市集和物品庫的物品上用小標記顯示價值"
+ },
+ "o_inventory": {
+  "message": "在物品庫頁面顯示你的物品庫價值"
+ },
+ "o_cards": {
+  "message": "在徽章頁面顯示缺少的卡片要多少錢"
+ },
+ "o_market_amount": {
+  "message": "標記上的金額"
+ },
+ "a_net": {
+  "message": "扣除手續費後你得到的"
+ },
+ "a_price": {
+  "message": "買家支付的"
+ },
+ "o_market_from": {
+  "message": "只在達到此金額時顯示標記"
  }
 }

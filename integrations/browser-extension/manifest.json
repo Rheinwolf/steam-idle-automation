@@ -25,7 +25,7 @@
   "content_scripts": [
     {
       "matches": ["https://store.steampowered.com/*", "https://steamcommunity.com/*"],
-      "js": ["content/page.js"],
+      "js": ["content/market.js", "content/page.js"],
       "css": ["content/signs.css"],
       "run_at": "document_idle"
     }

@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "過去最安値の … % 増しまでを強調表示"
+ },
+ "m_price": {
+  "message": "マーケット価格"
+ },
+ "m_net": {
+  "message": "手数料を引いた受取額"
+ },
+ "m_owned": {
+  "message": "所持数"
+ },
+ "m_month": {
+  "message": "過去30日"
+ },
+ "m_year": {
+  "message": "過去1年"
+ },
+ "m_range": {
+  "message": "過去1年の価格帯"
+ },
+ "m_sold": {
+  "message": "24時間の販売数"
+ },
+ "m_pieces": {
+  "message": "インベントリのアイテム数"
+ },
+ "m_worth": {
+  "message": "手数料を引いた価値"
+ },
+ "m_unpriced": {
+  "message": "価格のないアイテム"
+ },
+ "c_reading": {
+  "message": "プログラムがカードを読み込んでいます…"
+ },
+ "c_wait": {
+  "message": "Steamが休憩を求めています。$1分後に再開します。"
+ },
+ "c_limit": {
+  "message": "Steamが休憩を求めています。数分後にもう一度お試しください。"
+ },
+ "c_login": {
+  "message": "プログラムがSteamのウェブサイトにサインインしていません。"
+ },
+ "c_none": {
+  "message": "Steamにはこのゲームのカード付きバッジがありません。"
+ },
+ "c_read": {
+  "message": "カードの価格を取得"
+ },
+ "c_next": {
+  "message": "レベル$1に足りない分"
+ },
+ "c_all": {
+  "message": "なし、カードは全部そろっています"
+ },
+ "c_full": {
+  "message": "レベル$1までに足りない分"
+ },
+ "c_nowhere": {
+  "message": "今は誰も売っていないカード"
+ },
+ "c_list": {
+  "message": "足りないカード"
+ },
+ "c_open": {
+  "message": "Steamの購入ページを開く"
+ },
+ "o_market": {
+  "message": "開いているページのアイテムの市場価値"
+ },
+ "o_market_signs": {
+  "message": "マーケットとインベントリのアイテムに価値を示す小さな印"
+ },
+ "o_inventory": {
+  "message": "インベントリページにインベントリの価値"
+ },
+ "o_cards": {
+  "message": "バッジページに足りないカードの費用"
+ },
+ "o_market_amount": {
+  "message": "印に表示する金額"
+ },
+ "a_net": {
+  "message": "手数料を引いた受取額"
+ },
+ "a_price": {
+  "message": "購入者が払う金額"
+ },
+ "o_market_from": {
+  "message": "この金額以上だけに印を付ける"
  }
 }

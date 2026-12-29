@@ -67,9 +67,11 @@ class FilesTest(unittest.TestCase):
             self.assertNotRegex(code, r"document\.cookie|\.cookies\b|innerHTML|outerHTML|insertAdjacentHTML|\beval\(|new Function|localStorage", path.name)
             self.assertEqual(code.count("fetch("), 1 if path.name == "background.js" else 0, path.name)
             self.assertNotIn("XMLHttpRequest", code)
+        for name in ("page.js", "market.js"):
+            page = (SOURCE / "content" / name).read_text(encoding="utf-8")
+            self.assertNotRegex(page, r"siab_|Authorization|\.storage\b|8767", name)
+            self.assertEqual(page.count('addEventListener("click", (event) => { if (event.isTrusted)'), 1, name)
         page = (SOURCE / "content" / "page.js").read_text(encoding="utf-8")
-        self.assertNotRegex(page, r"siab_|Authorization|\.storage\b|8767")
-        self.assertIn("event.isTrusted", page)
         self.assertIn('mode: "closed"', page)
 
     def test_zip_for_the_release(self):
@@ -117,6 +119,8 @@ assert.deepEqual(cleanSettings({ store: "yes", place: "moon", refresh: 1, badge:
 assert.equal(cleanSettings({ refresh: NaN }).refresh, 15);
 assert.equal(cleanSettings({ refresh: 99999 }).refresh, 600);
 assert.deepEqual([-1, 7.4, 500, "x", null].map((n) => cleanSettings({ priceNear: n }).priceNear), [0, 7, 100, 5, 5]);
+assert.deepEqual([-1, 0.129, 5000, "x", null].map((n) => cleanSettings({ marketFrom: n }).marketFrom), [0, 0.13, 1000, 0, 0]);
+assert.deepEqual(["price", "net", "all"].map((n) => cleanSettings({ marketAmount: n }).marketAmount), ["price", "net", "net"]);
 assert.ok(isNewer("5.1.10", "2.8.1") && isNewer("6.0.0", "5.9.9"));
 for (const [a, b] of [["2.7.8", "2.7.8"], ["2.7.7", "2.7.8"], ["", "2.7.8"], [undefined, "2.7.8"], ["5.2", "2.7.8"]]) assert.ok(!isNewer(a, b), a);
 const status = { active: [{}, {}], playtime: { total: 12345, done: 45 } };

@@ -8,6 +8,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import browser_link as bl, key_vault, secret_box
@@ -123,6 +124,19 @@ class DoorTest(unittest.TestCase):
         self.assertEqual(self.ask("price", {"appid": 620})[1]["price"], {"current": 6.2})
         for bad in ({}, {"appid": "620"}, {"appid": True}, {"appid": 0}, {"appid": 2 ** 40}):
             self.assertEqual(self.ask("price", bad)[0], 400, bad)
+
+    def test_market_values(self):
+        for what, body in (("market", {"things": [[753, "x"]]}), ("thing", {"app": 753, "name": "x"}), ("cards", {"appid": 620})):
+            self.assertEqual(self.ask(what, body), (200, {"ok": True, what: None}), "a program without them")
+        seen = []
+        self.server.market = SimpleNamespace(things=lambda *a: seen.append(a) or {}, thing=lambda *a: seen.append(a) or {}, cards=lambda *a: seen.append(a) or {})
+        self.control = False                    # looking is always allowed
+        self.ask("market", {"assets": ["753_6_1"], "inventory": True})
+        self.ask("thing", {"app": 753, "name": "x"})
+        self.ask("cards", {"appid": 620, "foil": 1, "do": "read"})
+        self.assertEqual(seen, [([], ["753_6_1"], True), (753, "x"), (620, False, "read")])
+        self.assertEqual(self.ask("cards", {"appid": "620"})[0], 400)
+        self.assertEqual(self.bridge.actions, [])
 
     def test_start_and_stop(self):
         ok = {"ok": True, "message": "done"}

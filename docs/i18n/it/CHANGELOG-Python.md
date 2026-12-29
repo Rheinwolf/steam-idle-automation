@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.4] – 2026-12-30
+
+### Aggiunto – Estensione del browser: valori di mercato sulle pagine di Steam
+- **Quanto valgono le cose:** nella ricerca del mercato e nel tuo inventario, una piccola etichetta su ogni oggetto mostra quanto ne ricaveresti dopo le commissioni e quanti ne hai. I valori vengono da ciò che il programma sa già, quindi una pagina piena non costa a Steam nemmeno una richiesta. «≈» indica un valore approssimativo dall'elenco dell'intero mercato.
+- **L'oggetto di cui è aperta la pagina:** prezzo, quanto ricevi dopo le commissioni, quanti ne hai, la variazione in 30 giorni e in un anno, l'intervallo dell'ultimo anno e le vendite delle ultime 24 ore.
+- **Il tuo inventario:** la pagina dell'inventario mostra quanti oggetti hai e quanto rendono dopo le commissioni.
+- **Medaglie:** sulla pagina di una medaglia, un clic recupera il costo delle carte mancanti per il livello successivo e per quello massimo. Il pulsante successivo apre la pagina di acquisto di Steam con quelle carte.
+- **Solo guardare:** l'estensione non compra, non vende e non conferma mai nulla, lo fai tu su Steam. Ogni parte si può disattivare, e scegli tu quale importo mostrano le etichette e da quale importo in su compaiono.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

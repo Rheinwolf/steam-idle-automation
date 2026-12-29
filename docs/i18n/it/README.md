@@ -559,6 +559,7 @@ steam-idle serve playtime
 | 3.6.1 | Il carattere che vuoi: 60 inclusi, oltre 1.800 altri con un clic | ✅ |
 | 3.6.2 | Le lingue restano, le mod scollegate non sono perse, i programmi partono sempre | ✅ |
 | 3.6.3 | Cinque nuove lingue: indonesiano, vietnamita, thailandese, bengalese e urdu | ✅ |
+| 3.6.4 | Estensione del browser: valori di mercato sulle pagine di Steam | ✅ |
 
 ## Comunità
 

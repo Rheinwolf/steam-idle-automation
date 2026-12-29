@@ -85,7 +85,25 @@ async function act(body) {
 
 const appids = (list) => (Array.isArray(list) ? list.filter((n) => Number.isSafeInteger(n) && n > 0).slice(0, 300) : []);
 
-/** Scripts on Steam's pages may ask about games and the price of one, and start or stop one. Nothing else. */
+const isThing = (app, name) => Number.isSafeInteger(app) && app > 0 && typeof name === "string" && name.length > 0 && name.length <= 300;
+
+/** What things are worth. All of it only reads. */
+async function worth(message) {
+  const settings = await readSettings();
+  if (message.type === "thing") {
+    return settings.market && isThing(message.app, message.name) ? ask("thing", { app: message.app, name: message.name }) : { ok: true, thing: null };
+  }
+  if (message.type === "cards") {
+    const [appid] = appids([message.appid]);
+    const work = ["read", "opened"].includes(message.work) ? message.work : "";
+    return appid && settings.cards ? ask("cards", { appid, foil: message.foil === true, do: work }) : { ok: true, cards: null };
+  }
+  const things = (Array.isArray(message.things) ? message.things : []).filter((one) => Array.isArray(one) && one.length === 2 && isThing(...one)).slice(0, 100);
+  const assets = (Array.isArray(message.assets) ? message.assets : []).filter((one) => /^\d{1,10}_\d{1,20}_\d{1,20}$/.test(one)).slice(0, 300);
+  return ask("market", { things: settings.marketSigns ? things : [], assets: settings.marketSigns || settings.inventory ? assets : [], inventory: settings.inventory && message.inventory === true });
+}
+
+/** Scripts on Steam's pages may ask about games and what things cost or are worth, and start or stop a game. Nothing else. */
 async function fromPage(message) {
   if (message.type === "games") {
     const settings = await readSettings();
@@ -96,6 +114,7 @@ async function fromPage(message) {
     const [appid] = appids([message.appid]);
     return appid && (await readSettings()).price ? ask("price", { appid }) : { ok: true, price: null };
   }
+  if (["market", "thing", "cards"].includes(message.type)) return worth(message);
   if (message.type === "game" && ["game_start", "game_stop"].includes(message.action)) {
     const [appid] = appids([message.appid]);
     return appid ? act({ action: message.action, appid }) : { ok: false, error: "failed" };

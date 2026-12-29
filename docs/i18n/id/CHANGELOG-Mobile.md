@@ -4,6 +4,10 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.6.4] – 2026-12-30
+
+Tidak ada perubahan tersendiri. Versi ini hanya mengubah aplikasi desktop.
+
 ## [3.6.3] – 2026-12-30
 
 ### Ditambahkan – Lima bahasa lagi untuk dibaca dan diucapkan

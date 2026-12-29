@@ -4,6 +4,17 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.4] – 2026-12-30
+
+### Adicionado – Extensão do navegador: valores do mercado nas páginas da Steam
+- **Quanto valem as coisas:** na busca do mercado e no seu inventário, uma pequena etiqueta em cada item mostra quanto você receberia depois das taxas e quantos você tem. Os valores vêm do que o programa já sabe, então uma página cheia não custa nenhuma consulta à Steam. “≈” indica um valor aproximado da lista de todo o mercado.
+- **O item cuja página está aberta:** preço, quanto você recebe depois das taxas, quantos você tem, a variação em 30 dias e em um ano, a faixa do último ano e as vendas das últimas 24 horas.
+- **Seu inventário:** a página do inventário mostra quantos itens você tem e quanto eles rendem depois das taxas.
+- **Insígnias:** na página de uma insígnia, um clique busca quanto custam as cartas que faltam para o próximo nível e para o nível máximo. O botão seguinte abre a página de compra da própria Steam com essas cartas.
+- **Só olhar:** a extensão nunca compra, vende ou confirma nada; isso você faz na Steam. Cada parte pode ser desligada, e você escolhe qual valor as etiquetas mostram e a partir de qual valor elas aparecem.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -4,6 +4,10 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.4] – 2026-12-30
+
+No individual changes. This version only changes the desktop app.
+
 ## [3.6.3] – 2026-12-30
 
 ### Added – Five more languages to read and to speak

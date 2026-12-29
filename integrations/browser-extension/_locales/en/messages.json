@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Highlight up to … % above the lowest price"
+ },
+ "m_price": {
+  "message": "On the market"
+ },
+ "m_net": {
+  "message": "You get after fees"
+ },
+ "m_owned": {
+  "message": "You have"
+ },
+ "m_month": {
+  "message": "Last 30 days"
+ },
+ "m_year": {
+  "message": "Last year"
+ },
+ "m_range": {
+  "message": "Range over the last year"
+ },
+ "m_sold": {
+  "message": "Sold in 24 hours"
+ },
+ "m_pieces": {
+  "message": "Items in your inventory"
+ },
+ "m_worth": {
+  "message": "Worth after fees"
+ },
+ "m_unpriced": {
+  "message": "Items without a price"
+ },
+ "c_reading": {
+  "message": "The program is reading the cards …"
+ },
+ "c_wait": {
+  "message": "Steam wants a break. It goes on in $1 min."
+ },
+ "c_limit": {
+  "message": "Steam wants a break. Try again in a few minutes."
+ },
+ "c_login": {
+  "message": "The program is not signed in to Steam's website."
+ },
+ "c_none": {
+  "message": "Steam lists no badge with cards for this game."
+ },
+ "c_read": {
+  "message": "Get card prices"
+ },
+ "c_next": {
+  "message": "Missing for level $1"
+ },
+ "c_all": {
+  "message": "nothing, you have every card"
+ },
+ "c_full": {
+  "message": "Missing up to level $1"
+ },
+ "c_nowhere": {
+  "message": "Cards nobody is selling right now"
+ },
+ "c_list": {
+  "message": "Missing cards"
+ },
+ "c_open": {
+  "message": "Open Steam's purchase page"
+ },
+ "o_market": {
+  "message": "Market value of the item whose page is open"
+ },
+ "o_market_signs": {
+  "message": "Small signs with the value on market and inventory items"
+ },
+ "o_inventory": {
+  "message": "Value of your inventory on the inventory page"
+ },
+ "o_cards": {
+  "message": "What the missing cards cost on badge pages"
+ },
+ "o_market_amount": {
+  "message": "Amount on the signs"
+ },
+ "a_net": {
+  "message": "What you get after fees"
+ },
+ "a_price": {
+  "message": "What the buyer pays"
+ },
+ "o_market_from": {
+  "message": "Signs only from this amount on"
  }
 }

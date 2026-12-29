@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Destacar até … % acima do menor preço"
+ },
+ "m_price": {
+  "message": "No mercado"
+ },
+ "m_net": {
+  "message": "Você recebe após as taxas"
+ },
+ "m_owned": {
+  "message": "Você tem"
+ },
+ "m_month": {
+  "message": "Últimos 30 dias"
+ },
+ "m_year": {
+  "message": "Último ano"
+ },
+ "m_range": {
+  "message": "Faixa no último ano"
+ },
+ "m_sold": {
+  "message": "Vendidos em 24 horas"
+ },
+ "m_pieces": {
+  "message": "Itens no seu inventário"
+ },
+ "m_worth": {
+  "message": "Valor após as taxas"
+ },
+ "m_unpriced": {
+  "message": "Itens sem preço"
+ },
+ "c_reading": {
+  "message": "O programa está lendo as cartas…"
+ },
+ "c_wait": {
+  "message": "A Steam quer uma pausa. Continua em $1 min."
+ },
+ "c_limit": {
+  "message": "A Steam quer uma pausa. Tente de novo em alguns minutos."
+ },
+ "c_login": {
+  "message": "O programa não está conectado ao site da Steam."
+ },
+ "c_none": {
+  "message": "A Steam não mostra insígnia com cartas para este jogo."
+ },
+ "c_read": {
+  "message": "Buscar preços das cartas"
+ },
+ "c_next": {
+  "message": "Falta para o nível $1"
+ },
+ "c_all": {
+  "message": "nada, você tem todas as cartas"
+ },
+ "c_full": {
+  "message": "Falta até o nível $1"
+ },
+ "c_nowhere": {
+  "message": "Cartas que ninguém está vendendo agora"
+ },
+ "c_list": {
+  "message": "Cartas que faltam"
+ },
+ "c_open": {
+  "message": "Abrir a página de compra da Steam"
+ },
+ "o_market": {
+  "message": "Valor de mercado do item cuja página está aberta"
+ },
+ "o_market_signs": {
+  "message": "Pequenas marcas com o valor nos itens do mercado e do inventário"
+ },
+ "o_inventory": {
+  "message": "Valor do seu inventário na página do inventário"
+ },
+ "o_cards": {
+  "message": "Quanto custam as cartas que faltam, nas páginas de insígnias"
+ },
+ "o_market_amount": {
+  "message": "Valor nas marcas"
+ },
+ "a_net": {
+  "message": "O que você recebe após as taxas"
+ },
+ "a_price": {
+  "message": "O que o comprador paga"
+ },
+ "o_market_from": {
+  "message": "Marcas só a partir deste valor"
  }
 }

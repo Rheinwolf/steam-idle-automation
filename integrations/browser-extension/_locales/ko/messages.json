@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "역대 최저가보다 … % 높은 가격까지 강조"
+ },
+ "m_price": {
+  "message": "장터 가격"
+ },
+ "m_net": {
+  "message": "수수료를 뺀 수령액"
+ },
+ "m_owned": {
+  "message": "보유 수"
+ },
+ "m_month": {
+  "message": "최근 30일"
+ },
+ "m_year": {
+  "message": "최근 1년"
+ },
+ "m_range": {
+  "message": "최근 1년 가격 범위"
+ },
+ "m_sold": {
+  "message": "24시간 판매 수"
+ },
+ "m_pieces": {
+  "message": "내 보관함의 아이템 수"
+ },
+ "m_worth": {
+  "message": "수수료를 뺀 가치"
+ },
+ "m_unpriced": {
+  "message": "가격이 없는 아이템"
+ },
+ "c_reading": {
+  "message": "프로그램이 카드를 읽는 중…"
+ },
+ "c_wait": {
+  "message": "Steam이 잠시 쉬기를 원합니다. $1분 뒤에 계속합니다."
+ },
+ "c_limit": {
+  "message": "Steam이 잠시 쉬기를 원합니다. 몇 분 뒤에 다시 시도하세요."
+ },
+ "c_login": {
+  "message": "프로그램이 Steam 웹사이트에 로그인되어 있지 않습니다."
+ },
+ "c_none": {
+  "message": "Steam에 이 게임의 카드 배지가 없습니다."
+ },
+ "c_read": {
+  "message": "카드 가격 가져오기"
+ },
+ "c_next": {
+  "message": "레벨 $1까지 부족한 카드"
+ },
+ "c_all": {
+  "message": "없음, 카드를 모두 가지고 있습니다"
+ },
+ "c_full": {
+  "message": "최대 레벨 $1까지 부족한 카드"
+ },
+ "c_nowhere": {
+  "message": "지금 아무도 팔지 않는 카드"
+ },
+ "c_list": {
+  "message": "부족한 카드"
+ },
+ "c_open": {
+  "message": "Steam 구매 페이지 열기"
+ },
+ "o_market": {
+  "message": "열려 있는 페이지의 아이템 장터 가치"
+ },
+ "o_market_signs": {
+  "message": "장터와 보관함 아이템에 가치를 보여 주는 작은 표시"
+ },
+ "o_inventory": {
+  "message": "보관함 페이지에 내 보관함의 가치"
+ },
+ "o_cards": {
+  "message": "배지 페이지에 부족한 카드의 비용"
+ },
+ "o_market_amount": {
+  "message": "표시에 보일 금액"
+ },
+ "a_net": {
+  "message": "수수료를 뺀 수령액"
+ },
+ "a_price": {
+  "message": "구매자가 내는 금액"
+ },
+ "o_market_from": {
+  "message": "이 금액부터만 표시"
  }
 }
