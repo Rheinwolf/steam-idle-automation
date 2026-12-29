@@ -108,6 +108,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - News to Discord, Telegram, Home Assistant or your own address (2.6.0, only if you set it up): the message goes there directly from your PC. Discord and Telegram can read it and see your IP address. Names of games can be left out.
 - Free games at Epic, GOG and Prime Gaming (2.6.4, can be switched off): the app reads public pages of Epic, GOG and Amazon, without signing in and without cookies. The stores see your IP address; Epic and GOG also get the two letters of your country.
 - Steam Replay (2.6.8, can be switched off): when you open the year in review, the app asks Steam for your Replay, with your Steam sign-in or your Web API key. The request goes only to Steam, and nothing of the answer is saved.
+- Loading a font (3.6.1): only when you press “Load” does the program fetch the file from Google (fonts.gstatic.com, and fonts.google.com if it has moved). Google then sees your IP address and which font it is. Without that click nobody is asked.
 
 ## Secrets
 

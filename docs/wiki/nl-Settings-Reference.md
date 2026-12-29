@@ -71,6 +71,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rgb_reverse` / `rgb_restore` | uit / aan | Andersom lopen / Daarna de oude verlichting terugzetten |
 | `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
+| `qt_font` | `""` | Lettertypen – Lettertype van de tekst (3.6.1) |
+| `qt_font_title` | `""` | Lettertypen – Lettertype van de koppen (3.6.1) |
+| `qt_font_list` | `""` | Lettertypen – Lettertype van de lijsten (3.6.1) |
+| `qt_font_mono` | `""` | Lettertypen – Lettertype van code en cijfers (3.6.1) |
+| `font_folders` | `[]` | Lettertypen – Eigen mappen (3.6.1) |
+| `font_web` | aan | Lettertypen – Vrije lettertypen tonen die je kunt laden (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom van de lijsten en van het hele venster in procent, menu met namen |
 | `qt_list_same` | `true` | Lijsten in elke modus even hoog (aanbevolen) (3.0.5) |
 | `qt_list_where` | `modes` | Welke lijsten de hoogte delen: `modes` = Speeltijd, prestaties, gratis pakketten / `all` = Alle pagina's met een grote lijst (3.0.5) |

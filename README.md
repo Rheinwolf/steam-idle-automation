@@ -566,6 +566,7 @@ steam-idle serve playtime
 | 3.5.8 | Programs that start and end with your games | ✅ |
 | 3.5.9 | Watch and save your Workshop mods | ✅ |
 | 3.6.0 | Every language is a file of its own | ✅ |
+| 3.6.1 | Choose your font: 60 included, over 1,800 more on demand | ✅ |
 
 ## For developers
 

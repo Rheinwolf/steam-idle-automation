@@ -427,3 +427,11 @@ Para tudo o mais que aceite um webhook, como n8n, Node-RED, Slack, Mattermost ou
 - **O ícone no navegador:** mostra quantos jogos estão em execução. Um clique mostra quais são, para um só e inicia ou para o tempo de jogo.
 - **Como conseguir:** Configurações → Extensão do navegador → “Configurar a extensão” mostra os três passos. Funciona no Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Ela ainda não está nas lojas dos navegadores, então você a carrega de uma pasta; depois de uma atualização do programa ela se renova sozinha. O Firefox a esquece ao fechar.
 - **Privada:** só fala com o programa no mesmo PC, com chave própria. Não vê senhas nem seu login da Steam e não pode desbloquear conquistas. Se quiser, ela só olha.
+
+## 🔤 A fonte que você quiser: 60 incluídas e mais de 1.800 com um clique (3.6.1)
+
+- **Cada parte com sua fonte:** em “Aparência” → “Fontes” você escolhe com que se escrevem o texto, os títulos, as listas e o código. A janela muda na hora, e um clique traz de volta a fonte de sempre.
+- **Uma lista que aguenta milhares:** cada nome aparece na própria fonte, mesmo antes de carregar. Busque, filtre por tipo, origem e escrita, e teste sua própria frase em qualquer tamanho.
+- **Carregue só o que agradar:** 60 famílias já vêm junto. Mais de 1.800 livres do Google Fonts podem ser carregadas uma a uma com “Carregar”, sempre conferidas e com a licença.
+- **Sua própria coleção:** com “Pastas próprias” você mostra ao programa suas pastas de fontes. Elas só são lidas, nada nelas é alterado nem copiado.
+- **Sem quadradinhos vazios:** o que uma fonte não sabe escrever, como árabe, hindi ou japonês, outra adequada escreve. Para 19 escritas vêm pequenas fontes Noto, caso o seu sistema não tenha nenhuma.

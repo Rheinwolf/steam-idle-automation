@@ -71,6 +71,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rgb_reverse` / `rgb_restore` | aus / an | Andersherum laufen / Danach die alte Beleuchtung zurückholen |
 | `rgb_skip` | [] | Geräte, die mitmachen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
+| `qt_font` | `""` | Schriften – Schrift für Text (3.6.1) |
+| `qt_font_title` | `""` | Schriften – Schrift für Überschriften (3.6.1) |
+| `qt_font_list` | `""` | Schriften – Schrift für Listen (3.6.1) |
+| `qt_font_mono` | `""` | Schriften – Schrift für Code und laufende Ziffern (3.6.1) |
+| `font_folders` | `[]` | Schriften – Eigene Ordner (3.6.1) |
+| `font_web` | an | Schriften – Freie Schriften zum Laden zeigen (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
 | `qt_list_same` | `true` | Listen in jedem Modus gleich hoch (empfohlen) (3.0.5) |
 | `qt_list_where` | `modes` | Welche Listen sich die Höhe teilen: `modes` = Spielzeit, Achievements, Free Packages / `all` = Alle Seiten mit großer Liste (3.0.5) |

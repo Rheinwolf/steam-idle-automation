@@ -108,6 +108,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Berichten naar Discord, Telegram, Home Assistant of een eigen adres (2.6.0, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.
 - Gratis games bij Epic, GOG en Prime Gaming (2.6.4, uit te zetten): de app leest openbare pagina's van Epic, GOG en Amazon, zonder aanmelding en zonder cookies. De winkels zien je IP-adres; Epic en GOG krijgen ook de twee letters van je land.
 - Steam Replay (2.6.8, uit te schakelen): open je het jaaroverzicht, dan vraagt de app Steam om je Replay, met je Steam-aanmelding of je Web API-sleutel. De aanvraag gaat alleen naar Steam en van het antwoord wordt niets opgeslagen.
+- Een lettertype laden (3.6.1): pas als je op “Laden” drukt, haalt het programma het bestand bij Google op (fonts.gstatic.com, en fonts.google.com als het verhuisd is). Google ziet dan je IP-adres en om welk lettertype het gaat. Zonder die klik wordt niemand iets gevraagd.
 
 ## Geheimen
 

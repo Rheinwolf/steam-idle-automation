@@ -71,6 +71,12 @@
 | `rgb_reverse` / `rgb_restore` | 关 / 开 | 反方向运行 / 之后恢复原来的灯光 |
 | `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
+| `qt_font` | `""` | 字体 – 正文字体 (3.6.1) |
+| `qt_font_title` | `""` | 字体 – 标题字体 (3.6.1) |
+| `qt_font_list` | `""` | 字体 – 列表字体 (3.6.1) |
+| `qt_font_mono` | `""` | 字体 – 代码和数字字体 (3.6.1) |
+| `font_folders` | `[]` | 字体 – 自己的文件夹 (3.6.1) |
+| `font_web` | 开 | 字体 – 显示可下载的自由字体 (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：列表和整个窗口的缩放百分比、带名称的菜单 |
 | `qt_list_same` | `true` | 所有模式的列表高度相同（推荐） (3.0.5) |
 | `qt_list_where` | `modes` | 哪些列表共用高度: `modes` = 游戏时间、成就、免费包 / `all` = 所有带大列表的页面 (3.0.5) |

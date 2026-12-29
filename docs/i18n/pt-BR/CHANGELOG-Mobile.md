@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.1] – 2026-12-30
+
+### Novo – Escolher no celular a fonte da janela do PC
+- **Do sofá:** nas configurações do PC, em “Aparência”, você escolhe uma das 60 fontes incluídas para texto, títulos, listas e código. A janela no PC muda na hora. Os apps continuam com a fonte do celular.
+
 ## [3.5.9] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

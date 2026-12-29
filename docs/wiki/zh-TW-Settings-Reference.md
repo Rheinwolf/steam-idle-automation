@@ -71,6 +71,12 @@
 | `rgb_reverse` / `rgb_restore` | 關 / 開 | 反方向運行 / 之後恢復原來的燈光 |
 | `rgb_skip` | [] | 參與的裝置: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
+| `qt_font` | `""` | 字型 – 內文字型 (3.6.1) |
+| `qt_font_title` | `""` | 字型 – 標題字型 (3.6.1) |
+| `qt_font_list` | `""` | 字型 – 清單字型 (3.6.1) |
+| `qt_font_mono` | `""` | 字型 – 程式碼和數字字型 (3.6.1) |
+| `font_folders` | `[]` | 字型 – 自己的資料夾 (3.6.1) |
+| `font_web` | 開 | 字型 – 顯示可下載的自由字型 (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：清單和整個視窗的縮放百分比、帶名稱的選單 |
 | `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (3.0.5) |
 | `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (3.0.5) |

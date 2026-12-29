@@ -18,7 +18,7 @@ from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, 
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
-from .. import power_cost, stats_dashboard
+from .. import font_store, power_cost, stats_dashboard
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma, language_files
 from . import designs
 
@@ -2428,6 +2428,11 @@ def _own_glow(s: Settings) -> bool:
 
 
 # v3.1.5: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
+def _fonts(usual: str) -> tuple:
+    """The fonts that come with the program; all others are chosen in the window "Fonts"."""
+    return (("", usual), *((name, "=" + name) for name in font_store.SHIPPED_FONTS))
+
+
 LOOK = Group("look", "qt_settings_title", "PALETTE", (
     Section("qt_zoom", items=(
         number("qt_list_zoom", *designs.LIST_ZOOM[:2], 5, hint="qt_list_zoom_hint"),
@@ -2440,6 +2445,13 @@ LOOK = Group("look", "qt_settings_title", "PALETTE", (
         choice("qt_theme", _pairs("qt_theme_", ("auto", "light", "dark")), hint="qt_theme_hint", needs=lambda s: not designs.get(s).mode),
         _colour("qt_accent", "qt_accent", "qt_accent_hint"),
         switch("qt_mica", hint="qt_mica_hint"),
+    )),
+    Section("fonts_title", items=(
+        choice("qt_font", _fonts("fonts_usual"), "fonts_field_text"),
+        choice("qt_font_title", _fonts("fonts_same"), "fonts_field_title"),
+        choice("qt_font_list", _fonts("fonts_same"), "fonts_field_list"),
+        choice("qt_font_mono", _fonts("fonts_usual"), "fonts_field_mono"),
+        switch("font_web", hint="font_web_hint"),
     )),
     Section("qt_glow", items=(
         choice("qt_glow", _pairs("qt_glow_", designs.GLOW_TARGETS), "qt_glow_where", "qt_glow_where_hint"),

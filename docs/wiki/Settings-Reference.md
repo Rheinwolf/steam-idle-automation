@@ -71,6 +71,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_reverse` / `rgb_restore` | off / on | Run the other way round / Put the old lighting back afterwards |
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
+| `qt_font` | `""` | Fonts – Font of the text (3.6.1) |
+| `qt_font_title` | `""` | Fonts – Font of the headings (3.6.1) |
+| `qt_font_list` | `""` | Fonts – Font of the lists (3.6.1) |
+| `qt_font_mono` | `""` | Fonts – Font of code and running digits (3.6.1) |
+| `font_folders` | `[]` | Fonts – Own folders (3.6.1) |
+| `font_web` | on | Fonts – Show free fonts that can be loaded (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom of the lists and of the whole window in percent, menu with its names |
 | `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (3.0.5) |
 | `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (3.0.5) |

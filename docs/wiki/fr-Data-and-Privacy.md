@@ -108,6 +108,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Messages vers Discord, Telegram, Home Assistant ou votre propre adresse (2.6.0, seulement si vous les configurez) : le message part directement de votre PC. Discord et Telegram peuvent le lire et voient votre adresse IP. Les noms de jeux peuvent être omis.
 - Jeux gratuits chez Epic, GOG et Prime Gaming (2.6.4, désactivable) : l'application lit des pages publiques d'Epic, de GOG et d'Amazon, sans connexion ni cookies. Les boutiques voient votre adresse IP ; Epic et GOG reçoivent aussi les deux lettres de votre pays.
 - Steam Replay (2.6.8, désactivable) : à l’ouverture du bilan de l’année, l’app demande votre Replay à Steam, avec votre connexion Steam ou votre clé Web API. La demande ne va qu’à Steam et rien de la réponse n’est enregistré.
+- Charger une police (3.6.1) : c'est seulement quand tu appuies sur « Charger » que le programme va chercher le fichier chez Google (fonts.gstatic.com, et fonts.google.com s'il a déménagé). Google voit alors ton adresse IP et de quelle police il s'agit. Sans ce clic, personne n'est interrogé.
 
 ## Secrets
 

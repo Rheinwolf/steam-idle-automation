@@ -427,3 +427,11 @@ Pour tout ce qui accepte un webhook, par exemple n8n, Node-RED, Slack, Mattermos
 - **L’icône dans le navigateur :** elle montre combien de jeux tournent. Un clic les affiche, en arrête un seul, et lance ou arrête le temps de jeu.
 - **Comment l’obtenir :** Paramètres → Extension de navigateur → « Installer l'extension » montre les trois étapes. Elle fonctionne dans Chrome, Edge, Brave, Opera, Vivaldi et Firefox. Elle n’est pas encore dans les boutiques des navigateurs, vous la chargez donc depuis un dossier ; après une mise à jour du programme, elle se renouvelle seule. Firefox l’oublie à la fermeture.
 - **Privé :** elle ne parle qu’au programme du même PC, avec sa propre clé. Elle ne voit ni mots de passe ni connexion Steam et ne peut pas débloquer de succès. Si vous voulez, elle regarde seulement.
+
+## 🔤 La police de ton choix : 60 incluses, plus de 1 800 autres à la demande (3.6.1)
+
+- **À chaque partie sa police :** sous « Apparence » → « Polices », tu choisis avec quoi s'écrivent le texte, les titres, les listes et le code. La fenêtre change aussitôt, et un clic ramène la police habituelle.
+- **Une liste qui supporte des milliers de polices :** chaque nom est écrit dans sa propre police, même avant de la charger. Cherche, filtre par type, origine et écriture, et essaie ta propre phrase dans la taille de ton choix.
+- **Ne charge que ce qui te plaît :** 60 familles sont incluses. Plus de 1 800 polices libres de Google Fonts se chargent une par une avec « Charger », toujours vérifiées et avec leur licence.
+- **Ta propre collection :** avec « Mes dossiers », tu montres tes dossiers de polices au programme. Ils sont seulement lus, rien n'y est modifié ni copié.
+- **Pas de cases vides :** ce qu'une police ne sait pas écrire, comme l'arabe, le hindi ou le japonais, est écrit par une autre qui convient. Pour 19 écritures, de petites polices Noto sont incluses au cas où ton système n'en aurait pas.

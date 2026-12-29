@@ -427,3 +427,11 @@ Dla wszystkiego innego, co przyjmuje webhook, na przykład n8n, Node-RED, Slack,
 - **Ikona w przeglądarce:** pokazuje, ile gier działa. Po kliknięciu widzisz je, zatrzymujesz pojedyncze oraz uruchamiasz lub zatrzymujesz czas gry.
 - **Jak ją zdobyć:** Ustawienia → Rozszerzenie przeglądarki → „Skonfiguruj rozszerzenie” pokazuje trzy kroki. Działa w Chrome, Edge, Brave, Opera, Vivaldi i Firefox. Nie ma jej jeszcze w sklepach przeglądarek, więc wczytujesz ją z folderu; po aktualizacji programu odnawia się sama. Firefox zapomina ją po zamknięciu.
 - **Prywatność:** rozmawia tylko z programem na tym samym komputerze, własnym kluczem. Nie widzi haseł ani logowania do Steam i nie może odblokować osiągnięć. Jeśli chcesz, może tylko patrzeć.
+
+## 🔤 Czcionka do wyboru: 60 w zestawie, ponad 1800 kolejnych na kliknięcie (3.6.1)
+
+- **Każda część ma swoją czcionkę:** w „Wygląd” → „Czcionki” wybierasz, czym pisany jest tekst, nagłówki, listy i kod. Okno zmienia się od razu, a jedno kliknięcie przywraca zwykłą czcionkę.
+- **Lista, która udźwignie tysiące:** każda nazwa jest napisana własną czcionką, nawet przed wczytaniem. Szukaj, filtruj według rodzaju, pochodzenia i pisma i wypróbuj własne zdanie w dowolnym rozmiarze.
+- **Wczytuj tylko to, co ci się podoba:** 60 rodzin jest w zestawie. Ponad 1800 wolnych z Google Fonts wczytasz pojedynczo przyciskiem „Wczytaj”, zawsze sprawdzone i z licencją.
+- **Własna kolekcja:** przez „Własne foldery” wskazujesz programowi swoje foldery z czcionkami. Są tylko odczytywane, nic się w nich nie zmienia ani nie kopiuje.
+- **Żadnych pustych kwadracików:** czego czcionka nie umie napisać, na przykład po arabsku, w hindi czy po japońsku, pisze inna, odpowiednia. Dla 19 pism dołączone są małe czcionki Noto, gdyby twój system ich nie miał.

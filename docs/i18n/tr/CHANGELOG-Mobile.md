@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.1] – 2026-12-30
+
+### Yeni – PC penceresinin yazı tipini telefondan seç
+- **Koltuktan kalkmadan:** PC ayarlarında “Görünüm” altında metin, başlıklar, listeler ve kod için birlikte gelen 60 yazı tipinden birini seçersin. PC'deki pencere hemen değişir. Uygulamaların kendisi telefonun yazı tipini korur.
+
 ## [3.5.9] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

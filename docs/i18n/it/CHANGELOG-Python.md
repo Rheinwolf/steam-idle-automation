@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.1] – 2026-12-30
+
+### Novità – Il carattere che vuoi: 60 inclusi, oltre 1.800 altri con un clic
+- **A ogni parte il suo carattere:** in “Aspetto” → “Caratteri” scegli con che cosa si scrivono testo, titoli, elenchi e codice. La finestra cambia subito, e un clic riporta il carattere abituale.
+- **Un elenco che ne regge migliaia:** ogni nome è scritto nel proprio carattere, anche prima di caricarlo. Cerca, filtra per tipo, provenienza e scrittura, e prova una tua frase in qualsiasi dimensione.
+- **Carica solo quello che ti piace:** 60 famiglie sono incluse. Oltre 1.800 libere di Google Fonts si caricano una alla volta con “Carica”, sempre controllate e con la loro licenza.
+- **La tua collezione:** con “Cartelle proprie” mostri al programma le tue cartelle di caratteri. Vengono solo lette, dentro non viene cambiato né copiato nulla.
+- **Niente caselle vuote:** quello che un carattere non sa scrivere, come arabo, hindi o giapponese, lo scrive un altro adatto. Per 19 scritture ci sono piccoli caratteri Noto, se il tuo sistema non ne ha.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

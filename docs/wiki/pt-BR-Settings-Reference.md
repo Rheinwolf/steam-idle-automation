@@ -71,6 +71,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rgb_reverse` / `rgb_restore` | não / sim | Girar ao contrário / Restaurar depois a iluminação antiga |
 | `rgb_skip` | [] | Dispositivos que participam: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
+| `qt_font` | `""` | Fontes – Fonte do texto (3.6.1) |
+| `qt_font_title` | `""` | Fontes – Fonte dos títulos (3.6.1) |
+| `qt_font_list` | `""` | Fontes – Fonte das listas (3.6.1) |
+| `qt_font_mono` | `""` | Fontes – Fonte do código e dos números (3.6.1) |
+| `font_folders` | `[]` | Fontes – Pastas próprias (3.6.1) |
+| `font_web` | sim | Fontes – Mostrar fontes livres para carregar (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom das listas e da janela inteira em por cento, menu com os nomes |
 | `qt_list_same` | `true` | Listas da mesma altura em todos os modos (recomendado) (3.0.5) |
 | `qt_list_where` | `modes` | Quais listas compartilham a altura: `modes` = Tempo de jogo, conquistas, pacotes grátis / `all` = Todas as páginas com uma lista grande (3.0.5) |

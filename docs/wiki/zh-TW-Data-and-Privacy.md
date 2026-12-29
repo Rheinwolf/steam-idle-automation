@@ -108,6 +108,7 @@
 - 傳送到 Discord、Telegram、Home Assistant 或自己位址的訊息（2.6.0，僅在你設定後）：訊息直接從你的電腦發出。Discord 和 Telegram 可以讀取內容並看到你的 IP 位址。可以不包含遊戲名稱。
 - Epic、GOG 和 Prime Gaming 的免費遊戲（2.6.4，可關閉）：應用程式讀取 Epic、GOG 和 Amazon 的公開頁面，不登入，也不使用 Cookie。商店能看到你的 IP 位址；Epic 和 GOG 還會收到你所在國家的兩位字母代碼。
 - Steam Replay（2.6.8，可關閉）：開啟年度回顧時，本應用程式使用您的 Steam 登入或 Web API 金鑰向 Steam 要求您的 Replay。要求只傳送給 Steam，回應內容不會儲存。
+- 載入字型 (3.6.1)：只有按下「下載」時，程式才會向 Google（fonts.gstatic.com，檔案搬家時還有 fonts.google.com）取得檔案。這時 Google 會看到你的 IP 位址以及是哪款字型。不按就不會詢問任何人。
 
 ## 機密資訊
 

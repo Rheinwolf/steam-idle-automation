@@ -71,6 +71,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rgb_reverse` / `rgb_restore` | wył. / wł. | W przeciwnym kierunku / Potem przywróć poprzednie podświetlenie |
 | `rgb_skip` | [] | Urządzenia, które biorą udział: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
+| `qt_font` | `""` | Czcionki – Czcionka tekstu (3.6.1) |
+| `qt_font_title` | `""` | Czcionki – Czcionka nagłówków (3.6.1) |
+| `qt_font_list` | `""` | Czcionki – Czcionka list (3.6.1) |
+| `qt_font_mono` | `""` | Czcionki – Czcionka kodu i cyfr (3.6.1) |
+| `font_folders` | `[]` | Czcionki – Własne foldery (3.6.1) |
+| `font_web` | wł. | Czcionki – Pokaż wolne czcionki do wczytania (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): powiększenie list i całego okna w procentach, menu z nazwami |
 | `qt_list_same` | `true` | Listy tej samej wysokości w każdym trybie (zalecane) (3.0.5) |
 | `qt_list_where` | `modes` | Które listy mają wspólną wysokość: `modes` = Czas gry, osiągnięcia, darmowe pakiety / `all` = Wszystkie strony z dużą listą (3.0.5) |

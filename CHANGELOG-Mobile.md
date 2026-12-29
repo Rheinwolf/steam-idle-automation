@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.1] – 2026-12-30
+
+### Added – Choose the font of the PC window on the phone
+- **From the sofa:** in the settings of the PC, under “Look”, you pick one of the 60 included fonts for text, headings, lists and code. The window on the PC changes at once. The apps themselves keep the font of the phone.
+
 ## [3.5.9] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

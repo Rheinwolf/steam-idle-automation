@@ -108,6 +108,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Wiadomości na Discord, Telegram, Home Assistant lub własny adres (2.6.0, tylko jeśli je skonfigurujesz): wiadomość idzie bezpośrednio z twojego komputera. Discord i Telegram mogą ją przeczytać i widzą twój adres IP. Nazwy gier można pominąć.
 - Darmowe gry w Epic, GOG i Prime Gaming (2.6.4, można wyłączyć): aplikacja czyta publiczne strony Epic, GOG i Amazona, bez logowania i bez plików cookie. Sklepy widzą twój adres IP; Epic i GOG dostają też dwie litery twojego kraju.
 - Steam Replay (2.6.8, można wyłączyć): po otwarciu podsumowania roku aplikacja pyta Steam o twój Replay, używając logowania do Steam lub klucza Web API. Zapytanie trafia tylko do Steam i nic z odpowiedzi nie jest zapisywane.
+- Wczytanie czcionki (3.6.1): dopiero gdy klikniesz „Wczytaj”, program pobiera plik od Google (fonts.gstatic.com oraz fonts.google.com, jeśli plik się przeniósł). Google widzi wtedy twój adres IP i to, o którą czcionkę chodzi. Bez tego kliknięcia nikt nie jest pytany.
 
 ## Sekrety
 
