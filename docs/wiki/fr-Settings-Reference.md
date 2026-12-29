@@ -194,6 +194,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `include_games` / `include_free` / `include_apps` / `include_extra` | activé | ce qui compte comme bibliothèque |
 | `extra_appids` | vide | AppID ajoutés à la main |
 | `excluded` | jeux anti-triche | jamais lancés |
+| `hidden_games` | `[]` | Jeux masqués (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Masquer dans : `library` = Temps de jeu et succès, `tools` = Statistiques, rapports et outils, `files` = Sauvegardes, captures d’écran et Workshop, `phone` = Applis du téléphone, voix et IA (3.2.2) |
+| `hide_running` | off | Afficher un jeu masqué tant qu’il est lancé (3.2.2) |
+| `hide_alone` | off | Ne pas faire tourner les jeux masqués ni débloquer leurs succès (3.2.2) |
+| `hide_sums` | on | Compter les jeux masqués dans les totaux et la progression (3.2.2) |
+| `hide_note` | on | Indiquer sous la liste combien de jeux sont masqués (3.2.2) |
 | `auto_refresh_minutes` | 3 | recharger la bibliothèque pendant l'exécution, 0 = non |
 | `watch_for_new_games` | activé | veille au lieu de s'arrêter |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | activé / activé / activé | Images des jeux – Afficher les images dans la liste de la bibliothèque / Chercher chez Steam l'image des jeux récents / Combler les manques avec SteamGridDB (1.6.8) |

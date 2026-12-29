@@ -1133,6 +1133,13 @@ pf_checked	마지막 확인: %1$s
 pf_mute	이 게임 알림 끄기
 pf_unmute	이 게임 다시 알림
 pf_muted	알림 끔
+hide_title	숨긴 게임
+hide_btn	게임 숨기기
+hide_back	다시 표시
+hide_back_all	모두 다시 표시
+hide_none	숨긴 게임이 없습니다.
+hide_count	숨김: %1$d
+hide_hint	이 게임들은 목록에 나타나지 않습니다. PC 설정에서 달리 정하지 않는 한 시간은 계속 쌓이고 합계에도 포함됩니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

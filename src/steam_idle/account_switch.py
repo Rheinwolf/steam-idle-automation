@@ -70,7 +70,7 @@ PART_KEYS = {
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
                    *unlock_pacing.DEFAULTS, "ach_pace_games", *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")),
                    *slot_share.DEFAULTS, *playlists.KEYS, *plans.KEYS),
-    PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
+    PART_LIBRARY: ("excluded", "hidden_games", "extra_appids", "name_filter", "include_games", "include_free",
                    "include_apps", "include_extra", "collections_auto_rules", *family.DEFAULTS),
 }
 LOGIN_PROFILE = "steam_login_profile"

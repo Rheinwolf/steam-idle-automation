@@ -72,6 +72,13 @@ class AnswerTests(FriendsTest):
         self.assertEqual((second["total"], second["offset"], [g["appid"] for g in second["items"]]), (2, 1, [20]))
         self.assertEqual(len(self.ask(view="games", offset="-4", limit="x")["items"]), 2)
 
+    def test_hidden_games_have_no_line(self):
+        self.read()
+        self.assertEqual([g["appid"] for g in rf.answer(self.desk, {"view": "games"}, gone={10})["items"]], [20])
+        out = rf.answer(self.desk, {"view": "together", "with": ANNA}, gone={10})
+        self.assertEqual(([g["appid"] for g in out["items"]], out["common"]), ([20], 2))      # the sums still count them
+        self.assertEqual(rf.answer(self.desk, {"view": "together", "with": ANNA, "show": "behind"}, gone={10})["items"], [])
+
     def test_the_question_does_not_change_the_options_of_the_pc(self):
         self.read()
         out = self.ask(by="recent", played="1")

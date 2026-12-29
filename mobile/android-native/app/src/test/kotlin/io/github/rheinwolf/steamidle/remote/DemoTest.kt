@@ -10,6 +10,7 @@ import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
@@ -110,6 +111,24 @@ class DemoTest {
             for (case in p.list("cases")) assertEquals(case.text("kind") == "reached", case.num("days") != null)
         }
         assertEquals(40.0, players[1].list("cases")[1].num("days")!!, 1e-6) // 720 hours at 24 against 6 a day
+    }
+
+    /** Hidden games (v3.2.2) leave the lists, but they go on running and there is a way back. */
+    @Test fun hideAndShowAgain() = runBlocking {
+        val api = Api(Demo.pc()); assertTrue(api.ping().has("action:game_hide"))
+        fun hidden() = ask("games", "list" to "hidden").list("items").map { it.text("name") }
+        val first = "900000001"
+        assertEquals(emptyList<String>(), hidden()); assertFalse(ask("game", "appid" to first).getBoolean("hidden"))
+        tell("action", "action" to "game_hide", "appid" to 900_000_001)
+        assertEquals(listOf("Potato Farmer 2077"), hidden()); assertTrue(ask("game", "appid" to first).getBoolean("hidden"))
+        assertEquals(1, Status(ask("status")).hidden)
+        for (list in GameList.entries) assertEquals(11, ask("games", "list" to list.api).optInt("total"))
+        ask("status").let { s -> assertEquals(4, s.obj("playtime").optInt("active")); assertTrue(s.list("active").none { it.text("name") == "Potato Farmer 2077" }) }
+        assertTrue(ask("details").obj("stats").let { it.optInt("games") == 12 && it.list("top").size == 11 })
+        tell("action", "action" to "game_hide", "appid" to 900_000_002); tell("action", "action" to "game_unhide", "appid" to 900_000_001)
+        assertEquals(listOf("Dungeons & Deadlines"), hidden())
+        tell("action", "action" to "game_unhide", "all" to true); assertEquals(0, Status(ask("status")).hidden)
+        assertEquals(emptyList<Any>(), api.hidden())
     }
 
     @Test fun nothingAsksSteamForInventedGames() {

@@ -142,14 +142,14 @@ data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
-    val net: Net?, val me: Me?, val boom: Boom?, val lists: JSONObject?,
+    val net: Net?, val me: Me?, val boom: Boom?, val lists: JSONObject?, val hidden: Int = 0, // v3.2.2: games the PC leaves out of its lists
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
         j.optJSONObject("net")?.let(::Net), j.optJSONObject("me")?.let(::Me),
-        j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"),
+        j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"), j.optInt("hidden"),
     )
 
     /** v3.0.3: the filter this list begins with, as set on the PC. A PC before that does not say. */

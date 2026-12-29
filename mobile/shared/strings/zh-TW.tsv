@@ -1133,6 +1133,13 @@ pf_checked	上次查看：%1$s
 pf_mute	不再通知此遊戲
 pf_unmute	重新通知此遊戲
 pf_muted	已靜音
+hide_title	已隱藏的遊戲
+hide_btn	隱藏遊戲
+hide_back	重新顯示
+hide_back_all	全部重新顯示
+hide_none	沒有隱藏的遊戲。
+hide_count	已隱藏：%1$d
+hide_hint	這些遊戲不會出現在清單中。除非電腦設定另有規定，否則它們會繼續累積時數並計入統計。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

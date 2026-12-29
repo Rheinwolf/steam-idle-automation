@@ -6,7 +6,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import config as cfg, kept, perfect_games as pg
+from . import config as cfg, hidden_games, kept, perfect_games as pg
 from .debug_log import dlog_warn
 from .give_way import breathe
 from .library import fetch_achievement_progress
@@ -315,9 +315,14 @@ class PerfectDesk:
         o, v = pg.options_from(self._settings()), self.view
         if not o["perfect_on"] and not v.good:
             return None
-        return {"on": o["perfect_on"], "perfect": v.perfect, "open": v.open, "good": int(v.good), "busy": v.running, "error": v.error,
+        rows = self._for_phone()
+        return {"on": o["perfect_on"], "perfect": v.perfect, "open": sum(not r.back for r in rows), "good": int(v.good), "busy": v.running, "error": v.error,
                 "again": o["perfect_again"], "wait_days": o["perfect_wait_days"],
-                "games": [{**dataclasses.asdict(r), "at": int(r.at), "back": int(r.back), "free": int(r.free)} for r in v.rows[:PHONE_ROWS]]}
+                "games": [{**dataclasses.asdict(r), "at": int(r.at), "back": int(r.back), "free": int(r.free)} for r in rows[:PHONE_ROWS]]}
+
+    def _for_phone(self) -> list[pg.Lost]:
+        """Without the hidden games (v3.2.2)."""
+        return hidden_games.shown(self.view.rows, self._settings(), hidden_games.PHONE)
 
     def action(self, action: str, body: dict) -> dict:
         """What a phone may ask for: ``perfect_look``, ``perfect_again``, ``perfect_mute``."""
@@ -335,6 +340,6 @@ class PerfectDesk:
         if action == "perfect_again":
             if body.get("confirm") is not True:
                 return {"ok": False, "error": "confirm required"}
-            count = self.unlock_again(None if appid is None else [appid])
+            count = self.unlock_again([r.appid for r in self._for_phone()] if appid is None else [appid])   # never one the person cannot see
             return {"ok": True, "message": t("perfect_queued", n=count)} if count else {"ok": False, "error": "unknown game"}
         return {"ok": False, "error": "unknown action"}

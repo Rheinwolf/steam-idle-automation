@@ -1133,6 +1133,13 @@ pf_checked	Dernière vérification : %1$s
 pf_mute	Plus de messages sur ce jeu
 pf_unmute	Me prévenir à nouveau pour ce jeu
 pf_muted	en sourdine
+hide_title	Jeux masqués
+hide_btn	Masquer le jeu
+hide_back	Afficher de nouveau
+hide_back_all	Tout afficher de nouveau
+hide_none	Aucun jeu n’est masqué.
+hide_count	Masqués : %1$d
+hide_hint	Ces jeux n’apparaissent pas dans les listes. Ils continuent à tourner et à compter, sauf indication contraire dans les réglages du PC.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

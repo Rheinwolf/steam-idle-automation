@@ -170,6 +170,16 @@ class Api(
         val j = call("GET", "games", mapOf("list" to list.api, "filter" to filter, "q" to query, "offset" to "$offset", "limit" to "$limit"))
         return j.optInt("total") to j.list("items").map(::Game)
     }
+    /** Every hidden game (v3.2.2), however many pages that takes. */
+    suspend fun hidden(): List<Game> {
+        val all = ArrayList<Game>()
+        do {
+            val j = call("GET", "games", mapOf("list" to "hidden", "offset" to "${all.size}", "limit" to "200"))
+            val page = j.list("items").map(::Game)
+            all += page
+        } while (page.isNotEmpty() && all.size < j.optInt("total"))
+        return all.distinctBy { it.appid }
+    }
     /** [n] lines after number [after], without it the newest ones. [src]: `file` or `app`. The PC may [wait] so many seconds for a new line, on every way. */
     suspend fun log(n: Int, after: Int? = null, wait: Int = 0, src: String = "") = LogPage(
         call("GET", "log", buildMap {

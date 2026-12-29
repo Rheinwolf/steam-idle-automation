@@ -24,6 +24,7 @@ struct GamePageView: View {
                 VStack(spacing: d.spacing) {
                     controls
                     playtime
+                    hiding
                     if let g = game { more(g) }
                     achievements
                     OldPCNote()
@@ -130,6 +131,18 @@ struct GamePageView: View {
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
         .siaCard(d, tint: row.state == "running" ? Sia.ok : nil)
+    }
+
+    /// Out of all lists, or back into them (v3.2.2).
+    @ViewBuilder private var hiding: some View {
+        if model.canHide, let away = game?.hidden {
+            Button {
+                Task { await model.hide(appid, !away); game = await model.gameDetails(appid) ?? game }
+            } label: {
+                Label(t(away ? "hide_back" : "hide_btn"), systemImage: away ? "eye" : "eye.slash")
+            }
+            .font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     @ViewBuilder private func more(_ g: GameDetails) -> some View {

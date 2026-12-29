@@ -194,6 +194,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `include_games` / `include_free` / `include_apps` / `include_extra` | sì | cosa conta come libreria |
 | `extra_appids` | vuoto | AppID aggiunti a mano |
 | `excluded` | giochi anti-cheat | mai avviati |
+| `hidden_games` | `[]` | Giochi nascosti (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Nascondi in: `library` = Tempo di gioco e obiettivi, `tools` = Statistiche, rapporti e strumenti, `files` = Salvataggi, screenshot e Workshop, `phone` = App del telefono, voce e IA (3.2.2) |
+| `hide_running` | off | Mostra un gioco nascosto mentre è in esecuzione (3.2.2) |
+| `hide_alone` | off | Non accumulare ore e non sbloccare obiettivi nei giochi nascosti (3.2.2) |
+| `hide_sums` | on | Conta i giochi nascosti nei totali e nei progressi (3.2.2) |
+| `hide_note` | on | Mostra sotto l’elenco quanti giochi sono nascosti (3.2.2) |
 | `auto_refresh_minutes` | 3 | ricarica la libreria durante l'esecuzione, 0 = no |
 | `watch_for_new_games` | sì | attesa invece di terminare |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | sì / sì / sì | Immagini dei giochi – Mostra le immagini nell'elenco della libreria / Cerca su Steam l'immagine dei giochi recenti / Colma le lacune con SteamGridDB (1.6.8) |

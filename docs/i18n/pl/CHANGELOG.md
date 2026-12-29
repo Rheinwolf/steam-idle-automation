@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Nowość – Ukrywanie pojedynczych gier na wszystkich listach
+- **Z oczu:** kliknij grę prawym przyciskiem i wybierz „Ukryj grę”. Zniknie z list, a przez kilka sekund jedno kliknięcie ją przywróci. Wiersz pod listą mówi, ile gier jest ukrytych, i otwiera stronę, na której ukryjesz lub pokażesz wiele naraz.
+- **Działa dalej:** ukryta gra nadal nabija godziny i nadal liczy się w sumach. Tym różni się od listy wykluczeń, która zatrzymuje grę, ale wciąż ją pokazuje.
+- **Ty decydujesz:** ukrywaj tylko w niektórych miejscach (czas gry i osiągnięcia; statystyki, raporty i narzędzia; zapisy gier, zrzuty ekranu i Warsztat; telefon, głos i AI), pokazuj ukrytą grę, dopóki działa, zostaw ukryte gry całkiem w spokoju albo wyłącz je z sum. Każde konto Steam ma własne ukryte gry.
+- **Android i iPhone:** dotknij gry, a potem „Ukryj grę”. Strona *Listy* pokazuje, ile jest ukrytych, i przywraca jedną lub wszystkie.
+
 ## [3.2.1] – 2026-12-29
 
 ### Nowość – Porównanie czasu gry ze znajomymi także na telefonie

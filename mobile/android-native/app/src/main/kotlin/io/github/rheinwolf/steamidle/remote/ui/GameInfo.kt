@@ -32,12 +32,14 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,6 +58,7 @@ import io.github.rheinwolf.steamidle.remote.core.num
 import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 @Composable
@@ -63,8 +66,10 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
     var info by remember { mutableStateOf<JSONObject?>(null) }
     var list by remember { mutableStateOf<List<JSONObject>?>(null) }
     var show by rememberSaveable { mutableStateOf("all") }
+    var hidden by rememberSaveable { mutableStateOf<Boolean?>(null) } // what the person did here, until the PC says it itself
+    val work = rememberCoroutineScope()
     val live = m.status?.active?.firstOrNull { it.appid == page.appid && it.mode != "achievements" }
-    LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it }; m.achievements(page.appid)?.let { list = it } }
+    LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it; hidden = null }; m.achievements(page.appid)?.let { list = it } }
     val row = live ?: info?.optJSONObject("playtime")?.let(::Game) ?: Game(page.appid, page.name)
     val c = MaterialTheme.colorScheme
     val links = LocalUriHandler.current; val context = LocalContext.current
@@ -120,6 +125,14 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                         info?.optJSONObject("playtime")?.optJSONObject("run")?.let { Fact(t("k_session"), lasted(it.optLong("elapsed"))) }
                     }
                 }
+            }
+        }
+        val away = hidden ?: info?.optBoolean("hidden") ?: false
+        if (m.canHide && info?.has("hidden") == true) item {
+            TextButton({ work.launch { if (m.hide(page.appid, !away)) hidden = !away } }, Modifier.padding(horizontal = 16.dp)) {
+                Sym(if (away) R.drawable.ic_visibility else R.drawable.ic_visibility_off)
+                Spacer(Modifier.width(8.dp))
+                Text(t(if (away) "hide_back" else "hide_btn"))
             }
         }
         val p = info?.obj("price"); val cur = p?.text("currency").orEmpty().ifEmpty { "EUR" }

@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, HyperlinkButton, LineEdit, MessageBoxBase,
                                 PushButton, RoundMenu, StrongBodyLabel, SubtitleLabel)
 
-from .. import chase, playlists
+from .. import chase, hidden_games, playlists
 from ..eta import format_eta_duration
 from ..i18n import decimal_comma
 from ..library import Game
@@ -407,7 +407,7 @@ class ChaseDialog(ToolDialog):
 
 
 def open_chase(win, appid: int = 0) -> None:
-    games = [g for g in win.live.engine.games or [] if g.kind != "family"]
+    games = [g for g in hidden_games.shown(win.live.engine.games or [], win.settings, hidden_games.TOOLS) if g.kind != "family"]
     if not games:
         tell(win, win.t("coll_need_games"), error=True)
         return

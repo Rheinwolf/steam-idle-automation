@@ -205,6 +205,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
 - **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
 
+## Tek tek oyunları tüm listelerde gizleme (3.2.2)
+
+- **Android ve iPhone:** bir oyuna, sonra “Oyunu gizle”ye dokunun. *Listeler* sayfası kaçının gizli olduğunu gösterir ve birini ya da hepsini geri getirir.
+- **Çalışmaya devam eder:** gizli bir oyun yine saat kazanır ve toplamlarda yine sayılır. Hariç tutma listesinden farkı budur: o liste oyunu durdurur ama göstermeye devam eder.
+
 ## Android uygulaması: PC olmadan deneyin (2.9.0)
 
 - **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.

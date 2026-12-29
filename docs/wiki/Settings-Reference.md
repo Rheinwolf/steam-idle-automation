@@ -194,6 +194,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `include_games` / `include_free` / `include_apps` / `include_extra` | on | what counts as library |
 | `extra_appids` | empty | AppIDs added by hand |
 | `excluded` | anti-cheat games | never started |
+| `hidden_games` | `[]` | Hidden games (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Hide in: `library` = Playtime and achievements, `tools` = Statistics, reports and tools, `files` = Saves, screenshots and Workshop, `phone` = Phone apps, voice and AI (3.2.2) |
+| `hide_running` | off | Show a hidden game while it is running (3.2.2) |
+| `hide_alone` | off | Do not idle hidden games or unlock their achievements (3.2.2) |
+| `hide_sums` | on | Count hidden games in totals and progress (3.2.2) |
+| `hide_note` | on | Show below the list how many games are hidden (3.2.2) |
 | `auto_refresh_minutes` | 3 | reload library while running, 0 = off |
 | `watch_for_new_games` | on | standby instead of ending |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | on / on / on | Game pictures – Show pictures in the library list / Look up the picture of newer games at Steam / Fill the gaps from SteamGridDB (1.6.8) |

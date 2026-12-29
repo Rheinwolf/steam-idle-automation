@@ -12,9 +12,9 @@ from __future__ import annotations
 import datetime as _dt
 import threading
 import time
-from typing import Any, Callable, Mapping, Optional
+from typing import Any, Callable, Collection, Mapping, Optional
 
-from . import ach_extras, config as cfg, idle_review, play_history, steam_replay
+from . import ach_extras, config as cfg, hidden_games, idle_review, play_history, steam_replay
 from .rank_engine import account_id
 from .remote_details import Snapshot
 
@@ -79,13 +79,13 @@ def _named(rows: list, names: Mapping[int, str], shown: bool) -> list[dict]:
              "seconds": round(seconds)} for appid, seconds in rows]
 
 
-def _replay(found: steam_replay.Replay, names: Mapping[int, str], opts: Mapping) -> dict:
+def _replay(found: steam_replay.Replay, names: Mapping[int, str], opts: Mapping, skip: Collection[int] = ()) -> dict:
     out: dict = {"state": found.state, "page": steam_replay.page_address(found.year)}
     if found.state == steam_replay.READY:
         out.update(seconds=found.seconds, sessions=found.sessions, games=found.games, new_games=found.new_games,
                    achievements=found.achievements, streak=found.streak,
                    months=list(found.months) if opts["review_steam_months"] else [],
-                   top=_named(found.top[:opts["review_steam_top"]], names, opts["review_names"]))
+                   top=_named([x for x in found.top if x[0] not in skip][:opts["review_steam_top"]], names, opts["review_names"]))
     return out
 
 
@@ -107,7 +107,7 @@ def document(review: idle_review.Review, years: list[int], opts: Mapping) -> dic
         "unlocked": r.unlocked, "unlocked_games": r.unlocked_games, "unlock_months": list(r.unlock_months),
         "unlock_day": {"day": _day(r.unlock_day[0]), "count": r.unlock_day[1]} if r.unlock_day else None,
         "unlock_read": r.unlock_read, "unlock_total": r.unlock_total, "free": r.free,
-        "replay": _replay(r.replay, r.names, opts) if r.replay is not None else None,
+        "replay": _replay(r.replay, r.names, opts, r.skip) if r.replay is not None else None,
     }
 
 
@@ -130,7 +130,7 @@ def answer(snap: Snapshot, year: int = 0, now: Optional[float] = None, replays: 
         year = wanted if wanted in known else known[0]
     names = {g.appid: g.name for g in snap.games}
     review = idle_review.build(history, times, year, now, opts, names,
-                               sum(g.achievements_unlocked > 0 for g in snap.games))
+                               sum(g.achievements_unlocked > 0 for g in snap.games), hidden_games.gone(s, hidden_games.PHONE))
     if opts["review_steam"]:
         review.replay = (replays or REPLAYS).get(sid, year, s.free_steam_login_secure, s.api_key.strip())
     return document(review, known, opts)

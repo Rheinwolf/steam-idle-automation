@@ -147,6 +147,17 @@ final class API: @unchecked Sendable {
         return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
     }
 
+    /// Every hidden game (v3.2.2), however many pages that takes.
+    func hidden() async throws -> [Game] {
+        var all: [Game] = [], total = 0
+        repeat {
+            let j = try await call("GET", "games?list=hidden&offset=\(all.count)&limit=200"), page = J.ml(j["items"]).map(Game.init)
+            if page.isEmpty { break }
+            all += page; total = J.i(j["total"])
+        } while all.count < total
+        return all
+    }
+
     /// From line number [after] on, or the newest. A PC before v2.4.8 always sends the newest. `src`: `file` or `app`.
     /// The PC may `wait` so many seconds for a new line, on every way.
     func logPage(_ n: Int = 150, after: Int? = nil, wait: Int = 0, src: String = "") async throws -> LogPage {

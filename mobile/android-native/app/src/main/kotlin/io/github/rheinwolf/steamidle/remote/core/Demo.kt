@@ -44,7 +44,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         private const val GOAL = 26.0
     }
 
-    private class Row(val appid: Int, val name: String, var hours: Double, val ach: Int, val total: Int, var picked: Boolean = true) { val done get() = hours >= GOAL }
+    private class Row(val appid: Int, val name: String, var hours: Double, val ach: Int, val total: Int, var picked: Boolean = true, var hidden: Boolean = false) { val done get() = hours >= GOAL }
 
     /** Name, hours, unlocked achievements and all achievements (-1 = the game has none). */
     private val rows = listOf(
@@ -106,7 +106,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
     private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends") + listOf(
-        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "stop_all",
+        "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop",
     ).map { "action:$it" }
 
@@ -139,14 +139,15 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.map { json(it, on) }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true), "boom" to boom(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true), "boom" to boom(),
         )
     }
 
     private fun games(list: String, filter: String, query: String, offset: Int, limit: Int): JSONObject {
         val on = running()
-        val items = rows.mapIndexed { i, r ->
+        val items = rows.withIndex().filter { it.value.hidden == (list == "hidden") }.map { (i, r) ->
             when (list) {
+                "hidden" -> j("appid" to r.appid, "name" to r.name, "hours" to round(r.hours * 10) / 10)
                 "achievements" -> json(r, on).put("mode", list).put("state", if (r.total < 0) "skipped" else if (r.ach >= r.total) "done" else "open")
                 "free" -> j("appid" to r.appid, "subid" to r.appid + 1000, "name" to r.name, "mode" to "free", "state" to listOf("waiting", "claimed", "claimed", "skipped")[i % 4], "detail" to "")
                 else -> json(r, on)
@@ -167,7 +168,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return j(
             "ok" to true, "appid" to appid, "name" to r.name, "kind" to "game", "hours" to r.hours, "recent_hours" to r.hours / 2, "playtime" to play,
             "price" to j("currency" to "EUR", "free" to false, "regular" to 19.99, "current" to 9.99, "lowest" to 4.99, "chosen" to 9.99, "per_hour" to 9.99 / maxOf(1.0, r.hours), "target_hours" to GOAL),
-            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42), "chase" to chase(r.hours),
+            "beat" to j("main" to 12.0, "extra" to 20.0, "full" to 35.0), "proton" to j("tier" to "gold", "reports" to 42), "chase" to chase(r.hours), "hidden" to r.hidden,
         ).apply { if (r.total > 0) put("achievements", json(r, on).put("mode", "achievements").put("state", if (r.ach >= r.total) "done" else "open").put("protected", 0)) }
     }
 
@@ -293,6 +294,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 it.picked = when (body.text("want")) { "start" -> true; "stop" -> false; else -> !it.picked }
                 if (body.text("want") == "start") playtimeOn = true
             }
+            "game_hide", "game_unhide" -> rows.filter { it.appid == body.optInt("appid") || body.optBoolean("all") && name == "game_unhide" }.forEach { it.hidden = name == "game_hide" }
             "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0 }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
             "library_reload", "boom_seen", "cards_load", "perfect_look" -> { }
@@ -442,7 +444,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         val buckets = limits.map { (key, from, to) ->
             j("key" to key, "from" to from, "to" to to, "count" to rows.count { if (key == "never") it.hours == 0.0 else it.hours > 0 && it.hours >= from && it.hours < (to ?: 1e9) })
         }
-        val ranked = sorted.map { j("appid" to it.appid, "name" to it.name, "hours" to it.hours, "price" to 9.99, "per_hour" to 9.99 / maxOf(1.0, it.hours)) }
+        val ranked = sorted.filter { !it.hidden }.map { j("appid" to it.appid, "name" to it.name, "hours" to it.hours, "price" to 9.99, "per_hour" to 9.99 / maxOf(1.0, it.hours)) }
         val unlocked = ach.sumOf { it.ach }; val total = ach.sumOf { it.total }; val value = 9.99 * rows.size; val active = running().size
         fun above(h: Double) = floor(h / 100) * 100 + 100
         fun step(goal: Double, has: Double, perDay: Int) = j("hours" to goal, "name" to "", "place" to 0, "missing" to goal - has, "days" to (goal - has) / perDay, "beyond" to false)

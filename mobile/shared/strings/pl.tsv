@@ -1133,6 +1133,13 @@ pf_checked	Ostatnio sprawdzono: %1$s
 pf_mute	Nie powiadamiaj o tej grze
 pf_unmute	Znów powiadamiaj o tej grze
 pf_muted	wyciszona
+hide_title	Ukryte gry
+hide_btn	Ukryj grę
+hide_back	Pokaż ponownie
+hide_back_all	Pokaż ponownie wszystkie
+hide_none	Żadna gra nie jest ukryta.
+hide_count	Ukryte: %1$d
+hide_hint	Tych gier nie ma na listach. Nadal nabijają godziny i się liczą, chyba że ustawienia na PC mówią inaczej.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

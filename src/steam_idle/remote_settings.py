@@ -53,7 +53,7 @@ HERE_ONLY = {
     "steam_login": ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn"), "accounts": ("acc_switch", "acc_lists_only"),
     "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",),
     "prices": ("itad_get_key", "price_import_csv"), "beat_times": ("igdb_get_key", "beat_import_csv"), "pace_friend": ("pace_check",),
-    "rank_key": ("rk_key_btn",), "done_lists": ("reset",), "rgb": ("rgb_search", "rgb_devices"), "tray_icon": ("tray_taskbar_btn",),
+    "rank_key": ("rk_key_btn",), "done_lists": ("reset",), "hidden": ("hide_title", "hide_back_all"), "rgb": ("rgb_search", "rgb_devices"), "tray_icon": ("tray_taskbar_btn",),
     "setup_guide": ("sg_again",), "autostart": ("autostart",), "steam_tools": ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open"),
     "update_check": ("check_updates_now_btn",), "schedule": ("schedule_rules", "schedule_presets", "schedule_per_mode"),
     "other_device": ("od_test",), "relay": ("rl_set_up",), "relay_tools": ("rl_remove",), "remote_code": ("remote_new_code", "remote_otp_password"),

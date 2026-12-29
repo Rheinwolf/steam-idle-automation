@@ -24,7 +24,7 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import beat_times, playlists as pl, price_target, playtime_dice as dice
+from . import beat_times, hidden_games, playlists as pl, price_target, playtime_dice as dice
 from .config import PT_ORDER_MODES
 
 MAX_PLANS, MAX_BLOCKS, MAX_PLACES = 50, 12, pl.MAX_GAMES
@@ -701,7 +701,7 @@ class Compiled:
         self.plan, self.done = plan, _done
         # "as in the settings" of a playlist: only then the keys of before count, see compiled()
         self.old = _old_goal(base) if any(b["goal"] == GOAL_LIST for b in plan["blocks"]) else None
-        excluded = frozenset(getattr(base, "excluded", ()) or ())
+        excluded = frozenset(hidden_games.left_alone(base))
         self.excluded = excluded
         self.stages = [Stage(i, b, base, excluded) for i, b in enumerate(plan["blocks"])]
         self._sides = pl.groups() or {}
@@ -912,8 +912,8 @@ def compiled(base: Any) -> Optional[Compiled]:
     ident = getattr(base, "plan_active", "")
     if not ident:
         return None
-    objects = (base, base.plans, base.playlists, base.excluded, pl.groups(), _done)
-    values = (ident, len(base.excluded), base.max_parallel, base.name_filter, base.include_games, base.include_free, base.include_apps,
+    objects = (base, base.plans, base.playlists, base.excluded, base.hidden_games, pl.groups(), _done)
+    values = (ident, len(base.excluded), len(base.hidden_games), base.hide_alone, base.max_parallel, base.name_filter, base.include_games, base.include_free, base.include_apps,
               base.include_extra, base.include_family, len(_done), base.target_mode, base.skip_above_hours, base.hours_per_game, _change)
     kept = _kept
     if kept is not None and kept[1] == values and all(a is b for a, b in zip(kept[0], objects)) \

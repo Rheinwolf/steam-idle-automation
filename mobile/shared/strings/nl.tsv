@@ -1133,6 +1133,13 @@ pf_checked	Laatst gekeken: %1$s
 pf_mute	Geen meldingen over deze game
 pf_unmute	Deze game weer melden
 pf_muted	gedempt
+hide_title	Verborgen games
+hide_btn	Game verbergen
+hide_back	Weer tonen
+hide_back_all	Alles weer tonen
+hide_none	Er is geen game verborgen.
+hide_count	Verborgen: %1$d
+hide_hint	Deze games ontbreken in de lijsten. Ze blijven draaien en meetellen, tenzij de pc-instellingen iets anders zeggen.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

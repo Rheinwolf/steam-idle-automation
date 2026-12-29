@@ -205,6 +205,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
 - **Android e iPhone:** gli stessi blocchi si aprono dalla pagina Tempo di gioco dell'app.
 
+## Nascondere singoli giochi in tutti gli elenchi (3.2.2)
+
+- **Android e iPhone:** tocca un gioco, poi «Nascondi gioco». La pagina *Elenchi* mostra quanti sono nascosti e ne riporta uno o tutti.
+- **Continua a girare:** un gioco nascosto accumula ancora ore e conta ancora nei totali. È la differenza rispetto all'elenco delle esclusioni, che ferma un gioco ma continua a mostrarlo.
+
 ## App Android: provarla senza PC (2.9.0)
 
 - **Demo:** *Prova la demo* nella pagina iniziale vuota (o in fondo alle impostazioni dell'app) apre un PC inventato con giochi inventati. Ogni pagina si può aprire e usare, non viene inviato nulla. L'app per iPhone lo offre già da tempo.

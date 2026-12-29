@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PushButton, RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton,
                                 getFont, isDarkTheme, themeColor)
 
-from .. import media_library as ml
+from .. import hidden_games, media_library as ml
 from ..engine_catalog import num
 from ..media_tools import MediaTools, Workshop
 from ..storage import human_size
@@ -593,16 +593,20 @@ class MediaPage(QWidget):
         words, text = self.search.text().casefold().split(), " ".join(texts).casefold()
         return all(w in text for w in words)
 
+    def _gone(self) -> frozenset[str]:
+        """The folder names of hidden games (v3.2.2)."""
+        return frozenset(map(str, hidden_games.gone(self.win.settings, hidden_games.FILES)))
+
     def shots(self) -> list[ml.Shot]:
         """What the options and the search box leave over."""
-        s, name = self.win.settings, self.tools.namer()
+        s, name, gone = self.win.settings, self.tools.namer(), self._gone()
         return [x for x in ml.pick(self.report.shots if self.report else (), s.shots_show, s.shots_sort)
-                if self._hit(name(x.game), x.game, x.path.name, x.caption)]
+                if str(x.game) not in gone and self._hit(name(x.game), x.game, x.path.name, x.caption)]
 
     def render_rows(self) -> None:
         if not self.isVisible():
             return
-        t, name = self.t, self.tools.namer()
+        t, name, gone = self.t, self.tools.namer(), self._gone()
         if self.tab == SHOTS:
             shots = self.shots()
             rows = ml.by_game(shots, name)
@@ -612,7 +616,7 @@ class MediaPage(QWidget):
                      u=num(t, sum(s.uploaded for s in shots)), g=num(t, len(rows))) if self.report else ""
         else:
             items = [i for i in ml.pick_items(self.items.items if self.items else (), self.win.settings.workshop_show)
-                     if self._hit(i.title, i.item, name(i.appid), str(i.appid))]
+                     if str(i.appid) not in gone and self._hit(i.title, i.item, name(i.appid), str(i.appid))]
             self.workshop.set_rows(items)
             text = t("med_sum_items", n=num(t, len(items)), size=human_size(sum(i.size for i in items)),
                      o=num(t, sum(i.state == ml.W_OUTDATED for i in items)),
@@ -721,7 +725,7 @@ class MediaPage(QWidget):
             self.add_to(game, [Path(p) for p in paths])
             return
         self._work(self.tools.targets, lambda games: GameDialog(
-            self.win, games, lambda g: self.add_to(g, [Path(p) for p in paths])).exec())
+            self.win, [g for g in games if g[0] not in self._gone()], lambda g: self.add_to(g, [Path(p) for p in paths])).exec())
 
     def add_to(self, game: str, pictures: list[Path]) -> None:
         self._work(lambda: self.tools.add(pictures, game, encode_picture), lambda out: self._finished(

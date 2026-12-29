@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, hidden_games, kept, licence, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -62,7 +62,7 @@ QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "
               "remote_patch_show", "remote_patch_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
-               "price_max_hours"}
+               "price_max_hours", "hide_alone"}
 
 
 @dataclass(frozen=True)
@@ -100,6 +100,8 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
     used: int = 0             # places at Steam in use, whoever holds them
     cards_held: bool = False  # the runs wait until the trading cards are there
+    hidden: int = 0           # v3.2.2: games that ``view`` leaves out
+    hidden_open: int = 0      # those of them that still wait: they count as well
 
 
 class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, MarketWatchMixin, ExtrasMixin,
@@ -527,6 +529,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
                 self._playlist_changed()
             elif rules or fresh or keys & TARGET_KEYS:
                 self._retarget()
+        self._hidden_changed(keys)
+        if "hidden_games" in keys and self.settings.hide_alone:
+            self._extras_options({"hide_alone"})        # the trading cards leave it alone as well
         if any(k.startswith("other_device_") for k in keys):
             self._other_next_check = 0.0
             self._apply_pauses()
@@ -805,7 +810,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         began = time.perf_counter()
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
-        games = (self.kept.games if self.games is None else self.games) + self.demo
+        run = hidden_games.running(snap_p, snap_a)
+        games = hidden_games.counted((self.kept.games if self.games is None else self.games) + self.demo, self.settings,
+                                     hidden_games.LIBRARY, run)
         if mode == ACHIEVEMENTS:
             view = build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
                                           ach is not None, self._session_totals, random_seed=self._seed, other=snap_p)
@@ -816,8 +823,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if self._detector.paused:
             playing = set(self._detector.playing)
             names = tuple(g.name for g in self.games or [] if g.appid in playing) or tuple(map(str, sorted(playing)))
+        gone = hidden_games.gone(self.settings, hidden_games.LIBRARY, run)
+        out = [r for r in view.rows if r.appid in gone] if gone else []
+        listed = replace(view, rows=[r for r in view.rows if r.appid not in gone]) if out else view
         return Snapshot(
-            mode, view, self._run_state(PLAYTIME, snap_p), self._run_state(ACHIEVEMENTS, snap_a),
+            mode, listed, self._run_state(PLAYTIME, snap_p), self._run_state(ACHIEVEMENTS, snap_a),
             self._eta_text(mode, snap_a if mode == ACHIEVEMENTS else snap_p),
             self.games is not None, self.loading, self.steam,
             self._steam_down or bool(self._want and not self._ready() and not self._probing), names,
@@ -826,7 +836,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.achievement_table(view) if mode == ACHIEVEMENTS and view.achievements_total else None,
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
             0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began,
-            self.slot_pool.counts()[0], bool(self._cards_held()))
+            self.slot_pool.counts()[0], bool(self._cards_held()), len(out),
+            sum(1 for r in out if r.counts and r.fraction < 1.0 and r.state in ("open", "waiting")))
 
 
 class Live(QObject):

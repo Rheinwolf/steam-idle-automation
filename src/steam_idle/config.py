@@ -1197,6 +1197,13 @@ class Settings:
     fc_pause: int = 1                      # seconds between two friends, 0-60
     fc_hours: int = 24                     # their hours count this long, 1-720
     fc_hidden: list[str] = field(default_factory=list)     # SteamIDs that are never asked
+    # v3.2.2 games nobody wants to see (see hidden_games.py)
+    hidden_games: list[int] = field(default_factory=list)  # AppIDs that the lists leave out
+    hide_places: list[str] = field(default_factory=lambda: ["library", "tools", "files", "phone"])
+    hide_running: bool = False             # shown all the same while the game runs
+    hide_alone: bool = False               # neither idled nor unlocked, like ``excluded``
+    hide_sums: bool = True                 # count in totals and progress
+    hide_note: bool = True                 # say under the list how many are hidden
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)
@@ -1789,7 +1796,7 @@ class Settings:
 
 
 # AppID lists in config.json whose order means nothing; saved sorted (v1.1.7).
-ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "hidden_games")
 
 
 def _ip4(value: object) -> str:
@@ -2003,8 +2010,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_swap, friend_hours, inventory
-    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)).items():
+    from . import card_swap, friend_hours, hidden_games, inventory
+    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)
+                       | hidden_games.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

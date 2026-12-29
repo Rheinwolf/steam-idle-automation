@@ -513,6 +513,7 @@ steam-idle serve playtime
 | 3.1.9 | Verbeteringen voor speeltijdplannen en de telefoon-apps | ✅ |
 | 3.2.0 | Verloren 100 %: voltooide games die nieuwe achievements kregen | ✅ |
 | 3.2.1 | Speeltijd ook op de telefoon met vrienden vergelijken | ✅ |
+| 3.2.2 | Losse games in alle lijsten verbergen | ✅ |
 
 ## Community
 

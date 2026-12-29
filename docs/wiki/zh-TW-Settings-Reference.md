@@ -194,6 +194,12 @@
 | `include_games` / `include_free` / `include_apps` / `include_extra` | 開 | 哪些算作收藏庫 |
 | `extra_appids` | 空 | 手動新增的 AppID |
 | `excluded` | 反作弊遊戲 | 永不啟動 |
+| `hidden_games` | `[]` | 已隱藏的遊戲 (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | 隱藏位置： `library` = 遊戲時數和成就, `tools` = 統計、報告和工具, `files` = 存檔、螢幕擷圖和工作坊, `phone` = 手機應用程式、語音和 AI (3.2.2) |
+| `hide_running` | off | 隱藏的遊戲在執行時仍然顯示 (3.2.2) |
+| `hide_alone` | off | 不為隱藏的遊戲累積時數，也不解鎖成就 (3.2.2) |
+| `hide_sums` | on | 將隱藏的遊戲計入總計和進度 (3.2.2) |
+| `hide_note` | on | 在清單下方顯示隱藏了多少遊戲 (3.2.2) |
 | `auto_refresh_minutes` | 3 | 執行時重新載入收藏庫，0 = 關 |
 | `watch_for_new_games` | 開 | 待機而不是結束 |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | 開 / 開 / 開 | 遊戲圖片 – 在收藏庫清單中顯示圖片 / 在 Steam 查找較新遊戲的圖片 / 用 SteamGridDB 補齊缺少的圖片 (1.6.8) |

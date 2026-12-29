@@ -23,6 +23,7 @@ struct RoutePage: View {
         case .internet: DetailScroll(title: t("net_group"), small: true) { InternetPage() }
         case .changelog: ChangeLogView()
         case .voice: VoiceView()
+        case .hidden: DetailScroll(title: t("hide_title"), small: true) { HiddenPage() }
         case .review(let sheet): ReviewView(sheet: sheet)
         case .friends: FriendsView()
         case .friend(let who): OneFriendView(who: who)

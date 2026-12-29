@@ -14,6 +14,13 @@ Ein Plan besteht aus Blöcken, die nacheinander laufen. Jeder Block sagt, welche
 - **Deine Einstellungen ziehen von selbst um:** Der erste Start macht daraus einen Plan, der dasselbe tut wie vorher. Die alte Datei bleibt als `config.before-plans.json` daneben liegen. Jedes Steam-Konto würfelt für sich.
 - **Android und iPhone:** Dieselben Blöcke öffnest du dort auf der Spielzeit-Seite der App.
 
+## Einzelne Spiele in allen Listen ausblenden (3.2.2)
+
+- **Aus den Augen:** Klick ein Spiel mit rechts an und wähle „Spiel ausblenden“. Es verschwindet aus den Listen, und ein paar Sekunden lang holt es ein Klick zurück. Eine Zeile unter der Liste sagt, wie viele Spiele ausgeblendet sind, und öffnet eine Seite, auf der du viele auf einmal aus- oder einblendest.
+- **Es läuft weiter:** Ein ausgeblendetes Spiel wird weiter geidlet und zählt weiter in den Summen. Das ist der Unterschied zur Ausschlussliste: Die hält ein Spiel an, zeigt es aber weiter.
+- **Du entscheidest:** nur an manchen Stellen ausblenden (Spielzeit und Erfolge; Statistik, Berichte und Werkzeuge; Spielstände, Screenshots und Workshop; Handy, Sprache und KI), ein ausgeblendetes Spiel anzeigen, solange es läuft, ausgeblendete Spiele ganz in Ruhe lassen oder aus den Summen nehmen. Jedes Steam-Konto hat seine eigenen ausgeblendeten Spiele.
+- **Android und iPhone:** Tipp ein Spiel an, dann „Spiel ausblenden“. Die Seite *Listen* zeigt, wie viele ausgeblendet sind, und holt eins oder alle zurück.
+
 ## So funktioniert es
 
 Für jedes Spiel startet das Programm einen kleinen unsichtbaren Helfer-Prozess. Der Helfer sagt Steam über Steams eigene Bibliothek „Ich bin Spiel 12345“ – Steam zeigt das Spiel als *läuft* an und zählt Spielzeit. Das echte Spiel wird nie gestartet, nichts wird heruntergeladen, das Spiel muss nicht einmal installiert sein.

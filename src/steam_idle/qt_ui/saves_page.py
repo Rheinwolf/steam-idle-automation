@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, FlowLayout, FluentIcon as FIF, PrimaryPushButton, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton)
 
-from .. import config as cfg, game_cheats, ludusavi, nonsteam, reg_saves, save_browser, savegames
+from .. import config as cfg, game_cheats, hidden_games, ludusavi, nonsteam, reg_saves, save_browser, savegames
 from ..cleanup import steam_is_running
 from ..engine_catalog import num
 from ..save_tools import EDITOR_FOLDER, Saves, SaveTools, folder_of
@@ -446,9 +446,10 @@ class SavesPage(QWidget):
                 show=s.savetab_show if self.found is not None else save_browser.SHOW_ALL, extra=s.savetab_extra,
                 sort=s.savetab_sort, names=self.tools.namer())
             self.games.show_columns(lambda i: i < 6 or s.savetab_backups)
+            rows = hidden_games.shown(rows, s, hidden_games.FILES)
             self.games.set_rows(rows)
         else:
-            rows = [b for b in found.backups
+            rows = [b for b in hidden_games.shown(found.backups, s, hidden_games.FILES)
                     if save_browser.matches(save_browser.Row(b.appid, self._backup_name(b)), query)]
             self.backups.set_rows(rows)
         if self.busy:

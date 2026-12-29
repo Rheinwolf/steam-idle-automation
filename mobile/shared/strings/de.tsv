@@ -1133,6 +1133,13 @@ pf_checked	Zuletzt nachgeschaut: %1$s
 pf_mute	Zu diesem Spiel nichts mehr melden
 pf_unmute	Dieses Spiel wieder melden
 pf_muted	stumm
+hide_title	Ausgeblendete Spiele
+hide_btn	Spiel ausblenden
+hide_back	Wieder einblenden
+hide_back_all	Alle wieder einblenden
+hide_none	Kein Spiel ist ausgeblendet.
+hide_count	Ausgeblendet: %1$d
+hide_hint	Diese Spiele fehlen in den Listen. Sie laufen und zählen trotzdem weiter, solange in den PC-Einstellungen nichts anderes steht.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

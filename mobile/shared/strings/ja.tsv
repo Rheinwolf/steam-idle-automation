@@ -1133,6 +1133,13 @@ pf_checked	最終確認: %1$s
 pf_mute	このゲームについて通知しない
 pf_unmute	このゲームを再び通知する
 pf_muted	通知オフ
+hide_title	非表示のゲーム
+hide_btn	ゲームを非表示にする
+hide_back	再び表示
+hide_back_all	すべて再び表示
+hide_none	非表示のゲームはありません。
+hide_count	非表示: %1$d
+hide_hint	これらのゲームは一覧に表示されません。PC の設定で変更しない限り、プレイ時間の加算も集計も続きます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -194,6 +194,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `include_games` / `include_free` / `include_apps` / `include_extra` | an | was zur Bibliothek zählt |
 | `extra_appids` | leer | von Hand ergänzte AppIDs |
 | `excluded` | Anti-Cheat-Spiele | werden nie gestartet |
+| `hidden_games` | `[]` | Ausgeblendete Spiele (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Ausblenden in: `library` = Spielzeit und Erfolge, `tools` = Statistik, Berichte und Werkzeuge, `files` = Spielstände, Screenshots und Workshop, `phone` = Handy-Apps, Sprache und KI (3.2.2) |
+| `hide_running` | off | Ein ausgeblendetes Spiel anzeigen, solange es läuft (3.2.2) |
+| `hide_alone` | off | Ausgeblendete Spiele nicht idlen und keine Erfolge freischalten (3.2.2) |
+| `hide_sums` | on | Ausgeblendete Spiele in Summen und Fortschritt mitzählen (3.2.2) |
+| `hide_note` | on | Unter der Liste zeigen, wie viele Spiele ausgeblendet sind (3.2.2) |
 | `auto_refresh_minutes` | 3 | Bibliothek während des Laufs neu laden, 0 = aus |
 | `watch_for_new_games` | an | Bereitschaft statt Ende |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | an / an / an | Spielbilder – Bilder in der Bibliotheksliste zeigen / Bilder neuerer Spiele bei Steam nachschlagen / Lücken aus SteamGridDB füllen (1.6.8) |

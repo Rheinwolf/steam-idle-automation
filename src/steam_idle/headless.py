@@ -21,11 +21,11 @@ import ssl
 import threading
 import time
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_hours, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -262,6 +262,7 @@ class Engine(BoomMixin, RankMixin):
             self._playlist_changed()        # the settings may be in place already (a phone), but not the prices they ask for
         else:
             self._retarget()
+        self._hidden_changed({"hidden_games"})
         self._next_schedule = 0.0
         self.tripwire.options_changed()
         self.net.options_changed()
@@ -1573,7 +1574,8 @@ class Engine(BoomMixin, RankMixin):
     def _views(self):
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
         snap_p, snap_a = pt.snapshot() if pt else None, ach.snapshot() if ach else None
-        games = self._wanted_games(self.games or [])
+        games = hidden_games.counted(self._wanted_games(self.games or []), self.settings, hidden_games.PHONE,
+                                     hidden_games.running(snap_p, snap_a))
         return (build_view(games, self.settings, self.done, snap_p, self._session_hours, pt is not None,
                            random_seed=self._seed, other=snap_a),
                 build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
@@ -1583,7 +1585,7 @@ class Engine(BoomMixin, RankMixin):
     def _morning_now(self) -> morning_report.Now:
         """v1.9.6: this moment in numbers, for the good-morning report."""
         pt_view, ach_view, snap_p, snap_a = self._views()
-        games = morning_desk.games_now(pt_view.rows, ach_view.rows) if self.games is not None else None
+        games = morning_desk.games_now(pt_view.rows, ach_view.rows, hidden_games.gone(self.settings, hidden_games.TOOLS)) if self.games is not None else None
         return morning_report.Now(games, len(snap_p.running) if snap_p else self._handed_over(PLAYTIME),
                                   len(snap_a.running) if snap_a else self._handed_over(ACHIEVEMENTS),
                                   sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_WAITING, ROW_OPEN)))
@@ -1628,7 +1630,8 @@ class Engine(BoomMixin, RankMixin):
         active = [{**self._row(r), "state": "running", "mode": mode}
                   for view, ids, mode in ((pt_view, run_p, PLAYTIME), (ach_view, run_a, ACHIEVEMENTS))
                   for r in view.rows if r.appid in ids]
-        active.sort(key=lambda g: -g["progress"])
+        gone = self._gone(snap_p, snap_a)
+        active = sorted((g for g in active if g["appid"] not in gone), key=lambda g: -g["progress"])
         eta_p, eta_a = self._eta(False, snap_p), self._eta(True, snap_a)
         return {
             "library": {"total": len(self.games or []), "loading": self.loading,
@@ -1647,6 +1650,7 @@ class Engine(BoomMixin, RankMixin):
             "free": {"running": False, "available": False, "waiting": 0, "claimed": 0, "skipped": 0, "total": 0,
                      "claimed_session": 0, "pause_reason": "", "pause_until": None, "login": "off"},
             "active": active,
+            "hidden": len(hidden_games.gone(s, hidden_games.PHONE)),
             "tripwire": self.tripwire.status(),
             "net": self.net.status(),
             "boom": self.boom_status(),
@@ -1677,15 +1681,19 @@ class Engine(BoomMixin, RankMixin):
 
     def remote_friends(self, ask: dict[str, str]) -> dict:
         """v3.2.1, any thread: the hours of the friends, see ``remote_friends``."""
-        return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()))
+        return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE))
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:
             return remote_server.page([], offset, limit)
         q = (query or "").strip().lower()
-        pt_view, ach_view, *_ = self._views()
-        rows = []
+        pt_view, ach_view, snap_p, snap_a = self._views()
+        if list_name == "hidden":               # v3.2.2
+            return remote_server.page(self._hidden_rows(q), offset, limit)
+        rows, gone = [], self._gone(snap_p, snap_a) if flt != hidden_games.EVERY else hidden_games.NONE
         for r in (ach_view if list_name == ACHIEVEMENTS else pt_view).rows:
+            if r.appid in gone:
+                continue
             if q and q not in r.name.lower() and q not in str(r.appid):
                 continue
             state = self._state(r.state)
@@ -1697,6 +1705,53 @@ class Engine(BoomMixin, RankMixin):
             if keep:
                 rows.append(self._row(r))
         return remote_server.page(rows, offset, limit)
+
+    def _gone(self, *snaps: Any) -> frozenset[int]:
+        """What phones and the AI do not get to see."""
+        return hidden_games.gone(self.settings, hidden_games.PHONE, hidden_games.running(*snaps))
+
+    def _hidden_rows(self, q: str) -> list[dict]:
+        """The hidden games, also those that are not in the library any more: else nobody could show them again."""
+        games = {g.appid: g for g in self.games or []}
+        rows = [{"appid": a, "name": games[a].name if a in games else f"App {a}",
+                 "hours": round(games[a].playtime_hours, 2) if a in games else 0.0} for a in hidden_games.ids(self.settings)]
+        return sorted((r for r in rows if not q or q in r["name"].lower() or q in str(r["appid"])), key=lambda r: r["name"].lower())
+
+    def hide_games(self, appids: Iterable[int], hide: bool = True) -> None:
+        self._store(hidden_games=hidden_games.with_game(self.settings, appids, hide))
+        self._hidden_changed({"hidden_games"})
+        if self.games is not None:
+            self._emit("library", self.games)       # the window shows its list again
+
+    def _hidden_changed(self, keys: Iterable[str]) -> None:
+        """``hide_alone``: hidden games leave what runs, and come back once somebody shows them again."""
+        s, keys = self.settings, set(keys) & {"hidden_games", "hide_alone"}
+        if not keys or not (s.hide_alone or "hide_alone" in keys):
+            return
+        if s.hide_alone:
+            hidden, run = hidden_games.ids(s), self.run_settings
+            plan, alone = playlists.plan(run), hidden_games.left_alone(run)
+            if PLAYTIME in self.runners:
+                self.runners[PLAYTIME].drop(a for a in hidden.intersection(alone) if plan is None or not plan.contains(a))
+            if ACHIEVEMENTS in self.runners:
+                self.runners[ACHIEVEMENTS].drop(hidden)
+        if self.games:
+            self._feed(self.games)
+
+    def _hide_action(self, action: str, body: dict) -> dict:
+        """v3.2.2: a phone hides a game, or shows it (or all of them) again."""
+        t, hidden = self.t, hidden_games.ids(self.settings)
+        if action == "game_unhide" and body.get("all") is True:
+            self.hide_games(hidden, False)
+            return {"ok": True, "message": t("hide_none")}
+        appid = body.get("appid")
+        if not isinstance(appid, int) or isinstance(appid, bool) or appid <= 0:
+            return {"ok": False, "error": "appid"}
+        name = next((g.name for g in self.games or [] if g.appid == appid), "")
+        if not name and appid not in hidden:
+            return {"ok": False, "error": "unknown game"}
+        self.hide_games([appid], action == "game_hide")
+        return {"ok": True, "message": t("hide_done" if action == "game_hide" else "hide_undone", name=name or f"App {appid}")}
 
     def remote_log(self, n: int) -> list[str]:
         return self.log_feed.newest(n)
@@ -1847,6 +1902,8 @@ class Engine(BoomMixin, RankMixin):
             return remote_friends.action(self.friends.get(), action, body, bool(self.settings.api_key.strip()), t)
         if action == "game_toggle":
             return self._toggle(body)
+        if action in ("game_hide", "game_unhide"):
+            return self._hide_action(action, body)
         if action == "stop_all":                # v3.1.1; the window has more to stop
             for mode in (PLAYTIME, ACHIEVEMENTS):
                 self._stop_mode(mode)

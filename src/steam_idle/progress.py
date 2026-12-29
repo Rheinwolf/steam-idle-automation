@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import dlc_sets, family, licence, plans, playlists
+from . import dlc_sets, family, hidden_games, licence, plans, playlists
 from .config import Settings
 from .give_way import breathe
 from .library import Game
@@ -184,7 +184,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         note_hours(session, other.completed)
         note_hours(session, {j.appid: j.start_hours + j.elapsed / 3600 for j in other.running
                              if j.start_hours >= 0 and j.state != "starting"})
-    excluded = set(settings.excluded)
+    excluded = set(hidden_games.left_alone(settings))
     if plan is not None:        # a list may bring excluded games along
         excluded = {a for a in excluded if not plan.contains(a)}
     only, phase = playlists.shown_pool(settings), playlists.phases(settings)     # v3.0.3
@@ -282,7 +282,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
         note_hours(extra_unlocked, {j.appid: j.start_unlocked + j.unlocked_now for j in other.running
                                     if j.start_unlocked >= 0 and j.unlocked_now > 0})
 
-    excluded = set(settings.excluded)
+    excluded = set(hidden_games.left_alone(settings))
     rows: list[Row] = []
     for count, game in enumerate(games):
         if count % 64 == 0:

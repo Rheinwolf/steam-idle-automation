@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon as FIF, PushButton, RoundMenu,
                                 SearchLineEdit)
 
-from .. import plans, playlists as pl
+from .. import hidden_games, plans, playlists as pl
 from ..library import Game
 from ..scheduler import select_games
 from . import boom, settings_fields as sf
@@ -442,7 +442,7 @@ class PlaylistsDialog(ToolDialog):
             states = pl.game_states(p, select_games(games, engine.done, pl.view(pl.Preview(self.s, self.shown))), known)
         self._running = self._playing()
         self.mine.set_rows([Mine(a, i, known.get(a), RUNNING if a in self._running else states.get(a, ""))
-                            for i, a in enumerate(p["games"], 1)])
+                            for i, a in enumerate(p["games"], 1) if a not in hidden_games.gone(self.s, hidden_games.TOOLS, self._running)])
         self.count.setText(self.t("pl_count", n=len(p["games"])))
 
     def _playing(self) -> frozenset[int]:
@@ -469,7 +469,7 @@ class PlaylistsDialog(ToolDialog):
         if p is None:
             return
         words, inside = self.query.text().lower().split(), set(p["games"])
-        games = sorted((g for g in self.win.live.engine.games or [] if g.appid not in inside
+        games = sorted((g for g in hidden_games.shown(self.win.live.engine.games or [], self.s, hidden_games.TOOLS) if g.appid not in inside
                         and all(w in g.name.lower() or w == str(g.appid) for w in words)),
                        key=lambda g: (-g.playtime_hours, g.name.lower()))
         self.found.set_rows(games[:RESULTS])
@@ -541,8 +541,8 @@ class PlaylistsDialog(ToolDialog):
     def _fill(self) -> None:
         """The most played games that may run, until the list is full."""
         p = self.playlist()
-        blocked = set() if p["excluded"] else set(self.s.excluded)
-        games = sorted((g for g in self.win.live.engine.games or [] if g.kind in ("game", "free") and g.playtime_hours > 0
+        blocked = set() if p["excluded"] else set(hidden_games.left_alone(self.s))
+        games = sorted((g for g in hidden_games.shown(self.win.live.engine.games or [], self.s, hidden_games.TOOLS) if g.kind in ("game", "free") and g.playtime_hours > 0
                         and g.appid not in blocked and g.appid not in p["games"]), key=lambda g: -g.playtime_hours)
         self._add(g.appid for g in games[:pl.MAX_GAMES - len(p["games"])])
 

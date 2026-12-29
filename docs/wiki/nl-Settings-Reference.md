@@ -194,6 +194,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `include_games` / `include_free` / `include_apps` / `include_extra` | aan | wat als bibliotheek telt |
 | `extra_appids` | leeg | handmatig toegevoegde AppID's |
 | `excluded` | anti-cheat-games | worden nooit gestart |
+| `hidden_games` | `[]` | Verborgen games (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Verbergen in: `library` = Speeltijd en prestaties, `tools` = Statistieken, rapporten en hulpmiddelen, `files` = Savegames, screenshots en Workshop, `phone` = Telefoonapps, spraak en AI (3.2.2) |
+| `hide_running` | off | Een verborgen game tonen zolang die draait (3.2.2) |
+| `hide_alone` | off | Verborgen games niet laten draaien en geen prestaties ontgrendelen (3.2.2) |
+| `hide_sums` | on | Verborgen games meetellen in totalen en voortgang (3.2.2) |
+| `hide_note` | on | Onder de lijst tonen hoeveel games verborgen zijn (3.2.2) |
 | `auto_refresh_minutes` | 3 | bibliotheek herladen tijdens het lopen, 0 = uit |
 | `watch_for_new_games` | aan | stand-by in plaats van stoppen |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | aan / aan / aan | Spelafbeeldingen – Afbeeldingen in de bibliotheeklijst tonen / Afbeelding van nieuwere spellen bij Steam opzoeken / Gaten vullen vanuit SteamGridDB (1.6.8) |

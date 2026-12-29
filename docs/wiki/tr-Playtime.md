@@ -14,6 +14,13 @@ Bir plan, art arda çalışan bloklardan oluşur. Her blok hangi oyunların, ne 
 - **Ayarlarınız kendiliğinden taşınır:** ilk başlatma onları eskisiyle aynı şeyi yapan bir plana dönüştürür. Eski dosya `config.before-plans.json` adıyla yanında kalır. Her Steam hesabının kendi zarı vardır.
 - **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
 
+## Tek tek oyunları tüm listelerde gizleme (3.2.2)
+
+- **Gözden uzak:** bir oyuna sağ tıklayıp “Oyunu gizle”yi seçin. Oyun listelerden kaybolur ve birkaç saniye boyunca tek tıkla geri gelir. Listenin altındaki satır kaç oyunun gizli olduğunu söyler ve birçok oyunu birden gizleyip gösterebileceğiniz bir sayfa açar.
+- **Çalışmaya devam eder:** gizli bir oyun yine saat kazanır ve toplamlarda yine sayılır. Hariç tutma listesinden farkı budur: o liste oyunu durdurur ama göstermeye devam eder.
+- **Seçim sizin:** yalnızca bazı yerlerde gizleyin (oynama süresi ve başarımlar; istatistikler, raporlar ve araçlar; kayıtlar, ekran görüntüleri ve Atölye; telefon, ses ve yapay zekâ), gizli bir oyunu çalıştığı sürece gösterin, gizli oyunlara hiç dokunmayın ya da onları toplamlardan çıkarın. Her Steam hesabının kendi gizli oyunları vardır.
+- **Android ve iPhone:** bir oyuna, sonra “Oyunu gizle”ye dokunun. *Listeler* sayfası kaçının gizli olduğunu gösterir ve birini ya da hepsini geri getirir.
+
 ## Nasıl çalışır
 
 Program her oyun için küçük, görünmez bir yardımcı süreç başlatır. Yardımcı, Steam'in kendi kütüphanesi üzerinden Steam'e "ben 12345 numaralı oyunum" der – Steam oyunu *çalışıyor* gösterir ve süreyi sayar. Gerçek oyun asla başlatılmaz, hiçbir şey indirilmez, oyunun kurulu olması bile gerekmez.

@@ -194,6 +194,12 @@
 | `include_games` / `include_free` / `include_apps` / `include_extra` | オン | ライブラリに含めるもの |
 | `extra_appids` | 空 | 手動で追加した AppID |
 | `excluded` | アンチチートのゲーム | 決して起動しない |
+| `hidden_games` | `[]` | 非表示のゲーム (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | 非表示にする場所: `library` = プレイ時間と実績, `tools` = 統計、レポート、ツール, `files` = セーブデータ、スクリーンショット、ワークショップ, `phone` = スマートフォンアプリ、音声、AI (3.2.2) |
+| `hide_running` | off | 非表示のゲームも実行中は表示する (3.2.2) |
+| `hide_alone` | off | 非表示のゲームでは時間の加算も実績の解除もしない (3.2.2) |
+| `hide_sums` | on | 非表示のゲームも合計と進捗に含める (3.2.2) |
+| `hide_note` | on | 非表示のゲームの数を一覧の下に表示する (3.2.2) |
 | `auto_refresh_minutes` | 3 | 実行中にライブラリを再読み込み、0 = オフ |
 | `watch_for_new_games` | オン | 終了せず待機モード |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | オン / オン / オン | ゲーム画像 – ライブラリ一覧に画像を表示 / 新しいゲームの画像をSteamで調べる / 足りない画像をSteamGridDBで補う (1.6.8) |

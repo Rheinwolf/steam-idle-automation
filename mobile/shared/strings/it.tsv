@@ -1133,6 +1133,13 @@ pf_checked	Ultimo controllo: %1$s
 pf_mute	Nessun avviso per questo gioco
 pf_unmute	Avvisami di nuovo per questo gioco
 pf_muted	silenziato
+hide_title	Giochi nascosti
+hide_btn	Nascondi gioco
+hide_back	Mostra di nuovo
+hide_back_all	Mostra di nuovo tutti
+hide_none	Nessun gioco è nascosto.
+hide_count	Nascosti: %1$d
+hide_hint	Questi giochi non compaiono negli elenchi. Continuano ad accumulare ore e a contare, salvo diversa impostazione sul PC.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

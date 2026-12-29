@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Nuevo – Ocultar juegos sueltos en todas las listas
+- **Fuera de la vista:** haz clic derecho en un juego y elige «Ocultar juego». Desaparece de las listas y, durante unos segundos, un clic lo recupera. Una línea bajo la lista dice cuántos juegos están ocultos y abre una página para ocultar o mostrar muchos a la vez.
+- **Sigue en marcha:** un juego oculto sigue acumulando horas y contando en los totales. Esa es la diferencia con la lista de exclusión, que detiene un juego pero lo sigue mostrando.
+- **Tú eliges:** ocultar solo en algunos sitios (tiempo de juego y logros; estadísticas, informes y herramientas; partidas guardadas, capturas y Workshop; móvil, voz e IA), mostrar un juego oculto mientras se ejecuta, dejar los juegos ocultos totalmente en paz o sacarlos de los totales. Cada cuenta de Steam tiene sus propios juegos ocultos.
+- **Android y iPhone:** toca un juego y luego «Ocultar juego». La página *Listas* muestra cuántos están ocultos y recupera uno o todos.
+
 ## [3.2.1] – 2026-12-29
 
 ### Nuevo – Compara tu tiempo de juego con amigos también en el móvil

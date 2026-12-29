@@ -16,7 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, PushButton,
                                 RoundMenu, StrongBodyLabel, getFont, isDarkTheme, themeColor)
 
-from .. import ach_extras as ax
+from .. import ach_extras as ax, hidden_games
 from ..i18n import decimal_comma
 from ..library import detect_local_steam_id, find_steam_folder
 from .common import in_background, mnemonic_safe, plain
@@ -169,9 +169,10 @@ class QuickestDialog(ToolDialog):
 
     def refresh(self) -> None:
         """Work the list out on a thread: a big library has tens of thousands of achievements."""
-        s, engine, games = self.s, self.win.live.engine, list(self.win.games())
+        s, engine = self.s, self.win.live.engine
+        games = hidden_games.shown(self.win.games(), s, hidden_games.TOOLS)
         opts = ax.options_from(s)
-        excluded = list(s.excluded)
+        excluded = hidden_games.left_alone(s)
         limited = [a for a, status in dict(engine.profile_statuses).items() if status == "limited"]
         self._asked += 1
         turn = self._asked

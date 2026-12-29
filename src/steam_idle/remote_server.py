@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls, voice
+from . import hidden_games, log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls, voice
 from . import phones as ph
 
 API_VERSION = 1
@@ -38,7 +38,7 @@ CAPABILITIES = (
     "status", "games", "log", "events",
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
-    "action:game_toggle", "otp", "discover",
+    "action:game_toggle", "action:game_hide", "action:game_unhide", "otp", "discover",
     "push", "action:push_on", "action:push_off", "action:push_test",
     "game", "achievements", "details", "review",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
@@ -67,7 +67,7 @@ DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (n
 DISCOVER_MAX_PER_SECOND = 5
 MAX_TRACKED_ADDRESSES = 4096  # wrong-code bookkeeping is capped at this many addresses
 TOKEN_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
-LISTS = ("playtime", "achievements", "free")
+LISTS = ("playtime", "achievements", "free", "hidden")     # "hidden": v3.2.2
 
 
 def _find_asset(name: str) -> Optional[Path]:
@@ -867,7 +867,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 offset = max(0, _int(q("offset"), 0))
                 limit = min(200, max(1, _int(q("limit"), 50)))
-                self._json(200, bridge.remote_list(name, q("filter", "all") or "all", q("q"), offset, limit))
+                flt = q("filter", "all") or "all"
+                self._json(200, bridge.remote_list(name, "all" if flt == hidden_games.EVERY else flt, q("q"), offset, limit))
             elif method == "GET" and endpoint == "pairing" and who.id:
                 # The shared code is not for phones with a key of their own: they could go around their rights with it.
                 self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "", "secret": ""})

@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QStackedWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, SegmentedWidget
 
-from .. import storage
+from .. import hidden_games, storage
 from ..eta import format_eta_duration
 from ..library import find_steam_folder
 from ..scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Selection, is_endless_mode, run_seconds, select_games)
@@ -173,7 +173,7 @@ class PreviewDialog(ToolDialog):
             Column(t("col_appid"), lambda g: str(g.appid), 100, key=lambda g: g.appid, right=True),
             Column(t("col_hours"), lambda g: f"{g.playtime_hours:.1f}", 130, key=lambda g: g.playtime_hours, right=True),
             Column(t("col_runs"), runs, 130, key=lambda g: run_seconds(g, s), right=True)), lambda g: g.appid)
-        self.table.set_rows(sel.todo)
+        self.table.set_rows(hidden_games.shown(sel.todo, s, hidden_games.LIBRARY))
 
 
 def open_preview(win) -> None:

@@ -3809,3 +3809,9 @@ from .i18n_list_start import TEXTS as _LIST_START_TEXTS  # noqa: E402
 
 for _lang, _texts in _LIST_START_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.2.2: games that nobody wants to see, also in its own file (all 17 languages)
+from .i18n_hidden_games import TEXTS as _HIDDEN_GAMES_TEXTS  # noqa: E402
+
+for _lang, _texts in _HIDDEN_GAMES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

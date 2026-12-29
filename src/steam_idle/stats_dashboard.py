@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import statistics
 from dataclasses import dataclass, field
-from typing import Callable, Iterable, Mapping, Optional
+from typing import Callable, Collection, Iterable, Mapping, Optional
 
 from . import price_target, rank_hunter
 from .library import KIND_FAMILY, KIND_FREE, Game
@@ -94,8 +94,9 @@ def _cents(value: Optional[int]) -> float:
 
 
 def compute(games: Iterable[Game], store: Mapping[int, price_target.StorePrice],
-            own: Mapping[int, float], source: str = price_target.SOURCE_REGULAR) -> Stats:
-    """Every number the dashboard shows, from the library and the price cache."""
+            own: Mapping[int, float], source: str = price_target.SOURCE_REGULAR,
+            skip: Collection[int] = ()) -> Stats:
+    """Every number the dashboard shows, from the library and the price cache. ``skip``: AppIDs the lists of games leave out."""
     games = list(games)
     s = Stats(total=len(games))
     counts = {key: 0 for key, _, _ in BUCKETS}
@@ -156,14 +157,14 @@ def compute(games: Iterable[Game], store: Mapping[int, price_target.StorePrice],
         s.median_hours = float(statistics.median(played_hours))
     s.buckets = [(key, counts[key]) for key, _, _ in BUCKETS]
     s.top_played = [(g.appid, g.name, g.playtime_minutes / 60.0)
-                    for g in sorted(games, key=lambda x: (-x.playtime_minutes, x.name.lower()))[:TOP_N]
+                    for g in sorted((g for g in games if g.appid not in skip), key=lambda x: (-x.playtime_minutes, x.name.lower()))[:TOP_N]
                     if g.playtime_minutes > 0]
     if percents:
         s.ach_avg_percent = sum(percents) / len(percents)
     if priced_hours > 0:
         played_value = s.value_chosen - s.value_unplayed
         s.per_hour = played_value / priced_hours
-    played_values = [v for v in values if v.per_hour is not None]
+    played_values = [v for v in values if v.per_hour is not None and v.appid not in skip]
     s.worst_value = sorted(played_values, key=lambda v: (-(v.per_hour or 0), v.name.lower()))[:TOP_N]
     open_values = [v for v in played_values if (v.per_hour or 0) >= price_target.ROUNDING]
     s.closest = sorted(open_values, key=lambda v: (v.per_hour or 0, v.name.lower()))[:TOP_N]

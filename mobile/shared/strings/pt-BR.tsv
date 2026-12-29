@@ -1133,6 +1133,13 @@ pf_checked	Última verificação: %1$s
 pf_mute	Não avisar mais sobre este jogo
 pf_unmute	Voltar a avisar sobre este jogo
 pf_muted	silenciado
+hide_title	Jogos ocultos
+hide_btn	Ocultar jogo
+hide_back	Mostrar de novo
+hide_back_all	Mostrar todos de novo
+hide_none	Nenhum jogo está oculto.
+hide_count	Ocultos: %1$d
+hide_hint	Estes jogos não aparecem nas listas. Eles continuam acumulando horas e contando, a menos que as configurações do PC digam o contrário.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

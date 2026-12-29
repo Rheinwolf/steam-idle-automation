@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Added – Hide single games in every list
+- **Out of sight:** right-click a game and choose “Hide game”. It disappears from the lists, and for a few seconds one click brings it back. A line below the list says how many games are hidden and opens a page where you hide or show many at once.
+- **It goes on running:** a hidden game still idles and still counts in the totals. That is the difference to the exclusion list, which stops a game but keeps showing it.
+- **Your choice:** hide only in some places (playtime and achievements; statistics, reports and tools; saves, screenshots and Workshop; phone, voice and AI), show a hidden game while it runs, leave hidden games alone completely, or take them out of the totals. Each Steam account has its own hidden games.
+- **Android and iPhone:** tap a game, then “Hide game”. The page *Lists* shows how many are hidden and brings back one or all of them.
+
 ## [3.2.1] – 2026-12-29
 
 ### Added – Compare your playtime with friends on the phone too

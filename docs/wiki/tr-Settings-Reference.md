@@ -194,6 +194,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `include_games` / `include_free` / `include_apps` / `include_extra` | açık | kütüphane sayılanlar |
 | `extra_appids` | boş | elle eklenen AppID'ler |
 | `excluded` | hile korumalı oyunlar | asla başlatılmaz |
+| `hidden_games` | `[]` | Gizli oyunlar (AppIDs) (3.2.2) |
+| `hide_places` | `library, tools, files, phone` | Şuralarda gizle: `library` = Oynama süresi ve başarımlar, `tools` = İstatistikler, raporlar ve araçlar, `files` = Kayıtlar, ekran görüntüleri ve Atölye, `phone` = Telefon uygulamaları, ses ve yapay zekâ (3.2.2) |
+| `hide_running` | off | Gizli bir oyunu çalıştığı sürece göster (3.2.2) |
+| `hide_alone` | off | Gizli oyunlarda saat kazanma ve başarım açma (3.2.2) |
+| `hide_sums` | on | Gizli oyunları toplamlara ve ilerlemeye kat (3.2.2) |
+| `hide_note` | on | Listenin altında kaç oyunun gizli olduğunu göster (3.2.2) |
 | `auto_refresh_minutes` | 3 | çalışırken kütüphaneyi yeniden yükle, 0 = kapalı |
 | `watch_for_new_games` | açık | bitirmek yerine bekleme modu |
 | `pic_library` / `pic_steam_lookup` / `pic_sgdb` | açık / açık / açık | Oyun resimleri – Kütüphane listesinde resimleri göster / Yeni oyunların resmini Steam'de ara / Eksikleri SteamGridDB'den tamamla (1.6.8) |

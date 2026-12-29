@@ -781,6 +781,19 @@ final class AppModel {
     /// The PC offers it and this phone may do it. The PC checks that once more itself.
     func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
 
+    /// Hidden games (v3.2.2). Only a PC that says so can hide them: an old one that announces nothing cannot.
+    var canHide: Bool { ping?.capabilities.contains("action:game_hide") == true && can("game_hide") }
+
+    func hiddenGames() async -> [Game]? {
+        guard let pc = current else { return nil }
+        return try? await api(pc).hidden()
+    }
+
+    /// Hides a game or shows it again; without an id all of them.
+    func hide(_ appid: Int?, _ on: Bool) async {
+        await action(on ? "game_hide" : "game_unhide", appid.map { ["appid": $0] as JSON } ?? ["all": true])
+    }
+
     func action(_ name: String, _ extra: JSON = [:], title: String = "") async {
         guard let pc = current else { return }
         do {

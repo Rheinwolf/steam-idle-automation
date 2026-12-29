@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Neu – Einzelne Spiele in allen Listen ausblenden
+- **Aus den Augen:** Klick ein Spiel mit rechts an und wähle „Spiel ausblenden“. Es verschwindet aus den Listen, und ein paar Sekunden lang holt es ein Klick zurück. Eine Zeile unter der Liste sagt, wie viele Spiele ausgeblendet sind, und öffnet eine Seite, auf der du viele auf einmal aus- oder einblendest.
+- **Es läuft weiter:** Ein ausgeblendetes Spiel wird weiter geidlet und zählt weiter in den Summen. Das ist der Unterschied zur Ausschlussliste: Die hält ein Spiel an, zeigt es aber weiter.
+- **Du entscheidest:** nur an manchen Stellen ausblenden (Spielzeit und Erfolge; Statistik, Berichte und Werkzeuge; Spielstände, Screenshots und Workshop; Handy, Sprache und KI), ein ausgeblendetes Spiel anzeigen, solange es läuft, ausgeblendete Spiele ganz in Ruhe lassen oder aus den Summen nehmen. Jedes Steam-Konto hat seine eigenen ausgeblendeten Spiele.
+- **Android und iPhone:** Tipp ein Spiel an, dann „Spiel ausblenden“. Die Seite *Listen* zeigt, wie viele ausgeblendet sind, und holt eins oder alle zurück.
+
 ## [3.2.1] – 2026-12-29
 
 ### Neu – Spielzeit auch am Handy mit Freunden vergleichen

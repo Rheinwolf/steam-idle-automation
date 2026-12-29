@@ -1133,6 +1133,13 @@ pf_checked	Last looked: %1$s
 pf_mute	No messages about this game
 pf_unmute	Tell me about this game again
 pf_muted	muted
+hide_title	Hidden games
+hide_btn	Hide game
+hide_back	Show again
+hide_back_all	Show all again
+hide_none	No game is hidden.
+hide_count	Hidden: %1$d
+hide_hint	These games are missing from the lists. They still idle and count unless your PC settings say otherwise.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

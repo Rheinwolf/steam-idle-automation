@@ -37,7 +37,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import ach_sets, dlc_sets, family, handoff, licence, pace_templates, perfect_games, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import ach_sets, dlc_sets, family, handoff, hidden_games, licence, pace_templates, perfect_games, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -349,7 +349,7 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     selection = Selection()
     plan = playlists.plan(settings)
     # a list can bring excluded games along, so the blocks look at that themselves
-    excluded = set(settings.excluded) if plan is None else {a for a in settings.excluded if not plan.contains(a)}
+    excluded = {a for a in hidden_games.left_alone(settings) if plan is None or not plan.contains(a)}
     only = playlists.pool(settings)
     ranks = playlists.ranks(settings)
     for game in games:
@@ -525,7 +525,7 @@ def select_achievement_games(
     """Achievements mode: every game with open achievements that is not excluded or already done."""
     settings = playlists.still(settings)
     selection = Selection()
-    excluded = set(settings.excluded)
+    excluded = set(hidden_games.left_alone(settings))
     for game in games:
         if not passes_filter(game, settings):
             selection.skipped[SKIP_FILTERED].append(game)
@@ -1627,21 +1627,30 @@ class Scheduler:
         with self._lock:
             out = {g.appid for g in (*self.pending, *(j.game for j in self.jobs))
                    if g.appid not in self._by_hand and family.held(g.appid, ach)}
-            if not out:
-                return 0
+        if not out:
+            return 0
+        self._let_go(out, "Family and licence rules")
+        return sum(1 for a in out if not licence.held(a))
+
+    def drop(self, appids: Iterable[int]) -> None:
+        """v3.2.2: these games leave the run, waiting or running, unless they were started by hand."""
+        out = set(appids) - self._by_hand
+        if out and self.fixed_seconds is None:
+            self._let_go(out, "Hidden games")
+
+    def _let_go(self, out: set[int], why: str) -> None:
+        with self._lock:
             jobs = [j for j in self.jobs if j.game.appid in out]
             before = len(self.pending)
             self.pending = [g for g in self.pending if g.appid not in out]
             self.total = max(self.finished, self.total - (before - len(self.pending)) - len(jobs))
             self._seen_appids -= out
             self._requeue -= out
-            borrowed = sum(1 for a in out if not licence.held(a))
         for job in jobs:
             job.request_stop()
-        dlog_info("sched", f"Family and licence rules: {len(out)} game(s) left the {self.mode} run ({len(jobs)} running)")
+        dlog_info("sched", f"{why}: {len(out)} game(s) left the {self.mode} run ({len(jobs)} running)")
         self._wake.set()
         self._notify()
-        return borrowed
 
     def refresh_playtime_queue(
         self,

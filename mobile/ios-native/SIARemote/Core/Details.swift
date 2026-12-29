@@ -357,10 +357,12 @@ struct GameDetails: Equatable {
     var price: Price?, beat: Beat?
     var proton = "", protonReports = 0
     var pace: Double?, rivals: [Rival] = []
+    var hidden: Bool?            // PC v3.2.2+; nil = the PC cannot hide games
 
     init() {}
     init(_ j: JSON) {
         appid = J.i(j["appid"]); name = J.s(j["name"]); kind = J.s(j["kind"]); hours = J.d(j["hours"]); recentHours = J.d(j["recent_hours"])
+        hidden = j["hidden"] as? Bool
         func run(_ v: Any?) -> Run? {
             (v as? JSON).map { Run(elapsed: J.i($0["elapsed"]), remaining: J.i($0["remaining"]), unlocked: J.i($0["unlocked_now"])) }
         }
@@ -410,7 +412,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, party, tripwire, events, cards, perfect, ping, internet, changelog, voice
+    case playtime, achievements, free, library, rank, party, tripwire, events, cards, perfect, ping, internet, changelog, voice, hidden
     case game(appid: Int, name: String)
     /// The messenger (v2.5.8): all chats, and one of them.
     case chats, talk(id: String)
@@ -439,6 +441,7 @@ enum Route: Hashable {
         case "internet": self = .internet
         case "changelog": self = .changelog
         case "voice": self = .voice
+        case "hidden": self = .hidden
         case "chats": self = .chats
         case "widget": self = .widget
         case "friends": self = .friends

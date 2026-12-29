@@ -9,7 +9,7 @@ from typing import Any, Callable
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import Action, FluentIcon as FIF, RoundMenu
 
-from .. import perfect_games as pg
+from .. import hidden_games, perfect_games as pg
 from ..perfect_desk import ERRORS
 from .common import ask, mnemonic_safe, tell
 from .part_base import Part
@@ -80,12 +80,12 @@ class PerfectDialog(ToolDialog):
         self.fill()
 
     def fill(self) -> None:
-        view = self.desk.view
-        self.table.set_rows(view.rows)
+        view, self.rows = self.desk.view, hidden_games.shown(self.desk.view.rows, self.s, hidden_games.TOOLS)
+        self.table.set_rows(self.rows)
         text = status_text(self.t, self.desk)
-        self.status.setText(text if view.rows or not view.good else text + "\n" + self.t("perfect_none"))
+        self.status.setText(text if self.rows or not view.good else text + "\n" + self.t("perfect_none"))
         self.look_btn.setEnabled(not view.running)
-        self.again_btn.setEnabled(any(not r.back and not r.free for r in view.rows))
+        self.again_btn.setEnabled(any(not r.back and not r.free for r in self.rows))
 
     def open_options(self) -> None:
         self.done(0)
@@ -97,7 +97,7 @@ class PerfectDialog(ToolDialog):
 
     def unlock(self, rows: Any = None) -> None:
         """The chosen games, or all of them when none is chosen."""
-        rows = [r for r in rows or self.table.selected() or self.desk.view.rows if not r.back and not r.free]
+        rows = [r for r in rows or self.table.selected() or self.rows if not r.back and not r.free]
         if not rows or not ask(self.win, self.t("perfect_ask", n=f"{len(rows):,}"), self.t("perfect_title")):
             return
         ids = [r.appid for r in rows]

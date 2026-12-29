@@ -243,6 +243,17 @@ class DeskTest(unittest.TestCase):
         self.desk.options_changed()
         self.assertEqual(self.desk.view.rows, ())
 
+    def test_a_hidden_game_is_neither_shown_nor_unlocked_with_all(self) -> None:
+        self.look()
+        self.steam = {1: (10, 14), 2: (5, 9)}
+        self.settings.perfect_again, self.settings.hidden_games = "hand", [1]
+        self.look()
+        block = self.desk.for_phone()
+        assert block is not None
+        self.assertEqual(([g["appid"] for g in block["games"]], block["open"]), ([2], 1))
+        self.assertTrue(self.desk.action("perfect_again", {"confirm": True})["ok"])
+        self.assertEqual(self.freed, [{2: (5, 9)}])
+
     def test_the_phone(self) -> None:
         self.look()
         self.steam = {1: (10, 14), 2: (5, 9)}

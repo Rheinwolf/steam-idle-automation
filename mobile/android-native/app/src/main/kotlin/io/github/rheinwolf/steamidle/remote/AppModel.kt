@@ -664,6 +664,18 @@ class AppModel(
         }
     }
 
+    // ---- hidden games (v3.2.2) ----
+    /** Only a PC that says so can hide games: an old one that announces nothing cannot. */
+    val canHide get() = has("action:game_hide") && can("game_hide")
+    suspend fun hidden() = ask { it.hidden() }
+
+    /** Hides a game or shows it again, [appid] null: all of them. True when the PC did it. */
+    suspend fun hide(appid: Int?, on: Boolean): Boolean {
+        val done = command(if (on) "game_hide" else "game_unhide", if (appid == null) mapOf("all" to true) else mapOf("appid" to appid))
+        if (done) { refresh(); if (items.isNotEmpty()) load(0) }
+        return done
+    }
+
     // ---- the log as a terminal ----
     private var termJob: Job? = null
     private var termFor: Pair<Int, String>? = null

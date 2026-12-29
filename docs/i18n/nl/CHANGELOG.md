@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.2] – 2026-12-29
+
+### Nieuw – Losse games in alle lijsten verbergen
+- **Uit het zicht:** klik met rechts op een game en kies ‘Game verbergen’. Hij verdwijnt uit de lijsten en een paar seconden lang haalt één klik hem terug. Een regel onder de lijst zegt hoeveel games verborgen zijn en opent een pagina waar je er veel tegelijk verbergt of toont.
+- **Hij blijft draaien:** een verborgen game draait nog steeds en telt nog mee in de totalen. Dat is het verschil met de uitsluitlijst, die een game stopt maar hem wel blijft tonen.
+- **Jij kiest:** alleen op sommige plekken verbergen (speeltijd en prestaties; statistieken, rapporten en hulpmiddelen; savegames, screenshots en Workshop; telefoon, spraak en AI), een verborgen game tonen zolang die draait, verborgen games helemaal met rust laten of ze uit de totalen halen. Elk Steam-account heeft eigen verborgen games.
+- **Android en iPhone:** tik op een game en dan op ‘Game verbergen’. De pagina *Lijsten* toont hoeveel er verborgen zijn en haalt er één of alle terug.
+
 ## [3.2.1] – 2026-12-29
 
 ### Nieuw – Speeltijd ook op de telefoon met vrienden vergelijken

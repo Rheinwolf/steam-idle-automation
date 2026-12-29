@@ -360,8 +360,8 @@ class RunView:
                 return ""
             if name == "max_parallel":
                 return MAX_GAMES
-            if name == "excluded" and chosen["excluded"]:
-                return []
+            if name in ("excluded", "hide_alone") and chosen["excluded"]:
+                return [] if name == "excluded" else False
         return getattr(base, name)
 
 
