@@ -743,6 +743,41 @@ pcset_sure	Cambia
 pcset_many	Ce ne sono altre. Aggiungi una parola alla ricerca.
 play_plan	Cosa giocare e per quanto
 play_plan_sub	Quali giochi, per quante ore e in che ordine
+buy_title	Compra le carte mancanti
+buy_hint	Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto e apre la pagina di Steam con le quantità giuste. Il pulsante lì lo premi tu; il programma non compra mai nulla.
+buy_load	Leggi le mie medaglie
+buy_prices	Calcola i prezzi
+buy_cart	Nel carrello su Steam
+buy_next	Apri la pagina successiva (%1$s di %2$s)
+buy_col_need	Da comprare
+buy_col_cost	Circa
+buy_col_owned	Possiedi
+buy_sum	Set adatti: %1$s. Proposta: %2$s set, %3$s carte, circa %4$s.
+buy_picked	Selezionati: %1$s set, %2$s carte, circa %3$s.
+buy_never	Non ancora letto. Il programma guarda prima le tue medaglie e chiede i prezzi solo dove vuoi tu.
+buy_reading	Lettura di carte e prezzi: %1$s di %2$s …
+buy_none	Nessun set corrisponde a queste impostazioni.
+buy_nothing	Al momento nessuno vende le carte mancanti di questi set.
+buy_confirm	Aprire la pagina di Steam con %1$s carte di %2$s set per circa %3$s?
+buy_yes	Apri su Steam
+buy_pages	Non entra in una sola pagina. Saranno %s pagine, una dopo l'altra.
+buy_note	Su Steam controlla i prezzi e premi lì il pulsante. Steam crea ordini di acquisto e serve abbastanza credito nel Portafoglio di Steam. Le carte comprate non si possono vendere né scambiare per una settimana. Gli ordini di acquisto ancora aperti qui non sono contati.
+buy_opened	Steam è aperto nel browser. Se comprare lo decidi tu.
+buy_state_new	prezzo sconosciuto
+buy_state_ready	pronto
+buy_state_short	non in vendita: %s
+buy_state_opened	aperto il %s
+buy_gone	non in vendita
+buy_library	Carica prima la tua libreria: senza, le ore dei tuoi giochi non sono note.
+buy_err_login	La Comunità di Steam non vede il tuo accesso. Accedi di nuovo nella scheda Pacchetti gratuiti.
+buy_err_limit	Steam dice: troppe richieste. Riprova più tardi.
+buy_err_offline	Nessuna connessione a Steam.
+buy_err_refused	Steam ha rifiutato:
+buy_err_unknown	Steam non ha dato una risposta utilizzabile.
+buy_waiting	Steam dice: troppe richieste. Attendo %s min, poi continuo.
+buy_loading	Chiedo a Steam …
+buy_level	Livello
+buy_foil	Carta foil
 fc_title	Confronta con gli amici
 fc_view_friends	Amici
 fc_view_games	Gioco per gioco

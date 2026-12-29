@@ -29,6 +29,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `card_swaps` / `steam_cache.db` (2.6.5) | Sua lista de amigos e as cartas das pessoas com quem você comparou. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Sua lista de amigos e as horas dos seus amigos nos jogos deles, como o Steam as mostra a todos. Os nomes e as horas dos seus amigos vão então deste PC para o celular, sempre pela linha criptografada. O celular não guarda nada. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Quantas conquistas seus amigos têm nos jogos deles, como o Steam mostra a todos. Os nomes dos seus amigos e as conquistas deles vão então deste PC para o celular, sempre pela linha criptografada. O Steam já mostra os dois a todo mundo, e o celular não guarda nada. |
+| `card_buy` / `steam_cache.db` (3.2.7) | Suas insígnias, as cartas delas e quanto custam no mercado as que faltam. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos e primeiras palavras dos últimos artigos sobre seus jogos. Se for esvaziado, enche sozinho de novo; marcas de leitura e estrelas ficam. |
 | `market_watch.json` (2.6.1) | Lista de observação / Alarme de preço |
 | `own_games.json` (1.7.2) | seus próprios jogos dos últimos minutos, para o próximo programa não achar que é outro dispositivo |

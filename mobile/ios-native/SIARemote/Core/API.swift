@@ -199,6 +199,16 @@ final class API: @unchecked Sendable {
         FriendPage(try await call("GET", "friends?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
 
+    /// Missing trading cards (PC v3.2.7+): a piece of the list, the cards of one set, or something to do for the PC. Nothing of it buys.
+    func buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Bool = false) async throws -> BuyList {
+        BuyList(try await call("GET", "buy?" + BuyList.query(words: words, offset: offset, limit: limit, key: key, opened: opened)))
+    }
+    func buyDo(_ what: String, _ keys: [String]? = nil) async throws -> JSON {
+        var body: JSON = ["do": what]
+        if let keys { body["keys"] = keys }
+        return try await call("POST", "buy", body: body)
+    }
+
     /// The achievements of the friends beside the own ones (PC v3.2.6+).
     func friendAch(_ ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false, again: Bool = false) async throws -> AchPage {
         AchPage(try await call("GET", "friend_ach?" + ask.query(offset: offset, limit: limit, opened: opened, again: again)))

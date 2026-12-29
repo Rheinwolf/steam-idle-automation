@@ -56,6 +56,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
 | GET | `/api/v1/friends?view=…` (3.2.1) | ✔ | the playtime beside that of the Steam friends (see below) |
 | GET | `/api/v1/friend_ach?view=…` (3.2.6) | ✔ | the achievements beside those of the Steam friends (see below) |
+| GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
 | GET · POST | `/api/v1/net` (2.8.5) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
@@ -240,6 +241,31 @@ Announced as `friend_ach` in `capabilities`. The same rules as for `/api/v1/frie
   game, `{"id", "name", "unlocked"}`, `friend` the chosen one or `null`. `all`, `mine`, `theirs` and `both` are counts; `mine_closed` and `theirs_closed` mean that Steam does not
   show them. Items: `{"name", "text", "secret", "percent", "mine", "theirs"}`; the last two are the time of unlocking, 0 = unlocked without a date, -1 = not unlocked. With
   `secret` the text of a hidden achievement stayed on the PC.
+
+### `GET · POST /api/v1/buy` (3.2.7)
+
+Announced as `buy` in `capabilities`. The PC works out which trading cards are missing for the badges and what they cost. **Nothing here buys anything:** the phone gets the address of
+Steam's own page for several items with the numbers filled in, and the person presses the button there.
+
+`GET /api/v1/buy?q=…&offset=0&limit=50&open=1` is the list of the sets, `open=1` lets the PC read the badges again if they are too old (when that option is on).
+
+```jsonc
+{"ok": true, "login": true, "job": "", "done": 0, "total": 0, "wait": 0,   // job: "", load (badges) or prices; wait: seconds until Steam is asked again
+ "error": "",                                                             // login | limit | offline | refused | unknown
+ "at": 1798000000, "now": 1798000900, "currency": "EUR", "level": 5, "sets": 12, "library": true,    // library false: the hours are not known yet
+ "suggest": {"sets": 3, "pieces": 95, "cost": 640},                       // what the options of the PC pick; cents, null = not all prices are known
+ "rows": 12, "offset": 0, "items": [
+  {"key": "900001", "appid": 900001, "name": "Cheese Cellar Tycoon", "foil": false, "level": 0, "target": 5, "have": 5, "total": 10, "drops": 0, "hours": 12.5,
+   "need": 45, "cost": 310, "nowhere": 0, "current": true, "opened": 0, "take": true}]}
+```
+
+`need` and `cost` are `null` until the PC has read the set; `nowhere` cards are for sale nowhere, `current` means the prices are fresh, `opened` is when its page was last opened.
+`GET /api/v1/buy?key=900001` has `set` (such an item or `null`) and `cards` instead of `items`: `{"name", "owned", "need", "cost", "gone"}`.
+
+`POST` needs the right to control the PC (`403`). It takes `{"do": …}`, for `prices`, `cart` and `opened` with `"keys": ["900001"]` or without them for the suggestion:
+`load` reads the badges, `prices` the sets and their prices, `stop` ends either. `cart` answers `{"ready": true, "missing": [], "currency": "EUR", "pages": [{"url", "pieces", "cards",
+"cost", "keys"}]}`, or `"ready": false` with the sets in `missing` whose prices have to be asked first. `opened` notes that the page of these sets was opened. Errors (`400`):
+`nothing`, `login`, `keys`, `unknown action`.
 
 ### `GET · POST /api/v1/news` (3.2.4)
 

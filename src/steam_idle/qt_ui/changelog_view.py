@@ -33,6 +33,7 @@ class ChangelogView(QWidget):
         self.upto = changelog.newest(self.releases, upto)
         self.fetch, self.go_back, self.picked = fetch, go_back, ""
         self.entries: list[changelog.Entry] = []
+        self.offline = False
         self.search = SearchLineEdit(self)
         self.search.setPlaceholderText(self.t("upd_log_search"))
         self.search.textChanged.connect(lambda _text: self.fill())
@@ -50,7 +51,11 @@ class ChangelogView(QWidget):
         side = QVBoxLayout()
         side.addWidget(self.search)
         side.addWidget(self.list, 1)
-        for part in (self.search, self.list):
+        self.again = PushButton(self.t("upd_log_rebuild"), self)        # v3.2.7
+        self.again.setToolTip(self.t("upd_log_rebuild_tip"))
+        self.again.clicked.connect(lambda _c=False: self.rebuild())
+        side.addWidget(self.again)
+        for part in (self.search, self.list, self.again):
             part.setFixedWidth(LIST_WIDTH)
         right = QVBoxLayout()
         right.addWidget(self.text, 1)
@@ -91,6 +96,23 @@ class ChangelogView(QWidget):
 
         in_background(self, work, self.loaded)
 
+    # -- v3.2.7: throw the kept texts away and build them again ------------------------------------
+    def rebuild(self) -> None:
+        """Only the texts of the change log. The old ones go when the new ones are there, so nothing is lost offline."""
+        settings, language, upto, releases = self.win.settings, self.t.language, self.upto, self.releases
+        self.again.setEnabled(False)
+        self.again.setText(mnemonic_safe(plain(self.t("upd_log_loading"))))
+        in_background(self, lambda: changelog.read(settings, upto, language, cfg.CACHE_DIR, releases, fresh=True), self.rebuilt)
+
+    def rebuilt(self, log: Any) -> None:
+        self.again.setEnabled(True)
+        self.again.setText(self.t("upd_log_rebuild"))
+        good = isinstance(log, changelog.Log) and not log.offline
+        if good or not self.entries:
+            self.loaded(log)
+        self.note.setText(self.t("upd_log_rebuilt" if good else "upd_log_rebuild_failed"))
+        self.note.show()
+
     # -- v2.2.0: finished yet? -------------------------------------------------------------
     def _look(self) -> None:
         if self.fetch is not None:
@@ -112,11 +134,19 @@ class ChangelogView(QWidget):
         if isinstance(log, Exception):
             log = changelog.Log(changelog.with_releases([], self.releases, self.upto), True, True)
         same, self.entries = self.entries == log.entries, log.entries
-        note = "upd_log_offline" if log.offline else "upd_log_english" if log.english else ""
-        self.note.setText(self.t(note) if note else "")
-        self.note.setVisible(bool(note))
+        self.offline = log.offline
         if not same or not log.entries:
             self._fill_again()
+        self._remark()
+
+    def _remark(self) -> None:
+        """v3.2.7: "in English" only where English is what one is looking at, not because of some other version."""
+        item = self.list.currentItem()
+        shown = set(item.data(Qt.ItemDataRole.UserRole)) if item is not None else set()
+        note = "upd_log_offline" if self.offline else \
+            "upd_log_english" if any(e.english for e in self.entries if e.version in shown) else ""
+        self.note.setText(self.t(note) if note else "")
+        self.note.setVisible(bool(note))
 
     def _fill_again(self) -> None:
         """New rows, but whoever is reading stays where they are."""
@@ -150,6 +180,7 @@ class ChangelogView(QWidget):
         else:
             self.text.setPlainText(self.t("upd_log_empty"))
             self._offer("")
+            self._remark()
 
     def _add(self, text: str, entries: list[changelog.Entry]) -> None:
         item = QListWidgetItem(text)
@@ -164,6 +195,7 @@ class ChangelogView(QWidget):
         self.text.setMarkdown(changelog.markdown((e for e in self.entries if e.version in wanted),
                                                  self.t("upd_log_nothing"), self.t))
         self.text.verticalScrollBar().setValue(0)
+        self._remark()
         self._offer(next(iter(wanted)) if len(wanted) == 1 else "")
 
     # -- v2.2.0: what can be done with this version -------------------------------------------

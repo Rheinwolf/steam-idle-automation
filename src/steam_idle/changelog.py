@@ -31,6 +31,7 @@ LAST_FLUTTER = "2.2.8"                      # up to this version there was a sec
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v2.1.3; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024
+COUNT = 2           # every version was numbered again after v5.5.2 (v5.4.0 became v3.0.2): 2 = the count of today
 
 _HEAD_RE = re.compile(r"^## \[(\d{1,9}\.\d{1,9}\.\d{1,9})\](.*)$")
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -46,13 +47,18 @@ class Entry:
     version: str
     date: str = ""
     parts: tuple[tuple[str, str], ...] = ()
+    english: bool = False       # v3.2.7: a part of it is not there in the wanted language
 
 
 @dataclass
 class Loaded:
     files: dict[str, str] = field(default_factory=dict)     # shared/python/flutter/mobile -> text
-    english: bool = False       # at least one file is not there in the wanted language
+    foreign: set[str] = field(default_factory=set)          # files that are not there in the wanted language
     offline: bool = False       # GitHub could not be reached
+
+    @property
+    def english(self) -> bool:
+        return bool(self.foreign)
 
 
 def file_path(kind: str, language: str) -> str:
@@ -85,7 +91,8 @@ def tidy(text: str, tests: bool = False) -> str:
     return _LINK_RE.sub(lambda m: m.group(0) if m.group(2).startswith("https://") else m.group(1), kept)
 
 
-def build(files: dict[str, str], upto: str, own: str = OWN, others: bool = False, tests: bool = False) -> list[Entry]:
+def build(files: dict[str, str], upto: str, own: str = OWN, others: bool = False, tests: bool = False,
+          foreign: Iterable[str] = ()) -> list[Entry]:
     """All versions up to ``upto``, newest first. A version that only changed another program stays in, without text."""
     logs = {kind: parse(files.get(kind, "")) for kind in FILES}
     shown = [SHARED, own, *(k for k in FILES if others and k not in (SHARED, own))]
@@ -94,14 +101,16 @@ def build(files: dict[str, str], upto: str, own: str = OWN, others: bool = False
     for version in sorted(versions, key=updater.parse_version, reverse=True):
         date = next((log[version][0] for log in logs.values() if version in log and log[version][0]), "")
         parts = ((kind, tidy(logs[kind][version][1], tests)) for kind in shown if version in logs[kind])
-        out.append(Entry(version, date, tuple((kind, text) for kind, text in parts if text)))
+        parts = tuple((kind, text) for kind, text in parts if text)
+        out.append(Entry(version, date, parts, any(kind in foreign for kind, _text in parts)))
     return out
 
 
-def with_releases(entries: list[Entry], releases: Iterable[updater.ReleaseInfo], upto: str) -> list[Entry]:
-    """Add versions the files do not have (offline copy) from the English release texts."""
+def with_releases(entries: list[Entry], releases: Iterable[updater.ReleaseInfo], upto: str,
+                  foreign: bool = True) -> list[Entry]:
+    """Add versions the files do not have (offline copy) from the English release texts (``foreign``: not what is read)."""
     known = {e.version for e in entries}
-    extra = [Entry(r.version, r.published[:10], ((SHARED, tidy(r.notes)),)) for r in releases
+    extra = [Entry(r.version, r.published[:10], ((SHARED, tidy(r.notes)),), foreign) for r in releases
              if r.version not in known and r.notes and not updater.is_newer(r.version, upto)]
     return sorted([*entries, *extra], key=lambda e: updater.parse_version(e.version), reverse=True)
 
@@ -137,6 +146,8 @@ def _read_cache(path: Path) -> tuple[str, dict[str, str]]:
         dlog_warn("update", f"change log not read from the cache: {exc}")
         data = {}
     data = data if isinstance(data, dict) else {}
+    if data.get("count") != COUNT and updater.is_newer(str(data.get("version") or "0"), __version__):
+        return "", {}       # v3.2.7: left by a 5.x of the old count; its texts stand under other numbers
     files = data.get("files")
     files = {str(k): v for k, v in files.items() if isinstance(v, str)} if isinstance(files, dict) else {}
     return "" if data.get("fetched") == 0 else str(data.get("version") or ""), files
@@ -160,25 +171,30 @@ def keep_in_background(settings: object, version: str, app_language: str, cache_
 def stored(settings: object, version: str, app_language: str, cache_dir: Path,
            releases: Iterable[updater.ReleaseInfo] = ()) -> Optional[Log]:
     """What the cache holds, at once and without the internet; None: nothing yet."""
-    files = {}
+    got = Loaded()
     old = _read_cache(cache_dir / CACHE_FILE)[1]
     language = _language(settings, app_language)
     for kind in FILES:
-        for path in dict.fromkeys((file_path(kind, language), file_path(kind, "en"))):
+        wanted = file_path(kind, language)
+        for path in dict.fromkeys((wanted, file_path(kind, "en"))):
             if old.get(path):
-                files[kind] = old[path]
+                got.files[kind] = old[path]
+                if path != wanted:
+                    got.foreign.add(kind)
                 break
-    return _log(settings, app_language, version, Loaded(files), releases) if files else None
+    return _log(settings, app_language, version, got, releases) if got.files else None
 
 
 def load(version: str, language: str, cache: Path,
-         opener: Callable[..., object] = urllib.request.urlopen) -> Loaded:
-    """The four change logs as of ``version``: from the cache, else from GitHub."""
+         opener: Callable[..., object] = urllib.request.urlopen, fresh: bool = False) -> Loaded:
+    """The four change logs as of ``version``: from the cache, else from GitHub.
+
+    ``fresh`` (v3.2.7): everything from GitHub. What the cache holds is only replaced once the new texts are all there."""
     version = ".".join(str(n) for n in updater.parse_version(version))
     out = Loaded()
     with _lock:
         old_version, old = _read_cache(cache)
-        current = old_version != "" and not updater.is_newer(version, old_version)  # newer files hold the older versions
+        current = not fresh and old_version != "" and not updater.is_newer(version, old_version)  # newer files hold the older versions
         files = dict(old) if current else {}
         for kind in FILES:
             wanted, english = file_path(kind, language), file_path(kind, "en")
@@ -190,18 +206,27 @@ def load(version: str, language: str, cache: Path,
                         dlog_info("update", f"change log {path} of v{version}: HTTP {exc.code}")
                         if exc.code == 404:
                             files[path] = ""            # there is none in this version: do not ask again
+                        else:
+                            out.offline = True          # GitHub has it, only not right now
                     except (OSError, ValueError) as exc:
                         dlog_warn("update", f"change log not loaded: {exc}")
                         out.offline = True
                 text = files.get(path) or (old.get(path) if out.offline else None)
                 if text:
                     out.files[kind] = text
-                    out.english = out.english or path != wanted
+                    if path != wanted:
+                        out.foreign.add(kind)
                     break
-        if not out.offline and files and (not current or files != old):
+        if not out.offline and not any(files.values()):     # a version nobody has published: what was there stays
+            out.offline = True
+            for kind in FILES:
+                for path in (file_path(kind, "en"), file_path(kind, language)):
+                    if old.get(path):
+                        out.files[kind] = old[path]
+        if not out.offline and (not current or files != old):
             try:
                 cache_store.save(cache, {"version": old_version if current else version, "files": files,
-                                         "fetched": round(time.time())})
+                                         "count": COUNT, "fetched": round(time.time())})
             except Exception as exc:  # noqa: BLE001 - only loaded again next time
                 dlog_warn("update", f"change log not kept: {exc}")
     return out
@@ -224,10 +249,10 @@ def read(settings: object, version: str, app_language: str, cache_dir: Path,
 def _log(settings: object, app_language: str, version: str, got: Loaded,
          releases: Iterable[updater.ReleaseInfo]) -> Log:
     opts = updater.options_from(settings)
-    entries = build(got.files, version, OWN, opts["update_log_others"], opts["update_log_tests"])
-    full = with_releases(entries, releases, version)
+    entries = build(got.files, version, OWN, opts["update_log_others"], opts["update_log_tests"], got.foreign)
     wants_english = (opts["update_log_language"] or app_language) not in LANGUAGES
-    return Log(full, got.english or (len(full) > len(entries) and not wants_english), got.offline)
+    full = with_releases(entries, releases, version, not wants_english)
+    return Log(full, any(e.english for e in full), got.offline)
 
 
 # -- show ------------------------------------------------------------------------------------

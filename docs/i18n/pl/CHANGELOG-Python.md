@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.7] – 2026-12-29
+
+### Naprawiono – Lista zmian znów pokazuje właściwe teksty
+- **Po przejściu ze starej wersji 5.x:** okno pokazywało teksty dawnych wersji, które kiedyś miały ten sam numer. Program sam rozpoznaje teraz takie pozostałości i wczytuje właściwe teksty. Automatyczne aktualizacje też nie pozostają już wyłączone przez starą notatkę.
+- **Informacja „pokazana po angielsku”** pojawia się tylko przy wersjach, w których coś naprawdę jest po angielsku.
+- **Nowy przycisk „Usuń i zbuduj od nowa”** pod listą wersji: usuwa tylko zapisane teksty listy zmian i wczytuje je ponownie. Nie rusza ustawień ani czasów gry, a bez internetu zostają stare teksty.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

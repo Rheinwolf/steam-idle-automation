@@ -173,6 +173,62 @@ class LoadTests(unittest.TestCase):
         self.assertTrue(fresh.english)
         self.assertIsNone(cl.stored({}, "1.7.0", "de", self.dir / "empty"))     # nothing half-loaded is kept
 
+    def test_the_log_of_a_5_x_of_the_old_count_is_loaded_again(self):
+        """v3.2.7: v5.4.0 became v3.0.2. Its cached log looked newer than every version of today and stayed for good."""
+        old = {"version": "5.5.2", "fetched": 1, "files": {
+            cl.file_path(kind, "de"): "## [1.6.9] - 2026-01-01\n\n- Old count\n" for kind in cl.FILES}}
+        cache_store.save(self.dir / cl.CACHE_FILE, old)
+        self.assertIsNone(cl.stored({}, "1.6.9", "de", self.dir))
+        self.offline = True
+        self.assertEqual(cl.read({}, "1.6.9", "de", self.dir, opener=self.opener).entries, [])
+        self.offline = False
+        self.assertNotIn("Old count", self.load().files["shared"])
+        self.asked.clear()
+        self.load()
+        self.assertEqual(self.asked, [])
+
+    def test_a_newer_log_of_today_stays_after_a_step_down(self):
+        self.load("9.9.9")
+        self.asked.clear()
+        self.load()
+        self.assertEqual(self.asked, [])
+
+    def test_a_rebuild_replaces_the_kept_texts_only_when_the_new_ones_are_there(self):
+        """v3.2.7: the button "Delete and rebuild"."""
+        cache, name = self.dir / cl.CACHE_FILE, cl.file_path("shared", "de")
+        self.load()
+        kept = cache_store.load(cache, {})
+        cache_store.save(cache, {**kept, "files": {**kept["files"], name: "## [1.6.9]\n\n- Wrong"}})
+        other = self.dir / "beat_times.json"
+        cache_store.save(other, {"1": 5})
+        self.assertIn("Wrong", self.load().files["shared"])
+        self.offline = True
+        got = cl.load("1.6.9", "de", cache, self.opener, fresh=True)
+        self.assertTrue(got.offline)
+        self.assertIn("Wrong", got.files["shared"])
+        self.assertIn("Wrong", cache_store.load(cache, {})["files"][name])
+        self.offline, self.missing = False, {cl.file_path(k, l) for k in cl.FILES for l in ("de", "en")}
+        self.assertTrue(cl.load("1.6.9", "de", cache, self.opener, fresh=True).offline)
+        self.assertIn("Wrong", cache_store.load(cache, {})["files"][name])
+        self.missing = set()
+        self.assertNotIn("Wrong", cl.load("1.6.9", "de", cache, self.opener, fresh=True).files["shared"])
+        self.assertNotIn("Wrong", self.load().files["shared"])
+        self.assertEqual(cache_store.load(other, {}), {"1": 5})
+
+    def test_a_tired_github_is_no_missing_translation(self):
+        self.load()
+        def tired(req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 503, "later", None, None)
+        got = cl.load("1.7.0", "de", self.dir / cl.CACHE_FILE, tired)
+        self.assertEqual((got.offline, got.english, set(got.files)), (True, False, set(cl.FILES)))
+
+    def test_only_the_version_that_is_in_english_says_so(self):
+        """v3.2.7: the hint stood under German text because some other version was only there in English."""
+        log = cl.read({}, "1.7.0", "de", self.dir, [release("1.6.5", notes="- News")], opener=self.opener)
+        self.assertEqual([e.version for e in log.entries if e.english], ["1.6.5"])
+        self.assertFalse(any(e.english for e in cl.read({}, "1.7.0", "en", self.dir / "en", [release("1.6.5", notes="- News")],
+                                                        opener=self.opener).entries))
+
     def test_own_language_for_the_log(self):
         cl.read({"update_log_language": "fr"}, "1.6.9", "de", self.dir, opener=self.opener)
         self.assertIn("/docs/i18n/fr/", self.asked[0])

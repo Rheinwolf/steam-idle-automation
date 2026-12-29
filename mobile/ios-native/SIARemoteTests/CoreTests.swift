@@ -1275,6 +1275,43 @@ final class CoreTests: XCTestCase {
     }
 
     // v3.2.6: the same for the achievements
+    /// v3.2.7: missing cards. Unknown is not zero, and only Steam's own page for several items is ever opened.
+    func testMissingCards() {
+        XCTAssertEqual(BuyList.query(words: " a&b ", offset: 50, limit: 20, key: "", opened: true), "offset=50&limit=20&q=a%26b&open=1")
+        XCTAssertEqual(BuyList.query(words: "a", offset: 50, limit: 20, key: "620f", opened: false), "key=620f")
+        let sets: [JSON] = [["key": "10", "appid": 10, "name": "A", "target": 5, "have": 5, "total": 10, "hours": 1.5, "need": 45, "cost": 230, "take": true], ["key": "20f", "need": NSNull(), "cost": NSNull()]]
+        let p = BuyList(["job": "", "error": "boom", "suggest": ["sets": 1, "pieces": NSNull(), "cost": NSNull()] as JSON, "items": sets])
+        XCTAssertEqual(p.error, "unknown"); XCTAssertEqual(p.currency, "EUR"); XCTAssertFalse(p.busy); XCTAssertEqual(p.suggest.sets, 1); XCTAssertNil(p.suggest.pieces); XCTAssertNil(p.suggest.cents)
+        XCTAssertEqual(p.items.map(\.need), [45, nil]); XCTAssertEqual(p.items.map(\.cents), [230, nil]); XCTAssertNil(p.items[1].hours); XCTAssertNil(p.set)
+        let none = BuyList([:]); XCTAssertTrue(none.items.isEmpty && none.cards.isEmpty && none.error.isEmpty && none.library)
+        let good = BuyBasket.steam + "appid=753&items%5B%5D=10-A&qty%5B%5D=5"
+        let sheets: [JSON] = [["url": good, "pieces": 5, "cost": 50, "keys": ["10", "20"]], ["url": "https://evil.example/?x=" + BuyBasket.steam, "pieces": 9, "cost": 9, "keys": ["30"]], ["url": good, "pieces": 2, "cost": 7, "keys": ["20"]]]
+        let b = BuyBasket(["ready": true, "currency": "USD", "pages": sheets])
+        XCTAssertEqual(b.pages.map(\.url.absoluteString), [good, good]); XCTAssertEqual([b.pieces, b.cents, b.sets], [7, 57, 2]); XCTAssertEqual(b.currency, "USD")
+        XCTAssertEqual(BuyBasket(["ready": false, "missing": ["10", "20f"]]).missing, ["10", "20f"])
+        XCTAssertEqual(Route(url: Route.buy.url), .buy); XCTAssertEqual(Route(url: Route.buySet(key: "620f", name: "Portal 2").url), .buySet(key: "620f", name: ""))
+    }
+
+    func testMissingCardsOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), ping = try await api.ping(), p = try await api.buy()
+        XCTAssertTrue(ping.canBuy); XCTAssertEqual(p.sets, p.items.count); XCTAssertEqual(p.suggest.sets, p.items.filter(\.take).count)
+        let found = p.items.first { $0.level == 0 && $0.have == 5 && $0.total == 10 }
+        let row = try XCTUnwrap(found)
+        XCTAssertEqual(row.need, 5 * 5 + 5 * 4) // five of the missing ones, four of the others
+        let one = try await api.buy(key: row.key)
+        XCTAssertEqual(one.set, row); XCTAssertEqual(one.cards.reduce(0) { $0 + $1.need }, row.need); XCTAssertEqual(one.cards.reduce(0) { $0 + ($1.cents ?? 0) }, row.cents)
+        let same = try await api.buy(words: row.name.lowercased())
+        XCTAssertEqual(same.items.map(\.key), [row.key])
+        let b = BuyBasket(try await api.buyDo("cart"))
+        XCTAssertTrue(b.ready && b.pages.count > 1); XCTAssertEqual(b.sets, p.suggest.sets); XCTAssertEqual(b.pieces, p.suggest.pieces); XCTAssertEqual(b.cents, p.suggest.cents)
+        let unpriced = p.items.first { $0.cents == nil }
+        let open = try XCTUnwrap(unpriced).key, waits = BuyBasket(try await api.buyDo("cart", [open]))
+        XCTAssertEqual(waits.missing, [open])
+        _ = try await api.buyDo("opened", [row.key])
+        let after = try await api.buy(key: row.key)
+        XCTAssertEqual(after.set?.take, false)
+    }
+
     func testFriendsAndTheirAchievements() {
         XCTAssertEqual(AchAsk().query(offset: 0, limit: 50, opened: true), "offset=0&limit=50&open=1")
         XCTAssertEqual(AchAsk(view: "together", by: "average", played: true, with: "7", show: "behind", words: " a&b ").query(offset: 50, limit: 50, opened: false),

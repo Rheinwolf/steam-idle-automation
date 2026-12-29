@@ -640,6 +640,23 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (2.6.5) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (2.6.5) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (2.6.5) |
+| `buy_level` | 5 | Ontbrekende kaarten kopen – Kaarten verzamelen tot dit badge-level [1–5] (3.2.7) |
+| `buy_foil` | uit | Ontbrekende kaarten kopen – Ook glimmende badges (duur) (3.2.7) |
+| `buy_min_have` | 1 | Ontbrekende kaarten kopen – Alleen sets met minstens zoveel verschillende kaarten (0 = ook nooit begonnen sets) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Ontbrekende kaarten kopen – Alleen sets die voor minstens dit percentage compleet zijn [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Ontbrekende kaarten kopen – Alleen games met minstens zoveel uren [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Ontbrekende kaarten kopen – Zoveel sets in één keer (0 = alle) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Ontbrekende kaarten kopen – Welke sets eerst: `fewest` = minste ontbrekende kaarten / `cheap` = goedkoopste / `played` = meest gespeeld eerst / `name` = op naam (3.2.7) |
+| `buy_max_card` | 0 | Ontbrekende kaarten kopen – Sets overslaan met een kaart die duurder is dan (0 = geen limiet) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Ontbrekende kaarten kopen – Sets overslaan die in totaal meer kosten dan (0 = geen limiet) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Ontbrekende kaarten kopen – In één keer niet boven dit bedrag gaan (0 = geen limiet) [0–100000] (3.2.7) |
+| `buy_skip_drops` | uit | Ontbrekende kaarten kopen – Games overslaan die nog gratis kaarten geven (3.2.7) |
+| `buy_skip_games` | – | Ontbrekende kaarten kopen – Deze spellen overslaan (AppID's) (3.2.7) |
+| `buy_again_days` | 1 | Ontbrekende kaarten kopen – Een bij Steam geopende set zoveel dagen niet opnieuw voorstellen [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Ontbrekende kaarten kopen – Verschillende kaarten op één Steam-pagina [1–100] (3.2.7) |
+| `buy_open` | aan | Ontbrekende kaarten kopen – Bij het openen van de pagina lezen wat te oud is (3.2.7) |
+| `buy_pause` | 3 | Ontbrekende kaarten kopen – Pauze tussen twee vragen (seconden) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Ontbrekende kaarten kopen – Kaarten en prijzen gelden zoveel uren als actueel [1–720] (3.2.7) |
 | `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (3.1.2) |
 | `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (3.1.2) |
 | `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (3.1.2) |

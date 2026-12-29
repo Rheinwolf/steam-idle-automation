@@ -157,6 +157,27 @@ class FileTests(unittest.TestCase):
         self.assertFalse((self.dir / vb.NOTE_FILE).exists())
         self.assertFalse(vb.come_back(self.dir))
 
+    def test_a_note_of_the_old_count_is_used_up(self):
+        """v3.2.7: v5.4.0 became v3.0.2, so a note of a 5.x waited for a version years away and the updates stayed off."""
+        path = self.dir / "config.json"
+        settings = cfg.Settings(update_mode="auto")
+        cfg.save_settings(settings, path)
+        before = json.loads(path.read_text(encoding="utf-8"))
+        path.write_text(json.dumps({**before, **vb.held(before, "stay")}), encoding="utf-8")
+        self.write(vb.NOTE_FILE, json.dumps(vb.make_note(before, "5.3.0", "stay", installed="5.4.0")))
+        self.assertTrue(vb.come_back(self.dir))
+        self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["update_mode"], "auto")
+        self.assertFalse((self.dir / vb.NOTE_FILE).exists())
+
+    def test_a_note_of_the_old_count_does_not_reach_the_next_one(self):
+        self.write(vb.NOTE_FILE, json.dumps({"from": "5.4.0", "settings": {}, "held": {}, "to": "5.3.0"}))
+        path = self.dir / "config.json"
+        vb.hold(cfg.Settings(update_mode="auto"), "1.5.7", "stay", lambda s: cfg.save_settings(s, path), self.dir)
+        self.assertEqual(json.loads((self.dir / vb.NOTE_FILE).read_text(encoding="utf-8"))["from"], __version__)
+
+    def test_a_note_of_today_still_waits(self):
+        self.assertFalse(vb.due({"from": "9.0.0", "count": vb.COUNT}))
+
     def test_a_broken_note_never_stops_the_start(self):
         self.write(vb.NOTE_FILE, "{")
         self.assertFalse(vb.come_back(self.dir))
@@ -226,6 +247,39 @@ class QtWindowTests(unittest.TestCase):
         self.assertEqual((rows()[0], view.list.currentRow()), ("v99.0.0  ·  new", 2))
         view.back.click()
         go.assert_called_once_with("0.3.8", view)
+
+    def view(self, *entries):
+        from steam_idle.qt_ui import changelog_view
+        with mock.patch.object(changelog_view, "in_background"):
+            view = changelog_view.ChangelogView(self.win, __version__)
+        view.loaded(changelog.Log(list(entries), any(e.english for e in entries)))
+        return view
+
+    def test_the_hint_about_english_belongs_to_the_version_shown(self):
+        text = (("shared", "text"),)
+        view = self.view(changelog.Entry("1.5.8", "", text), changelog.Entry("1.5.7", "", text, True))
+        self.assertTrue(view.note.isHidden())
+        view.list.setCurrentRow(1)
+        self.assertEqual((view.note.isHidden(), view.note.text()), (False, self.win.t("upd_log_english")))
+        view.list.setCurrentRow(0)
+        self.assertTrue(view.note.isHidden())
+
+    def test_the_button_builds_the_log_again(self):
+        from steam_idle.qt_ui import changelog_view
+        old, new = (changelog.Entry("1.5.8", "", (("shared", w),)) for w in ("wrong", "right"))
+        view = self.view(old)
+        with mock.patch.object(changelog_view, "in_background") as work, \
+                mock.patch.object(changelog, "read", return_value=changelog.Log([new])) as read:
+            view.again.click()
+            self.assertFalse(view.again.isEnabled())
+            work.call_args.args[1]()
+        self.assertTrue(read.call_args.kwargs["fresh"])
+        view.rebuilt(changelog.Log([], offline=True))
+        self.assertIn("wrong", view.text.toPlainText())
+        self.assertEqual((view.again.isEnabled(), view.note.text()), (True, self.win.t("upd_log_rebuild_failed")))
+        view.rebuilt(changelog.Log([new]))
+        self.assertIn("right", view.text.toPlainText())
+        self.assertEqual(view.note.text(), self.win.t("upd_log_rebuilt"))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Neu – Fehlende Sammelkarten als Paket kaufen
+- Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level noch fehlen, und öffnet Steams Seite mit den richtigen Stückzahlen. Den Knopf dort drückst du selbst; das Programm kauft nie etwas.
+- **Von jeder Karte die richtige Zahl:** Für ein Abzeichen der Stufe 5 brauchst du jede Karte fünfmal. Hast du 5 von 10 Karten, sind das je fünf von den fehlenden und je vier von denen, die du schon hast. Doppelte Karten und Stufen, die dein Abzeichen schon hat, werden abgezogen.
+- **Ein Set oder viele auf einmal:** Wähle Sets von Hand oder nimm den Vorschlag, zum Beispiel nur angefangene Sets, nur Spiele ab so vielen Stunden, nur so viele Sets oder nur bis zu einem Budget. Sets mit einer sehr teuren Karte kannst du auslassen.
+- Prüfe bei Steam die Preise und drücke dort den Knopf. Steam legt Kaufaufträge an und braucht genug Guthaben im Steam-Konto. Gekaufte Karten kannst du eine Woche lang nicht verkaufen oder tauschen. Noch offene Kaufaufträge sind hier nicht mitgezählt.
+- **Wo du es findest:** Knopf „Fehlende Karten kaufen“ im Inventar, bei den Gratis-Werkzeugen und im Fenster *Inventar, Abzeichen und Markt*. „Bei Steam in den Korb“ öffnet Steams Seite fertig ausgefüllt; passt nicht alles auf eine Seite, kommen die Seiten nacheinander.
+- **Auch auf Android und iPhone:** „Fehlende Karten kaufen“ in der Statistik und auf der Seite der Sammelkarten. Gerechnet wird am PC, das Handy öffnet Steams Seite in seinem Browser. Dort musst du angemeldet sein.
+
 ## [3.2.6] – 2026-12-29
 
 ### Neu – Deine Achievements mit denen deiner Steam-Freunde vergleichen

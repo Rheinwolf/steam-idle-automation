@@ -34,7 +34,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "game_news.json", "friend_achievements.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "friend_hours.json", "game_news.json", "friend_achievements.json", "card_buy.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v1.3.1: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1244,6 +1244,24 @@ class Settings:
     fa_most: int = 0                       # friends read in one go, 0-2000, 0 = all
     fa_pause: int = 1                      # seconds between two questions, 0-60
     fa_hours: int = 72                     # what was read counts this long, 1-720
+    # v3.2.7 missing trading cards as one parcel (card_buy.DEFAULTS explains every key); the app only opens Steam's page
+    buy_level: int = 5                     # cards up to this badge level, 1-5
+    buy_foil: bool = False                 # foil badges, too
+    buy_min_have: int = 1                  # only sets with so many different cards, 0-20, 0 = also sets that were never started
+    buy_min_share: int = 0                 # … and so many percent of the set, 0-100
+    buy_min_hours: float = 0.0             # only games with so many hours
+    buy_max_sets: int = 10                 # so many sets in one go, 0-500, 0 = all
+    buy_order: str = "fewest"              # fewest (missing cards) | cheap | played | name
+    buy_max_card: float = 0.0              # without sets that have a dearer card, 0 = never mind
+    buy_max_set: float = 0.0               # … or cost more altogether
+    buy_budget: float = 0.0                # the parcel does not cost more, 0 = never mind
+    buy_skip_drops: bool = False           # without games that still drop cards
+    buy_skip_games: str = ""               # AppIDs
+    buy_again_days: int = 1                # a set opened at Steam is not suggested again for so many days, 0-60
+    buy_per_page: int = 15                 # different cards on one page of Steam, 1-100
+    buy_open: bool = True                  # opening the list reads what is too old
+    buy_pause: int = 3                     # seconds between two questions, 1-60
+    buy_hours: int = 6                     # what was read counts this long, 1-720
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)
@@ -2050,10 +2068,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_swap, friend_achievements, friend_hours, hidden_games, inventory
+    from . import card_buy, card_swap, friend_achievements, friend_hours, hidden_games, inventory
     for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)
                        | hidden_games.options_from(settings)
-                       | friend_achievements.options_from(settings)).items():
+                       | friend_achievements.options_from(settings) | card_buy.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

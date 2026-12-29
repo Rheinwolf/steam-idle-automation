@@ -67,6 +67,15 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Pauza w każdej chwili:** pasek pokazuje, co już wystawiono, kiedy pójdzie następny przedmiot i ile to jeszcze potrwa. W trakcie możesz wstrzymać, wznowić, zatrzymać lub zmienić tempo. To, co już wystawiono, pozostaje wystawione.
 - **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.
 
+## 🧩 Kup brakujące karty (3.2.7)
+Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwiera stronę Steam z właściwymi liczbami. Przycisk na niej naciskasz samodzielnie; program nigdy niczego nie kupuje.
+
+- **Właściwa liczba każdej karty:** odznaka 5. poziomu wymaga pięciu sztuk każdej karty. Mając 5 z 10 kart, potrzebujesz po pięć brakujących i po cztery z tych, które już masz. Duplikaty i poziomy, które odznaka już ma, są odejmowane.
+- **Jeden zestaw albo wiele naraz:** wybierz zestawy ręcznie lub skorzystaj z propozycji, na przykład tylko zestawy zaczęte, tylko gry od określonej liczby godzin, tylko tyle zestawów albo tylko do ustalonego budżetu. Zestawy z jedną bardzo drogą kartą można pominąć.
+- W Steam sprawdź ceny i naciśnij tam przycisk. Steam składa zlecenia kupna i potrzebuje wystarczających środków w portfelu Steam. Kupionych kart nie można przez tydzień sprzedać ani wymienić. Otwarte zlecenia kupna nie są tu wliczone.
+- **Gdzie to jest:** przycisk „Kup brakujące karty” w ekwipunku, wśród darmowych narzędzi i w oknie *Ekwipunek, odznaki i rynek*. „Do koszyka w Steam” otwiera wypełnioną stronę Steam; jeśli wszystko nie mieści się na jednej, strony otwierają się po kolei.
+- **Także na Androidzie i iPhonie:** „Kup brakujące karty” w statystykach i na stronie kart. Liczy komputer, a telefon otwiera stronę Steam w przeglądarce, w której trzeba być zalogowanym.
+
 ## 💖 Lista życzeń i alarm promocji (0.7.5)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

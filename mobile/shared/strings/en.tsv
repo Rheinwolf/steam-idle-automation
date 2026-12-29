@@ -743,6 +743,41 @@ pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
 play_plan	What to play, and how long
 play_plan_sub	Which games, for how many hours and in which order
+buy_title	Buy missing cards
+buy_hint	Works out how many of each card you still need up to the badge level you chose, and opens Steam's page with the right numbers filled in. You press the button there yourself; the program never buys anything.
+buy_load	Read my badges
+buy_prices	Work out prices
+buy_cart	Into the basket at Steam
+buy_next	Open next page (%1$s of %2$s)
+buy_col_need	To buy
+buy_col_cost	About
+buy_col_owned	You have
+buy_sum	Matching sets: %1$s. Suggested: %2$s sets, %3$s cards, about %4$s.
+buy_picked	Selected: %1$s sets, %2$s cards, about %3$s.
+buy_never	Not read yet. The program looks at your badges first and asks for prices only where you want them.
+buy_reading	Reading cards and prices: %1$s of %2$s …
+buy_none	No set matches these settings.
+buy_nothing	Nobody is selling the missing cards of these sets right now.
+buy_confirm	Open Steam's page with %1$s cards from %2$s sets for about %3$s?
+buy_yes	Open at Steam
+buy_pages	That is more than fits on one page. There are %s pages, one after the other.
+buy_note	At Steam, check the prices and press the button there. Steam places buy orders and needs enough money in your Steam Wallet. Cards you buy cannot be sold or traded for a week. Buy orders that are still open are not counted here.
+buy_opened	Steam is open in the browser. Whether you buy is up to you.
+buy_state_new	price unknown
+buy_state_ready	ready
+buy_state_short	not for sale: %s
+buy_state_opened	opened on %s
+buy_gone	not for sale
+buy_library	Please load your library first: without it, the hours of your games are unknown.
+buy_err_login	Steam Community does not see your login. Log in again in the Free Packages tab.
+buy_err_limit	Steam says: too many requests. Please try again later.
+buy_err_offline	No connection to Steam.
+buy_err_refused	Steam refused:
+buy_err_unknown	Steam did not give a usable answer.
+buy_waiting	Steam says: too many requests. Waiting %s min, then it goes on.
+buy_loading	Asking Steam …
+buy_level	Level
+buy_foil	Foil card
 fc_title	Compare with friends
 fc_view_friends	Friends
 fc_view_games	Game by game

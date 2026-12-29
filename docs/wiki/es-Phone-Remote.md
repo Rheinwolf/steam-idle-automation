@@ -209,6 +209,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
 - **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
 
+## Comprar los cromos que faltan (3.2.7)
+
+- **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
+- En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+
 ## Vender todo el inventario a tu ritmo (3.2.5)
 
 - **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.

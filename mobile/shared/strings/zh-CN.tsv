@@ -743,6 +743,41 @@ pcset_sure	更改
 pcset_many	还有更多，请在搜索中再加一个词。
 play_plan	玩什么，玩多久
 play_plan_sub	哪些游戏、多少小时、按什么顺序
+buy_title	购买缺少的卡牌
+buy_hint	计算到所选徽章等级为止每张卡牌还缺多少，并打开已填好数量的 Steam 页面。那里的按钮由你自己按；本程序绝不会购买任何东西。
+buy_load	读取我的徽章
+buy_prices	计算价格
+buy_cart	放入 Steam 购物篮
+buy_next	打开下一页（%1$s / %2$s）
+buy_col_need	需购买
+buy_col_cost	约
+buy_col_owned	已有
+buy_sum	符合的套组：%1$s。推荐：%2$s 套，%3$s 张，约 %4$s。
+buy_picked	已选择：%1$s 套，%2$s 张，约 %3$s。
+buy_never	尚未读取。程序会先查看你的徽章，只在你需要的地方查询价格。
+buy_reading	正在读取卡牌和价格：%1$s / %2$s …
+buy_none	没有套组符合这些设置。
+buy_nothing	目前没有人出售这些套组缺少的卡牌。
+buy_confirm	打开 Steam 页面：%2$s 套共 %1$s 张卡牌，约 %3$s？
+buy_yes	在 Steam 打开
+buy_pages	一页放不下。将分成 %s 页，依次打开。
+buy_note	请在 Steam 核对价格，然后按那里的按钮。Steam 会创建订购单，你的 Steam 钱包需要有足够余额。买到的卡牌一周内不能出售或交易。尚未成交的订购单未计算在内。
+buy_opened	Steam 已在浏览器中打开。是否购买由你决定。
+buy_state_new	价格未知
+buy_state_ready	就绪
+buy_state_short	无人出售：%s
+buy_state_opened	于 %s 打开
+buy_gone	无人出售
+buy_library	请先加载你的游戏库：否则无法得知游戏时长。
+buy_err_login	Steam 社区未识别你的登录。请在“免费包”标签页重新登录。
+buy_err_limit	Steam 提示：请求过多。请稍后再试。
+buy_err_offline	无法连接 Steam。
+buy_err_refused	Steam 已拒绝：
+buy_err_unknown	Steam 没有给出可用的答复。
+buy_waiting	Steam 提示：请求过多。等待 %s 分钟后继续。
+buy_loading	正在询问 Steam …
+buy_level	等级
+buy_foil	闪亮卡牌
 fc_title	与好友比较
 fc_view_friends	好友
 fc_view_games	逐个游戏

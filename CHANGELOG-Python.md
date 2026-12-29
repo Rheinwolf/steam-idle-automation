@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.2.7] – 2026-12-29
+
+### Fixed – The change log shows the right texts again
+- **After switching from an old 5.x:** the change log window showed the texts of older versions that once had the same number. The program now notices such leftovers by itself and loads the right texts. Automatic updates no longer stay switched off because of a leftover note either.
+- **The hint “shown in English”** now appears only for versions where something really is in English.
+- **New button “Delete and rebuild”** below the list of versions: it deletes only the saved texts of the change log and loads them again. Settings and playtimes are not touched, and without internet the old texts stay.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 No individual changes – see the [shared change log](CHANGELOG.md).

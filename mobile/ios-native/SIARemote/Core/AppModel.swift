@@ -173,6 +173,7 @@ final class AppModel {
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
         newsTask?.cancel(); news = nil; newsAsk = NewsAsk()
+        dropBasket()
         await refresh()
         await loadPing()
     }
@@ -890,6 +891,81 @@ final class AppModel {
         try? await Task.sleep(for: .milliseconds(600))
         await refresh()
         if !items.isEmpty { reloadList() }
+    }
+
+    // MARK: - missing trading cards (v3.2.7)
+
+    /// Steam's pages the PC made; the first of them is not opened before the person said yes.
+    private(set) var basket: BuyBasket?
+    /// How many of them are open already.
+    private(set) var basketAt = 0
+    private(set) var basketBusy = false
+    @ObservationIgnored private var basketTask: Task<Void, Never>?
+    @ObservationIgnored private var basketRound = 0
+    var buyOn: Bool { ping?.canBuy == true }
+    /// Everything but looking.
+    var mayBuy: Bool { status?.me?.role != "read" }
+
+    func buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Bool = false) async -> BuyList? {
+        guard let pc = current, buyOn, let p = try? await api(pc).buy(words: words, offset: offset, limit: limit, key: key, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    func buyDo(_ what: String, _ keys: [String]? = nil) async -> JSON? {
+        guard let pc = current else { return nil }
+        do {
+            let said = try await api(pc).buyDo(what, keys)
+            return openId == pc.id ? said : nil
+        } catch let e as ApiError {
+            switch e {
+            case .server(_, "nothing"): show(t("buy_nothing"))
+            case .server(_, "login"): show(t("buy_err_login"))
+            default: sorry(e)
+            }
+            return nil
+        } catch { return nil }
+    }
+
+    /// The PC fills the basket with `keys`, nil = its suggestion. Prices that are too old are asked first.
+    func fillBasket(_ keys: [String]?) {
+        dropBasket()
+        basketBusy = true
+        let mine = basketRound
+        basketTask = Task {
+            await gather(keys)
+            if basketRound == mine { basketBusy = false } // a newer one may be at work already
+        }
+    }
+
+    private func gather(_ keys: [String]?) async {
+        for round in 1...2 {
+            guard let said = await buyDo("cart", keys), !Task.isCancelled else { return }
+            let got = BuyBasket(said)
+            if got.ready {
+                if got.pages.isEmpty { show(t("buy_nothing")) } else { basket = got }
+                return
+            }
+            guard round == 1, await buyDo("prices", got.missing) != nil else { return }
+            while true {
+                try? await Task.sleep(for: .milliseconds(reach == .cloudflare ? 6000 : 1500))
+                if Task.isCancelled { return }
+                guard let p = await buy(limit: 1), !p.busy else { continue }
+                if !p.error.isEmpty { show(t("buy_err_\(p.error)")); return }
+                break
+            }
+        }
+    }
+
+    func dropBasket() { basketTask?.cancel(); basketTask = nil; basketRound += 1; basket = nil; basketAt = 0; basketBusy = false }
+
+    /// The next of Steam's pages, for `go` to open; the PC notes that it was opened, so its sets are not suggested again at once.
+    func openBasket(_ go: (URL) -> Void) {
+        guard let b = basket, b.pages.indices.contains(basketAt) else { return }
+        let page = b.pages[basketAt]
+        if current?.id != Demo.id { go(page.url); show(t("buy_opened")) } // the demo's sets do not exist at Steam
+        basketAt += 1
+        if basketAt == b.pages.count { basket = nil; basketAt = 0 }
+        Task { _ = await buyDo("opened", page.keys) }
     }
 
     /// Starts or stops one game. `want` says which, so an old picture on the phone never does the opposite.

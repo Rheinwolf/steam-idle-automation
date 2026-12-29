@@ -209,6 +209,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
 - **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
 
+## Ontbrekende kaarten kopen (3.2.7)
+
+- **Ook op Android en iPhone:** ‘Ontbrekende kaarten kopen’ bij de statistieken en op de pagina van de ruilkaarten. De pc rekent, de telefoon opent Steams pagina in de browser, waar je ingelogd moet zijn.
+- Controleer bij Steam de prijzen en druk daar op de knop. Steam plaatst kooporders en heeft genoeg saldo in je Steam Wallet nodig. Gekochte kaarten kun je een week lang niet verkopen of ruilen. Kooporders die nog openstaan zijn hier niet meegeteld.
+
 ## De hele inventaris verkopen in je eigen tempo (3.2.5)
 
 - **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.

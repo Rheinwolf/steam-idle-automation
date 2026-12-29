@@ -1,0 +1,57 @@
+package io.github.rheinwolf.steamidle.remote.core
+
+import org.json.JSONObject
+
+// Missing trading cards, `/api/v1/buy` (PC v3.2.7+). The PC reads badges and prices and makes the addresses of Steam's pages.
+// Nobody but the person buys: the phone only opens the page, the button on it stands at Steam.
+
+/** How many sets and cards, and about how much; null = not every price is known. */
+data class BuySum(val sets: Int, val pieces: Int?, val cents: Int?) {
+    constructor(j: JSONObject) : this(j.optInt("sets"), j.whole("pieces"), j.whole("cost"))
+}
+
+/** One set. [need] cards are missing up to level [target], null = unknown. [nowhere]: that many of them nobody sells. [take]: part of the PC's suggestion. */
+data class BuySet(
+    val key: String, val appid: Int, val name: String, val foil: Boolean, val level: Int, val target: Int, val have: Int, val total: Int, val hours: Double?,
+    val need: Int?, val cents: Int?, val nowhere: Int, val current: Boolean, val opened: Long, val take: Boolean,
+) {
+    constructor(j: JSONObject) : this(
+        j.text("key"), j.optInt("appid"), j.text("name"), j.optBoolean("foil"), j.optInt("level"), j.optInt("target"), j.optInt("have"), j.optInt("total"), j.num("hours"),
+        j.whole("need"), j.whole("cost"), j.optInt("nowhere"), j.optBoolean("current"), j.optLong("opened"), j.optBoolean("take"),
+    )
+}
+
+data class BuyCard(val name: String, val owned: Int, val need: Int, val cents: Int?, val gone: Boolean) {
+    constructor(j: JSONObject) : this(j.text("name"), j.optInt("owned"), j.optInt("need"), j.whole("cost"), j.optBoolean("gone"))
+}
+
+/** One answer: how far the PC is, its suggestion, and a part of the list or the cards of one set. [job]: "", load or prices. [at] 0 = never read. */
+class BuyList(j: JSONObject) {
+    val job = j.text("job"); val done = j.optInt("done"); val total = j.optInt("total"); val wait = j.optInt("wait")
+    val error = j.text("error").let { if (it.isEmpty() || it in errors) it else "unknown" }
+    val at = j.optLong("at"); val currency = j.text("currency").ifEmpty { "EUR" }
+    val sets = j.optInt("sets"); val library = j.optBoolean("library", true); val suggest = BuySum(j.obj("suggest"))
+    val rows = j.optInt("rows"); val items = j.list("items").map(::BuySet)
+    val set = j.optJSONObject("set")?.let(::BuySet); val cards = j.list("cards").map(::BuyCard)
+    val busy get() = job.isNotEmpty()
+    private companion object { val errors = setOf("login", "limit", "offline", "refused", "unknown") }
+}
+
+/** One of Steam's pages with the right numbers filled in. */
+data class BuySheet(val url: String, val pieces: Int, val cents: Int, val keys: List<String>)
+
+/** What the PC put together. Not [ready]: the prices of the sets in [missing] have to be asked first. */
+class BuyBasket(j: JSONObject) {
+    val ready = j.optBoolean("ready"); val currency = j.text("currency").ifEmpty { "EUR" }
+    val missing = j.optJSONArray("missing")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty()
+    /** Only Steam's own page for buying several items, and never any other address. */
+    val pages = j.list("pages").map { p -> BuySheet(p.text("url"), p.optInt("pieces"), p.optInt("cost"), p.optJSONArray("keys")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty()) }
+        .filter { it.url.startsWith(STEAM) }
+    val pieces get() = pages.sumOf { it.pieces }
+    val cents get() = pages.sumOf { it.cents }
+    val sets get() = pages.flatMap { it.keys }.distinct().size
+
+    companion object { const val STEAM = "https://steamcommunity.com/market/multibuy?" }
+}
+
+private fun JSONObject.whole(key: String): Int? = if (isNull(key)) null else optInt(key)

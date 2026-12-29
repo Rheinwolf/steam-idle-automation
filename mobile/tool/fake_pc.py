@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import friend_achievements, friend_hours, game_news, idle_review, note_bundle, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_review, steam_replay, voice  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -77,6 +77,22 @@ class FakeSteam:
         return {a: (len(self.unlocked(steam_id, a)), len(self.achievements(a, "en"))) for a in appids}
 
 
+class FakeMarket:
+    """v3.2.7: made-up sets of trading cards and their prices for the real desk; nobody asks Steam, and nothing can be bought."""
+    steamid = ME
+
+    def badges(self, pause=None) -> list:
+        return [market.Badge(appid, name, i == 6, 0 if i == 6 else i % 4, 1 + i % 5, 6 + i % 5) for i, (appid, name) in enumerate(GAMES[:9])]
+
+    def set_page(self, badge) -> tuple:
+        cards = [card_farming.SetCard(f"Made-up card {n + 1}", int(n < badge.have)) for n in range(badge.total)]
+        return cards, tuple(f"{badge.appid}-Made-up card {n + 1}" for n in range(badge.have, badge.total)), badge.level
+
+    def offers(self, name: str) -> card_buy.Offers:
+        cents = 3 + sum(map(ord, name)) % 9
+        return card_buy.Offers(() if name.endswith("d 7") else ((cents, 3), (cents + 1, 400)), 3, time.time())
+
+
 class FakeBridge:
     def __init__(self) -> None:
         self.playtime = True
@@ -106,6 +122,9 @@ class FakeBridge:
         account = Settings(steam_id=ME, api_key="made-up", fc_pause=0, fa_pause=0)
         self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
         self.friend_ach = friend_achievements.Desk(Path(self.folder.name) / friend_achievements.DOC_FILE, self.friends, lambda: account, client=lambda key: FakeSteam())
+        self.buy = card_buy.Desk(Path(self.folder.name) / card_buy.DOC_FILE, FakeMarket(), lambda: account,
+                                 lambda: [SimpleNamespace(appid=a, playtime_minutes=90 * i) for i, (a, _) in enumerate(GAMES)])
+        self.buy._pause = lambda seconds: None
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -440,6 +459,9 @@ class FakeBridge:
 
     def remote_friend_ach(self, ask: dict) -> dict:
         return remote_friend_ach.answer(self.friend_ach, ask)
+
+    def remote_buy(self) -> card_buy.Desk:
+        return self.buy
 
     def remote_action(self, action: str, body: dict) -> dict:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")

@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.7] – 2026-12-29
+
+### Düzeltildi – Değişiklik günlüğü yeniden doğru metinleri gösteriyor
+- **Eski bir 5.x sürümünden geçince:** pencere, bir zamanlar aynı numarayı taşıyan eski sürümlerin metinlerini gösteriyordu. Program artık bu kalıntıları kendisi tanıyor ve doğru metinleri yüklüyor. Otomatik güncellemeler de eski bir not yüzünden kapalı kalmıyor.
+- **“İngilizce gösteriliyor” notu** yalnızca gerçekten İngilizce bir şey bulunan sürümlerde çıkıyor.
+- Sürüm listesinin altında **yeni “Sil ve yeniden oluştur” düğmesi:** yalnızca değişiklik günlüğünün kayıtlı metinlerini siler ve yeniden yükler. Ayarlara ve oyun sürelerine dokunmaz, internet yoksa eski metinler kalır.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

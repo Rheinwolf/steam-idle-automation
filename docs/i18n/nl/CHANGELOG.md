@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Nieuw – Ontbrekende ruilkaarten als één pakket kopen
+- Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en opent de Steam-pagina met de juiste aantallen. Op de knop daar druk je zelf; het programma koopt nooit iets.
+- **Van elke kaart het juiste aantal:** voor een badge van niveau 5 heb je elke kaart vijf keer nodig. Met 5 van de 10 kaarten zijn dat er vijf van elke ontbrekende en vier van elke kaart die je al hebt. Dubbele kaarten en niveaus die je badge al heeft, gaan eraf.
+- **Eén set of veel tegelijk:** kies sets met de hand of neem het voorstel, bijvoorbeeld alleen begonnen sets, alleen spellen vanaf een aantal uren, alleen zoveel sets of alleen tot een budget. Sets met één heel dure kaart kun je overslaan.
+- Controleer bij Steam de prijzen en druk daar op de knop. Steam plaatst kooporders en heeft genoeg saldo in je Steam Wallet nodig. Gekochte kaarten kun je een week lang niet verkopen of ruilen. Kooporders die nog openstaan zijn hier niet meegeteld.
+- **Waar je het vindt:** de knop ‘Ontbrekende kaarten kopen’ in de inventaris, bij de gratis hulpmiddelen en in het venster *Inventaris, badges en markt*. ‘Bij Steam in het mandje’ opent Steams pagina volledig ingevuld; past niet alles op één pagina, dan volgen de pagina's elkaar op.
+- **Ook op Android en iPhone:** ‘Ontbrekende kaarten kopen’ bij de statistieken en op de pagina van de ruilkaarten. De pc rekent, de telefoon opent Steams pagina in de browser, waar je ingelogd moet zijn.
+
 ## [3.2.6] – 2026-12-29
 
 ### Nieuw – Vergelijk je achievements met die van je Steam-vrienden

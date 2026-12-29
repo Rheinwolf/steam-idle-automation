@@ -743,6 +743,41 @@ pcset_sure	Cambiar
 pcset_many	Hay más. Añade una palabra a la búsqueda.
 play_plan	Qué jugar y cuánto tiempo
 play_plan_sub	Qué juegos, cuántas horas y en qué orden
+buy_title	Comprar los cromos que faltan
+buy_hint	Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegido y abre la página de Steam con las cantidades correctas. El botón de allí lo pulsas tú; el programa nunca compra nada.
+buy_load	Leer mis insignias
+buy_prices	Calcular precios
+buy_cart	A la cesta en Steam
+buy_next	Abrir la página siguiente (%1$s de %2$s)
+buy_col_need	A comprar
+buy_col_cost	Aprox.
+buy_col_owned	Tienes
+buy_sum	Colecciones que encajan: %1$s. Propuesta: %2$s colecciones, %3$s cromos, unos %4$s.
+buy_picked	Seleccionado: %1$s colecciones, %2$s cromos, unos %3$s.
+buy_never	Aún sin leer. El programa mira primero tus insignias y solo pregunta precios donde tú quieras.
+buy_reading	Leyendo cromos y precios: %1$s de %2$s …
+buy_none	Ninguna colección encaja con estos ajustes.
+buy_nothing	Ahora mismo nadie vende los cromos que faltan de estas colecciones.
+buy_confirm	¿Abrir la página de Steam con %1$s cromos de %2$s colecciones por unos %3$s?
+buy_yes	Abrir en Steam
+buy_pages	No cabe en una sola página. Serán %s páginas, una tras otra.
+buy_note	En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+buy_opened	Steam está abierto en el navegador. Comprar o no lo decides tú.
+buy_state_new	precio desconocido
+buy_state_ready	listo
+buy_state_short	sin ofertas: %s
+buy_state_opened	abierto el %s
+buy_gone	sin ofertas
+buy_library	Carga primero tu biblioteca: sin ella no se conocen las horas de tus juegos.
+buy_err_login	La comunidad de Steam no ve tu sesión. Vuelve a iniciar sesión en la pestaña Paquetes gratis.
+buy_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
+buy_err_offline	Sin conexión con Steam.
+buy_err_refused	Steam lo ha rechazado:
+buy_err_unknown	Steam no ha dado una respuesta útil.
+buy_waiting	Steam dice: demasiadas solicitudes. Espero %s min y sigo.
+buy_loading	Preguntando a Steam …
+buy_level	Nivel
+buy_foil	Cromo reflectante
 fc_title	Comparar con amigos
 fc_view_friends	Amigos
 fc_view_games	Juego por juego

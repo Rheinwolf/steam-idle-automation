@@ -29,6 +29,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `card_swaps` / `steam_cache.db` (2.6.5) | La tua lista amici e le carte delle persone con cui hai confrontato. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | La tua lista amici e le ore dei tuoi amici nei loro giochi, come Steam le mostra a tutti. I nomi e le ore dei tuoi amici vanno allora da questo PC al telefono, sempre sulla linea cifrata. Il telefono non ne salva nulla. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Quanti obiettivi hanno i tuoi amici nei loro giochi, così come Steam li mostra a tutti. I nomi dei tuoi amici e i loro obiettivi vanno allora da questo PC al telefono, sempre sulla linea cifrata. Steam mostra comunque entrambi a tutti, e il telefono non ne salva nulla. |
+| `card_buy` / `steam_cache.db` (3.2.7) | Le tue medaglie, le loro carte e quanto costano sul mercato quelle mancanti. |
 | `game_news` / `steam_cache.db` (3.2.4) | titoli e prime parole degli ultimi articoli sui tuoi giochi. Se svuotata, si riempie da sola; i segni di lettura e le stelle restano. |
 | `market_watch.json` (2.6.1) | Lista osservati / Avviso di prezzo |
 | `own_games.json` (1.7.2) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |

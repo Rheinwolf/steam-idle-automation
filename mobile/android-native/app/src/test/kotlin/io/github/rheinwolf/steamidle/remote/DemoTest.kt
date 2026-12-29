@@ -1,5 +1,7 @@
 package io.github.rheinwolf.steamidle.remote
 
+import io.github.rheinwolf.steamidle.remote.core.BuyBasket
+import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
@@ -27,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.ui.small
 import io.github.rheinwolf.steamidle.remote.ui.wide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -106,6 +109,22 @@ class DemoTest {
         assertEquals(g.both, g.lines.count { it.mine != null && it.theirs != null }); assertTrue(g.lines.filter { it.secret }.all { it.text.isEmpty() && it.mine == null })
         api.action("friend_ach_load"); assertTrue(api.friendAch(AchAsk()).reading.running)
         api.action("friend_ach_stop"); assertFalse(api.friendAch(AchAsk()).reading.running)
+    }
+
+    /** v3.2.7: sets with missing cards, their prices and the basket, in the same words as a PC. */
+    @Test fun missingCardsOfTheDemo() = runBlocking {
+        var time = System.currentTimeMillis(); val demo = Demo { time }
+        suspend fun list(vararg q: Pair<String, String>) = BuyList(demo.answer("GET", "buy", mapOf(*q)))
+        suspend fun tell(what: String, vararg keys: String) = demo.answer("POST", "buy", body = JSONObject().put("do", what).apply { if (keys.isNotEmpty()) put("keys", JSONArray(keys.toList())) })
+        assertTrue(Api(Demo.pc()).ping().has("buy"))
+        val p = list(); assertEquals(p.sets, p.items.size); assertEquals(p.suggest.sets, p.items.count { it.take })
+        val row = p.items.first { it.level == 0 && it.have == 5 && it.total == 10 }; assertEquals(5 * 5 + 5 * 4, row.need) // five of the missing ones, four of the others
+        val one = list("key" to row.key); assertEquals(row, one.set); assertEquals(row.need, one.cards.sumOf { it.need }); assertEquals(row.cents, one.cards.sumOf { it.cents ?: 0 })
+        assertEquals(listOf(row.key), list("q" to row.name.lowercase()).items.map { it.key })
+        val b = BuyBasket(tell("cart")); assertTrue(b.ready && b.pages.size > 1); assertEquals(listOf(p.suggest.sets, p.suggest.pieces, p.suggest.cents), listOf(b.sets, b.pieces, b.cents))
+        val open = p.items.first { it.cents == null }.key; assertEquals(listOf(open), BuyBasket(tell("cart", open)).missing)
+        tell("prices", open); assertEquals("prices", list().job); time += 5_000; assertFalse(list().busy); assertTrue(BuyBasket(tell("cart", open)).ready)
+        tell("opened", row.key); assertFalse(list("key" to row.key).set!!.take)
     }
 
     /** v3.2.1: the ranking, the games and one friend, in the same words as a PC. */

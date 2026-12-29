@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.7] – 2026-12-29
+
+### Corretto – Il registro delle modifiche mostra di nuovo i testi giusti
+- **Dopo il passaggio da una vecchia 5.x:** la finestra mostrava i testi di versioni precedenti che un tempo avevano lo stesso numero. Ora il programma riconosce da solo questi resti e carica i testi giusti. Anche gli aggiornamenti automatici non restano più disattivati per una vecchia nota.
+- **L'avviso «mostrata in inglese»** appare solo per le versioni in cui qualcosa è davvero in inglese.
+- **Nuovo pulsante «Elimina e ricrea»** sotto l'elenco delle versioni: elimina solo i testi salvati del registro e li ricarica. Impostazioni e tempi di gioco non vengono toccati, e senza Internet restano i vecchi testi.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.7] – 2026-12-29
+
+### Corrigé – Le journal des modifications affiche de nouveau les bons textes
+- **Après le passage depuis une ancienne 5.x :** la fenêtre montrait les textes d'anciennes versions qui portaient autrefois le même numéro. Le programme reconnaît maintenant ces restes tout seul et charge les bons textes. Les mises à jour automatiques ne restent plus désactivées à cause d'une ancienne note.
+- **L'indication « s'affiche en anglais »** n'apparaît plus que pour les versions où quelque chose est vraiment en anglais.
+- **Nouveau bouton « Supprimer et reconstruire »** sous la liste des versions : il supprime seulement les textes enregistrés du journal et les recharge. Les réglages et les temps de jeu ne sont pas touchés, et sans Internet les anciens textes restent.
+- **Tests:** +51 (`tests/test_card_buy.py`, `tests/test_changelog.py`, `tests/test_qt_card_buy.py`, `tests/test_release_workflow.py`, `tests/test_version_back.py`)
+
 ## [3.2.6] – 2026-12-29
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -640,6 +640,23 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (2.6.5) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (2.6.5) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (2.6.5) |
+| `buy_level` | 5 | Kup brakujące karty – Zbieraj karty do tego poziomu odznaki [1–5] (3.2.7) |
+| `buy_foil` | wył. | Kup brakujące karty – Także odznaki foliowane (drogie) (3.2.7) |
+| `buy_min_have` | 1 | Kup brakujące karty – Tylko zestawy z co najmniej tyloma różnymi kartami (0 = także nigdy nierozpoczęte) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Kup brakujące karty – Tylko zestawy kompletne co najmniej w tylu procentach [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Kup brakujące karty – Tylko gry z co najmniej tyloma godzinami [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Kup brakujące karty – Tyle zestawów naraz (0 = wszystkie) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Kup brakujące karty – Które zestawy najpierw: `fewest` = najmniej brakujących kart / `cheap` = najtańsze / `played` = najpierw najdłużej grane / `name` = według nazwy (3.2.7) |
+| `buy_max_card` | 0 | Kup brakujące karty – Pomijaj zestawy z kartą droższą niż (0 = bez limitu) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Kup brakujące karty – Pomijaj zestawy kosztujące łącznie więcej niż (0 = bez limitu) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Kup brakujące karty – Nie przekraczaj tej kwoty za jednym razem (0 = bez limitu) [0–100000] (3.2.7) |
+| `buy_skip_drops` | wył. | Kup brakujące karty – Pomijaj gry, z których wciąż wypadają darmowe karty (3.2.7) |
+| `buy_skip_games` | – | Kup brakujące karty – Pomijaj te gry (AppID) (3.2.7) |
+| `buy_again_days` | 1 | Kup brakujące karty – Nie proponuj zestawu otwartego w Steam ponownie przez tyle dni [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Kup brakujące karty – Różne karty na jednej stronie Steam [1–100] (3.2.7) |
+| `buy_open` | wł. | Kup brakujące karty – Przy otwarciu strony wczytuj to, co jest za stare (3.2.7) |
+| `buy_pause` | 3 | Kup brakujące karty – Przerwa między pytaniami (sekundy) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Kup brakujące karty – Karty i ceny uchodzą za aktualne przez tyle godzin [1–720] (3.2.7) |
 | `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (3.1.2) |
 | `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (3.1.2) |
 | `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (3.1.2) |

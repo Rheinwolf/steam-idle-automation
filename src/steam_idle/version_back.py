@@ -32,6 +32,7 @@ from .debug_log import dlog_info, dlog_warn
 WAIT_SECONDS = 10               # on purpose no setting: nobody should skip the warning
 SECRETS_SINCE = "1.3.6"         # older versions cannot open the encrypted API key and Steam login
 RELEASE_URL = f"https://api.github.com/repos/{updater.REPO}/releases/tags/v{{version}}"
+COUNT = 2           # all versions were numbered again after v5.5.2: 2 = the count of today
 NOTE_FILE = "version_back_python.json"
 BACKUPS = "version_backups"     # also in folder_move._DATA_DIRS
 STAY, QUIET, KEEP = "stay", "quiet", "keep"
@@ -158,8 +159,13 @@ def filled(config: Mapping[str, Any], note: Mapping[str, Any]) -> dict[str, Any]
     return out
 
 
+def old_count(note: Mapping[str, Any]) -> bool:
+    """v3.2.7: written before all versions were numbered again (v5.4.0 became v3.0.2), so its number says nothing today."""
+    return note.get("count") != COUNT and updater.parse_version(str(note.get("from") or "")) >= (4, 0, 0)
+
+
 def due(note: Mapping[str, Any], installed: str = __version__) -> bool:
-    return not updater.is_newer(str(note.get("from") or ""), installed)
+    return old_count(note) or not updater.is_newer(str(note.get("from") or ""), installed)
 
 
 def hold(settings: object, to: str, choice: str, save: Callable[[Any], None], data_dir: Optional[Path] = None) -> None:
@@ -168,7 +174,9 @@ def hold(settings: object, to: str, choice: str, save: Callable[[Any], None], da
     save(settings)
     config = safe_store.read_json(folder / "config.json", default={}, expect=dict) or {}
     old = safe_store.read_json(folder / NOTE_FILE, default=None, expect=dict)
-    note = make_note(config, to, choice, old=old)
+    if old and old_count(old):
+        old = None                      # come_back() has already put its settings back
+    note = {**make_note(config, to, choice, old=old), "count": COUNT}
     safe_store.atomic_write_json(folder / NOTE_FILE, note, keep_backup=False)
     for key, value in note["held"].items():
         setattr(settings, key, value)

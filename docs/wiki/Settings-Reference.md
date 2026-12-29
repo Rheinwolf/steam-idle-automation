@@ -640,6 +640,23 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (2.6.5) |
 | `swap_people` | [] | Swap cards – Add person (2.6.5) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (2.6.5) |
+| `buy_level` | 5 | Buy missing cards – Collect cards up to this badge level [1–5] (3.2.7) |
+| `buy_foil` | off | Buy missing cards – Foil badges, too (expensive) (3.2.7) |
+| `buy_min_have` | 1 | Buy missing cards – Only sets with at least this many different cards (0 = also sets never started) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Buy missing cards – Only sets that are complete to at least this percentage [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Buy missing cards – Only games with at least this many hours [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Buy missing cards – This many sets in one go (0 = all) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Buy missing cards – Which sets come first: `fewest` = fewest missing cards / `cheap` = cheapest / `played` = most played first / `name` = by name (3.2.7) |
+| `buy_max_card` | 0 | Buy missing cards – Leave out sets with a card dearer than this (0 = no limit) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Buy missing cards – Leave out sets that cost more than this in total (0 = no limit) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Buy missing cards – Do not go above this amount in one go (0 = no limit) [0–100000] (3.2.7) |
+| `buy_skip_drops` | off | Buy missing cards – Leave out games that still drop cards for free (3.2.7) |
+| `buy_skip_games` | – | Buy missing cards – Skip these games (AppIDs) (3.2.7) |
+| `buy_again_days` | 1 | Buy missing cards – Do not suggest a set again for this many days after opening it at Steam [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Buy missing cards – Different cards on one Steam page [1–100] (3.2.7) |
+| `buy_open` | on | Buy missing cards – Read what is too old when the page opens (3.2.7) |
+| `buy_pause` | 3 | Buy missing cards – Pause between two questions (seconds) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Buy missing cards – Cards and prices count as current for this many hours [1–720] (3.2.7) |
 | `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (3.1.2) |
 | `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.1.2) |
 | `fc_open` | on | Compare with friends – Read what is too old when the page opens (3.1.2) |

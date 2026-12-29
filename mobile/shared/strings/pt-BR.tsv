@@ -743,6 +743,41 @@ pcset_sure	Mudar
 pcset_many	Há mais. Acrescente uma palavra à busca.
 play_plan	O que jogar e por quanto tempo
 play_plan_sub	Quais jogos, por quantas horas e em que ordem
+buy_title	Comprar cartas que faltam
+buy_hint	Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido e abre a página do Steam com as quantidades certas. Quem aperta o botão lá é você; o programa nunca compra nada.
+buy_load	Ler minhas insígnias
+buy_prices	Calcular preços
+buy_cart	Para o carrinho no Steam
+buy_next	Abrir a próxima página (%1$s de %2$s)
+buy_col_need	A comprar
+buy_col_cost	Cerca de
+buy_col_owned	Você tem
+buy_sum	Conjuntos que servem: %1$s. Sugestão: %2$s conjuntos, %3$s cartas, cerca de %4$s.
+buy_picked	Selecionados: %1$s conjuntos, %2$s cartas, cerca de %3$s.
+buy_never	Ainda não lido. O programa olha primeiro suas insígnias e só pergunta preços onde você quiser.
+buy_reading	Lendo cartas e preços: %1$s de %2$s …
+buy_none	Nenhum conjunto combina com estas configurações.
+buy_nothing	Ninguém está vendendo as cartas que faltam destes conjuntos agora.
+buy_confirm	Abrir a página do Steam com %1$s cartas de %2$s conjuntos por cerca de %3$s?
+buy_yes	Abrir no Steam
+buy_pages	Não cabe em uma página. Serão %s páginas, uma após a outra.
+buy_note	No Steam, confira os preços e aperte o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
+buy_opened	O Steam está aberto no navegador. Comprar ou não é com você.
+buy_state_new	preço desconhecido
+buy_state_ready	pronto
+buy_state_short	sem oferta: %s
+buy_state_opened	aberto em %s
+buy_gone	sem oferta
+buy_library	Carregue primeiro sua biblioteca: sem ela, as horas dos seus jogos são desconhecidas.
+buy_err_login	A Comunidade Steam não vê seu login. Entre novamente na aba Pacotes grátis.
+buy_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
+buy_err_offline	Sem conexão com o Steam.
+buy_err_refused	O Steam recusou:
+buy_err_unknown	O Steam não deu uma resposta utilizável.
+buy_waiting	O Steam diz: solicitações demais. Aguardando %s min, depois continua.
+buy_loading	Consultando o Steam …
+buy_level	Nível
+buy_foil	Carta brilhante
 fc_title	Comparar com amigos
 fc_view_friends	Amigos
 fc_view_games	Jogo a jogo

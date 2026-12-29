@@ -21,7 +21,7 @@ from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, cookies, show
 
 TABS = ("items", "badges", "boosters", "listings", "options")
-LINKS = ("mk_open_market", "mk_trade_open", "mk_trade_matcher")       # only open the browser, always possible
+LINKS = ("mk_open_market", "buy_btn", "mk_trade_open", "mk_trade_matcher")       # not work of this desk, always possible
 
 
 class PlanDialog(MessageBoxBase):
@@ -167,6 +167,7 @@ class MarketDialog(ToolDialog):
             Column(t("mk_trade_col"), desk.trade_text, 170, key=desk.trade_rank,
                    color=lambda b: GREEN if not desk.trade_rank(b)[0] else "")), lambda b: b.key, (
             ("mk_load", desk.load_badges), ("mk_set", self.show_set), ("mk_craft", self.craft),
+            ("buy_btn", self.buy_missing),
             ("mk_trade_load", desk.load_trade), ("mk_trade_open", self.open_bot),
             ("mk_trade_matcher", lambda: webbrowser.open(ts.MATCHER_URL))), multi=False)
         self.cards = ListTable((
@@ -186,6 +187,10 @@ class MarketDialog(ToolDialog):
         self.trade_hint.setWordWrap(True)
         page.layout().addWidget(self.trade_hint)
         return page
+
+    def buy_missing(self) -> None:
+        from .card_buy_dialog import open_card_buy      # it takes the preview of this file
+        open_card_buy(self.win)
 
     def _boosters_page(self) -> QWidget:
         t, desk = self.t, self.desk

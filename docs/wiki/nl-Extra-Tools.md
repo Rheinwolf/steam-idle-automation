@@ -67,6 +67,15 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Altijd pauzeren:** een balk toont wat is aangeboden, wanneer het volgende item komt en hoelang het nog duurt. Je kunt halverwege pauzeren, doorgaan, stoppen of het tempo wijzigen. Wat al is aangeboden, blijft aangeboden.
 - **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
 
+## 🧩 Ontbrekende kaarten kopen (3.2.7)
+Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en opent de Steam-pagina met de juiste aantallen. Op de knop daar druk je zelf; het programma koopt nooit iets.
+
+- **Van elke kaart het juiste aantal:** voor een badge van niveau 5 heb je elke kaart vijf keer nodig. Met 5 van de 10 kaarten zijn dat er vijf van elke ontbrekende en vier van elke kaart die je al hebt. Dubbele kaarten en niveaus die je badge al heeft, gaan eraf.
+- **Eén set of veel tegelijk:** kies sets met de hand of neem het voorstel, bijvoorbeeld alleen begonnen sets, alleen spellen vanaf een aantal uren, alleen zoveel sets of alleen tot een budget. Sets met één heel dure kaart kun je overslaan.
+- Controleer bij Steam de prijzen en druk daar op de knop. Steam plaatst kooporders en heeft genoeg saldo in je Steam Wallet nodig. Gekochte kaarten kun je een week lang niet verkopen of ruilen. Kooporders die nog openstaan zijn hier niet meegeteld.
+- **Waar je het vindt:** de knop ‘Ontbrekende kaarten kopen’ in de inventaris, bij de gratis hulpmiddelen en in het venster *Inventaris, badges en markt*. ‘Bij Steam in het mandje’ opent Steams pagina volledig ingevuld; past niet alles op één pagina, dan volgen de pagina's elkaar op.
+- **Ook op Android en iPhone:** ‘Ontbrekende kaarten kopen’ bij de statistieken en op de pagina van de ruilkaarten. De pc rekent, de telefoon opent Steams pagina in de browser, waar je ingelogd moet zijn.
+
 ## 💖 Verlanglijst en koopjesalarm (0.7.5)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 

@@ -640,6 +640,23 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_hours` | 12 | Cambiar cromos – Los cromos de amigos valen como actuales tantas horas (2.6.5) |
 | `swap_people` | [] | Cambiar cromos – Añadir persona (2.6.5) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (2.6.5) |
+| `buy_level` | 5 | Comprar los cromos que faltan – Reunir cromos hasta este nivel de insignia [1–5] (3.2.7) |
+| `buy_foil` | no | Comprar los cromos que faltan – También insignias brillantes (caras) (3.2.7) |
+| `buy_min_have` | 1 | Comprar los cromos que faltan – Solo colecciones con al menos esta cantidad de cromos distintos (0 = también las no empezadas) [0–20] (3.2.7) |
+| `buy_min_share` | 0 | Comprar los cromos que faltan – Solo colecciones completas al menos en este porcentaje [0–100] (3.2.7) |
+| `buy_min_hours` | 0 | Comprar los cromos que faltan – Solo juegos con al menos estas horas [0–100000] (3.2.7) |
+| `buy_max_sets` | 10 | Comprar los cromos que faltan – Colecciones de una vez (0 = todas) [0–500] (3.2.7) |
+| `buy_order` | `fewest` | Comprar los cromos que faltan – Qué colecciones van primero: `fewest` = menos cromos por conseguir / `cheap` = las más baratas / `played` = primero los más jugados / `name` = por nombre (3.2.7) |
+| `buy_max_card` | 0 | Comprar los cromos que faltan – Omitir colecciones con un cromo más caro que (0 = sin límite) [0–1000] (3.2.7) |
+| `buy_max_set` | 0 | Comprar los cromos que faltan – Omitir colecciones que cuesten en total más de (0 = sin límite) [0–10000] (3.2.7) |
+| `buy_budget` | 0 | Comprar los cromos que faltan – No superar este importe de una vez (0 = sin límite) [0–100000] (3.2.7) |
+| `buy_skip_drops` | no | Comprar los cromos que faltan – Omitir juegos que aún dan cromos gratis (3.2.7) |
+| `buy_skip_games` | – | Comprar los cromos que faltan – Omitir estos juegos (AppID) (3.2.7) |
+| `buy_again_days` | 1 | Comprar los cromos que faltan – No volver a proponer una colección abierta en Steam durante estos días [0–60] (3.2.7) |
+| `buy_per_page` | 15 | Comprar los cromos que faltan – Cromos distintos en una página de Steam [1–100] (3.2.7) |
+| `buy_open` | sí | Comprar los cromos que faltan – Leer lo que esté anticuado al abrir la página (3.2.7) |
+| `buy_pause` | 3 | Comprar los cromos que faltan – Pausa entre dos preguntas (segundos) [1–60] (3.2.7) |
+| `buy_hours` | 6 | Comprar los cromos que faltan – Cromos y precios se consideran actuales durante estas horas [1–720] (3.2.7) |
 | `fc_by` | `total` | Comparar con amigos – Los puestos cuentan: `total` = todas las horas / `recent` = las dos últimas semanas (3.1.2) |
 | `fc_view` | `friends` | Comparar con amigos – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (3.1.2) |
 | `fc_open` | sí | Comparar con amigos – Leer lo que esté anticuado al abrir la página (3.1.2) |

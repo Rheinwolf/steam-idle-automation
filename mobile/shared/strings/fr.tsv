@@ -743,6 +743,41 @@ pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
 play_plan	Quels jeux, combien de temps
 play_plan_sub	Quels jeux, combien d’heures et dans quel ordre
+buy_title	Acheter les cartes manquantes
+buy_hint	Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de badge choisi et ouvre la page de Steam avec les bonnes quantités. C'est vous qui appuyez sur le bouton là-bas ; le programme n'achète jamais rien.
+buy_load	Lire mes badges
+buy_prices	Calculer les prix
+buy_cart	Dans le panier chez Steam
+buy_next	Ouvrir la page suivante (%1$s sur %2$s)
+buy_col_need	À acheter
+buy_col_cost	Environ
+buy_col_owned	Vous avez
+buy_sum	Séries correspondantes : %1$s. Proposition : %2$s séries, %3$s cartes, environ %4$s.
+buy_picked	Sélection : %1$s séries, %2$s cartes, environ %3$s.
+buy_never	Pas encore lu. Le programme regarde d'abord vos badges et ne demande les prix que là où vous le voulez.
+buy_reading	Lecture des cartes et des prix : %1$s sur %2$s …
+buy_none	Aucune série ne correspond à ces réglages.
+buy_nothing	Personne ne vend les cartes manquantes de ces séries en ce moment.
+buy_confirm	Ouvrir la page de Steam avec %1$s cartes de %2$s séries pour environ %3$s ?
+buy_yes	Ouvrir chez Steam
+buy_pages	Cela ne tient pas sur une page. Il y aura %s pages, l'une après l'autre.
+buy_note	Chez Steam, vérifiez les prix puis appuyez sur le bouton. Steam place des ordres d'achat et il faut assez d'argent dans votre porte-monnaie Steam. Les cartes achetées ne peuvent être ni vendues ni échangées pendant une semaine. Les ordres d'achat encore ouverts ne sont pas comptés ici.
+buy_opened	Steam est ouvert dans le navigateur. L'achat dépend de vous.
+buy_state_new	prix inconnu
+buy_state_ready	prêt
+buy_state_short	pas en vente : %s
+buy_state_opened	ouvert le %s
+buy_gone	pas en vente
+buy_library	Chargez d'abord votre bibliothèque : sans elle, les heures de vos jeux sont inconnues.
+buy_err_login	La communauté Steam ne voit pas ta connexion. Reconnecte-toi dans l'onglet Packs gratuits.
+buy_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
+buy_err_offline	Pas de connexion à Steam.
+buy_err_refused	Steam a refusé :
+buy_err_unknown	Steam n'a pas donné de réponse exploitable.
+buy_waiting	Steam signale : trop de requêtes. Attente de %s min, puis reprise.
+buy_loading	Interrogation de Steam …
+buy_level	Niveau
+buy_foil	Carte brillante
 fc_title	Comparer avec les amis
 fc_view_friends	Amis
 fc_view_games	Jeu par jeu

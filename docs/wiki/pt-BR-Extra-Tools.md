@@ -67,6 +67,15 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **Pausar a qualquer momento:** uma barra mostra o que foi anunciado, quando vem o próximo item e quanto falta. Você pode pausar, continuar, parar ou mudar o ritmo no meio. O que já foi anunciado continua anunciado.
 - **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.
 
+## 🧩 Comprar cartas que faltam (3.2.7)
+Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido e abre a página do Steam com as quantidades certas. Quem aperta o botão lá é você; o programa nunca compra nada.
+
+- **A quantidade certa de cada carta:** uma insígnia de nível 5 pede cinco de cada. Com 5 de 10 cartas, são cinco de cada uma que falta e quatro de cada uma que você já tem. As repetidas e os níveis que sua insígnia já tem são descontados.
+- **Um set ou vários de uma vez:** escolha os sets à mão ou aceite a sugestão, por exemplo só sets começados, só jogos com certo número de horas, só alguns sets ou só até um orçamento. Sets com uma carta muito cara podem ficar de fora.
+- No Steam, confira os preços e aperte o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
+- **Onde fica:** o botão “Comprar cartas que faltam” no inventário, entre as ferramentas gratuitas e na janela *Inventário, insígnias e mercado*. “Para o carrinho no Steam” abre a página do Steam já preenchida; se não couber tudo em uma página, elas vêm uma após a outra.
+- **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.
+
 ## 💖 Lista de desejos e alarme de ofertas (0.7.5)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 

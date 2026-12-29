@@ -67,6 +67,15 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **Pausa en cualquier momento:** una barra muestra lo que ya está a la venta, cuándo sigue el próximo artículo y cuánto falta. Puedes pausar, continuar, detener o cambiar el ritmo a mitad. Lo que ya está a la venta se queda así.
 - **Android y iPhone:** mientras el PC vende, la página de inicio muestra lo mismo con pausa, detener y ritmo. El teléfono nunca inicia una venta ni la confirma.
 
+## 🧩 Comprar los cromos que faltan (3.2.7)
+Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegido y abre la página de Steam con las cantidades correctas. El botón de allí lo pulsas tú; el programa nunca compra nada.
+
+- **La cantidad justa de cada cromo:** una insignia de nivel 5 pide cinco de cada uno. Con 5 de 10 cromos necesitas cinco de cada uno que falta y cuatro de cada uno que ya tienes. Se descuentan los repetidos y los niveles que tu insignia ya tiene.
+- **Un set o muchos a la vez:** elige sets a mano o acepta la sugerencia, por ejemplo solo sets empezados, solo juegos con cierto número de horas, solo unos cuantos sets o solo hasta un presupuesto. Puedes omitir los sets con un cromo muy caro.
+- En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+- **Dónde está:** el botón «Comprar los cromos que faltan» en el inventario, entre las herramientas gratuitas y en la ventana *Inventario, insignias y mercado*. «A la cesta en Steam» abre la página de Steam ya rellenada; si no cabe todo en una página, van una tras otra.
+- **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
+
 ## 💖 Lista de deseados y alarma de ofertas (0.7.5)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

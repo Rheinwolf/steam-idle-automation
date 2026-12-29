@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.7] – 2026-12-29
+
+### Nuevo – Comprar los cromos que faltan en un solo paquete
+- Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegido y abre la página de Steam con las cantidades correctas. El botón de allí lo pulsas tú; el programa nunca compra nada.
+- **La cantidad justa de cada cromo:** una insignia de nivel 5 pide cinco de cada uno. Con 5 de 10 cromos necesitas cinco de cada uno que falta y cuatro de cada uno que ya tienes. Se descuentan los repetidos y los niveles que tu insignia ya tiene.
+- **Un set o muchos a la vez:** elige sets a mano o acepta la sugerencia, por ejemplo solo sets empezados, solo juegos con cierto número de horas, solo unos cuantos sets o solo hasta un presupuesto. Puedes omitir los sets con un cromo muy caro.
+- En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+- **Dónde está:** el botón «Comprar los cromos que faltan» en el inventario, entre las herramientas gratuitas y en la ventana *Inventario, insignias y mercado*. «A la cesta en Steam» abre la página de Steam ya rellenada; si no cabe todo en una página, van una tras otra.
+- **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
+
 ## [3.2.6] – 2026-12-29
 
 ### Nuevo – Compara tus logros con los de tus amigos de Steam

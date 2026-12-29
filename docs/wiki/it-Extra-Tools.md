@@ -67,6 +67,15 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **In pausa quando vuoi:** una barra mostra cosa è in vendita, quando arriva il prossimo oggetto e quanto manca. Puoi mettere in pausa, riprendere, fermare o cambiare ritmo a metà. Ciò che è già in vendita resta in vendita.
 - **Android e iPhone:** mentre il PC vende, la pagina iniziale mostra lo stesso con pausa, stop e ritmo. Il telefono non avvia mai una vendita e non ne conferma nessuna.
 
+## 🧩 Compra le carte mancanti (3.2.7)
+Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto e apre la pagina di Steam con le quantità giuste. Il pulsante lì lo premi tu; il programma non compra mai nulla.
+
+- **Il numero giusto di ogni carta:** una medaglia di livello 5 richiede cinque copie di ogni carta. Con 5 carte su 10 ne servono cinque di ogni mancante e quattro di ognuna che hai già. I doppioni e i livelli già raggiunti vengono sottratti.
+- **Un set o molti insieme:** scegli i set a mano o prendi il suggerimento, per esempio solo set iniziati, solo giochi con un certo numero di ore, solo un certo numero di set o solo fino a un budget. I set con una carta molto cara si possono escludere.
+- Su Steam controlla i prezzi e premi lì il pulsante. Steam crea ordini di acquisto e serve abbastanza credito nel Portafoglio di Steam. Le carte comprate non si possono vendere né scambiare per una settimana. Gli ordini di acquisto ancora aperti qui non sono contati.
+- **Dove si trova:** il pulsante «Compra le carte mancanti» nell'inventario, tra gli strumenti gratuiti e nella finestra *Inventario, medaglie e mercato*. «Nel carrello su Steam» apre la pagina di Steam già compilata; se non entra tutto in una pagina, le pagine arrivano una dopo l'altra.
+- **Anche su Android e iPhone:** «Compra le carte mancanti» nelle statistiche e nella pagina delle carte. Il PC fa i conti, il telefono apre la pagina di Steam nel suo browser, dove devi aver effettuato l'accesso.
+
 ## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

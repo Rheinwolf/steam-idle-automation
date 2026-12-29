@@ -3570,6 +3570,12 @@ from .i18n_friend_achievements import TEXTS as _FRIEND_ACH_TEXTS  # noqa: E402
 for _lang, _texts in _FRIEND_ACH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.2.7: missing trading cards as one parcel, also in its own file (all 17 languages)
+from .i18n_card_buy import TEXTS as _CARD_BUY_TEXTS  # noqa: E402
+
+for _lang, _texts in _CARD_BUY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.8.1: the release calendar of the wishlist, also in its own file (all 17 languages)
 from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 

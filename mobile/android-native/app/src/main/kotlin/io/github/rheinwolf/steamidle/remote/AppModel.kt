@@ -2,6 +2,7 @@ package io.github.rheinwolf.steamidle.remote
 
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -10,6 +11,8 @@ import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Armed
+import io.github.rheinwolf.steamidle.remote.core.BuyBasket
+import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
@@ -210,6 +213,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
+        dropBasket()
         placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); optionDrafts = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         forget(); voiceHints = emptyList()
@@ -606,6 +610,65 @@ class AppModel(
         val pc = current ?: return
         viewModelScope.launch { try { api(pc).markNews(what, *more); then() } catch (e: ApiError) { sorry(e) } }
     }
+
+    // ---- missing trading cards (v3.2.7) ----
+    /** Steam's pages the PC made; the first of them is not opened before the person said yes. */
+    var basket by mutableStateOf<BuyBasket?>(null); private set
+    /** how many of them are open already */
+    var basketAt by mutableIntStateOf(0); private set
+    var basketBusy by mutableStateOf(false); private set
+    private var basketJob: Job? = null
+    private var basketRound = 0
+    val buyOn get() = has("buy")
+    /** Everything but looking. */
+    val mayBuy get() = status?.me?.role != "read"
+
+    suspend fun buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Boolean = false) = ask { it.buy(words, offset, limit, key, opened) }
+
+    suspend fun buyDo(what: String, keys: List<String>? = null): JSONObject? {
+        val pc = current ?: return null
+        return try { api(pc).buyDo(what, keys).takeIf { openId == pc.id } } catch (e: ApiError) {
+            if (e is Refused && e.message == "nothing") message = t("buy_nothing") else if (e is Refused && e.message == "login") message = t("buy_err_login") else sorry(e)
+            null
+        }
+    }
+
+    /** The PC fills the basket with [keys], null = its suggestion. Prices that are too old are asked first. */
+    fun fillBasket(keys: List<String>?) {
+        dropBasket()
+        basketBusy = true
+        val round = basketRound
+        basketJob = viewModelScope.launch {
+            gather(keys)
+            if (basketRound == round) basketBusy = false // a newer one may be at work already
+        }
+    }
+
+    private suspend fun gather(keys: List<String>?) {
+        for (round in 1..2) {
+            val got = BuyBasket(buyDo("cart", keys) ?: return)
+            if (got.ready) { if (got.pages.isEmpty()) message = t("buy_nothing") else basket = got; return }
+            if (round == 2 || buyDo("prices", got.missing) == null) return
+            var p: BuyList?
+            do {
+                delay(if (reach == Reach.Cloudflare) 6000 else 1500)
+                p = buy(limit = 1)
+            } while (p == null || p.busy)
+            if (p.error.isNotEmpty()) { message = t("buy_err_${p.error}"); return }
+        }
+    }
+
+    fun dropBasket() { basketJob?.cancel(); basketJob = null; basketRound++; basket = null; basketAt = 0; basketBusy = false }
+
+    /** The next of Steam's pages, for [go] to open; the PC notes that it was opened, so its sets are not suggested again at once. */
+    fun openBasket(go: (String) -> Boolean) {
+        val b = basket ?: return; val page = b.pages.getOrNull(basketAt) ?: return
+        if (!demo) { if (!go(page.url)) return; message = t("buy_opened") } // the demo's sets do not exist at Steam
+        basketAt++
+        if (basketAt == b.pages.size) { basket = null; basketAt = 0 }
+        viewModelScope.launch { buyDo("opened", page.keys) }
+    }
+
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
     // ---- voice commands (v3.1.1) ----

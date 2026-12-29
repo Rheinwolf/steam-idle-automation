@@ -67,6 +67,15 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **Pause à tout moment :** une barre montre ce qui est mis en vente, quand vient l'objet suivant et le temps restant. Vous pouvez faire une pause, reprendre, arrêter ou changer le rythme en cours de route. Ce qui est déjà en vente le reste.
 - **Android et iPhone :** pendant que le PC vend, la page d'accueil montre la même chose avec pause, arrêt et rythme. Le téléphone ne lance jamais une vente et n'en confirme aucune.
 
+## 🧩 Acheter les cartes manquantes (3.2.7)
+Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de badge choisi et ouvre la page de Steam avec les bonnes quantités. C'est vous qui appuyez sur le bouton là-bas ; le programme n'achète jamais rien.
+
+- **Le bon nombre de chaque carte :** un badge de niveau 5 demande cinq exemplaires de chaque carte. Avec 5 cartes sur 10, il en faut cinq de chaque carte manquante et quatre de chaque carte que vous avez déjà. Les doubles et les niveaux déjà atteints sont déduits.
+- **Un set ou plusieurs à la fois :** choisissez les sets à la main ou prenez la suggestion, par exemple seulement les sets commencés, les jeux avec un certain nombre d'heures, un nombre limité de sets ou un budget. Les sets avec une carte très chère peuvent être écartés.
+- Chez Steam, vérifiez les prix puis appuyez sur le bouton. Steam place des ordres d'achat et il faut assez d'argent dans votre porte-monnaie Steam. Les cartes achetées ne peuvent être ni vendues ni échangées pendant une semaine. Les ordres d'achat encore ouverts ne sont pas comptés ici.
+- **Où le trouver :** le bouton « Acheter les cartes manquantes » dans l'inventaire, parmi les outils gratuits et dans la fenêtre *Inventaire, badges et marché*. « Dans le panier chez Steam » ouvre la page de Steam déjà remplie ; si tout ne tient pas sur une page, les pages se suivent.
+- **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.
+
 ## 💖 Liste de souhaits et alerte promo (0.7.5)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 
