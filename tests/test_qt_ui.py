@@ -374,7 +374,7 @@ class QtWindowTest(unittest.TestCase):
         glow.tick()
         self.assertEqual(glow.phase, before)
         engine.moving = False
-        self.assertTrue(self._wait(lambda: glow.phase != before, 2000))
+        self.assertTrue(self._wait(lambda: glow.phase != before))
         win.set_option("qt_glow", "off")
         self.assertFalse(glow.running)
         self.assertFalse(glow.isVisible())
@@ -415,14 +415,14 @@ class QtWindowTest(unittest.TestCase):
             timer.start()
             vs.wheelEvent(ev)
             self.assertGreater(bar.value(), 0)          # the first step comes at once
-            self.assertTrue(self._wait(lambda: not engine.moving, 2000), "glide never finished")
+            self.assertTrue(self._wait(lambda: not engine.moving), "glide never finished")
             took.append(timer.elapsed())
             self.assertEqual(bar.value(), 3 * row)      # default: stop on whole rows (Tk feel), 3 rows per notch
         self.assertLess(min(took), 600)
         # two quick notches in a row still end exactly on a row
         vs.wheelEvent(ev)
         vs.wheelEvent(ev)
-        self.assertTrue(self._wait(lambda: not engine.moving, 2000))
+        self.assertTrue(self._wait(lambda: not engine.moving))
         self.assertEqual(bar.value(), 9 * row)
         # pixel mode: free position again
         win.set_option("qt_scroll_snap", "pixel")
