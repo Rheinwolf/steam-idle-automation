@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -90,6 +90,7 @@ final class Demo: @unchecked Sendable {
         case "trophies": return trophies(q)
         case "pile": return pile(q)
         case "downloads": return downloads(q)
+        case "gone": return gone(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -221,7 +222,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -940,6 +941,35 @@ final class Demo: @unchecked Sendable {
         return max(0.3, 90 * left * left)
     }
 
+    // games that can no longer be bought (v3.4.7), all of them invented; days 0 = nobody knows since when
+    private struct Vanished { var i: Int, name: String, state: String, days: Int, minutes: Int, wish = false }
+    private static let vanished = [
+        Vanished(i: 6, name: "Wishful Thinking Deluxe", state: "unsold", days: 2, minutes: 0, wish: true), Vanished(i: 0, name: "Racing Licence Expired", state: "unsold", days: 5, minutes: 2400),
+        Vanished(i: 1, name: "Server Shutdown Simulator", state: "page", days: 12, minutes: 780), Vanished(i: 7, name: "Lawyers Made Peace", state: GoneAsk.back, days: 20, minutes: 0),
+        Vanished(i: 2, name: "Forbidden Garden Gnomes", state: "region", days: 40, minutes: 95), Vanished(i: 4, name: "Cancelled Pinball", state: "page", days: 0, minutes: 0),
+        Vanished(i: 3, name: "Movie Tie-In: The Game", state: "unsold", days: 0, minutes: 310), Vanished(i: 5, name: "Somebody Else's Music", state: "unsold", days: 0, minutes: 1530),
+    ]
+    private var goneAt: Date?
+
+    private func gone(_ q: (String) -> String) -> JSON {
+        let all = Self.vanished.filter { $0.state != GoneAsk.back }
+        var lists: [String: [Vanished]] = [GoneAsk.all: all, GoneAsk.news: Self.vanished.filter { $0.days > 0 }]
+        for state in GoneAsk.states { lists[state] = all.filter { $0.state == state } }
+        let show = GoneAsk.shows.contains(q("show")) ? q("show") : GoneAsk.all
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), since = goneAt.map { Date().timeIntervalSince($0) } ?? 99, asked = 214
+        var out: JSON = ["ok": true, "at": max(began - 3600, Int(goneAt?.timeIntervalSince1970 ?? 0)), "now": Int(Date().timeIntervalSince1970), "running": since < 3, "error": "", "show": show, "asked": asked, "waiting": 1]
+        out["done"] = since < 3 ? Int(Double(asked) * since / 3) : 0; out["todo"] = since < 3 ? asked : 0
+        out["counts"] = lists.mapValues(\.count) as JSON; out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { g -> JSON in
+            var j: JSON = ["appid": 900000300 + g.i, "name": g.name, "state": g.state, "minutes": g.minutes, "wish": g.wish]
+            j["since"] = g.days > 0 ? began - g.days * 86_400 : 0; j["seen"] = began - 60 * 86_400
+            return j
+        }
+        return out
+    }
+
     // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
     private struct Won { var game: Int, n: Int, percent: Double; var points: Double { 100 / percent } }
     private static let trophyNames = ["Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall"]
@@ -1290,6 +1320,8 @@ final class Demo: @unchecked Sendable {
         case "diary_look": diaryAt = Date()
         case "trophy_look": trophyAt = Date()
         case "trophy_stop": trophyAt = nil
+        case "gone_look": goneAt = Date()
+        case "gone_stop": goneAt = nil
         case "pile_look": pileAt = Date()
         case "pile_mark": try markPile(body)
         case "down_look": break

@@ -66,6 +66,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/diary?show=…&period=…&q=…&offset=…&limit=…` (3.4.1) | ✔ | what was really played, without the idling (see below) |
 | GET | `/api/v1/trophies?show=…&own=…&game=…&q=…&offset=…&limit=…&open=…` (3.4.3) | ✔ | the rarest unlocked achievements of the whole library (see below) |
 | GET | `/api/v1/pile?show=…&q=…&offset=…&limit=…` (3.4.4) | ✔ | the pile of shame: which games still wait, and how long that takes (see below) |
+| GET | `/api/v1/gone?show=…&q=…&offset=…&limit=…` (3.4.7) | ✔ | the games that can no longer be bought (see below) |
 | GET | `/api/v1/downloads?q=…&offset=…&limit=…` (3.4.6) | ✔ | what Steam loads, what waits and why, and what it has loaded (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
@@ -161,7 +162,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -305,6 +306,24 @@ While `on` is `true` and `loaded` is `false` without an `error`, ask again soon.
 `state` = `running`, `unpacking` (being installed), `held` (Steam waits because something is running), `waiting` or `paused` (by the person, in Steam); read an unknown one as `waiting`. `share` and
 `seconds` -1 = nobody knows yet. `planned`: Steam wants to load it then. `secs` and `speed` 0 = nobody watched it. While idling makes way, `playtime.paused` and `achievements.paused` in the status say
 `downloads`.
+
+### `GET /api/v1/gone` (3.4.7)
+
+Announced as `gone` in `capabilities`. Only over an encrypted line and only while `me.gone` in the status is `true` (`remote_gone` = `all`, `control`, `admin` or `off`; `all` unless the person chose
+otherwise), else `403`; the two actions follow the same rule. `show` = `all` (unless given), `unsold` (the store page is there, but nothing to buy), `page` (no store page any more), `region` (still sold in another
+country) or `news` (noticed lately, newest first). `q` searches the names. Hidden games are not in it. `open=1`: the page has just been opened, so the PC may look at Steam if its answers are old.
+
+```jsonc
+{"at": 1798700100, "now": 1798700160,                // at: when Steam was last asked about everything, 0 = never
+ "running": false, "done": 0, "todo": 0, "error": "", // nogames, net, limit or changed
+ "show": "all", "asked": 412,                        // games the shop has said something about
+ "waiting": 1,                                       // missing right now, a second look decides
+ "counts": {"all": 23, "unsold": 14, "page": 6, "region": 3, "news": 2},
+ "total": 23, "offset": 0,
+ "items": [{"appid": 241560, "name": "The Crew", "state": "unsold", "since": 1798500000, "seen": 1796000000, "minutes": 1240, "wish": false}]}
+```
+
+`since` 0 = it was gone before the first look, which was at `seen`. `wish`: on the wishlist, not in the library. In `news` the `state` can also be `back` (for sale again), and `seen`, `minutes` and `wish` are missing.
 
 ### `GET /api/v1/pile` (3.4.4)
 
@@ -949,6 +968,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `trophy_look`, `trophy_stop` (3.4.3) | – | the PC asks Steam for the unlocked achievements now, or stops after the question that is on its way; watch `running` |
 | `pile_look` (3.4.4) | – | the PC works the pile out anew; watch `running`. Already running counts as done (since 3.4.5) |
 | `pile_mark` (3.4.4) | `appid`, `state` | what the person says about a game: `done`, `full`, `dropped`, `endless`, `stalled` or `new`; `""` = the PC decides again |
+| `gone_look`, `gone_stop` (3.4.7) | – | ask Steam's shop about every game now, or stop asking; watch `running` |
 | `down_look` (3.4.6) | – | look at Steam's downloads right now |
 | `down_way` (3.4.6) | `on` | `true`: idling makes way for the downloads, for at most the time set at the PC; `false`: it goes on |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
@@ -1311,7 +1331,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

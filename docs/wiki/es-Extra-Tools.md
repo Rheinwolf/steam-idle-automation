@@ -261,6 +261,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **También en Android y iPhone:** la página «Descargas de Steam» de la biblioteca muestra lo mismo. Un móvil que puede controlar puede hacer que el idle se aparte o siga. El móvil no guarda nada de eso.
 - Se abre con el botón «Descargas de Steam» de la página «Estadísticas». Los archivos de Steam solo se leen, sus ajustes no se cambian nunca y no se pregunta nada a Steam por internet. Lo de cerca que lo siga depende de cada cuánto escribe Steam esos archivos.
 
+## 🪦 Ver cuáles de tus juegos ya no se pueden comprar (3.4.7)
+
+- **Lo que ha desaparecido de la tienda:** «Ya no se vende» muestra los juegos de tu biblioteca que Steam ya no vende, en tres grupos: Ya no se vende, Página desaparecida, No en tu país. Los conservas y puedes seguir jugando.
+- **Desde cuándo:** Steam no dice cuándo desapareció un juego. Por eso el programa mira por sí solo una vez al día y anota el día. En lo que ya faltaba antes de la primera consulta, la lista dice «antes» de ese día.
+- **Sin falsas alarmas:** un juego solo cuenta si sigue faltando en una segunda consulta 12 horas después. Si la tienda afirma que la mayoría de tus juegos han desaparecido de golpe, no se anota nada.
+- **Mensajes solo si quieres:** cuando desaparece un juego, o también cuando vuelve uno. También se puede vigilar tu lista de deseados, porque lo que desaparece de ahí ya no se puede comprar en Steam. Ambas cosas están desactivadas hasta que las actives.
+- **También en Android y iPhone:** la página «Ya no se vende» de la biblioteca muestra la misma lista. El móvil no guarda nada de eso.
+- Se abre con el botón «Ya no se vende» de la página «Estadísticas». Cuesta una pregunta a Steam por cada 200 juegos, sin clave y sin iniciar sesión. Las demos, versiones de prueba y herramientas quedan fuera salvo que quieras verlas. La lista se puede guardar como tabla CSV.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

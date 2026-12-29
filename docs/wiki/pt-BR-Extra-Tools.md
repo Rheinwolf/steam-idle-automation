@@ -261,6 +261,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **No Android e no iPhone também:** a página “Downloads do Steam” na biblioteca mostra o mesmo. Um celular que pode controlar pode fazer o idle dar lugar ou continuar. O celular não guarda nada disso.
 - Você abre com o botão “Downloads do Steam” na página “Estatísticas”. Os arquivos do Steam são só lidos, as configurações dele nunca são alteradas, e nada é perguntado ao Steam pela internet. O quão de perto ele acompanha depende de quantas vezes o Steam grava esses arquivos.
 
+## 🪦 Ver quais dos seus jogos não dá mais para comprar (3.4.7)
+
+- **O que sumiu da loja:** “Fora de venda” lista os jogos da sua biblioteca que o Steam não vende mais, em três grupos: Não é mais vendido, Página sumiu, Não no seu país. Eles continuam seus e você pode seguir jogando.
+- **Desde quando:** o Steam não diz quando um jogo sumiu. Por isso o programa olha sozinho uma vez por dia e anota o dia. Para o que já tinha sumido antes da primeira consulta, a lista diz “antes” desse dia.
+- **Sem alarme falso:** um jogo só conta se ainda faltar em uma segunda consulta 12 horas depois. Se a loja afirmar que a maioria dos seus jogos sumiu de uma vez, nada é anotado.
+- **Mensagens só se você quiser:** quando um jogo some, ou também quando um volta. A sua lista de desejos também pode ser observada, porque o que some de lá não pode mais ser comprado no Steam. As duas coisas ficam desligadas até você ligar.
+- **Também no Android e no iPhone:** a página “Fora de venda” na biblioteca mostra a mesma lista. O celular não guarda nada disso.
+- Você abre com o botão “Fora de venda” na página “Estatísticas”. Custa uma pergunta ao Steam a cada 200 jogos, sem chave e sem login. Demos, versões de teste e ferramentas ficam de fora, a menos que você queira vê-las. A lista pode ser salva como tabela CSV.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

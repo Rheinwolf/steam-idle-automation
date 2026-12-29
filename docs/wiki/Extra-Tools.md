@@ -261,6 +261,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone, too:** the page “Steam downloads” in the library shows the same. A phone that may control can let idling make way or go on. The phone saves none of it.
 - You open it with the button “Steam downloads” on the page “Statistics”. Steam's files are only read, its settings are never changed, and nothing is asked at Steam online for it. How closely it follows depends on how often Steam writes those files.
 
+## 🪦 See which of your games can no longer be bought (3.4.7)
+
+- **What has vanished from the shop:** “No longer for sale” lists the games in your library that Steam no longer sells, in three groups: No longer sold, Store page gone, Not in your country. You keep them and can go on playing.
+- **Since when:** Steam does not say when a game vanished. So the program looks by itself once a day and notes the day. For everything that was gone before the first look, the list says “before” that day.
+- **No false alarm:** a game only counts when it is still missing at a second look 12 hours later. If the shop claims that most of your games are gone at once, nothing is noted.
+- **Messages only if you like:** when a game vanishes, or also when one comes back. Your wishlist can be watched, too, because what vanishes there can no longer be bought from Steam. Both are off until you turn them on.
+- **On Android and iPhone, too:** the page “No longer for sale” in the library shows the same list. The phone saves none of it.
+- You open it with the button “No longer for sale” on the page “Statistics”. It takes one question to Steam for every 200 games, without a key or a login. Demos, test versions and tools are left out unless you want to see them. The list can be saved as a CSV table.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

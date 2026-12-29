@@ -261,6 +261,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auch auf Android und iPhone:** Die Seite „Steam-Downloads“ in der Bibliothek zeigt dasselbe. Ein Handy, das steuern darf, kann das Idlen Platz machen oder weiterlaufen lassen. Das Handy speichert nichts davon.
 - Du öffnest es mit dem Knopf „Steam-Downloads“ auf der Seite „Statistik“. Steams Dateien werden nur gelesen, seine Einstellungen nie geändert, und online wird Steam dafür nichts gefragt. Wie genau es mitkommt, hängt davon ab, wie oft Steam diese Dateien schreibt.
 
+## 🪦 Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt (3.4.7)
+
+- **Was aus dem Shop verschwunden ist:** „Nicht mehr zu kaufen“ zeigt die Spiele deiner Bibliothek, die Steam nicht mehr verkauft, in drei Gruppen: Nicht mehr im Verkauf, Shopseite weg, Nicht in deinem Land. Du behältst sie und kannst weiterspielen.
+- **Seit wann:** Steam sagt nicht, wann ein Spiel verschwunden ist. Deshalb schaut das Programm einmal am Tag von selbst nach und merkt sich den Tag. Bei allem, was schon vor dem ersten Blick weg war, steht „vor dem“ und dieser Tag.
+- **Kein Fehlalarm:** Ein Spiel zählt erst, wenn es 12 Stunden später bei einem zweiten Blick immer noch fehlt. Behauptet der Shop, dass auf einmal die meisten deiner Spiele weg sind, wird nichts vermerkt.
+- **Meldungen nur, wenn du magst:** wenn ein Spiel verschwindet, oder auch, wenn eines zurückkommt. Auch deine Wunschliste lässt sich beobachten, denn was dort verschwindet, kannst du bei Steam nicht mehr kaufen. Beides ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Nicht mehr zu kaufen“ in der Bibliothek zeigt dieselbe Liste. Das Handy speichert nichts davon.
+- Du öffnest sie mit dem Knopf „Nicht mehr zu kaufen“ auf der Seite „Statistik“. Das kostet eine Anfrage an Steam je 200 Spiele, ohne Schlüssel und ohne Anmeldung. Demos, Testversionen und Werkzeuge bleiben draußen, außer du willst sie sehen. Die Liste lässt sich als CSV-Tabelle speichern.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

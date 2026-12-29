@@ -1586,6 +1586,30 @@ dn_planned	Steam'in planı: %1$s
 dn_install	Yeni
 dn_update	Güncelleme
 dn_phone	Bilgisayarın, Steam'in indirdiği ve indirmiş olduğu şeylerin adlarını ve boyutlarını gönderir. Bu telefon hiçbirini saklamaz.
+go_title	Artık satılmıyor
+go_hint	Steam mağazasından kaybolan oyunların. Sende kalırlar ve oynamaya devam edebilirsin, ama artık başka kimse onları oradan satın alamaz. Steam bunun ne zaman olduğunu söylemez; tarih, bu programın fark ettiği gündür.
+go_look	Şimdi Steam'e sor
+go_reading	Steam'e soruluyor …
+go_progress	Steam'e soruluyor: %2$s oyundan %1$s
+go_at	Durum: %1$s.
+go_never	Steam'e henüz sorulmadı.
+go_empty	Burada henüz bir şey yok.
+go_sum	Artık satılmayan: %2$s oyundan %1$s tanesi.
+go_waiting	Şu an yok, ikinci bakış karar verecek: %1$s.
+go_since	Ne zamandan beri
+go_before	%1$s öncesi
+go_wish	istek listende
+go_show_all	Tümü
+go_show_news	Son fark edilenler
+go_state_unsold	Satıştan kalktı
+go_state_page	Mağaza sayfası yok
+go_state_region	Ülkende yok
+go_state_back	Yeniden satışta
+go_err_nogames	Kütüphane henüz yüklenmedi.
+go_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
+go_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebilir.
+go_err_changed	Steam mağazası şu anda oyunların hakkında neredeyse hiçbir şey söylemiyor ya da çoğunun yok olduğunu söylüyor. Bu büyük olasılıkla geçici bir aksaklık, bu yüzden hiçbir şey kaydedilmedi.
+go_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

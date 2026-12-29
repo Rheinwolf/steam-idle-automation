@@ -717,6 +717,20 @@
 | `pile_hour` | 9 | 쌓아 둔 게임 더미 – 요약은 …시 이후 [0–23] (3.4.4) |
 | `pile_desktop` | 켜짐 | 쌓아 둔 게임 더미 – 이 PC에 메시지 표시 (3.4.4) |
 | `pile_phone` | 켜짐 | 쌓아 둔 게임 더미 – 휴대폰에 메시지 표시 (3.4.4) |
+| `gone_on` | 켜짐 | 더 이상 판매되지 않음 – 상점을 자동으로 지켜보기. 이렇게 해야만 게임이 사라진 날을 알 수 있습니다. 게임 200개당 Steam에 한 번 묻고, 키나 로그인은 필요 없습니다. (3.4.7) |
+| `gone_tell` | `none` | 더 이상 판매되지 않음 – 알림 보내기: `none` = 안 함 / `gone` = 게임이 사라질 때 / `both` = 사라지거나 돌아올 때 (3.4.7) |
+| `gone_order` | `newest` | 더 이상 판매되지 않음 – 목록 순서: `newest` = 최근에 사라진 순 / `name` = 이름순 / `hours` = 많이 한 순 (3.4.7) |
+| `gone_wishes` | 꺼짐 | 더 이상 판매되지 않음 – 찜 목록도 지켜보기. 여기서 사라진 게임은 Steam에서 더 이상 살 수 없습니다. 목록에 하트로 표시됩니다. (3.4.7) |
+| `gone_elsewhere` | 켜짐 | 더 이상 판매되지 않음 – 다른 나라에서 아직 파는지 확인. 없어진 게임을 미국 상점(미국에서는 영국 상점)에 물어봅니다. 그곳에서 팔면 "내 나라에서는 안 팖"으로 표시됩니다. 나라는 찜 목록에 설정된 것입니다. (3.4.7) |
+| `gone_tools` | 꺼짐 | 더 이상 판매되지 않음 – 데모, 테스트 버전, 도구도 표시. 따로 판매된 적이 없는 것들입니다. 상점 페이지가 없어지면 "Playtest"나 "Demo" 같은 이름으로만 알 수 있습니다. (3.4.7) |
+| `gone_family` | 꺼짐 | 더 이상 판매되지 않음 – Steam 가족에게 빌린 게임 포함 (3.4.7) |
+| `gone_sure` | 12 | 더 이상 판매되지 않음 – … 시간 뒤 다시 확인한 후에 인정 [0–72]. Steam 상점은 가끔 상태가 좋지 않습니다. 0 = 첫 확인으로 인정합니다. (3.4.7) |
+| `gone_hours` | 24 | 더 이상 판매되지 않음 – …시간마다 확인 [6–336] (3.4.7) |
+| `gone_batch` | 200 | 더 이상 판매되지 않음 – Steam에 한 번에 묻는 게임 수 [20–200] (3.4.7) |
+| `gone_pause` | 2 | 더 이상 판매되지 않음 – 질문 사이 간격(초) [0.5–30] (3.4.7) |
+| `gone_skip` | `[]` | 더 이상 판매되지 않음 – 제외할 게임. 쉼표로 구분한 AppID. 목록과 합계 모두에서 빠집니다. (3.4.7) |
+| `gone_desktop` | 켜짐 | 더 이상 판매되지 않음 – 이 PC에 메시지 표시 (3.4.7) |
+| `gone_phone` | 켜짐 | 더 이상 판매되지 않음 – 휴대폰에 메시지 표시 (3.4.7) |
 | `dl_on` | 켜짐 | Steam 다운로드 – Steam 다운로드 지켜보기. Steam이 이 PC에 원래 기록하는 내용을 읽고, 완료된 것을 목록으로 남깁니다. Steam에 온라인으로 묻지 않습니다. (3.4.6) |
 | `dl_yield` | 꺼짐 | Steam 다운로드 – 방치가 다운로드에 자리 비켜 주기. 방치 때문에 Steam이 다운로드를 붙잡고 있을 때만 해당합니다. 플레이 시간, 도전 과제, 트레이딩 카드가 다 받을 때까지 멈췄다가 저절로 계속됩니다. Steam에서 게임 중 다운로드를 허용하면 필요 없습니다. (3.4.6) |
 | `dl_power` | `wait` | Steam 다운로드 – 다운로드와 PC 절전: `off` = 서로 상관없음 / `wait` = 다 받을 때까지 PC가 깨어 있음 (권장) / `alone` = … 다운로드만 있었어도 끝난 뒤 끌 수 있음. 끝난 뒤 무엇을 할지는 ‘PC 절전’에서 정합니다. 거기서 아무것도 고르지 않으면 PC는 깨어 있기만 합니다. 직접 일시 정지했거나 Steam이 나중으로 예약한 다운로드는 세지 않습니다. (3.4.6) |
@@ -936,6 +950,7 @@
 | `remote_diary` (3.4.1) | `all` | 플레이 일기를 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 어떤 게임을 언제 얼마나 플레이했는지와 라이브러리의 실제 시간을 받습니다. 휴대폰에서는 아무것도 바꾸거나 지울 수 없습니다. |
 | `remote_trophies` (3.4.3) | `all` | 휴대폰의 트로피 진열장: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 가장 희귀한 과제의 이름과 게임, 점수, 합계를 받습니다. 숨긴 게임은 빠집니다. |
 | `remote_pile` (3.4.4) | `all` | 쌓아 둔 게임 더미를 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 게임 이름과 상태, 직접 플레이한 시간, 클리어 시간, 마지막으로 실제 플레이한 날을 받습니다. 게임의 상태를 설정할 수도 있습니다. |
+| `remote_gone` (3.4.7) | `all` | 휴대폰에 판매 종료 게임 표시: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 이 게임들의 이름, 사라진 날짜, 내 플레이 시간을 받으며, 원하면 찜 목록의 게임도 받습니다. 숨긴 게임은 제외됩니다. |
 | `remote_downloads` (3.4.6) | `all` | Steam 다운로드를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 Steam이 받고 있거나 받은 것의 이름과 크기, 속도, 방치가 비켜 주는지를 받습니다. 폴더는 보내지 않습니다. 제어 권한이 있는 휴대폰은 방치를 비키게 하거나 계속하게 할 수 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
@@ -980,7 +995,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

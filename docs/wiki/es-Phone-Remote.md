@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Ver cuáles de tus juegos ya no se pueden comprar (3.4.7)
+
+- **También en Android y iPhone:** la página «Ya no se vende» de la biblioteca muestra la misma lista. El móvil no guarda nada de eso.
+- El móvil recibe los nombres de estos juegos, desde cuándo faltan y tus horas en ellos; si quieres, también los de tu lista de deseados. Los juegos ocultos quedan fuera.
+
 ## Las descargas de Steam de un vistazo (3.4.6)
 
 - **También en Android y iPhone:** la página «Descargas de Steam» de la biblioteca muestra lo mismo. Un móvil que puede controlar puede hacer que el idle se aparte o siga. El móvil no guarda nada de eso.

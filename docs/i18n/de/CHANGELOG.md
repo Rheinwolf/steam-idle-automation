@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.4.7] – 2026-12-30
+
+### Neu – Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt
+- **Was aus dem Shop verschwunden ist:** „Nicht mehr zu kaufen“ zeigt die Spiele deiner Bibliothek, die Steam nicht mehr verkauft, in drei Gruppen: Nicht mehr im Verkauf, Shopseite weg, Nicht in deinem Land. Du behältst sie und kannst weiterspielen.
+- **Seit wann:** Steam sagt nicht, wann ein Spiel verschwunden ist. Deshalb schaut das Programm einmal am Tag von selbst nach und merkt sich den Tag. Bei allem, was schon vor dem ersten Blick weg war, steht „vor dem“ und dieser Tag.
+- **Kein Fehlalarm:** Ein Spiel zählt erst, wenn es 12 Stunden später bei einem zweiten Blick immer noch fehlt. Behauptet der Shop, dass auf einmal die meisten deiner Spiele weg sind, wird nichts vermerkt.
+- **Meldungen nur, wenn du magst:** wenn ein Spiel verschwindet, oder auch, wenn eines zurückkommt. Auch deine Wunschliste lässt sich beobachten, denn was dort verschwindet, kannst du bei Steam nicht mehr kaufen. Beides ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Nicht mehr zu kaufen“ in der Bibliothek zeigt dieselbe Liste. Das Handy speichert nichts davon.
+- Du öffnest sie mit dem Knopf „Nicht mehr zu kaufen“ auf der Seite „Statistik“. Das kostet eine Anfrage an Steam je 200 Spiele, ohne Schlüssel und ohne Anmeldung. Demos, Testversionen und Werkzeuge bleiben draußen, außer du willst sie sehen. Die Liste lässt sich als CSV-Tabelle speichern.
+
 ## [3.4.6] – 2026-12-30
 
 ### Neu – Steams Downloads im Blick

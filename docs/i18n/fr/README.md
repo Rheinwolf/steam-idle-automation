@@ -542,6 +542,7 @@ steam-idle serve playtime
 | 3.4.4 | Venir à bout de la pile de la honte | ✅ |
 | 3.4.5 | « Vitrine à trophées » se remplit sans le mode succès, et « Pile de la honte » connaît votre vrai rythme | ✅ |
 | 3.4.6 | Les téléchargements de Steam en un coup d'œil | ✅ |
+| 3.4.7 | Voir lesquels de vos jeux ne sont plus en vente | ✅ |
 
 ## Communauté
 

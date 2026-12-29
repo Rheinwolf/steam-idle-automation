@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt (3.4.7)
+
+- **Auch auf Android und iPhone:** Die Seite „Nicht mehr zu kaufen“ in der Bibliothek zeigt dieselbe Liste. Das Handy speichert nichts davon.
+- Das Handy bekommt die Namen dieser Spiele, seit wann sie weg sind und deine Stunden darin, auf Wunsch auch die von deiner Wunschliste. Ausgeblendete Spiele bleiben draußen.
+
 ## Steams Downloads im Blick (3.4.6)
 
 - **Auch auf Android und iPhone:** Die Seite „Steam-Downloads“ in der Bibliothek zeigt dasselbe. Ein Handy, das steuern darf, kann das Idlen Platz machen oder weiterlaufen lassen. Das Handy speichert nichts davon.

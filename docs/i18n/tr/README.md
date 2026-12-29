@@ -542,6 +542,7 @@ steam-idle serve playtime
 | 3.4.4 | Utanç yığınını eritmek | ✅ |
 | 3.4.5 | “Kupa dolabı” başarım modu olmadan doluyor, “Utanç yığını” gerçek temponuzu biliyor | ✅ |
 | 3.4.6 | Steam'in indirmeleri bir bakışta | ✅ |
+| 3.4.7 | Hangi oyunlarının artık satın alınamadığını gör | ✅ |
 
 ## Topluluk
 

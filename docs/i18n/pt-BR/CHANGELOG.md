@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.7] – 2026-12-30
+
+### Novo – Ver quais dos seus jogos não dá mais para comprar
+- **O que sumiu da loja:** “Fora de venda” lista os jogos da sua biblioteca que o Steam não vende mais, em três grupos: Não é mais vendido, Página sumiu, Não no seu país. Eles continuam seus e você pode seguir jogando.
+- **Desde quando:** o Steam não diz quando um jogo sumiu. Por isso o programa olha sozinho uma vez por dia e anota o dia. Para o que já tinha sumido antes da primeira consulta, a lista diz “antes” desse dia.
+- **Sem alarme falso:** um jogo só conta se ainda faltar em uma segunda consulta 12 horas depois. Se a loja afirmar que a maioria dos seus jogos sumiu de uma vez, nada é anotado.
+- **Mensagens só se você quiser:** quando um jogo some, ou também quando um volta. A sua lista de desejos também pode ser observada, porque o que some de lá não pode mais ser comprado no Steam. As duas coisas ficam desligadas até você ligar.
+- **Também no Android e no iPhone:** a página “Fora de venda” na biblioteca mostra a mesma lista. O celular não guarda nada disso.
+- Você abre com o botão “Fora de venda” na página “Estatísticas”. Custa uma pergunta ao Steam a cada 200 jogos, sem chave e sem login. Demos, versões de teste e ferramentas ficam de fora, a menos que você queira vê-las. A lista pode ser salva como tabela CSV.
+
 ## [3.4.6] – 2026-12-30
 
 ### Novo – Os downloads do Steam num relance

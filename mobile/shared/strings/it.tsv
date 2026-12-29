@@ -1586,6 +1586,30 @@ dn_planned	Pianificato da Steam per %1$s
 dn_install	Nuovo
 dn_update	Aggiornamento
 dn_phone	Il tuo PC invia nomi e dimensioni di ciò che Steam scarica e ha scaricato. Questo telefono non salva nulla.
+go_title	Non più in vendita
+go_hint	Giochi tuoi spariti dal negozio di Steam. Li tieni e puoi continuare a giocare, ma nessun altro può più comprarli lì. Steam non dice quando è successo, quindi la data è il giorno in cui questo programma se n'è accorto.
+go_look	Chiedi ora a Steam
+go_reading	Richiesta a Steam in corso …
+go_progress	Richiesta a Steam: %1$s giochi su %2$s
+go_at	Dati del %1$s.
+go_never	Steam non è ancora stato interrogato.
+go_empty	Qui non c'è ancora nulla.
+go_sum	Non più in vendita: %1$s giochi su %2$s.
+go_waiting	Mancano ora, decide un secondo controllo: %1$s.
+go_since	Dal
+go_before	prima del %1$s
+go_wish	nella tua lista dei desideri
+go_show_all	Tutti
+go_show_news	Notati di recente
+go_state_unsold	Non più venduto
+go_state_page	Pagina sparita
+go_state_region	Non nel tuo Paese
+go_state_back	Di nuovo in vendita
+go_err_nogames	La libreria non è ancora caricata.
+go_err_net	Steam non ha risposto. Il programma riproverà più tardi.
+go_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra 15 minuti.
+go_err_changed	Il negozio di Steam ora non dice quasi nulla dei tuoi giochi, oppure che quasi tutti sono spariti. Molto probabilmente è un singhiozzo, quindi non è stato annotato nulla.
+go_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

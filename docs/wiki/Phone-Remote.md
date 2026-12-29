@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## See which of your games can no longer be bought (3.4.7)
+
+- **On Android and iPhone, too:** the page “No longer for sale” in the library shows the same list. The phone saves none of it.
+- The phone gets the names of these games, since when they are gone and your hours in them, on request also those of your wishlist. Hidden games stay out.
+
 ## Steam's downloads at a glance (3.4.6)
 
 - **On Android and iPhone, too:** the page “Steam downloads” in the library shows the same. A phone that may control can let idling make way or go on. The phone saves none of it.

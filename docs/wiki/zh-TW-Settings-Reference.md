@@ -717,6 +717,20 @@
 | `pile_hour` | 9 | 積灰遊戲堆 – 總結不早於 … 點 [0–23] (3.4.4) |
 | `pile_desktop` | 開 | 積灰遊戲堆 – 在這台電腦上顯示訊息 (3.4.4) |
 | `pile_phone` | 開 | 積灰遊戲堆 – 在手機上顯示訊息 (3.4.4) |
+| `gone_on` | 開 | 已停售 – 自動留意商店. 只有這樣才能知道遊戲消失的日期。每 200 個遊戲向 Steam 詢問一次，無需金鑰或登入。 (3.4.7) |
+| `gone_tell` | `none` | 已停售 – 傳送訊息: `none` = 從不 / `gone` = 遊戲消失時 / `both` = 遊戲消失或回歸時 (3.4.7) |
+| `gone_order` | `newest` | 已停售 – 清單順序: `newest` = 最近消失的在前 / `name` = 依名稱 / `hours` = 遊玩最多的在前 (3.4.7) |
+| `gone_wishes` | 關 | 已停售 – 也留意我的願望清單. 從那裡消失的遊戲，你在 Steam 上就再也買不到了。清單中會用愛心標記。 (3.4.7) |
+| `gone_elsewhere` | 開 | 已停售 – 檢查其他國家是否仍在販售. 向美國商店（在美國則向英國商店）查詢缺少的遊戲。那裡仍在販售的會標為"你所在國家不售"。國家以願望清單的設定為準。 (3.4.7) |
+| `gone_tools` | 關 | 已停售 – 也顯示試玩版、測試版和工具. 它們從未單獨販售。商店頁面消失後，只能從名稱判斷，例如"Playtest"或"Demo"。 (3.4.7) |
+| `gone_family` | 關 | 已停售 – 計入從 Steam 家庭借來的遊戲 (3.4.7) |
+| `gone_sure` | 12 | 已停售 – … 小時後再次確認才算數 [0–72]. Steam 商店偶爾會出狀況。0 = 第一次查看就算數。 (3.4.7) |
+| `gone_hours` | 24 | 已停售 – 每隔 … 小時查看 [6–336] (3.4.7) |
+| `gone_batch` | 200 | 已停售 – 每次向 Steam 查詢的遊戲數 [20–200] (3.4.7) |
+| `gone_pause` | 2 | 已停售 – 兩次查詢的間隔（秒） [0.5–30] (3.4.7) |
+| `gone_skip` | `[]` | 已停售 – 排除這些遊戲. AppID，以逗號分隔。不計入清單，也不計入總數。 (3.4.7) |
+| `gone_desktop` | 開 | 已停售 – 在這台電腦上顯示訊息 (3.4.7) |
+| `gone_phone` | 開 | 已停售 – 在手機上顯示訊息 (3.4.7) |
 | `dl_on` | 開 | Steam 下載 – 關注 Steam 的下載. 讀取 Steam 本來就寫在這台電腦上的內容，並保存一份已完成的清單。不會為此連線詢問 Steam。 (3.4.6) |
 | `dl_yield` | 關 | Steam 下載 – 掛機為下載讓路. 僅當 Steam 因掛機而擱置下載時。遊戲時數、成就和交換卡片會暫停，直到全部下載完，然後自動繼續。如果你在 Steam 中允許遊戲時下載，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下載 – 下載與電腦睡眠: `off` = 互不相關 / `wait` = 電腦保持喚醒，直到全部下載完（建議） / `alone` = ……僅有下載時，之後也可以關機. 結束後怎麼做由你在「電腦睡眠」中決定；那裡沒有選擇時，電腦只是保持喚醒。你暫停的或 Steam 計劃稍後進行的下載不算在內。 (3.4.6) |
@@ -936,6 +950,7 @@
 | `remote_diary` (3.4.1) | `all` | 誰能看到遊戲日記: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你何時玩了哪款遊戲、玩了多久，以及遊戲庫的真實時數。無法從手機變更或刪除任何內容。 |
 | `remote_trophies` (3.4.3) | `all` | 手機上的獎盃櫃: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你最稀有成就的名稱及其遊戲、分數和總數。隱藏的遊戲不會包含在內。 |
 | `remote_pile` (3.4.4) | `all` | 誰能看到積灰遊戲堆: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你的遊戲名稱及其狀態、你自己的時數、破關時數和你上次真正遊玩的時間。它也可以設定遊戲的狀態。 |
+| `remote_gone` (3.4.7) | `all` | 在手機上顯示停售遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到這些遊戲的名稱、消失時間和你的遊玩時數，也可選擇包含願望清單中的遊戲。隱藏的遊戲不會傳送。 |
 | `remote_downloads` (3.4.6) | `all` | 誰可以查看 Steam 的下載: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到 Steam 正在下載和已下載內容的名稱與大小、速度，以及掛機是否在讓路。不含資料夾。有控制權限的手機可以讓掛機讓路或繼續。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
@@ -980,7 +995,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

@@ -1586,6 +1586,30 @@ dn_planned	Steam の予定：%1$s
 dn_install	新規
 dn_update	アップデート
 dn_phone	PC から届くのは、Steam がダウンロード中のものとダウンロード済みのものの名前とサイズです。このスマホには保存されません。
+go_title	もう買えないゲーム
+go_hint	Steam ストアから消えた、あなたの手持ちのゲームです。手元には残り、これからも遊べますが、ほかの人はもうそこでは買えません。いつ消えたかを Steam は教えないため、日付はこのプログラムが気づいた日です。
+go_look	今すぐ Steam に問い合わせる
+go_reading	Steam に問い合わせ中 …
+go_progress	Steam に問い合わせ中：%2$s 本中 %1$s 本
+go_at	%1$s 時点。
+go_never	Steam にはまだ問い合わせていません。
+go_empty	まだ何もありません。
+go_sum	もう買えないゲーム: %2$s 本中 %1$s 本。
+go_waiting	現在見つからず、再確認待ち: %1$s 本。
+go_since	いつから
+go_before	%1$s より前
+go_wish	ウィッシュリスト
+go_show_all	すべて
+go_show_news	最近の動き
+go_state_unsold	販売終了
+go_state_page	ストアページなし
+go_state_region	お住まいの国では販売なし
+go_state_back	販売再開
+go_err_nogames	ライブラリがまだ読み込まれていません。
+go_err_net	Steam から応答がありません。あとで再試行します。
+go_err_limit	Steam への問い合わせが多すぎました。15 分後に続けられます。
+go_err_changed	Steam ストアが今、ゲームの情報をほとんど返さないか、大半が消えたと答えています。一時的な不具合の可能性が高いため、何も記録していません。
+go_phone	PC が Steam に問い合わせて一覧を送ります。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

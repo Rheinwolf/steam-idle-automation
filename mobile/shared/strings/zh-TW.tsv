@@ -1586,6 +1586,30 @@ dn_planned	Steam 計劃於 %1$s
 dn_install	新安裝
 dn_update	更新
 dn_phone	電腦會傳來 Steam 正在下載和已經下載的內容的名稱與大小。這支手機不會儲存。
+go_title	已停售
+go_hint	你擁有但已從 Steam 商店消失的遊戲。它們仍歸你所有，可以繼續玩，但別人再也無法在那裡購買。Steam 不會說明消失的時間，所以日期是本程式發現的那一天。
+go_look	立即查詢 Steam
+go_reading	正在查詢 Steam …
+go_progress	正在查詢 Steam：%1$s / %2$s 款遊戲
+go_at	資料時間：%1$s。
+go_never	尚未查詢 Steam。
+go_empty	這裡還沒有內容。
+go_sum	已停售：%2$s 個遊戲中的 %1$s 個。
+go_waiting	暫時缺少，等待再次確認：%1$s。
+go_since	自
+go_before	%1$s 之前
+go_wish	在你的願望清單中
+go_show_all	全部
+go_show_news	最近發現
+go_state_unsold	不再販售
+go_state_page	商店頁面消失
+go_state_region	你所在國家不售
+go_state_back	重新販售
+go_err_nogames	遊戲庫尚未載入。
+go_err_net	Steam 沒有回應。程式稍後會重試。
+go_err_limit	Steam 暫時收到太多查詢。15 分鐘後可以繼續。
+go_err_changed	Steam 商店目前幾乎不提供你的遊戲資訊，或顯示大多數都已消失。這很可能是暫時故障，因此沒有記錄任何內容。
+go_phone	電腦向 Steam 查詢並傳來清單。這支手機不會儲存。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

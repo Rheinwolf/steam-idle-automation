@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.7] – 2026-12-30
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_gone.py`, `tests/test_qt_gone.py`)
+
 ## [3.4.6] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

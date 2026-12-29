@@ -546,6 +546,7 @@ steam-idle serve playtime
 | 3.4.4 | Den Stapel der Schande abarbeiten | ✅ |
 | 3.4.5 | „Trophäenschrank“ füllt sich ohne Achievements-Modus, und „Stapel der Schande“ kennt dein echtes Tempo | ✅ |
 | 3.4.6 | Steams Downloads im Blick | ✅ |
+| 3.4.7 | Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt | ✅ |
 
 ## Community
 

@@ -1586,6 +1586,30 @@ dn_planned	Planned by Steam for %1$s
 dn_install	New
 dn_update	Update
 dn_phone	Your PC sends the names and sizes of what Steam loads and has loaded. This phone saves none of it.
+go_title	No longer for sale
+go_hint	Games of yours that have vanished from Steam's shop. You keep them and can go on playing, but nobody else can buy them there any longer. Steam does not say when that happened, so the date is the day on which this program noticed.
+go_look	Ask Steam now
+go_reading	Steam is being asked …
+go_progress	Steam is being asked: %1$s of %2$s games
+go_at	As of %1$s.
+go_never	Steam has not been asked yet.
+go_empty	Nothing in here yet.
+go_sum	No longer for sale: %1$s of %2$s games.
+go_waiting	Missing right now, a second look decides: %1$s.
+go_since	Since
+go_before	before %1$s
+go_wish	on your wishlist
+go_show_all	All
+go_show_news	Noticed lately
+go_state_unsold	No longer sold
+go_state_page	Store page gone
+go_state_region	Not in your country
+go_state_back	For sale again
+go_err_nogames	The library has not been loaded yet.
+go_err_net	Steam did not answer. The program tries again later.
+go_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
+go_err_changed	Steam's shop says next to nothing about your games right now, or that most of them are gone. That is very likely a hiccup, so nothing was noted.
+go_phone	Your PC asks Steam and sends the list. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

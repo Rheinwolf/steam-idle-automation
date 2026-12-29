@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -144,6 +144,7 @@ class FakeBridge:
         self.trophies = self._trophies()
         self.pile = self._pile()
         self.downloads = self._downloads()
+        self.gone = self._gone()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -601,6 +602,21 @@ class FakeBridge:
                                                       "times": times, "own": {}, "beat_error": "", "loaded": True, "failed": False}
         return desk
 
+    def _gone(self) -> gone_desk.GoneDesk:
+        """v3.4.7: an invented shop that has lost a few of these games; the rules are those of the program."""
+        now, s = time.time(), Settings(language="en", steam_id=ME, wishlist_country="DE", gone_pause=0.5, gone_sure=0)
+        lost = {GAMES[4][0]: gone_games.UNSOLD, GAMES[9][0]: gone_games.PAGE, GAMES[12][0]: gone_games.REGION}
+        shop = {appid: gone_games.Offer(lost.get(appid, gone_games.SOLD), 0) for appid, _name in GAMES}
+        book = gone_games.Book(now - 30 * 86_400, "DE")
+        book.learn({**shop, GAMES[4][0]: gone_games.Offer(gone_games.SOLD, 0)}, now - 30 * 86_400, 0)
+        book.learn(shop, now - 5 * 86_400, 0)
+        gone_games.save(Path(self.folder.name) / gone_games.FILE, {ME: book})
+        return gone_desk.GoneDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None,
+                                  owner=lambda _s: ME, fetch=lambda appids, country: {a: shop[a] for a in appids if country == "DE"})
+
+    def remote_gone(self, ask: dict) -> dict:
+        return remote_gone.answer(self.gone, ask)
+
     def remote_pile(self, ask: dict) -> dict:
         return remote_pile.answer(self.pile, ask)
 
@@ -660,6 +676,8 @@ class FakeBridge:
             return self.trophies.action(action)
         if action.startswith("diary_"):
             return self.diary.action(action)
+        if action.startswith("gone_"):
+            return self.gone.action(action)
         if action.startswith("pile_"):
             return self.pile.action(action, body)
         if action.startswith("down_"):

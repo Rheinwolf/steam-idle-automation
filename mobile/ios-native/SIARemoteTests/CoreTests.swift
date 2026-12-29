@@ -1537,6 +1537,31 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try page("GOAT").items.map(\.name), ["Goat Accountant"]); _ = try own.answer("POST", "action", ["action": "down_look"])
     }
 
+    // v3.4.7: games that can no longer be bought; a day nobody knows stays unknown
+    func testWhatIsNoLongerForSale() {
+        XCTAssertEqual(GoneAsk(show: GoneAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")
+        let items: [JSON] = [["appid": 7, "name": "X", "state": "page", "since": 0, "seen": 5, "minutes": 90, "wish": true], ["appid": 7, "name": "X", "state": "back", "since": 9], ["appid": 8, "state": "evaporated"]]
+        let p = GonePage(["at": 5, "running": true, "done": 3, "todo": 9, "error": "changed", "asked": 80, "waiting": 2, "counts": ["all": 3, "unsold": 1, "page": 1, "region": 1, "news": 4] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running); XCTAssertEqual(p.error, "changed"); XCTAssertEqual([p.done, p.todo, p.asked, p.waiting], [3, 9, 80, 2]); XCTAssertEqual(GoneAsk.shows.map { p.counts[$0] }, [3, 1, 1, 1, 4])
+        XCTAssertEqual(p.items.map(\.state), ["page", "back", "unsold"]); XCTAssertTrue(p.items[0].wish); XCTAssertEqual(p.items[0].since, 0); XCTAssertEqual(Set(p.items.map(\.id)).count, 3)
+        XCTAssertEqual(GonePage([:]).error, ""); XCTAssertEqual(GonePage(["error": "new one"]).error, "net"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).gone)
+        XCTAssertEqual(Route(url: Route.gone.url), .gone)
+    }
+
+    func testWhatIsNoLongerForSaleInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: GoneAsk = GoneAsk()) throws -> GonePage { GonePage(try own.answer("GET", "gone?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in GoneAsk.shows {
+            let p = try page(GoneAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(p.items.count, p.total)
+        }
+        let all = try page(), news = try page(GoneAsk(show: GoneAsk.news)).items
+        XCTAssertEqual(all.total, GoneAsk.states.reduce(0) { $0 + (all.counts[$1] ?? 0) }); XCTAssertTrue(all.items.contains { $0.since == 0 && $0.seen > 0 } && all.items.contains(where: \.wish)); XCTAssertFalse(all.items.contains { $0.state == GoneAsk.back })
+        XCTAssertTrue(news.contains { $0.state == GoneAsk.back } && news.allSatisfy { $0.since > 0 }); XCTAssertEqual(try page(GoneAsk(words: "PINBALL")).items.map(\.name), ["Cancelled Pinball"])
+        _ = try own.answer("POST", "action", ["action": "gone_look"]); XCTAssertTrue(try page().running)
+        _ = try own.answer("POST", "action", ["action": "gone_stop"]); XCTAssertFalse(try page().running)
+    }
+
     // v3.4.4: the pile of shame; what the PC does not know is not zero, and a state from a newer PC still waits
     func testThePileOfShame() {
         XCTAssertEqual(PileAsk(show: PileAsk.stalled, words: " a b ").query(offset: 50, limit: 9), "show=stalled&q=a%20b&offset=50&limit=9")

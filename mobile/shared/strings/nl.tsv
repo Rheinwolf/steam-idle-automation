@@ -1586,6 +1586,30 @@ dn_planned	Door Steam gepland voor %1$s
 dn_install	Nieuw
 dn_update	Update
 dn_phone	Je pc stuurt de namen en groottes van wat Steam downloadt en heeft gedownload. Deze telefoon slaat er niets van op.
+go_title	Niet meer te koop
+go_hint	Games van jou die uit de winkel van Steam zijn verdwenen. Je houdt ze en kunt blijven spelen, maar niemand anders kan ze daar nog kopen. Steam zegt niet wanneer dat was, dus de datum is de dag waarop dit programma het merkte.
+go_look	Nu aan Steam vragen
+go_reading	Steam wordt gevraagd …
+go_progress	Steam wordt gevraagd: %1$s van %2$s games
+go_at	Stand van %1$s.
+go_never	Steam is nog niet gevraagd.
+go_empty	Hier staat nog niets.
+go_sum	Niet meer te koop: %1$s van %2$s games.
+go_waiting	Ontbreken nu, een tweede blik beslist: %1$s.
+go_since	Sinds
+go_before	vóór %1$s
+go_wish	op je verlanglijst
+go_show_all	Alle
+go_show_news	Onlangs gemerkt
+go_state_unsold	Niet meer verkocht
+go_state_page	Winkelpagina weg
+go_state_region	Niet in jouw land
+go_state_back	Weer te koop
+go_err_nogames	De bibliotheek is nog niet geladen.
+go_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw.
+go_err_limit	Steam heeft even genoeg vragen gehad. Over 15 minuten kan het verder.
+go_err_changed	De winkel van Steam zegt nu bijna niets over je games, of dat de meeste weg zijn. Dat is vrijwel zeker een hapering, dus er is niets genoteerd.
+go_phone	Je pc vraagt het aan Steam en stuurt de lijst. Deze telefoon slaat er niets van op.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -39,6 +39,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `play_diary.json` (3.4.1) | À quels jeux tu as joué toi-même, de quand à quand. Cela reste sur ce PC ; les téléphones associés peuvent le consulter, sauf si tu le désactives. |
 | `trophies.json` (3.4.3) | Vos succès débloqués avec leur nom et leur rareté, une liste par compte Steam. Elle reste sur ce PC ; les téléphones associés peuvent la voir tant que vous ne le désactivez pas. |
 | `shame_pile.json` (3.4.4) | Les états que vous avez fixés et la hauteur de la pile chaque jour, par compte Steam. Le fichier reste sur ce PC ; les téléphones associés peuvent voir la pile sauf si vous le désactivez. |
+| `gone_games.json` (3.4.7) | Ce que le magasin de Steam a dit en dernier de chacun de vos jeux, depuis quand un jeu a disparu et les derniers changements, par compte Steam. Le fichier reste sur ce PC ; les téléphones associés peuvent voir la liste sauf si vous le désactivez. |
 | `downloads.json` (3.4.6) | Les jeux que Steam a téléchargés, avec taille, durée et vitesse, pendant un an sauf autre choix de votre part. Le fichier reste sur ce PC ; les téléphones associés peuvent le consulter sauf si vous le désactivez. |
 | `friend_status.json` (3.2.9) | Votre statut Steam d'avant la session, pour chaque compte Steam, afin qu'il revienne même après un plantage. Il reste sur ce PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Vos badges, leurs cartes et le prix des cartes manquantes sur le marché. |
