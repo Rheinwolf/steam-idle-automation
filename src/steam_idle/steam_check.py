@@ -21,7 +21,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library,
+from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library, players_now,
                license_cleanup as lc, market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
 from .card_swap import FriendClient, FriendsClosed
 
@@ -267,6 +267,10 @@ def _dlcs(a: Access, ear: Ear) -> Result:
     return _each(ear, lambda appid: len(free_dlc.fetch_lists([appid], COUNTRY, opener=ear.on(a.opener)).get(appid, ())), DLC_SAMPLES)
 
 
+def _players(a: Access, ear: Ear) -> Result:
+    return _each(ear, lambda appid: players_now.fetch(appid, ear.on(a.opener)) or 0)
+
+
 def _servers(a: Access, ear: Ear) -> Result:
     return _count(len(steam_stream.find_servers(ear.on(a.opener))))
 
@@ -466,6 +470,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("sets", PUBLIC, API, ("achs_title", "dlcs_title"), _sets),
     Probe("news", PUBLIC, API, ("gn_title",), _news),
     Probe("dlcs", PUBLIC, API, ("addon_title", "fd_title"), _dlcs),
+    Probe("players", PUBLIC, API, ("players_title",), _players),
     Probe("servers", PUBLIC, API, ("sc_u_catalog",), _servers),
     Probe("market", PUBLIC, COMMUNITY, ("mw_title", "mh_title", "buy_title"), _market),
     Probe("library", WITH_KEY, API, ("sc_u_library", "fc_title"), _library),

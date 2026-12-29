@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.9 | Voir quels DLC manquent à tes jeux et combien ils coûtent | ✅ |
 | 3.5.0 | Voir, modifier et récupérer les options de lancement de tous vos jeux | ✅ |
 | 3.5.1 | Les options de lancement restent intactes, les mots de passe cachés, et aucun DLC ne manque | ✅ |
+| 3.5.2 | Combien de personnes jouent à tes jeux en ce moment | ✅ |
 
 ## Communauté
 

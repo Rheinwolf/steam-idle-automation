@@ -1654,6 +1654,35 @@ ln_err_nofile	Le fichier de Steam avec les options de lancement est absent ou il
 ln_err_changed	Le fichier de Steam ne ressemble pas à ce qui est attendu. Il n'a pas été touché.
 ln_err_write	Le fichier de Steam n'a pas pu être écrit. Il est inchangé, la modification attend toujours.
 ln_err_running	Steam est encore ouvert. Ferme-le d'abord, sinon il écraserait la modification.
+pn_title	Nombre de joueurs
+pn_hint	Combien de personnes dans le monde jouent à tes jeux en ce moment. Steam ne donne que le nombre actuel. La valeur habituelle et le maximum viennent des notes de ce programme et s'améliorent donc chaque jour.
+pn_look	Demander à Steam maintenant
+pn_reading	Steam est interrogé …
+pn_progress	Steam est interrogé : %1$s jeux sur %2$s
+pn_at	État au %1$s.
+pn_never	Steam n'a pas encore été interrogé.
+pn_empty	Rien ici pour l'instant.
+pn_sum	Joueurs en ce moment : %1$s dans %2$s de tes jeux.
+pn_sum_empty	Jeux sans âme qui vive : %1$s.
+pn_sum_alone	Jeux dont ton PC est toute la communauté : %1$s.
+pn_waiting	Loin de l'habitude, un second regard décidera : %1$s.
+pn_usual	Habituel
+pn_peak	Maximum vu
+pn_show_all	Tous
+pn_show_news	Remarqués récemment
+pn_state_crowd	Foule
+pn_state_alive	Vivant
+pn_state_tiny	Presque personne
+pn_state_alone	Toi seulement
+pn_state_empty	Personne
+pn_state_unknown	Steam ne le compte pas
+pn_state_wake	Se réveille
+pn_state_fall	S'endort
+pn_err_nogames	La bibliothèque n'est pas encore chargée.
+pn_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
+pn_err_limit	Steam a reçu assez de demandes pour l'instant. Reprise possible dans 15 minutes.
+pn_err_changed	Steam a répondu d'une façon que ce programme ne comprend pas. Il réessaiera plus tard.
+pn_phone	Ton PC interroge Steam et envoie la liste. Ce téléphone n'enregistre rien.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

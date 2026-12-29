@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.2] – 2026-12-30
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +38 (`tests/test_players.py`, `tests/test_qt_players.py`)
+
 ## [3.5.1] – 2026-12-30
 
 ### Düzeltildi – Başlatma seçenekleri bozulmuyor, parolalar gizli kalıyor ve hiçbir DLC eksik değil

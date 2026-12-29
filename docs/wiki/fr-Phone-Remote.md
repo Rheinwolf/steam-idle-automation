@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Combien de personnes jouent à tes jeux en ce moment (3.5.2)
+
+- **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo. Les jeux masqués n'y figurent pas.
+- Le téléphone reçoit les noms de tes jeux, le nombre de joueurs et tes heures. Les jeux masqués restent en dehors.
+
 ## Voir, modifier et récupérer les options de lancement de tous vos jeux (3.5.0)
 
 - **Sur Android et iPhone, en lecture seule :** une option de lancement peut démarrer n'importe quel programme, donc aucun téléphone ne peut en modifier. Le PC noircit les mots de passe et les clés avant l'envoi.

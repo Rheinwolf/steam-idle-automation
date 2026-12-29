@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
+import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -738,6 +740,18 @@ class CoreTest {
         assertEquals(listOf(null, "", "-b"), p.items.map { it.planned }); assertEquals(listOf("twice"), p.items[0].hints); assertEquals("", p.items[2].text); assertTrue(p.items[1].hints.isEmpty())
         val none = LaunchPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.auto && none.items.isEmpty() && none.error.isEmpty()); assertEquals("nofile", LaunchPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).launch)
+    }
+
+    /** v3.5.2: how many people are playing. Nobody, not counted and not known yet are three different things. */
+    @Test fun howManyArePlaying() {
+        assertEquals(mapOf("show" to "news", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), PlayersAsk(PlayersAsk.NEWS, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), PlayersAsk().query(0, 50).keys)
+        val p = PlayersPage(JSONObject("""{"at":5,"running":true,"done":3,"todo":9,"error":"changed","players":3000000000,"waiting":2,"counts":{"all":3,"crowd":1,"empty":1,"unknown":1,"wake":1,"news":4},"total":4,
+            "items":[{"appid":7,"name":"X","state":"crowd","mood":"wake","n":300,"usual":100,"peak":900,"peak_at":4,"at":5,"minutes":90},{"appid":8,"state":"empty","n":0,"usual":0},{"appid":9,"state":"dancing","mood":"odd"},{"appid":7,"state":"wake","n":300,"usual":100,"at":3}]}"""))
+        assertTrue(p.running); assertEquals("changed", p.error); assertEquals(3_000_000_000L, p.players); assertEquals(listOf(3, 9, 2), listOf(p.done, p.todo, p.waiting)); assertEquals(listOf(3, 1, 0, 0, 0, 1, 1, 1, 0, 4), PlayersAsk.SHOWS.map(p::count))
+        assertEquals(listOf("crowd", "empty", "unknown", "wake"), p.items.map { it.state }); assertEquals(listOf(200, null, null, 200), p.items.map { it.change }); assertEquals(listOf(300, 0, -1, 300), p.items.map { it.n }); assertEquals("", p.items[2].mood); assertEquals(4, p.items.map { it.id }.distinct().size)
+        assertEquals(-86, PlayersPage(JSONObject("""{"items":[{"n":87,"usual":640}]}""")).items[0].change)
+        val none = PlayersPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("net", PlayersPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).players)
     }
 
     /** v3.4.7: games that can no longer be bought. A day nobody knows stays unknown. */

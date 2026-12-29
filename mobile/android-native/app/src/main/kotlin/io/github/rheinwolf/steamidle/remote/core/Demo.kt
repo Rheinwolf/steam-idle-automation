@@ -115,6 +115,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "gone" -> gone(query)
             "addons" -> addons(query)
             "launch" -> launch(query)
+            "players" -> players(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -130,9 +131,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -166,7 +167,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -574,6 +575,33 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         )
     }
 
+    // how many people are playing the invented games (v3.5.2); n -1 = Steam does not count it
+    private class Crowd(val i: Int, val n: Int, val usual: Int, val peak: Int, val mood: String = "") {
+        val state get() = when { n < 0 -> PlayersAsk.UNKNOWN; n == 0 -> "empty"; n == 1 -> "alone"; n < 20 -> "tiny"; n < 10_000 -> "alive"; else -> "crowd" }
+    }
+    private val crowds = listOf(
+        Crowd(0, 48211, 12900, 51870, "wake"), Crowd(1, 3412, 3520, 9120), Crowd(6, 2048, 1990, 4310), Crowd(7, 1306, 1240, 1822),
+        Crowd(3, 212, 198, 3390), Crowd(2, 87, 640, 2105, "fall"), Crowd(9, 14, 11, 63), Crowd(5, 6, 7, 41),
+        Crowd(4, 1, 1, 9), Crowd(8, 0, 0, 3), Crowd(11, 0, 2, 12), Crowd(10, -1, -1, 0),
+    )
+    private var playersAt = 0L
+
+    private fun players(ask: Map<String, String>): JSONObject {
+        val news = crowds.filter { it.mood.isNotEmpty() }
+        val lists = mapOf(PlayersAsk.ALL to crowds, PlayersAsk.NEWS to news) + PlayersAsk.STATES.associateWith { state -> crowds.filter { it.state == state } } + PlayersAsk.MOODS.associateWith { mood -> crowds.filter { it.mood == mood } }
+        val show = ask["show"]?.takeIf { it in lists } ?: PlayersAsk.ALL; val shown = lists.getValue(show).filter { rows[it.i].name.contains(ask["q"].orEmpty(), true) }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0); val since = clock() - playersAt; val at = maxOf(began - 3600, playersAt / 1000)
+        return j(
+            "ok" to true, "at" to at, "now" to now, "running" to (since < 3000), "done" to if (since < 3000) crowds.size * since / 3000 else 0, "todo" to if (since < 3000) crowds.size else 0, "error" to "",
+            "show" to show, "players" to crowds.sumOf { maxOf(0, it.n) }, "waiting" to 1, "counts" to JSONObject().apply { lists.forEach { (key, games) -> put(key, games.size) } }, "total" to shown.size, "offset" to offset,
+            "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)).map { c ->
+                val g = rows[c.i]
+                if (show == PlayersAsk.NEWS) j("appid" to g.appid, "name" to g.name, "state" to c.mood, "n" to c.n, "usual" to c.usual, "at" to began - (c.i + 1) * 7200)
+                else j("appid" to g.appid, "name" to g.name, "state" to c.state, "mood" to c.mood, "n" to c.n, "usual" to c.usual, "peak" to c.peak, "peak_at" to if (c.peak > 0) began - 20 * 86_400L else 0L, "at" to at, "minutes" to (g.hours * 60).toInt())
+            },
+        )
+    }
+
     // Steam's launch options (v3.5.0), of invented games; planned null = nothing waits, "" = they will be removed
     private class Started(val i: Int, val name: String, val text: String, val minutes: Int, val planned: String? = null, val hints: List<String> = emptyList())
     private val started = listOf(
@@ -848,6 +876,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "addon_look" -> addonsAt = clock()
             "addon_stop" -> addonsAt = 0
             "launch_look" -> launchAt = clock()
+            "players_look" -> playersAt = clock()
+            "players_stop" -> playersAt = 0
             "pile_look" -> pileAt = clock()
             "pile_mark" -> markPile(body)
             "down_look" -> { }

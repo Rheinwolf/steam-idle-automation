@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
+import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -243,6 +245,17 @@ class DemoTest {
         for (show in LaunchAsk.SHOWS) { val p = page(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.items.all { if (show == LaunchAsk.WAITING) it.planned != null else if (show == LaunchAsk.ODD) it.hints.isNotEmpty() else it.text.isNotEmpty() || it.planned != null }) }
         val all = page(); assertEquals(all.using, all.items.count { it.text.isNotEmpty() }); assertTrue(all.games > all.total && all.items.any { it.planned == "" } && all.items.any { it.text.isEmpty() }); assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name })
         assertEquals(listOf("Goat Accountant"), page(LaunchAsk(words = "GOAT")).items.map { it.name }); assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"launch_look"}""")); assertTrue(page().running)
+    }
+
+    /** v3.5.2: invented player numbers; every list says the same. */
+    @Test fun howManyArePlayingInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.players); assertTrue(api.ping().has("players") && api.ping().can("players_look") && api.ping().can("players_stop")); assertTrue(api.players(PlayersAsk()).items.isNotEmpty())
+        suspend fun page(ask: PlayersAsk = PlayersAsk()) = PlayersPage(own.answer("GET", "players", ask.query(0, 200)))
+        for (show in PlayersAsk.SHOWS) { val p = page(PlayersAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0 && p.items.all { it.state == show || it.mood == show || show == PlayersAsk.ALL || show == PlayersAsk.NEWS }) }
+        val all = page(); assertEquals(all.total, PlayersAsk.STATES.sumOf(all::count)); assertEquals(all.players, all.items.sumOf { maxOf(0, it.n).toLong() }); assertEquals(all.items.map { it.n }.sortedDescending(), all.items.map { it.n })
+        assertTrue(all.items.all { it.peak >= it.n } && all.items.any { it.minutes > 0 }); assertTrue(page(PlayersAsk(PlayersAsk.NEWS)).items.all { it.state in PlayersAsk.MOODS && it.at > 0 }); assertEquals(listOf("Goat Accountant"), page(PlayersAsk(words = "GOAT")).items.map { it.name })
+        assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"players_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"players_stop"}""")); assertFalse(page().running)
     }
 
     /** v3.4.7: invented games that can no longer be bought; every list says the same. */

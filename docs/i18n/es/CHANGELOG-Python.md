@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.2] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_players.py`, `tests/test_qt_players.py`)
+
 ## [3.5.1] – 2026-12-30
 
 ### Corregido – Los parámetros de lanzamiento quedan intactos, las contraseñas ocultas y no falta ningún DLC

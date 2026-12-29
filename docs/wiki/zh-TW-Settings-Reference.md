@@ -761,6 +761,26 @@
 | `lo_backups` | 10 | 啟動選項 – Steam 檔案的副本數 [1–50]. 每次寫入前都會做一份。超過數量時刪除最舊的。 (3.5.0) |
 | `lo_desktop` | 開 | 啟動選項 – 在這台電腦上顯示訊息 (3.5.0) |
 | `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | 啟動選項 – 儲存為範本 (3.5.0) |
+| `players_on` | 開 | 玩家人數 – 自動查看. Steam 每次提問只回答一款遊戲。因此較大的收藏庫會分成小批、分散在一天內查詢，無需金鑰或登入。 (3.5.2) |
+| `players_hours` | 24 | 玩家人數 – 每隔 … 小時查看 [3–336] (3.5.2) |
+| `players_tell` | `none` | 玩家人數 – 傳送訊息: `none` = 從不 / `wake` = 有遊戲甦醒時 / `fall` = 有遊戲沉寂時 / `both` = 兩者都要 (3.5.2) |
+| `players_order` | `most` | 玩家人數 – 清單順序: `most` = 人數最多的在前 / `least` = 人數最少的在前 / `change` = 差別最大的在前 / `name` = 依名稱 / `hours` = 遊玩最多的在前 (3.5.2) |
+| `players_tiny` | 20 | 玩家人數 – 寥寥無幾：少於 … 人 [2–1000] (3.5.2) |
+| `players_big` | 10000 | 玩家人數 – 人山人海：… 人起 [100–1000000] (3.5.2) |
+| `players_rise` | 200 | 玩家人數 – 甦醒：比平常至少多 … % [20–5000] (3.5.2) |
+| `players_fall` | 70 | 玩家人數 – 沉寂：比平常至少少 … % [20–95] (3.5.2) |
+| `players_least` | 50 | 玩家人數 – … 且至少相差這麼多人 [1–100000]. 否則從一個人變成四個人就算是 300 % 的熱潮了。 (3.5.2) |
+| `players_days` | 14 | 玩家人數 – 平常人數取最近 … 天的中位數 [3–60]. 程式需要先累積三天自己的記錄，才能說出一款遊戲的平常人數。 (3.5.2) |
+| `players_sure` | 3 | 玩家人數 – … 小時後仍如此才算數 [0–72]. 凌晨四點每款遊戲都很安靜。0 = 第一次查看就算數。 (3.5.2) |
+| `players_played` | 關 | 玩家人數 – 只看我玩過的遊戲 (3.5.2) |
+| `players_tools` | 關 | 玩家人數 – 也包括試玩版、測試版和工具 (3.5.2) |
+| `players_family` | 開 | 玩家人數 – 計入從 Steam 家庭借來的遊戲 (3.5.2) |
+| `players_skip` | `[]` | 玩家人數 – 排除這些遊戲. AppID，以逗號分隔。不計入清單，也不計入總數。 (3.5.2) |
+| `players_batch` | 200 | 玩家人數 – 每次查看的遊戲數 [20–2000]. 自動查看每次詢問這麼多遊戲，其餘的 15 分鐘後繼續。按鈕會詢問全部遊戲。 (3.5.2) |
+| `players_pause` | 1.5 | 玩家人數 – 兩次查詢的間隔（秒） [0.5–30] (3.5.2) |
+| `players_keep` | 60 | 玩家人數 – 每日人數保留 … 天 [7–365] (3.5.2) |
+| `players_desktop` | 開 | 玩家人數 – 在這台電腦上顯示訊息 (3.5.2) |
+| `players_phone` | 開 | 玩家人數 – 在手機上顯示訊息 (3.5.2) |
 | `dl_on` | 開 | Steam 下載 – 關注 Steam 的下載. 讀取 Steam 本來就寫在這台電腦上的內容，並保存一份已完成的清單。不會為此連線詢問 Steam。 (3.4.6) |
 | `dl_yield` | 關 | Steam 下載 – 掛機為下載讓路. 僅當 Steam 因掛機而擱置下載時。遊戲時數、成就和交換卡片會暫停，直到全部下載完，然後自動繼續。如果你在 Steam 中允許遊戲時下載，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下載 – 下載與電腦睡眠: `off` = 互不相關 / `wait` = 電腦保持喚醒，直到全部下載完（建議） / `alone` = ……僅有下載時，之後也可以關機. 結束後怎麼做由你在「電腦睡眠」中決定；那裡沒有選擇時，電腦只是保持喚醒。你暫停的或 Steam 計劃稍後進行的下載不算在內。 (3.4.6) |
@@ -983,6 +1003,7 @@
 | `remote_gone` (3.4.7) | `all` | 在手機上顯示停售遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到這些遊戲的名稱、消失時間和你的遊玩時數，也可選擇包含願望清單中的遊戲。隱藏的遊戲不會傳送。 |
 | `remote_addons` (3.4.9) | `all` | 在手機上顯示你的遊戲的 DLC: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到缺少的 DLC 的名稱和價格，以及你每個遊戲擁有的 DLC 數量。隱藏的遊戲不會傳送。 |
 | `remote_launch` (3.5.0) | `control` | 手機上的啟動選項: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 僅供檢視：啟動選項可以啟動任何程式，所以只能在電腦上修改。其中的密碼和金鑰會被塗黑，隱藏的遊戲不會傳送。 |
+| `remote_players` (3.5.2) | `all` | 手機上的玩家人數: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你的遊戲名稱、正在玩的人數和你自己的時數。隱藏的遊戲不會傳送。 |
 | `remote_downloads` (3.4.6) | `all` | 誰可以查看 Steam 的下載: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到 Steam 正在下載和已下載內容的名稱與大小、速度，以及掛機是否在讓路。不含資料夾。有控制權限的手機可以讓掛機讓路或繼續。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
@@ -1027,7 +1048,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9), `players` = 玩家人數 (3.5.2) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

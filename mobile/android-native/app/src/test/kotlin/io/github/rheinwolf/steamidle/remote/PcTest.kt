@@ -11,6 +11,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
+import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -145,6 +147,7 @@ class PcTest {
         refuses<Refused> { a.pile(PileAsk()) }; assertFalse(a.status().me?.pile == true)
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
+        refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
@@ -201,7 +204,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_ADMIN").api
         assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
         a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
-        assertEquals(28, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertEquals(29, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
         assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
@@ -275,6 +278,17 @@ class PcTest {
         for (show in LaunchAsk.SHOWS) { val p = rest(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
         assertTrue(all.items.any { "••••" in it.text } && all.items.none { "hunter2" in it.text }); assertTrue(all.items.any { it.planned != null })
         a.action("launch_look"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("launch_write") }
+        a.manage("leave")
+    }
+
+    /** v3.5.2: how many people are playing, from made-up numbers. */
+    @Test fun howManyArePlaying() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("players") && a.status().me?.players == true)
+        suspend fun rest(ask: PlayersAsk = PlayersAsk(), opened: Boolean = false): PlayersPage { var p = a.players(ask, opened = opened); repeat(100) { if (p.running) { delay(200); p = a.players(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.players > 48_211 && all.error.isEmpty()); assertEquals(all.total, PlayersAsk.STATES.sumOf(all::count))
+        for (show in PlayersAsk.SHOWS) { val p = rest(PlayersAsk(show)); assertEquals(p.count(show), p.total); assertTrue(show, p.total > 0) }
+        a.action("players_look"); a.action("players_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("players_ban") }
         a.manage("leave")
     }
 

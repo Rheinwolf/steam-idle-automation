@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.9 | Zien welke DLC's je games missen en wat ze kosten | ✅ |
 | 3.5.0 | De opstartopties van al je games zien, wijzigen en terughalen | ✅ |
 | 3.5.1 | Opstartopties blijven heel, wachtwoorden verborgen en er ontbreekt geen DLC meer | ✅ |
+| 3.5.2 | Hoeveel mensen jouw games nu spelen | ✅ |
 
 ## Community
 

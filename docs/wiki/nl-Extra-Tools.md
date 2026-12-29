@@ -288,6 +288,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone alleen om te lezen:** een opstartoptie kan elk programma starten, dus geen telefoon kan er een wijzigen. De pc maakt wachtwoorden en sleutels zwart voordat hij ze verstuurt.
 - Je opent het met de knop “Opstartopties” op de pagina “Statistieken”. Steam wordt niets gevraagd, alles gebeurt in één bestand op deze pc.
 
+## 👥 Hoeveel mensen jouw games nu spelen (3.5.2)
+
+- **Een blik in elke lobby:** “Spelersaantallen” toont voor je hele bibliotheek hoeveel mensen elke game op dit moment open hebben, met zoeken, een filter en als CSV-tabel.
+- **Van druk tot uitgestorven:** elke game laat zien hoe levend hij is. Games zonder één levende ziel zijn gemarkeerd, en ook die waarin jouw pc de hele community is. Telt Steam een game niet, dan staat dat er in plaats van een nul.
+- **Wat gebruikelijk is:** Steam noemt alleen het huidige aantal. Daarom noteert het programma het beste aantal van elke dag en laat het na drie dagen zien of er meer of minder mensen spelen dan anders, plus het hoogste aantal dat het heeft gezien.
+- **Als een game wakker wordt of in slaap valt:** als je wilt krijg je een melding, op de pc, de telefoon of Discord. Die telt pas als een tweede blik uren later hetzelfde zegt, want om vier uur 's nachts is elke game stil. Standaard uit.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo. Verborgen games blijven erbuiten.
+- Je opent het met de knop “Spelersaantallen” op de pagina “Statistieken”. Er is geen sleutel of aanmelding nodig. Steam antwoordt per vraag voor één game, dus een grote bibliotheek wordt in kleine porties over de dag verdeeld opgevraagd; hoe vaak en hoe snel bepaal jij.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

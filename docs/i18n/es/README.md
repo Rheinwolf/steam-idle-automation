@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.9 | Ver qué DLC les faltan a tus juegos y cuánto cuestan | ✅ |
 | 3.5.0 | Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos | ✅ |
 | 3.5.1 | Los parámetros de lanzamiento quedan intactos, las contraseñas ocultas y no falta ningún DLC | ✅ |
+| 3.5.2 | Cuántas personas juegan ahora mismo a tus juegos | ✅ |
 
 ## Comunidad
 

@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.9 | Ver quais DLCs faltam nos seus jogos e quanto custam | ✅ |
 | 3.5.0 | Ver, mudar e recuperar as opções de inicialização de todos os seus jogos | ✅ |
 | 3.5.1 | As opções de inicialização ficam inteiras, as senhas escondidas e nenhum DLC falta | ✅ |
+| 3.5.2 | Quantas pessoas estão jogando os seus jogos agora | ✅ |
 
 ## Comunidade
 

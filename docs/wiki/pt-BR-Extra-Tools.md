@@ -288,6 +288,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **No Android e no iPhone, só para ler:** uma opção de inicialização pode abrir qualquer programa, então nenhum celular pode mudá-la. O PC oculta senhas e chaves antes de enviar.
 - Você abre com o botão “Opções de inicialização” na página “Estatísticas”. Nada é perguntado à Steam, tudo acontece em um arquivo deste PC.
 
+## 👥 Quantas pessoas estão jogando os seus jogos agora (3.5.2)
+
+- **Uma olhada em cada sala:** “Número de jogadores” mostra para toda a sua biblioteca quantas pessoas estão com cada jogo aberto neste momento, com busca, filtro e como tabela CSV.
+- **De lotado a deserto:** cada jogo diz o quanto está vivo. Jogos sem uma única alma ficam marcados, e também aqueles em que o seu PC é a comunidade inteira. Se a Steam não conta um jogo, isso aparece escrito no lugar de um zero.
+- **O que é habitual:** a Steam só informa o número atual. Por isso o programa anota o melhor número de cada dia e, depois de três dias, mostra se há mais ou menos gente jogando que o normal, além do máximo que ele já viu.
+- **Quando um jogo desperta ou adormece:** se quiser, você recebe um aviso no PC, no celular ou no Discord. Ele só conta quando uma segunda consulta horas depois diz o mesmo, porque às quatro da manhã todo jogo está quieto. Vem desligado.
+- **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração. Jogos ocultos ficam de fora.
+- Você abre com o botão “Número de jogadores” na página “Estatísticas”. Não precisa de chave nem de login. A Steam responde sobre um jogo por pergunta, então uma biblioteca grande é consultada em pequenas porções ao longo do dia; a frequência e a velocidade são você quem decide.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

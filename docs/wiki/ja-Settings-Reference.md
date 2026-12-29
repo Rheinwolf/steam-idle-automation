@@ -761,6 +761,26 @@
 | `lo_backups` | 10 | 起動オプション – Steam のファイルのコピー数 [1–50]. 書き込みのたびに 1 つ作り、数を超えると最も古いものを消します。 (3.5.0) |
 | `lo_desktop` | オン | 起動オプション – この PC に通知 (3.5.0) |
 | `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | 起動オプション – テンプレートとして保存 (3.5.0) |
+| `players_on` | オン | プレイヤー数 – 自動で確認する. Steam は 1 回の問い合わせで 1 本分しか答えません。そのため大きなライブラリは、キーもログインも使わず、1 日の中で少しずつ問い合わせます。 (3.5.2) |
+| `players_hours` | 24 | プレイヤー数 – … 時間ごとに確認 [3–336] (3.5.2) |
+| `players_tell` | `none` | プレイヤー数 – 通知する: `none` = しない / `wake` = ゲームが目を覚ましたとき / `fall` = ゲームが眠りについたとき / `both` = 両方 (3.5.2) |
+| `players_order` | `most` | プレイヤー数 – リストの並び順: `most` = 人数の多い順 / `least` = 人数の少ない順 / `change` = 差の大きい順 / `name` = 名前順 / `hours` = プレイ時間の長い順 (3.5.2) |
+| `players_tiny` | 20 | プレイヤー数 – ほとんどいない: … 人未満 [2–1000] (3.5.2) |
+| `players_big` | 10000 | プレイヤー数 – 大にぎわい: … 人以上 [100–1000000] (3.5.2) |
+| `players_rise` | 200 | プレイヤー数 – 目を覚ます: 普段より … % 以上多い [20–5000] (3.5.2) |
+| `players_fall` | 70 | プレイヤー数 – 眠りにつく: 普段より … % 以上少ない [20–95] (3.5.2) |
+| `players_least` | 50 | プレイヤー数 – … さらに最低この人数の差 [1–100000]. そうしないと、1 人が 4 人になっただけで 300 % の殺到になってしまいます。 (3.5.2) |
+| `players_days` | 14 | プレイヤー数 – 普段の人数 = 直近 … 日の中央値 [3–60]. ゲームの普段の人数を言えるようになるには、自前の記録が 3 日分必要です。 (3.5.2) |
+| `players_sure` | 3 | プレイヤー数 – … 時間後も同じなら数える [0–72]. 朝の 4 時はどのゲームも静かです。0 = 最初の確認で数えます。 (3.5.2) |
+| `players_played` | オフ | プレイヤー数 – 遊んだことのあるゲームだけ (3.5.2) |
+| `players_tools` | オフ | プレイヤー数 – 体験版・テスト版・ツールも含める (3.5.2) |
+| `players_family` | オン | プレイヤー数 – Steam ファミリーから借りたゲームも数える (3.5.2) |
+| `players_skip` | `[]` | プレイヤー数 – 除くゲーム. AppID をコンマで区切ります。一覧にも合計にも入りません。 (3.5.2) |
+| `players_batch` | 200 | プレイヤー数 – 1 回に確認する本数 [20–2000]. 自動確認はこの本数だけ問い合わせ、続きは 15 分後です。ボタンを押すとすべて問い合わせます。 (3.5.2) |
+| `players_pause` | 1.5 | プレイヤー数 – 問い合わせの間隔（秒） [0.5–30] (3.5.2) |
+| `players_keep` | 60 | プレイヤー数 – 毎日の人数を … 日間保存 [7–365] (3.5.2) |
+| `players_desktop` | オン | プレイヤー数 – この PC に通知 (3.5.2) |
+| `players_phone` | オン | プレイヤー数 – スマホに通知 (3.5.2) |
 | `dl_on` | オン | Steam のダウンロード – Steam のダウンロードを見張る. Steam がこの PC に普段から書き込んでいる内容を読み、完了したものを一覧に残します。Steam にオンラインで問い合わせることはありません。 (3.4.6) |
 | `dl_yield` | オフ | Steam のダウンロード – 放置稼ぎがダウンロードに道を譲る. 放置稼ぎのせいで Steam がダウンロードを止めているときだけです。プレイ時間、実績、トレーディングカードは全部そろうまで一時停止し、その後は自動で再開します。Steam でゲーム中のダウンロードを許可していれば不要です。 (3.4.6) |
 | `dl_power` | `wait` | Steam のダウンロード – ダウンロードと PC のスリープ: `off` = 関係させない / `wait` = 全部そろうまで PC は起きたまま（おすすめ） / `alone` = … ダウンロードだけの場合も、その後に電源を切れる. 最後にどうするかは「PCのスリープ」で決めます。そこで何も選ばなければ PC は起きたままになるだけです。自分で一時停止したものや Steam が後で行う予定のものは数えません。 (3.4.6) |
@@ -983,6 +1003,7 @@
 | `remote_gone` (3.4.7) | `all` | もう買えないゲームをスマホに表示: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、これらのゲームの名前、消えた時期、プレイ時間が届きます。希望すればウィッシュリストのゲームも含みます。非表示のゲームは送られません。 |
 | `remote_addons` (3.4.9) | `all` | 所有ゲームの DLC をスマホに表示: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、未所持の DLC の名前と価格、ゲームごとの所持数が届きます。非表示のゲームは送られません。 |
 | `remote_launch` (3.5.0) | `control` | スマホでの起動オプション: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. 閲覧専用です。起動オプションはどんなプログラムも起動できるため、変更は PC でしかできません。パスワードやキーは伏せられ、非表示のゲームは送られません。 |
+| `remote_players` (3.5.2) | `all` | スマホでのプレイヤー数: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、ゲーム名、遊んでいる人数、自分のプレイ時間が送られます。非表示のゲームは含まれません。 |
 | `remote_downloads` (3.4.6) | `all` | Steam のダウンロードを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、Steam がダウンロード中または完了したものの名前とサイズ、速度、放置稼ぎが道を譲っているかどうかが届きます。フォルダーは届きません。操作できるスマホなら、道を譲らせたり再開させたりできます。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
@@ -1027,7 +1048,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9), `players` = プレイヤー数 (3.5.2) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

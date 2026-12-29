@@ -288,6 +288,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie tylko do odczytu:** opcja uruchamiania może włączyć dowolny program, więc żaden telefon nie może jej zmienić. PC zaczernia hasła i klucze, zanim je wyśle.
 - Otwierasz ją przyciskiem „Opcje uruchamiania” na stronie „Statystyki”. Steam o nic nie jest pytany, wszystko dzieje się w jednym pliku na tym PC.
 
+## 👥 Ile osób gra teraz w twoje gry (3.5.2)
+
+- **Rzut oka do każdego lobby:** „Liczba graczy” pokazuje dla całej biblioteki, ile osób ma w tej chwili uruchomioną każdą grę, z wyszukiwaniem, filtrem i jako tabela CSV.
+- **Od tłumów po pustkę:** każda gra mówi, jak bardzo żyje. Gry bez żywej duszy są oznaczone, podobnie jak te, w których twój komputer jest całą społecznością. Jeśli Steam nie liczy gry, jest to napisane zamiast zera.
+- **Co jest zwykłe:** Steam podaje tylko bieżącą liczbę. Dlatego program notuje najlepszy wynik każdego dnia i po trzech dniach pokazuje, czy gra więcej, czy mniej osób niż zwykle, a także najwyższą liczbę, jaką widział.
+- **Gdy gra się budzi lub zasypia:** jeśli chcesz, dostaniesz powiadomienie na komputerze, telefonie lub na Discordzie. Liczy się dopiero wtedy, gdy drugie sprawdzenie kilka godzin później mówi to samo, bo o czwartej rano każda gra jest cicha. Domyślnie wyłączone.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo. Ukryte gry są pominięte.
+- Otwierasz ją przyciskiem „Liczba graczy” na stronie „Statystyki”. Nie potrzeba klucza ani logowania. Steam odpowiada na jedno pytanie o jedną grę, więc duża biblioteka jest odpytywana małymi porcjami w ciągu dnia; jak często i jak szybko, decydujesz ty.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

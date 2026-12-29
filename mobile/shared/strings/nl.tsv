@@ -1654,6 +1654,35 @@ ln_err_nofile	Steams bestand met de opstartopties ontbreekt of is niet te lezen.
 ln_err_changed	Steams bestand ziet er anders uit dan verwacht. Het is niet aangeraakt.
 ln_err_write	Steams bestand kon niet worden geschreven. Het is ongewijzigd, de wijziging blijft wachten.
 ln_err_running	Steam draait nog. Sluit het eerst af, anders overschrijft het de wijziging.
+pn_title	Spelersaantallen
+pn_hint	Hoeveel mensen over de hele wereld op dit moment jouw games spelen. Steam noemt alleen het huidige aantal. Wat gebruikelijk is en het hoogste aantal komen uit de eigen notities van dit programma en worden dus elke dag beter.
+pn_look	Nu aan Steam vragen
+pn_reading	Steam wordt gevraagd …
+pn_progress	Steam wordt gevraagd: %1$s van %2$s games
+pn_at	Stand van %1$s.
+pn_never	Steam is nog niet gevraagd.
+pn_empty	Hier staat nog niets.
+pn_sum	Spelers op dit moment: %1$s in %2$s van je games.
+pn_sum_empty	Games zonder een levende ziel: %1$s.
+pn_sum_alone	Games waarin jouw pc de hele community is: %1$s.
+pn_waiting	Ver van gebruikelijk, een tweede blik beslist: %1$s.
+pn_usual	Gebruikelijk
+pn_peak	Hoogste gezien
+pn_show_all	Alle
+pn_show_news	Onlangs gemerkt
+pn_state_crowd	Druk
+pn_state_alive	Levendig
+pn_state_tiny	Bijna niemand
+pn_state_alone	Alleen jij
+pn_state_empty	Niemand
+pn_state_unknown	Steam telt niet mee
+pn_state_wake	Wordt wakker
+pn_state_fall	Valt in slaap
+pn_err_nogames	De bibliotheek is nog niet geladen.
+pn_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw.
+pn_err_limit	Steam heeft even genoeg vragen gehad. Over 15 minuten kan het verder.
+pn_err_changed	Steam antwoordde op een manier die dit programma niet begrijpt. Het probeert het later opnieuw.
+pn_phone	Je pc vraagt het aan Steam en stuurt de lijst. Deze telefoon slaat er niets van op.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

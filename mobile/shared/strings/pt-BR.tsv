@@ -1654,6 +1654,35 @@ ln_err_nofile	O arquivo da Steam com as opções não existe ou não pode ser li
 ln_err_changed	O arquivo da Steam está diferente do esperado. Ele não foi tocado.
 ln_err_write	Não foi possível gravar o arquivo da Steam. Ele está igual, e a mudança continua esperando.
 ln_err_running	A Steam ainda está aberta. Feche-a primeiro, senão ela apagaria a mudança.
+pn_title	Número de jogadores
+pn_hint	Quantas pessoas no mundo todo estão jogando seus jogos neste momento. A Steam só informa o número atual. O valor habitual e o máximo vêm das anotações deste programa e por isso melhoram a cada dia.
+pn_look	Perguntar à Steam agora
+pn_reading	Perguntando à Steam …
+pn_progress	Perguntando à Steam: %1$s de %2$s jogos
+pn_at	Dados de %1$s.
+pn_never	A Steam ainda não foi consultada.
+pn_empty	Ainda não há nada aqui.
+pn_sum	Jogadores agora: %1$s em %2$s dos seus jogos.
+pn_sum_empty	Jogos sem viva alma: %1$s.
+pn_sum_alone	Jogos em que seu PC é a comunidade inteira: %1$s.
+pn_waiting	Longe do habitual, uma segunda olhada decide: %1$s.
+pn_usual	Habitual
+pn_peak	Máximo visto
+pn_show_all	Todos
+pn_show_news	Percebidos há pouco
+pn_state_crowd	Lotado
+pn_state_alive	Vivo
+pn_state_tiny	Quase ninguém
+pn_state_alone	Só você
+pn_state_empty	Ninguém
+pn_state_unknown	A Steam não conta
+pn_state_wake	Despertando
+pn_state_fall	Adormecendo
+pn_err_nogames	A biblioteca ainda não foi carregada.
+pn_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
+pn_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continuar em 15 minutos.
+pn_err_changed	A Steam respondeu de um jeito que este programa não entende. Ele tenta de novo mais tarde.
+pn_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

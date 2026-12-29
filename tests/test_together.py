@@ -36,6 +36,7 @@ class Engine(headless.Engine):
         self.gone = mock.Mock()
         self.addons = mock.Mock()
         self.launch = mock.Mock()
+        self.players = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

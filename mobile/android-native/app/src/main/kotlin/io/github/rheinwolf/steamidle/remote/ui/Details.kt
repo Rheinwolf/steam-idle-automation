@@ -357,7 +357,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
             item { OldPc(m) }
         }
-        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.shotsOn || m.roomOn || m.diaryOn || m.trophiesOn || m.pileOn || m.downloadsOn || m.goneOn || m.addonsOn || m.launchOn || m.levelOn || m.checkOn) item {
+        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.shotsOn || m.roomOn || m.diaryOn || m.trophiesOn || m.pileOn || m.downloadsOn || m.goneOn || m.addonsOn || m.launchOn || m.playersOn || m.levelOn || m.checkOn) item {
             Rows {
                 if (m.has("news")) row(t("nw_title"), icon = R.drawable.ic_library_books) { open(Page.News()) }
                 if (m.has("review")) row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) }
@@ -368,6 +368,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 if (m.goneOn) row(t("go_title"), icon = R.drawable.ic_shopping_cart) { open(Page.Gone) }
                 if (m.addonsOn) row(t("ad_title"), icon = R.drawable.ic_add) { open(Page.Addons) }
                 if (m.launchOn) row(t("ln_title"), icon = R.drawable.ic_terminal) { open(Page.Launch) }
+                if (m.playersOn) row(t("pn_title"), icon = R.drawable.ic_group) { open(Page.Players) }
                 if (m.friendsOn) row(t("fc_title"), icon = R.drawable.ic_group) { open(Page.Friends) }
                 if (m.friendAchOn) row(t("fa_title"), icon = R.drawable.ic_trophy) { open(Page.FriendAch) }
                 if (m.paidOn) row(t("pay_title"), icon = R.drawable.ic_history) { open(Page.Paid) }

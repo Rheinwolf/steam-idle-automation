@@ -761,6 +761,26 @@
 | `lo_backups` | 10 | 시작 옵션 – Steam 파일의 사본 수 [1–50]. 쓸 때마다 먼저 하나를 만듭니다. 수를 넘으면 가장 오래된 것을 지웁니다. (3.5.0) |
 | `lo_desktop` | 켜짐 | 시작 옵션 – 이 PC에 메시지 표시 (3.5.0) |
 | `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | 시작 옵션 – 서식으로 저장 (3.5.0) |
+| `players_on` | 켜짐 | 플레이어 수 – 자동으로 확인. Steam은 한 번에 게임 하나에 대해서만 답합니다. 그래서 큰 라이브러리는 키나 로그인 없이 하루에 걸쳐 조금씩 나누어 묻습니다. (3.5.2) |
+| `players_hours` | 24 | 플레이어 수 – …시간마다 확인 [3–336] (3.5.2) |
+| `players_tell` | `none` | 플레이어 수 – 알림 보내기: `none` = 안 함 / `wake` = 게임이 깨어날 때 / `fall` = 게임이 잠들 때 / `both` = 둘 다 (3.5.2) |
+| `players_order` | `most` | 플레이어 수 – 목록 순서: `most` = 플레이어 많은 순 / `least` = 플레이어 적은 순 / `change` = 차이 큰 순 / `name` = 이름순 / `hours` = 많이 한 순 (3.5.2) |
+| `players_tiny` | 20 | 플레이어 수 – 거의 없음: … 명 미만 [2–1000] (3.5.2) |
+| `players_big` | 10000 | 플레이어 수 – 북적임: … 명부터 [100–1000000] (3.5.2) |
+| `players_rise` | 200 | 플레이어 수 – 깨어남: 평소보다 최소 … % 많음 [20–5000] (3.5.2) |
+| `players_fall` | 70 | 플레이어 수 – 잠듦: 평소보다 최소 … % 적음 [20–95] (3.5.2) |
+| `players_least` | 50 | 플레이어 수 – … 그리고 최소 이만큼의 인원 차이 [1–100000]. 그러지 않으면 한 명이 네 명이 되는 것도 300 %의 쇄도가 됩니다. (3.5.2) |
+| `players_days` | 14 | 플레이어 수 – 평소 = 최근 …일의 중간값 [3–60]. 프로그램이 게임의 평소 인원을 말하려면 먼저 3일 치 기록이 필요합니다. (3.5.2) |
+| `players_sure` | 3 | 플레이어 수 – …시간 뒤에도 그대로여야 인정 [0–72]. 새벽 4시에는 모든 게임이 조용합니다. 0 = 첫 확인부터 인정. (3.5.2) |
+| `players_played` | 꺼짐 | 플레이어 수 – 내가 해 본 게임만 (3.5.2) |
+| `players_tools` | 꺼짐 | 플레이어 수 – 데모, 테스트 버전, 도구도 포함 (3.5.2) |
+| `players_family` | 켜짐 | 플레이어 수 – Steam 가족에게 빌린 게임 포함 (3.5.2) |
+| `players_skip` | `[]` | 플레이어 수 – 제외할 게임. 쉼표로 구분한 AppID. 목록과 합계 모두에서 빠집니다. (3.5.2) |
+| `players_batch` | 200 | 플레이어 수 – 한 번에 확인할 게임 수 [20–2000]. 자동 확인은 이만큼의 게임을 묻고, 나머지는 15분 뒤에 이어집니다. 버튼은 모든 게임을 묻습니다. (3.5.2) |
+| `players_pause` | 1.5 | 플레이어 수 – 질문 사이 간격(초) [0.5–30] (3.5.2) |
+| `players_keep` | 60 | 플레이어 수 – 일별 인원을 …일 동안 보관 [7–365] (3.5.2) |
+| `players_desktop` | 켜짐 | 플레이어 수 – 이 PC에 메시지 표시 (3.5.2) |
+| `players_phone` | 켜짐 | 플레이어 수 – 휴대폰에 메시지 표시 (3.5.2) |
 | `dl_on` | 켜짐 | Steam 다운로드 – Steam 다운로드 지켜보기. Steam이 이 PC에 원래 기록하는 내용을 읽고, 완료된 것을 목록으로 남깁니다. Steam에 온라인으로 묻지 않습니다. (3.4.6) |
 | `dl_yield` | 꺼짐 | Steam 다운로드 – 방치가 다운로드에 자리 비켜 주기. 방치 때문에 Steam이 다운로드를 붙잡고 있을 때만 해당합니다. 플레이 시간, 도전 과제, 트레이딩 카드가 다 받을 때까지 멈췄다가 저절로 계속됩니다. Steam에서 게임 중 다운로드를 허용하면 필요 없습니다. (3.4.6) |
 | `dl_power` | `wait` | Steam 다운로드 – 다운로드와 PC 절전: `off` = 서로 상관없음 / `wait` = 다 받을 때까지 PC가 깨어 있음 (권장) / `alone` = … 다운로드만 있었어도 끝난 뒤 끌 수 있음. 끝난 뒤 무엇을 할지는 ‘PC 절전’에서 정합니다. 거기서 아무것도 고르지 않으면 PC는 깨어 있기만 합니다. 직접 일시 정지했거나 Steam이 나중으로 예약한 다운로드는 세지 않습니다. (3.4.6) |
@@ -983,6 +1003,7 @@
 | `remote_gone` (3.4.7) | `all` | 휴대폰에 판매 종료 게임 표시: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 이 게임들의 이름, 사라진 날짜, 내 플레이 시간을 받으며, 원하면 찜 목록의 게임도 받습니다. 숨긴 게임은 제외됩니다. |
 | `remote_addons` (3.4.9) | `all` | 휴대폰에 내 게임의 DLC 표시: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 없는 DLC의 이름과 가격, 게임별 보유 DLC 수를 받습니다. 숨긴 게임은 제외됩니다. |
 | `remote_launch` (3.5.0) | `control` | 휴대폰의 시작 옵션: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 읽기 전용입니다. 시작 옵션은 어떤 프로그램이든 실행할 수 있으므로 PC에서만 바꿉니다. 안에 든 비밀번호와 키는 가려지고 숨긴 게임은 제외됩니다. |
+| `remote_players` (3.5.2) | `all` | 휴대폰의 플레이어 수: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 게임 이름, 플레이 중인 인원, 내 플레이 시간을 받습니다. 숨긴 게임은 제외됩니다. |
 | `remote_downloads` (3.4.6) | `all` | Steam 다운로드를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 Steam이 받고 있거나 받은 것의 이름과 크기, 속도, 방치가 비켜 주는지를 받습니다. 폴더는 보내지 않습니다. 제어 권한이 있는 휴대폰은 방치를 비키게 하거나 계속하게 할 수 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
@@ -1027,7 +1048,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9), `players` = 플레이어 수 (3.5.2) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

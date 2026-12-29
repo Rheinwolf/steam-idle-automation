@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.5.2] – 2026-12-30
+
+### Nowość – Ile osób gra teraz w twoje gry
+- **Rzut oka do każdego lobby:** „Liczba graczy” pokazuje dla całej biblioteki, ile osób ma w tej chwili uruchomioną każdą grę, z wyszukiwaniem, filtrem i jako tabela CSV.
+- **Od tłumów po pustkę:** każda gra mówi, jak bardzo żyje. Gry bez żywej duszy są oznaczone, podobnie jak te, w których twój komputer jest całą społecznością. Jeśli Steam nie liczy gry, jest to napisane zamiast zera.
+- **Co jest zwykłe:** Steam podaje tylko bieżącą liczbę. Dlatego program notuje najlepszy wynik każdego dnia i po trzech dniach pokazuje, czy gra więcej, czy mniej osób niż zwykle, a także najwyższą liczbę, jaką widział.
+- **Gdy gra się budzi lub zasypia:** jeśli chcesz, dostaniesz powiadomienie na komputerze, telefonie lub na Discordzie. Liczy się dopiero wtedy, gdy drugie sprawdzenie kilka godzin później mówi to samo, bo o czwartej rano każda gra jest cicha. Domyślnie wyłączone.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo. Ukryte gry są pominięte.
+- Otwierasz ją przyciskiem „Liczba graczy” na stronie „Statystyki”. Nie potrzeba klucza ani logowania. Steam odpowiada na jedno pytanie o jedną grę, więc duża biblioteka jest odpytywana małymi porcjami w ciągu dnia; jak często i jak szybko, decydujesz ty.
+
 ## [3.5.0] – 2026-12-30
 
 ### Nowość – Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier

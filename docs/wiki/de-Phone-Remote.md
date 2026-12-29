@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Wie viele Menschen deine Spiele gerade spielen (3.5.2)
+
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo. Ausgeblendete Spiele bleiben draußen.
+- Das Handy bekommt die Namen deiner Spiele, wie viele sie gerade spielen und deine eigenen Stunden. Ausgeblendete Spiele bleiben draußen.
+
 ## Startoptionen aller Spiele sehen, ändern und zurückholen (3.5.0)
 
 - **Auf Android und iPhone nur zum Lesen:** Eine Startoption kann jedes Programm starten, deshalb kann kein Handy eine ändern. Passwörter und Schlüssel darin schwärzt der PC, bevor er sie schickt.

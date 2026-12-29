@@ -288,6 +288,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Sur Android et iPhone, en lecture seule :** une option de lancement peut démarrer n'importe quel programme, donc aucun téléphone ne peut en modifier. Le PC noircit les mots de passe et les clés avant l'envoi.
 - Vous l'ouvrez avec le bouton « Options de lancement » sur la page « Statistiques ». Rien n'est demandé à Steam, tout se passe dans un fichier de ce PC.
 
+## 👥 Combien de personnes jouent à tes jeux en ce moment (3.5.2)
+
+- **Un coup d'œil dans chaque salon :** « Nombre de joueurs » montre pour toute ta bibliothèque combien de personnes ont chaque jeu ouvert en ce moment, avec une recherche, un filtre et en tableau CSV.
+- **De bondé à désert :** chaque jeu dit à quel point il est vivant. Les jeux sans âme qui vive sont signalés, tout comme ceux où ton PC est toute la communauté. Si Steam ne compte pas un jeu, c'est écrit, au lieu d'un zéro.
+- **Ce qui est habituel :** Steam ne donne que le nombre actuel. Le programme note donc le meilleur nombre de chaque jour et montre après trois jours s'il y a plus ou moins de monde que d'habitude, ainsi que le maximum qu'il a vu.
+- **Quand un jeu se réveille ou s'endort :** si tu veux, tu reçois un message, sur le PC, le téléphone ou Discord. Il ne compte que si un second contrôle, des heures plus tard, dit la même chose, car à quatre heures du matin tous les jeux sont calmes. Désactivé par défaut.
+- **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo. Les jeux masqués n'y figurent pas.
+- Tu l'ouvres avec le bouton « Nombre de joueurs » sur la page « Statistiques ». Ni clé ni connexion ne sont nécessaires. Steam répond pour un seul jeu par question, donc une grande bibliothèque est interrogée par petites portions réparties sur la journée ; tu choisis à quelle fréquence et à quelle vitesse.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

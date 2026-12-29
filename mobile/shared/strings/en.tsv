@@ -1654,6 +1654,35 @@ ln_err_nofile	Steam's file with the launch options is not there or cannot be rea
 ln_err_changed	Steam's file looks different than expected. It was left untouched.
 ln_err_write	Steam's file could not be written. It is unchanged, the change goes on waiting.
 ln_err_running	Steam is still running. Close it first, otherwise it would overwrite the change.
+pn_title	Player numbers
+pn_hint	How many people all over the world are playing your games at this moment. Steam only ever says the current number. What is usual and the highest number come from this program's own notes, so they get better with every day.
+pn_look	Ask Steam now
+pn_reading	Steam is being asked …
+pn_progress	Steam is being asked: %1$s of %2$s games
+pn_at	As of %1$s.
+pn_never	Steam has not been asked yet.
+pn_empty	Nothing in here yet.
+pn_sum	Players right now: %1$s in %2$s of your games.
+pn_sum_empty	Games without a single soul: %1$s.
+pn_sum_alone	Games in which your PC is the whole community: %1$s.
+pn_waiting	Far from usual, a second look decides: %1$s.
+pn_usual	Usual
+pn_peak	Highest seen
+pn_show_all	All
+pn_show_news	Noticed lately
+pn_state_crowd	Crowded
+pn_state_alive	Alive
+pn_state_tiny	Hardly anybody
+pn_state_alone	Only you
+pn_state_empty	Nobody
+pn_state_unknown	Steam does not count it
+pn_state_wake	Waking up
+pn_state_fall	Falling asleep
+pn_err_nogames	The library has not been loaded yet.
+pn_err_net	Steam did not answer. The program tries again later.
+pn_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
+pn_err_changed	Steam answered in a way this program does not understand. It tries again later.
+pn_phone	Your PC asks Steam and sends the list. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

@@ -288,6 +288,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da yalnızca okumak için:** bir başlatma seçeneği herhangi bir programı açabilir, bu yüzden hiçbir telefon onu değiştiremez. Bilgisayar, parolaları ve anahtarları göndermeden önce karartır.
 - “İstatistikler” sayfasındaki “Başlatma seçenekleri” düğmesiyle açılır. Steam'e hiçbir şey sorulmaz, her şey bu bilgisayardaki tek bir dosyada olur.
 
+## 👥 Şu anda oyunlarını kaç kişi oynuyor (3.5.2)
+
+- **Her lobiye bir bakış:** “Oyuncu sayıları”, bütün kütüphanen için her oyunu şu anda kaç kişinin açık tuttuğunu gösterir; arama, filtre ve CSV tablosuyla.
+- **Kalabalıktan ıssıza:** her oyun ne kadar canlı olduğunu söyler. Tek bir kişinin bile olmadığı oyunlar işaretlidir, bilgisayarının tüm topluluğu oluşturduğu oyunlar da. Steam bir oyunu saymıyorsa sıfır yerine bu yazar.
+- **Olağan olan:** Steam yalnızca o anki sayıyı söyler. Bu yüzden program her günün en iyi sayısını not eder ve üç gün sonra her zamankinden çok mu az mı kişinin oynadığını, ayrıca gördüğü en yüksek sayıyı gösterir.
+- **Bir oyun uyandığında veya uykuya daldığında:** istersen bilgisayarda, telefonda veya Discord'da bir bildirim alırsın. Ancak saatler sonraki ikinci bakış da aynısını söylerse sayılır, çünkü sabahın dördünde her oyun sessizdir. Başlangıçta kapalıdır.
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var. Gizli oyunlar dışarıda kalır.
+- “İstatistikler” sayfasındaki “Oyuncu sayıları” düğmesiyle açarsın. Ne anahtar ne de oturum gerekir. Steam her soruda tek bir oyun için yanıt verir, bu yüzden büyük bir kütüphane güne yayılan küçük parçalar hâlinde sorulur; ne sıklıkta ve ne hızda olacağına sen karar verirsin.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

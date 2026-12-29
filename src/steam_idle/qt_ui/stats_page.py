@@ -31,6 +31,7 @@ from .pile_dialog import open_pile
 from .downloads_dialog import open_downloads
 from .gone_dialog import open_gone
 from .addons_dialog import open_addons
+from .players_dialog import open_players
 from .launch_dialog import open_launch
 from .friends_dialog import open_friends
 from .news_dialog import open_news
@@ -187,6 +188,9 @@ class StatsPage(ScrollArea):
         self.addons_btn = PushButton(FIF.GAME, mnemonic_safe(plain(t("addon_title"))), body)
         self.addons_btn.clicked.connect(lambda: open_addons(self.win))
         top.addWidget(self.addons_btn)
+        self.players_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("players_title"))), body)
+        self.players_btn.clicked.connect(lambda: open_players(self.win))
+        top.addWidget(self.players_btn)
         self.launch_btn = PushButton(FIF.COMMAND_PROMPT, mnemonic_safe(plain(t("lo_title"))), body)
         self.launch_btn.clicked.connect(lambda: open_launch(self.win))
         top.addWidget(self.launch_btn)

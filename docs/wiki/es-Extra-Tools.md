@@ -288,6 +288,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone, solo para leer:** un parámetro de lanzamiento puede iniciar cualquier programa, así que ningún móvil puede cambiarlos. El PC tacha las contraseñas y claves antes de enviarlos.
 - Lo abres con el botón «Parámetros de lanzamiento» en la página «Estadísticas». No se pregunta nada a Steam, todo ocurre en un archivo de este PC.
 
+## 👥 Cuántas personas juegan ahora mismo a tus juegos (3.5.2)
+
+- **Un vistazo a cada sala:** «Número de jugadores» muestra para toda tu biblioteca cuántas personas tienen abierto cada juego en este momento, con búsqueda, filtro y como tabla CSV.
+- **De abarrotado a desierto:** cada juego dice lo vivo que está. Los juegos sin un alma están marcados, y también aquellos en los que tu PC es toda la comunidad. Si Steam no cuenta un juego, lo pone así en lugar de un cero.
+- **Lo habitual:** Steam solo dice el número actual. Por eso el programa anota el mejor número de cada día y, tras tres días, muestra si juega más o menos gente de lo normal, además del máximo que ha visto.
+- **Cuando un juego despierta o se duerme:** si quieres, recibes un aviso en el PC, el móvil o Discord. Solo cuenta si una segunda consulta horas después dice lo mismo, porque a las cuatro de la mañana todos los juegos están tranquilos. Desactivado de fábrica.
+- **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo. Los juegos ocultos no aparecen.
+- Lo abres con el botón «Número de jugadores» en la página «Estadísticas». No hace falta clave ni inicio de sesión. Steam responde sobre un solo juego por pregunta, así que una biblioteca grande se consulta en pequeñas tandas a lo largo del día; tú decides cada cuánto y a qué ritmo.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

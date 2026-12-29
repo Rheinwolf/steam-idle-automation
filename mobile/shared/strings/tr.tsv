@@ -1654,6 +1654,35 @@ ln_err_nofile	Steam'in başlatma seçenekleri dosyası yok ya da okunamıyor.
 ln_err_changed	Steam'in dosyası beklenenden farklı görünüyor. Dokunulmadı.
 ln_err_write	Steam'in dosyası yazılamadı. Dosya değişmedi, değişiklik beklemeye devam ediyor.
 ln_err_running	Steam hâlâ çalışıyor. Önce kapat, yoksa değişikliğin üzerine yazar.
+pn_title	Oyuncu sayıları
+pn_hint	Şu anda dünyada kaç kişinin oyunlarını oynadığı. Steam yalnızca o anki sayıyı söyler. Olağan değer ve en yüksek sayı bu programın kendi notlarından gelir, bu yüzden her gün daha iyi olur.
+pn_look	Şimdi Steam'e sor
+pn_reading	Steam'e soruluyor …
+pn_progress	Steam'e soruluyor: %2$s oyundan %1$s
+pn_at	Durum: %1$s.
+pn_never	Steam'e henüz sorulmadı.
+pn_empty	Burada henüz bir şey yok.
+pn_sum	Şu anki oyuncular: %2$s oyununda %1$s.
+pn_sum_empty	Tek bir canın bile olmadığı oyunlar: %1$s.
+pn_sum_alone	Bilgisayarının topluluğun tamamı olduğu oyunlar: %1$s.
+pn_waiting	Olağandan uzak, ikinci bakış karar verir: %1$s.
+pn_usual	Olağan
+pn_peak	En yüksek
+pn_show_all	Tümü
+pn_show_news	Son fark edilenler
+pn_state_crowd	Kalabalık
+pn_state_alive	Canlı
+pn_state_tiny	Neredeyse kimse
+pn_state_alone	Yalnızca sen
+pn_state_empty	Hiç kimse
+pn_state_unknown	Steam saymıyor
+pn_state_wake	Uyanıyor
+pn_state_fall	Uykuya dalıyor
+pn_err_nogames	Kütüphane henüz yüklenmedi.
+pn_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
+pn_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebilir.
+pn_err_changed	Steam, bu programın anlamadığı bir şekilde yanıt verdi. Daha sonra yeniden dener.
+pn_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

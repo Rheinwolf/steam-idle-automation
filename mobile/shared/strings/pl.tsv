@@ -1654,6 +1654,35 @@ ln_err_nofile	Brak pliku Steam z opcjami uruchamiania lub nie da się go odczyta
 ln_err_changed	Plik Steam wygląda inaczej niż oczekiwano. Nie został ruszony.
 ln_err_write	Nie udało się zapisać pliku Steam. Jest bez zmian, zmiana nadal czeka.
 ln_err_running	Steam nadal działa. Najpierw go zamknij, inaczej nadpisze zmianę.
+pn_title	Liczba graczy
+pn_hint	Ile osób na całym świecie gra w tej chwili w twoje gry. Steam podaje tylko bieżącą liczbę. Zwykła wartość i maksimum pochodzą z notatek tego programu, więc z każdym dniem są lepsze.
+pn_look	Zapytaj Steam teraz
+pn_reading	Trwa pytanie do Steam …
+pn_progress	Pytanie do Steam: %1$s z %2$s gier
+pn_at	Stan na %1$s.
+pn_never	Steam nie został jeszcze zapytany.
+pn_empty	Nic tu jeszcze nie ma.
+pn_sum	Graczy w tej chwili: %1$s, w twoich grach: %2$s.
+pn_sum_empty	Gry bez żywej duszy: %1$s.
+pn_sum_alone	Gry, w których twój PC to cała społeczność: %1$s.
+pn_waiting	Daleko od zwykłych, zdecyduje drugie sprawdzenie: %1$s.
+pn_usual	Zwykle
+pn_peak	Najwięcej
+pn_show_all	Wszystkie
+pn_show_news	Ostatnio zauważone
+pn_state_crowd	Tłoczno
+pn_state_alive	Żyje
+pn_state_tiny	Prawie nikt
+pn_state_alone	Tylko ty
+pn_state_empty	Nikt
+pn_state_unknown	Steam nie liczy
+pn_state_wake	Budzi się
+pn_state_fall	Zasypia
+pn_err_nogames	Biblioteka nie jest jeszcze wczytana.
+pn_err_net	Steam nie odpowiedział. Program spróbuje później.
+pn_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
+pn_err_changed	Steam odpowiedział w sposób, którego ten program nie rozumie. Spróbuje ponownie później.
+pn_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)
