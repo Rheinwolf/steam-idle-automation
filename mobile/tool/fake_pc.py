@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_review, remote_wishes, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_paid, remote_review, remote_saves, remote_wishes, save_guard_desk, savegames, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -132,6 +132,7 @@ class FakeBridge:
         self.wishlist = Settings(language="en", steam_id=ME, wishlist_check_hours=6, wishlist_country="DE")
         self.wishes = wish_desk.WishDesk(lambda: self.wishlist, lambda: Translator("en"), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, found=lambda _r: None,  # v3.3.3
                                          desktop=lambda *_: None, phone=lambda *_: None, out=lambda *_: None)
+        self.save_guard = self._guard()
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -487,6 +488,21 @@ class FakeBridge:
         return [wishlist.WishItem(504230, "Celeste", 1999, 1999, 0, "19,99€", "19,99€"), wishlist.WishItem(646570, "Slay the Spire", 837, 2499, 66, "8,37€", "24,99€", discount_end=end),
                 wishlist.WishItem(413150, "Stardew Valley", 1119, 1399, 20, "11,19€", "13,99€", discount_end=end), wishlist.WishItem(1030300, "Hollow Knight: Silksong", 1950, 1950, 0, "19,50€", "19,50€")]
 
+    def _guard(self) -> save_guard_desk.GuardDesk:
+        """v3.3.4: a made-up Steam folder with two savegames; the backups are real files in the folder of this fake PC."""
+        steam = Path(self.folder.name) / "steam"
+        (steam / "steamapps").mkdir(parents=True)
+        for appid, text in ((1245620, "Maidenless"), (413150, "Year 3, parsnips")):
+            save = steam / "userdata/7" / str(appid) / "remote/save.dat"
+            save.parent.mkdir(parents=True)
+            save.write_text(text, encoding="utf-8")
+        s = Settings(language="en", steam_path=str(steam), steam_id=str(savegames.STEAMID64_BASE + 7), savegame_dir=str(Path(self.folder.name) / "backups"), savegame_ludusavi=False, asv_on=True)
+        engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n) for a, n in GAMES], ludusavi_manifest=lambda: None)
+        return save_guard_desk.GuardDesk(engine, lambda: (), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
+
+    def remote_saves(self, ask: dict) -> dict:
+        return remote_saves.answer(self.save_guard, ask)
+
     def remote_wishes(self, ask: dict) -> dict:
         return remote_wishes.answer(self.wishes, ask)
 
@@ -501,6 +517,8 @@ class FakeBridge:
             return {"ok": self.paid.start()}
         if action.startswith("wish_"):
             return self.wishes.action(action, body)
+        if action.startswith("saves_"):
+            return self.save_guard.action(action, body)
         if action.startswith("friend_ach_"):
             return remote_friends.action(self.friend_ach, action, body, True, lambda key, /, **_: key, "friend_ach_")
         if action == "achievements_start" and body.get("confirm") is not True:

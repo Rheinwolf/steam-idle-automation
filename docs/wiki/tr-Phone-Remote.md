@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Oyun kayıtları kendiliğinden yedeklenir (3.3.4)
+
+- **Android ve iPhone'da da:** Kitaplıktaki “Kayıtlar” sayfası hangi oyunların yedeği olduğunu, tarihini ve boyutunu gösterir. Bilgisayarı yönetebilen telefonlar oradan yedek başlatabilir. Telefona hiçbir zaman dosya gitmez, geri yükleme yalnızca bilgisayarda yapılır.
+- Bu telefonlara yalnızca oyunların adları ile yedeklerin tarihi ve boyutu gider, asla bir dosya gitmez. Kontrol edebilen bir telefon yedekleme de başlatabilir.
+
 ## İstek listen için istek fiyatları (3.3.3)
 
 - **Android ve iPhone'da da:** Kütüphanedeki “İstek listesi ve indirim alarmı” sayfası fiyatları, en düşük fiyatları ve fırsatların bitişini arama ve filtrelerle gösterir. PC'yi yönetebilen telefonlar orada istek fiyatı belirleyebilir. Listeyi hangi telefonların göreceğini PC'de seçersin ve telefon hiçbir şey saklamaz.

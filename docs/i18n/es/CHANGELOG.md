@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Nuevo – Las partidas guardadas se copian solas
+- **Juegas, paras, guardado:** cuando dejas de jugar, el programa copia las partidas guardadas del juego. Antes las compara con la última copia, para no copiar nada dos veces si no ha cambiado nada.
+- **Recoge lo suyo:** se conservan cinco copias automáticas por juego, o las que quieras. También puedes fijar una antigüedad máxima y un límite de espacio. La más reciente se queda siempre, y las copias hechas a mano nunca se borran por esto.
+- **Tus reglas:** todos los juegos, solo algunos o todos menos algunos. Si quieres, también copia al iniciar un juego o cada pocos minutos mientras juegas. El botón «Copiar lo que ha cambiado» lo hace al momento para todos los juegos. Te avisa solo si algo sale mal, después de cada copia o nunca.
+- **También en Android y iPhone:** la página «Partidas» de la biblioteca muestra qué juegos tienen copias, de cuándo son y cuánto ocupan. Los teléfonos que pueden controlar el PC pueden iniciar una copia allí. Al teléfono nunca llega ningún archivo, y las copias solo se restauran en el PC.
+- Funciona mientras el programa está en marcha, con juegos iniciados desde Steam. En Mac, Steam no dice qué juego está abierto, así que allí solo funciona el botón. Viene desactivado; se activa en los ajustes.
+
 ## [3.3.3] – 2026-12-30
 
 ### Nuevo – Precios deseados para tu lista de deseados

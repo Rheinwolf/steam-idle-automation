@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Nowość – Zapisy gier kopiują się same
+- **Grasz, kończysz, zapisane:** gdy kończysz grę, program kopiuje jej zapisy. Najpierw porównuje je z ostatnią kopią, więc nic nie jest kopiowane dwa razy, jeśli nic się nie zmieniło.
+- **Sam po sobie sprząta:** zostaje pięć automatycznych kopii na grę albo tyle, ile chcesz. Możesz też ustawić maksymalny wiek i limit miejsca. Najnowsza zostaje zawsze, a kopii zrobionych ręcznie to nigdy nie usuwa.
+- **Twoje zasady:** wszystkie gry, tylko niektóre albo wszystkie oprócz niektórych. Jeśli chcesz, kopia powstaje też przy uruchomieniu gry lub co kilka minut podczas grania. Przycisk „Skopiuj to, co się zmieniło” robi to od razu dla wszystkich gier. Powiadomienie przychodzi tylko, gdy coś poszło nie tak, po każdej kopii albo nigdy.
+- **Także na Androidzie i iPhonie:** strona „Zapisy gier” w bibliotece pokazuje, które gry mają kopie, z kiedy i jak duże. Telefony, które mogą sterować komputerem, mogą tam uruchomić kopię. Na telefon nigdy nie trafia żaden plik, a przywracanie działa tylko na komputerze.
+- Działa, gdy program jest uruchomiony, dla gier włączanych przez Steam. Na Macu Steam nie mówi, która gra działa, więc tam jest tylko przycisk. Domyślnie wyłączone; włączysz to w ustawieniach.
+
 ## [3.3.3] – 2026-12-30
 
 ### Nowość – Ceny życzeń dla twojej listy życzeń

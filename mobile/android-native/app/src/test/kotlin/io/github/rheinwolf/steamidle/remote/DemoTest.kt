@@ -15,6 +15,7 @@ import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.Perfect
+import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.Rank
@@ -42,6 +43,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -128,6 +130,18 @@ class DemoTest {
         assertEquals(p.unknown, api.paid(PaidAsk(PaidAsk.UNKNOWN)).total); assertEquals(listOf(p.items[2].name), api.paid(PaidAsk(), 2, 1).items.map { it.name })
         assertEquals(listOf(true), api.paid(PaidAsk(words = "rubber")).items.map { it.back })
         api.action("paid_look"); assertTrue(api.paid(PaidAsk()).running)
+    }
+
+    /** v3.3.4: invented backups; one more can be made, and only one at a time. */
+    @Test fun theSavegamesOfTheDemo() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.saves); assertTrue(api.ping().has("saves") && api.ping().can("saves_all") && api.ping().can("saves_one"))
+        val p = api.saves(SaveAsk()); assertEquals(p.games, p.items.size); assertFalse(p.busy); assertEquals(p.items.map { it.last }.sortedDescending(), p.items.map { it.last })
+        for ((show, n) in listOf(SaveAsk.AUTO to p.auto, SaveAsk.HAND to p.hand)) assertEquals(n, api.saves(SaveAsk(show)).also { assertTrue(it.total in 1 until p.games) }.total)
+        val old = p.items.last(); api.action("saves_one", mapOf("appid" to old.appid))
+        val more = api.saves(SaveAsk()); assertTrue(more.running); assertEquals(old.appid, more.items[0].appid); assertEquals(old.count + 1, more.items[0].count)
+        assertThrows(Refused::class.java) { runBlocking { api.action("saves_all") } }
+        assertEquals(listOf(old.appid), api.saves(SaveAsk(words = old.name.uppercase())).items.map { it.appid })
     }
 
     /** v3.3.3: an invented wishlist; a wish changes what fits. */

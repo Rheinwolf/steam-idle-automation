@@ -62,7 +62,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `version_backups/`, `version_back_*.json` (2.2.0) | Terug naar een oudere versie: Instellingen en lijsten kopiëren vóór een downgrade |
 | `screenshots/` (1.6.3) | back-ups van verwijderde screenshots (`shots_backup_dir` wijzigt de map). Namen van Workshop-items worden zonder je account bij Steam opgevraagd en in de cache bewaard |
 | `control_….json` (1.5.5) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
-| `savegames/`, `collections_backup/` | back-ups |
+| `savegames/`, `collections_backup/` | back-ups, ook de automatische (3.3.4) |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 
 ## Leesbare, gesorteerde bestanden (1.1.7)

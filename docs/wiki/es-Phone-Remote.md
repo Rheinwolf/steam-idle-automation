@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Las partidas guardadas se copian solas (3.3.4)
+
+- **También en Android y iPhone:** la página «Partidas» de la biblioteca muestra qué juegos tienen copias, de cuándo son y cuánto ocupan. Los teléfonos que pueden controlar el PC pueden iniciar una copia allí. Al teléfono nunca llega ningún archivo, y las copias solo se restauran en el PC.
+- A esos móviles solo van los nombres de los juegos y la fecha y el tamaño de las copias, nunca un archivo. Un móvil que puede controlar también puede iniciar una copia.
+
 ## Precios deseados para tu lista de deseados (3.3.3)
 
 - **También en Android y iPhone:** la página «Lista de deseos y alarma de ofertas» de la biblioteca muestra precios, precios más bajos y el final de las ofertas, con búsqueda y filtros. Los teléfonos que pueden controlar el PC pueden poner precios deseados allí. En el PC eliges qué teléfonos ven la lista, y el teléfono no guarda nada.

@@ -529,6 +529,7 @@ steam-idle serve playtime
 | 3.3.1 | Strażnik kart | ✅ |
 | 3.3.2 | Poprawki strażnika kart, zatrzymywania i zmiany konta | ✅ |
 | 3.3.3 | Ceny życzeń dla twojej listy życzeń | ✅ |
+| 3.3.4 | Zapisy gier kopiują się same | ✅ |
 
 ## Społeczność
 

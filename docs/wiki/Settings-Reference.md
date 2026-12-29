@@ -595,6 +595,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `wp_desktop` | on | Wishlist and deal alarm – Message on this PC (3.3.3) |
 | `wp_phone` | on | Wishlist and deal alarm – Message on the phone (3.3.3) |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
+| `asv_on` | off | Back up savegames automatically – Back up after playing (3.3.4) |
+| `asv_keep` | 5 | Back up savegames automatically – Automatic backups per game (0 = all) [0–999] (3.3.4) |
+| `asv_scope` | `all` | Back up savegames automatically – Which games: `all` = All that I play / `only` = Only those in the list / `except` = All except those in the list (3.3.4) |
+| `asv_games` | `[]` | Back up savegames automatically – List of games (AppIDs) (3.3.4) |
+| `asv_wait` | 20 | Back up savegames automatically – Seconds to wait after the game has ended [5–600] (3.3.4) |
+| `asv_start` | off | Back up savegames automatically – Also back up when a game starts (3.3.4) |
+| `asv_every` | 0 | Back up savegames automatically – Also while playing, every … minutes (0 = no) [0–240] (3.3.4) |
+| `asv_min` | 0 | Back up savegames automatically – Only after at least … minutes of playing [0–120] (3.3.4) |
+| `asv_days` | 0 | Back up savegames automatically – Delete automatic backups after … days (0 = never) [0–3650] (3.3.4) |
+| `asv_max_mb` | 500 | Back up savegames automatically – Leave out games with savegames above … MB [1–100000] (3.3.4) |
+| `asv_total_mb` | 0 | Back up savegames automatically – Room for all automatic backups together in MB (0 = no limit) [0–10000000] (3.3.4) |
+| `asv_tell` | `trouble` | Back up savegames automatically – Messages about automatic backups: `trouble` = Only when something went wrong / `all` = After every backup / `none` = Never (3.3.4) |
+| `asv_desktop` | on | Back up savegames automatically – Message on this PC (3.3.4) |
+| `asv_phone` | on | Back up savegames automatically – Message on the phone (3.3.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
@@ -787,6 +801,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_friend_achievements` (3.2.6) | `same` | Phones may see the comparison of achievements: `same` = Same as for the hours / `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
 | `remote_paid` (3.3.0) | `admin` | Which phones may see the paid prices: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent. |
 | `remote_wishes` (3.3.3) | `all` | Which phones may see the wishlist: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The list, its prices and your wishes then go from this PC to those phones, only over the encrypted line. Changing a wish needs a phone that may control. |
+| `remote_saves` (3.3.4) | `all` | Which phones may see the savegame backups: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only the names of the games and the date and size of the backups go to those phones, never a file. A phone that may control can also start a backup. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -830,7 +845,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

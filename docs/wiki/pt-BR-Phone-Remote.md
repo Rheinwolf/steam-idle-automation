@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Os jogos salvos fazem backup sozinhos (3.3.4)
+
+- **Também no Android e no iPhone:** a página “Saves” na biblioteca mostra quais jogos têm backups, de quando são e o tamanho. Celulares que podem controlar o PC podem iniciar um backup ali. Nenhum arquivo vai para o celular, e a restauração é feita só no PC.
+- Para esses celulares vão só os nomes dos jogos e a data e o tamanho dos backups, nunca um arquivo. Um celular que pode controlar também pode iniciar um backup.
+
 ## Preços desejados para sua lista de desejos (3.3.3)
 
 - **Também no Android e no iPhone:** a página “Lista de desejos e alerta de ofertas” na biblioteca mostra preços, menores preços e o fim das ofertas, com busca e filtros. Celulares que podem controlar o PC podem definir preços desejados ali. No PC você escolhe quais celulares veem a lista, e o celular não guarda nada.

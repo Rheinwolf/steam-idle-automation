@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Savegames backed up by themselves (3.3.4)
+
+- **On Android and iPhone, too:** the page “Savegames” in the library shows which games have backups, from when and how large. Phones that may control the PC can start a backup there. No file ever goes to the phone, and backups are put back only on the PC.
+- Only the names of the games and the date and size of the backups go to those phones, never a file. A phone that may control can also start a backup.
+
 ## Wish prices for your wishlist (3.3.3)
 
 - **On Android and iPhone, too:** the page “Wishlist and deal alarm” in the library shows prices, lowest prices and when an offer ends, with search and filters. Phones that may control the PC can set wish prices there. On the PC you choose which phones see the list, and the phone keeps nothing.

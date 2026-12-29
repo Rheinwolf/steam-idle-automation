@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Novo – Os jogos salvos fazem backup sozinhos
+- **Jogou, parou, está salvo:** quando você para de jogar, o programa copia os jogos salvos. Antes ele compara com o último backup, para não copiar nada duas vezes se nada mudou.
+- **Ele mesmo arruma:** ficam cinco backups automáticos por jogo, ou quantos você quiser. Também dá para definir uma idade máxima e um limite de espaço. O mais recente sempre fica, e os backups feitos à mão nunca são apagados por isso.
+- **Suas regras:** todos os jogos, só alguns ou todos menos alguns. Se quiser, ele também faz backup ao iniciar um jogo ou a cada poucos minutos enquanto você joga. O botão “Fazer backup do que mudou” faz isso na hora para todos os jogos. O aviso vem só quando algo dá errado, depois de cada backup ou nunca.
+- **Também no Android e no iPhone:** a página “Saves” na biblioteca mostra quais jogos têm backups, de quando são e o tamanho. Celulares que podem controlar o PC podem iniciar um backup ali. Nenhum arquivo vai para o celular, e a restauração é feita só no PC.
+- Funciona enquanto o programa está aberto, com jogos iniciados pelo Steam. No Mac, o Steam não informa qual jogo está aberto, por isso lá só o botão funciona. Vem desligado; você liga nas configurações.
+
 ## [3.3.3] – 2026-12-30
 
 ### Novo – Preços desejados para sua lista de desejos

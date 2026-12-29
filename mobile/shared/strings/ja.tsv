@@ -1317,6 +1317,28 @@ wp_err_empty	ウィッシュリストが空か非公開です – Steam › プ�
 wp_err_noid	SteamID64 が見つかりません – 設定で指定してください。
 wp_checked	最終確認: %1$s
 wp_phone	リストは暗号化された接続でPCから届き、スマートフォンには何も保存されません。購入が行われることは決してありません。
+sv_title	セーブデータ
+sv_off	自動バックアップはオフです。PC の設定でオンにできます。
+sv_show_all	すべて
+sv_show_auto	自動
+sv_show_hand	手動
+sv_count	バックアップ: %1$s、自動: %2$s
+sv_files	ファイル: %1$s
+sv_none	バックアップはまだありません。
+sv_one	このゲームを今すぐバックアップ
+sv_now	変更分をバックアップ
+sv_running	セーブデータをバックアップ中 …
+sv_waits	ゲームのプレイを待っています。
+sv_cannot	このシステムでは実行中のゲームを Steam が知らせないため、バックアップはボタンでのみ行われます。
+sv_result	バックアップ済み: %1$s (%2$s)、変更なし: %3$s
+sv_problems	問題: %1$s
+sv_tag_auto	自動
+sv_tag_manual	バックアップ
+sv_tag_before	復元前
+sv_err_nosteam	Steam フォルダーが見つかりません。
+sv_playing	ゲームを実行中です。終了するとバックアップします。
+sv_err_failed	バックアップを読み書きできませんでした。理由は PC のログにあります。
+sv_phone	PC から届くのは名前と日時とサイズだけです。常に暗号化された接続を使い、ファイルは決して送られません。復元は PC 本体で行います。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.4] – 2026-12-30
+
+### Nieuw – Savegames maken vanzelf een back-up
+- **Spelen, stoppen, veilig:** als je stopt met een spel, kopieert het programma de savegames. Eerst vergelijkt het ze met de laatste back-up, zodat er niets dubbel wordt gekopieerd als er niets is veranderd.
+- **Het ruimt zelf op:** per spel blijven vijf automatische back-ups staan, of zoveel als je wilt. Je kunt ook een maximale leeftijd en een limiet voor de ruimte instellen. De nieuwste blijft altijd, en back-ups die je zelf hebt gemaakt worden hierdoor nooit verwijderd.
+- **Jouw regels:** alle spellen, alleen sommige of alle behalve sommige. Als je wilt, komt er ook een back-up als een spel start of om de paar minuten terwijl je speelt. De knop “Back-up maken van wat veranderd is” doet het meteen voor alle spellen. Je hoort er alleen iets van als er iets misgaat, na elke back-up of nooit.
+- **Ook op Android en iPhone:** de pagina “Savegames” in de bibliotheek laat zien welke spellen back-ups hebben, van wanneer en hoe groot. Telefoons die de pc mogen bedienen, kunnen daar een back-up starten. Er gaat nooit een bestand naar de telefoon, en terugzetten kan alleen op de pc.
+- Het werkt zolang het programma draait, voor spellen die je via Steam start. Op een Mac zegt Steam niet welk spel draait, dus daar werkt alleen de knop. Standaard staat het uit; je zet het aan in de instellingen.
+
 ## [3.3.3] – 2026-12-30
 
 ### Nieuw – Wensprijzen voor je verlanglijst

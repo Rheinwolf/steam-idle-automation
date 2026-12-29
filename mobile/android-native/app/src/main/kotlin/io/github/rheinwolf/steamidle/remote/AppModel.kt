@@ -80,6 +80,7 @@ import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
@@ -574,6 +575,10 @@ class AppModel(
     /** The wishlist with its prices, for the phones the PC allows it (v3.3.3). */
     val wishesOn get() = has("wishes") && status?.me?.wishes == true
     suspend fun wishes(ask: WishAsk, offset: Int = 0, limit: Int = 50) = ask { it.wishes(ask, offset, limit) }
+
+    /** The savegame backups, for the phones the PC allows it (v3.3.4). */
+    val savesOn get() = has("saves") && status?.me?.saves == true
+    suspend fun saves(ask: SaveAsk, offset: Int = 0, limit: Int = 50) = ask { it.saves(ask, offset, limit) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
 
     // ---- news of the own games (v3.2.4) ----

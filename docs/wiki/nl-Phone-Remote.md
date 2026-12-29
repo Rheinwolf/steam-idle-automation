@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Savegames maken vanzelf een back-up (3.3.4)
+
+- **Ook op Android en iPhone:** de pagina “Savegames” in de bibliotheek laat zien welke spellen back-ups hebben, van wanneer en hoe groot. Telefoons die de pc mogen bedienen, kunnen daar een back-up starten. Er gaat nooit een bestand naar de telefoon, en terugzetten kan alleen op de pc.
+- Alleen de namen van de games en de datum en grootte van de back-ups gaan naar die telefoons, nooit een bestand. Een telefoon die mag bedienen kan ook een back-up starten.
+
 ## Wensprijzen voor je verlanglijst (3.3.3)
 
 - **Ook op Android en iPhone:** de pagina “Verlanglijst en aanbiedingsalarm” in de bibliotheek toont prijzen, laagste prijzen en het einde van aanbiedingen, met zoeken en filters. Telefoons die de pc mogen bedienen, kunnen daar wensprijzen instellen. Op de pc kies je welke telefoons de lijst zien, en de telefoon bewaart niets.

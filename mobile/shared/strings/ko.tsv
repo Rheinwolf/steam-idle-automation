@@ -1317,6 +1317,28 @@ wp_err_empty	찜 목록이 비어 있거나 비공개입니다 – Steam › 프
 wp_err_noid	SteamID64를 찾지 못했습니다 – 설정에서 입력하세요.
 wp_checked	마지막 확인: %1$s
 wp_phone	목록은 암호화된 연결을 통해 PC에서 오며 휴대폰에는 아무것도 저장되지 않습니다. 구매는 절대 이루어지지 않습니다.
+sv_title	세이브
+sv_off	자동 백업이 꺼져 있습니다. PC 설정에서 켤 수 있습니다.
+sv_show_all	모두
+sv_show_auto	자동
+sv_show_hand	수동
+sv_count	백업: %1$s, 자동: %2$s
+sv_files	파일: %1$s
+sv_none	아직 백업이 없습니다.
+sv_one	이 게임 지금 백업
+sv_now	변경된 항목 백업
+sv_running	세이브 백업 중 …
+sv_waits	게임 플레이를 기다리는 중입니다.
+sv_cannot	이 시스템에서는 Steam이 실행 중인 게임을 알려 주지 않아 버튼으로만 백업됩니다.
+sv_result	백업됨: %1$s (%2$s), 변경 없음: %3$s
+sv_problems	문제: %1$s
+sv_tag_auto	자동
+sv_tag_manual	백업
+sv_tag_before	복원 전
+sv_err_nosteam	Steam 폴더를 찾지 못했습니다.
+sv_playing	게임이 실행 중입니다. 끝내면 백업합니다.
+sv_err_failed	백업을 읽거나 쓸 수 없습니다. 이유는 PC의 로그에 있습니다.
+sv_phone	PC에서는 이름, 날짜, 크기만 항상 암호화된 연결로 오며 파일은 절대 오지 않습니다. 복원은 PC에서 직접 합니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

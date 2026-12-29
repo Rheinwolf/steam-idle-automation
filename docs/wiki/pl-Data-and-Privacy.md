@@ -62,7 +62,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `version_backups/`, `version_back_*.json` (2.2.0) | Powrót do starszej wersji: Kopiuj ustawienia i listy przed powrotem do starszej wersji |
 | `screenshots/` (1.6.3) | kopie usuniętych zrzutów (`shots_backup_dir` zmienia folder). O nazwy elementów Warsztatu program pyta Steam bez twojego konta i zapisuje je w pamięci podręcznej |
 | `control_….json` (1.5.5) | jak wiersz poleceń znajduje działający program (port i jednorazowy klucz, czytelny tylko dla ciebie, usuwany przy zamknięciu) |
-| `savegames/`, `collections_backup/` | kopie zapasowe |
+| `savegames/`, `collections_backup/` | kopie zapasowe, także automatyczne (3.3.4) |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |
 
 ## Czytelne, posortowane pliki (1.1.7)

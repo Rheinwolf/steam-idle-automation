@@ -1317,6 +1317,28 @@ wp_err_empty	İstek listesi boş veya gizli – Steam › Profil › Gizlilik'te
 wp_err_noid	SteamID64 bulunamadı – ayarlarda belirtin.
 wp_checked	Son bakış: %1$s
 wp_phone	Liste, şifreli bağlantı üzerinden bilgisayarından gelir ve telefon hiçbirini saklamaz. Hiçbir zaman bir şey satın alınmaz.
+sv_title	Kayıtlar
+sv_off	Otomatik yedekleme kapalı. PC'nin ayarlarından açabilirsiniz.
+sv_show_all	Hepsi
+sv_show_auto	Otomatik
+sv_show_hand	Elle
+sv_count	Yedek: %1$s, otomatik: %2$s
+sv_files	Dosya: %1$s
+sv_none	Henüz yedek yok.
+sv_one	Bu oyunu şimdi yedekle
+sv_now	Değişenleri yedekle
+sv_running	Oyun kayıtları yedekleniyor …
+sv_waits	Bir oyun oynamanızı bekliyor.
+sv_cannot	Bu sistemde Steam hangi oyunun çalıştığını söylemez, bu yüzden yedekler yalnızca düğmeyle alınır.
+sv_result	Yedeklenen: %1$s (%2$s), değişmeyen: %3$s
+sv_problems	sorun: %1$s
+sv_tag_auto	Otomatik
+sv_tag_manual	Yedek
+sv_tag_before	Geri yükleme öncesi
+sv_err_nosteam	Steam klasörü bulunamadı.
+sv_playing	Şu an bir oyun çalışıyor. Bitirince yedeklenir.
+sv_err_failed	Yedekler okunamadı veya yazılamadı. Nedeni PC'deki günlükte.
+sv_phone	Bilgisayarından yalnızca adlar, tarihler ve boyutlar gelir; her zaman şifreli bağlantıyla, asla dosya değil. Yedekleri bilgisayarın kendisinde geri yüklersin.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

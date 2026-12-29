@@ -595,6 +595,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `wp_desktop` | açık | İstek listesi ve indirim alarmı – Bu bilgisayarda ileti (3.3.3) |
 | `wp_phone` | açık | İstek listesi ve indirim alarmı – Telefonda ileti (3.3.3) |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
+| `asv_on` | kapalı | Oyun kayıtlarını otomatik yedekle – Oyundan sonra yedekle (3.3.4) |
+| `asv_keep` | 5 | Oyun kayıtlarını otomatik yedekle – Oyun başına otomatik yedek (0 = hepsi) [0–999] (3.3.4) |
+| `asv_scope` | `all` | Oyun kayıtlarını otomatik yedekle – Hangi oyunlar: `all` = Oynadıklarımın hepsi / `only` = Yalnızca listedekiler / `except` = Listedekiler dışında hepsi (3.3.4) |
+| `asv_games` | `[]` | Oyun kayıtlarını otomatik yedekle – Oyun listesi (AppID) (3.3.4) |
+| `asv_wait` | 20 | Oyun kayıtlarını otomatik yedekle – Oyun kapandıktan sonra beklenecek saniye [5–600] (3.3.4) |
+| `asv_start` | kapalı | Oyun kayıtlarını otomatik yedekle – Oyun başlarken de yedekle (3.3.4) |
+| `asv_every` | 0 | Oyun kayıtlarını otomatik yedekle – Oynarken de, her … dakikada bir (0 = hayır) [0–240] (3.3.4) |
+| `asv_min` | 0 | Oyun kayıtlarını otomatik yedekle – Yalnızca en az … dakika oynandıysa [0–120] (3.3.4) |
+| `asv_days` | 0 | Oyun kayıtlarını otomatik yedekle – Otomatik yedekleri … gün sonra sil (0 = asla) [0–3650] (3.3.4) |
+| `asv_max_mb` | 500 | Oyun kayıtlarını otomatik yedekle – Kayıtları … MB'tan büyük oyunları atla [1–100000] (3.3.4) |
+| `asv_total_mb` | 0 | Oyun kayıtlarını otomatik yedekle – Tüm otomatik yedekler için yer, MB (0 = sınırsız) [0–10000000] (3.3.4) |
+| `asv_tell` | `trouble` | Oyun kayıtlarını otomatik yedekle – Otomatik yedekler hakkında bildirimler: `trouble` = Yalnızca bir sorun olursa / `all` = Her yedekten sonra / `none` = Asla (3.3.4) |
+| `asv_desktop` | açık | Oyun kayıtlarını otomatik yedekle – Bu bilgisayarda ileti (3.3.4) |
+| `asv_phone` | açık | Oyun kayıtlarını otomatik yedekle – Telefonda ileti (3.3.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Onların kayıtlarını da ara (önerilir) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Steam'e kendi eklediğin oyunlar (2.5.5) |
@@ -787,6 +801,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_friend_achievements` (3.2.6) | `same` | Telefonlar başarım karşılaştırmasını görebilir: `same` = Saatlerdeki gibi / `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
 | `remote_paid` (3.3.0) | `admin` | Ödenen fiyatları hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez. |
 | `remote_wishes` (3.3.3) | `all` | İstek listesini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Liste, fiyatlar ve istekleriniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Bir isteği yalnızca kontrol edebilen telefon değiştirebilir. |
+| `remote_saves` (3.3.4) | `all` | Oyun kaydı yedeklerini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Bu telefonlara yalnızca oyunların adları ile yedeklerin tarihi ve boyutu gider, asla bir dosya gitmez. Kontrol edebilen bir telefon yedekleme de başlatabilir. |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
@@ -830,7 +845,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3), `saves` = Oyun kayıtlarını otomatik yedekle (3.3.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

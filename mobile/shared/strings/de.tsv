@@ -1317,6 +1317,28 @@ wp_err_empty	Wunschliste ist leer oder privat – in Steam › Profil › Privat
 wp_err_noid	Keine SteamID64 gefunden – bitte in den Einstellungen eintragen.
 wp_checked	Zuletzt nachgeschaut: %1$s
 wp_phone	Die Liste kommt von deinem PC, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. Gekauft wird nie etwas.
+sv_title	Spielstände
+sv_off	Automatisches Sichern ist aus. Einschalten kannst du es in den Einstellungen des PCs.
+sv_show_all	Alle
+sv_show_auto	Automatisch
+sv_show_hand	Von Hand
+sv_count	Sicherungen: %1$s, davon automatisch: %2$s
+sv_files	Dateien: %1$s
+sv_none	Es gibt noch keine Sicherungen.
+sv_one	Dieses Spiel jetzt sichern
+sv_now	Geändertes jetzt sichern
+sv_running	Spielstände werden gesichert …
+sv_waits	Wartet darauf, dass du etwas spielst.
+sv_cannot	Auf diesem System verrät Steam nicht, welches Spiel läuft. Gesichert wird hier nur über den Knopf.
+sv_result	Gesichert: %1$s (%2$s), unverändert: %3$s
+sv_problems	Probleme: %1$s
+sv_tag_auto	Automatisch
+sv_tag_manual	Sicherung
+sv_tag_before	Vor Zurückspielen
+sv_err_nosteam	Steam-Ordner nicht gefunden.
+sv_playing	Gerade läuft ein Spiel. Gesichert wird, wenn du aufhörst.
+sv_err_failed	Die Sicherungen konnten nicht gelesen oder geschrieben werden. Warum, steht im Protokoll am PC.
+sv_phone	Vom PC kommen nur Namen, Daten und Größen, immer über die verschlüsselte Leitung, nie eine Datei. Zurückspielen kannst du eine Sicherung nur am PC selbst.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

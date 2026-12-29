@@ -62,7 +62,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `version_backups/`, `version_back_*.json` (2.2.0) | Voltar a uma versão anterior: Copiar configurações e listas antes de voltar de versão |
 | `screenshots/` (1.6.3) | backups das capturas excluídas (`shots_backup_dir` muda a pasta). Os nomes dos itens da Oficina são pedidos à Steam sem a sua conta e ficam em cache |
 | `control_….json` (1.5.5) | como a linha de comando encontra o programa em execução (porta e chave de uso único, legível só por você, apagado ao encerrar) |
-| `savegames/`, `collections_backup/` | backups |
+| `savegames/`, `collections_backup/` | backups, também os automáticos (3.3.4) |
 | `location.json` (por usuário) | qual pasta de dados está ativa |
 
 ## Arquivos legíveis e ordenados (1.1.7)

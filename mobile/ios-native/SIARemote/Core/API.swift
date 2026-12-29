@@ -213,6 +213,8 @@ final class API: @unchecked Sendable {
     func paid(_ ask: PaidAsk, offset: Int = 0, limit: Int = 50) async throws -> PaidPage { PaidPage(try await call("GET", "paid?" + ask.query(offset: offset, limit: limit))) }
     /// The wishlist with today's prices (PC v3.3.3+).
     func wishes(_ ask: WishAsk, offset: Int = 0, limit: Int = 50) async throws -> WishPage { WishPage(try await call("GET", "wishes?" + ask.query(offset: offset, limit: limit))) }
+    /// The savegame backups (PC v3.3.4+).
+    func saves(_ ask: SaveAsk, offset: Int = 0, limit: Int = 50) async throws -> SavePage { SavePage(try await call("GET", "saves?" + ask.query(offset: offset, limit: limit))) }
     /// The achievements of the friends beside the own ones (PC v3.2.6+).
     func friendAch(_ ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false, again: Bool = false) async throws -> AchPage {
         AchPage(try await call("GET", "friend_ach?" + ask.query(offset: offset, limit: limit, opened: opened, again: again)))

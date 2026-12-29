@@ -62,7 +62,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `version_backups/`, `version_back_*.json` (2.2.0) | Downgrade: Copy settings and lists before a downgrade |
 | `screenshots/` (1.6.3) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |
 | `control_….json` (1.5.5) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
-| `savegames/`, `collections_backup/` | backups |
+| `savegames/`, `collections_backup/` | backups, also the automatic ones (3.3.4) |
 | `location.json` (per user) | which data folder is active |
 
 ## Readable, sorted files (1.1.7)

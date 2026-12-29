@@ -11,6 +11,9 @@ import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
+import io.github.rheinwolf.steamidle.remote.core.SaveAsk
+import io.github.rheinwolf.steamidle.remote.core.SavePage
+import io.github.rheinwolf.steamidle.remote.core.sizeText
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.WishPage
@@ -637,6 +640,17 @@ class CoreTest {
         assertEquals("net", p.error); assertEquals(-1.0, p.perHour, 0.0); assertEquals("EUR", p.currency); assertEquals(listOf(2026 to 1234L), p.years)
         assertEquals(0.5, p.items[0].perHour, 0.0); assertTrue(p.items[0].guess && p.items[0].known)
         assertTrue(PaidPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).paid)
+    }
+
+    /** v3.3.4: the savegame backups of the PC. */
+    @Test fun theSavegames() {
+        assertEquals(mapOf("show" to "auto", "q" to "a b", "offset" to "50", "limit" to "9"), SaveAsk(SaveAsk.AUTO, " a b ").query(50, 9))
+        val p = SavePage(JSONObject("""{"on":true,"loaded":true,"error":"boom","games":2,"auto":1,"hand":2,"last":{"at":5,"done":1,"same":3,"size":7,"bad":2},"total":1,"items":[{"appid":7,"name":"X","last":9,"n":60,"auto":1,"size":2048,"copies":[{"at":9,"tag":"auto","files":2,"size":2000},{"at":4,"tag":"before-restore"},{"at":3,"tag":"new kind"}]}]}"""))
+        assertEquals("failed", p.error); assertTrue(p.on && p.watch && !p.busy); assertEquals(3, p.last.same); assertEquals(2, p.last.bad)
+        assertEquals(listOf("sv_tag_auto", "sv_tag_before", "sv_tag_manual"), p.items[0].copies.map { it.tag }); assertEquals(60, p.items[0].count)
+        val none = SavePage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on); assertFalse(SavePage(JSONObject("""{"error":"nosteam"}""")).busy)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).saves)
+        assertEquals(listOf("0 B", "1023 B", "1 KB"), listOf(-5L, 1023L, 1024L).map(::sizeText)); assertTrue(Regex("1[.,]5 MB").matches(sizeText(1_572_864)))
     }
 
     /** v3.3.3: the wishlist and what a game may cost. */

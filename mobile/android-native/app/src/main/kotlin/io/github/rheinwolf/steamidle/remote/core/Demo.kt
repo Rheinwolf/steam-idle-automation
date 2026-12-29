@@ -102,6 +102,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friend_ach" -> friendAch(query)
             "paid" -> paid(query)
             "wishes" -> wishes(query)
+            "saves" -> saves(query)
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
@@ -115,9 +116,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -150,7 +151,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -291,6 +292,35 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return j(
             "ok" to true, "at" to maxOf(began - 1800, wishAt / 1000), "running" to (clock() - wishAt < 3000), "error" to "", "now" to now, "currency" to "EUR",
             "games" to all.size, "sale" to all.count { it.optInt("cut") > 0 }, "fits" to all.count { it.text("why").isNotEmpty() }, "own" to all.count(::own),
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
+    // the savegame backups (v3.3.4): invented games, and nothing is ever written
+    private var saveAt = 0L // a backup was asked for; the invented one takes three seconds
+    private var saveLast = j("at" to began - 5400, "done" to 1, "same" to 0, "none" to 0, "size" to 1_840_000L, "bad" to 0)
+    private val copies: MutableMap<Int, List<JSONObject>> by lazy {
+        listOf(listOf("auto" to 1, "auto" to 26, "manual" to 90, "auto" to 170), listOf("auto" to 50, "before-restore" to 52), listOf("manual" to 400), listOf("auto" to 700, "auto" to 720)).withIndex().associateTo(linkedMapOf()) { (i, all) ->
+            900000101 + i to all.mapIndexed { n, (tag, hours) -> j("at" to began - hours * 3600L - 1800, "tag" to tag, "files" to 3 + i * 4, "size" to 1_840_000L * (i + 1) - n * 21_000L) }
+        }
+    }
+    private fun backUp(appid: Int) {
+        val old = copies[appid] ?: throw Refused(400, "unknown game")
+        if (clock() - saveAt < 3000) throw Refused(409, "busy")
+        saveAt = clock(); copies[appid] = listOf(JSONObject(old[0].toString()).put("at", now).put("tag", "manual")) + old
+        saveLast = j("at" to now, "done" to 1, "same" to copies.size - 1, "none" to 0, "size" to old[0].optLong("size"), "bad" to 0)
+    }
+    private fun saves(ask: Map<String, String>): JSONObject {
+        val all = copies.map { (appid, own) ->
+            j("appid" to appid, "name" to wished[appid - 900000101].text("name"), "last" to own[0].optLong("at"), "n" to own.size, "auto" to own.count { it.text("tag") == "auto" }, "size" to own.sumOf { it.optLong("size") }, "copies" to own)
+        }.sortedByDescending { it.optLong("last") }
+        fun auto(r: JSONObject) = r.optInt("auto") > 0
+        fun hand(r: JSONObject) = r.optInt("auto") < r.optInt("n")
+        val shown = all.filter { when (ask["show"]) { SaveAsk.AUTO -> auto(it); SaveAsk.HAND -> hand(it); else -> true } && it.text("name").contains(ask["q"].orEmpty(), true) }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        return j(
+            "ok" to true, "on" to true, "watch" to true, "loaded" to true, "running" to (clock() - saveAt < 3000), "error" to "", "now" to now, "playing" to 0, "last" to saveLast,
+            "games" to all.size, "auto" to all.count(::auto), "hand" to all.count(::hand), "size" to all.sumOf { it.optLong("size") },
             "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
         )
     }
@@ -509,6 +539,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friend_ach_stop" -> friendAchAt = 0
             "paid_look" -> paidAt = clock()
             "wish_look" -> wishAt = clock()
+            "saves_look" -> {}
+            "saves_all" -> backUp(900000101)
+            "saves_one" -> backUp(body.optInt("appid"))
             "wish_set" -> {
                 val appid = body.optInt("appid"); if (wished.none { it.optInt("appid") == appid }) throw Refused(400, "unknown game")
                 wishes[appid] = Wish(body.optLong("most"), "EUR", body.optInt("cut"), body.optBoolean("low"), body.optBoolean("mute"))

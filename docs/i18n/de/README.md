@@ -533,6 +533,7 @@ steam-idle serve playtime
 | 3.3.1 | Kartenwächter | ✅ |
 | 3.3.2 | Korrekturen für Kartenwächter, Stoppen und Kontowechsel | ✅ |
 | 3.3.3 | Wunschpreise für deine Wunschliste | ✅ |
+| 3.3.4 | Spielstände sichern sich von selbst | ✅ |
 
 ## Community
 

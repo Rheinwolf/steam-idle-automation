@@ -133,6 +133,14 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 - **Registry saves restored safely:** Before a restore, the present registry keys are now backed up too, and the question lists the keys. Only keys the database assigns to this game are written; everything else in a backup stays out. If one part of a backup is broken, nothing is changed at all.
 - **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
 
+### Savegames backed up by themselves (3.3.4)
+
+- **Play, stop, saved:** when you stop playing a game, the program copies its savegames. It compares them with the last backup first, so nothing is copied twice when nothing has changed.
+- **It tidies up after itself:** five automatic backups per game stay, or as many as you like. You can also set an age and a limit for the space they take. The newest one always stays, and backups you made by hand are never deleted by this.
+- **Your rules:** all games, only some, or all but some. If you like, it also backs up when a game starts or every few minutes while you play. The button “Back up what has changed” does it at once for all games. You hear about it only when something goes wrong, after every backup, or never.
+- **On Android and iPhone, too:** the page “Savegames” in the library shows which games have backups, from when and how large. Phones that may control the PC can start a backup there. No file ever goes to the phone, and backups are put back only on the PC.
+- It works while the program is running, for games you start through Steam. On a Mac, Steam does not say which game is running, so there only the button works. It is off until you turn it on in the settings.
+
 ## 💽 Disk space & installs (0.7.6)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 

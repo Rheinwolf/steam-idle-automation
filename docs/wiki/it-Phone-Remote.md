@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## I salvataggi si copiano da soli (3.3.4)
+
+- **Anche su Android e iPhone:** la pagina «Salvataggi» nella libreria mostra quali giochi hanno copie, di quando sono e quanto pesano. I telefoni che possono controllare il PC possono avviare lì una copia. Sul telefono non arriva mai alcun file, e il ripristino si fa solo sul PC.
+- A quei telefoni vanno solo i nomi dei giochi e la data e la dimensione dei backup, mai un file. Un telefono che può comandare può anche avviare un backup.
+
 ## Prezzi desiderati per la tua lista dei desideri (3.3.3)
 
 - **Anche su Android e iPhone:** la pagina «Lista dei desideri e allarme offerte» nella libreria mostra prezzi, prezzi più bassi e fine delle offerte, con ricerca e filtri. I telefoni che possono controllare il PC possono impostare lì i prezzi desiderati. Sul PC scegli quali telefoni vedono l'elenco, e il telefono non conserva nulla.

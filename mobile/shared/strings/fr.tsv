@@ -1317,6 +1317,28 @@ wp_err_empty	La liste de souhaits est vide ou privée – rends-la publique dans
 wp_err_noid	Aucun SteamID64 trouvé – saisis-le dans les Paramètres.
 wp_checked	Dernière vérification : %1$s
 wp_phone	La liste vient de ton PC par la liaison chiffrée, et le téléphone n'en garde rien. Rien n'est jamais acheté.
+sv_title	Sauvegardes
+sv_off	La copie automatique est désactivée. Vous pouvez l'activer dans les réglages du PC.
+sv_show_all	Tous
+sv_show_auto	Automatiques
+sv_show_hand	À la main
+sv_count	Copies : %1$s, dont automatiques : %2$s
+sv_files	Fichiers : %1$s
+sv_none	Il n'y a pas encore de copies.
+sv_one	Sauvegarder ce jeu maintenant
+sv_now	Sauvegarder ce qui a changé
+sv_running	Copie des sauvegardes en cours …
+sv_waits	En attente d'une partie.
+sv_cannot	Sur ce système, Steam n'indique pas quel jeu tourne ; les copies ne se font donc qu'avec le bouton.
+sv_result	Copiés : %1$s (%2$s), inchangés : %3$s
+sv_problems	problèmes : %1$s
+sv_tag_auto	Automatique
+sv_tag_manual	Copie
+sv_tag_before	Avant restauration
+sv_err_nosteam	Dossier Steam introuvable.
+sv_playing	Un jeu est en cours. La copie sera faite quand tu arrêteras.
+sv_err_failed	Les copies n'ont pas pu être lues ou écrites. Le journal du PC dit pourquoi.
+sv_phone	Seuls les noms, les dates et les tailles viennent de ton PC, toujours par la liaison chiffrée, jamais un fichier. La restauration se fait sur le PC.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

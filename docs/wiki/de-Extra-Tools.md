@@ -133,6 +133,14 @@ Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte ode
 - **Registry-Spielstände sicher zurückholen:** Vor dem Zurückholen werden jetzt auch die vorhandenen Registry-Schlüssel gesichert, und die Rückfrage nennt die Schlüssel. Geschrieben werden nur Schlüssel, die die Datenbank diesem Spiel zuordnet, alles andere in einer Sicherung bleibt draußen. Ist ein Teil der Sicherung kaputt, wird gar nichts geändert.
 - **Keine halben Werte mehr:** Unity-Spiele speichern manche Zahlen in einer ungewöhnlichen Form, die Sicherungen bisher in der Mitte abschnitten. Jetzt bleiben sie Byte für Byte erhalten. Neue Optionen: auch Schlüssel für alle Nutzer, neuere Werte behalten oder genau zurückholen, Größengrenze. Registry-Spielstände von Spielen, die unter Linux über Proton laufen, sind noch nicht dabei.
 
+### Spielstände sichern sich von selbst (3.3.4)
+
+- **Spielen, aufhören, gesichert:** Wenn du ein Spiel beendest, kopiert das Programm seine Spielstände. Vorher vergleicht es sie mit der letzten Sicherung, damit nichts doppelt kopiert wird, wenn sich nichts geändert hat.
+- **Es räumt selbst auf:** Je Spiel bleiben fünf automatische Sicherungen, oder so viele, wie du willst. Auch ein Höchstalter und eine Grenze für den Platz kannst du festlegen. Die neueste bleibt immer, und von Hand gemachte Sicherungen werden dabei nie gelöscht.
+- **Deine Regeln:** alle Spiele, nur bestimmte oder alle außer bestimmten. Auf Wunsch wird auch beim Start eines Spiels gesichert oder alle paar Minuten, während du spielst. Der Knopf „Geändertes jetzt sichern“ erledigt es sofort für alle Spiele. Gemeldet wird nur, wenn etwas schiefging, nach jeder Sicherung oder nie.
+- **Auch auf Android und iPhone:** Die Seite „Spielstände“ in der Bibliothek zeigt, welche Spiele Sicherungen haben, von wann und wie groß. Handys, die den PC steuern dürfen, können dort eine Sicherung starten. Auf das Handy kommt nie eine Datei, und zurückgespielt wird nur am PC.
+- Das klappt, solange das Programm läuft, und bei Spielen, die du über Steam startest. Auf dem Mac verrät Steam nicht, welches Spiel läuft, dort gibt es deshalb nur den Knopf. Ab Werk ist alles aus, einschalten kannst du es in den Einstellungen.
+
 ## 💽 Speicherplatz & Installationen (0.7.6)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 

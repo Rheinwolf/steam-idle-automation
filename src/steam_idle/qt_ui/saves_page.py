@@ -41,7 +41,7 @@ class SavesPanel(SidePanel):
     LISTS = ("savegame_ludusavi_extra_roots", "savegame_nonsteam_folders")      # shown as one line of text
     # options that change what a backup or a restore does, not what a search finds
     NO_SEARCH = ("savegame_keep", "savegame_ludusavi_max_files", "savegame_ludusavi_max_mb", "savegame_registry_mode",
-                 "savegame_registry_max_kb")
+                 "savegame_registry_max_kb", "asv_on", "asv_keep")
     shown = Signal()            # only the list looks different
     searched = Signal()         # another search finds other things
 
@@ -60,6 +60,9 @@ class SavesPanel(SidePanel):
         self._button(fold, "save_dir_pick", self.pick_folder, FIF.FOLDER)
         self._number(fold, "savegame_keep", "save_keep", 999)
         self._label(fold, t("save_keep_hint").strip("()（）"))
+        self._check(fold, "asv_on", "asv_on")
+        self._number(fold, "asv_keep", "asv_keep", 999)
+        self._button(fold, "asv_more", lambda: win.open_settings("save_guard"), FIF.SETTING)
 
         fold = self._fold("places", name_of(t, "lud_group"))
         self._check(fold, lud, "lud_enable")
@@ -203,6 +206,7 @@ class SavesPage(QWidget):
         self.win, self.t = win, win.t
         self.tools = SaveTools(win.live.engine)
         self.found: Optional[Saves] = None
+        self._guard_seen: tuple = ()    # the backups the guard has read last
         self.busy = False
         self._again = False             # an option changed during the search
         self._after: list[Callable[[], None]] = []
@@ -304,6 +308,7 @@ class SavesPage(QWidget):
         self.progress.connect(lambda done, total: self.status.setText(t("lud_searching", done=done, total=total)))
         win.live.library.connect(lambda _games: self.render_rows())
         win.live.ludusavi.connect(self._database_changed)
+        win.live.save_guard.connect(self._guard_news)
         self.apply_look()
         self.set_tab(GAMES)
 
@@ -343,7 +348,7 @@ class SavesPage(QWidget):
         return backup.name or self.tools.namer()(backup.appid)
 
     def _tag(self, backup: savegames.Backup) -> str:
-        known = (savegames.TAG_MANUAL, savegames.TAG_BEFORE_RESTORE)
+        known = (savegames.TAG_MANUAL, savegames.TAG_AUTO, savegames.TAG_BEFORE_RESTORE)
         return self.t(f"save_tag_{backup.tag}") if backup.tag in known else backup.tag
 
     @property
@@ -381,6 +386,16 @@ class SavesPage(QWidget):
         self.panel.show_database(self.win.live.engine.ludusavi_manifest())
         if getattr(res, "changed", False):
             self._rescan()
+
+    def _guard_news(self, _none: Any) -> None:
+        """The program made a backup by itself: the list is as the desk has read it."""
+        backups = self.win.live.engine.save_guard.backups
+        if backups is self._guard_seen:
+            return                      # only a game was started or ended
+        self._guard_seen = backups
+        if self.found is not None and not self.busy and list(backups) != self.found.backups:
+            self.found.backups = list(backups)
+            self.render_rows()
 
     def _rescan(self) -> None:
         if self.found is not None or self.busy:
@@ -575,6 +590,9 @@ class SavesPage(QWidget):
                 self.found.backups = backups
             self.render_rows()
             done(value)
+            desk = self.win.live.engine.save_guard
+            if desk.view.loaded:
+                self.win.live.post(desk.wake)       # the phone shows the same list
 
         in_background(self, lambda: (work(), savegames.list_backups(self.tools.folder())), finish)
 
