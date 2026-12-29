@@ -319,13 +319,6 @@ class LogTests(unittest.TestCase):
 
 
 class TextAndSettingTests(unittest.TestCase):
-    def test_phone_texts_are_up_to_date(self):
-        sys.path.insert(0, str(ROOT / "packaging"))
-        import cards_l10n
-        for lang in cards_l10n.LANGS:
-            lines = (ROOT / "mobile" / "shared" / "strings" / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()
-            self.assertEqual([x for x in lines if x.startswith("cards_")], cards_l10n.lines(lang), "run packaging/cards_l10n.py")
-
     def test_own_numbers_from_before_stay(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.json"

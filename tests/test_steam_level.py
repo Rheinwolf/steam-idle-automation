@@ -13,9 +13,11 @@ from types import SimpleNamespace
 
 from steam_idle import cache_store, card_buy as cb, card_farming as cf, config as cfg, hidden_games, market as mk, remote_level, steam_level as sl, steam_level_desk as ld
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_steam_level import TEXTS
+from steam_idle.i18n import area
 
 from test_card_buy import ME, Fake
+
+TEXTS = area("steam_level").TEXTS
 
 DAY = 86400.0
 NOW = 1_800_000_000.0

@@ -8,10 +8,12 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_milestones as texts, milestones as ms, outlets, rank_hunter as rh
+from steam_idle import config as cfg, folder_merge, folder_move, i18n, milestones as ms, outlets, rank_hunter as rh
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
 from steam_idle.milestone_desk import MilestoneDesk, days_text, message
+
+texts = i18n.area("milestones")
 
 ME = "76561197960287930"
 NOON = dt.datetime(2026, 12, 30, 12, 0).timestamp()

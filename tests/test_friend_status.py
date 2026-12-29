@@ -14,7 +14,9 @@ from unittest import mock
 from steam_idle import config as cfg, friend_status as fs, pc_power, remote_server, remote_settings, scheduler, steam_state, steamclient, worker
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
-from steam_idle.i18n_invisible import LANGS, TEXTS
+from steam_idle.i18n import area
+
+LANGS, TEXTS = (area("invisible").LANGS, area("invisible").TEXTS)
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 CODES = {"offline": 0, "online": 1, "busy": 2, "away": 3, "trade": 5, "invisible": 7}

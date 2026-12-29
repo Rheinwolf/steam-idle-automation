@@ -712,6 +712,7 @@ class Settings:
     profile_page_delay: float = 2.0          # v1.4.6: seconds between two store pages of the profile check
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
+    language_autofetch: bool = True          # v3.6.0: fetch a missing language file by itself (language_store)
     test_appid: int = 480
     # What counts as "library" (all on by default = really everything)
     include_games: bool = True

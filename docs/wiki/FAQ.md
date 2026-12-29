@@ -33,7 +33,7 @@ Bugs: write to us, see [Help and contact](https://github.com/Rheinwolf/steam-idl
 Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
 
 **Which languages does the program speak?**
-The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (1.4.0). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart.
+The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (1.4.0). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart. **Change your mind any time:** under “Settings → General → Manage languages …” you fetch more languages with one click or remove those you do not need, without a new Setup and without an administrator. A language that is chosen but missing is fetched by itself; that can be switched off. (3.6.0)
 
 ## Problems
 

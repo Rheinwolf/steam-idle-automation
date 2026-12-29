@@ -14,8 +14,10 @@ from unittest import mock
 from steam_idle import account_switch, playlists as pl, rank_engine, rank_hunter, scheduler as sch, slot_share
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import TEXTS, Translator
-from steam_idle.i18n_playlists import LANGS, _ROWS
+from steam_idle.i18n import area
 from steam_idle.library import Game
+
+LANGS, _ROWS = (area("playlists").LANGS, area("playlists").rows)
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = json.loads((ROOT / "tests/fixtures/shared/playlists.json").read_text(encoding="utf-8"))

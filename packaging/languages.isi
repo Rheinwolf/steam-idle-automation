@@ -1,0 +1,72 @@
+﻿[Setup]
+; Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write
+
+; installer.iss copies the files, installer_combo.iss only needs the list
+#ifdef LanguageFiles
+[Files]
+Source: "..\dist\SteamIdleAutomation\languages\en.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('en')
+Source: "..\dist\SteamIdleAutomation\languages\de.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('de')
+Source: "..\dist\SteamIdleAutomation\languages\fr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('fr')
+Source: "..\dist\SteamIdleAutomation\languages\es.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('es')
+Source: "..\dist\SteamIdleAutomation\languages\it.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('it')
+Source: "..\dist\SteamIdleAutomation\languages\pt-BR.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('pt-BR')
+Source: "..\dist\SteamIdleAutomation\languages\nl.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('nl')
+Source: "..\dist\SteamIdleAutomation\languages\pl.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('pl')
+Source: "..\dist\SteamIdleAutomation\languages\ru.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ru')
+Source: "..\dist\SteamIdleAutomation\languages\uk.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('uk')
+Source: "..\dist\SteamIdleAutomation\languages\tr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('tr')
+Source: "..\dist\SteamIdleAutomation\languages\ja.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ja')
+Source: "..\dist\SteamIdleAutomation\languages\zh-CN.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('zh-CN')
+Source: "..\dist\SteamIdleAutomation\languages\zh-TW.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('zh-TW')
+Source: "..\dist\SteamIdleAutomation\languages\ko.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ko')
+Source: "..\dist\SteamIdleAutomation\languages\ar.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ar')
+Source: "..\dist\SteamIdleAutomation\languages\hi.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('hi')
+
+[InstallDelete]
+Type: files; Name: "{app}\languages\de.json"; Check: LanguageUnwanted('de')
+Type: files; Name: "{app}\languages\fr.json"; Check: LanguageUnwanted('fr')
+Type: files; Name: "{app}\languages\es.json"; Check: LanguageUnwanted('es')
+Type: files; Name: "{app}\languages\it.json"; Check: LanguageUnwanted('it')
+Type: files; Name: "{app}\languages\pt-BR.json"; Check: LanguageUnwanted('pt-BR')
+Type: files; Name: "{app}\languages\nl.json"; Check: LanguageUnwanted('nl')
+Type: files; Name: "{app}\languages\pl.json"; Check: LanguageUnwanted('pl')
+Type: files; Name: "{app}\languages\ru.json"; Check: LanguageUnwanted('ru')
+Type: files; Name: "{app}\languages\uk.json"; Check: LanguageUnwanted('uk')
+Type: files; Name: "{app}\languages\tr.json"; Check: LanguageUnwanted('tr')
+Type: files; Name: "{app}\languages\ja.json"; Check: LanguageUnwanted('ja')
+Type: files; Name: "{app}\languages\zh-CN.json"; Check: LanguageUnwanted('zh-CN')
+Type: files; Name: "{app}\languages\zh-TW.json"; Check: LanguageUnwanted('zh-TW')
+Type: files; Name: "{app}\languages\ko.json"; Check: LanguageUnwanted('ko')
+Type: files; Name: "{app}\languages\ar.json"; Check: LanguageUnwanted('ar')
+Type: files; Name: "{app}\languages\hi.json"; Check: LanguageUnwanted('hi')
+#endif
+
+[Code]
+const
+  LanguageCount = 17;
+
+{ code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }
+function LanguageRow(Index: Integer): String;
+begin
+  case Index of
+    0: Result := 'en|English|English|P09';
+    1: Result := 'de|Deutsch|German|P07';
+    2: Result := 'fr|Français|French|P0C';
+    3: Result := 'es|Español|Spanish|P0A';
+    4: Result := 'it|Italiano|Italian|P10';
+    5: Result := 'pt-BR|Português (Brasil)|Portuguese (Brazil)|P16';
+    6: Result := 'nl|Nederlands|Dutch|P13';
+    7: Result := 'pl|Polski|Polish|P15';
+    8: Result := 'ru|Русский|Russian|P19';
+    9: Result := 'uk|Українська|Ukrainian|P22';
+    10: Result := 'tr|Türkçe|Turkish|P1F';
+    11: Result := 'ja|日本語|Japanese|P11';
+    12: Result := 'zh-CN|简体中文|Chinese (Simplified)|0004,0804,1004';
+    13: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
+    14: Result := 'ko|한국어|Korean|P12';
+    15: Result := 'ar|العربية|Arabic|P01';
+    16: Result := 'hi|हिन्दी|Hindi|P39';
+  else
+    Result := '';
+  end;
+end;

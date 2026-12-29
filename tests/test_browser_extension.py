@@ -88,7 +88,8 @@ class FilesTest(unittest.TestCase):
 
 class TextsTest(unittest.TestCase):
     def test_all_languages_written_and_complete(self):
-        self.assertEqual({lang.replace("_", "-") for lang in browser_l10n.TEXTS}, set(TEXTS))
+        spoken = {p.stem for p in (ROOT / "mobile" / "shared" / "strings").glob("*.tsv")}     # a new language comes to the program first
+        self.assertEqual({lang.replace("_", "-") for lang in browser_l10n.TEXTS}, spoken & set(TEXTS))
         self.assertEqual({p.name for p in (SOURCE / "_locales").iterdir()}, set(browser_l10n.TEXTS))
         for lang in browser_l10n.TEXTS:
             raw = (SOURCE / "_locales" / lang / "messages.json").read_bytes().replace(b"\r\n", b"\n")

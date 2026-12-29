@@ -24,10 +24,12 @@ from urllib.parse import parse_qs, urlsplit
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
 
-from steam_idle import cli, config as cfg, control, i18n_phones, phones as ph, remote_relay as rr, remote_server as rs, remote_tls  # noqa: E402
+from steam_idle import cli, config as cfg, control, i18n, phones as ph, remote_relay as rr, remote_server as rs, remote_tls  # noqa: E402
 from fake_relay import FakeRelay  # noqa: E402
 from test_remote_relay import REAL, SECRET, Ear, tr, until  # noqa: E402
 from test_remote_server import FakeBridge, free_port  # noqa: E402
+
+i18n_phones = i18n.area("phones")
 
 CODE = "ABCD2345"
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
@@ -199,12 +201,6 @@ class ListTest(unittest.TestCase):
         self.assertTrue(rr._key_bytes(key))                 # phone apps before v2.5.7 take it as well
         self.assertNotEqual(key, ph.road_access(access, "abcdefgh1235"))
         self.assertEqual(rr._key_bytes(key)[:8].hex(), ph.road_name("abcdefgh1234"))
-
-    def test_the_texts_of_the_phone_apps_are_up_to_date(self):
-        import phones_l10n
-        for lang in i18n_phones.LANGS:
-            text = (phones_l10n.PHONE / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()
-            self.assertEqual([x for x in text if x.startswith("fleet_")], phones_l10n.lines(lang), lang)
 
 
 class HomeTest(unittest.TestCase):

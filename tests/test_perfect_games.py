@@ -7,11 +7,13 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_perfect as texts, outlets, perfect_games as pg, remote_server, scheduler
+from steam_idle import config as cfg, folder_merge, folder_move, i18n, outlets, perfect_games as pg, remote_server, scheduler
 from steam_idle.headless import Engine, Options
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
 from steam_idle.perfect_desk import FIRST_SECONDS, RETRY, PerfectDesk, message
+
+texts = i18n.area("perfect")
 
 ME = "76561197960287930"
 NOW = 1_798_000_000.0

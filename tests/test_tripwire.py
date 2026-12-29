@@ -15,10 +15,12 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 
-from steam_idle import config as cfg, folder_move, i18n_tripwire, problems, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
+from steam_idle import config as cfg, folder_move, i18n, problems, scheduler as sch, tripwire as tw, tripwire_desk as td  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
 from steam_idle.library import Game, LibraryError  # noqa: E402
 from tripwire_scenarios import play  # noqa: E402
+
+i18n_tripwire = i18n.area("tripwire")
 
 SHARED = json.loads((ROOT / "tests" / "fixtures" / "shared" / "tripwire.json").read_text("utf-8"))
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
@@ -358,13 +360,6 @@ class EngineTests(Folder):
         self.assertEqual([k for k, _d in notes if k == "event_note"], ["event_note"])
         engine.runners.clear()
         self.assertEqual(engine.remote_status()["tripwire"]["state"], "idle")
-
-    def test_the_phone_apps_have_the_same_words(self) -> None:
-        import runpy
-        make = runpy.run_path(str(ROOT / "packaging" / "tripwire_l10n.py"))
-        for lang in i18n_tripwire.TEXTS:
-            have = [x for x in (make["PHONE"] / f"{lang}.tsv").read_text(encoding="utf-8").splitlines() if x.startswith("tw_")]
-            self.assertEqual(have, make["lines"](lang), "run packaging/tripwire_l10n.py")
 
     def test_the_phone_reaches_the_tripwire(self) -> None:
         from steam_idle.headless import Engine

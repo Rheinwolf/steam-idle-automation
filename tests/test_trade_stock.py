@@ -6,9 +6,11 @@ import unittest
 import urllib.error
 from pathlib import Path
 
-from steam_idle import cache_store, i18n, i18n_trade, market as mk, trade_stock as ts
+from steam_idle import cache_store, i18n, market as mk, trade_stock as ts
 
 from tests.test_market import FakeTrader, make_desk
+
+i18n_trade = i18n.area("trade")
 
 FIX = json.loads((Path(__file__).parent / "fixtures/shared/trade_stock.json").read_text(encoding="utf-8"))
 
@@ -55,7 +57,8 @@ class RulesTest(unittest.TestCase):
         keys = set(i18n_trade.KEYS)
         for kind in mk.TRADE_FILTERS:
             self.assertIn("mk_trade_filter_" + kind, keys)
-        from steam_idle.i18n_market import TEXTS
+        from steam_idle.i18n import area
+        TEXTS = area("market").TEXTS
         for lang, texts in i18n_trade.TEXTS.items():
             self.assertIn(TEXTS[lang]["mk_set"], texts["mk_opt_trade_details"], lang)      # names that button
             self.assertEqual(i18n.TEXTS[lang]["mk_trade_col"] if lang in i18n.TEXTS else texts["mk_trade_col"],

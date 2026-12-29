@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Added – Every language is a file of its own
+- **The Setup asks which languages you want:** the one of your system is already ticked, English always comes along as a reserve. On Windows and on Linux, in the animated window and in the plain one.
+- **Change your mind any time:** under “Settings → General → Manage languages …” you fetch more languages with one click or remove those you do not need, without a new Setup and without an administrator. A language that is chosen but missing is fetched by itself; that can be switched off.
+- **Nobody loses a language:** an update from an older version keeps yours, and one that runs by itself keeps all of them. After that every update brings exactly the languages you have.
+- **Ready without a network:** the portable files, the Mac app and the Linux packages still contain all languages.
+- **Lighter:** the program only loads the language it speaks, plus English. That saves about 24 MB of memory.
+- **Your phone too:** if a phone asks in a language the PC does not have, the PC fetches it and answers in its own language until then.
+
 ## [3.5.9] – 2026-12-30
 
 ### Added – Watch and save your Workshop mods

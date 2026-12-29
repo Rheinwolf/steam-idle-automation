@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_downloads import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {f"dn_{x}": f"dl_{x}" for x in (
     "title", "look", "failed", "none", "open", "of", "left", "off", "wait", "way_on", "way_until", "way_now", "way_stop", "held_now", "rule_yes", "rule_no", "rule_hours", "rule_limit", "done_sum", "done_none",

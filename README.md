@@ -565,6 +565,7 @@ steam-idle serve playtime
 | 3.5.7 | Notes are never overwritten, and no launcher loses its games | ✅ |
 | 3.5.8 | Programs that start and end with your games | ✅ |
 | 3.5.9 | Watch and save your Workshop mods | ✅ |
+| 3.6.0 | Every language is a file of its own | ✅ |
 
 ## For developers
 

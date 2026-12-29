@@ -4,6 +4,12 @@
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [3.6.0] – 2026-12-30
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +27 (`tests/test_language_store.py`, `tests/test_qt_languages.py`, `tests/test_desktop_setups.py`, `tests/test_combo_installer.py`)
+
 ## [3.5.9] – 2026-12-30
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

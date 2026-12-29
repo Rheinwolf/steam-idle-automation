@@ -5,6 +5,17 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'languages.dart';
+
+/// "de, FR,xx" → {en, de, fr}: only languages this Setup carries, English always (v3.6.0).
+Set<String> parseLanguages(String text) {
+  final wish = text.toLowerCase().split(',').map((c) => c.trim()).toSet();
+  return {
+    for (final (code, _, _) in setupLanguages)
+      if (code == 'en' || wish.contains(code.toLowerCase())) code,
+  };
+}
+
 /// The programs this Setup can carry. Since v2.3.2 there is one; its name is also in
 /// setup.sh's status lines and in the names of the log files.
 enum AppKind { python }
@@ -21,6 +32,7 @@ class SetupInfo {
     this.payload = '',
     this.selfTest = false,
     this.autopilot = false,
+    this.languages = '',
   });
 
   final String version;
@@ -34,6 +46,10 @@ class SetupInfo {
 
   /// CI only (Linux): the window walks through its pages by itself, installs and ends.
   final bool autopilot;
+
+  /// v3.6.0: the languages ticked at the start, separated by commas. The Windows Setup finds them
+  /// out (packaging/language_page.isi), on Linux setup.sh tells them with its status.
+  final String languages;
 
   String get archLabel => arch == 'arm64' ? 'ARM64' : 'x64';
 }
@@ -53,6 +69,7 @@ class AppState {
     this.expectedFiles = 0,
     this.available = true,
     this.target,
+    this.languages,
   });
 
   final AppKind kind;
@@ -67,6 +84,9 @@ class AppState {
   final bool desktopShortcut;
   final int setupBytes;
   final int expectedFiles;
+
+  /// v3.6.0: the languages ticked at the start, when the look at the PC found them.
+  final Set<String>? languages;
 
   /// False when this Setup does not carry the program (it is then hidden).
   final bool available;
@@ -114,6 +134,9 @@ abstract class SetupBackend {
 
   /// v1.7.3: update a running program without stopping its games, where it can do that.
   bool keepGames = true;
+
+  /// v3.6.0: the languages to install.
+  late Set<String> languages = parseLanguages(info.languages);
 
   /// Installs or updates one program (runs its own Setup silently).
   Stream<InstallEvent> install(AppState app, {required bool desktopIcon});
@@ -174,6 +197,7 @@ class DemoBackend extends SetupBackend {
         desktopShortcut: true,
         setupBytes: 23 * 1024 * 1024,
         expectedFiles: 60,
+        languages: parseLanguages('de'),
       ),
     ];
   }

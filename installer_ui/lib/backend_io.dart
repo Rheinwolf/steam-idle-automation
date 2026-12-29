@@ -277,6 +277,7 @@ class WindowsBackend extends SetupBackend {
     app.adminInstall ? '/ALLUSERS' : '/CURRENTUSER',
     desktopIcon ? '/MERGETASKS=desktopicon' : '/MERGETASKS=!desktopicon',
     if (!keepGames) '/SIACLOSE',
+    '/SIALANGS=${languages.join(',')}',
     '/LOG=${_logPath(app.kind)}',
   ];
 

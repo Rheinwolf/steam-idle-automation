@@ -53,6 +53,7 @@
 ; Must match packaging\installer.iss (tests\test_combo_installer.py checks this).
 #define PyAppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}"
 #define PyExe "SteamIdleAutomation.exe"
+#define LanguageKey PyAppId + "_is1"
 
 [Setup]
 ; The Setup has no folder and no uninstaller of its own: the program registers itself.
@@ -132,6 +133,8 @@ Source: "{#UiDir}\*"; DestDir: "{tmp}\ui"; Flags: dontcopy recursesubdirs
 Filename: "{code:InstalledExe}"; Description: "{cm:LaunchPython}"; Check: ExeExists and not RunsAlready; Flags: nowait postinstall skipifsilent
 
 #include "close_running.isi"
+#include "languages.isi"
+#include "language_page.isi"
 
 [Code]
 const
@@ -286,7 +289,7 @@ begin
     if ActiveLanguage = 'german' then Lang := 'de' else Lang := 'en';
     Params := '--payload "' + ExpandConstant('{tmp}') + '" --version {#AppVersion}' +
               ' --arch ' + MachineArch() + ' --lang ' + Lang +
-              ' --py-files ' + FileCount();
+              ' --py-files ' + FileCount() + ' --languages "' + LanguageList() + '"';
     { the window finds python-setup.exe in the payload }
     FileCopy(ExpandConstant('{tmp}\') + SubSetupName(), ExpandConstant('{tmp}\python-setup.exe'), False);
     Test := SelfTestTarget();
@@ -333,6 +336,9 @@ begin
     Result := Result + ' /MERGETASKS="desktopicon"'
   else
     Result := Result + ' /MERGETASKS="!desktopicon"';
+  { silent and nothing said: the program Setup finds out by itself }
+  if (not WizardSilent) or (LanguageParam() <> '') then
+    Result := Result + ' /SIALANGS=' + LanguageList();
   if SiaHasParam('/SIACLOSE') then Result := Result + ' /SIACLOSE';
   Result := Result + ' /LOG="' + ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-python.log"';
 end;
@@ -392,6 +398,7 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
 begin
   Result := CustomMessage('MemoTitle') + NewLine + MemoLine() + NewLine;
   Result := Result + NewLine + FmtMessage(CustomMessage('MemoArch'), [Uppercase(MachineArch())]);
+  Result := Result + NewLine + NewLine + LanguageMemo();
   if MemoTasksInfo <> '' then
     Result := Result + NewLine + NewLine + MemoTasksInfo;
 end;

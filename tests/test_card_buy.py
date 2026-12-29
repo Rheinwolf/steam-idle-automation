@@ -13,7 +13,9 @@ from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import cache_store, card_buy as cb, card_farming as cf, config as cfg, market as mk, phones as ph, remote_server as rs
-from steam_idle.i18n_card_buy import TEXTS
+from steam_idle.i18n import LANGUAGE_NAMES, area
+
+TEXTS = area("card_buy").TEXTS
 
 ME = "76561198000000001"
 TEN = [cf.SetCard(f"Card {i}", 1 if i <= 5 else 0) for i in range(1, 11)]       # 5 of 10, one of each
@@ -66,7 +68,7 @@ class RuleTests(unittest.TestCase):
 
     def test_all_languages_have_all_texts(self):
         marks = {k: set(re.findall(r"\{(\w+)\}", v)) for k, v in TEXTS["en"].items()}
-        self.assertEqual(len(TEXTS), 17)
+        self.assertEqual(len(TEXTS), len(LANGUAGE_NAMES))
         for lang, texts in TEXTS.items():
             self.assertEqual({k: set(re.findall(r"\{(\w+)\}", v)) for k, v in texts.items()}, marks, lang)
 

@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.6.0] – 2026-12-30
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +27 (`tests/test_language_store.py`, `tests/test_qt_languages.py`, `tests/test_desktop_setups.py`, `tests/test_combo_installer.py`)
+
 ## [3.5.9] – 2026-12-30
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

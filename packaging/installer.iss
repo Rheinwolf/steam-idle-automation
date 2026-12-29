@@ -37,6 +37,9 @@
 ; steam_worker_x64.exe only exists in the Windows ARM64 build (x64 Steam helper).
 #define CloseExes "SteamIdleAutomation.exe,steam_worker_x64.exe"
 #define UninstallKey "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"
+; v3.6.0: one file per language, the Setup asks which ones (language_page.isi)
+#define LanguageKey UninstallKey
+#define LanguageFiles
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
@@ -84,7 +87,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
+Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Excludes: "\languages\*"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
 Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion{#DesignFileHook}
 
 [InstallDelete]
@@ -115,6 +118,7 @@ Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""\Steam Idle Automatio
 [UninstallDelete]
 Type: files; Name: "{app}\.sia-update-result.json"
 Type: files; Name: "{app}\installed.flag"
+Type: filesandordirs; Name: "{app}\languages"
 
 #include "update_mode.isi"
 #include "design.isi"

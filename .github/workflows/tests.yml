@@ -298,6 +298,8 @@ jobs:
           # and run, only the program files inside are dummies.
           New-Item -ItemType Directory -Force dist\SteamIdleAutomation | Out-Null
           Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
+          python packaging/languages.py put dist/SteamIdleAutomation/languages
+          if ($LASTEXITCODE) { throw "no language files" }
           Set-Content dist\installed.flag "1"
           foreach ($iss in "installer.iss", "installer_combo.iss") {
             & $iscc /Q "/DAppVersion=0.0.1" "packaging\$iss"
@@ -382,6 +384,24 @@ jobs:
           if ($p.ExitCode) { throw "Python Setup (remove shortcut) exit code $($p.ExitCode)" }
           if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
           Write-Host "OK: desktop shortcut kept when ticked, removed when unticked."
+          # v3.6.0: one file per language. The runner speaks English, nothing else was ticked so far.
+          function Languages { (Get-ChildItem (Join-Path $dir "languages") -Filter *.json | ForEach-Object BaseName | Sort-Object) -join "," }
+          function Update([string[]]$more) {
+            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru -ArgumentList (@('/VERYSILENT','/SUPPRESSMSGBOXES') + $more)
+            if ($p.ExitCode) { throw "Setup (languages) exit code $($p.ExitCode)" }
+          }
+          if ((Languages) -ne "en") { throw "a new installation in English brought $(Languages)" }
+          Update '/SIALANGS=de,zh-TW,nonsense'
+          if ((Languages) -ne "de,en,zh-TW") { throw "chosen: de, zh-TW, there: $(Languages)" }
+          Update
+          if ((Languages) -ne "de,en,zh-TW") { throw "the update changed the languages: $(Languages)" }
+          Update '/SIALANGS=fr'
+          if ((Languages) -ne "en,fr") { throw "chosen: fr, there: $(Languages)" }
+          Remove-Item -Recurse (Join-Path $dir "languages")   # as before v3.6.0: all of them were inside the program
+          Update
+          $all = (Get-ChildItem languages -Filter *.json).Count - 1
+          if ((Languages).Split(",").Count -ne $all) { throw "the first update took a language away: $(Languages)" }
+          Write-Host "OK: the Setup installs the chosen languages, an update keeps them, nobody loses one."
 
       - name: Set up Flutter (stable) for the animated Setup window
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
@@ -533,6 +553,7 @@ jobs:
           mkdir -p fake/SteamIdleAutomation dist
           printf '#!/bin/sh\nsleep 300\n' > fake/SteamIdleAutomation/SteamIdleAutomation
           chmod +x fake/SteamIdleAutomation/SteamIdleAutomation
+          python3 packaging/languages.py put fake/SteamIdleAutomation/languages
           python3 - <<'PY'
           import sys
           from pathlib import Path

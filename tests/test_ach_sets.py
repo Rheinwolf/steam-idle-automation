@@ -17,7 +17,9 @@ import test_dlc_sets as base
 from steam_idle import ach_sets as sets, achievement_view as av, dlc_sets as ds, scheduler as sch, worker
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_ach_sets import _ROWS
+from steam_idle.i18n import area
+
+_ROWS = area("ach_sets").rows
 
 CATS, FREE_DLC, ME = base.CATS, base.FREE_DLC, base.ME
 G = {0: sets.Group(0, "", order=0), 1: sets.Group(1, "Update", order=1), 3: sets.Group(3, "More cats", FREE_DLC, order=3),

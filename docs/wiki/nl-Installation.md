@@ -33,6 +33,17 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 - **Linux .tar.gz:** uitpakken, dan `./install.sh` (geen `sudo` nodig).
 - **Linux AppImage:** maak het uitvoerbaar met `chmod +x` (of *Eigenschappen → Uitvoeren toestaan*), dan dubbelklikken.
 
+## 🌍 Elke taal is een eigen bestand (3.6.0)
+
+- **De Setup vraagt welke talen je wilt:** die van je systeem is al aangevinkt, Engels gaat altijd mee als reserve. Op Windows en op Linux, in het geanimeerde venster en in het eenvoudige.
+- **Bedenk je wanneer je wilt:** onder "Instellingen → Algemeen → Talen beheren …" haal je met één klik meer talen op of verwijder je wat je niet nodig hebt, zonder nieuwe Setup en zonder beheerder. Een gekozen taal die ontbreekt, wordt vanzelf opgehaald; dat kun je uitzetten.
+- **Niemand raakt zijn taal kwijt:** een update vanaf een oudere versie behoudt de jouwe, en een update die vanzelf gaat behoudt ze allemaal. Daarna brengt elke update precies de talen mee die je hebt.
+- **Klaar zonder netwerk:** de draagbare bestanden, de Mac-app en de Linux-pakketten bevatten nog steeds alle talen.
+- **Lichter:** het programma laadt alleen de taal die het spreekt, plus Engels. Dat scheelt ongeveer 24 MB geheugen.
+- **Ook je telefoon:** vraagt een telefoon in een taal die de pc niet heeft, dan haalt de pc die op en antwoordt tot die tijd in zijn eigen taal.
+
+Zonder vragen: `/SIALANGS=de,fr` bij de Windows-Setup, `--languages de,fr` of `--languages all` bij de Linux-Setup.
+
 ## 3. Wat je verder nodig hebt
 
 - De **Steam-client**, gestart en ingelogd (voor speeltijd en prestaties).

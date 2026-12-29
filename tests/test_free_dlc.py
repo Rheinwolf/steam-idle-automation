@@ -13,10 +13,11 @@ from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
 from test_free_engine import FreeEngineCase, game, wait_for
-from steam_idle import config as cfg, dlc_sets, folder_merge, folder_move, free_claimer as fc, free_dlc as fd, \
-    free_engine as fe, i18n_free_dlc
+from steam_idle import config as cfg, dlc_sets, folder_merge, folder_move, free_claimer as fc, free_dlc as fd, free_engine as fe, i18n
 from steam_idle.freepackages import (CLAIM_OK, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, SKIP_CAT_BASE_GAME,
                                      SKIP_CAT_NO_FREE_SUB, FreeItem, FreeSearchFilter)
+
+i18n_free_dlc = i18n.area("free_dlc")
 
 NOW = 1_800_000_000.0
 

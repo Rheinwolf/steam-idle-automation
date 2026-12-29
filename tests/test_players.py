@@ -12,9 +12,11 @@ from unittest import mock
 
 from steam_idle import cache_store, config as cfg, folder_merge, folder_move, hidden_games, outlets, players_desk as pd, players_now as pn, remote_players, remote_server
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_players import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import KIND_APP, KIND_FAMILY, Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("players").TEXTS
 
 ME, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 HOUR, DAY = 3600.0, 86400.0

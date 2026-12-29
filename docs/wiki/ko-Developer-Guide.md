@@ -49,6 +49,16 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 `.github/workflows/preview-setup.yml`는 x64 설치 프로그램을 빌드한 뒤 `installer_combo.iss`로 통합 `…-Windows-Setup.exe`를 만듭니다(ARM64 프로그램 제외, 스크립트는 있을 때만 넣습니다). 설치 창 자체 테스트를 실행하고 `preview-windows-setup` 아티팩트(7일 보관)로 업로드합니다. 같은 풀 리퀘스트에 더 새로운 푸시가 오면 이전 빌드는 취소됩니다.
 
+## 언어 추가하기 (3.6.0)
+
+데스크톱 앱의 모든 문구는 `languages/<code>.json`에 있으며, 언어마다 파일 하나, 주제별로 정리되어 있습니다. 새 언어에는 코드가 필요 없습니다:
+
+1. `languages/catalog.json`에 한 줄을 추가합니다: 코드, 자기 이름, 영어 이름, 시스템에서 부르는 이름.
+2. `python packaging/languages.py new <code>`가 영어 문구로 된 파일을 만듭니다.
+3. 번역하되 `{중괄호}` 안의 내용은 그대로 둡니다. `python packaging/languages.py open <code>`가 아직 빠진 것을 보여 줍니다.
+4. `python packaging/languages.py write` 다음에 `check`를 실행합니다. 설치 프로그램에도 언어가 추가됩니다.
+5. 휴대폰 앱, 브라우저 확장, 이 위키는 자체 문구를 쓰므로 나중에 따라와도 됩니다.
+
 ## 이 위키를 최신으로 유지하기
 
 위키는 저장소의 **`docs/wiki/`**에 있습니다. 워크플로 `wiki.yml`은 `docs/wiki/`를 건드리는 `main` push마다 이를 GitHub 위키로 복사합니다. **위키 웹사이트에서 페이지를 편집하지 마세요** – 덮어써집니다.

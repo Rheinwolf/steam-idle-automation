@@ -78,7 +78,8 @@ class SaveBrowserTests(unittest.TestCase):
             self.assertEqual(getattr(s, key), value)
 
     def test_texts_in_every_language(self):
-        from steam_idle.i18n_save_editor import TEXTS
+        from steam_idle.i18n import area
+        TEXTS = area("save_editor").TEXTS
         keys = [k for k in TEXTS["en"] if k.startswith("svt_")]
         self.assertGreater(len(keys), 25)
         for lang, texts in TEXTS.items():

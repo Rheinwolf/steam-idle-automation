@@ -73,6 +73,7 @@ Future<SetupBackend> createBackend(List<String> args) async {
     payload: argValue(args, 'payload') ?? '',
     selfTest: args.contains('--selftest'),
     autopilot: args.contains('--autopilot'),
+    languages: argValue(args, 'languages') ?? '',
   );
   if (Platform.isLinux && !args.contains('--demo')) {
     final backend = _LinuxWindowedBackend(info);

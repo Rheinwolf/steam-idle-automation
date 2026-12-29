@@ -59,6 +59,15 @@ class S {
   String get desktopNone => _('none', 'keine');
   String get language => _('Language', 'Sprache');
 
+  String get programLanguages => _('Languages', 'Sprachen');
+  String get programLanguagesHint => _(
+    'That of your system is ticked, English is always there. You can add others later in the program.',
+    'Die deines Systems ist angehakt, Englisch ist immer dabei. Weitere holst du später im Programm nach.',
+  );
+  String languageCount(int n, int all) => _('$n of $all', '$n von $all');
+  String get allLanguages => _('All', 'Alle');
+  String get noExtraLanguages => _('Only English', 'Nur Englisch');
+
   String get summaryHeadline => _('Here is the plan', 'Das ist der Plan');
   String get summaryText => _(
     'Nothing has been changed yet. Check the details and start.',

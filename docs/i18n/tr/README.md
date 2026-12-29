@@ -555,6 +555,7 @@ steam-idle serve playtime
 | 3.5.7 | Notların üzerine asla yazılmaz ve hiçbir başlatıcı oyunlarını kaybetmez | ✅ |
 | 3.5.8 | Oyunlarınla başlayan ve biten programlar | ✅ |
 | 3.5.9 | Atölye modlarını izle ve sakla | ✅ |
+| 3.6.0 | Her dil ayrı bir dosya | ✅ |
 
 ## Topluluk
 

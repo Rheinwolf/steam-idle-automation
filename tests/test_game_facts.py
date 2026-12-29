@@ -6,11 +6,13 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import (beat_times, cache_manager, catalog, collection_extras, collection_rules as cr, config as cfg, game_facts as gf,
-                        i18n_game_facts, protondb as pdb, store_search as ss)
+from steam_idle import (beat_times, cache_manager, catalog, collection_extras, collection_rules as cr, config as cfg, game_facts as gf, i18n,
+                        protondb as pdb, store_search as ss)
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.library import Game, read_last_played
+
+i18n_game_facts = i18n.area("game_facts")
 
 NOW = 1_800_000_000.0
 
@@ -243,7 +245,7 @@ class ExtrasTest(Folder):
 class TextTest(unittest.TestCase):
     def test_every_language_has_every_text(self):
         self.assertEqual(set(i18n_game_facts.TEXTS), set(TEXTS))
-        for key, row in i18n_game_facts._ROWS.items():
+        for key, row in i18n_game_facts.rows.items():
             self.assertEqual(len(row), len(TEXTS), key)
             for text in row:
                 self.assertEqual({p for p in ("{n}", "{error}") if p in text}, {p for p in ("{n}", "{error}") if p in row[0]}, key)

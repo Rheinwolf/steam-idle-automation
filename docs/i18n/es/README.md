@@ -555,6 +555,7 @@ steam-idle serve playtime
 | 3.5.7 | Las notas nunca se sobrescriben y ningún lanzador pierde sus juegos | ✅ |
 | 3.5.8 | Programas que empiezan y terminan con tus juegos | ✅ |
 | 3.5.9 | Vigilar y guardar tus mods del Workshop | ✅ |
+| 3.6.0 | Cada idioma es un archivo propio | ✅ |
 
 ## Comunidad
 

@@ -12,8 +12,10 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle import cache_store, catalog, catalog_part as cp, config as cfg, i18n_memory  # noqa: E402
+from steam_idle import cache_store, catalog, catalog_part as cp, config as cfg, i18n  # noqa: E402
 from steam_idle import store_search as ss  # noqa: E402
+
+i18n_memory = i18n.area("memory")
 
 
 def settings(mode: str, gb: int = cp.DEFAULT_AUTO_GB, entries: int = cp.DEFAULT_ENTRIES) -> SimpleNamespace:
@@ -73,9 +75,9 @@ class ChoiceTest(unittest.TestCase):
         self.assertGreater(cp.installed_gb(), 0)
 
     def test_texts_in_every_language(self) -> None:
-        self.assertEqual(len(i18n_memory.TEXTS), 17)
-        for key, row in i18n_memory._ROWS.items():
-            self.assertEqual(len(row), 17, key)
+        self.assertEqual(len(i18n_memory.TEXTS), len(i18n.LANGUAGE_NAMES))
+        for key, row in i18n_memory.rows.items():
+            self.assertEqual(len(row), len(i18n.LANGUAGE_NAMES), key)
             for text in row:
                 self.assertEqual("{gb}" in text and "{mode}" in text, key == "cmem_now", text)
 

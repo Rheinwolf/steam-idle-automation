@@ -23,7 +23,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SwitchButton, TitleLabel, TransparentPushButton, TransparentToolButton, qconfig)
 
 from .. import plans
-from ..i18n import Translator
+from ..i18n import LANGUAGE_NAMES, Translator, language_files
 from ..engine_market_history import market_daily_ask
 from ..plain_text import title as plain_title
 from . import plan_fields as pf, settings_fields as sf, settings_parts
@@ -662,6 +662,8 @@ class SettingsPage(Drafts, QWidget):
             win.inventory.panel.change(key, value)
         else:
             win.set_option(key, value)
-        if key == "language" and value != old and Translator(value).language != t.language:
+        if key == "language" and value and not language_files.available(value):
+            tell(win, t("lang_fetching", name=LANGUAGE_NAMES[value]))        # part_languages.news says when it is here
+        elif key == "language" and value != old and Translator(value).language != t.language:
             tell(win, Translator(value)("language_restart"))
         self.sync()

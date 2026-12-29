@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -241,6 +241,8 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("giveaways", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._phone_note, out=lambda *note: self.outlets.send("giveaway", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.languages = language_store.LanguageDesk(
+            lambda: self.settings, changed=lambda *news: self.post(lambda: self._language_here(*news)), log=self.log)
         self.releases = ReleaseDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("releases", None), desktop=lambda *note: self._emit("event_note", note),
@@ -362,6 +364,11 @@ class Engine(BoomMixin, RankMixin):
             out=lambda title, text: self.outlets.send("power", title, text))
 
     # -- settings --------------------------------------------------------------
+    def _language_here(self, code: str, reason: str) -> None:
+        """A language was fetched, or could not be: from now on the log and the messages speak it."""
+        self.t = Translator(self.settings.language)
+        self._emit("languages", (code, reason))
+
     def _apply_overrides(self) -> None:
         for key, value in self.options.overrides.items():
             setattr(self.settings, key, value)
@@ -388,6 +395,7 @@ class Engine(BoomMixin, RankMixin):
             self._retarget()
         self._hidden_changed({"hidden_games"})
         self._next_schedule = 0.0
+        self.languages.chosen()
         self.tripwire.options_changed()
         self.net.options_changed()
         self.giveaways.options_changed()
@@ -784,6 +792,8 @@ class Engine(BoomMixin, RankMixin):
         self._rank_tick(now)
         self.milestones.tick(now)
         self.morning.tick(now)
+        if not self.net.offline:
+            self.languages.tick(now)
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
             self.releases.tick(now)

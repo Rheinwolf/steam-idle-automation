@@ -12,10 +12,11 @@ from types import SimpleNamespace
 from unittest import mock
 
 import test_qt_tools
-from steam_idle import (account_switch, config as cfg, folder_move, i18n_pace_templates, pace_templates as pt,
-                        scheduler, unlock_pacing as up, worker)
+from steam_idle import account_switch, config as cfg, folder_move, i18n, pace_templates as pt, scheduler, unlock_pacing as up, worker
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import LANGUAGE_NAMES, TEXTS
+
+i18n_pace_templates = i18n.area("pace_templates")
 
 ANNA, BEN, CLEO = "76561197960287930", "76561197960287931", "cleo"
 START = 1_700_000_000

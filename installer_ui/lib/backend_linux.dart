@@ -4,7 +4,8 @@
 // package for this PC's processor. All real work stays in setup.sh
 // (packaging/linux_setup.py), so the window and the text menu do the same:
 //   setup.sh --status                      one line for the program (see parseStatusLine)
-//   setup.sh --engine python --desktop     installs it, prints "@phase …"
+//   setup.sh --engine python --desktop --languages en,de
+//                                          installs it, prints "@phase …"
 //                                          lines and every copied file
 
 import 'dart:async';
@@ -25,11 +26,11 @@ String linuxName([String? osRelease]) {
   }
 }
 
-/// `kind|version|folder|running|desktop|bytes|files|live` from `setup.sh --status`.
+/// `kind|version|folder|running|desktop|bytes|files|live|languages` from `setup.sh --status`.
 /// The version is empty when the program is not installed, `?` when unknown.
 AppState? parseStatusLine(String line) {
   final p = line.trim().split('|');
-  if (p.length != 8) return null;
+  if (p.length != 9) return null;
   final kind = AppKind.values.where((k) => k.name == p[0]).firstOrNull;
   if (kind == null) return null;
   final installed = p[1].isNotEmpty;
@@ -43,6 +44,7 @@ AppState? parseStatusLine(String line) {
     setupBytes: int.tryParse(p[5]) ?? 0,
     expectedFiles: int.tryParse(p[6]) ?? 0,
     live: p[7] == '1',
+    languages: parseLanguages(p[8]),
   );
 }
 
@@ -83,6 +85,8 @@ class LinuxBackend extends SetupBackend {
     app.kind.name,
     desktopIcon ? '--desktop' : '--no-desktop',
     if (!keepGames) '--close',
+    '--languages',
+    languages.join(','),
   ];
 
   @override

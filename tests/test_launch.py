@@ -13,9 +13,11 @@ from unittest import mock
 from steam_idle import cache_store, cleanup, config as cfg, folder_merge, folder_move, launch_desk as ld, launch_options as lo, remote_launch
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_launch import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("launch").TEXTS
 
 FILE = '''"UserLocalConfigStore"
 {

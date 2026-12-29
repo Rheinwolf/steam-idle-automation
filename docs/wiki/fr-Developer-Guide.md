@@ -49,6 +49,16 @@ La recherche Store s'exécute une fois par type de contenu (`stream_all_kinds` /
 
 `.github/workflows/preview-setup.yml` construit l'installateur x64, puis le `…-Windows-Setup.exe` combiné avec `installer_combo.iss` (sans les programmes ARM64 ; le script ne les ajoute que s'ils existent), lance l'autotest de la fenêtre d'installation et le publie comme artefact `preview-windows-setup` (conservé 7 jours). Un push plus récent sur la même pull request annule la construction précédente.
 
+## Ajouter une langue (3.6.0)
+
+Tous les textes de l'app de bureau sont dans `languages/<code>.json`, un fichier par langue, triés par thème. Une nouvelle langue ne demande aucun code :
+
+1. Ajouter une ligne dans `languages/catalog.json` : son code, son propre nom, son nom anglais et comment les systèmes l'appellent.
+2. `python packaging/languages.py new <code>` crée le fichier avec les textes anglais.
+3. Traduire et laisser tel quel tout ce qui est entre `{accolades}`. `python packaging/languages.py open <code>` montre ce qui manque encore.
+4. `python packaging/languages.py write`, puis `check`. Cela ajoute aussi la langue aux Setups.
+5. Les apps mobiles, l'extension de navigateur et ce wiki ont leurs propres textes et peuvent suivre plus tard.
+
 ## Garder ce wiki à jour
 
 Le wiki se trouve dans **`docs/wiki/`** du dépôt. Le workflow `wiki.yml` le copie dans le wiki GitHub à chaque push sur `main` qui modifie `docs/wiki/`. **Ne modifiez pas les pages sur le site du wiki** – elles sont écrasées.

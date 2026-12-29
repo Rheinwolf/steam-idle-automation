@@ -2,9 +2,11 @@
 
 import unittest
 
-from steam_idle import claim_reason, i18n, i18n_claim_reason, purchase_result, rank_hunter as rh
+from steam_idle import claim_reason, i18n, purchase_result, rank_hunter as rh
 from steam_idle import rank_words
 from steam_idle.freepackages import LOGIN_REDIRECT_LIMIT_DETAIL
+
+i18n_claim_reason = i18n.area("claim_reason")
 
 
 def german(key, **kw):
@@ -14,8 +16,8 @@ def german(key, **kw):
 class ClaimReasonTest(unittest.TestCase):
     def test_every_language_has_every_text(self):
         self.assertEqual(set(i18n_claim_reason.LANGS), set(i18n.TEXTS))
-        for key, row in i18n_claim_reason._ROWS.items():
-            self.assertEqual(len(row), 17, key)
+        for key, row in i18n_claim_reason.rows.items():
+            self.assertEqual(len(row), len(i18n.LANGUAGE_NAMES), key)
             for lang in i18n_claim_reason.LANGS:
                 for name in ("used", "limit", "minutes", "n", "detail"):
                     self.assertEqual("{%s}" % name in row[0], "{%s}" % name in i18n.TEXTS[lang][key], (lang, key))

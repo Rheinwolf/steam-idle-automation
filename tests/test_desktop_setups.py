@@ -52,12 +52,16 @@ def _fake_python_tar(tmp: Path, version: str, marker: str = "") -> Path:
     (pkg / "install.sh").write_text(
         "#!/usr/bin/env bash\nset -e\n"
         'D="$HOME/.local/share/steam-idle-automation"\n'
-        'mkdir -p "$D"\ncp "$(dirname "$0")/SteamIdleAutomation" "$D/"\n'
+        'mkdir -p "$D"\nrm -rf "$D/languages"\n'
+        'cp -r "$(dirname "$0")/SteamIdleAutomation" "$(dirname "$0")/languages" "$D/"\n'
         'mkdir -p "$HOME/.local/share/applications"\n'
         'cp "$(dirname "$0")/steam-idle-automation.desktop" "$HOME/.local/share/applications/"\n',
         encoding="utf-8",
     )
     (pkg / "SteamIdleAutomation").write_text(f"#!/bin/sh\n# {marker}\nexit 0\n", encoding="utf-8")
+    (pkg / "languages").mkdir()
+    for code in ("en", "de", "fr", "zh-TW", "zh-CN"):
+        (pkg / "languages" / f"{code}.json").write_text("{}", encoding="utf-8")
     (pkg / "steam-idle-automation.desktop").write_text("[Desktop Entry]\nName=x\n", encoding="utf-8")
     for f in pkg.iterdir():
         f.chmod(0o755)
@@ -148,7 +152,7 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertIn("--version 9.9.9 --arch " + ("arm64" if ARCH == "arm64" else "x64"), args)
         status = (self.home / "status").read_text().splitlines()
         self.assertEqual([line.split("|")[0] for line in status], ["python"])
-        self.assertTrue(all(len(line.split("|")) == 8 for line in status), status)
+        self.assertTrue(all(len(line.split("|")) == 9 for line in status), status)
         self.assertEqual(status[0].split("|")[1], "")
         phases = [line for line in (self.home / "engine").read_text().splitlines() if line.startswith("@phase")]
         self.assertEqual(phases, ["@phase copy", "@phase register"])
@@ -159,6 +163,38 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertTrue(shortcut.is_file())
         self._run("--yes", "--python", "--no-desktop")
         self.assertFalse(shortcut.exists())
+
+    def _languages(self) -> list[str]:
+        return sorted(f.stem for f in (self.home / ".local/share/steam-idle-automation/languages").glob("*.json"))
+
+    def test_languages_of_the_system_or_the_chosen_ones(self):
+        """v3.6.0: one file per language; English is always there, an update keeps the choice."""
+        self._run("--yes", LC_ALL="de_AT.UTF-8")
+        self.assertEqual(self._languages(), ["de", "en"])
+        self._run("--yes", LC_ALL="fr_FR.UTF-8")                  # an update keeps what is there
+        self.assertEqual(self._languages(), ["de", "en"])
+        out = self._run(stdin="y\nFR, zh-tw nonsense\n", LC_ALL="C")
+        self.assertIn("zh-TW", out)
+        self.assertEqual(self._languages(), ["en", "fr", "zh-TW"])
+        self._run("--yes", "--languages", "all")
+        self.assertEqual(self._languages(), ["de", "en", "fr", "zh-CN", "zh-TW"])
+        self._run("--yes", "--languages", "en")
+        self.assertEqual(self._languages(), ["en"])
+
+    def test_nobody_loses_a_language_with_the_first_update(self):
+        """Before v3.6.0 every language was inside the program and nothing says which one is used."""
+        app = self.home / ".local/share/steam-idle-automation"
+        app.mkdir(parents=True)
+        (app / "SteamIdleAutomation").write_text("#!/bin/sh\n")
+        (app / "SteamIdleAutomation").chmod(0o755)
+        self._run("--yes", LC_ALL="zh_HK.UTF-8")
+        self.assertEqual(self._languages(), ["de", "en", "fr", "zh-CN", "zh-TW"])
+        shutil.rmtree(app / "languages")
+        settings = self.home / "Documents/Steam Idle Automation"
+        settings.mkdir(parents=True)
+        (settings / "config.json").write_text('{\n  "language": "fr",\n  "language_autofetch": true\n}\n')
+        self._run(DISPLAY=":99", LC_ALL="zh_HK.UTF-8")            # the window gets a suggestion
+        self.assertEqual((self.home / "status").read_text().strip().split("|")[-1], "en,fr,zh-TW")
 
     def test_cancel_and_broken_window(self):
         path = self._fake_path(zenity="exit 0")

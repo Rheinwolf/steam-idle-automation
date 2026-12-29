@@ -1,0 +1,175 @@
+﻿[CustomMessages]
+; (Section first: this file is included right after a [Code] section, where comment lines would be read as Pascal.)
+; Part of installer.iss (through update_mode.isi) and installer_combo.iss (#include), v3.6.0.
+; Asks which languages to install. English is always there: it steps in wherever a text is missing.
+;
+; Ticked at the start:
+; 1) what the command line says: /SIALANGS=de,fr
+; 2) an update: the languages that are installed now
+; 3) an update from before v3.6.0, where every language was inside the program: the language of
+;    Windows and the one chosen in the program; in a silent update nobody can be asked: all of them
+; 4) a new installation: the language of Windows, and the one in settings left from an earlier installation
+;
+; A language left out can be fetched later in the program (Settings > Language).
+; Needs: close_running.isi, languages.isi, #define LanguageKey "{xxxxxxxx-...}_is1" (as UninstallKey).
+
+english.LanguagesTitle=Languages
+german.LanguagesTitle=Sprachen
+english.LanguagesHint=Which languages should the program know?
+german.LanguagesHint=Welche Sprachen soll das Programm können?
+english.LanguagesText=The language of your Windows is ticked. English is always there. You can add the others later in the settings of the program.
+german.LanguagesText=Die Sprache deines Windows ist angehakt, Englisch ist immer dabei. Die anderen kannst du später in den Einstellungen des Programms nachholen.
+english.LanguagesMemo=Languages:
+german.LanguagesMemo=Sprachen:
+
+[Code]
+var
+  LanguagePage: TInputOptionWizardPage;
+
+{ Part 0 = code, 1 = own name, 2 = English name, 3 = what Windows calls it }
+function LanguagePart(Index, Part: Integer): String;
+var
+  Rest: String;
+  P: Integer;
+begin
+  Rest := LanguageRow(Index) + '|';
+  while Part > 0 do begin
+    Delete(Rest, 1, Pos('|', Rest));
+    Part := Part - 1;
+  end;
+  P := Pos('|', Rest);
+  Result := Copy(Rest, 1, P - 1);
+end;
+
+function LanguageInList(const Code, List: String): Boolean;
+begin
+  Result := Pos(',' + Lowercase(Code) + ',', ',' + Lowercase(List) + ',') > 0;
+end;
+
+function LanguageParam(): String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 1 to ParamCount do
+    if Pos('/SIALANGS=', Uppercase(ParamStr(I))) = 1 then
+      Result := Copy(ParamStr(I), Length('/SIALANGS=') + 1, Length(ParamStr(I)));
+end;
+
+{ The language of Windows. '' = the program does not speak it. }
+function LanguageOfWindows(): String;
+var
+  I, Id: Integer;
+begin
+  Result := '';
+  Id := GetUILanguage;
+  for I := 0 to LanguageCount - 1 do
+    if LanguageInList(Format('%.4x', [Id]), LanguagePart(I, 3)) or
+       LanguageInList(Format('P%.2x', [Id and $3FF]), LanguagePart(I, 3)) then
+      Result := LanguagePart(I, 0);
+end;
+
+{ The language chosen in the program: "language": "de" in its config.json. }
+function LanguageInConfig(const Folder: String): String;
+var
+  Raw: AnsiString;
+  Text: String;
+  P: Integer;
+begin
+  Result := '';
+  if not LoadStringFromFile(Folder + '\Steam Idle Automation\config.json', Raw) then exit;
+  Text := String(Raw);
+  P := Pos('"language":', Text);
+  if P = 0 then exit;
+  Text := Copy(Text, P + Length('"language":'), 40);
+  Delete(Text, 1, Pos('"', Text));
+  Result := Copy(Text, 1, Pos('"', Text) - 1);
+end;
+
+{ What is ticked at the start, separated by commas. }
+function LanguageStart(): String;
+var
+  I: Integer;
+  Dir: String;
+begin
+  Result := LanguageParam();
+  if Result <> '' then exit;
+  Dir := SiaInstallDir('{#LanguageKey}');
+  if Dir <> '' then
+    for I := 0 to LanguageCount - 1 do
+      if FileExists(Dir + 'languages\' + LanguagePart(I, 0) + '.json') then
+        Result := Result + LanguagePart(I, 0) + ',';
+  if Result <> '' then exit;
+  if (Dir <> '') and WizardSilent then begin
+    for I := 0 to LanguageCount - 1 do
+      Result := Result + LanguagePart(I, 0) + ',';
+  end else begin
+    Result := LanguageOfWindows() + ',' + LanguageInConfig(ExpandConstant('{userdocs}')) + ',' +
+              LanguageInConfig(ExpandConstant('{userappdata}'));
+  end;
+end;
+
+function LanguageWanted(const Code: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := CompareText(Code, 'en') = 0;
+  if Result then exit;
+  if LanguagePage = nil then
+    Result := LanguageInList(Code, LanguageStart())
+  else
+    for I := 0 to LanguageCount - 1 do
+      if LanguagePart(I, 0) = Code then Result := LanguagePage.Values[I];
+end;
+
+function LanguageUnwanted(const Code: String): Boolean;
+begin
+  Result := not LanguageWanted(Code);
+end;
+
+{ 'en,de': only codes this Setup knows, so it is safe on a command line. }
+function LanguageList(): String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 0 to LanguageCount - 1 do
+    if LanguageWanted(LanguagePart(I, 0)) then begin
+      if Result <> '' then Result := Result + ',';
+      Result := Result + LanguagePart(I, 0);
+    end;
+end;
+
+function LanguageMemo(): String;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 0 to LanguageCount - 1 do
+    if LanguageWanted(LanguagePart(I, 0)) then begin
+      if Result <> '' then Result := Result + ', ';
+      Result := Result + LanguagePart(I, 1);
+    end;
+  Result := CustomMessage('LanguagesMemo') + ' ' + Result;
+end;
+
+<event('InitializeWizard')>
+procedure LanguageInitializeWizard();
+var
+  I: Integer;
+  Start, Name: String;
+  Page: TInputOptionWizardPage;
+begin
+  Start := LanguageStart();
+  Log('SIA-LANGUAGES: ' + Start);
+  Page := CreateInputOptionPage(wpSelectDir, CustomMessage('LanguagesTitle'), CustomMessage('LanguagesHint'),
+                                CustomMessage('LanguagesText'), False, True);
+  for I := 0 to LanguageCount - 1 do begin
+    Name := LanguagePart(I, 1);
+    if LanguagePart(I, 2) <> Name then Name := Name + '  (' + LanguagePart(I, 2) + ')';
+    Page.Add(Name);
+    Page.Values[I] := (LanguagePart(I, 0) = 'en') or LanguageInList(LanguagePart(I, 0), Start);
+    if LanguagePart(I, 0) = 'en' then Page.CheckListBox.ItemEnabled[I] := False;
+  end;
+  LanguagePage := Page;
+end;

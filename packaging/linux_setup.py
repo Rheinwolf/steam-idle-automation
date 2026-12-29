@@ -11,7 +11,9 @@ carried the Flutter program for the PC; an installed one is left alone.
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import shutil
 import stat
 import tarfile
@@ -30,13 +32,13 @@ def _write_exec(path: Path, text: str) -> None:
 
 SETUP_SH = r"""#!/usr/bin/env bash
 # Steam Idle Automation – Linux Setup (unpacked by the .run file).
-# Next to it: VERSION, ARCH, ui/ (Setup window) and python/ (the program) for this computer.
+# Next to it: VERSION, ARCH, LANGUAGES, ui/ (Setup window) and python/ (the program) for this computer.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$(cat "$HERE/VERSION")"
 ARCH="$(cat "$HERE/ARCH")"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
-YES=0; ASKED=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=keep
+YES=0; ASKED=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=keep; LANGUAGES=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --yes|-y) YES=1 ;;
@@ -49,12 +51,15 @@ while [ $# -gt 0 ]; do
     --autopilot) AUTOPILOT=1 ;;
     --status) STATUS=1 ;;
     --engine) ENGINE="${2:-}"; [ $# -gt 1 ] && shift ;;
+    --languages) LANGUAGES="${2:-}"; [ $# -gt 1 ] && shift ;;
     -h|--help)
       echo "Steam Idle Automation $VERSION Setup (this computer: Linux $ARCH)"
       echo "  (no option)               opens the Setup window, or asks here without a desktop"
       echo "  --yes                     no questions"
       echo "  --close                   close the running program (default: its games keep running)"
       echo "  --desktop / --no-desktop  create / remove the desktop shortcut (default: as it is now)"
+      echo "  --languages de,fr         which languages, or \"all\" (default: that of the system; English is always there)"
+      echo "                            to choose from: $(cut -d'|' -f1 "$HERE/LANGUAGES" | tr '\n' ' ')"
       echo "  --classic                 simple menu instead of the Setup window"
       exit 0 ;;
     *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
@@ -85,6 +90,74 @@ describe() {
     "?") echo "update (older version) → $VERSION" ;;
     *) echo "update $old → $VERSION" ;;
   esac
+}
+
+# ---- languages (v3.6.0): one file for each, LANGUAGES has code|own name|English name|locales ----
+lang_codes() { cut -d'|' -f1 "$HERE/LANGUAGES"; }
+
+system_language() {  # de_AT.UTF-8: is there a de_at, is there a de?
+  local loc="${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" row code names
+  loc="$(echo "${loc%%[.@]*}" | tr 'A-Z-' 'a-z_')"
+  while [ -n "$loc" ]; do
+    while IFS='|' read -r code _ _ names; do
+      case ",$names," in *",$loc,"*) echo "$code"; return 0 ;; esac
+    done < "$HERE/LANGUAGES"
+    case "$loc" in *_*) loc="${loc%_*}" ;; *) return 0 ;; esac
+  done
+}
+
+program_language() {  # the one chosen in the program
+  sed -n 's/.*"language": *"\([A-Za-z-]*\)".*/\1/p' "$HOME/Documents/$NAME/config.json" 2>/dev/null | head -n 1
+}
+
+first_languages() {  # what an installation starts with, without a word from the user
+  local code found=""
+  for code in $(lang_codes); do
+    [ -f "$APP_DIR/languages/$code.json" ] && found="$found $code"
+  done
+  if [ -n "$found" ]; then echo $found
+  # before v3.6.0 every language was inside the program: nobody loses one without being asked
+  elif [ -x "$EXE" ] && [ "$1" = silent ]; then echo $(lang_codes)
+  else echo en "$(system_language)" "$(program_language)"; fi
+}
+
+known_languages() {  # "DE, fr xx" → "en,de,fr"
+  local wish code out=en
+  wish=" $(echo "$*" | tr 'A-Z,' 'a-z ') "
+  for code in $(lang_codes); do
+    [ "$code" = en ] && continue
+    case "$wish" in *" all "*|*" $(echo "$code" | tr 'A-Z' 'a-z') "*) out="$out,$code" ;; esac
+  done
+  echo "$out"
+}
+
+keep_languages() {  # after copying: the files that are not wanted go again
+  local code
+  for code in $(lang_codes); do
+    case ",$LANGUAGES," in *",$code,"*) ;; *) rm -f "$APP_DIR/languages/$code.json" ;; esac
+  done
+  return 0
+}
+
+ask_languages() {
+  local code name english rows=() answer
+  if [ "$GUI" = 1 ]; then
+    while IFS='|' read -r code name english _; do
+      [ "$code" = en ] && continue
+      case ",$LANGUAGES," in *",$code,"*) rows+=(TRUE) ;; *) rows+=(FALSE) ;; esac
+      rows+=("$code" "$name" "$english")
+    done < "$HERE/LANGUAGES"
+    # closed or cancelled: the suggestion stays
+    answer="$(zenity --list --checklist --separator=, --width 460 --height 560 --title "$NAME Setup" \
+      --text "Which languages should be installed? English is always there." \
+      --column "" --column "Code" --column "Language" --column "" "${rows[@]}" 2>/dev/null)" || return 0
+  else
+    echo "Languages (English is always there, others can be added later in the program):"
+    while IFS='|' read -r code name english _; do printf '  %-6s %s (%s)\n' "$code" "$name" "$english"; done < "$HERE/LANGUAGES"
+    read -r -p "Which ones? \"all\", or codes like de,fr [$LANGUAGES] " answer || answer=""
+    [ -n "$answer" ] || return 0
+  fi
+  LANGUAGES="$(known_languages "$answer")"
 }
 
 # Processes of an installed program. The bridge an AI app keeps open (--mcp) does
@@ -190,15 +263,18 @@ if [ "$STATUS" = 1 ]; then
   s=0; [ -e "$(desktop_file)" ] && s=1
   l=0; [ -n "$(live_window)" ] && l=1
   bytes=$(( $(du -sk "$HERE/python" | cut -f1) * 1024 ))
-  echo "python|$(installed_version)|$APP_DIR|$r|$s|$bytes|$(find "$HERE/python" ! -type d | wc -l)|$l"
+  langs="$(known_languages "${LANGUAGES:-$(first_languages ask)}")"
+  echo "python|$(installed_version)|$APP_DIR|$r|$s|$bytes|$(find "$HERE/python" ! -type d | wc -l)|$l|$langs"
   exit 0
 fi
 if [ -n "$ENGINE" ]; then
   if [ "$ENGINE" != python ]; then echo "Unknown program: $ENGINE"; exit 2; fi
+  LANGUAGES="$(known_languages "${LANGUAGES:-$(first_languages silent)}")"
   if live_begin; then echo "@phase handover"
   elif running; then echo "@phase close"; close_running; fi
   echo "@phase copy"
   SIA_COPY_VERBOSE=1 bash "$HERE/python/install.sh" || exit 1
+  keep_languages
   echo "@phase register"
   echo "$VERSION" > "$APP_DIR/.sia-version" || exit 1
   set_desktop "$DESKTOP"
@@ -261,7 +337,10 @@ say() {
 echo "Steam Idle Automation $VERSION – Linux $ARCH"
 echo "  $(describe)"
 
-if [ "$YES$ASKED" = 00 ]; then
+ask=silent; [ "$YES$ASKED" = 00 ] && ask=ask
+given="$LANGUAGES"
+LANGUAGES="$(known_languages "${LANGUAGES:-$(first_languages $ask)}")"
+if [ "$ask" = ask ]; then
   if [ "$GUI" = 1 ]; then
     zenity --question --title "Steam Idle Automation $VERSION Setup" \
       --text "Linux $ARCH: $(describe)\n\nInstall Steam Idle Automation now?" || { echo "Cancelled."; exit 1; }
@@ -269,7 +348,9 @@ if [ "$YES$ASKED" = 00 ]; then
     read -r -p "Install it now? [Y/n] " c || c=n
     case "${c:-y}" in y|Y|yes) ;; *) echo "Cancelled."; exit 1 ;; esac
   fi
+  [ -n "$given" ] || ask_languages
 fi
+echo "Languages: $LANGUAGES"
 
 ask_close() {
   [ "$YES" = 1 ] && return 0
@@ -291,6 +372,7 @@ if ! bash "$HERE/python/install.sh" || ! echo "$VERSION" > "$APP_DIR/.sia-versio
   live_end
   say "The installation failed."; exit 1
 fi
+keep_languages
 set_desktop "$DESKTOP"
 live_end
 say "Steam Idle Automation $VERSION is ready.\n\nStart it from your application menu.\nSettings stay in ~/Documents/Steam Idle Automation."
@@ -330,6 +412,13 @@ def _unpack_single_dir(tar_gz: Path, dest: Path) -> Path:
     return dest / tops.pop()
 
 
+def language_list() -> str:
+    """v3.6.0: ``code|own name|English name|locales`` for each language of the catalog, for setup.sh."""
+    rows = json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]
+    return "".join("|".join((row["code"], row["name"], row["english"], ",".join(sorted(
+        {name.lower().replace("-", "_") for name in row["locales"] if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)
+
+
 def _arch_payload(version: str, arch: str, python_tar: Path, ui: Path | None, tmp: Path) -> Path:
     """``<arch>.tar.gz``: setup.sh, the program and the Setup window for one processor."""
     work = tmp / arch
@@ -348,6 +437,7 @@ def _arch_payload(version: str, arch: str, python_tar: Path, ui: Path | None, tm
         shutil.copytree(src, stage / "ui", symlinks=True)
     (stage / "VERSION").write_text(version + "\n", encoding="utf-8")
     (stage / "ARCH").write_text(arch + "\n", encoding="utf-8")
+    (stage / "LANGUAGES").write_text(language_list(), encoding="utf-8", newline="\n")
     _write_exec(stage / "setup.sh", SETUP_SH)
     out = tmp / f"{arch}.tar.gz"
     with tarfile.open(out, mode="w:gz", compresslevel=9) as tf:

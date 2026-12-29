@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Nuevo – Cada idioma es un archivo propio
+- **El Setup pregunta qué idiomas quieres:** el de tu sistema ya está marcado y el inglés siempre viene como reserva. En Windows y en Linux, en la ventana animada y en la sencilla.
+- **Cambia de idea cuando quieras:** en «Ajustes → General → Gestionar idiomas …» descargas más idiomas con un clic o quitas los que no necesitas, sin otro Setup y sin administrador. Un idioma elegido que falta se descarga solo; eso se puede desactivar.
+- **Nadie pierde su idioma:** una actualización desde una versión anterior conserva el tuyo, y una automática los conserva todos. Después, cada actualización trae exactamente los idiomas que tienes.
+- **Listo sin red:** los archivos portátiles, la app de Mac y los paquetes de Linux siguen incluyendo todos los idiomas.
+- **Más ligero:** el programa solo carga el idioma que habla, más el inglés. Eso ahorra unos 24 MB de memoria.
+- **También tu móvil:** si un móvil pregunta en un idioma que el PC no tiene, el PC lo descarga y mientras tanto responde en el suyo.
+
 ## [3.5.9] – 2026-12-30
 
 ### Nuevo – Vigilar y guardar tus mods del Workshop

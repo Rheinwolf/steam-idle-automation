@@ -15,10 +15,12 @@ from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import (cache_store, companion_desk as cd, companion_run as run, companions as cp, config as cfg, folder_merge, folder_move,
-                        i18n_companions, remote_companions)
+                        i18n, remote_companions)
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
 from steam_idle.library import Game
+
+i18n_companions = i18n.area("companions")
 
 NOW = 1_798_000_000
 LINUX = sys.platform.startswith("linux")

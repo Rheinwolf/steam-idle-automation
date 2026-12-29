@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_pile import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"pl_title": "pile_title", "pl_look": "pile_look", "pl_reading": "pile_reading", "pl_failed": "diary_failed", "pl_empty": "pile_empty", "pl_sum": "pile_sum", "pl_unknown": "pile_unknown",
         "pl_pace": "pile_pace_text", "pl_never": "pile_pace_none", "pl_trend": "pile_trend", "pl_share": "pile_share", "pl_no_times": "pile_no_times", "pl_order": "pile_order_line",

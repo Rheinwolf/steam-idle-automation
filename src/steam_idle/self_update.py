@@ -42,7 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Callable, Optional
 
-from . import start_menu
+from . import language_files, start_menu
 
 OLD_SUFFIX = ".sia-old"
 STAGE_DIR_NAME = ".sia-update"
@@ -200,6 +200,18 @@ def _free_old_name(path: Path) -> Path:
     return candidate
 
 
+def unwanted_languages(new_root: Path, folder: Path) -> list[str]:
+    """Language files of the new version that this program folder does not have, because somebody left them out.
+
+    A folder from before v3.6.0 has no ``languages`` yet: it gets all of them, so nobody loses a language.
+    """
+    new, here = new_root / language_files.FOLDER, folder / language_files.FOLDER
+    if not new.is_dir() or not here.is_dir():
+        return []
+    return [f"{language_files.FOLDER}/{path.name}" for path in sorted(new.glob("*.json"))
+            if path.stem != language_files.RESERVE and not (here / path.name).exists()]
+
+
 def swap_tree(new_root: Path, folder: Path, keep: tuple[str, ...] = ("installed.flag",),
               replace: Callable[[Path, Path], None] = os.replace) -> int:
     """Moves every file of ``new_root`` into ``folder``; returns how many files changed.
@@ -207,7 +219,9 @@ def swap_tree(new_root: Path, folder: Path, keep: tuple[str, ...] = ("installed.
     A file in use is renamed to ``<name>.sia-old`` first. If anything fails,
     every step done so far is undone, so the old program is left complete.
     ``new_root`` has to be on the same drive as ``folder`` (see :func:`stage_dir`).
+    A language that was left out stays out (v3.6.0, :func:`unwanted_languages`).
     """
+    keep = (*keep, *unwanted_languages(new_root, folder))
     # (destination, renamed old file or None, new file moved in yet?)
     journal: list[tuple[Path, Optional[Path], bool]] = []
     files = sorted(p for p in new_root.rglob("*") if p.is_file())

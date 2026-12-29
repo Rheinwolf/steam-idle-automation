@@ -9,10 +9,12 @@ import urllib.error
 import urllib.parse
 from pathlib import Path
 
-from steam_idle import cache_manager, cache_store, card_swap as cs, config, folder_move, i18n_swap, market as mk
+from steam_idle import cache_manager, cache_store, card_swap as cs, config, folder_move, i18n, market as mk
 from steam_idle.config import Settings
 
 from tests.test_inventory import make_desk
+
+i18n_swap = i18n.area("swap")
 
 SRC = Path(cs.__file__).parent
 ME, ANNA, BEN = "76561197960265729", "76561197960265730", "76561197960265731"
@@ -351,7 +353,7 @@ class PlacesTest(unittest.TestCase):
 
     def test_every_language_names_the_same_values(self):
         english = i18n_swap.TEXTS["en"]
-        self.assertEqual(len(i18n_swap.TEXTS), 17)
+        self.assertEqual(len(i18n_swap.TEXTS), len(i18n.LANGUAGE_NAMES))
         for lang, texts in i18n_swap.TEXTS.items():
             for key, text in texts.items():
                 self.assertEqual(set(re.findall(r"{\w+}", text)), set(re.findall(r"{\w+}", english[key])), (lang, key))

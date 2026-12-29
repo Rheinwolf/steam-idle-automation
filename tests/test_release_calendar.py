@@ -11,9 +11,11 @@ import urllib.parse
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_release_calendar as texts, outlets, release_calendar as rc
+from steam_idle import config as cfg, folder_merge, folder_move, i18n, outlets, release_calendar as rc
 from steam_idle.i18n import Translator
 from steam_idle.release_desk import ReleaseDesk, line, message
+
+texts = i18n.area("release_calendar")
 
 
 def here(text: str) -> float:

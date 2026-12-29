@@ -7,7 +7,7 @@ from typing import Callable, Optional
 from . import rank_digits, rank_hunter as rh, rank_list, stats_dashboard
 from .ach_reach import Table
 from .eta import format_eta_duration
-from .i18n import decimal_comma
+from .i18n import decimal_comma, right_to_left
 from .rank_engine import View, Views
 from .rank_places import Gain, Places
 
@@ -57,7 +57,7 @@ class Words:
         """"3 days · 21 h · 47 min · 49 s", written like the total. ``shown``: how many of the four."""
         days, *rest = rh.clock_parts(seconds)
         parts = [self.t("rk_day") if days == 1 else self.t("rk_days", n=self.number(days))] if days or shown == 1 else []
-        if self.t.language == "ar" and parts:
+        if right_to_left(self.t.language) and parts:
             parts = [f"\u2067{parts[0]}\u2069"]        # keeps the Arabic word from turning the rest around
         return " · ".join([*parts, *(f"{n:02d} {unit}" for n, unit in zip(rest[:shown - 1], ("h", "min", "s")))])
 

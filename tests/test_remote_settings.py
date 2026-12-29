@@ -12,7 +12,6 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
 
-import pcset_l10n  # noqa: E402
 from steam_idle import plans, remote_settings as rs  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, TEXTS  # noqa: E402
@@ -273,8 +272,6 @@ class DeskTest(unittest.TestCase):
 
     def test_texts(self):
         for lang in LANGUAGE_NAMES:
-            there = (pcset_l10n.PHONE / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()
-            self.assertEqual([x for x in there if x.startswith("pcset_")], pcset_l10n.lines(lang), "run packaging/pcset_l10n.py")
             for key in ("rs_only_pc", "rs_invalid", "rs_log"):
                 self.assertIn("{name}", TEXTS[lang][key])
 
@@ -342,7 +339,7 @@ class ServerModeTest(unittest.TestCase):
         e = self.engine
         self.addCleanup(plans.forget)
         plans.forget()
-        for part in ("tripwire", "net", "giveaways", "releases", "news", "milestones", "power", "perfect", "paid", "wishes", "save_guard", "level", "steam_check", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "phone_push", "outlets", "chat", "invisible"):
+        for part in ("tripwire", "net", "giveaways", "releases", "news", "milestones", "power", "perfect", "paid", "wishes", "save_guard", "level", "steam_check", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "phone_push", "outlets", "chat", "invisible", "languages"):
             setattr(e, part, mock.Mock())
         for goal, asked in (("price", True), ("hours", False)):
             plan = plans.clean_plan({"name": "p", "blocks": [{"goal": goal}]}, "p1")

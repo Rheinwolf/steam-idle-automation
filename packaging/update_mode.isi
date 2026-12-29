@@ -14,7 +14,8 @@
 ;
 ; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace),
 ;        #define ShortName and OldName (shortcut now and until v2.6.9), #define CloseExes
-;        (comma-separated exe names to close, e.g. "app.exe,worker.exe").
+;        (comma-separated exe names to close, e.g. "app.exe,worker.exe"),
+;        #define LanguageKey (= UninstallKey) and LanguageFiles for languages.isi and language_page.isi.
 
 [CustomMessages]
 english.UpdateCaption=Update
@@ -43,6 +44,8 @@ german.MemoIconRemove=Desktop-Symbol: wird gelöscht
 Type: files; Name: "{autodesktop}\{#ShortName}.lnk"; Tasks: not desktopicon
 
 #include "close_running.isi"
+#include "languages.isi"
+#include "language_page.isi"
 
 [Code]
 var
@@ -175,6 +178,7 @@ begin
     Result := MemoDirInfo;
     if MemoGroupInfo <> '' then Result := Result + NewLine + NewLine + MemoGroupInfo;
     if MemoTasksInfo <> '' then Result := Result + NewLine + NewLine + MemoTasksInfo;
+    Result := Result + NewLine + NewLine + LanguageMemo();
     exit;
   end;
   if InstalledVersion = '{#AppVersion}' then
@@ -192,5 +196,6 @@ begin
       Result := Result + NewLine + CustomMessage('MemoIconAdd');
   end else if HadDesktopIcon then
     Result := Result + NewLine + CustomMessage('MemoIconRemove');
+  Result := Result + NewLine + LanguageMemo();
   Result := Result + NewLine + NewLine + CustomMessage('UpdateReady');
 end;

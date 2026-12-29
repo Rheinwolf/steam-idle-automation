@@ -12,7 +12,9 @@ from unittest import mock
 
 from steam_idle import config as cfg, power_cost as pc
 from steam_idle.config import Settings
-from steam_idle.i18n_power_cost import TEXTS
+from steam_idle.i18n import area
+
+TEXTS = area("power_cost").TEXTS
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 HOUR = 3600.0

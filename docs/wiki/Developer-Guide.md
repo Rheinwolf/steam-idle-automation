@@ -49,6 +49,16 @@ The Store search runs once per content kind (`stream_all_kinds` / `FreeScanOptio
 
 `.github/workflows/preview-setup.yml` builds the x64 Setup, then the combined `…-Windows-Setup.exe` with `installer_combo.iss` (the ARM64 programs are left out, the script only adds them when present), runs the Setup window self-test and uploads it as the artifact `preview-windows-setup` (kept 7 days). A newer push to the same pull request cancels the older build.
 
+## Add a language (3.6.0)
+
+All texts of the desktop app are in `languages/<code>.json`, one file per language, sorted by topic. A new language needs no code:
+
+1. Add a line to `languages/catalog.json`: its code, its own name, its English name and what the systems call it.
+2. `python packaging/languages.py new <code>` makes the file with the English texts.
+3. Translate it and leave everything in `{curly brackets}` as it is. `python packaging/languages.py open <code>` shows what is still missing.
+4. `python packaging/languages.py write` and then `check`. This also adds the language to the Setups.
+5. The phone apps, the browser extension and this wiki have texts of their own and can follow later.
+
 ## Keeping this wiki current
 
 The wiki lives in **`docs/wiki/`** in the repository. The workflow `wiki.yml` copies it to the GitHub wiki on every push to `main` that touches `docs/wiki/`. **Don't edit pages on the wiki website** – they are overwritten.

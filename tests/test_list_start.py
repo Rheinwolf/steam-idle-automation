@@ -12,8 +12,10 @@ from steam_idle import list_start as ls  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.freepackages import STATUS_TABS  # noqa: E402
 from steam_idle.i18n import TEXTS  # noqa: E402
-from steam_idle.i18n_list_start import LANGS, _ROWS  # noqa: E402
+from steam_idle.i18n import area  # noqa: E402
 from steam_idle.progress import ACH_TABS, PT_TABS  # noqa: E402
+
+LANGS, _ROWS = (area("list_start").LANGS, area("list_start").rows)
 
 
 class ListStartTests(unittest.TestCase):

@@ -13,9 +13,11 @@ from urllib.parse import parse_qs, urlsplit
 
 from steam_idle import config as cfg, folder_merge, hidden_games, remote_trophies, trophies as tr, trophies_desk as td
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_trophies import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("trophies").TEXTS
 
 ME, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 NOW = 1_800_000_000.0

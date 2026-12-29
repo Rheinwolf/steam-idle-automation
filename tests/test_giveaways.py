@@ -10,9 +10,11 @@ import urllib.request
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, folder_merge, folder_move, giveaways as gw, i18n, i18n_giveaways as texts, outlets
+from steam_idle import config as cfg, folder_merge, folder_move, giveaways as gw, i18n, outlets
 from steam_idle.giveaway_desk import GiveawayDesk, message, until_text
 from steam_idle.i18n import Translator
+
+texts = i18n.area("giveaways")
 
 
 def at(text: str) -> float:

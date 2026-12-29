@@ -33,7 +33,7 @@ Bugs: escreva para nós, veja [Ajuda e contato](https://github.com/Rheinwolf/ste
 Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-BR-AI-Assistants).
 
 **Quais idiomas o programa fala?**
-O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado e tradicional), coreano, árabe e hindi (1.4.0). Com *Configurações → Idioma: Auto / System* ele segue o idioma de exibição do Windows e usa inglês se esse idioma faltar. Uma troca vale depois de reiniciar.
+O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado e tradicional), coreano, árabe e hindi (1.4.0). Com *Configurações → Idioma: Auto / System* ele segue o idioma de exibição do Windows e usa inglês se esse idioma faltar. Uma troca vale depois de reiniciar. **Mude de ideia quando quiser:** em “Configurações → Geral → Gerenciar idiomas …” você baixa mais idiomas com um clique ou remove os que não precisa, sem novo Setup e sem administrador. Um idioma escolhido que falta é baixado sozinho; isso pode ser desligado. (3.6.0)
 
 ## Problemas
 
