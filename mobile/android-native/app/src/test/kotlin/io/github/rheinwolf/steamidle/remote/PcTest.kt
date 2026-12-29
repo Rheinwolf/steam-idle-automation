@@ -5,6 +5,8 @@ import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
+import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
+import io.github.rheinwolf.steamidle.remote.core.TrophyPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -129,6 +131,7 @@ class PcTest {
         refuses<Refused> { a.shots(ShotAsk()) }; assertFalse(a.status().me?.shots == true)
         refuses<Refused> { a.room(RoomAsk()) }; assertFalse(a.status().me?.room == true)
         refuses<Refused> { a.diary(DiaryAsk()) }; assertFalse(a.status().me?.diary == true)
+        refuses<Refused> { a.trophies(TrophyAsk()) }; assertFalse(a.status().me?.trophies == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -183,7 +186,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_ADMIN").api
         assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
         a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
-        assertEquals(26, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertEquals(27, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
         assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
@@ -209,6 +212,19 @@ class PcTest {
         a.action("room_keep", mapOf("appid" to first.appid, "on" to true)); assertTrue(rest(RoomAsk(RoomAsk.ALL)).items.single { it.appid == first.appid }.never)
         a.action("room_keep", mapOf("appid" to first.appid, "on" to false)); assertEquals(p.items, rest().items)
         a.action("room_look"); assertEquals(all.total, rest(RoomAsk(RoomAsk.ALL)).total); refuses<Refused> { a.action("room_keep", mapOf("appid" to 5, "on" to true)) }
+        a.manage("leave")
+    }
+
+    /** v3.4.3: the trophy cabinet, filled by the program of the PC from an invented Steam. */
+    @Test fun theTrophyCabinet() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("trophies") && a.status().me?.trophies == true)
+        suspend fun rest(ask: TrophyAsk, opened: Boolean = false): TrophyPage { var p = a.trophies(ask, opened = opened); repeat(50) { if (p.running) { delay(200); p = a.trophies(ask) } }; return p }
+        val all = rest(TrophyAsk(), true); assertTrue(all.at > 0 && all.unlocked > 0 && all.points > 0 && all.error.isEmpty()); assertEquals(all.unlocked, all.steps.sumOf { it.second })
+        for (show in TrophyAsk.SHOWS) { val p = rest(TrophyAsk(show)); assertEquals(p.count(show), p.total) }
+        val game = rest(TrophyAsk(TrophyAsk.GAMES)).items[0]; assertTrue(rest(TrophyAsk(game = game.appid)).items.all { it.appid == game.appid })
+        assertTrue(rest(TrophyAsk(own = true)).leftOut > 0); assertFalse(rest(TrophyAsk()).own)
+        a.action("trophy_look"); a.action("trophy_stop"); assertEquals(all.unlocked, rest(TrophyAsk()).unlocked)
         a.manage("leave")
     }
 

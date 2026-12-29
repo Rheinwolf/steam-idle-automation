@@ -1479,6 +1479,35 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "room_look"]); XCTAssertTrue(try page().busy)
     }
 
+    // v3.4.3: the trophy cabinet; a game without numbers is not one with a rarest achievement of 0 %
+    func testTheTrophyCabinet() {
+        XCTAssertEqual(TrophyAsk(show: TrophyAsk.news, own: false, game: 7, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&own=0&game=7&open=1")
+        XCTAssertEqual(TrophyAsk().query(offset: 0, limit: 50), "show=rarest&offset=0&limit=50")
+        let items: [JSON] = [["id": "7/0/1", "appid": 7, "name": "A · X", "title": "A", "game": "X", "percent": 0.4, "at": 9], ["id": "7/0/2", "appid": 7, "title": "A", "game": "X"], ["appid": 7, "name": "X", "unlocked": 4, "of": 9, "points": 1200, "rare": 2]]
+        let steps: [JSON] = [["to": 1, "n": 1], ["to": 5, "n": 3]]
+        let p = TrophyPage(["at": 5, "running": true, "done": 3, "todo": 9, "error": "limit", "own": true, "unlocked": 4, "left_out": 2, "steps": steps, "counts": ["rarest": 4, "games": 2, "news": 1] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running && p.own); XCTAssertEqual(p.error, "limit"); XCTAssertEqual([p.done, p.todo, p.leftOut], [3, 9, 2]); XCTAssertEqual(TrophyAsk.shows.map { p.counts[$0] }, [4, 2, 1])
+        XCTAssertEqual(p.steps, [TrophyStep(to: 1, n: 1), TrophyStep(to: 5, n: 3)]); XCTAssertEqual(p.items[0].percent, 0.4); XCTAssertEqual(p.items[2].game, "X"); XCTAssertEqual(p.items[2].rarest, -1); XCTAssertEqual(Set(p.items.map(\.id)).count, 3)
+        XCTAssertEqual(TrophyPage([:]).error, ""); XCTAssertEqual(TrophyPage(["error": "new one"]).error, "net"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).trophies)
+        XCTAssertEqual(Route(url: Route.trophies.url), .trophies)
+    }
+
+    func testTheTrophiesOfTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: TrophyAsk = TrophyAsk()) throws -> TrophyPage { TrophyPage(try own.answer("GET", "trophies?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in TrophyAsk.shows {
+            let p = try page(TrophyAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(Set(p.items.map(\.id)).count, p.total)
+        }
+        let all = try page(), games = try page(TrophyAsk(show: TrophyAsk.games)).items
+        XCTAssertEqual(all.items.map(\.percent), all.items.map(\.percent).sorted()); XCTAssertEqual(all.steps.reduce(0) { $0 + $1.n }, all.unlocked); XCTAssertGreaterThan(all.steps[0].n, 0)
+        XCTAssertEqual(games.reduce(0) { $0 + $1.unlocked }, all.unlocked); XCTAssertEqual(try page(TrophyAsk(game: games[0].appid)).total, games[0].unlocked)
+        let alone = try page(TrophyAsk(own: true)); XCTAssertTrue(alone.own && alone.leftOut > 0 && alone.unlocked < all.unlocked)
+        XCTAssertEqual(Set(try page(TrophyAsk(words: "GOAT")).items.map(\.game)), ["Goat Accountant"])
+        _ = try own.answer("POST", "action", ["action": "trophy_look"]); XCTAssertTrue(try page().running)
+        _ = try own.answer("POST", "action", ["action": "trophy_stop"]); XCTAssertFalse(try page().running)
+    }
+
     // v3.4.1: the play diary; what the PC does not know is not zero
     func testThePlayDiary() {
         XCTAssertEqual(DiaryAsk(show: DiaryAsk.days, period: DiaryAsk.year, words: " a b ").query(offset: 50, limit: 9), "show=days&q=a%20b&offset=50&limit=9&period=year")

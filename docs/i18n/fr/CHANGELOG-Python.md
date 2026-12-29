@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.3] – 2026-12-30
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
+
 ## [3.4.2] – 2026-12-30
 
 ### Corrigé – « Faire de la place » et « Journal de jeu » disent la même chose, et rien ne part sans question

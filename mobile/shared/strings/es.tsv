@@ -1492,6 +1492,35 @@ dy_show_days	Días
 dy_show_sessions	Sesiones
 dy_show_library	Horas reales de la biblioteca
 dy_phone	Tu PC envía cuándo y cuánto has jugado a cada juego, y las horas de tu biblioteca. Este móvil no guarda nada. Las sesiones solo se borran en el PC.
+tr_title	Vitrina de trofeos
+tr_points	Los logros más raros de toda tu biblioteca. Steam dice qué porcentaje de jugadores tiene cada uno. Cuanto más raro, más puntos: 1 punto si lo tiene todo el mundo, 100 puntos con un 1 %%, 1000 puntos con un 0,1 %% o menos.
+tr_look	Preguntar a Steam ahora
+tr_reading	Preguntando a Steam …
+tr_progress	Preguntando a Steam: %1$s de %2$s juegos
+tr_at	Datos del %1$s.
+tr_never	Aún no se ha preguntado a Steam.
+tr_sum	Logros: %1$s · puntos: %2$s · juegos: %3$s · al 100 %%: %4$s
+tr_first	hasta %1$s
+tr_step	%1$s a %2$s
+tr_left_out	Juegos excluidos por las opciones: %1$s
+tr_empty	Aquí aún no hay nada.
+tr_own	Solo juegos sin ayuda de este programa
+tr_own_hint	Deja fuera los juegos en los que el modo de logros funcionó alguna vez o que terminó, hasta donde recuerda el programa.
+tr_rare	Raros (hasta 5 %%)
+tr_rarest	El más raro
+tr_col_points	Puntos
+tr_show_rarest	Logros más raros
+tr_show_games	Juegos
+tr_show_news	Añadidos últimamente
+tr_err_nokey	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
+tr_err_noid	No se sabe de qué cuenta de Steam se trata. Introduce tu SteamID64 (Ajustes → Cuenta).
+tr_err_nogames	La biblioteca aún no está cargada.
+tr_err_key	Steam no acepta la clave Web API.
+tr_err_net	Steam no respondió. El programa lo intentará más tarde.
+tr_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
+tr_err_changed	Steam responde, pero ya no dice lo raros que son los logros.
+tr_err_private	Steam no muestra logros. Pon «Detalles de los juegos» en público en la privacidad de Steam.
+tr_phone	Tu PC pregunta a Steam y envía la lista. Este móvil no guarda nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

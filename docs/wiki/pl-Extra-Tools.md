@@ -232,6 +232,16 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Nic nie jest szacowane:** Steam liczy od 1 stycznia do 14 grudnia na wszystkich twoich urządzeniach, aplikacja tylko to, co uruchomiła na tym komputerze. Strona o tym mówi. Jeśli Steam nie poda liczb, zobaczysz dlaczego, a przycisk otworzy Replay na stronie Steam.
 - **Uczciwa uwaga:** odczyt sprawdzono na prawdziwych publicznych Replay. Prywatny Replay wymaga logowania do Steam lub klucza Web API; to sprawdzono dotąd tylko na symulowanym Steam.
 
+## 🏆 Gablota z najrzadszymi osiągnięciami (3.4.3)
+
+- **Najrzadsze na początku:** Steam pokazuje rzadkość osiągnięcia tylko osobno dla każdej gry. „Gablota z trofeami” zbiera odblokowane osiągnięcia z całej biblioteki w jedną listę, z odsetkiem graczy, którzy mają każde z nich.
+- **Punkty:** im rzadsze, tym więcej: 1 punkt za to, co mają wszyscy, 100 punktów przy 1 %, 1000 punktów przy 0,1 % i mniej. Widać też, ile masz ich do 1 %, 5 %, 10 %, 25 % i 100 %.
+- **Trzy listy:** osiągnięcia, gry z punktami i najrzadszym osiągnięciem oraz ostatnio dodane. Można je przeszukiwać i zapisać jako tabelę CSV.
+- **Bez pomocy tego programu, jeśli chcesz:** przełącznik „Tylko gry bez pomocy tego programu” pomija każdą grę, w której działał tryb osiągnięć. To, co zostaje, naprawdę zdobywasz samodzielnie.
+- **Powiadomienie o rzadkim osiągnięciu, jeśli chcesz:** wybierasz, od ilu procent i czy dla wszystkich gier, czy tylko tych bez pomocy. Jest wyłączone, dopóki go nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Gablota z trofeami” w bibliotece pokazuje te same listy i przełącznik. Telefon niczego z tego nie zapisuje.
+- Otwierasz ją przyciskiem „Gablota z trofeami” na stronie „Statystyki”. Potrzebuje klucza Web API, a „szczegóły gier” muszą być publiczne na Steam. Duża biblioteka jest odpytywana po kawałku, z przerwami, a później tylko gry z nowymi osiągnięciami. Można pominąć pojedyncze gry i te z tysiącami osiągnięć.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

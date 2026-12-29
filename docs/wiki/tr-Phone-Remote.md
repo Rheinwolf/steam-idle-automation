@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## En nadir başarımların için bir kupa dolabı (3.4.3)
+
+- **Android ve iPhone'da da:** kütüphanedeki “Kupa dolabı” sayfası aynı listeleri ve anahtarı gösterir. Telefon bunların hiçbirini saklamaz.
+- Telefon en nadir başarımlarının adlarını oyunlarıyla, puanları ve toplamları alır. Gizlenen oyunlar dışarıda kalır.
+
 ## Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Android ve iPhone'da da:** kütüphanedeki “Oyun günlüğü” sayfası aynı listeleri gösterir. Telefon bunlardan hiçbirini saklamaz ve hiçbir şeyi silemez.

@@ -8,6 +8,17 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Novo – Uma estante com as suas conquistas mais raras
+- **As mais raras primeiro:** a Steam só mostra jogo por jogo o quanto uma conquista é rara. “Estante de troféus” reúne as conquistas desbloqueadas de toda a sua biblioteca em uma lista, com a parcela de jogadores que tem cada uma.
+- **Pontos:** quanto mais rara, mais: 1 ponto pelo que todos têm, 100 pontos com 1 %, 1000 pontos com 0,1 % ou menos. Você também vê quantas tem até 1 %, 5 %, 10 %, 25 % e 100 %.
+- **Três listas:** as conquistas, os jogos com seus pontos e sua conquista mais rara, e o que chegou por último. Você pode pesquisar nelas e salvá-las como tabela CSV.
+- **Sem a ajuda deste programa, se quiser:** a opção “Só jogos sem ajuda deste programa” deixa de fora cada jogo em que o modo de conquistas rodou. O que sobra você conquistou de verdade.
+- **Um aviso para uma conquista rara, se quiser:** você escolhe a partir de qual porcentagem, e se para todos os jogos ou só para os sem ajuda. Fica desligado até você ligar.
+- **Também no Android e no iPhone:** a página “Estante de troféus” na biblioteca mostra as mesmas listas e a opção. O celular não guarda nada disso.
+- Ela abre com o botão “Estante de troféus” na página “Estatísticas”. Precisa da sua chave Web API, e os “detalhes dos jogos” devem estar públicos na Steam. Uma biblioteca grande é consultada aos poucos, com pausas; depois só os jogos com conquistas novas. Dá para deixar de fora jogos avulsos e os que têm milhares de conquistas.
+
 ## [3.4.1] – 2026-12-30
 
 ### Novo – Um diário do que você jogou de verdade

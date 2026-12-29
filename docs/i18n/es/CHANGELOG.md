@@ -8,6 +8,17 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Nuevo – Una vitrina con tus logros más raros
+- **Lo más raro primero:** Steam solo muestra juego por juego lo raro que es un logro. «Vitrina de trofeos» reúne los logros desbloqueados de toda tu biblioteca en una lista, con la parte de jugadores que tiene cada uno.
+- **Puntos:** cuanto más raro, más: 1 punto por lo que tiene todo el mundo, 100 puntos con un 1 %, 1000 puntos con un 0,1 % o menos. También ves cuántos tienes hasta el 1 %, 5 %, 10 %, 25 % y 100 %.
+- **Tres listas:** los logros, los juegos con sus puntos y su logro más raro, y lo último que se ha añadido. Puedes buscar en ellas y guardarlas como tabla CSV.
+- **Sin ayuda de este programa, si quieres:** el interruptor «Solo juegos sin ayuda de este programa» deja fuera cada juego en el que funcionó el modo de logros. Lo que queda lo has conseguido de verdad.
+- **Un aviso por un logro raro, si quieres:** eliges a partir de qué porcentaje, y si para todos los juegos o solo los que no tuvieron ayuda. Está apagado hasta que lo actives.
+- **También en Android y iPhone:** la página «Vitrina de trofeos» de la biblioteca muestra las mismas listas y el interruptor. El móvil no guarda nada.
+- Se abre con el botón «Vitrina de trofeos» de la página «Estadísticas». Necesita tu clave Web API, y los «detalles de los juegos» deben ser públicos en Steam. Una biblioteca grande se consulta poco a poco y con pausas; después solo los juegos con logros nuevos. Puedes dejar fuera juegos sueltos y los que tienen miles de logros.
+
 ## [3.4.1] – 2026-12-30
 
 ### Nuevo – Un diario de lo que jugaste de verdad

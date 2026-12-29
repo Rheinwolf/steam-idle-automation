@@ -232,6 +232,16 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Nothing estimated:** Steam counts from 1 January to 14 December on all your devices, the app only what it started on this PC. The page says so. If Steam gives no numbers, it tells you why, and a button opens the Replay on Steam's own page.
 - **Honest note:** Reading was tested with real public Replays. A private Replay needs your Steam sign-in or your Web API key; that has only been tested with a simulated Steam so far.
 
+## 🏆 A trophy cabinet with your rarest achievements (3.4.3)
+
+- **The rarest first:** Steam only shows how rare an achievement is game by game. “Trophy cabinet” puts the unlocked achievements of your whole library into one list, with the share of players who have each of them.
+- **Points:** the rarer, the more: 1 point for what everybody has, 100 points at 1 %, 1000 points at 0.1 % and below. You also see how many you have up to 1 %, 5 %, 10 %, 25 % and 100 %.
+- **Three lists:** the achievements, the games with their points and their rarest one, and what was added lately. You can search them and save them as a CSV table.
+- **Without this program's help, if you like:** the switch “Only games without this program's help” leaves out every game in which the achievements mode ran. What remains you really earned.
+- **A message for a rare one, if you like:** you choose from how many percent on, and whether for all games or only those without help. It is off until you turn it on.
+- **On Android and iPhone, too:** the page “Trophy cabinet” in the library shows the same lists and the switch. The phone saves none of it.
+- You open it with the button “Trophy cabinet” on the page “Statistics”. It needs your Web API key, and “Game details” must be public on Steam. A big library is asked about bit by bit with pauses; later only games with new achievements are. Single games and those with thousands of achievements can be left out.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

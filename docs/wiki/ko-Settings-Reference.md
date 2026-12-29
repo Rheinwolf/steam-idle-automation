@@ -629,7 +629,7 @@
 | `sc_well` | 켜짐 | Steam 점검 – 다시 될 때도 알림 (3.3.7) |
 | `sc_pause` | 1 | Steam 점검 – 질문 사이 간격(초) [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 점검 – 느린 답으로 볼 시간(초, 0 = 안 함) [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
+| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `trophies` = 내 도전 과제의 희귀도 (3.4.3) / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
 | `sc_desktop` | 켜짐 | Steam 점검 – 이 PC에 메시지 표시 (3.3.7) |
 | `sc_phone` | 켜짐 | Steam 점검 – 휴대폰에 메시지 표시 (3.3.7) |
 | `ssg_on` | 꺼짐 | 스크린샷 자동 복사 – 새 스크린샷을 알아서 복사 (3.3.8) |
@@ -681,6 +681,21 @@
 | `diary_hour` | 9 | 플레이 일기 – 요약은 …시 이후 [0–23] (3.4.1) |
 | `diary_desktop` | 켜짐 | 플레이 일기 – 이 PC에 메시지 표시 (3.4.1) |
 | `diary_phone` | 켜짐 | 플레이 일기 – 휴대폰에 메시지 표시 (3.4.1) |
+| `trophy_own` | 꺼짐 | 트로피 진열장 – 이 프로그램의 도움이 없던 게임만. 도전 과제 모드가 실행된 적이 있거나 완료한 게임을 프로그램이 기억하는 범위에서 제외합니다. (3.4.3) |
+| `trophy_on` | 꺼짐 | 트로피 진열장 – 새 과제를 자동으로 찾기 (3.4.3) |
+| `trophy_hours` | 24 | 트로피 진열장 – …시간마다 확인 [1–336] (3.4.3) |
+| `trophy_tell` | `none` | 트로피 진열장 – 희귀한 과제가 생기면 알리기: `none` = 알리지 않음 / `own` = 이 프로그램의 도움이 없던 게임만 / `all` = 모든 게임 (3.4.3) |
+| `trophy_rare` | 5 | 트로피 진열장 – 알릴 희귀도: 플레이어의 … %까지 [0.1–50] (3.4.3) |
+| `trophy_secret` | 켜짐 | 트로피 진열장 – 숨겨진 과제의 설명 보기 (3.4.3) |
+| `trophy_zero` | 켜짐 | 트로피 진열장 – 0.0 %인 과제도 세기. 과제가 막 추가되었거나 수치가 잘못되었을 때도 Steam은 0.0 %로 표시합니다. (3.4.3) |
+| `trophy_per_game` | 0 | 트로피 진열장 – 목록에 게임당 최대 …개 [0–50]. 0 = 게임마다 가장 희귀한 50개. 합계는 항상 전부 셉니다. (3.4.3) |
+| `trophy_most` | 0 | 트로피 진열장 – 과제가 …개보다 많은 게임 제외 [0–10000]. 0 = 제한 없음. 거저 수천 개를 주는 게임도 있습니다. (3.4.3) |
+| `trophy_skip` | `[]` | 트로피 진열장 – 제외할 게임. 쉼표로 구분한 AppID. 목록과 합계 모두에서 빠집니다. (3.4.3) |
+| `trophy_days` | 30 | 트로피 진열장 – …일 뒤 비율 다시 읽기 [1–365]. 그 사이에는 새 과제가 있는 게임만 묻습니다. 라이브러리가 크면 기다리는 시간이 크게 줄어듭니다. (3.4.3) |
+| `trophy_batch` | 50 | 트로피 진열장 – Steam에 한 번에 묻는 게임 수 [5–100] (3.4.3) |
+| `trophy_pause` | 1 | 트로피 진열장 – 질문 사이 간격(초) [0.5–30] (3.4.3) |
+| `trophy_desktop` | 켜짐 | 트로피 진열장 – 이 PC에 메시지 표시 (3.4.3) |
+| `trophy_phone` | 켜짐 | 트로피 진열장 – 휴대폰에 메시지 표시 (3.4.3) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
@@ -880,6 +895,7 @@
 | `remote_shot_pics` (3.3.8) | `off` | 스크린샷 미리보기를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 스크린샷에 채팅이나 이름이 보일 수 있어 직접 켤 때까지 꺼져 있습니다. 약 200픽셀 너비의 Steam 미리보기만 암호화된 연결로, 앱에서 게임을 열 때만 전송됩니다. 휴대폰은 저장하지 않습니다. |
 | `remote_room` (3.4.0) | `all` | 드라이브와 설치된 게임을 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 각 드라이브의 짧은 이름과 여유 공간, 게임별 이름, 크기, 직접 플레이한 시간, 마지막 플레이, 세이브 백업 시점을 받습니다. 폴더는 보내지 않습니다. 휴대폰에서는 아무것도 제거할 수 없습니다. |
 | `remote_diary` (3.4.1) | `all` | 플레이 일기를 볼 수 있는 사람: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 어떤 게임을 언제 얼마나 플레이했는지와 라이브러리의 실제 시간을 받습니다. 휴대폰에서는 아무것도 바꾸거나 지울 수 없습니다. |
+| `remote_trophies` (3.4.3) | `all` | 휴대폰의 트로피 진열장: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 가장 희귀한 과제의 이름과 게임, 점수, 합계를 받습니다. 숨긴 게임은 빠집니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -923,7 +939,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

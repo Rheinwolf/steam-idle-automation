@@ -49,7 +49,7 @@ GOOD = {
     "GetCMListForConnect": {"response": {"serverlist": [{"endpoint": "cmp1-fra1.steamserver.net:443", "type": "websockets", "wtd_load": 1}]}},
     "priceoverview": {"success": True, "lowest_price": "0,59€", "volume": "2,922", "median_price": "0,59€"},
     "GetOwnedGames": {"response": {"game_count": 2, "games": [{"appid": 10, "name": "A", "playtime_forever": 60, "has_community_visible_stats": True}, {"appid": 20, "name": "B", "playtime_forever": 5}]}},
-    "GetTopAchievementsForGames": {"response": {"games": [{"appid": 10, "total_achievements": 5, "achievements": [{}, {}]}]}},
+    "GetTopAchievementsForGames": {"response": {"games": [{"appid": 10, "total_achievements": 5, "achievements": [{"statid": 1, "bit": n, "name": f"A{n}", "player_percent_unlocked": "7.5"} for n in (0, 1)]}]}},
     "GetBadges": {"response": {"player_xp": 550, "player_level": 5, "badges": [{"badgeid": 1, "level": 5, "xp": 250, "scarcity": 9}]}},
     "GetPlayerSummaries": {"response": {"players": [{"steamid": ME, "personaname": "Me", "communityvisibilitystate": 3}]}},
     "GetWishlist": {"response": {"items": [{"appid": 30, "priority": 1, "date_added": 1_700_000_000}]}},
@@ -139,7 +139,7 @@ class ProbeTest(unittest.TestCase):
     def test_an_account_with_nothing_in_it(self):
         got = states(Steam({**GOOD, **BARE}))
         self.assertEqual({i for i, s in got.items() if s == sc.EMPTY},
-                         {"library", "counts", "wishes", "friends", "history", "badges", "inventory", "wallet", "listings", "boosters", "family", "devices"})
+                         {"library", "counts", "trophies", "wishes", "friends", "history", "badges", "inventory", "wallet", "listings", "boosters", "family", "devices"})
         self.assertTrue(all(s in sc.GOOD for s in got.values()), got)
 
     def test_a_rebuilt_answer_is_seen_by_every_probe(self):
@@ -253,7 +253,7 @@ class ProbeTest(unittest.TestCase):
         text = sc.report(Translator("en"), rows, "3.3.7", NOW)
         for secret in (KEY, ME, "sid", token(), "a.", "Portal", "http"):
             self.assertNotIn(secret, text.replace("HTTP", ""))
-        self.assertEqual(text.count("✓"), 26)
+        self.assertEqual(text.count("✓"), 27)
 
 
 class BookTest(unittest.TestCase):
@@ -524,7 +524,7 @@ class DeskTest(unittest.TestCase):
         self.gate.set()
         self.work()
         got = ask()
-        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 23, False, ""))
+        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 24, False, ""))
         self.assertEqual({i["id"] for i in got["items"]}, set(sc.IDS))
         self.assertEqual([i["id"] for i in got["items"] if i["group"] == "public"], [p.id for p in sc.PROBES if p.group == "public"])
         self.assertEqual(next(i["id"] for i in got["items"] if i["group"] == "key"), "library", "what needs a look comes first")

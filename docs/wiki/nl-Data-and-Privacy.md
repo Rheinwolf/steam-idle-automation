@@ -37,6 +37,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `shot_guard.json` (3.3.8) | Welke screenshots zijn gekopieerd, onder welke namen, en de map van elke game. Geen afbeeldingen. Het blijft op deze pc. |
 | `room_guard.json` (3.4.0) | Welke schijven als bijna vol zijn gemeld, en wanneer. Het blijft op deze pc. |
 | `play_diary.json` (3.4.1) | Welke games je zelf hebt gespeeld, van wanneer tot wanneer. Het blijft op deze pc; gekoppelde telefoons kunnen het bekijken, tenzij je dat uitzet. |
+| `trophies.json` (3.4.3) | Je ontgrendelde prestaties met naam en zeldzaamheid, één lijst per Steam-account. Hij blijft op deze pc; gekoppelde telefoons kunnen hem bekijken zolang je dat niet uitzet. |
 | `friend_status.json` (3.2.9) | Je Steam-status van vóór de sessie, per Steam-account, zodat die ook na een crash terugkomt. Dit blijft op deze pc. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Je badges, de kaarten daarin en wat de ontbrekende op de markt kosten. |
 | `game_news` / `steam_cache.db` (3.2.4) | titels en eerste woorden van de nieuwste berichten over je games. Als hij leeg is, vult hij zichzelf weer; leesmarkeringen en sterren blijven. |

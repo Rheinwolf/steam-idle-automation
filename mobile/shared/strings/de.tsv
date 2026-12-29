@@ -1492,6 +1492,35 @@ dy_show_days	Tage
 dy_show_sessions	Sitzungen
 dy_show_library	Echte Stunden der Bibliothek
 dy_phone	Dein PC schickt, wann du welches Spiel wie lange gespielt hast, und die Stunden deiner Bibliothek. Dieses Handy speichert nichts davon. Löschen kannst du Sitzungen nur am PC.
+tr_title	Trophäenschrank
+tr_points	Die seltensten Achievements deiner ganzen Bibliothek. Steam sagt, wie viel Prozent aller Spieler jedes davon haben. Je seltener, desto mehr Punkte: 1 Punkt, wenn es jeder hat, 100 Punkte bei 1 %%, 1000 Punkte ab 0,1 %% abwärts.
+tr_look	Jetzt bei Steam nachsehen
+tr_reading	Steam wird gefragt …
+tr_progress	Steam wird gefragt: %1$s von %2$s Spielen
+tr_at	Stand: %1$s.
+tr_never	Steam wurde noch nicht gefragt.
+tr_sum	Achievements: %1$s · Punkte: %2$s · Spiele: %3$s · davon auf 100 %%: %4$s
+tr_first	bis %1$s
+tr_step	%1$s bis %2$s
+tr_left_out	Durch die Optionen weggelassene Spiele: %1$s
+tr_empty	Hier steht noch nichts.
+tr_own	Nur Spiele ohne Hilfe dieses Programms
+tr_own_hint	Lässt jedes Spiel weg, in dem der Achievements-Modus je lief oder das er abgeschlossen hat, soweit sich das Programm erinnert.
+tr_rare	Selten (bis 5 %%)
+tr_rarest	Das seltenste
+tr_col_points	Punkte
+tr_show_rarest	Seltenste Achievements
+tr_show_games	Spiele
+tr_show_news	Zuletzt dazugekommen
+tr_err_nokey	Dafür braucht es deinen Steam-Web-API-Schlüssel (Einstellungen → Konto).
+tr_err_noid	Es ist nicht bekannt, um welches Steam-Konto es geht. Trag deine SteamID64 ein (Einstellungen → Konto).
+tr_err_nogames	Die Bibliothek ist noch nicht geladen.
+tr_err_key	Steam nimmt den Web-API-Schlüssel nicht an.
+tr_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
+tr_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weiter.
+tr_err_changed	Steam antwortet, sagt aber nicht mehr, wie selten die Achievements sind.
+tr_err_private	Steam zeigt keine Achievements. Stell "Spieldetails" in deinen Steam-Privatsphäre-Einstellungen auf öffentlich.
+tr_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -629,7 +629,7 @@
 | `sc_well` | オン | Steam チェック – 元に戻ったときも知らせる (3.3.7) |
 | `sc_pause` | 1 | Steam チェック – 質問の間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam チェック – 遅いとみなす秒数（0 = なし） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
+| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `trophies` = 実績の珍しさ (3.4.3) / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
 | `sc_desktop` | オン | Steam チェック – この PC に通知 (3.3.7) |
 | `sc_phone` | オン | Steam チェック – スマホに通知 (3.3.7) |
 | `ssg_on` | オフ | スクリーンショットを自動コピー – 新しいスクリーンショットを自動でコピーする (3.3.8) |
@@ -681,6 +681,21 @@
 | `diary_hour` | 9 | プレイ日記 – まとめは … 時以降 [0–23] (3.4.1) |
 | `diary_desktop` | オン | プレイ日記 – この PC に通知 (3.4.1) |
 | `diary_phone` | オン | プレイ日記 – スマホに通知 (3.4.1) |
+| `trophy_own` | オフ | トロフィー棚 – このプログラムを使っていないゲームだけ. 実績モードが動いたことのあるゲームや完了したゲームを、プログラムが覚えている範囲で除きます。 (3.4.3) |
+| `trophy_on` | オフ | トロフィー棚 – 新しいものを自動で探す (3.4.3) |
+| `trophy_hours` | 24 | トロフィー棚 – … 時間ごとに確認 [1–336] (3.4.3) |
+| `trophy_tell` | `none` | トロフィー棚 – 珍しいものが増えたら知らせる: `none` = 知らせない / `own` = このプログラムを使っていないゲームだけ / `all` = すべてのゲーム (3.4.3) |
+| `trophy_rare` | 5 | トロフィー棚 – 通知する珍しさ：プレイヤーの … % まで [0.1–50] (3.4.3) |
+| `trophy_secret` | オン | トロフィー棚 – 隠し実績の説明を表示 (3.4.3) |
+| `trophy_zero` | オン | トロフィー棚 – 0.0 % の実績も数える. 実績が追加されたばかりのときや数値が壊れているときも、Steam は 0.0 % と表示します。 (3.4.3) |
+| `trophy_per_game` | 0 | トロフィー棚 – 一覧は 1 ゲームにつき … 個まで [0–50]. 0 = 各ゲームで最も珍しい 50 個。合計には常にすべてが入ります。 (3.4.3) |
+| `trophy_most` | 0 | トロフィー棚 – 実績が … 個より多いゲームを除く [0–10000]. 0 = 制限なし。何もしなくても数千個もらえるゲームがあります。 (3.4.3) |
+| `trophy_skip` | `[]` | トロフィー棚 – 除くゲーム. AppID をコンマで区切ります。一覧にも合計にも入りません。 (3.4.3) |
+| `trophy_days` | 30 | トロフィー棚 – 割合を … 日後に読み直す [1–365]. その間は、新しい実績のあるゲームだけを問い合わせます。大きなライブラリでは待ち時間が大きく減ります。 (3.4.3) |
+| `trophy_batch` | 50 | トロフィー棚 – Steam への 1 回の問い合わせのゲーム数 [5–100] (3.4.3) |
+| `trophy_pause` | 1 | トロフィー棚 – 問い合わせの間隔（秒） [0.5–30] (3.4.3) |
+| `trophy_desktop` | オン | トロフィー棚 – この PC に通知 (3.4.3) |
+| `trophy_phone` | オン | トロフィー棚 – スマホに通知 (3.4.3) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
@@ -880,6 +895,7 @@
 | `remote_shot_pics` (3.3.8) | `off` | スクリーンショットの縮小画像を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スクリーンショットにはチャットや名前が写ることがあるため、オンにするまでオフです。送られるのは幅約 200 ピクセルの Steam の縮小画像だけで、暗号化された接続を使い、アプリでゲームを開いたときに限ります。スマホには保存されません。 |
 | `remote_room` (3.4.0) | `all` | ドライブとインストール済みゲームを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホに送られるのは、各ドライブの短い名前と空き容量、ゲームごとの名前・サイズ・自分のプレイ時間・最後のプレイ・セーブのバックアップの日付です。フォルダーは送られません。スマホからアンインストールはできません。 |
 | `remote_diary` (3.4.1) | `all` | プレイ日記を見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、どのゲームをいつどれだけ遊んだかと、ライブラリの実際の時間が届きます。スマホからは変更も削除もできません。 |
+| `remote_trophies` (3.4.3) | `all` | スマホでのトロフィー棚: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、最も珍しい実績の名前とゲーム、ポイント、合計が届きます。非表示のゲームは含まれません。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -923,7 +939,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

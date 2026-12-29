@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.3] – 2026-12-30
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
+
 ## [3.4.2] – 2026-12-30
 
 ### Behoben – „Platz schaffen“ und „Spieltagebuch“ sagen dasselbe, und nichts geht ohne Nachfrage

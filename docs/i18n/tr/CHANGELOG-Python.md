@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.3] – 2026-12-30
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
+
 ## [3.4.2] – 2026-12-30
 
 ### Düzeltildi – “Yer aç” ve “Oyun günlüğü” aynı şeyi söylüyor, sormadan hiçbir şey gitmiyor

@@ -8,6 +8,17 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Nieuw – Een prijzenkast met je zeldzaamste prestaties
+- **De zeldzaamste eerst:** Steam laat alleen per game zien hoe zeldzaam een prestatie is. ‘Prijzenkast’ zet de ontgrendelde prestaties van je hele bibliotheek in één lijst, met het deel van de spelers dat elke prestatie heeft.
+- **Punten:** hoe zeldzamer, hoe meer: 1 punt voor wat iedereen heeft, 100 punten bij 1 %, 1000 punten bij 0,1 % en lager. Je ziet ook hoeveel je er hebt tot 1 %, 5 %, 10 %, 25 % en 100 %.
+- **Drie lijsten:** de prestaties, de games met hun punten en hun zeldzaamste, en wat er het laatst bij kwam. Je kunt erin zoeken en ze als CSV-tabel opslaan.
+- **Zonder hulp van dit programma, als je wilt:** de schakelaar ‘Alleen games zonder hulp van dit programma’ laat elke game weg waarin de prestatiemodus liep. Wat overblijft heb je echt zelf verdiend.
+- **Een melding bij een zeldzame, als je wilt:** je kiest vanaf hoeveel procent, en of het voor alle games geldt of alleen voor die zonder hulp. Hij staat uit tot je hem aanzet.
+- **Ook op Android en iPhone:** de pagina ‘Prijzenkast’ in de bibliotheek toont dezelfde lijsten en de schakelaar. De telefoon slaat er niets van op.
+- Je opent hem met de knop ‘Prijzenkast’ op de pagina ‘Statistieken’. Hij heeft je Web API-sleutel nodig, en ‘Gamedetails’ moet openbaar zijn op Steam. Een grote bibliotheek wordt stukje bij beetje met pauzes opgevraagd, later alleen nog games met nieuwe prestaties. Losse games en games met duizenden prestaties kun je weglaten.
+
 ## [3.4.1] – 2026-12-30
 
 ### Nieuw – Een dagboek van wat je echt hebt gespeeld

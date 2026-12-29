@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Ein Trophäenschrank mit deinen seltensten Achievements (3.4.3)
+
+- **Auch auf Android und iPhone:** Die Seite „Trophäenschrank“ in der Bibliothek zeigt dieselben Listen und den Schalter. Das Handy speichert nichts davon.
+- Das Handy bekommt die Namen deiner seltensten Achievements samt Spiel, die Punkte und die Summen. Ausgeblendete Spiele bleiben draußen.
+
 ## Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Auch auf Android und iPhone:** Die Seite „Spieltagebuch“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon und kann nichts löschen.

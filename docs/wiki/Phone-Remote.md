@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## A trophy cabinet with your rarest achievements (3.4.3)
+
+- **On Android and iPhone, too:** the page “Trophy cabinet” in the library shows the same lists and the switch. The phone saves none of it.
+- The phone gets the names of your rarest achievements with their games, the points and the sums. Hidden games stay out.
+
 ## A diary of what you really played (3.4.1)
 
 - **On Android and iPhone, too:** the page “Play diary” in the library shows the same lists. The phone keeps nothing of it and cannot delete anything.

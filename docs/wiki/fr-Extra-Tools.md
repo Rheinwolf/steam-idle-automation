@@ -232,6 +232,16 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Rien d’estimé :** Steam compte du 1er janvier au 14 décembre sur tous vos appareils, l’app seulement ce qu’elle a lancé sur ce PC. La page le précise. Si Steam ne donne aucun chiffre, elle dit pourquoi, et un bouton ouvre le Replay sur le site de Steam.
 - **En toute honnêteté :** la lecture a été testée avec de vrais Replays publics. Un Replay privé demande votre connexion Steam ou votre clé Web API ; cela n’a été testé qu’avec un Steam simulé.
 
+## 🏆 Une vitrine avec vos succès les plus rares (3.4.3)
+
+- **Les plus rares d'abord :** Steam ne montre la rareté d'un succès que jeu par jeu. « Vitrine à trophées » réunit les succès débloqués de toute votre bibliothèque dans une liste, avec la part des joueurs qui possèdent chacun d'eux.
+- **Des points :** plus c'est rare, plus il y en a : 1 point pour ce que tout le monde a, 100 points à 1 %, 1000 points à 0,1 % et moins. Vous voyez aussi combien vous en avez jusqu'à 1 %, 5 %, 10 %, 25 % et 100 %.
+- **Trois listes :** les succès, les jeux avec leurs points et leur succès le plus rare, et les derniers ajouts. Vous pouvez y chercher et les enregistrer en tableau CSV.
+- **Sans l'aide de ce programme, si vous voulez :** l'option « Seulement les jeux sans l'aide de ce programme » écarte chaque jeu où le mode succès a tourné. Ce qui reste, vous l'avez vraiment gagné.
+- **Un message pour un succès rare, si vous voulez :** vous choisissez à partir de quel pourcentage, et pour tous les jeux ou seulement ceux sans aide. Il est désactivé au départ.
+- **Aussi sur Android et iPhone :** la page « Vitrine à trophées » de la bibliothèque montre les mêmes listes et l'option. Le téléphone n'en garde rien.
+- Elle s'ouvre avec le bouton « Vitrine à trophées » de la page « Statistiques ». Il faut votre clé Web API, et les « détails de jeu » doivent être publics sur Steam. Une grande bibliothèque est interrogée petit à petit, avec des pauses ; ensuite seulement les jeux avec de nouveaux succès. Vous pouvez écarter certains jeux et ceux qui ont des milliers de succès.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

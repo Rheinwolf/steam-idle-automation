@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -282,6 +282,10 @@ def _room_percent(s: Settings) -> bool:
 
 def _diary_tells(s: Settings) -> bool:
     return s.diary_on and bool(s.diary_break or s.diary_limit or s.diary_report != play_diary.NONE)
+
+
+def _trophy_tells(s: Settings) -> bool:
+    return s.trophy_on and s.trophy_tell != trophies.NONE
 
 
 def _after(s: Settings) -> bool:
@@ -941,6 +945,29 @@ GROUPS: tuple[Group, ...] = (
             switch("diary_phone", "ev_phone", needs=_diary_tells),
         ), advanced=True),
     )),
+    # v3.4.3
+    Group("trophies", "trophy_title", "CERTIFICATE", (
+        Section(items=(
+            Part("trophies", ("trophy_show", "trophy_look")),
+            switch("trophy_own", hint="trophy_own_hint"),
+            switch("trophy_on"),
+            number("trophy_hours", *trophies.LIMITS["trophy_hours"][1:], needs=on("trophy_on")),
+            choice("trophy_tell", _pairs("trophy_tell_", trophies.TELL), needs=on("trophy_on")),
+            number("trophy_rare", *trophies.NUMBERS["trophy_rare"][1:], 0.5, digits=1, needs=_trophy_tells),
+        ), hint="trophy_hint"),
+        Section(items=(
+            switch("trophy_secret"),
+            switch("trophy_zero", hint="trophy_zero_hint"),
+            number("trophy_per_game", *trophies.LIMITS["trophy_per_game"][1:], hint="trophy_per_game_hint"),
+            number("trophy_most", *trophies.LIMITS["trophy_most"][1:], 100, hint="trophy_most_hint"),
+            Field("trophy_skip", IDS, hint="trophy_skip_hint", clean=play_detect.parse_ignore_list),
+            number("trophy_days", *trophies.LIMITS["trophy_days"][1:], hint="trophy_days_hint"),
+            number("trophy_batch", *trophies.LIMITS["trophy_batch"][1:], 5),
+            number("trophy_pause", *trophies.NUMBERS["trophy_pause"][1:], 0.5, digits=1),
+            switch("trophy_desktop", "ev_desktop", needs=_trophy_tells),
+            switch("trophy_phone", "ev_phone", needs=_trophy_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1551,6 +1578,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_shot_pics", _pairs("ph_friends_", phones.FRIENDS), "ph_shot_pics", "ph_shot_pics_hint", needs=lambda s: s.remote_shots != "off"),
             choice("remote_room", _pairs("ph_friends_", phones.FRIENDS), "ph_room", "ph_room_hint"),
             choice("remote_diary", _pairs("ph_friends_", phones.FRIENDS), "ph_diary", "ph_diary_hint"),
+            choice("remote_trophies", _pairs("ph_friends_", phones.FRIENDS), "ph_trophies", "ph_trophies_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2039,7 +2067,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

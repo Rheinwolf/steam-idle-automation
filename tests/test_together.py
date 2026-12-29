@@ -30,6 +30,7 @@ class Engine(headless.Engine):
         self.shot_guard = mock.Mock()
         self.room = mock.Mock()
         self.diary = mock.Mock()
+        self.trophies = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

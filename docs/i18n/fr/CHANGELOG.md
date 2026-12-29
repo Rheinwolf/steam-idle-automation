@@ -8,6 +8,17 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Nouveau – Une vitrine avec vos succès les plus rares
+- **Les plus rares d'abord :** Steam ne montre la rareté d'un succès que jeu par jeu. « Vitrine à trophées » réunit les succès débloqués de toute votre bibliothèque dans une liste, avec la part des joueurs qui possèdent chacun d'eux.
+- **Des points :** plus c'est rare, plus il y en a : 1 point pour ce que tout le monde a, 100 points à 1 %, 1000 points à 0,1 % et moins. Vous voyez aussi combien vous en avez jusqu'à 1 %, 5 %, 10 %, 25 % et 100 %.
+- **Trois listes :** les succès, les jeux avec leurs points et leur succès le plus rare, et les derniers ajouts. Vous pouvez y chercher et les enregistrer en tableau CSV.
+- **Sans l'aide de ce programme, si vous voulez :** l'option « Seulement les jeux sans l'aide de ce programme » écarte chaque jeu où le mode succès a tourné. Ce qui reste, vous l'avez vraiment gagné.
+- **Un message pour un succès rare, si vous voulez :** vous choisissez à partir de quel pourcentage, et pour tous les jeux ou seulement ceux sans aide. Il est désactivé au départ.
+- **Aussi sur Android et iPhone :** la page « Vitrine à trophées » de la bibliothèque montre les mêmes listes et l'option. Le téléphone n'en garde rien.
+- Elle s'ouvre avec le bouton « Vitrine à trophées » de la page « Statistiques ». Il faut votre clé Web API, et les « détails de jeu » doivent être publics sur Steam. Une grande bibliothèque est interrogée petit à petit, avec des pauses ; ensuite seulement les jeux avec de nouveaux succès. Vous pouvez écarter certains jeux et ceux qui ont des milliers de succès.
+
 ## [3.4.1] – 2026-12-30
 
 ### Nouveau – Un journal de ce à quoi tu as vraiment joué

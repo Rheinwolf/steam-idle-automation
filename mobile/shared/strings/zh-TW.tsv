@@ -1492,6 +1492,35 @@ dy_show_days	日期
 dy_show_sessions	每次遊玩
 dy_show_library	遊戲庫的真實時數
 dy_phone	電腦會傳來你何時玩了哪款遊戲、玩了多久，以及遊戲庫的時數。這支手機不會儲存。記錄只能在電腦上刪除。
+tr_title	獎盃櫃
+tr_points	你整個遊戲庫中最稀有的成就。Steam 會提供每個成就有百分之多少的玩家擁有。越稀有分數越高：人人都有得 1 分，1 %% 得 100 分，0.1 %% 以下得 1000 分。
+tr_look	立即查詢 Steam
+tr_reading	正在查詢 Steam …
+tr_progress	正在查詢 Steam：%1$s / %2$s 款遊戲
+tr_at	資料時間：%1$s。
+tr_never	尚未查詢 Steam。
+tr_sum	成就：%1$s · 分數：%2$s · 遊戲：%3$s · 其中 100 %%：%4$s
+tr_first	至多 %1$s
+tr_step	%1$s 至 %2$s
+tr_left_out	被選項排除的遊戲：%1$s
+tr_empty	這裡還沒有內容。
+tr_own	僅限未借助本程式的遊戲
+tr_own_hint	排除成就模式曾執行過或已完成的所有遊戲，以本程式的記錄為準。
+tr_rare	稀有（至多 5 %%）
+tr_rarest	最稀有的
+tr_col_points	分數
+tr_show_rarest	最稀有的成就
+tr_show_games	遊戲
+tr_show_news	最近新增
+tr_err_nokey	這需要你的 Steam Web API 金鑰（設定 → 帳戶）。
+tr_err_noid	不清楚是哪個 Steam 帳戶。請填寫您的 SteamID64（設定 → 帳戶）。
+tr_err_nogames	遊戲庫尚未載入。
+tr_err_key	Steam 不接受該 Web API 金鑰。
+tr_err_net	Steam 沒有回應。程式稍後會重試。
+tr_err_limit	Steam 暫時收到太多查詢。15 分鐘後可以繼續。
+tr_err_changed	Steam 有回應，但不再提供成就的稀有度。
+tr_err_private	Steam 未顯示成就。請在 Steam 隱私設定中將「遊戲詳情」設為公開。
+tr_phone	電腦向 Steam 查詢並傳來清單。這支手機不會儲存。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

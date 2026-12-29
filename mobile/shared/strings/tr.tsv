@@ -1492,6 +1492,35 @@ dy_show_days	Günler
 dy_show_sessions	Oturumlar
 dy_show_library	Kütüphanenin gerçek saatleri
 dy_phone	Bilgisayarın hangi oyunu ne zaman ve ne kadar oynadığını ve kütüphanenin saatlerini gönderir. Bu telefon hiçbirini saklamaz. Oturumlar yalnızca bilgisayarda silinir.
+tr_title	Kupa dolabı
+tr_points	Tüm kütüphanenin en nadir başarımları. Steam, her birine oyuncuların yüzde kaçının sahip olduğunu söyler. Ne kadar nadirse o kadar çok puan: herkeste varsa 1 puan, %%1 ise 100 puan, %%0,1 ve altında 1000 puan.
+tr_look	Şimdi Steam'e sor
+tr_reading	Steam'e soruluyor …
+tr_progress	Steam'e soruluyor: %2$s oyundan %1$s
+tr_at	Durum: %1$s.
+tr_never	Steam'e henüz sorulmadı.
+tr_sum	Başarım: %1$s · puan: %2$s · oyun: %3$s · %%100 olan: %4$s
+tr_first	en çok %1$s
+tr_step	%1$s – %2$s
+tr_left_out	Seçeneklerin çıkardığı oyunlar: %1$s
+tr_empty	Burada henüz bir şey yok.
+tr_own	Yalnızca bu programın yardımı olmayan oyunlar
+tr_own_hint	Başarım modunun çalıştığı veya tamamladığı her oyunu, programın hatırladığı kadarıyla dışarıda bırakır.
+tr_rare	Nadir (en çok %%5)
+tr_rarest	En nadiri
+tr_col_points	Puan
+tr_show_rarest	En nadir başarımlar
+tr_show_games	Oyunlar
+tr_show_news	Son eklenenler
+tr_err_nokey	Bunun için Steam Web API anahtarın gerekir (Ayarlar → Hesap).
+tr_err_noid	Hangi Steam hesabı olduğu bilinmiyor. SteamID64'ünüzü girin (Ayarlar → Hesap).
+tr_err_nogames	Kütüphane henüz yüklenmedi.
+tr_err_key	Steam, Web API anahtarını kabul etmiyor.
+tr_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
+tr_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebilir.
+tr_err_changed	Steam yanıt veriyor ama başarımların ne kadar nadir olduğunu artık söylemiyor.
+tr_err_private	Steam başarım göstermiyor. Steam gizlilik ayarlarında "Oyun ayrıntıları"nı herkese açık yap.
+tr_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

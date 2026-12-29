@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Une vitrine avec vos succès les plus rares (3.4.3)
+
+- **Aussi sur Android et iPhone :** la page « Vitrine à trophées » de la bibliothèque montre les mêmes listes et l'option. Le téléphone n'en garde rien.
+- Le téléphone reçoit les noms de tes succès les plus rares avec leur jeu, les points et les totaux. Les jeux masqués restent exclus.
+
 ## Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Aussi sur Android et iPhone :** la page « Journal de jeu » de la bibliothèque montre les mêmes listes. Le téléphone n'en garde rien et ne peut rien supprimer.

@@ -108,6 +108,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "shots" -> shots(query)
             "room" -> room(query)
             "diary" -> diary(query)
+            "trophies" -> trophies(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -123,9 +124,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -158,7 +159,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -213,7 +214,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             val open = i >= r.ach
             j(
                 "name" to "DEMO_$i", "display" to "${r.name} #${i + 1}", "desc" to "Demo", "hidden" to false, "icon" to "", "icon_locked" to "", "unlocked" to !open,
-                "time" to if (open) 0 else now - (i + 1) * 86_400L, "percent" to maxOf(1.5, 90 - i * 88.0 / r.total),
+                "time" to if (open) 0 else now - (i + 1) * 86_400L, "percent" to rarity(i, r.total),
             )
         })
     }
@@ -443,6 +444,35 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         )
     }
 
+    /** How many players have the achievement number [n] of [of]: the last ones of a game are the rare ones. */
+    private fun rarity(n: Int, of: Int): Double = maxOf(0.3, 90 * (1 - n.toDouble() / of) * (1 - n.toDouble() / of))
+
+    // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
+    private var trophyAt = 0L
+    private val feats = listOf("Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall")
+    private fun trophies(ask: Map<String, String>): JSONObject {
+        class Won(val game: Int, val n: Int) { val percent = rarity(n, rows[game].total); val points get() = 100 / percent }
+        val own = ask["own"] == "1"; val had = rows.indices.filter { rows[it].ach > 0 && !rows[it].hidden }
+        val games = had.filter { !own || it % 3 != 1 }; val won = games.flatMap { i -> (0 until rows[i].ach).map { Won(i, it) } }.sortedBy { it.percent }
+        fun json(x: Won) = feats[(x.game * 5 + x.n) % feats.size].let { j("id" to "${rows[x.game].appid}/0/${x.n}", "appid" to rows[x.game].appid, "name" to "$it · ${rows[x.game].name}", "title" to it, "game" to rows[x.game].name, "text" to "Demo", "percent" to x.percent) }
+        val only = ask["game"]?.toIntOrNull() ?: 0; val asked = won.filter { only == 0 || rows[it.game].appid == only }
+        val lists = mapOf(
+            TrophyAsk.RAREST to asked.map(::json),
+            TrophyAsk.GAMES to won.groupBy { it.game }.toList().sortedByDescending { (_, all) -> all.sumOf { it.points } }.map { (i, all) ->
+                j("appid" to rows[i].appid, "name" to rows[i].name, "unlocked" to all.size, "of" to rows[i].total, "points" to Math.round(all.sumOf { it.points }), "rare" to all.count { it.percent <= 5 }, "rarest" to all.minOf { it.percent })
+            },
+            TrophyAsk.NEWS to asked.filter { it.n == rows[it.game].ach - 1 }.sortedBy { it.game }.map { json(it).put("at", began - 7200 - it.game * 90_000L) },
+        )
+        val show = ask["show"]?.takeIf { it in TrophyAsk.SHOWS } ?: TrophyAsk.RAREST; val shown = lists.getValue(show).filter { it.text("name").contains(ask["q"].orEmpty(), true) }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0); val since = clock() - trophyAt; val limits = listOf(1, 5, 10, 25, 100)
+        return j(
+            "ok" to true, "at" to maxOf(began - 3600, trophyAt / 1000), "now" to now, "running" to (since < 3000), "done" to if (since < 3000) had.size * since / 3000 else 0, "todo" to if (since < 3000) had.size else 0, "error" to "",
+            "show" to show, "own" to own, "game" to only, "unlocked" to won.size, "points" to Math.round(won.sumOf { it.points }), "perfect" to games.count { rows[it].ach == rows[it].total }, "left_out" to had.size - games.size,
+            "steps" to limits.mapIndexed { i, to -> j("to" to to, "n" to won.count { it.percent <= to && (i == 0 || it.percent > limits[i - 1]) }) },
+            "counts" to JSONObject().apply { lists.forEach { (key, all) -> put(key, all.size) } }, "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
     private fun friendAch(ask: Map<String, String>): JSONObject {
         fun q(name: String) = ask[name].orEmpty()
         val by = q("by").takeIf { it == "perfect" || it == "average" } ?: "unlocked"; val both = q("played") == "1"; val at = now - 1500
@@ -495,7 +525,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 all.filter { q("has").let { h -> h.isEmpty() || h == "all" || h == groups[it] } }.map { a ->
                     val secret = a % 9 == 8 && !own.has(i!!, a)
                     j(
-                        "name" to "${rows[i!!].name} #${a + 1}", "text" to if (secret) "" else "Demo", "secret" to secret, "percent" to maxOf(1.5, 90 - a * 88.0 / rows[i].total),
+                        "name" to "${rows[i!!].name} #${a + 1}", "text" to if (secret) "" else "Demo", "secret" to secret, "percent" to rarity(a, rows[i].total),
                         "mine" to if (own.has(i, a)) now - (a + 1) * 86_400L else -1, "theirs" to if (!pal!!.has(i, a)) -1 else if (a % 7 == 6) 0 else now - (a + 3) * 172_800L,
                     )
                 }
@@ -662,6 +692,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "room_look" -> roomAt = clock()
             "room_keep" -> keepRoom(body)
             "diary_look" -> diaryAt = clock()
+            "trophy_look" -> trophyAt = clock()
+            "trophy_stop" -> trophyAt = 0
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0

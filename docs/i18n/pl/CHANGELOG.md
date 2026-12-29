@@ -8,6 +8,17 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Nowość – Gablota z najrzadszymi osiągnięciami
+- **Najrzadsze na początku:** Steam pokazuje rzadkość osiągnięcia tylko osobno dla każdej gry. „Gablota z trofeami” zbiera odblokowane osiągnięcia z całej biblioteki w jedną listę, z odsetkiem graczy, którzy mają każde z nich.
+- **Punkty:** im rzadsze, tym więcej: 1 punkt za to, co mają wszyscy, 100 punktów przy 1 %, 1000 punktów przy 0,1 % i mniej. Widać też, ile masz ich do 1 %, 5 %, 10 %, 25 % i 100 %.
+- **Trzy listy:** osiągnięcia, gry z punktami i najrzadszym osiągnięciem oraz ostatnio dodane. Można je przeszukiwać i zapisać jako tabelę CSV.
+- **Bez pomocy tego programu, jeśli chcesz:** przełącznik „Tylko gry bez pomocy tego programu” pomija każdą grę, w której działał tryb osiągnięć. To, co zostaje, naprawdę zdobywasz samodzielnie.
+- **Powiadomienie o rzadkim osiągnięciu, jeśli chcesz:** wybierasz, od ilu procent i czy dla wszystkich gier, czy tylko tych bez pomocy. Jest wyłączone, dopóki go nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Gablota z trofeami” w bibliotece pokazuje te same listy i przełącznik. Telefon niczego z tego nie zapisuje.
+- Otwierasz ją przyciskiem „Gablota z trofeami” na stronie „Statystyki”. Potrzebuje klucza Web API, a „szczegóły gier” muszą być publiczne na Steam. Duża biblioteka jest odpytywana po kawałku, z przerwami, a później tylko gry z nowymi osiągnięciami. Można pominąć pojedyncze gry i te z tysiącami osiągnięć.
+
 ## [3.4.1] – 2026-12-30
 
 ### Nowość – Dziennik tego, w co naprawdę grasz

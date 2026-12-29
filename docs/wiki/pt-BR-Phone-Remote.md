@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Uma estante com as suas conquistas mais raras (3.4.3)
+
+- **Também no Android e no iPhone:** a página “Estante de troféus” na biblioteca mostra as mesmas listas e a opção. O celular não guarda nada disso.
+- O celular recebe os nomes das suas conquistas mais raras com o jogo, os pontos e as somas. Jogos ocultos ficam de fora.
+
 ## Um diário do que você jogou de verdade (3.4.1)
 
 - **Também no Android e no iPhone:** a página “Diário de jogo” na biblioteca mostra as mesmas listas. O celular não guarda nada disso e não pode excluir nada.

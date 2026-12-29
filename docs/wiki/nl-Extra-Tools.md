@@ -232,6 +232,16 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Niets geschat:** Steam telt van 1 januari tot en met 14 december op al je apparaten, de app alleen wat hij op deze pc heeft gestart. Dat staat ook op de pagina. Geeft Steam geen cijfers, dan staat er waarom, en een knop opent de Replay op de pagina van Steam.
 - **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
 
+## 🏆 Een prijzenkast met je zeldzaamste prestaties (3.4.3)
+
+- **De zeldzaamste eerst:** Steam laat alleen per game zien hoe zeldzaam een prestatie is. ‘Prijzenkast’ zet de ontgrendelde prestaties van je hele bibliotheek in één lijst, met het deel van de spelers dat elke prestatie heeft.
+- **Punten:** hoe zeldzamer, hoe meer: 1 punt voor wat iedereen heeft, 100 punten bij 1 %, 1000 punten bij 0,1 % en lager. Je ziet ook hoeveel je er hebt tot 1 %, 5 %, 10 %, 25 % en 100 %.
+- **Drie lijsten:** de prestaties, de games met hun punten en hun zeldzaamste, en wat er het laatst bij kwam. Je kunt erin zoeken en ze als CSV-tabel opslaan.
+- **Zonder hulp van dit programma, als je wilt:** de schakelaar ‘Alleen games zonder hulp van dit programma’ laat elke game weg waarin de prestatiemodus liep. Wat overblijft heb je echt zelf verdiend.
+- **Een melding bij een zeldzame, als je wilt:** je kiest vanaf hoeveel procent, en of het voor alle games geldt of alleen voor die zonder hulp. Hij staat uit tot je hem aanzet.
+- **Ook op Android en iPhone:** de pagina ‘Prijzenkast’ in de bibliotheek toont dezelfde lijsten en de schakelaar. De telefoon slaat er niets van op.
+- Je opent hem met de knop ‘Prijzenkast’ op de pagina ‘Statistieken’. Hij heeft je Web API-sleutel nodig, en ‘Gamedetails’ moet openbaar zijn op Steam. Een grote bibliotheek wordt stukje bij beetje met pauzes opgevraagd, later alleen nog games met nieuwe prestaties. Losse games en games met duizenden prestaties kun je weglaten.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

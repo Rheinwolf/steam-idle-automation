@@ -12,6 +12,8 @@ import io.github.rheinwolf.steamidle.remote.core.NetBook
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
+import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
+import io.github.rheinwolf.steamidle.remote.core.TrophyPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -679,6 +681,18 @@ class CoreTest {
         val none = RoomPage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on); assertEquals(0, none.count("all")); assertFalse(RoomPage(JSONObject("""{"error":"nosteam"}""")).busy)
         val stopped = RoomPage(JSONObject("""{"error":"stopped"}""")); assertEquals("stopped", stopped.error); assertFalse(stopped.busy) // v3.4.2: not "reading" for ever
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).room)
+    }
+
+    /** v3.4.3: the trophy cabinet. A game without numbers is not one with a rarest achievement of 0 %. */
+    @Test fun theTrophyCabinet() {
+        assertEquals(mapOf("show" to "news", "q" to "a b", "offset" to "50", "limit" to "9", "own" to "0", "game" to "7", "open" to "1"), TrophyAsk(TrophyAsk.NEWS, false, 7, " a b ").query(50, 9, true))
+        assertEquals(setOf("show", "offset", "limit"), TrophyAsk().query(0, 50).keys)
+        val p = TrophyPage(JSONObject("""{"at":5,"running":true,"done":3,"todo":9,"error":"limit","own":true,"unlocked":4,"points":1200,"perfect":1,"left_out":2,"steps":[{"to":1,"n":1},{"to":5,"n":3}],
+            "counts":{"rarest":4,"games":2,"news":1},"total":3,"items":[{"id":"7/0/1","appid":7,"name":"A · X","title":"A","game":"X","text":"do","percent":0.4,"at":9},{"id":"7/0/2","appid":7,"title":"A","game":"X"},{"appid":7,"name":"X","unlocked":4,"of":9,"points":1200,"rare":2}]}"""))
+        assertTrue(p.running && p.own); assertEquals("limit", p.error); assertEquals(3 to 9, p.done to p.todo); assertEquals(listOf(4, 2, 1), TrophyAsk.SHOWS.map(p::count)); assertEquals(listOf(1 to 1, 5 to 3), p.steps)
+        assertEquals(0.4, p.items[0].percent, 0.0); assertEquals("X", p.items[2].game); assertEquals(-1.0, p.items[2].rarest, 0.0); assertEquals(3, p.items.map { it.id }.distinct().size)
+        val none = TrophyPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("net", TrophyPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).trophies)
     }
 
     /** v3.4.1: the play diary. What the PC does not know is not zero. */

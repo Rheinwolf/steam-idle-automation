@@ -958,6 +958,17 @@ final class AppModel {
 
     func lookAtDiary() async -> Bool { await roomAction("diary_look", [:]) }
 
+    /// The rarest achievements, for the phones the PC allows it (v3.4.3).
+    var trophiesOn: Bool { ping?.canTrophies == true && status?.me?.trophies == true }
+
+    func trophies(_ ask: TrophyAsk, offset: Int, limit: Int, opened: Bool) async -> TrophyPage? {
+        guard let pc = current, trophiesOn, let p = try? await api(pc).trophies(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `trophy_look` or `trophy_stop`; the page itself shows what happens.
+    func trophyDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

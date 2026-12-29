@@ -1492,6 +1492,35 @@ dy_show_days	Dias
 dy_show_sessions	Sessões
 dy_show_library	Horas reais da biblioteca
 dy_phone	Seu PC envia quando e por quanto tempo você jogou cada jogo, e as horas da sua biblioteca. Este celular não guarda nada disso. As sessões só podem ser excluídas no PC.
+tr_title	Estante de troféus
+tr_points	As conquistas mais raras de toda a sua biblioteca. A Steam diz qual porcentagem dos jogadores tem cada uma. Quanto mais rara, mais pontos: 1 ponto se todos têm, 100 pontos com 1 %%, 1000 pontos com 0,1 %% ou menos.
+tr_look	Perguntar à Steam agora
+tr_reading	Perguntando à Steam …
+tr_progress	Perguntando à Steam: %1$s de %2$s jogos
+tr_at	Dados de %1$s.
+tr_never	A Steam ainda não foi consultada.
+tr_sum	Conquistas: %1$s · pontos: %2$s · jogos: %3$s · em 100 %%: %4$s
+tr_first	até %1$s
+tr_step	%1$s a %2$s
+tr_left_out	Jogos deixados de fora pelas opções: %1$s
+tr_empty	Ainda não há nada aqui.
+tr_own	Só jogos sem ajuda deste programa
+tr_own_hint	Deixa de fora todo jogo em que o modo de conquistas já rodou ou que ele concluiu, até onde o programa se lembra.
+tr_rare	Raras (até 5 %%)
+tr_rarest	A mais rara
+tr_col_points	Pontos
+tr_show_rarest	Conquistas mais raras
+tr_show_games	Jogos
+tr_show_news	Adicionadas recentemente
+tr_err_nokey	Para isso é preciso sua chave da Web API do Steam (Configurações → Conta).
+tr_err_noid	Não se sabe de qual conta Steam se trata. Informe seu SteamID64 (Configurações → Conta).
+tr_err_nogames	A biblioteca ainda não foi carregada.
+tr_err_key	O Steam não aceita a chave Web API.
+tr_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
+tr_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continuar em 15 minutos.
+tr_err_changed	A Steam responde, mas não diz mais quão raras são as conquistas.
+tr_err_private	A Steam não mostra conquistas. Deixe "Detalhes dos jogos" como público na privacidade da Steam.
+tr_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)
