@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Neu – Sehen, welche DLCs deinen Spielen fehlen und was sie kosten
+- **Was fehlt:** „DLCs deiner Spiele“ zeigt die DLCs deiner Spiele, die nicht auf deinem Konto sind, mit dem Preis von heute, dem Rabatt und dem Tag, an dem das Angebot endet. Umschalten kannst du zwischen: Alle fehlenden, Im Angebot, Gratis, Neu, Spiele.
+- **Wie vollständig jedes Spiel ist:** Bei den Spielen steht, wie viele ihrer DLCs du hast und was die fehlenden zusammen kosten, heute und ohne Rabatt.
+- **Es wird nicht geraten:** Was dir gehört, steht in Steams Lizenzliste auf diesem PC. Fehlt sie, sagt die Seite das, statt einfach alles als fehlend zu zeigen.
+- **Meldungen nur, wenn du magst:** wenn für eines deiner Spiele ein neues DLC erscheint oder eines im Angebot ist, ab einem Rabatt und bis zu einem Preis deiner Wahl. Jedes Angebot wird einmal gemeldet. Aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „DLCs deiner Spiele“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon.
+- Du öffnest es mit dem Knopf „DLCs deiner Spiele“ auf der Seite „Statistik“. Es braucht eine Anfrage an Steam je 200 Spiele und je 200 DLCs, ohne Schlüssel und ohne Anmeldung. Das Programm kauft nie etwas: Ein Doppelklick öffnet nur die Shopseite. Die Listen lassen sich als CSV-Tabelle speichern.
+
 ## [3.4.7] – 2026-12-30
 
 ### Neu – Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt

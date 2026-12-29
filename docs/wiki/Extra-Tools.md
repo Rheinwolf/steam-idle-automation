@@ -270,6 +270,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone, too:** the page “No longer for sale” in the library shows the same list. The phone saves none of it.
 - You open it with the button “No longer for sale” on the page “Statistics”. It takes one question to Steam for every 200 games, without a key or a login. Demos, test versions and tools are left out unless you want to see them. The list can be saved as a CSV table.
 
+## 🧩 See which DLCs your games are missing and what they cost (3.4.9)
+
+- **What is missing:** “DLCs of your games” lists the DLCs of your games that are not on your account, with today's price, the discount and the day the sale ends. You can switch between: All missing, On sale, Free, New, Games.
+- **How complete each game is:** the games show how many of their DLCs you have, and what the missing ones cost together, today and without the discounts.
+- **It does not guess:** what you own is in Steam's list of licences on this PC. If that is missing, the page says so instead of calling everything missing.
+- **Messages only if you like:** when a new DLC comes out for one of your games, or when one is on sale, from a discount and up to a price you choose. Every offer is told once. Off until you turn it on.
+- **On Android and iPhone, too:** the page “DLCs of your games” in the library shows the same lists. The phone saves none of it.
+- You open it with the button “DLCs of your games” on the page “Statistics”. It takes one question to Steam for every 200 games and every 200 DLCs, without a key or a login. The program never buys anything: a double click only opens the store page. The lists can be saved as a CSV table.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

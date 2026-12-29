@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.9] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_addons.py`, `tests/test_qt_addons.py`)
+
 ## [3.4.8] – 2026-12-30
 
 ### Corregido – El idle siempre vuelve tras una descarga, y «Detener todo» llega a cada pregunta a Steam

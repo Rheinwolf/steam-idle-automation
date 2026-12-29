@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.4.6 | De downloads van Steam in één oogopslag | ✅ |
 | 3.4.7 | Zien welke van je games niet meer te koop zijn | ✅ |
 | 3.4.8 | Idlen komt na een download altijd terug, en ‘Alles stoppen’ bereikt elke vraag aan Steam | ✅ |
+| 3.4.9 | Zien welke DLC's je games missen en wat ze kosten | ✅ |
 
 ## Community
 

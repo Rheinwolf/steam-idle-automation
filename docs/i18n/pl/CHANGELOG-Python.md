@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.9] – 2026-12-30
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_addons.py`, `tests/test_qt_addons.py`)
+
 ## [3.4.8] – 2026-12-30
 
 ### Naprawiono – Idling zawsze wraca po pobieraniu, a „Zatrzymaj wszystko” dociera do każdego pytania do Steam

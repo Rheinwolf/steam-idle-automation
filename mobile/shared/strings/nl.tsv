@@ -1610,6 +1610,24 @@ go_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw
 go_err_limit	Steam heeft even genoeg vragen gehad. Over 15 minuten kan het verder.
 go_err_changed	De winkel van Steam zegt nu bijna niets over je games, of dat de meeste weg zijn. Dat is vrijwel zeker een hapering, dus er is niets genoteerd.
 go_phone	Je pc vraagt het aan Steam en stuurt de lijst. Deze telefoon slaat er niets van op.
+ad_title	DLC's van je games
+ad_hint	Laat zien welke DLC's je games missen, wat ze vandaag kosten en welke in de aanbieding zijn. Het programma koopt nooit iets, het opent alleen de winkelpagina.
+ad_progress	Steam wordt gevraagd: %1$s van %2$s games en DLC's
+ad_sum	Ontbrekende DLC's: %1$s in %2$s games, waarvan %3$s in de aanbieding.
+ad_sum_cost	Allemaal samen: %1$s.
+ad_sum_save	Allemaal samen: %1$s in plaats van %2$s.
+ad_unsure	Deze pc weet niet welke DLC's je hebt, want de licentielijst van Steam ontbreekt. Daarom staan er ook DLC's in de lijst die je al hebt.
+ad_show_all	Alle ontbrekende
+ad_show_sale	In de aanbieding
+ad_show_free	Gratis
+ad_show_news	Nieuw
+ad_show_games	Games
+ad_state_free	gratis
+ad_state_soon	aangekondigd
+ad_state_off	niet te koop
+ad_have	%1$s van %2$s
+ad_left	Ontbreken
+ad_err_changed	De winkel van Steam zegt nu bijna niets over de DLC's. Dat is vrijwel zeker een hapering, dus de laatst bekende lijst blijft staan.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

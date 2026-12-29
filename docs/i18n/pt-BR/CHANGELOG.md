@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Novo – Ver quais DLCs faltam nos seus jogos e quanto custam
+- **O que falta:** “DLCs dos seus jogos” lista os DLCs dos seus jogos que não estão na sua conta, com o preço de hoje, o desconto e o dia em que a promoção acaba. Você pode alternar entre: Todos os que faltam, Em promoção, Grátis, Novos, Jogos.
+- **Quão completo está cada jogo:** nos jogos você vê quantos DLCs já tem e quanto custam juntos os que faltam, hoje e sem descontos.
+- **Nada de adivinhar:** o que é seu está na lista de licenças da Steam neste PC. Se ela faltar, a página avisa em vez de marcar tudo como faltando.
+- **Avisos só se você quiser:** quando sai um DLC novo para um dos seus jogos ou quando um entra em promoção, a partir de um desconto e até um preço que você escolhe. Cada oferta é avisada uma vez. Desligado até você ligar.
+- **Também no Android e no iPhone:** a página “DLCs dos seus jogos” na biblioteca mostra as mesmas listas. O celular não guarda nada disso.
+- Você abre com o botão “DLCs dos seus jogos” na página “Estatísticas”. É uma consulta à Steam a cada 200 jogos e a cada 200 DLCs, sem chave e sem login. O programa nunca compra nada: um clique duplo só abre a página da loja. As listas podem ser salvas como tabela CSV.
+
 ## [3.4.7] – 2026-12-30
 
 ### Novo – Ver quais dos seus jogos não dá mais para comprar

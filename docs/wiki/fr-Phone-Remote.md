@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Voir quels DLC manquent à tes jeux et combien ils coûtent (3.4.9)
+
+- **Aussi sur Android et iPhone :** la page « DLC de tes jeux » de la bibliothèque montre les mêmes listes. Le téléphone n'en enregistre rien.
+- Le téléphone reçoit les noms et les prix des DLC manquants, et combien de DLC tu as par jeu. Les jeux masqués restent exclus.
+
 ## Voir lesquels de vos jeux ne sont plus en vente (3.4.7)
 
 - **Aussi sur Android et iPhone :** la page « Plus en vente » dans la bibliothèque montre la même liste. Le téléphone n'en garde rien.

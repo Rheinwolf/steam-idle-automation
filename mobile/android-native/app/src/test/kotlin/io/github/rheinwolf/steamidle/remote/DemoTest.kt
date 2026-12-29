@@ -24,7 +24,9 @@ import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
+import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -217,6 +219,18 @@ class DemoTest {
         way(false); val r = page(); at += 9_000; assertEquals(r.have, page().have); way(true)
         repeat(3) { at += 60_000; page() }
         val end = page(); assertFalse(end.way); assertEquals(listOf(LoadItem.PAUSED), end.open.map { it.state }); assertEquals(p.total + 2, end.total); assertEquals("", paused()); assertEquals(listOf("Goat Accountant"), page("GOAT").items.map { it.name })
+    }
+
+    /** v3.4.9: invented DLCs; the lists, the games and the sums agree. */
+    @Test fun whichDlcsAreMissingInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.addons); assertTrue(api.ping().has("addons") && api.ping().can("addon_look") && api.ping().can("addon_stop")); assertTrue(api.addons(AddonAsk()).items.isNotEmpty())
+        suspend fun page(ask: AddonAsk = AddonAsk()) = AddonPage(own.answer("GET", "addons", ask.query(0, 200)))
+        for (show in AddonAsk.SHOWS) { val p = page(AddonAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0 && p.items.size == p.total && p.items.all { it.isGame == (show == AddonAsk.GAMES) }) }
+        val all = page(); assertTrue(page(AddonAsk(AddonAsk.SALE)).items.all { it.cut in 1..99 && it.full.isNotEmpty() && it.ends > 0 } && page(AddonAsk(AddonAsk.FREE)).items.all { it.price.isEmpty() } && all.items.any { it.state == "soon" })
+        val games = page(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); assertEquals(all.items.count { it.state != "soon" }, games.sumOf { it.left }); assertTrue(games.all { it.have + it.left == it.all && it.percent == 100 * it.have / it.all })
+        for (g in games) assertTrue(page(AddonAsk(game = g.appid)).items.all { it.game == g.name }); assertEquals(listOf("Leaves on the Line"), page(AddonAsk(words = "LEAVES")).items.map { it.name })
+        assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_stop"}""")); assertFalse(page().running)
     }
 
     /** v3.4.7: invented games that can no longer be bought; every list says the same. */

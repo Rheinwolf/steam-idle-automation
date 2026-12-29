@@ -40,6 +40,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `trophies.json` (3.4.3) | Suas conquistas desbloqueadas com nome e raridade, uma lista por conta Steam. Fica neste PC; celulares pareados podem ver enquanto você não desativar. |
 | `shame_pile.json` (3.4.4) | Os estados que você definiu à mão e a altura da pilha em cada dia, por conta Steam. Fica neste PC; celulares pareados podem ver a pilha, a menos que você desative isso. |
 | `gone_games.json` (3.4.7) | O que a loja do Steam disse por último sobre cada um dos seus jogos, desde quando um jogo sumiu e as últimas mudanças, por conta Steam. Fica neste PC; celulares pareados podem ver a lista, a menos que você desative isso. |
+| `addons.json` (3.4.9) | Os DLCs dos seus jogos, os últimos preços conhecidos, quais são seus e quais são novos, por conta Steam. Fica neste PC; celulares pareados podem ver as listas, a menos que você desligue isso. |
 | `downloads.json` (3.4.6) | Quais jogos o Steam baixou, com tamanho, duração e velocidade, por um ano se você não escolher outra coisa. Fica neste PC; celulares pareados podem ver isso se você não desligar. |
 | `friend_status.json` (3.2.9) | Seu status do Steam antes da sessão, para cada conta Steam, para que ele volte mesmo após um travamento. Fica neste PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Suas insígnias, as cartas delas e quanto custam no mercado as que faltam. |

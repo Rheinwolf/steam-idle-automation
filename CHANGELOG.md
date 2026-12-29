@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Added – See which DLCs your games are missing and what they cost
+- **What is missing:** “DLCs of your games” lists the DLCs of your games that are not on your account, with today's price, the discount and the day the sale ends. You can switch between: All missing, On sale, Free, New, Games.
+- **How complete each game is:** the games show how many of their DLCs you have, and what the missing ones cost together, today and without the discounts.
+- **It does not guess:** what you own is in Steam's list of licences on this PC. If that is missing, the page says so instead of calling everything missing.
+- **Messages only if you like:** when a new DLC comes out for one of your games, or when one is on sale, from a discount and up to a price you choose. Every offer is told once. Off until you turn it on.
+- **On Android and iPhone, too:** the page “DLCs of your games” in the library shows the same lists. The phone saves none of it.
+- You open it with the button “DLCs of your games” on the page “Statistics”. It takes one question to Steam for every 200 games and every 200 DLCs, without a key or a login. The program never buys anything: a double click only opens the store page. The lists can be saved as a CSV table.
+
 ## [3.4.7] – 2026-12-30
 
 ### Added – See which of your games can no longer be bought

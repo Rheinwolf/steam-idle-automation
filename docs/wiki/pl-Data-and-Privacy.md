@@ -40,6 +40,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `trophies.json` (3.4.3) | Twoje odblokowane osiągnięcia z nazwą i rzadkością, jedna lista na konto Steam. Zostaje na tym PC; sparowane telefony mogą ją oglądać, dopóki tego nie wyłączysz. |
 | `shame_pile.json` (3.4.4) | Stany ustawione ręcznie i wysokość kupki każdego dnia, osobno dla każdego konta Steam. Plik zostaje na tym PC; sparowane telefony mogą oglądać kupkę, chyba że to wyłączysz. |
 | `gone_games.json` (3.4.7) | Co sklep Steam ostatnio powiedział o każdej z twoich gier, od kiedy gry nie ma i ostatnie zmiany, osobno dla każdego konta Steam. Plik zostaje na tym PC; sparowane telefony mogą oglądać listę, chyba że to wyłączysz. |
+| `addons.json` (3.4.9) | DLC twoich gier, ich ostatnie znane ceny, które z nich masz i które są nowe, osobno dla każdego konta Steam. Zostaje na tym PC; sparowane telefony mogą oglądać listy, chyba że to wyłączysz. |
 | `downloads.json` (3.4.6) | Które gry pobrał Steam, z rozmiarem, czasem trwania i szybkością, przez rok, chyba że wybierzesz inaczej. Zostaje na tym komputerze; sparowane telefony mogą to oglądać, jeśli tego nie wyłączysz. |
 | `friend_status.json` (3.2.9) | Twój status Steam sprzed sesji, osobno dla każdego konta Steam, aby wrócił nawet po awarii. Pozostaje na tym komputerze. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Twoje odznaki, karty w nich i ceny brakujących kart na rynku. |

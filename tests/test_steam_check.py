@@ -46,6 +46,7 @@ GOOD = {
     "GetGlobalAchievementPercentagesForApp": {"achievementpercentages": {"achievements": [{"name": "A", "percent": "73.9"}]}},
     "GetGameAchievements": {"response": {"achievements": [{"internal_name": "A", "groupid": 1}, {"internal_name": "B"}]}},
     "GetNewsForApp": {"appnews": {"appid": 440, "newsitems": [{"gid": "1", "title": "Update", "url": "https://x", "contents": "text", "date": 1_799_000_000, "feedname": "steam_community_announcements", "feed_type": 1}]}},
+    "GetDLCForAppsSolr": {"response": {"dlc_lists": [{"parent_appid": 8930, "dlc_appids": [99610, 99611]}]}},
     "GetCMListForConnect": {"response": {"serverlist": [{"endpoint": "cmp1-fra1.steamserver.net:443", "type": "websockets", "wtd_load": 1}]}},
     "priceoverview": {"success": True, "lowest_price": "0,59€", "volume": "2,922", "median_price": "0,59€"},
     "GetOwnedGames": {"response": {"game_count": 2, "games": [{"appid": 10, "name": "A", "playtime_forever": 60, "has_community_visible_stats": True}, {"appid": 20, "name": "B", "playtime_forever": 5}]}},
@@ -178,7 +179,7 @@ class ProbeTest(unittest.TestCase):
         steam = Steam()
         got = states(steam, key="", login="")
         self.assertEqual({p.group: {got[q.id] for q in sc.PROBES if q.group == p.group} for p in sc.PROBES}, {"public": {sc.OK}, "key": {sc.NO_KEY}, "login": {sc.NO_LOGIN}})
-        self.assertEqual(len(steam.asked), 10)
+        self.assertEqual(len(steam.asked), 11)
 
     def test_one_game_taken_off_sale_is_no_alarm(self):
         gone = {"620": {"success": False}, "400": {"success": True, "data": {"type": "game", "name": "Portal", "steam_appid": 400, "is_free": False}}}
@@ -253,7 +254,7 @@ class ProbeTest(unittest.TestCase):
         text = sc.report(Translator("en"), rows, "3.3.7", NOW)
         for secret in (KEY, ME, "sid", token(), "a.", "Portal", "http"):
             self.assertNotIn(secret, text.replace("HTTP", ""))
-        self.assertEqual(text.count("✓"), 27)
+        self.assertEqual(text.count("✓"), 28)
 
 
 class BookTest(unittest.TestCase):
@@ -524,7 +525,7 @@ class DeskTest(unittest.TestCase):
         self.gate.set()
         self.work()
         got = ask()
-        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 24, False, ""))
+        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 25, False, ""))
         self.assertEqual({i["id"] for i in got["items"]}, set(sc.IDS))
         self.assertEqual([i["id"] for i in got["items"] if i["group"] == "public"], [p.id for p in sc.PROBES if p.group == "public"])
         self.assertEqual(next(i["id"] for i in got["items"] if i["group"] == "key"), "library", "what needs a look comes first")

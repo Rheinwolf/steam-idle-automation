@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.9] – 2026-12-30
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_addons.py`, `tests/test_qt_addons.py`)
+
 ## [3.4.8] – 2026-12-30
 
 ### Behoben – Das Idlen kommt nach einem Download immer zurück, und „Alles stoppen“ erreicht jede Frage an Steam

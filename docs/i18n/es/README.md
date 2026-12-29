@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.4.6 | Las descargas de Steam de un vistazo | ✅ |
 | 3.4.7 | Ver cuáles de tus juegos ya no se pueden comprar | ✅ |
 | 3.4.8 | El idle siempre vuelve tras una descarga, y «Detener todo» llega a cada pregunta a Steam | ✅ |
+| 3.4.9 | Ver qué DLC les faltan a tus juegos y cuánto cuestan | ✅ |
 
 ## Comunidad
 

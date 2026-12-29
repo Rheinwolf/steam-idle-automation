@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Ver quais DLCs faltam nos seus jogos e quanto custam (3.4.9)
+
+- **Também no Android e no iPhone:** a página “DLCs dos seus jogos” na biblioteca mostra as mesmas listas. O celular não guarda nada disso.
+- O celular recebe os nomes e preços dos DLCs que faltam e quantos DLCs você tem de cada jogo. Jogos ocultos ficam de fora.
+
 ## Ver quais dos seus jogos não dá mais para comprar (3.4.7)
 
 - **Também no Android e no iPhone:** a página “Fora de venda” na biblioteca mostra a mesma lista. O celular não guarda nada disso.

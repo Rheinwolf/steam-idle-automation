@@ -1610,6 +1610,24 @@ go_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch ei
 go_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weiter.
 go_err_changed	Steams Shop sagt gerade fast nichts zu deinen Spielen oder dass die meisten weg sind. Das ist sehr wahrscheinlich ein Aussetzer, deshalb wurde nichts vermerkt.
 go_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
+ad_title	DLCs deiner Spiele
+ad_hint	Zeigt, welche DLCs deinen Spielen fehlen, was sie heute kosten und welche im Angebot sind. Das Programm kauft nie etwas, es öffnet nur die Shopseite.
+ad_progress	Steam wird gefragt: %1$s von %2$s Spielen und DLCs
+ad_sum	Fehlende DLCs: %1$s in %2$s Spielen, davon %3$s im Angebot.
+ad_sum_cost	Alle zusammen: %1$s.
+ad_sum_save	Alle zusammen: %1$s statt %2$s.
+ad_unsure	Dieser PC weiß nicht, welche DLCs dir gehören, denn Steams Lizenzliste fehlt. Deshalb stehen auch welche in der Liste, die du schon hast.
+ad_show_all	Alle fehlenden
+ad_show_sale	Im Angebot
+ad_show_free	Gratis
+ad_show_news	Neu
+ad_show_games	Spiele
+ad_state_free	gratis
+ad_state_soon	angekündigt
+ad_state_off	nicht zu kaufen
+ad_have	%1$s von %2$s
+ad_left	Fehlen
+ad_err_changed	Steams Shop sagt gerade fast nichts zu den DLCs. Das ist sehr wahrscheinlich ein Aussetzer, deshalb bleibt die letzte bekannte Liste stehen.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

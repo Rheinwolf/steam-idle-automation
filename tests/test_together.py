@@ -34,6 +34,7 @@ class Engine(headless.Engine):
         self.pile = mock.Mock()
         self.downloads = mock.Mock(way=mock.Mock(on=False), power=lambda: "")
         self.gone = mock.Mock()
+        self.addons = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

@@ -12,7 +12,9 @@ import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
+import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -141,6 +143,7 @@ class PcTest {
         refuses<Refused> { a.pile(PileAsk()) }; assertFalse(a.status().me?.pile == true)
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
+        refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -195,7 +198,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_ADMIN").api
         assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
         a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
-        assertEquals(27, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertEquals(28, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
         assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
@@ -245,6 +248,18 @@ class PcTest {
         val p = until { it.loaded && it.open.isNotEmpty() }; assertEquals(LoadItem.HELD, p.open[0].state); assertTrue(p.open.any { it.state == LoadItem.PAUSED }); assertEquals(p.open.size, p.games); assertTrue(p.waits && !p.way && p.allGames > 3 && p.bigSize > 0 && p.limit > 0)
         a.action("down_way", mapOf("on" to true)); assertTrue(until { it.way }.until > 0); a.action("down_way", mapOf("on" to false)); assertFalse(until { !it.way }.way); a.action("down_look")
         refuses<Refused> { a.action("down_way", mapOf("on" to "yes")) }; refuses<Refused> { a.action("down_burn") }; assertEquals(1, a.downloads(p.items[0].name).total); assertEquals(p.items[1], a.downloads("", 1, 1).items.single())
+        a.manage("leave")
+    }
+
+    /** v3.4.9: the DLCs of the own games, from a made-up shop. */
+    @Test fun whichDlcsAreMissing() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("addons") && a.status().me?.addons == true)
+        suspend fun rest(ask: AddonAsk = AddonAsk(), opened: Boolean = false): AddonPage { var p = a.addons(ask, opened = opened); repeat(50) { if (p.running) { delay(200); p = a.addons(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.asked > 0 && all.known && all.error.isEmpty() && all.cost.isNotEmpty() && all.full.isNotEmpty())
+        for (show in AddonAsk.SHOWS) { val p = rest(AddonAsk(show)); assertEquals(p.count(show), p.total); assertTrue(show, p.total > 0) }
+        val games = rest(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); val one = games.first { it.left > 0 }; assertTrue(rest(AddonAsk(game = one.appid)).items.let { dlcs -> dlcs.isNotEmpty() && dlcs.all { it.game == one.name } })
+        a.action("addon_look"); a.action("addon_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("addon_buy") }
         a.manage("leave")
     }
 

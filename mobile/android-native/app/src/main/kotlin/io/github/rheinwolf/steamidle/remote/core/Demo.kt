@@ -113,6 +113,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "pile" -> pile(query)
             "downloads" -> downloads(query)
             "gone" -> gone(query)
+            "addons" -> addons(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -128,9 +129,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -164,7 +165,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -540,6 +541,38 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         )
     }
 
+    // the DLCs of invented games (v3.4.9); price and full in cents, days until the sale ends, news = noticed so many days ago
+    private class Extra(val i: Int, val game: Int, val name: String, val state: String, val price: Int = 0, val full: Int = price, val ends: Int = 0, val news: Int = 0)
+    private val extraGames = listOf(Triple("Horse Armour Tycoon", 1, 5), Triple("Train Simulator 1887", 2, 6), Triple("Day One Patch: The Game", 0, 1), Triple("Complete Edition (Really)", 4, 4)) // name, owned, all that count
+    private val extras = listOf(
+        Extra(1, 0, "Slightly Shinier Horse Armour", "paid", 49, 249, 6), Extra(2, 1, "The Ticket Inspector", "paid", 499, 1999, 6), Extra(3, 1, "Leaves on the Line", "paid", 749, 1499, 3, 4), Extra(4, 0, "A Saddle for the Saddle", "paid", 199),
+        Extra(5, 1, "Announcements Nobody Understands", "free", news = 9), Extra(6, 0, "Horse Not Included", "paid", 999), Extra(7, 0, "Hay (Seasonal)", "paid", 299), Extra(8, 1, "Replacement Bus Service", "paid", 1299), Extra(9, 2, "The Ending", "paid", 1499, news = 1),
+        Extra(10, 1, "Delayed Until Further Notice", "soon"),
+    )
+    private var addonsAt = 0L
+
+    private fun addons(ask: Map<String, String>): JSONObject {
+        fun cents(v: Int) = if (v > 0) String.format(Texts.locale, "%.2f €", v / 100.0) else ""
+        val only = ask["game"]?.toIntOrNull()?.minus(900000400) ?: -1
+        val lists = mapOf(AddonAsk.ALL to extras, AddonAsk.SALE to extras.filter { it.full > it.price }, AddonAsk.FREE to extras.filter { it.state == "free" }, AddonAsk.NEWS to extras.filter { it.news > 0 }.sortedBy { it.news })
+        val show = ask["show"]?.takeIf { it in AddonAsk.SHOWS } ?: AddonAsk.ALL; val words = ask["q"].orEmpty()
+        val shown = if (show == AddonAsk.GAMES) extraGames.withIndex().filter { it.value.first.contains(words, true) }.map { (i, g) ->
+            val mine = extras.filter { it.game == i && it.state != "soon" }; val now = mine.sumOf { it.price }; val full = mine.sumOf { it.full }
+            j("appid" to 900000400 + i, "name" to g.first, "have" to g.second, "all" to g.third, "left" to mine.size, "percent" to 100 * g.second / g.third, "price" to cents(now), "full" to if (full > now) cents(full) else "")
+        } else lists.getValue(show).filter { (only !in extraGames.indices || it.game == only) && "${extraGames[it.game].first}: ${it.name}".contains(words, true) }.map {
+            val game = extraGames[it.game].first; val off = it.full > it.price
+            j("appid" to 900000500 + it.i, "name" to "$game: ${it.name}", "title" to it.name, "game" to game, "state" to it.state, "price" to cents(it.price), "full" to if (off) cents(it.full) else "",
+                "cut" to if (off) 100 * (it.full - it.price) / it.full else 0, "ends" to if (off) began + it.ends * 86_400L else 0L, "released" to 0, "at" to if (show == AddonAsk.NEWS) began - it.news * 86_400L else 0L)
+        }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0); val since = clock() - addonsAt; val todo = 214
+        return j(
+            "ok" to true, "at" to maxOf(began - 3600, addonsAt / 1000), "now" to now, "running" to (since < 3000), "done" to if (since < 3000) todo * since / 3000 else 0, "todo" to if (since < 3000) todo else 0, "error" to "",
+            "show" to show, "asked" to 48, "known" to true, "left" to extras.filter { it.state != "soon" }.distinctBy { it.game }.size, "cost" to cents(extras.sumOf { it.price }), "full" to cents(extras.sumOf { it.full }),
+            "counts" to JSONObject().apply { lists.forEach { (key, dlcs) -> put(key, dlcs.size) }; put(AddonAsk.GAMES, extraGames.size) }, "total" to shown.size, "offset" to offset,
+            "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
     // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
     private var trophyAt = 0L
     private val feats = listOf("Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall")
@@ -789,6 +822,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "trophy_stop" -> trophyAt = 0
             "gone_look" -> goneAt = clock()
             "gone_stop" -> goneAt = 0
+            "addon_look" -> addonsAt = clock()
+            "addon_stop" -> addonsAt = 0
             "pile_look" -> pileAt = clock()
             "pile_mark" -> markPile(body)
             "down_look" -> { }

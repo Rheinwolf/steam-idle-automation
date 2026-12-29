@@ -270,6 +270,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auch auf Android und iPhone:** Die Seite „Nicht mehr zu kaufen“ in der Bibliothek zeigt dieselbe Liste. Das Handy speichert nichts davon.
 - Du öffnest sie mit dem Knopf „Nicht mehr zu kaufen“ auf der Seite „Statistik“. Das kostet eine Anfrage an Steam je 200 Spiele, ohne Schlüssel und ohne Anmeldung. Demos, Testversionen und Werkzeuge bleiben draußen, außer du willst sie sehen. Die Liste lässt sich als CSV-Tabelle speichern.
 
+## 🧩 Sehen, welche DLCs deinen Spielen fehlen und was sie kosten (3.4.9)
+
+- **Was fehlt:** „DLCs deiner Spiele“ zeigt die DLCs deiner Spiele, die nicht auf deinem Konto sind, mit dem Preis von heute, dem Rabatt und dem Tag, an dem das Angebot endet. Umschalten kannst du zwischen: Alle fehlenden, Im Angebot, Gratis, Neu, Spiele.
+- **Wie vollständig jedes Spiel ist:** Bei den Spielen steht, wie viele ihrer DLCs du hast und was die fehlenden zusammen kosten, heute und ohne Rabatt.
+- **Es wird nicht geraten:** Was dir gehört, steht in Steams Lizenzliste auf diesem PC. Fehlt sie, sagt die Seite das, statt einfach alles als fehlend zu zeigen.
+- **Meldungen nur, wenn du magst:** wenn für eines deiner Spiele ein neues DLC erscheint oder eines im Angebot ist, ab einem Rabatt und bis zu einem Preis deiner Wahl. Jedes Angebot wird einmal gemeldet. Aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „DLCs deiner Spiele“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon.
+- Du öffnest es mit dem Knopf „DLCs deiner Spiele“ auf der Seite „Statistik“. Es braucht eine Anfrage an Steam je 200 Spiele und je 200 DLCs, ohne Schlüssel und ohne Anmeldung. Das Programm kauft nie etwas: Ein Doppelklick öffnet nur die Shopseite. Die Listen lassen sich als CSV-Tabelle speichern.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

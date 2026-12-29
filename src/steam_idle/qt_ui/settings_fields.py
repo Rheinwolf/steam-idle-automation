@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -290,6 +290,14 @@ def _trophy_tells(s: Settings) -> bool:
 
 def _gone_tells(s: Settings) -> bool:
     return s.gone_on and s.gone_tell != gone_games.NONE
+
+
+def _addon_tells(s: Settings) -> bool:
+    return s.addon_on and s.addon_tell != addons.NONE
+
+
+def _addon_sales(s: Settings) -> bool:
+    return s.addon_on and s.addon_tell in (addons.SALE, addons.BOTH)
 
 
 def _pile_tells(s: Settings) -> bool:
@@ -1065,6 +1073,32 @@ GROUPS: tuple[Group, ...] = (
             switch("gone_phone", "ev_phone", needs=_gone_tells),
         ), advanced=True),
     )),
+    # v3.4.9
+    Group("addons", "addon_title", "GAME", (
+        Section(items=(
+            Part("addons", ("gone_show", "trophy_look")),
+            switch("addon_on", hint="addon_on_hint"),
+            choice("addon_tell", _pairs("addon_tell_", addons.TELL), "gone_tell", needs=on("addon_on")),
+            number("addon_cut", *addons.LIMITS["addon_cut"][1:], label="wp_cut", needs=_addon_sales),
+            number("addon_max", *addons.NUMBERS["addon_max"][1:], 0.5, hint="addon_max_hint", digits=2, needs=_addon_sales),
+            choice("addon_order", _pairs("addon_order_", addons.ORDERS), "gone_order"),
+        ), hint="addon_hint"),
+        Section(items=(
+            choice("addon_games_order", _pairs("addon_games_order_", addons.GAME_ORDERS)),
+            switch("addon_music"),
+            switch("addon_soon"),
+            switch("addon_off", hint="addon_off_hint"),
+            switch("addon_family", "pile_family"),
+            number("addon_played", *addons.LIMITS["addon_played"][1:]),
+            Field("addon_skip", IDS, "pl_group_skip", "addon_skip_hint", clean=play_detect.parse_ignore_list),
+            number("addon_hours", *addons.LIMITS["addon_hours"][1:], label="trophy_hours", needs=on("addon_on")),
+            number("addon_days", *addons.LIMITS["addon_days"][1:]),
+            number("addon_batch", *addons.LIMITS["addon_batch"][1:], 10, label="trophy_batch"),
+            number("addon_pause", *addons.NUMBERS["addon_pause"][1:], 0.5, label="trophy_pause", digits=1),
+            switch("addon_desktop", "ev_desktop", needs=_addon_tells),
+            switch("addon_phone", "ev_phone", needs=_addon_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1679,6 +1713,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_pile", _pairs("ph_friends_", phones.FRIENDS), "ph_pile", "ph_pile_hint"),
             choice("remote_downloads", _pairs("ph_friends_", phones.FRIENDS), "ph_downloads", "ph_downloads_hint"),
             choice("remote_gone", _pairs("ph_friends_", phones.FRIENDS), "ph_gone", "ph_gone_hint"),
+            choice("remote_addons", _pairs("ph_friends_", phones.FRIENDS), "ph_addons", "ph_addons_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2167,7 +2202,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

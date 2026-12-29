@@ -21,14 +21,15 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, freepackages as fp, game_news, library, license_cleanup as lc,
-               market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
+from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library,
+               license_cleanup as lc, market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
 from .card_swap import FriendClient, FriendsClosed
 
 FILE = "steam_check.json"
 VERSION = 1
 SAMPLES = (620, 400)            # Portal 2 and Portal: old, paid, with achievements, sold everywhere
 NEWS_SAMPLES = (440, 730)       # never short of news
+DLC_SAMPLES = (8930, 227300)    # Civilization V and Euro Truck Simulator 2: with DLCs for as long as anybody can remember
 COUNTRY = "DE"
 OWN_GAMES = 20                  # so many of the own games are asked for their achievements
 KEEP_BYTES = 6_000_000          # of an answer, to tell why a reader found nothing
@@ -262,6 +263,10 @@ def _news(a: Access, ear: Ear) -> Result:
     return _each(ear, lambda appid: len(game_news.read_game(appid, opts, get=lambda url: game_news.fetch(url, opener=ear.on(a.opener)))), NEWS_SAMPLES)
 
 
+def _dlcs(a: Access, ear: Ear) -> Result:
+    return _each(ear, lambda appid: len(free_dlc.fetch_lists([appid], COUNTRY, opener=ear.on(a.opener)).get(appid, ())), DLC_SAMPLES)
+
+
 def _servers(a: Access, ear: Ear) -> Result:
     return _count(len(steam_stream.find_servers(ear.on(a.opener))))
 
@@ -452,7 +457,7 @@ class Probe:
 
 API, SHOP, COMMUNITY = "api", "store", "community"
 PROBES: tuple[Probe, ...] = (
-    Probe("price", PUBLIC, API, ("wish_title", "catalog_title", "gone_title", "sc_u_price"), _price),
+    Probe("price", PUBLIC, API, ("wish_title", "catalog_title", "gone_title", "addon_title", "sc_u_price"), _price),
     Probe("details", PUBLIC, SHOP, ("sc_u_free",), _details),
     Probe("page", PUBLIC, SHOP, ("sc_u_counts",), _page),
     Probe("search", PUBLIC, SHOP, ("sc_u_free",), _search),
@@ -460,6 +465,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("rare", PUBLIC, API, ("achs_title", "sc_u_rare"), _rare),
     Probe("sets", PUBLIC, API, ("achs_title", "dlcs_title"), _sets),
     Probe("news", PUBLIC, API, ("gn_title",), _news),
+    Probe("dlcs", PUBLIC, API, ("addon_title", "fd_title"), _dlcs),
     Probe("servers", PUBLIC, API, ("sc_u_catalog",), _servers),
     Probe("market", PUBLIC, COMMUNITY, ("mw_title", "mh_title", "buy_title"), _market),
     Probe("library", WITH_KEY, API, ("sc_u_library", "fc_title"), _library),

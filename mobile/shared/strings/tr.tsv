@@ -1610,6 +1610,24 @@ go_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
 go_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebilir.
 go_err_changed	Steam mağazası şu anda oyunların hakkında neredeyse hiçbir şey söylemiyor ya da çoğunun yok olduğunu söylüyor. Bu büyük olasılıkla geçici bir aksaklık, bu yüzden hiçbir şey kaydedilmedi.
 go_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
+ad_title	Oyunlarının DLC'leri
+ad_hint	Oyunlarında hangi DLC'lerin eksik olduğunu, bugünkü fiyatlarını ve indirimde olanları gösterir. Program asla bir şey satın almaz, yalnızca mağaza sayfasını açar.
+ad_progress	Steam'e soruluyor: %2$s oyun ve DLC'den %1$s
+ad_sum	Eksik DLC: %2$s oyunda %1$s, indirimde olan %3$s.
+ad_sum_cost	Hepsi birlikte: %1$s.
+ad_sum_save	Hepsi birlikte: %2$s yerine %1$s.
+ad_unsure	Steam'in lisans listesi olmadığı için bu PC hangi DLC'lere sahip olduğunu bilmiyor. Bu yüzden listede zaten sende olanlar da var.
+ad_show_all	Tüm eksikler
+ad_show_sale	İndirimde
+ad_show_free	Ücretsiz
+ad_show_news	Yeni
+ad_show_games	Oyunlar
+ad_state_free	ücretsiz
+ad_state_soon	duyuruldu
+ad_state_off	satışta değil
+ad_have	%1$s / %2$s
+ad_left	Eksik
+ad_err_changed	Steam mağazası şu anda DLC'ler hakkında neredeyse hiçbir şey söylemiyor. Bu büyük olasılıkla geçici bir aksaklık, bu yüzden bilinen son liste kalıyor.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

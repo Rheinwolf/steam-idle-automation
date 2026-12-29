@@ -1610,6 +1610,24 @@ go_err_net	Steam から応答がありません。あとで再試行します。
 go_err_limit	Steam への問い合わせが多すぎました。15 分後に続けられます。
 go_err_changed	Steam ストアが今、ゲームの情報をほとんど返さないか、大半が消えたと答えています。一時的な不具合の可能性が高いため、何も記録していません。
 go_phone	PC が Steam に問い合わせて一覧を送ります。このスマホには保存されません。
+ad_title	所有ゲームの DLC
+ad_hint	持っていない DLC と今日の価格、セール中のものを表示します。購入は一切行わず、ストアページを開くだけです。
+ad_progress	Steam に問い合わせ中: ゲームと DLC %2$s 件中 %1$s 件
+ad_sum	未所持の DLC: ゲーム %2$s 本で %1$s 個、うちセール中 %3$s 個。
+ad_sum_cost	すべて合わせて %1$s。
+ad_sum_save	すべて合わせて %1$s（通常 %2$s）。
+ad_unsure	Steam のライセンス一覧がないため、この PC では所持している DLC がわかりません。所持済みのものも一覧に含まれています。
+ad_show_all	未所持すべて
+ad_show_sale	セール中
+ad_show_free	無料
+ad_show_news	新着
+ad_show_games	ゲーム別
+ad_state_free	無料
+ad_state_soon	発表済み
+ad_state_off	購入不可
+ad_have	%1$s / %2$s
+ad_left	不足
+ad_err_changed	Steam ストアが今、DLC の情報をほとんど返しません。一時的な不具合の可能性が高いため、前回の一覧をそのまま表示します。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

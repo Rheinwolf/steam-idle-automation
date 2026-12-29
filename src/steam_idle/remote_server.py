@@ -61,6 +61,7 @@ CAPABILITIES = (
     "pile", "action:pile_look", "action:pile_mark",
     "downloads", "action:down_look", "action:down_way",
     "gone", "action:gone_look", "action:gone_stop",
+    "addons", "action:addon_look", "action:addon_stop",
     "steamcheck", "action:check_look", "action:check_stop",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
@@ -634,6 +635,10 @@ class RemoteServer:
         """v3.4.7: which games can no longer be bought."""
         return _may_compare(self, who, "remote_gone", self.phones.options().get("remote_gone", "all") if self.phones is not None else "all")
 
+    def may_addons(self, who: ph.Who) -> bool:
+        """v3.4.9: which DLCs the own games are missing."""
+        return _may_compare(self, who, "remote_addons", self.phones.options().get("remote_addons", "all") if self.phones is not None else "all")
+
     def may_pile(self, who: ph.Who) -> bool:
         """v3.4.4: which games were never played or never finished."""
         return _may_compare(self, who, "remote_pile", self.phones.options().get("remote_pile", "all") if self.phones is not None else "all")
@@ -652,7 +657,7 @@ class RemoteServer:
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
                 "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
-                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "gone": self.may_gone(who), "road": road(who.id) if road is not None else ""}
+                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "gone": self.may_gone(who), "addons": self.may_addons(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -1012,6 +1017,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_gone", "this phone may not see the games that are no longer for sale")
             elif method == "GET" and endpoint == "gone":
                 self._json(200, bridge.remote_gone({k: v[0][:200] for k, v in query.items() if v}))    # v3.4.7
+            elif endpoint == "addons" and not server.may_addons(who):
+                self._denied(who, "ph_no_addons", "this phone may not see the DLCs of the games")
+            elif method == "GET" and endpoint == "addons":
+                self._json(200, bridge.remote_addons({k: v[0][:200] for k, v in query.items() if v}))    # v3.4.9
             elif endpoint == "pile" and not server.may_pile(who):
                 self._denied(who, "ph_no_pile", "this phone may not see the pile of shame")
             elif method == "GET" and endpoint == "pile":
@@ -1156,7 +1165,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                         ("diary_", server.may_diary, "ph_no_diary", "this phone may not see the play diary"),
                         ("pile_", server.may_pile, "ph_no_pile", "this phone may not see the pile of shame"),
                         ("down_", server.may_downloads, "ph_no_downloads", "this phone may not see Steam's downloads"),
-                        ("gone_", server.may_gone, "ph_no_gone", "this phone may not see the games that are no longer for sale")):
+                        ("gone_", server.may_gone, "ph_no_gone", "this phone may not see the games that are no longer for sale"),
+                        ("addon_", server.may_addons, "ph_no_addons", "this phone may not see the DLCs of the games")):
                     if action.startswith(start) and not may(who):
                         self._denied(who, key, plain)
                         return
@@ -1307,6 +1317,9 @@ class UiThreadBridge:
 
     def remote_gone(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_gone(ask)  # type: ignore[attr-defined]    # and here
+
+    def remote_addons(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_addons(ask)  # type: ignore[attr-defined]    # and here
 
     def remote_pile(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_pile(ask)  # type: ignore[attr-defined]    # and here

@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Ver qué DLC les faltan a tus juegos y cuánto cuestan (3.4.9)
+
+- **También en Android y iPhone:** la página «DLC de tus juegos» de la biblioteca muestra las mismas listas. El móvil no guarda nada.
+- El móvil recibe los nombres y precios de los DLC que faltan y cuántos DLC tienes de cada juego. Los juegos ocultos quedan fuera.
+
 ## Ver cuáles de tus juegos ya no se pueden comprar (3.4.7)
 
 - **También en Android y iPhone:** la página «Ya no se vende» de la biblioteca muestra la misma lista. El móvil no guarda nada de eso.

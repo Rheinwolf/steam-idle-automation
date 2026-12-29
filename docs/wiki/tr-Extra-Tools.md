@@ -270,6 +270,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da da:** kütüphanedeki “Artık satılmıyor” sayfası aynı listeyi gösterir. Telefon bunların hiçbirini kaydetmez.
 - “İstatistikler” sayfasındaki “Artık satılmıyor” düğmesiyle açılır. Her 200 oyun için Steam'e bir soru gerekir, anahtar ve giriş olmadan. Demolar, test sürümleri ve araçlar sen görmek istemedikçe dışarıda kalır. Liste CSV tablosu olarak kaydedilebilir.
 
+## 🧩 Oyunlarında hangi DLC'lerin eksik olduğunu ve kaça mal olduklarını gör (3.4.9)
+
+- **Eksik olanlar:** “Oyunlarının DLC'leri”, oyunlarının hesabında olmayan DLC'lerini bugünkü fiyat, indirim ve indirimin bittiği günle birlikte listeler. Şunlar arasında geçiş yapabilirsin: Tüm eksikler, İndirimde, Ücretsiz, Yeni, Oyunlar.
+- **Her oyun ne kadar tam:** oyunlarda DLC'lerin kaçına sahip olduğunu ve eksiklerin toplam fiyatını görürsün, bugünkü ve indirimsiz hâliyle.
+- **Tahmin yok:** sahip oldukların, bu PC'deki Steam lisans listesinde yazar. Liste yoksa sayfa her şeyi eksik göstermek yerine bunu söyler.
+- **Bildirimler yalnızca istersen:** oyunlarından birine yeni bir DLC çıktığında ya da biri indirime girdiğinde, seçtiğin indirimden itibaren ve seçtiğin fiyata kadar. Her teklif bir kez bildirilir. Sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kitaplıktaki “Oyunlarının DLC'leri” sayfası aynı listeleri gösterir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Oyunlarının DLC'leri” düğmesiyle açılır. Her 200 oyun ve her 200 DLC için Steam'e bir soru yeter, anahtar ya da giriş gerekmez. Program asla bir şey satın almaz: çift tıklama yalnızca mağaza sayfasını açar. Listeler CSV tablosu olarak kaydedilebilir.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

@@ -1537,6 +1537,33 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try page("GOAT").items.map(\.name), ["Goat Accountant"]); _ = try own.answer("POST", "action", ["action": "down_look"])
     }
 
+    // v3.4.9: the DLCs of the own games; a line is a DLC or a game, and prices are finished texts
+    func testWhichDlcsAreMissing() {
+        XCTAssertEqual(AddonAsk(show: AddonAsk.sale, words: " a b ", game: 7).query(offset: 50, limit: 9, opened: true), "show=sale&q=a%20b&offset=50&limit=9&game=7&open=1"); XCTAssertFalse(AddonAsk(show: AddonAsk.games, game: 7).query(offset: 0, limit: 9).contains("game="))
+        let items: [JSON] = [["appid": 7, "name": "G: X", "title": "X", "game": "G", "state": "paid", "price": "2.50 €", "full": "5.00 €", "cut": 50, "ends": 9], ["appid": 7, "name": "H: X", "title": "X", "game": "H", "state": "evaporated"], ["appid": 1, "name": "G", "have": 1, "all": 3, "left": 2, "percent": 33, "price": "6.50 €"]]
+        let p = AddonPage(["at": 5, "running": true, "done": 3, "todo": 9, "error": "changed", "asked": 80, "known": false, "left": 2, "cost": "6.50 €", "full": "9.00 €", "counts": ["all": 3, "sale": 1, "free": 1, "news": 0, "games": 2] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running); XCTAssertFalse(p.known); XCTAssertEqual(p.error, "changed"); XCTAssertEqual([p.done, p.todo, p.asked, p.left], [3, 9, 80, 2]); XCTAssertEqual(AddonAsk.shows.map { p.counts[$0] }, [3, 1, 1, 0, 2]); XCTAssertEqual([p.cost, p.full], ["6.50 €", "9.00 €"])
+        XCTAssertEqual(p.items.map(\.name), ["X", "X", "G"]); XCTAssertEqual(p.items.map(\.state), ["paid", "off", "off"]); XCTAssertEqual(p.items.map(\.isGame), [false, false, true]); XCTAssertEqual(Set(p.items.map(\.id)).count, 3); XCTAssertEqual(p.items[2].percent, 33)
+        XCTAssertEqual(AddonPage([:]).error, ""); XCTAssertTrue(AddonPage([:]).known); XCTAssertEqual(AddonPage(["error": "new one"]).error, "net"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).addons)
+        XCTAssertEqual(Route(url: Route.addons.url), .addons)
+    }
+
+    func testWhichDlcsAreMissingInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: AddonAsk = AddonAsk()) throws -> AddonPage { AddonPage(try own.answer("GET", "addons?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in AddonAsk.shows {
+            let p = try page(AddonAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(p.items.count, p.total); XCTAssertTrue(p.items.allSatisfy { $0.isGame == (show == AddonAsk.games) })
+        }
+        let all = try page(), games = try page(AddonAsk(show: AddonAsk.games)).items, sale = try page(AddonAsk(show: AddonAsk.sale)).items
+        XCTAssertTrue(sale.allSatisfy { $0.cut > 0 && !$0.full.isEmpty && $0.ends > 0 }); XCTAssertEqual(all.left, games.filter { $0.left > 0 }.count); XCTAssertEqual(all.items.filter { $0.state != "soon" }.count, games.reduce(0) { $0 + $1.left })
+        XCTAssertTrue(games.allSatisfy { $0.have + $0.left == $0.all && $0.percent == 100 * $0.have / $0.all })
+        for g in games { XCTAssertTrue(try page(AddonAsk(game: g.appid)).items.allSatisfy { $0.game == g.name }) }
+        XCTAssertEqual(try page(AddonAsk(words: "LEAVES")).items.map(\.name), ["Leaves on the Line"])
+        _ = try own.answer("POST", "action", ["action": "addon_look"]); XCTAssertTrue(try page().running)
+        _ = try own.answer("POST", "action", ["action": "addon_stop"]); XCTAssertFalse(try page().running)
+    }
+
     // v3.4.7: games that can no longer be bought; a day nobody knows stays unknown
     func testWhatIsNoLongerForSale() {
         XCTAssertEqual(GoneAsk(show: GoneAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")

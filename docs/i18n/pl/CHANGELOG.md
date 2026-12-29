@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Nowość – Zobacz, których DLC brakuje twoim grom i ile kosztują
+- **Czego brakuje:** „DLC do twoich gier” pokazuje DLC twoich gier, których nie ma na koncie, z dzisiejszą ceną, zniżką i dniem końca promocji. Możesz przełączać się między: Wszystkie brakujące, W promocji, Darmowe, Nowe, Gry.
+- **Jak kompletna jest każda gra:** przy grach widać, ile ich DLC masz i ile razem kosztują brakujące, dziś i bez zniżek.
+- **Bez zgadywania:** to, co masz, jest na liście licencji Steam na tym PC. Jeśli jej brakuje, strona o tym mówi, zamiast uznawać wszystko za brakujące.
+- **Powiadomienia tylko, jeśli chcesz:** gdy do jednej z twoich gier wyjdzie nowe DLC albo któreś jest w promocji, od wybranej zniżki i do wybranej ceny. Każda oferta jest zgłaszana raz. Wyłączone, dopóki tego nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „DLC do twoich gier” w bibliotece pokazuje te same listy. Telefon nic z tego nie zapisuje.
+- Otwierasz to przyciskiem „DLC do twoich gier” na stronie „Statystyki”. Potrzeba jednego zapytania do Steam na każde 200 gier i każde 200 DLC, bez klucza i bez logowania. Program nigdy niczego nie kupuje: podwójne kliknięcie tylko otwiera stronę sklepu. Listy można zapisać jako tabelę CSV.
+
 ## [3.4.7] – 2026-12-30
 
 ### Nowość – Zobaczyć, których twoich gier nie można już kupić
