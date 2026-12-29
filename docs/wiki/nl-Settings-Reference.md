@@ -393,6 +393,16 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_table_have` | aan | Kolom met wat je al hebt (2.2.1) |
 | `ach_table_gone` | uit | Ook spellen meetellen die niet meer te koop zijn (2.2.1) |
 | `ach_table_only_games` | uit | "Alle spellen op Steam": alleen echte spellen, geen demo's of software (2.2.1) |
+| `perfect_on` | `true` | Games met 100 % in de gaten houden (3.2.0) |
+| `perfect_hours` | `12` | Kijken elke (uren) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Melden bij: `new` Er kwamen nieuwe achievements bij / `gone` Achievements zijn gereset / `back` Een game staat weer op 100 % (3.2.0) |
+| `perfect_min` | `1` | Melden vanaf zoveel nieuwe achievements (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Wanneer de achievementmodus de nieuwe ontgrendelt: `run` De eerstvolgende keer dat hij loopt / `wait` Pas na een paar dagen / `hand` Alleen als ik het zeg (3.2.0) |
+| `perfect_wait_days` | `7` | Zoveel dagen wachten (1–90) (3.2.0) |
+| `perfect_family` | `false` | Ook geleende games uit de Steam-familie (3.2.0) |
+| `perfect_keep_days` | `365` | Games die weer op 100 % staan in de lijst houden (dagen) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Melding op deze pc (3.2.0) |
+| `perfect_phone` | `true` | Melding op de telefoon (3.2.0) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (1.1.9) |
 | `cache_dir` | leeg | eigen map voor alle caches; leeg = `<gegevensmap>\cache` (1.1.9) |
 | `log_dir` | leeg | eigen map voor de logbestanden; leeg = gegevensmap (1.8.3) |

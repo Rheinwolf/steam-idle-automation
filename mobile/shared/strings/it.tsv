@@ -1071,6 +1071,28 @@ net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
 net_old_pc	Per questo il programma per PC deve essere v2.8.5 o successivo.
+pf_title	100 %% persi
+pf_hint	Uno sviluppatore aggiunge obiettivi a un gioco finito da tempo, e il gioco scende in silenzio sotto il 100 %%. Il programma ricorda i tuoi giochi perfetti, li confronta con Steam e ti avvisa. Con una chiave Web API viene interrogato direttamente Steam; senza, si leggono solo i file del client Steam su questo PC e alcune modifiche si notano tardi.
+pf_sum	Al 100 %%: %1$s, persi: %2$s
+pf_none	Nessun gioco ha perso il suo 100 %%. Gli sviluppatori fanno i bravi.
+pf_never	Non ancora controllato. La prima volta si annota solo ciò che oggi è al 100 %%; dopo, tutto viene segnalato.
+pf_look	Controlla ora
+pf_looking	Chiedo a Steam dei tuoi giochi perfetti …
+pf_net	Steam non ha risposto. Si riprova più tardi.
+pf_hidden	Steam non mostra alcun obiettivo sbloccato. Il profilo è privato? Non è stato cambiato nulla.
+pf_unlock	Sblocca di nuovo
+pf_ask	Da passare alla modalità obiettivi: %1$s. Sblocca davvero su Steam gli obiettivi mancanti, subito se è attiva, altrimenti al prossimo avvio.
+pf_what_new	Nuovi obiettivi
+pf_what_gone	Azzerati
+pf_what_old	Aperto già da prima
+pf_state_back	Di nuovo 100 %% dal %1$s
+pf_state_free	Alla modalità obiettivi
+pf_state_wait	In attesa fino al %1$s
+pf_state_hand	Aspetta te
+pf_checked	Ultimo controllo: %1$s
+pf_mute	Nessun avviso per questo gioco
+pf_unmute	Avvisami di nuovo per questo gioco
+pf_muted	silenziato
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

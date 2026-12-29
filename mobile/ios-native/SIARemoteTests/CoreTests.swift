@@ -433,6 +433,37 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(after.playtime.paused, "")
     }
 
+    /// v3.2.0: games that lost their 100 %.
+    func testGamesThatLostTheir100Percent() async throws {
+        let at = 1_798_000_000
+        func game(_ id: Int, _ kind: String, _ more: JSON = [:]) -> JSON {
+            ["appid": id, "name": "G\(id)", "kind": kind, "before": 10, "total": 14, "unlocked": 10, "at": at].merging(more) { $1 }
+        }
+        let p = PerfectGames(["on": true, "perfect": 146, "open": 3, "good": at, "again": "wait", "wait_days": 7,
+                              "games": [game(1, "new"), game(2, "gone", ["muted": true]), game(3, "old"), game(4, "new", ["back": at]), game(5, "new", ["free": at])]])
+        let say = p.games.map { lostState(p, $0) }
+        XCTAssertEqual(say, [t("pf_state_wait", fmtDay(at + 7 * 86_400)), t("pf_state_wait", fmtDay(at + 7 * 86_400)) + " · " + t("pf_muted"), t("pf_state_hand"), t("pf_state_back", fmtDay(at)), t("pf_state_free")])
+        XCTAssertEqual(p.games.prefix(3).map(lostWhat), [t("pf_what_new") + " (+4)", t("pf_what_gone"), t("pf_what_old")])
+        XCTAssertEqual(p.games.filter(\.waits).map(\.id), [1, 2, 3])
+        XCTAssertEqual(perfectLine(p), t("pf_sum", "146", "3"))
+        XCTAssertNil(Details(["stats": NSNull()]).perfect) // a PC before v3.2.0
+        XCTAssertEqual(Route(url: Route.perfect.url), .perfect)
+        let api = API(pc: Demo.pc())
+        let beforePage = try await api.details()
+        let before = try XCTUnwrap(beforePage.perfect)
+        XCTAssertEqual(before.count, 1); XCTAssertEqual(before.open, 3); XCTAssertEqual(before.games.filter(\.waits).count, 3)
+        do { try await api.action("perfect_again"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
+        try await api.action("perfect_again", ["appid": before.games[0].id, "confirm": true])
+        try await api.action("perfect_mute", ["appid": before.games[1].id, "value": true])
+        let afterPage = try await api.details()
+        let after = try XCTUnwrap(afterPage.perfect)
+        XCTAssertEqual(after.games.filter(\.waits).count, 2); XCTAssertTrue(after.games[1].muted)
+        try await api.action("perfect_again", ["confirm": true])
+        let donePage = try await api.details()
+        let done = try XCTUnwrap(donePage.perfect)
+        XCTAssertEqual(done.games.filter(\.waits).count, 0)
+    }
+
     func testDemoObeysAndAsksBeforeUnlocking() async throws {
         let api = API(pc: Demo.pc())
         do { try await api.action("achievements_start"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }

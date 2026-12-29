@@ -6,6 +6,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -267,7 +268,9 @@ class AchievementsCountedOnceTests(unittest.TestCase):
         sched = self._sched()
         sched.completed_unlocked[self.APP] = self.DONE
         engine.runners = {PLAYTIME: self._sched(), ACHIEVEMENTS: sched}
+        engine.perfect = mock.Mock()
         engine.achievements_read(self.APP, 3, self.TOTAL)
+        engine.perfect.own_doing.assert_called_once_with(self.APP, 3, self.TOTAL)
         self.assertEqual((engine.games[0].achievements_unlocked, engine._session_unlocked), (3, {}))
         self.assertEqual(sched.snapshot().completed_unlocked, {})
 

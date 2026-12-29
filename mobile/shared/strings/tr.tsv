@@ -1071,6 +1071,28 @@ net_ip_copied	Adres kopyalandı
 net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
 net_ip_share	Bu telefonun adreslerini PC'de göster
 net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
+pf_title	Kaybedilen %%100
+pf_hint	Bir geliştirici çoktan bitirdiğiniz bir oyuna başarım ekler ve oyun sessizce %%100'ün altına düşer. Program kusursuz oyunlarınızı hatırlar, Steam ile karşılaştırır ve size haber verir. Web API anahtarı varsa doğrudan Steam'e sorulur; yoksa yalnızca bu PC'deki Steam istemcisinin dosyaları okunur ve bazı değişiklikler geç fark edilir.
+pf_sum	%%100: %1$s, kaybedilen: %2$s
+pf_none	Hiçbir oyun %%100'ünü kaybetmedi. Geliştiriciler uslu duruyor.
+pf_never	Henüz bakılmadı. İlk seferde yalnızca bugün %%100 olanlar not edilir; sonrası bildirilir.
+pf_look	Şimdi bak
+pf_looking	Steam'e kusursuz oyunlarınız soruluyor …
+pf_net	Steam yanıt vermedi. Sonra yeniden denenecek.
+pf_hidden	Steam hiç açılmış başarım göstermiyor. Profil gizli mi? Hiçbir şey değiştirilmedi.
+pf_unlock	Yeniden aç
+pf_ask	Başarım moduna verilecek: %1$s. Eksik başarımları Steam'de gerçekten açar; çalışıyorsa hemen, değilse bir sonraki başlatmada.
+pf_what_new	Yeni başarımlar
+pf_what_gone	Sıfırlandı
+pf_what_old	Daha önceden açık
+pf_state_back	%1$s tarihinden beri yeniden %%100
+pf_state_free	Başarım modunda
+pf_state_wait	%1$s tarihine kadar bekliyor
+pf_state_hand	Sizi bekliyor
+pf_checked	Son bakış: %1$s
+pf_mute	Bu oyun için haber verme
+pf_unmute	Bu oyun için yeniden haber ver
+pf_muted	sessiz
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

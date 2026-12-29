@@ -38,6 +38,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `rank_hunter.json` (1.9.5) | tempo di gioco totale misurato e ultima risposta di Steam Ladder; il tuo posto a ogni controllo (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
 | `release_calendar.json` (2.8.1) | date del calendario delle uscite, avvisi già dati, giochi silenziati |
+| `perfect_games.json` (3.2.0) | giochi al 100 % con il numero di obiettivi, e quali l'hanno perso |
 | `free_live.json` (1.8.4) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `phone_push.json` (1.8.8) | messaggi push in attesa, conteggio di oggi e ora dell'allarme offline |
 | `morning_report.json` (1.9.6) | Immagine della tua libreria per il rapporto del buongiorno e l'ultimo rapporto |

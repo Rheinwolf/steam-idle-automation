@@ -229,6 +229,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                "auto": {"restart": true, "catch_up": true}, "tries": 2, "actions": ["tripwire_fix", "…"]},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
   "cards": {/* 3.0.4: every open trading card in one sweep, see below */},
+  "perfect": {/* 3.2.0: games that lost their 100 %, see below */},
   "cost": {"currency": "EUR", "main": "month", "typical": false, "since": 1797200000,    // 3.0.9: see below; null = switched off
            "watts": 85, "price": 0.373, "extra_watts": 5, "around": 15.42, "per_thousand": 0.9127,
            "periods": {"today": {"cost": 0.26, "kwh": 0.71, "seconds": 30070, "game_seconds": 923000}, "week": {}, "month": {}, "year": {}, "all": {}}},
@@ -251,6 +252,21 @@ Ladder does not tell its own count, so other programs with the same key are not 
 note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
 person wants the picture to share, `form` is `wide`, `square` or `story`, `look` is `auto`, `dark` or `light`. Each phone draws the picture itself and
 remembers which goal it has shown.
+
+`perfect` (3.2.0): the games that were at 100 % and lost it, because achievements were added or reset. Missing or `null` on an older PC.
+
+```jsonc
+{"on": true, "perfect": 146, "open": 3,               // on: the PC looks by itself; perfect: games at 100 %; open: games that lost it
+ "good": 1798014000, "busy": false, "error": "",      // good: the last answer of Steam, 0 = never; error: net, hidden (nothing is unlocked at all: private profile?) or empty
+ "again": "wait", "wait_days": 7,                     // run: the achievements mode takes them at once, wait: after so many days, hand: only on request
+ "games": [{"appid": 620, "name": "…", "kind": "new", // new: achievements were added, gone: reset, old: was open before the PC began to watch
+            "before": 51, "total": 54, "unlocked": 51, "at": 1797990000,
+            "back": 0, "free": 0, "muted": false}]}   // back: at 100 % again since; free: handed to the achievements mode; both in Unix seconds, 0 = no
+```
+
+`perfect_look` answers at once and asks Steam on a thread of its own, so read the details again until `busy` is false. `perfect_again` hands one game
+(`appid`) or, without a number, every open one to the achievements mode, which really unlocks what is missing. It needs `"confirm": true`, so ask the
+person first. `perfect_mute` with `appid` and `value` stops the messages about one game.
 
 `cards` (3.0.4, capability `cards`) shows the sweep through all games that still have trading cards, one after the other:
 
@@ -455,6 +471,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
+| `perfect_look`, `perfect_again`, `perfect_mute` (3.2.0) | see `perfect` in the details | games that lost their 100 % |
 | `tripwire_check` (2.8.6) | – | asks Steam right now |
 | `tripwire_auto` (2.8.6) | `"value": true` | the PC repairs by itself, or no longer |
 | `tripwire_ignore` (2.8.6) | `"appid": 440` | never check this game again |

@@ -63,6 +63,7 @@ final class Demo: @unchecked Sendable {
                     "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "voice", "action:stop_all",
                                      "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
+                                     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
         case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones, "invite": invitation]
@@ -272,7 +273,23 @@ final class Demo: @unchecked Sendable {
                           "animate": true, "humor": true,
                           "picture": ["form": "square", "look": "auto", "name": "", "date": true, "days": true, "games": true] as JSON] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON,
-                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "cost": cost()]
+                "review": Calendar(identifier: .gregorian).component(.year, from: .now), "cards": cards(), "perfect": perfect(), "cost": cost()]
+    }
+
+    // MARK: games that lost their 100 %: row, kind, achievements back then, days ago
+    private let lost: [(row: Int, kind: String, before: Int, days: Int)] = [(7, "new", 18, 1), (1, "new", 31, 4), (0, "gone", 40, 9), (6, "new", 40, 30)]
+    private var lostFree: Set<Int> = [], lostMuted: Set<Int> = []
+
+    private func perfect() -> JSON {
+        let now = Int(Date().timeIntervalSince1970)
+        let games: [JSON] = lost.map { x in
+            let r = rows[x.row], at = now - x.days * 86_400
+            let back = r.ach == r.achTotal ? now - 20 * 86_400 : 0, free = lostFree.contains(r.appid) ? now : 0
+            return ["appid": r.appid, "name": r.name, "kind": x.kind, "before": x.before, "total": r.achTotal, "unlocked": r.ach, "at": at,
+                    "back": back, "free": free, "muted": lostMuted.contains(r.appid)]
+        }
+        let done = rows.filter { $0.ach == $0.achTotal }.count, open = lost.filter { rows[$0.row].ach < rows[$0.row].achTotal }.count
+        return ["on": true, "perfect": done, "open": open, "good": now - 3600, "busy": false, "error": "", "again": "wait", "wait_days": 14, "games": games]
     }
 
     // MARK: the trading cards: one every 30 seconds, which are minutes by the demo clock
@@ -417,7 +434,13 @@ final class Demo: @unchecked Sendable {
             for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked = want.isEmpty ? !rows[i].picked : want == "start" }
             if want == "start" { playtimeOn = true }
         case "stop_all": playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = nil; cardsDone = cardsNow; cardsAt = nil
-        case "library_reload", "cards_load": break
+        case "library_reload", "cards_load", "perfect_look": break
+        case "perfect_again":
+            // the same rule as on a real PC: never without an explicit confirmation
+            if !J.b(body["confirm"]) { throw ApiError.server(code: 400, text: "confirm required") }
+            lostFree.formUnion(lost.map { rows[$0.row].appid }.filter { body["appid"] == nil || $0 == J.i(body["appid"]) })
+        case "perfect_mute":
+            if J.b(body["value"]) { lostMuted.insert(J.i(body["appid"])) } else { lostMuted.remove(J.i(body["appid"])) }
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":

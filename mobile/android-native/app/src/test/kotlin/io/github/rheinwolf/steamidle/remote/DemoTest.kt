@@ -6,6 +6,7 @@ import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.Texts
@@ -110,6 +111,17 @@ class DemoTest {
         assertEquals(0, ask("status").obj("playtime").optInt("active"))
         tell("action", "action" to "playtime_start"); tell("action", "action" to "set_playtime_slots", "value" to 99)
         assertEquals(10, ask("status").obj("playtime").optInt("active")) // two have reached their goal
+    }
+
+    @Test fun gamesThatLostTheir100Percent() {
+        fun perfect() = Perfect(ask("details").obj("perfect"))
+        assertEquals(1, perfect().count); assertEquals(3, perfect().open); assertEquals(3, perfect().games.count { it.waits })
+        val first = perfect().games.first()
+        assertEquals(400, refused { tell("action", "action" to "perfect_again", "appid" to first.appid) })
+        tell("action", "action" to "perfect_again", "appid" to first.appid, "confirm" to true); assertEquals(2, perfect().games.count { it.waits })
+        tell("action", "action" to "perfect_again", "confirm" to true); assertEquals(0, perfect().games.count { it.waits })
+        tell("action", "action" to "perfect_mute", "appid" to first.appid, "value" to true); assertTrue(perfect().games.first().muted)
+        tell("action", "action" to "perfect_mute", "appid" to first.appid, "value" to false); assertFalse(perfect().games.first().muted)
     }
 
     /** Every open trading card in one sweep: a card every 30 minutes of the demo clock, the rest waits for it. */

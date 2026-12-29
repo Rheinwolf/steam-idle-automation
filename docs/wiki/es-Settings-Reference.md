@@ -393,6 +393,16 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_table_have` | activado | Columna con lo que ya tienes (2.2.1) |
 | `ach_table_gone` | desactivado | Contar también los juegos que ya no se venden (2.2.1) |
 | `ach_table_only_games` | desactivado | «Todos los juegos de Steam»: solo juegos de verdad, sin demos ni software (2.2.1) |
+| `perfect_on` | `true` | Vigilar los juegos al 100 % (3.2.0) |
+| `perfect_hours` | `12` | Mirar cada (horas) (1–168) (3.2.0) |
+| `perfect_tell` | `["new", "gone"]` | Avisarme de: `new` Se añadieron logros nuevos / `gone` Se reiniciaron logros / `back` Un juego vuelve a estar al 100 % (3.2.0) |
+| `perfect_min` | `1` | Avisar a partir de tantos logros nuevos (1–100) (3.2.0) |
+| `perfect_again` | `"run"` | Cuándo desbloquea los nuevos el modo de logros: `run` La próxima vez que funcione / `wait` Solo después de unos días / `hand` Solo cuando yo lo diga (3.2.0) |
+| `perfect_wait_days` | `7` | Esperar tantos días (1–90) (3.2.0) |
+| `perfect_family` | `false` | También juegos prestados de la familia de Steam (3.2.0) |
+| `perfect_keep_days` | `365` | Mantener en la lista los juegos recuperados (días) (0–3650) (3.2.0) |
+| `perfect_desktop` | `true` | Mensaje en este PC (3.2.0) |
+| `perfect_phone` | `true` | Mensaje en el teléfono (3.2.0) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (1.1.9) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (1.1.9) |
 | `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (1.8.3) |

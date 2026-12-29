@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Nuevo – 100 % perdidos: juegos terminados que recibieron logros nuevos
+- **El programa vigila tus juegos perfectos:** cuando un desarrollador añade logros a un juego que terminaste hace tiempo, o se restablecen algunos, el juego baja del 100 % sin avisar. Ahora recibes un mensaje, y una lista muestra qué juego fue, cuándo ocurrió y cuántos logros faltan.
+- **De vuelta al 100 %:** eliges si el modo Logros toma esos juegos enseguida, espera unos días o te los deja a ti. Un botón de la lista le entrega un juego o todos, tras una pregunta.
+- **Corregido:** el modo Logros no volvía a mirar un juego terminado una vez, así que los logros posteriores quedaban bloqueados para siempre.
+- **Todo ajustable:** cada cuánto mira, qué se avisa y a partir de cuántos logros nuevos, juegos de la familia de Steam, mensajes en el PC y en el teléfono.
+- **Android y iPhone:** la misma lista con los mismos botones, en la página Logros y en la primera página en cuanto haya un juego abierto.
+
 ## [3.1.7] – 2026-12-28
 
 ### Nuevo – El tiempo de juego se arma con bloques, en su propia página

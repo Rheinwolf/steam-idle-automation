@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.0] – 2026-12-29
+
+### Yeni – Kaybedilen %100: yeni başarım alan bitmiş oyunlar
+- **Program kusursuz oyunlarınızı takip eder:** bir geliştirici çoktan bitirdiğiniz bir oyuna başarım eklediğinde veya bazıları sıfırlandığında oyun sessizce %100'ün altına düşer. Artık bir mesaj alırsınız; liste hangi oyun olduğunu, ne zaman olduğunu ve kaç başarımın eksik olduğunu gösterir.
+- **Yeniden %100:** Başarımlar modunun bu oyunları hemen mi alacağını, birkaç gün mü bekleyeceğini yoksa size mi bırakacağını seçersiniz. Listedeki bir düğme, sorduktan sonra tek bir oyunu veya hepsini devreder.
+- **Düzeltildi:** Başarımlar modu bir kez biten oyuna bir daha hiç bakmıyordu, bu yüzden sonradan eklenen başarımlar sonsuza dek kilitli kalıyordu.
+- **Her şey ayarlanabilir:** ne sıklıkla bakılacağı, neyin ve kaç yeni başarımdan itibaren bildirileceği, Steam ailesi oyunları, PC ve telefondaki mesajlar.
+- **Android ve iPhone:** aynı düğmelerle aynı liste, Başarımlar sayfasında ve açık bir oyun olur olmaz ilk sayfada.
+
 ## [3.1.7] – 2026-12-28
 
 ### Yeni – Oynama süresi kendi sayfasında bloklardan kurulur

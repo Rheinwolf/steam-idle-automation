@@ -511,6 +511,7 @@ steam-idle serve playtime
 | 3.1.7 | Oynama süresi kendi sayfasında bloklardan kurulur | ✅ |
 | 3.1.8 | Güvenlik uyarıları incelendi, açıklar kapatıldı | ✅ |
 | 3.1.9 | Oynama süresi planları ve telefon uygulamaları için düzeltmeler | ✅ |
+| 3.2.0 | Kaybedilen %100: yeni başarım alan bitmiş oyunlar | ✅ |
 
 ## Topluluk
 

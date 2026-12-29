@@ -26,6 +26,7 @@ from .extras_view import UnlockHistory, open_quickest
 from .friends_dialog import open_friends
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
+from .perfect_dialog import open_perfect
 from .review_dialog import open_review, reminder
 
 
@@ -184,6 +185,11 @@ class StatsPage(ScrollArea):
         self.party_line.hide()
         root.addWidget(self.party_line, 0, Qt.AlignmentFlag.AlignLeft)
         win.live.milestones.connect(lambda _none: self._show_party())
+        self.perfect_line = HyperlinkButton(body)       # games that had 100 % and lost it
+        self.perfect_line.clicked.connect(lambda: open_perfect(self.win))
+        self.perfect_line.hide()
+        root.addWidget(self.perfect_line, 0, Qt.AlignmentFlag.AlignLeft)
+        win.live.perfect.connect(lambda _none: self._show_perfect())
         self.cost = CostCard(win, body)
         root.addWidget(self.cost)
         self.cards: dict[str, NumberCard] = {}
@@ -262,7 +268,13 @@ class StatsPage(ScrollArea):
         self.review_line.setText(line)
         self.review_line.setVisible(bool(line))
         self._show_party()
+        self._show_perfect()
         self.render_soon()
+
+    def _show_perfect(self) -> None:
+        lost = self.win.live.engine.perfect.view.open
+        self.perfect_line.setText(self.win.t("perfect_btn", n=f"{lost:,}"))
+        self.perfect_line.setVisible(lost > 0)
 
     def _show_party(self) -> None:
         rows = self.win.live.engine.milestones.rows

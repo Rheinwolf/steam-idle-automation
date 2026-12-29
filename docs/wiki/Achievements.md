@@ -34,6 +34,16 @@ For the Achievements mode: order and pauses follow a real playthrough instead of
 - **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
 - **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
 
+## Lost 100 %: finished games that got new achievements (3.2.0)
+
+A developer adds achievements to a game you finished long ago, and the game quietly drops below 100 %. The program remembers your perfect games, compares them with Steam and tells you when that happens. With a Web API key Steam itself is asked; without one only the files of the Steam client on this PC are read, so some changes show up late.
+
+- **The program watches your perfect games:** when a developer adds achievements to a game you finished long ago, or resets some, the game quietly drops below 100 %. Now you get a message, and a list shows which game it was, when it happened and how many achievements are missing.
+- **Back to 100 %:** you choose whether the Achievements mode takes such games at once, waits some days or leaves them to you. A button in the list hands over one game or all of them, after a question.
+- **Fixed:** a game that was finished once was never looked at again by the Achievements mode, so later achievements stayed locked forever.
+- **Everything adjustable:** how often it looks, what is reported and from how many new achievements on, Steam family games, messages on the PC and the phone.
+- **Android and iPhone:** the same list with the same buttons, on the Achievements page and on the first page as soon as a game is open.
+
 ## Quickest 100 %, guide search and achievements over time (1.6.5)
 
 - **Which game is nearly done?** *Quickest 100 % …* in the overview and in the statistics ranks your unfinished games by how much is still in the way, from the worldwide unlock rates of the achievements you still need. Effort is a number of points for comparing games, not a number of hours.

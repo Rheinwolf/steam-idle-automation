@@ -34,6 +34,16 @@ Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de u
 - **Prévia por jogo:** “Modelo de ritmo” nas conquistas de um jogo mostra ordem, pausa e horário previsto antes que algo aconteça. Cada jogo pode ter o próprio perfil.
 - **Pouco fica guardado:** Só os nomes das conquistas e os segundos entre elas, nenhum nome, nenhum SteamID, nenhuma data. Um jogo pausado continua com o mesmo modelo, até sem internet (30 dias, ajustável, pode ser excluído na página do cache).
 
+## 100 % perdidos: jogos terminados que ganharam novas conquistas (3.2.0)
+
+Um desenvolvedor adiciona conquistas a um jogo que você terminou há muito tempo, e o jogo cai abaixo de 100 % sem aviso. O programa lembra seus jogos perfeitos, compara com o Steam e avisa você. Com uma chave Web API o próprio Steam é consultado; sem ela, só os arquivos do cliente Steam neste PC são lidos, e algumas mudanças aparecem tarde.
+
+- **O programa acompanha seus jogos perfeitos:** quando um desenvolvedor adiciona conquistas a um jogo que você terminou há muito tempo, ou algumas são zeradas, o jogo cai abaixo de 100 % sem aviso. Agora você recebe uma mensagem, e uma lista mostra qual foi o jogo, quando aconteceu e quantas conquistas faltam.
+- **De volta aos 100 %:** você escolhe se o modo Conquistas pega esses jogos na hora, espera alguns dias ou deixa com você. Um botão na lista entrega um jogo ou todos, depois de uma pergunta.
+- **Corrigido:** o modo Conquistas nunca mais olhava um jogo já terminado, então as conquistas adicionadas depois ficavam bloqueadas para sempre.
+- **Tudo ajustável:** com que frequência verifica, o que é avisado e a partir de quantas conquistas novas, jogos da família Steam, mensagens no PC e no celular.
+- **Android e iPhone:** a mesma lista com os mesmos botões, na página Conquistas e na primeira página assim que houver um jogo aberto.
+
 ## 100 % mais rápidos, busca de guias e conquistas ao longo do tempo (1.6.5)
 
 - **Qual jogo está quase pronto?** *100 % mais rápidos …* na visão geral e nas estatísticas ordena seus jogos inacabados pelo que ainda falta, com base nas taxas mundiais de desbloqueio das conquistas que você não tem. O esforço é uma pontuação para comparar jogos, não um número de horas.

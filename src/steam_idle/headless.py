@@ -37,6 +37,7 @@ from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .release_desk import ReleaseDesk
 from .milestone_desk import MilestoneDesk
+from .perfect_desk import PerfectDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -224,6 +225,11 @@ class Engine(BoomMixin, RankMixin):
             playing=self._power_playing, log=self.log, post=self.post, party=lambda row: self._emit("party", row),
             changed=lambda: self._emit("milestones", None), phone=self._phone_note,
             out=lambda title, text: self.outlets.send("party", title, text))
+        self.perfect = PerfectDesk(
+            lambda: self.settings, lambda: self.t, games=lambda: None if self.loading else self.games, ticked=lambda: self.ach_done,
+            again=self.perfect_back, log=self.log, post=self.post, changed=lambda: self._emit("perfect", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("perfect", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.power = pc_power.PowerDesk(
             lambda: self.settings, lambda: self.t, work=self._power_work, playing=self._power_playing, save=self._push_save,
             log=self.log, post=self.post, changed=lambda view: self._emit("power", view),
@@ -261,6 +267,7 @@ class Engine(BoomMixin, RankMixin):
         self.giveaways.options_changed()
         self.releases.options_changed()
         self.milestones.options_changed()
+        self.perfect.options_changed()
         self.power.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
@@ -531,6 +538,7 @@ class Engine(BoomMixin, RankMixin):
         self.giveaways.stop()
         self.releases.stop()
         self.milestones.close()
+        self.perfect.stop()
         for th in threads:
             th.start()
         for th in threads:
@@ -580,6 +588,7 @@ class Engine(BoomMixin, RankMixin):
         if not self.net.offline and not self._holds("events"):
             self.giveaways.tick(now)
             self.releases.tick(now)
+            self.perfect.tick(now)
         self.power.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:
@@ -638,6 +647,7 @@ class Engine(BoomMixin, RankMixin):
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self.net.forget()
+        self.perfect.other_account()
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -999,6 +1009,24 @@ class Engine(BoomMixin, RankMixin):
             runner.forget_unlocked(appid)
         if self.games is not None:
             self.games = with_achievement_count(self.games, appid, unlocked, total)
+        self.perfect.own_doing(appid, unlocked, total)
+
+    def perfect_back(self, found: dict[int, tuple[int, int]]) -> None:
+        """v3.2.0: these games were at 100 % and have open achievements again. Once ticked off, the achievements
+        mode would never look at them again."""
+        for appid, (unlocked, total) in found.items():
+            self.games = with_achievement_count(self.games or [], appid, unlocked, total) if self.games is not None else None
+        if not self.ach_done.isdisjoint(found):
+            self.ach_done.difference_update(found)
+            self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        runner = self.runners.get(ACHIEVEMENTS)
+        if runner is not None and self.games is not None:
+            back = [g for g in self._wanted_games(self.games) if g.appid in found]
+            added = runner.enqueue_games(select_achievement_games(back, self.ach_done, self.settings, random_seed=self._seed).todo,
+                                         sort_order=self.settings.achievements_order, random_seed=self._seed, force_requeue=True)
+            if added:
+                self.log(self.t("auto_refresh_enqueued_ach", count=len(added)))
+        self._emit("library", self.games)
 
     def _refund_guard(self, games: list[Game], announce: bool) -> None:
         path = Path(cfg.DATA_DIR) / refund_guard.FIRST_SEEN_FILE_NAME
@@ -1631,7 +1659,8 @@ class Engine(BoomMixin, RankMixin):
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
         """v2.0.5: for the detail views of the phone, see ``remote_details``."""
         snap = remote_details.snapshot(self.settings, self.t.language, self.rank_games(), self.done, self.rank,
-                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone())
+                                       self.rank_playing(), tripwire=self.tripwire.status(), party=self.milestones.for_phone(),
+                                       perfect=self.perfect.for_phone())
         snap.extras = getattr(self, "extras", None)
         runner = self.runners.get(PLAYTIME)
         if runner is not None:
@@ -1714,7 +1743,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -1805,6 +1834,8 @@ class Engine(BoomMixin, RankMixin):
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action.startswith("tripwire_"):      # v2.8.6
             return self.tripwire.action(action, body)
+        if action.startswith("perfect_"):       # v3.2.0
+            return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0
             return self.ladder_action()
         if action == "game_toggle":

@@ -236,6 +236,8 @@ private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
             Strip(Page.Tripwire, R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)
         },
         st.events?.takeIf { it.text("mode") != "off" }?.let { e -> Strip(Page.Events, R.drawable.ic_event, MaterialShapes.Slanted, t("d_events"), events(e), c.tertiaryContainer, c.onTertiaryContainer) },
+        // only when a game has lost its 100 %
+        m.perfect?.takeIf { it.open > 0 }?.let { Strip(Page.Perfect, R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, t("pf_title"), perfectLine(it), c.tertiaryContainer, c.onTertiaryContainer) },
         m.cards?.let { Strip(Page.Cards, R.drawable.ic_view_list, MaterialShapes.Cookie4Sided, t("cards_open"), cardLine(it), c.primaryContainer, c.onPrimaryContainer) },
     )
     if (rows.isNotEmpty()) Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {

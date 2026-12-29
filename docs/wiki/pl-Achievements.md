@@ -34,6 +34,16 @@ Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejśc
 - **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
 - **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
 
+## Utracone 100 %: ukończone gry, które dostały nowe osiągnięcia (3.2.0)
+
+Twórca dodaje osiągnięcia do gry, którą dawno ukończyłeś, i gra po cichu spada poniżej 100 %. Program pamięta twoje perfekcyjne gry, porównuje je ze Steam i daje znać. Z kluczem Web API pytany jest sam Steam; bez klucza czytane są tylko pliki klienta Steam na tym PC, więc niektóre zmiany widać późno.
+
+- **Program pilnuje twoich perfekcyjnych gier:** gdy twórca doda osiągnięcia do dawno ukończonej gry albo część zostanie wyzerowana, gra po cichu spada poniżej 100 %. Teraz dostajesz wiadomość, a lista pokazuje, która to gra, kiedy to się stało i ilu osiągnięć brakuje.
+- **Z powrotem do 100 %:** wybierasz, czy tryb osiągnięć bierze takie gry od razu, czeka kilka dni, czy zostawia je tobie. Przycisk na liście przekazuje jedną grę albo wszystkie, po pytaniu.
+- **Naprawione:** tryb osiągnięć nigdy więcej nie zaglądał do gry raz ukończonej, więc późniejsze osiągnięcia zostawały zablokowane na zawsze.
+- **Wszystko do ustawienia:** jak często sprawdza, co zgłasza i od ilu nowych osiągnięć, gry z rodziny Steam, wiadomości na PC i telefonie.
+- **Android i iPhone:** ta sama lista z tymi samymi przyciskami, na stronie osiągnięć i na pierwszej stronie, gdy tylko jakaś gra jest otwarta.
+
 ## Najszybsze 100 %, szukanie poradników i osiągnięcia w czasie (1.6.5)
 
 - **Która gra jest prawie ukończona?** *Najszybsze 100 % …* w przeglądzie i w statystykach układa nieukończone gry według tego, ile jeszcze zostało, na podstawie światowych wskaźników odblokowań brakujących ci osiągnięć. Wysiłek to liczba punktów do porównywania gier, a nie liczba godzin.

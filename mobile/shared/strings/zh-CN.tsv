@@ -1071,6 +1071,28 @@ net_ip_copied	地址已复制
 net_ip_ask	查询互联网上的地址（询问 Cloudflare）
 net_ip_share	在电脑上显示这部手机的地址
 net_old_pc	此功能需要电脑程序 v2.8.5 或更新版本。
+pf_title	丢失的 100 %%
+pf_hint	开发者给你早已完成的游戏新增了成就，游戏就悄悄掉到 100 %% 以下。程序会记住你的完美游戏，与 Steam 对比，并在发生时告诉你。有 Web API 密钥时直接询问 Steam；没有密钥时只读取本机 Steam 客户端的文件，有些变化会较晚才发现。
+pf_sum	达到 100 %%：%1$s，丢失：%2$s
+pf_none	没有游戏丢失 100 %%。开发者们很乖。
+pf_never	尚未查看。第一次只记录今天达到 100 %% 的游戏，之后的变化都会通知。
+pf_look	立即查看
+pf_looking	正在向 Steam 查询你的完美游戏 …
+pf_net	Steam 没有响应，稍后重试。
+pf_hidden	Steam 没有显示任何已解锁的成就。个人资料是私密的吗？没有做任何更改。
+pf_unlock	重新解锁
+pf_ask	交给成就模式：%1$s。它会在 Steam 上真正解锁缺少的成就；正在运行则立即执行，否则在下次启动时执行。
+pf_what_new	新成就
+pf_what_gone	已重置
+pf_what_old	关注之前就未完成
+pf_state_back	%1$s 起重新达到 100 %%
+pf_state_free	已交给成就模式
+pf_state_wait	等待至 %1$s
+pf_state_hand	等你决定
+pf_checked	上次查看：%1$s
+pf_mute	不再通知此游戏
+pf_unmute	重新通知此游戏
+pf_muted	已静音
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

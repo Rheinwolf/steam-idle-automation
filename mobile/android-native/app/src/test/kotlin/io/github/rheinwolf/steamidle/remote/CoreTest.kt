@@ -30,6 +30,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Party
+import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.Reached
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
@@ -62,8 +63,12 @@ import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.boomLine
 import io.github.rheinwolf.steamidle.remote.ui.boomWarning
 import io.github.rheinwolf.steamidle.remote.ui.crashFacts
+import io.github.rheinwolf.steamidle.remote.ui.day
 import io.github.rheinwolf.steamidle.remote.ui.lasted
+import io.github.rheinwolf.steamidle.remote.ui.lostState
+import io.github.rheinwolf.steamidle.remote.ui.lostWhat
 import io.github.rheinwolf.steamidle.remote.ui.netCard
+import io.github.rheinwolf.steamidle.remote.ui.perfectLine
 import io.github.rheinwolf.steamidle.remote.ui.readQr
 import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
@@ -341,6 +346,20 @@ class CoreTest {
         assertEquals(listOf(2, 5, 0, 20), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
         assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
+    }
+
+    /** v3.2.0: games that lost their 100 %. */
+    @Test fun lostPerfectGames() {
+        val at = 1_798_000_000L
+        fun game(id: Int, kind: String, more: String = "") = """{"appid":$id,"name":"G$id","kind":"$kind","before":10,"total":14,"unlocked":10,"at":$at$more}"""
+        val p = Perfect(JSONObject("""{"on":true,"perfect":146,"open":3,"good":$at,"again":"wait","wait_days":7,"games":[${game(1, "new")},${game(2, "gone", ""","muted":true""")},${game(3, "old")},${game(4, "new", ""","back":$at""")},${game(5, "new", ""","free":$at""")}]}"""))
+        val say = p.games.map { lostState(p, it) }
+        assertEquals(listOf("Wartet bis " + day(at + 7 * 86_400), "Wartet auf dich", "Wieder 100 % seit " + day(at), "Beim Erfolge-Modus"), listOf(say[0], say[2], say[3], say[4]))
+        assertTrue(say[1].endsWith(" · stumm"))
+        assertEquals(listOf("Neue Achievements (+4)", "Zurückgesetzt", "Schon vorher offen"), p.games.take(3).map(::lostWhat))
+        assertEquals(listOf(1, 2, 3), p.games.filter { it.waits }.map { it.appid })
+        assertEquals("Mit 100 %: 146, verloren: 3", perfectLine(p))
+        assertTrue(Perfect(JSONObject("{}")).games.isEmpty())
     }
 
     /** v3.0.7: the party at a goal. */

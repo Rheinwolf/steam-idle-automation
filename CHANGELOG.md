@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Added – Lost 100 %: finished games that got new achievements
+- **The program watches your perfect games:** when a developer adds achievements to a game you finished long ago, or resets some, the game quietly drops below 100 %. Now you get a message, and a list shows which game it was, when it happened and how many achievements are missing.
+- **Back to 100 %:** you choose whether the Achievements mode takes such games at once, waits some days or leaves them to you. A button in the list hands over one game or all of them, after a question.
+- **Fixed:** a game that was finished once was never looked at again by the Achievements mode, so later achievements stayed locked forever.
+- **Everything adjustable:** how often it looks, what is reported and from how many new achievements on, Steam family games, messages on the PC and the phone.
+- **Android and iPhone:** the same list with the same buttons, on the Achievements page and on the first page as soon as a game is open.
+
 ## [3.1.7] – 2026-12-28
 
 ### Added – Playtime is built from blocks, on its own page

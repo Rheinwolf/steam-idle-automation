@@ -1071,6 +1071,28 @@ net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
 net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
+pf_title	Verloren 100 %%
+pf_hint	Een ontwikkelaar voegt achievements toe aan een game die je allang af had, en de game zakt stilletjes onder de 100 %%. Het programma onthoudt je perfecte games, vergelijkt ze met Steam en waarschuwt je. Met een Web API-sleutel wordt Steam zelf gevraagd; zonder sleutel worden alleen de bestanden van de Steam-client op deze pc gelezen en valt een wijziging soms pas laat op.
+pf_sum	Op 100 %%: %1$s, verloren: %2$s
+pf_none	Geen game is zijn 100 %% kwijt. De ontwikkelaars gedragen zich.
+pf_never	Nog niet gekeken. De eerste keer wordt alleen genoteerd wat nu op 100 %% staat; alles daarna wordt gemeld.
+pf_look	Nu kijken
+pf_looking	Steam wordt gevraagd naar je perfecte games …
+pf_net	Steam antwoordde niet. Later opnieuw.
+pf_hidden	Steam toont geen enkele ontgrendelde achievement. Is het profiel privé? Er is niets gewijzigd.
+pf_unlock	Weer ontgrendelen
+pf_ask	Overdragen aan de achievementmodus: %1$s. Die ontgrendelt de ontbrekende achievements echt op Steam, meteen als hij loopt, anders de volgende keer dat je hem start.
+pf_what_new	Nieuwe achievements
+pf_what_gone	Gereset
+pf_what_old	Al eerder open
+pf_state_back	Weer 100 %% sinds %1$s
+pf_state_free	Bij de achievementmodus
+pf_state_wait	Wacht tot %1$s
+pf_state_hand	Wacht op jou
+pf_checked	Laatst gekeken: %1$s
+pf_mute	Geen meldingen over deze game
+pf_unmute	Deze game weer melden
+pf_muted	gedempt
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

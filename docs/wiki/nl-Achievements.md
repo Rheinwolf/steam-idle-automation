@@ -34,6 +34,16 @@ Voor de Achievements-modus: volgorde en pauzes volgen een echte speelbeurt in pl
 - **Voorbeeld per spel:** “Temposjabloon” bij de achievements van een spel toont volgorde, pauze en verwachte tijd voordat er iets gebeurt. Elk spel kan een eigen profiel hebben.
 - **Weinig wordt bewaard:** Alleen de namen van achievements en de seconden ertussen, geen naam, geen SteamID, geen datum. Een gepauzeerd spel gaat verder met hetzelfde sjabloon, ook offline (30 dagen, instelbaar, te verwijderen op de cachepagina).
 
+## Verloren 100 %: voltooide games die nieuwe achievements kregen (3.2.0)
+
+Een ontwikkelaar voegt achievements toe aan een game die je allang af had, en de game zakt stilletjes onder de 100 %. Het programma onthoudt je perfecte games, vergelijkt ze met Steam en waarschuwt je. Met een Web API-sleutel wordt Steam zelf gevraagd; zonder sleutel worden alleen de bestanden van de Steam-client op deze pc gelezen en valt een wijziging soms pas laat op.
+
+- **Het programma houdt je perfecte games in de gaten:** voegt een ontwikkelaar achievements toe aan een game die je allang af had, of worden er teruggezet, dan zakt die stilletjes onder de 100 %. Nu krijg je een melding, en een lijst toont welke game het was, wanneer het gebeurde en hoeveel achievements er ontbreken.
+- **Terug naar 100 %:** je kiest of de achievementsmodus zulke games meteen oppakt, een paar dagen wacht of ze aan jou overlaat. Een knop in de lijst geeft één game of allemaal door, na een vraag.
+- **Opgelost:** de achievementsmodus keek nooit meer naar een game die één keer af was, dus latere achievements bleven voor altijd vergrendeld.
+- **Alles instelbaar:** hoe vaak wordt gekeken, wat wordt gemeld en vanaf hoeveel nieuwe achievements, games uit de Steam-familie, meldingen op de pc en de telefoon.
+- **Android en iPhone:** dezelfde lijst met dezelfde knoppen, op de achievementspagina en op de eerste pagina zodra er een game openstaat.
+
 ## Snelste 100 %, gidsen zoeken en achievements door de tijd (1.6.5)
 
 - **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.

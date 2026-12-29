@@ -34,6 +34,16 @@ Für den Achievements-Modus: Reihenfolge und Pausen folgen einem echten Durchspi
 - **Vorschau je Spiel:** „Tempo-Vorlage“ in den Achievements eines Spiels zeigt Reihenfolge, Pause und voraussichtliche Zeit, bevor etwas passiert. Jedes Spiel kann sein eigenes Profil haben.
 - **Wenig wird gespeichert:** Nur die Achievement-Namen und die Sekunden dazwischen, kein Name, keine SteamID, kein Datum. Ein pausiertes Spiel macht mit derselben Vorlage weiter, auch offline (30 Tage, einstellbar, auf der Cache-Seite löschbar).
 
+## Verlorene 100 %: fertige Spiele, die neue Achievements bekommen haben (3.2.0)
+
+Ein Entwickler reicht Achievements nach, und ein längst fertiges Spiel fällt still und leise unter 100 %. Das Programm merkt sich deine perfekten Spiele, vergleicht sie mit Steam und sagt dir Bescheid. Mit einem Web-API-Key wird Steam direkt gefragt; ohne Key werden nur die Dateien des Steam-Clients auf diesem PC gelesen, dann fällt manche Änderung erst spät auf.
+
+- **Das Programm behält deine perfekten Spiele im Blick:** Reicht ein Entwickler bei einem längst fertigen Spiel Achievements nach oder werden welche zurückgesetzt, fällt es still unter 100 %. Jetzt bekommst du eine Meldung, und eine Liste zeigt, welches Spiel es war, wann es passiert ist und wie viele Achievements fehlen.
+- **Zurück auf 100 %:** Du wählst, ob der Erfolge-Modus solche Spiele sofort übernimmt, einige Tage wartet oder sie dir überlässt. Ein Knopf in der Liste übergibt ein Spiel oder alle, nach einer Rückfrage.
+- **Behoben:** Ein einmal fertiges Spiel hat sich der Erfolge-Modus nie wieder angesehen, spätere Achievements blieben also für immer gesperrt.
+- **Alles einstellbar:** wie oft nachgeschaut wird, was gemeldet wird und ab wie vielen neuen Achievements, Spiele aus der Steam-Familie, Meldungen am PC und am Handy.
+- **Android und iPhone:** dieselbe Liste mit denselben Knöpfen, auf der Erfolge-Seite und auf der Startseite, sobald ein Spiel offen ist.
+
 ## Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf (1.6.5)
 
 - **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.

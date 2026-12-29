@@ -1071,6 +1071,28 @@ net_ip_copied	Skopiowano adres
 net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
 net_ip_share	Pokazuj adresy tego telefonu na komputerze
 net_old_pc	Do tego program na PC musi mieć wersję v2.8.5 lub nowszą.
+pf_title	Utracone 100 %%
+pf_hint	Twórca dodaje osiągnięcia do gry, którą dawno ukończyłeś, i gra po cichu spada poniżej 100 %%. Program pamięta twoje perfekcyjne gry, porównuje je ze Steam i daje znać. Z kluczem Web API pytany jest sam Steam; bez klucza czytane są tylko pliki klienta Steam na tym PC, więc niektóre zmiany widać późno.
+pf_sum	Na 100 %%: %1$s, utracone: %2$s
+pf_none	Żadna gra nie straciła swoich 100 %%. Twórcy są grzeczni.
+pf_never	Jeszcze nie sprawdzono. Za pierwszym razem zapisywane jest tylko to, co dziś ma 100 %%; wszystko później jest zgłaszane.
+pf_look	Sprawdź teraz
+pf_looking	Pytam Steam o twoje perfekcyjne gry …
+pf_net	Steam nie odpowiedział. Kolejna próba później.
+pf_hidden	Steam nie pokazuje żadnych odblokowanych osiągnięć. Czy profil jest prywatny? Nic nie zmieniono.
+pf_unlock	Odblokuj ponownie
+pf_ask	Do przekazania trybowi osiągnięć: %1$s. Naprawdę odblokuje on brakujące osiągnięcia na Steam, od razu, jeśli działa, a jeśli nie, przy następnym uruchomieniu.
+pf_what_new	Nowe osiągnięcia
+pf_what_gone	Zresetowane
+pf_what_old	Otwarte już wcześniej
+pf_state_back	Znów 100 %% od %1$s
+pf_state_free	W trybie osiągnięć
+pf_state_wait	Czeka do %1$s
+pf_state_hand	Czeka na ciebie
+pf_checked	Ostatnio sprawdzono: %1$s
+pf_mute	Nie powiadamiaj o tej grze
+pf_unmute	Znów powiadamiaj o tej grze
+pf_muted	wyciszona
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

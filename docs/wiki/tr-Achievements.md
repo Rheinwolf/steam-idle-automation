@@ -34,6 +34,16 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 - **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
 - **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
 
+## Kaybedilen %100: yeni başarım alan bitmiş oyunlar (3.2.0)
+
+Bir geliştirici çoktan bitirdiğiniz bir oyuna başarım ekler ve oyun sessizce %100'ün altına düşer. Program kusursuz oyunlarınızı hatırlar, Steam ile karşılaştırır ve size haber verir. Web API anahtarı varsa doğrudan Steam'e sorulur; yoksa yalnızca bu PC'deki Steam istemcisinin dosyaları okunur ve bazı değişiklikler geç fark edilir.
+
+- **Program kusursuz oyunlarınızı takip eder:** bir geliştirici çoktan bitirdiğiniz bir oyuna başarım eklediğinde veya bazıları sıfırlandığında oyun sessizce %100'ün altına düşer. Artık bir mesaj alırsınız; liste hangi oyun olduğunu, ne zaman olduğunu ve kaç başarımın eksik olduğunu gösterir.
+- **Yeniden %100:** Başarımlar modunun bu oyunları hemen mi alacağını, birkaç gün mü bekleyeceğini yoksa size mi bırakacağını seçersiniz. Listedeki bir düğme, sorduktan sonra tek bir oyunu veya hepsini devreder.
+- **Düzeltildi:** Başarımlar modu bir kez biten oyuna bir daha hiç bakmıyordu, bu yüzden sonradan eklenen başarımlar sonsuza dek kilitli kalıyordu.
+- **Her şey ayarlanabilir:** ne sıklıkla bakılacağı, neyin ve kaç yeni başarımdan itibaren bildirileceği, Steam ailesi oyunları, PC ve telefondaki mesajlar.
+- **Android ve iPhone:** aynı düğmelerle aynı liste, Başarımlar sayfasında ve açık bir oyun olur olmaz ilk sayfada.
+
 ## En hızlı %100, rehber arama ve zaman içinde başarımlar (1.6.5)
 
 - **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.

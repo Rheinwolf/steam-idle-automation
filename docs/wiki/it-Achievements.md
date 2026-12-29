@@ -34,6 +34,16 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 - **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
 - **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
 
+## 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi (3.2.0)
+
+Uno sviluppatore aggiunge obiettivi a un gioco finito da tempo, e il gioco scende in silenzio sotto il 100 %. Il programma ricorda i tuoi giochi perfetti, li confronta con Steam e ti avvisa. Con una chiave Web API viene interrogato direttamente Steam; senza, si leggono solo i file del client Steam su questo PC e alcune modifiche si notano tardi.
+
+- **Il programma tiene d'occhio i tuoi giochi perfetti:** quando uno sviluppatore aggiunge obiettivi a un gioco finito da tempo, o alcuni vengono azzerati, il gioco scende in silenzio sotto il 100 %. Ora ricevi un messaggio, e un elenco mostra quale gioco è, quando è successo e quanti obiettivi mancano.
+- **Di nuovo al 100 %:** scegli se la modalità Obiettivi prende subito questi giochi, aspetta qualche giorno o li lascia a te. Un pulsante nell'elenco le affida un gioco o tutti, dopo una domanda.
+- **Corretto:** la modalità Obiettivi non guardava mai più un gioco finito una volta, quindi gli obiettivi successivi restavano bloccati per sempre.
+- **Tutto regolabile:** ogni quanto controlla, che cosa viene segnalato e da quanti nuovi obiettivi in poi, giochi della famiglia Steam, messaggi sul PC e sul telefono.
+- **Android e iPhone:** lo stesso elenco con gli stessi pulsanti, nella pagina Obiettivi e nella prima pagina appena un gioco è aperto.
+
 ## 100 % più rapidi, ricerca di guide e achievement nel tempo (1.6.5)
 
 - **Quale gioco è quasi finito?** *100 % più rapidi …* nella panoramica e nelle statistiche ordina i tuoi giochi incompleti in base a quanto manca, secondo le percentuali di sblocco mondiali degli achievement che ti mancano. Lo sforzo è un punteggio per confrontare i giochi, non un numero di ore.

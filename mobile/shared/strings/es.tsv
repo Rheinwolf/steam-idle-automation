@@ -1071,6 +1071,28 @@ net_ip_copied	Dirección copiada
 net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
 net_ip_share	Mostrar las direcciones de este móvil en el PC
 net_old_pc	Para esto el programa del PC necesita la v2.8.5 o posterior.
+pf_title	100 %% perdidos
+pf_hint	Un desarrollador añade logros a un juego que terminaste hace tiempo, y el juego baja del 100 %% sin avisar. El programa recuerda tus juegos perfectos, los compara con Steam y te avisa. Con una clave de Web API se pregunta directamente a Steam; sin ella solo se leen los archivos del cliente de Steam de este PC y algunos cambios se notan tarde.
+pf_sum	Al 100 %%: %1$s, perdidos: %2$s
+pf_none	Ningún juego ha perdido su 100 %%. Los desarrolladores se portan bien.
+pf_never	Aún no se ha mirado. La primera vez solo se anota lo que hoy está al 100 %%; después se avisa de todo.
+pf_look	Mirar ahora
+pf_looking	Preguntando a Steam por tus juegos perfectos …
+pf_net	Steam no respondió. Se intentará más tarde.
+pf_hidden	Steam no muestra ningún logro desbloqueado. ¿El perfil es privado? No se ha cambiado nada.
+pf_unlock	Volver a desbloquear
+pf_ask	Pasar al modo de logros: %1$s. Desbloquea de verdad los logros que faltan en Steam, al momento si está en marcha; si no, la próxima vez que lo inicies.
+pf_what_new	Logros nuevos
+pf_what_gone	Reiniciados
+pf_what_old	Abierto desde antes de vigilar
+pf_state_back	100 %% otra vez desde %1$s
+pf_state_free	En el modo de logros
+pf_state_wait	Espera hasta %1$s
+pf_state_hand	Te espera a ti
+pf_checked	Última consulta: %1$s
+pf_mute	No avisar más sobre este juego
+pf_unmute	Volver a avisar sobre este juego
+pf_muted	silenciado
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

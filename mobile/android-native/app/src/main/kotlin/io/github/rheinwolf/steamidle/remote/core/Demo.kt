@@ -106,7 +106,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private fun missing(): Nothing = throw Refused(404, "not found")
     private val can = listOf("details", "review", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute",
     ).map { "action:$it" }
 
     // ---- the games ----
@@ -240,7 +240,13 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             }
             "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0 }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
-            "library_reload", "boom_seen", "cards_load" -> { }
+            "library_reload", "boom_seen", "cards_load", "perfect_look" -> { }
+            "perfect_again" -> {
+                // the same rule as on a real PC: never without an explicit confirmation
+                if (!body.optBoolean("confirm")) throw Refused(400, "confirm required")
+                lost.filter { !body.has("appid") || it.row.appid == body.optInt("appid") }.forEach { lostFree += it.row.appid }
+            }
+            "perfect_mute" -> body.optInt("appid").let { if (body.optBoolean("value", true)) lostMuted += it else lostMuted -= it }
             "cards_start" -> if (cardsAt == 0L) cardsAt = clock()
             "cards_stop" -> { cardsDone = cardsNow(); cardsAt = 0 }
             "boom_arm" -> {
@@ -408,7 +414,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "animate" to true, "humor" to true, "picture" to j("form" to "square", "look" to "auto", "name" to "", "date" to true, "days" to true, "games" to true),
             ),
             "schedule" to j("enabled" to false, "rules" to 0, "modes" to JSONObject()),
-            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "cost" to cost(),
+            "review" to calendar().get(GregorianCalendar.YEAR), "cards" to cards(), "perfect" to perfect(), "cost" to cost(),
         )
     }
 
@@ -428,6 +434,22 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "on" to on, "stopping" to false, "paused" to false, "loading" to false, "loaded" to true, "error" to "", "ready" to true, "mode" to "sweep", "hold" to true, "held" to on,
             "games" to open, "count" to open.size, "drops" to left.size, "minutes" to if (left.isEmpty()) null else left.size * 30 - if (on) 30 - next else 0, "pace" to 30, "arrived" to came, "today" to came,
             "came" to deal.take(came).mapIndexed { i, r -> j("at" to now - (came - 1 - i) * 30L, "appid" to r.appid, "name" to r.name, "card" to "${r.name} #${i + 1}", "left" to deal.drop(i + 1).count { it === r }) }.reversed(),
+        )
+    }
+
+    // ---- games that lost their 100 %: row, kind, achievements back then, days ago ----
+    private data class Lost(val row: Row, val kind: String, val before: Int, val days: Int)
+    private val lost by lazy { listOf(Lost(rows[7], "new", 18, 1), Lost(rows[1], "new", 31, 4), Lost(rows[0], "gone", 40, 9), Lost(rows[6], "new", 40, 30)) }
+    private val lostFree = mutableSetOf<Int>(); private val lostMuted = mutableSetOf<Int>()
+
+    private fun perfect(): JSONObject {
+        val today = clock() / 1000
+        return j(
+            "on" to true, "perfect" to rows.count { it.ach == it.total }, "open" to lost.count { it.row.ach < it.row.total }, "good" to today - 3600, "busy" to false, "error" to "", "again" to "wait", "wait_days" to 14,
+            "games" to lost.map { (r, kind, before, days) ->
+                j("appid" to r.appid, "name" to r.name, "kind" to kind, "before" to before, "total" to r.total, "unlocked" to r.ach, "at" to today - days * 86_400L,
+                    "back" to if (r.ach == r.total) today - 20 * 86_400L else 0, "free" to if (r.appid in lostFree) today else 0, "muted" to (r.appid in lostMuted))
+            },
         )
     }
 

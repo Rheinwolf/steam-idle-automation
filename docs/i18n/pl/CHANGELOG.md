@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.0] – 2026-12-29
+
+### Nowość – Utracone 100 %: ukończone gry, które dostały nowe osiągnięcia
+- **Program pilnuje twoich perfekcyjnych gier:** gdy twórca doda osiągnięcia do dawno ukończonej gry albo część zostanie wyzerowana, gra po cichu spada poniżej 100 %. Teraz dostajesz wiadomość, a lista pokazuje, która to gra, kiedy to się stało i ilu osiągnięć brakuje.
+- **Z powrotem do 100 %:** wybierasz, czy tryb osiągnięć bierze takie gry od razu, czeka kilka dni, czy zostawia je tobie. Przycisk na liście przekazuje jedną grę albo wszystkie, po pytaniu.
+- **Naprawione:** tryb osiągnięć nigdy więcej nie zaglądał do gry raz ukończonej, więc późniejsze osiągnięcia zostawały zablokowane na zawsze.
+- **Wszystko do ustawienia:** jak często sprawdza, co zgłasza i od ilu nowych osiągnięć, gry z rodziny Steam, wiadomości na PC i telefonie.
+- **Android i iPhone:** ta sama lista z tymi samymi przyciskami, na stronie osiągnięć i na pierwszej stronie, gdy tylko jakaś gra jest otwarta.
+
 ## [3.1.7] – 2026-12-28
 
 ### Nowość – Czas gry składa się z bloków, na własnej stronie
