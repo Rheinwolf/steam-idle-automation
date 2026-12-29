@@ -743,6 +743,46 @@ pcset_sure	更改
 pcset_many	還有更多，請在搜尋中再加一個詞。
 play_plan	玩什麼，玩多久
 play_plan_sub	哪些遊戲、多少小時、依什麼順序
+fc_title	與好友比較
+fc_view_friends	好友
+fc_view_games	逐款遊戲
+fc_load	重新讀取
+fc_col_total	總時數
+fc_col_recent	最近 2 週
+fc_col_games	遊戲
+fc_col_shared	共同擁有
+fc_col_ahead	與你相比
+fc_col_best	最長時數
+fc_me	你
+fc_state_private	私人
+fc_state_no_hours	隱藏了時數
+fc_line_place	你在 %2$s 人中排第 %1$s。
+fc_line_above	%1$s 領先你 %2$s。
+fc_line_below	%1$s 落後你 %2$s。
+fc_line_two	共同的遊戲：%1$s。你時數較多的有 %2$s 款，%3$s 較多的有 %4$s 款。
+fc_reading	正在讀取 %1$s / %2$s …
+fc_done	看得到時數的好友：%1$s。看不到：%2$s。
+fc_never	尚未讀取任何內容。按「重新讀取」開始。
+fc_err_key	這需要你的 Steam Web API 金鑰（設定 → 帳戶）。
+fc_err_closed	Steam 沒有提供你的好友名單。名單是否公開，Web API 金鑰是否正確？
+fc_why_private	%1$s 沒有向所有人公開遊戲和時數。只有 %1$s 本人能在 Steam 隱私設定中變更。
+fc_why_no_hours	%s 公開了遊戲，但隱藏了時數。
+fc_by_total	全部時數
+fc_by_recent	最近兩週
+fc_played	僅雙方都玩過的遊戲
+fc_search	依名稱搜尋
+fc_show_ahead	您的較多
+fc_show_behind	好友的較多
+fc_phone_note	電腦從 Steam 讀取這些內容，而 Steam 對所有人公開它們。這支手機只負責顯示，不會儲存任何內容。
+fc_state_new	尚未讀取
+fc_state_error	無法讀取
+fc_err_limit	Steam 提示：請求過多。請稍後再試。
+fc_err_offline	無法連線到 Steam。
+fc_err_unknown	Steam 沒有給出可用的回覆。
+fc_loading	正在載入好友清單 …
+fc_checked	上次查看：%s
+fc_profile	開啟 Steam 個人檔案
+fc_again	重新讀取
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員

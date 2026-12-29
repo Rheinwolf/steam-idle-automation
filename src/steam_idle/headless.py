@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_hours, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -169,6 +169,7 @@ class Engine(BoomMixin, RankMixin):
         self.outlets = outlets.Outlets(lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self.log)
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.note_bundle = note_bundle.Bundle(lambda: self.settings, lambda: cfg.DATA_DIR)
+        self.friends = friend_hours.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / friend_hours.DOC_FILE)
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
         self.chat = ChatDesk(
@@ -1674,6 +1675,10 @@ class Engine(BoomMixin, RankMixin):
                     snap.runs[mode] = remote_details.run_of(run, appid)
         return snap
 
+    def remote_friends(self, ask: dict[str, str]) -> dict:
+        """v3.2.1, any thread: the hours of the friends, see ``remote_friends``."""
+        return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()))
+
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:
             return remote_server.page([], offset, limit)
@@ -1838,6 +1843,8 @@ class Engine(BoomMixin, RankMixin):
             return self.perfect.action(action, body)
         if action == "ladder_ask":              # v3.0.0
             return self.ladder_action()
+        if action.startswith("friends_"):       # v3.2.1
+            return remote_friends.action(self.friends.get(), action, body, bool(self.settings.api_key.strip()), t)
         if action == "game_toggle":
             return self._toggle(body)
         if action == "stop_all":                # v3.1.1; the window has more to stop

@@ -512,6 +512,7 @@ steam-idle serve playtime
 | 3.1.8 | Segnalazioni di sicurezza controllate e falle chiuse | ✅ |
 | 3.1.9 | Correzioni per i piani del tempo di gioco e le app mobili | ✅ |
 | 3.2.0 | 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi | ✅ |
+| 3.2.1 | Confronta il tempo di gioco con gli amici anche sul telefono | ✅ |
 
 ## Comunità
 

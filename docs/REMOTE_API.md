@@ -54,6 +54,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/game?appid=N` (2.0.5) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (2.0.5) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
+| GET | `/api/v1/friends?view=…` (3.2.1) | ✔ | the playtime beside that of the Steam friends (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/net` (2.8.5) | ✔ | history of the PC's internet outages, IP addresses of the PC and of the phone (see below) |
 | GET · POST | `/api/v1/phones` (2.5.7) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
@@ -146,7 +147,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93"}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true}
 ```
 
 ### `GET /api/v1/games`
@@ -160,6 +161,43 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 | free | `all`, `waiting` (waiting + claiming), `claimed`, `cooldown`, `skipped` |
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
+
+### `GET /api/v1/friends` (3.2.1)
+
+Announced as `friends` in `capabilities`. Names of other people, so only for a paired phone on an encrypted line, and only when the PC allows it to this phone
+(`remote_friends` = `all`, `control`, `admin` or `off`): show the page only while `me.friends` in the status is `true`; otherwise the answer is `403`. Keep nothing of
+it on the phone.
+
+| query | values |
+| --- | --- |
+| `view` | `friends` (the ranking), `games` (each of my games beside the friend who played it most), `together` (one friend, with `with`) |
+| `by` | `total` or `recent` (the last two weeks) |
+| `played` | `1`: only games both have played |
+| `with` | `together`: ID of the friend |
+| `show` | `together`: `all`, `ahead` (I have more hours) or `behind` (the friend has) |
+| `q`, `offset`, `limit` | search by name, paging (default 50, max 200) |
+| `open` | `1` on the first question of a page: the PC reads again what is too old, if it is set to do so |
+
+What is left out is as set on the PC; asking changes nothing there.
+
+```jsonc
+{
+  "view": "friends", "by": "total", "played": false, "now": 1798459657,
+  "reading": {"running": false, "done": 6, "total": 6, "error": "", "at": 1798459657, "open": 3, "closed": 2},
+  "counted": 4, "me": {/* a row */}, "above": {/* a row or null */}, "below": {/* a row or null */},
+  "total": 6, "offset": 0,
+  "items": [{"id": "7656119…", "name": "Captain Toast", "me": false, "state": "ok", "at": 1798459657, "place": 1,
+             "minutes": 298080, "recent": 4455, "games": 12, "shared": 12, "ahead": 104580}]
+}
+```
+
+- `reading`: `at` is when the PC read the own hours (0 = never), `open` friends show their hours, `closed` do not. `error` is empty, `key` (no Steam Web API key),
+  `closed` (the own friend list is private), `limit`, `offline` or `unknown`. Ask every few seconds while `running` is `true`.
+- `state` of a person: `new` (not read yet), `ok`, `private`, `no_hours` (Steam hides the hours) or `error`. Without `ok` the hours are unknown and `place` is 0.
+- `ahead` is what this person has more than me, in minutes, by the chosen measure; negative = I have more. My own row has an empty `name`.
+- `games`: `{"appid", "name", "mine", "place", "owners", "best", "best_minutes"}`; `place` among the `owners` is 0 while I have not played the game.
+- `together`: `friend` is `{"id", "name", "state", "at"}`, or `null` when the PC does not know this ID; `common`, `more` and `less` count the games both own, those I have
+  more hours in and those the friend has. Items: `{"appid", "name", "mine", "theirs"}`.
 
 ### `GET /api/v1/review?year=N` (2.7.7)
 
@@ -467,6 +505,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `achievements_stop` | – | |
 | `free_start` / `free_stop` | – | needs the Steam login set up on the PC |
 | `library_reload` | – | |
+| `friends_load` (3.2.1) | `with`: a friend's ID (left out: everybody) | the PC reads the hours from Steam on a thread of its own; watch `reading` |
+| `friends_stop` (3.2.1) | – | stops the reading |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
@@ -821,7 +861,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93"}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

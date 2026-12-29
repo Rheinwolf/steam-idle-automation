@@ -51,6 +51,7 @@ CAPABILITIES = (
     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
+    "friends", "action:friends_load", "action:friends_stop",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)
@@ -560,11 +561,17 @@ class RemoteServer:
     def may_log(self, who: ph.Who) -> bool:
         return ph.may(who.role, ph.CONTROL) or self._option("remote_read_log")
 
+    def may_friends(self, who: ph.Who) -> bool:
+        """v3.2.1: names and hours of other people, so never over an open line and only for whom the PC allows it."""
+        allowed = self.phones.options()["remote_friends"] if self.phones is not None else "all"
+        return self.encrypted and hasattr(self.bridge, "remote_friends") and allowed != "off" \
+            and ph.may(who.role, ph.READ if allowed == "all" else allowed)
+
     def me(self, who: ph.Who) -> dict:
         """What this phone may do, so the app can show only that. ``road`` changes with its key to the mailbox."""
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
-                "settings": self.may_set(who),                 "road": road(who.id) if road is not None else ""}
+                "settings": self.may_set(who), "friends": self.may_friends(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -883,6 +890,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 appid = _int(q("appid"), 0)
                 found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
                 self._json(200 if found is not None else 404, found or {"error": "unknown game"})
+            elif endpoint == "friends" and not server.may_friends(who):
+                self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
+            elif method == "GET" and endpoint == "friends":
+                self._json(200, bridge.remote_friends({k: v[0][:200] for k, v in query.items() if v}))     # v3.2.1
             elif method == "GET" and endpoint == "voice" and hasattr(bridge, "remote_voice"):
                 self._json(200, bridge.remote_voice(q("q")[:1000], q("lang")[:20]))     # v3.1.1: only understands, starts nothing
             elif endpoint == "steam_login" and not server.may_login(who):
@@ -957,6 +968,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     return
                 if action.startswith("steam_login") and not server.may_login(who):
                     self._denied(who, "ph_no_login", "this phone may not sign in to Steam")
+                    return
+                if action.startswith("friends_") and not server.may_friends(who):
+                    self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
                     return
                 if action.startswith("steam_login"):
                     body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
@@ -1068,6 +1082,9 @@ class UiThreadBridge:
 
     def remote_review(self, year: int) -> dict:
         return remote_review.answer(self._snapshot(), year)
+
+    def remote_friends(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_friends(ask)  # type: ignore[attr-defined]    # its desk may be used from any thread
 
     def remote_game(self, appid: int) -> Optional[dict]:
         return remote_details.game(self._snapshot(appid), appid)

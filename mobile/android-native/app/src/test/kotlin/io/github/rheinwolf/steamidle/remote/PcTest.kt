@@ -9,6 +9,7 @@ import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
@@ -106,12 +107,27 @@ class PcTest {
         assertEquals("ready", r.replay?.state)
         assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
         assertEquals(r.year - 1, a.review(r.year - 1).year)
+        refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
+        assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
         assertEquals(6, a.status().playtime.slots)
         refuses<Refused> { a.action("achievements_start") }
         refuses<WrongCode> { Api(pc("SIA_FAKE_PC").copy(token = "WRONGCOD")).status() }
         refuses<Offline> { Api(Pc("x", "127.0.0.1", 1)).status() }
         Unit
+    }
+
+    /** v3.2.1: the invented friends of the pretend PC, over the encrypted line. */
+    @Test fun friendsAndTheirHours() = runBlocking {
+        val a = joined("SIA_FAKE_PC_TLS").api
+        assertTrue(a.ping().has("friends") && a.status().me?.friends == true)
+        var p = a.friends(FriendAsk(), opened = true)
+        repeat(30) { if (p.reading.running || p.reading.at == 0L) { delay(200); p = a.friends(FriendAsk()) } }
+        assertEquals(6, p.people.size); assertEquals("Captain Toast", p.people[0].name)
+        assertEquals(listOf("no_hours", "private"), p.people.takeLast(2).map { it.state })
+        val both = a.friends(FriendAsk(view = FriendAsk.TOGETHER, with = p.people[0].id))
+        assertEquals("ok", both.friend?.first); assertTrue(both.games.isNotEmpty() && both.common == both.games.size)
+        a.manage("leave")
     }
 
     /** v2.8.5: the outages and addresses, and a report marked as read. */

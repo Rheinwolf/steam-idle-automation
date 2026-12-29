@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Nuevo – Compara tu tiempo de juego con amigos también en el móvil
+- **Android y iPhone:** la comparación con tus amigos de Steam se abre ahora desde la página de estadísticas de la aplicación: tu puesto, quién está justo por encima y por debajo, todos en orden y cada juego junto al amigo que más lo ha jugado. Todas las horas o las dos últimas semanas, con búsqueda.
+- **Un amigo:** toca un nombre para ver lado a lado cada juego que tenéis los dos, todos o solo aquellos en los que uno va por delante. «Leer de nuevo» vuelve a preguntar a Steam a través del PC.
+- **Los nombres siguen en tus manos:** solo van a móviles vinculados y solo por la línea cifrada, y el móvil no guarda nada. En el PC eliges qué móviles pueden verlos: todos, los que pueden controlar, solo los de administrador o ninguno (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Nuevo – 100 % perdidos: juegos terminados que recibieron logros nuevos

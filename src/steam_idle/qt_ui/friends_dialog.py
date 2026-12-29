@@ -15,7 +15,7 @@ from PySide6.QtWidgets import QStackedWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import Action, BodyLabel, ComboBox, FluentIcon as FIF, RoundMenu, SegmentedWidget, getFont
 
-from .. import config as cfg, friend_hours as fh
+from .. import friend_hours as fh
 from ..i18n import decimal_comma
 from ..stats_dashboard import hours_text
 from .common import add_tabs, guard_wheel, mnemonic_safe, plain, tell
@@ -290,15 +290,8 @@ class FriendsDialog(ToolDialog):
 
 
 def desk_of(win) -> Optional[fh.Desk]:
-    """The desk of the account in the settings; it goes on reading when the page is closed."""
-    steam_id, desk = win.settings.steam_id.strip(), win.friend_desk
-    if desk is not None and desk.me != steam_id:
-        desk.stop()
-        desk = win.friend_desk = None
-    if desk is None and steam_id:
-        desk = win.friend_desk = fh.Desk(cfg.CACHE_DIR / fh.DOC_FILE, steam_id, lambda: win.settings, win.live.engine.rank_games)
-        win.live.engine.stop_tools["friends"] = (desk.stop, lambda: desk.running)
-    return desk
+    """The desk of the account in the settings; it goes on reading when the page is closed. The phones use the same one."""
+    return win.live.engine.friends.get()
 
 
 def open_friends(win) -> Optional[FriendsDialog]:

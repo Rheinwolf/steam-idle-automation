@@ -62,7 +62,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
@@ -73,6 +73,7 @@ final class Demo: @unchecked Sendable {
         case "game": return try game(J.i(q("appid")))
         case "review": return review(Int(q("year")) ?? 0)
         case "achievements": return try achievements(J.i(q("appid")))
+        case "friends": return friends(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
@@ -200,7 +201,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")], "boom": boom()]
+                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -314,6 +315,77 @@ final class Demo: @unchecked Sendable {
         return ["on": on, "stopping": false, "paused": false, "loading": false, "loaded": true, "error": "", "ready": true, "mode": "sweep", "hold": true, "held": on,
                 "games": open, "count": open.count, "drops": left.count, "minutes": left.isEmpty ? NSNull() : minutes as Any, "pace": 30, "arrived": came, "today": came,
                 "came": Array(arrived.reversed())]
+    }
+
+    // MARK: the friends: invented people, and so are their hours
+
+    /// `minutes`: one number for each game of the demo, -1 = this friend does not own it.
+    private struct Pal { let id: String, name: String, state: String; var minutes: [Int] = [] }
+    private static let pals = [
+        Pal(id: "toast", name: "Captain Toast", state: "ok", minutes: [5400, 300, 0, 4100, -1, 2600, 90, 1200, -1, 700, 60, 45]),
+        Pal(id: "gertrude", name: "Aunt Gertrude", state: "ok", minutes: [30, 2900, 1500, -1, 3300, -1, 45, 0, 20, -1, 880, 610]),
+        Pal(id: "owl", name: "Night Owl", state: "ok", minutes: [-1, 120, 75, 900, 40, 15, -1, 310, 0, 55, -1, 5]),
+        Pal(id: "bob", name: "Bob from Accounting", state: "no_hours"), Pal(id: "ghost", name: "Sir Hides-a-Lot", state: "private"),
+    ]
+    private var friendsAt: Date? // "Read again" was tapped; the invented reading takes four seconds
+
+    private func friends(_ q: (String) -> String) -> JSON {
+        let recent = q("by") == "recent", both = q("played") == "1", at = Int(Date().timeIntervalSince1970) - 1800
+        let pals = Demo.pals, open = pals.filter { $0.state == "ok" }
+        func time(_ p: Pal, _ i: Int) -> Int { recent ? p.minutes[i] / 3 : p.minutes[i] }
+        func mine(_ i: Int) -> Int { Int(rows[i].hours * (recent ? 30 : 60)) }
+        let view = [FriendAsk.games, FriendAsk.together].contains(q("view")) ? q("view") : FriendAsk.friends
+        var out: JSON = ["ok": true, "view": view, "by": recent ? "recent" : "total", "played": both, "now": at + 1800]
+        var items: [JSON] = []
+        switch view {
+        case FriendAsk.friends:
+            func person(_ id: String, _ name: String, _ times: [Int], _ half: Int) -> JSON {
+                let sum = times.reduce(0, +)
+                return ["id": id, "name": name, "me": name.isEmpty, "state": "ok", "at": at, "minutes": sum, "recent": sum / half, "games": times.count, "shared": name.isEmpty ? 0 : times.count]
+            }
+            func value(_ j: JSON) -> Int { J.i(j[recent ? "recent" : "minutes"]) }
+            let me = person("me", "", rows.map { Int($0.hours * 60) }, 2)
+            var all: [JSON] = open.map { p in person(p.id, p.name, p.minutes.filter { $0 >= 0 }, 3) }
+            all.append(me)
+            all.sort { value($0) > value($1) }
+            for i in all.indices { all[i]["place"] = i + 1; all[i]["ahead"] = value(all[i]) - value(me) }
+            if let i = all.firstIndex(where: { J.b($0["me"]) }) {
+                out["me"] = all[i]
+                if i > 0 { out["above"] = all[i - 1] }
+                if i + 1 < all.count { out["below"] = all[i + 1] }
+            }
+            out["counted"] = all.count
+            items = all
+            for p in pals where p.state != "ok" { items.append(["id": p.id, "name": p.name, "me": false, "state": p.state, "at": at, "place": 0]) }
+        case FriendAsk.games:
+            for i in rows.indices {
+                let who = open.filter { $0.minutes[i] >= 0 }
+                guard let best = who.max(by: { $0.minutes[i] < $1.minutes[i] }) else { continue }
+                let own = mine(i), top = time(best, i)
+                if both, own == 0 || top == 0 { continue }
+                items.append(["appid": rows[i].appid, "name": rows[i].name, "mine": own, "place": own > 0 ? 1 + who.filter { time($0, i) > own }.count : 0,
+                              "owners": who.count + 1, "best": top > 0 ? best.name : "", "best_minutes": top])
+            }
+            items.sort { max(J.i($0["mine"]), J.i($0["best_minutes"])) > max(J.i($1["mine"]), J.i($1["best_minutes"])) }
+        default:
+            func more(_ j: JSON) -> Int { J.i(j["mine"]) - J.i(j["theirs"]) }
+            if let pal = pals.first(where: { $0.id == q("with") }) {
+                out["friend"] = ["id": pal.id, "name": pal.name, "state": pal.state, "at": at] as JSON
+                if pal.state == "ok" {
+                    for i in rows.indices where pal.minutes[i] >= 0 && !(both && (mine(i) == 0 || time(pal, i) == 0)) {
+                        items.append(["appid": rows[i].appid, "name": rows[i].name, "mine": mine(i), "theirs": time(pal, i)])
+                    }
+                }
+            }
+            items.sort { max(J.i($0["mine"]), J.i($0["theirs"])) > max(J.i($1["mine"]), J.i($1["theirs"])) }
+            out["common"] = items.count; out["more"] = items.filter { more($0) > 0 }.count; out["less"] = items.filter { more($0) < 0 }.count
+            if q("show") == "ahead" { items = items.filter { more($0) > 0 } } else if q("show") == "behind" { items = items.filter { more($0) < 0 } }
+        }
+        if !q("q").isEmpty { items = items.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let done = friendsAt.map { Int(Date().timeIntervalSince($0) / 0.8) } ?? pals.count, from = min(max(0, Int(q("offset")) ?? 0), items.count)
+        out["reading"] = ["running": done < pals.count, "done": min(done, pals.count), "total": pals.count, "error": "", "at": at, "open": open.count, "closed": pals.count - open.count] as JSON
+        out["total"] = items.count; out["offset"] = from; out["items"] = Array(items[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
     }
 
     /// 60 W for 14 hours a day since 40 days.
@@ -441,6 +513,8 @@ final class Demo: @unchecked Sendable {
             lostFree.formUnion(lost.map { rows[$0.row].appid }.filter { body["appid"] == nil || $0 == J.i(body["appid"]) })
         case "perfect_mute":
             if J.b(body["value"]) { lostMuted.insert(J.i(body["appid"])) } else { lostMuted.remove(J.i(body["appid"])) }
+        case "friends_load": friendsAt = Date()
+        case "friends_stop": friendsAt = nil
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":

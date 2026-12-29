@@ -27,7 +27,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `market_catalog` / `steam_cache.db` (2.3.8) | Mercado de Steam: cada artículo del mercado de Steam con precio y ofertas. Actualizar recorre el mercado de nuevo y no borra nada. |
 | `market_history.db` (2.4.4) | Historiales de precios del mercado: Lo que costaba antes cada artículo del mercado de Steam, en un archivo propio (market_history.db). Actualizar sigue cargando lo que falta. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Tu lista de amigos y los cromos de las personas con las que has comparado. |
-| `friend_hours` / `steam_cache.db` (3.1.2) | Tu lista de amigos y las horas de tus amigos en sus juegos, tal como Steam las muestra a todos. |
+| `friend_hours` / `steam_cache.db` (3.1.2) | Tu lista de amigos y las horas de tus amigos en sus juegos, tal como Steam las muestra a todos. Los nombres y las horas de tus amigos van entonces de este PC al móvil, siempre por la línea cifrada. El móvil no guarda nada. (3.2.1) |
 | `market_watch.json` (2.6.1) | Lista de seguimiento / Alarma de precio |
 | `own_games.json` (1.7.2) | tus propios juegos de los últimos minutos, para que el siguiente programa no los tome por otro dispositivo |
 | `eta_stats.json` | lo que ha aprendido la estimación de tiempo |

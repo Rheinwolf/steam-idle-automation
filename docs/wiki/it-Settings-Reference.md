@@ -683,6 +683,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_control_login` | sì | I telefoni con «Controllo» possono anche accedere a Steam |
 | `remote_control_settings` (2.9.8) | sì | I telefoni con «Controllo» possono cambiare le impostazioni del programma. Le pagine su accesso, login e altri servizi richiedono sempre un telefono admin. |
 | `remote_sync_phones` (3.1.5) | sì | I telefoni associati che possono cambiare le impostazioni condividono quelle di questo PC |
+| `remote_friends` (3.2.1) | `all` | I telefoni possono vedere il confronto con gli amici: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi e le ore dei tuoi amici vanno allora da questo PC al telefono, sempre sulla linea cifrata. Il telefono non ne salva nulla. |
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |

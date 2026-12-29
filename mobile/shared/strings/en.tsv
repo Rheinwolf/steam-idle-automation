@@ -743,6 +743,46 @@ pcset_sure	Change it
 pcset_many	There is more. Add a word to the search.
 play_plan	What to play, and how long
 play_plan_sub	Which games, for how many hours and in which order
+fc_title	Compare with friends
+fc_view_friends	Friends
+fc_view_games	Game by game
+fc_load	Read again
+fc_col_total	Total hours
+fc_col_recent	Last 2 weeks
+fc_col_games	Games
+fc_col_shared	In common
+fc_col_ahead	Compared with you
+fc_col_best	Most hours
+fc_me	You
+fc_state_private	private
+fc_state_no_hours	hides the hours
+fc_line_place	You are in place %1$s of %2$s.
+fc_line_above	%1$s is %2$s ahead of you.
+fc_line_below	%1$s is %2$s behind you.
+fc_line_two	Games in common: %1$s. You have more hours in %2$s, %3$s in %4$s.
+fc_reading	Reading %1$s of %2$s …
+fc_done	Friends with hours: %1$s. Without: %2$s.
+fc_never	Nothing has been read yet. "Read again" starts it.
+fc_err_key	This needs your Steam Web API key (Settings → Account).
+fc_err_closed	Steam does not hand out your friend list. Is it public, and is the Web API key right?
+fc_why_private	%1$s does not show games and hours to everybody. Only %1$s can change that, in the Steam privacy settings.
+fc_why_no_hours	%s shows the games but hides the hours.
+fc_by_total	all hours
+fc_by_recent	the last two weeks
+fc_played	Only games both have played
+fc_search	Search by name
+fc_show_ahead	You have more
+fc_show_behind	The friend has more
+fc_phone_note	The PC reads this from Steam, and Steam shows it to everybody. This phone only displays it and stores none of it.
+fc_state_new	not read yet
+fc_state_error	could not be read
+fc_err_limit	Steam says: too many requests. Please try again later.
+fc_err_offline	No connection to Steam.
+fc_err_unknown	Steam did not give a usable answer.
+fc_loading	Loading friend list …
+fc_checked	Last looked: %s
+fc_profile	Open Steam profile
+fc_again	Read again
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin

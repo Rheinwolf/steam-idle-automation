@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Novo – Compare o tempo de jogo com amigos também no celular
+- **Android e iPhone:** a comparação com seus amigos do Steam agora abre na página de estatísticas do app: sua posição, quem está logo acima e logo abaixo, todos em ordem e cada jogo ao lado do amigo que mais jogou. Todas as horas ou as últimas duas semanas, com busca.
+- **Um amigo:** toque em um nome para ver lado a lado cada jogo que vocês dois têm, todos ou só aqueles em que um está na frente. “Ler de novo” pergunta outra vez ao Steam, pelo PC.
+- **Os nomes continuam nas suas mãos:** eles só vão para celulares pareados e só pela linha criptografada, e o celular não guarda nada. No PC você escolhe quais celulares podem vê-los: todos, os que podem controlar, só os de administrador ou nenhum (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Novo – 100 % perdidos: jogos terminados que ganharam novas conquistas

@@ -743,6 +743,46 @@ pcset_sure	बदलें
 pcset_many	और भी हैं। खोज में एक शब्द जोड़ें।
 play_plan	क्या और कितनी देर चले
 play_plan_sub	कौन से गेम, कितने घंटे और किस क्रम में
+fc_title	दोस्तों से तुलना
+fc_view_friends	दोस्त
+fc_view_games	गेम के अनुसार
+fc_load	फिर से पढ़ें
+fc_col_total	कुल घंटे
+fc_col_recent	पिछले 2 हफ़्ते
+fc_col_games	गेम
+fc_col_shared	साझा
+fc_col_ahead	आपकी तुलना में
+fc_col_best	सबसे ज़्यादा घंटे
+fc_me	आप
+fc_state_private	निजी
+fc_state_no_hours	घंटे छिपाए हैं
+fc_line_place	आप %2$s में से स्थान %1$s पर हैं।
+fc_line_above	%1$s आपसे %2$s आगे हैं।
+fc_line_below	%1$s आपसे %2$s पीछे हैं।
+fc_line_two	साझा गेम: %1$s। आपके घंटे %2$s में ज़्यादा हैं, %3$s के %4$s में।
+fc_reading	%2$s में से %1$s पढ़ा जा रहा है …
+fc_done	घंटे दिखाने वाले दोस्त: %1$s। न दिखाने वाले: %2$s।
+fc_never	अभी कुछ नहीं पढ़ा गया है। “फिर से पढ़ें” से शुरू करें।
+fc_err_key	इसके लिए आपकी Steam Web API कुंजी चाहिए (सेटिंग्स → खाता)।
+fc_err_closed	Steam आपकी दोस्तों की सूची नहीं देता। क्या वह सार्वजनिक है और Web API कुंजी सही है?
+fc_why_private	%1$s अपने गेम और घंटे सबको नहीं दिखाते। इसे केवल %1$s ही Steam की गोपनीयता सेटिंग्स में बदल सकते हैं।
+fc_why_no_hours	%s गेम दिखाते हैं, पर घंटे छिपाते हैं।
+fc_by_total	कुल घंटे
+fc_by_recent	पिछले दो हफ़्ते
+fc_played	केवल वे गेम जो दोनों ने खेले हैं
+fc_search	नाम से खोजें
+fc_show_ahead	आपके ज़्यादा हैं
+fc_show_behind	दोस्त के ज़्यादा हैं
+fc_phone_note	PC इसे Steam से पढ़ता है, और Steam इसे सबको दिखाता है। यह फ़ोन केवल दिखाता है और कुछ भी सहेजता नहीं।
+fc_state_new	अभी नहीं पढ़ा गया
+fc_state_error	पढ़ा नहीं जा सका
+fc_err_limit	Steam कहता है: बहुत अधिक अनुरोध। कृपया बाद में कोशिश करें।
+fc_err_offline	Steam से कनेक्शन नहीं है।
+fc_err_unknown	Steam ने उपयोगी उत्तर नहीं दिया।
+fc_loading	दोस्तों की सूची लोड हो रही है …
+fc_checked	पिछली बार देखा: %s
+fc_profile	Steam प्रोफ़ाइल खोलें
+fc_again	फिर से पढ़ें
 fleet_role_read	केवल देखना
 fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन

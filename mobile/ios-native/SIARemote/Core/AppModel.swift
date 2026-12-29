@@ -749,6 +749,22 @@ final class AppModel {
         return r
     }
 
+    /// The PC hands the comparison with friends to this phone (v3.2.1).
+    var friendsOn: Bool { ping?.canFriends == true && status?.me?.friends == true }
+
+    func friends(_ ask: FriendAsk, offset: Int, limit: Int, opened: Bool) async -> FriendPage? {
+        guard let pc = current, friendsOn, let p = try? await api(pc).friends(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `friends_load` (everybody, or only `with`) or `friends_stop`; the page itself shows what happens.
+    func tellFriends(_ name: String, with: String) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action(name, with.isEmpty ? [:] : ["with": with]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     func gameDetails(_ appid: Int) async -> GameDetails? {
         guard let pc = current, ping?.canDetails == true else { return nil }
         return try? await api(pc).game(appid)

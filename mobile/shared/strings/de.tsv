@@ -743,6 +743,46 @@ pcset_sure	Ändern
 pcset_many	Es gibt noch mehr. Ergänze ein Wort in der Suche.
 play_plan	Was wie lange laufen soll
 play_plan_sub	Welche Spiele, wie viele Stunden und in welcher Reihenfolge
+fc_title	Mit Freunden vergleichen
+fc_view_friends	Freunde
+fc_view_games	Spiel für Spiel
+fc_load	Neu einlesen
+fc_col_total	Gesamtstunden
+fc_col_recent	Letzte 2 Wochen
+fc_col_games	Spiele
+fc_col_shared	Gemeinsam
+fc_col_ahead	Verglichen mit dir
+fc_col_best	Meiste Stunden
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	verbirgt die Stunden
+fc_line_place	Du bist auf Platz %1$s von %2$s.
+fc_line_above	%1$s liegt %2$s vor dir.
+fc_line_below	%1$s liegt %2$s hinter dir.
+fc_line_two	Gemeinsame Spiele: %1$s. Mehr Stunden hast du in %2$s, %3$s in %4$s.
+fc_reading	Lese %1$s von %2$s …
+fc_done	Freunde mit Stunden: %1$s. Ohne: %2$s.
+fc_never	Noch nichts gelesen. „Neu einlesen“ startet es.
+fc_err_key	Dafür braucht es deinen Steam-Web-API-Schlüssel (Einstellungen → Konto).
+fc_err_closed	Steam gibt deine Freundesliste nicht heraus. Ist sie öffentlich und der Web-API-Schlüssel richtig?
+fc_why_private	%1$s zeigt Spiele und Stunden nicht allen. Ändern kann das nur %1$s selbst, in den Privatsphäre-Einstellungen von Steam.
+fc_why_no_hours	%s zeigt die Spiele, verbirgt aber die Stunden.
+fc_by_total	alle Stunden
+fc_by_recent	die letzten zwei Wochen
+fc_played	Nur Spiele, die beide gespielt haben
+fc_search	Nach Namen suchen
+fc_show_ahead	Du hast mehr
+fc_show_behind	Der andere hat mehr
+fc_phone_note	Der PC liest das bei Steam, und Steam zeigt es allen. Dieses Handy zeigt es nur an und speichert nichts davon.
+fc_state_new	noch nicht gelesen
+fc_state_error	nicht lesbar
+fc_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
+fc_err_offline	Keine Verbindung zu Steam.
+fc_err_unknown	Steam hat keine brauchbare Antwort gegeben.
+fc_loading	Lade die Freundesliste …
+fc_checked	Zuletzt nachgeschaut: %s
+fc_profile	Steam-Profil öffnen
+fc_again	Neu lesen
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin

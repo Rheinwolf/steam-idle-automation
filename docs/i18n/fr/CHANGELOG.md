@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Nouveau – Comparer aussi son temps de jeu avec ses amis sur le téléphone
+- **Android et iPhone :** la comparaison avec vos amis Steam s'ouvre maintenant depuis la page des statistiques de l'app : votre place, qui est juste au-dessus et juste en dessous, tout le monde dans l'ordre, et chaque jeu à côté de l'ami qui y a le plus joué. Toutes les heures ou les deux dernières semaines, avec une recherche.
+- **Un ami :** touchez un nom pour voir côte à côte chaque jeu que vous avez tous les deux, tous ou seulement ceux où l'un de vous est devant. « Relire » interroge de nouveau Steam, par le PC.
+- **Les noms restent entre vos mains :** ils ne vont qu'aux téléphones associés et uniquement par la ligne chiffrée, et le téléphone n'en enregistre rien. Le PC décide quels téléphones peuvent les voir : tous, ceux qui peuvent commander, seulement les téléphones admin ou aucun (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Nouveau – 100 % perdus : des jeux terminés qui ont reçu de nouveaux succès

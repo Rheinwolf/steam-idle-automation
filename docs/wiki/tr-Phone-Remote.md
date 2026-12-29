@@ -194,6 +194,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Kaydet düğmesi:** çalışan listeyi yeniden kuran ayarlar (oyun başına dakika, hedef, sıra, hariç tutulanlar ve daha fazlası) artık “Kaydet”e basana kadar bekler. Kaydetmek çalışan tüm oyunları durdurur ve yeni ayarlarla baştan başlar. Geçen süre sayılır.
 - **Android ve iPhone:** aynı ayarların orada da aynı düğmesi var. Birden çok değişiklik PC'ye birlikte gider.
 
+## Oyun süreni telefonda da arkadaşlarınla karşılaştır (3.2.1)
+
+- **Android ve iPhone:** Steam arkadaşlarınla karşılaştırma artık uygulamanın istatistik sayfasından açılıyor: sıran, hemen üstünde ve altında kim olduğu, sırayla herkes ve her oyunun yanında onu en çok oynayan arkadaşın. Tüm saatler ya da son iki hafta, arama ile.
+- **Tek arkadaş:** Bir ada dokun, ikinizde de olan her oyunu yan yana gör: hepsini ya da yalnızca birinizin önde olduklarını. “Yeniden oku”, PC üzerinden Steam'e yeniden sorar.
+- **Adlar senin elinde kalır:** Yalnızca eşleştirilmiş telefonlara ve yalnızca şifreli hat üzerinden gider, telefon hiçbirini kaydetmez. Hangi telefonların görebileceğini PC'de seçersin: hepsi, kontrol edebilenler, yalnızca yönetici telefonları ya da hiçbiri (`remote_friends`).
+
 ## Oynama süresi kendi sayfasında bloklardan kurulur (3.1.7)
 
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.

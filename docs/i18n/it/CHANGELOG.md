@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Novità – Confronta il tempo di gioco con gli amici anche sul telefono
+- **Android e iPhone:** il confronto con i tuoi amici di Steam si apre ora dalla pagina delle statistiche dell'app: il tuo posto, chi è appena sopra e appena sotto, tutti in ordine e ogni gioco accanto all'amico che ci ha giocato di più. Tutte le ore o le ultime due settimane, con la ricerca.
+- **Un amico:** tocca un nome per vedere fianco a fianco ogni gioco che avete entrambi, tutti o solo quelli in cui uno di voi è avanti. «Leggi di nuovo» chiede ancora a Steam, tramite il PC.
+- **I nomi restano in mano tua:** vanno solo ai telefoni associati e solo sulla linea cifrata, e il telefono non ne salva nulla. Sul PC scegli quali telefoni possono vederli: tutti, quelli che possono comandare, solo i telefoni admin o nessuno (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Novità – 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi

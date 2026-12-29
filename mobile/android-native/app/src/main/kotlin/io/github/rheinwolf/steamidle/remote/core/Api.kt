@@ -162,6 +162,8 @@ class Api(
     suspend fun details() = call("GET", "details")
     /** The year in review; [year] 0 = the one the PC looks back on. */
     suspend fun review(year: Int) = YearReview(call("GET", "review", if (year > 0) mapOf("year" to "$year") else emptyMap()))
+    /** The hours of the friends beside the own ones (PC v3.2.1+). */
+    suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = FriendPage(call("GET", "friends", ask.query(offset, limit, opened)))
     suspend fun game(appid: Int) = call("GET", "game", mapOf("appid" to "$appid"))
     suspend fun achievements(appid: Int) = call("GET", "achievements", mapOf("appid" to "$appid")).list("items")
     suspend fun games(list: GameList, filter: String, query: String, offset: Int = 0, limit: Int = 50): Pair<Int, List<Game>> {

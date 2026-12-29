@@ -344,7 +344,12 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
             item { OldPc(m) }
         }
-        if (m.has("review")) item { Rows { row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) } } }
+        if (m.has("review") || m.friendsOn) item {
+            Rows {
+                if (m.has("review")) row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) }
+                if (m.friendsOn) row(t("fc_title"), icon = R.drawable.ic_group) { open(Page.Friends) }
+            }
+        }
         if (s == null) return@LazyColumn source()
         val v = s.obj("value"); val cur = v.text("currency").ifEmpty { "EUR" }
         item {

@@ -743,6 +743,46 @@ pcset_sure	Modifier
 pcset_many	Il y en a d'autres. Ajoutez un mot à la recherche.
 play_plan	Quels jeux, combien de temps
 play_plan_sub	Quels jeux, combien d’heures et dans quel ordre
+fc_title	Comparer avec les amis
+fc_view_friends	Amis
+fc_view_games	Jeu par jeu
+fc_load	Relire
+fc_col_total	Heures totales
+fc_col_recent	2 dernières semaines
+fc_col_games	Jeux
+fc_col_shared	En commun
+fc_col_ahead	Par rapport à vous
+fc_col_best	Le plus d'heures
+fc_me	Vous
+fc_state_private	privé
+fc_state_no_hours	masque les heures
+fc_line_place	Vous êtes à la place %1$s sur %2$s.
+fc_line_above	%1$s a %2$s d'avance sur vous.
+fc_line_below	%1$s a %2$s de retard sur vous.
+fc_line_two	Jeux en commun : %1$s. Vous avez plus d'heures dans %2$s, %3$s dans %4$s.
+fc_reading	Lecture de %1$s sur %2$s …
+fc_done	Amis avec heures : %1$s. Sans : %2$s.
+fc_never	Rien n'a encore été lu. « Relire » lance la lecture.
+fc_err_key	Il faut pour cela votre clé Steam Web API (Paramètres → Compte).
+fc_err_closed	Steam ne donne pas votre liste d'amis. Est-elle publique et la clé Web API est-elle correcte ?
+fc_why_private	%1$s ne montre pas ses jeux et ses heures à tout le monde. Seul %1$s peut le changer, dans les paramètres de confidentialité de Steam.
+fc_why_no_hours	%s montre ses jeux mais masque les heures.
+fc_by_total	toutes les heures
+fc_by_recent	les deux dernières semaines
+fc_played	Seulement les jeux joués par les deux
+fc_search	Rechercher un nom
+fc_show_ahead	Vous en avez plus
+fc_show_behind	L'ami en a plus
+fc_phone_note	Le PC lit ces données chez Steam, qui les montre à tout le monde. Ce téléphone ne fait que les afficher et n'en enregistre rien.
+fc_state_new	pas encore lu
+fc_state_error	illisible
+fc_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
+fc_err_offline	Pas de connexion à Steam.
+fc_err_unknown	Steam n'a pas donné de réponse exploitable.
+fc_loading	Chargement de la liste d'amis …
+fc_checked	Dernière vérification : %s
+fc_profile	Ouvrir le profil Steam
+fc_again	Relire
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin

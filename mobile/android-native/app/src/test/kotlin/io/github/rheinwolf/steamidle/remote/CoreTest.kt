@@ -54,7 +54,10 @@ import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.FriendAsk
+import io.github.rheinwolf.steamidle.remote.core.FriendPage
 import io.github.rheinwolf.steamidle.remote.core.YearReview
+import io.github.rheinwolf.steamidle.remote.core.joined
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
@@ -563,6 +566,23 @@ class CoreTest {
             "history":{"keep":true,"total":2,"seconds":880,"longest":820,"outages":[{"start":2000,"end":2060,"seconds":60,"verdict":""},{"start":100,"end":920,"seconds":820,"verdict":"good"},{"start":1,"verdict":"new"}]}}"""))
         assertEquals(listOf(Address("192.168.1.5", "lan", "Ethernet")), b.addresses); assertNull(b.public); assertTrue(b.asks && b.keep)
         assertEquals(listOf("1 min", "13 min · alles angekommen", "0 s"), b.outages.map(::outageLine))
+    }
+
+    /** v3.2.1: what the page asks for, and what a PC may send. */
+    @Test fun friendsAndTheirHours() {
+        assertEquals(mapOf("offset" to "0", "limit" to "50", "open" to "1"), FriendAsk().query(0, 50, true))
+        assertEquals(
+            mapOf("view" to "together", "by" to "recent", "played" to "0", "with" to "7", "show" to "ahead", "q" to "a b", "offset" to "50", "limit" to "50"),
+            FriendAsk("together", "recent", false, "7", "ahead", " a b ").query(50, 50, false),
+        )
+        val p = FriendPage(JSONObject("""{"view":"friends","by":"total","reading":{"running":false,"error":"boom","at":5,"open":1,"closed":1},"total":2,"me":null,
+            "items":[{"id":"76561190000000001","name":"A","state":"ok","place":1,"minutes":90,"ahead":-30},{"id":"x/../y","name":"B","state":"odd"}]}"""))
+        assertEquals("unknown", p.reading.error); assertNull(p.me); assertNull(p.friend); assertEquals("error", p.people[1].state)
+        assertEquals(listOf("https://steamcommunity.com/profiles/76561190000000001", null), p.people.map { it.profile })
+        val none = FriendPage(JSONObject("{}")); assertTrue(none.people.isEmpty() && none.games.isEmpty() && !none.reading.running)
+        fun put(old: List<Int>, got: List<Int>, at: Int, total: Int = 99) = joined(old, got, at, total) { it }
+        assertEquals(listOf(1, 2, 3, 4), put(listOf(1, 2), listOf(3, 4), 2)); assertEquals(listOf(2, 1, 3), put(listOf(1, 2, 3), listOf(2, 1), 0))
+        assertEquals(listOf(1, 2, 3), put(listOf(1, 2), listOf(2, 3), 2)); assertEquals(listOf(5), put(listOf(1, 2, 3), listOf(5), 0, 1))
     }
 
     /** v2.7.7: the personnel file of the PC. */

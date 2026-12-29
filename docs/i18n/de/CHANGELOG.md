@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.2.1] – 2026-12-29
+
+### Neu – Spielzeit auch am Handy mit Freunden vergleichen
+- **Android und iPhone:** Der Vergleich mit deinen Steam-Freunden öffnet sich jetzt auf der Statistik-Seite der App: dein Platz, wer knapp über und unter dir liegt, alle der Reihe nach und jedes Spiel neben dem Freund, der es am meisten gespielt hat. Alle Stunden oder die letzten zwei Wochen, mit Suche.
+- **Ein Freund:** Tippe auf einen Namen und du siehst jedes gemeinsame Spiel nebeneinander, alle oder nur die, bei denen einer von euch vorn liegt. „Neu lesen“ fragt über den PC bei Steam nach.
+- **Die Namen bleiben in deiner Hand:** Sie gehen nur an gekoppelte Handys und nur über die verschlüsselte Leitung, und das Handy speichert nichts davon. Welche Handys sie sehen dürfen, stellst du am PC ein: alle, die mit „Steuern“, nur Admin-Handys oder keines (`remote_friends`).
+
 ## [3.2.0] – 2026-12-29
 
 ### Neu – Verlorene 100 %: fertige Spiele, die neue Achievements bekommen haben
