@@ -717,6 +717,24 @@
 | `pile_hour` | 9 | 積みゲーの山 – まとめは … 時以降 [0–23] (3.4.4) |
 | `pile_desktop` | オン | 積みゲーの山 – この PC に通知 (3.4.4) |
 | `pile_phone` | オン | 積みゲーの山 – スマホに通知 (3.4.4) |
+| `dl_on` | オン | Steam のダウンロード – Steam のダウンロードを見張る. Steam がこの PC に普段から書き込んでいる内容を読み、完了したものを一覧に残します。Steam にオンラインで問い合わせることはありません。 (3.4.6) |
+| `dl_yield` | オフ | Steam のダウンロード – 放置稼ぎがダウンロードに道を譲る. 放置稼ぎのせいで Steam がダウンロードを止めているときだけです。プレイ時間、実績、トレーディングカードは全部そろうまで一時停止し、その後は自動で再開します。Steam でゲーム中のダウンロードを許可していれば不要です。 (3.4.6) |
+| `dl_power` | `wait` | Steam のダウンロード – ダウンロードと PC のスリープ: `off` = 関係させない / `wait` = 全部そろうまで PC は起きたまま（おすすめ） / `alone` = … ダウンロードだけの場合も、その後に電源を切れる. 最後にどうするかは「PCのスリープ」で決めます。そこで何も選ばなければ PC は起きたままになるだけです。自分で一時停止したものや Steam が後で行う予定のものは数えません。 (3.4.6) |
+| `dl_tell` | `none` | Steam のダウンロード – 完了したら知らせる: `none` = 知らせない / `each` = ゲームごと / `all` = 全部そろったら 1 回 (3.4.6) |
+| `dl_held` | オフ | Steam のダウンロード – Steam がダウンロードを止めていたら知らせる (3.4.6) |
+| `dl_unit` | `bytes` | Steam のダウンロード – 速度の単位: `bytes` = MB/s / `bits` = Mbit/s (3.4.6) |
+| `dl_held_after` | 10 | Steam のダウンロード – 止められて … 分後に対応する [1–1440] (3.4.6) |
+| `dl_yield_max` | 120 | Steam のダウンロード – 道を譲るのは最長 … 分 [5–1440]. その後は放置稼ぎを再開し、別のダウンロードのときだけまた道を譲ります。譲っても何もダウンロードされなければ 15 分後に再開します。 (3.4.6) |
+| `dl_yield_from` | 0 | Steam のダウンロード – 道を譲るのは … 時から [0–23] (3.4.6) |
+| `dl_yield_to` | 0 | Steam のダウンロード – … … 時まで [0–23]. 同じ時刻を 2 回指定すると終日になります。 (3.4.6) |
+| `dl_every` | 15 | Steam のダウンロード – 未完了があるあいだ：… 秒ごとに確認 [5–600] (3.4.6) |
+| `dl_calm` | 60 | Steam のダウンロード – それ以外：… 秒ごとに確認 [10–3600] (3.4.6) |
+| `dl_min_mb` | 0 | Steam のダウンロード – … MB 以上だけ知らせる [0–1000000] (3.4.6) |
+| `dl_tools` | オフ | Steam のダウンロード – Steam 自身のツールも数える（Proton、再頒布可能パッケージ） (3.4.6) |
+| `dl_never` | `[]` | Steam のダウンロード – これらのゲームを無視する. AppID をカンマで区切ります。表示もお知らせもせず、放置稼ぎも道を譲りません。 (3.4.6) |
+| `dl_keep` | 365 | Steam のダウンロード – 一覧を … 日間残す（0 = ずっと） [0–3650] (3.4.6) |
+| `dl_desktop` | オン | Steam のダウンロード – この PC に通知 (3.4.6) |
+| `dl_phone` | オン | Steam のダウンロード – スマホに通知 (3.4.6) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
@@ -918,6 +936,7 @@
 | `remote_diary` (3.4.1) | `all` | プレイ日記を見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、どのゲームをいつどれだけ遊んだかと、ライブラリの実際の時間が届きます。スマホからは変更も削除もできません。 |
 | `remote_trophies` (3.4.3) | `all` | スマホでのトロフィー棚: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、最も珍しい実績の名前とゲーム、ポイント、合計が届きます。非表示のゲームは含まれません。 |
 | `remote_pile` (3.4.4) | `all` | 積みゲーの山を見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、ゲーム名と状態、自分のプレイ時間、クリア時間、最後に本当に遊んだ日が届きます。ゲームの状態を設定することもできます。 |
+| `remote_downloads` (3.4.6) | `all` | Steam のダウンロードを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、Steam がダウンロード中または完了したものの名前とサイズ、速度、放置稼ぎが道を譲っているかどうかが届きます。フォルダーは届きません。操作できるスマホなら、道を譲らせたり再開させたりできます。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -961,7 +980,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | Una bacheca con i tuoi achievement più rari | ✅ |
 | 3.4.4 | Smaltire la pila della vergogna | ✅ |
 | 3.4.5 | «Bacheca dei trofei» si riempie senza la modalità obiettivi, e «Pila della vergogna» conosce il tuo vero ritmo | ✅ |
+| 3.4.6 | I download di Steam a colpo d'occhio | ✅ |
 
 ## Comunità
 

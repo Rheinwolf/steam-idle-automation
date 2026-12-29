@@ -1557,6 +1557,35 @@ pl_state_dropped	Vazgeçilmiş
 pl_state_endless	Sonu yok
 pl_state_auto	Otomatik belirle
 pl_phone	Bilgisayarın hangi oyunlara hiç dokunmadığını ya da bitirmediğini ve ne kadar süreceklerini gönderir. Bu telefon hiçbirini saklamaz.
+dn_title	Steam indirmeleri
+dn_look	Şimdi bak
+dn_failed	Steam'in indirme dosyaları okunamadı.
+dn_none	Her şey güncel, Steam'in indirecek bir şeyi yok.
+dn_open	Bekleyen: %1$s
+dn_of	%1$s / %2$s
+dn_left	kalan %1$s
+dn_off	İndirmeleri kimse takip etmiyor; ayarlarda kapalı.
+dn_wait	Steam'in indirmelerine yol veriyor
+dn_way_on	Idle yol veriyor.
+dn_way_until	En geç %1$s saatine kadar.
+dn_way_now	Şimdi yol ver
+dn_way_stop	Idle'a devam et
+dn_held_now	Bir şey çalıştığı için Steam bekliyor.
+dn_rule_yes	Steam, bir oyun çalışırken indirebilir.
+dn_rule_no	Steam, bir oyun çalışırken indirmez. Steam'de Ayarlar, İndirmeler altında izin verebilirsin.
+dn_rule_hours	Güncellemeler yalnızca %1$s ile %2$s arasında.
+dn_rule_limit	Steam'de %1$s ile sınırlı.
+dn_done_sum	Biten: %1$s · toplam %2$s · en büyüğü: %3$s (%4$s)
+dn_done_none	Bu liste başladığından beri henüz bir şey bitmedi.
+dn_state_running	İndiriliyor
+dn_state_unpacking	Kuruluyor
+dn_state_held	Bekletiliyor: bir şey çalışıyor
+dn_state_waiting	Bekliyor
+dn_state_paused	Steam'de duraklatıldı
+dn_planned	Steam'in planı: %1$s
+dn_install	Yeni
+dn_update	Güncelleme
+dn_phone	Bilgisayarın, Steam'in indirdiği ve indirmiş olduğu şeylerin adlarını ve boyutlarını gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.6] – 2026-12-30
+
+### Yeni – Steam'in indirmeleri bir bakışta
+- **Ne iniyor, ne bekliyor ve neden:** “Steam indirmeleri”, güncel olmayan her oyunu ilerlemesi, hızı ve kalan süresiyle gösterir ve bitenlerin listesini tutar.
+- **Idle artık güncellemelerini engellemez:** Steam'de izin vermedikçe bir oyun çalışırken indirme yapmaz ve Steam için idle'daki oyun çalışan bir oyundur. “Idle, indirmelere yol versin” ile oyun süresi, başarımlar ve kartlar her şey inene kadar durur, sonra kendiliğinden devam eder. Sen açana kadar kapalıdır; “Şimdi yol ver” düğmesi bunu bir kez yapar.
+- **PC bunun için uyanık kalır:** Steam bitirmeden uyumaz. Sonrasında ne olacağına “Bilgisayar uykusu” altında sen karar verirsin; istersen tek başına indirmeler de onu kapatabilir.
+- **Yalnızca istersen mesaj:** biten her oyun için ya da her şey indiğinde bir kez, bir de Steam bir indirmeyi beklettiğinde.
+- **Android ve iPhone'da da:** kütüphanedeki “Steam indirmeleri” sayfası aynısını gösterir. Kontrol yetkisi olan bir telefon idle'ın yol vermesini ya da devam etmesini sağlayabilir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Steam indirmeleri” düğmesiyle açılır. Steam'in dosyaları yalnızca okunur, ayarları asla değiştirilmez ve bunun için internette Steam'e hiçbir şey sorulmaz. Ne kadar yakından izlediği, Steam'in bu dosyaları ne sıklıkla yazdığına bağlıdır.
+
 ## [3.4.4] – 2026-12-30
 
 ### Yeni – Utanç yığınını eritmek

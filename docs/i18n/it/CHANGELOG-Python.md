@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.6] – 2026-12-30
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
+
 ## [3.4.5] – 2026-12-30
 
 ### Corretto – «Bacheca dei trofei» si riempie senza la modalità obiettivi, e «Pila della vergogna» conosce il tuo vero ritmo

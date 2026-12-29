@@ -1557,6 +1557,35 @@ pl_state_dropped	Aufgegeben
 pl_state_endless	Endet nie
 pl_state_auto	Automatisch bestimmen
 pl_phone	Dein PC schickt, welche Spiele du nie angefasst oder nie beendet hast und wie lange sie dauern würden. Dieses Handy speichert nichts davon.
+dn_title	Steam-Downloads
+dn_look	Jetzt nachsehen
+dn_failed	Steams Download-Dateien ließen sich nicht lesen.
+dn_none	Alles aktuell, Steam hat nichts zu laden.
+dn_open	Offen: %1$s
+dn_of	%1$s von %2$s
+dn_left	noch %1$s
+dn_off	Niemand behält die Downloads im Blick; das ist in den Einstellungen ausgeschaltet.
+dn_wait	Macht Platz für Steams Downloads
+dn_way_on	Das Idlen macht Platz.
+dn_way_until	Spätestens bis %1$s Uhr.
+dn_way_now	Jetzt Platz machen
+dn_way_stop	Weiter idlen
+dn_held_now	Steam wartet, weil etwas läuft.
+dn_rule_yes	Steam darf laden, während ein Spiel läuft.
+dn_rule_no	Steam lädt nicht, während ein Spiel läuft. Erlauben kannst du es in Steam unter Einstellungen, Downloads.
+dn_rule_hours	Updates nur zwischen %1$s und %2$s Uhr.
+dn_rule_limit	In Steam auf %1$s begrenzt.
+dn_done_sum	Fertig: %1$s · %2$s insgesamt · am größten: %3$s (%4$s)
+dn_done_none	Seit Beginn dieser Liste ist noch nichts fertig geworden.
+dn_state_running	Lädt
+dn_state_unpacking	Wird installiert
+dn_state_held	Zurückgehalten: Es läuft etwas
+dn_state_waiting	Wartet
+dn_state_paused	In Steam angehalten
+dn_planned	Von Steam geplant für %1$s
+dn_install	Neu
+dn_update	Update
+dn_phone	Dein PC schickt die Namen und Größen von dem, was Steam lädt und geladen hat. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

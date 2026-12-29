@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | Una vitrina con tus logros más raros | ✅ |
 | 3.4.4 | Acabar con la pila de la vergüenza | ✅ |
 | 3.4.5 | «Vitrina de trofeos» se llena sin el modo de logros, y «Pila de la vergüenza» conoce tu ritmo real | ✅ |
+| 3.4.6 | Las descargas de Steam de un vistazo | ✅ |
 
 ## Comunidad
 

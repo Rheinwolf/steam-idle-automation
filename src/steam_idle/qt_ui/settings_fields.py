@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -290,6 +290,18 @@ def _trophy_tells(s: Settings) -> bool:
 
 def _pile_tells(s: Settings) -> bool:
     return s.pile_on and (s.pile_cheer or s.pile_report != play_diary.NONE)
+
+
+def _dl_tells(s: Settings) -> bool:
+    return s.dl_on and (s.dl_held or s.dl_tell != downloads.NONE)
+
+
+def _dl_waits(s: Settings) -> bool:
+    return s.dl_on and (s.dl_held or s.dl_yield)
+
+
+def _dl_yields(s: Settings) -> bool:
+    return s.dl_on and s.dl_yield
 
 
 def _after(s: Settings) -> bool:
@@ -1001,6 +1013,32 @@ GROUPS: tuple[Group, ...] = (
             switch("pile_phone", "ev_phone", needs=_pile_tells),
         ), advanced=True),
     )),
+    # v3.4.6
+    Group("downloads", "dl_title", "DOWNLOAD", (
+        Section(items=(
+            switch("dl_on", hint="dl_on_hint"),
+            switch("dl_yield", hint="dl_yield_hint", needs=on("dl_on")),
+            choice("dl_power", _pairs("dl_power_", downloads.POWERS), hint="dl_power_hint", needs=on("dl_on")),
+            choice("dl_tell", _pairs("dl_tell_", downloads.TELLS), needs=on("dl_on")),
+            switch("dl_held", needs=on("dl_on")),
+            choice("dl_unit", _pairs("dl_unit_", downloads.UNITS)),
+            Part("downloads", ("dl_show", "dl_look", "dl_steam")),
+        ), hint="dl_hint"),
+        Section(items=(
+            number("dl_held_after", *downloads.LIMITS["dl_held_after"][1:], 5, needs=_dl_waits),
+            number("dl_yield_max", *downloads.LIMITS["dl_yield_max"][1:], 15, hint="dl_yield_max_hint", needs=on("dl_on")),
+            number("dl_yield_from", *downloads.LIMITS["dl_yield_from"][1:], needs=_dl_yields),
+            number("dl_yield_to", *downloads.LIMITS["dl_yield_to"][1:], hint="dl_yield_to_hint", needs=_dl_yields),
+            number("dl_every", *downloads.LIMITS["dl_every"][1:], 5, needs=on("dl_on")),
+            number("dl_calm", *downloads.LIMITS["dl_calm"][1:], 10, needs=on("dl_on")),
+            number("dl_min_mb", *downloads.LIMITS["dl_min_mb"][1:], 100, needs=lambda s: s.dl_on and s.dl_tell != downloads.NONE),
+            switch("dl_tools"),
+            Field("dl_never", IDS, hint="dl_never_hint", clean=play_detect.parse_ignore_list),
+            number("dl_keep", *downloads.LIMITS["dl_keep"][1:], 30),
+            switch("dl_desktop", "ev_desktop", needs=_dl_tells),
+            switch("dl_phone", "ev_phone", needs=_dl_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1613,6 +1651,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_diary", _pairs("ph_friends_", phones.FRIENDS), "ph_diary", "ph_diary_hint"),
             choice("remote_trophies", _pairs("ph_friends_", phones.FRIENDS), "ph_trophies", "ph_trophies_hint"),
             choice("remote_pile", _pairs("ph_friends_", phones.FRIENDS), "ph_pile", "ph_pile_hint"),
+            choice("remote_downloads", _pairs("ph_friends_", phones.FRIENDS), "ph_downloads", "ph_downloads_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2101,7 +2140,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

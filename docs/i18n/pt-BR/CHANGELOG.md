@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Novo – Os downloads do Steam num relance
+- **O que está baixando, o que espera e por quê:** “Downloads do Steam” mostra cada jogo que não está em dia com o andamento, a velocidade e o tempo que falta, e mantém uma lista do que terminou.
+- **O idle não trava mais suas atualizações:** se você não permitir no Steam, ele não baixa enquanto um jogo está rodando, e para o Steam um jogo em idle está rodando. Com “O idle dá lugar aos downloads”, tempo de jogo, conquistas e cartas pausam até tudo estar baixado e depois continuam sozinhos. Fica desligado até você ligar; o botão “Dar lugar agora” faz isso uma vez.
+- **O PC fica acordado para isso:** ele não dorme antes de o Steam terminar. O que acontece depois você decide em “Suspensão do PC”; se quiser, só os downloads também podem desligá-lo.
+- **Mensagens só se você quiser:** para cada jogo terminado ou uma vez quando tudo estiver lá, e quando o Steam segura um download.
+- **No Android e no iPhone também:** a página “Downloads do Steam” na biblioteca mostra o mesmo. Um celular que pode controlar pode fazer o idle dar lugar ou continuar. O celular não guarda nada disso.
+- Você abre com o botão “Downloads do Steam” na página “Estatísticas”. Os arquivos do Steam são só lidos, as configurações dele nunca são alteradas, e nada é perguntado ao Steam pela internet. O quão de perto ele acompanha depende de quantas vezes o Steam grava esses arquivos.
+
 ## [3.4.4] – 2026-12-30
 
 ### Novo – Dar conta da pilha da vergonha

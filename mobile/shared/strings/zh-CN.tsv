@@ -1557,6 +1557,35 @@ pl_state_dropped	已放弃
 pl_state_endless	没有结局
 pl_state_auto	自动判断
 pl_phone	电脑会发来你从没碰过或没通关的游戏，以及它们需要多久。这部手机不会保存。
+dn_title	Steam 下载
+dn_look	立即查看
+dn_failed	无法读取 Steam 的下载文件。
+dn_none	一切都是最新的，Steam 没有要下载的内容。
+dn_open	未完成：%1$s
+dn_of	%1$s / %2$s
+dn_left	还需 %1$s
+dn_off	没有关注下载；已在设置中关闭。
+dn_wait	正在为 Steam 的下载让路
+dn_way_on	挂机正在让路。
+dn_way_until	最迟到 %1$s。
+dn_way_now	立即让路
+dn_way_stop	继续挂机
+dn_held_now	有内容在运行，Steam 正在等待。
+dn_rule_yes	有游戏运行时 Steam 也可以下载。
+dn_rule_no	有游戏运行时 Steam 不会下载。可在 Steam 的“设置”中的“下载”里允许。
+dn_rule_hours	仅在 %1$s 到 %2$s 之间更新。
+dn_rule_limit	在 Steam 中限速 %1$s。
+dn_done_sum	已完成：%1$s · 共 %2$s · 最大：%3$s（%4$s）
+dn_done_none	自此列表开始以来，还没有完成的内容。
+dn_state_running	下载中
+dn_state_unpacking	正在安装
+dn_state_held	被搁置：有内容在运行
+dn_state_waiting	等待中
+dn_state_paused	已在 Steam 中暂停
+dn_planned	Steam 计划于 %1$s
+dn_install	新安装
+dn_update	更新
+dn_phone	电脑会发来 Steam 正在下载和已经下载的内容的名称与大小。这部手机不会保存。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

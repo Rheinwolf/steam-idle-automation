@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Nieuw – De downloads van Steam in één oogopslag
+- **Wat er downloadt, wat wacht en waarom:** ‘Steam-downloads’ toont elke game die niet bij is met de voortgang, de snelheid en de resterende tijd, en houdt een lijst bij van wat klaar is.
+- **Idlen houdt je updates niet meer tegen:** tenzij je het in Steam toestaat, downloadt het niet terwijl er een game draait, en voor Steam draait een geïdlede game. Met ‘Idlen maakt plaats voor downloads’ pauzeren speeltijd, achievements en kaarten tot alles is gedownload en gaan ze daarna vanzelf verder. Het staat uit tot je het aanzet; de knop ‘Nu plaatsmaken’ doet het één keer.
+- **De pc blijft ervoor wakker:** hij gaat niet slapen voordat Steam klaar is. Wat er daarna gebeurt, bepaal je onder ‘Slaapstand pc’; als je wilt, kunnen ook alleen downloads hem uitzetten.
+- **Meldingen alleen als je wilt:** voor elke game die klaar is of één keer als alles er is, en als Steam een download tegenhoudt.
+- **Ook op Android en iPhone:** de pagina ‘Steam-downloads’ in de bibliotheek toont hetzelfde. Een telefoon die mag bedienen kan het idlen plaats laten maken of verder laten gaan. De telefoon slaat er niets van op.
+- Je opent het met de knop ‘Steam-downloads’ op de pagina ‘Statistieken’. De bestanden van Steam worden alleen gelezen, de instellingen nooit veranderd, en online wordt Steam er niets voor gevraagd. Hoe goed het bijblijft, hangt af van hoe vaak Steam die bestanden schrijft.
+
 ## [3.4.4] – 2026-12-30
 
 ### Nieuw – De stapel der schaamte wegwerken

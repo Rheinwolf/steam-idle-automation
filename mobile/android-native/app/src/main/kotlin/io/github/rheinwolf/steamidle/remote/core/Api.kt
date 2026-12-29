@@ -184,6 +184,8 @@ class Api(
     suspend fun trophies(ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = TrophyPage(call("GET", "trophies", ask.query(offset, limit, opened)))
     /** What still waits to be played (PC v3.4.4+). */
     suspend fun pile(ask: PileAsk, offset: Int = 0, limit: Int = 50) = PilePage(call("GET", "pile", ask.query(offset, limit)))
+    /** What Steam loads and has loaded (PC v3.4.6+). */
+    suspend fun downloads(words: String = "", offset: Int = 0, limit: Int = 50) = LoadPage(call("GET", "downloads", SaveAsk(words = words).query(offset, limit) - "show"))
     /** The Steam level (PC v3.3.5+). [goal] 0 = as the PC wants it, [opened]: the page has just been opened. */
     suspend fun level(goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LevelPage(call("GET", "level", buildMap {
         if (goal > 0) put("goal", "$goal")

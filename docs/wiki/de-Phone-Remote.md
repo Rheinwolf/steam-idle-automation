@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Steams Downloads im Blick (3.4.6)
+
+- **Auch auf Android und iPhone:** Die Seite „Steam-Downloads“ in der Bibliothek zeigt dasselbe. Ein Handy, das steuern darf, kann das Idlen Platz machen oder weiterlaufen lassen. Das Handy speichert nichts davon.
+- Das Handy bekommt Namen und Größe von allem, was Steam lädt und geladen hat, das Tempo und ob das Idlen Platz macht. Keine Ordner. Ein Handy mit Steuerrecht kann das Idlen Platz machen oder weitergehen lassen.
+
 ## Den Stapel der Schande abarbeiten (3.4.4)
 
 - **Auch auf Android und iPhone:** Die Seite „Stapel der Schande“ in der Bibliothek zeigt dieselben Listen. Ein Handy, das steuern darf, kann auch den Zustand eines Spiels setzen. Das Handy speichert nichts davon.

@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | Gablota z najrzadszymi osiągnięciami | ✅ |
 | 3.4.4 | Rozprawić się z kupką wstydu | ✅ |
 | 3.4.5 | „Gablota z trofeami” wypełnia się bez trybu osiągnięć, a „Kupka wstydu” zna twoje prawdziwe tempo | ✅ |
+| 3.4.6 | Pobieranie w Steam na oku | ✅ |
 
 ## Społeczność
 

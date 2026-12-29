@@ -561,6 +561,8 @@ class OverviewPage(QWidget):
             return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
+        if snap.loads and state.on:
+            return t("dl_wait")
         if snap.cards_held and state.on:
             return t("cards_paused")
         if snap.used >= STEAM_PARALLEL_LIMIT:

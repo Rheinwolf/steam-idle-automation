@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Nuevo – Las descargas de Steam de un vistazo
+- **Qué se descarga, qué espera y por qué:** «Descargas de Steam» muestra cada juego que no está al día con su avance, la velocidad y el tiempo restante, y guarda una lista de lo que ha terminado.
+- **El idle ya no bloquea tus actualizaciones:** si no lo permites en Steam, no descarga mientras hay un juego en marcha, y para Steam un juego en idle está en marcha. Con «El idle se aparta para las descargas», el tiempo de juego, los logros y los cromos se pausan hasta que todo está descargado y luego siguen solos. Está desactivado hasta que lo actives; el botón «Apartarse ahora» lo hace una vez.
+- **El PC sigue despierto para ello:** no se duerme antes de que Steam acabe. Lo que pasa después lo decides en «Reposo del PC»; si quieres, las descargas por sí solas también pueden apagarlo.
+- **Mensajes solo si quieres:** por cada juego terminado o una vez cuando está todo, y cuando Steam retiene una descarga.
+- **También en Android y iPhone:** la página «Descargas de Steam» de la biblioteca muestra lo mismo. Un móvil que puede controlar puede hacer que el idle se aparte o siga. El móvil no guarda nada de eso.
+- Se abre con el botón «Descargas de Steam» de la página «Estadísticas». Los archivos de Steam solo se leen, sus ajustes no se cambian nunca y no se pregunta nada a Steam por internet. Lo de cerca que lo siga depende de cada cuánto escribe Steam esos archivos.
+
 ## [3.4.4] – 2026-12-30
 
 ### Nuevo – Acabar con la pila de la vergüenza

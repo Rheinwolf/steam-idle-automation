@@ -1557,6 +1557,35 @@ pl_state_dropped	Abandonado
 pl_state_endless	Sin final
 pl_state_auto	Decidir automáticamente
 pl_phone	Tu PC envía qué juegos nunca has tocado o acabado y cuánto durarían. Este móvil no guarda nada.
+dn_title	Descargas de Steam
+dn_look	Mirar ahora
+dn_failed	No se pudieron leer los archivos de descarga de Steam.
+dn_none	Todo está al día, Steam no tiene nada que descargar.
+dn_open	Pendientes: %1$s
+dn_of	%1$s de %2$s
+dn_left	faltan %1$s
+dn_off	Nadie vigila las descargas; está desactivado en los ajustes.
+dn_wait	Se aparta para las descargas de Steam
+dn_way_on	El idle se aparta.
+dn_way_until	Hasta las %1$s como muy tarde.
+dn_way_now	Apartarse ahora
+dn_way_stop	Seguir con el idle
+dn_held_now	Steam espera porque hay algo en marcha.
+dn_rule_yes	Steam puede descargar mientras hay un juego en marcha.
+dn_rule_no	Steam no descarga mientras hay un juego en marcha. Puedes permitirlo en Steam, en Parámetros, Descargas.
+dn_rule_hours	Actualizaciones solo entre las %1$s y las %2$s.
+dn_rule_limit	Limitado a %1$s en Steam.
+dn_done_sum	Terminadas: %1$s · %2$s en total · la mayor: %3$s (%4$s)
+dn_done_none	Aún no ha terminado nada desde que empezó esta lista.
+dn_state_running	Descargando
+dn_state_unpacking	Instalando
+dn_state_held	Retenida: hay algo en marcha
+dn_state_waiting	En espera
+dn_state_paused	En pausa en Steam
+dn_planned	Programada por Steam para %1$s
+dn_install	Nuevo
+dn_update	Actualización
+dn_phone	Tu PC envía los nombres y tamaños de lo que Steam descarga y ha descargado. Este móvil no guarda nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

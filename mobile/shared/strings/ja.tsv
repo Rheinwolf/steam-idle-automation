@@ -1557,6 +1557,35 @@ pl_state_dropped	あきらめた
 pl_state_endless	終わりなし
 pl_state_auto	自動で判定
 pl_phone	PC から届くのは、触っていないゲームやクリアしていないゲームと、その所要時間です。このスマホには保存されません。
+dn_title	Steam のダウンロード
+dn_look	今すぐ確認
+dn_failed	Steam のダウンロードファイルを読めませんでした。
+dn_none	すべて最新です。Steam がダウンロードするものはありません。
+dn_open	未完了：%1$s
+dn_of	%1$s / %2$s
+dn_left	残り %1$s
+dn_off	ダウンロードは見張られていません。設定でオフになっています。
+dn_wait	Steam のダウンロードに道を譲っています
+dn_way_on	放置稼ぎが道を譲っています。
+dn_way_until	遅くとも %1$s まで。
+dn_way_now	今すぐ道を譲る
+dn_way_stop	放置稼ぎを再開
+dn_held_now	何かが実行中のため Steam が待っています。
+dn_rule_yes	ゲームの実行中も Steam はダウンロードできます。
+dn_rule_no	ゲームの実行中、Steam はダウンロードしません。Steam の「設定」の「ダウンロード」で許可できます。
+dn_rule_hours	アップデートは %1$s から %2$s の間だけです。
+dn_rule_limit	Steam で %1$s に制限されています。
+dn_done_sum	完了：%1$s · 合計 %2$s · 最大：%3$s（%4$s）
+dn_done_none	この一覧の開始以降、完了したものはまだありません。
+dn_state_running	ダウンロード中
+dn_state_unpacking	インストール中
+dn_state_held	保留中：何かが実行中
+dn_state_waiting	待機中
+dn_state_paused	Steam で一時停止中
+dn_planned	Steam の予定：%1$s
+dn_install	新規
+dn_update	アップデート
+dn_phone	PC から届くのは、Steam がダウンロード中のものとダウンロード済みのものの名前とサイズです。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

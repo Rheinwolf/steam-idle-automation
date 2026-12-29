@@ -1557,6 +1557,35 @@ pl_state_dropped	Abandonado
 pl_state_endless	Sem fim
 pl_state_auto	Decidir automaticamente
 pl_phone	Seu PC envia quais jogos você nunca tocou ou terminou e quanto tempo levariam. Este celular não guarda nada disso.
+dn_title	Downloads do Steam
+dn_look	Olhar agora
+dn_failed	Não foi possível ler os arquivos de download do Steam.
+dn_none	Tudo em dia, o Steam não tem nada para baixar.
+dn_open	Pendentes: %1$s
+dn_of	%1$s de %2$s
+dn_left	faltam %1$s
+dn_off	Ninguém está de olho nos downloads; isso está desligado nas configurações.
+dn_wait	Dá lugar aos downloads do Steam
+dn_way_on	O idle dá lugar.
+dn_way_until	No máximo até as %1$s.
+dn_way_now	Dar lugar agora
+dn_way_stop	Continuar o idle
+dn_held_now	O Steam espera porque há algo rodando.
+dn_rule_yes	O Steam pode baixar enquanto um jogo roda.
+dn_rule_no	O Steam não baixa enquanto um jogo roda. Você pode permitir no Steam em Configurações, Downloads.
+dn_rule_hours	Atualizações só entre %1$s e %2$s.
+dn_rule_limit	Limitado a %1$s no Steam.
+dn_done_sum	Concluídos: %1$s · %2$s no total · o maior: %3$s (%4$s)
+dn_done_none	Nada terminou ainda desde o início desta lista.
+dn_state_running	Baixando
+dn_state_unpacking	Instalando
+dn_state_held	Segurado: há algo rodando
+dn_state_waiting	Esperando
+dn_state_paused	Pausado no Steam
+dn_planned	Planejado pelo Steam para %1$s
+dn_install	Novo
+dn_update	Atualização
+dn_phone	Seu PC envia os nomes e tamanhos do que a Steam baixa e já baixou. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

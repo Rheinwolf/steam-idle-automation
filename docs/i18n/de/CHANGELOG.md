@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Neu – Steams Downloads im Blick
+- **Was lädt, was wartet und warum:** „Steam-Downloads“ zeigt jedes Spiel, das nicht aktuell ist, mit Fortschritt, Tempo und Restzeit, und führt eine Liste von dem, was fertig wurde.
+- **Idlen blockiert deine Updates nicht mehr:** Solange du es in Steam nicht erlaubst, lädt es nicht, während ein Spiel läuft, und für Steam läuft ein geidletes Spiel. Mit „Idlen macht Platz für Downloads“ pausieren Spielzeit, Achievements und Sammelkarten, bis alles geladen ist, und machen dann von selbst weiter. Das ist aus, bis du es einschaltest; der Knopf „Jetzt Platz machen“ macht es einmal.
+- **Der PC bleibt dafür wach:** Er schläft nicht ein, bevor Steam fertig ist. Was danach passiert, bestimmst du unter „PC-Schlaf“; auf Wunsch können auch Downloads allein ihn ausschalten.
+- **Meldungen nur, wenn du magst:** für jedes fertige Spiel oder einmal, wenn alles da ist, und wenn Steam einen Download zurückhält.
+- **Auch auf Android und iPhone:** Die Seite „Steam-Downloads“ in der Bibliothek zeigt dasselbe. Ein Handy, das steuern darf, kann das Idlen Platz machen oder weiterlaufen lassen. Das Handy speichert nichts davon.
+- Du öffnest es mit dem Knopf „Steam-Downloads“ auf der Seite „Statistik“. Steams Dateien werden nur gelesen, seine Einstellungen nie geändert, und online wird Steam dafür nichts gefragt. Wie genau es mitkommt, hängt davon ab, wie oft Steam diese Dateien schreibt.
+
 ## [3.4.4] – 2026-12-30
 
 ### Neu – Den Stapel der Schande abarbeiten

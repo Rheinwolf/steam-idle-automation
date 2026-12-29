@@ -482,6 +482,8 @@ enum Route: Hashable {
     case trophies
     /// What still waits to be played (v3.4.4).
     case pile
+    /// What Steam loads and has loaded (v3.4.6).
+    case downloads
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -523,6 +525,7 @@ enum Route: Hashable {
         case "diary": self = .diary
         case "trophies": self = .trophies
         case "pile": self = .pile
+        case "downloads": self = .downloads
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

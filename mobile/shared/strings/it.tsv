@@ -1557,6 +1557,35 @@ pl_state_dropped	Abbandonato
 pl_state_endless	Senza fine
 pl_state_auto	Decidi automaticamente
 pl_phone	Il tuo PC invia quali giochi non hai mai toccato o finito e quanto durerebbero. Questo telefono non salva nulla.
+dn_title	Download di Steam
+dn_look	Guarda ora
+dn_failed	Impossibile leggere i file di download di Steam.
+dn_none	Tutto aggiornato, Steam non ha nulla da scaricare.
+dn_open	In sospeso: %1$s
+dn_of	%1$s di %2$s
+dn_left	ancora %1$s
+dn_off	Nessuno tiene d'occhio i download: è disattivato nelle impostazioni.
+dn_wait	Si fa da parte per i download di Steam
+dn_way_on	L'idle si fa da parte.
+dn_way_until	Al più tardi fino alle %1$s.
+dn_way_now	Fatti da parte ora
+dn_way_stop	Riprendi l'idle
+dn_held_now	Steam aspetta perché c'è qualcosa in esecuzione.
+dn_rule_yes	Steam può scaricare mentre un gioco è in esecuzione.
+dn_rule_no	Steam non scarica mentre un gioco è in esecuzione. Puoi permetterlo in Steam sotto Impostazioni, Download.
+dn_rule_hours	Aggiornamenti solo tra le %1$s e le %2$s.
+dn_rule_limit	Limitato a %1$s in Steam.
+dn_done_sum	Finiti: %1$s · %2$s in tutto · il più grande: %3$s (%4$s)
+dn_done_none	Dall'inizio di questo elenco non è ancora finito nulla.
+dn_state_running	In download
+dn_state_unpacking	In installazione
+dn_state_held	Trattenuto: qualcosa è in esecuzione
+dn_state_waiting	In attesa
+dn_state_paused	In pausa in Steam
+dn_planned	Pianificato da Steam per %1$s
+dn_install	Nuovo
+dn_update	Aggiornamento
+dn_phone	Il tuo PC invia nomi e dimensioni di ciò che Steam scarica e ha scaricato. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

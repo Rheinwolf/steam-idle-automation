@@ -7,6 +7,8 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.LoadItem
+import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
@@ -135,6 +137,7 @@ class PcTest {
         refuses<Refused> { a.diary(DiaryAsk()) }; assertFalse(a.status().me?.diary == true)
         refuses<Refused> { a.trophies(TrophyAsk()) }; assertFalse(a.status().me?.trophies == true)
         refuses<Refused> { a.pile(PileAsk()) }; assertFalse(a.status().me?.pile == true)
+        refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -228,6 +231,17 @@ class PcTest {
         val game = rest(TrophyAsk(TrophyAsk.GAMES)).items[0]; assertTrue(rest(TrophyAsk(game = game.appid)).items.all { it.appid == game.appid })
         assertTrue(rest(TrophyAsk(own = true)).leftOut > 0); assertFalse(rest(TrophyAsk()).own)
         a.action("trophy_look"); a.action("trophy_stop"); assertEquals(all.unlocked, rest(TrophyAsk()).unlocked)
+        a.manage("leave")
+    }
+
+    /** v3.4.6: Steam's downloads, read by the program of the PC from made-up files of Steam. */
+    @Test fun theDownloads() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("downloads") && a.status().me?.downloads == true)
+        suspend fun until(ok: (LoadPage) -> Boolean): LoadPage { var p = a.downloads(); repeat(50) { if (!ok(p)) { delay(200); p = a.downloads() } }; assertTrue(ok(p)); return p }
+        val p = until { it.loaded && it.open.isNotEmpty() }; assertEquals(LoadItem.HELD, p.open[0].state); assertTrue(p.open.any { it.state == LoadItem.PAUSED }); assertEquals(p.open.size, p.games); assertTrue(p.waits && !p.way && p.allGames > 3 && p.bigSize > 0 && p.limit > 0)
+        a.action("down_way", mapOf("on" to true)); assertTrue(until { it.way }.until > 0); a.action("down_way", mapOf("on" to false)); assertFalse(until { !it.way }.way); a.action("down_look")
+        refuses<Refused> { a.action("down_way", mapOf("on" to "yes")) }; refuses<Refused> { a.action("down_burn") }; assertEquals(1, a.downloads(p.items[0].name).total); assertEquals(p.items[1], a.downloads("", 1, 1).items.single())
         a.manage("leave")
     }
 

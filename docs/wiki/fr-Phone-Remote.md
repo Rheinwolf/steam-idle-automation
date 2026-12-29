@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Les téléchargements de Steam en un coup d'œil (3.4.6)
+
+- **Aussi sur Android et iPhone :** la page « Téléchargements Steam » dans la bibliothèque montre la même chose. Un téléphone autorisé à piloter peut faire céder la place à l'idle ou le faire reprendre. Le téléphone n'en garde rien.
+- Le téléphone reçoit le nom et la taille de ce que Steam télécharge et a téléchargé, la vitesse, et si l'idle cède la place. Aucun dossier. Un téléphone autorisé à commander peut faire céder la place à l'idle ou le relancer.
+
 ## Venir à bout de la pile de la honte (3.4.4)
 
 - **Aussi sur Android et iPhone :** la page « Pile de la honte » dans la bibliothèque montre les mêmes listes. Un téléphone autorisé à piloter peut aussi fixer l'état d'un jeu. Le téléphone n'en garde rien.

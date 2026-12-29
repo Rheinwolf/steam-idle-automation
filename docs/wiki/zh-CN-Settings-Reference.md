@@ -717,6 +717,24 @@
 | `pile_hour` | 9 | 吃灰游戏堆 – 总结不早于 … 点 [0–23] (3.4.4) |
 | `pile_desktop` | 开 | 吃灰游戏堆 – 在这台电脑上显示消息 (3.4.4) |
 | `pile_phone` | 开 | 吃灰游戏堆 – 在手机上显示消息 (3.4.4) |
+| `dl_on` | 开 | Steam 下载 – 关注 Steam 的下载. 读取 Steam 本来就写在这台电脑上的内容，并保存一份已完成的列表。不会为此联网询问 Steam。 (3.4.6) |
+| `dl_yield` | 关 | Steam 下载 – 挂机为下载让路. 仅当 Steam 因挂机而搁置下载时。游戏时长、成就和集换式卡牌会暂停，直到全部下载完，然后自动继续。如果你在 Steam 中允许游戏时下载，就不需要它。 (3.4.6) |
+| `dl_power` | `wait` | Steam 下载 – 下载与电脑睡眠: `off` = 互不相关 / `wait` = 电脑保持唤醒，直到全部下载完（推荐） / `alone` = ……仅有下载时，之后也可以关机. 结束后怎么做由你在“电脑睡眠”中决定；那里没有选择时，电脑只是保持唤醒。你暂停的或 Steam 计划稍后进行的下载不算在内。 (3.4.6) |
+| `dl_tell` | `none` | Steam 下载 – 完成时通知我: `none` = 从不 / `each` = 每个游戏 / `all` = 全部完成时通知一次 (3.4.6) |
+| `dl_held` | 关 | Steam 下载 – Steam 搁置下载时通知我 (3.4.6) |
+| `dl_unit` | `bytes` | Steam 下载 – 速度单位: `bytes` = MB/s / `bits` = Mbit/s (3.4.6) |
+| `dl_held_after` | 10 | Steam 下载 – 被搁置 … 分钟后处理 [1–1440] (3.4.6) |
+| `dl_yield_max` | 120 | Steam 下载 – 最多让路 … 分钟 [5–1440]. 之后挂机继续，只有出现其他下载时才会再次让路。如果让路后仍没有下载，15 分钟后继续。 (3.4.6) |
+| `dl_yield_from` | 0 | Steam 下载 – 仅从 … 点起让路 [0–23] (3.4.6) |
+| `dl_yield_to` | 0 | Steam 下载 – ……到 … 点 [0–23]. 两个相同的钟点表示全天。 (3.4.6) |
+| `dl_every` | 15 | Steam 下载 – 有未完成项时：每 … 秒查看一次 [5–600] (3.4.6) |
+| `dl_calm` | 60 | Steam 下载 – 其他时候：每 … 秒查看一次 [10–3600] (3.4.6) |
+| `dl_min_mb` | 0 | Steam 下载 – 仅在达到 … MB 时通知 [0–1000000] (3.4.6) |
+| `dl_tools` | 关 | Steam 下载 – 计入 Steam 自带工具（Proton、可再发行组件） (3.4.6) |
+| `dl_never` | `[]` | Steam 下载 – 忽略这些游戏. AppID，用逗号分隔。既不显示也不通知，挂机也不为它们让路。 (3.4.6) |
+| `dl_keep` | 365 | Steam 下载 – 列表保留 … 天（0 = 永久） [0–3650] (3.4.6) |
+| `dl_desktop` | 开 | Steam 下载 – 在这台电脑上显示消息 (3.4.6) |
+| `dl_phone` | 开 | Steam 下载 – 在手机上显示消息 (3.4.6) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (2.5.5) |
@@ -918,6 +936,7 @@
 | `remote_diary` (3.4.1) | `all` | 谁能看到游戏日记: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你何时玩了哪个游戏、玩了多久，以及游戏库的真实时长。无法从手机更改或删除任何内容。 |
 | `remote_trophies` (3.4.3) | `all` | 手机上的奖杯柜: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你最稀有成就的名称及其游戏、分数和总数。隐藏的游戏不会包含在内。 |
 | `remote_pile` (3.4.4) | `all` | 谁能看到吃灰游戏堆: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你的游戏名称及其状态、你自己的时长、通关时长和你上次真正游玩的时间。它也可以设置游戏的状态。 |
+| `remote_downloads` (3.4.6) | `all` | 谁可以查看 Steam 的下载: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到 Steam 正在下载和已下载内容的名称与大小、速度，以及挂机是否在让路。不含文件夹。有控制权限的手机可以让挂机让路或继续。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
@@ -961,7 +980,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3), `pile` = 吃灰游戏堆 (3.4.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3), `pile` = 吃灰游戏堆 (3.4.4), `download` = Steam 下载 (3.4.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

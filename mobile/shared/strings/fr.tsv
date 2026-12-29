@@ -1557,6 +1557,35 @@ pl_state_dropped	Abandonné
 pl_state_endless	Sans fin
 pl_state_auto	Décider automatiquement
 pl_phone	Ton PC envoie les jeux que tu n'as jamais touchés ou jamais finis, et le temps qu'ils prendraient. Ce téléphone n'en enregistre rien.
+dn_title	Téléchargements Steam
+dn_look	Regarder maintenant
+dn_failed	Les fichiers de téléchargement de Steam n'ont pas pu être lus.
+dn_none	Tout est à jour, Steam n'a rien à télécharger.
+dn_open	En cours : %1$s
+dn_of	%1$s sur %2$s
+dn_left	encore %1$s
+dn_off	Personne ne surveille les téléchargements ; c'est désactivé dans les réglages.
+dn_wait	Cède la place aux téléchargements de Steam
+dn_way_on	L'idle cède la place.
+dn_way_until	Jusqu'à %1$s au plus tard.
+dn_way_now	Céder la place maintenant
+dn_way_stop	Reprendre l'idle
+dn_held_now	Steam attend parce que quelque chose tourne.
+dn_rule_yes	Steam peut télécharger pendant qu'un jeu tourne.
+dn_rule_no	Steam ne télécharge pas pendant qu'un jeu tourne. Tu peux l'autoriser dans Steam sous Paramètres, Téléchargements.
+dn_rule_hours	Mises à jour seulement entre %1$s et %2$s.
+dn_rule_limit	Limité à %1$s dans Steam.
+dn_done_sum	Terminés : %1$s · %2$s en tout · le plus gros : %3$s (%4$s)
+dn_done_none	Rien n'a encore été terminé depuis le début de cette liste.
+dn_state_running	En téléchargement
+dn_state_unpacking	En cours d'installation
+dn_state_held	Retenu : quelque chose tourne
+dn_state_waiting	En attente
+dn_state_paused	En pause dans Steam
+dn_planned	Prévu par Steam pour %1$s
+dn_install	Nouveau
+dn_update	Mise à jour
+dn_phone	Ton PC envoie les noms et les tailles de ce que Steam télécharge et a téléchargé. Ce téléphone n'en enregistre rien.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -97,7 +97,7 @@ func waitText(_ reason: String) -> String? {
     case "": return nil
     case "own_play": return t("d_wait_own"); case "other_device": return t("d_wait_device")
     case "schedule": return t("d_wait_schedule"); case "steam": return t("d_wait_steam")
-    case "cards": return t("cards_paused")
+    case "cards": return t("cards_paused"); case "downloads": return t("dn_wait")
     default: return t("state_standby")
     }
 }

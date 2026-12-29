@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Novità – I download di Steam a colpo d'occhio
+- **Che cosa scarica, che cosa aspetta e perché:** «Download di Steam» mostra ogni gioco non aggiornato con l'avanzamento, la velocità e il tempo rimasto, e tiene un elenco di ciò che è finito.
+- **L'idle non blocca più i tuoi aggiornamenti:** se non lo permetti in Steam, non scarica mentre un gioco è in esecuzione, e per Steam un gioco in idle è in esecuzione. Con «L'idle si fa da parte per i download» tempo di gioco, achievement e carte si fermano finché tutto è scaricato e poi riprendono da soli. È spento finché non lo attivi; il pulsante «Fatti da parte ora» lo fa una volta.
+- **Il PC resta sveglio per questo:** non va in sospensione prima che Steam abbia finito. Che cosa succede dopo lo decidi in «Sospensione del PC»; se vuoi, anche i soli download possono spegnerlo.
+- **Messaggi solo se vuoi:** per ogni gioco finito o una volta quando c'è tutto, e quando Steam trattiene un download.
+- **Anche su Android e iPhone:** la pagina «Download di Steam» nella libreria mostra le stesse cose. Un telefono che può controllare può far spostare l'idle o farlo riprendere. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Download di Steam» nella pagina «Statistiche». I file di Steam vengono solo letti, le sue impostazioni mai cambiate, e online non si chiede nulla a Steam. Quanto segue da vicino dipende da quanto spesso Steam scrive quei file.
+
 ## [3.4.4] – 2026-12-30
 
 ### Novità – Smaltire la pila della vergogna

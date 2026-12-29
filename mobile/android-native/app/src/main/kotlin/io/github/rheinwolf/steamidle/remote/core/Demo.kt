@@ -45,6 +45,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         private const val BLOCK = 45 // MB for each started game
         private const val SALE = 340 // pieces of the invented sale
         private const val GOAL = 26.0
+        private const val SPEED = 88_000_000L
     }
 
     private class Row(val appid: Int, val name: String, var hours: Double, val ach: Int, val total: Int, var picked: Boolean = true, var hidden: Boolean = false) { val done get() = hours >= GOAL }
@@ -110,6 +111,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "diary" -> diary(query)
             "trophies" -> trophies(query)
             "pile" -> pile(query)
+            "downloads" -> downloads(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -125,9 +127,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -135,11 +137,12 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     /** The demo clock: one real second counts as one minute, so that something moves on the screen. */
     private fun advance() {
         val t = clock(); val hours = ((t - last) / 60_000.0).coerceIn(0.0, 1.0)
+        load(t - last)
         last = t
         running().forEach { it.hours = minOf(GOAL, it.hours + hours) }
     }
 
-    private fun running() = if (playtimeOn && cardsAt == 0L) rows.filter { it.picked && !it.done }.take(slots) else emptyList()
+    private fun running() = if (playtimeOn && cardsAt == 0L && wayAt == 0L) rows.filter { it.picked && !it.done }.take(slots) else emptyList()
 
     private fun json(r: Row, on: List<Row>) = j(
         "appid" to r.appid, "name" to r.name, "mode" to "playtime", "state" to if (r.done) "done" else if (r in on) "running" else "queued", "hours" to round(r.hours * 10) / 10,
@@ -152,15 +155,15 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "ok" to true, "api" to 1, "app" to "Desktop app (Windows 11)", "os" to "Windows 11", "version" to BuildConfig.VERSION_NAME, "host" to t("ios_demo_pc"), "time" to now,
             "library" to j("total" to rows.size, "loading" to false, "source" to "Demo"),
             "playtime" to j(
-                "running" to playtimeOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else "", "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
+                "running" to playtimeOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else if (wayAt > 0) "downloads" else "", "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
                 "progress" to done.toDouble() / rows.size, "eta" to "${ceil(rows.sumOf { GOAL - it.hours } / slots).toInt()} h", "eta_sub" to "",
             ),
             "achievements" to j(
-                "running" to achievementsOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else "", "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
+                "running" to achievementsOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else if (wayAt > 0) "downloads" else "", "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -446,6 +449,39 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         if (state.isEmpty()) pileMarks -= appid else pileMarks[appid] = state
     }
 
+    // Steam's downloads (v3.4.6): they wait as long as something is idled here; "make way" lets them come, and then the idling goes on
+    private class Load(val row: Row, val need: Long, var have: Long, val install: Boolean = false, val paused: Boolean = false)
+    private val loads = mutableListOf(Load(rows[3], 6_200_000_000, 2_700_000_000), Load(rows[8], 2_900_000_000, 0, install = true), Load(rows[5], 1_300_000_000, 400_000_000, paused = true))
+    private val loaded = listOf(0 to 14_800, 7 to 900, 2 to 5_300, 10 to 38_000, 4 to 120, 9 to 7_700, 1 to 21_500, 11 to 60).mapIndexed { i, (n, mb) ->
+        j("appid" to rows[n].appid, "name" to rows[n].name, "at" to began - 7200 - i * 200_000L, "size" to mb * 1_000_000L, "install" to (i % 3 == 0), "secs" to (if (i == 5) 0 else 9 + mb / 88), "speed" to (if (i == 5) 0 else 88_000_000L))
+    }.toMutableList()
+    private var wayAt = 0L
+    private val free get() = wayAt > 0 || !playtimeOn && !achievementsOn && cardsAt == 0L
+    private val coming get() = loads.firstOrNull { !it.paused }
+    private fun load(ms: Long) {
+        var more = if (free) ms.coerceIn(0, 60_000) * SPEED / 1000 else 0
+        while (more > 0) {
+            val x = coming ?: break; val part = minOf(more, x.need - x.have); x.have += part; more -= part
+            if (x.have >= x.need) {
+                loads -= x
+                loaded.add(0, j("appid" to x.row.appid, "name" to x.row.name, "at" to now, "size" to x.need, "install" to x.install, "secs" to x.need / SPEED, "speed" to SPEED))
+            }
+        }
+        if (coming == null) wayAt = 0
+    }
+    private fun downloads(ask: Map<String, String>): JSONObject {
+        val open = loads.filter { !it.row.hidden }; val busy = free; val first = coming; val left = open.filter { !it.paused }.sumOf { it.need - it.have }; val speed = if (busy && first != null) SPEED else 0
+        val done = loaded.filter { d -> rows.none { it.hidden && it.appid == d.optInt("appid") } }; val big = done.maxByOrNull { it.optLong("size") }
+        val shown = done.filter { it.text("name").contains(ask["q"].orEmpty(), true) }; val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        return j(
+            "ok" to true, "on" to true, "loaded" to true, "error" to "", "now" to now, "looked" to now, "unit" to "bytes", "way" to (wayAt > 0), "until" to (if (wayAt > 0) wayAt / 1000 + 7200 else 0), "allow" to null, "hours" to null, "limit" to 0,
+            "open" to open.map { j("appid" to it.row.appid, "name" to it.row.name, "state" to (if (it.paused) LoadItem.PAUSED else if (!busy) LoadItem.HELD else if (it === first) LoadItem.RUNNING else LoadItem.WAITING), "need" to it.need, "have" to it.have, "share" to it.have * 100 / it.need, "install" to it.install, "planned" to 0) },
+            "sums" to j("games" to open.size, "need" to open.sumOf { it.need }, "have" to open.sumOf { it.have }, "speed" to speed, "seconds" to if (speed > 0) left / speed else -1),
+            "all" to j("games" to done.size, "size" to done.sumOf { it.optLong("size") }, "name" to big?.text("name").orEmpty(), "big" to (big?.optLong("size") ?: 0L)),
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
     // the play diary (v3.4.1): five invented games, one of them runs right now
     private var diaryAt = 0L
     private fun diary(ask: Map<String, String>): JSONObject {
@@ -705,7 +741,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 if (body.text("want") == "start") playtimeOn = true
             }
             "game_hide", "game_unhide" -> rows.filter { it.appid == body.optInt("appid") || body.optBoolean("all") && name == "game_unhide" }.forEach { it.hidden = name == "game_hide" }
-            "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0 }
+            "stop_all" -> { playtimeOn = false; achievementsOn = false; freeOn = false; boomSince = 0; cardsDone = cardsNow(); cardsAt = 0; wayAt = 0 }
             "notify_test" -> news += j("seq" to news.size + 1, "kind" to "notice", "text" to t("ios_demo_banner"))
             "library_reload", "boom_seen", "cards_load", "perfect_look" -> { }
             "perfect_again" -> {
@@ -730,6 +766,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "trophy_stop" -> trophyAt = 0
             "pile_look" -> pileAt = clock()
             "pile_mark" -> markPile(body)
+            "down_look" -> { }
+            "down_way" -> wayAt = if (body.opt("on") as? Boolean ?: throw Refused(400, "on is missing")) clock() else 0
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0

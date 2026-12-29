@@ -252,6 +252,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Aussi sur Android et iPhone :** la page « Pile de la honte » dans la bibliothèque montre les mêmes listes. Un téléphone autorisé à piloter peut aussi fixer l'état d'un jeu. Le téléphone n'en garde rien.
 - Vous l'ouvrez avec le bouton « Pile de la honte » sur la page « Statistiques ». Rien n'est demandé à Steam pour cela. Les durées viennent d'IGDB avec votre propre clé gratuite, ou de vous ; sans elles, vous voyez quand même ce que vous n'avez jamais touché.
 
+## 📥 Les téléchargements de Steam en un coup d'œil (3.4.6)
+
+- **Ce qui se télécharge, ce qui attend et pourquoi :** « Téléchargements Steam » montre chaque jeu qui n'est pas à jour avec sa progression, la vitesse et le temps restant, et garde une liste de ce qui est terminé.
+- **L'idle ne bloque plus vos mises à jour :** sauf si vous l'autorisez dans Steam, il ne télécharge pas pendant qu'un jeu tourne, et pour Steam un jeu en idle tourne. Avec « L'idle cède la place aux téléchargements », temps de jeu, succès et cartes se mettent en pause jusqu'à ce que tout soit téléchargé, puis reprennent tout seuls. C'est désactivé tant que vous ne l'activez pas ; le bouton « Céder la place maintenant » le fait une fois.
+- **Le PC reste éveillé pour cela :** il ne s'endort pas avant que Steam ait fini. La suite dépend de vous sous « Veille du PC » ; si vous le voulez, des téléchargements seuls peuvent aussi l'éteindre.
+- **Des messages seulement si vous le voulez :** pour chaque jeu terminé ou une seule fois quand tout est là, et quand Steam retient un téléchargement.
+- **Aussi sur Android et iPhone :** la page « Téléchargements Steam » dans la bibliothèque montre la même chose. Un téléphone autorisé à piloter peut faire céder la place à l'idle ou le faire reprendre. Le téléphone n'en garde rien.
+- Vous l'ouvrez avec le bouton « Téléchargements Steam » sur la page « Statistiques ». Les fichiers de Steam sont seulement lus, ses réglages jamais modifiés, et rien n'est demandé en ligne à Steam. La précision dépend de la fréquence à laquelle Steam écrit ces fichiers.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

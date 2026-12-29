@@ -252,6 +252,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Anche su Android e iPhone:** la pagina «Pila della vergogna» nella libreria mostra gli stessi elenchi. Un telefono che può comandare può anche impostare lo stato di un gioco. Il telefono non ne salva nulla.
 - Si apre con il pulsante «Pila della vergogna» nella pagina «Statistiche». A Steam non viene chiesto nulla. Le durate arrivano da IGDB con la tua chiave gratuita, oppure da te; anche senza vedi che cosa non hai mai toccato.
 
+## 📥 I download di Steam a colpo d'occhio (3.4.6)
+
+- **Che cosa scarica, che cosa aspetta e perché:** «Download di Steam» mostra ogni gioco non aggiornato con l'avanzamento, la velocità e il tempo rimasto, e tiene un elenco di ciò che è finito.
+- **L'idle non blocca più i tuoi aggiornamenti:** se non lo permetti in Steam, non scarica mentre un gioco è in esecuzione, e per Steam un gioco in idle è in esecuzione. Con «L'idle si fa da parte per i download» tempo di gioco, achievement e carte si fermano finché tutto è scaricato e poi riprendono da soli. È spento finché non lo attivi; il pulsante «Fatti da parte ora» lo fa una volta.
+- **Il PC resta sveglio per questo:** non va in sospensione prima che Steam abbia finito. Che cosa succede dopo lo decidi in «Sospensione del PC»; se vuoi, anche i soli download possono spegnerlo.
+- **Messaggi solo se vuoi:** per ogni gioco finito o una volta quando c'è tutto, e quando Steam trattiene un download.
+- **Anche su Android e iPhone:** la pagina «Download di Steam» nella libreria mostra le stesse cose. Un telefono che può controllare può far spostare l'idle o farlo riprendere. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Download di Steam» nella pagina «Statistiche». I file di Steam vengono solo letti, le sue impostazioni mai cambiate, e online non si chiede nulla a Steam. Quanto segue da vicino dipende da quanto spesso Steam scrive quei file.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

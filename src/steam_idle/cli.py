@@ -134,6 +134,8 @@ def format_status(answer: dict) -> str:
             notes.append("paused while you play yourself")
         if srv.get("other_device"):
             notes.append("paused while you play on another device: " + ", ".join(srv["other_device"]))
+        if srv.get("downloads"):
+            notes.append("paused so that Steam can download")
         if srv["schedule_paused"]:
             notes.append("paused by the schedule: " + ", ".join(srv["schedule_paused"]))
         lines += [f"  Note          {n}" for n in notes]

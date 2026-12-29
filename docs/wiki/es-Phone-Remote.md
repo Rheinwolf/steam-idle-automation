@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Las descargas de Steam de un vistazo (3.4.6)
+
+- **También en Android y iPhone:** la página «Descargas de Steam» de la biblioteca muestra lo mismo. Un móvil que puede controlar puede hacer que el idle se aparte o siga. El móvil no guarda nada de eso.
+- El móvil recibe el nombre y el tamaño de lo que Steam descarga y ha descargado, la velocidad y si el idle se aparta. Ninguna carpeta. Un móvil con permiso de control puede hacer que el idle se aparte o siga.
+
 ## Acabar con la pila de la vergüenza (3.4.4)
 
 - **También en Android y iPhone:** la página «Pila de la vergüenza» de la biblioteca muestra las mismas listas. Un móvil que puede controlar también puede fijar el estado de un juego. El móvil no guarda nada de eso.

@@ -155,6 +155,8 @@ struct Ping {
     var canTrophies: Bool { capabilities.contains("trophies") }
     /// What still waits to be played (PC v3.4.4+).
     var canPile: Bool { capabilities.contains("pile") }
+    /// What Steam loads and has loaded (PC v3.4.6+).
+    var canDownloads: Bool { capabilities.contains("downloads") }
     /// The screenshots and copies of them (PC v3.3.8+).
     var canShots: Bool { capabilities.contains("shots") }
     /// The Steam level (PC v3.3.5+).
@@ -226,10 +228,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false
+    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false, downloads = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"])
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"]); downloads = J.b(j["downloads"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }
@@ -279,7 +281,7 @@ struct Playtime {
     var slots = 0, active = 0, open = 0, done = 0, total = 0
     var progress = 0.0
     var eta = "", etaSub = ""
-    /// Why a running mode waits: own_play, other_device, schedule, steam, cards or "".
+    /// Why a running mode waits: own_play, other_device, schedule, steam, cards, downloads or "".
     var paused = ""
 }
 

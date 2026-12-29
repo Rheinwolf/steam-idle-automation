@@ -252,6 +252,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone, too:** the page “Pile of shame” in the library shows the same lists. A phone that may control can also set the state of a game. The phone saves none of it.
 - You open it with the button “Pile of shame” on the page “Statistics”. Nothing is asked at Steam for it. The playthrough times come from IGDB with your own free key, or from you; without them it still shows what you never touched.
 
+## 📥 Steam's downloads at a glance (3.4.6)
+
+- **What is loading, what is waiting and why:** “Steam downloads” shows every game that is not up to date with how far it is, the speed and the time left, and keeps a list of what was finished.
+- **Idling no longer blocks your updates:** unless you allow it in Steam, it does not load while a game runs, and to Steam an idled game is a running one. With “Idling makes way for downloads”, playtime, achievements and trading cards pause until everything is loaded and then go on by themselves. It is off until you turn it on; the button “Make way now” does it once.
+- **The PC stays awake for it:** it does not go to sleep before Steam is finished. What happens afterwards is up to you under “PC sleep”; if you like, downloads alone can switch it off, too.
+- **Messages only if you like:** for every finished game or once when everything is there, and when Steam holds a download back.
+- **On Android and iPhone, too:** the page “Steam downloads” in the library shows the same. A phone that may control can let idling make way or go on. The phone saves none of it.
+- You open it with the button “Steam downloads” on the page “Statistics”. Steam's files are only read, its settings are never changed, and nothing is asked at Steam online for it. How closely it follows depends on how often Steam writes those files.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

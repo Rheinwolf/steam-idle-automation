@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import beat_times, card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -143,6 +143,7 @@ class FakeBridge:
         self.diary = self._diary()
         self.trophies = self._trophies()
         self.pile = self._pile()
+        self.downloads = self._downloads()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -603,6 +604,26 @@ class FakeBridge:
     def remote_pile(self, ask: dict) -> dict:
         return remote_pile.answer(self.pile, ask)
 
+    def _downloads(self) -> downloads_desk.DownloadsDesk:
+        """v3.4.6: made-up files of Steam. Something is idled here, so its downloads wait until the phone lets it make way."""
+        now, there = int(time.time()), Path(self.folder.name)
+        steam = there / "steam-downloads"                    # not "Steam": a Mac takes that for the "steam" of the installed games
+        (steam / "steamapps").mkdir(parents=True)
+        (steam / "config").mkdir()
+        (steam / "config" / "config.vdf").write_text('"DownloadThrottleKbps" "400000"', encoding="utf-8")
+        for (appid, name), flags, need, have in zip(GAMES, (4 | 2 | 8, 2 | 8, 4 | 2 | 512), (6_000_000_000, 31_000_000_000, 900_000_000), (2_400_000_000, 0, 500_000_000)):
+            (steam / "steamapps" / f"appmanifest_{appid}.acf").write_text(f'"appid" "{appid}" "name" "{name}" "StateFlags" "{flags}" "BytesToDownload" "{need}" "BytesDownloaded" "{have}"', encoding="utf-8")
+        done = [downloads.Done(a, n, now - 3600 - i * 150_000, (i * 37 % 11 + 1) * 4_000_000_000, i % 3 == 0, 200 + i * 60, (i * 37 % 11 + 1) * 4_000_000_000) for i, (a, n) in enumerate(GAMES[3:])]
+        downloads.save(there / downloads.FILE_NAME, {}, done, downloads.options_from({}), now)
+        engine = SimpleNamespace(settings=Settings(language="en"), t=Translator("en"), log=self.feed.append)
+        desk = downloads_desk.DownloadsDesk(engine, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, ours=lambda: () if desk.way.on else (GAMES[4][0],))
+        desk._path = lambda: there / downloads.FILE_NAME        # type: ignore[method-assign]
+        desk.tools = SimpleNamespace(steam=lambda: steam)       # type: ignore[assignment]
+        return desk
+
+    def remote_downloads(self, ask: dict) -> dict:
+        return remote_downloads.answer(self.downloads, ask)
+
     def remote_shots(self, ask: dict, pictures: bool) -> dict:
         return remote_shots.answer(self.shots, ask, pictures)
 
@@ -641,6 +662,8 @@ class FakeBridge:
             return self.diary.action(action)
         if action.startswith("pile_"):
             return self.pile.action(action, body)
+        if action.startswith("down_"):
+            return self.downloads.action(action, body)
         if action.startswith("shots_"):
             return self.shots.action(action)
         if action.startswith("saves_"):

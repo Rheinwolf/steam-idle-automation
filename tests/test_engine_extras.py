@@ -180,7 +180,8 @@ class ExtrasTest(unittest.TestCase):
 
         cards, play, free = run(farmer=SimpleNamespace(alone=True)), run(), run()
         e = SimpleNamespace(settings=cfg.Settings(), runners={"playtime": play, "cards": cards, "free": free}, boom=None,
-                            _steam_down=False, _detector=SimpleNamespace(paused=False), _schedule_paused=set(), _other_paused=set)
+                            _steam_down=False, _detector=SimpleNamespace(paused=False), _schedule_paused=set(), _other_paused=set,
+                            downloads=SimpleNamespace(way=SimpleNamespace(on=False)))
         e._cards_held = lambda: Engine._cards_held(e)
 
         def waits() -> tuple[bool, bool, bool]:

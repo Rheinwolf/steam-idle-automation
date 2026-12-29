@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Os downloads do Steam num relance (3.4.6)
+
+- **No Android e no iPhone também:** a página “Downloads do Steam” na biblioteca mostra o mesmo. Um celular que pode controlar pode fazer o idle dar lugar ou continuar. O celular não guarda nada disso.
+- O celular recebe o nome e o tamanho do que o Steam baixa e baixou, a velocidade e se o idle dá lugar. Nenhuma pasta. Um celular com permissão de controle pode fazer o idle dar lugar ou continuar.
+
 ## Dar conta da pilha da vergonha (3.4.4)
 
 - **Também no Android e no iPhone:** a página “Pilha da vergonha” na biblioteca mostra as mesmas listas. Um celular que pode controlar também pode definir o estado de um jogo. O celular não guarda nada disso.

@@ -1557,6 +1557,35 @@ pl_state_dropped	Given up
 pl_state_endless	Never ends
 pl_state_auto	Decide automatically
 pl_phone	Your PC sends which games you never touched or never finished, and how long they would take. This phone saves none of it.
+dn_title	Steam downloads
+dn_look	Look now
+dn_failed	Steam's download files could not be read.
+dn_none	Everything is up to date, Steam has nothing to load.
+dn_open	Open: %1$s
+dn_of	%1$s of %2$s
+dn_left	still %1$s
+dn_off	Nobody keeps an eye on the downloads; that is switched off in the settings.
+dn_wait	Makes way for Steam's downloads
+dn_way_on	Idling makes way.
+dn_way_until	Until %1$s at the latest.
+dn_way_now	Make way now
+dn_way_stop	Go on idling
+dn_held_now	Steam waits because something is running.
+dn_rule_yes	Steam may load while a game runs.
+dn_rule_no	Steam does not load while a game runs. You can allow it in Steam under Settings, Downloads.
+dn_rule_hours	Updates only between %1$s and %2$s.
+dn_rule_limit	Limited to %1$s in Steam.
+dn_done_sum	Finished: %1$s · %2$s in all · the biggest: %3$s (%4$s)
+dn_done_none	Nothing has been finished yet since this list began.
+dn_state_running	Loading
+dn_state_unpacking	Being installed
+dn_state_held	Held back: something is running
+dn_state_waiting	Waiting
+dn_state_paused	Paused in Steam
+dn_planned	Planned by Steam for %1$s
+dn_install	New
+dn_update	Update
+dn_phone	Your PC sends the names and sizes of what Steam loads and has loaded. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

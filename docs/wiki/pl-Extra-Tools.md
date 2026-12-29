@@ -252,6 +252,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Także na Androidzie i iPhonie:** strona „Kupka wstydu” w bibliotece pokazuje te same listy. Telefon, który może sterować, może też ustawić stan gry. Telefon niczego z tego nie zapisuje.
 - Otwiera się przyciskiem „Kupka wstydu” na stronie „Statystyki”. Steam nie jest o nic pytany. Czasy przejścia pochodzą z IGDB z twoim własnym darmowym kluczem albo od ciebie; bez nich też widać, czego nigdy nie ruszono.
 
+## 📥 Pobieranie w Steam na oku (3.4.6)
+
+- **Co się pobiera, co czeka i dlaczego:** „Pobieranie w Steam” pokazuje każdą nieaktualną grę z postępem, szybkością i pozostałym czasem oraz prowadzi listę tego, co zostało ukończone.
+- **Idling nie blokuje już aktualizacji:** jeśli nie zezwolisz na to w Steam, nie pobiera on, gdy działa gra, a dla Steam idlowana gra działa. Z „Idling ustępuje miejsca pobieraniu” czas gry, osiągnięcia i karty wstrzymują się, aż wszystko się pobierze, i potem same ruszają dalej. Jest to wyłączone, dopóki tego nie włączysz; przycisk „Ustąp miejsca teraz” robi to jeden raz.
+- **Komputer nie zasypia w tym czasie:** nie uśnie, zanim Steam skończy. O tym, co potem, decydujesz w „Uśpienie komputera”; jeśli chcesz, samo pobieranie też może go wyłączyć.
+- **Powiadomienia tylko, jeśli chcesz:** przy każdej ukończonej grze albo raz, gdy wszystko już jest, oraz gdy Steam wstrzymuje pobieranie.
+- **Także na Androidzie i iPhonie:** strona „Pobieranie w Steam” w bibliotece pokazuje to samo. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca albo ruszyć dalej. Telefon niczego z tego nie zapisuje.
+- Otworzysz to przyciskiem „Pobieranie w Steam” na stronie „Statystyki”. Pliki Steam są tylko czytane, jego ustawienia nigdy nie są zmieniane i o nic nie pyta się Steam przez internet. To, jak dokładnie nadąża, zależy od tego, jak często Steam zapisuje te pliki.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

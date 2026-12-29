@@ -3658,6 +3658,12 @@ from .i18n_pile import TEXTS as _PILE_TEXTS  # noqa: E402
 for _lang, _texts in _PILE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.4.6: Steam's downloads, also in its own file (all 17 languages)
+from .i18n_downloads import TEXTS as _DOWNLOAD_TEXTS  # noqa: E402
+
+for _lang, _texts in _DOWNLOAD_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.3.1: the card watch, also in its own file (all 17 languages)
 from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
 
