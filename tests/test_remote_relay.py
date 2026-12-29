@@ -172,6 +172,13 @@ class LineTest(unittest.TestCase):
             for word in (b"idle_start", b"status", b"action", SECRET.encode()):
                 self.assertNotIn(word, seen)
 
+    def test_a_long_note_in_any_letters(self):
+        """v3.5.7: 2000 emojis are 8 KB on the road, and were 24 KB for the server behind it."""
+        self.on()
+        for letter in ("Ж", "🎮"):
+            status, got = self.call("POST", "/api/v1/action", {"action": "idle_start", "text": letter * 2000})
+            self.assertEqual((status, got.get("ok")), (200, True), got)
+
     def test_the_log_is_live_on_the_road(self):
         feed = LogFeed()
         self.bridge.remote_log_page = lambda n, after=None, src="": {**feed.page(n, after), "src": "app"}

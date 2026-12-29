@@ -4,13 +4,14 @@ They are private: nothing is sent before the PC allows it (``remote_jotter``), a
 """
 from __future__ import annotations
 
+import json
 from typing import Any, Mapping
 
 from . import hidden_games, jotter as jt
 from .jotter_desk import JotterDesk, count
 from .remote_friends import paged
 
-BUDGET = 250_000                # letters in one answer, the way over the relay has an end
+BUDGET = 350_000                # bytes of all games in one answer, the way over the relay has an end; as JSON a Cyrillic letter takes six and an emoji twelve
 
 
 def answer(desk: JotterDesk, ask: Mapping[str, str]) -> dict[str, Any]:
@@ -24,9 +25,10 @@ def answer(desk: JotterDesk, ask: Mapping[str, str]) -> dict[str, Any]:
     items: list[dict[str, Any]] = []
     left = BUDGET
     for r in (x["row"] for x in got["items"]):
-        left -= len(r.note.text)
+        n = r.note
+        item = {"appid": r.appid, "name": r.name, "text": n.text, "rating": n.rating, "pin": n.pin, "at": n.at, "minutes": r.minutes, "here": r.here, "state": r.state, "hand": r.by_hand}
+        left -= len(json.dumps(item))
         if items and left < 0:
             break                       # the phone asks for the rest
-        n = r.note
-        items.append({"appid": r.appid, "name": r.name, "text": n.text, "rating": n.rating, "pin": n.pin, "at": n.at, "minutes": r.minutes, "here": r.here, "state": r.state, "hand": r.by_hand})
+        items.append(item)
     return {**got, "items": items}

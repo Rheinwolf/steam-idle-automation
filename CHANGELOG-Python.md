@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.7] – 2026-12-30
+
+### Fixed – Notes are never overwritten, and no launcher loses its games
+- **Nobody overwrites your note:** before “Game notes” saves, it looks at what is in the file by now. If another PC or your phone has changed the note in the meantime, the program says so and your text stays in the window.
+- **Closed means saved:** the window of a note only closes once the note is really stored. A file that is in use for a moment or another Steam account no longer costs you the text, and it never ends up with the wrong account.
+- **Reminders count properly:** sleep mode and a changed clock no longer spoil the play time, and a note you have rewritten is shown again.
+- **One broken file stops nobody:** if a launcher has a file that cannot be read, “Games from other stores” still shows everything from its other files and keeps the rest from last time. Until now, all games of that launcher could be missing.
+- **Only news is news:** a launcher that is read for the first time, another way to compare or a second PC with the same folder no longer brings messages about games you have had for years.
+- **Hidden stays hidden:** a hidden game no longer turns up in “Games from other stores” when it only comes from the family library or your library is still loading. Hours are shown with a decimal place, so half an hour is no longer “0 h”.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -123,7 +123,7 @@ class PileDialog(ToolDialog):
         if len(rows) == 1:
             menu.addSeparator()
             item(FIF.EDIT, t("beat_ctx_own"), lambda: self.own_time(rows[0]))
-            item(FIF.PENCIL_INK, t("jot_open"), lambda: open_note(self.win, rows[0].appid))
+            item(FIF.PENCIL_INK, t("jot_open"), lambda: open_note(self.win, rows[0].appid, rows[0].name))
             item(FIF.GLOBE, t("free_ctx_open_steam"), lambda: webbrowser.open(f"https://store.steampowered.com/app/{rows[0].appid}/"))
         return menu
 

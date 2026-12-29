@@ -79,7 +79,7 @@ class QtShopsTest(unittest.TestCase):
 
     def test_the_list(self):
         d = self.dialog()                   # opening it reads the files
-        self.assertEqual(self.rows(d), [("Alpha", "Epic Games, GOG", "in your library", "✓", "1 h"), ("Beta Deluxe Edition", "GOG", "probably in your library", "", ""), ("Omega", "Epic Games", "on your wishlist", "", ""), ("Zork", "GOG", "", "", "")])
+        self.assertEqual(self.rows(d), [("Alpha", "Epic Games, GOG", "in your library", "✓", "1.5 h"), ("Beta Deluxe Edition", "GOG", "probably in your library", "", ""), ("Omega", "Epic Games", "on your wishlist", "", ""), ("Zork", "GOG", "", "", "")])
         self.assertIn("4 games from other stores", d.sums.text())
         self.assertIn("Heroic", d.state.text())
         for key, names in (("steam", ["Alpha", "Beta Deluxe Edition"]), ("wish", ["Omega"]), ("only", ["Omega", "Zork"]), ("twice", ["Alpha"]), ("here", ["Alpha"])):

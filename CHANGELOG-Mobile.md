@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.5.7] – 2026-12-30
+
+### Fixed – Long notes arrive on the phone
+- **Notes in every script:** many long notes in Cyrillic, Japanese or with lots of emojis were too large for the way over Cloudflare, and the page stayed empty. The desktop app now sends them in smaller pieces. In the demo, the state of a finished game now matches its note (Android and iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

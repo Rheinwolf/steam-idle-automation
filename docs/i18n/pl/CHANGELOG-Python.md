@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.7] – 2026-12-30
+
+### Naprawiono – Notatki nigdy nie są nadpisywane, a żaden launcher nie traci swoich gier
+- **Nikt nie nadpisze twojej notatki:** zanim „Notatki o grach” cokolwiek zapisze, sprawdza, co jest teraz w pliku. Jeśli inny komputer albo telefon zmienił w tym czasie notatkę, program o tym mówi, a twój tekst zostaje w oknie.
+- **Zamknięte znaczy zapisane:** okno notatki zamyka się dopiero wtedy, gdy notatka naprawdę jest zapisana. Chwilowo zajęty plik ani inne konto Steam nie kosztują cię już tekstu i nigdy nie trafia on na niewłaściwe konto.
+- **Przypomnienia liczą dobrze:** uśpienie i przestawiony zegar nie psują już czasu gry, a przepisana notatka pokazuje się ponownie.
+- **Jeden uszkodzony plik nikogo nie zatrzyma:** jeśli któregoś pliku launchera nie da się odczytać, „Gry z innych sklepów” i tak pokazuje wszystko z pozostałych i zachowuje resztę z poprzedniego razu. Dotąd mogły zniknąć wszystkie gry tego launchera.
+- **Nowe to tylko nowe:** launcher odczytany po raz pierwszy, inny sposób porównywania albo drugi komputer z tym samym folderem nie przynoszą już wiadomości o grach, które masz od lat.
+- **Ukryte zostaje ukryte:** ukryta gra nie pojawia się już w „Gry z innych sklepów”, gdy pochodzi tylko z biblioteki rodzinnej albo twoja biblioteka jeszcze się wczytuje. Godziny mają teraz miejsce po przecinku, więc pół godziny to już nie „0 h”.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

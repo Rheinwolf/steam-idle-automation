@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.5.7] – 2026-12-30
+
+### Opgelost – Lange notities komen aan op de telefoon
+- **Notities in elk schrift:** veel lange notities in het Cyrillisch, Japans of met veel emoji's waren te groot voor de weg via Cloudflare, en de pagina bleef leeg. De desktop-app stuurt ze nu in kleinere stukken. In de demo klopt de stand van een uitgespeelde game nu met zijn notitie (Android en iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

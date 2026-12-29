@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.5.4 | Lo Steam Cloud viene copiato davvero e il numero di giocatori sa cos'è normale | ✅ |
 | 3.5.5 | Note, voti e stati tuoi per ogni gioco | ✅ |
 | 3.5.6 | I tuoi giochi di altri negozi, confrontati con Steam | ✅ |
+| 3.5.7 | Le note non vengono mai sovrascritte e nessun launcher perde i suoi giochi | ✅ |
 
 ## Comunità
 

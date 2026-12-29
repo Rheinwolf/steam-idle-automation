@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.5.7] – 2026-12-30
+
+### Düzeltildi – Uzun notlar telefona ulaşıyor
+- **Her yazıda notlar:** Kiril harfli, Japonca ya da bol emojili çok sayıda uzun not Cloudflare yolu için fazla büyüktü ve sayfa boş kalıyordu. Masaüstü uygulaması bunları artık daha küçük parçalar hâlinde gönderiyor. Demoda bitirilmiş bir oyunun durumu artık notuyla uyuşuyor (Android ve iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

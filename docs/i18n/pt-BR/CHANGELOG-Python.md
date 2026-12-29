@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.7] – 2026-12-30
+
+### Corrigido – As notas nunca são sobrescritas, e nenhum launcher perde seus jogos
+- **Ninguém sobrescreve sua nota:** antes de salvar, “Notas dos jogos” olha o que está no arquivo naquele momento. Se outro PC ou o seu celular mudou a nota nesse meio-tempo, o programa avisa e o seu texto continua na janela.
+- **Fechado quer dizer salvo:** a janela de uma nota só fecha quando a nota está mesmo guardada. Um arquivo ocupado por um instante ou outra conta Steam não custam mais o seu texto, e ele nunca vai parar na conta errada.
+- **Os lembretes contam certo:** a suspensão e um relógio alterado não estragam mais o tempo de jogo, e uma nota reescrita é mostrada de novo.
+- **Um arquivo quebrado não para ninguém:** se um arquivo de um launcher não puder ser lido, “Jogos de outras lojas” mostra mesmo assim tudo dos outros e mantém o resto da última vez. Até agora podiam faltar todos os jogos desse launcher.
+- **Só o que é novo é novidade:** um launcher lido pela primeira vez, outro jeito de comparar ou um segundo PC com a mesma pasta não trazem mais mensagens sobre jogos que você tem há anos.
+- **Oculto continua oculto:** um jogo oculto não aparece mais em “Jogos de outras lojas” quando vem só da biblioteca da família ou quando a sua biblioteca ainda está carregando. As horas têm uma casa decimal, então meia hora não é mais “0 h”.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

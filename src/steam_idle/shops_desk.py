@@ -59,6 +59,8 @@ class ShopsDesk:
         self._next: Optional[float] = None
         self._again = 0.0           # no look by itself before that
         self._failed = False
+        self._read = False          # the library and the wishlist belong to this account; its SteamID may be unknown
+        self._quiet = False         # something else counts as the same game now: what matches by that is no news
         self._made: tuple[Any, tuple[osh.Row, ...]] = (None, ())        # the rows and what they were made of
         self.view = View()
         self._seen = self._now()
@@ -97,6 +99,7 @@ class ShopsDesk:
     def tick(self, now: float) -> None:
         if self._next is None:
             self._next = now + FIRST_SECONDS
+            self._show()                            # the settings say what was read before the program was started
         if now < self._next or self.running or self.blocked():
             return
         self._next = now + LOOK_SECONDS
@@ -113,6 +116,7 @@ class ShopsDesk:
         if before != self._seen:
             self._again = 0.0
             old, new = before[1], self._seen[1]
+            self._quiet = self._quiet or any(new[k] != old[k] for k in ("shops_linked", "shops_loose", "shops_family", "shops_wishes", "shops_apart"))
             if any(new[k] and not old[k] for k in ("shops_linked", *("shops_" + x for x in osh.LAUNCHERS))) and self._open().at and not self.blocked():
                 self._begin(False)          # its games are missing in the list
             self._turn += 1
@@ -123,7 +127,7 @@ class ShopsDesk:
         self._stop.set()                    # the answer on its way would be compared with the wrong library
         self._thread = None
         with self._lock:
-            self._account, self._wished = "", None
+            self._account, self._wished, self._read = "", None, False
             self._turn += 1
         self._again, self._failed, self._seen = 0.0, False, self._now()
         self._show()
@@ -135,7 +139,7 @@ class ShopsDesk:
         self._stop.set()
 
     def _old(self) -> bool:
-        return not self._account or not 0 <= self._clock() - self._open().at < YOUNG
+        return not self._read or not 0 <= self._clock() - self._open().at < YOUNG
 
     @property
     def waking(self) -> bool:
@@ -157,6 +161,7 @@ class ShopsDesk:
     # -- one look ------------------------------------------------------------------------------------
     def _begin(self, manual: bool) -> None:
         s, o = dataclasses.replace(self._settings()), self.options
+        self._stop.set()                            # one that is still reading would only be in the way
         stop = self._stop = threading.Event()
 
         def work() -> Callable[[], None]:
@@ -197,8 +202,10 @@ class ShopsDesk:
     def _finished(self, account: str, found: Mapping[str, tuple[str, list[osh.Found]]], wishes: kept.Wishes, manual: bool) -> None:
         with self._lock:
             book = self._open()
-            book.learn(found, self._clock())
-            self._account, self._failed = account, False
+            quiet = book.learn(found, self._clock())
+            for who, keys in osh.load(self._path).told.items():     # another PC with the same folder may have told it already
+                book.told.setdefault(who, set()).update(keys)
+            self._account, self._failed, self._read = account, False, True
             self._wished = tuple((w.appid, w.name) for w in wishes.items if w.name) if wishes.fetched else None
             self._turn += 1
         o, rows = self.options, self._rows()
@@ -206,7 +213,8 @@ class ShopsDesk:
         if account and self._games() is not None:   # without a library everything would look new later on
             known = [osh.DOUBLE, *([osh.WISH] if o["shops_wishes"] and self._wished is not None else [])]
             with self._lock:
-                fresh = book.news(account, rows, o["shops_tell"], known)
+                tell = o["shops_tell"] if o["shops_on"] and not self._quiet else osh.NONE
+                fresh, self._quiet = book.news(account, rows, tell, known, quiet), False
         self._save()
         if manual:
             t = self._tr()
@@ -256,7 +264,14 @@ class ShopsDesk:
 
     def rows(self, place: str) -> tuple[osh.Row, ...]:
         """Without the hidden games of this place. Any thread."""
-        return osh.without(self._rows(), hidden_games.gone(self._settings(), place))
+        gone, games = hidden_games.gone(self._settings(), place), self._games()
+        if not gone:
+            return self._rows()
+        if games is None:                           # nobody knows yet what the hidden games are called
+            return ()
+        apart = {osh.norm_title(n) for n in self.options["shops_apart"]}
+        names = {osh.norm_title(g.name) for g in games if g.appid in gone} - apart         # also one that does not count as in the library
+        return tuple(r for r in osh.without(self._rows(), gone) if r.key not in names)
 
     def steam_name(self, row: osh.Row) -> str:
         """What the same game is called on Steam."""

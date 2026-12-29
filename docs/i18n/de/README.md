@@ -556,6 +556,7 @@ steam-idle serve playtime
 | 3.5.4 | Die Steam-Cloud wird wirklich kopiert, und die Spielerzahlen wissen, was üblich ist | ✅ |
 | 3.5.5 | Eigene Notizen, Noten und Stand für jedes Spiel | ✅ |
 | 3.5.6 | Deine Spiele aus anderen Läden, verglichen mit Steam | ✅ |
+| 3.5.7 | Notizen werden nie überschrieben, und kein Launcher verliert seine Spiele | ✅ |
 
 ## Community
 

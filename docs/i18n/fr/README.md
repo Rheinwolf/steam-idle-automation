@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.5.4 | Le Steam Cloud est vraiment copié, et le nombre de joueurs sait ce qui est habituel | ✅ |
 | 3.5.5 | Tes propres notes, évaluations et états pour chaque jeu | ✅ |
 | 3.5.6 | Tes jeux d'autres boutiques, comparés à Steam | ✅ |
+| 3.5.7 | Les notes ne sont jamais écrasées, et aucun lanceur ne perd ses jeux | ✅ |
 
 ## Communauté
 

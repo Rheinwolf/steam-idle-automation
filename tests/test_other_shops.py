@@ -94,7 +94,9 @@ class Reading(Folder):
         item(self.root, "UE_5", "Unreal Engine", AppCategories=["public", "engines"])
         item(self.root, "Extra", "Throne Extra", MainGameAppName="Turaco")
         (self.root / "Manifests/broken.item").write_text("{", encoding="utf-8")
-        self.assertEqual(self.names(osh.read_epic(self.root)), [("epic", "Half Done", False, 0), ("epic", "Nuclear Throne", True, 0)])
+        with self.assertRaises(osh.Unreadable) as caught:           # there is one more, and nobody knows its name
+            osh.read_epic(self.root)
+        self.assertEqual(self.names(caught.exception.found), [("epic", "Half Done", False, 0), ("epic", "Nuclear Throne", True, 0)])
         catalogue(self.root, ("Turaco", "Nuclear Throne", ["games"], {}), ("Calluna", "Control", ["public", "games", "applications"], {}),
                   ("C2", "Control Foundation", ["addons", "games"], {}), ("C3", "Skin", ["games"], {"mainGameItem": {"id": "1"}}), ("A", "Rocks", ["assets"], {}))
         self.assertEqual([n for _s, n, _h, _m in self.names(osh.read_epic(self.root))], ["Control", "Half Done", "Nuclear Throne"])
@@ -162,6 +164,31 @@ class Reading(Folder):
         self.assertEqual({k: (state, len(games)) for k, (state, games) in got.items()}, {"epic": ("missing", 0), "galaxy": ("broken", 0), "heroic": ("ok", 2)})
         self.assertIsNone(osh.look(options(), where, lambda: True))
 
+    def test_what_can_be_read_of_a_broken_launcher(self):
+        """v3.5.7: one bad file took the games of the good ones with it."""
+        epic = self.root / "epic"
+        item(epic, "a", "Alpha")
+        (epic / "catcache.bin").write_bytes(b"\xff\xfe nonsense")
+        (epic / "Manifests" / "bad.item").write_text("{", encoding="utf-8")
+        with self.assertRaises(osh.Unreadable) as caught:
+            osh.read_epic(epic)
+        self.assertEqual([g.name for g in caught.exception.found], ["Alpha"])
+        self.heroic()
+        bad = self.root / "second"
+        for name in ("store_cache/legendary_library.json", "store/timestamp.json"):
+            (bad / name).parent.mkdir(parents=True, exist_ok=True)
+            (bad / name).write_text("{", encoding="utf-8")
+        got = osh.look(options(), osh.Places(heroic=(bad, self.root)))
+        self.assertEqual((got["heroic"][0], len(got["heroic"][1])), ("broken", 2))
+        (bad / "store_cache/legendary_library.json").unlink()       # only the hours are missing now
+        self.assertEqual(osh.look(options(), osh.Places(heroic=(bad, self.root)))["heroic"][0], "ok")
+
+    def test_a_folder_nobody_may_look_into(self):
+        """v3.5.7: it counted as not installed, and its games were gone."""
+        with mock.patch.object(Path, "is_dir", side_effect=PermissionError), mock.patch.object(Path, "is_file", side_effect=PermissionError), mock.patch.object(Path, "exists", side_effect=PermissionError), \
+                mock.patch.object(Path, "stat", side_effect=PermissionError):
+            self.assertEqual(osh.look(options(), osh.Places(epic=(self.root / "epic",)))["epic"], ("broken", []))
+
 
 class Comparing(unittest.TestCase):
     OWN = ((1, "Control"), (2, "Borderlands® 2"), (3, "Prey"), (4, "BioShock"))
@@ -199,6 +226,8 @@ class Comparing(unittest.TestCase):
         self.assertEqual([r.name for r in osh.rows_of(book, options(shops_linked=False, shops_epic=False), (), ())], ["Gwent"])
         book.learn({"galaxy": ("broken", []), "epic": ("missing", [])}, NOW + 1)
         self.assertEqual([r.name for r in osh.rows_of(book, options(), (), ())], ["Gwent", "Hades"])
+        book.learn({"galaxy": ("broken", [osh.Found("gog", "GWENT", True, 9), osh.Found("gog", "Omega")])}, NOW + 2)      # v3.5.7: half of it could be read
+        self.assertEqual([(r.name, r.here) for r in osh.rows_of(book, options(), (), ())], [("GWENT", True), ("Hades", False), ("Omega", False)])
 
     def test_news(self):
         book, rows = osh.Book(), self.rows([("epic", "Control")])
@@ -303,7 +332,7 @@ class Desk(Folder):
         self.assertEqual(self.looks, 2)
 
     def test_messages(self):
-        self.s.shops_tell = "both"
+        self.s.shops_on, self.s.shops_tell = True, "both"
         self.again()
         self.assertEqual(self.notes, [])
         self.found = {"epic": ("ok", [*self.found["epic"][1], osh.Found("gog", "Prey"), osh.Found("gog", "Celeste")])}
@@ -316,6 +345,75 @@ class Desk(Folder):
         self.assertNotIn("Prey", " ".join(self.logs))
         self.again()
         self.assertEqual(len(self.notes), 3)
+
+    def test_no_messages_about_what_is_not_new(self):
+        """v3.5.7: a launcher that is read for the first time or another way to compare told everything that had been there for years."""
+        self.s.shops_on, self.s.shops_tell = True, "both"
+        self.again()
+        self.found = {**self.found, "galaxy": ("ok", [osh.Found("gog", "Prey"), osh.Found("gog", "Hades")])}
+        self.again()
+        self.s.shops_family = True                              # "Lent" counts as well now
+        self.desk.options_changed()
+        self.again()
+        self.assertEqual(self.notes, [])
+        self.games = [*self.games, Game(12, "Celeste")]
+        self.found = {**self.found, "galaxy": ("ok", [*self.found["galaxy"][1], osh.Found("gog", "Celeste")])}
+        self.again()
+        self.assertEqual([n[2] for n in self.notes], ["Celeste: you have it on Steam and at GOG."] * 3)
+        self.s.shops_on = False                                 # the options for messages are greyed out then
+        self.games = [*self.games, Game(13, "Dusk")]
+        self.found = {**self.found, "galaxy": ("ok", [*self.found["galaxy"][1], osh.Found("gog", "Dusk")])}
+        self.again()
+        self.assertEqual(len(self.notes), 3)
+
+    def test_what_another_pc_has_told(self):
+        """v3.5.7: with one folder on two PCs both of them told it, again and again."""
+        self.s.shops_on, self.s.shops_tell = True, "both"
+        self.again()
+        other = osh.load(cfg.DATA_DIR / osh.FILE)
+        self.found = {"epic": ("ok", [*self.found["epic"][1], osh.Found("epic", "Prey")])}
+        other.news(ME, osh.rows_of(osh.Book(games={"epic": self.found["epic"][1]}), options(), [(3, "Prey")], ()), "both")
+        osh.save(cfg.DATA_DIR / osh.FILE, other)
+        self.again()
+        self.assertEqual(self.notes, [])
+
+    def test_hidden_games_stay_hidden(self):
+        """v3.5.7: a hidden game showed up when it did not count as in the library, or before the library was there."""
+        self.again()
+        self.s.hidden_games = [5]                               # "Lent" is from the family, and that is off
+        self.assertEqual(self.names(), ["Control", "Hades", "Tool"])
+        self.games = None
+        self.assertEqual(self.names(), [])
+        self.s.hidden_games = []
+        self.assertEqual(len(self.names()), 4)
+
+    def test_no_steamid(self):
+        """v3.5.7: without one every opening of the page read all the files again."""
+        self.desk._owner = lambda _s: ""
+        self.desk.wake()
+        self.run_jobs()
+        self.desk.wake()
+        self.assertEqual((self.looks, self.desk.waking), (1, False))
+
+    def test_a_new_look_ends_the_old_one(self):
+        """v3.5.7: after another option the old one went on reading beside the new one, and nobody could stop it."""
+        self.again()
+        self.desk.start()
+        old = self.desk._stop
+        self.s.shops_epic = False
+        self.desk.options_changed()
+        self.s.shops_epic = True
+        self.desk.options_changed()
+        self.assertTrue(old.is_set())
+        self.run_jobs()
+        self.assertEqual(len(self.names()), 4)
+
+    def test_the_state_after_the_start(self):
+        """v3.5.7: the settings said that nothing had been read yet."""
+        self.again()
+        desk = sd.ShopsDesk(lambda: self.s, lambda: Translator("en"), games=lambda: self.games, log=self.logs.append, post=self.jobs.append, changed=lambda: None, places=osh.Places, look=self.look)
+        desk.tick(0.0)
+        self.assertEqual(desk.view.at, NOW)
 
     def test_troubles(self):
         self.again()

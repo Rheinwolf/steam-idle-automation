@@ -1761,7 +1761,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try page(PileAsk(show: "dropped")).items.map(\.hand), [true]); XCTAssertEqual(try page().games, p.games - 1)
         _ = try own.answer("POST", "action", ["action": "pile_mark", "appid": first, "state": ""]); XCTAssertEqual(try page().items, p.items)
         XCTAssertThrowsError(try own.answer("POST", "action", ["action": "pile_mark", "appid": 5, "state": "done"])); XCTAssertThrowsError(try own.answer("POST", "action", ["action": "pile_mark", "appid": first, "state": "going"]))
-        XCTAssertEqual(try page(PileAsk(show: PileAsk.all, words: "GOAT")).items.map(\.name), ["Goat Accountant"])
+        XCTAssertEqual(try page(PileAsk(show: PileAsk.all, words: "GOAT")).items.map { $0.name + " " + $0.state }, ["Goat Accountant done"]) // its note says that it is finished
         _ = try own.answer("POST", "action", ["action": "pile_look"]); XCTAssertTrue(try page().busy)
     }
 

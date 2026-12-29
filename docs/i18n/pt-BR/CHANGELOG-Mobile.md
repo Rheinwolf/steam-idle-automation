@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.5.7] – 2026-12-30
+
+### Corrigido – Notas longas chegam ao celular
+- **Notas em qualquer escrita:** muitas notas longas em cirílico, em japonês ou cheias de emojis eram grandes demais para o caminho pela Cloudflare, e a página ficava vazia. O app de desktop agora as envia em pedaços menores. Na demo, o estado de um jogo terminado agora combina com a nota dele (Android e iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
