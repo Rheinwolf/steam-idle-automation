@@ -357,12 +357,13 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
             item { OldPc(m) }
         }
-        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.shotsOn || m.roomOn || m.diaryOn || m.trophiesOn || m.levelOn || m.checkOn) item {
+        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news") || m.buyOn || m.paidOn || m.wishesOn || m.savesOn || m.shotsOn || m.roomOn || m.diaryOn || m.trophiesOn || m.pileOn || m.levelOn || m.checkOn) item {
             Rows {
                 if (m.has("news")) row(t("nw_title"), icon = R.drawable.ic_library_books) { open(Page.News()) }
                 if (m.has("review")) row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) }
                 if (m.diaryOn) row(t("dy_title"), icon = R.drawable.ic_timer) { open(Page.Diary) }
                 if (m.trophiesOn) row(t("tr_title"), icon = R.drawable.ic_trophy) { open(Page.Trophies) }
+                if (m.pileOn) row(t("pl_title"), icon = R.drawable.ic_view_list) { open(Page.Pile) }
                 if (m.friendsOn) row(t("fc_title"), icon = R.drawable.ic_group) { open(Page.Friends) }
                 if (m.friendAchOn) row(t("fa_title"), icon = R.drawable.ic_trophy) { open(Page.FriendAch) }
                 if (m.paidOn) row(t("pay_title"), icon = R.drawable.ic_history) { open(Page.Paid) }

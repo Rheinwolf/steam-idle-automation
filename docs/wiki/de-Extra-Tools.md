@@ -242,6 +242,16 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auch auf Android und iPhone:** Die Seite „Trophäenschrank“ in der Bibliothek zeigt dieselben Listen und den Schalter. Das Handy speichert nichts davon.
 - Du öffnest ihn mit dem Knopf „Trophäenschrank“ auf der Seite „Statistik“. Er braucht deinen Web-API-Schlüssel, und die „Spieldetails“ müssen bei Steam öffentlich sein. Eine große Bibliothek wird Stück für Stück mit Pausen abgefragt, später nur noch Spiele mit neuen Achievements. Einzelne Spiele und solche mit Tausenden Achievements lassen sich weglassen.
 
+## 📚 Den Stapel der Schande abarbeiten (3.4.4)
+
+- **Was noch wartet:** „Stapel der Schande“ sortiert deine ganze Bibliothek in diese Gruppen: Nie angefasst, Spiele ich gerade, Liegen geblieben, Durchgespielt, Gemeistert, Aufgegeben, Endet nie.
+- **Es zählt nur, was du wirklich gespielt hast:** Idlen ist abgezogen, und Achievements, die dieses Programm freigeschaltet hat, zählen nicht. Ein Spiel mit 100 %, das nie jemand gespielt hat, bleibt auf dem Stapel.
+- **Was als Nächstes dran ist:** die Spiele in der Reihenfolge, die du wählst, jedes mit seiner Restzeit. Dazu siehst du, wie viele Stunden der ganze Stapel braucht und wann er bei deinem Tempo weg ist.
+- **Dein Wort gilt:** Zustand und Durchspielzeit eines Spiels kannst du von Hand setzen, einzelne Spiele weglassen und die Listen als CSV-Tabelle speichern.
+- **Meldungen nur, wenn du magst:** wenn du ein Spiel durch hast, und einmal pro Woche oder Monat, wie es um den Stapel steht. Beides ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Stapel der Schande“ in der Bibliothek zeigt dieselben Listen. Ein Handy, das steuern darf, kann auch den Zustand eines Spiels setzen. Das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Stapel der Schande“ auf der Seite „Statistik“. Steam wird dafür nichts gefragt. Die Durchspielzeiten kommen mit deinem eigenen kostenlosen Schlüssel von IGDB oder von dir; auch ohne sie siehst du, was du nie angefasst hast.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

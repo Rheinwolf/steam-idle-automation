@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -88,6 +88,7 @@ final class Demo: @unchecked Sendable {
         case "room": return room(q)
         case "diary": return diary(q)
         case "trophies": return trophies(q)
+        case "pile": return pile(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -218,7 +219,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -785,6 +786,61 @@ final class Demo: @unchecked Sendable {
         if on { never.insert(id) } else { never.remove(id) }
     }
 
+    // the pile of shame (v3.4.4): the invented games with invented playthrough times; the idling of the demo does not count here either
+    private struct Waits {
+        var i: Int, appid: Int, name: String, state: String, hand: Bool, own: Int, need: Int, last: Int, have: Int, ach: Int
+        var left: Int { !PileAsk.open.contains(state) ? 0 : need == 0 ? -1 : max(0, need - own) }
+        var share: Int { left > 0 ? own * 100 / (own + left) : left == 0 ? 100 : -1 }
+    }
+    private var pileAt: Date?
+    private var pileMarks: [Int: String] = [:]
+    private lazy var pileOwn: [Int] = rows.enumerated().map { i, r in
+        let all = Int(r.hours * 60)
+        return i % 3 == 0 ? all : all * (45 - i % 10 * 3) / 100
+    }
+
+    private func pile(_ q: (String) -> String) -> JSON {
+        let needs = [14, 22, 6, 30, 12, 0, 25, 9, 8, 5, 40, 18]
+        var all: [Waits] = []
+        for (i, r) in rows.enumerated() where !r.hidden {
+            let own: Int = pileOwn[i], need: Int = needs[i % 12] * 60, hand = pileMarks[r.appid]
+            let ago: Int = i % 2 == 0 ? 1 + i : 90 + 31 * i
+            let auto: String = own < 15 ? "new" : need > 0 && own >= need ? PileAsk.done : i % 2 == 0 ? "going" : PileAsk.stalled
+            all.append(Waits(i: i, appid: r.appid, name: r.name, state: hand ?? auto, hand: hand != nil, own: own, need: need, last: own < 15 ? 0 : began - 86_400 * ago, have: r.ach, ach: max(0, r.achTotal)))
+        }
+        all.sort { $0.name.lowercased() < $1.name.lowercased() }
+        let next = all.filter { PileAsk.open.contains($0.state) }.sorted { a, b in
+            if (a.left < 0) != (b.left < 0) { return b.left < 0 }
+            return a.share != b.share ? a.share > b.share : a.left != b.left ? a.left < b.left : a.i < b.i
+        }
+        var lists: [String: [Waits]] = [PileAsk.next: next, PileAsk.all: all]
+        for state in PileAsk.states { lists[state] = all.filter { $0.state == state } }
+        let left: Int = next.reduce(0) { $0 + max(0, $1.left) }, done: Int = all.filter { $0.state == PileAsk.done || $0.state == "full" }.count, whole: Int = next.count + done
+        let show = PileAsk.shows.contains(q("show")) ? q("show") : PileAsk.next
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count)
+        let month = String(DiaryRow.days.string(from: Date(timeIntervalSince1970: TimeInterval(began - 30 * 86_400))).prefix(10))
+        var out: JSON = ["ok": true, "loaded": true, "running": pileAt.map { Date().timeIntervalSince($0) < 3 } ?? false, "failed": false, "now": Int(Date().timeIntervalSince1970), "looked": began, "beat": "", "show": show, "order": "near"]
+        out["counts"] = lists.mapValues(\.count) as JSON
+        out["share"] = whole == 0 ? 0 : done * 100 / whole
+        out["pile"] = ["games": next.count, "left": left, "unknown": next.filter { $0.left < 0 }.count, "pace": 390, "source": "diary", "until": left * 604_800 / 390] as JSON
+        out["trend"] = ["since": month, "games": next.count - 15] as JSON
+        out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { w -> JSON in
+            var j: JSON = ["appid": w.appid, "name": w.name, "state": w.state, "hand": w.hand, "own": w.own, "need": w.need, "guess": false]
+            j["left"] = w.left; j["share"] = w.share; j["last"] = w.last; j["lately"] = w.last > began - 14 * 86_400; j["hidden"] = false; j["have"] = w.have; j["ach"] = w.ach
+            return j
+        }
+        return out
+    }
+
+    private func markPile(_ body: JSON) throws {
+        let appid = J.i(body["appid"])
+        guard rows.contains(where: { $0.appid == appid && !$0.hidden }), let state = body["state"] as? String, state.isEmpty || PileAsk.marks.contains(state) else { throw ApiError.server(code: 400, text: "unknown game") }
+        pileMarks[appid] = state.isEmpty ? nil : state
+    }
+
     // the play diary (v3.4.1): five invented games, one of them runs right now
     private struct Played { var game: Int, start: Int, end: Int; var seconds: Int { end - start } }
     private var diaryAt: Date?
@@ -1188,6 +1244,8 @@ final class Demo: @unchecked Sendable {
         case "diary_look": diaryAt = Date()
         case "trophy_look": trophyAt = Date()
         case "trophy_stop": trophyAt = nil
+        case "pile_look": pileAt = Date()
+        case "pile_mark": try markPile(body)
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()

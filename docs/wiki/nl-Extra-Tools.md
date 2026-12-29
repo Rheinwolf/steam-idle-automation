@@ -242,6 +242,16 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Ook op Android en iPhone:** de pagina ‘Prijzenkast’ in de bibliotheek toont dezelfde lijsten en de schakelaar. De telefoon slaat er niets van op.
 - Je opent hem met de knop ‘Prijzenkast’ op de pagina ‘Statistieken’. Hij heeft je Web API-sleutel nodig, en ‘Gamedetails’ moet openbaar zijn op Steam. Een grote bibliotheek wordt stukje bij beetje met pauzes opgevraagd, later alleen nog games met nieuwe prestaties. Losse games en games met duizenden prestaties kun je weglaten.
 
+## 📚 De stapel der schaamte wegwerken (3.4.4)
+
+- **Wat er nog wacht:** ‘Stapel der schaamte’ verdeelt je hele bibliotheek in deze groepen: Nooit aangeraakt, Speel ik nu, Blijven liggen, Uitgespeeld, Volledig beheerst, Opgegeven, Eindigt nooit.
+- **Alleen wat je echt hebt gespeeld telt:** idlen gaat eraf, en achievements die dit programma ontgrendelde tellen niet. Een game met 100 % die niemand ooit speelde, blijft op de stapel.
+- **Wat je nu kunt uitspelen:** de games in de volgorde die jij kiest, elk met de resterende tijd. Je ziet ook hoeveel uur de hele stapel kost en wanneer hij in jouw tempo weg is.
+- **Jouw woord telt:** je kunt de staat en de speelduur van een game zelf instellen, losse games weglaten en de lijsten als CSV-tabel opslaan.
+- **Meldingen alleen als je wilt:** als je een game hebt uitgespeeld, en eens per week of maand hoe het met de stapel gaat. Beide staan uit tot je ze aanzet.
+- **Ook op Android en iPhone:** de pagina ‘Stapel der schaamte’ in de bibliotheek toont dezelfde lijsten. Een telefoon die mag bedienen, kan ook de staat van een game instellen. De telefoon bewaart er niets van.
+- Je opent hem met de knop ‘Stapel der schaamte’ op de pagina ‘Statistieken’. Steam wordt hiervoor niets gevraagd. De speelduren komen van IGDB met je eigen gratis sleutel, of van jou; ook zonder zie je wat je nooit hebt aangeraakt.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

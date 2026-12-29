@@ -8,6 +8,17 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Neu – Den Stapel der Schande abarbeiten
+- **Was noch wartet:** „Stapel der Schande“ sortiert deine ganze Bibliothek in diese Gruppen: Nie angefasst, Spiele ich gerade, Liegen geblieben, Durchgespielt, Gemeistert, Aufgegeben, Endet nie.
+- **Es zählt nur, was du wirklich gespielt hast:** Idlen ist abgezogen, und Achievements, die dieses Programm freigeschaltet hat, zählen nicht. Ein Spiel mit 100 %, das nie jemand gespielt hat, bleibt auf dem Stapel.
+- **Was als Nächstes dran ist:** die Spiele in der Reihenfolge, die du wählst, jedes mit seiner Restzeit. Dazu siehst du, wie viele Stunden der ganze Stapel braucht und wann er bei deinem Tempo weg ist.
+- **Dein Wort gilt:** Zustand und Durchspielzeit eines Spiels kannst du von Hand setzen, einzelne Spiele weglassen und die Listen als CSV-Tabelle speichern.
+- **Meldungen nur, wenn du magst:** wenn du ein Spiel durch hast, und einmal pro Woche oder Monat, wie es um den Stapel steht. Beides ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Stapel der Schande“ in der Bibliothek zeigt dieselben Listen. Ein Handy, das steuern darf, kann auch den Zustand eines Spiels setzen. Das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Stapel der Schande“ auf der Seite „Statistik“. Steam wird dafür nichts gefragt. Die Durchspielzeiten kommen mit deinem eigenen kostenlosen Schlüssel von IGDB oder von dir; auch ohne sie siehst du, was du nie angefasst hast.
+
 ## [3.4.3] – 2026-12-30
 
 ### Neu – Ein Trophäenschrank mit deinen seltensten Achievements

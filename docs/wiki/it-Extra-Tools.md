@@ -242,6 +242,16 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Anche su Android e iPhone:** la pagina «Bacheca dei trofei» nella libreria mostra gli stessi elenchi e l'interruttore. Il telefono non salva nulla.
 - Si apre con il pulsante «Bacheca dei trofei» nella pagina «Statistiche». Serve la tua chiave Web API, e i «dettagli di gioco» devono essere pubblici su Steam. Una libreria grande viene chiesta poco per volta, con pause; poi solo i giochi con nuovi achievement. Puoi lasciare fuori singoli giochi e quelli con migliaia di achievement.
 
+## 📚 Smaltire la pila della vergogna (3.4.4)
+
+- **Che cosa aspetta ancora:** «Pila della vergogna» divide tutta la libreria in questi gruppi: Mai toccato, In corso, Lasciato a metà, Finito, Padroneggiato, Abbandonato, Senza fine.
+- **Conta solo ciò che hai giocato davvero:** l'idling viene tolto e gli achievement sbloccati da questo programma non contano. Un gioco al 100 % che nessuno ha mai giocato resta nella pila.
+- **Che cosa finire dopo:** i giochi nell'ordine che scegli, ognuno con il tempo che manca. Vedi anche quante ore richiede tutta la pila e quando sparisce al tuo ritmo.
+- **La tua parola conta:** puoi impostare a mano lo stato e la durata di un gioco, escludere singoli giochi e salvare gli elenchi come tabella CSV.
+- **Messaggi solo se vuoi:** quando hai finito un gioco, e una volta alla settimana o al mese come va la pila. Entrambi sono spenti finché non li attivi.
+- **Anche su Android e iPhone:** la pagina «Pila della vergogna» nella libreria mostra gli stessi elenchi. Un telefono che può comandare può anche impostare lo stato di un gioco. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Pila della vergogna» nella pagina «Statistiche». A Steam non viene chiesto nulla. Le durate arrivano da IGDB con la tua chiave gratuita, oppure da te; anche senza vedi che cosa non hai mai toccato.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

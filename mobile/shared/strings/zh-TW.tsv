@@ -1521,6 +1521,42 @@ tr_err_limit	Steam 暫時收到太多查詢。15 分鐘後可以繼續。
 tr_err_changed	Steam 有回應，但不再提供成就的稀有度。
 tr_err_private	Steam 未顯示成就。請在 Steam 隱私設定中將「遊戲詳情」設為公開。
 tr_phone	電腦向 Steam 查詢並傳來清單。這支手機不會儲存。
+pl_title	積灰遊戲堆
+pl_look	重新計算
+pl_reading	正在清點遊戲堆…
+pl_failed	還沒有遊戲庫的時數。請先在電腦上載入遊戲清單，然後再查看。
+pl_empty	堆是空的。要麼你都破關了，要麼你數得不老實。
+pl_sum	堆裡的遊戲：%1$s，剩餘時間：%2$s
+pl_unknown	沒有已知時數：%1$s
+pl_pace	每週 %1$s 小時，需要 %2$s
+pl_never	依你現在的速度：永遠玩不完
+pl_trend	自 %1$s 起：%2$s 款
+pl_share	已完成：%1$s %%
+pl_no_times	還沒有已知的破關時數。請在遊戲庫設定中填寫免費的 IGDB 金鑰，或在遊戲上按右鍵自己輸入時數。
+pl_order	順序：%1$s。可在設定中變更。
+pl_own	自己的小時數
+pl_need	破關時數
+pl_left	剩餘時間
+pl_played	上次真正遊玩
+pl_mark	設定狀態…
+pl_date_lately	最近兩週內
+pl_date_idled	未知，之後掛過機
+pl_date_none	據知從未玩過
+pl_order_near	進度最高的優先
+pl_order_short	最快能破關的優先
+pl_order_old	等得最久的優先
+pl_order_long	剩餘最長的優先
+pl_show_next	接下來破關什麼
+pl_show_all	所有遊戲
+pl_state_new	從沒碰過
+pl_state_going	正在玩
+pl_state_stalled	擱置
+pl_state_done	已破關
+pl_state_full	精通
+pl_state_dropped	已放棄
+pl_state_endless	沒有結局
+pl_state_auto	自動判斷
+pl_phone	電腦會傳來你從沒碰過或沒破關的遊戲，以及它們需要多久。這支手機不會儲存。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

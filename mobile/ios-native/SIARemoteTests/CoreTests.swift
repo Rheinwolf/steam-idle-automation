@@ -1508,6 +1508,37 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "trophy_stop"]); XCTAssertFalse(try page().running)
     }
 
+    // v3.4.4: the pile of shame; what the PC does not know is not zero, and a state from a newer PC still waits
+    func testThePileOfShame() {
+        XCTAssertEqual(PileAsk(show: PileAsk.stalled, words: " a b ").query(offset: 50, limit: 9), "show=stalled&q=a%20b&offset=50&limit=9")
+        let items: [JSON] = [["appid": 7, "name": "X", "state": "going", "own": 60, "need": 660, "left": 600, "share": 9, "last": 5], ["appid": 8, "state": "resting", "hand": true], ["appid": 9, "state": "done", "left": 0]]
+        let p = PilePage(["loaded": true, "counts": ["next": 2, "new": 1, "all": 9] as JSON, "share": 25, "order": "old", "pile": ["games": 2, "left": 600, "unknown": 1, "pace": 300, "until": 1_209_600] as JSON,
+                          "trend": ["since": "2026-12-01", "games": -3] as JSON, "total": 3, "items": items])
+        XCTAssertEqual(["next", "new", "all", "full"].map { p.counts[$0] }, [2, 1, 9, 0]); XCTAssertEqual([p.games, p.left, p.unknown, p.pace, p.until, p.more], [2, 600, 1, 300, 1_209_600, -3])
+        XCTAssertEqual(p.since, "2026-12-01"); XCTAssertEqual(p.order, "old"); XCTAssertFalse(p.busy)
+        XCTAssertEqual(p.items.map(\.open), [true, true, false]); XCTAssertEqual(p.items[1].left, -1); XCTAssertTrue(p.items[1].hand)
+        let none = PilePage(["trend": NSNull()])
+        XCTAssertTrue(none.busy); XCTAssertEqual(none.until, -1); XCTAssertEqual(none.since, ""); XCTAssertEqual(none.order, "near"); XCTAssertFalse(PilePage(["failed": true]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).pile)
+        XCTAssertEqual(Route(url: Route.pile.url), .pile)
+    }
+
+    func testThePileOfTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: PileAsk = PileAsk()) throws -> PilePage { PilePage(try own.answer("GET", "pile?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in PileAsk.shows {
+            let p = try page(PileAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertTrue(p.items.allSatisfy { show == PileAsk.all || (show == PileAsk.next ? $0.open : $0.state == show) })
+        }
+        let p = try page(), first = p.items[0].appid
+        XCTAssertEqual(p.games, p.total); XCTAssertEqual(p.left, p.items.reduce(0) { $0 + max(0, $1.left) }); XCTAssertEqual(p.items.map(\.share), p.items.map(\.share).sorted(by: >)); XCTAssertGreaterThan(p.unknown, 0); XCTAssertGreaterThan(p.until, 0)
+        _ = try own.answer("POST", "action", ["action": "pile_mark", "appid": first, "state": "dropped"])
+        XCTAssertEqual(try page(PileAsk(show: "dropped")).items.map(\.hand), [true]); XCTAssertEqual(try page().games, p.games - 1)
+        _ = try own.answer("POST", "action", ["action": "pile_mark", "appid": first, "state": ""]); XCTAssertEqual(try page().items, p.items)
+        XCTAssertThrowsError(try own.answer("POST", "action", ["action": "pile_mark", "appid": 5, "state": "done"])); XCTAssertThrowsError(try own.answer("POST", "action", ["action": "pile_mark", "appid": first, "state": "going"]))
+        XCTAssertEqual(try page(PileAsk(show: PileAsk.all, words: "GOAT")).items.map(\.name), ["Goat Accountant"])
+        _ = try own.answer("POST", "action", ["action": "pile_look"]); XCTAssertTrue(try page().busy)
+    }
+
     // v3.4.1: the play diary; what the PC does not know is not zero
     func testThePlayDiary() {
         XCTAssertEqual(DiaryAsk(show: DiaryAsk.days, period: DiaryAsk.year, words: " a b ").query(offset: 50, limit: 9), "show=days&q=a%20b&offset=50&limit=9&period=year")

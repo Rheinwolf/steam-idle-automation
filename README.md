@@ -549,6 +549,7 @@ steam-idle serve playtime
 | 3.4.1 | A diary of what you really played | ✅ |
 | 3.4.2 | “Make room” and “Play diary” say the same, and nothing goes without a question | ✅ |
 | 3.4.3 | A trophy cabinet with your rarest achievements | ✅ |
+| 3.4.4 | Work off your pile of shame | ✅ |
 
 ## For developers
 

@@ -38,6 +38,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `room_guard.json` (3.4.0) | Qué unidades se avisaron como casi llenas, y cuándo. Se queda en este PC. |
 | `play_diary.json` (3.4.1) | A qué juegos jugaste tú, desde cuándo y hasta cuándo. Se queda en este PC; los móviles vinculados pueden verlo si no lo desactivas. |
 | `trophies.json` (3.4.3) | Tus logros desbloqueados con su nombre y su rareza, una lista por cuenta de Steam. Se queda en este PC; los móviles emparejados pueden verla mientras no lo desactives. |
+| `shame_pile.json` (3.4.4) | Los estados que has fijado a mano y la altura de la pila cada día, por cuenta de Steam. Se queda en este PC; los móviles vinculados pueden ver la pila si no lo desactivas. |
 | `friend_status.json` (3.2.9) | Tu estado de Steam anterior a la sesión, por cada cuenta de Steam, para que vuelva incluso tras un bloqueo. Se queda en este PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Tus insignias, sus cromos y lo que cuestan en el mercado los que faltan. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos y primeras palabras de los últimos artículos sobre tus juegos. Si se vacía, se llena solo de nuevo; las marcas de lectura y las estrellas se conservan. |

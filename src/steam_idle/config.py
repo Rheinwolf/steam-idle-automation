@@ -889,6 +889,7 @@ class Settings:
     remote_room: str = "all"              # … and how full the drives are, with the installed games (v3.4.0): all | control | admin | off
     remote_trophies: str = "all"          # … and the rarest achievements (v3.4.3): all | control | admin | off
     remote_diary: str = "all"             # … and the diary of what was really played (v3.4.1): all | control | admin | off
+    remote_pile: str = "all"              # … and the pile of shame (v3.4.4): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1120,6 +1121,28 @@ class Settings:
     trophy_pause: float = 1.0              # seconds between two questions, 0.5-30
     trophy_desktop: bool = True            # message on the PC
     trophy_phone: bool = True              # message on the phone
+    # v3.4.4 pile of shame: which games still wait to be played or finished (see shame_pile.py)
+    pile_on: bool = True                   # look a few times a day, and note once a day how high the pile is
+    pile_touch: int = 15                   # really played less than … minutes = never touched, 0-600
+    pile_rest: int = 60                    # not played for … days = left lying, 1-3650
+    pile_time: str = "main"                # which playthrough time: main | extra | full
+    pile_done: int = 100                   # finished from … percent of it, 10-500
+    pile_full: bool = True                 # every achievement unlocked by the person = mastered
+    pile_guess: int = 0                    # games without a known time: assume … hours, 0-1000, 0 = not known
+    pile_igdb: bool = True                 # ask IGDB for missing times (needs the person's own key)
+    pile_going: bool = True                # what is being played right now is on the pile as well
+    pile_free: bool = False                # free games count
+    pile_family: bool = False              # games borrowed from the Steam family count
+    pile_never: list[int] = field(default_factory=list)     # do not belong in the list
+    pile_order: str = "near"               # what to finish next: near (furthest on) | short (least left) | old (waits the longest) | long
+    pile_next_max: int = 0                 # only games with at most … hours left, 0-10000, 0 = any
+    pile_pace: int = 0                     # hours played in a week, 0-168, 0 = work it out
+    pile_pace_days: int = 30               # … from the last … days of the diary, 7-365
+    pile_cheer: bool = False               # say so when a game is finished
+    pile_report: str = "none"              # sum up: none | week | month
+    pile_hour: int = 9                     # … not before … o'clock, 0-23
+    pile_desktop: bool = True              # message on the PC
+    pile_phone: bool = True                # message on the phone
     # v1.3.9: save places from the open Ludusavi manifest (see ludusavi.py)
     savegame_ludusavi: bool = True         # use the Ludusavi database (downloaded on demand, ~18 MB)
     savegame_ludusavi_scope: str = "library"  # library | installed | cloud (= Steam Cloud folders only)
@@ -1528,7 +1551,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "pile", "power"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1536,7 +1559,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "pile", "power"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1547,7 +1570,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "pile", "power"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1556,7 +1579,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "power"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway", "release", "news", "party", "perfect", "paid", "cards", "wish", "saves", "level", "steam", "shots", "room", "diary", "trophy", "pile", "power"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -2259,8 +2282,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_watch, friend_status, game_news, giveaways, net_watch, paid_prices, pc_power, perfect_games, play_diary, power_cost, release_calendar, room_guard, save_guard, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
-    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import card_watch, friend_status, game_news, giveaways, net_watch, paid_prices, pc_power, perfect_games, play_diary, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
+    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **card_watch.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

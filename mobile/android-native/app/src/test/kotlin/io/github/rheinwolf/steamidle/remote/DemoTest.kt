@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.PileAsk
+import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -196,6 +198,23 @@ class DemoTest {
         val alone = page(TrophyAsk(own = true)); assertTrue(alone.own && alone.leftOut > 0 && alone.unlocked < all.unlocked)
         assertTrue(page(TrophyAsk(words = "GOAT")).items.all { it.game == "Goat Accountant" })
         assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_stop"}""")); assertFalse(page().running)
+    }
+
+    /** v3.4.4: the demo says the same in every list, and a mark can be taken back. */
+    @Test fun thePileOfTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.pile); assertTrue(api.ping().has("pile") && api.ping().can("pile_look") && api.ping().can("pile_mark")); assertTrue(api.pile(PileAsk()).items.isNotEmpty())
+        suspend fun page(ask: PileAsk = PileAsk()) = PilePage(own.answer("GET", "pile", ask.query(0, 200)))
+        fun mark(appid: Int, state: Any) = JSONObject(mapOf("action" to "pile_mark", "appid" to appid, "state" to state))
+        for (show in PileAsk.SHOWS) { val p = page(PileAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.items.all { show == PileAsk.ALL || (if (show == PileAsk.NEXT) it.open else it.state == show) }) }
+        val p = page(); assertEquals(p.games, p.total); assertEquals(p.left, p.items.sumOf { maxOf(0, it.left) }); assertEquals(p.unknown, p.items.count { it.left < 0 }); assertTrue(p.unknown > 0 && p.until > 0 && p.since.isNotEmpty())
+        assertEquals(p.items.map { it.share }.sortedDescending(), p.items.map { it.share })
+        val first = p.items[0]; own.answer("POST", "action", body = mark(first.appid, "dropped"))
+        assertEquals("dropped" to true, page(PileAsk("dropped")).items.single().let { it.state to it.hand }); assertEquals(p.games - 1, page().games)
+        own.answer("POST", "action", body = mark(first.appid, "")); assertEquals(p.items, page().items)
+        for (bad in listOf(mark(5, "done"), mark(first.appid, "going"), mark(first.appid, 3))) assertTrue(runCatching { own.answer("POST", "action", body = bad) }.isFailure)
+        assertEquals(listOf("Goat Accountant"), page(PileAsk(PileAsk.ALL, "GOAT")).items.map { it.name })
+        assertFalse(page().busy); own.answer("POST", "action", body = JSONObject("""{"action":"pile_look"}""")); assertTrue(page().busy)
     }
 
     /** v3.4.1: invented sessions; every list adds up to the same. */

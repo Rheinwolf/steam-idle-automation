@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import beat_times, card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -142,6 +142,7 @@ class FakeBridge:
         self.room = self._room()
         self.diary = self._diary()
         self.trophies = self._trophies()
+        self.pile = self._pile()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -584,6 +585,24 @@ class FakeBridge:
     def remote_trophies(self, ask: dict) -> dict:
         return remote_trophies.answer(self.trophies, ask)
 
+    def _pile(self) -> pile_desk.PileDesk:
+        """v3.4.4: the made-up library with made-up playthrough times; the rules are those of the program."""
+        now, sid = int(time.time()), str(savegames.STEAMID64_BASE + 7)
+        there = Path(self.folder.name)
+        days = {shame_pile.today(now - n * 86_400).isoformat(): [6 + n // 9, 3, 4, 2, 0, 9000 + n * 60] for n in range(1, 40)}
+        shame_pile.save(there / shame_pile.FILE_NAME, {"accounts": {sid: {**shame_pile.empty(), "days": days}}}, sid)
+        games = [Game(a, n, playtime_minutes=0 if i % 4 == 0 else 200 * i, recent_minutes=300 if i in (1, 2) else 0) for i, (a, n) in enumerate(GAMES)]
+        engine = SimpleNamespace(settings=Settings(language="en", steam_id=sid), t=Translator("en"), log=self.feed.append, catalog=None, games=games, diary=self.diary)
+        desk = pile_desk.PileDesk(engine, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
+        times = {a: beat_times.BeatTime(main=8.0 + 7 * i, reports=9) for i, (a, _n) in enumerate(GAMES) if i % 5 != 4}
+        desk._path = lambda: there / shame_pile.FILE_NAME       # type: ignore[method-assign]
+        desk._work = lambda _o, _s, _a, games, seen: {"facts": shame_pile.facts(games, {}, seen, play_history.History({"idle": {}, "ach": {}}), now),   # type: ignore[method-assign]
+                                                      "times": times, "own": {}, "beat_error": "", "loaded": True, "failed": False}
+        return desk
+
+    def remote_pile(self, ask: dict) -> dict:
+        return remote_pile.answer(self.pile, ask)
+
     def remote_shots(self, ask: dict, pictures: bool) -> dict:
         return remote_shots.answer(self.shots, ask, pictures)
 
@@ -620,6 +639,8 @@ class FakeBridge:
             return self.trophies.action(action)
         if action.startswith("diary_"):
             return self.diary.action(action)
+        if action.startswith("pile_"):
+            return self.pile.action(action, body)
         if action.startswith("shots_"):
             return self.shots.action(action)
         if action.startswith("saves_"):

@@ -539,6 +539,7 @@ steam-idle serve playtime
 | 3.4.1 | Een dagboek van wat je echt hebt gespeeld | ✅ |
 | 3.4.2 | ‘Ruimte maken’ en ‘Speeldagboek’ zeggen hetzelfde, en niets gaat weg zonder vraag | ✅ |
 | 3.4.3 | Een prijzenkast met je zeldzaamste prestaties | ✅ |
+| 3.4.4 | De stapel der schaamte wegwerken | ✅ |
 
 ## Community
 

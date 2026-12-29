@@ -1521,6 +1521,42 @@ tr_err_limit	Steam 暂时收到了太多查询。15 分钟后可以继续。
 tr_err_changed	Steam 有回应，但不再提供成就的稀有度。
 tr_err_private	Steam 未显示成就。请在 Steam 隐私设置中将“游戏详情”设为公开。
 tr_phone	电脑向 Steam 查询并发来列表。这部手机不会保存。
+pl_title	吃灰游戏堆
+pl_look	重新计算
+pl_reading	正在清点游戏堆…
+pl_failed	还没有游戏库的时长。请先在电脑上加载游戏列表，然后再查看。
+pl_empty	堆是空的。要么你都通关了，要么你数得不老实。
+pl_sum	堆里的游戏：%1$s，剩余时间：%2$s
+pl_unknown	没有已知时长：%1$s
+pl_pace	每周 %1$s 小时，需要 %2$s
+pl_never	按你现在的速度：永远玩不完
+pl_trend	自 %1$s 起：%2$s 款
+pl_share	已完成：%1$s %%
+pl_no_times	还没有已知的通关时长。请在游戏库设置中填写免费的 IGDB 密钥，或右键点击游戏自己输入时长。
+pl_order	顺序：%1$s。可在设置中更改。
+pl_own	自己的小时数
+pl_need	通关时长
+pl_left	剩余时间
+pl_played	上次真正游玩
+pl_mark	设置状态…
+pl_date_lately	最近两周内
+pl_date_idled	未知，之后挂过机
+pl_date_none	据知从未玩过
+pl_order_near	进度最高的优先
+pl_order_short	最快能通关的优先
+pl_order_old	等得最久的优先
+pl_order_long	剩余最长的优先
+pl_show_next	接下来通关什么
+pl_show_all	所有游戏
+pl_state_new	从没碰过
+pl_state_going	正在玩
+pl_state_stalled	搁置
+pl_state_done	已通关
+pl_state_full	精通
+pl_state_dropped	已放弃
+pl_state_endless	没有结局
+pl_state_auto	自动判断
+pl_phone	电脑会发来你从没碰过或没通关的游戏，以及它们需要多久。这部手机不会保存。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

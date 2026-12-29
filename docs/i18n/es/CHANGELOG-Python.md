@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.4] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_pile.py`, `tests/test_qt_pile.py`)
+
 ## [3.4.3] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

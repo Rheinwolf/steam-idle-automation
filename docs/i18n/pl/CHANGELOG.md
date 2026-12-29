@@ -8,6 +8,17 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Nowość – Rozprawić się z kupką wstydu
+- **Co jeszcze czeka:** „Kupka wstydu” dzieli całą bibliotekę na te grupy: Nieruszona, Gram teraz, Odłożona, Ukończona, Opanowana, Porzucona, Bez końca.
+- **Liczy się tylko to, w co naprawdę grano:** idling jest odejmowany, a osiągnięcia odblokowane przez ten program się nie liczą. Gra ze 100 %, w którą nikt nigdy nie grał, zostaje na kupce.
+- **Co ukończyć teraz:** gry w wybranej kolejności, każda z pozostałym czasem. Widać też, ile godzin zajmie cała kupka i kiedy zniknie w twoim tempie.
+- **Twoje słowo się liczy:** stan i czas przejścia gry można ustawić ręcznie, pominąć pojedyncze gry i zapisać listy jako tabelę CSV.
+- **Powiadomienia tylko na życzenie:** po ukończeniu gry oraz raz w tygodniu lub miesiącu o stanie kupki. Oba są wyłączone, dopóki ich nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Kupka wstydu” w bibliotece pokazuje te same listy. Telefon, który może sterować, może też ustawić stan gry. Telefon niczego z tego nie zapisuje.
+- Otwiera się przyciskiem „Kupka wstydu” na stronie „Statystyki”. Steam nie jest o nic pytany. Czasy przejścia pochodzą z IGDB z twoim własnym darmowym kluczem albo od ciebie; bez nich też widać, czego nigdy nie ruszono.
+
 ## [3.4.3] – 2026-12-30
 
 ### Nowość – Gablota z najrzadszymi osiągnięciami

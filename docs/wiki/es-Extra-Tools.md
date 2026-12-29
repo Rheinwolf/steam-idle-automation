@@ -242,6 +242,16 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **También en Android y iPhone:** la página «Vitrina de trofeos» de la biblioteca muestra las mismas listas y el interruptor. El móvil no guarda nada.
 - Se abre con el botón «Vitrina de trofeos» de la página «Estadísticas». Necesita tu clave Web API, y los «detalles de los juegos» deben ser públicos en Steam. Una biblioteca grande se consulta poco a poco y con pausas; después solo los juegos con logros nuevos. Puedes dejar fuera juegos sueltos y los que tienen miles de logros.
 
+## 📚 Acabar con la pila de la vergüenza (3.4.4)
+
+- **Lo que aún espera:** «Pila de la vergüenza» ordena toda tu biblioteca en estos grupos: Sin tocar, Jugando, A medias, Acabado, Dominado, Abandonado, Sin final.
+- **Solo cuenta lo que has jugado de verdad:** el idling se descuenta y los logros desbloqueados por este programa no cuentan. Un juego al 100 % que nadie ha jugado sigue en la pila.
+- **Qué acabar después:** los juegos en el orden que elijas, cada uno con el tiempo que le queda. También ves cuántas horas pide toda la pila y cuándo desaparece a tu ritmo.
+- **Tu palabra cuenta:** puedes fijar a mano el estado y la duración de un juego, dejar fuera juegos sueltos y guardar las listas como tabla CSV.
+- **Mensajes solo si quieres:** cuando hayas acabado un juego, y una vez por semana o por mes cómo va la pila. Ambos están desactivados hasta que los actives.
+- **También en Android y iPhone:** la página «Pila de la vergüenza» de la biblioteca muestra las mismas listas. Un móvil que puede controlar también puede fijar el estado de un juego. El móvil no guarda nada de eso.
+- Se abre con el botón «Pila de la vergüenza» de la página «Estadísticas». No se pregunta nada a Steam. Las duraciones vienen de IGDB con tu propia clave gratuita, o de ti; sin ellas también ves lo que nunca has tocado.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

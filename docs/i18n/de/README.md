@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.4.1 | Ein Tagebuch, was du wirklich gespielt hast | ✅ |
 | 3.4.2 | „Platz schaffen“ und „Spieltagebuch“ sagen dasselbe, und nichts geht ohne Nachfrage | ✅ |
 | 3.4.3 | Ein Trophäenschrank mit deinen seltensten Achievements | ✅ |
+| 3.4.4 | Den Stapel der Schande abarbeiten | ✅ |
 
 ## Community
 

@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Venir à bout de la pile de la honte (3.4.4)
+
+- **Aussi sur Android et iPhone :** la page « Pile de la honte » dans la bibliothèque montre les mêmes listes. Un téléphone autorisé à piloter peut aussi fixer l'état d'un jeu. Le téléphone n'en garde rien.
+- Le téléphone reçoit les noms de tes jeux avec leur état, tes propres heures, la durée de jeu et la dernière fois que tu as vraiment joué. Il peut aussi définir l'état d'un jeu.
+
 ## Une vitrine avec vos succès les plus rares (3.4.3)
 
 - **Aussi sur Android et iPhone :** la page « Vitrine à trophées » de la bibliothèque montre les mêmes listes et l'option. Le téléphone n'en garde rien.

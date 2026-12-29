@@ -14,6 +14,8 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.PileAsk
+import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -693,6 +695,18 @@ class CoreTest {
         assertEquals(0.4, p.items[0].percent, 0.0); assertEquals("X", p.items[2].game); assertEquals(-1.0, p.items[2].rarest, 0.0); assertEquals(3, p.items.map { it.id }.distinct().size)
         val none = TrophyPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("net", TrophyPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).trophies)
+    }
+
+    /** v3.4.4: the pile of shame. What the PC does not know is not zero, and a state from a newer PC still waits. */
+    @Test fun thePileOfShame() {
+        assertEquals(mapOf("show" to "stalled", "q" to "a b", "offset" to "50", "limit" to "9"), PileAsk(PileAsk.STALLED, " a b ").query(50, 9))
+        val p = PilePage(JSONObject("""{"loaded":true,"counts":{"next":2,"new":1,"all":9},"share":25,"order":"old","pile":{"games":2,"left":600,"unknown":1,"pace":300,"until":1209600},"trend":{"since":"2026-12-01","games":-3},
+            "total":2,"items":[{"appid":7,"name":"X","state":"going","own":60,"need":660,"left":600,"share":9,"last":5,"lately":true},{"appid":8,"name":"Y","state":"resting","hand":true},{"appid":9,"state":"done","left":0}]}"""))
+        assertEquals(listOf(2, 1, 9, 0), listOf("next", "new", "all", "full").map(p::count)); assertEquals(listOf(2, 600, 1, 300), listOf(p.games, p.left, p.unknown, p.pace)); assertEquals(1_209_600L, p.until)
+        assertEquals("2026-12-01" to -3, p.since to p.more); assertEquals("old", p.order); assertFalse(p.busy)
+        assertEquals(listOf(true, true, false), p.items.map { it.open }); assertEquals(-1, p.items[1].left); assertTrue(p.items[1].hand)
+        val none = PilePage(JSONObject("""{"trend":null}""")); assertTrue(none.busy && none.items.isEmpty()); assertEquals(-1L, none.until); assertEquals("" to "near", none.since to none.order); assertFalse(PilePage(JSONObject("""{"failed":true}""")).busy)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).pile)
     }
 
     /** v3.4.1: the play diary. What the PC does not know is not zero. */

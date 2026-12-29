@@ -8,6 +8,17 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Nouveau – Venir à bout de la pile de la honte
+- **Ce qui attend encore :** « Pile de la honte » range toute votre bibliothèque dans ces groupes : Jamais touché, En cours, Laissé de côté, Fini, Maîtrisé, Abandonné, Sans fin.
+- **Seul compte ce que vous avez vraiment joué :** l'idling est déduit, et les succès débloqués par ce programme ne comptent pas. Un jeu à 100 % que personne n'a jamais joué reste sur la pile.
+- **Quoi finir ensuite :** les jeux dans l'ordre de votre choix, chacun avec le temps restant. Vous voyez aussi combien d'heures demande toute la pile et quand elle aura disparu à votre rythme.
+- **Votre parole compte :** vous pouvez fixer vous-même l'état et la durée d'un jeu, laisser des jeux de côté et enregistrer les listes en tableau CSV.
+- **Des messages seulement si vous le voulez :** quand vous avez fini un jeu, et une fois par semaine ou par mois où en est la pile. Les deux sont désactivés tant que vous ne les activez pas.
+- **Aussi sur Android et iPhone :** la page « Pile de la honte » dans la bibliothèque montre les mêmes listes. Un téléphone autorisé à piloter peut aussi fixer l'état d'un jeu. Le téléphone n'en garde rien.
+- Vous l'ouvrez avec le bouton « Pile de la honte » sur la page « Statistiques ». Rien n'est demandé à Steam pour cela. Les durées viennent d'IGDB avec votre propre clé gratuite, ou de vous ; sans elles, vous voyez quand même ce que vous n'avez jamais touché.
+
 ## [3.4.3] – 2026-12-30
 
 ### Nouveau – Une vitrine avec vos succès les plus rares

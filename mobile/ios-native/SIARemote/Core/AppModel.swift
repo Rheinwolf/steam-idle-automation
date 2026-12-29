@@ -969,6 +969,17 @@ final class AppModel {
     /// `trophy_look` or `trophy_stop`; the page itself shows what happens.
     func trophyDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// The pile of shame, for the phones the PC allows it (v3.4.4).
+    var pileOn: Bool { ping?.canPile == true && status?.me?.pile == true }
+
+    func pile(_ ask: PileAsk, offset: Int, limit: Int) async -> PilePage? {
+        guard let pc = current, pileOn, let p = try? await api(pc).pile(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func lookAtPile() async -> Bool { await roomAction("pile_look", [:]) }
+    func markPile(_ appid: Int, _ state: String) async -> Bool { await roomAction("pile_mark", ["appid": appid, "state": state]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

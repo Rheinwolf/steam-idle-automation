@@ -1521,6 +1521,42 @@ tr_err_limit	Steam への問い合わせが多すぎました。15 分後に続�
 tr_err_changed	Steam は応答しますが、実績の珍しさを返さなくなりました。
 tr_err_private	Steam が実績を表示しません。Steam のプライバシー設定で「ゲームの詳細」を公開にしてください。
 tr_phone	PC が Steam に問い合わせて一覧を送ります。このスマホには保存されません。
+pl_title	積みゲーの山
+pl_look	計算し直す
+pl_reading	山を数えています…
+pl_failed	ライブラリの時間がまだありません。PC でゲーム一覧を読み込んでから、もう一度確認してください。
+pl_empty	山は空です。全部終わったか、正直に数えていないかのどちらかです。
+pl_sum	山にあるゲーム：%1$s、残り時間：%2$s
+pl_unknown	時間が不明：%1$s
+pl_pace	週 %1$s 時間なら %2$s かかります
+pl_never	今のペースでは：永遠に終わりません
+pl_trend	%1$s から：%2$s 本
+pl_share	達成：%1$s %%
+pl_no_times	クリア時間がまだわかりません。ライブラリの設定に無料の IGDB キーを入力するか、ゲームを右クリックして時間を入力してください。
+pl_order	並び順：%1$s。設定で変更できます。
+pl_own	自分のプレイ時間
+pl_need	クリア時間
+pl_left	残り時間
+pl_played	最後に実際に遊んだ日
+pl_mark	状態を設定…
+pl_date_lately	この 2 週間以内
+pl_date_idled	不明（その後放置）
+pl_date_none	記録なし
+pl_order_near	一番進んでいるものから
+pl_order_short	早く終わるものから
+pl_order_old	一番長く待っているものから
+pl_order_long	残りが長いものから
+pl_show_next	次にクリアするもの
+pl_show_all	すべてのゲーム
+pl_state_new	未プレイ
+pl_state_going	プレイ中
+pl_state_stalled	放置中
+pl_state_done	クリア済み
+pl_state_full	極めた
+pl_state_dropped	あきらめた
+pl_state_endless	終わりなし
+pl_state_auto	自動で判定
+pl_phone	PC から届くのは、触っていないゲームやクリアしていないゲームと、その所要時間です。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

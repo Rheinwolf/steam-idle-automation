@@ -8,6 +8,17 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Nieuw – De stapel der schaamte wegwerken
+- **Wat er nog wacht:** ‘Stapel der schaamte’ verdeelt je hele bibliotheek in deze groepen: Nooit aangeraakt, Speel ik nu, Blijven liggen, Uitgespeeld, Volledig beheerst, Opgegeven, Eindigt nooit.
+- **Alleen wat je echt hebt gespeeld telt:** idlen gaat eraf, en achievements die dit programma ontgrendelde tellen niet. Een game met 100 % die niemand ooit speelde, blijft op de stapel.
+- **Wat je nu kunt uitspelen:** de games in de volgorde die jij kiest, elk met de resterende tijd. Je ziet ook hoeveel uur de hele stapel kost en wanneer hij in jouw tempo weg is.
+- **Jouw woord telt:** je kunt de staat en de speelduur van een game zelf instellen, losse games weglaten en de lijsten als CSV-tabel opslaan.
+- **Meldingen alleen als je wilt:** als je een game hebt uitgespeeld, en eens per week of maand hoe het met de stapel gaat. Beide staan uit tot je ze aanzet.
+- **Ook op Android en iPhone:** de pagina ‘Stapel der schaamte’ in de bibliotheek toont dezelfde lijsten. Een telefoon die mag bedienen, kan ook de staat van een game instellen. De telefoon bewaart er niets van.
+- Je opent hem met de knop ‘Stapel der schaamte’ op de pagina ‘Statistieken’. Steam wordt hiervoor niets gevraagd. De speelduren komen van IGDB met je eigen gratis sleutel, of van jou; ook zonder zie je wat je nooit hebt aangeraakt.
+
 ## [3.4.3] – 2026-12-30
 
 ### Nieuw – Een prijzenkast met je zeldzaamste prestaties

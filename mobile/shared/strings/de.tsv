@@ -1521,6 +1521,42 @@ tr_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weite
 tr_err_changed	Steam antwortet, sagt aber nicht mehr, wie selten die Achievements sind.
 tr_err_private	Steam zeigt keine Achievements. Stell "Spieldetails" in deinen Steam-Privatsphäre-Einstellungen auf öffentlich.
 tr_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
+pl_title	Stapel der Schande
+pl_look	Neu ausrechnen
+pl_reading	Der Stapel wird gezählt …
+pl_failed	Die Stunden deiner Bibliothek sind noch nicht da. Lade am PC die Spieleliste und sieh dann noch einmal nach.
+pl_empty	Der Stapel ist leer. Entweder bist du fertig, oder du zählst nicht ehrlich.
+pl_sum	Spiele auf dem Stapel: %1$s, Restzeit: %2$s
+pl_unknown	ohne bekannte Zeit: %1$s
+pl_pace	bei %1$s h pro Woche dauert das %2$s
+pl_never	bei deinem jetzigen Tempo: nie
+pl_trend	seit %1$s: %2$s Spiele
+pl_share	Geschafft: %1$s %%
+pl_no_times	Noch sind keine Durchspielzeiten bekannt. Trag in den Einstellungen der Bibliothek einen kostenlosen IGDB-Schlüssel ein, oder tippe die Zeit per Rechtsklick auf ein Spiel selbst ein.
+pl_order	Reihenfolge: %1$s. Ändern kannst du sie in den Einstellungen.
+pl_own	Eigene Stunden
+pl_need	Durchspielzeit
+pl_left	Restzeit
+pl_played	Zuletzt wirklich gespielt
+pl_mark	Stand setzen …
+pl_date_lately	in den letzten 2 Wochen
+pl_date_idled	unbekannt, seitdem geidlet
+pl_date_none	nie, soweit bekannt
+pl_order_near	Am weitesten gespielt zuerst
+pl_order_short	Am schnellsten fertig zuerst
+pl_order_old	Am längsten wartend zuerst
+pl_order_long	Größte Brocken zuerst
+pl_show_next	Was als Nächstes durchspielen
+pl_show_all	Alle Spiele
+pl_state_new	Nie angefasst
+pl_state_going	Spiele ich gerade
+pl_state_stalled	Liegen geblieben
+pl_state_done	Durchgespielt
+pl_state_full	Gemeistert
+pl_state_dropped	Aufgegeben
+pl_state_endless	Endet nie
+pl_state_auto	Automatisch bestimmen
+pl_phone	Dein PC schickt, welche Spiele du nie angefasst oder nie beendet hast und wie lange sie dauern würden. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

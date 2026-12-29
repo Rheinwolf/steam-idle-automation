@@ -696,6 +696,27 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `trophy_pause` | 1 | Kupa dolabı – İki sorgu arası bekleme, saniye [0.5–30] (3.4.3) |
 | `trophy_desktop` | açık | Kupa dolabı – Bu bilgisayarda ileti (3.4.3) |
 | `trophy_phone` | açık | Kupa dolabı – Telefonda ileti (3.4.3) |
+| `pile_on` | açık | Utanç yığını – Yığını takip et. Günde birkaç kez bakar ve grafik ile bildirimler için günde bir kez yığının yüksekliğini not eder. Bunun için Steam'e hiçbir şey sorulmaz. (3.4.4) |
+| `pile_touch` | 15 | Utanç yığını – Gerçekte … dakikadan az oynanan = hiç dokunulmamış [0–600] (3.4.4) |
+| `pile_rest` | 60 | Utanç yığını – … gün oynanmazsa yarım kalmış sayılır [1–3650] (3.4.4) |
+| `pile_time` | `main` | Utanç yığını – Hangi bitirme süresi sayılsın: `main` = Hikâye (önerilen) / `extra` = Hikâye ve ekstralar / `full` = Her şey (%100). Yoksa en yakın olan kullanılır. Kendi girdiğin süreler her zaman önceliklidir. (3.4.4) |
+| `pile_done` | 100 | Utanç yığını – Bitirme süresinin % … kadarından itibaren bitmiş [10–500]. Steam jeneriği görüp görmediğini söylemez, bu yüzden saatler yetmek zorunda. Bir oyun yanlışsa listede elle ayarla. (3.4.4) |
+| `pile_full` | açık | Utanç yığını – Tüm başarımlar = ustalaşılmış. Yalnızca kendin açtıysan. Bu programın başarım açtığı oyunlar da hiç oynamadığın oyunlar da sayılmaz. (3.4.4) |
+| `pile_guess` | 0 | Utanç yığını – Süresi bilinmeyen oyunlar: … saat varsay (0 = açık bırak) [0–1000]. Kalan süre ve "bitmiş" için geçerlidir. Bu süreler ~ ile işaretlenir. (3.4.4) |
+| `pile_igdb` | açık | Utanç yığını – Eksik süreleri IGDB'ye sor. Yalnızca kendi ücretsiz IGDB anahtarınla; kütüphanedeki bitirme süreleriyle aynı anahtar. Onsuz yalnızca kayıtlı ve kendi sürelerin sayılır. (3.4.4) |
+| `pile_going` | açık | Utanç yığını – Şu an oynadıklarım da yığında olsun (3.4.4) |
+| `pile_free` | kapalı | Utanç yığını – Ücretsiz oyunları say (3.4.4) |
+| `pile_family` | kapalı | Utanç yığını – Steam ailesinden ödünç alınan oyunları say (3.4.4) |
+| `pile_never` | `[]` | Utanç yığını – Yığına koyma. Virgülle ayrılmış AppID'ler: örneğin performans testleri ve araçlar. (3.4.4) |
+| `pile_order` | `near` | Utanç yığını – Sırada ne bitirilsin: `near` = Önce en çok ilerlenen / `short` = Önce en çabuk biten / `old` = Önce en uzun süredir bekleyen / `long` = Önce en uzun olan (3.4.4) |
+| `pile_next_max` | 0 | Utanç yığını – Yalnızca en fazla … saati kalan oyunları öner (0 = hepsi) [0–10000] (3.4.4) |
+| `pile_pace` | 0 | Utanç yığını – Haftada … saat oynuyorum (0 = hesapla) [0–168]. Oyun günlüğünden, günlük henüz yeniyse Steam'deki son iki haftadan hesaplanır. Idle oynamak değildir. (3.4.4) |
+| `pile_pace_days` | 30 | Utanç yığını – Son … günden hesapla [7–365] (3.4.4) |
+| `pile_cheer` | kapalı | Utanç yığını – Bir oyunu bitirdiğimde haber ver (3.4.4) |
+| `pile_report` | `none` | Utanç yığını – Özet gönder: `none` = Hiçbir zaman / `week` = Her hafta, pazartesi / `month` = Her ay, ayın ilk günü (3.4.4) |
+| `pile_hour` | 9 | Utanç yığını – Özet saat …'den önce gelmesin [0–23] (3.4.4) |
+| `pile_desktop` | açık | Utanç yığını – Bu bilgisayarda ileti (3.4.4) |
+| `pile_phone` | açık | Utanç yığını – Telefonda ileti (3.4.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Onların kayıtlarını da ara (önerilir) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Steam'e kendi eklediğin oyunlar (2.5.5) |
@@ -896,6 +917,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_room` (3.4.0) | `all` | Sürücüleri ve yüklü oyunları kim görür: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Telefon her sürücünün kısa adını, boş alanı ve her oyun için adı, boyutu, kendi saatlerinizi, son oynamayı ve kayıt yedeğinin yaşını alır. Klasör yok. Telefondan hiçbir şey kaldırılamaz. |
 | `remote_diary` (3.4.1) | `all` | Oyun günlüğünü kim görür: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Telefon, hangi oyunu ne zaman ve ne kadar oynadığını ve kütüphanenin gerçek saatlerini alır. Telefondan hiçbir şey değiştirilemez veya silinemez. |
 | `remote_trophies` (3.4.3) | `all` | Telefonlarda kupa dolabı: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Telefon en nadir başarımlarının adlarını oyunlarıyla, puanları ve toplamları alır. Gizlenen oyunlar dışarıda kalır. |
+| `remote_pile` (3.4.4) | `all` | Utanç yığınını kim görür: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Telefon oyunlarının adlarını durumlarıyla, kendi saatlerini, bitirme süresini ve en son ne zaman gerçekten oynadığını alır. Bir oyunun durumunu da ayarlayabilir. |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
@@ -939,7 +961,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3), `saves` = Oyun kayıtlarını otomatik yedekle (3.3.4), `level` = Steam seviyesi (3.3.5), `steam` = Steam kontrolü (3.3.7), `shots` = Ekran görüntülerini otomatik kopyala (3.3.8), `room` = Dolu sürücülerde yer aç (3.4.0), `diary` = Oyun günlüğü (3.4.1), `trophy` = Kupa dolabı (3.4.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `news` = Oyunlarının haberleri, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı, `paid` = Ödenen fiyatlar (3.3.0), `cards` = Kart nöbetçisi (3.3.1), `wish` = İstek listesi ve indirim alarmı (3.3.3), `saves` = Oyun kayıtlarını otomatik yedekle (3.3.4), `level` = Steam seviyesi (3.3.5), `steam` = Steam kontrolü (3.3.7), `shots` = Ekran görüntülerini otomatik kopyala (3.3.8), `room` = Dolu sürücülerde yer aç (3.4.0), `diary` = Oyun günlüğü (3.4.1), `trophy` = Kupa dolabı (3.4.3), `pile` = Utanç yığını (3.4.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

@@ -1521,6 +1521,42 @@ tr_err_limit	지금은 Steam에 너무 많이 물었습니다. 15분 뒤에 계�
 tr_err_changed	Steam이 응답하지만 과제의 희귀도를 더는 알려 주지 않습니다.
 tr_err_private	Steam이 과제를 보여 주지 않습니다. Steam 개인정보 설정에서 '게임 세부 정보'를 공개로 바꾸세요.
 tr_phone	PC가 Steam에 물어보고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
+pl_title	쌓아 둔 게임 더미
+pl_look	다시 계산
+pl_reading	더미를 세는 중 …
+pl_failed	라이브러리 시간이 아직 없습니다. PC에서 게임 목록을 불러온 뒤 다시 확인하세요.
+pl_empty	더미가 비었습니다. 다 끝냈거나, 솔직하게 세지 않았거나 둘 중 하나입니다.
+pl_sum	더미의 게임: %1$s, 남은 시간: %2$s
+pl_unknown	시간을 모름: %1$s
+pl_pace	일주일에 %1$s시간이면 %2$s 걸립니다
+pl_never	지금 속도로는: 영원히 못 끝냅니다
+pl_trend	%1$s부터: 게임 %2$s
+pl_share	완료: %1$s %%
+pl_no_times	아직 알려진 클리어 시간이 없습니다. 라이브러리 설정에 무료 IGDB 키를 입력하거나, 게임을 오른쪽 클릭해 시간을 직접 입력하세요.
+pl_order	순서: %1$s. 설정에서 바꿀 수 있습니다.
+pl_own	직접 플레이한 시간
+pl_need	클리어 시간
+pl_left	남은 시간
+pl_played	실제로 마지막 플레이
+pl_mark	상태 설정 …
+pl_date_lately	최근 2주 이내
+pl_date_idled	알 수 없음, 이후 방치
+pl_date_none	알려진 기록 없음
+pl_order_near	가장 많이 진행한 게임부터
+pl_order_short	가장 빨리 끝나는 게임부터
+pl_order_old	가장 오래 기다린 게임부터
+pl_order_long	가장 오래 걸리는 게임부터
+pl_show_next	다음에 끝낼 게임
+pl_show_all	모든 게임
+pl_state_new	손대지 않음
+pl_state_going	플레이 중
+pl_state_stalled	하다 멈춤
+pl_state_done	끝냄
+pl_state_full	마스터
+pl_state_dropped	포기함
+pl_state_endless	끝이 없음
+pl_state_auto	자동으로 정하기
+pl_phone	PC는 손대지 않았거나 끝내지 않은 게임과 걸리는 시간을 보냅니다. 이 휴대폰은 저장하지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -84,6 +84,7 @@ import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
+import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -611,6 +612,10 @@ class AppModel(
     /** The rarest achievements, for the phones the PC allows it (v3.4.3). */
     val trophiesOn get() = has("trophies") && status?.me?.trophies == true
     suspend fun trophies(ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.trophies(ask, offset, limit, opened) }
+
+    /** The pile of shame, for the phones the PC allows it (v3.4.4). */
+    val pileOn get() = has("pile") && status?.me?.pile == true
+    suspend fun pile(ask: PileAsk, offset: Int = 0, limit: Int = 50) = ask { it.pile(ask, offset, limit) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

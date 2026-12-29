@@ -1521,6 +1521,42 @@ tr_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
 tr_err_changed	Steam answers, but no longer says how rare the achievements are.
 tr_err_private	Steam shows no achievements. Set "Game details" to Public in your Steam privacy settings.
 tr_phone	Your PC asks Steam and sends the list. This phone saves none of it.
+pl_title	Pile of shame
+pl_look	Work it out anew
+pl_reading	The pile is being counted …
+pl_failed	The hours of your library are not there yet. Load the game list on the PC, then look again.
+pl_empty	The pile is empty. Either you are done, or you are not counting honestly.
+pl_sum	Games on the pile: %1$s, time left: %2$s
+pl_unknown	without a known time: %1$s
+pl_pace	at %1$s h a week that takes %2$s
+pl_never	at your current pace: never
+pl_trend	since %1$s: %2$s games
+pl_share	Finished: %1$s %%
+pl_no_times	No playthrough times are known yet. Enter a free IGDB key in the settings of the library, or right-click a game to type in its time.
+pl_order	Order: %1$s. It can be changed in the settings.
+pl_own	Own hours
+pl_need	Playthrough time
+pl_left	Time left
+pl_played	Really played last
+pl_mark	Set state …
+pl_date_lately	in the last 2 weeks
+pl_date_idled	not known, idled since
+pl_date_none	never, as far as known
+pl_order_near	Furthest on first
+pl_order_short	Least time left first
+pl_order_old	Waiting the longest first
+pl_order_long	Most time left first
+pl_show_next	What to finish next
+pl_show_all	All games
+pl_state_new	Never touched
+pl_state_going	Playing
+pl_state_stalled	Left lying
+pl_state_done	Finished
+pl_state_full	Mastered
+pl_state_dropped	Given up
+pl_state_endless	Never ends
+pl_state_auto	Decide automatically
+pl_phone	Your PC sends which games you never touched or never finished, and how long they would take. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

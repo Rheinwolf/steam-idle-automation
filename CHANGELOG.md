@@ -8,6 +8,17 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Added – Work off your pile of shame
+- **What is still waiting:** “Pile of shame” sorts your whole library into these groups: Never touched, Playing, Left lying, Finished, Mastered, Given up, Never ends.
+- **Only what you really played counts:** idling is taken off, and achievements unlocked by this program do not count. A game with 100 % that nobody ever played stays on the pile.
+- **What to finish next:** the games in the order you choose, each with the time left. You also see how many hours the whole pile takes and when it is gone at your own pace.
+- **Your word counts:** you can set the state and the playthrough time of a game by hand, leave out single games and save the lists as a CSV table.
+- **Messages only if you like:** when you have finished a game, and once a week or month how the pile is doing. Both are off until you turn them on.
+- **On Android and iPhone, too:** the page “Pile of shame” in the library shows the same lists. A phone that may control can also set the state of a game. The phone saves none of it.
+- You open it with the button “Pile of shame” on the page “Statistics”. Nothing is asked at Steam for it. The playthrough times come from IGDB with your own free key, or from you; without them it still shows what you never touched.
+
 ## [3.4.3] – 2026-12-30
 
 ### Added – A trophy cabinet with your rarest achievements

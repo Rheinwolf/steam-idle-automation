@@ -31,6 +31,7 @@ class Engine(headless.Engine):
         self.room = mock.Mock()
         self.diary = mock.Mock()
         self.trophies = mock.Mock()
+        self.pile = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

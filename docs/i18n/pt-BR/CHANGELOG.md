@@ -8,6 +8,17 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Novo – Dar conta da pilha da vergonha
+- **O que ainda espera:** “Pilha da vergonha” separa toda a sua biblioteca nestes grupos: Nunca tocado, Jogando, Largado, Terminado, Dominado, Abandonado, Sem fim.
+- **Só conta o que você jogou de verdade:** o idling é descontado, e conquistas desbloqueadas por este programa não contam. Um jogo com 100 % que ninguém nunca jogou continua na pilha.
+- **O que terminar em seguida:** os jogos na ordem que você escolher, cada um com o tempo que falta. Você também vê quantas horas a pilha inteira pede e quando ela some no seu ritmo.
+- **A sua palavra vale:** você pode definir à mão o estado e a duração de um jogo, deixar jogos de fora e salvar as listas como tabela CSV.
+- **Mensagens só se você quiser:** quando terminar um jogo, e uma vez por semana ou mês como vai a pilha. As duas ficam desligadas até você ligar.
+- **Também no Android e no iPhone:** a página “Pilha da vergonha” na biblioteca mostra as mesmas listas. Um celular que pode controlar também pode definir o estado de um jogo. O celular não guarda nada disso.
+- Você abre com o botão “Pilha da vergonha” na página “Estatísticas”. Nada é perguntado ao Steam. As durações vêm do IGDB com a sua própria chave gratuita, ou de você; sem elas você ainda vê o que nunca tocou.
+
 ## [3.4.3] – 2026-12-30
 
 ### Novo – Uma estante com as suas conquistas mais raras
