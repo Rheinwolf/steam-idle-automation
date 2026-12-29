@@ -759,6 +759,9 @@ final class AppModel {
         if !items.isEmpty { reloadList() }
     }
 
+    /// Starts or stops one game. `want` says which, so an old picture on the phone never does the opposite.
+    func toggle(_ appid: Int, _ want: String) async { await action("game_toggle", ["appid": appid, "want": want]) }
+
     private func sorry(_ e: ApiError) {
         switch e {
         case .server(_, let text): show(text); Haptics.error(prefs)

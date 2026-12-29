@@ -13,6 +13,8 @@ final class Listener {
     private(set) var trouble = ""
 
     @ObservationIgnored private var engine: AVAudioEngine?
+    /// The sound of the phone belongs to this app now, also when the microphone then did not start.
+    @ObservationIgnored private var loud = false
     @ObservationIgnored private var request: SFSpeechAudioBufferRecognitionRequest?
     @ObservationIgnored private var task: SFSpeechRecognitionTask?
     @ObservationIgnored private var pause: Task<Void, Never>?
@@ -56,6 +58,7 @@ final class Listener {
         request.requiresOnDeviceRecognition = local && recognizer.supportsOnDeviceRecognition
         let session = AVAudioSession.sharedInstance(), engine = AVAudioEngine()
         do {
+            loud = true
             try session.setCategory(.record, mode: .measurement, options: .duckOthers)
             try session.setActive(true, options: .notifyOthersOnDeactivation)
             let input = engine.inputNode, format = input.outputFormat(forBus: 0)
@@ -98,10 +101,13 @@ final class Listener {
 
     /// The microphone goes off, music of other apps comes back.
     private func silence() {
-        guard let engine else { return }
-        engine.stop()
-        engine.inputNode.removeTap(onBus: 0)
-        self.engine = nil
+        if let engine {
+            engine.stop()
+            engine.inputNode.removeTap(onBus: 0)
+        }
+        engine = nil
+        guard loud else { return }
+        loud = false
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 

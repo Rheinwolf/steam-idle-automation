@@ -46,7 +46,7 @@ class Base(unittest.TestCase):
 
 class CleaningTest(Base):
     def test_nonsense_becomes_a_plan_that_works(self) -> None:
-        out = plans.normalize_plans([{"blocks": [{"goal": "x", "hours": "abc", "games": 5, "low": 9, "high": 2, "share": 900}, 3]}, "no"])
+        out = plans.normalize_plans([{"blocks": [{"goal": "x", "hours": "abc", "minutes": 10 ** 400, "games": 5, "low": 9, "high": 2, "share": 900}, 3]}, "no"])
         self.assertEqual(len(out), 1)
         block = out[0]["blocks"][0]
         self.assertEqual((block["goal"], block["hours"], block["games"], block["low"], block["high"], block["share"]),
@@ -190,7 +190,7 @@ class TakeOverTest(Base):
         endless = sch.is_endless_mode(view)
         plans.use_done(set(done))
         self.assertTrue(plans.adopt(s))
-        if plans._needs(plans.active(s))[0]:
+        if plans._needs(plans.active(s)["blocks"])[0]:
             plans._grouped = (plans.active(s)["unknown"], plans.active(s)["family"])
         after = [(g.appid, round(sch.run_seconds(g, view))) for g in sch.select_games(games, set(done), view).todo]
         self.assertEqual(after, before)
@@ -244,6 +244,48 @@ class TakeOverTest(Base):
         self.assertTrue(plans.follow(s, ["playlist_active"]))
         self.assertEqual(plans.active(s)["blocks"][0]["goal"], "touch")
         self.assertFalse(plans.follow(s, ["qt_design"]))
+
+    def test_one_old_hour_key_leaves_the_rest_alone(self) -> None:
+        """v3.1.9: the keys beside it are left over from before the plan and must not come back."""
+        s = Settings(skip_above_hours=100, hours_per_game=0, target_mode="price", price_goal=0.5)
+        s.plans, s.plan_active = [plan({"hours": 40, "cap": 2}, {"goal": "each", "hours": 3}, {"goal": "endless"})], "p1"
+        s.hours_per_game = 5.0
+        self.assertTrue(plans.follow(s, ["hours_per_game"]))
+        self.assertEqual([(b["goal"], b["hours"], b["cap"]) for b in plans.active(s)["blocks"]],
+                         [("hours", 40, 5), ("each", 5, 0), ("each", 5, 0)])
+        s.skip_above_hours = 60.0
+        plans.follow(s, ["skip_above_hours"])
+        self.assertEqual([(b["goal"], b["hours"], b["cap"]) for b in plans.active(s)["blocks"]],
+                         [("hours", 60, 5), ("hours", 60, 5), ("hours", 60, 5)])
+        s.skip_above_hours = 0.0
+        plans.follow(s, ["skip_above_hours"])
+        self.assertEqual({(b["goal"], b["hours"]) for b in plans.active(s)["blocks"]}, {("each", 5)})
+        s.plans = [plan({"goal": "combo", "hours": 70, "cap": 1})]
+        plans.follow(s, ["hours_per_game"])
+        self.assertEqual([(b["goal"], b["hours"], b["cap"]) for b in plans.active(s)["blocks"]], [("combo", 70, 5)])
+
+    def test_a_playlist_with_the_target_of_the_settings(self) -> None:
+        """v3.1.9: that target may be a price per hour. Nobody asked for the prices, so the run waited for ever."""
+        store = {1: mock.Mock(regular=2000, final=1000, lowest=None, free=False)}
+        times = {1: mock.Mock(main=30.0, extra=None, complete=None, reports=50)}
+        for mode in ("price", "combo", "beat"):
+            with self.subTest(mode):
+                plans.forget()
+                s = Settings(target_mode=mode, skip_above_hours=50, price_goal=0.5, playlist_active="pl1")
+                s.playlists = playlists.normalize_playlists([{"id": "pl1", "name": "L", "games": [1], "goal": "app"}])
+                plans.adopt(s)
+                self.assertTrue(plans.waits(s))
+                self.assertEqual((plans.needs_prices(s), plans.uses_beat(s)), (True, mode == "beat"))
+                with mock.patch.object(plans.beat_times, "compute_targets", return_value={1: 30.0}):
+                    plans.compute(s, [game(1)], lambda _source: store, dict, lambda: (times, {}))()
+                self.assertFalse(plans.waits(s))
+                view = playlists.view(s)
+                self.assertEqual(playlists.plan(view).stage(1, 0), 0)
+                self.assertAlmostEqual(sch.game_target(1, view, 0), 30.0 if mode == "beat" else price_target.target_hours(20.0, 0.5))
+                if mode == "price":     # another price goal in the settings counts at once
+                    s.price_goal = 0.25
+                    self.assertTrue(plans.waits(s))
+                    self.assertEqual(playlists.plan(view).stage(1, 0), plans.WAIT)
 
     def test_the_file_of_before_is_kept(self) -> None:
         file = self.folder / "config.json"
@@ -374,6 +416,40 @@ class RunTest(Base):
         run._fill()
         self.assertEqual(self.ids(run), [2])
         self.assertEqual([g.appid for g in run.pending], [1])
+
+    def test_a_higher_target_counts_for_games_that_were_through(self) -> None:
+        """v3.1.9: 10 hours became 20 while the run was on; whoever had its 10 hours stayed "done"."""
+        run = self.run_of([game(1)], {"hours": 10})
+        self.step(run, 1)
+        self.assertEqual((run.jobs, run.finished), ([], 1))
+        base, library = run.settings._base, [game(1, 9.99)]         # Steam is a little behind
+        base.plans = [plan({"hours": 10, "order": "name_asc"})]
+        run.retarget(library)
+        self.assertEqual(run.pending, [])       # the same target: still through
+        base.plans = [plan({"hours": 20})]
+        run.retarget(library)
+        run._fill()
+        self.assertEqual(self.ids(run), [1])
+
+    def test_another_plan_begins_with_nothing_behind_it(self) -> None:
+        run = self.run_of([game(1)], {"hours": 10}, {"games": "list:gone"})
+        self.step(run, 1)
+        base = run.settings._base
+        base.plans = [*base.plans, plans.clean_plan({"name": "q", "blocks": [{"goal": "each", "hours": 3, "remember": False}]}, "p2")]
+        base.plan_active = "p2"             # its first block is called "b1" as well
+        run.retarget([game(1, 10)])
+        run._fill()
+        self.assertEqual(self.ids(run), [1])
+
+    def test_new_dice_count_for_games_that_were_through(self) -> None:
+        run = self.run_of([game(1)], {"goal": "random", "low": 1, "high": 100})
+        self.step(run, 1)
+        self.assertEqual(run.finished, 1)
+        with mock.patch.object(playtime_dice, "hours", return_value=5000.0):
+            plans.roll_again()
+            run.retarget([game(1, 1)])
+            run._fill()
+            self.assertEqual(self.ids(run), [1])
 
     def test_a_block_without_end_is_the_last_thing(self) -> None:
         run = self.run_of([game(1)], {"hours": 5}, {"goal": "endless"})

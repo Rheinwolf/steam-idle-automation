@@ -4,6 +4,17 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.9] – 2026-12-29
+
+### Corrigido – Os planos de tempo de jogo não travam mais
+- **Blocos com “Como diz a playlist”:** se a playlist tinha como meta um preço por hora ou zerar o jogo, o bloco esperava para sempre e nada começava. Agora ele roda, e as configurações mostram as opções certas.
+- **Uma nova meta vale para cada jogo:** depois de aumentar as horas, trocar de plano ou rolar os dados de novo, os jogos que já tinham passado continuavam “concluídos”. Agora eles seguem até a nova meta.
+- **Apps de celular antigos e linha de comando:** mudar as horas muda só as horas. Antes, o bloco podia virar de outro tipo.
+- **Sem janela (servidor):** um plano enviado pelo celular com um preço como meta agora carrega os preços na hora.
+- **Calculadora para alcançar outros:** links da Steam com “=” são aceitos.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Segurança – Alertas de segurança verificados e falhas corrigidas

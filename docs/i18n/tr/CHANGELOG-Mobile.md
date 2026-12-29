@@ -4,6 +4,15 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.1.9] – 2026-12-29
+
+### Düzeltildi – Bir dokunuş artık yanlış şeyi durdurmuyor
+- **“Durdurmadan önce sor” tek oyunlar için de geçerli:** listede ve oyun sayfasında soru eksikti.
+- **Başlat, başlat olarak kalır:** telefon eski durumu gösteriyorsa Başlat'a dokunmak çalışan bir oyunu durdurabiliyordu. Artık düğme yalnızca üzerinde yazanı yapıyor, tarayıcıdaki kumanda sayfasında da.
+- **iPhone:** sesli komutların mikrofonu başlayamazsa diğer uygulamaların müziği hemen geri gelir.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.

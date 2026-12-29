@@ -273,13 +273,11 @@ def _prices(s: Settings) -> bool:
 
 
 def _lowest(s: Settings) -> bool:
-    plan = plans.active(s)
-    sources = {b["price_source"] for b in plan["blocks"] if b["goal"] in plans.PRICED} if plan is not None else {s.price_source}
-    return price_target.SOURCE_LOWEST in sources
+    return price_target.SOURCE_LOWEST in plans.price_sources(s)
 
 
 def _beat(s: Settings) -> bool:
-    return plans.GOAL_BEAT in _goals(s)
+    return plans.uses_beat(s)
 
 
 def _beat_used(s: Settings) -> bool:

@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.9] – 2026-12-29
+
+### Opgelost – Speeltijdplannen blijven niet meer hangen
+- **Blokken met “Zoals de playlist zegt”:** had de playlist een prijs per uur of het uitspelen als doel, dan wachtte het blok eeuwig en startte er niets. Nu loopt het, en de instellingen tonen de juiste opties.
+- **Een nieuw doel geldt voor elke game:** na meer uren, een ander plan of opnieuw dobbelen bleven games die al klaar waren “klaar”. Nu gaan ze door tot het nieuwe doel.
+- **Oudere telefoon-apps en de opdrachtregel:** wie de uren wijzigt, wijzigt alleen de uren. Eerder kon het blok een ander soort worden.
+- **Zonder venster (server):** een plan van de telefoon met een prijs als doel laadt zijn prijzen nu meteen.
+- **Inhaalrekenaar:** Steam-links met een “=” erin worden geaccepteerd.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Beveiliging – Beveiligingsmeldingen gecontroleerd en lekken gedicht

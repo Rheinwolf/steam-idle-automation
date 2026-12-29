@@ -251,8 +251,8 @@ class Engine(BoomMixin, RankMixin):
         self._sync_secrets()
         self.log("Settings read again.")
         self._family_rules(False)
-        if lists:
-            self._playlist_changed()
+        if lists or playlists.has_plan(self.settings) and plans.waits(self.settings):
+            self._playlist_changed()        # the settings may be in place already (a phone), but not the prices they ask for
         else:
             self._retarget()
         self._next_schedule = 0.0

@@ -179,7 +179,13 @@ struct GameRow: View {
     @Environment(\.design) private var d
     @Environment(AppModel.self) private var model
     var game: Game
-    var onTap: (() -> Void)? = nil
+    /// Gets "start" or "stop".
+    var onTap: ((String) -> Void)? = nil
+    @State private var askStop = false
+
+    private func tap() {
+        if !running { onTap?("start") } else if model.prefs.confirmStop { askStop = true } else { onTap?("stop") }
+    }
 
     private var running: Bool { game.state == "running" }
 
@@ -204,8 +210,8 @@ struct GameRow: View {
             }
             .buttonStyle(.plain)
             .disabled(game.appid <= 0)
-            if let onTap {
-                Button { Haptics.tap(model.prefs); onTap() } label: {
+            if onTap != nil {
+                Button { Haptics.tap(model.prefs); tap() } label: {
                     Image(systemName: running ? "stop.circle.fill" : "play.circle.fill")
                         .font(.title2).foregroundStyle(running ? Sia.bad : Sia.ok).symbolRenderingMode(.hierarchical)
                         .contentTransition(.symbolEffect(.replace))
@@ -220,13 +226,17 @@ struct GameRow: View {
         }
         .siaCard(d, tint: running ? Sia.ok : nil, radius: max(12, d.radius - 6))
         .contextMenu {
-            if let onTap {
-                Button { onTap() } label: { Label(running ? t("stop") : t("start"), systemImage: running ? "stop.fill" : "play.fill") }
+            if onTap != nil {
+                Button { tap() } label: { Label(running ? t("stop") : t("start"), systemImage: running ? "stop.fill" : "play.fill") }
             }
             if let url = storeURL(game.appid) { Link(destination: url) { Label(t("d_store"), systemImage: "cart") } }
         }
         .siaSwipe(onTap != nil, label: running ? t("stop") : t("start"), icon: running ? "stop.fill" : "play.fill",
-                  tint: running ? Sia.bad : Sia.ok) { onTap?() }
+                  tint: running ? Sia.bad : Sia.ok) { tap() }
+        .confirmationDialog(t("ios_stop_confirm", game.name), isPresented: $askStop, titleVisibility: .visible) {
+            Button(t("stop"), role: .destructive) { onTap?("stop") }
+            Button(t("cancel"), role: .cancel) {}
+        }
     }
 }
 

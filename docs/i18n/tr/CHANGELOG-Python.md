@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.9] – 2026-12-29
+
+### Düzeltildi – Oynama süresi planları artık takılmıyor
+- **“Listede yazdığı gibi” seçili bloklar:** listenin hedefi saat başına fiyat veya oyunu bitirmekse blok sonsuza dek bekliyor ve hiçbir şey başlamıyordu. Artık çalışıyor ve ayarlar uygun seçenekleri gösteriyor.
+- **Yeni hedef her oyun için geçerli:** saatleri artırdıktan, planı değiştirdikten veya yeniden zar attıktan sonra tamamlanan oyunlar “bitti” olarak kalıyordu. Artık yeni hedefe kadar devam ediyorlar.
+- **Eski telefon uygulamaları ve komut satırı:** saatleri değiştirmek yalnızca saatleri değiştirir. Önceden blok başka bir türe dönüşebiliyordu.
+- **Penceresiz (sunucu):** telefondan gelen ve hedefi fiyat olan bir plan artık fiyatlarını hemen yüklüyor.
+- **Yetişme hesaplayıcısı:** içinde “=” olan Steam bağlantıları kabul ediliyor.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Güvenlik – Güvenlik uyarıları incelendi, açıklar kapatıldı

@@ -595,6 +595,9 @@ class AppModel(
         }
     }
 
+    /** Starts or stops one game. [want] says which, so an old picture on the phone never does the opposite. */
+    fun toggle(appid: Int, want: String) = act("game_toggle", mapOf("appid" to appid, "want" to want))
+
     // ---- lists ----
     var list by mutableStateOf(GameList.Playtime); private set
     var filter by mutableStateOf("all"); private set

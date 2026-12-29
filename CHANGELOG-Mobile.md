@@ -4,6 +4,15 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.1.9] – 2026-12-29
+
+### Fixed – One tap no longer stops the wrong thing
+- **“Ask before stopping” also holds for single games:** in the list and on the page of a game the question was missing.
+- **Start stays start:** if the phone still showed an old state, a tap on Start could stop a game that was already running. Now the button only does what it says, also on the remote page in the browser.
+- **iPhone:** if the microphone for the voice commands cannot start, the music of other apps comes back at once.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 No individual changes. This version only changes the desktop app.

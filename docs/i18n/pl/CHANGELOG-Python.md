@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.9] – 2026-12-29
+
+### Naprawiono – Plany czasu gry już się nie zawieszają
+- **Bloki z „Jak mówi playlista”:** jeśli celem playlisty była cena za godzinę lub ukończenie gry, blok czekał bez końca i nic się nie uruchamiało. Teraz działa, a ustawienia pokazują pasujące opcje.
+- **Nowy cel dotyczy każdej gry:** po zwiększeniu godzin, zmianie planu lub ponownym losowaniu gry, które już przeszły, pozostawały „gotowe”. Teraz działają dalej aż do nowego celu.
+- **Starsze aplikacje na telefon i wiersz poleceń:** zmiana godzin zmienia tylko godziny. Wcześniej blok mógł zmienić rodzaj.
+- **Bez okna (serwer):** plan z telefonu z ceną jako celem od razu wczytuje teraz ceny.
+- **Kalkulator doganiania:** linki Steam ze znakiem „=” są przyjmowane.
+
+- **Tests:** +7 (`tests/test_plans.py`, `tests/test_remote_settings.py`, `tests/test_chase.py`)
+
 ## [3.1.8] – 2026-12-28
 
 ### Bezpieczeństwo – Zgłoszenia bezpieczeństwa sprawdzone, luki zamknięte

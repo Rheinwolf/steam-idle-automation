@@ -202,7 +202,7 @@ struct ListsView: View {
                 LazyVStack(spacing: 8) {
                     ForEach(model.items) { g in
                         GameRow(game: g, onTap: model.can("game_toggle") && model.list == .playtime
-                                ? { Task { await model.action("game_toggle", ["appid": g.appid]) } } : nil)
+                                ? { want in Task { await model.toggle(g.appid, want) } } : nil)
                     }
                     if model.listLoading {
                         ProgressView().padding()

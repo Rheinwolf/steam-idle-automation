@@ -336,6 +336,22 @@ class ServerModeTest(unittest.TestCase):
         e._retarget()
         self.assertFalse(e._anew)
 
+    def test_a_plan_from_the_phone_gets_its_prices(self) -> None:
+        """v3.1.9: the settings are in place before the run is told, so nothing looked changed and nobody asked for the prices."""
+        from steam_idle import headless, plans
+        e = self.engine
+        self.addCleanup(plans.forget)
+        plans.forget()
+        for part in ("tripwire", "net", "giveaways", "releases", "milestones", "power", "phone_push", "outlets", "chat"):
+            setattr(e, part, mock.Mock())
+        for goal, asked in (("price", True), ("hours", False)):
+            plan = plans.clean_plan({"name": "p", "blocks": [{"goal": goal}]}, "p1")
+            with self.subTest(goal), mock.patch.multiple(e, _playlist_changed=mock.DEFAULT, _retarget=mock.DEFAULT, _family_rules=mock.DEFAULT,
+                                                         _sync_servers=mock.DEFAULT) as told:
+                e._store(plans=[plan], plan_active="p1")
+                headless.Engine.reload_settings(e)
+                self.assertEqual((told["_playlist_changed"].called, told["_retarget"].called), (asked, not asked))
+
     def test_a_busy_program_says_so(self) -> None:
         with self.assertRaises(TimeoutError):
             self.engine.remote_set("max_parallel", 7, patience=0.05)

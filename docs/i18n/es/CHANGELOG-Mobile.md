@@ -4,6 +4,15 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.1.9] – 2026-12-29
+
+### Corregido – Un toque ya no detiene lo que no debe
+- **«Preguntar antes de detener» vale también para un solo juego:** faltaba la pregunta en la lista y en la página de un juego.
+- **Iniciar es iniciar:** si el móvil mostraba un estado antiguo, tocar Iniciar podía detener un juego en marcha. Ahora el botón solo hace lo que dice, también en la página de control del navegador.
+- **iPhone:** si el micrófono de los comandos de voz no puede iniciarse, la música de otras apps vuelve al momento.
+
+- **Tests:** +1 (`mobile/android-native/…/RowsTest.kt`), +1 (`tests/test_phone_parity.py`)
+
 ## [3.1.8] – 2026-12-28
 
 Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
