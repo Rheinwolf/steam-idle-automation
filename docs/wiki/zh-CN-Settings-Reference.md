@@ -629,7 +629,7 @@
 | `sc_well` | 开 | Steam 检查 – 恢复正常时也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 检查 – 两个问题之间的间隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 检查 – 回答超过多少秒算慢（0 = 从不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 检查 – 向 Steam 询问的内容: `price` = 商店价格 / `dlcs` = 游戏的 DLC (3.4.9) / `details` = 游戏详情 / `page` = 游戏商店页面 / `search` = 免费游戏搜索 / `tags` = 标签名称 / `rare` = 成就稀有度 / `sets` = 成就列表及分组 / `news` = 游戏新闻 / `players` = 有多少人在玩某款游戏 (3.5.2) / `servers` = Steam 服务器列表 / `market` = 市场价格 / `library` = 您的游戏和时长 / `counts` = 每个游戏的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等级和徽章 / `profile` = 您的个人资料 / `wishes` = 您的愿望单 / `friends` = 您的好友列表 / `owned` = 您的账户拥有的内容 / `licences` = 您的许可 / `history` = 您的购买记录 / `cloud` = Steam 云中的文件 (3.5.3) / `badges` = 您的徽章页面和卡牌 / `inventory` = 您的库存 / `wallet` = 您钱包的货币和手续费 / `listings` = 您在市场上的出售 / `boosters` = 补充包制作页面 / `family` = 您的 Steam 家庭 / `devices` = 已登录 Steam 的设备 (3.3.7) |
+| `sc_probes` | `all` | Steam 检查 – 向 Steam 询问的内容: `price` = 商店价格 / `dlcs` = 游戏的 DLC (3.4.9) / `details` = 游戏详情 / `page` = 游戏商店页面 / `search` = 免费游戏搜索 / `tags` = 标签名称 / `rare` = 成就稀有度 / `sets` = 成就列表及分组 / `news` = 游戏新闻 / `players` = 有多少人在玩某款游戏 (3.5.2) / `mods` = 创意工坊模组的版本 (3.5.9) / `servers` = Steam 服务器列表 / `market` = 市场价格 / `library` = 您的游戏和时长 / `counts` = 每个游戏的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等级和徽章 / `profile` = 您的个人资料 / `wishes` = 您的愿望单 / `friends` = 您的好友列表 / `owned` = 您的账户拥有的内容 / `licences` = 您的许可 / `history` = 您的购买记录 / `cloud` = Steam 云中的文件 (3.5.3) / `badges` = 您的徽章页面和卡牌 / `inventory` = 您的库存 / `wallet` = 您钱包的货币和手续费 / `listings` = 您在市场上的出售 / `boosters` = 补充包制作页面 / `family` = 您的 Steam 家庭 / `devices` = 已登录 Steam 的设备 (3.3.7) |
 | `sc_desktop` | 开 | Steam 检查 – 在这台电脑上显示消息 (3.3.7) |
 | `sc_phone` | 开 | Steam 检查 – 在手机上显示消息 (3.3.7) |
 | `ssg_on` | 关 | 自动复制截图 – 自动复制新截图 (3.3.8) |
@@ -831,6 +831,24 @@
 | `comp_never` | `[]` | 随游戏启动的程序 – 从不启动程序的游戏（AppID，以逗号分隔） (3.5.8) |
 | `comp_desktop` | 开 | 随游戏启动的程序 – 在这台电脑上显示消息 (3.5.8) |
 | `comp_phone` | 关 | 随游戏启动的程序 – 在手机上显示消息 (3.5.8) |
+| `mods_on` | 开 | 创意工坊模组 – 关注我的模组. 每 100 个模组向 Steam 查询一次，不需要密钥也不需要登录。 (3.5.9) |
+| `mods_hours` | 12 | 创意工坊模组 – 每 … 小时查看一次 [1–336] (3.5.9) |
+| `mods_fresh` | 14 | 创意工坊模组 – 更新后 … 天内算作最近更新 [1–365] (3.5.9) |
+| `mods_sure` | 6 | 创意工坊模组 – 模组消失 … 小时后才通知 [0–72]. 届时第二次查看必须得出同样的结果。有些作者只是在修改时暂时隐藏模组。 (3.5.9) |
+| `mods_skip` | `[]` | 创意工坊模组 – 忽略这些游戏的模组. 用逗号分隔的数字，例如 620, 440。AppID 在商店页面的网址中。 (3.5.9) |
+| `mods_copy` | 关 | 创意工坊模组 – 自动复制新的和有变化的模组. 需要再占用与模组本身一样多的空间。具体多少见列表。 (3.5.9) |
+| `mods_dir` | `` | 创意工坊模组 – 副本文件夹. 留空 = 文档中的“Steam-Workshop”。其中每个游戏一个文件夹，里面每个模组一个文件夹。 (3.5.9) |
+| `mods_scope` | `all` | 创意工坊模组 – 复制哪些游戏的模组: `all` = 所有有模组的游戏 / `only` = 仅列表中的游戏 / `except` = 除列表外的所有游戏 (3.5.9) |
+| `mods_games` | `[]` | 创意工坊模组 – 游戏列表（AppID）. 用逗号分隔的数字，例如 620, 440。AppID 在商店页面的网址中。 (3.5.9) |
+| `mods_gone_only` | 关 | 创意工坊模组 – 只复制已消失的模组. 能省下很多空间，但 Steam 可能更快，在程序发现之前就把文件删掉。 (3.5.9) |
+| `mods_hidden` | 关 | 创意工坊模组 – 也复制已隐藏游戏的模组. 这样它们的名称会显示在文件夹上，任何人都看得到。 (3.5.9) |
+| `mods_keep` | 1 | 创意工坊模组 – 每个模组保留的旧版本数 [0–20]. 它们在该游戏的“_old”文件夹里：更新弄坏存档时的退路。0 = 新版本替换旧版本。 (3.5.9) |
+| `mods_item_mb` | 5000 | 创意工坊模组 – 忽略超过 … MB 的模组 [1–200000] (3.5.9) |
+| `mods_free_mb` | 5000 | 创意工坊模组 – 驱动器至少保留 … MB 可用空间（0 = 不检查） [0–1000000] (3.5.9) |
+| `mods_order` | `state` | 创意工坊模组 – 列表顺序: `state` = 需要留意的在前 / `changed` = 最近更改的在前 / `name` = 按名称 / `game` = 按游戏 / `size` = 最大的在前 (3.5.9) |
+| `mods_tell` | `none` | 创意工坊模组 – 关于模组的通知: `none` = 从不 / `gone` = 仅在有模组消失时 / `update` = 仅在有更新时 / `both` = 两者都通知 (3.5.9) |
+| `mods_desktop` | 开 | 创意工坊模组 – 在这台电脑上显示消息 (3.5.9) |
+| `mods_phone` | 开 | 创意工坊模组 – 在手机上显示消息 (3.5.9) |
 | `dl_on` | 开 | Steam 下载 – 关注 Steam 的下载. 读取 Steam 本来就写在这台电脑上的内容，并保存一份已完成的列表。不会为此联网询问 Steam。 (3.4.6) |
 | `dl_yield` | 关 | Steam 下载 – 挂机为下载让路. 仅当 Steam 因挂机而搁置下载时。游戏时长、成就和集换式卡牌会暂停，直到全部下载完，然后自动继续。如果你在 Steam 中允许游戏时下载，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下载 – 下载与电脑睡眠: `off` = 互不相关 / `wait` = 电脑保持唤醒，直到全部下载完（推荐） / `alone` = ……仅有下载时，之后也可以关机. 结束后怎么做由你在“电脑睡眠”中决定；那里没有选择时，电脑只是保持唤醒。你暂停的或 Steam 计划稍后进行的下载不算在内。 (3.4.6) |
@@ -1058,6 +1076,7 @@
 | `remote_jotter` (3.5.5) | `control` | 手机上的游戏笔记: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你写的全部内容、评分、状态和时长，始终加密传输，且不会保存。允许控制的手机也可以写笔记。隐藏的游戏不会发送。 |
 | `remote_shops` (3.5.6) | `all` | 手机上的其他商店游戏: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到名称、商店、是否已安装、你的时长以及与 Steam 的匹配，绝不会收到文件夹。隐藏的游戏不会发送。 |
 | `remote_companions` (3.5.8) | `control` | 手机上的游戏程序: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机能看到程序名称、是否打开以及最近发生的事，绝不会看到文件或文件夹。可控制的手机能开启或关闭某个程序的自动启动，但不能添加或启动程序。 |
+| `remote_mods` (3.5.9) | `all` | 手机上的创意工坊模组: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机能看到模组的状态和大小，绝不会看到这台电脑的文件夹。副本始终保存在电脑上。已隐藏的游戏保持隐藏。 |
 | `remote_downloads` (3.4.6) | `all` | 谁可以查看 Steam 的下载: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到 Steam 正在下载和已下载内容的名称与大小、速度，以及挂机是否在让路。不含文件夹。有控制权限的手机可以让挂机让路或继续。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
@@ -1102,7 +1121,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3), `pile` = 吃灰游戏堆 (3.4.4), `download` = Steam 下载 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的游戏的 DLC (3.4.9), `players` = 玩家人数 (3.5.2), `cloud` = Steam 云中的存档 (3.5.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud, mods, shops` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3), `pile` = 吃灰游戏堆 (3.4.4), `download` = Steam 下载 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的游戏的 DLC (3.4.9), `players` = 玩家人数 (3.5.2), `cloud` = Steam 云中的存档 (3.5.3), `mods` = 创意工坊模组 (3.5.9), `shops` = 其他商店的游戏 (3.5.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

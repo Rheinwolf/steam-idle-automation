@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Acompanhar e guardar seus mods da Oficina (3.5.9)
+
+- **No Android e no iPhone:** a mesma lista com busca e filtros, também na demo. Dali você pode iniciar uma nova verificação ou uma cópia; os arquivos ficam sempre no PC e pastas nunca são enviadas.
+- Os celulares veem os mods com estado e tamanho, nunca uma pasta deste PC. As cópias ficam sempre no PC. Jogos ocultos continuam ocultos.
+
 ## Programas que começam e terminam com seus jogos (3.5.8)
 
 - **No Android e no iPhone:** você vê quais programas estão abertos e o que aconteceu por último, também na demo, e pode ligar ou desligar cada um. Um celular não pode adicionar nem iniciar programas e nunca vê arquivos ou pastas.

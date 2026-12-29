@@ -85,6 +85,7 @@ import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
+import io.github.rheinwolf.steamidle.remote.core.ModAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
@@ -639,6 +640,10 @@ class AppModel(
     /** The own notes about the games, for the phones the PC allows it (v3.5.5). */
     val jotterOn get() = has("jotter") && status?.me?.jotter == true
     suspend fun jotter(ask: JotterAsk, offset: Int = 0, limit: Int = 50) = ask { it.jotter(ask, offset, limit) }
+
+    /** The mods from the Steam Workshop, for the phones the PC allows it (v3.5.9). */
+    val modsOn get() = has("mods") && status?.me?.mods == true
+    suspend fun mods(ask: ModAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.mods(ask, offset, limit, opened) }
 
     /** The games from other shops, for the phones the PC allows it (v3.5.6). */
     val shopsOn get() = has("shops") && status?.me?.shops == true

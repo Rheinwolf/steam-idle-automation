@@ -27,6 +27,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.ModAsk
+import io.github.rheinwolf.steamidle.remote.core.ModPage
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.CompanionPage
@@ -278,6 +280,19 @@ class DemoTest {
         set("d4d4d4", true); assertEquals("ready", page().items.first { it.id == "d4d4d4" }.state); set("a1a1a1", false); page().items.first { it.id == "a1a1a1" }.let { assertTrue(!it.on && it.state == "running") }
         val name = page().items.first { it.scope == "but" }.games.first(); val games = own.answer("GET", "games", mapOf("list" to "playtime", "limit" to "200")).getJSONArray("items"); val appid = (0 until games.length()).map(games::getJSONObject).first { it.getString("name") == name }.getInt("appid")
         own.answer("POST", "action", body = JSONObject().put("action", "game_hide").put("appid", appid)); assertTrue(page().items.none { name in it.games })
+    }
+
+    /** v3.5.9: invented mods; copying one, then all of them, on paper only. */
+    @Test fun theWorkshopModsInTheDemo() = runBlocking {
+        var time = System.currentTimeMillis(); val own = Demo { time }; val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.mods); assertTrue(api.ping().has("mods") && listOf("mods_look", "mods_save", "mods_stop").all { api.ping().can(it) }); assertTrue(api.mods(ModAsk()).items.isNotEmpty())
+        suspend fun page(ask: ModAsk = ModAsk()) = ModPage(own.answer("GET", "mods", ask.query(0, 200)))
+        suspend fun act(name: String, item: String = "") = own.answer("POST", "action", body = JSONObject().put("action", name).apply { if (item.isNotEmpty()) put("item", item) })
+        for (show in ModAsk.SHOWS) { val p = page(ModAsk(show)); assertEquals(show, p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(show, p.total > 0) }
+        val all = page(); assertEquals(all.mods, all.items.count { it.here }); assertEquals(all.gone, all.count(ModAsk.GONE)); assertEquals(all.mods - all.copied, all.count(ModAsk.OPEN)); assertEquals(setOf("none", "old", "good"), all.items.map { it.copy }.toSet()); assertEquals(all.items.size, all.items.map { it.item }.toSet().size)
+        assertEquals(listOf("Goats, but Louder", "Dark Mode for Ledgers"), page(ModAsk(words = "GOAT acc")).items.map { it.name }); assertFalse(all.running)
+        act("mods_save", all.items.first { it.copy == "none" }.item); assertTrue(page().copying && page().todo == 1 && page().mod.isNotEmpty()); time += 5000; assertFalse(page().running); assertEquals(all.copied + 1, page().copied)
+        act("mods_save"); assertTrue(page().copying); act("mods_stop"); assertFalse(page().running); assertEquals(all.copied + 1, page().copied); act("mods_save"); time += 60_000; assertEquals(0, page().count(ModAsk.OPEN)); act("mods_look"); assertTrue(page().running && !page().copying)
     }
 
     /** v3.5.6: games from other shops; every list says the same, and a hidden game is not named here either. */

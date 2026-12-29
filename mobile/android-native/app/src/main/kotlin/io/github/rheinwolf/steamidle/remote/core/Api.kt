@@ -192,6 +192,8 @@ class Api(
     suspend fun addons(ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = AddonPage(call("GET", "addons", ask.query(offset, limit, opened)))
     /** The own notes about the games (PC v3.5.5+). */
     suspend fun jotter(ask: JotterAsk, offset: Int = 0, limit: Int = 50) = JotterPage(call("GET", "jotter", ask.query(offset, limit)))
+    /** The mods from the Steam Workshop (PC v3.5.9+). [opened]: the page has just been opened. */
+    suspend fun mods(ask: ModAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ModPage(call("GET", "mods", ask.query(offset, limit, opened)))
     /** The games from other shops (PC v3.5.6+). [opened]: the page has just been opened. */
     suspend fun shops(ask: OtherAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = OtherPage(call("GET", "shops", ask.query(offset, limit, opened)))
 

@@ -1024,6 +1024,17 @@ final class AppModel {
     /// What the person changed about one game, see `JotterRow.changes`.
     func jot(_ changes: JSON) async -> Bool { await roomAction("jot_set", changes) }
 
+    /// The mods from the Steam Workshop, for the phones the PC allows it (v3.5.9).
+    var modsOn: Bool { ping?.canMods == true && status?.me?.mods == true }
+
+    func mods(_ ask: ModAsk, offset: Int, limit: Int, opened: Bool) async -> ModPage? {
+        guard let pc = current, modsOn, let p = try? await api(pc).mods(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `mods_look`, `mods_save` (`item`: only this mod) or `mods_stop`; the page itself shows what happens.
+    func modsDo(_ action: String, item: String = "") async -> Bool { await roomAction(action, item.isEmpty ? [:] : ["item": item]) }
+
     /// The games from other shops, for the phones the PC allows it (v3.5.6).
     var shopsOn: Bool { ping?.canShops == true && status?.me?.shops == true }
 

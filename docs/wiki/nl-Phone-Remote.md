@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Je Workshop-mods in de gaten houden en bewaren (3.5.9)
+
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Je kunt daar opnieuw laten kijken of kopiëren; de bestanden blijven altijd op de pc en mappen worden nooit verstuurd.
+- Telefoons zien de mods met hun stand en grootte, nooit een map van deze pc. Kopieën komen altijd op de pc terecht. Verborgen games blijven verborgen.
+
 ## Programma's die met je games starten en stoppen (3.5.8)
 
 - **Op Android en iPhone:** je ziet welke programma's open zijn en wat er het laatst gebeurde, ook in de demo, en je kunt elk programma aan- of uitzetten. Een telefoon kan geen programma toevoegen of starten en ziet nooit een bestand of map.

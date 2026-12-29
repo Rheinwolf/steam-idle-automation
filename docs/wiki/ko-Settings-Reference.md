@@ -629,7 +629,7 @@
 | `sc_well` | 켜짐 | Steam 점검 – 다시 될 때도 알림 (3.3.7) |
 | `sc_pause` | 1 | Steam 점검 – 질문 사이 간격(초) [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 점검 – 느린 답으로 볼 시간(초, 0 = 안 함) [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `dlcs` = 게임의 DLC (3.4.9) / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `players` = 게임을 하는 인원 (3.5.2) / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `trophies` = 내 도전 과제의 희귀도 (3.4.3) / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `cloud` = Steam 클라우드의 파일 (3.5.3) / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
+| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `dlcs` = 게임의 DLC (3.4.9) / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `players` = 게임을 하는 인원 (3.5.2) / `mods` = 창작마당 모드 버전 (3.5.9) / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `trophies` = 내 도전 과제의 희귀도 (3.4.3) / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `cloud` = Steam 클라우드의 파일 (3.5.3) / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
 | `sc_desktop` | 켜짐 | Steam 점검 – 이 PC에 메시지 표시 (3.3.7) |
 | `sc_phone` | 켜짐 | Steam 점검 – 휴대폰에 메시지 표시 (3.3.7) |
 | `ssg_on` | 꺼짐 | 스크린샷 자동 복사 – 새 스크린샷을 알아서 복사 (3.3.8) |
@@ -831,6 +831,24 @@
 | `comp_never` | `[]` | 게임과 함께 쓰는 프로그램 – 프로그램을 시작하지 않는 게임(AppID, 쉼표로 구분) (3.5.8) |
 | `comp_desktop` | 켜짐 | 게임과 함께 쓰는 프로그램 – 이 PC에 메시지 표시 (3.5.8) |
 | `comp_phone` | 꺼짐 | 게임과 함께 쓰는 프로그램 – 휴대폰에 메시지 표시 (3.5.8) |
+| `mods_on` | 켜짐 | 창작마당 모드 – 내 모드 지켜보기. 모드 100개당 Steam에 한 번 묻습니다. 키도 로그인도 필요 없습니다. (3.5.9) |
+| `mods_hours` | 12 | 창작마당 모드 – …시간마다 확인 [1–336] (3.5.9) |
+| `mods_fresh` | 14 | 창작마당 모드 – …일 동안 최근 업데이트로 표시 [1–365] (3.5.9) |
+| `mods_sure` | 6 | 창작마당 모드 – 사라진 모드는 …시간 뒤에 알림 [0–72]. 그때까지 두 번째 확인에서도 같은 결과가 나와야 합니다. 작업하는 동안만 잠시 모드를 숨기는 제작자도 있습니다. (3.5.9) |
+| `mods_skip` | `[]` | 창작마당 모드 – 이 게임들의 모드 제외. 쉼표로 구분한 숫자, 예: 620, 440. AppID는 상점 페이지 주소에 있습니다. (3.5.9) |
+| `mods_copy` | 꺼짐 | 창작마당 모드 – 새 모드와 바뀐 모드를 저절로 복사. 모드 자체만큼의 공간이 더 필요합니다. 얼마인지는 목록에 나옵니다. (3.5.9) |
+| `mods_dir` | `` | 창작마당 모드 – 복사본 폴더. 비우면 문서 폴더의 “Steam-Workshop”입니다. 그 안에 게임마다, 다시 모드마다 폴더가 생깁니다. (3.5.9) |
+| `mods_scope` | `all` | 창작마당 모드 – 어떤 게임의 모드를 복사할지: `all` = 모드가 있는 모든 게임 / `only` = 목록에 있는 게임만 / `except` = 목록에 있는 게임 제외 (3.5.9) |
+| `mods_games` | `[]` | 창작마당 모드 – 게임 목록 (AppID). 쉼표로 구분한 숫자, 예: 620, 440. AppID는 상점 페이지 주소에 있습니다. (3.5.9) |
+| `mods_gone_only` | 꺼짐 | 창작마당 모드 – 사라진 모드만 복사. 공간이 많이 절약되지만, 프로그램이 알아채기 전에 Steam이 먼저 파일을 삭제할 수 있습니다. (3.5.9) |
+| `mods_hidden` | 꺼짐 | 창작마당 모드 – 숨긴 게임의 모드도 복사. 그러면 게임 이름이 폴더에 적혀 누구나 볼 수 있습니다. (3.5.9) |
+| `mods_keep` | 1 | 창작마당 모드 – 모드마다 보관할 이전 버전 수 [0–20]. 게임의 “_old” 폴더에 있습니다. 업데이트가 저장 데이터를 망가뜨렸을 때 돌아갈 길입니다. 0 = 새 버전이 이전 버전을 대체합니다. (3.5.9) |
+| `mods_item_mb` | 5000 | 창작마당 모드 – …MB보다 큰 모드 제외 [1–200000] (3.5.9) |
+| `mods_free_mb` | 5000 | 창작마당 모드 – 드라이브에 최소 … MB 비워 두기 (0 = 확인 안 함) [0–1000000] (3.5.9) |
+| `mods_order` | `state` | 창작마당 모드 – 목록 순서: `state` = 주의가 필요한 것 먼저 / `changed` = 최근에 바뀐 것 먼저 / `name` = 이름순 / `game` = 게임순 / `size` = 큰 것부터 (3.5.9) |
+| `mods_tell` | `none` | 창작마당 모드 – 모드 알림: `none` = 알리지 않음 / `gone` = 사라졌을 때만 / `update` = 업데이트만 / `both` = 둘 다 (3.5.9) |
+| `mods_desktop` | 켜짐 | 창작마당 모드 – 이 PC에 메시지 표시 (3.5.9) |
+| `mods_phone` | 켜짐 | 창작마당 모드 – 휴대폰에 메시지 표시 (3.5.9) |
 | `dl_on` | 켜짐 | Steam 다운로드 – Steam 다운로드 지켜보기. Steam이 이 PC에 원래 기록하는 내용을 읽고, 완료된 것을 목록으로 남깁니다. Steam에 온라인으로 묻지 않습니다. (3.4.6) |
 | `dl_yield` | 꺼짐 | Steam 다운로드 – 방치가 다운로드에 자리 비켜 주기. 방치 때문에 Steam이 다운로드를 붙잡고 있을 때만 해당합니다. 플레이 시간, 도전 과제, 트레이딩 카드가 다 받을 때까지 멈췄다가 저절로 계속됩니다. Steam에서 게임 중 다운로드를 허용하면 필요 없습니다. (3.4.6) |
 | `dl_power` | `wait` | Steam 다운로드 – 다운로드와 PC 절전: `off` = 서로 상관없음 / `wait` = 다 받을 때까지 PC가 깨어 있음 (권장) / `alone` = … 다운로드만 있었어도 끝난 뒤 끌 수 있음. 끝난 뒤 무엇을 할지는 ‘PC 절전’에서 정합니다. 거기서 아무것도 고르지 않으면 PC는 깨어 있기만 합니다. 직접 일시 정지했거나 Steam이 나중으로 예약한 다운로드는 세지 않습니다. (3.4.6) |
@@ -1058,6 +1076,7 @@
 | `remote_jotter` (3.5.5) | `control` | 휴대폰의 게임 메모: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 쓴 내용, 평점, 상태, 플레이 시간을 항상 암호화된 상태로 받습니다. 휴대폰에는 저장하지 않습니다. 조작이 허용된 휴대폰은 쓸 수도 있습니다. 숨긴 게임은 제외됩니다. |
 | `remote_shops` (3.5.6) | `all` | 휴대폰의 다른 상점 게임: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 이름, 상점, 설치 여부, 플레이 시간, Steam과의 일치를 받습니다. 폴더는 절대 받지 않습니다. 숨긴 게임은 제외됩니다. |
 | `remote_companions` (3.5.8) | `control` | 휴대폰의 게임용 프로그램: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 프로그램 이름, 열림 여부, 최근 일만 보며 파일이나 폴더는 보지 못합니다. 제어가 허용된 휴대폰은 프로그램을 켜고 끌 수 있지만 추가하거나 시작할 수는 없습니다. |
+| `remote_mods` (3.5.9) | `all` | 휴대폰의 창작마당 모드: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰에는 모드의 상태와 크기만 보이고 이 PC의 폴더는 보이지 않습니다. 복사본은 항상 PC에 저장됩니다. 숨긴 게임은 계속 숨겨집니다. |
 | `remote_downloads` (3.4.6) | `all` | Steam 다운로드를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 Steam이 받고 있거나 받은 것의 이름과 크기, 속도, 방치가 비켜 주는지를 받습니다. 폴더는 보내지 않습니다. 제어 권한이 있는 휴대폰은 방치를 비키게 하거나 계속하게 할 수 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
@@ -1102,7 +1121,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9), `players` = 플레이어 수 (3.5.2), `cloud` = Steam 클라우드의 저장 데이터 (3.5.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud, mods, shops` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9), `players` = 플레이어 수 (3.5.2), `cloud` = Steam 클라우드의 저장 데이터 (3.5.3), `mods` = 창작마당 모드 (3.5.9), `shops` = 다른 상점의 게임 (3.5.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

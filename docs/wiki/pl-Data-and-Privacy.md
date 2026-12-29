@@ -47,6 +47,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `jotter.json` (3.5.5) | Co napisano o każdej grze, ocena, czy gra jest przypięta i kiedy ostatnio ją zmieniono. Po usuniętych notatkach zostaje tylko godzina, żeby starsza kopia ich nie przywróciła. Nic z tego nie trafia do Steam ani nigdzie indziej. |
 | `other_shops.json` (3.5.6) | Gry z innych sklepów według ostatniego odczytu: nazwa, sklep, czy jest zainstalowana, twoje godziny tam i zgodności, o których już powiadomiono. Bez folderów i danych logowania. Nic z tego nie trafia do Steam, do sklepów ani nigdzie indziej. |
 | `companions.json` (3.5.8) | Dodane programy: nazwa, plik, opcje uruchamiania, folder, gry i to, co dzieje się na końcu, oraz historia uruchomień i zamknięć. Zostaje na tym komputerze; telefony dostają tylko nazwy i stany. |
+| `mod_watch.json` (3.5.9) | Twoje mody z Warsztatu: numer, nazwa, gra, rozmiar, ostatnia zmiana, od kiedy któryś zniknął i które mają kopię. Zostaje na tym komputerze; Steam dostaje tylko numery modów. Kopie leżą w wybranym przez ciebie folderze. |
 | `downloads.json` (3.4.6) | Które gry pobrał Steam, z rozmiarem, czasem trwania i szybkością, przez rok, chyba że wybierzesz inaczej. Zostaje na tym komputerze; sparowane telefony mogą to oglądać, jeśli tego nie wyłączysz. |
 | `friend_status.json` (3.2.9) | Twój status Steam sprzed sesji, osobno dla każdego konta Steam, aby wrócił nawet po awarii. Pozostaje na tym komputerze. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Twoje odznaki, karty w nich i ceny brakujących kart na rynku. |

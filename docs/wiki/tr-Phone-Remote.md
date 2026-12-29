@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Atölye modlarını izle ve sakla (3.5.9)
+
+- **Android ve iPhone'da:** arama ve filtrelerle aynı liste, demoda da. Oradan yeni bir kontrol ya da kopyalama başlatabilirsin; dosyalar her zaman bilgisayarda kalır, klasörler asla gönderilmez.
+- Telefonlar modları durumu ve boyutuyla görür, bu bilgisayarın klasörlerini asla görmez. Kopyalar her zaman bilgisayarda kalır. Gizli oyunlar gizli kalır.
+
 ## Oyunlarınla başlayan ve biten programlar (3.5.8)
 
 - **Android ve iPhone'da:** hangi programların açık olduğunu ve en son ne olduğunu görürsün, demoda da; her birini etkinleştirip devre dışı bırakabilirsin. Telefon program ekleyemez ya da başlatamaz, dosya ve klasörleri asla görmez.

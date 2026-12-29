@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Surveiller et sauvegarder tes mods du Workshop (3.5.9)
+
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Tu peux y lancer un nouveau contrôle ou une copie ; les fichiers restent toujours sur le PC et aucun dossier n'est envoyé.
+- Les téléphones voient les mods avec leur état et leur taille, jamais un dossier de ce PC. Les copies restent toujours sur le PC. Les jeux masqués restent masqués.
+
 ## Des programmes qui démarrent et se ferment avec tes jeux (3.5.8)
 
 - **Sur Android et iPhone :** tu vois quels programmes sont ouverts et ce qui s'est passé en dernier, aussi dans la démo, et tu peux activer ou désactiver chacun. Un téléphone ne peut ni ajouter ni lancer un programme et ne voit jamais de fichier ni de dossier.

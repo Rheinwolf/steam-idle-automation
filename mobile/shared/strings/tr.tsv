@@ -1780,6 +1780,33 @@ cp_state_waiting	bekliyor
 cp_state_failed	başlamadı
 cp_empty	Henüz program yok. Bilgisayarda "Oyunların için programlar" bölümünden eklenir.
 cp_phone	Dosyalar ve klasörler bilgisayarında kalır. Bu telefon bir programı etkinleştirebilir ya da devre dışı bırakabilir, ama başlatamaz.
+mo_title	Atölye modları
+mo_hint	Modlarınızdan hangilerinin güncellemesi var, hangileri Atölye'den kayboldu. Bir mod oradan kaybolunca Steam onu er ya da geç bu bilgisayardan da siler. Program önceden kopyalarını bir klasöre koyabilir. Yalnızca Steam'in zaten indirdiklerini kopyalar ve Steam'in klasörlerinde hiçbir şeyi değiştirmez.
+mo_sum	Bu bilgisayarda: %2$s oyun için %1$s mod, %3$s. Atölye'den kaybolan: %4$s. Güncel kopyası olan: %5$s.
+mo_progress	Kopyalanıyor: %2$s moddan %1$s. %3$s
+mo_now	Yeni modları şimdi kopyala
+mo_this	Bu modu kopyala
+mo_web	Atölye sayfası
+mo_none	Bu bilgisayarda Atölye modu yok. Bazı eski oyunlar modlarını kendi klasöründe tutar, program bunları görmez.
+mo_show_all	Tüm modlar
+mo_show_gone	Kayboldu
+mo_show_waits	Güncelleme henüz burada değil
+mo_show_fresh	Yeni güncellendi
+mo_show_since	Son oynayışınızdan beri değişti
+mo_show_left	Yalnızca kopyalarımda
+mo_state_gone	kayboldu
+mo_state_unsure	şu anda bulunamıyor
+mo_state_lost	kayboldu, bu bilgisayardan da
+mo_state_waits	güncelleme var, burada henüz yok
+mo_state_fresh	yeni güncellendi
+mo_state_unknown	henüz sorulmadı
+mo_state_ok	güncel
+mo_state_left	artık abone değilsiniz
+mo_err_page	Steam'in yanıtı beklenenden farklı. Hiçbir şey değiştirilmedi.
+mo_err_doubt	Steam tüm modlarınızın bir anda kaybolduğunu söylüyor. Büyük olasılıkla geçici bir aksaklık, bu yüzden liste olduğu gibi kalıyor.
+mo_err_nosteam	Steam klasörü bulunamadı.
+mo_err_failed	Modlar kopyalanırken bir sorun oldu. Ayrıntılar bilgisayardaki günlükte.
+mo_phone	Telefonlar modları durumu ve boyutuyla görür, bu bilgisayarın klasörlerini asla görmez. Kopyalar her zaman bilgisayarda kalır. Gizli oyunlar gizli kalır.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

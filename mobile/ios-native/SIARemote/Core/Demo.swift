@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "shops", "action:shops_look", "action:shops_stop", "companions", "action:comp_set", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "shops", "action:shops_look", "action:shops_stop", "companions", "action:comp_set", "mods", "action:mods_look", "action:mods_save", "action:mods_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -98,6 +98,7 @@ final class Demo: @unchecked Sendable {
         case "jotter": return jotter(q)
         case "shops": return otherShops(q)
         case "companions": return companions()
+        case "mods": return mods(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -229,7 +230,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -1180,6 +1181,54 @@ final class Demo: @unchecked Sendable {
         cloudAt = Date().addingTimeInterval(-2); cloudCopy = Date()
     }
 
+    // the mods from the Workshop (v3.5.9), all invented; days = changed so long ago, size in KB, copied = so many days ago, -1 = never, old = a newer version is on the PC since
+    private struct Mod { var i: Int, name: String, game: String, state: String, days: Int, size: Int, copied = -1, old = false, since = false, here = true }
+    private static let mods = [
+        Mod(i: 0, name: "Realistic Paperwork", game: "Dungeon Tax Office", state: "gone", days: 2, size: 1800, copied: 3), Mod(i: 1, name: "Goats, but Louder", game: "Goat Accountant", state: "gone", days: 41, size: 7400, copied: 60, here: false),
+        Mod(i: 2, name: "HD Loading Bar", game: "Endless Loading Screen", state: "waits", days: 1, size: 412_000, copied: 40, old: true, since: true), Mod(i: 3, name: "Even Slower Trains", game: "Train Simulator 1887", state: "fresh", days: 3, size: 22_600, since: true),
+        Mod(i: 4, name: "Dark Mode for Ledgers", game: "Goat Accountant", state: "ok", days: 90, size: 2, copied: 60), Mod(i: 5, name: "Coffee Machine Overhaul", game: "Dungeon Tax Office", state: "ok", days: 200, size: 96_400, copied: 60),
+        Mod(i: 6, name: "Backpack for Your Backpack", game: "Hoarder's Backpack", state: "ok", days: 700, size: 5120), Mod(i: 7, name: "Undo Button (Cursed)", game: "Quick Save, Regret Later", state: "left", days: 300, size: 640, copied: 120, here: false),
+    ]
+    private var modsAt: Date?, modsCopy: Date?, modsTodo: [Int] = [], modsDone: [Int: Int] = [:]
+    /// How long the demo "copies" one mod.
+    static let modsPace = 0.7
+
+    private func mods(_ q: (String) -> String) -> JSON {
+        let since = modsCopy.map { Date().timeIntervalSince($0) } ?? 0, copying = modsCopy != nil && since < Self.modsPace * Double(modsTodo.count)
+        if !copying, let start = modsCopy {
+            for i in modsTodo { modsDone[i] = Int(start.timeIntervalSince1970) }
+            modsCopy = nil
+        }
+        let done = modsDone
+        func copy(_ x: Mod) -> String { done[x.i] != nil ? "good" : x.copied < 0 ? "none" : x.old ? "old" : "good" }
+        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.language), Double(kb) / 1024) : "\(kb) KB" }
+        let all = Self.mods.filter { $0.state != ModAsk.left }, here = Self.mods.filter(\.here)
+        var lists: [String: [Mod]] = [ModAsk.all: all, ModAsk.since: all.filter(\.since), ModAsk.open: here.filter { copy($0) != "good" }]
+        for key in [ModAsk.gone, ModAsk.waits, ModAsk.fresh, ModAsk.left] { lists[key] = Self.mods.filter { $0.state == key } }
+        let show = ModAsk.shows.contains(q("show")) ? q("show") : ModAsk.all, at = copying ? min(modsTodo.count - 1, Int(since / Self.modsPace)) : 0
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { "\($0.name) \($0.game)".localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), looking = modsAt.map { Date().timeIntervalSince($0) < 1.5 } ?? false
+        var out: JSON = ["ok": true, "at": max(began - 3600, Int(modsAt?.timeIntervalSince1970 ?? 0)), "now": Int(Date().timeIntervalSince1970), "running": copying || looking, "copying": copying, "error": "", "show": show, "auto": false]
+        out["done"] = at; out["todo"] = copying ? modsTodo.count : 0; out["mod"] = copying ? Self.mods[modsTodo[at]].name : ""
+        out["mods"] = here.count; out["games"] = Set(here.map(\.game)).count; out["size"] = room(here.reduce(0) { $0 + $1.size }); out["gone"] = lists[ModAsk.gone]?.count ?? 0; out["copied"] = here.filter { copy($0) == "good" }.count
+        out["counts"] = lists.mapValues(\.count) as JSON; out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { x -> JSON in
+            let day = done[x.i] ?? (x.copied < 0 ? 0 : began - x.copied * 86_400), moved = began - x.days * 86_400
+            var row: JSON = ["item": "\(900000800 + x.i)", "appid": 0, "name": x.name, "game": x.game, "state": x.state, "sure": true, "changed": moved, "gone_at": x.state == ModAsk.gone ? moved : 0]
+            row["size"] = room(x.size); row["here"] = x.here; row["copy"] = copy(x); row["copied"] = day; row["since"] = x.since
+            return row
+        }
+        return out
+    }
+
+    /// Copies one mod or every one without a current copy; on paper only.
+    private func modsSave(_ item: String) {
+        let done = modsDone
+        modsTodo = Self.mods.filter { x in x.here && (item.isEmpty ? done[x.i] == nil && (x.copied < 0 || x.old) : "\(900000800 + x.i)" == item) }.map(\.i)
+        modsAt = Date().addingTimeInterval(-2); modsCopy = Date()
+    }
+
     // games from other shops (v3.5.6): three of them are the games of this demo, the rest is invented
     private var shopsAt: Date?
     private lazy var elsewhere: [OtherRow] = {
@@ -1592,6 +1641,9 @@ final class Demo: @unchecked Sendable {
         case "shops_look": shopsAt = Date()
         case "shops_stop": shopsAt = nil
         case "comp_set": companionSet(J.s(body["id"]), J.b(body["on"]))
+        case "mods_look": modsAt = Date()
+        case "mods_save": modsSave(J.s(body["item"]))
+        case "mods_stop": modsAt = nil; modsCopy = nil
         case "players_stop": playersAt = nil
         case "cloud_look": cloudAt = Date()
         case "cloud_save": cloudSave(J.i(body["appid"]))

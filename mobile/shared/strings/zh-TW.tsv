@@ -1780,6 +1780,33 @@ cp_state_waiting	等待中
 cp_state_failed	未能啟動
 cp_empty	還沒有程式。請在電腦的「隨遊戲啟動的程式」中加入。
 cp_phone	檔案和資料夾都留在電腦上。這支手機可以開啟或關閉某個程式的自動啟動，但不能啟動它。
+mo_title	工作坊模組
+mo_hint	哪些模組有更新，哪些已從工作坊消失。模組在那裡消失後，Steam 遲早也會把它從這台電腦上刪除。程式可以事先把副本放進一個資料夾。它只複製 Steam 已經下載的內容，不會更改 Steam 資料夾中的任何東西。
+mo_sum	這台電腦上：%2$s 個遊戲的 %1$s 個模組，%3$s。已從工作坊消失：%4$s。有最新副本：%5$s。
+mo_progress	正在複製：%1$s / %2$s 個模組。%3$s
+mo_now	立即複製新模組
+mo_this	複製此模組
+mo_web	工作坊頁面
+mo_none	這台電腦上沒有工作坊模組。一些較舊的遊戲把模組放在自己的資料夾裡，程式看不到。
+mo_show_all	所有模組
+mo_show_gone	已消失
+mo_show_waits	更新尚未下載
+mo_show_fresh	最近更新
+mo_show_since	上次遊玩後有變化
+mo_show_left	僅在我的副本中
+mo_state_gone	已消失
+mo_state_unsure	暫時找不到
+mo_state_lost	已消失，這台電腦上也沒有了
+mo_state_waits	有更新，尚未下載
+mo_state_fresh	最近更新
+mo_state_unknown	尚未查詢
+mo_state_ok	最新
+mo_state_left	已取消訂閱
+mo_err_page	Steam 的回答與預期不同。未作任何變更。
+mo_err_doubt	Steam 聲稱你的所有模組一下子都消失了。這很可能只是暫時故障，所以清單保持不變。
+mo_err_nosteam	找不到 Steam 資料夾。
+mo_err_failed	複製模組時出了問題。詳情見電腦上的記錄。
+mo_phone	手機能看到模組的狀態和大小，絕不會看到這台電腦的資料夾。副本始終保存在電腦上。已隱藏的遊戲保持隱藏。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

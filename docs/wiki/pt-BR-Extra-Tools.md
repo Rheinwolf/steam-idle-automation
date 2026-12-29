@@ -333,6 +333,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **No Android e no iPhone:** você vê quais programas estão abertos e o que aconteceu por último, também na demo, e pode ligar ou desligar cada um. Um celular não pode adicionar nem iniciar programas e nunca vê arquivos ou pastas.
 - Abre com o botão “Programas para seus jogos” na página “Estatísticas”; “Iniciar com este jogo” no menu de um jogo atribui um rapidamente. Um programa que pede direitos de administrador não é iniciado; o histórico informa isso.
 
+## 🧩 Acompanhar e guardar seus mods da Oficina (3.5.9)
+
+- **Veja o que acontece com seus mods:** “Mods da Oficina” lista cada mod da Oficina Steam neste PC: qual tem atualização, qual mudou desde a última vez que você jogou e qual sumiu da Oficina. Com busca, filtros, tamanho e como tabela CSV.
+- **Guarde o que se perderia:** quando um autor apaga um mod, mais cedo ou mais tarde a Steam também o remove do seu PC. Se quiser, o programa copia antes seus mods para uma pasta à sua escolha: todos, só os de certos jogos ou só os que acabaram de sumir.
+- **O caminho de volta após uma atualização ruim:** guarde até 20 versões antigas de cada mod, para o dia em que uma atualização estragar seu jogo salvo.
+- **Sem alarme falso:** um mod que sumiu só é avisado depois de uma segunda verificação, e se a Steam disser que vários mods, ou seja, todos os que você tem, sumiram de uma vez, o programa não acredita. As mensagens sobre mods que sumiram ou atualizações ficam desligadas até você ligá-las.
+- **No Android e no iPhone:** a mesma lista com busca e filtros, também na demo. Dali você pode iniciar uma nova verificação ou uma cópia; os arquivos ficam sempre no PC e pastas nunca são enviadas.
+- Abre com o botão “Mods da Oficina” na página “Estatísticas”. Não precisa de chave nem de login. O programa só copia o que a Steam já baixou e não muda nada nas pastas da Steam.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

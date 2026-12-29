@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.9] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +57 (`tests/test_mods.py`, `tests/test_qt_mods.py`)
+
 ## [3.5.8] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

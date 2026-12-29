@@ -333,6 +333,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone:** Du siehst, welche Programme offen sind und was zuletzt passiert ist, auch in der Demo, und kannst jedes an- und ausschalten. Ein Handy kann kein Programm hinzufügen oder starten und sieht nie eine Datei oder einen Ordner.
 - Du öffnest es mit dem Knopf „Programme zu deinen Spielen“ auf der Seite „Statistik“; „Mit diesem Spiel starten“ im Menü eines Spiels ordnet schnell eins zu. Ein Programm, das Administratorrechte verlangt, wird nicht gestartet; im Verlauf steht es dann.
 
+## 🧩 Workshop-Mods beobachten und sichern (3.5.9)
+
+- **Sieh, was deine Mods treiben:** „Workshop-Mods“ listet jede Mod aus dem Steam-Workshop auf diesem PC auf: welche ein Update hat, welche sich seit dem letzten Spielen geändert hat und welche aus dem Workshop verschwunden ist. Mit Suche, Filtern, Größe und als CSV-Tabelle.
+- **Behalte, was sonst weg wäre:** Löscht ein Autor eine Mod, entfernt Steam sie früher oder später auch von deinem PC. Auf Wunsch kopiert das Programm deine Mods vorher in einen Ordner deiner Wahl: alle, nur die bestimmter Spiele oder nur die gerade verschwundenen.
+- **Der Weg zurück nach einem schlechten Update:** Hebe bis zu 20 ältere Fassungen je Mod auf, für den Tag, an dem ein Update deinen Spielstand zerlegt.
+- **Kein Fehlalarm:** Eine verschwundene Mod wird erst nach einem zweiten Blick gemeldet, und behauptet Steam, mehrere Mods und damit alle, die du hast, seien auf einmal weg, glaubt das Programm es nicht. Meldungen über verschwundene Mods oder Updates sind aus, bis du sie einschaltest.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Von dort kannst du neu nachsehen oder kopieren lassen; die Dateien bleiben immer auf dem PC, und Ordner werden nie gesendet.
+- Du öffnest es mit dem Knopf „Workshop-Mods“ auf der Seite „Statistik“. Es braucht keinen Schlüssel und keine Anmeldung. Das Programm kopiert nur, was Steam schon heruntergeladen hat, und ändert nichts in Steams Ordnern.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

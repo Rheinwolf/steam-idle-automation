@@ -21,7 +21,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import (achievement_view, card_farming as cf, cloud_saves, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library, players_now,
+from . import (achievement_view, card_farming as cf, cloud_saves, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library, media_tools, players_now,
                license_cleanup as lc, market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
 from .card_swap import FriendClient, FriendsClosed
 
@@ -30,6 +30,7 @@ VERSION = 1
 SAMPLES = (620, 400)            # Portal 2 and Portal: old, paid, with achievements, sold everywhere
 NEWS_SAMPLES = (440, 730)       # never short of news
 DLC_SAMPLES = (8930, 227300)    # Civilization V and Euro Truck Simulator 2: with DLCs for as long as anybody can remember
+MOD_SAMPLES = ("160250458", "104691717", "557962238")        # well-known mods for Garry's Mod: Wire, PAC3, ULib
 COUNTRY = "DE"
 OWN_GAMES = 20                  # so many of the own games are asked for their achievements
 KEEP_BYTES = 6_000_000          # of an answer, to tell why a reader found nothing
@@ -271,6 +272,15 @@ def _players(a: Access, ear: Ear) -> Result:
     return _each(ear, lambda appid: players_now.fetch(appid, ear.on(a.opener)) or 0)
 
 
+def _mods(a: Access, ear: Ear) -> Result:
+    from . import mod_desk                                       # not above: it needs the folders, which need this module
+    try:
+        found = mod_desk.ask(list(MOD_SAMPLES), lambda url, form: media_tools.post_form(url, form, ear.on(a.opener)))
+    except mod_desk.Trouble:
+        return "", 0
+    return _count(sum(d["latest"] > 0 for d in found.values()))
+
+
 def _servers(a: Access, ear: Ear) -> Result:
     return _count(len(steam_stream.find_servers(ear.on(a.opener))))
 
@@ -482,6 +492,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("news", PUBLIC, API, ("gn_title",), _news),
     Probe("dlcs", PUBLIC, API, ("addon_title", "fd_title"), _dlcs),
     Probe("players", PUBLIC, API, ("players_title",), _players),
+    Probe("mods", PUBLIC, API, ("mods_title", "med_title"), _mods),
     Probe("servers", PUBLIC, API, ("sc_u_catalog",), _servers),
     Probe("market", PUBLIC, COMMUNITY, ("mw_title", "mh_title", "buy_title"), _market),
     Probe("library", WITH_KEY, API, ("sc_u_library", "fc_title"), _library),

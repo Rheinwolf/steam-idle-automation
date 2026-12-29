@@ -333,6 +333,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone:** ves qué programas están abiertos y qué pasó por último, también en la demo, y puedes activar o desactivar cada uno. Un móvil no puede añadir ni iniciar programas y nunca ve archivos ni carpetas.
 - Se abre con el botón «Programas para tus juegos» de la página «Estadísticas»; «Iniciar con este juego» en el menú de un juego asigna uno rápidamente. Un programa que pide permisos de administrador no se inicia; el historial lo indica.
 
+## 🧩 Vigilar y guardar tus mods del Workshop (3.5.9)
+
+- **Mira qué pasa con tus mods:** «Mods de Workshop» muestra cada mod del Workshop de Steam en este PC: cuál tiene una actualización, cuál cambió desde tu última partida y cuál ha desaparecido del Workshop. Con búsqueda, filtros, tamaño y como tabla CSV.
+- **Conserva lo que se perdería:** cuando un autor borra un mod, Steam tarde o temprano también lo quita de tu PC. Si quieres, el programa copia antes tus mods en la carpeta que elijas: todos, solo los de ciertos juegos o solo los que acaban de desaparecer.
+- **El camino de vuelta tras una mala actualización:** guarda hasta 20 versiones anteriores de cada mod, para el día en que una actualización rompa tu partida guardada.
+- **Sin falsas alarmas:** un mod desaparecido solo se avisa tras una segunda comprobación, y si Steam dice que varios mods, es decir, todos los que tienes, han desaparecido de golpe, el programa no se lo cree. Los avisos sobre mods desaparecidos o actualizaciones están desactivados hasta que los actives.
+- **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Desde ahí puedes iniciar otra comprobación o una copia; los archivos se quedan siempre en el PC y nunca se envían carpetas.
+- Se abre con el botón «Mods de Workshop» de la página «Estadísticas». No hace falta clave ni inicio de sesión. El programa solo copia lo que Steam ya ha descargado y no cambia nada en las carpetas de Steam.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

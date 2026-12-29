@@ -333,6 +333,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie:** widzisz, które programy są otwarte i co ostatnio się stało, także w wersji demo, i możesz każdy włączyć lub wyłączyć. Telefon nie może dodać ani uruchomić programu i nigdy nie widzi pliku ani folderu.
 - Otwierasz przyciskiem „Programy do twoich gier” na stronie „Statystyki”; „Uruchamiaj z tą grą” w menu gry szybko przypisuje program. Program, który żąda uprawnień administratora, nie jest uruchamiany; informuje o tym historia.
 
+## 🧩 Obserwuj i zabezpieczaj mody z Warsztatu (3.5.9)
+
+- **Zobacz, co dzieje się z modami:** „Mody z Warsztatu” pokazuje każdy mod z Warsztatu Steam na tym komputerze: który ma aktualizację, który zmienił się od ostatniej gry i który zniknął z Warsztatu. Z wyszukiwaniem, filtrami, rozmiarem i jako tabela CSV.
+- **Zachowaj to, co by przepadło:** gdy autor usunie mod, Steam prędzej czy później usunie go też z twojego komputera. Na życzenie program najpierw skopiuje mody do wybranego folderu: wszystkie, tylko z wybranych gier albo tylko te, które właśnie zniknęły.
+- **Droga powrotna po złej aktualizacji:** zachowaj do 20 starszych wersji każdego moda, na dzień, w którym aktualizacja zepsuje twój zapis gry.
+- **Bez fałszywego alarmu:** zniknięcie moda jest zgłaszane dopiero po drugim sprawdzeniu, a gdy Steam twierdzi, że kilka modów, czyli wszystkie, które masz, zniknęło naraz, program w to nie wierzy. Powiadomienia o zniknięciach i aktualizacjach są wyłączone, dopóki ich nie włączysz.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w wersji demo. Możesz stamtąd uruchomić nowe sprawdzenie albo kopiowanie; pliki zawsze zostają na komputerze, a foldery nigdy nie są wysyłane.
+- Otwierasz przyciskiem „Mody z Warsztatu” na stronie „Statystyki”. Nie potrzeba klucza ani logowania. Program kopiuje tylko to, co Steam już pobrał, i niczego nie zmienia w folderach Steam.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

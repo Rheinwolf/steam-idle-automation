@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | I tuoi giochi di altri negozi, confrontati con Steam | ✅ |
 | 3.5.7 | Le note non vengono mai sovrascritte e nessun launcher perde i suoi giochi | ✅ |
 | 3.5.8 | Programmi che iniziano e finiscono con i tuoi giochi | ✅ |
+| 3.5.9 | Tenere d'occhio e salvare le mod del Workshop | ✅ |
 
 ## Comunità
 

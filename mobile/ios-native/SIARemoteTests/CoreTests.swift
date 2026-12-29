@@ -1643,6 +1643,39 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "comp_set", "id": "a1a1a1", "on": false] as JSON); XCTAssertEqual(try one("a1a1a1")?.on, false); XCTAssertEqual(try one("a1a1a1")?.state, "running")
     }
 
+    // v3.5.9: the mods from the Workshop; "not to be found right now" is not "vanished", and what a newer PC adds does no harm
+    func testTheWorkshopMods() {
+        XCTAssertEqual(ModAsk(show: ModAsk.waits, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=waits&q=a%20b&offset=50&limit=9&open=1")
+        let first: JSON = ["item": "7", "name": "X", "game": "G", "state": "gone", "sure": true, "gone_at": 90, "changed": 10, "size": "5 MB", "here": true, "copy": "good", "copied": 90]
+        let items: [JSON] = [first, ["item": "8", "state": "gone", "copy": "odd"], ["item": "9", "state": "gone", "sure": true], ["item": "1x", "state": "new one", "since": true, "changed": 11]]
+        let counts: JSON = ["all": 82, "gone": 2, "waits": 3, "fresh": 4, "since": 5, "open": 10, "left": 1]
+        let p = ModPage(["at": 5, "running": true, "copying": true, "done": 3, "todo": 9, "mod": "X", "error": "doubt", "mods": 80, "games": 4, "size": "1 GB", "gone": 2, "copied": 70, "counts": counts, "total": 4, "items": items])
+        XCTAssertTrue(p.running && p.copying); XCTAssertEqual([p.done, p.todo, p.mods, p.games, p.gone, p.copied, p.total], [3, 9, 80, 4, 2, 70, 4]); XCTAssertEqual(ModAsk.shows.map { p.counts[$0] }, [82, 2, 3, 4, 5, 10, 1])
+        XCTAssertEqual(p.items.map(\.stateKey), ["mo_state_gone", "mo_state_unsure", "mo_state_lost", "mo_state_unknown"]); XCTAssertEqual(p.items.map(\.moved), [90, 0, 0, 11]); XCTAssertEqual(p.items.map(\.copy), ["good", "none", "none", "none"])
+        XCTAssertEqual(p.items[0].url?.absoluteString, "https://steamcommunity.com/sharedfiles/filedetails/?id=7"); XCTAssertNil(p.items[3].url)
+        XCTAssertEqual(["net", "limit", "page", "doubt", "nosteam", "inside"].map(ModPage.errorKey), ["go_err_net", "go_err_limit", "mo_err_page", "mo_err_doubt", "mo_err_nosteam", "mo_err_failed"])
+        XCTAssertEqual(ModPage([:]).error, ""); XCTAssertEqual(ModPage(["error": "new one"]).error, "failed"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).mods)
+        XCTAssertEqual(Route(url: Route.mods.url), .mods)
+    }
+
+    func testTheWorkshopModsInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: ModAsk = ModAsk()) throws -> ModPage { ModPage(try own.answer("GET", "mods?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in ModAsk.shows {
+            let p = try page(ModAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show], show); XCTAssertEqual(p.items.count, p.total); XCTAssertTrue(p.total > 0, show)
+        }
+        let all = try page()
+        XCTAssertEqual(all.mods, all.items.filter(\.here).count); XCTAssertEqual(all.gone, all.counts[ModAsk.gone]); XCTAssertEqual(all.counts[ModAsk.open], all.mods - all.copied); XCTAssertEqual(Set(all.items.map(\.copy)), ["none", "old", "good"])
+        XCTAssertEqual(try page(ModAsk(words: "GOAT acc")).items.map(\.name), ["Goats, but Louder", "Dark Mode for Ledgers"]); XCTAssertFalse(all.running)
+        let one = all.items.first { $0.copy == "none" }?.item ?? ""
+        _ = try own.answer("POST", "action", ["action": "mods_save", "item": one])
+        XCTAssertTrue(try page().copying); XCTAssertEqual(try page().todo, 1); Thread.sleep(forTimeInterval: Demo.modsPace + 0.1); XCTAssertEqual(try page().copied, all.copied + 1); XCTAssertFalse(try page().running)
+        _ = try own.answer("POST", "action", ["action": "mods_save"]); XCTAssertTrue(try page().copying)
+        _ = try own.answer("POST", "action", ["action": "mods_stop"]); XCTAssertFalse(try page().running); XCTAssertEqual(try page().copied, all.copied + 1)
+        _ = try own.answer("POST", "action", ["action": "mods_look"]); XCTAssertTrue(try page().running)
+    }
+
     // v3.5.6: games from other shops; a match without the edition stays a guess, and what a newer PC says does no harm
     func testGamesFromOtherShops() {
         XCTAssertEqual(OtherAsk(show: OtherAsk.twice, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=twice&q=a%20b&offset=50&limit=9&open=1")

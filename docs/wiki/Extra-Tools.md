@@ -333,6 +333,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone:** you see which programs are open and what happened last, also in the demo, and can switch each one on or off. A phone can neither add nor start a program, and it never sees a file or folder.
 - You open it with the button “Programs for your games” on the page “Statistics”; “Start with this game” in the menu of a game assigns one quickly. A program that asks for administrator rights is not started; the history says so.
 
+## 🧩 Watch and save your Workshop mods (3.5.9)
+
+- **See what your mods are up to:** “Workshop mods” lists every mod from the Steam Workshop on this PC: which one has an update, which one was changed since you last played, and which one has vanished from the Workshop. With search, filters, size and as a CSV table.
+- **Keep what would be lost:** when an author deletes a mod, Steam sooner or later removes it from your PC as well. On wish the program copies your mods into a folder of your choice first: all of them, only those of certain games, or only those that have just vanished.
+- **The way back after a bad update:** keep up to 20 older versions of every mod, for the day an update breaks your savegame.
+- **No false alarm:** a vanished mod is only reported after a second look, and if Steam claims that several mods, and with them all you have, vanished at once, the program does not believe it. Messages about vanished mods or updates are off unless you switch them on.
+- **On Android and iPhone:** the same list with search and filters, also in the demo. You can start a new look or a copy from there; the files always stay on the PC, and folders are never sent.
+- You open it with the button “Workshop mods” on the page “Statistics”. No key and no login are needed. The program only copies what Steam has already downloaded, and changes nothing in Steam's folders.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

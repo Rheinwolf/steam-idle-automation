@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Watch and save your Workshop mods (3.5.9)
+
+- **On Android and iPhone:** the same list with search and filters, also in the demo. You can start a new look or a copy from there; the files always stay on the PC, and folders are never sent.
+- Phones see the mods with their state and size, never a folder of this PC. Copies always end up on the PC. Hidden games stay hidden.
+
 ## Programs that start and end with your games (3.5.8)
 
 - **On Android and iPhone:** you see which programs are open and what happened last, also in the demo, and can switch each one on or off. A phone can neither add nor start a program, and it never sees a file or folder.

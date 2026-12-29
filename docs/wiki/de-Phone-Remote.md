@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Workshop-Mods beobachten und sichern (3.5.9)
+
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Von dort kannst du neu nachsehen oder kopieren lassen; die Dateien bleiben immer auf dem PC, und Ordner werden nie gesendet.
+- Handys sehen die Mods mit Stand und Größe, nie einen Ordner dieses PCs. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben ausgeblendet.
+
 ## Programme, die mit deinen Spielen starten und enden (3.5.8)
 
 - **Auf Android und iPhone:** Du siehst, welche Programme offen sind und was zuletzt passiert ist, auch in der Demo, und kannst jedes an- und ausschalten. Ein Handy kann kein Programm hinzufügen oder starten und sieht nie eine Datei oder einen Ordner.

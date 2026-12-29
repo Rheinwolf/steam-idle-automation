@@ -37,6 +37,7 @@ from .shops_dialog import open_shops
 from .companions_dialog import open_companions
 from .launch_dialog import open_launch
 from .cloud_dialog import open_cloud
+from .mods_dialog import open_mods
 from .friends_dialog import open_friends
 from .news_dialog import open_news
 from .rank_view import RankCard
@@ -210,6 +211,9 @@ class StatsPage(ScrollArea):
         self.cloud_btn = PushButton(FIF.CLOUD, mnemonic_safe(plain(t("cl_title"))), body)
         self.cloud_btn.clicked.connect(lambda: open_cloud(self.win))
         top.addWidget(self.cloud_btn)
+        self.mods_btn = PushButton(FIF.DEVELOPER_TOOLS, mnemonic_safe(plain(t("mods_title"))), body)
+        self.mods_btn.clicked.connect(lambda: open_mods(self.win))
+        top.addWidget(self.mods_btn)
         self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
         self.friends_btn.clicked.connect(lambda: open_friends(self.win))
         top.addWidget(self.friends_btn)

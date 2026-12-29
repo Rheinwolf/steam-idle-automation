@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Vigilar y guardar tus mods del Workshop (3.5.9)
+
+- **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Desde ahí puedes iniciar otra comprobación o una copia; los archivos se quedan siempre en el PC y nunca se envían carpetas.
+- Los móviles ven los mods con su estado y tamaño, nunca una carpeta de este PC. Las copias quedan siempre en el PC. Los juegos ocultos siguen ocultos.
+
 ## Programas que empiezan y terminan con tus juegos (3.5.8)
 
 - **En Android y iPhone:** ves qué programas están abiertos y qué pasó por último, también en la demo, y puedes activar o desactivar cada uno. Un móvil no puede añadir ni iniciar programas y nunca ve archivos ni carpetas.

@@ -64,7 +64,7 @@ class StopMixin:
                       + int(self.perfect.running) + int(self.paid.running),
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self.free.scanning, self._cat_running, self._prof_running, self._prices_running,
-                                    self.wishes.running, self.level.running, self.trophies.running, self.gone.running, self.addons.running, self.players.running, self.cloud.running, self.shops.running, self.steam_check.running, self.save_guard.by_hand, self.shot_guard.by_hand, self.room.running, self.packages.running, self.market.running,
+                                    self.wishes.running, self.level.running, self.trophies.running, self.gone.running, self.addons.running, self.players.running, self.cloud.running, self.mods.running, self.shops.running, self.steam_check.running, self.save_guard.by_hand, self.shot_guard.by_hand, self.room.running, self.packages.running, self.market.running,
                                     self.market_history.running, self.market_watch.running))),
         }
 
@@ -169,6 +169,7 @@ class StopMixin:
         self.addons.stop()
         self.players.stop()
         self.cloud.stop()
+        self.mods.stop()
         self.shops.stop()
         self.steam_check.stop()
         self.save_guard.stop()

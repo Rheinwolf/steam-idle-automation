@@ -120,6 +120,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "jotter" -> jotter(query)
             "shops" -> otherShops(query)
             "companions" -> companions()
+            "mods" -> mods(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -135,9 +136,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "shops", "companions", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "shops", "companions", "mods", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "cloud_look", "cloud_save", "cloud_stop", "jot_set", "shops_look", "shops_stop", "comp_set", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "cloud_look", "cloud_save", "cloud_stop", "jot_set", "shops_look", "shops_stop", "comp_set", "mods_look", "mods_save", "mods_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -171,7 +172,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "jotter" to true, "shops" to true, "companions" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "jotter" to true, "shops" to true, "companions" to true, "mods" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -695,6 +696,42 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         cloudAt = clock() - 1500; cloudCopy = clock()
     }
 
+    // the mods from the Workshop (v3.5.9), all invented; days = changed so long ago, size in KB, copied = so many days ago, -1 = never, old = a newer version is on the PC since
+    private class Mod(val i: Int, val name: String, val game: String, val state: String, val days: Int, val size: Int, val copied: Int = -1, val old: Boolean = false, val since: Boolean = false, val here: Boolean = true)
+    private val mods = listOf(
+        Mod(0, "Realistic Paperwork", "Dungeon Tax Office", "gone", 2, 1800, 3), Mod(1, "Goats, but Louder", "Goat Accountant", "gone", 41, 7400, 60, here = false),
+        Mod(2, "HD Loading Bar", "Endless Loading Screen", "waits", 1, 412_000, 40, old = true, since = true), Mod(3, "Even Slower Trains", "Train Simulator 1887", "fresh", 3, 22_600, since = true),
+        Mod(4, "Dark Mode for Ledgers", "Goat Accountant", "ok", 90, 2, 60), Mod(5, "Coffee Machine Overhaul", "Dungeon Tax Office", "ok", 200, 96_400, 60),
+        Mod(6, "Backpack for Your Backpack", "Hoarder's Backpack", "ok", 700, 5120), Mod(7, "Undo Button (Cursed)", "Quick Save, Regret Later", "left", 300, 640, 120, here = false),
+    )
+    private var modsAt = 0L; private var modsCopy = 0L; private var modsTodo = emptyList<Int>(); private val modsDone = mutableMapOf<Int, Long>()
+
+    private fun mods(ask: Map<String, String>): JSONObject {
+        val since = clock() - modsCopy; val copying = since < 700L * modsTodo.size
+        if (!copying && modsCopy > 0) { modsTodo.forEach { modsDone[it] = modsCopy / 1000 }; modsCopy = 0 }
+        fun copy(x: Mod) = when { x.i in modsDone -> "good"; x.copied < 0 -> "none"; x.old -> "old"; else -> "good" }
+        fun room(kb: Int) = if (kb >= 1024) String.format(Texts.locale, "%.1f MB", kb / 1024.0) else "$kb KB"
+        val all = mods.filter { it.state != ModAsk.LEFT }; val here = mods.filter { it.here }
+        val lists = ModAsk.SHOWS.associateWith { key -> when (key) { ModAsk.ALL -> all; ModAsk.SINCE -> all.filter { it.since }; ModAsk.OPEN -> here.filter { copy(it) != "good" }; else -> mods.filter { it.state == key } } }
+        val show = ask["show"]?.takeIf { it in lists } ?: ModAsk.ALL; val shown = lists.getValue(show).filter { "${it.name} ${it.game}".contains(ask["q"].orEmpty(), true) }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0); val at = if (copying) (since / 700).toInt() else 0
+        return j(
+            "ok" to true, "at" to maxOf(began - 3600, modsAt / 1000), "now" to now, "running" to (copying || clock() - modsAt < 1500), "copying" to copying, "done" to at, "todo" to if (copying) modsTodo.size else 0,
+            "mod" to if (copying) mods[modsTodo[at]].name else "", "error" to "", "show" to show, "auto" to false, "mods" to here.size, "games" to here.distinctBy { it.game }.size, "size" to room(here.sumOf { it.size }),
+            "gone" to lists.getValue(ModAsk.GONE).size, "copied" to here.count { copy(it) == "good" }, "counts" to JSONObject().apply { lists.forEach { (key, rows) -> put(key, rows.size) } }, "total" to shown.size, "offset" to offset,
+            "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)).map { x ->
+                j("item" to "${900000800 + x.i}", "appid" to 0, "name" to x.name, "game" to x.game, "state" to x.state, "sure" to true, "changed" to began - x.days * 86_400L, "gone_at" to if (x.state == ModAsk.GONE) began - x.days * 86_400L else 0L,
+                    "size" to room(x.size), "here" to x.here, "copy" to copy(x), "copied" to (modsDone[x.i] ?: if (x.copied < 0) 0L else began - x.copied * 86_400L), "since" to x.since)
+            },
+        )
+    }
+
+    /** Copies one mod or every one without a current copy; on paper only. */
+    private fun modsSave(item: String) {
+        modsTodo = mods.filter { it.here && if (item.isNotEmpty()) "${900000800 + it.i}" == item else it.i !in modsDone && (it.copied < 0 || it.old) }.map { it.i }
+        modsAt = clock() - 1500; modsCopy = clock()
+    }
+
     // games from other shops (v3.5.6): three of them are the games of this demo, the rest is invented
     private var shopsAt = 0L
     private val elsewhere by lazy {
@@ -999,6 +1036,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "shops_look" -> shopsAt = clock()
             "shops_stop" -> shopsAt = 0
             "comp_set" -> helpers.replaceAll { if (it.id == body.text("id")) it.copy(on = body.optBoolean("on"), state = if (it.state == "running") it.state else if (body.optBoolean("on")) "ready" else "off", trouble = "") else it }
+            "mods_look" -> modsAt = clock()
+            "mods_save" -> modsSave(body.text("item"))
+            "mods_stop" -> { modsAt = 0; modsCopy = 0 }
             "players_stop" -> playersAt = 0
             "cloud_look" -> cloudAt = clock()
             "cloud_save" -> cloudSave(body.optInt("appid"))

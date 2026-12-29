@@ -629,7 +629,7 @@
 | `sc_well` | オン | Steam チェック – 元に戻ったときも知らせる (3.3.7) |
 | `sc_pause` | 1 | Steam チェック – 質問の間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam チェック – 遅いとみなす秒数（0 = なし） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `dlcs` = ゲームの DLC (3.4.9) / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `players` = ゲームを遊んでいる人数 (3.5.2) / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `trophies` = 実績の珍しさ (3.4.3) / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `cloud` = Steam クラウドのファイル (3.5.3) / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
+| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `dlcs` = ゲームの DLC (3.4.9) / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `players` = ゲームを遊んでいる人数 (3.5.2) / `mods` = ワークショップ MOD のバージョン (3.5.9) / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `trophies` = 実績の珍しさ (3.4.3) / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `cloud` = Steam クラウドのファイル (3.5.3) / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
 | `sc_desktop` | オン | Steam チェック – この PC に通知 (3.3.7) |
 | `sc_phone` | オン | Steam チェック – スマホに通知 (3.3.7) |
 | `ssg_on` | オフ | スクリーンショットを自動コピー – 新しいスクリーンショットを自動でコピーする (3.3.8) |
@@ -831,6 +831,24 @@
 | `comp_never` | `[]` | ゲームと一緒に使うプログラム – プログラムを起動しないゲーム（AppID、カンマ区切り） (3.5.8) |
 | `comp_desktop` | オン | ゲームと一緒に使うプログラム – この PC に通知 (3.5.8) |
 | `comp_phone` | オフ | ゲームと一緒に使うプログラム – スマホに通知 (3.5.8) |
+| `mods_on` | オン | ワークショップの MOD – MOD を見守る. MOD 100 個ごとに Steam へ 1 回の問い合わせ。キーもログインも不要です。 (3.5.9) |
+| `mods_hours` | 12 | ワークショップの MOD – … 時間ごとに確認 [1–336] (3.5.9) |
+| `mods_fresh` | 14 | ワークショップの MOD – 最近更新とみなす日数 [1–365] (3.5.9) |
+| `mods_sure` | 6 | ワークショップの MOD – 消えた MOD は … 時間後に通知 [0–72]. それまでに二度目の確認でも同じ結果になる必要があります。作業中だけ一時的に MOD を隠す作者もいます。 (3.5.9) |
+| `mods_skip` | `[]` | ワークショップの MOD – これらのゲームの MOD を除外. カンマ区切りの数字 (例: 620, 440)。AppID はストアページのアドレスにあります。 (3.5.9) |
+| `mods_copy` | オフ | ワークショップの MOD – 新しい MOD と変更された MOD を自動でコピー. MOD 自体と同じだけの空き容量がさらに必要です。どれくらいかは一覧に表示されます。 (3.5.9) |
+| `mods_dir` | `` | ワークショップの MOD – コピー先のフォルダー. 空欄 = ドキュメント内の「Steam-Workshop」。その中にゲームごと、さらに MOD ごとのフォルダーができます。 (3.5.9) |
+| `mods_scope` | `all` | ワークショップの MOD – どのゲームの MOD をコピーするか: `all` = MOD のあるすべてのゲーム / `only` = リストのゲームだけ / `except` = リスト以外のすべて (3.5.9) |
+| `mods_games` | `[]` | ワークショップの MOD – ゲームのリスト (AppID). カンマ区切りの数字 (例: 620, 440)。AppID はストアページのアドレスにあります。 (3.5.9) |
+| `mods_gone_only` | オフ | ワークショップの MOD – 消えた MOD だけをコピー. 容量を大きく節約できますが、プログラムが気づく前に Steam がファイルを削除してしまうことがあります。 (3.5.9) |
+| `mods_hidden` | オフ | ワークショップの MOD – 非表示のゲームの MOD もコピー. その場合、ゲーム名がフォルダー名として誰にでも見えます。 (3.5.9) |
+| `mods_keep` | 1 | ワークショップの MOD – MOD ごとに残す古い版の数 [0–20]. ゲームの「_old」フォルダーにあります。更新でセーブデータが壊れたときの戻り道です。0 = 新しい版が古い版を置き換えます。 (3.5.9) |
+| `mods_item_mb` | 5000 | ワークショップの MOD – … MB を超える MOD を除外 [1–200000] (3.5.9) |
+| `mods_free_mb` | 5000 | ワークショップの MOD – ドライブに最低 … MB の空きを残す（0 = 確認しない） [0–1000000] (3.5.9) |
+| `mods_order` | `state` | ワークショップの MOD – リストの並び順: `state` = 注意が必要なものから / `changed` = 更新の新しい順 / `name` = 名前順 / `game` = ゲーム順 / `size` = 大きい順 (3.5.9) |
+| `mods_tell` | `none` | ワークショップの MOD – MOD に関する通知: `none` = 知らせない / `gone` = 消えたときだけ / `update` = 更新のときだけ / `both` = 両方 (3.5.9) |
+| `mods_desktop` | オン | ワークショップの MOD – この PC に通知 (3.5.9) |
+| `mods_phone` | オン | ワークショップの MOD – スマホに通知 (3.5.9) |
 | `dl_on` | オン | Steam のダウンロード – Steam のダウンロードを見張る. Steam がこの PC に普段から書き込んでいる内容を読み、完了したものを一覧に残します。Steam にオンラインで問い合わせることはありません。 (3.4.6) |
 | `dl_yield` | オフ | Steam のダウンロード – 放置稼ぎがダウンロードに道を譲る. 放置稼ぎのせいで Steam がダウンロードを止めているときだけです。プレイ時間、実績、トレーディングカードは全部そろうまで一時停止し、その後は自動で再開します。Steam でゲーム中のダウンロードを許可していれば不要です。 (3.4.6) |
 | `dl_power` | `wait` | Steam のダウンロード – ダウンロードと PC のスリープ: `off` = 関係させない / `wait` = 全部そろうまで PC は起きたまま（おすすめ） / `alone` = … ダウンロードだけの場合も、その後に電源を切れる. 最後にどうするかは「PCのスリープ」で決めます。そこで何も選ばなければ PC は起きたままになるだけです。自分で一時停止したものや Steam が後で行う予定のものは数えません。 (3.4.6) |
@@ -1058,6 +1076,7 @@
 | `remote_jotter` (3.5.5) | `control` | スマホのゲームメモ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、書いた内容、評価、状態、プレイ時間が常に暗号化されて送られます。スマホには保存されません。操作を許可したスマホからは書き込みもできます。非表示のゲームは含まれません。 |
 | `remote_shops` (3.5.6) | `all` | スマホにほかのストアのゲームを表示: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには名前、ストア、インストールの有無、プレイ時間、Steam との一致が送られます。フォルダーは送られません。非表示のゲームは含まれません。 |
 | `remote_companions` (3.5.8) | `control` | スマホでのゲーム用プログラム: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホに見えるのはプログラム名、起動中かどうか、最近の出来事だけで、ファイルやフォルダーは見えません。操作を許可したスマホはオン・オフを切り替えられますが、追加や起動はできません。 |
+| `remote_mods` (3.5.9) | `all` | スマホでのワークショップ MOD: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには MOD の状態と大きさだけが表示され、この PC のフォルダーは表示されません。コピーは常に PC に保存されます。非表示のゲームは表示されません。 |
 | `remote_downloads` (3.4.6) | `all` | Steam のダウンロードを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、Steam がダウンロード中または完了したものの名前とサイズ、速度、放置稼ぎが道を譲っているかどうかが届きます。フォルダーは届きません。操作できるスマホなら、道を譲らせたり再開させたりできます。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
@@ -1102,7 +1121,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9), `players` = プレイヤー数 (3.5.2), `cloud` = Steam クラウドのセーブデータ (3.5.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud, mods, shops` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9), `players` = プレイヤー数 (3.5.2), `cloud` = Steam クラウドのセーブデータ (3.5.3), `mods` = ワークショップの MOD (3.5.9), `shops` = ほかのストアのゲーム (3.5.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |
