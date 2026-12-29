@@ -440,3 +440,12 @@ Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost
 - **Carica solo quello che ti piace:** 60 famiglie sono incluse. Oltre 1.800 libere di Google Fonts si caricano una alla volta con “Carica”, sempre controllate e con la loro licenza.
 - **La tua collezione:** con “Cartelle proprie” mostri al programma le tue cartelle di caratteri. Vengono solo lette, dentro non viene cambiato né copiato nulla.
 - **Niente caselle vuote:** quello che un carattere non sa scrivere, come arabo, hindi o giapponese, lo scrive un altro adatto. Per 19 scritture ci sono piccoli caratteri Noto, se il tuo sistema non ne ha.
+
+## 🎲 Il dado dei caratteri: un altro carattere ogni pochi minuti, ore, giorni, settimane o mesi (3.6.6)
+
+- **Una sorpresa programmata:** con “Cambia carattere a caso” in “Caratteri” la finestra estrae un nuovo carattere ogni 20 minuti, ogni 3 giorni o una volta al mese, come vuoi. In partenza è spento.
+- **Le tue regole:** scegli quali caratteri partecipano (inclusi, preferiti, quelli su questo PC o tutti), quali tipi, e se cambia tutto, solo i titoli o ogni parte per conto suo. Nessuno torna prima che siano usciti tutti.
+- **Sempre una via di ritorno:** “Ripristina il mio carattere” nell'avviso, nel menu dell'area di notifica o Ctrl+Maiusc+F ripristina subito il tuo carattere. Quei pulsanti sono sempre scritti con il carattere abituale, anche se il dado pesca dei geroglifici.
+- **Non disturba:** partecipano solo i caratteri che sanno scrivere la tua lingua, da Internet non si scarica nulla, e un cambio aspetta mentre scrivi, scorri o rispondi a una domanda. L'idling non se ne accorge.
+- **Prova i caratteri con il tuo testo:** in “Caratteri” il tuo testo di prova può comparire in ogni riga dell'elenco (“Anche nell'elenco”), con esempi pronti per lettere e sosia come 0 e O. Ai migliori dai una stella.
+- **Pagine dedicate:** le impostazioni finiscono ora con “Caratteri” e, sotto, “Lingue”. Lì scarichi e rimuovi le lingue direttamente, senza un'altra finestra, e i dialetti avranno un elenco tutto loro.

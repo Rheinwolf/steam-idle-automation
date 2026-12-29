@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.6.3 | Pięć nowych języków: indonezyjski, wietnamski, tajski, bengalski i urdu | ✅ |
 | 3.6.4 | Rozszerzenie przeglądarki: wartości rynkowe na stronach Steam | ✅ |
 | 3.6.5 | Języki i czcionki zależą już tylko od swoich folderów | ✅ |
+| 3.6.6 | Kostka czcionek: inna czcionka co kilka minut, godzin, dni, tygodni lub miesięcy | ✅ |
 
 ## Społeczność
 

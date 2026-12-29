@@ -440,3 +440,12 @@ Für alles andere, was einen Webhook annimmt, zum Beispiel n8n, Node-RED, Slack,
 - **Nur laden, was gefällt:** 60 Familien sind dabei. Über 1.800 freie von Google Fonts lassen sich mit „Laden“ einzeln holen, immer geprüft und mit ihrer Lizenz.
 - **Deine eigene Sammlung:** Mit „Eigene Ordner“ zeigst du dem Programm deine Schriftordner. Sie werden nur gelesen, darin wird nichts geändert oder kopiert.
 - **Keine leeren Kästchen:** Was eine Schrift nicht schreiben kann, etwa Arabisch, Hindi oder Japanisch, übernimmt eine passende andere. Für 19 Schreibweisen sind kleine Noto-Schriften dabei, falls dein System keine hat.
+
+## 🎲 Der Schriften-Würfel: alle paar Minuten, Stunden, Tage, Wochen oder Monate eine andere Schrift (3.6.6)
+
+- **Überraschung nach Plan:** Mit „Schrift zufällig wechseln“ unter „Schriften“ würfelt das Fenster eine neue Schrift, alle 20 Minuten, alle 3 Tage oder einmal im Monat, wie du magst. Ab Werk ist das aus.
+- **Deine Regeln:** Du bestimmst, welche Schriften mitmachen (mitgelieferte, Favoriten, die auf diesem PC oder alle), welche Arten, und ob alles wechselt, nur die Überschriften oder jeder Bereich für sich. Keine kommt zweimal, bevor alle dran waren.
+- **Immer ein Weg zurück:** „Meine Schrift zurück“ im Hinweis, im Tray-Menü oder Strg+Umschalt+F holt deine Schrift sofort wieder. Diese Knöpfe stehen immer in der üblichen Schrift da, selbst wenn der Würfel Hieroglyphen erwischt.
+- **Stört nicht:** Es machen nur Schriften mit, die deine Sprache schreiben können, aus dem Internet wird nichts geladen, und ein Wechsel wartet, solange du tippst, scrollst oder eine Frage beantwortest. Das Idlen merkt davon nichts.
+- **Schriften mit eigenem Text testen:** Unter „Schriften“ kann dein Testtext in jeder Zeile der Liste stehen („Auch in der Liste“), dazu gibt es fertige Proben für Buchstaben und Verwechsler wie 0 und O. Die besten bekommen einen Stern.
+- **Eigene Reiter:** Ganz am Ende der Einstellungen stehen jetzt „Schriften“ und darunter „Sprachen“. Sprachen holst und entfernst du direkt dort, ohne Extrafenster, und Dialekte bekommen eine eigene Liste.

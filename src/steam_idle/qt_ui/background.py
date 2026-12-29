@@ -317,6 +317,8 @@ class Background(QObject):
         for mode in ("playtime", "achievements"):
             word = "stop" if on.get(mode) else "start"
             spec.append((t(f"tray_{word}_{mode}"), f"{mode}_{word}"))
+        if self.win.settings.font_shuffle:      # the system writes this menu, so it can be read with any font
+            spec += [("", ""), (t("fonts_shuffle_back"), "font_back")]
         return [*spec, ("", ""), (t("stopall_btn"), "stop_all"), (t("stopall_quit_btn"), "stop_all_quit")]
 
     def _fill_menu(self) -> None:
@@ -359,6 +361,8 @@ class Background(QObject):
             self.toggle_panel()
         elif action == "quit":
             self.quit()
+        elif action == "font_back":
+            self.win.font_dice.home()
         elif action == "stop_all":
             self.win.stopper.stop()
         elif action == "stop_all_quit":

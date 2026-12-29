@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.6.3 | Beş yeni dil: Endonezce, Vietnamca, Tayca, Bengalce ve Urduca | ✅ |
 | 3.6.4 | Tarayıcı uzantısı: Steam sayfalarında pazar değerleri | ✅ |
 | 3.6.5 | Diller ve yazı tipleri artık yalnızca klasörlerine bağlı | ✅ |
+| 3.6.6 | Yazı tipi zarı: birkaç dakikada, saatte, günde, haftada ya da ayda bir başka yazı tipi | ✅ |
 
 ## Topluluk
 

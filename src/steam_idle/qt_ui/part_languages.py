@@ -1,18 +1,18 @@
-"""The languages on this PC (v3.6.0): a line in the settings, and a page to fetch and remove them and to get to one's own (v3.6.5)."""
+"""The languages on this PC (v3.6.0): the list on their page of the settings, to fetch and remove them and to get to one's own (v3.6.5)."""
 from __future__ import annotations
 
 import contextlib
 import io
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import FluentIcon as FIF
+    from qfluentwidgets import FluentIcon as FIF, StrongBodyLabel
 
 from .. import language_files as lf, language_store as store
 from ..i18n import LANGUAGE_NAMES, Translator, detect_language
 from .common import open_path, plain, tell
 from .part_base import Part
-from .tables import Column
-from .tool_dialogs import GREEN, GREY, AMBER, ToolDialog, show
+from .tables import Column, ListTable
+from .tool_dialogs import AMBER, GREEN, GREY
 
 
 def news(win, code: str, reason: str) -> None:
@@ -26,36 +26,52 @@ def news(win, code: str, reason: str) -> None:
 
 
 class LanguagesPart(Part):
+    """v3.6.6: the list stands right in the settings, on the page "Languages". Dialects have one of their own below it."""
+    DIALECTS, ROWS = False, 14          # that many rows are seen at once, more are scrolled
+
     def build(self) -> None:
-        self.row(self.button("lang_manage", lambda: open_languages(self.win), FIF.LANGUAGE))
-        self.state, self.system = self.note(), self.note()
-        self.win.live.languages.connect(lambda _code, _reason: self.sync())
+        t = self.t
+        self.desk = self.win.live.engine.languages
+        if self.DIALECTS:
+            self.lay.addWidget(StrongBodyLabel(plain(t("lang_dialects")), self))
+            self.say(self.note(), t("lang_dialects_hint"))
+            self.system = None
+        else:
+            self.say(self.note(), t("lang_hint"))
+            self.system = self.note()
+        self.table = ListTable((
+            Column(t("lang_col_language"), lambda c: LANGUAGE_NAMES[c]),
+            Column(t("lang_col_english"), self.english, 160),
+            Column(t("lang_col_state"), self.state_text, 182, color=self.state_color),
+            Column(t("lang_col_size"), lambda c: f"{max(1, round(store.size(c) / 1024))} KB" if store.size(c) else "", 84, key=store.size, right=True)),
+            lambda c: c, t, self, search=False, multi=True)
+        self.table.table.setAccessibleName(plain(t("lang_dialects" if self.DIALECTS else "lang_title")))
+        self.table.activated.connect(lambda c: self.fetch([c]))
+        self.lay.addWidget(self.table)
+        self.row(self.button("lang_fetch", lambda: self.fetch(self.table.selected()), FIF.DOWNLOAD, primary=True),
+                 self.button("lang_remove", self.remove, FIF.DELETE), self.button("lang_folder", self.open_folder, FIF.FOLDER))
+        self.status = self.note()
+        self.win.live.languages.connect(self.arrived)
+        self.refresh()
+
+    def codes(self) -> list[str]:
+        return [c for c in LANGUAGE_NAMES if bool(lf.dialect_of(c)) == self.DIALECTS]
+
+    def shown(self) -> bool:
+        return not self.DIALECTS or bool(self.codes())
+
+    def showEvent(self, e) -> None:  # noqa: N802
+        super().showEvent(e)
+        if not self.DIALECTS:
+            lf.rescan()         # somebody may have put a file there since the last look
+            self.page.sync()    # perhaps the first dialect: its list appears
 
     def sync(self) -> None:
-        here = lf.installed()
-        self.say(self.state, self.t("lang_on_pc", n=len(here), all=len(LANGUAGE_NAMES), names=", ".join(LANGUAGE_NAMES[c] for c in here)))
+        self.refresh()
+        if self.system is None:
+            return
         system = detect_language()
         self.say(self.system, "" if self.s.language or lf.available(system) else self.t("lang_system", name=LANGUAGE_NAMES[system]))
-
-
-class LanguagesDialog(ToolDialog):
-    def __init__(self, win) -> None:
-        super().__init__(win, "lang_title", "lang_hint", 820, 640)
-        t = self.t
-        self.desk = win.live.engine.languages
-        self.table = self.list((
-            Column(t("lang_col_language"), lambda c: LANGUAGE_NAMES[c]),
-            Column(t("lang_col_english"), self.english, 190),
-            Column(t("lang_col_state"), self.state_text, 210, color=self.state_color),
-            Column(t("lang_col_size"), lambda c: f"{max(1, round(store.size(c) / 1024))} KB" if store.size(c) else "", 90, key=store.size, right=True)),
-            lambda c: c, multi=True)
-        self.table.activated.connect(lambda c: self.fetch([c]))
-        self.button("lang_fetch", lambda: self.fetch(self.table.selected()), primary=True)
-        self.button("lang_remove", self.remove)
-        self.button("lang_folder", self.open_folder)
-        win.live.languages.connect(self.arrived)
-        lf.rescan()             # somebody may have put a file there since the start
-        self.refresh()
 
     @staticmethod
     def english(code: str) -> str:
@@ -69,8 +85,12 @@ class LanguagesDialog(ToolDialog):
         return AMBER if code in self.desk.busy else GREY if store.place(code) == store.NONE else GREEN
 
     def refresh(self) -> None:
-        if not self.closed:
-            self.table.set_rows(list(LANGUAGE_NAMES))
+        codes = self.codes()
+        self.table.apply_look(self.s)
+        self.table.set_rows(codes)
+        table = self.table.table
+        self.table.setFixedHeight(table.horizontalHeader().sizeHint().height()
+                                  + table.verticalHeader().defaultSectionSize() * max(1, min(len(codes), self.ROWS)) + 4)
 
     def open_folder(self) -> None:
         """Where a file of one's own goes: the one that no update touches."""
@@ -79,16 +99,16 @@ class LanguagesDialog(ToolDialog):
             folder.mkdir(parents=True, exist_ok=True)
             open_path(folder)
         except OSError as exc:
-            self.status.setText(str(exc))
+            self.say(self.status, str(exc))
 
     def fetch(self, codes: list[str]) -> None:
         if not codes:
-            self.status.setText(self.t("lang_pick_first"))
+            self.say(self.status, self.t("lang_pick_first"))
             return
         missing = [c for c in codes if not lf.available(c)]
         if missing:
             self.desk.fetch(missing)
-            self.status.setText(self.t("lang_fetching", name=self.names(missing)))
+            self.say(self.status, self.t("lang_fetching", name=self.names(missing)))
         self.refresh()
 
     def remove(self) -> None:
@@ -101,26 +121,18 @@ class LanguagesDialog(ToolDialog):
             except store.StoreError as exc:
                 reason = reason or self.t("lang_keep_" + exc.reason, name=LANGUAGE_NAMES[code])
         text = self.t("lang_removed", name=self.names(gone)) if gone else "" if codes else self.t("lang_pick_first")
-        self.status.setText(" ".join(filter(None, (text, reason))))
-        self.changed()
+        self.say(self.status, " ".join(filter(None, (text, reason))))
+        self.page.sync()
 
     def arrived(self, code: str, reason: str) -> None:
-        if not self.closed:
-            name = LANGUAGE_NAMES[code]
-            if reason == store.KNOWN:
-                self.refresh()
-                return
-            self.status.setText(self.t("lang_fail_" + reason if reason else "lang_done", name=name))
-            self.refresh()
-
-    def changed(self) -> None:
-        self.refresh()
-        self.win.settings_page.sync()
+        if reason != store.KNOWN and code in self.codes():
+            self.say(self.status, self.t("lang_fail_" + reason if reason else "lang_done", name=LANGUAGE_NAMES[code]))
+        self.sync()
 
     @staticmethod
     def names(codes: list[str]) -> str:
         return ", ".join(plain(LANGUAGE_NAMES[c]) for c in codes)
 
 
-def open_languages(win) -> None:
-    show(LanguagesDialog(win))
+class DialectsPart(LanguagesPart):
+    DIALECTS = True

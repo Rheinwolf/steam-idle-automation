@@ -77,6 +77,19 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `qt_font_mono` | `""` | Phông chữ – Phông cho mã và chữ số đang chạy (3.6.1) |
 | `font_folders` | `[]` | Phông chữ – Thư mục riêng (3.6.1) |
 | `font_web` | bật | Phông chữ – Hiện các phông miễn phí có thể tải (3.6.1) |
+| `font_shuffle` | `false` | Phông chữ – Đổi phông chữ ngẫu nhiên (3.6.6) |
+| `font_shuffle_every` | `1` | Phông chữ – Đổi sau mỗi (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Phông chữ – Đơn vị (3.6.6) |
+| `font_shuffle_from` | `"program"` | Phông chữ – Từ những phông nào (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Phông chữ – Phần nào thay đổi (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Phông chữ – Những loại nào (3.6.6) |
+| `font_shuffle_start` | `false` | Phông chữ – Cả mỗi khi khởi động chương trình (3.6.6) |
+| `font_shuffle_fair` | `true` | Phông chữ – Không lặp lại trước khi tất cả đã đến lượt (3.6.6) |
+| `font_shuffle_tell` | `true` | Phông chữ – Báo ngắn gọn phông chữ hiện tại (3.6.6) |
+| `font_favourites` | `[]` | Phông chữ – Yêu thích (3.6.6) |
+| `font_sample` | `""` | Phông chữ – Văn bản thử của bạn (3.6.6) |
+| `font_sample_size` | `22` | Phông chữ – Văn bản thử của bạn (px) (3.6.6) |
+| `font_sample_list` | `false` | Phông chữ – Cả trong danh sách (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): thu phóng danh sách và cả cửa sổ tính bằng phần trăm, menu kèm tên |
 | `qt_list_same` | `true` | Danh sách cao bằng nhau ở mọi chế độ (khuyên dùng) (3.0.5) |
 | `qt_list_where` | `modes` | Những danh sách nào dùng chung chiều cao: `modes` = Thời gian chơi, thành tựu, Free Packages / `all` = Mọi trang có danh sách lớn (3.0.5) |

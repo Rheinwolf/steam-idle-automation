@@ -50,6 +50,7 @@ class Language:
     right_to_left: bool = False
     locales: tuple[str, ...] = ()   # what Windows, macOS and Linux call it: "de", "german"
     scripts: tuple[str, ...] = ()   # what a font has to have for it, see font_files.PROBES; empty = found out
+    dialect_of: str = ""            # v3.6.6: the language it belongs to; dialects have a list of their own
 
 
 def language_of(code: str, about: Mapping[str, Any]) -> Language:
@@ -63,7 +64,8 @@ def language_of(code: str, about: Mapping[str, Any]) -> Language:
 
     name = text("name", code)
     return Language(code, name, text("english", name), text("steam", "english"), about.get("decimal_comma") is True,
-                    about.get("right_to_left") is True, words("locales", (code,)), words("scripts", ()))
+                    about.get("right_to_left") is True, words("locales", (code,)), words("scripts", ()),
+                    parent if (parent := text("dialect_of", "")) != code else "")
 
 
 # -- the folders -----------------------------------------------------------------------------------
@@ -195,9 +197,11 @@ def _arrange(state: _State, languages: dict[str, Language]) -> None:
     for code, language in languages.items():
         if language.name.casefold() in twice and language.name != code:
             languages[code] = Language(**{**language.__dict__, "name": f"{language.name} ({code})"})
-    state.known = {code: languages[code] for code in sorted(languages, key=lambda c: (c != RESERVE, languages[c].name.casefold(), c))}
+    state.known = {code: languages[code] for code in sorted(
+        languages, key=lambda c: (c != RESERVE, bool(languages[c].dialect_of), languages[c].name.casefold(), c))}
     # the longest one first: "zh_tw" before "zh"
-    state.prefixes = sorted(((prefix.lower().replace("-", "_"), code) for code, language in state.known.items() for prefix in language.locales),
+    state.prefixes = sorted(((prefix.lower().replace("-", "_"), code) for code, language in state.known.items()
+                             if not language.dialect_of for prefix in language.locales),
                             key=lambda row: (-len(row[0]), row[1] not in state.files))
 
 
@@ -219,8 +223,14 @@ def rescan() -> None:
 
 
 def catalog() -> Mapping[str, Language]:
-    """Every language that is here or can be fetched: English first, then by name."""
+    """Every language that is here or can be fetched: English first, then by name, the dialects behind all others."""
     return _now().known
+
+
+def dialect_of(code: str) -> str:
+    """The language this dialect belongs to; "" = it is a language of its own."""
+    known = _now().known.get(code)
+    return known.dialect_of if known else ""
 
 
 def offers() -> Mapping[str, Mapping[str, Any]]:

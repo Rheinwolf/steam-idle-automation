@@ -440,3 +440,12 @@ Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya 
 - **Yalnızca beğendiğini yükle:** 60 aile programla gelir. Google Fonts'taki 1.800'den fazla özgür yazı tipi “Yükle” ile tek tek yüklenir, hep denetlenmiş ve lisansıyla birlikte.
 - **Kendi koleksiyonun:** “Kendi klasörlerim” ile programa yazı tipi klasörlerini gösterirsin. Yalnızca okunurlar, içlerinde hiçbir şey değiştirilmez ya da kopyalanmaz.
 - **Boş kutucuk yok:** bir yazı tipinin yazamadığını, örneğin Arapça, Hintçe ya da Japoncayı, uygun bir başkası yazar. Sisteminde yoksa diye 19 yazı sistemi için küçük Noto yazı tipleri programla gelir.
+
+## 🎲 Yazı tipi zarı: birkaç dakikada, saatte, günde, haftada ya da ayda bir başka yazı tipi (3.6.6)
+
+- **Planlı sürpriz:** “Yazı tipleri” altındaki “Yazı tipini rastgele değiştir” ile pencere 20 dakikada bir, 3 günde bir ya da ayda bir, nasıl istersen, yeni bir yazı tipi çeker. Başlangıçta kapalıdır.
+- **Kurallar senden:** hangi yazı tiplerinin katılacağını (birlikte gelenler, favoriler, bu bilgisayardakiler ya da hepsi), hangi türleri ve her şeyin mi, yalnızca başlıkların mı, yoksa her bölümün ayrı ayrı mı değişeceğini sen seçersin. Hepsine sıra gelmeden hiçbiri tekrar çıkmaz.
+- **Her zaman dönüş var:** bildirimdeki ya da tepsi menüsündeki “Yazı tipimi geri getir” veya Ctrl+Shift+F kendi yazı tipini hemen geri getirir. Bu düğmeler her zaman alışılmış yazı tipiyle yazılır, zar hiyeroglif atsa bile.
+- **Rahatsız etmez:** yalnızca dilini yazabilen yazı tipleri katılır, internetten hiçbir şey indirilmez ve sen yazarken, kaydırırken ya da bir soruyu yanıtlarken değişim bekler. Idle bunu fark etmez bile.
+- **Yazı tiplerini kendi metninle dene:** “Yazı tipleri” altında deneme metnin listenin her satırında durabilir (“Listede de”); harfler ve 0 ile O gibi benzerler için hazır örnekler de var. En iyilerine yıldız ver.
+- **Kendi sayfaları:** ayarlar artık “Yazı tipleri” ve altında “Diller” ile bitiyor. Dilleri başka pencere açmadan doğrudan orada indirip kaldırırsın, lehçelerin de kendi listesi olacak.

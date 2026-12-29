@@ -337,7 +337,7 @@ class SettingsTest(Folder):
         self.assertEqual([v for v, _k in field.choices], ["", *sorted(fs.SHIPPED_FONTS, key=str.casefold)])
         for value, more in (("Lora", 0), ("My own", 1)):
             desk = rs.Desk(Settings(language="en", qt_font=value), "en", store=lambda *_a: None, playing=lambda: False, log=lambda _t: None)
-            row = next(i for s in desk.page("look", rs.Asker("admin"))["sections"] for i in s["items"] if i.get("key") == "qt_font")
+            row = next(i for s in desk.page("fonts", rs.Asker("admin"))["sections"] for i in s["items"] if i.get("key") == "qt_font")
             self.assertEqual((row["value"], len(row["choices"])), (value, 1 + len(fs.SHIPPED_FONTS) + more))
             self.assertIn({"v": value, "text": value}, row["choices"])
 

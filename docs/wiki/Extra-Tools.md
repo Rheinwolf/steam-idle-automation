@@ -440,3 +440,12 @@ For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermo
 - **Load only what you like:** 60 families come with the program. Over 1,800 free ones from Google Fonts can be loaded one at a time with “Load”, always checked and with their licence.
 - **Your own collection:** with “Own folders” you show the program your font folders. They are only read, nothing in them is changed or copied.
 - **No empty boxes:** what a font cannot write, such as Arabic, Hindi or Japanese, is written by a suitable other one. For 19 scripts, small Noto fonts come along in case your system has none.
+
+## 🎲 The font dice: another font every few minutes, hours, days, weeks or months (3.6.6)
+
+- **A surprise on schedule:** with “Change the font at random” under “Fonts”, the window draws a new font every 20 minutes, every 3 days or once a month, as you like. It is off until you switch it on.
+- **Your rules:** choose which fonts take part (included, favourites, those on this PC or all), which kinds, and whether everything changes, only the headings, or each part on its own. No font comes twice before all have had a turn.
+- **Always a way back:** “Bring back my font” in the note, in the tray menu or Ctrl+Shift+F brings your own font back at once. Those buttons are always written in the usual font, even if the dice picked hieroglyphics.
+- **It does not get in the way:** only fonts that can write your language take part, nothing is loaded from the internet, and a change waits while you type, scroll or answer a question. Idling does not notice any of it.
+- **Try fonts with your own text:** under “Fonts” your test text can be shown in every row of the list (“In the list too”), with ready-made samples for letters and lookalikes such as 0 and O. Mark the best ones with a star.
+- **Pages of their own:** the settings now end with “Fonts” and, below it, “Languages”. Languages are fetched and removed right there, without another window, and dialects will get a list of their own.

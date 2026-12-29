@@ -77,6 +77,19 @@
 | `qt_font_mono` | `""` | フォント – コードと数字のフォント (3.6.1) |
 | `font_folders` | `[]` | フォント – 自分のフォルダー (3.6.1) |
 | `font_web` | オン | フォント – 読み込める自由なフォントを表示 (3.6.1) |
+| `font_shuffle` | `false` | フォント – フォントをランダムに変える (3.6.6) |
+| `font_shuffle_every` | `1` | フォント – 変更の間隔 (3.6.6) |
+| `font_shuffle_unit` | `"days"` | フォント – 単位 (3.6.6) |
+| `font_shuffle_from` | `"program"` | フォント – 対象のフォント (3.6.6) |
+| `font_shuffle_parts` | `"one"` | フォント – 変えるもの (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | フォント – 対象の種類 (3.6.6) |
+| `font_shuffle_start` | `false` | フォント – プログラムの起動時にも毎回 (3.6.6) |
+| `font_shuffle_fair` | `true` | フォント – 全部が出るまで同じものは出さない (3.6.6) |
+| `font_shuffle_tell` | `true` | フォント – 今のフォントを短く知らせる (3.6.6) |
+| `font_favourites` | `[]` | フォント – お気に入り (3.6.6) |
+| `font_sample` | `""` | フォント – 試し書きの文章 (3.6.6) |
+| `font_sample_size` | `22` | フォント – 試し書きの文章 (px) (3.6.6) |
+| `font_sample_list` | `false` | フォント – 一覧にも表示 (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
 | `qt_list_same` | `true` | どのモードでもリストを同じ高さにする（推奨） (3.0.5) |
 | `qt_list_where` | `modes` | 高さをそろえるリスト: `modes` = プレイ時間・実績・無料パッケージ / `all` = 大きなリストのある全ページ (3.0.5) |

@@ -440,3 +440,12 @@ Untuk semua yang lain yang menerima webhook, seperti n8n, Node-RED, Slack, Matte
 - **Muat hanya yang kamu suka:** 60 keluarga font datang bersama program. Lebih dari 1.800 font gratis dari Google Fonts bisa dimuat satu per satu dengan “Muat”, selalu diperiksa dan dengan lisensinya.
 - **Koleksimu sendiri:** dengan “Folder sendiri” kamu menunjukkan folder font-mu kepada program. Folder itu hanya dibaca, tidak ada yang diubah atau disalin di dalamnya.
 - **Tidak ada kotak kosong:** apa yang tidak bisa ditulis sebuah font, seperti Arab, Hindi, atau Jepang, ditulis oleh font lain yang cocok. Untuk 19 aksara, font Noto kecil ikut serta kalau-kalau sistemmu tidak punya.
+
+## 🎲 Dadu font: font lain setiap beberapa menit, jam, hari, minggu, atau bulan (3.6.6)
+
+- **Kejutan terjadwal:** dengan “Ganti font secara acak” di “Font”, jendela mengundi font baru setiap 20 menit, setiap 3 hari, atau sebulan sekali, terserah kamu. Awalnya fitur ini mati.
+- **Aturannya darimu:** pilih font mana yang ikut (bawaan, favorit, yang ada di PC ini, atau semua), jenisnya, dan apakah semuanya berganti, hanya judul, atau tiap bagian sendiri-sendiri. Tidak ada font yang muncul dua kali sebelum semua kebagian giliran.
+- **Selalu ada jalan pulang:** “Kembalikan font saya” di pemberitahuan, di menu tray, atau Ctrl+Shift+F langsung mengembalikan font milikmu. Tombol-tombol itu selalu ditulis dengan font biasa, bahkan kalau dadunya mendapat hieroglif.
+- **Tidak mengganggu:** hanya font yang bisa menulis bahasamu yang ikut, tidak ada yang diunduh dari internet, dan pergantian menunggu selama kamu mengetik, menggulir, atau menjawab pertanyaan. Idling sama sekali tidak terpengaruh.
+- **Coba font dengan teksmu sendiri:** di “Font”, teks ujimu bisa tampil di setiap baris daftar (“Juga di daftar”), dengan contoh siap pakai untuk huruf dan karakter yang mirip seperti 0 dan O. Beri bintang pada yang terbaik.
+- **Halaman tersendiri:** pengaturan sekarang diakhiri dengan “Font” dan di bawahnya “Bahasa”. Bahasa diambil dan dihapus langsung di sana, tanpa jendela lain, dan dialek akan punya daftar sendiri.

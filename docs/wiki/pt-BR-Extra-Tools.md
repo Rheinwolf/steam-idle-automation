@@ -440,3 +440,12 @@ Para tudo o mais que aceite um webhook, como n8n, Node-RED, Slack, Mattermost ou
 - **Carregue só o que agradar:** 60 famílias já vêm junto. Mais de 1.800 livres do Google Fonts podem ser carregadas uma a uma com “Carregar”, sempre conferidas e com a licença.
 - **Sua própria coleção:** com “Pastas próprias” você mostra ao programa suas pastas de fontes. Elas só são lidas, nada nelas é alterado nem copiado.
 - **Sem quadradinhos vazios:** o que uma fonte não sabe escrever, como árabe, hindi ou japonês, outra adequada escreve. Para 19 escritas vêm pequenas fontes Noto, caso o seu sistema não tenha nenhuma.
+
+## 🎲 O dado de fontes: outra fonte a cada poucos minutos, horas, dias, semanas ou meses (3.6.6)
+
+- **Surpresa com hora marcada:** com “Trocar a fonte ao acaso” em “Fontes”, a janela sorteia uma fonte nova a cada 20 minutos, a cada 3 dias ou uma vez por mês, como você quiser. Vem desligado.
+- **Suas regras:** você escolhe quais fontes participam (incluídas, favoritas, as deste PC ou todas), quais tipos, e se muda tudo, só os títulos ou cada parte por si. Nenhuma se repete antes de todas terem a vez.
+- **Sempre há volta:** “Trazer minha fonte de volta” no aviso, no menu da bandeja ou Ctrl+Shift+F traz sua fonte de volta na hora. Esses botões são sempre escritos na fonte de costume, mesmo que o dado tire hieróglifos.
+- **Não atrapalha:** só participam fontes que conseguem escrever o seu idioma, nada é baixado da internet, e uma troca espera enquanto você digita, rola a tela ou responde a uma pergunta. O idling nem percebe.
+- **Teste fontes com o seu texto:** em “Fontes”, seu texto de teste pode aparecer em cada linha da lista (“Também na lista”), com amostras prontas para letras e sósias como 0 e O. As melhores ganham uma estrela.
+- **Páginas próprias:** as configurações agora terminam com “Fontes” e, abaixo, “Idiomas”. Ali mesmo você baixa e remove idiomas, sem outra janela, e os dialetos terão uma lista própria.

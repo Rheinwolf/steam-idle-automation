@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.6] – 2026-12-30
+
+### Novità – Estrarre il carattere del PC dal telefono
+- **Il dado dei caratteri del PC:** nelle impostazioni del PC sul telefono ora c'è anche “Cambia carattere a caso”, con intervallo e scelta. Le app mantengono il carattere del telefono (Android e iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Novità – Caratteri e lingue seguono il PC

@@ -77,6 +77,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `qt_font_mono` | `""` | Polices – Police du code et des chiffres (3.6.1) |
 | `font_folders` | `[]` | Polices – Mes dossiers (3.6.1) |
 | `font_web` | activé | Polices – Montrer les polices libres à charger (3.6.1) |
+| `font_shuffle` | `false` | Polices – Changer de police au hasard (3.6.6) |
+| `font_shuffle_every` | `1` | Polices – Changer toutes les (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Polices – Unité (3.6.6) |
+| `font_shuffle_from` | `"program"` | Polices – Parmi quelles polices (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Polices – Ce qui change (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Polices – Quels types (3.6.6) |
+| `font_shuffle_start` | `false` | Polices – Aussi à chaque démarrage du programme (3.6.6) |
+| `font_shuffle_fair` | `true` | Polices – Aucune deux fois avant que toutes soient passées (3.6.6) |
+| `font_shuffle_tell` | `true` | Polices – Indiquer brièvement la nouvelle police (3.6.6) |
+| `font_favourites` | `[]` | Polices – Favoris (3.6.6) |
+| `font_sample` | `""` | Polices – Ton texte d'essai (3.6.6) |
+| `font_sample_size` | `22` | Polices – Ton texte d'essai (px) (3.6.6) |
+| `font_sample_list` | `false` | Polices – Aussi dans la liste (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
 | `qt_list_same` | `true` | Listes de même hauteur dans chaque mode (recommandé) (3.0.5) |
 | `qt_list_where` | `modes` | Listes qui partagent la hauteur: `modes` = Temps de jeu, succès, packs gratuits / `all` = Toutes les pages avec une grande liste (3.0.5) |

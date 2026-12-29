@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.6.3 | Vijf nieuwe talen: Indonesisch, Vietnamees, Thai, Bengaals en Urdu | ✅ |
 | 3.6.4 | Browserextensie: marktwaarden op de pagina's van Steam | ✅ |
 | 3.6.5 | Talen en lettertypen hangen alleen nog aan hun mappen | ✅ |
+| 3.6.6 | De lettertypedobbelsteen: elke paar minuten, uren, dagen, weken of maanden een ander lettertype | ✅ |
 
 ## Community
 

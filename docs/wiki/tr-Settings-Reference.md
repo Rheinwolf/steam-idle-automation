@@ -77,6 +77,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `qt_font_mono` | `""` | Yazı tipleri – Kod ve rakamların yazı tipi (3.6.1) |
 | `font_folders` | `[]` | Yazı tipleri – Kendi klasörlerim (3.6.1) |
 | `font_web` | açık | Yazı tipleri – Yüklenebilen özgür yazı tiplerini göster (3.6.1) |
+| `font_shuffle` | `false` | Yazı tipleri – Yazı tipini rastgele değiştir (3.6.6) |
+| `font_shuffle_every` | `1` | Yazı tipleri – Değişim aralığı (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Yazı tipleri – Birim (3.6.6) |
+| `font_shuffle_from` | `"program"` | Yazı tipleri – Hangi yazı tiplerinden (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Yazı tipleri – Ne değişsin (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Yazı tipleri – Hangi türler (3.6.6) |
+| `font_shuffle_start` | `false` | Yazı tipleri – Programın her açılışında da (3.6.6) |
+| `font_shuffle_fair` | `true` | Yazı tipleri – Hepsine sıra gelmeden hiçbiri iki kez gelmesin (3.6.6) |
+| `font_shuffle_tell` | `true` | Yazı tipleri – Şimdi hangi yazı tipi olduğunu kısaca söyle (3.6.6) |
+| `font_favourites` | `[]` | Yazı tipleri – Favoriler (3.6.6) |
+| `font_sample` | `""` | Yazı tipleri – Deneme metnin (3.6.6) |
+| `font_sample_size` | `22` | Yazı tipleri – Deneme metnin (px) (3.6.6) |
+| `font_sample_list` | `false` | Yazı tipleri – Listede de (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
 | `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (3.0.5) |
 | `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (3.0.5) |

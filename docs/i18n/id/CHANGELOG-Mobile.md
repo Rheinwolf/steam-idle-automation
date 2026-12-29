@@ -4,6 +4,11 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.6.6] – 2026-12-30
+
+### Ditambahkan – Mengundi font PC dari HP
+- **Dadu font milik PC:** pengaturan PC di HP sekarang juga memuat “Ganti font secara acak”, lengkap dengan jarak waktu dan pilihannya. Aplikasinya sendiri tetap memakai font HP (Android dan iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Ditambahkan – Font dan bahasa mengikuti PC

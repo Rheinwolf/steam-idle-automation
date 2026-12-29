@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.6] – 2026-12-30
+
+### Nouveau – Tirer au sort la police du PC depuis le téléphone
+- **Le dé à polices du PC :** les réglages du PC sur ton téléphone contiennent maintenant « Changer de police au hasard », avec la fréquence et le choix. Les applications gardent la police du téléphone (Android et iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Nouveau – Polices et langues suivent le PC

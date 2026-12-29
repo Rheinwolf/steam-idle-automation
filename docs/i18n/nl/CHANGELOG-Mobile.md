@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.6.6] – 2026-12-30
+
+### Nieuw – Het lettertype van de pc vanaf de telefoon loten
+- **De lettertypedobbelsteen van de pc:** in de instellingen van de pc op je telefoon staat nu ook “Lettertype willekeurig wisselen”, met interval en keuze. De apps zelf houden het lettertype van de telefoon (Android en iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Nieuw – Lettertypen en talen volgen de pc

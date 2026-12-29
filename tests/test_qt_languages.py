@@ -4,12 +4,12 @@ import os
 import sys
 import time
 import unittest
-from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import config, language_files as lf, language_store as store
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, TEXTS, Translator
+from steam_idle.qt_ui import settings_fields as sf
 from test_language_store import BuiltProgram
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
@@ -56,9 +56,11 @@ class LanguagesWindowTest(BuiltProgram):
         return until()
 
     def page(self):
-        box = self.pl.LanguagesDialog(self.win)
-        self.addCleanup(box.done, 0)
-        return box
+        self.win.settings_page.open("languages")
+        lf.rescan()
+        parts = self.win.settings_page.pages["languages"].parts()
+        self.win.settings_page.pages["languages"].sync()
+        return parts["languages"]
 
     def states(self, box):
         return {code: box.state_text(code) for code in LANGUAGE_NAMES}
@@ -129,14 +131,31 @@ class LanguagesWindowTest(BuiltProgram):
         self.assertEqual(self.states(box)["fr"], "not installed")
 
     def test_the_line_in_the_settings(self):
-        part = self.pl.LanguagesPart(SimpleNamespace(win=self.win, t=self.win.t))
-        self.addCleanup(part.deleteLater)
-        part.sync()
-        self.assertIn(f"2 of {len(LANGUAGE_NAMES)}", part.state.text())
+        part = self.page()
         self.assertEqual(part.system.text(), "", "a language was picked by hand")
         self.s.language = ""
         part.sync()
         self.assertIn("Italiano", part.system.text())
+
+    def test_dialects_have_a_list_of_their_own(self):
+        """v3.6.6: behind all languages, never suggested, and without any of them nobody sees the list."""
+        from steam_idle.i18n import language_files, language_from_locale
+        self.page()
+        dialects = self.win.settings_page.pages["languages"].parts()["dialects"]
+        self.assertEqual((dialects.codes(), dialects.shown()), ([], False))
+        (self.data / "bar.json").write_text('{"about": {"name": "Boarisch", "english": "Bavarian", "dialect_of": "de", "locales": ["bar"]}, '
+                                            '"texts": {"a": {"lang_title": "Sprochn"}}}', "utf-8")
+        box = self.page()
+        self.assertEqual((dialects.codes(), dialects.shown(), dialects.isHidden()), (["bar"], True, False))
+        self.assertNotIn("bar", box.codes())
+        self.assertEqual((list(LANGUAGE_NAMES)[-1], lf.dialect_of("bar"), lf.dialect_of("de"), lf.dialect_of("xx")), ("bar", "de", "", ""))
+        self.assertNotIn("bar", [code for _prefix, code in language_files.prefixes()])
+        self.assertNotEqual(language_from_locale("bar_DE"), "bar")
+        choice = next(f for _s, f in sf.group("languages").items() if getattr(f, "key", "") == "language")
+        self.assertEqual(sf.choice_text(self.win.t, choice.choices[-1][1]), "Dialect: Boarisch")
+        dialects.table.select(lambda code: True)
+        dialects.remove()
+        self.assertIn("Boarisch is a file of yours", dialects.status.text())
 
     def test_the_picked_language_says_when_it_is_there(self):
         self.s.language = "fr"

@@ -55,6 +55,7 @@ class FieldListTest(unittest.TestCase):
         listed = [key for _heading, keys in sf.AREAS for key in keys]
         from steam_idle.qt_ui import plan_fields
         self.assertEqual(sorted([*listed, *plan_fields.PAGES]), sorted([g.key for g in sf.GROUPS] + ["look"]))     # v3.1.7: two are on the Playtime page
+        self.assertEqual(sf.AREAS[-1], ("set_area_fonts", ("fonts", "languages")))          # v3.6.6: at the very end, the languages below the fonts
         for heading, _keys in sf.AREAS:
             self.assertTrue(all(Translator(lang)(heading) for lang in LANGS), heading)
 

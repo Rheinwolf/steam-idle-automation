@@ -77,6 +77,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `qt_font_mono` | `""` | Fontes – Fonte do código e dos números (3.6.1) |
 | `font_folders` | `[]` | Fontes – Pastas próprias (3.6.1) |
 | `font_web` | sim | Fontes – Mostrar fontes livres para carregar (3.6.1) |
+| `font_shuffle` | `false` | Fontes – Trocar a fonte ao acaso (3.6.6) |
+| `font_shuffle_every` | `1` | Fontes – Trocar a cada (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Fontes – Unidade (3.6.6) |
+| `font_shuffle_from` | `"program"` | Fontes – Entre quais fontes (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Fontes – O que muda (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Fontes – Quais tipos (3.6.6) |
+| `font_shuffle_start` | `false` | Fontes – Também a cada início do programa (3.6.6) |
+| `font_shuffle_fair` | `true` | Fontes – Nenhuma duas vezes antes de todas terem a vez (3.6.6) |
+| `font_shuffle_tell` | `true` | Fontes – Dizer rapidamente qual é a fonte agora (3.6.6) |
+| `font_favourites` | `[]` | Fontes – Favoritas (3.6.6) |
+| `font_sample` | `""` | Fontes – Seu texto de teste (3.6.6) |
+| `font_sample_size` | `22` | Fontes – Seu texto de teste (px) (3.6.6) |
+| `font_sample_list` | `false` | Fontes – Também na lista (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom das listas e da janela inteira em por cento, menu com os nomes |
 | `qt_list_same` | `true` | Listas da mesma altura em todos os modos (recomendado) (3.0.5) |
 | `qt_list_where` | `modes` | Quais listas compartilham a altura: `modes` = Tempo de jogo, conquistas, pacotes grátis / `all` = Todas as páginas com uma lista grande (3.0.5) |

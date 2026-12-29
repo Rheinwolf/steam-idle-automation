@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, plans, purchase_result, \
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, font_shuffle, plans, purchase_result, \
         update_tools, version_back
     from ..config import load_settings
     from ..debug_log import dlog_warn
@@ -77,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     setTheme(THEMES.get(designs.mode(settings), THEMES["auto"]))
     setThemeColor(QColor(settings.qt_accent or "#66c0f4"))
     apply_font_scale(app, settings.qt_font_scale)
+    font_use.shuffled(font_shuffle.current(settings, tr.language))
     font_use.apply(settings, tr.language, dlog_warn)
     if card is not None:
         card.go_on(update_card.STEPS)

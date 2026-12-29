@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.6] – 2026-12-30
+
+### Added – Roll the dice for the PC font from your phone
+- **The font dice of the PC:** the settings of the PC on your phone now include “Change the font at random”, with interval and selection. The apps themselves keep the font of the phone (Android and iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Added – Fonts and languages follow the PC

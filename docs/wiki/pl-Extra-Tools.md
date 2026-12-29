@@ -440,3 +440,12 @@ Dla wszystkiego innego, co przyjmuje webhook, na przykład n8n, Node-RED, Slack,
 - **Wczytuj tylko to, co ci się podoba:** 60 rodzin jest w zestawie. Ponad 1800 wolnych z Google Fonts wczytasz pojedynczo przyciskiem „Wczytaj”, zawsze sprawdzone i z licencją.
 - **Własna kolekcja:** przez „Własne foldery” wskazujesz programowi swoje foldery z czcionkami. Są tylko odczytywane, nic się w nich nie zmienia ani nie kopiuje.
 - **Żadnych pustych kwadracików:** czego czcionka nie umie napisać, na przykład po arabsku, w hindi czy po japońsku, pisze inna, odpowiednia. Dla 19 pism dołączone są małe czcionki Noto, gdyby twój system ich nie miał.
+
+## 🎲 Kostka czcionek: inna czcionka co kilka minut, godzin, dni, tygodni lub miesięcy (3.6.6)
+
+- **Niespodzianka według planu:** z opcją „Zmieniaj czcionkę losowo” w „Czcionki” okno losuje nową czcionkę co 20 minut, co 3 dni albo raz w miesiącu, jak wolisz. Fabrycznie jest to wyłączone.
+- **Twoje zasady:** wybierasz, które czcionki biorą udział (dołączone, ulubione, te na tym komputerze albo wszystkie), jakie rodzaje i czy zmienia się wszystko, tylko nagłówki, czy każda część osobno. Żadna nie wraca, zanim nie wystąpią wszystkie.
+- **Zawsze jest droga powrotna:** „Przywróć moją czcionkę” w powiadomieniu, w menu zasobnika albo Ctrl+Shift+F od razu przywraca twoją czcionkę. Te przyciski są zawsze pisane zwykłą czcionką, nawet gdy kostka wylosuje hieroglify.
+- **Nie przeszkadza:** biorą udział tylko czcionki, które potrafią zapisać twój język, nic nie jest pobierane z internetu, a zmiana czeka, gdy piszesz, przewijasz lub odpowiadasz na pytanie. Idlowanie niczego nie zauważa.
+- **Sprawdzaj czcionki na własnym tekście:** w „Czcionki” twój tekst próbny może być w każdym wierszu listy („Także na liście”), a do tego są gotowe próbki liter i znaków podobnych, jak 0 i O. Najlepsze dostają gwiazdkę.
+- **Osobne strony:** ustawienia kończą się teraz stroną „Czcionki”, a pod nią „Języki”. Języki pobierasz i usuwasz od razu tam, bez dodatkowego okna, a dialekty dostaną własną listę.

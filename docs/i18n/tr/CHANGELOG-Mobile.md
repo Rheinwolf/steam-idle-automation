@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.6] – 2026-12-30
+
+### Yeni – PC'nin yazı tipini telefondan çek
+- **PC'nin yazı tipi zarı:** telefondaki PC ayarlarında artık aralığı ve seçimiyle “Yazı tipini rastgele değiştir” de var. Uygulamaların kendisi telefonun yazı tipini korur (Android ve iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Yeni – Yazı tipleri ve diller PC'ye uyar

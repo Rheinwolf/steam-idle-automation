@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.6.3 | Cinco idiomas nuevos: indonesio, vietnamita, tailandés, bengalí y urdu | ✅ |
 | 3.6.4 | Extensión del navegador: valores del mercado en las páginas de Steam | ✅ |
 | 3.6.5 | Los idiomas y las fuentes dependen solo de sus carpetas | ✅ |
+| 3.6.6 | El dado de fuentes: otra letra cada pocos minutos, horas, días, semanas o meses | ✅ |
 
 ## Comunidad
 

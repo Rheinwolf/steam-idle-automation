@@ -2146,6 +2146,19 @@ class Settings:
     qt_font_files: list[str] = field(default_factory=list)     # files of chosen fonts from one's own folders
     font_folders: list[str] = field(default_factory=list)      # folders with one's own fonts, only read
     font_web: bool = True                   # list the free fonts that can be loaded; nothing is asked before "Load"
+    font_favourites: list[str] = field(default_factory=list)   # v3.6.6: fonts with a star
+    font_shuffle: bool = False              # another font every now and then; the chosen ones above stay as they are
+    font_shuffle_every: int = 1             # … every so many (1–999)
+    font_shuffle_unit: str = "days"         # … minutes · hours · days · weeks · months
+    font_shuffle_from: str = "program"      # program = came with it or loaded · favourites · pc = system and own folders · all
+    font_shuffle_parts: str = "one"         # one = one font for everything · titles = only headings · mixed = each part its own
+    font_shuffle_kinds: list[str] = field(default_factory=lambda: ["sans", "serif", "display", "hand", "mono", "other"])
+    font_shuffle_start: bool = False        # also at every start of the program
+    font_shuffle_fair: bool = True          # none comes twice before each one was there
+    font_shuffle_tell: bool = True          # say which one it is, with a button back
+    font_sample: str = ""                   # one's own test text in the window "Fonts" ("" = the usual sentence)
+    font_sample_size: int = 22              # … in pixels (8–72)
+    font_sample_list: bool = False          # … also in every line of the list
     qt_list_zoom: int = 115                 # v1.7.9: size of the lists in percent, rows, text and pictures (70–250)
     qt_list_same: bool = True               # v3.0.5: the lists have one height in every mode
     qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
@@ -2483,8 +2496,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import morning_report
     for key, value in morning_report.options_from(settings).items():
         setattr(settings, key, value)
-    from . import font_store
-    for key, value in font_store.options_from(settings).items():
+    from . import font_shuffle, font_store
+    for key, value in {**font_store.options_from(settings), **font_shuffle.options_from(settings)}.items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

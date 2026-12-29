@@ -77,6 +77,19 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `qt_font_mono` | `""` | Font – Font kode dan angka berjalan (3.6.1) |
 | `font_folders` | `[]` | Font – Folder sendiri (3.6.1) |
 | `font_web` | aktif | Font – Tampilkan font gratis yang bisa dimuat (3.6.1) |
+| `font_shuffle` | `false` | Font – Ganti font secara acak (3.6.6) |
+| `font_shuffle_every` | `1` | Font – Ganti setiap (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Font – Satuan (3.6.6) |
+| `font_shuffle_from` | `"program"` | Font – Dari font mana (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Font – Apa yang berganti (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Font – Jenis apa saja (3.6.6) |
+| `font_shuffle_start` | `false` | Font – Juga setiap kali program dimulai (3.6.6) |
+| `font_shuffle_fair` | `true` | Font – Tidak ada yang berulang sebelum semua mendapat giliran (3.6.6) |
+| `font_shuffle_tell` | `true` | Font – Beri tahu sebentar font yang sekarang dipakai (3.6.6) |
+| `font_favourites` | `[]` | Font – Favorit (3.6.6) |
+| `font_sample` | `""` | Font – Teks uji Anda (3.6.6) |
+| `font_sample_size` | `22` | Font – Teks uji Anda (px) (3.6.6) |
+| `font_sample_list` | `false` | Font – Juga di daftar (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom daftar dan seluruh jendela dalam persen, menu dengan namanya |
 | `qt_list_same` | `true` | Daftar sama tinggi di setiap mode (disarankan) (3.0.5) |
 | `qt_list_where` | `modes` | Daftar mana yang berbagi tinggi: `modes` = Waktu bermain, Pencapaian, Free Packages / `all` = Semua halaman dengan daftar besar (3.0.5) |

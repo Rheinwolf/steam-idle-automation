@@ -77,6 +77,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `qt_font_mono` | `""` | Fonts – Font of code and running digits (3.6.1) |
 | `font_folders` | `[]` | Fonts – Own folders (3.6.1) |
 | `font_web` | on | Fonts – Show free fonts that can be loaded (3.6.1) |
+| `font_shuffle` | `false` | Fonts – Change the font at random (3.6.6) |
+| `font_shuffle_every` | `1` | Fonts – Change every (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Fonts – Unit (3.6.6) |
+| `font_shuffle_from` | `"program"` | Fonts – From which fonts (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Fonts – What changes (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Fonts – Which kinds (3.6.6) |
+| `font_shuffle_start` | `false` | Fonts – At every start of the program too (3.6.6) |
+| `font_shuffle_fair` | `true` | Fonts – None twice before all have had a turn (3.6.6) |
+| `font_shuffle_tell` | `true` | Fonts – Briefly say which font it is now (3.6.6) |
+| `font_favourites` | `[]` | Fonts – Favourites (3.6.6) |
+| `font_sample` | `""` | Fonts – Your test text (3.6.6) |
+| `font_sample_size` | `22` | Fonts – Your test text (px) (3.6.6) |
+| `font_sample_list` | `false` | Fonts – In the list too (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom of the lists and of the whole window in percent, menu with its names |
 | `qt_list_same` | `true` | Lists of the same height in every mode (recommended) (3.0.5) |
 | `qt_list_where` | `modes` | Which lists share the height: `modes` = Playtime, achievements, free packages / `all` = All pages with a large list (3.0.5) |

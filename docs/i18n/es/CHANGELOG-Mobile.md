@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.6] – 2026-12-30
+
+### Nuevo – Sortear la letra del PC desde el móvil
+- **El dado de fuentes del PC:** los ajustes del PC en tu móvil incluyen ahora «Cambiar la fuente al azar», con el intervalo y la selección. Las aplicaciones conservan la letra del móvil (Android y iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Nuevo – Fuentes e idiomas siguen al PC

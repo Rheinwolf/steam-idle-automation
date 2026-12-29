@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.6] – 2026-12-30
+
+### Novo – O dado de fontes: outra fonte a cada poucos minutos, horas, dias, semanas ou meses
+- **Surpresa com hora marcada:** com “Trocar a fonte ao acaso” em “Fontes”, a janela sorteia uma fonte nova a cada 20 minutos, a cada 3 dias ou uma vez por mês, como você quiser. Vem desligado.
+- **Suas regras:** você escolhe quais fontes participam (incluídas, favoritas, as deste PC ou todas), quais tipos, e se muda tudo, só os títulos ou cada parte por si. Nenhuma se repete antes de todas terem a vez.
+- **Sempre há volta:** “Trazer minha fonte de volta” no aviso, no menu da bandeja ou Ctrl+Shift+F traz sua fonte de volta na hora. Esses botões são sempre escritos na fonte de costume, mesmo que o dado tire hieróglifos.
+- **Não atrapalha:** só participam fontes que conseguem escrever o seu idioma, nada é baixado da internet, e uma troca espera enquanto você digita, rola a tela ou responde a uma pergunta. O idling nem percebe.
+- **Teste fontes com o seu texto:** em “Fontes”, seu texto de teste pode aparecer em cada linha da lista (“Também na lista”), com amostras prontas para letras e sósias como 0 e O. As melhores ganham uma estrela.
+- **Páginas próprias:** as configurações agora terminam com “Fontes” e, abaixo, “Idiomas”. Ali mesmo você baixa e remove idiomas, sem outra janela, e os dialetos terão uma lista própria.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Novo – Idiomas e fontes dependem só das suas pastas

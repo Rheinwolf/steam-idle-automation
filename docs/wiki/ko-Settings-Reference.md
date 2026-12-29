@@ -77,6 +77,19 @@
 | `qt_font_mono` | `""` | 글꼴 – 코드와 숫자 글꼴 (3.6.1) |
 | `font_folders` | `[]` | 글꼴 – 내 폴더 (3.6.1) |
 | `font_web` | 켜짐 | 글꼴 – 받을 수 있는 자유 글꼴 표시 (3.6.1) |
+| `font_shuffle` | `false` | 글꼴 – 글꼴을 무작위로 바꾸기 (3.6.6) |
+| `font_shuffle_every` | `1` | 글꼴 – 변경 간격 (3.6.6) |
+| `font_shuffle_unit` | `"days"` | 글꼴 – 단위 (3.6.6) |
+| `font_shuffle_from` | `"program"` | 글꼴 – 어떤 글꼴에서 (3.6.6) |
+| `font_shuffle_parts` | `"one"` | 글꼴 – 바뀌는 부분 (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | 글꼴 – 어떤 종류 (3.6.6) |
+| `font_shuffle_start` | `false` | 글꼴 – 프로그램을 시작할 때마다 (3.6.6) |
+| `font_shuffle_fair` | `true` | 글꼴 – 모두 한 번씩 나오기 전에는 반복 없음 (3.6.6) |
+| `font_shuffle_tell` | `true` | 글꼴 – 지금 어떤 글꼴인지 짧게 알리기 (3.6.6) |
+| `font_favourites` | `[]` | 글꼴 – 즐겨찾기 (3.6.6) |
+| `font_sample` | `""` | 글꼴 – 나의 시험 문장 (3.6.6) |
+| `font_sample_size` | `22` | 글꼴 – 나의 시험 문장 (px) (3.6.6) |
+| `font_sample_list` | `false` | 글꼴 – 목록에도 표시 (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `qt_list_same` | `true` | 모든 모드에서 목록 높이 동일(권장) (3.0.5) |
 | `qt_list_where` | `modes` | 높이를 맞출 목록: `modes` = 플레이 시간, 도전 과제, 무료 패키지 / `all` = 큰 목록이 있는 모든 페이지 (3.0.5) |

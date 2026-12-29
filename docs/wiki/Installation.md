@@ -36,7 +36,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 ## 🌍 Every language is a file of its own (3.6.0)
 
 - **The Setup asks which languages you want:** the one of your system is already ticked, English always comes along as a reserve. On Windows and on Linux, in the animated window and in the plain one.
-- **Change your mind any time:** under “Settings → General → Manage languages …” you fetch more languages with one click or remove those you do not need, without a new Setup and without an administrator. A language that is chosen but missing is fetched by itself; that can be switched off.
+- **Change your mind any time:** under “Settings → Languages → Manage languages” you fetch more languages with one click or remove those you do not need, without a new Setup and without an administrator. A language that is chosen but missing is fetched by itself; that can be switched off.
 - **Nobody loses a language:** an update from an older version keeps yours, and one that runs by itself keeps all of them. After that every update brings exactly the languages you have.
 - **Ready without a network:** the portable files, the Mac app and the Linux packages still contain all languages.
 - **Lighter:** the program only loads the language it speaks, plus English. That saves about 24 MB of memory.

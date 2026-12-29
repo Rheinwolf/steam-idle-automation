@@ -571,6 +571,7 @@ steam-idle serve playtime
 | 3.6.3 | Five new languages: Indonesian, Vietnamese, Thai, Bengali and Urdu | ✅ |
 | 3.6.4 | Browser extension: market values on Steam's pages | ✅ |
 | 3.6.5 | Languages and fonts live only in their folders | ✅ |
+| 3.6.6 | The font dice: another font every few minutes, hours, days, weeks or months | ✅ |
 
 ## For developers
 

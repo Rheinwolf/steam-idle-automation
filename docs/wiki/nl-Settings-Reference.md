@@ -77,6 +77,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `qt_font_mono` | `""` | Lettertypen – Lettertype van code en cijfers (3.6.1) |
 | `font_folders` | `[]` | Lettertypen – Eigen mappen (3.6.1) |
 | `font_web` | aan | Lettertypen – Vrije lettertypen tonen die je kunt laden (3.6.1) |
+| `font_shuffle` | `false` | Lettertypen – Lettertype willekeurig wisselen (3.6.6) |
+| `font_shuffle_every` | `1` | Lettertypen – Wisselen elke (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Lettertypen – Eenheid (3.6.6) |
+| `font_shuffle_from` | `"program"` | Lettertypen – Uit welke lettertypen (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Lettertypen – Wat wisselt (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Lettertypen – Welke soorten (3.6.6) |
+| `font_shuffle_start` | `false` | Lettertypen – Ook bij elke start van het programma (3.6.6) |
+| `font_shuffle_fair` | `true` | Lettertypen – Geen twee keer voordat alle aan de beurt waren (3.6.6) |
+| `font_shuffle_tell` | `true` | Lettertypen – Kort zeggen welk lettertype het nu is (3.6.6) |
+| `font_favourites` | `[]` | Lettertypen – Favorieten (3.6.6) |
+| `font_sample` | `""` | Lettertypen – Jouw testtekst (3.6.6) |
+| `font_sample_size` | `22` | Lettertypen – Jouw testtekst (px) (3.6.6) |
+| `font_sample_list` | `false` | Lettertypen – Ook in de lijst (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom van de lijsten en van het hele venster in procent, menu met namen |
 | `qt_list_same` | `true` | Lijsten in elke modus even hoog (aanbevolen) (3.0.5) |
 | `qt_list_where` | `modes` | Welke lijsten de hoogte delen: `modes` = Speeltijd, prestaties, gratis pakketten / `all` = Alle pagina's met een grote lijst (3.0.5) |
