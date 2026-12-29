@@ -508,6 +508,16 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `cards_skip_hours` | 6.0 | Carte collezionabili – Ore senza carte prima di passare agli altri (3.0.4) |
 | `cards_hold_others` | sì | Carte collezionabili – Nel frattempo metti in pausa Tempo di gioco e Achievement (3.0.4) |
 | `cards_tell` | `card` | Carte collezionabili – Messaggio al telefono: `card` = per ogni carta / `game` = per ogni gioco finito / `end` = solo alla fine di tutto / `off` = mai (3.0.4) |
+| `cw_on` | no | Controllo carte – Cercare da solo le carte rimaste (3.3.1) |
+| `cw_hours` | 12 | Controllo carte – Controllare ogni (ore) [1–168] (3.3.1) |
+| `cw_do` | `start` | Controllo carte – Quando ci sono carte: `start` = Raccoglierle / `tell` = Avvisarmi soltanto (3.3.1) |
+| `cw_which` | `all` | Controllo carte – Quali carte contano: `all` = Tutte le carte rimaste / `new` = Solo quelle aggiunte dall'ultimo controllo (3.3.1) |
+| `cw_only` | no | Controllo carte – Solo i giochi con carte nuove (3.3.1) |
+| `cw_min` | 1 | Controllo carte – Avviare solo da questo numero di carte [1–100] (3.3.1) |
+| `cw_busy` | `now` | Controllo carte – Se tempo di gioco o obiettivi sono in corso: `now` = Avviare comunque le carte / `wait` = Attendere che finiscano (3.3.1) |
+| `cw_refund` | sì | Controllo carte – Non toccare i giochi ancora rimborsabili (3.3.1) |
+| `cw_desktop` | sì | Controllo carte – Messaggio su questo PC (3.3.1) |
+| `cw_phone` | sì | Controllo carte – Messaggio sul telefono (3.3.1) |
 | `market_sell_enabled` | off | Consenti la vendita (sempre con anteprima e domanda) (1.6.1) |
 | `market_strategy` | lowest | Regola del prezzo: `lowest` come l'offerta più bassa, `undercut` appena sotto l'offerta più bassa, `median` mediana delle vendite recenti, `higher` il maggiore tra offerta e mediana (1.6.1) |
 | `market_undercut` | 1 | Ribassa di (centesimi) (1.6.1) |
@@ -814,7 +824,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Notizie su Discord, Telegram e altro – Invia qui le notizie (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `giveaway` = Giochi gratis di altri negozi, `release` = Calendario delle uscite, `news` = Novità dei tuoi giochi, `power` = Sospensione del PC, `started` = È stato avviato qualcosa, `paid` = Prezzi pagati (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `giveaway` = Giochi gratis di altri negozi, `release` = Calendario delle uscite, `news` = Novità dei tuoi giochi, `power` = Sospensione del PC, `started` = È stato avviato qualcosa, `paid` = Prezzi pagati (3.3.0), `cards` = Controllo carte (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sì | Indica i nomi dei giochi |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Arrivano sempre senza suono |
 | `out_discord_url` / `out_discord_card` | – / sì | Discord: URL del webhook (tienilo segreto) / Come scheda colorata invece di testo semplice |

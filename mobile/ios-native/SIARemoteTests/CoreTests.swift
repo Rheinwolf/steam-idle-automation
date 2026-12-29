@@ -446,6 +446,12 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(c.now?.name, "B"); XCTAssertEqual(c.now?.next, 12); XCTAssertEqual(c.games[2].warm, 40); XCTAssertNil(c.games[0].next); XCTAssertEqual(c.came.first?.card, "Bee")
         XCTAssertEqual(cardLine(c), "B: " + t("cards_state_next", fmtHM(12)))
         XCTAssertNil(Details(["stats": NSNull()]).cards) // a PC before v3.0.4
+        // v3.3.1: the card watch says when it looked and why it waits
+        XCTAssertNil(c.watch)
+        let wait = TradingCards(["watch": ["on": true, "at": 100, "next": 200, "games": 1, "drops": 2, "why": "few", "min": 5, "which": "new"] as JSON]).watch
+        XCTAssertEqual(wait.map(watchLines)?.dropFirst().joined(separator: "|"), t("cards_sum", 1.formatted(), 2.formatted()) + "|" + t("cw_why_few", 5.formatted()))
+        XCTAssertEqual(watchLines(.init(["on": false])), [t("cw_off")]); XCTAssertEqual(watchLines(.init(["on": true])), [t("cw_soon")])
+        XCTAssertEqual(watchLines(.init(["on": true, "at": 100, "which": "new"])).last, t("cw_none_new"))
         let api = API(pc: Demo.pc()), ping = try await api.ping()
         XCTAssertTrue(ping.can("cards_start"))
         let before = try await api.details().cards

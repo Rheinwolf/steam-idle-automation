@@ -508,6 +508,16 @@
 | `cards_skip_hours` | 6.0 | トレーディングカード – カードなしで他を優先するまでの時間 (3.0.4) |
 | `cards_hold_others` | オン | トレーディングカード – その間プレイ時間と実績を一時停止 (3.0.4) |
 | `cards_tell` | `card` | トレーディングカード – スマホへの通知: `card` = カードごと / `game` = ゲームが終わるごと / `end` = すべて終わったときだけ / `off` = しない (3.0.4) |
+| `cw_on` | オフ | カード見張り – 残りのカードを自動で探す (3.3.1) |
+| `cw_hours` | 12 | カード見張り – 確認の間隔（時間） [1–168] (3.3.1) |
+| `cw_do` | `start` | カード見張り – カードが残っているとき: `start` = 集める / `tell` = 知らせるだけ (3.3.1) |
+| `cw_which` | `all` | カード見張り – 対象のカード: `all` = 残りすべて / `new` = 前回の確認以降に増えたものだけ (3.3.1) |
+| `cw_only` | オフ | カード見張り – 新しいカードがあるゲームだけ集める (3.3.1) |
+| `cw_min` | 1 | カード見張り – この枚数から開始する [1–100] (3.3.1) |
+| `cw_busy` | `now` | カード見張り – プレイ時間や実績の実行中は: `now` = それでもカードを始める / `wait` = 終わるまで待つ (3.3.1) |
+| `cw_refund` | オン | カード見張り – まだ返金できるゲームには触れない (3.3.1) |
+| `cw_desktop` | オン | カード見張り – この PC に通知 (3.3.1) |
+| `cw_phone` | オン | カード見張り – スマホに通知 (3.3.1) |
 | `market_sell_enabled` | off | 販売を許可（必ずプレビューと確認あり） (1.6.1) |
 | `market_strategy` | lowest | 価格のルール: `lowest` 最安の出品と同じ, `undercut` 最安の出品の少し下, `median` 最近の販売の中央値, `higher` 出品と中央値の高い方 (1.6.1) |
 | `market_undercut` | 1 | 値下げ幅（1/100単位） (1.6.1) |
@@ -814,7 +824,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

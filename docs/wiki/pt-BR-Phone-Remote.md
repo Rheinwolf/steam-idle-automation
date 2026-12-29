@@ -209,6 +209,10 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
 - **Android e iPhone:** os mesmos blocos abrem na página Tempo de jogo do aplicativo.
 
+## Vigia de cartas (3.3.1)
+
+- **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
+
 ## Comprar cartas que faltam (3.2.7)
 
 - **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.

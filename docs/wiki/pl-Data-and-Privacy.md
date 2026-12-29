@@ -30,6 +30,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `friend_hours` / `steam_cache.db` (3.1.2) | Twoja lista znajomych i godziny znajomych w ich grach, tak jak Steam pokazuje je wszystkim. Nazwy i godziny znajomych trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Telefon niczego z tego nie zapisuje. (3.2.1) |
 | `friend_achievements` / `steam_cache.db` (3.2.6) | Ile osiągnięć mają znajomi w swoich grach, tak jak Steam pokazuje je wszystkim. Nazwy znajomych i ich osiągnięcia trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Steam i tak pokazuje jedno i drugie wszystkim, a telefon niczego z tego nie zapisuje. |
 | `purchases.json` (3.3.0) | Twoje zakupy w Steam: dzień, nazwa, cena i numer transakcji oraz gra wybrana dla danej nazwy. Żadnych danych płatniczych. Zostaje na tym PC. |
+| `card_watch.json` (3.3.1) | Dla każdego konta Steam: kiedy ostatnio sprawdzano karty, które gry jeszcze je miały i które zatrzymano ręcznie. Zostaje na tym PC. |
 | `friend_status.json` (3.2.9) | Twój status Steam sprzed sesji, osobno dla każdego konta Steam, aby wrócił nawet po awarii. Pozostaje na tym komputerze. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Twoje odznaki, karty w nich i ceny brakujących kart na rynku. |
 | `game_news` / `steam_cache.db` (3.2.4) | tytuły i pierwsze słowa najnowszych wpisów o twoich grach. Po opróżnieniu wypełni się sama; oznaczenia przeczytania i gwiazdki zostają. |

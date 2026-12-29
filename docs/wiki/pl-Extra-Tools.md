@@ -14,6 +14,13 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Czas gry i osiągnięcia w tym czasie czekają**, a potem same ruszają dalej, więc nie zbierają wtedy godzin. Jeśli tego nie chcesz, wyłącz „Wstrzymaj w tym czasie Czas gry i Osiągnięcia”; karty przychodzą wtedy wolniej.
 - **Twoje własne liczby zostają:** jeśli liczba gier lub rozgrzewka były już zmienione, wybrane jest „Własne ustawienia”. Wszyscy inni dostają „Za jednym zamachem (zalecane)” zamiast czterech gier naraz.
 
+### Strażnik kart (3.3.1)
+
+- Nowa gra często ma karty kolekcjonerskie i nikt ich nie zbiera, dopóki ktoś nie naciśnie startu. Strażnik co kilka godzin czyta twoją stronę odznak i sam zaczyna zbierać. Potrzebne jest logowanie webowe (sessionid i steamLoginSecure). Po ręcznym zatrzymaniu te gry mają spokój, aż przybędzie kart.
+- **Wyłączony, dopóki go nie chcesz:** wybierasz, jak często sprawdza, czy zbiera, czy tylko powiadamia, czy liczą się wszystkie karty, czy tylko nowe, ile musi ich być i czy trwające nabijanie czasu ma pierwszeństwo.
+- Karty często wymagają ponad dwóch godzin gry, a to kończy prawo do zwrotu. Przy włączonej ochronie zwrotów strażnik czeka; ręczny start zawsze bierze wszystkie gry.
+- **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
+
 ## 🛒 Ekwipunek i rynek (1.6.1)
 - **Ekwipunek i rynek** (obok kart kolekcjonerskich): wszystkie twoje przedmioty Steam z najtańszą ofertą, kwotą po opłatach Steam, wartością w klejnotach i podpowiedzią, czy bardziej opłaca się sprzedaż, czy klejnoty. Przy odznakach widać, których kart brakuje i ile kosztują. Twoje oferty są porównywane z najtańszą.
 - **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany. jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`). (1.9.1)

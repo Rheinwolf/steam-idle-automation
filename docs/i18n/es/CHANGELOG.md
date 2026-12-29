@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Nuevo – Vigilancia de cromos
+- Un juego nuevo suele traer cromos, y nadie los recoge hasta que alguien pulsa iniciar. La vigilancia lee tu página de insignias cada pocas horas y empieza a conseguirlos sola. Necesita el inicio de sesión web (sessionid y steamLoginSecure). Si la detienes a mano, esos juegos quedan en paz hasta que haya más cromos.
+- **Desactivada hasta que la quieras:** elige cada cuánto mira, si consigue los cromos o solo avisa, si cuentan todos o solo los nuevos, cuántos debe haber y si el tiempo de juego en marcha va primero.
+- Los cromos suelen necesitar más de dos horas de juego, y con eso se pierde la devolución. Con la protección de reembolso activa, la vigilancia espera; al empezar a mano entran siempre todos los juegos.
+- **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
+
 ## [3.3.0] – 2026-12-29
 
 ### Nuevo – Precios pagados

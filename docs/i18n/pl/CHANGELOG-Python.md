@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.1] – 2026-12-29
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +20 (`tests/test_card_watch.py`, `tests/test_qt_card_watch.py`)
+
 ## [3.3.0] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

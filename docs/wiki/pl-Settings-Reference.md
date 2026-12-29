@@ -508,6 +508,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cards_skip_hours` | 6.0 | Karty kolekcjonerskie – Godziny bez karty, po których inne mają pierwszeństwo (3.0.4) |
 | `cards_hold_others` | wł. | Karty kolekcjonerskie – Wstrzymaj w tym czasie Czas gry i Osiągnięcia (3.0.4) |
 | `cards_tell` | `card` | Karty kolekcjonerskie – Wiadomość na telefon: `card` = przy każdej karcie / `game` = przy każdej ukończonej grze / `end` = dopiero na koniec / `off` = nigdy (3.0.4) |
+| `cw_on` | wył. | Strażnik kart – Samodzielnie szukaj kart do zdobycia (3.3.1) |
+| `cw_hours` | 12 | Strażnik kart – Sprawdzaj co (godziny) [1–168] (3.3.1) |
+| `cw_do` | `start` | Strażnik kart – Gdy są karty do zdobycia: `start` = Zbieraj / `tell` = Tylko powiadom (3.3.1) |
+| `cw_which` | `all` | Strażnik kart – Które karty się liczą: `all` = Wszystkie pozostałe karty / `new` = Tylko te, które doszły od ostatniego sprawdzenia (3.3.1) |
+| `cw_only` | wył. | Strażnik kart – Tylko gry z nowymi kartami (3.3.1) |
+| `cw_min` | 1 | Strażnik kart – Zaczynaj dopiero od tylu kart [1–100] (3.3.1) |
+| `cw_busy` | `now` | Strażnik kart – Gdy działa czas gry lub osiągnięcia: `now` = Mimo to zacznij karty / `wait` = Poczekaj, aż się skończą (3.3.1) |
+| `cw_refund` | wł. | Strażnik kart – Nie ruszaj gier, które można jeszcze zwrócić (3.3.1) |
+| `cw_desktop` | wł. | Strażnik kart – Wiadomość na tym komputerze (3.3.1) |
+| `cw_phone` | wł. | Strażnik kart – Wiadomość na telefonie (3.3.1) |
 | `market_sell_enabled` | off | Zezwól na sprzedaż (zawsze z podglądem i pytaniem) (1.6.1) |
 | `market_strategy` | lowest | Reguła ceny: `lowest` jak najtańsza oferta, `undercut` tuż poniżej najtańszej oferty, `median` mediana ostatnich sprzedaży, `higher` wyższa z oferty i mediany (1.6.1) |
 | `market_undercut` | 1 | Przebij w dół o (setne) (1.6.1) |
@@ -814,7 +824,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono, `paid` = Zapłacone ceny (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `news` = Nowości o twoich grach, `power` = Uśpienie komputera, `started` = Coś uruchomiono, `paid` = Zapłacone ceny (3.3.0), `cards` = Strażnik kart (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
 | `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |

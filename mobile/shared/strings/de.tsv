@@ -1280,6 +1280,17 @@ pay_kind_gift	Geschenk für jemanden
 pay_kind_ingame	Im Spiel gekauft
 pay_checked	Zuletzt nachgeschaut: %1$s
 pay_phone	Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet.
+cw_title	Kartenwächter
+cw_next	Nächster Blick: %1$s
+cw_soon	Der erste Blick kommt in ein paar Minuten.
+cw_none_new	Seit dem letzten Blick keine neuen Sammelkarten.
+cw_why_play	Startet, sobald Spielzeit und Achievements fertig sind.
+cw_why_schedule	Wartet auf den Zeitplan.
+cw_why_refund	Wartet: Diese Spiele kann man noch zurückgeben.
+cw_why_few	Wartet, bis %1$s Karten offen sind.
+cw_why_stopped	Von Hand gestoppt: Diese Spiele ruhen, bis neue Karten dazukommen oder du selbst startest.
+cw_checked	Zuletzt nachgeschaut: %1$s
+cw_off	Aus. Einschalten kannst du ihn in den Einstellungen des PCs, unter Sammelkarten.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

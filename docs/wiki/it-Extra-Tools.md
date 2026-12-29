@@ -14,6 +14,13 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **Tempo di gioco e achievement aspettano intanto** e poi riprendono da soli, quindi in quel tempo non raccolgono ore. Se non lo vuoi, disattiva “Nel frattempo metti in pausa Tempo di gioco e Achievement”; le carte arrivano allora più lentamente.
 - **I tuoi numeri restano:** se avevi già cambiato il numero di giochi o il riscaldamento, è scelto “Valori personalizzati”. Tutti gli altri hanno “In un colpo solo (consigliato)” invece di quattro giochi insieme.
 
+### Controllo carte (3.3.1)
+
+- Un gioco nuovo porta spesso delle carte, e nessuno le raccoglie finché qualcuno non preme avvia. Il controllo legge la tua pagina delle medaglie ogni poche ore e avvia la raccolta da solo. Serve l'accesso web (sessionid e steamLoginSecure). Se lo fermi a mano, quei giochi restano in pace finché non arrivano altre carte.
+- **Spento finché non lo vuoi:** scegli ogni quanto guarda, se raccoglie o avvisa soltanto, se contano tutte le carte o solo quelle nuove, quante devono essere e se il tempo di gioco in corso ha la precedenza.
+- Le carte richiedono spesso più di due ore di gioco, e con ciò il rimborso è perso. Con la protezione rimborsi attiva il controllo aspetta; l'avvio a mano prende sempre tutti i giochi.
+- **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
+
 ## 🛒 Inventario e mercato (1.6.1)
 - **Inventario e mercato** (accanto alle carte collezionabili): tutti i tuoi oggetti Steam con l'offerta più economica, quanto ricevi dopo le commissioni di Steam, il valore in gemme e se rende di più vendere o ottenere gemme. Le medaglie mostrano quali carte mancano e quanto costano. Le tue offerte vengono confrontate con la più economica.
 - **Carte mancanti presso il bot di scambio:** l'elenco delle medaglie mostra quali carte mancanti ha il bot di SteamCardExchange. Aprendo un set, ogni carta mancante mostra la disponibilità e il prezzo in crediti. Viene solo mostrato e collegato, il programma non invia mai un'offerta di scambio. una sola richiesta vale per tutti i giochi e dura 6 ore. Parte solo quando lo chiedi, senza accesso né dati dell'account. Filtro, limiti e controllo automatico sono regolabili (`market_trade_*`). (1.9.1)

@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.1] – 2026-12-29
+
+### Yeni – Kart nöbetçisi
+- Yeni bir oyun çoğu zaman koleksiyon kartı getirir ve biri başlata basana kadar kimse toplamaz. Kart nöbetçisi birkaç saatte bir rozet sayfanızı okur ve toplamayı kendisi başlatır. Web girişi gerekir (sessionid ve steamLoginSecure). Elle durdurursanız yeni kart gelene kadar o oyunlara dokunmaz.
+- **Sen isteyene kadar kapalı:** Ne sıklıkta bakacağını, toplayıp toplamayacağını ya da yalnızca haber vereceğini, tüm kartların mı yoksa yalnızca yenilerin mi sayılacağını, en az kaç kart gerektiğini ve süren oynama süresinin öne geçip geçmeyeceğini seçersin.
+- Kartlar çoğu zaman iki saatten fazla oyun süresi ister ve bu iade hakkını bitirir. İade koruması açıkken nöbetçi bekler; elle başlatma her zaman tüm oyunları alır.
+- **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
+
 ## [3.3.0] – 2026-12-29
 
 ### Yeni – Ödenen fiyatlar

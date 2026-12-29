@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Novità – Controllo carte
+- Un gioco nuovo porta spesso delle carte, e nessuno le raccoglie finché qualcuno non preme avvia. Il controllo legge la tua pagina delle medaglie ogni poche ore e avvia la raccolta da solo. Serve l'accesso web (sessionid e steamLoginSecure). Se lo fermi a mano, quei giochi restano in pace finché non arrivano altre carte.
+- **Spento finché non lo vuoi:** scegli ogni quanto guarda, se raccoglie o avvisa soltanto, se contano tutte le carte o solo quelle nuove, quante devono essere e se il tempo di gioco in corso ha la precedenza.
+- Le carte richiedono spesso più di due ore di gioco, e con ciò il rimborso è perso. Con la protezione rimborsi attiva il controllo aspetta; l'avvio a mano prende sempre tutti i giochi.
+- **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
+
 ## [3.3.0] – 2026-12-29
 
 ### Novità – Prezzi pagati

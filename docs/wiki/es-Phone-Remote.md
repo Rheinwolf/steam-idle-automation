@@ -209,6 +209,10 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
 - **Android y iPhone:** los mismos bloques se abren desde la página Tiempo de juego de la aplicación.
 
+## Vigilancia de cromos (3.3.1)
+
+- **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
+
 ## Comprar los cromos que faltan (3.2.7)
 
 - **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.

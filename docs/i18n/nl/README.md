@@ -526,6 +526,7 @@ steam-idle serve playtime
 | 3.2.8 | Verbeteringen voor verkopen, vrienden, nieuws en verborgen games | ✅ |
 | 3.2.9 | Onzichtbaar voor vrienden | ✅ |
 | 3.3.0 | Betaalde prijzen | ✅ |
+| 3.3.1 | Kaartenwacht | ✅ |
 
 ## Community
 

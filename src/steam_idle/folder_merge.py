@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, Optional
 
-from . import account_switch, cache_store, card_log, config as cfg, game_news, inventory_log, limit_watch, milestones, paid_prices, perfect_games, play_history, safe_store, secret_box
+from . import account_switch, cache_store, card_log, card_watch, config as cfg, game_news, inventory_log, limit_watch, milestones, paid_prices, perfect_games, play_history, safe_store, secret_box
 from .debug_log import dlog_info, dlog_warn
 
 if TYPE_CHECKING:
@@ -256,6 +256,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "own_games.json": lambda a, b, _n: {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}},
     "keys_redeemed.json": lambda a, b, _n: _by_time(_rows(a, b), "time"),
     "card_drops.json": lambda a, b, _n: card_log.merge(a, b),
+    "card_watch.json": card_watch.merge,
     "market_log.json": lambda a, b, n: {**deep(a, b, n), "sales": _by_time(_rows(a.get("sales"), b.get("sales")), "time")},
     "licence.json": _licence,
     "dlc_sets.json": _licence,

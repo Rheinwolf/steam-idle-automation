@@ -14,6 +14,13 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Oynama süresi ve başarımlar bu sırada bekler**, sonra kendiliğinden devam eder; yani o sürede saat toplamazlar. Bunu istemiyorsan “Bu sırada Oynama süresi ve Başarımları duraklat” seçeneğini kapat; kartlar o zaman daha yavaş gelir.
 - **Kendi sayıların kalır:** oyun sayısını ya da ısınmayı önceden değiştirdiysen “Kendi değerlerim” seçilidir. Diğer herkes aynı anda dört oyun yerine “Tek seferde (önerilen)” alır.
 
+### Kart nöbetçisi (3.3.1)
+
+- Yeni bir oyun çoğu zaman koleksiyon kartı getirir ve biri başlata basana kadar kimse toplamaz. Kart nöbetçisi birkaç saatte bir rozet sayfanızı okur ve toplamayı kendisi başlatır. Web girişi gerekir (sessionid ve steamLoginSecure). Elle durdurursanız yeni kart gelene kadar o oyunlara dokunmaz.
+- **Sen isteyene kadar kapalı:** Ne sıklıkta bakacağını, toplayıp toplamayacağını ya da yalnızca haber vereceğini, tüm kartların mı yoksa yalnızca yenilerin mi sayılacağını, en az kaç kart gerektiğini ve süren oynama süresinin öne geçip geçmeyeceğini seçersin.
+- Kartlar çoğu zaman iki saatten fazla oyun süresi ister ve bu iade hakkını bitirir. İade koruması açıkken nöbetçi bekler; elle başlatma her zaman tüm oyunları alır.
+- **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
+
 ## 🛒 Envanter ve pazar (1.6.1)
 - **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
 - **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez. tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`). (1.9.1)

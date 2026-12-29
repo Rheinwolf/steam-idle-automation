@@ -3,6 +3,7 @@ package io.github.rheinwolf.steamidle.remote
 import io.github.rheinwolf.steamidle.remote.core.BuyBasket
 import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.CardWatch
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
@@ -29,6 +30,7 @@ import io.github.rheinwolf.steamidle.remote.ui.hoursMinutes
 import io.github.rheinwolf.steamidle.remote.ui.portrait
 import io.github.rheinwolf.steamidle.remote.ui.small
 import io.github.rheinwolf.steamidle.remote.ui.timer
+import io.github.rheinwolf.steamidle.remote.ui.watchLines
 import io.github.rheinwolf.steamidle.remote.ui.wide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -278,6 +280,9 @@ class DemoTest {
     @Test fun cardsInOneSweep() {
         fun cards() = Cards(ask("details").obj("cards"))
         val before = cards(); assertFalse(before.on); assertEquals(10, before.drops); assertEquals(4, before.count); assertEquals(300, before.minutes); assertTrue(before.came.isEmpty())
+        assertEquals(listOf(t("cards_sum", "4", "10"), t("cw_why_play", "1")), watchLines(before.watch!!).drop(1)) // v3.3.1: the card watch waits for the play time
+        assertEquals(listOf(t("cw_off")), watchLines(CardWatch(JSONObject()))); assertEquals(listOf(t("cw_soon")), watchLines(CardWatch(JSONObject("""{"on":true}"""))))
+        assertEquals(t("cw_none_new"), watchLines(CardWatch(JSONObject("""{"on":true,"at":100,"which":"new"}"""))).last()); assertNull(Cards(JSONObject()).watch)
         tell("action", "action" to "cards_start"); time += 20_000
         assertEquals("running" to 10, cards().now!!.let { it.state to it.next }); assertEquals(3, cards().games.count { it.state == "waiting" })
         assertEquals("cards" to 0, ask("status").obj("playtime").let { it.text("paused") to it.optInt("active") })

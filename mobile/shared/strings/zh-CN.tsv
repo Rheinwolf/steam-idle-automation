@@ -1280,6 +1280,17 @@ pay_kind_gift	送给他人的礼物
 pay_kind_ingame	游戏内购买
 pay_checked	上次查看：%1$s
 pay_phone	你买了什么、花了多少钱会从本机发送到这些手机，仅通过加密线路。不会读取或发送付款信息。
+cw_title	卡牌看守
+cw_next	下次查看：%1$s
+cw_soon	几分钟后进行第一次查看。
+cw_none_new	上次查看后没有新卡牌。
+cw_why_play	时长和成就结束后开始。
+cw_why_schedule	等待时间表。
+cw_why_refund	等待中：这些游戏仍可退款。
+cw_why_few	等到有 %1$s 张卡牌。
+cw_why_stopped	已手动停止：在出现新卡牌或你自己开始之前，这些游戏休息。
+cw_checked	上次查看：%1$s
+cw_off	已关闭。可在电脑设置的集换式卡牌中开启。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

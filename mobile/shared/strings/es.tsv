@@ -1280,6 +1280,17 @@ pay_kind_gift	Regalo para alguien
 pay_kind_ingame	Comprado dentro de un juego
 pay_checked	Última consulta: %1$s
 pay_phone	Lo que compraste y lo que costó va entonces de este PC a esos móviles, solo por la línea cifrada. No se leen ni envían datos de pago.
+cw_title	Vigilancia de cromos
+cw_next	Próxima consulta: %1$s
+cw_soon	La primera consulta llega en unos minutos.
+cw_none_new	No hay cromos nuevos desde la última consulta.
+cw_why_play	Empieza cuando terminen el tiempo de juego y los logros.
+cw_why_schedule	Espera al horario.
+cw_why_refund	Espera: estos juegos aún se pueden devolver.
+cw_why_few	Espera hasta que haya %1$s cromos.
+cw_why_stopped	Detenido a mano: estos juegos descansan hasta que haya más cromos o los inicies tú.
+cw_checked	Última consulta: %1$s
+cw_off	Desactivada. Puedes activarla en los ajustes del PC, en Cromos.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

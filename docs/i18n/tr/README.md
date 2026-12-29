@@ -526,6 +526,7 @@ steam-idle serve playtime
 | 3.2.8 | Satış, arkadaşlar, haberler ve gizli oyunlar için düzeltmeler | ✅ |
 | 3.2.9 | Arkadaşlara görünmez | ✅ |
 | 3.3.0 | Ödenen fiyatlar | ✅ |
+| 3.3.1 | Kart nöbetçisi | ✅ |
 
 ## Topluluk
 

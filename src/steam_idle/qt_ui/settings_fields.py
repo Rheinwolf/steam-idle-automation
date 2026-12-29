@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -240,6 +240,10 @@ def waits(key: str) -> bool:
 
 
 # -- conditions --------------------------------------------------------------------------
+def _watch_starts(s: Settings) -> bool:
+    return s.cw_on and s.cw_do == card_watch.START
+
+
 def _after(s: Settings) -> bool:
     return s.after_action != pc_power.NONE
 
@@ -1286,6 +1290,21 @@ GROUPS: tuple[Group, ...] = (
             choice("cards_tell", _pairs("cards_tell_", card_farming.TELL)),
             switch("cards_hold_others", hint="cards_hold_note"),
         ), hint="cards_hint"),
+        Section("cw_title", items=(
+            switch("cw_on"),
+            choice("cw_do", _pairs("cw_do_", card_watch.DO), needs=on("cw_on")),
+            choice("cw_which", _pairs("cw_which_", card_watch.WHICH), needs=on("cw_on")),
+            Part("card_watch", ("gw_look",)),
+        ), hint="cw_hint"),
+        Section("cw_title", items=(
+            number("cw_hours", *card_watch.LIMITS["cw_hours"][1:], needs=on("cw_on")),
+            number("cw_min", *card_watch.LIMITS["cw_min"][1:], needs=_watch_starts),
+            choice("cw_busy", _pairs("cw_busy_", card_watch.BUSY), needs=_watch_starts),
+            switch("cw_only", needs=lambda s: _watch_starts(s) and s.cw_which == card_watch.NEW),
+            switch("cw_refund", hint="cw_refund_hint", needs=_watch_starts),
+            switch("cw_desktop", "ev_desktop", needs=on("cw_on")),
+            switch("cw_phone", "ev_phone", needs=on("cw_on")),
+        ), advanced=True),
         Section(items=(
             number("cards_sweep_hours", 0, card_farming.WARMUP_MAX_HOURS, 0.5, digits=1, needs=lambda s: s.cards_mode == card_farming.SWEEP),
             number("cards_quick_minutes", 0, card_farming.QUICK_MAX),

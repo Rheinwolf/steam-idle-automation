@@ -209,6 +209,10 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.
 - **Android et iPhone :** les mêmes blocs s'ouvrent depuis la page Temps de jeu de l'application.
 
+## Veille des cartes (3.3.1)
+
+- **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
+
 ## Acheter les cartes manquantes (3.2.7)
 
 - **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.

@@ -1280,6 +1280,17 @@ pay_kind_gift	Presente para alguém
 pay_kind_ingame	Comprado dentro do jogo
 pay_checked	Última verificação: %1$s
 pay_phone	O que você comprou e quanto custou vai então deste PC para esses celulares, só pela linha criptografada. Nenhum dado de pagamento é lido ou enviado.
+cw_title	Vigia de cartas
+cw_next	Próxima verificação: %1$s
+cw_soon	A primeira verificação vem em alguns minutos.
+cw_none_new	Nenhuma carta nova desde a última verificação.
+cw_why_play	Começa assim que tempo de jogo e conquistas terminarem.
+cw_why_schedule	Aguarda a agenda.
+cw_why_refund	Aguarda: esses jogos ainda podem ser reembolsados.
+cw_why_few	Aguarda até haver %1$s cartas.
+cw_why_stopped	Parado manualmente: esses jogos descansam até surgirem mais cartas ou você iniciar.
+cw_checked	Última verificação: %1$s
+cw_off	Desligado. Você pode ligá-lo nas configurações do PC, em Cartas.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

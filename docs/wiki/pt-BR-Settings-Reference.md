@@ -508,6 +508,16 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cards_skip_hours` | 6.0 | Cartas colecionáveis – Horas sem carta até os outros passarem na frente (3.0.4) |
 | `cards_hold_others` | sim | Cartas colecionáveis – Pausar Tempo de jogo e Conquistas enquanto isso (3.0.4) |
 | `cards_tell` | `card` | Cartas colecionáveis – Aviso no celular: `card` = a cada carta / `game` = a cada jogo concluído / `end` = só quando tudo terminar / `off` = nunca (3.0.4) |
+| `cw_on` | não | Vigia de cartas – Procurar cartas pendentes sozinho (3.3.1) |
+| `cw_hours` | 12 | Vigia de cartas – Verificar a cada (horas) [1–168] (3.3.1) |
+| `cw_do` | `start` | Vigia de cartas – Quando houver cartas: `start` = Coletar / `tell` = Só me avisar (3.3.1) |
+| `cw_which` | `all` | Vigia de cartas – Quais cartas contam: `all` = Todas as cartas pendentes / `new` = Só as que surgiram desde a última verificação (3.3.1) |
+| `cw_only` | não | Vigia de cartas – Só os jogos com cartas novas (3.3.1) |
+| `cw_min` | 1 | Vigia de cartas – Começar só a partir de tantas cartas [1–100] (3.3.1) |
+| `cw_busy` | `now` | Vigia de cartas – Se tempo de jogo ou conquistas estiverem rodando: `now` = Começar as cartas mesmo assim / `wait` = Esperar terminarem (3.3.1) |
+| `cw_refund` | sim | Vigia de cartas – Não mexer em jogos que ainda podem ser reembolsados (3.3.1) |
+| `cw_desktop` | sim | Vigia de cartas – Mensagem neste PC (3.3.1) |
+| `cw_phone` | sim | Vigia de cartas – Mensagem no celular (3.3.1) |
 | `market_sell_enabled` | off | Permitir vender (sempre com prévia e pergunta) (1.6.1) |
 | `market_strategy` | lowest | Regra de preço: `lowest` igual à oferta mais barata, `undercut` logo abaixo da oferta mais barata, `median` mediana das vendas recentes, `higher` o maior entre oferta e mediana (1.6.1) |
 | `market_undercut` | 1 | Reduzir em (centavos) (1.6.1) |
@@ -814,7 +824,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | não | Avisos no Discord, Telegram e mais – Enviar avisos para cá (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `release` = Calendário de lançamentos, `news` = Novidades dos seus jogos, `power` = Suspensão do PC, `started` = Algo foi iniciado, `paid` = Preços pagos (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `release` = Calendário de lançamentos, `news` = Novidades dos seus jogos, `power` = Suspensão do PC, `started` = Algo foi iniciado, `paid` = Preços pagos (3.3.0), `cards` = Vigia de cartas (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sim | Mencionar os nomes dos jogos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | não | Chegar sempre sem som |
 | `out_discord_url` / `out_discord_card` | – / sim | Discord: URL do webhook (mantenha em segredo) / Como cartão colorido em vez de texto simples |

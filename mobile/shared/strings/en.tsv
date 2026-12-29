@@ -1280,6 +1280,17 @@ pay_kind_gift	Gift for someone
 pay_kind_ingame	Bought inside a game
 pay_checked	Last looked: %1$s
 pay_phone	What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent.
+cw_title	Card watch
+cw_next	Next look: %1$s
+cw_soon	The first look comes in a few minutes.
+cw_none_new	No new trading cards since the last look.
+cw_why_play	Starts as soon as playtime and achievements have finished.
+cw_why_schedule	Waits for the schedule.
+cw_why_refund	Waits: these games can still be refunded.
+cw_why_few	Waits until %1$s cards are open.
+cw_why_stopped	Stopped by hand: these games rest until more cards come or you start them yourself.
+cw_checked	Last looked: %1$s
+cw_off	Off. You can switch it on in the settings of the PC, under trading cards.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

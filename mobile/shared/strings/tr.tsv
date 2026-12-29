@@ -1280,6 +1280,17 @@ pay_kind_gift	Birine hediye
 pay_kind_ingame	Oyun içinde alındı
 pay_checked	Son bakış: %1$s
 pay_phone	Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez.
+cw_title	Kart nöbetçisi
+cw_next	Sonraki bakış: %1$s
+cw_soon	İlk bakış birkaç dakika içinde.
+cw_none_new	Son bakıştan beri yeni kart yok.
+cw_why_play	Oyun süresi ve başarımlar bitince başlar.
+cw_why_schedule	Zaman planını bekliyor.
+cw_why_refund	Bekliyor: bu oyunlar hâlâ iade edilebilir.
+cw_why_few	%1$s kart olmasını bekliyor.
+cw_why_stopped	Elle durduruldu: yeni kart gelene ya da siz başlatana kadar bu oyunlar dinleniyor.
+cw_checked	Son bakış: %1$s
+cw_off	Kapalı. Bilgisayarın ayarlarında, koleksiyon kartları bölümünde açabilirsiniz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

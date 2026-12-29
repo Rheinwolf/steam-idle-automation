@@ -14,6 +14,13 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **Le temps de jeu et les succès attendent pendant ce temps**, puis reprennent d'eux-mêmes ; ils n'accumulent donc pas d'heures. Si vous ne le voulez pas, désactivez « Mettre Temps de jeu et Succès en pause pendant ce temps » ; les cartes arrivent alors plus lentement.
 - **Vos propres chiffres restent :** si vous aviez déjà modifié le nombre de jeux ou l'échauffement, « Mes propres valeurs » est choisi. Tous les autres passent à « D'une traite (recommandé) » au lieu de quatre jeux à la fois.
 
+### Veille des cartes (3.3.1)
+
+- Un nouveau jeu apporte souvent des cartes, et personne ne les récupère tant qu'on n'appuie pas sur démarrer. La veille lit votre page de badges toutes les quelques heures et lance la collecte elle-même. Il faut la connexion web (sessionid et steamLoginSecure). Si vous l'arrêtez à la main, ces jeux restent tranquilles jusqu'à l'arrivée d'autres cartes.
+- **Désactivée tant que vous ne la voulez pas :** choisissez la fréquence, si elle récupère ou prévient seulement, si toutes les cartes comptent ou seulement les nouvelles, combien il en faut et si le temps de jeu en cours passe d'abord.
+- Les cartes demandent souvent plus de deux heures de jeu, ce qui met fin au droit au remboursement. Si la protection est active, la veille attend ; un démarrage à la main prend toujours tous les jeux.
+- **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
+
 ## 🛒 Inventaire et marché (1.6.1)
 - **Inventaire et marché** (à côté des cartes à échanger) : tous vos objets Steam avec l'offre la moins chère, ce que vous recevez après les frais de Steam, leur valeur en gemmes et ce qui rapporte le plus, la vente ou les gemmes. Les badges montrent quelles cartes manquent et leur prix. Vos propres annonces sont comparées à l'offre la moins chère.
 - **Cartes manquantes chez le bot d'échange :** la liste des badges montre quelles cartes manquantes le bot de SteamCardExchange a en stock. Ouvrez un jeu de cartes et chaque carte manquante affiche son stock et son prix en crédits. C'est seulement un affichage avec un lien, le programme n'envoie jamais d'offre d'échange. une seule requête couvre tous les jeux et reste valable 6 heures. Elle ne part que si vous le demandez, sans connexion ni données de compte. Filtre, limites et consultation automatique sont réglables (`market_trade_*`). (1.9.1)

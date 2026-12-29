@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.1] – 2026-12-29
+
+### Novo – Vigia de cartas
+- Um jogo novo costuma trazer cartas, e ninguém as coleta até alguém apertar iniciar. O vigia lê sua página de insígnias a cada poucas horas e começa a coleta sozinho. Precisa do login web (sessionid e steamLoginSecure). Se você parar manualmente, esses jogos ficam em paz até surgirem mais cartas.
+- **Desligado até você querer:** escolha de quanto em quanto tempo ele olha, se coleta ou só avisa, se contam todas as cartas ou só as novas, quantas precisa haver e se o tempo de jogo em andamento vem primeiro.
+- As cartas costumam exigir mais de duas horas de jogo, e com isso o reembolso se perde. Com a proteção de reembolso ligada, o vigia espera; ao iniciar manualmente entram sempre todos os jogos.
+- **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
+
 ## [3.3.0] – 2026-12-29
 
 ### Novo – Preços pagos

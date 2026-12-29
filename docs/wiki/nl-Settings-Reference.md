@@ -508,6 +508,16 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cards_skip_hours` | 6.0 | Ruilkaarten – Uren zonder kaart tot andere voorgaan (3.0.4) |
 | `cards_hold_others` | aan | Ruilkaarten – Speeltijd en Prestaties zolang pauzeren (3.0.4) |
 | `cards_tell` | `card` | Ruilkaarten – Melding op de telefoon: `card` = bij elke kaart / `game` = bij elke voltooide game / `end` = alleen als alles klaar is / `off` = nooit (3.0.4) |
+| `cw_on` | uit | Kaartenwacht – Vanzelf naar openstaande ruilkaarten kijken (3.3.1) |
+| `cw_hours` | 12 | Kaartenwacht – Kijken om de (uren) [1–168] (3.3.1) |
+| `cw_do` | `start` | Kaartenwacht – Als er kaarten openstaan: `start` = Ophalen / `tell` = Alleen melden (3.3.1) |
+| `cw_which` | `all` | Kaartenwacht – Welke kaarten tellen: `all` = Alle openstaande kaarten / `new` = Alleen wat er sinds de vorige keer bij kwam (3.3.1) |
+| `cw_only` | uit | Kaartenwacht – Alleen de games met nieuwe kaarten doen (3.3.1) |
+| `cw_min` | 1 | Kaartenwacht – Pas starten vanaf zoveel kaarten [1–100] (3.3.1) |
+| `cw_busy` | `now` | Kaartenwacht – Als speeltijd of achievements lopen: `now` = Kaarten toch starten / `wait` = Wachten tot ze klaar zijn (3.3.1) |
+| `cw_refund` | aan | Kaartenwacht – Games met rust laten die nog terug kunnen (3.3.1) |
+| `cw_desktop` | aan | Kaartenwacht – Melding op deze pc (3.3.1) |
+| `cw_phone` | aan | Kaartenwacht – Melding op de telefoon (3.3.1) |
 | `market_sell_enabled` | off | Verkopen toestaan (altijd met voorbeeld en vraag) (1.6.1) |
 | `market_strategy` | lowest | Prijsregel: `lowest` gelijk aan het goedkoopste aanbod, `undercut` net onder het goedkoopste aanbod, `median` mediaan van de laatste verkopen, `higher` de hoogste van aanbod en mediaan (1.6.1) |
 | `market_undercut` | 1 | Onderbieden met (cent) (1.6.1) |
@@ -814,7 +824,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart, `paid` = Betaalde prijzen (3.3.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `news` = Nieuws over je games, `power` = Slaapstand pc, `started` = Er is iets gestart, `paid` = Betaalde prijzen (3.3.0), `cards` = Kaartenwacht (3.3.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

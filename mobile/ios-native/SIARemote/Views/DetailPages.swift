@@ -703,6 +703,18 @@ func cardLine(_ c: TradingCards) -> String {
     return c.drops > 0 ? t("cards_sum", c.count.formatted(), c.drops.formatted()) : t("cards_title")
 }
 
+/// What the card watch of the PC says: when it looked, when it looks again, what it found and why it waits.
+func watchLines(_ w: TradingCards.Watch) -> [String] {
+    guard w.on else { return [t("cw_off")] }
+    var out: [String] = [], times: [String] = []
+    if w.at > 0 { times.append(t("cw_checked", fmtMoment(w.at))) }
+    if w.next > 0 { times.append(t("cw_next", fmtMoment(w.next))) }
+    out.append(times.isEmpty ? t("cw_soon") : times.joined(separator: " · "))
+    if w.games > 0 { out.append(t("cards_sum", w.games.formatted(), w.drops.formatted())) } else if w.at > 0, w.why != "stopped" { out.append(t(w.onlyNew ? "cw_none_new" : "cards_none")) }
+    if ["play", "schedule", "refund", "few", "stopped"].contains(w.why) { out.append(t("cw_why_\(w.why)", w.least.formatted())) }
+    return out
+}
+
 /// Every open trading card in one sweep (PC v3.0.4): what is left, when the next one comes and which have arrived.
 private struct CardsPage: View {
     @Environment(AppModel.self) private var model
@@ -733,6 +745,11 @@ private struct CardsPage: View {
             }
             .padding(20).frame(maxWidth: .infinity).siaCard(d, tint: nil)
             .task { await model.followCards() }
+            if let watch = c.watch {
+                DetailCard(title: t("cw_title")) {
+                    ForEach(Array(watchLines(watch).enumerated()), id: \.offset) { _, line in Text(line).font(.footnote).foregroundStyle(Color.soft) }
+                }
+            }
             if !c.games.isEmpty {
                 DetailCard(title: t("cards_col_drops")) {
                     ForEach(c.games) { g in
