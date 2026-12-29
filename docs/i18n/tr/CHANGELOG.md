@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.8] – 2026-12-30
+
+### Yeni – Oyunlarınla başlayan ve biten programlar
+- **Yardımcıların seninle gelir:** OBS, Discord, bir mod yöneticisi ya da kendi betiğin sen oynamaya başlayınca kendiliğinden açılır, bitirince kapanır. Oyundan sonra kısa bir bekleme vardır; böylece bir çökme her şeyi kapatmaz.
+- **Her programa kendi planı:** tüm oyunlar, bazıları hariç tümü ya da yalnızca belirli oyunlar için; oyunla birlikte ya da oyundan sonra (yedekleme için iyi); gecikme, başlatma seçenekleri, kendi klasörü ve simge durumunda (Windows).
+- **Kibarca kapatır:** açık bırak, kapanmasını iste ya da gerekirse zorla kapat. Önceden zaten açık olan bir program asla kapatılmaz.
+- **Yalnızca gerçek oyun sayılır:** sadece idle edilen oyunlar hiçbir şey başlatmaz.
+- **Android ve iPhone'da:** hangi programların açık olduğunu ve en son ne olduğunu görürsün, demoda da; her birini etkinleştirip devre dışı bırakabilirsin. Telefon program ekleyemez ya da başlatamaz, dosya ve klasörleri asla görmez.
+- "İstatistikler" sayfasındaki "Oyunların için programlar" düğmesiyle açılır; bir oyunun menüsündeki "Bu oyunla başlat" hızlıca program atar. Yönetici hakkı isteyen bir program başlatılmaz; geçmişte yazar.
+
 ## [3.5.6] – 2026-12-30
 
 ### Yeni – Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış

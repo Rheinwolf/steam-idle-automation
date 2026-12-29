@@ -34,6 +34,7 @@ from .addons_dialog import open_addons
 from .players_dialog import open_players
 from .jotter_dialog import open_jotter
 from .shops_dialog import open_shops
+from .companions_dialog import open_companions
 from .launch_dialog import open_launch
 from .cloud_dialog import open_cloud
 from .friends_dialog import open_friends
@@ -200,6 +201,9 @@ class StatsPage(ScrollArea):
         self.shops_btn = PushButton(FIF.TAG, mnemonic_safe(plain(t("shops_title"))), body)
         self.shops_btn.clicked.connect(lambda: open_shops(self.win))
         top.addWidget(self.shops_btn)
+        self.companions_btn = PushButton(FIF.APPLICATION, mnemonic_safe(plain(t("comp_title"))), body)
+        self.companions_btn.clicked.connect(lambda: open_companions(self.win))
+        top.addWidget(self.companions_btn)
         self.launch_btn = PushButton(FIF.COMMAND_PROMPT, mnemonic_safe(plain(t("lo_title"))), body)
         self.launch_btn.clicked.connect(lambda: open_launch(self.win))
         top.addWidget(self.launch_btn)

@@ -195,6 +195,9 @@ class Api(
     /** The games from other shops (PC v3.5.6+). [opened]: the page has just been opened. */
     suspend fun shops(ask: OtherAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = OtherPage(call("GET", "shops", ask.query(offset, limit, opened)))
 
+    /** The programs that start with the games (PC v3.5.8+). */
+    suspend fun companions() = CompanionPage(call("GET", "companions"))
+
     /** How many people are playing the own games (PC v3.5.2+). [opened]: the page has just been opened. */
     suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = PlayersPage(call("GET", "players", ask.query(offset, limit, opened)))
     /** Steam's launch options (PC v3.5.0+). [opened]: the page has just been opened. */

@@ -1748,6 +1748,38 @@ os_state_ok	%1$s 款遊戲
 os_state_missing	本電腦上未找到
 os_state_broken	暫時無法讀取，沿用上次的 %1$s 款遊戲
 os_phone	電腦讀取檔案並傳來清單。這支手機不會儲存。
+cp_title	隨遊戲啟動的程式
+cp_hint	錄影、語音聊天、模組管理器：真正開始玩遊戲時啟動，玩完後再關閉。只是掛機的遊戲不算。只會關閉從這裡啟動的程式。
+cp_no_watch	在這個系統上，Steam 不會告知正在執行哪個遊戲，所以不會自動啟動。你仍可手動啟動這些程式。
+cp_paused	已在設定中關閉：不會自動啟動。
+cp_more	等另外 %1$s 個
+cp_games_but	除 %1$s 外的所有遊戲
+cp_games_none	尚未選擇遊戲
+cp_after	%1$s 秒後
+cp_state_running	正在執行
+cp_state_ready	就緒
+cp_state_off	已關閉
+cp_when_start	與遊戲一起
+cp_when_stop	遊戲結束後
+cp_end_leave	保持開啟
+cp_end_close	禮貌地關閉
+cp_end_force	關閉，必要時強制
+cp_what_started	已啟動
+cp_what_there	已在執行
+cp_what_closed	已關閉
+cp_what_forced	已強制關閉
+cp_what_stays	未能關閉
+cp_what_missing	找不到檔案或資料夾
+cp_what_denied	系統不允許
+cp_what_admin	需要系統管理員權限
+cp_what_args	啟動選項缺少引號
+cp_what_broken	未能啟動
+cp_games_all	所有遊戲
+cp_past	歷史
+cp_state_waiting	等待中
+cp_state_failed	未能啟動
+cp_empty	還沒有程式。請在電腦的「隨遊戲啟動的程式」中加入。
+cp_phone	檔案和資料夾都留在電腦上。這支手機可以開啟或關閉某個程式的自動啟動，但不能啟動它。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

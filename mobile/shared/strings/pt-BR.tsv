@@ -1748,6 +1748,38 @@ os_state_ok	%1$s jogos
 os_state_missing	não encontrado neste PC
 os_state_broken	não dá para ler agora, %1$s jogos da última vez
 os_phone	Seu PC lê os arquivos e envia a lista. Este celular não guarda nada disso.
+cp_title	Programas para seus jogos
+cp_hint	Gravação, chat de voz, gerenciador de mods: estes programas iniciam quando você joga de verdade e fecham quando você termina. Jogos que só ficam em idle não contam. Só é fechado o que foi iniciado daqui.
+cp_no_watch	Neste sistema a Steam não diz qual jogo está aberto, então nada inicia sozinho. Você ainda pode iniciar os programas à mão.
+cp_paused	Desligado nas configurações: nada inicia sozinho.
+cp_more	e mais %1$s
+cp_games_but	Todos os jogos, menos %1$s
+cp_games_none	Nenhum jogo escolhido
+cp_after	%1$s s depois
+cp_state_running	aberto
+cp_state_ready	pronto
+cp_state_off	desligado
+cp_when_start	Junto com o jogo
+cp_when_stop	Depois do jogo
+cp_end_leave	Deixar aberto
+cp_end_close	Fechar com educação
+cp_end_force	Fechar, à força se preciso
+cp_what_started	iniciado
+cp_what_there	já estava aberto
+cp_what_closed	fechado
+cp_what_forced	fechado à força
+cp_what_stays	não quis fechar
+cp_what_missing	arquivo ou pasta não encontrado
+cp_what_denied	o sistema não permite
+cp_what_admin	pede direitos de administrador
+cp_what_args	falta uma aspa nas opções
+cp_what_broken	não iniciou
+cp_games_all	Todos os jogos
+cp_past	Histórico
+cp_state_waiting	aguardando
+cp_state_failed	não iniciou
+cp_empty	Ainda não há programas. Eles são adicionados no PC, em "Programas para seus jogos".
+cp_phone	Arquivos e pastas ficam no seu PC. Este celular pode ligar ou desligar um programa, mas não iniciar.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

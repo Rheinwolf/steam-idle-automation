@@ -23,7 +23,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -153,6 +153,7 @@ class FakeBridge:
         self.cloud = self._cloud()
         self.jotter = self._jotter()
         self.shops = self._shops()
+        self.companions = self._companions()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -677,6 +678,24 @@ class FakeBridge:
         return shops_desk.ShopsDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None,
                                     owner=lambda _s: ME, places=other_shops.Places, look=lambda *_a: looks, wishes=lambda _a: kept.Wishes([WishItem(999001, "Wishful Thinking")], time.time()))
 
+    def _companions(self) -> companion_desk.CompanionDesk:
+        """v3.5.8: invented programs over these games; nothing is really started or closed."""
+        companion_run.launch, companion_run.called, companion_run.born = (lambda _p: 4711), (lambda _n: set()), (lambda pid: (pid, "now"))     # type: ignore[assignment]
+        companion_run.there = lambda p: companions.MISSING if p.name == "Chat" else ""       # type: ignore[assignment]
+        companion_run.FIND_SECONDS = 0.0
+        companion_desk.can_watch = remote_companions.can_watch = lambda: True
+        engine = SimpleNamespace(settings=Settings(language="en", steam_id=ME, hidden_games=[]), t=Translator("en"), games=[Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)])
+        desk = companion_desk.CompanionDesk(engine, lambda: [], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, thread=lambda work: work())
+        there = Path(tempfile.mkdtemp()) / "companions.json"
+        desk._path = lambda: there       # type: ignore[method-assign]
+        desk.put("", companions.Program(name="Chat", file="discord://", never=(GAMES[1][0],)))
+        desk.start_now(desk.put("", companions.Program(name="OBS", file="C:\\Program Files\\obs\\obs64.exe", args="--startreplaybuffer")))
+        desk.put("", companions.Program(name="Saves", file="D:\\tools\\backup.bat", games=(GAMES[0][0], GAMES[2][0]), when=companions.STOP, wait=20))
+        return desk
+
+    def remote_companions(self) -> dict:
+        return remote_companions.answer(self.companions)
+
     def remote_shops(self, ask: dict) -> dict:
         return remote_shops.answer(self.shops, ask)
 
@@ -786,6 +805,8 @@ class FakeBridge:
             return self.gone.action(action)
         if action.startswith("addon_"):
             return self.addons.action(action)
+        if action.startswith("comp_"):
+            return self.companions.action(action, body)
         if action.startswith("shops_"):
             return self.shops.action(action)
         if action.startswith("jot_"):

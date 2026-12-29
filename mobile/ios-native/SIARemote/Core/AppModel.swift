@@ -1035,6 +1035,17 @@ final class AppModel {
     /// `shops_look` or `shops_stop`; the page itself shows what happens.
     func shopsDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// The programs that start with the games, for the phones the PC allows it (v3.5.8).
+    var companionsOn: Bool { ping?.canCompanions == true && status?.me?.companions == true }
+
+    func companions() async -> CompanionPage? {
+        guard let pc = current, companionsOn, let p = try? await api(pc).companions(), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// Switches one program on or off. A phone neither names a file nor starts anything.
+    func companionSet(_ id: String, on: Bool) async -> Bool { await roomAction("comp_set", ["id": id, "on": on]) }
+
     /// How many people are playing the own games, for the phones the PC allows it (v3.5.2).
     var playersOn: Bool { ping?.canPlayers == true && status?.me?.players == true }
 

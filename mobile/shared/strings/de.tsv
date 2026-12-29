@@ -1748,6 +1748,38 @@ os_state_ok	%1$s Spiele
 os_state_missing	auf diesem PC nicht gefunden
 os_state_broken	gerade nicht lesbar, %1$s Spiele vom letzten Mal
 os_phone	Dein PC liest die Dateien und schickt die Liste. Dieses Handy speichert nichts davon.
+cp_title	Programme zu deinen Spielen
+cp_hint	Aufnahme, Sprachchat, Mod-Manager: Diese Programme starten, wenn du wirklich spielst, und schließen sich wieder, wenn du fertig bist. Spiele, die nur geidlet werden, zählen nicht. Geschlossen wird nur, was von hier gestartet wurde.
+cp_no_watch	Auf diesem System verrät Steam nicht, welches Spiel läuft, deshalb startet nichts von allein. Von Hand kannst du die Programme trotzdem starten.
+cp_paused	In den Einstellungen ausgeschaltet: Es startet nichts von allein.
+cp_more	und %1$s weitere
+cp_games_but	Alle Spiele außer %1$s
+cp_games_none	Noch kein Spiel gewählt
+cp_after	%1$s s später
+cp_state_running	läuft
+cp_state_ready	bereit
+cp_state_off	aus
+cp_when_start	Zusammen mit dem Spiel
+cp_when_stop	Nach dem Spiel
+cp_end_leave	Offen lassen
+cp_end_close	Höflich schließen
+cp_end_force	Schließen, notfalls erzwingen
+cp_what_started	gestartet
+cp_what_there	lief schon
+cp_what_closed	geschlossen
+cp_what_forced	zwangsweise geschlossen
+cp_what_stays	wollte nicht zugehen
+cp_what_missing	Datei oder Ordner nicht gefunden
+cp_what_denied	das System erlaubt es nicht
+cp_what_admin	verlangt Administratorrechte
+cp_what_args	in den Startoptionen fehlt ein Anführungszeichen
+cp_what_broken	ging nicht auf
+cp_games_all	Alle Spiele
+cp_past	Verlauf
+cp_state_waiting	wartet
+cp_state_failed	ging nicht auf
+cp_empty	Noch keine Programme. Hinzugefügt werden sie am PC unter „Programme zu deinen Spielen“.
+cp_phone	Dateien und Ordner bleiben auf deinem PC. Dieses Handy kann ein Programm an- und ausschalten, aber keins starten.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

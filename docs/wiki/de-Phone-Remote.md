@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Programme, die mit deinen Spielen starten und enden (3.5.8)
+
+- **Auf Android und iPhone:** Du siehst, welche Programme offen sind und was zuletzt passiert ist, auch in der Demo, und kannst jedes an- und ausschalten. Ein Handy kann kein Programm hinzufügen oder starten und sieht nie eine Datei oder einen Ordner.
+- Das Handy sieht die Namen der Programme, ob sie offen sind und was zuletzt passiert ist, nie eine Datei oder einen Ordner. Handys, die steuern dürfen, können ein Programm an- und ausschalten. Hinzufügen oder starten können sie keins.
+
 ## Deine Spiele aus anderen Läden, verglichen mit Steam (3.5.6)
 
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Ordner werden nie geschickt, ausgeblendete Spiele bleiben draußen, und du bestimmst, welche Handys sie sehen.

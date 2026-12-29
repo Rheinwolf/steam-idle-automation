@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Nouveau – Des programmes qui démarrent et se ferment avec tes jeux
+- **Tes assistants suivent :** OBS, Discord, un gestionnaire de mods ou ton propre script démarrent tout seuls quand tu commences à jouer et se referment quand tu as fini. Après le jeu, une courte attente évite qu'un plantage ferme tout.
+- **Un plan pour chaque programme :** pour tous les jeux, tous sauf certains ou seulement quelques-uns ; avec le jeu ou après (pratique pour une sauvegarde) ; avec un délai, des options de lancement, son propre dossier et réduit (Windows).
+- **Il ferme poliment :** laisser ouvert, demander de fermer ou forcer si nécessaire. Un programme déjà ouvert avant n'est jamais fermé.
+- **Seul le vrai jeu compte :** les jeux simplement idlés ne démarrent rien.
+- **Sur Android et iPhone :** tu vois quels programmes sont ouverts et ce qui s'est passé en dernier, aussi dans la démo, et tu peux activer ou désactiver chacun. Un téléphone ne peut ni ajouter ni lancer un programme et ne voit jamais de fichier ni de dossier.
+- Tu l'ouvres avec le bouton « Programmes pour tes jeux » sur la page « Statistiques » ; « Lancer avec ce jeu » dans le menu d'un jeu en attribue un rapidement. Un programme qui demande les droits d'administrateur n'est pas lancé ; l'historique l'indique.
+
 ## [3.5.6] – 2026-12-30
 
 ### Nouveau – Tes jeux d'autres boutiques, comparés à Steam

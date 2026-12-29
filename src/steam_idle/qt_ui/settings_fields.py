@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import addons, bundles, cloud_saves, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, cloud_saves, companions, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -306,6 +306,10 @@ def _jotter_stops(s: Settings) -> bool:
 
 def _jotter_tells(s: Settings) -> bool:
     return s.jot_tell != jotter.NONE
+
+
+def _companions_tell(s: Settings) -> bool:
+    return s.comp_tell != companions.NONE
 
 
 def _shops_tells(s: Settings) -> bool:
@@ -1217,6 +1221,22 @@ GROUPS: tuple[Group, ...] = (
             switch("jot_phone", "ev_phone", "jot_phone_hint", needs=_jotter_tells),
         ), advanced=True),
     )),
+    # v3.5.8
+    Group("companions", "comp_title", "APPLICATION", (
+        Section(items=(
+            Part("companions", ("gone_show",)),
+            switch("comp_on", hint="comp_on_hint"),
+            choice("comp_tell", (("none", "gone_tell_none"), ("trouble", "comp_tell_trouble"), ("all", "comp_tell_all")), "gone_tell"),
+        ), hint="comp_hint"),
+        Section(items=(
+            number("comp_linger", *companions.LIMITS["comp_linger"][1:], 5, hint="comp_linger_hint"),
+            number("comp_grace", *companions.LIMITS["comp_grace"][1:], 5, hint="comp_grace_hint"),
+            number("comp_keep", *companions.LIMITS["comp_keep"][1:], 10),
+            Field("comp_never", IDS, clean=play_detect.parse_ignore_list),
+            switch("comp_desktop", "ev_desktop", needs=_companions_tell),
+            switch("comp_phone", "ev_phone", needs=_companions_tell),
+        ), advanced=True),
+    )),
     # v3.5.6
     Group("shops", "shops_title", "TAG", (
         Section(items=(
@@ -1860,6 +1880,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_cloud", _pairs("ph_friends_", phones.FRIENDS), "ph_cloud", "ph_cloud_hint"),
             choice("remote_jotter", _pairs("ph_friends_", phones.FRIENDS), "ph_jotter", "ph_jotter_hint"),
             choice("remote_shops", _pairs("ph_friends_", phones.FRIENDS), "ph_shops", "ph_shops_hint"),
+            choice("remote_companions", _pairs("ph_friends_", phones.FRIENDS), "ph_companions", "ph_companions_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2348,7 +2369,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "shops", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "companions", "shops", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

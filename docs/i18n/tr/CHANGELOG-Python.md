@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.8] – 2026-12-30
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +55 (`tests/test_companions.py`, `tests/test_qt_companions.py`)
+
 ## [3.5.7] – 2026-12-30
 
 ### Düzeltildi – Notların üzerine asla yazılmaz ve hiçbir başlatıcı oyunlarını kaybetmez

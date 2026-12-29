@@ -1617,6 +1617,32 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "launch_look"]); XCTAssertTrue(try page().running)
     }
 
+    // v3.5.8: programs that start with the games; what a newer PC calls differently does no harm
+    func testProgramsForTheGames() {
+        let items: [JSON] = [["id": "a", "name": "OBS", "on": false, "state": "failed", "trouble": "missing", "scope": "only", "games": ["X", ""], "more": 4, "when": "stop", "wait": 30, "end": "force"],
+                             ["id": "b", "name": "Y", "state": "dancing", "trouble": "moon", "scope": "some", "more": -2, "wait": -5, "end": "explode"], ["name": "nobody"]]
+        let past: [JSON] = [["at": 5, "name": "OBS", "game": "X", "what": "started"], ["at": 6, "name": "OBS", "what": "sung"]]
+        let p = CompanionPage(["loaded": true, "auto": false, "watch": false, "items": items, "past": past])
+        XCTAssertTrue(p.loaded); XCTAssertFalse(p.auto || p.watch); XCTAssertEqual(p.items.count, 2); XCTAssertEqual(p.past.map(\.what), ["started"])
+        let a = p.items[0], b = p.items[1]
+        XCTAssertFalse(a.on); XCTAssertEqual([a.state, a.trouble, a.scope, a.end], ["failed", "missing", "only", "force"]); XCTAssertEqual(a.games, ["X"]); XCTAssertEqual(a.more, 4); XCTAssertTrue(a.after); XCTAssertEqual(a.wait, 30)
+        XCTAssertEqual(b, Companion("b", "Y", "ready", "all"))
+        XCTAssertEqual(Companion.bad, ["stays", "missing", "denied", "admin", "args", "broken"])
+        let none = CompanionPage([:]); XCTAssertFalse(none.loaded); XCTAssertTrue(none.auto && none.watch && none.items.isEmpty); XCTAssertFalse(Me(["id": "a", "role": "admin"]).companions)
+        XCTAssertEqual(Route(url: Route.companions.url), .companions)
+    }
+
+    func testProgramsForTheGamesInTheDemo() throws {
+        let own = Demo()
+        func page() throws -> CompanionPage { CompanionPage(try own.answer("GET", "companions", nil)) }
+        func one(_ id: String) throws -> Companion? { try page().items.first { $0.id == id } }
+        let all = try page()
+        XCTAssertEqual(all.items.count, 5); XCTAssertTrue(all.loaded && all.auto && all.watch && !all.past.isEmpty); XCTAssertEqual(Set(all.items.map(\.state)), ["running", "failed", "off", "ready"])
+        XCTAssertEqual(all.items.map(\.name), all.items.map(\.name).sorted()); XCTAssertTrue(all.items.allSatisfy { ($0.scope == "all") == $0.games.isEmpty })
+        _ = try own.answer("POST", "action", ["action": "comp_set", "id": "d4d4d4", "on": true] as JSON); XCTAssertEqual(try one("d4d4d4")?.state, "ready")
+        _ = try own.answer("POST", "action", ["action": "comp_set", "id": "a1a1a1", "on": false] as JSON); XCTAssertEqual(try one("a1a1a1")?.on, false); XCTAssertEqual(try one("a1a1a1")?.state, "running")
+    }
+
     // v3.5.6: games from other shops; a match without the edition stays a guess, and what a newer PC says does no harm
     func testGamesFromOtherShops() {
         XCTAssertEqual(OtherAsk(show: OtherAsk.twice, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=twice&q=a%20b&offset=50&limit=9&open=1")

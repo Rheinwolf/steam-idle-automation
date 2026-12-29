@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Programma's die met je games starten en stoppen (3.5.8)
+
+- **Op Android en iPhone:** je ziet welke programma's open zijn en wat er het laatst gebeurde, ook in de demo, en je kunt elk programma aan- of uitzetten. Een telefoon kan geen programma toevoegen of starten en ziet nooit een bestand of map.
+- De telefoon ziet de namen van de programma's, of ze open zijn en wat er laatst gebeurde, nooit een bestand of map. Telefoons die mogen bedienen kunnen een programma aan- of uitzetten, maar niets toevoegen of starten.
+
 ## Je games uit andere winkels, vergeleken met Steam (3.5.6)
 
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Mappen worden nooit verstuurd, verborgen games blijven eruit en jij bepaalt welke telefoons hem zien.

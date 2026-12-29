@@ -1748,6 +1748,38 @@ os_state_ok	%1$s games
 os_state_missing	niet gevonden op deze pc
 os_state_broken	nu niet leesbaar, %1$s games van de vorige keer
 os_phone	Je pc leest de bestanden en stuurt de lijst. Deze telefoon slaat er niets van op.
+cp_title	Programma's bij je games
+cp_hint	Opname, voicechat, modmanager: deze programma's starten als je echt speelt en sluiten weer als je klaar bent. Games die alleen idlen tellen niet mee. Alleen wat hiervandaan is gestart, wordt gesloten.
+cp_no_watch	Op dit systeem zegt Steam niet welke game draait, dus er start niets vanzelf. Met de hand kun je de programma's wel starten.
+cp_paused	Uitgezet in de instellingen: er start niets vanzelf.
+cp_more	en nog %1$s
+cp_games_but	Alle games behalve %1$s
+cp_games_none	Nog geen game gekozen
+cp_after	%1$s s later
+cp_state_running	draait
+cp_state_ready	klaar
+cp_state_off	uit
+cp_when_start	Samen met de game
+cp_when_stop	Na de game
+cp_end_leave	Open laten
+cp_end_close	Netjes sluiten
+cp_end_force	Sluiten, desnoods geforceerd
+cp_what_started	gestart
+cp_what_there	draaide al
+cp_what_closed	gesloten
+cp_what_forced	geforceerd gesloten
+cp_what_stays	wilde niet sluiten
+cp_what_missing	bestand of map niet gevonden
+cp_what_denied	het systeem staat het niet toe
+cp_what_admin	wil beheerdersrechten
+cp_what_args	in de startopties ontbreekt een aanhalingsteken
+cp_what_broken	startte niet
+cp_games_all	Alle games
+cp_past	Verloop
+cp_state_waiting	wacht
+cp_state_failed	startte niet
+cp_empty	Nog geen programma's. Je voegt ze op de pc toe, bij "Programma's bij je games".
+cp_phone	Bestanden en mappen blijven op je pc. Deze telefoon kan een programma aan- of uitzetten, maar niet starten.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

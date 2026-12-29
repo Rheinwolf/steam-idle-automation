@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Nieuw – Programma's die met je games starten en stoppen
+- **Je hulpjes gaan mee:** OBS, Discord, een modmanager of je eigen script starten vanzelf als je begint te spelen en sluiten weer als je klaar bent. Na de game wordt even gewacht, zodat een crash niet meteen alles meesleurt.
+- **Voor elk programma een eigen plan:** voor alle games, alle behalve enkele of alleen bepaalde; samen met de game of erna (handig voor een back-up); met vertraging, startopties, een eigen map en geminimaliseerd (Windows).
+- **Het sluit netjes af:** open laten, vragen om te sluiten of zo nodig forceren. Een programma dat al draaide, wordt nooit gesloten.
+- **Alleen echt spelen telt:** games die alleen geïdled worden, starten niets.
+- **Op Android en iPhone:** je ziet welke programma's open zijn en wat er het laatst gebeurde, ook in de demo, en je kunt elk programma aan- of uitzetten. Een telefoon kan geen programma toevoegen of starten en ziet nooit een bestand of map.
+- Je opent het met de knop "Programma's bij je games" op de pagina "Statistieken"; "Starten met deze game" in het menu van een game koppelt er snel een. Een programma dat beheerdersrechten vraagt, wordt niet gestart; dat staat dan in de geschiedenis.
+
 ## [3.5.6] – 2026-12-30
 
 ### Nieuw – Je games uit andere winkels, vergeleken met Steam

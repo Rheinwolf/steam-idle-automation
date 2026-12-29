@@ -324,6 +324,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w demo. Foldery nigdy nie są wysyłane, ukryte gry pozostają poza listą, a ty decydujesz, które telefony ją widzą.
 - Otwierasz ją przyciskiem „Gry z innych sklepów” na stronie „Statystyki”. Czytane są tylko pliki, które launchery trzymają na tym komputerze: bez logowania, bez internetu i bez zmieniania czegokolwiek. Launcher, którego nie zainstalowano, jest po prostu pomijany.
 
+## 🤝 Programy, które startują i kończą się z grami (3.5.8)
+
+- **Twoi pomocnicy idą z tobą:** OBS, Discord, menedżer modów albo własny skrypt uruchamiają się same, gdy zaczynasz grać, i zamykają, gdy skończysz. Po grze następuje krótka przerwa, żeby awaria nie zamknęła wszystkiego.
+- **Osobny plan dla każdego programu:** dla wszystkich gier, wszystkich oprócz kilku albo tylko wybranych; razem z grą lub po niej (dobre na kopię zapasową); z opóźnieniem, opcjami uruchamiania, własnym folderem i zminimalizowany (Windows).
+- **Zamyka grzecznie:** zostawić otwarty, poprosić o zamknięcie albo w razie potrzeby wymusić. Program, który działał już wcześniej, nigdy nie jest zamykany.
+- **Liczy się tylko prawdziwe granie:** gry, które są tylko idlowane, niczego nie uruchamiają.
+- **Na Androidzie i iPhonie:** widzisz, które programy są otwarte i co ostatnio się stało, także w wersji demo, i możesz każdy włączyć lub wyłączyć. Telefon nie może dodać ani uruchomić programu i nigdy nie widzi pliku ani folderu.
+- Otwierasz przyciskiem „Programy do twoich gier” na stronie „Statystyki”; „Uruchamiaj z tą grą” w menu gry szybko przypisuje program. Program, który żąda uprawnień administratora, nie jest uruchamiany; informuje o tym historia.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

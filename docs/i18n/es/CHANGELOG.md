@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Nuevo – Programas que empiezan y terminan con tus juegos
+- **Tus ayudantes te acompañan:** OBS, Discord, un gestor de mods o tu propio script se inician solos cuando empiezas a jugar y se cierran cuando terminas. Tras el juego hay una breve espera, para que un cuelgue no lo cierre todo.
+- **Un plan para cada programa:** para todos los juegos, todos menos algunos o solo ciertos; junto con el juego o después (ideal para una copia de seguridad); con retraso, opciones de inicio, su propia carpeta y minimizado (Windows).
+- **Cierra con educación:** dejarlo abierto, pedirle que se cierre o forzarlo si hace falta. Un programa que ya estaba abierto antes nunca se cierra.
+- **Solo cuenta jugar de verdad:** los juegos que solo están en idle no inician nada.
+- **En Android y iPhone:** ves qué programas están abiertos y qué pasó por último, también en la demo, y puedes activar o desactivar cada uno. Un móvil no puede añadir ni iniciar programas y nunca ve archivos ni carpetas.
+- Se abre con el botón «Programas para tus juegos» de la página «Estadísticas»; «Iniciar con este juego» en el menú de un juego asigna uno rápidamente. Un programa que pide permisos de administrador no se inicia; el historial lo indica.
+
 ## [3.5.6] – 2026-12-30
 
 ### Nuevo – Tus juegos de otras tiendas, comparados con Steam

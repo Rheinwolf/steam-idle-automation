@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Neu – Programme, die mit deinen Spielen starten und enden
+- **Deine Helfer kommen mit:** OBS, Discord, ein Mod-Manager oder dein eigenes Skript starten von selbst, wenn du zu spielen anfängst, und schließen sich wieder, wenn du fertig bist. Nach dem Spiel wird kurz gewartet, damit ein Absturz nicht gleich alles mitreißt.
+- **Für jedes Programm ein eigener Plan:** für alle Spiele, alle außer einigen oder nur bestimmte; zusammen mit dem Spiel oder danach (gut für ein Backup); mit Verzögerung, Startoptionen, eigenem Ordner und minimiert (Windows).
+- **Es schließt höflich:** offen lassen, zum Schließen auffordern oder notfalls erzwingen. Ein Programm, das vorher schon lief, wird nie geschlossen.
+- **Nur echtes Spielen zählt:** Spiele, die bloß geidlet werden, starten nichts.
+- **Auf Android und iPhone:** Du siehst, welche Programme offen sind und was zuletzt passiert ist, auch in der Demo, und kannst jedes an- und ausschalten. Ein Handy kann kein Programm hinzufügen oder starten und sieht nie eine Datei oder einen Ordner.
+- Du öffnest es mit dem Knopf „Programme zu deinen Spielen“ auf der Seite „Statistik“; „Mit diesem Spiel starten“ im Menü eines Spiels ordnet schnell eins zu. Ein Programm, das Administratorrechte verlangt, wird nicht gestartet; im Verlauf steht es dann.
+
 ## [3.5.6] – 2026-12-30
 
 ### Neu – Deine Spiele aus anderen Läden, verglichen mit Steam

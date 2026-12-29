@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Nowość – Programy, które startują i kończą się z grami
+- **Twoi pomocnicy idą z tobą:** OBS, Discord, menedżer modów albo własny skrypt uruchamiają się same, gdy zaczynasz grać, i zamykają, gdy skończysz. Po grze następuje krótka przerwa, żeby awaria nie zamknęła wszystkiego.
+- **Osobny plan dla każdego programu:** dla wszystkich gier, wszystkich oprócz kilku albo tylko wybranych; razem z grą lub po niej (dobre na kopię zapasową); z opóźnieniem, opcjami uruchamiania, własnym folderem i zminimalizowany (Windows).
+- **Zamyka grzecznie:** zostawić otwarty, poprosić o zamknięcie albo w razie potrzeby wymusić. Program, który działał już wcześniej, nigdy nie jest zamykany.
+- **Liczy się tylko prawdziwe granie:** gry, które są tylko idlowane, niczego nie uruchamiają.
+- **Na Androidzie i iPhonie:** widzisz, które programy są otwarte i co ostatnio się stało, także w wersji demo, i możesz każdy włączyć lub wyłączyć. Telefon nie może dodać ani uruchomić programu i nigdy nie widzi pliku ani folderu.
+- Otwierasz przyciskiem „Programy do twoich gier” na stronie „Statystyki”; „Uruchamiaj z tą grą” w menu gry szybko przypisuje program. Program, który żąda uprawnień administratora, nie jest uruchamiany; informuje o tym historia.
+
 ## [3.5.6] – 2026-12-30
 
 ### Nowość – Twoje gry z innych sklepów w porównaniu ze Steam

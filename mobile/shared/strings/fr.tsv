@@ -1748,6 +1748,38 @@ os_state_ok	%1$s jeux
 os_state_missing	introuvable sur ce PC
 os_state_broken	illisible pour l'instant, %1$s jeux de la dernière fois
 os_phone	Ton PC lit les fichiers et envoie la liste. Ce téléphone n'enregistre rien.
+cp_title	Programmes pour tes jeux
+cp_hint	Enregistrement, chat vocal, gestionnaire de mods : ces programmes démarrent quand tu joues vraiment et se ferment quand tu as fini. Les jeux seulement laissés tourner ne comptent pas. Seul ce qui a été lancé d'ici est fermé.
+cp_no_watch	Sur ce système, Steam ne dit pas quel jeu tourne, donc rien ne démarre tout seul. Tu peux quand même lancer les programmes à la main.
+cp_paused	Désactivé dans les réglages : rien ne démarre tout seul.
+cp_more	et %1$s de plus
+cp_games_but	Tous les jeux sauf %1$s
+cp_games_none	Aucun jeu choisi
+cp_after	%1$s s plus tard
+cp_state_running	ouvert
+cp_state_ready	prêt
+cp_state_off	désactivé
+cp_when_start	En même temps que le jeu
+cp_when_stop	Après le jeu
+cp_end_leave	Le laisser ouvert
+cp_end_close	Le fermer poliment
+cp_end_force	Le fermer, de force s'il le faut
+cp_what_started	lancé
+cp_what_there	tournait déjà
+cp_what_closed	fermé
+cp_what_forced	fermé de force
+cp_what_stays	n'a pas voulu se fermer
+cp_what_missing	fichier ou dossier introuvable
+cp_what_denied	le système ne l'autorise pas
+cp_what_admin	demande des droits d'administrateur
+cp_what_args	il manque un guillemet dans les options
+cp_what_broken	n'a pas démarré
+cp_games_all	Tous les jeux
+cp_past	Historique
+cp_state_waiting	en attente
+cp_state_failed	n'a pas démarré
+cp_empty	Pas encore de programme. On les ajoute sur le PC, dans « Programmes pour tes jeux ».
+cp_phone	Fichiers et dossiers restent sur ton PC. Ce téléphone peut activer ou désactiver un programme, mais pas en lancer.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

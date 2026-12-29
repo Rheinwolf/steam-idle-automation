@@ -25,6 +25,8 @@ import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherPage
+import io.github.rheinwolf.steamidle.remote.core.Companion
+import io.github.rheinwolf.steamidle.remote.core.CompanionPage
 import io.github.rheinwolf.steamidle.remote.core.JotterRow
 import io.github.rheinwolf.steamidle.remote.core.Rating
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
@@ -760,6 +762,16 @@ class CoreTest {
         assertEquals(listOf(null, "", "-b"), p.items.map { it.planned }); assertEquals(listOf("twice"), p.items[0].hints); assertEquals("", p.items[2].text); assertTrue(p.items[1].hints.isEmpty())
         val none = LaunchPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.auto && none.items.isEmpty() && none.error.isEmpty()); assertEquals("nofile", LaunchPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).launch)
+    }
+
+    /** v3.5.8: programs that start with the games. What a newer PC calls differently does no harm. */
+    @Test fun programsForTheGames() {
+        val p = CompanionPage(JSONObject("""{"loaded":true,"auto":false,"watch":false,"items":[{"id":"a","name":"OBS","on":false,"state":"failed","trouble":"missing","scope":"only","games":["X",""],"more":4,"when":"stop","wait":30,"end":"force"},
+            {"id":"b","name":"Y","state":"dancing","trouble":"moon","scope":"some","more":-2,"wait":-5,"end":"explode"},{"name":"nobody"}],"past":[{"at":5,"name":"OBS","game":"X","what":"started"},{"at":6,"name":"OBS","what":"sung"}]}"""))
+        assertTrue(p.loaded && !p.auto && !p.watch); assertEquals(Companion("a", "OBS", false, "failed", "missing", "only", listOf("X"), 4, true, 30, "force"), p.items[0])
+        assertEquals(Companion("b", "Y", true, "ready", "", "all", emptyList(), 0, false, 0, "close"), p.items[1]); assertEquals(2, p.items.size); assertEquals(listOf("started"), p.past.map { it.what })
+        assertEquals(setOf("stays", "missing", "denied", "admin", "args", "broken"), Companion.BAD)
+        val none = CompanionPage(JSONObject("{}")); assertTrue(!none.loaded && none.auto && none.watch && none.items.isEmpty() && none.past.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).companions)
     }
 
     /** v3.5.6: games from other shops. A match without the edition stays a guess, and what a newer PC says does no harm. */

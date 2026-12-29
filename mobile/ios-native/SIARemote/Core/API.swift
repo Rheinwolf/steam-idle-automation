@@ -250,6 +250,8 @@ final class API: @unchecked Sendable {
     func shops(_ ask: OtherAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> OtherPage {
         OtherPage(try await call("GET", "shops?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+    /// The programs that start with the games (PC v3.5.8+).
+    func companions() async throws -> CompanionPage { CompanionPage(try await call("GET", "companions")) }
     /// How many people are playing the own games (PC v3.5.2+). `opened`: the page has just been opened.
     func players(_ ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> PlayersPage {
         PlayersPage(try await call("GET", "players?" + ask.query(offset: offset, limit: limit, opened: opened)))

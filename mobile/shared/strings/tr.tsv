@@ -1748,6 +1748,38 @@ os_state_ok	%1$s oyun
 os_state_missing	bu bilgisayarda bulunamadı
 os_state_broken	şu an okunamıyor, geçen seferden %1$s oyun
 os_phone	Bilgisayarın dosyaları okur ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
+cp_title	Oyunların için programlar
+cp_hint	Kayıt, sesli sohbet, mod yöneticisi: bu programlar gerçekten oynadığında başlar, bitirdiğinde kapanır. Yalnızca süre kasan oyunlar sayılmaz. Yalnızca buradan başlatılanlar kapatılır.
+cp_no_watch	Bu sistemde Steam hangi oyunun çalıştığını söylemiyor, bu yüzden hiçbir şey kendiliğinden başlamaz. Programları yine de elle başlatabilirsin.
+cp_paused	Ayarlarda kapalı: hiçbir şey kendiliğinden başlamaz.
+cp_more	ve %1$s tane daha
+cp_games_but	%1$s dışındaki tüm oyunlar
+cp_games_none	Henüz oyun seçilmedi
+cp_after	%1$s sn sonra
+cp_state_running	çalışıyor
+cp_state_ready	hazır
+cp_state_off	kapalı
+cp_when_start	Oyunla birlikte
+cp_when_stop	Oyundan sonra
+cp_end_leave	Açık bırak
+cp_end_close	Kibarca kapat
+cp_end_force	Kapat, gerekirse zorla
+cp_what_started	başlatıldı
+cp_what_there	zaten çalışıyordu
+cp_what_closed	kapatıldı
+cp_what_forced	zorla kapatıldı
+cp_what_stays	kapanmak istemedi
+cp_what_missing	dosya veya klasör bulunamadı
+cp_what_denied	sistem izin vermiyor
+cp_what_admin	yönetici izni istiyor
+cp_what_args	seçeneklerde bir tırnak eksik
+cp_what_broken	başlamadı
+cp_games_all	Tüm oyunlar
+cp_past	Geçmiş
+cp_state_waiting	bekliyor
+cp_state_failed	başlamadı
+cp_empty	Henüz program yok. Bilgisayarda "Oyunların için programlar" bölümünden eklenir.
+cp_phone	Dosyalar ve klasörler bilgisayarında kalır. Bu telefon bir programı etkinleştirebilir ya da devre dışı bırakabilir, ama başlatamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -1748,6 +1748,38 @@ os_state_ok	%1$s giochi
 os_state_missing	non trovato su questo PC
 os_state_broken	al momento non leggibile, %1$s giochi dall'ultima volta
 os_phone	Il tuo PC legge i file e invia l'elenco. Questo telefono non salva nulla.
+cp_title	Programmi per i tuoi giochi
+cp_hint	Registrazione, chat vocale, gestore di mod: questi programmi partono quando giochi davvero e si chiudono quando hai finito. I giochi lasciati solo in idle non contano. Viene chiuso solo ciò che è stato avviato da qui.
+cp_no_watch	Su questo sistema Steam non dice quale gioco è in esecuzione, quindi nulla parte da solo. Puoi comunque avviare i programmi a mano.
+cp_paused	Disattivato nelle impostazioni: nulla parte da solo.
+cp_more	e altri %1$s
+cp_games_but	Tutti i giochi tranne %1$s
+cp_games_none	Nessun gioco scelto
+cp_after	%1$s s dopo
+cp_state_running	aperto
+cp_state_ready	pronto
+cp_state_off	disattivato
+cp_when_start	Insieme al gioco
+cp_when_stop	Dopo il gioco
+cp_end_leave	Lascialo aperto
+cp_end_close	Chiudilo con gentilezza
+cp_end_force	Chiudilo, anche a forza
+cp_what_started	avviato
+cp_what_there	era già aperto
+cp_what_closed	chiuso
+cp_what_forced	chiuso a forza
+cp_what_stays	non ha voluto chiudersi
+cp_what_missing	file o cartella non trovato
+cp_what_denied	il sistema non lo consente
+cp_what_admin	richiede diritti di amministratore
+cp_what_args	manca una virgoletta nelle opzioni
+cp_what_broken	non è partito
+cp_games_all	Tutti i giochi
+cp_past	Cronologia
+cp_state_waiting	in attesa
+cp_state_failed	non è partito
+cp_empty	Ancora nessun programma. Si aggiungono sul PC, in "Programmi per i tuoi giochi".
+cp_phone	File e cartelle restano sul tuo PC. Questo telefono può attivare o disattivare un programma, ma non avviarlo.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

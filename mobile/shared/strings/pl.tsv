@@ -1748,6 +1748,38 @@ os_state_ok	gry: %1$s
 os_state_missing	nie znaleziono na tym komputerze
 os_state_broken	teraz nie da się odczytać, gry z poprzedniego razu: %1$s
 os_phone	Twój PC czyta pliki i wysyła listę. Ten telefon nic z tego nie zapisuje.
+cp_title	Programy do twoich gier
+cp_hint	Nagrywanie, czat głosowy, menedżer modów: te programy uruchamiają się, gdy naprawdę grasz, i zamykają się, gdy skończysz. Gry tylko nabijające czas się nie liczą. Zamykane jest wyłącznie to, co uruchomiono stąd.
+cp_no_watch	W tym systemie Steam nie podaje, która gra działa, więc nic nie uruchamia się samo. Programy możesz nadal uruchamiać ręcznie.
+cp_paused	Wyłączone w ustawieniach: nic nie uruchamia się samo.
+cp_more	i jeszcze %1$s
+cp_games_but	Wszystkie gry oprócz %1$s
+cp_games_none	Nie wybrano gry
+cp_after	%1$s s później
+cp_state_running	działa
+cp_state_ready	gotowy
+cp_state_off	wyłączony
+cp_when_start	Razem z grą
+cp_when_stop	Po grze
+cp_end_leave	Zostaw otwarty
+cp_end_close	Zamknij grzecznie
+cp_end_force	Zamknij, w razie potrzeby siłą
+cp_what_started	uruchomiono
+cp_what_there	już działał
+cp_what_closed	zamknięto
+cp_what_forced	zamknięto siłą
+cp_what_stays	nie chciał się zamknąć
+cp_what_missing	nie znaleziono pliku lub folderu
+cp_what_denied	system na to nie pozwala
+cp_what_admin	wymaga uprawnień administratora
+cp_what_args	w opcjach brakuje cudzysłowu
+cp_what_broken	nie uruchomił się
+cp_games_all	Wszystkie gry
+cp_past	Historia
+cp_state_waiting	czeka
+cp_state_failed	nie uruchomił się
+cp_empty	Brak programów. Dodaje się je na komputerze, w „Programy do twoich gier”.
+cp_phone	Pliki i foldery zostają na komputerze. Ten telefon może włączyć lub wyłączyć program, ale nie może go uruchomić.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Novo – Programas que começam e terminam com seus jogos
+- **Seus ajudantes vão junto:** OBS, Discord, um gerenciador de mods ou seu próprio script abrem sozinhos quando você começa a jogar e fecham quando você termina. Depois do jogo há uma breve espera, para que um travamento não feche tudo.
+- **Um plano para cada programa:** para todos os jogos, todos menos alguns ou só certos; junto com o jogo ou depois dele (bom para um backup); com atraso, opções de inicialização, pasta própria e minimizado (Windows).
+- **Fecha com educação:** deixar aberto, pedir para fechar ou forçar se for preciso. Um programa que já estava aberto antes nunca é fechado.
+- **Só conta jogar de verdade:** jogos que estão apenas em idle não iniciam nada.
+- **No Android e no iPhone:** você vê quais programas estão abertos e o que aconteceu por último, também na demo, e pode ligar ou desligar cada um. Um celular não pode adicionar nem iniciar programas e nunca vê arquivos ou pastas.
+- Abre com o botão “Programas para seus jogos” na página “Estatísticas”; “Iniciar com este jogo” no menu de um jogo atribui um rapidamente. Um programa que pede direitos de administrador não é iniciado; o histórico informa isso.
+
 ## [3.5.6] – 2026-12-30
 
 ### Novo – Seus jogos de outras lojas, comparados com a Steam

@@ -324,6 +324,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Nunca se envían carpetas, los juegos ocultos quedan fuera y tú decides qué móviles la ven.
 - Se abre con el botón «Juegos de otras tiendas» de la página «Estadísticas». Solo se leen archivos que los lanzadores guardan en este PC: sin iniciar sesión, sin internet y sin cambiar nada allí. Un lanzador que no está instalado simplemente se omite.
 
+## 🤝 Programas que empiezan y terminan con tus juegos (3.5.8)
+
+- **Tus ayudantes te acompañan:** OBS, Discord, un gestor de mods o tu propio script se inician solos cuando empiezas a jugar y se cierran cuando terminas. Tras el juego hay una breve espera, para que un cuelgue no lo cierre todo.
+- **Un plan para cada programa:** para todos los juegos, todos menos algunos o solo ciertos; junto con el juego o después (ideal para una copia de seguridad); con retraso, opciones de inicio, su propia carpeta y minimizado (Windows).
+- **Cierra con educación:** dejarlo abierto, pedirle que se cierre o forzarlo si hace falta. Un programa que ya estaba abierto antes nunca se cierra.
+- **Solo cuenta jugar de verdad:** los juegos que solo están en idle no inician nada.
+- **En Android y iPhone:** ves qué programas están abiertos y qué pasó por último, también en la demo, y puedes activar o desactivar cada uno. Un móvil no puede añadir ni iniciar programas y nunca ve archivos ni carpetas.
+- Se abre con el botón «Programas para tus juegos» de la página «Estadísticas»; «Iniciar con este juego» en el menú de un juego asigna uno rápidamente. Un programa que pide permisos de administrador no se inicia; el historial lo indica.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.
