@@ -53,11 +53,10 @@ A busca na Loja roda uma vez por tipo de conteúdo (`stream_all_kinds` / `FreeSc
 
 Todos os textos do app de desktop ficam em `languages/<code>.json`, um arquivo por idioma, ordenados por tema. Um novo idioma não precisa de código:
 
-1. Adicione uma linha em `languages/catalog.json`: o código, o nome próprio, o nome em inglês e como os sistemas o chamam.
-2. `python packaging/languages.py new <code>` cria o arquivo com os textos em inglês.
-3. Traduza e deixe como está tudo entre `{chaves}`. `python packaging/languages.py open <code>` mostra o que ainda falta.
-4. `python packaging/languages.py write` e depois `check`. Isso também inclui o idioma nos Setups.
-5. Os apps de celular, a extensão do navegador e este wiki têm textos próprios e podem vir depois.
+1. `python packaging/languages.py new <code> <nome> <nome em inglês>` cria o arquivo com os textos em inglês. A primeira linha diz como o idioma se chama e como os sistemas o chamam; não existe outra lista (3.6.5).
+2. Traduza e deixe como está tudo entre `{chaves}`. `python packaging/languages.py open <code>` mostra o que ainda falta.
+3. `python packaging/languages.py write` e depois `check`. Isso também inclui o idioma nos Setups.
+4. Os apps de celular, a extensão do navegador e este wiki têm textos próprios e podem vir depois.
 
 ## Manter esta wiki atualizada
 

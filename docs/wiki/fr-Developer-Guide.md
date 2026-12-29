@@ -53,11 +53,10 @@ La recherche Store s'exécute une fois par type de contenu (`stream_all_kinds` /
 
 Tous les textes de l'app de bureau sont dans `languages/<code>.json`, un fichier par langue, triés par thème. Une nouvelle langue ne demande aucun code :
 
-1. Ajouter une ligne dans `languages/catalog.json` : son code, son propre nom, son nom anglais et comment les systèmes l'appellent.
-2. `python packaging/languages.py new <code>` crée le fichier avec les textes anglais.
-3. Traduire et laisser tel quel tout ce qui est entre `{accolades}`. `python packaging/languages.py open <code>` montre ce qui manque encore.
-4. `python packaging/languages.py write`, puis `check`. Cela ajoute aussi la langue aux Setups.
-5. Les apps mobiles, l'extension de navigateur et ce wiki ont leurs propres textes et peuvent suivre plus tard.
+1. `python packaging/languages.py new <code> <nom> <nom anglais>` crée le fichier avec les textes anglais. Sa première ligne dit comment la langue s'appelle et comment les systèmes l'appellent ; il n'y a pas d'autre liste (3.6.5).
+2. Traduire et laisser tel quel tout ce qui est entre `{accolades}`. `python packaging/languages.py open <code>` montre ce qui manque encore.
+3. `python packaging/languages.py write`, puis `check`. Cela ajoute aussi la langue aux Setups.
+4. Les apps mobiles, l'extension de navigateur et ce wiki ont leurs propres textes et peuvent suivre plus tard.
 
 ## Garder ce wiki à jour
 

@@ -15,11 +15,15 @@ import os
 import re
 import shutil
 import stat
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
 
-import languages
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "packaging"))
+
+import languages  # noqa: E402 - the language files, packaging/languages.py
 
 UI_BIN = "sia_setup"
 ARCHES = ("x86_64", "arm64")
@@ -442,7 +446,7 @@ def _unpack_single_dir(tar_gz: Path, dest: Path) -> Path:
 
 
 def language_list() -> str:
-    """v3.6.0: ``code|own name|English name|locales`` for each language of the catalog, for setup.sh."""
+    """v3.6.0: ``code|own name|English name|locales`` for each file in ``languages``, for setup.sh."""
     rows = [row for row in languages.catalog() if row["code"] in languages.setup_codes()]
     return "".join("|".join((row["code"], row["name"], row["english"], ",".join(sorted(
         {name.lower().replace("-", "_") for name in row["locales"] if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)

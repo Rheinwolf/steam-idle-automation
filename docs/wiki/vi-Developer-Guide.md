@@ -53,11 +53,10 @@ Việc tìm trong Cửa hàng chạy một lần cho mỗi loại nội dung (`s
 
 Mọi văn bản của ứng dụng trên máy tính nằm trong `languages/<code>.json`, mỗi ngôn ngữ một tệp, sắp xếp theo chủ đề. Ngôn ngữ mới không cần viết mã:
 
-1. Thêm một dòng vào `languages/catalog.json`: mã của nó, tên trong chính ngôn ngữ đó, tên tiếng Anh và cách các hệ thống gọi nó.
-2. `python packaging/languages.py new <code>` tạo tệp với các văn bản tiếng Anh.
-3. Dịch nó và giữ nguyên mọi thứ trong `{curly brackets}`. `python packaging/languages.py open <code>` cho biết còn thiếu gì.
-4. `python packaging/languages.py write` rồi `check`. Bước này cũng thêm ngôn ngữ vào các bộ Setup.
-5. Các ứng dụng điện thoại, tiện ích trình duyệt và wiki này có văn bản riêng và có thể theo sau.
+1. `python packaging/languages.py new <code> <tên> <tên tiếng Anh>` tạo tệp với văn bản tiếng Anh. Dòng đầu tiên cho biết tên ngôn ngữ và cách các hệ thống gọi nó; không có danh sách nào khác (3.6.5).
+2. Dịch nó và giữ nguyên mọi thứ trong `{curly brackets}`. `python packaging/languages.py open <code>` cho biết còn thiếu gì.
+3. `python packaging/languages.py write` rồi `check`. Bước này cũng thêm ngôn ngữ vào các bộ Setup.
+4. Các ứng dụng điện thoại, tiện ích trình duyệt và wiki này có văn bản riêng và có thể theo sau.
 
 ## Giữ wiki này luôn mới
 

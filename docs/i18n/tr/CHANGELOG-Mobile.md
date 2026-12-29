@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.5] – 2026-12-30
+
+### Yeni – Yazı tipleri ve diller PC'ye uyar
+- **PC'dekiyle aynı seçim:** telefondaki ayarlar, PC'nin klasörlerinde duran dilleri ve yazı tiplerini gösterir. Uygulamanın kendisi değişmedi (Android ve iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Kendine özgü değişiklik yok. Bu sürüm yalnızca masaüstü uygulamasını değiştirir.

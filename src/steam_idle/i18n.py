@@ -1,4 +1,4 @@
-"""User interface texts. They live in ``languages/<code>.json`` (v3.6.0, see :mod:`language_files`), here is only what reads them."""
+"""User interface texts. They live in ``languages/<code>.json`` (see :mod:`language_files`), here is only what reads them."""
 
 from __future__ import annotations
 
@@ -9,22 +9,20 @@ from .language_files import Area as area  # noqa: F401 - for tests and scripts
 
 TEXTS = language_files.Texts()
 
-# Shown in Settings in this order, each in its own language. Not every one has to be installed, see language_files.available().
-LANGUAGE_NAMES = {code: language.name for code, language in language_files.catalog().items()}
+# Shown in Settings in this order, each in its own language: what is in the folders and what can be fetched, see language_files.available().
+LANGUAGE_NAMES = language_files.Names()
 
 # Settings entry for "follow the system language" (config value "").
 AUTO_LANGUAGE_LABEL = "Auto / System"
 
-# Windows reports names such as "French_France" or "Chinese (Simplified)_China"; POSIX reports "fr_FR". The catalog has both.
-# The longest one first: "zh_tw" before "zh".
-_LOCALE_PREFIXES = sorted(((prefix.lower().replace("-", "_"), code) for code, language in language_files.catalog().items()
-                           for prefix in language.locales), key=lambda row: -len(row[0]))
-
 
 def language_from_locale(name: str) -> str:
-    """Maps a locale name ("fr_FR", "French_France", "zh-Hant-TW" …) to a UI language; "" if none fits."""
+    """Maps a locale name ("fr_FR", "French_France", "zh-Hant-TW" …) to a UI language; "" if none fits.
+
+    Windows reports names such as "French_France" or "Chinese (Simplified)_China", others "fr_FR". The language files have both.
+    """
     code = (name or "").strip().lower().replace("-", "_")
-    return next((lang for prefix, lang in _LOCALE_PREFIXES
+    return next((lang for prefix, lang in language_files.prefixes()
                  if code.startswith(prefix) and (len(code) == len(prefix) or not code[len(prefix)].isalpha())), "")
 
 
@@ -56,7 +54,7 @@ def detect_language() -> str:
 
 
 def wanted_language(setting: str = "") -> str:
-    """The language that is meant by the setting, installed or not."""
+    """The language that is meant by the setting, installed or not. One that nobody knows any more counts as not set."""
     return setting if setting in LANGUAGE_NAMES else detect_language()
 
 
@@ -91,26 +89,34 @@ def steam_language(lang: str) -> str:
 
 
 class Translator:
-    """``t("key")`` in the wanted language; in English as long as that one is not installed (``wanted`` keeps it)."""
+    """``t("key")`` in the wanted language. As long as that one is not here (``wanted`` keeps it) in English, without English in any other."""
 
     def __init__(self, language: str = "") -> None:
         self.wanted = wanted_language(language)
         self._mine: dict[str, str] = {}
-        try:
-            self._mine = TEXTS[self.wanted]
-            self.language = self.wanted
-        except KeyError:
-            self.language = language_files.RESERVE
+        self.language = language_files.RESERVE
+        for code in (self.wanted, language_files.RESERVE, *language_files.installed()):
+            if mine := TEXTS.get(code):
+                self._mine, self.language = mine, code
+                break
 
     def __call__(self, key: str, **values) -> str:
-        try:
-            text = TEXTS[self.language].get(key)
-        except KeyError:                # the file was removed; who speaks this language keeps it until the restart
-            text = self._mine.get(key)
-        if text and self.language != language_files.RESERVE and values:
-            try:
-                return text.format(**values)
-            except (KeyError, IndexError, ValueError):      # a file from another version: other placeholders
-                text = None
-        text = text or TEXTS[language_files.RESERVE][key]
-        return text.format(**values) if values else text
+        # when the file was removed, who speaks this language keeps it until the restart
+        for texts in (TEXTS.get(self.language) or self._mine, TEXTS[language_files.RESERVE]):
+            if text := texts.get(key):
+                try:
+                    return text.format(**values) if values else text
+                except (KeyError, IndexError, ValueError, AttributeError, TypeError):      # a file from another version: other placeholders
+                    continue
+        return self._elsewhere(key, values)
+
+    @staticmethod
+    def _elsewhere(key: str, values: dict) -> str:
+        """Neither this language nor English has it: any other one, and at the very end the name of the text."""
+        for code in language_files.installed():
+            if text := (TEXTS.get(code) or {}).get(key):
+                try:
+                    return text.format(**values) if values else text
+                except (KeyError, IndexError, ValueError, AttributeError, TypeError):
+                    continue
+        return key

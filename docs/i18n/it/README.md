@@ -560,6 +560,7 @@ steam-idle serve playtime
 | 3.6.2 | Le lingue restano, le mod scollegate non sono perse, i programmi partono sempre | ✅ |
 | 3.6.3 | Cinque nuove lingue: indonesiano, vietnamita, thailandese, bengalese e urdu | ✅ |
 | 3.6.4 | Estensione del browser: valori di mercato sulle pagine di Steam | ✅ |
+| 3.6.5 | Lingue e caratteri dipendono solo dalle loro cartelle | ✅ |
 
 ## Comunità
 

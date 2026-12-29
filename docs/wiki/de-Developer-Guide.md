@@ -53,11 +53,10 @@ Die Store-Suche läuft einmal pro Inhaltsart (`stream_all_kinds` / `FreeScanOpti
 
 Alle Texte der Desktop-App liegen in `languages/<code>.json`, eine Datei je Sprache, nach Themen sortiert. Eine neue Sprache braucht keinen Code:
 
-1. Eine Zeile in `languages/catalog.json`: Kürzel, eigener Name, englischer Name und wie die Systeme sie nennen.
-2. `python packaging/languages.py new <code>` legt die Datei mit den englischen Texten an.
-3. Übersetzen und alles in `{geschweiften Klammern}` lassen, wie es ist. `python packaging/languages.py open <code>` zeigt, was noch fehlt.
-4. `python packaging/languages.py write` und danach `check`. Das trägt die Sprache auch in die Setups ein.
-5. Die Handy-Apps, die Browser-Erweiterung und dieses Wiki haben eigene Texte und können später folgen.
+1. `python packaging/languages.py new <code> <Name> <englischer Name>` legt die Datei mit den englischen Texten an. Ihre erste Zeile sagt, wie die Sprache heißt und wie die Systeme sie nennen; eine andere Liste gibt es nicht (3.6.5).
+2. Übersetzen und alles in `{geschweiften Klammern}` lassen, wie es ist. `python packaging/languages.py open <code>` zeigt, was noch fehlt.
+3. `python packaging/languages.py write` und danach `check`. Das trägt die Sprache auch in die Setups ein.
+4. Die Handy-Apps, die Browser-Erweiterung und dieses Wiki haben eigene Texte und können später folgen.
 
 ## Dieses Wiki aktuell halten
 

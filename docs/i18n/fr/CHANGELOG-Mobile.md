@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.5] – 2026-12-30
+
+### Nouveau – Polices et langues suivent le PC
+- **Le même choix que sur le PC :** les réglages du téléphone montrent les langues et les polices qui sont dans les dossiers du PC. L'application elle-même ne change pas (Android et iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Aucun changement propre. Cette version ne modifie que l'application de bureau.

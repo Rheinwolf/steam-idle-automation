@@ -1,5 +1,5 @@
 {
-  "about": {"code": "de", "name": "Deutsch", "english": "German"},
+  "about": {"name": "Deutsch", "english": "German", "locales": ["de", "german"], "steam": "german", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Konto hinzufügen: in Steam „Account wechseln“ wählen (nicht „Abmelden“), einmal anmelden und „Angemeldet bleiben“ ankreuzen.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} konnte nicht geholt werden, GitHub ist nicht erreichbar. Das Programm versucht es von selbst noch einmal.",
       "lang_fetch": "Holen",
       "lang_fetching": "{name} wird geholt …",
-      "lang_hint": "Jede Sprache ist eine eigene Datei. Was fehlt, wird von GitHub geholt (rund ein halbes Megabyte), auch ohne Administrator. Englisch bleibt immer als Reserve da.",
+      "lang_folder": "Ordner öffnen",
+      "lang_hint": "Jede Sprache ist eine Datei. Leg eine weitere in den Ordner, und sie ist nach dem nächsten Start da; Kaputtes wird übersprungen. Was fehlt, wird von GitHub geholt (rund ein halbes Megabyte), auch ohne Administrator. Englisch bleibt immer als Reserve da.",
       "lang_keep_folder": "{name} liegt im Programmordner, und der ist schreibgeschützt. Das Setup kann die Sprache entfernen.",
       "lang_keep_in_use": "{name} wird benutzt oder gehört fest zum Programm und bleibt.",
+      "lang_keep_own": "{name} ist eine Datei von dir. Das Programm löscht sie nicht, das geht im Ordner.",
       "lang_manage": "Sprachen verwalten …",
       "lang_on_pc": "Auf diesem PC ({n} von {all}): {names}",
       "lang_pick_first": "Wähle zuerst eine oder mehrere Sprachen in der Liste aus.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "nachgeladen",
       "lang_state_inside": "Teil des Programms",
       "lang_state_none": "nicht installiert",
+      "lang_state_own": "eigene Datei",
       "lang_state_program": "installiert",
       "lang_state_reserve": "immer dabei",
       "lang_system": "Deine Systemsprache {name} ist nicht installiert, deshalb spricht das Programm Englisch. „Sprachen verwalten“ holt sie.",

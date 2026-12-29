@@ -53,11 +53,10 @@ De Store-zoekopdracht draait één keer per inhoudssoort (`stream_all_kinds` / `
 
 Alle teksten van de desktop-app staan in `languages/<code>.json`, één bestand per taal, op onderwerp gesorteerd. Een nieuwe taal heeft geen code nodig:
 
-1. Voeg een regel toe aan `languages/catalog.json`: de code, de eigen naam, de Engelse naam en hoe de systemen haar noemen.
-2. `python packaging/languages.py new <code>` maakt het bestand met de Engelse teksten.
-3. Vertaal en laat alles tussen `{accolades}` zoals het is. `python packaging/languages.py open <code>` toont wat nog ontbreekt.
-4. `python packaging/languages.py write` en daarna `check`. Zo komt de taal ook in de Setups.
-5. De telefoon-apps, de browserextensie en deze wiki hebben eigen teksten en kunnen later volgen.
+1. `python packaging/languages.py new <code> <naam> <Engelse naam>` maakt het bestand met de Engelse teksten. De eerste regel zegt hoe de taal heet en hoe de systemen haar noemen; een andere lijst is er niet (3.6.5).
+2. Vertaal en laat alles tussen `{accolades}` zoals het is. `python packaging/languages.py open <code>` toont wat nog ontbreekt.
+3. `python packaging/languages.py write` en daarna `check`. Zo komt de taal ook in de Setups.
+4. De telefoon-apps, de browserextensie en deze wiki hebben eigen teksten en kunnen later volgen.
 
 ## Deze wiki actueel houden
 

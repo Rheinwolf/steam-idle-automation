@@ -79,6 +79,38 @@ class LanguagesWindowTest(BuiltProgram):
         self.assertIn("English is in use", box.status.text())
         self.assertEqual(lf.installed(), ["en"])
 
+    def test_a_file_of_one_s_own(self):
+        """v3.6.5: put into the folder while the program runs, it is on the page the next time, and nobody but its owner removes it."""
+        path = self.data / "tlh.json"
+        path.write_text('{"about": {"name": "tlhIngan Hol", "english": "Klingon"}, "texts": {"a": {"lang_title": "Hol"}}}', "utf-8")
+        (self.data / "xx.json").write_text("{", "utf-8")
+        box = self.page()
+        self.assertEqual(self.states(box)["tlh"], "your own file")
+        self.assertNotIn("xx", self.states(box))
+        box.table.select(lambda code: code == "tlh")
+        box.remove()
+        self.assertIn("tlhIngan Hol", box.status.text())
+        self.assertTrue(path.exists())
+        with mock.patch.object(self.pl, "open_path") as opened:
+            box.open_folder()
+        opened.assert_called_once_with(self.data)
+        path.unlink()
+        lf.rescan()
+        self.assertEqual((box.english("tlh"), box.english("de")), ("tlh", "German"))
+        self.assertEqual(self.told, [])
+
+    def test_the_window_speaks_a_language_nobody_knows(self):
+        from steam_idle.qt_ui import guide_dialog, window as qw
+        self.put(self.data, "tlh.json", {"lang_title": "Hol"}, name="tlhIngan Hol")
+        win = qw.MainWindow(Settings(language="tlh"), Translator("tlh"))
+        self.addCleanup(win.close)
+        self.addCleanup(setattr, win, "_leaving", True)      # first: closing asks no question
+        for page in win.findChildren(object):
+            if hasattr(page, "sync") and page is not win:
+                page.sync()
+        self.assertEqual((win.t.language, win.t("lang_title"), win.t("lang_fetch")), ("tlh", "Hol", TEXTS["en"]["lang_fetch"]))
+        self.assertTrue(guide_dialog)
+
     def test_nothing_picked(self):
         box = self.page()
         for press in (lambda: box.fetch(box.table.selected()), box.remove):

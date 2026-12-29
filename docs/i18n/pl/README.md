@@ -560,6 +560,7 @@ steam-idle serve playtime
 | 3.6.2 | Języki zostają, mody z odłączonego dysku nie giną, programy uruchamiają się pewnie | ✅ |
 | 3.6.3 | Pięć nowych języków: indonezyjski, wietnamski, tajski, bengalski i urdu | ✅ |
 | 3.6.4 | Rozszerzenie przeglądarki: wartości rynkowe na stronach Steam | ✅ |
+| 3.6.5 | Języki i czcionki zależą już tylko od swoich folderów | ✅ |
 
 ## Społeczność
 

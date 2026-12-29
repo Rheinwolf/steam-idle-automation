@@ -1,5 +1,5 @@
 {
-  "about": {"code": "es", "name": "Español", "english": "Spanish"},
+  "about": {"name": "Español", "english": "Spanish", "locales": ["es", "spanish"], "steam": "spanish", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Añadir una cuenta: en Steam elige «Cambiar de cuenta» (no «Cerrar sesión»), inicia sesión una vez y marca «Recordarme».",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "No se pudo descargar {name}, GitHub no responde. El programa lo intentará de nuevo por sí solo.",
       "lang_fetch": "Descargar",
       "lang_fetching": "Descargando {name} …",
-      "lang_hint": "Cada idioma es un archivo propio. Lo que falta se descarga de GitHub (medio megabyte más o menos), también sin administrador. El inglés siempre queda como reserva.",
+      "lang_folder": "Abrir carpeta",
+      "lang_hint": "Cada idioma es un archivo. Pon otro en la carpeta y estará ahí en el próximo inicio; lo dañado se omite. Lo que falta se descarga de GitHub (medio megabyte más o menos), también sin administrador. El inglés siempre queda como reserva.",
       "lang_keep_folder": "{name} está en la carpeta del programa, protegida contra escritura. El instalador puede quitarlo.",
       "lang_keep_in_use": "{name} está en uso o forma parte del programa y se queda.",
+      "lang_keep_own": "{name} es un archivo tuyo. El programa no lo borra, puedes hacerlo en la carpeta.",
       "lang_manage": "Gestionar idiomas …",
       "lang_on_pc": "En este PC ({n} de {all}): {names}",
       "lang_pick_first": "Elige primero uno o varios idiomas de la lista.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "descargado después",
       "lang_state_inside": "parte del programa",
       "lang_state_none": "no instalado",
+      "lang_state_own": "archivo tuyo",
       "lang_state_program": "instalado",
       "lang_state_reserve": "siempre está",
       "lang_system": "El idioma de tu sistema, {name}, no está instalado, por eso el programa habla inglés. «Gestionar idiomas» lo descarga.",

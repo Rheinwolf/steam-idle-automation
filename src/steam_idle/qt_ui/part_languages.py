@@ -1,4 +1,4 @@
-"""The languages on this PC (v3.6.0): a line in the settings, and a page to fetch and remove them."""
+"""The languages on this PC (v3.6.0): a line in the settings, and a page to fetch and remove them and to get to one's own (v3.6.5)."""
 from __future__ import annotations
 
 import contextlib
@@ -9,7 +9,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import language_files as lf, language_store as store
 from ..i18n import LANGUAGE_NAMES, Translator, detect_language
-from .common import plain, tell
+from .common import open_path, plain, tell
 from .part_base import Part
 from .tables import Column
 from .tool_dialogs import GREEN, GREY, AMBER, ToolDialog, show
@@ -45,15 +45,22 @@ class LanguagesDialog(ToolDialog):
         self.desk = win.live.engine.languages
         self.table = self.list((
             Column(t("lang_col_language"), lambda c: LANGUAGE_NAMES[c]),
-            Column(t("lang_col_english"), lambda c: lf.catalog()[c].english, 190),
+            Column(t("lang_col_english"), self.english, 190),
             Column(t("lang_col_state"), self.state_text, 210, color=self.state_color),
-            Column(t("lang_col_size"), lambda c: f"{store.size(c) / 1024:.0f} KB" if store.size(c) else "", 90, key=store.size, right=True)),
+            Column(t("lang_col_size"), lambda c: f"{max(1, round(store.size(c) / 1024))} KB" if store.size(c) else "", 90, key=store.size, right=True)),
             lambda c: c, multi=True)
         self.table.activated.connect(lambda c: self.fetch([c]))
         self.button("lang_fetch", lambda: self.fetch(self.table.selected()), primary=True)
         self.button("lang_remove", self.remove)
+        self.button("lang_folder", self.open_folder)
         win.live.languages.connect(self.arrived)
+        lf.rescan()             # somebody may have put a file there since the start
         self.refresh()
+
+    @staticmethod
+    def english(code: str) -> str:
+        known = lf.catalog().get(code)          # its file can go while the page is open
+        return known.english if known else code
 
     def state_text(self, code: str) -> str:
         return self.t("lang_state_busy" if code in self.desk.busy else "lang_state_" + store.place(code))
@@ -64,6 +71,15 @@ class LanguagesDialog(ToolDialog):
     def refresh(self) -> None:
         if not self.closed:
             self.table.set_rows(list(LANGUAGE_NAMES))
+
+    def open_folder(self) -> None:
+        """Where a file of one's own goes: the one that no update touches."""
+        folder = lf.data_dir()
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            open_path(folder)
+        except OSError as exc:
+            self.status.setText(str(exc))
 
     def fetch(self, codes: list[str]) -> None:
         if not codes:

@@ -1,12 +1,14 @@
 """The fonts of the program (v3.6.1): where they are, which there are, and how another one gets here. No window in here.
 
-Three places:
+What is in the folders is what there is (v3.6.5): a font more is one more to choose, one less is gone, a broken one is skipped. Three places:
 
-* ``fonts`` next to the program: about 60 families that come with it, and a few small ones for scripts a system may lack;
+* ``fonts`` next to the program or inside it: about 60 families that come with it, a few small ones for scripts a system may lack, and
+  whatever somebody puts there, in a folder of its own or just so;
 * ``own_fonts`` in the data folder: what somebody loaded or put there (not "fonts", because the data can lie next to the program);
 * any other folders of the person (``font_folders``). They are only read, nothing in them is ever changed.
 
-``catalogue.json`` lists the free fonts of Google Fonts that can be loaded. The program asks nobody anything until a person presses
+``catalogue.json`` only lists the free fonts of Google Fonts that can be loaded, and knows a little more about those that are here. Without
+it nothing can be loaded, and all else works as before. The program asks nobody anything until a person presses
 "Load"; then the font file comes from Google's server and must have exactly the checksum the catalogue says.
 """
 from __future__ import annotations
@@ -23,6 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Collection, Iterable, Mapping, Optional
 
@@ -47,7 +50,7 @@ TEXT, TITLE, LIST, FIXED = ROLES = ("qt_font", "qt_font_title", "qt_font_list", 
 STANDARD = {"OFL": "OFL-1.1.txt", "Apache": "Apache-2.0.txt", "UFL": "UFL-1.0.txt"}
 LICENCE_NAMES = {"OFL": "SIL Open Font License 1.1", "Apache": "Apache License 2.0", "UFL": "Ubuntu Font Licence 1.0"}
 
-# Come with the program: something for every taste, small enough for the download.
+# What packaging/gen_fonts.py puts into "fonts": something for every taste, small enough for the download. The program looks into the folder.
 SHIPPED_FONTS = (
     "Inter", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Nunito", "Raleway", "Work Sans", "Source Sans 3", "Fira Sans",
     "IBM Plex Sans", "DM Sans", "Outfit", "Figtree", "Lexend", "Atkinson Hyperlegible Next", "Urbanist", "Manrope", "Quicksand",
@@ -141,11 +144,21 @@ def options_from(source: Any) -> dict[str, Any]:
 
 # -- places ----------------------------------------------------------------------------------------
 def shipped() -> Path:
-    """The ``fonts`` folder that came with the program: next to it, inside it, or in the source tree."""
-    places = [Path(__file__).resolve().parents[2]]
+    """The ``fonts`` folder that came with the program, with catalogue, licences and pictures: the one that has them, else the first there is."""
+    places = _places()
+    return next((p for p in places if (p / CATALOGUE).is_file()), next((p for p in places if p.is_dir()), places[-1]))
+
+
+def _places() -> list[Path]:
+    """Next to the program, inside it, or in the source tree."""
     if getattr(sys, "frozen", False):
-        places = [Path(sys.executable).resolve().parent, Path(getattr(sys, "_MEIPASS", ""))]
-    return next((p / FOLDER for p in places if (p / FOLDER / CATALOGUE).is_file()), places[-1] / FOLDER)
+        return [Path(sys.executable).resolve().parent / FOLDER, Path(getattr(sys, "_MEIPASS", "")) / FOLDER]
+    return [Path(__file__).resolve().parents[2] / FOLDER]
+
+
+def roots() -> list[Path]:
+    """All folders the program looks through by itself. Next to a one-file program somebody can put a folder of their own."""
+    return [p for p in dict.fromkeys((shipped(), *_places(), loaded_dir())) if p.is_dir()]
 
 
 def loaded_dir() -> Path:
@@ -159,15 +172,17 @@ def folder_name(family: str) -> str:
 
 
 def files_in(folder: Path) -> tuple[Path, ...]:
+    """The fonts of one folder, broken ones left out."""
     try:
-        return tuple(sorted((p for p in folder.iterdir() if p.suffix.lower() in ff.ENDINGS), key=lambda p: ("-Regular" not in p.name, p.name)))
+        return tuple(sorted((p for p in folder.iterdir() if p.suffix.lower() in ff.ENDINGS and ff.whole(p)),
+                            key=lambda p: ("-Regular" not in p.name, p.name)))
     except OSError:
         return ()
 
 
 def files_of(family: str, known: Iterable[str] = ()) -> tuple[Path, ...]:
     """The files of a chosen family without reading a catalogue: this runs before the first window is there."""
-    for root in (shipped(), loaded_dir()):
+    for root in roots():
         found = files_in(root / folder_name(family))
         if found:
             return found
@@ -178,27 +193,61 @@ def files_of(family: str, known: Iterable[str] = ()) -> tuple[Path, ...]:
                 out.append(path)
         except (OSError, ff.NotAFont):
             continue
-    return tuple(out)
+    return tuple(out) or _by_name().get(family, ())
+
+
+def name_of(path: Path, family: str) -> str:
+    """How a family in ``fonts`` is called. "Inter" calls itself "Inter 18pt", there the folder knows better."""
+    folder = path.parent.name
+    size = re.fullmatch(r"(.+) \d+pt", family)
+    return size[1] if size and folder_name(size[1]) == folder else family
+
+
+@lru_cache(maxsize=1)
+def _by_name() -> dict[str, tuple[Path, ...]]:
+    """``{family: files}`` of the folders of the program, read once. Only the names, so it is there at once."""
+    found: dict[str, list[Path]] = {}
+    for root in roots():
+        for entry in _walk(root, lambda: False, ()):
+            path = Path(entry.path)
+            try:
+                if ff.whole(path):
+                    found.setdefault(clean_family(name_of(path, ff.read_font(path).family)), []).append(path)
+            except (OSError, ff.NotAFont):
+                continue
+    return {name: tuple(sorted(paths, key=lambda p: ("-Regular" not in p.name, p.name))[:4]) for name, paths in found.items() if name}
+
+
+def families() -> list[str]:
+    """The names to choose from: everything in ``fonts`` and ``own_fonts`` but the small ones that only fill gaps."""
+    return sorted((name for name in _by_name() if name not in GAP_FONTS), key=str.casefold)
+
+
+def changed() -> None:
+    """A font was loaded or deleted."""
+    _by_name.cache_clear()
 
 
 # -- the lists -------------------------------------------------------------------------------------
 def catalogue(folder: Optional[Path] = None) -> list[Font]:
-    """Everything the catalogue knows. What came with the program or was loaded already says so."""
+    """Everything the catalogue knows. What is here says so, and the folders decide about that, not the catalogue."""
     root = folder or shipped()
     try:
         rows = json.loads((root / CATALOGUE).read_text(encoding="utf-8"))["families"]
     except (OSError, ValueError, KeyError, TypeError):
         return []
     mine, out = loaded_dir(), []
-    have = {p.name for p in mine.iterdir() if p.is_dir()} if mine.is_dir() else set()
+    have: dict[str, tuple[str, tuple[Path, ...]]] = {}
+    for place in (mine, *([folder] if folder else reversed([p for p in roots() if p != mine]))):
+        with contextlib.suppress(OSError):
+            have.update((p.name, (LOADED if place == mine else BUNDLED, files)) for p in place.iterdir() if p.is_dir() and (files := files_in(p)))
     for number, r in enumerate(rows):
         web = tuple((str(n), str(p), int(s), str(h)) for n, p, s, h in r["files"])
         font = Font(r["family"], WEB, r["kind"], tuple(r["scripts"]), (), sum(f[2] for f in web), r["licence"], r["copyright"], web, number)
         name = folder_name(font.family)
-        if r.get("here"):
-            font = replace(font, source=BUNDLED, files=files_in(root / name))
-        elif name in have and files_in(mine / name):
-            font = replace(font, source=LOADED, files=files_in(mine / name))
+        if name in have:
+            source, files = have[name]
+            font = replace(font, source=source, files=files)
         out.append(font)
     return out
 
@@ -238,7 +287,7 @@ def scan(folders: Iterable[str | Path], cache: Path, known: Optional[Mapping[str
     before = old.get("files") if old.get("v") == VERSION and isinstance(old.get("files"), dict) else {}
     now: dict[str, list] = {}
     groups: dict[str, list[tuple[Path, ff.FontInfo, int]]] = {}
-    broken = 0
+    broken, program = 0, roots()
     for folder in folders:
         for e in _walk(Path(folder), stop, skip):
             if len(now) >= MOST_FILES:
@@ -262,7 +311,9 @@ def scan(folders: Iterable[str | Path], cache: Path, known: Optional[Mapping[str
             if info is None:
                 broken += 1
             else:
-                groups.setdefault(info.family, []).append((Path(e.path), info, st.st_size))
+                path = Path(e.path)
+                name = name_of(path, info.family) if any(root in path.parents for root in program) else info.family
+                groups.setdefault(name, []).append((path, info, st.st_size))
             if len(now) % 100 == 0:
                 progress(len(now))
     if not stop() and now != before:
@@ -297,6 +348,21 @@ def merge(known: Iterable[Font], own: Iterable[Font], installed: Mapping[str, It
         if have is None or order[f.source] < order[have.source]:
             best[f.family.casefold()] = f
     return sorted(best.values(), key=lambda f: f.family.casefold())
+
+
+def present(folders: Iterable[str | Path] = (), cache: Optional[Path] = None, *, stop: Callable[[], bool] = lambda: False) -> list[Font]:
+    """Every family whose files are here: in the folders of the program and in ``folders``. Nothing of the system, nothing to be loaded."""
+    from . import config as cfg
+
+    known = [f for f in catalogue() if f.here]
+    own, _broken = scan([*roots(), *folders], cache or Path(cfg.CACHE_DIR) / INDEX_FILE, {f.family.casefold(): f.kind for f in known},
+                        skip=listed(known), stop=stop)
+    return merge(known, own)
+
+
+def listed(known: Iterable[Font]) -> set[str]:
+    """Folders ``scan`` need not read again: the catalogue has told about them."""
+    return {str(f.files[0].parent) for f in known if f.files}
 
 
 def fits(font: Font, words: Iterable[str], kind: str = "", source: str = "", script: str = "") -> bool:
@@ -393,6 +459,7 @@ def load(font: Font, opener: Callable[..., Any] = urllib.request.urlopen, *, sto
                 raise
     except OSError as exc:
         raise Failed("fonts_no_write") from exc
+    changed()
     return replace(font, source=LOADED, files=files_in(folder), size=sum(len(d) for _n, d in got))
 
 
@@ -405,4 +472,5 @@ def remove(font: Font) -> Font:
         folder.rmdir()
     except OSError:
         pass                    # somebody put something else there
+    changed()
     return replace(font, source=WEB, files=(), size=sum(f[2] for f in font.web))

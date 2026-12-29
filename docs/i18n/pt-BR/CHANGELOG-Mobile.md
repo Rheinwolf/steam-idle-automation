@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.5] – 2026-12-30
+
+### Novo – Fontes e idiomas seguem o PC
+- **A mesma escolha do PC:** as configurações no celular mostram os idiomas e as fontes que estão nas pastas do PC. O aplicativo em si não muda (Android e iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Sem mudanças próprias. Esta versão muda apenas o app de desktop.

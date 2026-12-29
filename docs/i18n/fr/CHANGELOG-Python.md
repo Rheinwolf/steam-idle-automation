@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.5] – 2026-12-30
+
+### Nouveau – Les langues et les polices ne dépendent plus que de leurs dossiers
+- **Dépose le fichier et c'est prêt :** mets un fichier de langue dans `languages` ou une police dans `fonts`, et tu peux la choisir au prochain démarrage. Supprime-le et elle disparaît. Rien d'autre à modifier.
+- **Un fichier manquant n'est pas un drame :** ce qui est abîmé ou absent est ignoré sans un mot, seul le journal le note. Si la langue choisie manque, le programme parle anglais, sinon une langue qu'il trouve ; si la police manque, il prend la police standard. Il démarre même quand les deux dossiers sont vides.
+- **Chaque fichier parle pour lui-même :** un fichier de langue indique son nom, son sens d'écriture et sa façon d'écrire les nombres. La liste centrale a disparu, un fichier ne peut donc plus faire tomber les autres.
+- **Tes propres fichiers restent :** le Setup, les mises à jour et les téléchargements n'y touchent pas. Si tu as modifié un fichier de langue du programme, ta version est gardée dans le dossier de données avant qu'une mise à jour ne la remplace.
+- **Droit au dossier :** « Gérer les langues » a le nouveau bouton « Ouvrir le dossier ». Les langues sont maintenant par ordre alphabétique, l'anglais en premier.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Ajouté – Extension de navigateur : valeurs du marché sur les pages de Steam

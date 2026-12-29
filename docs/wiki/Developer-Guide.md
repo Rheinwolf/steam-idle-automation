@@ -53,11 +53,10 @@ The Store search runs once per content kind (`stream_all_kinds` / `FreeScanOptio
 
 All texts of the desktop app are in `languages/<code>.json`, one file per language, sorted by topic. A new language needs no code:
 
-1. Add a line to `languages/catalog.json`: its code, its own name, its English name and what the systems call it.
-2. `python packaging/languages.py new <code>` makes the file with the English texts.
-3. Translate it and leave everything in `{curly brackets}` as it is. `python packaging/languages.py open <code>` shows what is still missing.
-4. `python packaging/languages.py write` and then `check`. This also adds the language to the Setups.
-5. The phone apps, the browser extension and this wiki have texts of their own and can follow later.
+1. `python packaging/languages.py new <code> <name> <English name>` makes the file with the English texts. Its first line says what the language is called and what the systems call it; there is no other list (3.6.5).
+2. Translate it and leave everything in `{curly brackets}` as it is. `python packaging/languages.py open <code>` shows what is still missing.
+3. `python packaging/languages.py write` and then `check`. This also adds the language to the Setups.
+4. The phone apps, the browser extension and this wiki have texts of their own and can follow later.
 
 ## Keeping this wiki current
 

@@ -53,11 +53,10 @@ Pencarian toko berjalan sekali per jenis konten (`stream_all_kinds` / `FreeScanO
 
 Semua teks aplikasi desktop ada di `languages/<code>.json`, satu file per bahasa, diurutkan menurut topik. Bahasa baru tidak butuh kode:
 
-1. Tambahkan satu baris di `languages/catalog.json`: kodenya, namanya sendiri, nama Inggrisnya, dan bagaimana sistem menyebutnya.
-2. `python packaging/languages.py new <code>` membuat file dengan teks bahasa Inggrisnya.
-3. Terjemahkan dan biarkan semua yang ada di dalam `{curly brackets}` apa adanya. `python packaging/languages.py open <code>` menunjukkan apa yang masih kurang.
-4. `python packaging/languages.py write` lalu `check`. Ini juga menambahkan bahasanya ke Setup.
-5. Aplikasi HP, ekstensi browser, dan wiki ini punya teks sendiri dan boleh menyusul.
+1. `python packaging/languages.py new <code> <nama> <nama Inggris>` membuat file dengan teks bahasa Inggris. Baris pertamanya menyebut nama bahasa itu dan sebutannya di berbagai sistem; tidak ada daftar lain (3.6.5).
+2. Terjemahkan dan biarkan semua yang ada di dalam `{curly brackets}` apa adanya. `python packaging/languages.py open <code>` menunjukkan apa yang masih kurang.
+3. `python packaging/languages.py write` lalu `check`. Ini juga menambahkan bahasanya ke Setup.
+4. Aplikasi HP, ekstensi browser, dan wiki ini punya teks sendiri dan boleh menyusul.
 
 ## Menjaga wiki ini tetap terbaru
 

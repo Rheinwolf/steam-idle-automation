@@ -1,5 +1,5 @@
 {
-  "about": {"code": "zh-TW", "name": "繁體中文", "english": "Chinese (Traditional)"},
+  "about": {"name": "繁體中文", "english": "Chinese (Traditional)", "locales": ["zh_tw", "zh-tw", "zh_hk", "zh-hk", "zh_mo", "zh-hant", "chinese (traditional)", "chinese_taiwan", "chinese_hong kong", "chinese (simplified)_hong kong"], "steam": "tchinese"},
   "texts": {
     "accounts": {
       "acc_add_hint": "新增帳戶：在 Steam 中選擇「變更帳戶」（不要選「登出」），登入一次並勾選「記住我」。",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "無法取得{name}，連不上 GitHub。程式會自動再試。",
       "lang_fetch": "取得",
       "lang_fetching": "正在取得：{name} …",
-      "lang_hint": "每種語言都是單獨的檔案。缺少的語言會從 GitHub 取得（約半 MB），不需要系統管理員權限。英文一律保留作為備用。",
+      "lang_folder": "開啟資料夾",
+      "lang_hint": "每種語言就是一個檔案。在資料夾裡再放一個，下次啟動後就能選用；損壞的會被略過。缺少的語言會從 GitHub 取得（約半 MB），不需要系統管理員權限。英文一律保留作為備用。",
       "lang_keep_folder": "{name}位於有寫入保護的程式資料夾中，可用安裝程式移除。",
       "lang_keep_in_use": "{name}正在使用或屬於程式本身，予以保留。",
+      "lang_keep_own": "{name}是你自己的檔案。程式不會刪除它，你可以在資料夾裡刪除。",
       "lang_manage": "管理語言 …",
       "lang_on_pc": "這台電腦上有（{n}/{all}）：{names}",
       "lang_pick_first": "請先在清單中選擇一種或多種語言。",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "後來取得",
       "lang_state_inside": "程式內建",
       "lang_state_none": "未安裝",
+      "lang_state_own": "自己的檔案",
       "lang_state_program": "已安裝",
       "lang_state_reserve": "一律保留",
       "lang_system": "系統語言{name}尚未安裝，因此程式顯示英文。可用「管理語言」取得。",

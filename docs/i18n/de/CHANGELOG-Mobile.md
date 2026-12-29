@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.5] – 2026-12-30
+
+### Neu – Schriften und Sprachen richten sich nach dem PC
+- **Dieselbe Auswahl wie am PC:** Die Einstellungen am Handy zeigen die Sprachen und Schriften, die in den Ordnern des PCs liegen. Die App selbst ist unverändert (Android und iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Keine eigenen Änderungen. Diese Version ändert nur die Desktop-App.

@@ -48,7 +48,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `other_shops.json` (3.5.6) | The games of the other stores as they were read last: name, store, whether installed, your hours there, and which matches you were already told about. No folders and no logins. Nothing of it goes to Steam, to the stores or anywhere else. |
 | `companions.json` (3.5.8) | The programs you added: name, file, start options, folder, games and what happens at the end, plus the history of starts and ends. Stays on this PC; phones get only names and states. |
 | `mod_watch.json` (3.5.9) | Your Workshop mods: number, name, game, size, last change, since when one has vanished, and which ones have a copy. Stays on this PC; Steam is only asked with the numbers of the mods. The copies lie in the folder you chose. |
-| `languages/` (3.6.0) | Languages you fetched later. The program loads them from GitHub. |
+| `languages/` (3.6.0) | Languages you fetched later. The program loads them from GitHub. You can put language files of your own there, and updates leave them alone (3.6.5). |
 | `downloads.json` (3.4.6) | Which games Steam has downloaded, with size, duration and speed, for a year unless you choose otherwise. It stays on this PC; paired phones can look at it unless you turn that off. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |

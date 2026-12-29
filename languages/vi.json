@@ -1,5 +1,5 @@
 {
-  "about": {"code": "vi", "name": "Tiếng Việt", "english": "Vietnamese"},
+  "about": {"name": "Tiếng Việt", "english": "Vietnamese", "locales": ["vi", "vietnamese"], "steam": "vietnamese", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Thêm tài khoản: trong Steam chọn “Đổi tài khoản” (không phải “Đăng xuất”), đăng nhập một lần và đánh dấu “Ghi nhớ tôi”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "Không tải được {name}, không có kết nối tới GitHub. Chương trình sẽ tự thử lại.",
       "lang_fetch": "Tải về",
       "lang_fetching": "Đang tải {name} về …",
-      "lang_hint": "Mỗi ngôn ngữ là một tệp riêng. Cái còn thiếu được tải từ GitHub (khoảng nửa megabyte), không cần quyền quản trị. Tiếng Anh luôn ở lại làm dự phòng.",
+      "lang_folder": "Mở thư mục",
+      "lang_hint": "Mỗi ngôn ngữ là một tệp. Đặt thêm một tệp vào thư mục thì lần khởi động sau sẽ có; tệp hỏng sẽ được bỏ qua. Cái còn thiếu được tải từ GitHub (khoảng nửa megabyte), không cần quyền quản trị. Tiếng Anh luôn ở lại làm dự phòng.",
       "lang_keep_folder": "{name} nằm trong thư mục chương trình, và nơi đó chống ghi. Bộ cài có thể gỡ nó.",
       "lang_keep_in_use": "{name} đang được dùng hoặc là một phần của chương trình nên ở lại.",
+      "lang_keep_own": "{name} là tệp của bạn. Chương trình không xóa nó, bạn có thể xóa trong thư mục.",
       "lang_manage": "Quản lý ngôn ngữ …",
       "lang_on_pc": "Trên PC này ({n}/{all}): {names}",
       "lang_pick_first": "Hãy chọn một hoặc nhiều ngôn ngữ trong danh sách trước.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "tải về sau",
       "lang_state_inside": "một phần của chương trình",
       "lang_state_none": "chưa cài",
+      "lang_state_own": "tệp của bạn",
       "lang_state_program": "đã cài",
       "lang_state_reserve": "luôn có mặt",
       "lang_system": "Ngôn ngữ hệ thống {name} của bạn chưa được cài, nên chương trình nói tiếng Anh. \"Quản lý ngôn ngữ\" sẽ tải nó về.",

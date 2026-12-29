@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.5] – 2026-12-30
+
+### Added – Languages and fonts live only in their folders
+- **Drop it in and it is there:** put a language file into `languages` or a font into `fonts`, and you can choose it after the next start. Delete it and it is gone. Nothing else has to be changed.
+- **Missing is no drama:** what is broken or not there is skipped without a word, only the log makes a note. If the chosen language is missing, the program speaks English, else any language it finds; if the font is missing, it takes the standard one. It even starts when both folders are empty.
+- **Every file speaks for itself:** a language file says its own name, its writing direction and its number format. The central list is gone, so one file cannot trip up the others.
+- **Your own files stay:** Setup, updates and fetching leave them alone. If you changed a language file of the program, your version is kept in the data folder before an update replaces it.
+- **Straight to the folder:** “Manage languages” has the new button “Open folder”. The languages are now in alphabetical order, with English first.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Added – Browser extension: market values on Steam's pages

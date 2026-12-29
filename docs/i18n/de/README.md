@@ -564,6 +564,7 @@ steam-idle serve playtime
 | 3.6.2 | Sprachen bleiben, abgesteckte Mods gelten nicht als weg, Programme starten zuverlässig | ✅ |
 | 3.6.3 | Fünf neue Sprachen: Indonesisch, Vietnamesisch, Thai, Bengalisch und Urdu | ✅ |
 | 3.6.4 | Browser-Erweiterung: Marktwerte auf den Seiten von Steam | ✅ |
+| 3.6.5 | Sprachen und Schriften hängen nur noch an ihren Ordnern | ✅ |
 
 ## Community
 

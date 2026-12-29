@@ -48,7 +48,7 @@ Secara bawaan di **`Documents/Steam Idle Automation`** – dipakai bersama oleh 
 | `other_shops.json` (3.5.6) | Game dari toko lain seperti terakhir dibaca: nama, toko, apakah terpasang, jam-mu di sana, dan kecocokan mana yang sudah diberitahukan kepadamu. Tanpa folder dan tanpa login. Tidak ada yang dikirim ke Steam, ke toko-toko itu, atau ke tempat lain. |
 | `companions.json` (3.5.8) | Program yang kamu tambahkan: nama, file, opsi mulai, folder, game, dan apa yang terjadi di akhir, ditambah riwayat mulai dan berakhirnya. Tetap di PC ini; HP hanya mendapat nama dan status. |
 | `mod_watch.json` (3.5.9) | Mod Workshop-mu: nomor, nama, game, ukuran, perubahan terakhir, sejak kapan salah satunya hilang, dan mana yang punya salinan. Tetap di PC ini; Steam hanya ditanya dengan nomor mod. Salinannya ada di folder yang kamu pilih. |
-| `languages/` (3.6.0) | Bahasa yang kamu ambil belakangan. Program memuatnya dari GitHub. |
+| `languages/` (3.6.0) | Bahasa yang kamu ambil belakangan. Program memuatnya dari GitHub. Kamu juga bisa menaruh file bahasa milikmu di sini, pembaruan tidak menyentuhnya (3.6.5). |
 | `downloads.json` (3.4.6) | Game mana yang diunduh Steam, dengan ukuran, durasi, dan kecepatan, selama setahun kecuali kamu memilih lain. Tetap di PC ini; HP yang disandingkan bisa melihatnya kecuali kamu mematikannya. |
 | `friend_status.json` (3.2.9) | Status Steam-mu dari sebelum putaran, untuk setiap akun Steam, supaya bisa kembali bahkan setelah crash. Tetap di PC ini. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Lencanamu, kartu di dalamnya, dan harga kartu yang kurang di pasar. |

@@ -48,7 +48,7 @@ Mặc định ở **`Documents/Steam Idle Automation`** – mọi phiên bản d
 | `other_shops.json` (3.5.6) | Các game của những cửa hàng khác như lần đọc gần nhất: tên, cửa hàng, đã cài hay chưa, số giờ của bạn ở đó, và những trùng khớp đã báo cho bạn. Không có thư mục và không có thông tin đăng nhập. Không gì trong đó đi tới Steam, tới các cửa hàng hay nơi nào khác. |
 | `companions.json` (3.5.8) | Các chương trình bạn đã thêm: tên, tệp, tùy chọn khởi động, thư mục, game và chuyện gì xảy ra khi kết thúc, cùng lịch sử các lần mở và đóng. Ở lại trên PC này; điện thoại chỉ nhận tên và trạng thái. |
 | `mod_watch.json` (3.5.9) | Các mod Workshop của bạn: số, tên, game, dung lượng, thay đổi gần nhất, một mod biến mất từ khi nào, và mod nào có bản sao. Ở lại trên PC này; Steam chỉ được hỏi bằng số của các mod. Các bản sao nằm trong thư mục bạn đã chọn. |
-| `languages/` (3.6.0) | Những ngôn ngữ bạn tải thêm sau. Chương trình tải chúng từ GitHub. |
+| `languages/` (3.6.0) | Những ngôn ngữ bạn tải thêm sau. Chương trình tải chúng từ GitHub. Bạn cũng có thể đặt tệp ngôn ngữ của riêng mình vào đây, bản cập nhật không động đến chúng (3.6.5). |
 | `downloads.json` (3.4.6) | Steam đã tải những game nào, kèm dung lượng, thời lượng và tốc độ, trong một năm trừ khi bạn chọn khác. Nó ở lại trên PC này; điện thoại đã ghép đôi xem được nó trừ khi bạn tắt. |
 | `friend_status.json` (3.2.9) | Trạng thái Steam của bạn từ trước lượt chạy, cho từng tài khoản Steam, để nó quay lại cả sau khi bị sập. Nó ở lại trên PC này. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Huy hiệu của bạn, các thẻ trong đó và giá những thẻ còn thiếu trên chợ. |

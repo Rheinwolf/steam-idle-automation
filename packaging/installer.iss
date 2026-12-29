@@ -119,7 +119,6 @@ Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""\Steam Idle Automatio
 [UninstallDelete]
 Type: files; Name: "{app}\.sia-update-result.json"
 Type: files; Name: "{app}\installed.flag"
-Type: filesandordirs; Name: "{app}\languages"
 
 #include "update_mode.isi"
 #include "design.isi"

@@ -53,11 +53,10 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ڈیسک ٹاپ ایپ کے تمام متن `languages/<code>.json` میں ہیں، ہر زبان کی ایک فائل، موضوع کے حساب سے ترتیب شدہ۔ نئی زبان کے لیے کوئی کوڈ نہیں چاہیے:
 
-1. `languages/catalog.json` میں ایک لائن شامل کریں: زبان کا کوڈ، اس کا اپنا نام، انگریزی نام اور سسٹمز اسے کیا کہتے ہیں۔
-2. `python packaging/languages.py new <code>` انگریزی متن والی فائل بناتا ہے۔
-3. اس کا ترجمہ کریں اور `{curly brackets}` میں جو کچھ ہے اسے ویسا ہی رہنے دیں۔ `python packaging/languages.py open <code>` دکھاتا ہے کہ ابھی کیا باقی ہے۔
-4. `python packaging/languages.py write` اور پھر `check`۔ اس سے زبان Setups میں بھی شامل ہو جاتی ہے۔
-5. فون ایپس، براؤزر ایکسٹینشن اور اس وکی کے اپنے متن ہیں اور وہ بعد میں آ سکتے ہیں۔
+1. `python packaging/languages.py new <code> <نام> <انگریزی نام>` انگریزی متن والی فائل بناتا ہے۔ اس کی پہلی سطر زبان کا نام اور سسٹموں میں اس کا نام بتاتی ہے؛ کوئی اور فہرست نہیں (3.6.5)۔
+2. اس کا ترجمہ کریں اور `{curly brackets}` میں جو کچھ ہے اسے ویسا ہی رہنے دیں۔ `python packaging/languages.py open <code>` دکھاتا ہے کہ ابھی کیا باقی ہے۔
+3. `python packaging/languages.py write` اور پھر `check`۔ اس سے زبان Setups میں بھی شامل ہو جاتی ہے۔
+4. فون ایپس، براؤزر ایکسٹینشن اور اس وکی کے اپنے متن ہیں اور وہ بعد میں آ سکتے ہیں۔
 
 ## اس وکی کو تازہ رکھنا
 

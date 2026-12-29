@@ -1,5 +1,5 @@
 {
-  "about": {"code": "pt-BR", "name": "Português (Brasil)", "english": "Portuguese (Brazil)"},
+  "about": {"name": "Português (Brasil)", "english": "Portuguese (Brazil)", "locales": ["pt", "portuguese"], "steam": "brazilian", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Adicionar uma conta: no Steam, escolha “Trocar de conta” (não “Sair”), entre uma vez e marque “Lembrar de mim”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "Não foi possível baixar {name}, o GitHub não responde. O programa tenta de novo sozinho.",
       "lang_fetch": "Baixar",
       "lang_fetching": "Baixando {name} …",
-      "lang_hint": "Cada idioma é um arquivo próprio. O que falta é baixado do GitHub (cerca de meio megabyte), mesmo sem administrador. O inglês sempre fica como reserva.",
+      "lang_folder": "Abrir pasta",
+      "lang_hint": "Cada idioma é um arquivo. Coloque mais um na pasta e ele estará lá na próxima inicialização; o que está danificado é ignorado. O que falta é baixado do GitHub (cerca de meio megabyte), mesmo sem administrador. O inglês sempre fica como reserva.",
       "lang_keep_folder": "{name} está na pasta do programa, que é protegida contra gravação. O instalador pode remover.",
       "lang_keep_in_use": "{name} está em uso ou faz parte do programa e fica.",
+      "lang_keep_own": "{name} é um arquivo seu. O programa não o apaga, você pode fazer isso na pasta.",
       "lang_manage": "Gerenciar idiomas …",
       "lang_on_pc": "Neste PC ({n} de {all}): {names}",
       "lang_pick_first": "Escolha primeiro um ou mais idiomas na lista.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "baixado depois",
       "lang_state_inside": "parte do programa",
       "lang_state_none": "não instalado",
+      "lang_state_own": "arquivo seu",
       "lang_state_program": "instalado",
       "lang_state_reserve": "sempre presente",
       "lang_system": "O idioma do seu sistema, {name}, não está instalado, por isso o programa fala inglês. “Gerenciar idiomas” baixa ele.",

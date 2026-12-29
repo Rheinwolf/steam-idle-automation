@@ -1,5 +1,5 @@
 {
-  "about": {"code": "tr", "name": "Türkçe", "english": "Turkish"},
+  "about": {"name": "Türkçe", "english": "Turkish", "locales": ["tr", "turkish"], "steam": "turkish", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Hesap ekleme: Steam'de “Hesap değiştir”i seçin (“Oturumu kapat” değil), bir kez giriş yapın ve “Beni hatırla”yı işaretleyin.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} indirilemedi, GitHub’a ulaşılamıyor. Program kendiliğinden yeniden dener.",
       "lang_fetch": "İndir",
       "lang_fetching": "{name} indiriliyor …",
-      "lang_hint": "Her dil ayrı bir dosyadır. Eksik olan GitHub’dan indirilir (yaklaşık yarım megabayt), yönetici hakkı gerekmez. İngilizce her zaman yedek olarak kalır.",
+      "lang_folder": "Klasörü aç",
+      "lang_hint": "Her dil bir dosyadır. Klasöre bir tane daha koy, sonraki açılışta hazır olur; bozuk olanlar atlanır. Eksik olan GitHub’dan indirilir (yaklaşık yarım megabayt), yönetici hakkı gerekmez. İngilizce her zaman yedek olarak kalır.",
       "lang_keep_folder": "{name} yazmaya karşı korumalı program klasöründe. Onu Setup kaldırabilir.",
       "lang_keep_in_use": "{name} kullanımda ya da programın parçası, bu yüzden kalıyor.",
+      "lang_keep_own": "{name} senin dosyan. Program onu silmez, bunu klasörde yapabilirsin.",
       "lang_manage": "Dilleri yönet …",
       "lang_on_pc": "Bu bilgisayarda ({n}/{all}): {names}",
       "lang_pick_first": "Önce listeden bir veya birkaç dil seçin.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "sonradan indirildi",
       "lang_state_inside": "programın parçası",
       "lang_state_none": "kurulu değil",
+      "lang_state_own": "kendi dosyan",
       "lang_state_program": "kurulu",
       "lang_state_reserve": "her zaman var",
       "lang_system": "Sistem diliniz {name} kurulu değil, bu yüzden program İngilizce konuşuyor. “Dilleri yönet” onu indirir.",

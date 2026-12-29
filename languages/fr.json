@@ -1,5 +1,5 @@
 {
-  "about": {"code": "fr", "name": "Français", "english": "French"},
+  "about": {"name": "Français", "english": "French", "locales": ["fr", "french"], "steam": "french", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Ajouter un compte : dans Steam, choisissez « Changer de compte » (pas « Se déconnecter »), connectez-vous une fois et cochez « Se souvenir de moi ».",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "Impossible de récupérer {name}, GitHub est injoignable. Le programme réessaie de lui-même.",
       "lang_fetch": "Récupérer",
       "lang_fetching": "Récupération en cours : {name} …",
-      "lang_hint": "Chaque langue est un fichier à part. Ce qui manque est récupéré sur GitHub (environ un demi-mégaoctet), même sans administrateur. L’anglais reste toujours en réserve.",
+      "lang_folder": "Ouvrir le dossier",
+      "lang_hint": "Chaque langue est un fichier. Ajoutes-en un dans le dossier et la langue est là au prochain démarrage ; un fichier abîmé est ignoré. Ce qui manque est récupéré sur GitHub (environ un demi-mégaoctet), même sans administrateur. L’anglais reste toujours en réserve.",
       "lang_keep_folder": "{name} se trouve dans le dossier du programme, protégé en écriture. L’installateur peut le supprimer.",
       "lang_keep_in_use": "{name} est utilisé ou fait partie du programme et reste en place.",
+      "lang_keep_own": "{name} est un fichier à toi. Le programme ne le supprime pas, tu peux le faire dans le dossier.",
       "lang_manage": "Gérer les langues …",
       "lang_on_pc": "Sur ce PC ({n} sur {all}) : {names}",
       "lang_pick_first": "Choisissez d’abord une ou plusieurs langues dans la liste.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "récupérée ensuite",
       "lang_state_inside": "partie du programme",
       "lang_state_none": "non installée",
+      "lang_state_own": "fichier à toi",
       "lang_state_program": "installée",
       "lang_state_reserve": "toujours là",
       "lang_system": "La langue de votre système, {name}, n’est pas installée ; le programme parle donc anglais. « Gérer les langues » la récupère.",

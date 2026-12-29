@@ -53,11 +53,10 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 桌面應用程式的所有文字都在 `languages/<code>.json` 中，每種語言一個檔案，依主題排列。新語言不需要寫程式碼：
 
-1. 在 `languages/catalog.json` 中加一行：代碼、該語言的名稱、英文名稱，以及各系統對它的稱呼。
-2. `python packaging/languages.py new <code>` 會建立含英文文字的檔案。
-3. 進行翻譯，`{大括號}` 中的內容保持不變。`python packaging/languages.py open <code>` 會顯示還缺什麼。
-4. 先執行 `python packaging/languages.py write`，再執行 `check`。這樣安裝程式裡也會有該語言。
-5. 手機應用程式、瀏覽器擴充功能和本 Wiki 有各自的文字，可以之後再跟上。
+1. `python packaging/languages.py new <code> <名稱> <英文名稱>` 會產生帶英文文字的檔案。第一行寫明語言的名稱以及各系統對它的叫法；沒有別的清單（3.6.5）。
+2. 進行翻譯，`{大括號}` 中的內容保持不變。`python packaging/languages.py open <code>` 會顯示還缺什麼。
+3. 先執行 `python packaging/languages.py write`，再執行 `check`。這樣安裝程式裡也會有該語言。
+4. 手機應用程式、瀏覽器擴充功能和本 Wiki 有各自的文字，可以之後再跟上。
 
 ## 保持本 Wiki 最新
 

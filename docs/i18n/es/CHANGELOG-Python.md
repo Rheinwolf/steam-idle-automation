@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.5] – 2026-12-30
+
+### Nuevo – Los idiomas y las fuentes dependen solo de sus carpetas
+- **Lo pones y ya está:** deja un archivo de idioma en `languages` o una fuente en `fonts` y podrás elegirlos en el próximo inicio. Si lo borras, desaparece. No hay que cambiar nada más.
+- **Que falte algo no es un drama:** lo dañado o ausente se omite sin decir nada, solo lo anota el registro. Si falta el idioma elegido, el programa habla inglés o, si no, cualquiera que encuentre; si falta la fuente, usa la estándar. Arranca incluso con las dos carpetas vacías.
+- **Cada archivo habla por sí mismo:** un archivo de idioma dice su nombre, su dirección de escritura y su forma de escribir los números. La lista central ya no existe, así que un archivo no puede hacer tropezar a los demás.
+- **Tus archivos se quedan:** el Setup, las actualizaciones y las descargas no los tocan. Si has cambiado un archivo de idioma del programa, tu versión se guarda en la carpeta de datos antes de que una actualización la sustituya.
+- **Directo a la carpeta:** «Gestionar idiomas» tiene el nuevo botón «Abrir carpeta». Los idiomas están ahora por orden alfabético, con el inglés primero.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Añadido – Extensión del navegador: valores del mercado en las páginas de Steam
