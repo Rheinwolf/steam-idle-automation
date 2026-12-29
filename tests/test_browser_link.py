@@ -117,6 +117,13 @@ class DoorTest(unittest.TestCase):
             self.assertEqual(self.ask(what, body)[0], 400, (what, body))
         self.assertEqual(self.bridge.actions, [])
 
+    def test_price(self):
+        self.assertEqual(self.ask("price", {"appid": 620}), (200, {"ok": True, "price": None}))
+        self.server.prices = lambda appid: {"current": appid / 100}
+        self.assertEqual(self.ask("price", {"appid": 620})[1]["price"], {"current": 6.2})
+        for bad in ({}, {"appid": "620"}, {"appid": True}, {"appid": 0}, {"appid": 2 ** 40}):
+            self.assertEqual(self.ask("price", bad)[0], 400, bad)
+
     def test_start_and_stop(self):
         ok = {"ok": True, "message": "done"}
         self.assertEqual(self.ask("action", {"action": "game_start", "appid": 20})[1], ok)

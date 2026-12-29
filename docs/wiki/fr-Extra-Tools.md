@@ -210,6 +210,9 @@ Pour tout ce qui accepte un webhook, par exemple n8n, Node-RED, Slack, Mattermos
 
 - **Un encadré sur la page du jeu :** dans le magasin, la communauté et les cartes à échanger, vous voyez heures, objectif, succès et si le jeu tourne. Un clic le lance ou l’arrête. S’il est dans votre liste gratuite, l’encadré le dit aussi.
 - **De petites marques sur les images :** dans la recherche, les listes et la page d’accueil, chaque jeu de votre bibliothèque porte ses heures. ▶ = en cours, ✓ = objectif atteint.
+- **Prix et prix le plus bas (3.2.3):** sur la page du magasin d'un jeu que vous n'avez pas encore, l'encadré montre le prix du jour, le prix le plus bas de tous les temps avec sa date et l'écart entre les deux. Au prix le plus bas, il devient vert. Il faut pour cela votre propre clé gratuite IsThereAnyDeal dans les paramètres de prix du programme.
+- **Sans clé :** l'encadré montre le prix le plus bas que le programme a vu lui-même, et depuis quand il regarde. Il ne prétend pas que c'est le plus bas de tous les temps.
+- **Réglable :** désactivez-le dans le programme ou dans l'extension, affichez-le aussi pour vos propres jeux et choisissez à quelle distance du prix le plus bas l'encadré devient vert.
 - **L’icône dans le navigateur :** elle montre combien de jeux tournent. Un clic les affiche, en arrête un seul, et lance ou arrête le temps de jeu.
 - **Comment l’obtenir :** Paramètres → Extension de navigateur → « Installer l'extension » montre les trois étapes. Elle fonctionne dans Chrome, Edge, Brave, Opera, Vivaldi et Firefox. Elle n’est pas encore dans les boutiques des navigateurs, vous la chargez donc depuis un dossier ; après une mise à jour du programme, elle se renouvelle seule. Firefox l’oublie à la fermeture.
 - **Privé :** elle ne parle qu’au programme du même PC, avec sa propre clé. Elle ne voit ni mots de passe ni connexion Steam et ne peut pas débloquer de succès. Si vous voulez, elle regarde seulement.

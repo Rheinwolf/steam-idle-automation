@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.3] – 2026-12-29
+
+### Neu – Browser-Erweiterung: Preis und Tiefstpreis auf Shop-Seiten
+- **Preis und Tiefstpreis:** Auf der Shop-Seite eines Spiels, das du noch nicht hast, zeigt der Kasten den heutigen Preis, den Tiefstpreis aller Zeiten mit Datum und den Abstand dazwischen. Beim Tiefstpreis wird er grün. Dafür brauchst du deinen eigenen kostenlosen IsThereAnyDeal-Schlüssel in den Preis-Einstellungen des Programms.
+- **Ohne Schlüssel:** Der Kasten zeigt den niedrigsten Preis, den das Programm selbst gesehen hat, und seit wann es hinschaut. Er behauptet nicht, dass es nie billiger war.
+- **Einstellbar:** Im Programm oder in der Erweiterung abschalten, auch bei eigenen Spielen zeigen und festlegen, wie nah am Tiefstpreis der Kasten grün wird.
+- **Währungen:** Preise in Zloty, Franken, kanadischen Dollar und vielen anderen werden jetzt richtig erkannt und nicht mehr für Euro oder US-Dollar gehalten.
+- **Tests:** +11 (`tests/test_price_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.1.9] – 2026-12-29
 
 ### Behoben – Spielzeit-Pläne bleiben nicht mehr hängen

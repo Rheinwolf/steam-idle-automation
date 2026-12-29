@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "حُفظ"
+ },
+ "price": {
+  "message": "السعر"
+ },
+ "low_ever": {
+  "message": "أدنى سعر"
+ },
+ "low_seen": {
+  "message": "أدنى سعر شوهد هنا منذ $1"
+ },
+ "low_now": {
+  "message": "الآن بأدنى سعر"
+ },
+ "above": {
+  "message": "أعلى من أدنى سعر بمقدار $1"
+ },
+ "o_price": {
+  "message": "السعر وأدنى سعر في المتجر"
+ },
+ "o_price_owned": {
+  "message": "الأسعار أيضًا للألعاب التي تملكها"
+ },
+ "o_price_near": {
+  "message": "تمييز حتى … % فوق أدنى سعر"
  }
 }

@@ -4,6 +4,10 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.2.3] – 2026-12-29
+
+Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
+
 ## [3.2.2] – 2026-12-29
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

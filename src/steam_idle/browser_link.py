@@ -5,7 +5,7 @@ game and may start or stop it. Same rules as for the AI endpoint, and stricter w
 
 * ``127.0.0.1`` only, its own key, a lock after too many wrong keys. The key is not the phone's or the AI's.
 * Web pages are refused: only requests of a browser extension (or without ``Origin``) get as far as the key.
-* The answers hold games, hours and achievements, never the log, keys, cookies or the Steam sign-in.
+* The answers hold games, hours, achievements and store prices, never the log, keys, cookies or the Steam sign-in.
 * It can start and stop playtime. Unlocking achievements is not possible from here at all.
 
 Contract: ``docs/BROWSER_API.md``. The second half of this file puts the extension's files into a folder the
@@ -56,16 +56,25 @@ def _pick(source: Any, *keys: str) -> dict:
     return {k: source[k] for k in keys if k in source} if isinstance(source, dict) else {}
 
 
+def _appid(body: dict) -> int:
+    appid = body.get("appid")
+    if not isinstance(appid, int) or isinstance(appid, bool) or not 0 < appid < 2 ** 32:
+        raise ValueError("appid")
+    return appid
+
+
 class BrowserServer(LocalServer):
     thread_name = "browser-link"
 
     def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
-                 language: Callable[[], str] = lambda: "en") -> None:
+                 language: Callable[[], str] = lambda: "en",
+                 prices: Callable[[int], Optional[dict]] = lambda _appid: None) -> None:
         super().__init__()
         self.bridge = bridge
         self.version = version
         self.control_allowed = control_allowed
         self.language = language
+        self.prices = prices      # v3.2.3, see price_lookup.py
         self.last_client = ""     # "chrome/2.7.8", shown in the settings
         self.last_seen = 0.0
         self._rows: dict[int, dict] = {}
@@ -90,6 +99,8 @@ class BrowserServer(LocalServer):
             return {"ok": True, "version": self.version, "control": bool(self.control_allowed()), **self._status()}
         if what == "games":
             return {"ok": True, "control": bool(self.control_allowed()), "games": self._games(body.get("appids"))}
+        if what == "price":
+            return {"ok": True, "price": self.prices(_appid(body))}
         if what == "action":
             return self._action(str(body.get("action") or ""), body)
         raise ValueError("unknown question")
@@ -135,9 +146,7 @@ class BrowserServer(LocalServer):
         if action in MODES:
             answer = self.bridge.remote_action(action, {"action": action})
         else:
-            appid = body.get("appid")
-            if not isinstance(appid, int) or isinstance(appid, bool) or appid <= 0:
-                raise ValueError("appid")
+            appid = _appid(body)
             state = self._all(fresh=True).get(appid, {}).get("state")
             if state is None:
                 return {"ok": False, "error": "unknown_game"}

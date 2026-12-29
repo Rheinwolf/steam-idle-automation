@@ -210,6 +210,9 @@ Dla wszystkiego innego, co przyjmuje webhook, na przykład n8n, Node-RED, Slack,
 
 - **Ramka na stronie gry:** w sklepie, w społeczności i przy kartach widzisz godziny, cel, osiągnięcia i to, czy gra działa. Jedno kliknięcie uruchamia ją lub zatrzymuje. Jeśli jest na Twojej darmowej liście, ramka też to mówi.
 - **Małe znaczniki na obrazkach:** w wyszukiwarce, na listach i na stronie głównej każda gra z Twojej biblioteki ma swoje godziny. ▶ = działa, ✓ = cel osiągnięty.
+- **Cena i najniższa cena (3.2.3):** na stronie sklepu gry, której jeszcze nie masz, ramka pokazuje dzisiejszą cenę, najniższą cenę w historii z datą i różnicę między nimi. Przy najniższej cenie robi się zielona. Potrzebny jest do tego twój własny darmowy klucz IsThereAnyDeal w ustawieniach cen programu.
+- **Bez klucza:** ramka pokazuje najniższą cenę, jaką widział sam program, i od kiedy ją śledzi. Nie twierdzi, że to najniższa w historii.
+- **Do ustawienia:** wyłącz to w programie lub w rozszerzeniu, pokazuj też przy własnych grach i wybierz, jak blisko najniższej ceny ramka ma być zielona.
 - **Ikona w przeglądarce:** pokazuje, ile gier działa. Po kliknięciu widzisz je, zatrzymujesz pojedyncze oraz uruchamiasz lub zatrzymujesz czas gry.
 - **Jak ją zdobyć:** Ustawienia → Rozszerzenie przeglądarki → „Skonfiguruj rozszerzenie” pokazuje trzy kroki. Działa w Chrome, Edge, Brave, Opera, Vivaldi i Firefox. Nie ma jej jeszcze w sklepach przeglądarek, więc wczytujesz ją z folderu; po aktualizacji programu odnawia się sama. Firefox zapomina ją po zamknięciu.
 - **Prywatność:** rozmawia tylko z programem na tym samym komputerze, własnym kluczem. Nie widzi haseł ani logowania do Steam i nie może odblokować osiągnięć. Jeśli chcesz, może tylko patrzeć.

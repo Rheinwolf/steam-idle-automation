@@ -210,6 +210,9 @@ For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermo
 
 - **A box on the game's page:** in the store, in the community and with the trading cards you see hours, target, achievements and whether the game is running. One click starts or stops it. If it is on your free list, the box says so.
 - **Small signs on pictures:** in the search, in lists and on the start page every game of your library carries its hours. ▶ = running, ✓ = target reached.
+- **Price and lowest price (3.2.3):** on the store page of a game you do not own yet, the box shows today's price, the lowest price ever with its day, and how far apart they are. At the lowest price it turns green. This needs your own free IsThereAnyDeal key in the program's price settings.
+- **Without a key:** the box shows the lowest price the program has seen itself, and since when it has been watching. It does not claim that this was the lowest ever.
+- **Adjustable:** switch it off in the program or in the extension, show it for games you own as well, and choose how close to the lowest price the box turns green.
 - **The icon in the browser:** it shows how many games are running. Click it to see them, to stop single ones, and to start or stop playtime.
 - **How to get it:** Settings → Browser extension → “Set up the extension” shows the three steps. It works in Chrome, Edge, Brave, Opera, Vivaldi and Firefox. The extension is not in the browsers’ stores yet, so you load it from a folder; after an update of the program it renews itself. Firefox forgets it when it closes.
 - **Private:** it talks only to the program on the same PC, with its own key. It sees neither passwords nor your Steam sign-in and cannot unlock achievements. If you like, it may only look.

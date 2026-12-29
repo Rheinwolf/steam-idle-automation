@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "Opgeslagen"
+ },
+ "price": {
+  "message": "Prijs"
+ },
+ "low_ever": {
+  "message": "Laagste prijs"
+ },
+ "low_seen": {
+  "message": "Laagste hier gezien sinds $1"
+ },
+ "low_now": {
+  "message": "Nu voor de laagste prijs"
+ },
+ "above": {
+  "message": "$1 boven de laagste prijs"
+ },
+ "o_price": {
+  "message": "Prijs en laagste prijs in de winkel"
+ },
+ "o_price_owned": {
+  "message": "Prijzen ook bij games die je bezit"
+ },
+ "o_price_near": {
+  "message": "Markeren tot … % boven de laagste prijs"
  }
 }

@@ -514,6 +514,7 @@ steam-idle serve playtime
 | 3.2.0 | 100 % perdidos: jogos terminados que ganharam novas conquistas | ✅ |
 | 3.2.1 | Compare o tempo de jogo com amigos também no celular | ✅ |
 | 3.2.2 | Ocultar jogos avulsos em todas as listas | ✅ |
+| 3.2.3 | Extensão do navegador: preço e menor preço na loja | ✅ |
 
 ## Comunidade
 

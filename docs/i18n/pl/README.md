@@ -514,6 +514,7 @@ steam-idle serve playtime
 | 3.2.0 | Utracone 100 %: ukończone gry, które dostały nowe osiągnięcia | ✅ |
 | 3.2.1 | Porównanie czasu gry ze znajomymi także na telefonie | ✅ |
 | 3.2.2 | Ukrywanie pojedynczych gier na wszystkich listach | ✅ |
+| 3.2.3 | Rozszerzenie przeglądarki: cena i najniższa cena w sklepie | ✅ |
 
 ## Społeczność
 

@@ -210,6 +210,9 @@ Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost
 
 - **Un riquadro sulla pagina del gioco:** nel negozio, nella community e tra le carte collezionabili vedi ore, obiettivo, achievement e se il gioco è in corso. Un clic lo avvia o lo ferma. Se è nella tua lista gratuita, il riquadro dice anche questo.
 - **Piccoli segni sulle immagini:** nella ricerca, negli elenchi e nella pagina iniziale ogni gioco della tua libreria porta le sue ore. ▶ = in corso, ✓ = obiettivo raggiunto.
+- **Prezzo e prezzo più basso (3.2.3):** sulla pagina del negozio di un gioco che non hai ancora, il riquadro mostra il prezzo di oggi, il più basso di sempre con la data e la differenza. Al prezzo più basso diventa verde. Serve la tua chiave gratuita di IsThereAnyDeal nelle impostazioni dei prezzi del programma.
+- **Senza chiave:** il riquadro mostra il prezzo più basso visto dal programma stesso e da quando lo osserva. Non sostiene che sia il più basso di sempre.
+- **Regolabile:** disattivalo nel programma o nell'estensione, mostralo anche per i giochi che possiedi e scegli quanto vicino al prezzo più basso diventa verde.
 - **L’icona nel browser:** mostra quanti giochi sono in corso. Con un clic li vedi, ne fermi uno solo e avvii o fermi il tempo di gioco.
 - **Come averla:** Impostazioni → Estensione del browser → «Configura l'estensione» mostra i tre passaggi. Funziona in Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Non è ancora negli store dei browser, quindi la carichi da una cartella; dopo un aggiornamento del programma si rinnova da sola. Firefox la dimentica alla chiusura.
 - **Privata:** parla solo con il programma sullo stesso PC, con una chiave propria. Non vede né password né il tuo accesso a Steam e non può sbloccare achievement. Se vuoi, può solo guardare.

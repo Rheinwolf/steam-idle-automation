@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "Saved"
+ },
+ "price": {
+  "message": "Price"
+ },
+ "low_ever": {
+  "message": "Lowest price"
+ },
+ "low_seen": {
+  "message": "Lowest seen here since $1"
+ },
+ "low_now": {
+  "message": "At its lowest price right now"
+ },
+ "above": {
+  "message": "$1 above the lowest price"
+ },
+ "o_price": {
+  "message": "Price and lowest price in the store"
+ },
+ "o_price_owned": {
+  "message": "Prices also for games you own"
+ },
+ "o_price_near": {
+  "message": "Highlight up to … % above the lowest price"
  }
 }

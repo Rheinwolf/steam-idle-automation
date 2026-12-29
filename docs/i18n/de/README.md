@@ -518,6 +518,7 @@ steam-idle serve playtime
 | 3.2.0 | Verlorene 100 %: fertige Spiele, die neue Achievements bekommen haben | ✅ |
 | 3.2.1 | Spielzeit auch am Handy mit Freunden vergleichen | ✅ |
 | 3.2.2 | Einzelne Spiele in allen Listen ausblenden | ✅ |
+| 3.2.3 | Browser-Erweiterung: Preis und Tiefstpreis auf Shop-Seiten | ✅ |
 
 ## Community
 

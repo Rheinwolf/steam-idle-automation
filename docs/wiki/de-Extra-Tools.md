@@ -210,6 +210,9 @@ Für alles andere, was einen Webhook annimmt, zum Beispiel n8n, Node-RED, Slack,
 
 - **Ein Kasten auf der Spielseite:** Im Shop, in der Community und bei den Sammelkarten siehst du Stunden, Ziel, Achievements und ob das Spiel gerade läuft. Ein Klick startet oder stoppt es. Steht es auf deiner Gratis-Liste, sagt der Kasten auch das.
 - **Kleine Marken auf den Bildern:** In der Suche, in Listen und auf der Startseite trägt jedes Spiel deiner Bibliothek seine Stunden. ▶ = läuft, ✓ = Ziel erreicht.
+- **Preis und Tiefstpreis (3.2.3):** Auf der Shop-Seite eines Spiels, das du noch nicht hast, zeigt der Kasten den heutigen Preis, den Tiefstpreis aller Zeiten mit Datum und den Abstand dazwischen. Beim Tiefstpreis wird er grün. Dafür brauchst du deinen eigenen kostenlosen IsThereAnyDeal-Schlüssel in den Preis-Einstellungen des Programms.
+- **Ohne Schlüssel:** Der Kasten zeigt den niedrigsten Preis, den das Programm selbst gesehen hat, und seit wann es hinschaut. Er behauptet nicht, dass es nie billiger war.
+- **Einstellbar:** Im Programm oder in der Erweiterung abschalten, auch bei eigenen Spielen zeigen und festlegen, wie nah am Tiefstpreis der Kasten grün wird.
 - **Das Symbol im Browser:** Es zeigt, wie viele Spiele laufen. Ein Klick darauf zeigt sie dir, stoppt einzelne und startet oder stoppt die Spielzeit.
 - **So bekommst du sie:** Einstellungen → Browser-Erweiterung → „Erweiterung einrichten“ zeigt die drei Schritte. Sie läuft in Chrome, Edge, Brave, Opera, Vivaldi und Firefox. In den Browser-Stores steht sie noch nicht, darum lädst du sie aus einem Ordner; nach einem Update des Programms erneuert sie sich selbst. Firefox vergisst sie beim Schließen.
 - **Privat:** Sie spricht nur mit dem Programm auf demselben PC, mit eigenem Schlüssel. Sie sieht weder Passwörter noch deine Steam-Anmeldung und kann keine Achievements freischalten. Auf Wunsch darf sie nur zuschauen.

@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "Kaydedildi"
+ },
+ "price": {
+  "message": "Fiyat"
+ },
+ "low_ever": {
+  "message": "En düşük fiyat"
+ },
+ "low_seen": {
+  "message": "Burada görülen en düşük fiyat ($1 tarihinden beri)"
+ },
+ "low_now": {
+  "message": "Şu anda en düşük fiyatında"
+ },
+ "above": {
+  "message": "En düşük fiyatın $1 üzerinde"
+ },
+ "o_price": {
+  "message": "Mağazada fiyat ve en düşük fiyat"
+ },
+ "o_price_owned": {
+  "message": "Sahip olduğunuz oyunlarda da fiyatlar"
+ },
+ "o_price_near": {
+  "message": "En düşük fiyatın en çok % … üzerindeyse vurgula"
  }
 }

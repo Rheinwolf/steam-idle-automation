@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "保存しました"
+ },
+ "price": {
+  "message": "価格"
+ },
+ "low_ever": {
+  "message": "過去最安値"
+ },
+ "low_seen": {
+  "message": "ここで確認した最安値（$1 以降）"
+ },
+ "low_now": {
+  "message": "現在、過去最安値です"
+ },
+ "above": {
+  "message": "過去最安値より $1 高い"
+ },
+ "o_price": {
+  "message": "ストアで価格と過去最安値"
+ },
+ "o_price_owned": {
+  "message": "所有しているゲームにも価格を表示"
+ },
+ "o_price_near": {
+  "message": "過去最安値の … % 増しまでを強調表示"
  }
 }

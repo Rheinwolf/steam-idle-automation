@@ -514,6 +514,7 @@ steam-idle serve playtime
 | 3.2.0 | 100 % persi: giochi finiti che hanno ricevuto nuovi obiettivi | ✅ |
 | 3.2.1 | Confronta il tempo di gioco con gli amici anche sul telefono | ✅ |
 | 3.2.2 | Nascondere singoli giochi in tutti gli elenchi | ✅ |
+| 3.2.3 | Estensione del browser: prezzo e prezzo più basso nel negozio | ✅ |
 
 ## Comunità
 

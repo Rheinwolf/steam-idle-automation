@@ -210,6 +210,9 @@ Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya 
 
 - **Oyun sayfasında bir kutu:** mağazada, toplulukta ve takas kartlarında saatleri, hedefi, başarımları ve oyunun çalışıp çalışmadığını görürsünüz. Tek tıkla başlatır veya durdurursunuz. Ücretsiz listenizdeyse kutu bunu da söyler.
 - **Resimlerde küçük işaretler:** aramada, listelerde ve ana sayfada kütüphanenizdeki her oyun saatini taşır. ▶ = çalışıyor, ✓ = hedefe ulaşıldı.
+- **Fiyat ve en düşük fiyat (3.2.3):** henüz sahip olmadığınız bir oyunun mağaza sayfasında kutu bugünkü fiyatı, tüm zamanların en düşük fiyatını tarihiyle ve aradaki farkı gösterir. En düşük fiyatta yeşile döner. Bunun için programın fiyat ayarlarında kendi ücretsiz IsThereAnyDeal anahtarınız gerekir.
+- **Anahtarsız:** kutu, programın kendi gördüğü en düşük fiyatı ve ne zamandan beri izlediğini gösterir. Bunun tüm zamanların en düşüğü olduğunu iddia etmez.
+- **Ayarlanabilir:** programda veya uzantıda kapatın, sahip olduğunuz oyunlarda da gösterin ve en düşük fiyata ne kadar yakınken yeşile döneceğini seçin.
 - **Tarayıcıdaki simge:** kaç oyunun çalıştığını gösterir. Tıklayınca onları görür, tek birini durdurur, oynama süresini başlatır veya durdurursunuz.
 - **Nasıl alınır:** Ayarlar → Tarayıcı uzantısı → “Uzantıyı kur” üç adımı gösterir. Chrome, Edge, Brave, Opera, Vivaldi ve Firefox’ta çalışır. Henüz tarayıcı mağazalarında olmadığı için onu bir klasörden yüklersiniz; program güncellenince kendini yeniler. Firefox kapanınca onu unutur.
 - **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.

@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "Zapisano"
+ },
+ "price": {
+  "message": "Cena"
+ },
+ "low_ever": {
+  "message": "Najniższa cena"
+ },
+ "low_seen": {
+  "message": "Najniższa widziana tutaj od $1"
+ },
+ "low_now": {
+  "message": "Teraz w najniższej cenie"
+ },
+ "above": {
+  "message": "$1 powyżej najniższej ceny"
+ },
+ "o_price": {
+  "message": "Cena i najniższa cena w sklepie"
+ },
+ "o_price_owned": {
+  "message": "Ceny także dla gier, które masz"
+ },
+ "o_price_near": {
+  "message": "Wyróżniaj do … % powyżej najniższej ceny"
  }
 }

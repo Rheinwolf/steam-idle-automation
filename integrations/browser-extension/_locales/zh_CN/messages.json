@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "已保存"
+ },
+ "price": {
+  "message": "价格"
+ },
+ "low_ever": {
+  "message": "历史最低价"
+ },
+ "low_seen": {
+  "message": "自 $1 起在此见过的最低价"
+ },
+ "low_now": {
+  "message": "目前是历史最低价"
+ },
+ "above": {
+  "message": "比历史最低价高 $1"
+ },
+ "o_price": {
+  "message": "商店中的价格和历史最低价"
+ },
+ "o_price_owned": {
+  "message": "已拥有的游戏也显示价格"
+ },
+ "o_price_near": {
+  "message": "高出历史最低价不超过 … % 时突出显示"
  }
 }

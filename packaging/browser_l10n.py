@@ -16,7 +16,7 @@ KEYS = """desc running waiting done excluded hours ach start stop free_wait free
 e_control e_excluded e_unknown e_failed e_code e_allow code code_help connect disconnect connected playtime start_all
 stop_all active none eta reload settings o_where o_store o_community o_lists o_what o_progress o_button o_free o_adv
 o_place p_page p_right p_left o_hide_done o_confirm o_refresh o_badge b_running b_open b_off o_signs s_all s_open sure
-paused saved""".split()
+paused saved price low_ever low_seen low_now above o_price o_price_owned o_price_near""".split()
 
 TEXTS = {
     "en": """Shows on Steam's pages what Steam Idle Automation on your PC knows about a game, and starts or stops it.
@@ -78,7 +78,15 @@ All games
 Games that are not done
 Really stop?
 Paused
-Saved""",
+Saved
+Price
+Lowest price
+Lowest seen here since $1
+At its lowest price right now
+$1 above the lowest price
+Price and lowest price in the store
+Prices also for games you own
+Highlight up to … % above the lowest price""",
     "de": """Zeigt auf den Steam-Seiten, was Steam Idle Automation auf deinem PC über ein Spiel weiß, und startet oder stoppt es.
 Läuft
 Wartet
@@ -138,7 +146,15 @@ Alle Spiele
 Spiele, die nicht fertig sind
 Wirklich stoppen?
 Pausiert
-Gespeichert""",
+Gespeichert
+Preis
+Tiefstpreis
+Hier gesehener Tiefstpreis seit $1
+Jetzt zum Tiefstpreis
+$1 über dem Tiefstpreis
+Preis und Tiefstpreis im Shop
+Preise auch bei Spielen, die du besitzt
+Hervorheben bis … % über dem Tiefstpreis""",
     "fr": """Montre sur les pages Steam ce que Steam Idle Automation sait d'un jeu sur votre PC, et le lance ou l'arrête.
 En cours
 En attente
@@ -198,7 +214,15 @@ Tous les jeux
 Jeux non terminés
 Vraiment arrêter ?
 En pause
-Enregistré""",
+Enregistré
+Prix
+Prix le plus bas
+Le plus bas vu ici depuis le $1
+Actuellement au prix le plus bas
+$1 au-dessus du prix le plus bas
+Prix et prix le plus bas dans le magasin
+Prix aussi pour les jeux que vous possédez
+Mettre en valeur jusqu'à … % au-dessus du prix le plus bas""",
     "es": """Muestra en las páginas de Steam lo que Steam Idle Automation sabe de un juego en tu PC, y lo inicia o detiene.
 En marcha
 En espera
@@ -258,7 +282,15 @@ Todos los juegos
 Juegos sin terminar
 ¿Detener de verdad?
 En pausa
-Guardado""",
+Guardado
+Precio
+Precio más bajo
+El más bajo visto aquí desde el $1
+Ahora a su precio más bajo
+$1 por encima del precio más bajo
+Precio y precio más bajo en la tienda
+Precios también de los juegos que tienes
+Resaltar hasta un … % por encima del precio más bajo""",
     "it": """Mostra sulle pagine di Steam cosa sa di un gioco Steam Idle Automation sul tuo PC, e lo avvia o lo ferma.
 In corso
 In attesa
@@ -318,7 +350,15 @@ Tutti i giochi
 Giochi non finiti
 Fermare davvero?
 In pausa
-Salvato""",
+Salvato
+Prezzo
+Prezzo più basso
+Il più basso visto qui dal $1
+Ora al prezzo più basso
+$1 sopra il prezzo più basso
+Prezzo e prezzo più basso nel negozio
+Prezzi anche per i giochi che possiedi
+Evidenzia fino al … % sopra il prezzo più basso""",
     "pt_BR": """Mostra nas páginas da Steam o que o Steam Idle Automation no seu PC sabe sobre um jogo, e o inicia ou para.
 Em execução
 Aguardando
@@ -378,7 +418,15 @@ Todos os jogos
 Jogos não concluídos
 Parar mesmo?
 Pausado
-Salvo""",
+Salvo
+Preço
+Menor preço
+O menor visto aqui desde $1
+Agora pelo menor preço
+$1 acima do menor preço
+Preço e menor preço na loja
+Preços também dos jogos que você tem
+Destacar até … % acima do menor preço""",
     "nl": """Toont op de Steam-pagina's wat Steam Idle Automation op je pc over een game weet, en start of stopt hem.
 Actief
 Wacht
@@ -438,7 +486,15 @@ Alle games
 Games die niet klaar zijn
 Echt stoppen?
 Gepauzeerd
-Opgeslagen""",
+Opgeslagen
+Prijs
+Laagste prijs
+Laagste hier gezien sinds $1
+Nu voor de laagste prijs
+$1 boven de laagste prijs
+Prijs en laagste prijs in de winkel
+Prijzen ook bij games die je bezit
+Markeren tot … % boven de laagste prijs""",
     "pl": """Pokazuje na stronach Steam, co Steam Idle Automation na Twoim komputerze wie o grze, i uruchamia ją lub zatrzymuje.
 Działa
 Czeka
@@ -498,7 +554,15 @@ Wszystkich gier
 Nieukończonych gier
 Na pewno zatrzymać?
 Wstrzymano
-Zapisano""",
+Zapisano
+Cena
+Najniższa cena
+Najniższa widziana tutaj od $1
+Teraz w najniższej cenie
+$1 powyżej najniższej ceny
+Cena i najniższa cena w sklepie
+Ceny także dla gier, które masz
+Wyróżniaj do … % powyżej najniższej ceny""",
     "ru": """Показывает на страницах Steam, что Steam Idle Automation на вашем ПК знает об игре, и запускает или останавливает её.
 Запущена
 Ждёт
@@ -558,7 +622,15 @@ Zapisano""",
 Незавершённых игр
 Точно остановить?
 Пауза
-Сохранено""",
+Сохранено
+Цена
+Самая низкая цена
+Самая низкая, замеченная здесь с $1
+Сейчас по самой низкой цене
+на $1 выше самой низкой цены
+Цена и самая низкая цена в магазине
+Цены и для игр, которые у вас есть
+Выделять до … % выше самой низкой цены""",
     "uk": """Показує на сторінках Steam, що Steam Idle Automation на вашому ПК знає про гру, і запускає або зупиняє її.
 Запущена
 Чекає
@@ -618,7 +690,15 @@ Zapisano""",
 Незавершених ігор
 Справді зупинити?
 Пауза
-Збережено""",
+Збережено
+Ціна
+Найнижча ціна
+Найнижча, помічена тут з $1
+Зараз за найнижчою ціною
+на $1 вище за найнижчу ціну
+Ціна та найнижча ціна в крамниці
+Ціни й для ігор, які у вас є
+Виділяти до … % вище за найнижчу ціну""",
     "tr": """Steam sayfalarında, PC'nizdeki Steam Idle Automation'ın bir oyun hakkında bildiklerini gösterir; oyunu başlatır veya durdurur.
 Çalışıyor
 Bekliyor
@@ -678,7 +758,15 @@ Tüm oyunlar
 Bitmemiş oyunlar
 Gerçekten durdurulsun mu?
 Duraklatıldı
-Kaydedildi""",
+Kaydedildi
+Fiyat
+En düşük fiyat
+Burada görülen en düşük fiyat ($1 tarihinden beri)
+Şu anda en düşük fiyatında
+En düşük fiyatın $1 üzerinde
+Mağazada fiyat ve en düşük fiyat
+Sahip olduğunuz oyunlarda da fiyatlar
+En düşük fiyatın en çok % … üzerindeyse vurgula""",
     "ja": """PC の Steam Idle Automation が知っているゲームの状況を Steam のページに表示し、開始・停止もできます。
 実行中
 待機中
@@ -738,7 +826,15 @@ Kaydedildi""",
 未完了のゲーム
 本当に停止しますか？
 一時停止中
-保存しました""",
+保存しました
+価格
+過去最安値
+ここで確認した最安値（$1 以降）
+現在、過去最安値です
+過去最安値より $1 高い
+ストアで価格と過去最安値
+所有しているゲームにも価格を表示
+過去最安値の … % 増しまでを強調表示""",
     "zh_CN": """在 Steam 页面上显示你电脑中的 Steam Idle Automation 所掌握的游戏情况，并可启动或停止它。
 运行中
 等待中
@@ -798,7 +894,15 @@ Kaydedildi""",
 未完成的游戏
 确定要停止吗？
 已暂停
-已保存""",
+已保存
+价格
+历史最低价
+自 $1 起在此见过的最低价
+目前是历史最低价
+比历史最低价高 $1
+商店中的价格和历史最低价
+已拥有的游戏也显示价格
+高出历史最低价不超过 … % 时突出显示""",
     "zh_TW": """在 Steam 頁面上顯示你電腦中的 Steam Idle Automation 所掌握的遊戲情況，並可啟動或停止它。
 執行中
 等待中
@@ -858,7 +962,15 @@ Kaydedildi""",
 未完成的遊戲
 確定要停止嗎？
 已暫停
-已儲存""",
+已儲存
+價格
+歷史最低價
+自 $1 起在此見過的最低價
+目前是歷史最低價
+比歷史最低價高 $1
+商店中的價格和歷史最低價
+已擁有的遊戲也顯示價格
+高出歷史最低價不超過 … % 時醒目顯示""",
     "ko": """PC의 Steam Idle Automation이 게임에 대해 아는 내용을 Steam 페이지에 보여 주고, 게임을 시작하거나 중지합니다.
 실행 중
 대기 중
@@ -918,7 +1030,15 @@ Kaydedildi""",
 끝나지 않은 게임
 정말 중지할까요?
 일시 중지됨
-저장됨""",
+저장됨
+가격
+역대 최저가
+$1부터 여기서 본 최저가
+지금이 역대 최저가
+역대 최저가보다 $1 비쌈
+상점에서 가격과 역대 최저가
+보유한 게임에도 가격 표시
+역대 최저가보다 … % 높은 가격까지 강조""",
     "ar": """تعرض على صفحات Steam ما يعرفه Steam Idle Automation على حاسوبك عن اللعبة، وتشغّلها أو توقفها.
 تعمل
 تنتظر
@@ -978,7 +1098,15 @@ Kaydedildi""",
 الألعاب غير المنتهية
 هل تريد الإيقاف حقًا؟
 متوقف مؤقتًا
-حُفظ""",
+حُفظ
+السعر
+أدنى سعر
+أدنى سعر شوهد هنا منذ $1
+الآن بأدنى سعر
+أعلى من أدنى سعر بمقدار $1
+السعر وأدنى سعر في المتجر
+الأسعار أيضًا للألعاب التي تملكها
+تمييز حتى … % فوق أدنى سعر""",
     "hi": """Steam के पेजों पर दिखाता है कि आपके PC का Steam Idle Automation किसी गेम के बारे में क्या जानता है, और उसे शुरू या बंद करता है।
 चल रहा है
 इंतज़ार में
@@ -1038,7 +1166,15 @@ Kaydedildi""",
 अधूरे गेम
 सच में बंद करें?
 रुका हुआ
-सहेजा गया""",
+सहेजा गया
+कीमत
+सबसे कम कीमत
+$1 से यहाँ देखी गई सबसे कम कीमत
+अभी सबसे कम कीमत पर
+सबसे कम कीमत से $1 ज़्यादा
+स्टोर में कीमत और सबसे कम कीमत
+आपके पास मौजूद गेम की भी कीमतें
+सबसे कम कीमत से … % ऊपर तक हाइलाइट करें""",
 }
 
 

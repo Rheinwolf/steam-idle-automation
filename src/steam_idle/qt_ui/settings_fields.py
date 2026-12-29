@@ -720,7 +720,8 @@ GROUPS: tuple[Group, ...] = (
         Section("plan_facts", (
             Field("price_country", TEXT, hint="hint_price_country", check=_country,
                   clean=lambda x: x.strip().upper(), when=_prices),
-            Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip, when=_lowest),
+            Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip,
+                  when=lambda s: _lowest(s) or (s.browser_enabled and s.browser_prices)),       # v3.2.3: the store pages need it too
             Part("prices", ("itad_get_key", "price_import_csv", "price_reload")),
             switch("beat_column"),
             choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=on("beat_column")),
@@ -1411,6 +1412,7 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(
             switch("browser_enabled", "bx_on"),
             switch("browser_control", "bx_control", hint="bx_control_hint", needs=on("browser_enabled")),
+            switch("browser_prices", "bx_prices", hint="bx_prices_hint", needs=on("browser_enabled")),
             Part("browser", ("bx_setup", "bx_code", "ai_new_key")),
         ), hint="bx_intro"),
         Section(items=(

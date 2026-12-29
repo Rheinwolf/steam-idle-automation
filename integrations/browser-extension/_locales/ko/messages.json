@@ -181,5 +181,29 @@
  },
  "saved": {
   "message": "저장됨"
+ },
+ "price": {
+  "message": "가격"
+ },
+ "low_ever": {
+  "message": "역대 최저가"
+ },
+ "low_seen": {
+  "message": "$1부터 여기서 본 최저가"
+ },
+ "low_now": {
+  "message": "지금이 역대 최저가"
+ },
+ "above": {
+  "message": "역대 최저가보다 $1 비쌈"
+ },
+ "o_price": {
+  "message": "상점에서 가격과 역대 최저가"
+ },
+ "o_price_owned": {
+  "message": "보유한 게임에도 가격 표시"
+ },
+ "o_price_near": {
+  "message": "역대 최저가보다 … % 높은 가격까지 강조"
  }
 }
