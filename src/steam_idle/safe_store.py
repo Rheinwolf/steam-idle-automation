@@ -150,6 +150,13 @@ def forget(path: Path) -> None:
         _baselines.pop(_key(path), None)
 
 
+def not_from_backup(path: Path) -> None:
+    """Raises ``OSError`` when :func:`read_json` could not read ``path`` itself because another program holds it. What came back is the older
+    backup then, and mixed with it and written it would replace what another PC has added since. The caller keeps its part and tries again."""
+    if last_status(path) == STATUS_LOCKED:
+        raise OSError("in use")
+
+
 def last_status(path: Path) -> str:
     """Result of the last :func:`read_json` for ``path`` (``ok``/``missing``/``recovered``/``corrupt``/``locked``)."""
     return _last_status.get(_key(path), STATUS_MISSING)

@@ -218,6 +218,24 @@ class DeskTest(unittest.TestCase):
     def there(self):
         return sp.load(self.file)["accounts"][SID]
 
+    def test_a_locked_file_is_left_alone(self):
+        """v3.6.2: what can be read is the old backup, and that must not replace the file. The mark is written as soon as it can be."""
+        self.go(4)
+        self.desk.mark([1], "done")
+        before = self.file.read_text()
+        def locked(path, **_k):
+            sp.safe_store._last_status[sp.safe_store._key(path)] = sp.safe_store.STATUS_LOCKED
+            return {}
+        with mock.patch.object(sp.safe_store, "read_json", locked):
+            self.desk.mark([2], "endless")
+        self.assertEqual((self.file.read_text(), self.desk.view.marks), (before, {1: "done", 2: "endless"}))
+        self.go(2)
+        self.assertEqual({k: v[0] for k, v in self.there()["marks"].items()}, {"1": "done", "2": "endless"})
+        with mock.patch.object(sp.safe_store, "read_json", locked):
+            self.desk.mark([3], "dropped")
+        self.desk.close()
+        self.assertIn("3", self.there()["marks"])
+
     def test_it_looks_by_itself(self):
         self.go(2)
         self.assertFalse(self.desk.view.loaded)             # Steam and the library come first

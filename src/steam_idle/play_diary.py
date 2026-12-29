@@ -109,7 +109,9 @@ def save(path: Path, ours: dict, days: int, now: float) -> dict:
     """Writes the notes together with those on the disk, and returns them."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with safe_store.FileLock(path):
-        doc = purge(combine(load(path), ours), days, now)
+        disk = load(path)
+        safe_store.not_from_backup(path)
+        doc = purge(combine(disk, ours), days, now)
         safe_store.atomic_write_json(path, doc)
     return doc
 

@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.2] – 2026-12-30
+
+### Opgelost – Talen blijven, losgekoppelde mods zijn niet kwijt, programma's starten betrouwbaar
+- **Een kapot taalbestand maakt plaats:** het programma neemt dan het volgende goede in plaats van gaten te tonen. Een mislukte download houdt de andere niet meer op, een fout wordt één keer gemeld en niet steeds opnieuw, en het verwijderen van de taal op het scherm laat het venster niet meer crashen.
+- **“Programma's bij je games” blijft niet hangen:** een programma dat niet wil starten houdt de andere niet meer tegen, en een dat net sluit start weer voor de volgende game. Een geleegde geschiedenis blijft leeg. Op Linux starten ook snelkoppelingen en eenvoudige scripts.
+- **Losgekoppeld is niet verdwenen:** “Workshop-mods” meldt je mods niet meer als verdwenen alleen omdat er een schijf ontbreekt. Een mod die niet past of niet te lezen is, breekt het kopiëren van de rest niet meer af.
+- **“Lettertypen” vergeet niets:** lettertypen met een apostrof in hun naam werken, een lettertype op een losgekoppelde schijf blijft gekozen, en een volle schijf kost je de lijst met geladen lettertypen niet meer.
+- **Bezet is alleen maar bezet:** als “Stapel der schaamte”, “Speeldagboek”, “Steam-downloads” of de speelgeschiedenis hun bestand even niet kunnen lezen, zetten ze er geen oudere back-up meer voor in de plaats. Op Windows wacht het venster minder vaak terwijl er iets wordt opgeslagen.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Nieuw – Kies je lettertype: 60 inbegrepen, ruim 1.800 andere met één klik

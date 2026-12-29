@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.2] – 2026-12-30
+
+### Naprawiono – Języki zostają, mody z odłączonego dysku nie giną, programy uruchamiają się pewnie
+- **Uszkodzony plik językowy ustępuje miejsca:** program bierze wtedy następny dobry, zamiast pokazywać luki. Jedno nieudane pobieranie nie wstrzymuje już pozostałych, błąd jest zgłaszany raz, a nie w kółko, a usunięcie wyświetlanego języka nie powoduje już awarii okna.
+- **„Programy do twoich gier” się nie zacina:** program, który nie chce się uruchomić, nie zatrzymuje już innych, a ten, który właśnie się zamyka, uruchamia się ponownie do następnej gry. Wyczyszczona historia pozostaje pusta. W Linuksie działają też skróty i proste skrypty.
+- **Odłączony to nie zniknięty:** „Mody z Warsztatu” nie zgłasza już modów jako zaginionych tylko dlatego, że brakuje dysku. Mod, który się nie mieści albo nie da się odczytać, nie przerywa już kopiowania pozostałych.
+- **„Czcionki” niczego nie zapomina:** czcionki z apostrofem w nazwie działają, czcionka na odłączonym dysku pozostaje wybrana, a pełny dysk nie kosztuje cię już listy pobranych czcionek.
+- **Zajęty znaczy tylko zajęty:** jeśli „Kupka wstydu”, „Dziennik gry”, „Pobieranie w Steam” albo historia grania przez chwilę nie mogą odczytać swojego pliku, nie wstawiają już w jego miejsce starszej kopii. W Windows okno rzadziej czeka, gdy coś jest zapisywane.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Nowość – Czcionka do wyboru: 60 w zestawie, ponad 1800 kolejnych na kliknięcie

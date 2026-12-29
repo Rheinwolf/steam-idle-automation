@@ -11,7 +11,9 @@ Three places:
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -172,7 +174,7 @@ def files_of(family: str, known: Iterable[str] = ()) -> tuple[Path, ...]:
     out = []
     for path in map(Path, known):
         try:
-            if ff.read_font(path).family == family:
+            if clean_family(ff.read_font(path).family) == family:         # the settings keep the cleaned name
                 out.append(path)
         except (OSError, ff.NotAFont):
             continue
@@ -256,7 +258,7 @@ def scan(folders: Iterable[str | Path], cache: Path, known: Optional[Mapping[str
             except (OSError, TypeError, ValueError):
                 broken += 1
                 continue
-            now[e.path] = [st.st_mtime_ns, st.st_size, list(info.__dict__.values()) if info else None]
+            now[e.path] = [st.st_mtime_ns, st.st_size, [list(v) if isinstance(v, tuple) else v for v in info.__dict__.values()] if info else None]
             if info is None:
                 broken += 1
             else:
@@ -264,7 +266,8 @@ def scan(folders: Iterable[str | Path], cache: Path, known: Optional[Mapping[str
             if len(now) % 100 == 0:
                 progress(len(now))
     if not stop() and now != before:
-        safe_store.atomic_write_json(cache, {"v": VERSION, "files": now}, indent=None, keep_backup=False)
+        with contextlib.suppress(OSError):          # a full disk: the list is right all the same, the next time takes longer
+            safe_store.atomic_write_json(cache, {"v": VERSION, "files": now}, indent=None, keep_backup=False)
     out = []
     for family, members in groups.items():
         first = ff.first_of((p, i) for p, i, _s in members)
@@ -329,7 +332,7 @@ def _get(url: str, opener: Callable[..., Any], most: int) -> bytes:
     except urllib.error.HTTPError as exc:
         exc.close()
         raise Failed("fonts_gone" if exc.code in (400, 404, 410) else "fonts_no_net") from None
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         raise Failed("fonts_no_net") from exc
     if len(data) > most:
         raise Failed("fonts_wrong")
@@ -381,8 +384,13 @@ def load(font: Font, opener: Callable[..., Any] = urllib.request.urlopen, *, sto
         (folder / LICENCE_FILE).write_text(licence_text(font.licence, font.copyright), encoding="utf-8")
         for name, data in got:
             part = folder / (name + ".part")
-            part.write_bytes(data)
-            os.replace(part, folder / name)
+            try:
+                part.write_bytes(data)
+                os.replace(part, folder / name)
+            except OSError:
+                with contextlib.suppress(OSError):
+                    part.unlink(missing_ok=True)
+                raise
     except OSError as exc:
         raise Failed("fonts_no_write") from exc
     return replace(font, source=LOADED, files=files_in(folder), size=sum(len(d) for _n, d in got))

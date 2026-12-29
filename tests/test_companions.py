@@ -407,6 +407,91 @@ class Desk(Base):
         self.assertTrue(all(self.desk.put("", cp.Program(name=str(i), file="/x")) for i in range(cp.PROGRAMS_MAX)))
         self.assertEqual(self.desk.put("", cp.Program(name="x", file="/x")), "")
 
+    # -- v3.6.2: found while looking for mistakes ----------------------------------------------------
+    def test_the_next_game_comes_while_it_is_closing(self):
+        self.add()
+        self.go(5)
+        self.go(10, 10)
+        self.go(12)
+        self.now += 60                                  # the game has long been over, now the program is asked to close
+        self.desk.tick(self.now)
+        self.assertEqual(len(self.jobs), 1)             # … and takes its time
+        self.now, self.playing = self.now + 10, {20}
+        self.desk.tick(self.now)
+        self.assertEqual(self.launched, ["OBS"])
+        self.work()
+        self.go(12, 20)
+        self.assertEqual((self.launched, len(self.closed), self.desk.rows()[0].state), (["OBS", "OBS"], 1, cp.RUNNING))
+
+    def test_a_change_on_the_other_pc_counts_without_the_list(self):
+        key = self.add()
+        self.go(5)
+        other = self.new()
+        other._pc = "other"
+        other._mine()
+        self.now += 5
+        other.set_on(key, False)
+        self.go(20, 10)
+        self.assertEqual((self.launched, self.desk.view[key].on), ([], False))
+
+    def test_the_past_stays_empty(self):
+        self.add()
+        self.go(5)
+        self.go(10, 10)
+        other = self.new()
+        other._pc = "other"
+        other._mine()
+        self.assertEqual(len(other._doc["past"]), 1)
+        self.desk.clear_past()
+        self.assertEqual(self.desk.past, ())
+        self.now += 5
+        other._note("", 0, cp.CLOSED)                   # it still has the old line in memory
+        self.desk._fresh()
+        self.desk._publish()
+        self.assertEqual(self.what(), ["closed"])
+        self.assertEqual(cp.combine({"past": [{"at": 5, "name": "x", "game": 1, "what": "closed"}]}, {"cleared": 6}), {"programs": {}, "runs": {}, "past": [], "cleared": 6})
+        self.assertNotIn("cleared", cp.clean({"cleared": 1 << 40}))         # a clock that ran ahead
+
+    def test_the_page_does_not_switch_it_on_again(self):
+        key = self.add()
+        seen = self.desk.view[key]
+        self.desk.action("comp_set", {"id": key, "on": False})
+        self.assertEqual(self.desk.edit(key, dataclasses.replace(seen, name="Studio")), key)
+        self.assertEqual((self.desk.view[key].name, self.desk.view[key].on), ("Studio", False))
+
+    def test_back_again_although_the_clock_was_put_back(self):
+        key = self.add()
+        p = self.desk.view[key]
+        self.now += 5000
+        self.desk.remove(key)
+        self.now -= 5000
+        self.desk.put(key, p)
+        self.assertEqual(sorted(self.new_view()), [key])
+
+    def new_view(self):
+        desk = self.new()
+        desk._mine()
+        return desk.view
+
+    def test_an_error_nobody_expected(self):
+        self.add()
+        self.go(5)
+        with mock.patch.object(run, "launch", side_effect=RuntimeError("odd")):
+            self.go(10, 10)
+        self.assertEqual((self.what(), self.desk._busy, self.desk.rows()[0].state), (["broken"], {}, cp.FAILED))
+        self.go(40)
+        self.go(10, 10)
+        with mock.patch.object(run, "close", side_effect=RuntimeError("odd")):
+            self.go(40)
+        self.assertEqual((self.what()[-2:], self.desk._busy), (["started", "stays"], {}))
+
+    def test_no_thread_left(self):
+        self.add()
+        self.go(5)
+        self.desk._thread = mock.Mock(side_effect=RuntimeError("can't start new thread"))
+        self.go(10, 10)
+        self.assertEqual((self.what(), self.desk._busy), (["broken"], {}))
+
     def test_history(self):
         self.engine.settings.comp_keep = 3
         self.add()
@@ -517,11 +602,38 @@ class RealProcesses(unittest.TestCase):
                 run.launch(p)
             self.assertEqual(str(got.exception), what)
 
+    def test_a_starter_on_the_desktop(self):
+        """Many desktops mark them as programs, and none of them can be run."""
+        path, seen = self.root / "x.desktop", []
+        path.write_text("[Desktop Entry]\nType=Application\n")
+        path.chmod(0o755)
+        with mock.patch.object(run.subprocess, "Popen", side_effect=lambda command, **_k: seen.append(command) or SimpleNamespace(pid=5, wait=lambda: 0)):
+            self.assertEqual(run.launch(cp.Program(file=str(path))), 0)
+        self.assertEqual(seen, [["gio", "launch", str(path)]])
+
+    def test_a_script_without_a_first_line(self):
+        path = self.root / "plain.sh"
+        path.write_text('echo "$1" > out.txt; sleep 60\n')
+        path.chmod(0o755)
+        me = self.started(cp.Program(file=str(path), args="hello"))
+        self.assertEqual((self.root / "out.txt").read_text(), "hello\n")
+        self.assertEqual(run.close([me], 5, False), cp.CLOSED)
+
+    def test_the_helper_is_missing(self):
+        """The file is there, so nobody is told that it is not."""
+        path = self.root / "notes.txt"
+        path.write_text("x")
+        with mock.patch.object(run.subprocess, "Popen", side_effect=FileNotFoundError(2, "xdg-open")), self.assertRaises(run.CannotStart) as got:
+            run.launch(cp.Program(file=str(path)))
+        self.assertEqual(str(got.exception), cp.BROKEN)
+
     def test_find_by_name(self):
         me = self.started(cp.Program(file=os.path.realpath("/bin/sleep"), args="60"))
         name = os.path.basename(os.path.realpath("/bin/sleep"))
         self.assertIn(me[0], run.called(name.upper()))
         self.assertEqual(run.called(""), set())
+        self.assertTrue(cp.same_name("Discord.exe", "discord"))
+        self.assertFalse(cp.same_name(".exe", ""))
         self.assertIsInstance(run.running_now(), list)
 
 

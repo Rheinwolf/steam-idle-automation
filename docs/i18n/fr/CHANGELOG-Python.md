@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.2] – 2026-12-30
+
+### Corrigé – Les langues restent, les mods débranchés ne sont pas perdus, les programmes démarrent à coup sûr
+- **Un fichier de langue abîmé laisse sa place :** le programme prend alors le bon fichier suivant au lieu d'afficher des trous. Un téléchargement raté ne bloque plus les autres, une erreur est signalée une fois et non sans cesse, et supprimer la langue affichée ne fait plus planter la fenêtre.
+- **« Programmes pour tes jeux » ne se bloque plus :** un programme qui refuse de démarrer n'arrête plus les autres, et celui qui est en train de se fermer redémarre pour le jeu suivant. Un historique vidé reste vide. Sous Linux, les raccourcis et les scripts simples démarrent aussi.
+- **Débranché ne veut pas dire disparu :** « Mods du Workshop » ne signale plus tes mods comme disparus simplement parce qu'un disque manque. Un mod qui ne tient plus ou qui est illisible n'interrompt plus la copie des autres.
+- **« Polices » n'oublie rien :** les polices avec une apostrophe dans leur nom fonctionnent, une police sur un disque débranché reste choisie, et un disque plein ne te coûte plus la liste des polices chargées.
+- **Occupé veut seulement dire occupé :** si « Pile de la honte », « Journal de jeu », « Téléchargements Steam » ou l'historique de jeu ne peuvent pas lire leur fichier un instant, ils ne le remplacent plus par une sauvegarde plus ancienne. Sous Windows, la fenêtre attend moins souvent pendant un enregistrement.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Nouveau – La police de ton choix : 60 incluses, plus de 1 800 autres à la demande

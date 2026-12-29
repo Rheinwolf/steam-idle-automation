@@ -424,7 +424,9 @@ def save(path: Path, seen: Mapping[int, int], new: Iterable[Done], o: Mapping[st
     """Adds the new ones to what is on the disk, and returns the whole list."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with safe_store.FileLock(path):
-        doc = _join(load(path), {"seen": dict(seen), "done": list(new)})
+        disk = load(path)
+        safe_store.not_from_backup(path)
+        doc = _join(disk, {"seen": dict(seen), "done": list(new)})
         doc["done"] = kept(doc["done"], o, now)
         safe_store.atomic_write_json(path, _plain(doc))
     return tuple(doc["done"])
@@ -433,4 +435,6 @@ def save(path: Path, seen: Mapping[int, int], new: Iterable[Done], o: Mapping[st
 def forget(path: Path) -> None:
     """Empties the list. What is up to date stays known, so nothing comes back as new."""
     with safe_store.FileLock(path):
-        safe_store.atomic_write_json(path, _plain({**load(path), "done": []}))
+        disk = load(path)
+        safe_store.not_from_backup(path)
+        safe_store.atomic_write_json(path, _plain({**disk, "done": []}))

@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.2] – 2026-12-30
+
+### Naprawiono – Listy z komputera się zgadzają
+- **Programy i mody:** telefon pokazuje to, co wie komputer, więc poprawki dla „Programy do twoich gier” i „Mody z Warsztatu” docierają także tam. Sama aplikacja się nie zmienia (Android i iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Nowość – Wybór czcionki okna na PC z telefonu

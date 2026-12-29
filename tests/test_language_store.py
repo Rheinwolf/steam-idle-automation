@@ -1,5 +1,6 @@
 """v3.6.0: languages as single files: which one is used, fetching a missing one, removing one, and updates."""
 import hashlib
+import http.client
 import io
 import json
 import shutil
@@ -12,7 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import i18n, language_files as lf, language_store as store, remote_settings, self_update
+from steam_idle import folder_move, i18n, language_files as lf, language_store as store, remote_settings, self_update
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "languages"
@@ -89,6 +90,25 @@ class FilesTest(BuiltProgram):
             store.tidy()
             self.assertEqual(sorted(p.name for p in self.program.iterdir()), ["de.json", "en.json"])
 
+    def test_a_damaged_file_gives_way_to_a_good_one(self):
+        for code in ("en", "de"):
+            (self.program / f"{code}.json").write_text("{", encoding="utf-8")
+        self.assertEqual(i18n.Translator("en")("lang_title"), json.loads(
+            (SOURCE / "en.json").read_text(encoding="utf-8"))["texts"]["languages"]["lang_title"])      # the one inside
+        self.assertEqual(i18n.Translator("de").language, "en")
+        self.assertFalse(lf.available("de"))
+        store.fetch("de", self.web())
+        self.assertEqual((i18n.Translator("de").language, store.place("de")), ("de", store.FETCHED))
+        shutil.copy(SOURCE / "de.json", self.program)           # an update repairs it
+        self.assertEqual(store.place("de"), store.PROGRAM)
+
+    def test_a_removed_language_is_spoken_until_the_restart(self):
+        t = i18n.Translator("de")
+        want = t("lang_title")
+        store.remove("de", "en")
+        self.assertEqual(t("lang_title"), want)
+        self.assertNotEqual(t("lang_title"), i18n.Translator("en")("lang_title"))
+
 
 class FetchTest(BuiltProgram):
     def test_a_language_comes_from_the_release_of_this_version(self):
@@ -112,6 +132,7 @@ class FetchTest(BuiltProgram):
         self.refused(store.MISSING, broken(urllib.error.HTTPError("u", 404, "", {}, None)))
         self.refused(store.OFFLINE, broken(urllib.error.HTTPError("u", 503, "", {}, None)))
         self.refused(store.OFFLINE, broken(TimeoutError()))
+        self.refused(store.OFFLINE, broken(http.client.BadStatusLine("what?")))
 
     def test_remove(self):
         store.fetch("fr", self.web())
@@ -168,6 +189,43 @@ class DeskTest(BuiltProgram):
         self.wait(desk, 1)
         self.assertNotEqual(i18n.Translator("fr")("language_restart"), "vieux")
 
+    def offline(self, _request, timeout):
+        self.asked.append(1)
+        raise TimeoutError()
+
+    def test_a_phone_that_asks_all_the_time_does_not_make_the_pc_do_so(self):
+        desk = self.desk("de", opener=self.offline)
+        for second in range(5):
+            i18n.phone_language("fr", "de")
+            desk.tick(100 + second)
+            self.wait(desk, 1)
+        self.assertEqual(len(self.asked), 1)
+        i18n.phone_language("fr", "de")
+        desk.tick(200 + store.RETRY_SECONDS)
+        self.wait(desk, 2)
+
+    def test_the_same_trouble_is_told_once_unless_somebody_asked(self):
+        desk = self.desk("fr", opener=self.offline)
+        for round_ in range(3):
+            desk.tick(100 + round_ * 2 * store.RETRY_SECONDS)
+            self.wait(desk, round_ + 1)
+        self.assertEqual([reason for _code, reason in self.news], [store.OFFLINE, store.KNOWN, store.KNOWN])
+        desk.chosen()
+        self.wait(desk, 4)
+        self.assertEqual(self.news[-1], ("fr", store.OFFLINE))
+
+    def test_one_broken_answer_does_not_block_the_next_language(self):
+        good = self.web()
+
+        def opener(request, timeout):
+            if "fr.json" in request.full_url:
+                raise RuntimeError("no idea")
+            return good(request, timeout)
+        desk = self.desk("de", opener=opener)
+        desk.fetch(["fr", "ja"])
+        self.wait(desk, 2)
+        self.assertEqual((desk.busy, lf.available("ja")), (set(), True))
+
     def test_a_file_that_does_not_exist_is_asked_for_once(self):
         def gone(_request, timeout):
             self.asked.append(1)
@@ -178,6 +236,18 @@ class DeskTest(BuiltProgram):
             self.wait(desk, 1)
         self.assertEqual(len(self.asked), 1)
         self.assertEqual(self.news, [("fr", store.MISSING)])
+
+
+class MoveTest(BuiltProgram):
+    def test_fetched_languages_move_with_the_data(self):
+        home = self.tmp / "home"
+        (home / "languages").mkdir(parents=True)
+        for name in ("fr.json", "pt-BR.json", "notes.txt"):
+            (home / "languages" / name).write_text("{}")
+        found = [Path(rel).as_posix() for rel in folder_move.files_of(folder_move.DATA, home)]
+        self.assertEqual(found, ["languages/fr.json", "languages/pt-BR.json"])
+        with mock.patch.object(lf, "program_dir", return_value=home / "languages"):         # portable: they belong to the program
+            self.assertEqual(list(folder_move.files_of(folder_move.DATA, home)), [])
 
 
 class UpdateTest(unittest.TestCase):

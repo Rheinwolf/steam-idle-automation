@@ -43,7 +43,7 @@ class FontsDialog(ToolDialog):
         super().__init__(win, "fonts_title", "fonts_hint", 1060, 780)
         t = self.t
         self.language, self.fonts, self.stopped = t.language, [], threading.Event()
-        self.previews, self.busy = font_use.Previews(), False
+        self.previews, self.busy, self.round = font_use.Previews(), False, 0
         self.role, self.search = ComboBox(self), SearchLineEdit(self)
         for role in fs.ROLES:
             self.role.addItem("")
@@ -141,14 +141,17 @@ class FontsDialog(ToolDialog):
         self.own: list[fs.Font] = []
         self._merge()
         self.status.setText(self.t("fonts_reading"))
+        self.round += 1                 # an older round that is still reading other folders has nothing more to say
+        now = self.round
         mine = fs.loaded_dir()
         folders = [mine, *map(Path, self.s.font_folders)]
         skip = {str(mine / fs.folder_name(f.family)) for f in self.known if f.source == fs.LOADED}
         kinds, index = {f.family.casefold(): f.kind for f in self.known}, Path(cfg.CACHE_DIR) / fs.INDEX_FILE
-        in_background(self, lambda: fs.scan(folders, index, kinds, skip=skip, stop=self.stopped.is_set), self._read)
+        in_background(self, lambda: fs.scan(folders, index, kinds, skip=skip, stop=lambda: self.stopped.is_set() or self.round != now),
+                      lambda got: self._read(got, now))
 
-    def _read(self, got: Any) -> None:
-        if self.closed:
+    def _read(self, got: Any, number: int) -> None:
+        if self.closed or number != self.round:
             return
         if isinstance(got, Exception):
             self.status.setText(str(got))
@@ -235,9 +238,14 @@ class FontsDialog(ToolDialog):
         chosen = {getattr(self.s, r) for r in fs.ROLES if r != self.role_key} - {""}
         files = []
         for path in self.s.qt_font_files:
-            with contextlib.suppress(OSError, ff.NotAFont):
-                if ff.read_font(path).family in chosen:
-                    files.append(path)
+            try:
+                mine = fs.clean_family(ff.read_font(path).family) in chosen
+            except ff.NotAFont:
+                continue
+            except OSError:
+                mine = bool(chosen)             # its drive is not plugged in: another role may still want it
+            if mine:
+                files.append(path)
         if font.source == fs.OWN:
             files += [str(p) for p in font.files]
         self.win.set_option("qt_font_files", fs.clean_paths(files))
@@ -303,7 +311,7 @@ class FontsDialog(ToolDialog):
         gone = {}
         for font in fonts:
             for role in fs.ROLES:
-                if getattr(self.s, role) == font.family:
+                if getattr(self.s, role) == fs.clean_family(font.family):
                     self.win.set_option(role, "")
             font_use.forget(font.family)
             try:

@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.6.2] – 2026-12-30
+
+### Opgelost – De lijsten van de pc kloppen
+- **Programma's en mods:** de telefoon toont wat de pc weet, dus de correcties voor “Programma's bij je games” en “Workshop-mods” komen daar ook aan. De app zelf is niet veranderd (Android en iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Nieuw – Het lettertype van het pc-venster op de telefoon kiezen

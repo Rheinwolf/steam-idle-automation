@@ -110,6 +110,7 @@ def save(folder: Path, year: int, ours: dict) -> None:
     path = file_for(folder, year)
     with safe_store.FileLock(path):
         disk = safe_store.read_json(path, default={}, expect=dict)
+        safe_store.not_from_backup(path)
         safe_store.atomic_write_json(path, combine(disk, ours))
 
 

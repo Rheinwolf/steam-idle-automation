@@ -17,7 +17,7 @@ from .tool_dialogs import GREEN, GREY, AMBER, ToolDialog, show
 
 def news(win, code: str, reason: str) -> None:
     """A language has arrived, or not: say so if it is the one that was picked."""
-    if code != win.settings.language:
+    if code != win.settings.language or reason == store.KNOWN:
         return
     if reason:
         tell(win, win.t("lang_fail_" + reason, name=LANGUAGE_NAMES[code]), error=True)
@@ -91,6 +91,9 @@ class LanguagesDialog(ToolDialog):
     def arrived(self, code: str, reason: str) -> None:
         if not self.closed:
             name = LANGUAGE_NAMES[code]
+            if reason == store.KNOWN:
+                self.refresh()
+                return
             self.status.setText(self.t("lang_fail_" + reason if reason else "lang_done", name=name))
             self.refresh()
 

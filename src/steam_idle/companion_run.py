@@ -84,16 +84,24 @@ def launch(p: cp.Program) -> int:
             _reap(process)
             return process.pid
         words = shlex.split(p.args)
-        own = not p.link and os.access(p.file, os.X_OK) and not os.path.isdir(p.file)
+        starter = sys.platform != "darwin" and not p.link and p.file.lower().endswith(".desktop")
+        own = not p.link and not starter and os.access(p.file, os.X_OK) and not os.path.isdir(p.file)
         if own:
             command = [p.file, *words]
         elif sys.platform == "darwin":
             command = ["open", p.file, *(["--args", *words] if words else [])]
-        elif p.file.lower().endswith(".desktop"):       # a starter is not a text to look at
+        elif starter:                                   # not a text to look at, and on the desktop it is marked as a program although it is none
             command = ["gio", "launch", p.file]
         else:
             command = ["xdg-open", p.file]
-        process = subprocess.Popen(command, cwd=where, start_new_session=True, **quiet)
+        try:
+            process = subprocess.Popen(command, cwd=where, start_new_session=True, **quiet)
+        except FileNotFoundError as exc:
+            raise CannotStart(cp.BROKEN) from exc       # the file was there a moment ago: what is missing is the helper, or what the first line of a script names
+        except OSError as exc:
+            if not own or exc.errno != errno.ENOEXEC:
+                raise
+            process = subprocess.Popen(["/bin/sh", *command], cwd=where, start_new_session=True, **quiet)      # a script without a first line, as every terminal does it
         _reap(process)
         return process.pid if own else 0
     except OSError as exc:

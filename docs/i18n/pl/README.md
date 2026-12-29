@@ -557,6 +557,7 @@ steam-idle serve playtime
 | 3.5.9 | Obserwuj i zabezpieczaj mody z Warsztatu | ✅ |
 | 3.6.0 | Każdy język to osobny plik | ✅ |
 | 3.6.1 | Czcionka do wyboru: 60 w zestawie, ponad 1800 kolejnych na kliknięcie | ✅ |
+| 3.6.2 | Języki zostają, mody z odłączonego dysku nie giną, programy uruchamiają się pewnie | ✅ |
 
 ## Społeczność
 

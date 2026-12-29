@@ -112,6 +112,25 @@ class BookTest(unittest.TestCase):
         self.assertEqual(b.learn({"1": GONE, "2": GONE, "3": said("x", 100)}, options(), NOW), [])
         self.assertEqual(sum(bool(f.gone_at) for f in b.mods.values()), 2)
 
+    def test_one_author_deletes_everything(self):
+        """v3.6.2: that many at once are not believed at first, but not doubted for ever either."""
+        b, all_gone = book_of(_1=fact(), _2=fact(), _3=fact()), {k: GONE for k in "123"}
+        self.assertIsNone(b.learn(all_gone, options(), NOW))
+        b = mw.book_from(json.loads(json.dumps(mw.book_to(b))))             # the program was started again
+        self.assertIsNone(b.learn(all_gone, options(), NOW + 23 * HOUR))
+        self.assertEqual([n.kind for n in b.learn(all_gone, options(), NOW + DAY)], ["gone"] * 3)
+        self.assertEqual((b.doubt, {f.gone_at for f in b.mods.values()}), (0.0, {NOW}))
+        b = book_of(_1=fact(), _2=fact(), _3=fact())
+        self.assertIsNone(b.learn(all_gone, options(), NOW))
+        b.learn({k: said("x", 100) for k in "123"}, options(), NOW + HOUR)
+        self.assertIsNone(b.learn(all_gone, options(), NOW + 2 * DAY))      # another bad day begins anew
+
+    def test_a_folder_that_cannot_be_read(self):
+        def newest(_folder):
+            raise PermissionError(errno.EACCES, "no")
+        got = mw.here([ml.WorkshopItem(10, "1", Path("/x"), 3)], newest)
+        self.assertEqual(got["1"].mark, "")
+
     def test_the_list_could_not_be_read(self):
         b = book_of(_1=fact())
         b.look({"1": self.here("1", have=0)}, NOW)
@@ -121,7 +140,9 @@ class BookTest(unittest.TestCase):
         b = book_of(_1=fact(), _2=fact(copy=mw.Copy(NOW, "100", "G/W [2]", 3)))
         b.look({}, NOW, whole=False)
         self.assertTrue(b.mods["1"].files)
-        b.look({}, NOW + 1)
+        b.look({}, NOW, whole=False, games=(20,))
+        self.assertTrue(b.mods["1"].files)
+        b.look({}, NOW + 1, whole=False, games=(10,))                                 # the drive of its game is there
         self.assertEqual(b.ask(), ["1", "2"])                                          # one last question: was it taken down?
         b.learn({"1": said("Wire", 100), "2": said("W", 100)}, options(), NOW + 2)
         b.tidy(NOW + 2)
@@ -297,6 +318,13 @@ class CopyTest(unittest.TestCase):
         self.b.look({"8": empty}, NOW, whole=False)
         self.assertEqual(self.run_all(empty)[0].busy, 1)
 
+    def test_a_large_one_that_has_vanished_leaves_room_for_the_others(self):
+        todo = [self.mod("1", {"a": b"x" * 50}), self.mod("2", {"a": b"x" * 5}), self.mod("3", {"a": b"x" * 6}), self.mod("4", {"a": b"x" * 60})]
+        self.b.learn({"1": GONE, "2": GONE}, self.o, NOW)
+        self.o["mods_free_mb"] = 1
+        got, whole = self.run_all(*todo, free=lambda _p: mw.MB + 20)
+        self.assertEqual((got.full, whole, got.done), (True, False, ["2", "3"]))
+
     def test_stopped_halfway(self):
         h, calls = self.mod(), []
         got, whole = self.run_all(h, stopped=lambda: calls.append(1) or len(calls) > 2)
@@ -339,9 +367,13 @@ class CopyTest(unittest.TestCase):
             got, whole = self.run_all(*todo)
         self.assertEqual((got.count, len(got.problems), whole, got.bad), (4, 2, True, {10}))
         self.assertNotIn(str(self.home), "".join(got.problems))
-        with mock.patch.object(mw, "copy_mod", broken(set("123456"))):
+        with mock.patch.object(mw, "copy_mod", broken(set("123456"))), mock.patch.object(mw, "_takes", lambda _root: False):
             got, whole = self.run_all(*todo)
-        self.assertEqual((len(got.problems), whole), (3, False))
+        self.assertEqual((len(got.problems), whole), (3, False))            # it is the drive
+        with mock.patch.object(mw, "copy_mod", broken({"1", "2", "3"})):
+            got, whole = self.run_all(*todo)
+        self.assertEqual((len(got.problems), whole, got.same), (3, True, 3))       # v3.6.2: it is the mods
+        self.assertFalse([p for p in self.root.iterdir() if p.is_file()])
         with mock.patch.object(mw, "copy_mod", side_effect=OSError(errno.ENOSPC, "full")):
             self.assertTrue(self.run_all(*todo)[0].full)
 
@@ -443,6 +475,79 @@ class DeskTest(unittest.TestCase):
 
     def states(self, place=hidden_games.TOOLS):
         return {r.name: r.state for r in self.desk.rows(place)}
+
+    # -- v3.6.2: found while looking for mistakes ----------------------------------------------------
+    def test_a_drive_that_is_not_plugged_in(self):
+        """Its mods have not been given up; one whose copy nobody has must not vanish from the list."""
+        self.do(self.desk.start)
+        (self.home / "steam/steamapps/libraryfolders.vdf").write_text(f'"libraryfolders"\n{{\n"1"\n{{\n"path" "{(self.home / "usb").as_posix()}"\n}}\n}}\n', encoding="utf-8")
+        for f in ("appmanifest_20.acf", "workshop/appworkshop_20.acf"):
+            (self.home / "steam/steamapps" / f).unlink()
+        import shutil
+        shutil.rmtree(self.home / "steam/steamapps/workshop/content/20")
+        self.now += DAY
+        self.do(self.desk.start)
+        self.assertEqual(set(self.states()), {"Wire", "PAC3", "Skin", "Hero"})
+
+    def test_a_locked_file_is_written_later(self):
+        self.desk.tick(0.0)
+        with mock.patch.object(mw, "save", lambda *_a: False):
+            self.do(self.desk.start)
+        self.assertEqual(self.make().rows(hidden_games.TOOLS), [])
+        self.tick()
+        self.desk._saver.join(10)
+        self.assertEqual((len(self.steam.asked), len(self.make().rows(hidden_games.TOOLS))), (1, 4))
+        with mock.patch.object(mw, "save", side_effect=OSError("full")):
+            self.now += DAY
+            self.do(self.desk.start)
+        self.desk.close()
+        self.assertEqual(self.make()._book().at, int(self.now))
+
+    def test_a_mod_that_cannot_be_copied_costs_no_question(self):
+        self.s.mods_copy, real = True, mw.copy_mod
+
+        def broken(book, h, *a, **kw):
+            if h.item == WIRE:
+                raise PermissionError(errno.EACCES, "no")
+            return real(book, h, *a, **kw)
+        self.desk.tick(0.0)
+        with mock.patch.object(mw, "copy_mod", broken):
+            for _ in range(5):
+                self.tick(1.1)
+        self.assertEqual((len(self.steam.asked), len(self.files()), len(self.desk.view.last.problems)), (1, 3, 1))
+        self.tick(1.1)
+        self.assertEqual((len(self.steam.asked), len(self.files())), (1, 4))
+
+    def test_steam_leaves_out_the_one_that_is_waited_for(self):
+        self.do(self.desk.start)
+        self.steam.says[SKIN] = GONE
+        self.now += DAY
+        self.do(self.desk.start)
+        del self.steam.says[SKIN]
+        self.tick()
+        self.tick(6)
+        asked = len(self.steam.asked)
+        for _ in range(5):
+            self.tick()
+        self.assertEqual(len(self.steam.asked), asked)
+
+    def test_steam_comes_later(self):
+        self.s.steam_path = ""
+        with mock.patch.object(desk_, "find_steam_folder", lambda _p: None):
+            desk = self.make()
+            desk.tick(0.0)
+            self.assertEqual(desk.rows(hidden_games.TOOLS), [])
+        self.s.steam_path = str(self.home / "steam")
+        desk._seen = desk._now()
+        self.desk = desk
+        self.do(desk.start)
+        self.assertEqual((len(desk.rows(hidden_games.TOOLS)), len(self.make().rows(hidden_games.TOOLS))), (4, 4))
+
+    def test_a_phone_that_names_a_mod_oddly(self):
+        self.do(self.desk.start)
+        for item in (int(WIRE), None, [WIRE]):
+            self.assertFalse(self.desk.action("mods_save", {"item": item})["ok"], item)
+        self.assertEqual((self.desk.running, self.files()), (False, []))
 
     def test_a_look(self):
         self.assertEqual(self.desk.waking, True)

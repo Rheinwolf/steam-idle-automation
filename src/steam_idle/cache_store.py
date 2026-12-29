@@ -53,6 +53,7 @@ GENTLE_ROWS = 400         # a gentle load pauses for a millisecond after this ma
 
 _lock = threading.RLock()
 _conns: dict[str, sqlite3.Connection] = {}
+_keys: dict[str, str] = {}      # folder as it was given -> its key; asked of the system only once
 _rows: dict[tuple[str, str], dict[tuple[str, str], str]] = {}   # last written text per row (small documents)
 _wiped: dict[tuple[str, str], int] = {}     # how often a document was marked old or deleted in this run
 _memory_only = False
@@ -66,6 +67,9 @@ def _inside(folder: Path, name: str) -> str:
     """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
     base = os.path.realpath(os.fspath(folder))
     full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):      # v3.6.2: on Windows one of the two can come with a long prefix for a moment
+        base = os.path.realpath(os.fspath(folder))
+        full = os.path.realpath(os.path.join(base, name))
     if not full.startswith(base + os.sep):
         raise ValueError(f"not a cache file name: {name!r}")
     return full
@@ -81,7 +85,25 @@ def db_path(folder: Path) -> Path:
 
 
 def _folder_key(folder: Path) -> str:
-    return os.path.realpath(os.fspath(folder))
+    """The name under which a folder is known here, the same for as long as its database is open.
+
+    Windows can spell a real path in another way while the file is being written (with its long prefix in front). Asked each time, a
+    read did not find the open connection under the new name and waited for the save after all (v3.6.2).
+    """
+    given = os.fspath(folder)
+    key = _keys.get(given)
+    if key is None:
+        key = _keys.setdefault(given, _usual(os.path.realpath(given)))
+    return key
+
+
+def _usual(path: str) -> str:
+    """The path without the long form of Windows; only for comparing, never to open anything."""
+    for long, short in (("\\\\?\\UNC\\", "\\\\"), ("\\\\?\\", "")):
+        if path.startswith(long):
+            path = short + path[len(long):]
+            break
+    return os.path.normcase(path)
 
 
 def _side_files(folder: Path, doc: str) -> list[str]:
@@ -120,6 +142,7 @@ def close_all() -> None:
             except sqlite3.Error:
                 pass
         _conns.clear()
+        _keys.clear()
         _rows.clear()
 
 

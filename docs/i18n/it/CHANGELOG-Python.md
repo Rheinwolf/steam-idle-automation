@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.2] – 2026-12-30
+
+### Corretto – Le lingue restano, le mod scollegate non sono perse, i programmi partono sempre
+- **Un file di lingua rovinato si fa da parte:** il programma prende il successivo che funziona invece di mostrare dei vuoti. Un download fallito non blocca più gli altri, un errore viene segnalato una volta e non di continuo, e togliere la lingua visualizzata non fa più chiudere la finestra.
+- **“Programmi per i tuoi giochi” non si blocca:** un programma che non vuole partire non ferma più gli altri, e uno che si sta chiudendo riparte per il gioco successivo. Una cronologia svuotata resta vuota. Su Linux partono anche i collegamenti e gli script semplici.
+- **Scollegato non vuol dire sparito:** “Mod del Workshop” non segnala più le tue mod come sparite solo perché manca un'unità. Una mod che non ci sta o non si può leggere non interrompe più la copia delle altre.
+- **“Caratteri” non dimentica nulla:** i caratteri con un apostrofo nel nome funzionano, un carattere su un'unità scollegata resta scelto, e un disco pieno non ti costa più l'elenco dei caratteri caricati.
+- **Occupato vuol dire solo occupato:** se “Pila della vergogna”, “Diario di gioco”, “Download di Steam” o la cronologia di gioco non riescono a leggere il loro file per un attimo, non mettono più al suo posto una copia più vecchia. Su Windows la finestra aspetta meno spesso mentre si salva qualcosa.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Novità – Il carattere che vuoi: 60 inclusi, oltre 1.800 altri con un clic

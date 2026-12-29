@@ -53,6 +53,7 @@ class PileDesk:
         self.tools = SaveTools(engine)
         self._doc: Optional[dict] = None
         self._account = play_history.UNKNOWN
+        self._dirty = False         # a note is only in memory: the file was in use, the disk full, or the folder on its way
         self._thread: Optional[threading.Thread] = None
         self._next = self._rest = 0.0
         self._first = True
@@ -87,6 +88,8 @@ class PileDesk:
         if self._first:
             self._first, self._next = False, now + START_SECONDS
             return
+        if self._dirty:
+            self._save()
         o, wall = self.options, self._clock()
         if self.view.failed and not self.view.loaded and self.engine.games:
             self.wake()                             # somebody asked before the library was there
@@ -110,13 +113,20 @@ class PileDesk:
 
     def other_account(self) -> None:
         """Another person is signed in to Steam now, with a pile of their own."""
+        self._last_chance()
         self._doc, self._account, self._thread, self._next, self._rest = None, play_history.UNKNOWN, None, 0.0, 0.0
         self._redo = False
         self._show(View())
 
     def close(self) -> None:
-        """Quitting. Every note is written at once, so nothing is left to do."""
+        """Quitting. Every note is written at once; what could not be written gets its last chance."""
         self._thread = None
+        self._last_chance()
+
+    def _last_chance(self) -> None:
+        if self._dirty and self._doc is not None and not folder_move.MOVING.is_set():
+            self._save()
+        self._dirty = False
 
     # -- the file ------------------------------------------------------------------------------------
     def _mine(self) -> dict:
@@ -132,8 +142,9 @@ class PileDesk:
     def _save(self) -> None:
         assert self._doc is not None
         try:
-            self._doc = sp.save(self._path(), self._doc, self._account)
-        except (OSError, RuntimeError, ValueError) as exc:      # it stays in memory and goes along with the next note
+            self._doc, self._dirty = sp.save(self._path(), self._doc, self._account), False
+        except (OSError, RuntimeError, ValueError) as exc:      # it stays in memory and is tried again
+            self._dirty = True
             dlog_warn("pile", f"save: {exc}")
 
     def _notes(self) -> dict[str, Any]:
@@ -151,6 +162,7 @@ class PileDesk:
         if self.view.loaded and day in mine["days"]:            # the chart ends with the same number as the line above it
             o = self.options
             mine["days"][day] = sp.note(sp.sums(self._judge(dataclasses.replace(self.view, **self._notes()), o), o))
+        self._dirty = True
         if not self._waits:
             self._save()
         self._show(dataclasses.replace(self.view, **self._notes()))

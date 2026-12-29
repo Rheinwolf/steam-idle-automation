@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.2] – 2026-12-30
+
+### Behoben – Die Listen vom PC stimmen
+- **Programme und Mods:** Das Handy zeigt, was der PC weiß, also kommen die Korrekturen für „Programme zu deinen Spielen“ und „Workshop-Mods“ auch dort an. Die App selbst ist unverändert (Android und iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Neu – Die Schrift des PC-Fensters am Handy aussuchen

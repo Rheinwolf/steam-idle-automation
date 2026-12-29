@@ -5,10 +5,11 @@ One file in the data folder, ``companions.json``::
     {"programs": {"<id>": {"at": 1798000000, "name": "OBS", "file": "C:\\…\\obs64.exe", "args": "", "folder": "", "process": "", "on": true,
                            "games": null, "never": [], "when": "start", "wait": 0, "end": "close", "small": false, "once": true}},
      "runs": {"<this PC>": [{"id": "<id>", "pids": [[4711, "133…"]], "game": 730, "at": 1798000000}]},
-     "past": [{"at": 1798000000, "name": "OBS", "game": 730, "what": "started"}]}
+     "past": [{"at": 1798000000, "name": "OBS", "game": 730, "what": "started"}], "cleared": 0}
 
 A program that was deleted stays as its time alone, so the other PC or an older copy does not bring it back. ``runs``: what this program
-has started and has not closed yet; it survives a restart, so an open recording is still closed after an update.
+has started and has not closed yet; it survives a restart, so an open recording is still closed after an update. ``cleared``: when the
+person emptied the past, so another PC that still has it in memory does not bring it back.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import posixpath
 import re
 import socket
 import sys
+import time
 import uuid
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -39,6 +41,7 @@ SWITCHES = {"comp_on": True, "comp_desktop": True, "comp_phone": False}
 LIMITS = {"comp_linger": (15, 0, 600), "comp_grace": (10, 1, 120), "comp_keep": (100, 0, 1000)}
 CHOICES = {"comp_tell": (TELLS, TROUBLE)}
 FILE_NAME = "companions.json"
+DAY = 86400
 PROGRAMS_MAX, NAME_MAX, PATH_MAX, ARGS_MAX, WAIT_MAX, PAST_MAX, PIDS_MAX = 50, 60, 1000, 2000, 600, 1000, 60
 _LINK = re.compile(r"[A-Za-z][A-Za-z0-9+.\-]+:")         # two letters at least: "C:" is a drive
 
@@ -193,7 +196,7 @@ def past_from(raw: Any) -> Optional[Past]:
 
 def this_pc() -> str:
     """Two PCs may share the folder, and neither may touch what only runs on the other. Not a name anybody can read."""
-    return hashlib.sha256(f"{socket.gethostname()}|{sys.platform}".encode("utf-8", "replace")).hexdigest()[:16]
+    return hashlib.sha256(f"{socket.gethostname().split('.')[0]}|{sys.platform}".encode("utf-8", "replace")).hexdigest()[:16]
 
 
 def new_id() -> str:
@@ -210,7 +213,10 @@ def clean(doc: Any) -> dict:
             programs[str(key)] = raw_of(p) if p.file else {"at": p.at}
     runs = {str(pc): [asdict(r) for r in map(run_from, mine) if r is not None] for pc, mine in _dict(doc.get("runs")).items() if isinstance(mine, list)}
     past = doc.get("past") if isinstance(doc.get("past"), list) else []
-    return {"programs": programs, "runs": {pc: mine for pc, mine in runs.items() if mine}, "past": [asdict(x) for x in map(past_from, past) if x is not None][-PAST_MAX:]}
+    cleared = doc["cleared"] if _whole(doc.get("cleared")) and doc["cleared"] < time.time() + DAY else 0      # a clock that ran ahead must not keep the past empty for years
+    out = {"programs": programs, "runs": {pc: mine for pc, mine in runs.items() if mine},
+           "past": [asdict(x) for x in map(past_from, past) if x is not None and x.at > cleared][-PAST_MAX:]}
+    return out | {"cleared": cleared} if cleared else out
 
 
 def combine(theirs: Any, ours: Any, newer: bool = True) -> dict:
@@ -225,7 +231,9 @@ def combine(theirs: Any, ours: Any, newer: bool = True) -> dict:
         if (mark := tuple(x.values())) not in seen:
             seen.add(mark)
             past.append(x)
-    a["past"] = sorted(past, key=lambda x: x["at"])[-PAST_MAX:]
+    if cleared := max(a.get("cleared", 0), b.get("cleared", 0)):
+        a["cleared"] = cleared
+    a["past"] = sorted((x for x in past if x["at"] > cleared), key=lambda x: x["at"])[-PAST_MAX:]
     return a
 
 
@@ -233,8 +241,8 @@ def load(path: Path) -> dict:
     return clean(safe_store.read_json(path, default={}, expect=dict))
 
 
-def save(path: Path, ours: dict, pc: str, keep: int, cleared: int = 0) -> dict:
-    """Writes the programs together with those on the disk, and returns them. ``cleared``: nothing older than this second is kept of the past."""
+def save(path: Path, ours: dict, pc: str, keep: int) -> dict:
+    """Writes the programs together with those on the disk, and returns them."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with safe_store.FileLock(path):
         disk = load(path)
@@ -243,8 +251,7 @@ def save(path: Path, ours: dict, pc: str, keep: int, cleared: int = 0) -> dict:
         doc = combine(disk, ours)
         if pc not in ours["runs"]:
             doc["runs"].pop(pc, None)
-        past = [x for x in doc["past"] if x["at"] > cleared]
-        doc["past"] = past[-keep:] if keep else []
+        doc["past"] = doc["past"][-keep:] if keep else []
         safe_store.atomic_write_json(path, doc)
     return doc
 
@@ -270,8 +277,9 @@ def with_game(p: Program, appid: int, on: bool) -> Program:
 
 
 def same_name(a: str, b: str) -> bool:
-    """Linux keeps "Discord" and "discord" apart, Windows does not; for finding a program neither matters."""
-    return bool(a) and a.casefold() == b.casefold()
+    """Linux keeps "Discord" and "discord" apart, Windows does not; for finding a program neither matters, and nobody types ".exe"."""
+    a, b = (x.casefold().removesuffix(".exe") for x in (a, b))
+    return bool(a) and a == b
 
 
 def bad_file(p: Program) -> str:

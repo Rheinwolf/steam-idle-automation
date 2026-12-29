@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.2] – 2026-12-30
+
+### Fixed – Languages stay, unplugged mods are not lost, programs start reliably
+- **A broken language file steps aside:** the program then takes the next good one instead of showing gaps. One download that fails no longer holds up the others, an error is reported once and not again and again, and removing the language that is on screen no longer crashes the window.
+- **“Programs for your games” does not get stuck:** one program that will not start no longer stops the others, and one that is just closing starts again for the next game. A cleared history stays cleared. On Linux, shortcuts and simple scripts start as well.
+- **An unplugged drive is not a disappearance:** “Workshop mods” no longer reports your mods as gone just because a drive is missing. One mod that does not fit or cannot be read no longer ends the copying of the rest.
+- **“Fonts” forgets nothing:** fonts with an apostrophe in their name work, a font on an unplugged drive stays selected, and a full disk no longer costs you the list of loaded fonts.
+- **A file in use is only in use:** if “Pile of shame”, “Play diary”, “Steam downloads” or the play history cannot read their file for a moment, they no longer put an older backup in its place. On Windows, the window waits less often while something is being saved.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Added – Choose your font: 60 included, over 1,800 more on demand
