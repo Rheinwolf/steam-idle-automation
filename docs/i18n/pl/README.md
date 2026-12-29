@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.4.5 | „Gablota z trofeami” wypełnia się bez trybu osiągnięć, a „Kupka wstydu” zna twoje prawdziwe tempo | ✅ |
 | 3.4.6 | Pobieranie w Steam na oku | ✅ |
 | 3.4.7 | Zobaczyć, których twoich gier nie można już kupić | ✅ |
+| 3.4.8 | Idling zawsze wraca po pobieraniu, a „Zatrzymaj wszystko” dociera do każdego pytania do Steam | ✅ |
 
 ## Społeczność
 

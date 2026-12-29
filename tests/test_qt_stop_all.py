@@ -215,6 +215,37 @@ class QtStopTests(unittest.TestCase):
         for desk in (engine.perfect, engine.paid):
             self.assertEqual(desk.stop.call_count, 2)
 
+    def test_what_asks_steam_about_the_library_listens_too(self) -> None:
+        """v3.4.8: the games that can no longer be bought were neither counted nor stopped, and began again by themselves."""
+        engine = self.engine
+        desks = engine.gone, engine.trophies
+        for desk in desks:
+            desk.stop, desk.tick = mock.Mock(), mock.Mock()
+            self.addCleanup(delattr, desk, "stop")
+            self.addCleanup(delattr, desk, "tick")
+        self.assertTrue(self.pump(5, lambda: all(desk.tick.called for desk in desks)))
+        before = engine.stop_counts()["scans"]
+        engine.gone._thread, engine.gone._asking = threading.current_thread(), True
+        self.assertEqual(engine.stop_counts()["scans"], before + 1)
+        self.assertTrue(engine._account_unfinished())
+        engine.gone._thread = None
+        self.on_engine(engine.stop_all)
+        for desk in desks:
+            desk.stop.assert_called_once()
+            desk.tick.reset_mock()
+        self.pump(2.5)
+        for desk in desks:
+            desk.tick.assert_not_called()
+        self.on_engine(engine.stop_resume)
+        self.assertTrue(self.pump(5, lambda: all(desk.tick.called for desk in desks)))
+        with mock.patch.object(engine.net, "tick"), mock.patch.object(engine.net, "offline", True):
+            self.pump(1.5)
+            for desk in desks:
+                desk.tick.reset_mock()
+            self.pump(2.5)
+            for desk in desks:
+                desk.tick.assert_not_called()
+
     def test_remote_action_and_rest_in_the_next_version(self) -> None:
         engine = self.engine
         self.assertTrue(self.on_engine(lambda: engine.remote_action("stop_all", {}))["ok"])

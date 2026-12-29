@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.8] – 2026-12-30
+
+### Behoben – Das Idlen kommt nach einem Download immer zurück, und „Alles stoppen“ erreicht jede Frage an Steam
+- **Platz machen endet immer:** Antwortete ein Steam-Ordner nicht mehr, etwa ein ausgeschaltetes Netzlaufwerk, konnte das Idlen für immer pausiert bleiben. Jetzt gilt die eingestellte Höchstdauer in jedem Fall.
+- **„Steam-Downloads“ übersieht weniger:** Ein kleines Update, das zwischen zwei Blicken anfing und fertig wurde, steht jetzt in der Liste. Ignorierte Spiele zählen trotzdem mit, wenn das Programm prüft, ob Steam beschäftigt ist, und eine zurückgestellte Uhr bringt das Tempo nicht mehr durcheinander.
+- **Optionen wirken sofort:** Schaltest du das Beobachten aus, endet auch das Platzmachen, und der PC wird dafür nicht mehr wach gehalten. Wie lange die Liste aufgehoben wird, gilt gleich, und „Jetzt nachsehen“ zeigt sein Ergebnis auch bei ausgeschaltetem Beobachten.
+- **„Alles stoppen“ erreicht alles:** Auch die Fragen für „Nicht mehr zu kaufen“ hören jetzt auf. Eine andere geänderte Option startet die Fragen zu deinem Steam-Level nicht mehr neu. Während du das Konto wechselst oder offline bist, bleibt der Shop in Ruhe.
+- **„Nicht mehr zu kaufen“ fragt weniger:** Lässt der Shop ein Spiel in seiner Antwort aus, wird frühestens nach einer Stunde wieder gefragt statt alle 30 Sekunden. Ein Shop, der nur wenige deiner Spiele kennt, gilt nicht mehr als umgebaut.
+- **Notizen bleiben:** Fehlt ein Spiel kurz in deiner Bibliothek, bleibt der Tag, an dem es aus dem Shop verschwand, 90 Tage lang erhalten.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.4.8] – 2026-12-30
+
+### Corretto – Correzioni dal PC per «Download di Steam» e «Non più in vendita»
+- **Sul telefono non c'è nulla da fare:** gli errori erano sul PC. Con la nuova app desktop, «Download di Steam» e «Non più in vendita» mostrano anche sul telefono gli elenchi corretti, e l'idle non resta più in pausa (Android e iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

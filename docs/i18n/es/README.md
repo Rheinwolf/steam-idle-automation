@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.4.5 | «Vitrina de trofeos» se llena sin el modo de logros, y «Pila de la vergüenza» conoce tu ritmo real | ✅ |
 | 3.4.6 | Las descargas de Steam de un vistazo | ✅ |
 | 3.4.7 | Ver cuáles de tus juegos ya no se pueden comprar | ✅ |
+| 3.4.8 | El idle siempre vuelve tras una descarga, y «Detener todo» llega a cada pregunta a Steam | ✅ |
 
 ## Comunidad
 

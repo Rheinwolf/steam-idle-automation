@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.4.8] – 2026-12-30
+
+### Corrigido – Correções do PC para “Downloads do Steam” e “Fora de venda”
+- **Nada a fazer no celular:** os erros estavam no PC. Com o novo aplicativo de desktop, “Downloads do Steam” e “Fora de venda” mostram também no celular as listas corretas, e o idle não fica mais pausado (Android e iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

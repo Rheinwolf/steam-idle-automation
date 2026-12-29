@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.8] – 2026-12-30
+
+### Corrigé – L'idle revient toujours après un téléchargement, et « Tout arrêter » atteint chaque question à Steam
+- **Céder la place finit toujours :** si un dossier Steam ne répondait plus, par exemple un lecteur réseau éteint, l'idle pouvait rester en pause pour toujours. La durée maximale réglée s'applique maintenant dans tous les cas.
+- **« Téléchargements Steam » en manque moins :** une petite mise à jour commencée et finie entre deux contrôles figure maintenant dans la liste. Les jeux ignorés comptent quand même pour savoir si Steam est occupé, et une horloge reculée ne fausse plus la vitesse.
+- **Les options agissent aussitôt :** désactiver la surveillance met aussi fin à la pause de l'idle et ne garde plus le PC éveillé. La durée de conservation de la liste s'applique tout de suite, et un contrôle à la main montre son résultat même sans surveillance.
+- **« Tout arrêter » atteint tout :** les questions pour « Plus en vente » s'arrêtent aussi. Changer une autre option ne relance plus celles sur votre niveau Steam. Pendant un changement de compte ou hors ligne, la boutique reste tranquille.
+- **« Plus en vente » demande moins :** si la boutique omet un jeu dans sa réponse, elle est interrogée de nouveau au plus tôt après une heure, et non toutes les 30 secondes. Une boutique qui ne connaît que peu de vos jeux n'est plus prise pour une boutique modifiée.
+- **Les notes restent :** si un jeu manque un moment dans votre bibliothèque, le jour où il a disparu de la boutique est gardé 90 jours.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

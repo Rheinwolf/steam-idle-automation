@@ -67,6 +67,7 @@ class GoneDesk:
         self._again = 0.0           # not before that by itself: the last look failed …
         self._hold = 0.0            # … nor after it was stopped, whatever option is changed …
         self._rest = 0.0            # … and not by hand either: Steam has had enough
+        self._asked = 0.0           # when the last look began
         self._soon = False          # a look is due, however young the last one is
         self._error = ""
         self._done_games = self._total = 0
@@ -129,10 +130,12 @@ class GoneDesk:
             self._begin(False)
 
     def _second_due(self, o: Mapping[str, Any], at: float) -> bool:
-        """A game was missing, and it is time to see whether it still is."""
+        """A game was missing, and it is time to see whether it still is. If the shop has no word about it, it is asked again an hour later."""
+        if 0 <= at - self._asked < RETRY:
+            return False
         with self._lock:
             book = self._book()
-            first = book.second if book is not None else 0.0
+            first = book.second({*self._library(o), *(book.wished if o["gone_wishes"] else ())} - set(o["gone_skip"])) if book is not None else 0.0
         return bool(first) and not 0 <= at - first < o["gone_sure"] * 3600
 
     @property
@@ -152,6 +155,7 @@ class GoneDesk:
                 self._soon = True           # another shop, or more to ask about: not only tomorrow
             if self._next is not None:      # the first look after the start keeps its distance
                 self._next = 0.0
+            self._turn += 1                 # the list may show others now, or in another order
         self._show()
 
     def other_account(self) -> None:
@@ -162,7 +166,7 @@ class GoneDesk:
             self._account = ""
             self._turn += 1
         self._error, self._loaded, self._done_games, self._total = "", False, 0, 0
-        self._again, self._hold, self._seen = 0.0, 0.0, self._now()
+        self._again, self._hold, self._asked, self._seen = 0.0, 0.0, 0.0, self._now()
         if self._next is not None:
             self._next = 0.0
         self._show()
@@ -256,6 +260,7 @@ class GoneDesk:
         s, o = dataclasses.replace(self._settings()), self.options
         there, games, country = bool(self._games()), self._library(o), self._country(s)
         skip = set(o["gone_skip"])
+        self._asked = self._clock()
         self._done_games = self._total = 0
 
         def work(stop: threading.Event) -> Callable[[], None]:
@@ -281,7 +286,7 @@ class GoneDesk:
                 if self._account != account:
                     return lambda: None
                 if games:
-                    book.tidy(every)
+                    book.tidy(every, self._clock())
                 if not code and not stop.is_set():
                     book.at = self._clock()
                 self._turn += 1

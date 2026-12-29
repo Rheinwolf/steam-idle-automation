@@ -4,6 +4,18 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.8] – 2026-12-30
+
+### Corregido – El idle siempre vuelve tras una descarga, y «Detener todo» llega a cada pregunta a Steam
+- **Apartarse siempre termina:** si una carpeta de Steam dejaba de responder, por ejemplo una unidad de red apagada, el idle podía quedar en pausa para siempre. Ahora la duración máxima que ajustas vale en todos los casos.
+- **«Descargas de Steam» pasa menos por alto:** una actualización pequeña que empezó y acabó entre dos consultas aparece ahora en la lista. Los juegos ignorados cuentan igualmente al comprobar si Steam está ocupado, y un reloj atrasado ya no confunde la velocidad.
+- **Las opciones actúan al momento:** si desactivas la vigilancia, también termina la pausa del idle y el PC ya no se mantiene despierto por ello. El tiempo que se guarda la lista se aplica enseguida, y una consulta a mano muestra su resultado aunque la vigilancia esté apagada.
+- **«Detener todo» llega a todo:** también se detienen las preguntas de «Ya no se vende». Cambiar otra opción ya no reinicia las de tu nivel de Steam. Mientras cambias de cuenta o estás sin conexión, se deja en paz la tienda.
+- **«Ya no se vende» pregunta menos:** si la tienda omite un juego en su respuesta, se vuelve a preguntar como pronto una hora después, no cada 30 segundos. Una tienda que conoce pocos de tus juegos ya no se toma por una tienda cambiada.
+- **Las notas se quedan:** si un juego falta un tiempo en tu biblioteca, el día en que desapareció de la tienda se conserva 90 días.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.4.8] – 2026-12-30
+
+### Behoben – Korrekturen für „Steam-Downloads“ und „Nicht mehr zu kaufen“ vom PC
+- **Am Handy ist nichts zu tun:** Die Fehler lagen am PC. Mit der neuen Desktop-App zeigen „Steam-Downloads“ und „Nicht mehr zu kaufen“ auch am Handy die richtigen Listen, und das Idlen bleibt nicht mehr pausiert (Android und iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -55,8 +55,10 @@ class LevelDesk:
         self._asking = False
         self._loaded = False        # it is known whose book it is
         self._next: Optional[float] = None
-        self._again = 0.0           # not before that: the last look failed
+        self._again = 0.0           # not before that by itself: the last look failed …
+        self._hold = 0.0            # … nor after it was stopped, whatever option is changed
         self._error = ""
+        self._seen = self._now()    # the options as they were last
         self.view = View()
 
     @property
@@ -97,11 +99,22 @@ class LevelDesk:
             self.wake()
             return
         at = self._clock()
-        if at >= self._again and not 0 <= at - self.view.at < o["lv_hours"] * 3600:      # also when the clock was set back
+        if at >= max(self._again, self._hold) and not 0 <= at - self.view.at < o["lv_hours"] * 3600:      # also when the clock was set back
             self._begin(False)
 
+    def _now(self) -> tuple[Any, ...]:
+        s = self._settings()
+        return str(s.steam_id or "").strip(), str(s.api_key or "").strip(), sl.options_from(s)
+
     def options_changed(self) -> None:
-        self._again, self._next = 0.0, 0.0
+        """Also called when something else in the settings was changed: that must not lift "Stop everything"."""
+        before, self._seen = self._seen, self._now()
+        if before[0] != self._seen[0]:
+            self.other_account()
+        elif before != self._seen:
+            self._again = 0.0               # not what was stopped by hand
+            if self._next is not None:      # the first look after the start keeps its distance
+                self._next = 0.0
 
     def other_account(self) -> None:
         """Another person is signed in to Steam now."""
@@ -110,17 +123,17 @@ class LevelDesk:
         with self._lock:
             self._account = ""
         self._error, self._loaded = "", False
-        self.options_changed()
+        self._again, self._hold, self._next, self._seen = 0.0, 0.0, 0.0, self._now()
         self._show()
 
     def stop(self) -> None:
         """"Stop everything": the look ends, and the next one is not due half a minute later."""
         if self.running:
-            self._again = self._clock() + RETRY
+            self._hold = self._clock() + RETRY
         self._stop.set()
 
     def _old(self) -> bool:
-        return not 0 <= self._clock() - self.view.at < YOUNG and self._clock() >= self._again
+        return not 0 <= self._clock() - self.view.at < YOUNG and self._clock() >= max(self._again, self._hold)
 
     @property
     def waking(self) -> bool:

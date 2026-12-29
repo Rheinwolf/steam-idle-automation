@@ -328,6 +328,24 @@ class DeskTest(Sets):
         self.now += ld.YOUNG + 1
         self.assertTrue(remote_level.answer(self.level, {"open": "1"})["running"])
 
+    def test_no_other_setting_lifts_a_stop(self):
+        self.s = dataclasses.replace(self.s, lv_on=True)
+        self.level.options_changed()
+        self.level.tick(0.0)
+        self.level._loaded = True
+        self.level._thread, self.level._asking = threading.current_thread(), True
+        self.level.stop()
+        self.level._thread = None
+        for change in ({"language": "de"}, {"lv_hours": 9}):
+            self.s = dataclasses.replace(self.s, **change)
+            self.level.options_changed()
+            self.level.tick(9999.0)
+            self.assertIsNone(self.level._thread)
+        self.now += ld.RETRY
+        self.level.tick(19999.0)
+        self.assertIsNotNone(self.level._thread)
+        self.work()
+
     def test_orders_of_the_phone(self):
         self.assertTrue(self.level.action("level_look", {})["ok"])
         self.work()

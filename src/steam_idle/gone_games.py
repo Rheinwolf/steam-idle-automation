@@ -22,6 +22,7 @@ from . import catalog, safe_store
 FILE = "gone_games.json"
 VERSION = 1
 NEWS_KEPT = 300
+KEEP = 90 * 86400.0                                 # so long a game stays known that is not in the library (or not asked about) any more
 SOLD, SOON = "sold", "soon"                         # a price or free of charge; announced
 UNSOLD, PAGE, REGION = LOST = ("unsold", "page", "region")      # the page is there without a price; no page; only not in this country
 STATES = (SOLD, SOON, *LOST)
@@ -119,13 +120,15 @@ def fetch(appids: Iterable[int], country: str, opener: Callable[..., Any] = urll
         raise ShopError(LIMIT if "429" in str(exc) else NET) from None
     rows = (data.get("response") or {}).get("store_items") if isinstance(data, Mapping) and isinstance(data.get("response"), Mapping) else None
     out: dict[int, Offer] = {}
+    known = 0
     for row in rows if isinstance(rows, list) else ():
         if isinstance(row, Mapping):
             appid = _whole(row.get("appid")) or _whole(row.get("id"))
             found = offer(row)
+            known += appid in ids
             if appid in ids and found is not None:
                 out[appid] = found
-    if ids and not out:
+    if ids and not out and (not known or len(ids) >= CROWD):    # a few games the shop has no word about are no reason to give up
         raise ShopError(CHANGED)
     return out
 
@@ -177,10 +180,9 @@ class Book:
                 out.append((f.at if f is not None else 0.0, appid))
         return [appid for _at, appid in sorted(out)]
 
-    @property
-    def second(self) -> float:
-        """Since when the oldest one waits for its second look, 0 = none does."""
-        return min((f.maybe_at for f in self.facts.values() if f.maybe), default=0.0)
+    def second(self, ids: Collection[int]) -> float:
+        """Since when the oldest one of these waits for its second look, 0 = none does."""
+        return min((f.maybe_at for a, f in self.facts.items() if f.maybe and a in ids), default=0.0)
 
     def learn(self, found: Mapping[int, Offer], now: float, sure: float) -> list[News]:
         """Returns what is new. ``sure``: seconds between the first and the second look."""
@@ -210,10 +212,11 @@ class Book:
         self.news = sorted([*fresh, *self.news], key=lambda n: -n.at)[:NEWS_KEPT]
         return fresh
 
-    def tidy(self, ids: Collection[int]) -> None:
-        """Games that left the library (and the wishlist) go."""
-        self.facts = {a: f for a, f in self.facts.items() if a in ids}
-        self.news = [n for n in self.news if n.appid in ids]
+    def tidy(self, ids: Collection[int], now: float) -> None:
+        """Games that left the library (and the wishlist) go, but not at once: Steam now and then only names a part of the library,
+        and an option can be switched back on. When a game vanished cannot be asked a second time."""
+        self.facts = {a: f for a, f in self.facts.items() if a in ids or f.at > now - KEEP}
+        self.news = [n for n in self.news if n.appid in self.facts]
 
 
 def hiccup(book: Book, found: Mapping[int, Offer]) -> bool:
