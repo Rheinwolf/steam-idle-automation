@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Tes jeux d'autres boutiques, comparés à Steam (3.5.6)
+
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Aucun dossier n'est envoyé, les jeux masqués n'y sont pas, et tu décides quels téléphones la voient.
+- Le téléphone reçoit les noms, les boutiques, si un jeu est installé, tes heures et la correspondance avec Steam. Jamais un dossier. Les jeux masqués restent en dehors.
+
 ## Tes propres notes, évaluations et états pour chaque jeu (3.5.5)
 
 - **Sur Android et iPhone :** lire, écrire, évaluer et épingler depuis le canapé, aussi dans la démo. Si la note a été modifiée entre-temps sur le PC, rien n'est écrasé et tu en es informé. Le téléphone ne garde aucune copie, et tu choisis quels téléphones voient les notes.

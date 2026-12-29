@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Je games uit andere winkels, vergeleken met Steam (3.5.6)
+
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Mappen worden nooit verstuurd, verborgen games blijven eruit en jij bepaalt welke telefoons hem zien.
+- De telefoon krijgt de namen, de winkels, of een game geïnstalleerd is, je uren en de overeenkomst met Steam. Nooit een map. Verborgen games blijven erbuiten.
+
 ## Je eigen notities, cijfers en status voor elke game (3.5.5)
 
 - **Op Android en iPhone:** lezen, schrijven, beoordelen en vastzetten vanaf de bank, ook in de demo. Is de notitie intussen op de pc gewijzigd, dan wordt niets overschreven en hoor je het. De telefoon bewaart geen kopie, en jij bepaalt welke telefoons de notities zien.

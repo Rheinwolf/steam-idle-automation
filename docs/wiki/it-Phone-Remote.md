@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## I tuoi giochi di altri negozi, confrontati con Steam (3.5.6)
+
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtri, anche nella demo. Le cartelle non vengono mai inviate, i giochi nascosti restano fuori e decidi tu quali telefoni lo vedono.
+- Il telefono riceve i nomi, i negozi, se un gioco è installato, le tue ore e la corrispondenza con Steam. Mai una cartella. I giochi nascosti restano fuori.
+
 ## Note, voti e stati tuoi per ogni gioco (3.5.5)
 
 - **Su Android e iPhone:** leggere, scrivere, votare e fissare dal divano, anche nella demo. Se nel frattempo la nota è stata cambiata sul PC, nulla viene sovrascritto e vieni avvisato. Il telefono non ne tiene copia, e decidi tu quali telefoni vedono le note.

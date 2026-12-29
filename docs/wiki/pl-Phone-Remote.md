@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Twoje gry z innych sklepów w porównaniu ze Steam (3.5.6)
+
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w demo. Foldery nigdy nie są wysyłane, ukryte gry pozostają poza listą, a ty decydujesz, które telefony ją widzą.
+- Telefon dostaje nazwy, sklepy, informację o instalacji, twoje godziny i zgodność ze Steam. Nigdy folderów. Ukryte gry pozostają poza listą.
+
 ## Własne notatki, oceny i stany dla każdej gry (3.5.5)
 
 - **Na Androidzie i iPhonie:** czytanie, pisanie, ocenianie i przypinanie z kanapy, także w wersji demo. Jeśli notatkę zmieniono w międzyczasie na komputerze, nic nie zostanie nadpisane i dowiesz się o tym. Telefon nie zachowuje kopii, a ty decydujesz, które telefony widzą notatki.

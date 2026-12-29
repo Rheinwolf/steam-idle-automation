@@ -315,6 +315,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da:** kanepeden okumak, yazmak, puanlamak ve sabitlemek, demoda da. Not bu arada bilgisayarda değiştirildiyse hiçbir şeyin üzerine yazılmaz, sana haber verilir. Telefon kopya saklamaz ve notları hangi telefonların göreceğine sen karar verirsin.
 - “İstatistikler” sayfasındaki “Oyun notları” düğmesiyle veya bir oyunun menüsündeki “Not ve puan” ile açılır. Hatırlatmalar için hangi oyunun çalıştığının bilinmesi gerekir; Steam bunu söylemediğinde notlar yine de çalışır.
 
+## 🛍️ Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış (3.5.6)
+
+- **Neyim nerede?** “Diğer mağazalardaki oyunlar”, Epic, GOG ve Amazon'da sahip olduklarını listeler; bilgiler Epic Games Launcher, GOG Galaxy, Heroic ve Amazon Games'ten okunur. GOG Galaxy'de Xbox, Ubisoft veya başka hesaplar bağladıysan onların oyunları da listededir. Arama, süzgeçler, saatlerin ve CSV tablosu ile.
+- **İki kez satın alma:** liste, Steam'de de sahip olduklarını ve başka yerde zaten senin olduğu hâlde Steam istek listende duranları gösterir.
+- **Adlarda dürüst:** karşılaştırma ada göre yapılır. Yalnızca sürüm farklıysa, örneğin “Ultimate Edition”, yanında “muhtemelen” yazar; yenilenmiş sürümler ayrı oyun olarak kalır. İki oyunun adı yalnızca tesadüfen aynıysa sağ tık karşılaştırmayı bitirir.
+- **İstersen bildirim:** bir oyuna iki kez sahip olduğunda veya istediğin oyun başka yerde zaten sendeyse. Başlangıçta kapalıdır.
+- **Android ve iPhone'da:** aynı liste, arama ve süzgeçlerle, demoda da var. Klasörler asla gönderilmez, gizli oyunlar dışarıda kalır ve hangi telefonların göreceğine sen karar verirsin.
+- “İstatistikler” sayfasındaki “Diğer mağazalardaki oyunlar” düğmesiyle açılır. Yalnızca başlatıcıların bu bilgisayarda tuttuğu dosyalar okunur: oturum açma yok, internet yok ve orada hiçbir şey değiştirilmez. Yüklü olmayan bir başlatıcı atlanır.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

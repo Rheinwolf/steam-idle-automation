@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.OtherAsk
+import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.JotterRow
 import io.github.rheinwolf.steamidle.remote.core.Rating
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
@@ -758,6 +760,16 @@ class CoreTest {
         assertEquals(listOf(null, "", "-b"), p.items.map { it.planned }); assertEquals(listOf("twice"), p.items[0].hints); assertEquals("", p.items[2].text); assertTrue(p.items[1].hints.isEmpty())
         val none = LaunchPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.auto && none.items.isEmpty() && none.error.isEmpty()); assertEquals("nofile", LaunchPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).launch)
+    }
+
+    /** v3.5.6: games from other shops. A match without the edition stays a guess, and what a newer PC says does no harm. */
+    @Test fun gamesFromOtherShops() {
+        assertEquals(mapOf("show" to "twice", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), OtherAsk(OtherAsk.TWICE, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), OtherAsk().query(0, 50).keys)
+        val p = OtherPage(JSONObject("""{"at":5,"running":true,"error":"failed","launchers":[{"name":"GOG Galaxy","state":"ok","games":3},{"name":"New","state":"haunted"}],"counts":{"all":3,"steam":1,"wish":1,"only":2,"twice":1,"here":1},"total":3,
+            "items":[{"name":"X","shops":["GOG","Epic Games"],"here":true,"minutes":90,"appid":7,"sure":false},{"name":"Y","wish":9,"minutes":-4},{"name":"Z","shops":[]}]}"""))
+        assertTrue(p.running && p.failed); assertEquals(listOf("ok", "broken"), p.launchers.map { it.state }); assertEquals(listOf(3, 1, 1, 2, 1, 1), OtherAsk.SHOWS.map(p::count))
+        assertEquals(listOf("GOG", "Epic Games"), p.items[0].shops); assertTrue(p.items[0].here && !p.items[0].sure && p.items[1].sure); assertEquals(listOf(90, 0, 0), p.items.map { it.minutes }); assertEquals(listOf(0, 9, 0), p.items.map { it.wish })
+        val none = OtherPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && !none.failed && none.items.isEmpty() && none.launchers.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).shops)
     }
 
     /** v3.5.5: the own notes. Only what was changed travels, and a rating of 83 stays 83 although it is shown as four stars. */

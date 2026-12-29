@@ -1725,6 +1725,29 @@ jo_failed	Le PC n'a pas enregistré. Ton texte est encore là : copie-le avant d
 jo_demo_1	Arrêté au pont avec les deux gardes. Ensuite : trouver la clé dans la cave.
 jo_demo_2	Sauvegarder avant le boss. Vraiment.
 jo_demo_3	Terminé. La fin n'a aucun sens, les chèvres étaient géniales.
+os_title	Jeux d'autres boutiques
+os_hint	Montre ce que tu possèdes chez Epic, GOG, Amazon et d'autres, et ce que tu as aussi sur Steam ou veux encore y acheter. Seuls les fichiers des lanceurs de ce PC sont lus : pas de connexion, pas d'internet, et rien n'y est modifié.
+os_look	Relire maintenant
+os_reading	Lecture des fichiers des lanceurs …
+os_at	État au %1$s.
+os_never	Rien n'a encore été lu.
+os_failed	La lecture a échoué. L'ancienne liste reste.
+os_empty	Rien ici pour l'instant.
+os_sum	%1$s jeux d'autres boutiques, dont %2$s aussi sur Steam et %3$s dans ta liste de souhaits Steam.
+os_library	dans ta bibliothèque
+os_wish	dans ta liste de souhaits
+os_maybe	sans doute %1$s
+os_here	Installé
+os_show_all	Tous
+os_show_steam	Aussi sur Steam
+os_show_wish	Dans la liste de souhaits Steam
+os_show_only	Seulement dans d'autres boutiques
+os_show_twice	Dans plusieurs autres boutiques
+os_show_here	Installés
+os_state_ok	%1$s jeux
+os_state_missing	introuvable sur ce PC
+os_state_broken	illisible pour l'instant, %1$s jeux de la dernière fois
+os_phone	Ton PC lit les fichiers et envoie la liste. Ce téléphone n'enregistre rien.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

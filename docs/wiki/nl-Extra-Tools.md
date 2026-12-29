@@ -315,6 +315,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone:** lezen, schrijven, beoordelen en vastzetten vanaf de bank, ook in de demo. Is de notitie intussen op de pc gewijzigd, dan wordt niets overschreven en hoor je het. De telefoon bewaart geen kopie, en jij bepaalt welke telefoons de notities zien.
 - Je opent het met de knop “Gamenotities” op de pagina “Statistieken” of met “Notitie en cijfer” in het menu van een game. Voor herinneringen moet bekend zijn welke game draait; waar Steam dat niet zegt, werken de notities toch.
 
+## 🛍️ Je games uit andere winkels, vergeleken met Steam (3.5.6)
+
+- **Wat heb ik waar?** “Games uit andere winkels” toont wat je bij Epic, GOG en Amazon hebt, gelezen uit de Epic Games Launcher, GOG Galaxy, Heroic en Amazon Games. Heb je in GOG Galaxy Xbox, Ubisoft of andere accounts gekoppeld, dan staan hun games er ook bij. Met zoeken, filters, je uren en als CSV-tabel.
+- **Niet dubbel kopen:** de lijst laat zien wat je ook op Steam hebt en wat op je Steam-verlanglijst staat terwijl je het elders al hebt.
+- **Eerlijk over namen:** er wordt op naam vergeleken. Verschilt alleen de editie, zoals “Ultimate Edition”, dan staat er “waarschijnlijk” bij, en remasters blijven aparte games. Heten twee games alleen toevallig hetzelfde, dan stopt een rechtsklik de vergelijking.
+- **Een melding als je wilt:** als je een game dubbel hebt of een wens elders al bezit. Standaard uit.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Mappen worden nooit verstuurd, verborgen games blijven eruit en jij bepaalt welke telefoons hem zien.
+- Je opent het met de knop “Games uit andere winkels” op de pagina “Statistieken”. Alleen bestanden die de launchers op deze pc bewaren worden gelezen: geen aanmelding, geen internet, en er wordt daar niets veranderd. Een launcher die niet geïnstalleerd is, wordt gewoon overgeslagen.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

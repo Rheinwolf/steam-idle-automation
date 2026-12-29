@@ -808,6 +808,21 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `jot_never` | `[]` | Notas de juegos – No recordar nunca estos juegos (AppID separados por comas) (3.5.5) |
 | `jot_desktop` | sí | Notas de juegos – Mensaje en este PC (3.5.5) |
 | `jot_phone` | no | Notas de juegos – Mensaje en el teléfono. El aviso nombra el juego y dice que hay una nota. Lo que escribiste no aparece. (3.5.5) |
+| `shops_on` | no | Juegos de otras tiendas – Leer las listas automáticamente. Solo hace falta para los mensajes. Sin esto, los archivos se leen al abrir la página. (3.5.6) |
+| `shops_hours` | 24 | Juegos de otras tiendas – Mirar cada … horas [1–336] (3.5.6) |
+| `shops_tell` | `none` | Juegos de otras tiendas – Enviar un mensaje: `none` = Nunca / `double` = Cuando tengo un juego por duplicado / `wish` = Cuando ya tengo un deseado en otra tienda / `both` = Ambas cosas (3.5.6) |
+| `shops_order` | `name` | Juegos de otras tiendas – Orden de la lista: `name` = Por nombre / `shop` = Por tienda / `hours` = Primero los más jugados (3.5.6) |
+| `shops_epic` | sí | Juegos de otras tiendas – Epic Games Launcher. Conoce tus juegos instalados y normalmente también el resto de tu biblioteca de Epic. (3.5.6) |
+| `shops_galaxy` | sí | Juegos de otras tiendas – GOG Galaxy (3.5.6) |
+| `shops_linked` | sí | Juegos de otras tiendas – También lo vinculado a GOG Galaxy. Si has vinculado Epic, Xbox, Ubisoft u otras en Galaxy, sus juegos también aparecen. Steam queda fuera. (3.5.6) |
+| `shops_heroic` | sí | Juegos de otras tiendas – Heroic Games Launcher. Conoce Epic, GOG y Amazon, también en Linux y Mac. (3.5.6) |
+| `shops_amazon` | sí | Juegos de otras tiendas – Amazon Games (3.5.6) |
+| `shops_loose` | sí | Juegos de otras tiendas – Ignorar la edición al comparar. "Ultimate Edition" o "GOTY" tras el nombre no cuenta. Esas coincidencias llevan "probablemente". Las remasterizaciones siguen siendo juegos aparte. (3.5.6) |
+| `shops_family` | no | Juegos de otras tiendas – Contar los juegos prestados de la familia de Steam (3.5.6) |
+| `shops_wishes` | sí | Juegos de otras tiendas – Comparar con mi lista de deseados de Steam. Usa la lista de deseados tal como este programa la leyó por última vez; no se pregunta a Steam. (3.5.6) |
+| `shops_apart` | `[]` | Juegos de otras tiendas – No comparar nunca estos juegos. Nombres separados por comas, para juegos que se llaman igual por casualidad. Un clic derecho en la lista hace lo mismo. (3.5.6) |
+| `shops_desktop` | sí | Juegos de otras tiendas – Mensaje en este PC (3.5.6) |
+| `shops_phone` | sí | Juegos de otras tiendas – Mensaje en el teléfono (3.5.6) |
 | `dl_on` | sí | Descargas de Steam – Vigilar las descargas de Steam. Lee lo que Steam escribe de todos modos en este PC y lleva una lista de lo terminado. No se pregunta nada a Steam por internet. (3.4.6) |
 | `dl_yield` | no | Descargas de Steam – El idle se aparta para las descargas. Solo cuando Steam retiene una descarga porque hay idle. El tiempo de juego, los logros y los cromos se pausan hasta que todo esté descargado y luego siguen solos. Si permites en Steam las descargas mientras juegas, no hace falta. (3.4.6) |
 | `dl_power` | `wait` | Descargas de Steam – Descargas y reposo del PC: `off` = No tienen nada que ver / `wait` = El PC sigue despierto hasta que todo esté descargado (recomendado) / `alone` = … y las descargas por sí solas también pueden apagarlo después. Lo que pasa al final lo decides en «Reposo del PC»; mientras no elijas nada ahí, el PC solo sigue despierto. Las descargas que has pausado o que Steam ha programado para más tarde no cuentan. (3.4.6) |
@@ -1033,6 +1048,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_players` (3.5.2) | `all` | Número de jugadores en los móviles: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. El móvil recibe los nombres de tus juegos, cuántas personas los juegan y tus horas. Los juegos ocultos quedan fuera. |
 | `remote_cloud` (3.5.3) | `all` | Steam Cloud en móviles: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Los móviles ven los juegos con el número y tamaño de sus archivos, nunca nombres ni contenidos. Las copias van siempre al PC. Los juegos ocultos quedan fuera. |
 | `remote_jotter` (3.5.5) | `control` | Notas de juegos en los móviles: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. El móvil recibe todo lo que escribiste, tus puntuaciones, los estados y tus horas, siempre cifrado. No guarda nada. Los móviles que pueden controlar también pueden escribir. Los juegos ocultos quedan fuera. |
+| `remote_shops` (3.5.6) | `all` | Juegos de otras tiendas en los móviles: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. El móvil recibe los nombres, las tiendas, si un juego está instalado, tus horas y la coincidencia con Steam. Nunca una carpeta. Los juegos ocultos quedan fuera. |
 | `remote_downloads` (3.4.6) | `all` | Quién ve las descargas de Steam: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. El móvil recibe el nombre y el tamaño de lo que Steam descarga y ha descargado, la velocidad y si el idle se aparta. Ninguna carpeta. Un móvil con permiso de control puede hacer que el idle se aparte o siga. |
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |

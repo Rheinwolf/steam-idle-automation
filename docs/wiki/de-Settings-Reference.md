@@ -808,6 +808,21 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `jot_never` | `[]` | Merkzettel – An diese Spiele nie erinnern (AppIDs, mit Komma getrennt) (3.5.5) |
 | `jot_desktop` | an | Merkzettel – Meldung auf diesem PC (3.5.5) |
 | `jot_phone` | aus | Merkzettel – Meldung auf dem Handy. Die Meldung nennt das Spiel und sagt, dass es eine Notiz gibt. Was du geschrieben hast, steht nicht darin. (3.5.5) |
+| `shops_on` | aus | Spiele aus anderen Läden – Die Listen von selbst einlesen. Nur für Meldungen nötig. Ohne das werden die Dateien gelesen, wenn du die Seite öffnest. (3.5.6) |
+| `shops_hours` | 24 | Spiele aus anderen Läden – Alle … Stunden nachsehen [1–336] (3.5.6) |
+| `shops_tell` | `none` | Spiele aus anderen Läden – Melden: `none` = Nie / `double` = Wenn ich ein Spiel doppelt habe / `wish` = Wenn mir ein Wunsch woanders schon gehört / `both` = Beides (3.5.6) |
+| `shops_order` | `name` | Spiele aus anderen Läden – Reihenfolge der Liste: `name` = Nach Name / `shop` = Nach Laden / `hours` = Meistgespieltes zuerst (3.5.6) |
+| `shops_epic` | an | Spiele aus anderen Läden – Epic Games Launcher. Kennt deine installierten Spiele und meistens auch den Rest deiner Epic-Bibliothek. (3.5.6) |
+| `shops_galaxy` | an | Spiele aus anderen Läden – GOG Galaxy (3.5.6) |
+| `shops_linked` | an | Spiele aus anderen Läden – Auch was mit GOG Galaxy verknüpft ist. Hast du in Galaxy Epic, Xbox, Ubisoft oder andere verknüpft, stehen auch deren Spiele in der Liste. Steam bleibt außen vor. (3.5.6) |
+| `shops_heroic` | an | Spiele aus anderen Läden – Heroic Games Launcher. Kennt Epic, GOG und Amazon, auch unter Linux und auf dem Mac. (3.5.6) |
+| `shops_amazon` | an | Spiele aus anderen Läden – Amazon Games (3.5.6) |
+| `shops_loose` | an | Spiele aus anderen Läden – Beim Vergleich die Edition weglassen. "Ultimate Edition" oder "GOTY" hinter dem Namen zählt nicht. Solche Treffer tragen ein "wohl". Remaster bleiben eigene Spiele. (3.5.6) |
+| `shops_family` | aus | Spiele aus anderen Läden – Aus der Steam-Familie geliehene Spiele mitzählen (3.5.6) |
+| `shops_wishes` | an | Spiele aus anderen Läden – Mit meiner Steam-Wunschliste vergleichen. Nimmt die Wunschliste, wie dieses Programm sie zuletzt gelesen hat. Steam wird dafür nicht gefragt. (3.5.6) |
+| `shops_apart` | `[]` | Spiele aus anderen Läden – Diese Spiele nie vergleichen. Namen mit Komma dazwischen, für Spiele, die nur zufällig gleich heißen. Ein Rechtsklick in der Liste macht dasselbe. (3.5.6) |
+| `shops_desktop` | an | Spiele aus anderen Läden – Meldung auf diesem PC (3.5.6) |
+| `shops_phone` | an | Spiele aus anderen Läden – Meldung auf dem Handy (3.5.6) |
 | `dl_on` | an | Steam-Downloads – Steams Downloads im Blick behalten. Liest, was Steam auf diesem PC ohnehin aufschreibt, und führt eine Liste über alles Fertige. Steam wird dafür online nichts gefragt. (3.4.6) |
 | `dl_yield` | aus | Steam-Downloads – Idlen macht Platz für Downloads. Nur wenn Steam einen Download zurückhält, weil geidlet wird. Spielzeit, Achievements und Sammelkarten pausieren, bis alles geladen ist, und machen dann von selbst weiter. Wenn du Downloads beim Spielen in Steam erlaubst, brauchst du das nicht. (3.4.6) |
 | `dl_power` | `wait` | Steam-Downloads – Downloads und PC-Schlaf: `off` = Haben nichts miteinander zu tun / `wait` = Der PC bleibt wach, bis alles geladen ist (empfohlen) / `alone` = … und auch Downloads allein dürfen ihn danach ausschalten. Was am Ende passiert, bestimmst du unter „PC-Schlaf“; solange dort nichts gewählt ist, bleibt der PC nur wach. Downloads, die du angehalten hast oder die Steam für später geplant hat, zählen nicht. (3.4.6) |
@@ -1033,6 +1048,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_players` (3.5.2) | `all` | Spielerzahlen auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt die Namen deiner Spiele, wie viele sie gerade spielen und deine eigenen Stunden. Ausgeblendete Spiele bleiben draußen. |
 | `remote_cloud` (3.5.3) | `all` | Steam-Cloud auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Handys sehen die Spiele mit Anzahl und Größe der Dateien, nie Dateinamen oder Inhalte. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben draußen. |
 | `remote_jotter` (3.5.5) | `control` | Merkzettel auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt alles, was du geschrieben hast, dazu deine Noten, den Stand und deine Stunden, immer verschlüsselt. Es speichert nichts davon. Handys, die steuern dürfen, können auch schreiben. Ausgeblendete Spiele bleiben draußen. |
+| `remote_shops` (3.5.6) | `all` | Spiele aus anderen Läden auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt die Namen, die Läden, ob ein Spiel installiert ist, deine Stunden und den Treffer bei Steam. Ordner bekommt es nie. Ausgeblendete Spiele bleiben draußen. |
 | `remote_downloads` (3.4.6) | `all` | Wer Steams Downloads sieht: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt Namen und Größe von allem, was Steam lädt und geladen hat, das Tempo und ob das Idlen Platz macht. Keine Ordner. Ein Handy mit Steuerrecht kann das Idlen Platz machen oder weitergehen lassen. |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |

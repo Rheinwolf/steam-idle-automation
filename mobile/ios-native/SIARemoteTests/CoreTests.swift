@@ -1617,6 +1617,34 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "launch_look"]); XCTAssertTrue(try page().running)
     }
 
+    // v3.5.6: games from other shops; a match without the edition stays a guess, and what a newer PC says does no harm
+    func testGamesFromOtherShops() {
+        XCTAssertEqual(OtherAsk(show: OtherAsk.twice, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=twice&q=a%20b&offset=50&limit=9&open=1")
+        let items: [JSON] = [["name": "X", "shops": ["GOG", "Epic Games"], "here": true, "minutes": 90, "appid": 7, "sure": false], ["name": "Y", "wish": 9, "minutes": -4], ["name": "Z", "shops": [String]()]]
+        let launchers: [JSON] = [["name": "GOG Galaxy", "state": "ok", "games": 3], ["name": "New", "state": "haunted"]]
+        let p = OtherPage(["at": 5, "running": true, "error": "failed", "launchers": launchers, "counts": ["all": 3, "steam": 1, "wish": 1, "only": 2, "twice": 1, "here": 1] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running && p.failed); XCTAssertEqual(p.launchers.map(\.state), ["ok", "broken"]); XCTAssertEqual(OtherAsk.shows.map { p.counts[$0] }, [3, 1, 1, 2, 1, 1])
+        XCTAssertEqual(p.items[0].shops, ["GOG", "Epic Games"]); XCTAssertTrue(p.items[0].here); XCTAssertFalse(p.items[0].sure); XCTAssertTrue(p.items[1].sure); XCTAssertEqual(p.items.map(\.minutes), [90, 0, 0]); XCTAssertEqual(p.items.map(\.wish), [0, 9, 0])
+        let none = OtherPage([:]); XCTAssertEqual(none.at, 0); XCTAssertFalse(none.running || none.failed); XCTAssertTrue(none.items.isEmpty); XCTAssertFalse(Me(["id": "a", "role": "admin"]).shops)
+        XCTAssertEqual(Route(url: Route.shops.url), .shops)
+    }
+
+    func testGamesFromOtherShopsInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: OtherAsk = OtherAsk()) throws -> OtherPage { OtherPage(try own.answer("GET", "shops?" + ask.query(offset: 0, limit: 200), nil)) }
+        func tell(_ action: String, _ appid: Int = 0) throws { _ = try own.answer("POST", "action", ["action": action, "appid": appid]) }
+        for show in OtherAsk.shows {
+            let p = try page(OtherAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertGreaterThan(p.total, 0)
+        }
+        let all = try page(), names = all.items.map { $0.name.lowercased() }
+        XCTAssertEqual(all.total, (all.counts[OtherAsk.steam] ?? 0) + (all.counts[OtherAsk.only] ?? 0)); XCTAssertTrue(all.items.contains { !$0.sure }); XCTAssertEqual(names, names.sorted()); XCTAssertEqual(Set(all.launchers.map(\.state)), ["ok", "missing"])
+        XCTAssertEqual(try page(OtherAsk(words: "OLD GOAT")).items.map(\.name), ["Good Old Goat"])
+        let twice = try page(OtherAsk(show: OtherAsk.steam)).items.first?.appid ?? 0
+        XCTAssertGreaterThan(twice, 0); try tell("game_hide", twice); XCTAssertFalse(try page().items.contains { $0.appid == twice })
+        try tell("shops_look"); XCTAssertTrue(try page().running); try tell("shops_stop"); XCTAssertFalse(try page().running)
+    }
+
     // v3.5.5: the own notes; only what was changed travels, and a rating of 83 stays 83 although it is shown as four stars
     func testTheOwnNotes() {
         XCTAssertEqual(JotterAsk(show: JotterAsk.all, words: " a b ").query(offset: 50, limit: 9), "show=all&q=a%20b&offset=50&limit=9")

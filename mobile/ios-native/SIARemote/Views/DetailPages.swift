@@ -46,6 +46,7 @@ struct RoutePage: View {
         case .players: PlayersView()
         case .cloud: CloudView()
         case .jotter: JotterView()
+        case .shops: OtherShopsView()
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -372,6 +373,7 @@ private struct LibraryPage: View {
         if model.playersOn { PageLink(route: .players, title: t("pn_title"), icon: "person.3.fill") }
         if model.cloudOn { PageLink(route: .cloud, title: t("cf_title"), icon: "cloud.fill") }
         if model.jotterOn { PageLink(route: .jotter, title: t("jo_title"), icon: "square.and.pencil") }
+        if model.shopsOn { PageLink(route: .shops, title: t("os_title"), icon: "bag.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }

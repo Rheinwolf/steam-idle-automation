@@ -39,6 +39,7 @@ class Engine(headless.Engine):
         self.players = mock.Mock()
         self.cloud = mock.Mock()
         self.jotter = mock.Mock()
+        self.shops = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

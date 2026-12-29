@@ -315,6 +315,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Sur Android et iPhone :** lire, écrire, évaluer et épingler depuis le canapé, aussi dans la démo. Si la note a été modifiée entre-temps sur le PC, rien n'est écrasé et tu en es informé. Le téléphone ne garde aucune copie, et tu choisis quels téléphones voient les notes.
 - Tu l'ouvres avec le bouton « Notes de jeu » sur la page « Statistiques », ou avec « Note et évaluation » dans le menu d'un jeu. Pour les rappels, il faut savoir quel jeu tourne ; là où Steam ne le dit pas, les notes fonctionnent quand même.
 
+## 🛍️ Tes jeux d'autres boutiques, comparés à Steam (3.5.6)
+
+- **Qu'est-ce que je possède, et où ?** « Jeux d'autres boutiques » liste ce que tu as chez Epic, GOG et Amazon, lu dans l'Epic Games Launcher, GOG Galaxy, Heroic et Amazon Games. Si tu as relié Xbox, Ubisoft ou d'autres comptes dans GOG Galaxy, leurs jeux y sont aussi. Avec recherche, filtres, tes heures et un tableau CSV.
+- **Ne pas acheter deux fois :** la liste indique ce que tu as aussi sur Steam et ce qui est dans ta liste de souhaits Steam alors que tu l'as déjà ailleurs.
+- **Honnête avec les noms :** la comparaison se fait par le nom. Si seule l'édition change, par exemple « Ultimate Edition », il est écrit « sans doute », et les remasters restent des jeux à part. Si deux jeux portent le même nom par hasard, un clic droit arrête la comparaison.
+- **Un message si tu veux :** quand tu as un jeu en double, ou quand tu possèdes déjà un souhait ailleurs. Désactivé au départ.
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Aucun dossier n'est envoyé, les jeux masqués n'y sont pas, et tu décides quels téléphones la voient.
+- Tu l'ouvres avec le bouton « Jeux d'autres boutiques » sur la page « Statistiques ». Seuls les fichiers que les lanceurs gardent sur ce PC sont lus : pas de connexion à un compte, pas d'internet, et rien n'y est modifié. Un lanceur qui n'est pas installé est simplement ignoré.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

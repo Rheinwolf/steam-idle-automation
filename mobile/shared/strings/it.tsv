@@ -1725,6 +1725,29 @@ jo_failed	Il PC non ha salvato. Il tuo testo è ancora qui: copialo prima di ria
 jo_demo_1	Fermo al ponte con le due guardie. Poi: trovare la chiave in cantina.
 jo_demo_2	Salvare prima del boss. Davvero.
 jo_demo_3	Finito. Il finale non ha senso, le capre erano fantastiche.
+os_title	Giochi di altri negozi
+os_hint	Mostra cosa possiedi su Epic, GOG, Amazon e altri, e cosa hai anche su Steam o vuoi ancora comprare lì. Legge solo i file dei launcher su questo PC: nessun accesso, niente internet, e lì non viene cambiato nulla.
+os_look	Rileggi ora
+os_reading	Lettura dei file dei launcher …
+os_at	Dati del %1$s.
+os_never	Non è stato ancora letto nulla.
+os_failed	Lettura non riuscita. Resta l'elenco precedente.
+os_empty	Qui non c'è ancora nulla.
+os_sum	%1$s giochi di altri negozi, %2$s anche su Steam, %3$s nella tua lista dei desideri di Steam.
+os_library	nella tua libreria
+os_wish	nella tua lista dei desideri
+os_maybe	probabilmente %1$s
+os_here	Installato
+os_show_all	Tutti
+os_show_steam	Anche su Steam
+os_show_wish	Nella lista dei desideri di Steam
+os_show_only	Solo in altri negozi
+os_show_twice	In più altri negozi
+os_show_here	Installati
+os_state_ok	%1$s giochi
+os_state_missing	non trovato su questo PC
+os_state_broken	al momento non leggibile, %1$s giochi dall'ultima volta
+os_phone	Il tuo PC legge i file e invia l'elenco. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

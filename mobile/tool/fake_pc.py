@@ -23,7 +23,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, launch_desk, launch_options, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -35,6 +35,7 @@ from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 from steam_idle.remote_settings import Desk  # noqa: E402
 from steam_idle.self_destruct import Gate  # noqa: E402
+from steam_idle.wishlist import WishItem  # noqa: E402
 
 VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
 GAMES = [
@@ -151,6 +152,7 @@ class FakeBridge:
         self.players = self._players()
         self.cloud = self._cloud()
         self.jotter = self._jotter()
+        self.shops = self._shops()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -667,6 +669,17 @@ class FakeBridge:
         desk._path = lambda: there       # type: ignore[method-assign]
         return desk
 
+    def _shops(self) -> shops_desk.ShopsDesk:
+        """v3.5.6: invented launchers with a few of these games; the rules are those of the program."""
+        s, found = Settings(language="en", steam_id=ME), other_shops.Found
+        looks = {"epic": ("ok", [found("epic", GAMES[1][1], True, 45), found("epic", GAMES[4][1]), found("epic", "Free Every Thursday")]), "heroic": ("missing", []),
+                 "galaxy": ("ok", [found("gog", GAMES[2][1] + " Ultimate Edition"), found("gog", "Good Old Goat", True, 1260), found("gog", "Free Every Thursday"), found("gog", "Wishful Thinking")]), "amazon": ("broken", [])}
+        return shops_desk.ShopsDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None,
+                                    owner=lambda _s: ME, places=other_shops.Places, look=lambda *_a: looks, wishes=lambda _a: kept.Wishes([WishItem(999001, "Wishful Thinking")], time.time()))
+
+    def remote_shops(self, ask: dict) -> dict:
+        return remote_shops.answer(self.shops, ask)
+
     def remote_jotter(self, ask: dict) -> dict:
         return remote_jotter.answer(self.jotter, ask)
 
@@ -773,6 +786,8 @@ class FakeBridge:
             return self.gone.action(action)
         if action.startswith("addon_"):
             return self.addons.action(action)
+        if action.startswith("shops_"):
+            return self.shops.action(action)
         if action.startswith("jot_"):
             return self.jotter.action(action, body)
         if action.startswith("players_"):

@@ -551,6 +551,7 @@ steam-idle serve playtime
 | 3.5.3 | De savegames in je Steam Cloud bekijken en naar je pc kopiëren | ✅ |
 | 3.5.4 | De Steam Cloud wordt echt gekopieerd, en spelersaantallen weten wat normaal is | ✅ |
 | 3.5.5 | Je eigen notities, cijfers en status voor elke game | ✅ |
+| 3.5.6 | Je games uit andere winkels, vergeleken met Steam | ✅ |
 
 ## Community
 

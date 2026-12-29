@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Seus jogos de outras lojas, comparados com a Steam (3.5.6)
+
+- **No Android e no iPhone:** a mesma lista com busca e filtros, também na demonstração. Pastas nunca são enviadas, jogos ocultos ficam de fora e você decide quais celulares podem ver.
+- O celular recebe os nomes, as lojas, se um jogo está instalado, suas horas e a coincidência com a Steam. Nunca uma pasta. Jogos ocultos ficam de fora.
+
 ## Suas próprias notas, avaliações e estados para cada jogo (3.5.5)
 
 - **No Android e no iPhone:** ler, escrever, avaliar e fixar do sofá, também na demonstração. Se a nota foi alterada no PC nesse meio-tempo, nada é sobrescrito e você é avisado. O celular não guarda cópia, e você decide quais celulares veem as notas.

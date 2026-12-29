@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.5.6] – 2026-12-30
+
+### Nouveau – Tes jeux d'autres boutiques, comparés à Steam
+- **Qu'est-ce que je possède, et où ?** « Jeux d'autres boutiques » liste ce que tu as chez Epic, GOG et Amazon, lu dans l'Epic Games Launcher, GOG Galaxy, Heroic et Amazon Games. Si tu as relié Xbox, Ubisoft ou d'autres comptes dans GOG Galaxy, leurs jeux y sont aussi. Avec recherche, filtres, tes heures et un tableau CSV.
+- **Ne pas acheter deux fois :** la liste indique ce que tu as aussi sur Steam et ce qui est dans ta liste de souhaits Steam alors que tu l'as déjà ailleurs.
+- **Honnête avec les noms :** la comparaison se fait par le nom. Si seule l'édition change, par exemple « Ultimate Edition », il est écrit « sans doute », et les remasters restent des jeux à part. Si deux jeux portent le même nom par hasard, un clic droit arrête la comparaison.
+- **Un message si tu veux :** quand tu as un jeu en double, ou quand tu possèdes déjà un souhait ailleurs. Désactivé au départ.
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Aucun dossier n'est envoyé, les jeux masqués n'y sont pas, et tu décides quels téléphones la voient.
+- Tu l'ouvres avec le bouton « Jeux d'autres boutiques » sur la page « Statistiques ». Seuls les fichiers que les lanceurs gardent sur ce PC sont lus : pas de connexion à un compte, pas d'internet, et rien n'y est modifié. Un lanceur qui n'est pas installé est simplement ignoré.
+
 ## [3.5.5] – 2026-12-30
 
 ### Nouveau – Tes propres notes, évaluations et états pour chaque jeu

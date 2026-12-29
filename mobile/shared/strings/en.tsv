@@ -1725,6 +1725,29 @@ jo_failed	The PC did not save this. Your text is still here: copy it before you 
 jo_demo_1	Stopped at the bridge with the two guards. Next: find the key in the cellar.
 jo_demo_2	Save before the boss. I mean it.
 jo_demo_3	Finished. The ending makes no sense, the goats were great.
+os_title	Games from other stores
+os_hint	Shows what you own at Epic, GOG, Amazon and others, and what of it you also have on Steam or still want to buy there. It only reads the files of the launchers on this PC: no login, no internet, and nothing is changed there.
+os_look	Read again now
+os_reading	The launchers' files are being read …
+os_at	As of %1$s.
+os_never	Nothing has been read yet.
+os_failed	Reading failed. The old list stays.
+os_empty	Nothing in here yet.
+os_sum	%1$s games from other stores, %2$s of them also on Steam, %3$s on your Steam wishlist.
+os_library	in your library
+os_wish	on your wishlist
+os_maybe	probably %1$s
+os_here	Installed
+os_show_all	All
+os_show_steam	Also on Steam
+os_show_wish	On the Steam wishlist
+os_show_only	Only in other stores
+os_show_twice	In several other stores
+os_show_here	Installed
+os_state_ok	%1$s games
+os_state_missing	not found on this PC
+os_state_broken	cannot be read right now, %1$s games from last time
+os_phone	Your PC reads the files and sends the list. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.6] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_other_shops.py`, `tests/test_qt_shops.py`)
+
 ## [3.5.5] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

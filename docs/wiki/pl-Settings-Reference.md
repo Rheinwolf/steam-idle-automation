@@ -808,6 +808,21 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `jot_never` | `[]` | Notatki o grach – Nigdy nie przypominaj o tych grach (AppID oddzielone przecinkami) (3.5.5) |
 | `jot_desktop` | wł. | Notatki o grach – Wiadomość na tym komputerze (3.5.5) |
 | `jot_phone` | wył. | Notatki o grach – Wiadomość na telefonie. Komunikat podaje grę i informuje, że jest notatka. Tego, co napisałeś, w nim nie ma. (3.5.5) |
+| `shops_on` | wył. | Gry z innych sklepów – Odczytuj listy automatycznie. Potrzebne tylko do powiadomień. Bez tego pliki są czytane po otwarciu strony. (3.5.6) |
+| `shops_hours` | 24 | Gry z innych sklepów – Sprawdzaj co … godzin [1–336] (3.5.6) |
+| `shops_tell` | `none` | Gry z innych sklepów – Wysyłaj powiadomienie: `none` = Nigdy / `double` = Gdy mam grę podwójnie / `wish` = Gdy mam już życzenie gdzie indziej / `both` = Jedno i drugie (3.5.6) |
+| `shops_order` | `name` | Gry z innych sklepów – Kolejność listy: `name` = Według nazwy / `shop` = Według sklepu / `hours` = Najpierw najczęściej grane (3.5.6) |
+| `shops_epic` | wł. | Gry z innych sklepów – Epic Games Launcher. Zna zainstalowane gry, a zwykle także resztę biblioteki Epic. (3.5.6) |
+| `shops_galaxy` | wł. | Gry z innych sklepów – GOG Galaxy (3.5.6) |
+| `shops_linked` | wł. | Gry z innych sklepów – Także to, co połączono z GOG Galaxy. Jeśli w Galaxy połączono Epic, Xbox, Ubisoft lub inne, ich gry też są na liście. Steam jest pomijany. (3.5.6) |
+| `shops_heroic` | wł. | Gry z innych sklepów – Heroic Games Launcher. Zna Epic, GOG i Amazon, także na Linuksie i Macu. (3.5.6) |
+| `shops_amazon` | wł. | Gry z innych sklepów – Amazon Games (3.5.6) |
+| `shops_loose` | wł. | Gry z innych sklepów – Pomijaj edycję przy porównaniu. "Ultimate Edition" lub "GOTY" za nazwą się nie liczy. Takie trafienia mają dopisek "prawdopodobnie". Remastery pozostają osobnymi grami. (3.5.6) |
+| `shops_family` | wył. | Gry z innych sklepów – Licz gry pożyczone z rodziny Steam (3.5.6) |
+| `shops_wishes` | wł. | Gry z innych sklepów – Porównuj z moją listą życzeń Steam. Bierze listę życzeń w stanie z ostatniego odczytu. Steam nie jest o to pytany. (3.5.6) |
+| `shops_apart` | `[]` | Gry z innych sklepów – Nigdy nie porównuj tych gier. Nazwy oddzielone przecinkami, dla gier, które przypadkiem nazywają się tak samo. Prawy przycisk na liście robi to samo. (3.5.6) |
+| `shops_desktop` | wł. | Gry z innych sklepów – Wiadomość na tym komputerze (3.5.6) |
+| `shops_phone` | wł. | Gry z innych sklepów – Wiadomość na telefonie (3.5.6) |
 | `dl_on` | wł. | Pobieranie w Steam – Miej oko na pobieranie w Steam. Czyta to, co Steam i tak zapisuje na tym PC, i prowadzi listę ukończonych pozycji. Steam nie jest o nic pytany przez internet. (3.4.6) |
 | `dl_yield` | wył. | Pobieranie w Steam – Idling ustępuje miejsca pobieraniu. Tylko gdy Steam wstrzymuje pobieranie z powodu idlingu. Czas gry, osiągnięcia i karty wstrzymują się, aż wszystko się pobierze, a potem same ruszają dalej. Jeśli w Steam pozwolisz pobierać podczas gry, nie jest to potrzebne. (3.4.6) |
 | `dl_power` | `wait` | Pobieranie w Steam – Pobieranie a uśpienie PC: `off` = Nie mają ze sobą nic wspólnego / `wait` = PC nie zasypia, aż wszystko się pobierze (zalecane) / `alone` = … a samo pobieranie też może go potem wyłączyć. Co stanie się na końcu, ustalasz w „Uśpienie komputera”; dopóki nic tam nie wybierzesz, PC tylko nie zasypia. Pobierania, które wstrzymałeś lub które Steam zaplanował na później, się nie liczą. (3.4.6) |
@@ -1033,6 +1048,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_players` (3.5.2) | `all` | Liczba graczy na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje nazwy twoich gier, liczbę grających i twoje godziny. Ukryte gry pozostają poza listą. |
 | `remote_cloud` (3.5.3) | `all` | Steam Cloud na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefony widzą gry z liczbą i rozmiarem plików, nigdy nazw ani zawartości. Kopie trafiają zawsze na komputer. Ukryte gry są pomijane. |
 | `remote_jotter` (3.5.5) | `control` | Notatki o grach na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje wszystko, co napisałeś, twoje oceny, stany i godziny, zawsze zaszyfrowane. Nic z tego nie zachowuje. Telefony, które mogą sterować, mogą też pisać. Ukryte gry pozostają poza listą. |
+| `remote_shops` (3.5.6) | `all` | Gry z innych sklepów na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje nazwy, sklepy, informację o instalacji, twoje godziny i zgodność ze Steam. Nigdy folderów. Ukryte gry pozostają poza listą. |
 | `remote_downloads` (3.4.6) | `all` | Kto widzi pobieranie w Steam: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon otrzymuje nazwy i rozmiary tego, co Steam pobiera i pobrał, prędkość oraz informację, czy idling ustępuje miejsca. Żadnych folderów. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca lub ruszyć dalej. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |

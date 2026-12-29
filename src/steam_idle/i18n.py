@@ -3700,6 +3700,12 @@ from .i18n_jotter import TEXTS as _JOTTER_TEXTS  # noqa: E402
 for _lang, _texts in _JOTTER_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.5.6: games from other shops, also in its own file (all 17 languages)
+from .i18n_shops import TEXTS as _SHOPS_TEXTS  # noqa: E402
+
+for _lang, _texts in _SHOPS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.3.1: the card watch, also in its own file (all 17 languages)
 from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
 

@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.6] – 2026-12-30
+
+### Yeni – Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış
+- **Neyim nerede?** “Diğer mağazalardaki oyunlar”, Epic, GOG ve Amazon'da sahip olduklarını listeler; bilgiler Epic Games Launcher, GOG Galaxy, Heroic ve Amazon Games'ten okunur. GOG Galaxy'de Xbox, Ubisoft veya başka hesaplar bağladıysan onların oyunları da listededir. Arama, süzgeçler, saatlerin ve CSV tablosu ile.
+- **İki kez satın alma:** liste, Steam'de de sahip olduklarını ve başka yerde zaten senin olduğu hâlde Steam istek listende duranları gösterir.
+- **Adlarda dürüst:** karşılaştırma ada göre yapılır. Yalnızca sürüm farklıysa, örneğin “Ultimate Edition”, yanında “muhtemelen” yazar; yenilenmiş sürümler ayrı oyun olarak kalır. İki oyunun adı yalnızca tesadüfen aynıysa sağ tık karşılaştırmayı bitirir.
+- **İstersen bildirim:** bir oyuna iki kez sahip olduğunda veya istediğin oyun başka yerde zaten sendeyse. Başlangıçta kapalıdır.
+- **Android ve iPhone'da:** aynı liste, arama ve süzgeçlerle, demoda da var. Klasörler asla gönderilmez, gizli oyunlar dışarıda kalır ve hangi telefonların göreceğine sen karar verirsin.
+- “İstatistikler” sayfasındaki “Diğer mağazalardaki oyunlar” düğmesiyle açılır. Yalnızca başlatıcıların bu bilgisayarda tuttuğu dosyalar okunur: oturum açma yok, internet yok ve orada hiçbir şey değiştirilmez. Yüklü olmayan bir başlatıcı atlanır.
+
 ## [3.5.5] – 2026-12-30
 
 ### Yeni – Her oyun için kendi notların, puanların ve durumun

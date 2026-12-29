@@ -315,6 +315,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Su Android e iPhone:** leggere, scrivere, votare e fissare dal divano, anche nella demo. Se nel frattempo la nota è stata cambiata sul PC, nulla viene sovrascritto e vieni avvisato. Il telefono non ne tiene copia, e decidi tu quali telefoni vedono le note.
 - Si apre con il pulsante «Note sui giochi» nella pagina «Statistiche» o con «Nota e voto» nel menu di un gioco. Per i promemoria bisogna sapere quale gioco è in esecuzione; dove Steam non lo dice, le note funzionano lo stesso.
 
+## 🛍️ I tuoi giochi di altri negozi, confrontati con Steam (3.5.6)
+
+- **Che cosa ho, e dove?** «Giochi di altri negozi» elenca ciò che possiedi su Epic, GOG e Amazon, letto da Epic Games Launcher, GOG Galaxy, Heroic e Amazon Games. Se in GOG Galaxy hai collegato Xbox, Ubisoft o altri account, ci sono anche i loro giochi. Con ricerca, filtri, le tue ore e come tabella CSV.
+- **Non comprare due volte:** l'elenco segnala ciò che hai anche su Steam e ciò che è nella tua lista dei desideri di Steam anche se lo possiedi già altrove.
+- **Onesto con i nomi:** il confronto va per nome. Se cambia solo l'edizione, per esempio «Ultimate Edition», c'è scritto «probabilmente», e le remaster restano giochi a sé. Se due giochi hanno lo stesso nome solo per caso, un clic destro chiude il confronto.
+- **Un avviso, se vuoi:** quando hai un gioco doppio o quando possiedi già altrove un desiderio. Disattivato di fabbrica.
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtri, anche nella demo. Le cartelle non vengono mai inviate, i giochi nascosti restano fuori e decidi tu quali telefoni lo vedono.
+- Si apre con il pulsante «Giochi di altri negozi» nella pagina «Statistiche». Vengono letti solo i file che i launcher tengono su questo PC: nessun accesso, niente internet, e lì non si cambia nulla. Un launcher non installato viene semplicemente saltato.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

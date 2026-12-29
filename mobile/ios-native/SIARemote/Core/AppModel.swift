@@ -1024,6 +1024,17 @@ final class AppModel {
     /// What the person changed about one game, see `JotterRow.changes`.
     func jot(_ changes: JSON) async -> Bool { await roomAction("jot_set", changes) }
 
+    /// The games from other shops, for the phones the PC allows it (v3.5.6).
+    var shopsOn: Bool { ping?.canShops == true && status?.me?.shops == true }
+
+    func shops(_ ask: OtherAsk, offset: Int, limit: Int, opened: Bool) async -> OtherPage? {
+        guard let pc = current, shopsOn, let p = try? await api(pc).shops(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `shops_look` or `shops_stop`; the page itself shows what happens.
+    func shopsDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
+
     /// How many people are playing the own games, for the phones the PC allows it (v3.5.2).
     var playersOn: Bool { ping?.canPlayers == true && status?.me?.players == true }
 

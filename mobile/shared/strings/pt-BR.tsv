@@ -1725,6 +1725,29 @@ jo_failed	O PC não salvou. Seu texto continua aqui: copie antes de abrir a nota
 jo_demo_1	Parei na ponte com os dois guardas. Depois: achar a chave no porão.
 jo_demo_2	Salvar antes do chefe. Sério.
 jo_demo_3	Zerado. O final não faz sentido, as cabras eram ótimas.
+os_title	Jogos de outras lojas
+os_hint	Mostra o que você tem na Epic, GOG, Amazon e outras, e o que também tem na Steam ou ainda quer comprar lá. Só lê os arquivos dos launchers deste PC: sem login, sem internet, e nada é alterado neles.
+os_look	Ler de novo agora
+os_reading	Lendo os arquivos dos launchers …
+os_at	Dados de %1$s.
+os_never	Nada foi lido ainda.
+os_failed	A leitura falhou. A lista antiga fica.
+os_empty	Ainda não há nada aqui.
+os_sum	%1$s jogos de outras lojas, %2$s também na Steam, %3$s na sua lista de desejos da Steam.
+os_library	na sua biblioteca
+os_wish	na sua lista de desejos
+os_maybe	provavelmente %1$s
+os_here	Instalado
+os_show_all	Todos
+os_show_steam	Também na Steam
+os_show_wish	Na lista de desejos da Steam
+os_show_only	Só em outras lojas
+os_show_twice	Em várias outras lojas
+os_show_here	Instalados
+os_state_ok	%1$s jogos
+os_state_missing	não encontrado neste PC
+os_state_broken	não dá para ler agora, %1$s jogos da última vez
+os_phone	Seu PC lê os arquivos e envia a lista. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

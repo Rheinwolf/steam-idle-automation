@@ -315,6 +315,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie:** czytanie, pisanie, ocenianie i przypinanie z kanapy, także w wersji demo. Jeśli notatkę zmieniono w międzyczasie na komputerze, nic nie zostanie nadpisane i dowiesz się o tym. Telefon nie zachowuje kopii, a ty decydujesz, które telefony widzą notatki.
 - Otwierasz je przyciskiem „Notatki o grach” na stronie „Statystyki” albo pozycją „Notatka i ocena” w menu gry. Do przypomnień trzeba wiedzieć, która gra działa; tam, gdzie Steam tego nie podaje, notatki i tak działają.
 
+## 🛍️ Twoje gry z innych sklepów w porównaniu ze Steam (3.5.6)
+
+- **Co mam i gdzie?** „Gry z innych sklepów” pokazuje, co masz w Epic, GOG i Amazon, na podstawie Epic Games Launcher, GOG Galaxy, Heroic i Amazon Games. Jeśli w GOG Galaxy połączono konta Xbox, Ubisoft lub inne, ich gry też tam są. Z wyszukiwaniem, filtrami, twoimi godzinami i jako tabela CSV.
+- **Bez kupowania dwa razy:** lista zaznacza, co masz także na Steam i co jest na twojej liście życzeń Steam, choć masz to już gdzie indziej.
+- **Uczciwie z nazwami:** porównywane są nazwy. Jeśli różni się tylko wydanie, np. „Ultimate Edition”, jest dopisek „prawdopodobnie”, a remastery pozostają osobnymi grami. Jeśli dwie gry tylko przypadkiem nazywają się tak samo, kliknięcie prawym przyciskiem kończy porównywanie.
+- **Powiadomienie, jeśli chcesz:** gdy masz grę podwójnie albo gdy życzenie masz już gdzie indziej. Domyślnie wyłączone.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w demo. Foldery nigdy nie są wysyłane, ukryte gry pozostają poza listą, a ty decydujesz, które telefony ją widzą.
+- Otwierasz ją przyciskiem „Gry z innych sklepów” na stronie „Statystyki”. Czytane są tylko pliki, które launchery trzymają na tym komputerze: bez logowania, bez internetu i bez zmieniania czegokolwiek. Launcher, którego nie zainstalowano, jest po prostu pomijany.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

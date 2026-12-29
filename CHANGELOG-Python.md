@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.6] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_other_shops.py`, `tests/test_qt_shops.py`)
+
 ## [3.5.5] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

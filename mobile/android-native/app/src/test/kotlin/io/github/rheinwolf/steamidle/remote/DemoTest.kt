@@ -27,6 +27,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.OtherAsk
+import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -262,6 +264,19 @@ class DemoTest {
         for (show in LaunchAsk.SHOWS) { val p = page(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.items.all { if (show == LaunchAsk.WAITING) it.planned != null else if (show == LaunchAsk.ODD) it.hints.isNotEmpty() else it.text.isNotEmpty() || it.planned != null }) }
         val all = page(); assertEquals(all.using, all.items.count { it.text.isNotEmpty() }); assertTrue(all.games > all.total && all.items.any { it.planned == "" } && all.items.any { it.text.isEmpty() }); assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name })
         assertEquals(listOf("Goat Accountant"), page(LaunchAsk(words = "GOAT")).items.map { it.name }); assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"launch_look"}""")); assertTrue(page().running)
+    }
+
+    /** v3.5.6: games from other shops; every list says the same, and a hidden game is not named here either. */
+    @Test fun gamesFromOtherShopsInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.shops); assertTrue(api.ping().has("shops") && api.ping().can("shops_look") && api.ping().can("shops_stop")); assertTrue(api.shops(OtherAsk()).items.isNotEmpty())
+        suspend fun page(ask: OtherAsk = OtherAsk()) = OtherPage(own.answer("GET", "shops", ask.query(0, 200)))
+        suspend fun tell(action: String, appid: Int = 0) = own.answer("POST", "action", body = JSONObject().put("action", action).put("appid", appid))
+        for (show in OtherAsk.SHOWS) { val p = page(OtherAsk(show)); assertEquals(show, p.count(show), p.total); assertTrue(show, p.total > 0) }
+        val all = page(); assertEquals(all.total, all.count(OtherAsk.STEAM) + all.count(OtherAsk.ONLY)); assertTrue(all.items.any { !it.sure } && all.items.all { it.shops.isNotEmpty() }); assertEquals(all.items.map { it.name.lowercase() }.sorted(), all.items.map { it.name.lowercase() })
+        assertEquals(listOf("Good Old Goat"), page(OtherAsk(words = "OLD GOAT")).items.map { it.name }); assertEquals(setOf("ok", "missing"), all.launchers.map { it.state }.toSet())
+        val twice = page(OtherAsk(OtherAsk.STEAM)).items.first(); tell("game_hide", twice.appid); assertTrue(page().items.none { it.appid == twice.appid })
+        assertFalse(page().running); tell("shops_look"); assertTrue(page().running); tell("shops_stop"); assertFalse(page().running)
     }
 
     /** v3.5.5: invented notes; what is written stays as long as the demo runs. */

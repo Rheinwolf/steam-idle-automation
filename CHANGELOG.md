@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.6] – 2026-12-30
+
+### Added – Your games from other stores, compared with Steam
+- **Where do I own what?** “Games from other stores” lists what you own at Epic, GOG and Amazon, read from the Epic Games Launcher, GOG Galaxy, Heroic and Amazon Games. If you have linked Xbox, Ubisoft or other accounts in GOG Galaxy, their games are in it too. With search, filters, your hours and as a CSV table.
+- **Do not buy it twice:** the list marks what you also have on Steam and what is on your Steam wishlist although you already own it elsewhere.
+- **Honest about names:** the comparison goes by names. If only the edition differs, such as “Ultimate Edition”, it says “probably”, and remasters stay games of their own. If two games only share a name, a right click ends the comparison.
+- **A message if you like:** when you own a game twice, or when you already own a wish elsewhere. Off unless you switch it on.
+- **On Android and iPhone:** the same list with search and filters, also in the demo. Folders are never sent, hidden games stay out, and you decide which phones may see it.
+- You open it with the button “Games from other stores” on the page “Statistics”. Only files that the launchers keep on this PC are read: no login, no internet, and nothing is changed there. A launcher that is not installed is simply skipped.
+
 ## [3.5.5] – 2026-12-30
 
 ### Added – Your own notes, ratings and states for every game

@@ -551,6 +551,7 @@ steam-idle serve playtime
 | 3.5.3 | Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer | ✅ |
 | 3.5.4 | Steam Cloud jest naprawdę kopiowana, a liczba graczy wie, co jest typowe | ✅ |
 | 3.5.5 | Własne notatki, oceny i stany dla każdej gry | ✅ |
+| 3.5.6 | Twoje gry z innych sklepów w porównaniu ze Steam | ✅ |
 
 ## Społeczność
 

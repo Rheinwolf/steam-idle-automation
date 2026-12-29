@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.5.6] – 2026-12-30
+
+### Nowość – Twoje gry z innych sklepów w porównaniu ze Steam
+- **Co mam i gdzie?** „Gry z innych sklepów” pokazuje, co masz w Epic, GOG i Amazon, na podstawie Epic Games Launcher, GOG Galaxy, Heroic i Amazon Games. Jeśli w GOG Galaxy połączono konta Xbox, Ubisoft lub inne, ich gry też tam są. Z wyszukiwaniem, filtrami, twoimi godzinami i jako tabela CSV.
+- **Bez kupowania dwa razy:** lista zaznacza, co masz także na Steam i co jest na twojej liście życzeń Steam, choć masz to już gdzie indziej.
+- **Uczciwie z nazwami:** porównywane są nazwy. Jeśli różni się tylko wydanie, np. „Ultimate Edition”, jest dopisek „prawdopodobnie”, a remastery pozostają osobnymi grami. Jeśli dwie gry tylko przypadkiem nazywają się tak samo, kliknięcie prawym przyciskiem kończy porównywanie.
+- **Powiadomienie, jeśli chcesz:** gdy masz grę podwójnie albo gdy życzenie masz już gdzie indziej. Domyślnie wyłączone.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w demo. Foldery nigdy nie są wysyłane, ukryte gry pozostają poza listą, a ty decydujesz, które telefony ją widzą.
+- Otwierasz ją przyciskiem „Gry z innych sklepów” na stronie „Statystyki”. Czytane są tylko pliki, które launchery trzymają na tym komputerze: bez logowania, bez internetu i bez zmieniania czegokolwiek. Launcher, którego nie zainstalowano, jest po prostu pomijany.
+
 ## [3.5.5] – 2026-12-30
 
 ### Nowość – Własne notatki, oceny i stany dla każdej gry

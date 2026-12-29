@@ -315,6 +315,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone:** read, write, rate and pin on the couch, also in the demo. If the note was changed on the PC in the meantime, nothing is overwritten; you are told instead. The phone keeps no copy, and you decide which phones may see the notes.
 - You open it with the button “Game notes” on the page “Statistics”, or with “Note and rating” in the menu of a game. Reminders need to know which game is running; where Steam does not tell, the notes work all the same.
 
+## 🛍️ Your games from other stores, compared with Steam (3.5.6)
+
+- **Where do I own what?** “Games from other stores” lists what you own at Epic, GOG and Amazon, read from the Epic Games Launcher, GOG Galaxy, Heroic and Amazon Games. If you have linked Xbox, Ubisoft or other accounts in GOG Galaxy, their games are in it too. With search, filters, your hours and as a CSV table.
+- **Do not buy it twice:** the list marks what you also have on Steam and what is on your Steam wishlist although you already own it elsewhere.
+- **Honest about names:** the comparison goes by names. If only the edition differs, such as “Ultimate Edition”, it says “probably”, and remasters stay games of their own. If two games only share a name, a right click ends the comparison.
+- **A message if you like:** when you own a game twice, or when you already own a wish elsewhere. Off unless you switch it on.
+- **On Android and iPhone:** the same list with search and filters, also in the demo. Folders are never sent, hidden games stay out, and you decide which phones may see it.
+- You open it with the button “Games from other stores” on the page “Statistics”. Only files that the launchers keep on this PC are read: no login, no internet, and nothing is changed there. A launcher that is not installed is simply skipped.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

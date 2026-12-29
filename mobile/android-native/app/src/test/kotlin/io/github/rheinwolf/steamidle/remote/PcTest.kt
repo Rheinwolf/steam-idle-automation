@@ -15,6 +15,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.OtherAsk
+import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -152,6 +154,7 @@ class PcTest {
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
         refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
+        refuses<Refused> { a.shops(OtherAsk()) }; refuses<Refused> { a.action("shops_look") }; assertFalse(a.status().me?.shops == true)
         refuses<Refused> { a.jotter(JotterAsk()) }; refuses<Refused> { a.action("jot_set", mapOf("appid" to 730, "text" to "x")) }; assertFalse(a.status().me?.jotter == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
@@ -296,6 +299,18 @@ class PcTest {
         for (show in LaunchAsk.SHOWS) { val p = rest(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
         assertTrue(all.items.any { "••••" in it.text } && all.items.none { "hunter2" in it.text }); assertTrue(all.items.any { it.planned != null })
         a.action("launch_look"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("launch_write") }
+        a.manage("leave")
+    }
+
+    /** v3.5.6: games from other shops, compared by the program of the PC. */
+    @Test fun gamesFromOtherShops() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("shops") && a.ping().can("shops_look") && a.status().me?.shops == true)
+        suspend fun rest(ask: OtherAsk = OtherAsk(), opened: Boolean = false): OtherPage { var p = a.shops(ask, opened = opened); repeat(50) { if (p.running) { delay(100); p = a.shops(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && !all.failed); assertEquals(listOf(6, 3, 1, 3, 1, 2), OtherAsk.SHOWS.map(all::count)); assertEquals(setOf("ok", "missing", "broken"), all.launchers.map { it.state }.toSet())
+        for (show in OtherAsk.SHOWS) assertEquals(all.count(show), rest(OtherAsk(show)).total)
+        assertEquals(listOf(false), rest(OtherAsk(words = "ultimate")).items.map { it.sure })
+        a.action("shops_look"); a.action("shops_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("shops_buy") }
         a.manage("leave")
     }
 
