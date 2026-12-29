@@ -297,6 +297,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo. Verborgen games blijven erbuiten.
 - Je opent het met de knop “Spelersaantallen” op de pagina “Statistieken”. Er is geen sleutel of aanmelding nodig. Steam antwoordt per vraag voor één game, dus een grote bibliotheek wordt in kleine porties over de dag verdeeld opgevraagd; hoe vaak en hoe snel bepaal jij.
 
+## ☁️ De savegames in je Steam Cloud bekijken en naar je pc kopiëren (3.5.3)
+
+- **Een blik in de wolk:** “Savegames in de Steam Cloud” toont van welke games Steam bestanden van jou bewaart, hoeveel en hoe groot, ook van games die niet geïnstalleerd zijn. Met zoeken, een filter en als CSV-tabel, en per game de lijst van bestanden.
+- **Kopieën thuis:** één knop zet kopieën in een map op je pc, elke game in zijn eigen map. Daarna worden alleen nieuwe en gewijzigde bestanden opgehaald. Als je wilt doet het programma dat vanzelf; standaard staat dat uit.
+- **Oudere versies blijven:** als een savegame verandert, worden je eerdere kopieën bewaard, standaard drie per bestand. Wat uit de cloud verdwijnt, blijft op je pc.
+- **Er wordt alleen gelezen:** in de cloud wordt niets gewijzigd, verwijderd of geüpload. Raakt de schijf te vol, dan stopt het kopiëren op tijd en krijg je dat te horen.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo, en een knop waarmee de pc één game of alle games kopieert. De kopieën komen altijd op de pc, en de telefoon ziet geen bestandsnamen.
+- Je opent het met de knop “Savegames in de Steam Cloud” op de pagina “Statistieken”. Het gebruikt de weblogin die je al voor de gratis pakketten hebt ingesteld. Kijken kost één vraag aan Steam, kopiëren nog één voor elke game met iets nieuws.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

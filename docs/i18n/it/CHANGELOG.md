@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.5.3] – 2026-12-30
+
+### Novità – Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC
+- **Uno sguardo nella nuvola:** «Salvataggi nello Steam Cloud» mostra per quali giochi Steam conserva file tuoi, quanti e quanto grandi, anche per i giochi non installati. Con ricerca, filtro e come tabella CSV, e per ogni gioco l'elenco dei suoi file.
+- **Copie a casa:** un pulsante mette le copie in una cartella del tuo PC, ogni gioco nella propria. Dopo vengono presi solo i file nuovi o modificati. Se vuoi, il programma lo fa da solo; di fabbrica è spento.
+- **Le versioni precedenti restano:** quando un salvataggio cambia, le tue copie precedenti vengono conservate, di fabbrica tre per file. Ciò che sparisce dal cloud resta sul tuo PC.
+- **Legge soltanto:** nel cloud non viene modificato, eliminato o caricato nulla. Se l'unità diventa troppo piena, la copia si ferma in tempo e te lo dice.
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo, e un pulsante con cui il PC copia un gioco o tutti. Le copie finiscono sempre sul PC, e il telefono non vede nomi di file.
+- Si apre con il pulsante «Salvataggi nello Steam Cloud» nella pagina «Statistiche». Usa l'accesso web che hai già impostato per i pacchetti gratuiti. Guardare costa una richiesta a Steam, copiare una in più per ogni gioco con novità.
+
 ## [3.5.2] – 2026-12-30
 
 ### Novità – Quante persone stanno giocando ai tuoi giochi in questo momento

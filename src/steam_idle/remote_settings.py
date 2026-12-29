@@ -33,7 +33,7 @@ from .plain_text import plain, title
 # Access to this PC, sign-ins and what other services get to see.
 ADMIN_GROUPS = frozenset({"account", "accounts", "remote", "push", "outlets", "phone_login", "ai", "browser", "cli", "security"})
 # Single ones on other pages: rights, programs, folders and addresses.
-ADMIN_KEYS = frozenset({"chat_on", "chat_read_only", "chat_road", "steam_path", "rgb_host", "rgb_port", "ach_guide_custom", "ssg_dir", "room_skip"})
+ADMIN_KEYS = frozenset({"chat_on", "chat_read_only", "chat_road", "steam_path", "rgb_host", "rgb_port", "ach_guide_custom", "ssg_dir", "cl_dir", "room_skip"})
 # Would cut the phone off, or asks in the window about data that would be lost.
 PC_ONLY = frozenset({"remote_enabled", "remote_port", "remote_tls", "remote_relay_url", "cli_enabled",
                      "inventory_log_keep", "inventory_log_own_days",
@@ -43,7 +43,7 @@ ROAD_KEYS = frozenset({"remote_relay_actions", "remote_relay_admin"})
 # Part of a page -> its buttons a phone may press. "part:button" is what goes over the line.
 BUTTONS = {
     "tripwire": ("tw_check",), "net": ("net_check", "net_read"), "power": ("pw_cancel",), "invisible": ("inv_show", "inv_hide"), "market_watch": ("mw_look", "mw_test"),
-    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "card_watch": ("gw_look",), "paid": ("paid_look",), "wishes": ("wish_check_now",), "save_guard": ("asv_now",), "shot_guard": ("ssg_now", "ssg_again"), "room": ("room_look",), "diary": ("diary_look",), "trophies": ("trophy_look",), "pile": ("pile_look",), "downloads": ("dl_look",), "gone": ("trophy_look",), "addons": ("trophy_look",), "launch": ("med_scan", "lo_write"), "players": ("trophy_look",), "level": ("lv_look",), "steam_check": ("sc_look",), "news": ("cal_look",), "prices": ("price_reload",),
+    "events": ("ev_check",), "giveaways": ("gw_look",), "releases": ("cal_look",), "perfect": ("perfect_look",), "card_watch": ("gw_look",), "paid": ("paid_look",), "wishes": ("wish_check_now",), "save_guard": ("asv_now",), "shot_guard": ("ssg_now", "ssg_again"), "room": ("room_look",), "diary": ("diary_look",), "trophies": ("trophy_look",), "pile": ("pile_look",), "downloads": ("dl_look",), "gone": ("trophy_look",), "addons": ("trophy_look",), "launch": ("med_scan", "lo_write"), "players": ("trophy_look",), "cloud": ("trophy_look", "cl_now"), "level": ("lv_look",), "steam_check": ("sc_look",), "news": ("cal_look",), "prices": ("price_reload",),
     "beat_times": ("beat_reload",), "family": ("fam_refresh",), "catalog": ("catalog_update_btn",), "push_own": ("pp_test",),
     "push": ("pp_test",), "out_discord": ("pp_test",), "out_telegram": ("pp_test",), "out_home": ("pp_test",),
     "out_web": ("pp_test",), "relay_tools": ("rl_test",), "plan_dice": ("plan_roll",),
@@ -62,7 +62,7 @@ HERE_ONLY = {
     "catalog": ("catalog_rebuild_btn",), "packages": ("pk_start", "pk_full", "pk_pause", "pk_delete"), "inventory_log": ("il_read_now", "il_load_prices"),
     "market": ("mc_start", "pk_pause", "mc_delete"), "market_history": ("mh_start", "pk_pause", "mh_delete"), "profile_check": ("ach_scan_restart_btn",),
     "pace_templates": ("pace_forget",), "pictures": ("sgdb_get_key", "pic_retry_now"), "store_pictures": ("spic_start", "spic_stop", "spic_delete"),
-    "shot_guard": ("ssg_open", "ssg_pick"), "room": ("room_show",), "diary": ("diary_show",), "trophies": ("trophy_show",), "pile": ("pile_show",), "downloads": ("dl_show", "dl_steam"), "gone": ("gone_show",), "addons": ("gone_show",), "launch": ("lo_show", "lo_bring_back"), "players": ("gone_show",),
+    "shot_guard": ("ssg_open", "ssg_pick"), "room": ("room_show",), "diary": ("diary_show",), "trophies": ("trophy_show",), "pile": ("pile_show",), "downloads": ("dl_show", "dl_steam"), "gone": ("gone_show",), "addons": ("gone_show",), "launch": ("lo_show", "lo_bring_back"), "players": ("gone_show",), "cloud": ("gone_show", "ssg_open", "ssg_pick"),
     "cache_table": ("cache_rule", "cache_delete_btn", "cache_export_btn"), "security": ("transfer_export", "transfer_import"),
 }
 TEXT_MAX = 2000                         # a longer list is edited on the PC

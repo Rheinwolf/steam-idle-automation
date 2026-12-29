@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## De savegames in je Steam Cloud bekijken en naar je pc kopiëren (3.5.3)
+
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo, en een knop waarmee de pc één game of alle games kopieert. De kopieën komen altijd op de pc, en de telefoon ziet geen bestandsnamen.
+- Telefoons zien de games met aantal en grootte van de bestanden, nooit bestandsnamen of inhoud. De kopieën komen altijd op de pc. Verborgen games blijven buiten beeld.
+
 ## Hoeveel mensen jouw games nu spelen (3.5.2)
 
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo. Verborgen games blijven erbuiten.

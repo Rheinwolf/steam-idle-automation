@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala (3.5.3)
+
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var, ayrıca bilgisayarın bir oyunu veya hepsini kopyalamasını sağlayan bir düğme. Kopyalar her zaman bilgisayara gider ve telefon dosya adlarını görmez.
+- Telefonlar oyunları dosya sayısı ve boyutuyla görür, dosya adlarını veya içeriğini asla görmez. Kopyalar her zaman bilgisayara gider. Gizli oyunlar gönderilmez.
+
 ## Şu anda oyunlarını kaç kişi oynuyor (3.5.2)
 
 - **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var. Gizli oyunlar dışarıda kalır.

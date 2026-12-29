@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC (3.5.3)
+
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo, e un pulsante con cui il PC copia un gioco o tutti. Le copie finiscono sempre sul PC, e il telefono non vede nomi di file.
+- I telefoni vedono i giochi con numero e dimensione dei file, mai nomi o contenuti. Le copie vanno sempre sul PC. I giochi nascosti restano fuori.
+
 ## Quante persone stanno giocando ai tuoi giochi in questo momento (3.5.2)
 
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo. I giochi nascosti restano fuori.

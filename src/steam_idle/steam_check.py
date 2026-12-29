@@ -21,7 +21,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library, players_now,
+from . import (achievement_view, card_farming as cf, cloud_saves, collections_tidy, dlc_sets, family, free_dlc, freepackages as fp, game_news, library, players_now,
                license_cleanup as lc, market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
 from .card_swap import FriendClient, FriendsClosed
 
@@ -388,6 +388,17 @@ def _history(a: Access, ear: Ear) -> Result:
     return (OK, len(rows)) if rows else (EMPTY, 0) if lines or "wallet_history_table" in ear.text else ("", 0)
 
 
+def _cloud(a: Access, ear: Ear) -> Result:
+    class Page:
+        open = staticmethod(ear.on(a.store.open))
+
+    try:
+        games = cloud_saves.fetch_games(Page)
+    except cloud_saves.CloudError as exc:
+        return (LOGIN if exc.code == cloud_saves.LOGIN and ear.code == 200 else ""), 0
+    return (OK, len(games)) if games else (EMPTY, 0)
+
+
 def _client(a: Access, ear: Ear) -> mk.MarketClient:
     return mk.MarketClient(a.community, a.me, ear.on(a.community.open))
 
@@ -483,6 +494,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("owned", WITH_LOGIN, SHOP, ("sc_u_free",), _owned),
     Probe("licences", WITH_LOGIN, SHOP, ("lic_title", "sc_u_free"), _licences),
     Probe("history", WITH_LOGIN, SHOP, ("paid_title",), _history),
+    Probe("cloud", WITH_LOGIN, SHOP, ("cl_title",), _cloud),
     Probe("badges", WITH_LOGIN, COMMUNITY, ("cards_title", "cw_title", "lv_title"), _badges),
     Probe("inventory", WITH_LOGIN, COMMUNITY, ("mk_title", "sw_title"), _inventory),
     Probe("wallet", WITH_LOGIN, COMMUNITY, ("mk_title", "buy_title"), _wallet),

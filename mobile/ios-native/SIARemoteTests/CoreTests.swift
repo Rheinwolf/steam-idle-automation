@@ -1564,6 +1564,35 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "addon_stop"]); XCTAssertFalse(try page().running)
     }
 
+    // v3.5.3: the savegames in the Steam Cloud; no whole copy is not an old copy, and what a newer PC adds does no harm
+    func testTheSteamCloud() {
+        XCTAssertEqual(CloudAsk(show: CloudAsk.open, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=open&q=a%20b&offset=50&limit=9&open=1")
+        let items: [JSON] = [["appid": 7, "name": "X", "files": 4, "size": "5 MB", "copied": 90, "fresh": true, "installed": true], ["appid": 8, "copied": 90], ["appid": 9, "gone": true]]
+        let p = CloudPage(["at": 5, "running": true, "copying": true, "done": 3, "todo": 9, "game": "X", "error": "page", "games": 80, "files": 2000, "size": "1 GB", "copied": 2, "counts": ["all": 80, "open": 78, "absent": 60, "gone": 1] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running && p.copying); XCTAssertEqual([p.done, p.todo, p.games, p.files, p.copied, p.total], [3, 9, 80, 2000, 2, 3]); XCTAssertEqual(CloudAsk.shows.map { p.counts[$0] }, [80, 78, 60, 1])
+        XCTAssertEqual(p.items.map(\.fresh), [true, false, false]); XCTAssertEqual(p.items.map(\.copied), [90, 90, 0]); XCTAssertEqual(p.items.map(\.gone), [false, false, true])
+        XCTAssertEqual(["login", "other", "net", "limit", "page", "full"].map(CloudPage.errorKey), ["pay_err_login", "pay_err_other", "go_err_net", "go_err_limit", "cf_err_page", "cf_err_failed"])
+        XCTAssertEqual(CloudPage([:]).error, ""); XCTAssertEqual(CloudPage(["error": "new one"]).error, "failed"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).cloud)
+        XCTAssertEqual(Route(url: Route.cloud.url), .cloud)
+    }
+
+    func testTheSteamCloudInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: CloudAsk = CloudAsk()) throws -> CloudPage { CloudPage(try own.answer("GET", "cloud?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in CloudAsk.shows {
+            let p = try page(CloudAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(p.items.count, p.total); XCTAssertTrue(p.total > 0 && p.items.allSatisfy { $0.gone == (show == CloudAsk.gone) })
+        }
+        let all = try page()
+        XCTAssertEqual(all.games, all.total); XCTAssertEqual(all.files, all.items.reduce(0) { $0 + $1.files }); XCTAssertEqual(all.copied, all.items.filter(\.fresh).count); XCTAssertEqual(all.counts[CloudAsk.open], all.games - all.copied)
+        XCTAssertEqual(try page(CloudAsk(words: "GOAT")).items.map(\.name), ["Goat Accountant"]); XCTAssertFalse(all.running)
+        _ = try own.answer("POST", "action", ["action": "cloud_save", "appid": all.items[0].appid])
+        XCTAssertTrue(try page().copying); Thread.sleep(forTimeInterval: Demo.cloudPace + 0.1); XCTAssertEqual(try page().copied, all.copied + 1); XCTAssertFalse(try page().running)
+        _ = try own.answer("POST", "action", ["action": "cloud_save"]); XCTAssertTrue(try page().copying)
+        _ = try own.answer("POST", "action", ["action": "cloud_stop"]); XCTAssertFalse(try page().running); XCTAssertEqual(try page().copied, all.copied + 1)
+        _ = try own.answer("POST", "action", ["action": "cloud_look"]); XCTAssertTrue(try page().running)
+    }
+
     // v3.5.0: Steam's launch options; "nothing waits" is not "will be removed", and what a newer PC adds does no harm
     func testTheLaunchOptions() {
         XCTAssertEqual(LaunchAsk(show: LaunchAsk.odd, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=odd&q=a%20b&offset=50&limit=9&open=1")

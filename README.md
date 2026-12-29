@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.5.0 | See, change and get back the launch options of all your games | ✅ |
 | 3.5.1 | Launch options stay whole, passwords stay hidden, and no DLC is left out | ✅ |
 | 3.5.2 | How many people are playing your games right now | ✅ |
+| 3.5.3 | See the savegames in your Steam Cloud and copy them to your PC | ✅ |
 
 ## For developers
 

@@ -297,6 +297,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo. Ausgeblendete Spiele bleiben draußen.
 - Du öffnest sie mit dem Knopf „Spielerzahlen“ auf der Seite „Statistik“. Es braucht weder Schlüssel noch Anmeldung. Steam antwortet je Anfrage nur für ein Spiel, deshalb wird eine große Bibliothek in Häppchen über den Tag verteilt abgefragt; wie oft und wie schnell, bestimmst du.
 
+## ☁️ Spielstände in der Steam-Cloud ansehen und auf den PC sichern (3.5.3)
+
+- **Ein Blick in die Wolke:** „Spielstände in der Steam-Cloud“ zeigt, für welche Spiele Steam Dateien von dir aufhebt, wie viele und wie groß, auch bei Spielen, die nicht installiert sind. Mit Suche, Filter und als CSV-Tabelle, dazu für jedes Spiel die Liste seiner Dateien.
+- **Kopien für zu Hause:** Ein Knopf legt Kopien in einen Ordner auf deinem PC, jedes Spiel in seinen eigenen. Danach wird nur noch geholt, was neu oder geändert ist. Auf Wunsch macht das Programm das von selbst; ab Werk ist das aus.
+- **Ältere Fassungen bleiben:** Ändert sich ein Spielstand, werden deine bisherigen Kopien aufgehoben, ab Werk drei je Datei. Was aus der Cloud verschwindet, bleibt auf deinem PC.
+- **Es wird nur gelesen:** In der Cloud wird nichts geändert, gelöscht oder hochgeladen. Wird das Laufwerk zu voll, hört das Kopieren rechtzeitig auf und sagt Bescheid.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo, und ein Knopf, mit dem der PC ein Spiel oder alle kopiert. Die Kopien landen immer auf dem PC, und Dateinamen sieht das Handy nicht.
+- Du öffnest sie mit dem Knopf „Spielstände in der Steam-Cloud“ auf der Seite „Statistik“. Benutzt wird der Web-Login, den du schon für die Gratis-Pakete eingerichtet hast. Nachsehen kostet eine Anfrage an Steam, Kopieren eine weitere für jedes Spiel, bei dem es etwas Neues gibt.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

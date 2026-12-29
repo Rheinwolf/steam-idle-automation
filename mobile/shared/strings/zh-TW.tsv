@@ -1683,6 +1683,22 @@ pn_err_net	Steam 沒有回應。程式稍後會重試。
 pn_err_limit	Steam 暫時收到太多查詢。15 分鐘後可以繼續。
 pn_err_changed	Steam 的回答本程式無法理解，稍後會再試。
 pn_phone	電腦向 Steam 查詢並傳來清單。這支手機不會儲存。
+cf_title	Steam 雲端中的存檔
+cf_hint	很多遊戲把存檔放在 Steam 的伺服器上。這裡可以看到是哪些遊戲、有多少檔案、多大，未安裝的遊戲也包括在內。程式可以把副本放進這台電腦的資料夾。它只讀取：雲端的內容不會被更改、刪除或上傳。
+cf_sum	雲端：%1$s 款遊戲，%2$s 個檔案，%3$s。有最新副本：%4$s。
+cf_progress	正在複製：%1$s/%2$s 款遊戲。%3$s
+cf_now	立即複製新檔案
+cf_these	複製此遊戲的檔案
+cf_copy	副本
+cf_none	尚無
+cf_new	%1$s，此後有變更
+cf_show_all	所有遊戲
+cf_show_open	沒有最新副本
+cf_show_absent	未安裝
+cf_show_gone	僅在我的副本中
+cf_err_page	Steam 的頁面與預期不同。沒有變更任何內容。
+cf_err_failed	從 Steam 雲端複製時出了問題。詳情見電腦上的記錄。
+cf_phone	手機只能看到遊戲及其檔案的數量和大小，看不到檔名或內容。副本始終儲存到電腦。隱藏的遊戲不會傳送。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

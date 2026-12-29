@@ -297,6 +297,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo. Los juegos ocultos no aparecen.
 - Lo abres con el botón «Número de jugadores» en la página «Estadísticas». No hace falta clave ni inicio de sesión. Steam responde sobre un solo juego por pregunta, así que una biblioteca grande se consulta en pequeñas tandas a lo largo del día; tú decides cada cuánto y a qué ritmo.
 
+## ☁️ Ver las partidas de tu Steam Cloud y copiarlas a tu PC (3.5.3)
+
+- **Un vistazo a la nube:** «Partidas en Steam Cloud» muestra de qué juegos guarda Steam archivos tuyos, cuántos y de qué tamaño, también de juegos no instalados. Con búsqueda, filtro y como tabla CSV, y para cada juego la lista de sus archivos.
+- **Copias en casa:** un botón deja copias en una carpeta de tu PC, cada juego en la suya. Después solo se traen los archivos nuevos o cambiados. Si quieres, el programa lo hace solo; de fábrica está desactivado.
+- **Las versiones anteriores se quedan:** cuando cambia una partida, tus copias anteriores se conservan, de fábrica tres por archivo. Lo que desaparece de la nube sigue en tu PC.
+- **Solo lee:** en la nube no se cambia, borra ni sube nada. Si la unidad se llena demasiado, la copia se detiene a tiempo y te avisa.
+- **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo, y un botón para que el PC copie un juego o todos. Las copias siempre quedan en el PC, y el móvil no ve nombres de archivo.
+- Lo abres con el botón «Partidas en Steam Cloud» en la página «Estadísticas». Usa el inicio de sesión web que ya configuraste para los paquetes gratuitos. Mirar cuesta una consulta a Steam; copiar, una más por cada juego con novedades.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

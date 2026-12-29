@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## See the savegames in your Steam Cloud and copy them to your PC (3.5.3)
+
+- **On Android and iPhone:** the same list with search and filter, also in the demo, and a button that makes the PC copy one game or all of them. The copies always land on the PC, and the phone sees no file names.
+- Phones see the games with the number and size of their files, never file names or contents. The copies always go to the PC. Hidden games stay out.
+
 ## How many people are playing your games right now (3.5.2)
 
 - **On Android and iPhone:** the same list with search and filter, also in the demo. Hidden games stay out.

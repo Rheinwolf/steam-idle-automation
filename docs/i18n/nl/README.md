@@ -548,6 +548,7 @@ steam-idle serve playtime
 | 3.5.0 | De opstartopties van al je games zien, wijzigen en terughalen | ✅ |
 | 3.5.1 | Opstartopties blijven heel, wachtwoorden verborgen en er ontbreekt geen DLC meer | ✅ |
 | 3.5.2 | Hoeveel mensen jouw games nu spelen | ✅ |
+| 3.5.3 | De savegames in je Steam Cloud bekijken en naar je pc kopiëren | ✅ |
 
 ## Community
 

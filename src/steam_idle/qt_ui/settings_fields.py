@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import addons, bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, cloud_saves, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -298,6 +298,14 @@ def _players_tells(s: Settings) -> bool:
 
 def _addon_tells(s: Settings) -> bool:
     return s.addon_on and s.addon_tell != addons.NONE
+
+
+def _cloud_some(s: Settings) -> bool:
+    return s.cl_copy and s.cl_scope in (cloud_saves.ONLY, cloud_saves.EXCEPT)
+
+
+def _cloud_tells(s: Settings) -> bool:
+    return s.cl_on and s.cl_copy and s.cl_tell != cloud_saves.NONE
 
 
 def _addon_sales(s: Settings) -> bool:
@@ -1150,6 +1158,30 @@ GROUPS: tuple[Group, ...] = (
             switch("players_phone", "ev_phone", needs=_players_tells),
         ), advanced=True),
     )),
+    # v3.5.3
+    Group("cloud", "cl_title", "CLOUD", (
+        Section(items=(
+            Part("cloud", ("gone_show", "trophy_look", "cl_now", "ssg_open", "ssg_pick")),
+            switch("cl_on", hint="cl_on_hint"),
+            switch("cl_copy", hint="cl_copy_hint", needs=on("cl_on")),
+            Field("cl_dir", TEXT, "ssg_dir", "cl_dir_hint", clean=str.strip),
+            choice("cl_scope", ((cloud_saves.ALL, "cl_scope_all"), *_pairs("asv_scope_", (cloud_saves.ONLY, cloud_saves.EXCEPT)), (cloud_saves.ABSENT, "cl_scope_absent")), "asv_scope", needs=on("cl_copy")),
+            Field("cl_games", IDS, "asv_games", "asv_games_hint", clean=play_detect.parse_ignore_list, needs=_cloud_some),
+            number("cl_keep", *cloud_saves.LIMITS["cl_keep"][1:], hint="cl_keep_hint"),
+        ), hint="cl_hint"),
+        Section(items=(
+            choice("cl_order", ((cloud_saves.SIZE, "cl_order_size"), (cloud_saves.NAME, "gone_order_name"), (cloud_saves.FILES, "cl_order_files"), (cloud_saves.COPIED, "cl_order_copied")), "gone_order"),
+            number("cl_days", *cloud_saves.LIMITS["cl_days"][1:], needs=on("cl_on")),
+            number("cl_recheck", *cloud_saves.LIMITS["cl_recheck"][1:], hint="cl_recheck_hint"),
+            switch("cl_hidden", hint="ssg_hidden_hint"),
+            number("cl_file_mb", *cloud_saves.LIMITS["cl_file_mb"][1:], 50),
+            number("cl_free_mb", *cloud_saves.LIMITS["cl_free_mb"][1:], 500, "ssg_free_mb"),
+            number("cl_pause", *cloud_saves.NUMBERS["cl_pause"][1:], 0.5, label="trophy_pause", digits=1),
+            choice("cl_tell", tuple((v, ("ssg_tell_" if v == cloud_saves.EVERY else "asv_tell_") + v) for v in cloud_saves.TELL), needs=on("cl_copy")),
+            switch("cl_desktop", "ev_desktop", needs=_cloud_tells),
+            switch("cl_phone", "ev_phone", needs=_cloud_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1767,6 +1799,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_addons", _pairs("ph_friends_", phones.FRIENDS), "ph_addons", "ph_addons_hint"),
             choice("remote_launch", _pairs("ph_friends_", phones.FRIENDS), "ph_launch", "ph_launch_hint"),
             choice("remote_players", _pairs("ph_friends_", phones.FRIENDS), "ph_players", "ph_players_hint"),
+            choice("remote_cloud", _pairs("ph_friends_", phones.FRIENDS), "ph_cloud", "ph_cloud_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2255,7 +2288,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

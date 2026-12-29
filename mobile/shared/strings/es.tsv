@@ -1683,6 +1683,22 @@ pn_err_net	Steam no respondió. El programa lo intentará más tarde.
 pn_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
 pn_err_changed	Steam respondió de una forma que este programa no entiende. Lo intentará más tarde.
 pn_phone	Tu PC pregunta a Steam y envía la lista. Este móvil no guarda nada.
+cf_title	Partidas en Steam Cloud
+cf_hint	Muchos juegos guardan sus partidas en los servidores de Steam. Aquí ves cuáles, cuántos archivos y su tamaño, también de juegos sin instalar. El programa puede poner copias en una carpeta de este PC. Solo lee: en la nube no se cambia, borra ni sube nada.
+cf_sum	En la nube: %1$s juegos, %2$s archivos, %3$s. Con copia actual: %4$s.
+cf_progress	Copiando: %1$s de %2$s juegos. %3$s
+cf_now	Copiar ahora los archivos nuevos
+cf_these	Copiar los archivos de este juego
+cf_copy	Copia
+cf_none	aún no
+cf_new	%1$s, cambió desde entonces
+cf_show_all	Todos los juegos
+cf_show_open	Sin copia actual
+cf_show_absent	Sin instalar
+cf_show_gone	Solo en mis copias
+cf_err_page	La página de Steam es distinta de lo esperado. No se ha cambiado nada.
+cf_err_failed	Algo falló al copiar desde Steam Cloud. Los detalles están en el registro del PC.
+cf_phone	Los móviles ven los juegos con el número y tamaño de sus archivos, nunca nombres ni contenidos. Las copias van siempre al PC. Los juegos ocultos quedan fuera.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

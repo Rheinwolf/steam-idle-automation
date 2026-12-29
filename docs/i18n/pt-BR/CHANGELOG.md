@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.5.3] – 2026-12-30
+
+### Novo – Ver os jogos salvos na sua Nuvem Steam e copiá-los para o PC
+- **Uma olhada na nuvem:** “Jogos salvos na Nuvem Steam” mostra de quais jogos a Steam guarda arquivos seus, quantos e de que tamanho, também de jogos não instalados. Com busca, filtro e como tabela CSV, e para cada jogo a lista dos seus arquivos.
+- **Cópias em casa:** um botão coloca cópias em uma pasta do seu PC, cada jogo na sua. Depois disso só são buscados os arquivos novos ou alterados. Se quiser, o programa faz isso sozinho; vem desligado.
+- **As versões antigas ficam:** quando um jogo salvo muda, as suas cópias anteriores são guardadas, por padrão três por arquivo. O que some da nuvem continua no seu PC.
+- **Só leitura:** nada na nuvem é alterado, apagado ou enviado. Se a unidade ficar cheia demais, a cópia para a tempo e avisa você.
+- **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração, e um botão para o PC copiar um jogo ou todos. As cópias sempre ficam no PC, e o celular não vê nomes de arquivos.
+- Você abre com o botão “Jogos salvos na Nuvem Steam” na página “Estatísticas”. Ele usa o login web que você já configurou para os pacotes gratuitos. Olhar custa uma consulta à Steam; copiar custa mais uma para cada jogo com novidade.
+
 ## [3.5.2] – 2026-12-30
 
 ### Novo – Quantas pessoas estão jogando os seus jogos agora

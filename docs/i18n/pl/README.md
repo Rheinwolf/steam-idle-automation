@@ -548,6 +548,7 @@ steam-idle serve playtime
 | 3.5.0 | Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier | ✅ |
 | 3.5.1 | Opcje uruchamiania pozostają całe, hasła ukryte, a żadnego DLC nie brakuje | ✅ |
 | 3.5.2 | Ile osób gra teraz w twoje gry | ✅ |
+| 3.5.3 | Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer | ✅ |
 
 ## Społeczność
 

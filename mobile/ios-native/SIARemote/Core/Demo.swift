@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -94,6 +94,7 @@ final class Demo: @unchecked Sendable {
         case "addons": return addons(q)
         case "launch": return launch(q)
         case "players": return players(q)
+        case "cloud": return cloud(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -225,7 +226,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -1077,6 +1078,51 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the Steam Cloud (v3.5.3) of invented games; size in KB, copied = so many days ago, -1 = never, changed = something is new since then
+    private struct Stored { var i: Int, name: String, files: Int, size: Int, copied = -1, changed = false, here = false, gone = false }
+    private static let stored = [
+        Stored(i: 0, name: "Hoarder's Backpack", files: 412, size: 268_400), Stored(i: 1, name: "Train Simulator 1887", files: 96, size: 41_800, copied: 2, here: true),
+        Stored(i: 2, name: "Quick Save, Regret Later", files: 1200, size: 22_600, copied: 5, changed: true, here: true), Stored(i: 3, name: "Endless Loading Screen", files: 3, size: 5120, copied: 2),
+        Stored(i: 4, name: "Goat Accountant", files: 18, size: 940), Stored(i: 5, name: "Dungeon Tax Office", files: 7, size: 310, copied: 2, here: true),
+        Stored(i: 6, name: "One Setting, Forty Megabytes", files: 1, size: 2), Stored(i: 7, name: "Cancelled Before Launch", files: 24, size: 1800, copied: 31, gone: true),
+    ]
+    private var cloudAt: Date?, cloudCopy: Date?, cloudGames: [Int] = [], cloudDone: [Int: Int] = [:]
+    /// How long the demo "copies" one game.
+    static let cloudPace = 0.7
+
+    private func cloud(_ q: (String) -> String) -> JSON {
+        let since = cloudCopy.map { Date().timeIntervalSince($0) } ?? 0, copying = cloudCopy != nil && since < Self.cloudPace * Double(cloudGames.count)
+        if !copying, let start = cloudCopy {
+            for i in cloudGames { cloudDone[i] = Int(start.timeIntervalSince1970) }
+            cloudCopy = nil
+        }
+        let done = cloudDone
+        func fresh(_ g: Stored) -> Bool { g.gone || done[g.i] != nil || g.copied >= 0 && !g.changed }
+        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.language), Double(kb) / 1024) : "\(kb) KB" }
+        let here = Self.stored.filter { !$0.gone }
+        let lists: [String: [Stored]] = [CloudAsk.all: here, CloudAsk.open: here.filter { !fresh($0) }, CloudAsk.absent: here.filter { !$0.here }, CloudAsk.gone: Self.stored.filter(\.gone)]
+        let show = CloudAsk.shows.contains(q("show")) ? q("show") : CloudAsk.all, at = copying ? min(cloudGames.count - 1, Int(since / Self.cloudPace)) : 0
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), looking = cloudAt.map { Date().timeIntervalSince($0) < 1.5 } ?? false
+        var out: JSON = ["ok": true, "at": max(began - 3600, Int(cloudAt?.timeIntervalSince1970 ?? 0)), "now": Int(Date().timeIntervalSince1970), "running": copying || looking, "copying": copying, "error": "", "show": show, "auto": true]
+        out["done"] = at; out["todo"] = copying ? cloudGames.count : 0; out["game"] = copying ? Self.stored[cloudGames[at]].name : ""
+        out["games"] = here.count; out["files"] = here.reduce(0) { $0 + $1.files }; out["size"] = room(here.reduce(0) { $0 + $1.size }); out["copied"] = here.filter(fresh).count
+        out["counts"] = lists.mapValues(\.count) as JSON; out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { g -> JSON in
+            let day = done[g.i] ?? (g.copied < 0 ? 0 : began - g.copied * 86_400)
+            return ["appid": 900000700 + g.i, "name": g.name, "files": g.files, "size": room(g.size), "copied": day, "fresh": fresh(g), "gone": g.gone, "installed": g.here]
+        }
+        return out
+    }
+
+    /// Copies one game or everything that has no current copy; on paper only.
+    private func cloudSave(_ appid: Int) {
+        let done = cloudDone
+        cloudGames = Self.stored.filter { g in !g.gone && (appid > 0 ? g.i == appid - 900000700 : done[g.i] == nil && (g.copied < 0 || g.changed)) }.map(\.i)
+        cloudAt = Date().addingTimeInterval(-2); cloudCopy = Date()
+    }
+
     // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
     private struct Won { var game: Int, n: Int, percent: Double; var points: Double { 100 / percent } }
     private static let trophyNames = ["Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall"]
@@ -1434,6 +1480,9 @@ final class Demo: @unchecked Sendable {
         case "launch_look": launchAt = Date()
         case "players_look": playersAt = Date()
         case "players_stop": playersAt = nil
+        case "cloud_look": cloudAt = Date()
+        case "cloud_save": cloudSave(J.i(body["appid"]))
+        case "cloud_stop": cloudAt = nil; cloudCopy = nil
         case "pile_look": pileAt = Date()
         case "pile_mark": try markPile(body)
         case "down_look": break

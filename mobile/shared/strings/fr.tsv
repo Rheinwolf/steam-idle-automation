@@ -1683,6 +1683,22 @@ pn_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
 pn_err_limit	Steam a reçu assez de demandes pour l'instant. Reprise possible dans 15 minutes.
 pn_err_changed	Steam a répondu d'une façon que ce programme ne comprend pas. Il réessaiera plus tard.
 pn_phone	Ton PC interroge Steam et envoie la liste. Ce téléphone n'enregistre rien.
+cf_title	Sauvegardes dans le Steam Cloud
+cf_hint	Beaucoup de jeux gardent leurs sauvegardes sur les serveurs de Steam. Tu vois ici lesquels, combien de fichiers et leur taille, même pour les jeux non installés. Le programme peut en mettre des copies dans un dossier de ce PC. Il ne fait que lire : rien n'est modifié, supprimé ni envoyé dans le cloud.
+cf_sum	Dans le cloud : %1$s jeux, %2$s fichiers, %3$s. Avec une copie à jour : %4$s.
+cf_progress	Copie : %1$s jeux sur %2$s. %3$s
+cf_now	Copier les nouveaux fichiers
+cf_these	Copier les fichiers de ce jeu
+cf_copy	Copie
+cf_none	pas encore
+cf_new	%1$s, modifié depuis
+cf_show_all	Tous les jeux
+cf_show_open	Sans copie à jour
+cf_show_absent	Non installés
+cf_show_gone	Seulement dans mes copies
+cf_err_page	La page de Steam est différente de celle attendue. Rien n'a été modifié.
+cf_err_failed	Un problème est survenu pendant la copie depuis le Steam Cloud. Les détails sont dans le journal du PC.
+cf_phone	Les téléphones voient les jeux avec le nombre et la taille des fichiers, jamais leurs noms ni leur contenu. Les copies vont toujours sur le PC. Les jeux masqués restent exclus.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

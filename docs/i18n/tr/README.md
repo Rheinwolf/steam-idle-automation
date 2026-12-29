@@ -548,6 +548,7 @@ steam-idle serve playtime
 | 3.5.0 | Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir | ✅ |
 | 3.5.1 | Başlatma seçenekleri bozulmuyor, parolalar gizli kalıyor ve hiçbir DLC eksik değil | ✅ |
 | 3.5.2 | Şu anda oyunlarını kaç kişi oynuyor | ✅ |
+| 3.5.3 | Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala | ✅ |
 
 ## Topluluk
 

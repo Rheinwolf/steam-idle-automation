@@ -194,6 +194,8 @@ class Api(
     suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = PlayersPage(call("GET", "players", ask.query(offset, limit, opened)))
     /** Steam's launch options (PC v3.5.0+). [opened]: the page has just been opened. */
     suspend fun launch(ask: LaunchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LaunchPage(call("GET", "launch", ask.query(offset, limit, opened)))
+    /** The savegames in the Steam Cloud (PC v3.5.3+). [opened]: the page has just been opened. */
+    suspend fun cloud(ask: CloudAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = CloudPage(call("GET", "cloud", ask.query(offset, limit, opened)))
     /** The Steam level (PC v3.3.5+). [goal] 0 = as the PC wants it, [opened]: the page has just been opened. */
     suspend fun level(goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LevelPage(call("GET", "level", buildMap {
         if (goal > 0) put("goal", "$goal")

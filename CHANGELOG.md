@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.3] – 2026-12-30
+
+### Added – See the savegames in your Steam Cloud and copy them to your PC
+- **A look into the cloud:** “Savegames in the Steam Cloud” shows for which games Steam keeps files of yours, how many and how large, also for games that are not installed. With search, filter and as a CSV table, and for each game the list of its files.
+- **Copies at home:** one button puts copies into a folder on your PC, each game in its own. After that only new and changed files are fetched. If you like, the program does it by itself; that is off unless you switch it on.
+- **Older versions stay:** when a savegame changes, your previous copies are kept, three of each file by default. What disappears from the cloud stays on your PC.
+- **It only reads:** nothing in the cloud is changed, deleted or uploaded. If the drive gets too full, the copying stops in time and tells you.
+- **On Android and iPhone:** the same list with search and filter, also in the demo, and a button that makes the PC copy one game or all of them. The copies always land on the PC, and the phone sees no file names.
+- You open it with the button “Savegames in the Steam Cloud” on the page “Statistics”. It uses the web login you already set up for the free packages. Looking costs one question to Steam; copying costs one more for each game with something new.
+
 ## [3.5.2] – 2026-12-30
 
 ### Added – How many people are playing your games right now

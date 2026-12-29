@@ -250,6 +250,10 @@ final class API: @unchecked Sendable {
     func launch(_ ask: LaunchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LaunchPage {
         LaunchPage(try await call("GET", "launch?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+    /// The savegames in the Steam Cloud (PC v3.5.3+). `opened`: the page has just been opened.
+    func cloud(_ ask: CloudAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> CloudPage {
+        CloudPage(try await call("GET", "cloud?" + ask.query(offset: offset, limit: limit, opened: opened)))
+    }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

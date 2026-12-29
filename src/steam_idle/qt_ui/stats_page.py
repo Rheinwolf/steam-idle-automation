@@ -33,6 +33,7 @@ from .gone_dialog import open_gone
 from .addons_dialog import open_addons
 from .players_dialog import open_players
 from .launch_dialog import open_launch
+from .cloud_dialog import open_cloud
 from .friends_dialog import open_friends
 from .news_dialog import open_news
 from .rank_view import RankCard
@@ -194,6 +195,9 @@ class StatsPage(ScrollArea):
         self.launch_btn = PushButton(FIF.COMMAND_PROMPT, mnemonic_safe(plain(t("lo_title"))), body)
         self.launch_btn.clicked.connect(lambda: open_launch(self.win))
         top.addWidget(self.launch_btn)
+        self.cloud_btn = PushButton(FIF.CLOUD, mnemonic_safe(plain(t("cl_title"))), body)
+        self.cloud_btn.clicked.connect(lambda: open_cloud(self.win))
+        top.addWidget(self.cloud_btn)
         self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
         self.friends_btn.clicked.connect(lambda: open_friends(self.win))
         top.addWidget(self.friends_btn)

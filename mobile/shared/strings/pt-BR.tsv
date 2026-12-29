@@ -1683,6 +1683,22 @@ pn_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
 pn_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continuar em 15 minutos.
 pn_err_changed	A Steam respondeu de um jeito que este programa não entende. Ele tenta de novo mais tarde.
 pn_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
+cf_title	Jogos salvos na Nuvem Steam
+cf_hint	Muitos jogos guardam os saves nos servidores da Steam. Aqui você vê quais, quantos arquivos e o tamanho, também de jogos não instalados. O programa pode pôr cópias em uma pasta deste PC. Ele só lê: nada na nuvem é alterado, apagado ou enviado.
+cf_sum	Na nuvem: %1$s jogos, %2$s arquivos, %3$s. Com cópia atual: %4$s.
+cf_progress	Copiando: %1$s de %2$s jogos. %3$s
+cf_now	Copiar arquivos novos agora
+cf_these	Copiar os arquivos deste jogo
+cf_copy	Cópia
+cf_none	ainda não
+cf_new	%1$s, mudou desde então
+cf_show_all	Todos os jogos
+cf_show_open	Sem cópia atual
+cf_show_absent	Não instalados
+cf_show_gone	Só nas minhas cópias
+cf_err_page	A página da Steam está diferente do esperado. Nada foi alterado.
+cf_err_failed	Algo deu errado ao copiar da Nuvem Steam. Os detalhes estão no registro do PC.
+cf_phone	Os celulares veem os jogos com a quantidade e o tamanho dos arquivos, nunca nomes ou conteúdo. As cópias vão sempre para o PC. Jogos ocultos ficam de fora.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

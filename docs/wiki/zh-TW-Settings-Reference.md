@@ -629,7 +629,7 @@
 | `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `cloud` = Steam 雲端中的檔案 (3.5.3) / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |
@@ -781,6 +781,22 @@
 | `players_keep` | 60 | 玩家人數 – 每日人數保留 … 天 [7–365] (3.5.2) |
 | `players_desktop` | 開 | 玩家人數 – 在這台電腦上顯示訊息 (3.5.2) |
 | `players_phone` | 開 | 玩家人數 – 在手機上顯示訊息 (3.5.2) |
+| `cl_on` | 開 | Steam 雲端中的存檔 – 保持清單最新. 需要免費套件所用的網頁登入，每次只向 Steam 查詢一次。 (3.5.3) |
+| `cl_days` | 3 | Steam 雲端中的存檔 – 每 … 天查看一次 [1–90] (3.5.3) |
+| `cl_copy` | 關 | Steam 雲端中的存檔 – 自動複製新的和變更過的檔案. 第一次可能需要一些時間：每個遊戲查詢一次，每個檔案下載一次。 (3.5.3) |
+| `cl_dir` | `""` | Steam 雲端中的存檔 – 副本資料夾. 留空 = 文件中的「Steam-Cloud」。每個遊戲都有自己的資料夾。 (3.5.3) |
+| `cl_scope` | `all` | Steam 雲端中的存檔 – 哪些遊戲: `all` = 所有在雲端有檔案的遊戲 / `only` = 僅清單中的遊戲 / `except` = 除清單外的所有遊戲 / `absent` = 僅限未安裝在這台電腦上的遊戲 (3.5.3) |
+| `cl_games` | `[]` | Steam 雲端中的存檔 – 遊戲清單（AppID）. 以逗號分隔的數字，例如 620, 440。AppID 在商店頁面的網址中。 (3.5.3) |
+| `cl_hidden` | 關 | Steam 雲端中的存檔 – 也複製隱藏遊戲的檔案. 這樣它們的名稱會顯示在資料夾上，任何人都看得到。 (3.5.3) |
+| `cl_keep` | 3 | Steam 雲端中的存檔 – 每個檔案保留的舊版本數 [0–50]. 它們在該遊戲的「_old」資料夾中。0 = 新版本取代舊版本。 (3.5.3) |
+| `cl_recheck` | 14 | Steam 雲端中的存檔 – … 天後重新查看每個遊戲 [1–365]. Steam 的清單只顯示數量和取整後的大小。這樣也能發現大小沒變但內容已變更的檔案。 (3.5.3) |
+| `cl_file_mb` | 500 | Steam 雲端中的存檔 – 忽略大於 … MB 的檔案 [1–10000] (3.5.3) |
+| `cl_free_mb` | 1000 | Steam 雲端中的存檔 – 磁碟機至少保留 … MB 可用空間（0 = 不檢查） [0–1000000] (3.5.3) |
+| `cl_pause` | 1 | Steam 雲端中的存檔 – 兩次查詢的間隔（秒） [0.5–30] (3.5.3) |
+| `cl_order` | `size` | Steam 雲端中的存檔 – 清單順序: `size` = 最大的在前 / `name` = 依名稱 / `files` = 檔案最多的在前 / `copied` = 最近複製的在前 (3.5.3) |
+| `cl_tell` | `trouble` | Steam 雲端中的存檔 – 關於已複製檔案的訊息: `trouble` = 僅在出錯時 / `all` = 每次複製後 / `none` = 從不 (3.5.3) |
+| `cl_desktop` | 開 | Steam 雲端中的存檔 – 在這台電腦上顯示訊息 (3.5.3) |
+| `cl_phone` | 開 | Steam 雲端中的存檔 – 在手機上顯示訊息 (3.5.3) |
 | `dl_on` | 開 | Steam 下載 – 關注 Steam 的下載. 讀取 Steam 本來就寫在這台電腦上的內容，並保存一份已完成的清單。不會為此連線詢問 Steam。 (3.4.6) |
 | `dl_yield` | 關 | Steam 下載 – 掛機為下載讓路. 僅當 Steam 因掛機而擱置下載時。遊戲時數、成就和交換卡片會暫停，直到全部下載完，然後自動繼續。如果你在 Steam 中允許遊戲時下載，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下載 – 下載與電腦睡眠: `off` = 互不相關 / `wait` = 電腦保持喚醒，直到全部下載完（建議） / `alone` = ……僅有下載時，之後也可以關機. 結束後怎麼做由你在「電腦睡眠」中決定；那裡沒有選擇時，電腦只是保持喚醒。你暫停的或 Steam 計劃稍後進行的下載不算在內。 (3.4.6) |
@@ -1004,6 +1020,7 @@
 | `remote_addons` (3.4.9) | `all` | 在手機上顯示你的遊戲的 DLC: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到缺少的 DLC 的名稱和價格，以及你每個遊戲擁有的 DLC 數量。隱藏的遊戲不會傳送。 |
 | `remote_launch` (3.5.0) | `control` | 手機上的啟動選項: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 僅供檢視：啟動選項可以啟動任何程式，所以只能在電腦上修改。其中的密碼和金鑰會被塗黑，隱藏的遊戲不會傳送。 |
 | `remote_players` (3.5.2) | `all` | 手機上的玩家人數: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你的遊戲名稱、正在玩的人數和你自己的時數。隱藏的遊戲不會傳送。 |
+| `remote_cloud` (3.5.3) | `all` | 手機上的 Steam 雲端: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機只能看到遊戲及其檔案的數量和大小，看不到檔名或內容。副本始終儲存到電腦。隱藏的遊戲不會傳送。 |
 | `remote_downloads` (3.4.6) | `all` | 誰可以查看 Steam 的下載: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到 Steam 正在下載和已下載內容的名稱與大小、速度，以及掛機是否在讓路。不含資料夾。有控制權限的手機可以讓掛機讓路或繼續。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
@@ -1048,7 +1065,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9), `players` = 玩家人數 (3.5.2) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9), `players` = 玩家人數 (3.5.2), `cloud` = Steam 雲端中的存檔 (3.5.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

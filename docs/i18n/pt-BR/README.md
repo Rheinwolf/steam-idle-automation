@@ -548,6 +548,7 @@ steam-idle serve playtime
 | 3.5.0 | Ver, mudar e recuperar as opções de inicialização de todos os seus jogos | ✅ |
 | 3.5.1 | As opções de inicialização ficam inteiras, as senhas escondidas e nenhum DLC falta | ✅ |
 | 3.5.2 | Quantas pessoas estão jogando os seus jogos agora | ✅ |
+| 3.5.3 | Ver os jogos salvos na sua Nuvem Steam e copiá-los para o PC | ✅ |
 
 ## Comunidade
 

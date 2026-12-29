@@ -89,6 +89,7 @@ import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
+import io.github.rheinwolf.steamidle.remote.core.CloudAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -640,6 +641,10 @@ class AppModel(
     /** Steam's launch options, only to read, for the phones the PC allows it (v3.5.0). */
     val launchOn get() = has("launch") && status?.me?.launch == true
     suspend fun launch(ask: LaunchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.launch(ask, offset, limit, opened) }
+
+    /** The savegames in the Steam Cloud, for the phones the PC allows it (v3.5.3). */
+    val cloudOn get() = has("cloud") && status?.me?.cloud == true
+    suspend fun cloud(ask: CloudAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.cloud(ask, offset, limit, opened) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

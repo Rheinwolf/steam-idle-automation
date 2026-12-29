@@ -548,6 +548,7 @@ steam-idle serve playtime
 | 3.5.0 | Vedere, cambiare e recuperare le opzioni di avvio di tutti i tuoi giochi | ✅ |
 | 3.5.1 | Le opzioni di avvio restano intatte, le password nascoste e non manca più nessun DLC | ✅ |
 | 3.5.2 | Quante persone stanno giocando ai tuoi giochi in questo momento | ✅ |
+| 3.5.3 | Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC | ✅ |
 
 ## Comunità
 

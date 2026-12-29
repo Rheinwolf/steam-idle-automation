@@ -70,6 +70,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/addons?show=…&game=…&q=…&offset=…&limit=…` (3.4.9) | ✔ | the DLCs of the own games: missing, on sale, new, and how complete every game is (see below) |
 | GET | `/api/v1/launch?show=…&q=…&offset=…&limit=…` (3.5.0) | ✔ | Steam's launch options, only to read (see below) |
 | GET | `/api/v1/players?show=…&q=…&offset=…&limit=…` (3.5.2) | ✔ | how many people are playing the own games (see below) |
+| GET | `/api/v1/cloud?show=…&q=…&offset=…&limit=…` (3.5.3) | ✔ | the games with files in the Steam Cloud (see below) |
 | GET | `/api/v1/downloads?q=…&offset=…&limit=…` (3.4.6) | ✔ | what Steam loads, what waits and why, and what it has loaded (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
@@ -165,7 +166,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "downloads": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -309,6 +310,26 @@ While `on` is `true` and `loaded` is `false` without an `error`, ask again soon.
 `state` = `running`, `unpacking` (being installed), `held` (Steam waits because something is running), `waiting` or `paused` (by the person, in Steam); read an unknown one as `waiting`. `share` and
 `seconds` -1 = nobody knows yet. `planned`: Steam wants to load it then. `secs` and `speed` 0 = nobody watched it. While idling makes way, `playtime.paused` and `achievements.paused` in the status say
 `downloads`.
+
+### `GET /api/v1/cloud` (3.5.3)
+
+Announced as `cloud` in `capabilities`. Only over an encrypted line and only while `me.cloud` in the status is `true` (`remote_cloud` = `all`, `control`, `admin` or `off`), else `403`; the actions follow the same
+rule. `show` = `all`, `open` (no copy that is up to date), `absent` (not installed on the PC) or `gone` (only in the copies any more, not part of `all`). `q` searches the names. Hidden games are not in it. `open=1`: the page has just
+been opened. Nothing in the cloud is ever changed, and no file name, content or folder of the PC is sent.
+
+```jsonc
+{"at": 1798700100, "now": 1798700160,                // at: the last look, 0 = never
+ "running": true, "copying": true, "done": 3, "todo": 9, "game": "Portal 2",   // games copied so far, and the one it is at
+ "error": "",                                        // login, other (login of another account), net, limit, page (an answer nobody understands), full (the drive), inside or failed
+ "show": "all", "auto": false,                       // auto: the PC copies by itself
+ "games": 80, "files": 2011, "size": "1.1 GB", "copied": 2,      // copied: games whose copy is up to date
+ "last": {"at": 1798613700, "files": 12, "size": "8.0 MB", "problems": 0},
+ "counts": {"all": 80, "open": 78, "absent": 60, "gone": 1},
+ "total": 80, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "files": 14, "size": "3.2 MB", "copied": 1798613700, "fresh": true, "gone": false, "installed": false}]}
+```
+
+`copied`: when this game was copied last, `0` = never. `fresh`: nothing has changed in the cloud since.
 
 ### `GET /api/v1/players` (3.5.2)
 
@@ -1035,6 +1056,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `addon_look`, `addon_stop` (3.4.9) | – | ask Steam's shop about every missing DLC now, or stop asking; watch `running` |
 | `launch_look` (3.5.0) | – | read Steam's file with the launch options again; watch `running`. There is no action that changes one |
 | `players_look`, `players_stop` (3.5.2) | – | ask Steam about every game now; watch `running`, `done` and `todo` |
+| `cloud_look`, `cloud_stop` (3.5.3) | – | read the list at Steam now, or end what is running; watch `running` |
+| `cloud_save` (3.5.3) | `appid` (optional) | the PC copies the files of this game into its folder, without `appid` everything new; watch `copying`, `done` and `todo` |
 | `down_look` (3.4.6) | – | look at Steam's downloads right now |
 | `down_way` (3.4.6) | `on` | `true`: idling makes way for the downloads, for at most the time set at the PC; `false`: it goes on |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
@@ -1397,7 +1420,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "downloads": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

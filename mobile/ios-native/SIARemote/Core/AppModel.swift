@@ -1034,6 +1034,17 @@ final class AppModel {
 
     func lookAtLaunch() async -> Bool { await roomAction("launch_look", [:]) }
 
+    /// The savegames in the Steam Cloud, for the phones the PC allows it (v3.5.3).
+    var cloudOn: Bool { ping?.canCloud == true && status?.me?.cloud == true }
+
+    func cloud(_ ask: CloudAsk, offset: Int, limit: Int, opened: Bool) async -> CloudPage? {
+        guard let pc = current, cloudOn, let p = try? await api(pc).cloud(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `cloud_look`, `cloud_save` (`appid`: only this game) or `cloud_stop`; the page itself shows what happens.
+    func cloudDo(_ action: String, appid: Int = 0) async -> Bool { await roomAction(action, appid > 0 ? ["appid": appid] : [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

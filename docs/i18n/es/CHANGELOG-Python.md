@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.3] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +47 (`tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.2] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
