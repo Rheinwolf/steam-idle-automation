@@ -5,11 +5,11 @@
     python3 packaging/release_notes.py --finished < text
     python3 packaging/release_notes.py --links <version> <owner/name> < release.json
 
-On top a table: the platform on the left, on the right one box for the Setup and
-one for the Portable, each with links and a short description (v1.5.6; GitHub
-needs HTML for the tall platform cell). Below it the changes everybody gets,
-then a section for the desktop app and one for the phone app (v2.4.1: nothing but these two). New tests count as
-changes of that program; one without any just says "No individual changes".
+First what is new: the changes everybody gets, then, only if there are any, those of the desktop app
+alone and of the phone app alone. A line under every heading says for which devices it is. Below that
+a table with the downloads: the platform on the left, on the right one box for the Setup and one for the
+Portable, each with links and a short description (v1.5.6; GitHub needs HTML for the tall platform cell).
+New tests are no news for users, so they stand folded away at the very end.
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
@@ -26,14 +26,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INTRO = ("Two parts: the **desktop app** (Windows, Linux, macOS) and the **phone app** (Android, iPhone). The second "
-         "PC program (Flutter) ended with v2.2.8; its last version stays online as a "
-         "[release of its own](https://github.com/{repo}/releases/tag/v2.2.8).")
 # heading of the section, change log; installed updaters look for the words in the comments (GitHub hides them)
-SHARED = ("## ✨ Desktop app + phone app <!-- in both programs -->", "CHANGELOG.md")
-OWN = (("## 🖥️ Desktop app <!-- python -->", "CHANGELOG-Python.md"),
-       ("## 📱 Phone app", "CHANGELOG-Mobile.md"))
+SHARED = ("## ✨ What's new <!-- in both programs -->", "CHANGELOG.md")
+OWN = (("## 🖥️ Only in the desktop app <!-- python -->", "CHANGELOG-Python.md"),
+       ("## 📱 Only in the phone app", "CHANGELOG-Mobile.md"))
+COMPUTER = "🖥️ Windows, Linux, macOS"
+PHONES = "📱 Android, iPhone"
 NOTHING_NEW = "No individual changes."
+_TESTS_RE = re.compile(r"^- \*\*Tests:\*\* *(.*)\n?", re.M)
 _UNZIP = "unzip it anywhere and start the program in it, nothing is installed"
 # platform, [(box, [(label, file)], description)]; packaging/pack_portables.sh makes the Portable ZIPs
 DOWNLOADS = (
@@ -99,6 +99,36 @@ def own_changes(text: str) -> str:
     return "\n".join(lines).strip()
 
 
+def split_tests(text: str) -> tuple[str, list[str]]:
+    """The changes without their "Tests" lines, and what those lines say."""
+    return _TESTS_RE.sub("", text).strip(), _TESTS_RE.findall(text)
+
+
+def devices(title: str, text: str) -> str:
+    """For which devices a shared change is, judged by the words of its title and its text."""
+    if re.match(r"iPhone\b(?! and)", title):
+        return "📱 iPhone"
+    if re.match(r"Android\b(?! and)", title):
+        return "📱 Android"
+    phone_only = re.match(r"(Phone app|Android and iPhone)\b", title) or (
+        re.search(r"\bphone( app)?( too)?$", title) and not re.search(r"\bon the PC\b", title))
+    if phone_only:
+        return PHONES
+    return f"{COMPUTER} · {PHONES}" if re.search(r"\b(phones?|Android|iPhone)\b", text) else COMPUTER
+
+
+def with_devices(text: str, only: str = "") -> str:
+    """A line with the devices under every ``### `` heading; ``only`` if they are known."""
+    parts = re.split(r"^### (.*)\n", text, flags=re.M)
+    out = [parts[0].strip()]
+    if out[0]:       # changes without a heading of their own
+        out.insert(0, f"**For:** {only or devices('', out[0])}")
+    for heading, changes in zip(parts[1::2], parts[2::2]):
+        title = heading.partition(" – ")[2] or heading
+        out.append(f"### {heading}\n**For:** {only or devices(title, changes)}\n\n{changes.strip()}")
+    return "\n\n".join(part for part in out if part)
+
+
 def box(version: str, repo: str, label: str, name: str) -> str:
     """A link as HTML: Markdown links do not work inside an HTML table."""
     return (f'<a href="https://github.com/{repo}/releases/download/'
@@ -130,17 +160,24 @@ def downloads(version: str, repo: str) -> str:
 
 
 def build(version: str, repo: str, root: Path = ROOT) -> str:
-    def read(name: str) -> str:
+    def read(name: str) -> tuple[str, list[str]]:
         text = section((root / name).read_text(encoding="utf-8"), version)
-        text = re.sub(r"^### ", "#### ", text, flags=re.M)
-        return text.replace("](CHANGELOG.md)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)")
+        text = text.replace("](CHANGELOG.md)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)")
+        return split_tests(own_changes(text))
 
-    parts = [INTRO.format(repo=repo), "## ⬇️ Downloads", downloads(version, repo)]
-    shared = read(SHARED[1])
-    if shared:
-        parts += [SHARED[0], shared]
-    for heading, name in OWN:
-        parts += [heading, own_changes(read(name)) or NOTHING_NEW]
+    shared, tests = read(SHARED[1])
+    parts = [SHARED[0], with_devices(shared)] if shared else []
+    for (heading, name), only in zip(OWN, (COMPUTER, PHONES)):
+        text, more = read(name)
+        tests += more
+        if text:
+            parts += [heading, with_devices(text, only)]
+        elif heading == OWN[0][0] and not shared:
+            parts += [heading, NOTHING_NEW]      # without this section installed updaters show the whole page
+    parts += ["## ⬇️ Downloads", downloads(version, repo)]
+    if tests:
+        parts += ["<details><summary>🧪 For developers: new tests</summary>", "\n".join(f"- {line}" for line in tests),
+                  "</details>"]
     return "\n\n".join(parts) + "\n"
 
 
