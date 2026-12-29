@@ -174,6 +174,7 @@ class Switch(accounts.Base):
         e.downloads.other_account = mock.Mock()
         e.gone.other_account = mock.Mock()
         e.addons.other_account = mock.Mock()
+        e.launch.other_account = mock.Mock()
         e.switch_account(accounts.B, lists_only=True)
         for _ in range(5):
             e.step()

@@ -279,6 +279,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **También en Android y iPhone:** la página «DLC de tus juegos» de la biblioteca muestra las mismas listas. El móvil no guarda nada.
 - Se abre con el botón «DLC de tus juegos» de la página «Estadísticas». Hace una consulta a Steam por cada 200 juegos y cada 200 DLC, sin clave ni inicio de sesión. El programa nunca compra nada: un doble clic solo abre la página de la tienda. Las listas se pueden guardar como tabla CSV.
 
+## 🚀 Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos (3.5.0)
+
+- **Todo en una lista:** Steam esconde los parámetros de lanzamiento como `-novid` en las propiedades de cada juego. «Parámetros de lanzamiento» los muestra para toda tu biblioteca, con búsqueda y como tabla CSV.
+- **Solo se cambia con Steam cerrado:** Steam escribe su archivo al cerrarse y desharía cualquier cambio. Por eso un cambio espera y se escribe en cuanto Steam está cerrado. El programa nunca cierra Steam para eso y antes hace una copia del archivo.
+- **Ya no se pierde nada:** los parámetros de lanzamiento no están en Steam Cloud. Si desaparecen de este PC, por ejemplo tras reinstalar Steam, «Recuperar lo perdido» los devuelve. El programa anota cada cambio con su día.
+- **Muchos juegos a la vez:** elige varios juegos para añadir algo, quitar algo o usar una plantilla tuya. Lo que parece un descuido se marca: una comilla abierta, una palabra repetida, un `%command%` que falta.
+- **En Android y iPhone, solo para leer:** un parámetro de lanzamiento puede iniciar cualquier programa, así que ningún móvil puede cambiarlos. El PC tacha las contraseñas y claves antes de enviarlos.
+- Lo abres con el botón «Parámetros de lanzamiento» en la página «Estadísticas». No se pregunta nada a Steam, todo ocurre en un archivo de este PC.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

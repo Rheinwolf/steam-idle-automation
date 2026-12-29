@@ -41,6 +41,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `shame_pile.json` (3.4.4) | Elle ayarladığın durumlar ve yığının her günkü yüksekliği, her Steam hesabı için ayrı. Bu PC'de kalır; eşleştirilmiş telefonlar, sen kapatmadıkça yığına bakabilir. |
 | `gone_games.json` (3.4.7) | Steam mağazasının her oyunun hakkında en son ne dediği, bir oyunun ne zamandan beri olmadığı ve son değişiklikler, Steam hesabı başına. Bu bilgisayarda kalır; kapatmadığın sürece eşleşmiş telefonlar listeye bakabilir. |
 | `addons.json` (3.4.9) | Oyunlarının DLC'leri, bilinen son fiyatları, hangilerine sahip olduğun ve hangilerinin yeni olduğu, Steam hesabı başına. Bu PC'de kalır; kapatmadığın sürece eşleşmiş telefonlar listelere bakabilir. |
+| `launch_options.json` (3.5.0) | Programın en son okuduğu hâliyle Steam'in başlatma seçenekleri, yazılmayı bekleyenler ve son bir yılın değişiklikleri, Steam hesabı başına. Yanındaki `launch_backups` klasörü, Steam dosyasının her yazmadan önceki kopyalarını tutar. Bir başlatma seçeneğine parola yazdıysan ikisinde de bulunabilir. Bu bilgisayarda kalırlar. |
 | `downloads.json` (3.4.6) | Steam'in hangi oyunları indirdiği, boyutu, süresi ve hızıyla; başka bir şey seçmezsen bir yıl boyunca. Bu PC'de kalır; kapatmadığın sürece eşleşmiş telefonlar bakabilir. |
 | `friend_status.json` (3.2.9) | Her Steam hesabı için oturumdan önceki Steam durumun; çökme sonrasında bile geri gelebilsin diye. Bu PC'de kalır. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Rozetleriniz, içindeki kartlar ve eksiklerin pazardaki fiyatı. |

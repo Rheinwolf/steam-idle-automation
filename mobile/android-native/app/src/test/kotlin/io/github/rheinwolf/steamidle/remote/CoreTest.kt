@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
+import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
+import io.github.rheinwolf.steamidle.remote.core.LaunchPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -725,6 +727,17 @@ class CoreTest {
         assertEquals(listOf("X", "X", "G"), p.items.map { it.name }); assertEquals(listOf("paid", "off", "off"), p.items.map { it.state }); assertEquals(listOf(false, false, true), p.items.map { it.isGame }); assertEquals(3, p.items.map { it.id }.distinct().size); assertEquals(33, p.items[2].percent)
         val none = AddonPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty() && none.known); assertEquals("net", AddonPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).addons)
+    }
+
+    /** v3.5.0: Steam's launch options. "Nothing waits" is not "will be removed", and what a newer PC adds does no harm. */
+    @Test fun theLaunchOptions() {
+        assertEquals(mapOf("show" to "odd", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), LaunchAsk(LaunchAsk.ODD, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), LaunchAsk().query(0, 50).keys)
+        val p = LaunchPage(JSONObject("""{"at":5,"running":true,"auto":false,"error":"running","games":80,"using":2,"counts":{"set":3,"planned":2,"odd":1},"total":3,
+            "items":[{"appid":7,"name":"X","text":"-novid","planned":null,"minutes":90,"hints":["glitter","twice"]},{"appid":8,"name":"Y","text":"-a","planned":""},{"appid":9,"name":"Z","planned":"-b"}]}"""))
+        assertTrue(p.running && !p.auto); assertEquals("running", p.error); assertEquals(listOf(80, 2, 3), listOf(p.games, p.using, p.total)); assertEquals(listOf(3, 2, 1), LaunchAsk.SHOWS.map(p::count))
+        assertEquals(listOf(null, "", "-b"), p.items.map { it.planned }); assertEquals(listOf("twice"), p.items[0].hints); assertEquals("", p.items[2].text); assertTrue(p.items[1].hints.isEmpty())
+        val none = LaunchPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.auto && none.items.isEmpty() && none.error.isEmpty()); assertEquals("nofile", LaunchPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).launch)
     }
 
     /** v3.4.7: games that can no longer be bought. A day nobody knows stays unknown. */

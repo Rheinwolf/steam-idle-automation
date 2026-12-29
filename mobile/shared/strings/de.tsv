@@ -1628,6 +1628,32 @@ ad_state_off	nicht zu kaufen
 ad_have	%1$s von %2$s
 ad_left	Fehlen
 ad_err_changed	Steams Shop sagt gerade fast nichts zu den DLCs. Das ist sehr wahrscheinlich ein Aussetzer, deshalb bleibt die letzte bekannte Liste stehen.
+ln_title	Startoptionen
+ln_hint	Steams Startoptionen aller deiner Spiele in einer Liste, zum Lesen, Ändern und Zurückholen. Sie stehen nur auf diesem PC, ein neuer PC beginnt also ohne sie. Steam schreibt diese Datei beim Beenden selbst, deshalb wartet eine Änderung, bis Steam zu ist.
+ln_phone	Nur zum Lesen: Startoptionen können jedes Programm starten, deshalb ändert man sie nur am PC. Passwörter und Schlüssel darin sind geschwärzt, ausgeblendete Spiele bleiben draußen.
+ln_look	Neu einlesen
+ln_reading	Steams Datei wird gelesen …
+ln_at	Stand: %1$s.
+ln_never	Steams Datei wurde noch nicht gelesen.
+ln_empty	Kein Spiel in dieser Liste.
+ln_sum	%1$s von %2$s Spielen haben Startoptionen
+ln_waits	Wartende Änderungen: %1$s. Sie werden geschrieben, sobald Steam zu ist.
+ln_waits_hand	Wartende Änderungen: %1$s. Beende Steam und drücke dann „Jetzt schreiben“.
+ln_will	wird zu: %1$s
+ln_will_none	wird entfernt
+ln_show_set	Mit Startoptionen
+ln_show_planned	Wartet
+ln_show_odd	Auffällig
+ln_hint_quote	ein Anführungszeichen ist offen
+ln_hint_twice	ein Wort steht doppelt da
+ln_hint_command	%%command%% fehlt
+ln_hint_linux	wirkt nur unter Linux
+ln_err_nosteam	Steam-Ordner nicht gefunden.
+ln_err_noaccount	An diesem PC hat sich noch niemand bei Steam angemeldet.
+ln_err_nofile	Steams Datei mit den Startoptionen fehlt oder lässt sich nicht lesen.
+ln_err_changed	Steams Datei sieht anders aus als erwartet. Sie blieb unberührt.
+ln_err_write	Steams Datei ließ sich nicht schreiben. Sie ist unverändert, die Änderung wartet weiter.
+ln_err_running	Steam läuft noch. Beende es zuerst, sonst überschreibt es die Änderung wieder.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -1013,6 +1013,16 @@ final class AppModel {
     /// `addon_look` or `addon_stop`; the page itself shows what happens.
     func addonDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// Steam's launch options, only to read, for the phones the PC allows it (v3.5.0).
+    var launchOn: Bool { ping?.canLaunch == true && status?.me?.launch == true }
+
+    func launch(_ ask: LaunchAsk, offset: Int, limit: Int, opened: Bool) async -> LaunchPage? {
+        guard let pc = current, launchOn, let p = try? await api(pc).launch(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    func lookAtLaunch() async -> Bool { await roomAction("launch_look", [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

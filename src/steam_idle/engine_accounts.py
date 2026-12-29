@@ -234,6 +234,7 @@ class AccountsMixin:
         self.downloads.other_account()
         self.gone.other_account()
         self.addons.other_account()
+        self.launch.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.releases.options_changed()

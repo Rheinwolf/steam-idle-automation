@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Ver, mudar e recuperar as opções de inicialização de todos os seus jogos (3.5.0)
+
+- **No Android e no iPhone, só para ler:** uma opção de inicialização pode abrir qualquer programa, então nenhum celular pode mudá-la. O PC oculta senhas e chaves antes de enviar.
+- Só para ler: uma opção pode iniciar qualquer programa, por isso elas só mudam no PC. Senhas e chaves aparecem ocultas, jogos ocultos ficam de fora.
+
 ## Ver quais DLCs faltam nos seus jogos e quanto custam (3.4.9)
 
 - **Também no Android e no iPhone:** a página “DLCs dos seus jogos” na biblioteca mostra as mesmas listas. O celular não guarda nada disso.

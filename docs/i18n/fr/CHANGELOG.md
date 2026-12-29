@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Nouveau – Voir, modifier et récupérer les options de lancement de tous vos jeux
+- **Tout dans une liste :** Steam cache les options de lancement comme `-novid` dans les propriétés de chaque jeu. « Options de lancement » les montre pour toute votre bibliothèque, avec une recherche et en tableau CSV.
+- **Modifié seulement quand Steam est fermé :** Steam écrit lui-même son fichier en se fermant et annulerait chaque modification. Une modification attend donc et est écrite dès que Steam est fermé. Le programme ne ferme jamais Steam pour cela et fait d'abord une copie du fichier.
+- **Plus rien ne se perd :** les options de lancement ne sont pas dans le Steam Cloud. Si elles disparaissent de ce PC, par exemple après une réinstallation de Steam, « Récupérer ce qui est perdu » les remet. Le programme note chaque modification avec son jour.
+- **Plusieurs jeux à la fois :** choisissez plusieurs jeux pour ajouter quelque chose, retirer quelque chose ou utiliser un modèle à vous. Ce qui ressemble à une erreur est signalé : un guillemet ouvert, un mot en double, un `%command%` manquant.
+- **Sur Android et iPhone, en lecture seule :** une option de lancement peut démarrer n'importe quel programme, donc aucun téléphone ne peut en modifier. Le PC noircit les mots de passe et les clés avant l'envoi.
+- Vous l'ouvrez avec le bouton « Options de lancement » sur la page « Statistiques ». Rien n'est demandé à Steam, tout se passe dans un fichier de ce PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Nouveau – Voir quels DLC manquent à tes jeux et combien ils coûtent

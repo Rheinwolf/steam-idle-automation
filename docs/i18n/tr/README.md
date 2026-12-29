@@ -545,6 +545,7 @@ steam-idle serve playtime
 | 3.4.7 | Hangi oyunlarının artık satın alınamadığını gör | ✅ |
 | 3.4.8 | Idle indirmeden sonra hep geri geliyor, “Her şeyi durdur” Steam'e sorulan her soruya ulaşıyor | ✅ |
 | 3.4.9 | Oyunlarında hangi DLC'lerin eksik olduğunu ve kaça mal olduklarını gör | ✅ |
+| 3.5.0 | Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir | ✅ |
 
 ## Topluluk
 

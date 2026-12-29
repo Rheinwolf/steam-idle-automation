@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Vedere, cambiare e recuperare le opzioni di avvio di tutti i tuoi giochi (3.5.0)
+
+- **Su Android e iPhone, solo in lettura:** un'opzione di avvio può avviare qualsiasi programma, quindi nessun telefono può cambiarla. Il PC oscura password e chiavi prima di inviarle.
+- Solo in lettura: un'opzione di avvio può lanciare qualsiasi programma, quindi si cambiano solo sul PC. Password e chiavi sono oscurate, i giochi nascosti restano fuori.
+
 ## Vedere quali DLC mancano ai tuoi giochi e quanto costano (3.4.9)
 
 - **Anche su Android e iPhone:** la pagina “DLC dei tuoi giochi” nella libreria mostra gli stessi elenchi. Il telefono non ne salva nulla.

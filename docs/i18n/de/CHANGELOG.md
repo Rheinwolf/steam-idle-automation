@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Neu – Startoptionen aller Spiele sehen, ändern und zurückholen
+- **Alle in einer Liste:** Steam versteckt Startoptionen wie `-novid` in den Eigenschaften jedes einzelnen Spiels. „Startoptionen“ zeigt sie für deine ganze Bibliothek, mit Suche und als CSV-Tabelle.
+- **Geändert wird nur, wenn Steam zu ist:** Steam schreibt seine Datei beim Beenden selbst und würde jede Änderung wieder überschreiben. Deshalb wartet eine Änderung und wird geschrieben, sobald Steam zu ist. Das Programm beendet Steam dafür nie und legt vorher eine Kopie der Datei an.
+- **Es geht nichts mehr verloren:** Startoptionen liegen nicht in der Steam Cloud. Verschwinden sie auf diesem PC, zum Beispiel nach einer Neuinstallation von Steam, setzt „Verlorene zurückholen“ sie wieder ein. Das Programm merkt sich jede Änderung mit Tag.
+- **Viele Spiele auf einmal:** Wähle mehrere Spiele aus, um etwas anzuhängen, etwas herauszunehmen oder eine eigene Vorlage zu nehmen. Was nach einem Versehen aussieht, wird markiert: ein offenes Anführungszeichen, ein doppeltes Wort, ein fehlendes `%command%`.
+- **Auf Android und iPhone nur zum Lesen:** Eine Startoption kann jedes Programm starten, deshalb kann kein Handy eine ändern. Passwörter und Schlüssel darin schwärzt der PC, bevor er sie schickt.
+- Du öffnest sie mit dem Knopf „Startoptionen“ auf der Seite „Statistik“. Steam wird nichts gefragt, alles passiert in einer Datei auf diesem PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Neu – Sehen, welche DLCs deinen Spielen fehlen und was sie kosten

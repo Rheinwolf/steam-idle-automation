@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.0] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +40 (`tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.4.9] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -1628,6 +1628,32 @@ ad_state_off	não está à venda
 ad_have	%1$s de %2$s
 ad_left	Faltam
 ad_err_changed	A loja da Steam quase não diz nada sobre os DLCs agora. Muito provavelmente é uma falha passageira, então fica a última lista conhecida.
+ln_title	Opções de inicialização
+ln_hint	As opções de inicialização da Steam de todos os seus jogos em uma lista, para ler, mudar e recuperar. Elas ficam só neste PC, então um PC novo começa sem elas. A Steam grava esse arquivo ao fechar, por isso uma mudança espera até a Steam estar fechada.
+ln_phone	Só para ler: uma opção pode iniciar qualquer programa, por isso elas só mudam no PC. Senhas e chaves aparecem ocultas, jogos ocultos ficam de fora.
+ln_look	Ler novamente
+ln_reading	Lendo o arquivo da Steam …
+ln_at	Dados de %1$s.
+ln_never	O arquivo da Steam ainda não foi lido.
+ln_empty	Nenhum jogo nesta lista.
+ln_sum	%1$s de %2$s jogos têm opções de inicialização
+ln_waits	Mudanças esperando: %1$s. Serão gravadas assim que a Steam fechar.
+ln_waits_hand	Mudanças esperando: %1$s. Feche a Steam e aperte “Gravar agora”.
+ln_will	vai virar: %1$s
+ln_will_none	será removido
+ln_show_set	Com opções
+ln_show_planned	Esperando
+ln_show_odd	Suspeitos
+ln_hint_quote	há aspas abertas
+ln_hint_twice	uma palavra aparece duas vezes
+ln_hint_command	falta %%command%%
+ln_hint_linux	só funciona no Linux
+ln_err_nosteam	Pasta da Steam não encontrada.
+ln_err_noaccount	Ninguém entrou na Steam neste PC ainda.
+ln_err_nofile	O arquivo da Steam com as opções não existe ou não pode ser lido.
+ln_err_changed	O arquivo da Steam está diferente do esperado. Ele não foi tocado.
+ln_err_write	Não foi possível gravar o arquivo da Steam. Ele está igual, e a mudança continua esperando.
+ln_err_running	A Steam ainda está aberta. Feche-a primeiro, senão ela apagaria a mudança.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

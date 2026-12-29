@@ -1628,6 +1628,32 @@ ad_state_off	无法购买
 ad_have	%1$s / %2$s
 ad_left	缺少
 ad_err_changed	Steam 商店目前几乎不提供 DLC 信息。这很可能是暂时故障，因此保留上次的列表。
+ln_title	启动选项
+ln_hint	把所有游戏的 Steam 启动选项放在一个列表里，可以查看、修改和找回。它们只保存在这台电脑上，新电脑上不会有。Steam 退出时会自己写入该文件，所以修改要等 Steam 关闭后才生效。
+ln_phone	仅供查看：启动选项可以启动任何程序，所以只能在电脑上修改。其中的密码和密钥会被涂黑，隐藏的游戏不会发送。
+ln_look	重新读取
+ln_reading	正在读取 Steam 的文件……
+ln_at	数据时间：%1$s。
+ln_never	尚未读取 Steam 的文件。
+ln_empty	此列表中没有游戏。
+ln_sum	%2$s 款游戏中有 %1$s 款设有启动选项
+ln_waits	等待中的修改：%1$s 项。Steam 关闭后就会写入。
+ln_waits_hand	等待中的修改：%1$s 项。请关闭 Steam，再按“立即写入”。
+ln_will	将改为：%1$s
+ln_will_none	将被移除
+ln_show_set	有启动选项
+ln_show_planned	等待中
+ln_show_odd	看起来不对
+ln_hint_quote	引号没有闭合
+ln_hint_twice	有词语重复
+ln_hint_command	缺少 %%command%%
+ln_hint_linux	只在 Linux 上有效
+ln_err_nosteam	找不到 Steam 文件夹。
+ln_err_noaccount	这台电脑上还没有人登录过 Steam。
+ln_err_nofile	存放启动选项的 Steam 文件不存在或无法读取。
+ln_err_changed	Steam 的文件与预期不同，未做改动。
+ln_err_write	无法写入 Steam 的文件。文件保持原样，修改继续等待。
+ln_err_running	Steam 仍在运行。请先关闭，否则它会覆盖修改。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

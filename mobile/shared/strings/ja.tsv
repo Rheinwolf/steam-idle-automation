@@ -1628,6 +1628,32 @@ ad_state_off	購入不可
 ad_have	%1$s / %2$s
 ad_left	不足
 ad_err_changed	Steam ストアが今、DLC の情報をほとんど返しません。一時的な不具合の可能性が高いため、前回の一覧をそのまま表示します。
+ln_title	起動オプション
+ln_hint	すべてのゲームの Steam 起動オプションを一覧にまとめ、確認、変更、復元できます。保存場所はこの PC だけなので、新しい PC には引き継がれません。Steam は終了時にこのファイルを自分で書き込むため、変更は Steam が閉じるまで待ちます。
+ln_phone	閲覧専用です。起動オプションはどんなプログラムも起動できるため、変更は PC でしかできません。パスワードやキーは伏せられ、非表示のゲームは送られません。
+ln_look	再読み込み
+ln_reading	Steam のファイルを読んでいます…
+ln_at	%1$s 時点。
+ln_never	Steam のファイルはまだ読んでいません。
+ln_empty	この一覧にゲームはありません。
+ln_sum	起動オプションのあるゲーム: %2$s 本中 %1$s 本
+ln_waits	待機中の変更: %1$s 件。Steam が閉じたら書き込みます。
+ln_waits_hand	待機中の変更: %1$s 件。Steam を終了してから「今すぐ書き込む」を押してください。
+ln_will	変更後: %1$s
+ln_will_none	削除予定
+ln_show_set	起動オプションあり
+ln_show_planned	待機中
+ln_show_odd	気になるもの
+ln_hint_quote	引用符が閉じていない
+ln_hint_twice	同じ語が 2 回ある
+ln_hint_command	%%command%% がない
+ln_hint_linux	Linux でのみ有効
+ln_err_nosteam	Steam フォルダーが見つかりません。
+ln_err_noaccount	この PC ではまだ誰も Steam にサインインしていません。
+ln_err_nofile	起動オプションの入った Steam のファイルがないか、読めません。
+ln_err_changed	Steam のファイルが想定と違います。手を加えていません。
+ln_err_write	Steam のファイルに書き込めませんでした。ファイルは元のままで、変更は引き続き待機します。
+ln_err_running	Steam がまだ動いています。先に終了しないと、変更が上書きされます。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

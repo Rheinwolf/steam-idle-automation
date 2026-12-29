@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Nieuw – De opstartopties van al je games zien, wijzigen en terughalen
+- **Alles in één lijst:** Steam verstopt opstartopties zoals `-novid` in de eigenschappen van elke game apart. “Opstartopties” toont ze voor je hele bibliotheek, met een zoekveld en als CSV-tabel.
+- **Alleen gewijzigd als Steam dicht is:** Steam schrijft zijn bestand zelf bij het afsluiten en zou elke wijziging ongedaan maken. Daarom wacht een wijziging en wordt ze geschreven zodra Steam dicht is. Het programma sluit Steam daar nooit voor af en maakt eerst een kopie van het bestand.
+- **Er gaat niets meer verloren:** opstartopties staan niet in de Steam Cloud. Verdwijnen ze van deze pc, bijvoorbeeld na een nieuwe installatie van Steam, dan zet “Verloren opties terughalen” ze terug. Het programma noteert elke wijziging met de dag.
+- **Veel games tegelijk:** kies meerdere games om iets toe te voegen, iets weg te halen of een eigen sjabloon te gebruiken. Wat op een vergissing lijkt, wordt gemarkeerd: een open aanhalingsteken, een dubbel woord, een ontbrekende `%command%`.
+- **Op Android en iPhone alleen om te lezen:** een opstartoptie kan elk programma starten, dus geen telefoon kan er een wijzigen. De pc maakt wachtwoorden en sleutels zwart voordat hij ze verstuurt.
+- Je opent het met de knop “Opstartopties” op de pagina “Statistieken”. Steam wordt niets gevraagd, alles gebeurt in één bestand op deze pc.
+
 ## [3.4.9] – 2026-12-30
 
 ### Nieuw – Zien welke DLC's je games missen en wat ze kosten

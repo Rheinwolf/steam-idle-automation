@@ -279,6 +279,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Também no Android e no iPhone:** a página “DLCs dos seus jogos” na biblioteca mostra as mesmas listas. O celular não guarda nada disso.
 - Você abre com o botão “DLCs dos seus jogos” na página “Estatísticas”. É uma consulta à Steam a cada 200 jogos e a cada 200 DLCs, sem chave e sem login. O programa nunca compra nada: um clique duplo só abre a página da loja. As listas podem ser salvas como tabela CSV.
 
+## 🚀 Ver, mudar e recuperar as opções de inicialização de todos os seus jogos (3.5.0)
+
+- **Tudo em uma lista:** a Steam esconde opções de inicialização como `-novid` nas propriedades de cada jogo. “Opções de inicialização” mostra as da sua biblioteca inteira, com busca e como tabela CSV.
+- **Só muda com a Steam fechada:** a Steam grava o próprio arquivo ao fechar e desfaria qualquer mudança. Por isso uma mudança espera e é gravada assim que a Steam é fechada. O programa nunca fecha a Steam para isso e antes faz uma cópia do arquivo.
+- **Nada mais se perde:** as opções de inicialização não ficam na Steam Cloud. Se sumirem deste PC, por exemplo depois de reinstalar a Steam, “Recuperar o que se perdeu” as coloca de volta. O programa anota cada mudança com o dia.
+- **Muitos jogos de uma vez:** escolha vários jogos para acrescentar algo, tirar algo ou usar um modelo seu. O que parece um deslize é marcado: aspas abertas, uma palavra repetida, um `%command%` que falta.
+- **No Android e no iPhone, só para ler:** uma opção de inicialização pode abrir qualquer programa, então nenhum celular pode mudá-la. O PC oculta senhas e chaves antes de enviar.
+- Você abre com o botão “Opções de inicialização” na página “Estatísticas”. Nada é perguntado à Steam, tudo acontece em um arquivo deste PC.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Nowość – Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier
+- **Wszystko na jednej liście:** Steam chowa opcje uruchamiania takie jak `-novid` we właściwościach każdej gry z osobna. „Opcje uruchamiania” pokazuje je dla całej biblioteki, z wyszukiwaniem i jako tabelę CSV.
+- **Zmiany tylko przy zamkniętym Steamie:** Steam sam zapisuje swój plik przy zamykaniu i cofnąłby każdą zmianę. Dlatego zmiana czeka i jest zapisywana, gdy tylko Steam jest zamknięty. Program nigdy nie zamyka w tym celu Steama, a przed zapisem robi kopię pliku.
+- **Nic już nie ginie:** opcji uruchamiania nie ma w Steam Cloud. Jeśli znikną z tego PC, na przykład po ponownej instalacji Steama, „Odzyskaj utracone” przywraca je. Program zapisuje każdą zmianę z dniem.
+- **Wiele gier naraz:** zaznacz kilka gier, aby coś dodać, coś usunąć lub użyć własnego szablonu. To, co wygląda na pomyłkę, jest oznaczane: otwarty cudzysłów, powtórzone słowo, brakujące `%command%`.
+- **Na Androidzie i iPhonie tylko do odczytu:** opcja uruchamiania może włączyć dowolny program, więc żaden telefon nie może jej zmienić. PC zaczernia hasła i klucze, zanim je wyśle.
+- Otwierasz ją przyciskiem „Opcje uruchamiania” na stronie „Statystyki”. Steam o nic nie jest pytany, wszystko dzieje się w jednym pliku na tym PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Nowość – Zobacz, których DLC brakuje twoim grom i ile kosztują

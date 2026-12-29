@@ -279,6 +279,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Ook op Android en iPhone:** de pagina ‘DLC's van je games’ in de bibliotheek toont dezelfde lijsten. De telefoon slaat er niets van op.
 - Je opent het met de knop ‘DLC's van je games’ op de pagina ‘Statistieken’. Het kost één vraag aan Steam per 200 games en per 200 DLC's, zonder sleutel en zonder aanmelding. Het programma koopt nooit iets: dubbelklikken opent alleen de winkelpagina. De lijsten zijn als CSV-tabel op te slaan.
 
+## 🚀 De opstartopties van al je games zien, wijzigen en terughalen (3.5.0)
+
+- **Alles in één lijst:** Steam verstopt opstartopties zoals `-novid` in de eigenschappen van elke game apart. “Opstartopties” toont ze voor je hele bibliotheek, met een zoekveld en als CSV-tabel.
+- **Alleen gewijzigd als Steam dicht is:** Steam schrijft zijn bestand zelf bij het afsluiten en zou elke wijziging ongedaan maken. Daarom wacht een wijziging en wordt ze geschreven zodra Steam dicht is. Het programma sluit Steam daar nooit voor af en maakt eerst een kopie van het bestand.
+- **Er gaat niets meer verloren:** opstartopties staan niet in de Steam Cloud. Verdwijnen ze van deze pc, bijvoorbeeld na een nieuwe installatie van Steam, dan zet “Verloren opties terughalen” ze terug. Het programma noteert elke wijziging met de dag.
+- **Veel games tegelijk:** kies meerdere games om iets toe te voegen, iets weg te halen of een eigen sjabloon te gebruiken. Wat op een vergissing lijkt, wordt gemarkeerd: een open aanhalingsteken, een dubbel woord, een ontbrekende `%command%`.
+- **Op Android en iPhone alleen om te lezen:** een opstartoptie kan elk programma starten, dus geen telefoon kan er een wijzigen. De pc maakt wachtwoorden en sleutels zwart voordat hij ze verstuurt.
+- Je opent het met de knop “Opstartopties” op de pagina “Statistieken”. Steam wordt niets gevraagd, alles gebeurt in één bestand op deze pc.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

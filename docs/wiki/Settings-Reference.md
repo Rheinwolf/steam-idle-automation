@@ -749,6 +749,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `addon_skip` | `[]` | DLCs of your games – Leave out these games. AppIDs of games or single DLCs, with commas in between. They count neither in the list nor in the sums. (3.4.9) |
 | `addon_desktop` | on | DLCs of your games – Message on this PC (3.4.9) |
 | `addon_phone` | on | DLCs of your games – Message on the phone (3.4.9) |
+| `lo_on` | on | Launch options – Look by itself. Reads the one file on this PC. Nothing is asked at Steam. (3.5.0) |
+| `lo_auto` | on | Launch options – Write changes as soon as Steam is closed. Off: they wait until you press “Write now”. Steam is never closed for this. (3.5.0) |
+| `lo_notice` | on | Launch options – Note what is changed outside of this program. Without this, nothing can be brought back that Steam has forgotten. (3.5.0) |
+| `lo_order` | `name` | Launch options – Order of the list: `name` = By name / `hours` = Most played first / `changed` = Changed last comes first (3.5.0) |
+| `lo_minutes` | 60 | Launch options – Look every … minutes [5–1440] (3.5.0) |
+| `lo_wait` | 10 | Launch options – Wait … seconds after Steam has closed [0–120] (3.5.0) |
+| `lo_hints` | on | Launch options – Say what looks like a slip. An open quotation mark, a word twice, %command% missing. Only hints: what a game understands, it alone knows. (3.5.0) |
+| `lo_tools` | off | Launch options – Also what is not in your library. Refunded games and tools often leave their launch options behind. Steam names only their number here. (3.5.0) |
+| `lo_keep` | 365 | Launch options – Keep the changes for … days (0 = for ever) [0–3650] (3.5.0) |
+| `lo_backups` | 10 | Launch options – Copies of Steam's file [1–50]. One is made before every write. The oldest goes when there are more. (3.5.0) |
+| `lo_desktop` | on | Launch options – Message on this PC (3.5.0) |
+| `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | Launch options – Save as a template (3.5.0) |
 | `dl_on` | on | Steam downloads – Keep an eye on Steam's downloads. Reads what Steam writes on this PC anyway, and keeps a list of what was finished. Nothing is asked at Steam online for it. (3.4.6) |
 | `dl_yield` | off | Steam downloads – Idling makes way for downloads. Only when Steam holds a download back because something is idled. Playtime, achievements and trading cards pause until everything is loaded, then go on by themselves. If you allow downloads while playing in Steam, this is not needed. (3.4.6) |
 | `dl_power` | `wait` | Steam downloads – Downloads and PC sleep: `off` = Have nothing to do with each other / `wait` = The PC stays awake until everything is loaded (recommended) / `alone` = … and downloads alone can switch it off afterwards. What happens at the end is up to you under “PC sleep”; as long as nothing is chosen there, the PC only stays awake. Downloads that you paused or that Steam has planned for later do not count. (3.4.6) |
@@ -970,6 +982,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_pile` (3.4.4) | `all` | Who sees the pile of shame: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names of your games with their state, your own hours, the playthrough time and when you last really played. It can also set the state of a game. |
 | `remote_gone` (3.4.7) | `all` | Games no longer for sale on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names of these games, since when they are gone and your hours in them, on request also those of your wishlist. Hidden games stay out. |
 | `remote_addons` (3.4.9) | `all` | DLCs of your games on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names and prices of the missing DLCs, and how many DLCs you have of each game. Hidden games stay out. |
+| `remote_launch` (3.5.0) | `control` | Launch options on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only to read: launch options can start any program, so they are changed on the PC alone. Passwords and keys in them are blacked out, hidden games stay out. |
 | `remote_downloads` (3.4.6) | `all` | Who sees Steam's downloads: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names and sizes of what Steam loads and has loaded, the speed, and whether idling makes way. No folders. A phone that may control can let idling make way or go on. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |

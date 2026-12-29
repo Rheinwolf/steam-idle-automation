@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Nuevo – Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos
+- **Todo en una lista:** Steam esconde los parámetros de lanzamiento como `-novid` en las propiedades de cada juego. «Parámetros de lanzamiento» los muestra para toda tu biblioteca, con búsqueda y como tabla CSV.
+- **Solo se cambia con Steam cerrado:** Steam escribe su archivo al cerrarse y desharía cualquier cambio. Por eso un cambio espera y se escribe en cuanto Steam está cerrado. El programa nunca cierra Steam para eso y antes hace una copia del archivo.
+- **Ya no se pierde nada:** los parámetros de lanzamiento no están en Steam Cloud. Si desaparecen de este PC, por ejemplo tras reinstalar Steam, «Recuperar lo perdido» los devuelve. El programa anota cada cambio con su día.
+- **Muchos juegos a la vez:** elige varios juegos para añadir algo, quitar algo o usar una plantilla tuya. Lo que parece un descuido se marca: una comilla abierta, una palabra repetida, un `%command%` que falta.
+- **En Android y iPhone, solo para leer:** un parámetro de lanzamiento puede iniciar cualquier programa, así que ningún móvil puede cambiarlos. El PC tacha las contraseñas y claves antes de enviarlos.
+- Lo abres con el botón «Parámetros de lanzamiento» en la página «Estadísticas». No se pregunta nada a Steam, todo ocurre en un archivo de este PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Nuevo – Ver qué DLC les faltan a tus juegos y cuánto cuestan

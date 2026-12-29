@@ -749,6 +749,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `addon_skip` | `[]` | DLCs dos seus jogos – Deixar de fora estes jogos. AppIDs de jogos ou de DLCs avulsos, separados por vírgulas. Não contam na lista nem nas somas. (3.4.9) |
 | `addon_desktop` | sim | DLCs dos seus jogos – Mensagem neste PC (3.4.9) |
 | `addon_phone` | sim | DLCs dos seus jogos – Mensagem no celular (3.4.9) |
+| `lo_on` | sim | Opções de inicialização – Verificar sozinho. Lê esse único arquivo neste PC. Nada é perguntado à Steam. (3.5.0) |
+| `lo_auto` | sim | Opções de inicialização – Gravar as mudanças assim que a Steam fechar. Desligado: elas esperam até você apertar “Gravar agora”. A Steam nunca é fechada para isso. (3.5.0) |
+| `lo_notice` | sim | Opções de inicialização – Anotar o que é mudado fora deste programa. Sem isso, nada do que a Steam esqueceu pode ser recuperado. (3.5.0) |
+| `lo_order` | `name` | Opções de inicialização – Ordem da lista: `name` = Por nome / `hours` = Primeiro os mais jogados / `changed` = Mudados por último primeiro (3.5.0) |
+| `lo_minutes` | 60 | Opções de inicialização – Verificar a cada … minutos [5–1440] (3.5.0) |
+| `lo_wait` | 10 | Opções de inicialização – Esperar … segundos depois que a Steam fechar [0–120] (3.5.0) |
+| `lo_hints` | sim | Opções de inicialização – Avisar o que parece um engano. Aspas abertas, uma palavra repetida, falta %command%. São só dicas: o que um jogo entende, só ele sabe. (3.5.0) |
+| `lo_tools` | não | Opções de inicialização – Também o que não está na sua biblioteca. Jogos reembolsados e ferramentas costumam deixar suas opções para trás. A Steam só dá o número deles aqui. (3.5.0) |
+| `lo_keep` | 365 | Opções de inicialização – Guardar as mudanças por … dias (0 = para sempre) [0–3650] (3.5.0) |
+| `lo_backups` | 10 | Opções de inicialização – Cópias do arquivo da Steam [1–50]. Uma é feita antes de cada gravação. Se houver mais, a mais antiga sai. (3.5.0) |
+| `lo_desktop` | sim | Opções de inicialização – Mensagem neste PC (3.5.0) |
+| `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | Opções de inicialização – Salvar como modelo (3.5.0) |
 | `dl_on` | sim | Downloads do Steam – Ficar de olho nos downloads do Steam. Lê o que o Steam já grava neste PC e mantém uma lista do que terminou. Nada é perguntado on-line ao Steam. (3.4.6) |
 | `dl_yield` | não | Downloads do Steam – O idle dá lugar aos downloads. Só quando o Steam segura um download por causa do idle. Tempo de jogo, conquistas e cartas pausam até tudo ser baixado e depois continuam sozinhos. Se você permite downloads durante o jogo no Steam, isso não é necessário. (3.4.6) |
 | `dl_power` | `wait` | Downloads do Steam – Downloads e suspensão do PC: `off` = Não têm nada a ver um com o outro / `wait` = O PC fica acordado até tudo ser baixado (recomendado) / `alone` = … e só os downloads também podem desligá-lo depois. O que acontece no fim você decide em “Suspensão do PC”; enquanto nada for escolhido lá, o PC só fica acordado. Downloads que você pausou ou que o Steam planejou para depois não contam. (3.4.6) |
@@ -970,6 +982,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_pile` (3.4.4) | `all` | Quem vê a pilha da vergonha: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes dos seus jogos com o estado, suas próprias horas, a duração e quando você realmente jogou pela última vez. Ele também pode definir o estado de um jogo. |
 | `remote_gone` (3.4.7) | `all` | Jogos fora de venda nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes desses jogos, desde quando sumiram e suas horas neles; se quiser, também os da lista de desejos. Jogos ocultos ficam de fora. |
 | `remote_addons` (3.4.9) | `all` | DLCs dos seus jogos nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes e preços dos DLCs que faltam e quantos DLCs você tem de cada jogo. Jogos ocultos ficam de fora. |
+| `remote_launch` (3.5.0) | `control` | Opções de inicialização nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Só para ler: uma opção pode iniciar qualquer programa, por isso elas só mudam no PC. Senhas e chaves aparecem ocultas, jogos ocultos ficam de fora. |
 | `remote_downloads` (3.4.6) | `all` | Quem vê os downloads do Steam: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe o nome e o tamanho do que o Steam baixa e baixou, a velocidade e se o idle dá lugar. Nenhuma pasta. Um celular com permissão de controle pode fazer o idle dar lugar ou continuar. |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
