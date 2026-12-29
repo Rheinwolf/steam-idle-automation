@@ -37,6 +37,7 @@ from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .game_news_desk import NewsDesk
 from .release_desk import ReleaseDesk
+from .freepackages import load_claimed
 from .milestone_desk import MilestoneDesk
 from .paid_desk import PaidDesk
 from .wish_desk import WishDesk
@@ -57,7 +58,7 @@ from .real_games import open_link
 from .net_desk import NetDesk
 from .log_feed import LogFeed, PhoneLog, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
-                      fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
+                      fetch_achievement_progress, fetch_library, find_steam_folder, own_appids, owned_packages, with_achievement_count)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
 from .rank_engine import RankMixin
@@ -1920,7 +1921,16 @@ class Engine(BoomMixin, RankMixin):
 
     def _on_account(self) -> Optional[set[int]]:
         """v3.4.9, any thread: every AppID on the account, DLCs as well. ``None``: neither Steam's list of licences nor a web login is there."""
-        apps, subs, history = self.free.owned()
+        free = getattr(self, "free", None)
+        if free is not None:
+            apps, subs, history = free.owned()
+        else:                               # v3.5.1: the server has no Free Packages, but Steam's list is on this PC all the same
+            apps, subs = own_appids(self.games or ()), set()
+            steam = find_steam_folder(self.settings.steam_path)
+            if steam is not None:
+                licensed, subs = owned_packages(steam)
+                apps |= licensed
+            history = load_claimed(cfg.CLAIMED_FREE_FILE)
         return apps | history.appids if subs else None
 
     def remote_launch(self, ask: dict[str, str]) -> dict:

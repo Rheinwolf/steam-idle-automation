@@ -550,6 +550,7 @@ steam-idle serve playtime
 | 3.4.8 | Das Idlen kommt nach einem Download immer zurück, und „Alles stoppen“ erreicht jede Frage an Steam | ✅ |
 | 3.4.9 | Sehen, welche DLCs deinen Spielen fehlen und was sie kosten | ✅ |
 | 3.5.0 | Startoptionen aller Spiele sehen, ändern und zurückholen | ✅ |
+| 3.5.1 | Startoptionen bleiben heil, Passwörter verborgen, und kein DLC fehlt mehr | ✅ |
 
 ## Community
 

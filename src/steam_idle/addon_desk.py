@@ -71,6 +71,7 @@ class AddonDesk:
         self._hold = 0.0            # … nor after it was stopped, whatever option is changed …
         self._rest = 0.0            # … and not by hand either: Steam has had enough
         self._soon = False          # a look is due, however young the last one is
+        self._missed = False        # … also after the one that is running: it knew nothing of that yet (v3.5.1)
         self._error = ""
         self._done = self._total = 0
         self.view = View()
@@ -145,7 +146,7 @@ class AddonDesk:
         if before != self._seen:
             self._again = 0.0               # not the rest, that is Steam's wish, and not what was stopped by hand
             if before[1] != self._seen[1] or self._seen[2]["addon_family"] and not before[2]["addon_family"] or self._seen[2]["addon_played"] < before[2]["addon_played"]:
-                self._soon = True           # other prices, or more games to ask about: not only tomorrow
+                self._soon = self._missed = True            # other prices, or more games to ask about: not only tomorrow
             if self._next is not None:      # the first look after the start keeps its distance
                 self._next = 0.0
             with self._lock:
@@ -266,6 +267,7 @@ class AddonDesk:
         there, games, country = bool(self._games()), self._library(o), self._country(s)
         wanted = {a for a, g in games.items() if a not in o["addon_skip"] and g.playtime_minutes >= o["addon_played"] * 60}
         self._done = self._total = 0
+        self._missed = False
 
         def work(stop: threading.Event) -> Callable[[], None]:
             breathe()
@@ -368,7 +370,7 @@ class AddonDesk:
         elif code:
             self._failed(code, manual)
         else:
-            self._error, self._soon = "", False
+            self._error, self._soon = "", self._missed
             if manual:
                 t, c = self._tr(), self.shelf(hidden_games.TOOLS)
                 self.log(f"{t('addon_title')}: {t('addon_log', games=c.asked, n=len(c.rows), sale=len(c.sale))}")
@@ -377,34 +379,36 @@ class AddonDesk:
     def _tell(self, fresh: list[ad.News], cheap: list[ad.Row]) -> None:
         t, s, o = self._tr(), self._settings(), self.options
         want_new, want_sale = o["addon_tell"] in (ad.NEW, ad.BOTH), o["addon_tell"] in (ad.SALE, ad.BOTH)
-        title = t("addon_title")
+        title, told = t("addon_title"), set(fresh)
 
-        def said(place: str) -> list[str]:
-            """What the options leave out is not said either, and no message names a hidden game."""
+        def said(place: str) -> tuple[int, list[str]]:
+            """How many, and the first of them. What the options leave out is not said either, and no message names a hidden game."""
             c = self.shelf(place)
             there = {(r.appid, r.base) for r in c.rows}
-            new = [r for n, r in c.news if n in fresh] if want_new else []
-            return [*(self.sentence(r, new=True) for r in new),
-                    *(self.sentence(r) for r in cheap if want_sale and (r.appid, r.base) in there and r not in new)]
+            new = [r for n, r in c.news if n in told] if want_new else []
+            twice = {(r.appid, r.base) for r in new}
+            sale = [r for r in cheap if (r.appid, r.base) in there and (r.appid, r.base) not in twice] if want_sale else []
+            # only the lines that are shown are written: a big sale brings hundreds
+            return len(new) + len(sale), [self.sentence(r, c.currency, i < len(new)) for i, r in enumerate([*new, *sale][:LINES])]
 
-        here, away = said(hidden_games.TOOLS), said(hidden_games.PHONE)
+        (here, lines), (away, far) = said(hidden_games.TOOLS), said(hidden_games.PHONE)
         if here:
-            self.log(f"🧩 {title}: {t('addon_plain', n=len(here))}")
+            self.log(f"🧩 {title}: {t('addon_plain', n=here)}")
             if o["addon_desktop"]:
-                self.desktop(title, self.message(here))
+                self.desktop(title, self.message(lines, here))
         if away:
-            text, plain = self.message(away), t("addon_plain", n=len(away))
+            text, plain = self.message(far, away), t("addon_plain", n=away)
             if o["addon_phone"]:
                 self.phone(title, text, plain)
             self.out(title, text, plain)
 
-    def message(self, lines: list[str]) -> str:
-        return "\n".join([*lines[:LINES], *([self._tr()("trophy_more", n=len(lines) - LINES)] if len(lines) > LINES else [])])
+    def message(self, lines: list[str], n: int) -> str:
+        return "\n".join([*lines, *([self._tr()("trophy_more", n=n - len(lines))] if n > len(lines) else [])])
 
-    def sentence(self, r: ad.Row, new: bool = False) -> str:
+    def sentence(self, r: ad.Row, currency: str, new: bool = False) -> str:
         """``Portal 2: The Final Hours – 1,99 € (−50 %)``"""
         t = self._tr()
-        return t("addon_say_new" if new else "addon_say_sale", game=r.game, name=r.name, price=price_text(t, r, self.shelf(hidden_games.TOOLS).currency))
+        return t("addon_say_new" if new else "addon_say_sale", game=r.game, name=r.name, price=price_text(t, r, currency))
 
     # -- what the windows and the phone ask ----------------------------------------------------------
     def _show(self) -> None:

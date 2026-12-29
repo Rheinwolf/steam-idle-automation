@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.5.1] – 2026-12-30
+
+### Corretto – Password nascoste meglio in «Opzioni di avvio»
+- **Sul telefono non c'è nulla da fare:** gli errori erano sul PC. Con la nuova app desktop, «Opzioni di avvio» nasconde sul telefono più tipi di password e «DLC dei tuoi giochi» è completo, anche con un server senza finestra (Android e iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

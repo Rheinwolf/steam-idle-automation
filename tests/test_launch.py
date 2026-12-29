@@ -172,6 +172,28 @@ class Words(unittest.TestCase):
                 ("gamemoderun %command% -a", lo.REMOVE, "gamemoderun %command%", "-a"), ("gamemoderun %command%", lo.REMOVE, "gamemoderun", "")):
             self.assertEqual(lo.change(old, how, text), want, (old, how, text))
 
+    def test_mask_leaves_no_way_around(self):
+        """v3.5.1: a phone sees none of these."""
+        for text in ("+connect 192.0.2.7;password hunter2", "+sv_password 'my hunter2 pw' -x", "-password=-hunter2", '-password="a\\"b hunter2" -x', '+password a" hunter2" -x', "-cdkey hunter2", "--password hunter2",
+                     "https://me:hunter2@example.org/ -a", "-url=https://example.org/?token=hunter2", "-AUTH_PASSWORD=hunter2 -AUTH_TYPE=x", "-auth hunter2", "+login me 'a hunter2'"):
+            self.assertNotIn("hunter2", lo.mask(text), text)
+        for text in ("-novid -keyboard us -hotkeys on +exec a.cfg", "steam://run/440 -authority 3", "PROTON_LOG=1 gamemoderun %command% -token"):
+            self.assertEqual(lo.mask(text), text)
+
+    def test_variables_stay_in_front(self):
+        """v3.5.1: "gamemoderun PROTON_LOG=1 %command%" starts no game."""
+        for old, text, want in (("PROTON_LOG=1 %command%", "gamemoderun %command%", "PROTON_LOG=1 gamemoderun %command%"), ("mangohud %command% -a", "A=1 B=2 %command% -b", "A=1 B=2 mangohud %command% -a -b"),
+                                ("A=1 mangohud %command%", "A=1 B=2 gamemoderun %command%", "A=1 B=2 gamemoderun mangohud %command%")):
+            self.assertEqual(lo.change(old, lo.ADD, text), want)
+
+    def test_only_what_is_missing_is_added(self):
+        """v3.5.1: a template left words twice, and the program itself called that a slip."""
+        for old, how, text, want in (("-novid", lo.ADD, "-novid -nojoy", "-novid -nojoy"), ("-h 720", lo.ADD, "-w 1280 -h 720", "-h 720 -w 1280"), ("+set x -5", lo.ADD, "+set y -5", "+set x -5 +set y -5"),
+                                     ("-nojoy -a -novid", lo.REMOVE, "-novid -nojoy", "-a"), ("-x  -y", lo.REMOVE, "-z", "-x  -y"), ("%command% -a", lo.REMOVE, "-z", "%command% -a")):
+            self.assertEqual(lo.change(old, how, text), want, (old, how, text))
+        self.assertEqual(lo.hints("gamescope -f -- %command% -f", "linux"), ())
+        self.assertEqual(lo.hints("gamescope -f -f -- %command%", "linux"), (lo.TWICE,))
+
     def test_options(self):
         o = lo.options_from(Settings())
         self.assertEqual({k: getattr(Settings(), k) for k in o}, o)
@@ -303,6 +325,26 @@ class Desk(unittest.TestCase):
         self.assertIn("Alpha, Beta", self.lines[-1])
         self.assertEqual(len(list((cfg.DATA_DIR / lo.BACKUPS).iterdir())), 1)
         self.assertEqual(self.said, [])
+
+    def test_without_the_library(self):
+        """v3.5.1: offline there may be no list of games yet; what was written was not noted then, and the page read for ever."""
+        self.read()
+        self.desk.plan({10: "-x"})
+        self.engine.games, self.is_closed = None, True
+        self.desk.write()
+        self.run_jobs()
+        self.assertEqual((lo.read_file(self.path), dict(self.desk.view.planned), self.desk.view.running), ({10: "-x"}, {}, False))
+        self.assertEqual(lo.load(cfg.DATA_DIR / lo.FILE_NAME)["7"].last, {10: "-x"})
+        self.assertIn("App 10", self.lines[-1])
+
+    def test_it_goes_on_looking_while_a_change_waits(self):
+        """v3.5.1: Steam can run for days, and what was changed there was not seen until it was closed."""
+        self.read()
+        self.desk.plan({20: "-x"})
+        self.path.write_text(lo.edit(FILE, {30: "-other"}), encoding="utf-8")
+        self.s.lo_minutes = 5
+        self.ticks(420)
+        self.assertEqual((self.desk.view.options.get(30), dict(self.desk.view.planned)), ("-other", {20: "-x"}))
 
     def test_by_hand(self):
         self.s.lo_auto, self.is_closed = False, True

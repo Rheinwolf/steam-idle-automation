@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.5.1] – 2026-12-30
+
+### Corregido – Contraseñas mejor ocultas en «Parámetros de lanzamiento»
+- **En el móvil no hay que hacer nada:** los errores estaban en el PC. Con la nueva aplicación de escritorio, «Parámetros de lanzamiento» oculta más tipos de contraseñas en el móvil y «DLC de tus juegos» está completo, también con un servidor sin ventana (Android e iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

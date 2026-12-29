@@ -34,6 +34,7 @@ NEAR, COST, HOURS = "near", "cost", "hours"
 GAME_ORDERS = (NEAR, COST, NAME, HOURS)
 SOUNDTRACK = 11                     # Steam's number of the type
 OWNED_DAYS, OFF_DAYS = 30, 7        # what is on the account, or not for sale, is asked about more rarely
+OLD_MOST = 500                      # a list was never longer than that before v3.5.1
 CROWD = 10                          # so many games with DLCs before, and none has any now: that is a hiccup
 
 SWITCHES = {"addon_on": True, "addon_music": True, "addon_soon": False, "addon_off": False, "addon_family": False, "addon_desktop": True, "addon_phone": True}
@@ -176,9 +177,9 @@ class Book:
     owned: Optional[frozenset[int]] = None      # DLCs on the account, None = nobody knows
 
     def move(self, country: str) -> None:
-        """Another country has other prices: everything is asked again."""
+        """Another country has other prices: everything is asked again, and what is cheap there is no news either."""
         if country != self.country:
-            self.country, self.currency = country, ""
+            self.country, self.currency, self.at = country, "", 0.0
             self.facts = {a: replace(f, at=0.0, told=-1) for a, f in self.facts.items()}
 
     def know(self, owned: Optional[Collection[int]]) -> None:
@@ -197,7 +198,7 @@ class Book:
         for game in asked:
             known, got = self.lists.get(game), list(dict.fromkeys(a for a in found.get(game, ()) if a != game))
             old = known[1] if known is not None else ()
-            if known is not None:                   # the first list of a game is no news
+            if known is not None and len(old) != OLD_MOST:      # the first list of a game is no news, nor is what was cut off before v3.5.1
                 fresh += [News(a, game, ARRIVED, now) for a in got if a not in old]
             self.lists[game] = (now, tuple(dict.fromkeys([*old, *got])))
         self._add(fresh)
@@ -320,7 +321,8 @@ class Shelf:
 
 def bare(name: str, game: str) -> str:
     """The name without the one of its game in front: that stands next to it already."""
-    short = re.sub(r"^[\s:–—\-|]+", "", name[len(game):]) if game and name.casefold().startswith(game.casefold()) else ""
+    rest = name[len(game):] if game and name.casefold().startswith(game.casefold()) else ""
+    short = re.sub(r"^[\s:–—\-|]+", "", rest) if not rest[:1].isalnum() else ""             # "Rust" is not in front of "Rustic Pack"
     return short if len(short) > 2 else name
 
 
@@ -361,7 +363,7 @@ def shelf(book: Book, o: Mapping[str, Any], names: Mapping[int, str], minutes: M
     late: Callable[[Row], int] = lambda r: (PAID, FREE, SOON, OFF).index(r.state) // 2         # what cannot be had comes last
     order: Callable[[Row], Any] = {CUT: lambda r: (late(r), -r.cut, r.price, title(r)), PRICE: lambda r: (late(r), r.price, title(r)), NAME: title,
                                    GAME: lambda r: (r.game.casefold(), title(r)), NEWEST: lambda r: (-r.released, title(r))}[o["addon_order"]]
-    # what is complete comes last, whatever the order
+    # what is complete comes last, but in the order of the names
     ahead: Callable[[GameRow], Any] = {NEAR: lambda g: (not g.left, g.left, g.cost), COST: lambda g: (not g.left, g.cost), NAME: lambda g: (), HOURS: lambda g: (not g.left, -g.minutes)}[o["addon_games_order"]]
     news: dict[tuple[int, int], tuple[News, Row]] = {}
     for n in book.news:                                         # the newest first: "out now" replaces "announced"

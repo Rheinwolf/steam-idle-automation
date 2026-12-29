@@ -357,6 +357,23 @@ class DeskTest(unittest.TestCase):
         self.desk.tick(100.0)
         self.assertIsNone(self.desk._thread)                # once, not every half a minute
 
+    def test_an_option_changed_during_a_look(self):
+        """v3.5.1: the look on its way knows nothing of it, so another one follows at once."""
+        real = self.desk._fetch
+
+        def change(appids, country):
+            if not self.s.gone_wishes:
+                self.s.gone_wishes, self.wish, self.shop["DE"][70] = True, [WishItem(70)], SOLD
+                self.desk.options_changed()
+            return real(appids, country)
+        self.desk.tick(0.0)
+        self.desk._fetch = change
+        self.look()
+        for clock in (300.0, 600.0, 900.0):
+            self.desk.tick(clock)
+            self.run_jobs()
+        self.assertEqual([a for a in self.asked if 70 in a[1]], [("DE", (70,))])
+
     def test_troubles(self):
         t = Translator("en")
         for code in (gg.NET, gg.CHANGED):

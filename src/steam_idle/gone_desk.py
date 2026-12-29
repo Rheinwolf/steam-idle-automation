@@ -69,6 +69,7 @@ class GoneDesk:
         self._rest = 0.0            # … and not by hand either: Steam has had enough
         self._asked = 0.0           # when the last look began
         self._soon = False          # a look is due, however young the last one is
+        self._missed = False        # … also after the one that is running: it knew nothing of that yet (v3.5.1)
         self._error = ""
         self._done_games = self._total = 0
         self.view = View()
@@ -152,7 +153,7 @@ class GoneDesk:
         if before != self._seen:
             self._again = 0.0               # not the rest, that is Steam's wish, and not what was stopped by hand
             if before[1] != self._seen[1] or self._seen[2]["gone_wishes"] and not before[2]["gone_wishes"]:
-                self._soon = True           # another shop, or more to ask about: not only tomorrow
+                self._soon = self._missed = True            # another shop, or more to ask about: not only tomorrow
             if self._next is not None:      # the first look after the start keeps its distance
                 self._next = 0.0
             self._turn += 1                 # the list may show others now, or in another order
@@ -262,6 +263,7 @@ class GoneDesk:
         skip = set(o["gone_skip"])
         self._asked = self._clock()
         self._done_games = self._total = 0
+        self._missed = False
 
         def work(stop: threading.Event) -> Callable[[], None]:
             breathe()
@@ -355,7 +357,7 @@ class GoneDesk:
         elif code:
             self._failed(code, manual)
         else:
-            self._error, self._soon = "", False
+            self._error, self._soon = "", self._missed
             if manual:
                 t = self._tr()
                 self.log(f"{t('gone_title')}: {t('gone_log', games=asked, n=len(self.shelf(hidden_games.TOOLS).rows))}")

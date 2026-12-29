@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.5.1] – 2026-12-30
+
+### Behoben – Besser verborgene Passwörter in „Startoptionen“
+- **Am Handy ist nichts zu tun:** Die Fehler lagen am PC. Mit der neuen Desktop-App schwärzt „Startoptionen“ am Handy mehr Arten von Passwörtern, und „DLCs deiner Spiele“ ist vollständig, auch mit einem Server ohne Fenster (Android und iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

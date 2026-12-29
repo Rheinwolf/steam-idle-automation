@@ -4,6 +4,19 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.1] – 2026-12-30
+
+### Fixed – Launch options stay whole, passwords stay hidden, and no DLC is left out
+- **Passwords stay on the PC:** “Launch options” now also hides them for the phone when they stand in single quotes, after a semicolon or inside a web address.
+- **Adding adds only what is missing:** a template with `-novid -nojoy` no longer puts `-novid` there twice. Variables such as `PROTON_LOG=1` stay at the very front, otherwise the game would not have started.
+- **Nothing is deleted by mistake:** if you edit several games with different launch options and press OK on the empty line, they all stay as they are. Taking something out no longer touches games that never had it.
+- **Ready at once:** the launch options also open before your library is loaded. What you change in Steam itself is noticed even while another change is still waiting.
+- **“DLCs of your games” on a server:** without a window the page always said there was no connection to Steam. Now it shows your DLCs there, too.
+- **Every DLC counts:** games with more than 500 DLCs were cut off, Train Simulator has almost 900. And with thousands of sales the window no longer stands still for seconds.
+- **No false alarm:** if you change the store country, not every DLC is reported as a new sale any more. An option you change during a look is no longer forgotten.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

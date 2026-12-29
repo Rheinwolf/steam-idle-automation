@@ -4,6 +4,19 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.1] – 2026-12-30
+
+### Behoben – Startoptionen bleiben heil, Passwörter verborgen, und kein DLC fehlt mehr
+- **Passwörter bleiben am PC:** „Startoptionen“ schwärzt sie fürs Handy jetzt auch, wenn sie in einfachen Anführungszeichen, nach einem Semikolon oder in einer Internetadresse stehen.
+- **Dazu kommt nur, was fehlt:** Eine Vorlage mit `-novid -nojoy` schreibt `-novid` nicht mehr doppelt hin. Variablen wie `PROTON_LOG=1` bleiben ganz vorn, sonst wäre das Spiel nicht gestartet.
+- **Nichts wird aus Versehen gelöscht:** Bearbeitest du mehrere Spiele mit verschiedenen Startoptionen und drückst in der leeren Zeile auf OK, bleibt alles, wie es ist. Etwas herausnehmen lässt Spiele in Ruhe, die es nie hatten.
+- **Sofort bereit:** Die Startoptionen öffnen sich auch, bevor deine Bibliothek geladen ist. Was du in Steam selbst änderst, fällt auch auf, während noch eine andere Änderung wartet.
+- **„DLCs deiner Spiele“ auf einem Server:** Ohne Fenster hieß es dort immer, es gebe keine Verbindung zu Steam. Jetzt erscheinen deine DLCs auch da.
+- **Jedes DLC zählt:** Spiele mit mehr als 500 DLCs wurden abgeschnitten, Train Simulator hat fast 900. Und bei Tausenden Angeboten steht das Fenster nicht mehr sekundenlang still.
+- **Kein Fehlalarm:** Wechselst du das Land des Shops, wird nicht mehr jedes DLC als neues Angebot gemeldet. Eine Option, die du während des Nachsehens änderst, geht nicht mehr verloren.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

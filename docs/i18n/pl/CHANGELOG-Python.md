@@ -4,6 +4,19 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.1] – 2026-12-30
+
+### Naprawiono – Opcje uruchamiania pozostają całe, hasła ukryte, a żadnego DLC nie brakuje
+- **Hasła zostają na komputerze:** „Opcje uruchamiania” ukrywa je teraz przed telefonem także wtedy, gdy stoją w pojedynczych cudzysłowach, po średniku lub w adresie internetowym.
+- **Dochodzi tylko to, czego brakuje:** szablon `-novid -nojoy` nie wpisuje już `-novid` dwa razy. Zmienne takie jak `PROTON_LOG=1` zostają na samym początku, inaczej gra by nie ruszyła.
+- **Nic nie znika przez pomyłkę:** gdy edytujesz kilka gier z różnymi opcjami i naciśniesz OK przy pustym wierszu, wszystko zostaje bez zmian. Usuwanie nie rusza już gier, które tego nigdy nie miały.
+- **Gotowe od razu:** opcje uruchamiania otwierają się także przed wczytaniem biblioteki. To, co zmienisz w samym Steam, zostanie zauważone nawet wtedy, gdy inna zmiana jeszcze czeka.
+- **„DLC do twoich gier” na serwerze:** bez okna strona zawsze zgłaszała brak połączenia ze Steam. Teraz twoje DLC widać także tam.
+- **Każde DLC się liczy:** gry z ponad 500 DLC były ucinane, Train Simulator ma ich prawie 900. A przy tysiącach promocji okno nie zastyga już na kilka sekund.
+- **Bez fałszywych alarmów:** po zmianie kraju sklepu nie każde DLC jest już zgłaszane jako nowa promocja. Opcja zmieniona w trakcie sprawdzania nie ginie.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

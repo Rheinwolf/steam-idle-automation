@@ -35,7 +35,7 @@ LIST_URL = "https://api.steampowered.com/IStoreBrowseService/GetDLCForAppsSolr/v
 NEW, ALL, OFF = "new", "all", "off"     # "new": DLCs of a game that was just added
 
 BATCH = 200
-DLC_PER_GAME = 500
+DLC_PER_GAME = 5000               # one train simulator has 900 of them; Steam sends as many as there are
 FIRST_DELAY = 90.0                # seconds after the start of the program
 PAUSE = 15 * 60.0                 # between two rounds
 ROUND_MAX = 25                    # batches of games in one round
