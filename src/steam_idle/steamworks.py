@@ -26,6 +26,8 @@ from ctypes import POINTER, c_bool, c_char_p, c_float, c_int, c_int32, c_uint32,
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
+from . import env_paths
+
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
 STEAM_ERR_MSG_SIZE = 1024  # typedef char SteamErrMsg[1024]
 
@@ -218,10 +220,10 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
     Steam games for a ``steam_api`` library first and falls back to Steam's own library.
     """
     if explicit:
-        path = Path(explicit)
-        if path.is_file():
-            return path
-        raise SteamworksError(f"Steamworks library not found: {path}")
+        path = env_paths.absolute(explicit)     # v3.1.8: always a full path, never the current folder
+        if path and os.path.isfile(path):
+            return Path(path)
+        raise SteamworksError(f"Steamworks library not found: {explicit}")
 
     from . import config as cfg   # only for the search: 32 helpers need not carry the settings (v2.0.2)
     from . import steamclient

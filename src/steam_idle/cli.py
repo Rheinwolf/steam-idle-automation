@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from . import __version__, config as cfg, folder_desk, plans, playlists, version_back
+from . import __version__, config as cfg, env_paths, folder_desk, plans, playlists, version_back
 from .secret_box import SECRET_KEYS
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE, EXIT_NOT_RUNNING, EXIT_STEAM, EXIT_BUSY = 0, 1, 2, 3, 4, 5
@@ -645,7 +645,7 @@ def _playlist_id(wanted: str) -> str:
 
 def self_command() -> list[str]:
     if getattr(sys, "frozen", False):
-        return [os.environ.get("APPIMAGE") or sys.executable, "--cli"]
+        return [env_paths.appimage() or sys.executable, "--cli"]
     return [sys.executable, "-m", "steam_idle.cli"]
 
 
@@ -658,7 +658,7 @@ def command_text(*args: str) -> str:
         return " ".join([f'"{short}"' if os.path.isfile(short) else f'"{sys.executable}" --cli', *args])
     if shutil.which("steam-idle"):
         return " ".join(["steam-idle", *args])
-    return " ".join([f'"{os.environ.get("APPIMAGE") or sys.executable}" --cli', *args])
+    return " ".join([f'"{env_paths.appimage() or sys.executable}" --cli', *args])
 
 
 def _serve_background(argv: list[str]) -> int:

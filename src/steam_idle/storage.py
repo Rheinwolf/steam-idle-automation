@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
+from . import env_paths
 from .library import library_folders
 
 _PAIR = re.compile(r'"([^"]+)"\s+"((?:[^"\\]|\\.)*)"')
@@ -260,7 +261,7 @@ def _unique(target: Path) -> Path:
 
 
 def _freedesktop_trash(path: Path) -> tuple[bool, str]:
-    base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "Trash"
+    base = env_paths.xdg_dir("XDG_DATA_HOME", ".local", "share") / "Trash"
     files, info = base / "files", base / "info"
     files.mkdir(parents=True, exist_ok=True)
     info.mkdir(parents=True, exist_ok=True)

@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.8] – 2026-12-28
+
+### Sicurezza – Segnalazioni di sicurezza controllate e falle chiuse
+- **Cartelle (Linux):** un percorso relativo in `XDG_CONFIG_HOME` o `XDG_DATA_HOME` ora viene ignorato, come prevede lo standard. Prima le impostazioni e la chiave potevano finire nella cartella da cui era stato avviato il programma.
+- **Percorsi dall'esterno:** le cartelle delle variabili di sistema, la cartella di Steam e la libreria di Steam passano ora da un controllo comune che accetta solo percorsi completi. I tuoi dati restano dove sono.
+- **Browser di accesso (Linux, macOS):** prima dell'accesso viene chiuso solo un browser di accesso rimasto aperto da questo programma. Prima poteva essere colpito anche un altro programma con un percorso simile nel comando.
+- **AppImage:** la riga di comando si riavvia solo da un vero file `.AppImage`.
+- **Plugin per Steam Deck:** chiuse due falle segnalate in uno strumento di compilazione. Il plugin in sé non cambia.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

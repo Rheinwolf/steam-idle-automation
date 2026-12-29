@@ -39,7 +39,8 @@ function dataFolder() {
     return path.join(process.env.LOCALAPPDATA || path.join(home, "AppData", "Local"), SERVICE);
   }
   if (process.platform === "darwin") return path.join(home, "Library", "Application Support", SERVICE);
-  return path.join(process.env.XDG_CONFIG_HOME || path.join(home, ".config"), SERVICE);
+  const xdg = (process.env.XDG_CONFIG_HOME || "").trim(); // a relative value does not count (XDG standard)
+  return path.join(path.isAbsolute(xdg) ? xdg : path.join(home, ".config"), SERVICE);
 }
 
 /** {port, key} or null when the program has not opened the door (or closed it again). */

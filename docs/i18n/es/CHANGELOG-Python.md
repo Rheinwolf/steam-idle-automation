@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.8] – 2026-12-28
+
+### Seguridad – Avisos de seguridad revisados y fallos corregidos
+- **Carpetas (Linux):** ahora se ignora una ruta relativa en `XDG_CONFIG_HOME` o `XDG_DATA_HOME`, como indica el estándar. Antes, los ajustes y la clave podían acabar en la carpeta desde la que se iniciaba el programa.
+- **Rutas externas:** las carpetas de las variables del sistema, la carpeta de Steam y la biblioteca de Steam pasan ahora por una comprobación común que solo acepta rutas completas. Tus datos se quedan donde están.
+- **Navegador de inicio de sesión (Linux, macOS):** antes de iniciar sesión solo se cierra un navegador de inicio de sesión que este programa dejó abierto. Antes podía afectar también a otro programa con una ruta parecida en su comando.
+- **AppImage:** la línea de comandos solo se vuelve a iniciar desde un archivo `.AppImage` real.
+- **Plugin de Steam Deck:** se han corregido dos fallos notificados en una herramienta de compilación. El plugin en sí no cambia.
+
+- **Tests:** +10 (`tests/test_env_paths.py`)
+
 ## [3.1.2] – 2026-12-27
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -39,7 +39,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import reg_saves
+from . import env_paths, reg_saves
 from .reg_saves import RegistryKey
 
 DOC = "ludusavi_manifest"
@@ -567,8 +567,8 @@ def system_context(steam_roots: Iterable[Path] = (), extra_roots: Iterable[str] 
         v["<winProgramData>"] = env.get("PROGRAMDATA") or "C:\\ProgramData"
         v["<winDir>"] = env.get("WINDIR") or "C:\\Windows"
     else:
-        v["<xdgData>"] = env.get("XDG_DATA_HOME") or os.path.join(home, ".local", "share")
-        v["<xdgConfig>"] = env.get("XDG_CONFIG_HOME") or os.path.join(home, ".config")
+        v["<xdgData>"] = str(env_paths.xdg_dir("XDG_DATA_HOME", ".local", "share", env=env, home=home))
+        v["<xdgConfig>"] = str(env_paths.xdg_dir("XDG_CONFIG_HOME", ".config", env=env, home=home))
     ids = [str(account), str(account + 76561197960265728)] if account else []
     roots = [str(r) for r in steam_roots] + [str(r) for r in extra_roots]
     return Context(osname, home, v, roots, ids)

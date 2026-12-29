@@ -457,10 +457,11 @@ jobs:
           sudo apt-get install -y python3 python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
           python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
-          curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \
+          mkdir -p "$RUNNER_TEMP/tools"
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/tools/appimagetool" \
             "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$(uname -m).AppImage"
-          chmod +x "$RUNNER_TEMP/appimagetool"
-          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+          chmod +x "$RUNNER_TEMP/tools/appimagetool"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"   # packaging/build.py looks for it on PATH
 
       - name: Build + smoke-test the portable files
         run: .venv/bin/python packaging/build.py --portable --smoke-test
