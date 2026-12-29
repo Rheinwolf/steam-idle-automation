@@ -4,6 +4,19 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.4] – 2026-12-30
+
+### Corrigido – A Nuvem Steam é copiada de verdade, e o número de jogadores sabe o que é comum
+- **As cópias chegam mesmo sozinhas:** quem abria “Jogos salvos na Nuvem Steam” a cada poucos dias adiava sempre a cópia automática. E depois de um erro, uma parada ou o fim do programa, ela continua após algumas horas ou no próximo início, não dias depois.
+- **Uma página quebrada não para ninguém:** se a Steam não consegue mostrar os arquivos de um jogo, todos os outros são copiados mesmo assim. E se a Steam refizer a página, o programa não afirma mais que a cópia está completa.
+- **Duas contas, duas pastas:** se duas contas em um PC têm o mesmo jogo, cada uma recebe a própria pasta. Até agora uma podia empurrar os saves da outra para fora das versões antigas.
+- **Nomes estranhos, pastas profundas:** arquivos com acentos ou espaços no endereço chegam, e caminhos muito longos no Windows também.
+- **Sem espera infinita:** uma unidade de rede que nunca responde não mantém mais o PC ligado. E um jogo aberto enquanto a Steam ainda é consultada agora mostra seus arquivos em vez de uma lista vazia.
+- **“Número de jogadores” aprende mesmo olhando raramente:** com uma consulta a cada cinco dias ou menos, o valor comum nunca era conhecido. Jogos sem resposta não seguram mais os outros, e um jogo que acorda do zero fica no topo.
+- **Desligado é desligado:** se você desativa “Número de jogadores” durante uma consulta, ela termina na hora. Bibliotecas grandes não travam mais a janela ao salvar, e nada se perde ao sair.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

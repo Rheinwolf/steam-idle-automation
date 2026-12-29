@@ -549,6 +549,7 @@ steam-idle serve playtime
 | 3.5.1 | As opções de inicialização ficam inteiras, as senhas escondidas e nenhum DLC falta | ✅ |
 | 3.5.2 | Quantas pessoas estão jogando os seus jogos agora | ✅ |
 | 3.5.3 | Ver os jogos salvos na sua Nuvem Steam e copiá-los para o PC | ✅ |
+| 3.5.4 | A Nuvem Steam é copiada de verdade, e o número de jogadores sabe o que é comum | ✅ |
 
 ## Comunidade
 

@@ -4,6 +4,19 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.4] – 2026-12-30
+
+### Corregido – Steam Cloud se copia de verdad y el número de jugadores sabe qué es lo habitual
+- **Las copias llegan solas de verdad:** quien abría «Partidas en Steam Cloud» cada pocos días aplazaba siempre la copia automática. Y tras un error, una parada o el cierre del programa sigue a las pocas horas o en el siguiente inicio, no días después.
+- **Una página rota no detiene a nadie:** si Steam no puede mostrar los archivos de un juego, los demás se copian igual. Y si Steam rehace su página, el programa ya no afirma que la copia está completa.
+- **Dos cuentas, dos carpetas:** si dos cuentas de un PC tienen el mismo juego, cada una recibe su propia carpeta. Hasta ahora una podía expulsar las partidas de la otra de las versiones anteriores.
+- **Nombres raros, carpetas profundas:** llegan los archivos con acentos o espacios en su dirección, y también las rutas muy largas en Windows.
+- **Sin esperas infinitas:** una unidad de red que nunca responde ya no mantiene el PC encendido. Y un juego que abres mientras aún se consulta a Steam muestra ahora sus archivos en vez de una lista vacía.
+- **«Número de jugadores» aprende aunque mire pocas veces:** con una consulta cada cinco días o menos, nunca se conocía lo habitual. Los juegos sin respuesta ya no frenan a los demás, y un juego que despierta desde cero está arriba del todo.
+- **Apagado es apagado:** si desactivas «Número de jugadores» durante una consulta, termina al momento. Las bibliotecas grandes ya no paran la ventana al guardar, y al salir no se pierde nada.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

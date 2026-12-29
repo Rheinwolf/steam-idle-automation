@@ -43,6 +43,7 @@ class CloudDialog(ToolDialog):
         super().__init__(win, "cl_title", "cl_hint", 1100, 760)
         t, self.desk = self.t, win.live.engine.cloud
         self.game = 0               # the files of this one are shown, 0 = the games
+        self.asked: Any = None      # for which game and which list Steam was asked for the files
         self.sums, self.state = StrongBodyLabel("", self), BodyLabel("", self)
         for label in (self.state, self.sums):
             label.setWordWrap(True)
@@ -95,6 +96,7 @@ class CloudDialog(ToolDialog):
     def _news(self, _none: Any) -> None:
         if not self.closed:
             self.fill()
+            self._ask()
 
     @property
     def show_key(self) -> str:
@@ -134,10 +136,24 @@ class CloudDialog(ToolDialog):
     # -- one game ------------------------------------------------------------------------------------
     def open_game(self, row: Optional[cs.Row]) -> None:
         self.game = row.appid if row is not None else 0
+        self.asked = None
         self.search.clear()
         self.fill()
-        if row is not None and not row.gone and self.desk.files(row.appid) is None:
-            self._go(lambda: self.desk.show(row.appid))
+        self._ask()
+
+    def _ask(self) -> None:
+        """The files of the open game, as soon as Steam is free: right after opening the window it is still being asked for the games."""
+        game, want = self.game, (self.game, self.desk.view.at)
+        if not game or self.asked == want or self.desk.view.running or self.desk.files(game) is not None or game not in {r.appid for r in self.desk.rows(hidden_games.TOOLS) if not r.gone}:
+            return
+        self.asked = want
+
+        def show_it() -> bool:
+            done = self.desk.show(game)
+            if not done and self.desk.running:
+                self.asked = None           # something else was faster
+            return done
+        self._go(show_it)
 
     def menu(self, row: cs.Row) -> RoundMenu:
         t, menu = self.t, RoundMenu(parent=self)

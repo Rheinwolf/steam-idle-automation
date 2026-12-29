@@ -692,7 +692,7 @@ class Engine(BoomMixin, RankMixin):
         self.downloads.close()
         self.gone.stop()
         self.addons.stop()
-        self.players.stop()
+        self.players.close()
         self.launch.close()
         self.cloud.close()
         self.level.stop()

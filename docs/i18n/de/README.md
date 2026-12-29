@@ -553,6 +553,7 @@ steam-idle serve playtime
 | 3.5.1 | Startoptionen bleiben heil, Passwörter verborgen, und kein DLC fehlt mehr | ✅ |
 | 3.5.2 | Wie viele Menschen deine Spiele gerade spielen | ✅ |
 | 3.5.3 | Spielstände in der Steam-Cloud ansehen und auf den PC sichern | ✅ |
+| 3.5.4 | Die Steam-Cloud wird wirklich kopiert, und die Spielerzahlen wissen, was üblich ist | ✅ |
 
 ## Community
 

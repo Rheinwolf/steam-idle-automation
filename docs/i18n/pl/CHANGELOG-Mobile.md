@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.5.4] – 2026-12-30
+
+### Naprawiono – Steam Cloud i liczba graczy pewniejsze
+- **Na telefonie nie trzeba nic robić:** błędy były na komputerze. Z nową aplikacją na komputer „Zapisy gier w Steam Cloud” i „Liczba graczy” pokazują pełne listy także na telefonie (Android i iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

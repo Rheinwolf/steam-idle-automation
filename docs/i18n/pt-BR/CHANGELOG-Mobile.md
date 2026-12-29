@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.5.4] – 2026-12-30
+
+### Corrigido – Nuvem Steam e número de jogadores mais confiáveis
+- **No celular não há nada a fazer:** os erros estavam no PC. Com o novo aplicativo de desktop, “Jogos salvos na Nuvem Steam” e “Número de jogadores” mostram listas completas também no celular (Android e iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

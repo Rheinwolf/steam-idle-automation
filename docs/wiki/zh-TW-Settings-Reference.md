@@ -629,7 +629,7 @@
 | `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `cloud` = Steam 雲端中的檔案 (3.5.3) / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `players` = 有多少人在玩某款遊戲 (3.5.2) / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `cloud` = Steam 雲端中的檔案 (3.5.3) / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |

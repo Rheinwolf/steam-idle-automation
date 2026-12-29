@@ -5,7 +5,6 @@ one more, and every file its own download. The desk belongs to the engine withou
 """
 from __future__ import annotations
 
-import copy as copying
 import dataclasses
 import threading
 import time
@@ -29,6 +28,8 @@ REST = 900.0                # Steam said "too many questions"
 YOUNG = 600.0               # opening the page twice within ten minutes asks once
 CLOSE_SECONDS = 10.0        # quitting waits this long for the file that is on its way
 FILE_SECONDS = 0.2          # between two files; they do not come from the shop but from where Steam stores them
+WRITE_SECONDS = 15.0        # the book of a large cloud is some MB: not after every single game
+STUCK = 300.0               # so long without a sign of life: a drive in the network that is gone never answers
 NAMES = 5                   # so many games are named in one message
 OTHER, INSIDE, FULL, FAILED = "other", "inside", "full", "failed"
 ERRORS = {cs.LOGIN: "paid_err_login", cs.PAGE: "cl_err_page", cs.NET: "paid_err_net", cs.LIMIT: "trophy_err_limit", OTHER: "paid_err_other", INSIDE: "ssg_inside",
@@ -115,6 +116,7 @@ class CloudDesk:
         self._doing, self._done, self._total, self._at_game = "", 0, 0, 0
         self._next: Optional[float] = None
         self._again = self._hold = self._rest = 0.0     # no look by itself before: after an error, after "stop", after "too many questions"
+        self._alive = self._written = 0.0               # monotonic: the last sign of life of the thread, the last time the book went to the drive
         self._by_hand = False                           # the running one was asked for
         self._soon = self._missed = False               # a look is due, however young the last one is; … also after the one that is running
         self._error = self._detail = self._told = ""
@@ -138,8 +140,12 @@ class CloudDesk:
 
     @property
     def copying(self) -> bool:
-        """Files are on their way: the PC should not be switched off now."""
-        return self._thread is not None and self._doing == COPY
+        """Files are on their way: the PC should not be switched off now. A drive that never answers does not keep it on for ever."""
+        return self._thread is not None and self._doing == COPY and not self._stuck
+
+    @property
+    def _stuck(self) -> bool:
+        return time.monotonic() - self._alive > STUCK
 
     @property
     def resting(self) -> bool:
@@ -158,18 +164,24 @@ class CloudDesk:
                 self._turn += 1
             return self._books.setdefault(self._account, cs.Book()) if self._account else None
 
-    def _keep(self, account: str, book: cs.Book) -> None:
+    def _keep(self, account: str, book: cs.Book, write: bool = True) -> None:
         """A finished piece of work goes to the others and to the drive."""
+        mine = book.clone()
         with self._writing:
             with self._lock:
+                if account == self._account and self._thread is not threading.current_thread():
+                    return                          # given up long ago, and somebody else has written since
                 if self._path != cfg.DATA_DIR / cs.FILE:
                     self._book()                    # the folder has just moved: what is there is read first
-                self._books[account] = copying.deepcopy(book)
+                self._books[account] = mine
                 self._turn += 1
+                if not write:
+                    return
+                self._written = time.monotonic()
                 path, books = self._path, dict(self._books)     # a book in here is replaced, never changed
             try:
                 cs.save(path, books)
-            except OSError as exc:
+            except (OSError, ValueError) as exc:
                 dlog_warn("cloud", f"{cs.FILE}: {exc.__class__.__name__}")
 
     # -- every second --------------------------------------------------------------------------------
@@ -177,6 +189,8 @@ class CloudDesk:
         if self._next is None:
             self._next = now + FIRST_SECONDS
         if self.running:
+            if self._stop.is_set() and self._stuck:
+                self._thread, self._doing = None, ""    # it hangs and is no longer wanted: it must not block the next one
             self._show()                            # how far it is
             return
         if now < self._next or self._thread is not None or self._waits:
@@ -189,8 +203,15 @@ class CloudDesk:
             self.wake()
             return
         at = self._clock()
-        if at >= max(self._again, self._hold, self._rest) and (self._soon or not 0 <= at - self.view.at < o["cl_days"] * cs.DAY):   # also when the clock was set back
+        # A look at the list, by hand or because a page was opened, copies nothing, and neither does one that was broken off
+        since = self._through() if o["cl_copy"] else self.view.at
+        if at >= max(self._again, self._hold, self._rest) and (self._soon or not 0 <= at - since < o["cl_days"] * cs.DAY):      # also when the clock was set back
             self._begin(COPY if o["cl_copy"] else LOOK, False)
+
+    def _through(self) -> float:
+        with self._lock:
+            book = self._book()
+            return book.through if book is not None else 0.0
 
     def options_changed(self) -> None:
         """Also called when something else in the settings was changed."""
@@ -324,7 +345,7 @@ class CloudDesk:
     def _begin(self, what: str, manual: bool, games: frozenset[int] = frozenset()) -> None:
         s, o = dataclasses.replace(self._settings()), self.options
         self._done = self._total = self._at_game = 0
-        self._by_hand = manual
+        self._by_hand, self._alive = manual, time.monotonic()
         if what != LIST:
             self._missed = False
 
@@ -348,20 +369,22 @@ class CloudDesk:
             if stop.is_set():
                 return _Answer(stopped=True)
             self._take(login, there)
-            book = copying.deepcopy(self._book() or cs.Book())
+            book = (self._book() or cs.Book()).clone()
         session, now, waits, answer = self._session(s), self._clock(), False, _Answer()
 
         def rest() -> bool:
             """Before every question but the first. ``True`` = it is over."""
             nonlocal waits
+            self._sign(stop)
             over = stop.wait(o["cl_pause"]) if waits else stop.is_set()
             waits = True
+            self._sign(stop)
             breathe()
             return over
 
         try:
             if what == LIST:
-                self._list(session, next(iter(games)), now, rest)
+                self._list(session, next(iter(games)), now, rest, stop)
                 return _Answer(stopped=stop.is_set())
             rest()
             found = cs.fetch_games(session)
@@ -369,23 +392,36 @@ class CloudDesk:
                 return _Answer(stopped=True)
             if not found and len(book.games) > 1:
                 return _Answer(cs.PAGE)             # nobody empties a whole cloud over night: rather another page than nothing in it
-            book.games, book.at = {g.appid: g for g in found}, now
+            before, book.games, book.at = book.games, {g.appid: g for g in found}, now
             answer.at = now
-            if what == COPY:
-                self._copy(session, book, login, o, games, there, s, now, rest, stop, answer)
+            with self._lock:
+                if not stop.is_set():
+                    self._files = {a: f for a, f in self._files.items() if before.get(a) == book.games.get(a)}      # the others have changed since
             self._keep(login, book)
+            if what == COPY:
+                try:
+                    self._copy(session, book, login, o, games, there, s, now, rest, stop, answer)
+                finally:
+                    self._keep(login, book)
         except cs.CloudError as exc:
             answer.error = exc.code
             dlog_warn("cloud", f"{exc.code} {exc}")
         answer.stopped = stop.is_set()
         return answer
 
-    def _list(self, session: Any, appid: int, now: float, rest: Callable[[], bool]) -> Optional[list[cs.CloudFile]]:
+    def _sign(self, stop: threading.Event) -> None:
+        """A sign of life of the thread, unless it has been given up."""
+        if self._stop is stop:
+            self._alive = time.monotonic()
+
+    def _list(self, session: Any, appid: int, now: float, rest: Callable[[], bool], stop: threading.Event) -> Optional[list[cs.CloudFile]]:
         if rest():
             return None
         files = cs.fetch_files(session, appid, now, rest)
         if files is not None:
             with self._lock:
+                if stop.is_set():
+                    return None                     # perhaps another account since
                 self._files[appid] = tuple(files)
                 self._turn += 1
         return files
@@ -400,6 +436,14 @@ class CloudDesk:
         try:
             root.mkdir(parents=True, exist_ok=True)     # first the folder: with its drive pulled out every copy would look as if it were gone
             book.use(root)
+            with self._lock:                            # what other accounts of this PC have in there
+                taken = {f for a, b in self._books.items() if a != login and b.root == book.root for f in b.folders.values()}
+            failed, left = 0, False
+
+            def stopped() -> bool:
+                self._sign(stop)
+                return stop.is_set()
+
             hidden = frozenset() if o["cl_hidden"] else hidden_games.ids(s)
             todo = [g for g in book.games.values() if g.appid in games] if games else [
                 g for g in book.games.values() if g.appid not in hidden and cs.wanted(o, g.appid, there) and book.due(g, o, now)]
@@ -407,14 +451,28 @@ class CloudDesk:
             # the small ones first: with a slow line most games are safe early
             for game in sorted(todo, key=lambda g: (g.size, g.name.casefold())):
                 self._at_game = game.appid
-                files = self._list(session, game.appid, now, rest)
+                try:
+                    files = self._list(session, game.appid, now, rest, stop)
+                except cs.CloudError as exc:            # one page Steam cannot show must not keep all the games behind it from being copied
+                    failed += 1
+                    if exc.code not in (cs.PAGE, cs.NET) or failed >= cs.GIVE_UP or len(todo) == 1:
+                        raise
+                    got.problems.append(f"{game.name}: {exc}")
+                    got.bad.add(game.appid)
+                    self._done += 1
+                    continue
+                failed = 0
                 if files is None:
+                    left = True
                     break
-                cs.copy_game(book, game, files, o, got, now=now, rest=lambda: stop.wait(FILE_SECONDS), stopped=stop.is_set, opener=self._opener)
-                self._keep(login, book)
+                cs.copy_game(book, game, files, o, got, now=now, rest=lambda: stop.wait(FILE_SECONDS), stopped=stopped, opener=self._opener, account=login, taken=taken)
+                self._keep(login, book, time.monotonic() - self._written >= WRITE_SECONDS)
                 self._done += 1
                 if got.full or stop.is_set():
+                    left = True
                     break
+            if not games and not left and not got.problems:
+                book.through = now
             answer.error = FULL if got.full else ""
         except OSError as exc:                          # the target itself cannot be reached
             answer.error, answer.detail = FAILED, exc.strerror or exc.__class__.__name__
@@ -429,7 +487,7 @@ class CloudDesk:
             if a.error == cs.LIMIT:
                 self._rest = self._clock() + REST
         elif what != LIST and not a.stopped:
-            self._soon = self._missed
+            self._soon = self._missed or self._soon and what == LOOK and self.options["cl_copy"]      # a look has copied nothing
             if a.last is not None and a.last.problems:
                 self._soon, self._again = True, self._clock() + RETRY
         before, self._error, self._detail = self._error, a.error, a.detail
@@ -525,7 +583,7 @@ class CloudDesk:
             return {"ok": False, "error": "unknown action"}
         appid = body.get("appid")
         only = [appid] if isinstance(appid, int) and not isinstance(appid, bool) and appid > 0 else []
-        if only and only[0] not in {r.appid for r in self.rows(hidden_games.PHONE)}:
+        if only and only[0] not in {r.appid for r in self.rows(hidden_games.PHONE) if not r.gone}:
             return {"ok": False, "error": t("trophy_empty")}
         if self.start() if action == "cloud_look" else self.copy(only):
             return {"ok": True, "message": t("trophy_reading" if action == "cloud_look" else "cl_running")}

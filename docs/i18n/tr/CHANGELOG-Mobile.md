@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.5.4] – 2026-12-30
+
+### Düzeltildi – Steam Cloud ve oyuncu sayıları daha güvenilir
+- **Telefonda yapılacak bir şey yok:** hatalar bilgisayardaydı. Yeni masaüstü uygulamasıyla “Steam Cloud'daki kayıtlar” ve “Oyuncu sayıları” telefonda da eksiksiz listeler gösterir (Android ve iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

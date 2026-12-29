@@ -549,6 +549,7 @@ steam-idle serve playtime
 | 3.5.1 | Los parámetros de lanzamiento quedan intactos, las contraseñas ocultas y no falta ningún DLC | ✅ |
 | 3.5.2 | Cuántas personas juegan ahora mismo a tus juegos | ✅ |
 | 3.5.3 | Ver las partidas de tu Steam Cloud y copiarlas a tu PC | ✅ |
+| 3.5.4 | Steam Cloud se copia de verdad y el número de jugadores sabe qué es lo habitual | ✅ |
 
 ## Comunidad
 

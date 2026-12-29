@@ -136,6 +136,11 @@ def usual(days: Iterable[tuple[int, int]], today: int, window: int) -> Optional[
     return round(statistics.median(past)) if len(past) >= ENOUGH else None
 
 
+def window(o: Mapping[str, Any]) -> int:
+    """How many days count for what is usual. Whoever looks once a week has three numbers only after three weeks (v3.5.4)."""
+    return max(o["players_days"], -(-o["players_hours"] // 24) * (ENOUGH + 1))
+
+
 def mood(n: int, base: Optional[int], o: Mapping[str, Any]) -> str:
     """Far from what is usual, both in percent and in heads: from one player to four is no rush."""
     if base is None or n < 0 or abs(n - base) < o["players_least"]:
@@ -152,15 +157,16 @@ class Book:
     facts: dict[int, Fact] = field(default_factory=dict)
     news: list[News] = field(default_factory=list)
 
-    def due(self, games: Mapping[int, Any], o: Mapping[str, Any], now: float, age: Optional[float] = None) -> list[int]:
+    def due(self, games: Mapping[int, Any], o: Mapping[str, Any], now: float, age: Optional[float] = None, mute: Collection[int] = ()) -> list[int]:
         """Games to ask about: new ones, old answers and those that wait for the second look. The oldest first, so a stopped look goes on
-        there; among the new ones those that are really played. ``age``: ask again after so many seconds, whatever the option says."""
+        there; among the new ones those that are really played. ``age``: ask again after so many seconds, whatever the option says.
+        ``mute``: Steam had no answer about them last time, so they wait at the end of the line and hold up nobody (v3.5.4)."""
         out = []
         for appid, g in games.items():
             f = self.facts.get(appid)
             wait = o["players_hours"] * 3600 if age is None else age
             if f is None or not 0 <= now - f.at < wait or f.mood and not f.told and not 0 <= now - f.mood_at < o["players_sure"] * 3600:
-                out.append((f.at if f is not None else 0.0, -getattr(g, "recent_minutes", 0), -getattr(g, "playtime_minutes", 0), appid))
+                out.append((appid in mute, f.at if f is not None else 0.0, -getattr(g, "recent_minutes", 0), -getattr(g, "playtime_minutes", 0), appid))
         return [row[-1] for row in sorted(out)]
 
     def learn(self, appid: int, n: Optional[int], now: float, o: Mapping[str, Any], mine: bool = False) -> Optional[News]:
@@ -169,9 +175,9 @@ class Book:
         if n is None:
             self.facts[appid] = replace(f, n=-1, at=now, mine=mine, mood="", mood_at=0.0, base=0, told=False)
             return None
-        days = {day: best for day, best in f.days if today - o["players_keep"] < day <= today}
-        now_mood = mood(n, usual(days.items(), today, o["players_days"]), o)
-        base = usual(days.items(), today, o["players_days"]) or 0
+        days = {day: best for day, best in f.days if today - max(o["players_keep"], window(o) + 1) < day <= today}
+        normal = usual(days.items(), today, window(o))
+        now_mood, base = mood(n, normal, o), normal or 0
         days[today] = max(n, days.get(today, 0))
         # the clock may have been set back: a mood from the future starts anew
         same = bool(now_mood) and now_mood == f.mood and f.mood_at <= now
@@ -216,7 +222,7 @@ class Row:
 
     @property
     def change(self) -> Optional[int]:
-        """Percent above or below the usual number."""
+        """Percent above or below the usual number. ``None`` also when usually nobody plays it: there is no percentage of nothing."""
         return round((self.n - self.usual) * 100 / self.usual) if self.usual and self.n >= 0 else None
 
 
@@ -239,12 +245,13 @@ def shelf(book: Book, o: Mapping[str, Any], names: Mapping[int, str], minutes: M
         if f is None or appid in left:
             continue
         waiting += bool(f.mood) and not f.told
-        out.append(Row(appid, name or f"App {appid}", state(f, o), f.n, usual(f.days, today, o["players_days"]), f.peak, f.peak_at, f.at,
+        out.append(Row(appid, name or f"App {appid}", state(f, o), f.n, usual(f.days, today, window(o)), f.peak, f.peak_at, f.at,
                        f.mood if f.told else "", minutes.get(appid, 0)))
     title: Callable[[Row], Any] = lambda r: r.name.casefold()  # noqa: E731
     order: Callable[[Row], Any] = {
         MOST: lambda r: (-r.n, title(r)), LEAST: lambda r: (r.n < 0, r.n, title(r)), NAME: title, HOURS: lambda r: (-r.minutes, title(r)),
-        CHANGE: lambda r: (r.change is None, -abs(r.change or 0), title(r))}[o["players_order"]]
+        # from nobody to somebody is the biggest change there is
+        CHANGE: lambda r: (0, -r.n, title(r)) if r.usual == 0 and r.n > 0 else (2, 0, title(r)) if r.change is None else (1, -abs(r.change), title(r))}[o["players_order"]]
     return Shelf(tuple(sorted(out, key=order)), tuple(n for n in book.news if n.appid in names and n.appid not in left), sum(max(0, r.n) for r in out), waiting)
 
 

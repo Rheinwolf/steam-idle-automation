@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.5.4] – 2026-12-30
+
+### Fixed – Steam Cloud and player numbers more reliable
+- **Nothing to do on the phone:** the errors were on the PC. With the new desktop app, “Savegames in the Steam Cloud” and “Player numbers” show complete lists on the phone, too (Android and iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

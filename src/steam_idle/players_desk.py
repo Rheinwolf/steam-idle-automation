@@ -58,6 +58,7 @@ class PlayersDesk:
         self.desktop, self.phone, self.out, self.blocked = desktop, phone, out, blocked
         self._fetch, self._clock = fetch, clock
         self._lock = threading.RLock()
+        self._file = threading.Lock()       # one writer at a time, and nobody else waits for the disk
         self._path: Any = None
         self._kept = pn.Book()
         self._turn = 0
@@ -70,6 +71,8 @@ class PlayersDesk:
         self._asked = 0.0           # when the last look ended
         self._error = ""
         self._done_games = self._total = 0
+        self._manual = False        # the look that is running was started by hand or by opening a page
+        self._mute: set[int] = set()        # Steam had no answer about these last time
         self._here: frozenset[int] = frozenset()       # what this PC runs, for the thread of the look
         self.view = View()
         self._seen = self.options   # the options as they were last
@@ -93,18 +96,24 @@ class PlayersDesk:
             return self._kept
 
     def _save(self) -> None:
-        with self._lock:
-            if self._path != cfg.DATA_DIR / pn.FILE:
-                return                              # the folder has just moved: what is there is read first
+        with self._file:
+            with self._lock:
+                path = self._path
+                if path is None or path != cfg.DATA_DIR / pn.FILE:
+                    return                          # the folder has just moved: what is there is read first
+                book = pn.Book(self._kept.at, dict(self._kept.facts), list(self._kept.news))
             try:
-                pn.save(self._path, self._kept)
-            except OSError as exc:
+                pn.save(path, book)                 # a big library takes most of a second: the window must not wait for it (v3.5.4)
+            except (OSError, ValueError) as exc:
                 dlog_warn("players", f"{pn.FILE}: {exc.__class__.__name__}")
 
     # -- every second --------------------------------------------------------------------------------
     def tick(self, now: float) -> None:
         if self._next is None:
             self._next = now + FIRST_SECONDS
+        if self._error == NO_GAMES and self._games():
+            self._error, self._again = "", 0.0      # the library is there now, so that is no trouble any more
+            self._show()
         if self.running:
             self._here = frozenset(self._ours())
             self._show()                            # how far it is
@@ -121,7 +130,7 @@ class PlayersDesk:
 
     def _due(self, o: Mapping[str, Any], at: float, age: Optional[float] = None) -> list[int]:
         with self._lock:
-            return self._book().due({a: g for a, g in self._library(o).items() if a not in o["players_skip"]}, o, at, age)
+            return self._book().due({a: g for a, g in self._library(o).items() if a not in o["players_skip"]}, o, at, age, self._mute)
 
     @property
     def _wait(self) -> float:
@@ -135,6 +144,8 @@ class PlayersDesk:
             self._again = 0.0               # not the rest, that is Steam's wish, and not what was stopped by hand
             if self._next is not None:      # the first look after the start keeps its distance
                 self._next = 0.0
+            if self.running and before["players_on"] and not self._seen["players_on"] and not self._manual:
+                self._stop.set()            # switched off: what goes on by itself ends now, not after the last game
             self._turn += 1                 # the list may show others now, or in another order
         self._show()
 
@@ -155,6 +166,13 @@ class PlayersDesk:
             self._hold = self._clock() + RETRY
         self._stop.set()
 
+    def close(self) -> None:
+        """The program ends, and the thread of the look with it: what was read since the last time goes to the file now."""
+        busy = self.running
+        self.stop()
+        if busy:
+            self._save()
+
     def _old(self) -> bool:
         """Opening the page is worth a look."""
         at = self._clock()
@@ -170,6 +188,7 @@ class PlayersDesk:
         self._book()
         if not self.running and not self.blocked() and self._old():
             self._begin(False)
+            self._manual = True             # somebody wants to see it, also while the automatic look is off
         self._show()
 
     @property
@@ -192,6 +211,7 @@ class PlayersDesk:
 
     def _begin(self, manual: bool) -> None:
         o, at = self.options, self._clock()
+        self._manual = manual
         if not self._games():
             self._failed(NO_GAMES, manual)
             self._show()
@@ -212,7 +232,7 @@ class PlayersDesk:
             with self._lock:                        # also when it was stopped: what was read is not asked again
                 self._book().tidy(every, self._clock())
                 self._turn += 1
-                self._save()
+            self._save()
 
             def finish() -> None:
                 if self._thread is not thread:
@@ -238,18 +258,22 @@ class PlayersDesk:
                 n = self._fetch(appid)
             except pn.PlayersError as exc:
                 strikes, code = strikes + 1, exc.code
+                if code != pn.LIMIT:
+                    with self._lock:
+                        self._mute.add(appid)       # three of them at the front would end every look before it began
                 if code == pn.LIMIT or strikes >= STRIKES:
                     return code
-                continue                            # this one has the oldest answer next time, too
+                continue
             strikes, got = 0, True
             if stop.is_set():
                 return ""
             with self._lock:
                 news = self._book().learn(appid, n, self._clock(), o, appid in self._here)
+                self._mute.discard(appid)
                 self._done_games = number + 1
                 self._turn += 1
-                if (number + 1) % SAVE_EVERY == 0:
-                    self._save()
+            if (number + 1) % SAVE_EVERY == 0:
+                self._save()
             if news is not None:
                 fresh.append(news)
         return "" if got else code
@@ -328,6 +352,8 @@ class PlayersDesk:
         """What a phone may ask for: ``players_look`` and ``players_stop``."""
         t = self._tr()
         if action == "players_look":
+            if not self._games():
+                return {"ok": False, "error": t("trophy_err_games")}
             if self.running or self.start():
                 return {"ok": True, "message": t("trophy_reading")}
             return {"ok": False, "error": t("trophy_err_limit" if self.resting else "acc_busy")}

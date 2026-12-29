@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.5.4] – 2026-12-30
+
+### Corrigé – Steam Cloud et nombre de joueurs plus fiables
+- **Rien à faire sur le téléphone :** les erreurs étaient sur le PC. Avec la nouvelle application de bureau, « Sauvegardes dans le Steam Cloud » et « Nombre de joueurs » affichent aussi des listes complètes sur le téléphone (Android et iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -3,6 +3,7 @@ import io
 import json
 import re
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
@@ -72,6 +73,24 @@ class RulesTest(unittest.TestCase):
         self.assertIsNone(pn.usual([(1, 10), (2, 20)], 3, 14))
         self.assertEqual(pn.usual([(1, 10), (2, 20), (3, 900), (4, 5)], 4, 14), 20)
         self.assertIsNone(pn.usual([(1, 10), (2, 20), (3, 900)], 17, 14))       # too long ago
+
+    def test_whoever_looks_rarely_learns_it_too(self):
+        """v3.5.4: with a look every week or two there were never three numbers in the last 14 days."""
+        for hours in (24, 72, 168, 336):
+            o, book, now = options(players_hours=hours, players_keep=7), pn.Book(), NOW
+            for _ in range(5):
+                book.learn(10, 100, now, o)
+                now += hours * HOUR + 600
+            self.assertEqual(pn.shelf(book, o, {10: "Alpha"}, {}, now).rows[0].usual, 100, hours)
+
+    def test_from_nobody_to_somebody_is_the_biggest_change(self):
+        """v3.5.4: such a game was at the very end of that order."""
+        book = book_of(0)
+        for appid in (20, 30, 40):
+            book.facts.update(book_of(100 if appid < 40 else 0, appid=appid).facts)
+        for appid, n in ((10, 500), (20, 300), (30, 100), (40, 0)):
+            book.learn(appid, n, NOW, options())
+        self.assertEqual([r.appid for r in pn.shelf(book, options(players_order="change"), {a: f"G{a}" for a in (40, 30, 20, 10)}, {}, NOW).rows], [10, 20, 30, 40])
 
     def test_moods(self):
         o = options()
@@ -451,9 +470,92 @@ class DeskTest(unittest.TestCase):
         finish()
         self.assertEqual(len(self.asked), 8)
 
+    def test_games_without_an_answer_hold_up_nobody(self):
+        """v3.5.4: three of them at the front ended every look before it began."""
+        self.games = [Game(i, f"G{i}", 9000 - i) for i in range(1, 9)]
+        self.steam = {i: pn.CHANGED if i < 4 else i for i in range(1, 9)}
+        self.look()
+        self.assertEqual((self.asked, self.desk.view.error), ([1, 2, 3], pn.CHANGED))
+        self.asked.clear()
+        self.now += HOUR
+        self.look()
+        self.assertEqual((self.asked, self.desk.view.error, len(self.rows())), ([4, 5, 6, 7, 8, 1, 2, 3], pn.CHANGED, 5))
+        self.steam[1] = 7                                   # answered again: it is like all the others
+        self.now += DAY
+        self.look()
+        self.assertEqual(self.desk._mute, {2, 3})
+
+    def test_switched_off_while_it_looks(self):
+        """v3.5.4: a look by itself ends, one that somebody wanted goes on."""
+        real = self.desk._fetch
+
+        def off(appid):
+            if len(self.asked) == 1:
+                self.s.players_on = False
+                self.desk.options_changed()
+            return real(appid)
+        for start, want in ((lambda: self.desk._begin(False), 1), (self.desk.wake, 4), (self.desk.start, 4)):
+            self.s.players_on, self.desk._fetch = True, real
+            self.desk.options_changed()
+            self.asked.clear()
+            self.desk._fetch = off
+            start()
+            self.run_jobs()
+            self.assertEqual(len(self.asked) - (want == 1), want, start)
+            self.now += 2 * DAY
+
+    def test_the_library_comes_later(self):
+        """v3.5.4: the note that it is missing went only with the next look, an hour later."""
+        games, self.games = self.games, None
+        self.assertFalse(self.desk.action("players_look")["ok"])
+        self.look()
+        self.desk.tick(0.0)
+        self.assertEqual(self.desk.view.error, pd.NO_GAMES)
+        self.games = games
+        self.desk.tick(300.0)
+        self.run_jobs()
+        self.assertEqual((self.desk.view.error, len(self.asked)), ("", 4))
+
+    def test_the_program_ends_while_it_looks(self):
+        """v3.5.4: up to a hundred answers were lost."""
+        real, kept = self.desk._fetch, []
+
+        def closing(appid):
+            if len(self.asked) == 2:
+                self.desk.close()
+                kept.extend(sorted(pn.load(cfg.DATA_DIR / pn.FILE).facts))
+            return real(appid)
+        self.desk._fetch = closing
+        self.look()
+        self.assertEqual(kept, [10, 20])
+
+    def test_nobody_waits_for_the_disk(self):
+        """v3.5.4: with thousands of games the window stood still while the file was written."""
+        free = []
+
+        def slow(_path, _book):
+            t = threading.Thread(target=lambda: free.append(self.desk._lock.acquire(timeout=2) and (self.desk._lock.release() or True)))
+            t.start()
+            end = time.monotonic() + 5
+            while not free and time.monotonic() < end:
+                time.sleep(0.002)
+        with mock.patch.object(pn, "save", slow):
+            self.look()
+        self.assertEqual(free, [True])
+
     def test_everybody_knows_about_it(self):
         self.assertIn("players", outlets.KINDS)
         self.assertTrue({"players", "action:players_look", "action:players_stop"} <= set(remote_server.CAPABILITIES))
+
+
+class OldSettingsTest(unittest.TestCase):
+    def test_the_steam_check_gets_the_new_question_once(self):
+        for data, wanted in (({"sc_probes": ["price"], "addon_on": True}, ["price", "players"]), ({"sc_probes": ["page"], "addon_on": True}, ["page"]),
+                             ({"sc_probes": ["price"], "addon_on": True, "players_on": True}, ["price"])):
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "config.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                self.assertEqual(cfg.load_settings(path).sc_probes, wanted)
 
 
 GAP = pd.GAP + 1
