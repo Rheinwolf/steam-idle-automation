@@ -136,6 +136,8 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
             }
         }
         if (m.has("news")) item { Rows { row(t("nw_game"), icon = R.drawable.ic_library_books) { open(Page.News(page.appid, page.name)) } } }
+        if (m.friendAchOn && (!list.isNullOrEmpty() || (info?.optJSONObject("achievements")?.optInt("ach_total") ?: 0) > 0))
+            item { Rows { row(t("fa_title"), icon = R.drawable.ic_trophy) { open(Page.GameAch(page.appid, page.name)) } } }
         val p = info?.obj("price"); val cur = p?.text("currency").orEmpty().ifEmpty { "EUR" }
         if (p != null && (p.num("regular") ?: p.num("chosen")) != null) item {
             Block(t("d_price"), Modifier.padding(horizontal = 16.dp), p.num("per_hour")?.let { "${money(it, cur)} / h" }.orEmpty()) {

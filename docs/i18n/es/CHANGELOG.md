@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Nuevo – Compara tus logros con los de tus amigos de Steam
+- Tus logros junto a los de tus amigos de Steam: todos juntos, amigo por amigo y juego por juego, hasta cada logro. La aplicación solo ve lo que Steam muestra a todos. Lo que lee se queda en este PC; aparte de él, solo tus móviles vinculados pueden mostrarlo.
+- **Tres vistas:** «Amigos» ordena a todos por logros desbloqueados, por juegos al 100 % o por progreso medio. «Un amigo» te pone junto a una persona, juego por juego, y puede mostrar solo los juegos en los que uno tiene más. «Juego por juego» muestra tu puesto en cada juego y quién tiene más.
+- **Hasta cada logro:** haz doble clic en un juego para ver cada logro, qué hay que hacer, lo raro que es en el mundo y desde cuándo lo tiene cada uno. Lo que solo tiene tu amigo va primero. El texto de los logros ocultos sigue oculto hasta que quieras verlo.
+- **Suave con Steam:** una consulta cubre hasta 100 juegos, y después solo se vuelve a preguntar por juegos con nuevo tiempo de juego, como mucho cada tres días salvo que lo quieras antes. La pausa, el número de amigos y la antigüedad se pueden ajustar.
+- **Dónde está:** el botón «Comparar logros» en la página *Estadísticas*. Los amigos y juegos que dejaste fuera de la comparación de horas también faltan aquí.
+- **También en Android y iPhone:** «Comparar logros» en la página de estadísticas de la aplicación y en la página de cada juego: la clasificación, un amigo y cada logro de un juego con su fecha. En el PC decides qué móviles pueden verlo (`remote_friend_achievements`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Va cifrado por el camino y el móvil no guarda nada.
+
 ## [3.2.5] – 2026-12-29
 
 ### Nuevo – Vender todo el inventario a tu ritmo

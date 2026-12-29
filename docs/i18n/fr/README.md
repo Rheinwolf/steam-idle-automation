@@ -521,6 +521,7 @@ steam-idle serve playtime
 | 3.2.3 | Extension de navigateur : prix et prix le plus bas dans le magasin | ✅ |
 | 3.2.4 | Actualités et notes de patch de vos propres jeux | ✅ |
 | 3.2.5 | Vendre tout l'inventaire à votre rythme | ✅ |
+| 3.2.6 | Comparer vos succès avec ceux de vos amis Steam | ✅ |
 
 ## Communauté
 

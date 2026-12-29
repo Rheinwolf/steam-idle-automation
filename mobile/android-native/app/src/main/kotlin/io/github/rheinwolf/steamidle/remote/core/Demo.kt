@@ -99,6 +99,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "news" -> if (post) marked(b) else if (q("id").isNotEmpty()) wholePost(q("id")) else posts(n("appid"), q("view"), q("q"), q("unread") == "1", q("stars") == "1", n("offset"), n("limit", 40))
             "achievements" -> achievements(n("appid"))
             "friends" -> friends(query)
+            "friend_ach" -> friendAch(query)
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
             "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
@@ -111,9 +112,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -146,7 +147,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -214,6 +215,76 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         Pal("owl", "Night Owl", "ok", -1, 120, 75, 900, 40, 15, -1, 310, 0, 55, -1, 5), Pal("bob", "Bob from Accounting", "no_hours"), Pal("ghost", "Sir Hides-a-Lot", "private"),
     )
     private var friendsAt = 0L // "Read again" was tapped; the invented reading takes four seconds
+
+    // their achievements (v3.2.6), made up from the same hours: who played longer has more
+    private var friendAchAt = 0L
+    private val own = Pal("me", "", "ok")
+    private fun Pal.has(i: Int, a: Int): Boolean = if (this === own) a < rows[i].ach else minutes[i] > 0 && rows[i].total > 0 && (a * 37 + i * 11 + id.length * 29) % 100 < minOf(100, 8 + minutes[i] / 40)
+    private fun Pal.count(i: Int) = (0 until maxOf(0, rows[i].total)).count { has(i, it) }
+
+    private fun friendAch(ask: Map<String, String>): JSONObject {
+        fun q(name: String) = ask[name].orEmpty()
+        val by = q("by").takeIf { it == "perfect" || it == "average" } ?: "unlocked"; val both = q("played") == "1"; val at = now - 1500
+        val view = q("view").takeIf { it in setOf(FriendAsk.GAMES, FriendAsk.TOGETHER, AchAsk.GAME) } ?: FriendAsk.FRIENDS
+        val out = j("ok" to true, "view" to view, "by" to by, "played" to both, "now" to now)
+        val good = pals.filter { it.state == "ok" }; val played = rows.indices.filter { rows[it].total > 0 }
+        val items: List<JSONObject> = when (view) {
+            FriendAsk.FRIENDS -> {
+                fun person(p: Pal): JSONObject {
+                    val begun = played.filter { p.count(it) > 0 }
+                    return j(
+                        "id" to p.id, "name" to p.name, "me" to (p === own), "state" to "ok", "unlocked" to begun.sumOf { p.count(it) }, "perfect" to begun.count { p.count(it) == rows[it].total },
+                        "average" to if (begun.isEmpty()) 0.0 else begun.map { 100.0 * p.count(it) / rows[it].total }.average(), "started" to begun.size, "shared" to if (p === own) 0 else p.minutes.count { it >= 0 },
+                    )
+                }
+                val me = person(own); val all = (good.map(::person) + me).sortedByDescending { it.optDouble(by) }
+                all.forEachIndexed { i, p -> p.put("place", i + 1).put("ahead", p.optDouble(by) - me.optDouble(by)) }
+                val i = all.indexOf(me)
+                all.getOrNull(i - 1)?.let { out.put("above", it) }; all.getOrNull(i + 1)?.let { out.put("below", it) }
+                out.put("me", me).put("counted", all.size)
+                all + pals.filter { it.state != "ok" }.map { j("id" to it.id, "name" to it.name, "me" to false, "state" to "private", "place" to 0) }
+            }
+            FriendAsk.GAMES -> played.mapNotNull { i ->
+                val who = good.filter { it.minutes[i] >= 0 }; val best = who.maxByOrNull { it.count(i) } ?: return@mapNotNull null
+                val mine = own.count(i); val top = best.count(i)
+                if (both && (mine == 0 || top == 0)) null else j(
+                    "appid" to rows[i].appid, "name" to rows[i].name, "total_ach" to rows[i].total, "mine" to mine, "place" to if (mine > 0) 1 + who.count { it.count(i) > mine } else 0, "owners" to who.size + 1,
+                    "best" to if (top > 0) best.name else "", "best_count" to top, "best_id" to if (top > 0) best.id else "",
+                )
+            }.sortedByDescending { maxOf(it.optInt("mine"), it.optInt("best_count")) }
+            FriendAsk.TOGETHER -> {
+                val pal = pals.firstOrNull { it.id == q("with") }
+                pal?.let { out.put("friend", j("id" to it.id, "name" to it.name, "state" to if (it.state == "ok") "ok" else "private", "at" to at)) }
+                val games = if (pal?.state != "ok") emptyList() else played.filter { pal.minutes[it] >= 0 && !(both && (own.count(it) == 0 || pal.count(it) == 0)) }
+                    .map { j("appid" to rows[it].appid, "name" to rows[it].name, "total_ach" to rows[it].total, "mine" to own.count(it), "theirs" to pal.count(it)) }.sortedByDescending { maxOf(it.optInt("mine"), it.optInt("theirs")) }
+                fun more(g: JSONObject) = g.optInt("mine") - g.optInt("theirs")
+                out.put("common", games.size).put("more", games.count { more(it) > 0 }).put("less", games.count { more(it) < 0 })
+                games.filter { when (q("show")) { "ahead" -> more(it) > 0; "behind" -> more(it) < 0; else -> true } }
+            }
+            else -> {
+                val i = played.firstOrNull { "${rows[it].appid}" == q("appid") }; val owners = if (i == null) emptyList() else good.filter { it.minutes[i] >= 0 }.sortedByDescending { it.count(i) }
+                val pal = owners.firstOrNull { it.id == q("with") } ?: owners.firstOrNull()
+                val all = if (i == null || pal == null) emptyList() else (0 until rows[i].total).toList()
+                fun group(a: Int) = if (own.has(i!!, a)) { if (pal!!.has(i, a)) "both" else "mine" } else if (pal!!.has(i!!, a)) "theirs" else "nobody"
+                val groups = all.map(::group); fun n(vararg g: String) = groups.count { it in g }
+                pal?.let { out.put("friend", j("id" to it.id, "name" to it.name, "state" to "ok", "at" to 0)) }
+                out.put("appid", q("appid").toIntOrNull() ?: 0).put("name", i?.let { rows[it].name }.orEmpty()).put("loading", false).put("error", "")
+                out.put("friends", JSONArray(owners.map { j("id" to it.id, "name" to it.name, "unlocked" to it.count(i!!)) }))
+                out.put("all", all.size).put("mine", n("mine", "both")).put("theirs", n("theirs", "both")).put("both", n("both")).put("mine_closed", false).put("theirs_closed", false)
+                all.filter { q("has").let { h -> h.isEmpty() || h == "all" || h == groups[it] } }.map { a ->
+                    val secret = a % 9 == 8 && !own.has(i!!, a)
+                    j(
+                        "name" to "${rows[i!!].name} #${a + 1}", "text" to if (secret) "" else "Demo", "secret" to secret, "percent" to maxOf(1.5, 90 - a * 88.0 / rows[i].total),
+                        "mine" to if (own.has(i, a)) now - (a + 1) * 86_400L else -1, "theirs" to if (!pal!!.has(i, a)) -1 else if (a % 7 == 6) 0 else now - (a + 3) * 172_800L,
+                    )
+                }
+            }
+        }.filter { it.text("name").contains(q("q"), true) }
+        val done = if (friendAchAt == 0L) pals.size else ((clock() - friendAchAt) / 800).toInt(); val running = done < pals.size
+        out.put("reading", j("running" to running, "done" to minOf(done, pals.size), "total" to pals.size, "error" to "", "at" to at, "open" to good.size, "closed" to pals.size - good.size))
+        val offset = maxOf(0, q("offset").toIntOrNull() ?: 0)
+        return out.put("total", items.size).put("offset", offset).put("items", JSONArray(items.drop(offset).take(q("limit").toIntOrNull() ?: 50)))
+    }
 
     private fun friends(ask: Map<String, String>): JSONObject {
         fun q(name: String) = ask[name].orEmpty()
@@ -360,6 +431,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "perfect_mute" -> body.optInt("appid").let { if (body.optBoolean("value", true)) lostMuted += it else lostMuted -= it }
             "friends_load" -> friendsAt = clock()
             "friends_stop" -> friendsAt = 0
+            "friend_ach_load" -> friendAchAt = clock()
+            "friend_ach_stop" -> friendAchAt = 0
             "cards_start" -> if (cardsAt == 0L) cardsAt = clock()
             "cards_stop" -> { cardsDone = cardsNow(); cardsAt = 0 }
             "boom_arm" -> {

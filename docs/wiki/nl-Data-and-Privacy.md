@@ -28,6 +28,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `market_history.db` (2.4.4) | Prijsverlopen van de markt: Wat elk voorwerp op de Steam-markt vroeger kostte, in een eigen bestand (market_history.db). Vernieuwen laadt verder wat nog ontbreekt. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Je vriendenlijst en de uren van je vrienden in hun spellen, zoals Steam ze aan iedereen toont. Namen en uren van je vrienden gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. De telefoon bewaart er niets van. (3.2.1) |
+| `friend_achievements` / `steam_cache.db` (3.2.6) | Hoeveel achievements je vrienden in hun spellen hebben, zoals Steam ze aan iedereen toont. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
 | `game_news` / `steam_cache.db` (3.2.4) | titels en eerste woorden van de nieuwste berichten over je games. Als hij leeg is, vult hij zichzelf weer; leesmarkeringen en sterren blijven. |
 | `market_watch.json` (2.6.1) | Volglijst / Prijsalarm |
 | `own_games.json` (1.7.2) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |

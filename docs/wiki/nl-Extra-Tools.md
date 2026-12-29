@@ -172,6 +172,15 @@ Jouw speeltijd naast die van je Steam-vrienden: alle uren, de laatste twee weken
 - **Voor iedereen dezelfde regel:** je eigen uren worden op dezelfde manier opgevraagd als die van je vrienden, dus niemand krijgt een voorsprong. Zolang er spellen draaien, groeien je uren in de lijst mee.
 - **Waar je het vindt:** de knop “Vergelijken met vrienden” op de pagina *Statistieken*. De app vraagt de vrienden één voor één op, hooguit eens per dag, tenzij je het eerder wilt. Losse personen en losse spellen kun je weglaten.
 
+## 🏅 Achievements vergelijken (3.2.6)
+Jouw achievements naast die van je Steam-vrienden: alles samen, vriend voor vriend en spel voor spel, tot op de losse achievement. De app ziet alleen wat Steam aan iedereen toont. Wat ze leest, blijft op deze pc; daarnaast kunnen alleen je gekoppelde telefoons het tonen.
+
+- **Drie weergaven:** ‘Vrienden’ zet iedereen op volgorde van ontgrendelde achievements, spellen op 100 % of gemiddelde voortgang. ‘Eén vriend’ zet je naast één persoon, spel voor spel, en kan alleen de spellen tonen waarin een van jullie er meer heeft. ‘Spel voor spel’ toont je plaats per spel en wie de meeste heeft.
+- **Tot op de losse achievement:** dubbelklik op een spel om elke achievement te zien, wat je ervoor moet doen, hoe zeldzaam hij wereldwijd is en sinds wanneer jullie hem hebben. Wat alleen je vriend heeft, staat bovenaan. Tekst van verborgen achievements blijft verborgen tot jij hem wilt zien.
+- **Zuinig met Steam:** één vraag dekt tot 100 spellen, en later wordt alleen nog gevraagd naar spellen met nieuwe speeltijd, hoogstens om de drie dagen, tenzij je het eerder wilt. Pauze, aantal vrienden en ouderdom zijn in te stellen.
+- **Waar je het vindt:** de knop ‘Achievements vergelijken’ op de pagina *Statistieken*. Vrienden en spellen die je bij de urenvergelijking hebt overgeslagen, ontbreken hier ook.
+- **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
+
 ## 🔎 Store zoeken (1.4.9)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

@@ -531,6 +531,7 @@ steam-idle serve playtime
 | 3.2.3 | Browser extension: price and lowest price on store pages | ✅ |
 | 3.2.4 | News and patch notes of your own games | ✅ |
 | 3.2.5 | Sell the whole inventory at your own speed | ✅ |
+| 3.2.6 | Compare your achievements with your Steam friends | ✅ |
 
 ## For developers
 

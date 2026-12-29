@@ -774,6 +774,32 @@ fc_search	名前で検索
 fc_show_ahead	自分のほうが長い
 fc_show_behind	フレンドのほうが長い
 fc_phone_note	PC が Steam から読み込んだ、Steam が全員に公開している情報です。このスマホは表示するだけで、何も保存しません。
+fa_title	実績を比較
+fa_col_unlocked	解除済み
+fa_col_perfect	100 %% のゲーム
+fa_col_average	平均
+fa_col_started	開始済み
+fa_col_best	一番のフレンド
+fa_col_rare	全世界
+fa_by_unlocked	解除した実績
+fa_by_perfect	100 %% のゲーム
+fa_by_average	平均達成率
+fa_started	2 人とも始めたゲームだけ
+fa_line_above	すぐ上: %1$s(+%2$s)。
+fa_line_below	すぐ下: %1$s(−%2$s)。
+fa_line_two	共通のゲーム: %1$s。実績が多いのは、あなたが %2$s 本、%3$s が %4$s 本です。
+fa_done	実績が見えるフレンド: %1$s。見えないフレンド: %2$s。
+fa_why_private	%1$s は実績を全員には公開していません。変更できるのは %1$s 本人だけです(Steam のプライバシー設定)。
+fa_yes	はい
+fa_loading	実績を読み込んでいます …
+fa_no_achievements	このゲームには実績がありません。
+fa_line_game	全 %1$s 個のうち、あなたは %2$s 個、%3$s は %4$s 個。2 人とも持っているのは %5$s 個です。
+fa_mine_closed	あなた自身の実績を Steam が表示しません。プロフィールのゲーム情報は公開されていますか?
+fa_has_all	すべての実績
+fa_has_theirs	フレンドだけ
+fa_has_mine	あなただけ
+fa_has_both	2 人とも
+fa_has_nobody	どちらもまだ
 fc_state_new	未読み込み
 fc_state_error	読み込めませんでした
 fc_err_limit	Steamの応答：リクエストが多すぎます。後でもう一度お試しください。
@@ -783,6 +809,7 @@ fc_loading	フレンドリストを読み込み中 …
 fc_checked	最終確認: %s
 fc_profile	Steam プロフィールを開く
 fc_again	もう一度読み込む
+fa_secret	（隠し実績）
 fleet_role_read	閲覧のみ
 fleet_role_control	操作
 fleet_role_admin	管理者

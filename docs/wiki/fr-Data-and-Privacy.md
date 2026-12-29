@@ -28,6 +28,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `market_history.db` (2.4.4) | Historiques des prix du marché: Ce que chaque objet du marché Steam coûtait auparavant, dans un fichier à part (market_history.db). Actualiser continue de charger ce qui manque. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Votre liste d'amis et les cartes des personnes avec qui vous avez comparé. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Votre liste d'amis et les heures de vos amis dans leurs jeux, telles que Steam les montre à tout le monde. Les noms et les heures de vos amis vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Le téléphone n'en enregistre rien. (3.2.1) |
+| `friend_achievements` / `steam_cache.db` (3.2.6) | Combien de succès vos amis ont dans leurs jeux, tels que Steam les montre à tout le monde. Les noms de vos amis et leurs succès vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien. |
 | `game_news` / `steam_cache.db` (3.2.4) | titres et premiers mots des derniers articles sur vos jeux. Une fois vidé, il se remplit tout seul ; les marques de lecture et les étoiles restent. |
 | `market_watch.json` (2.6.1) | Liste de suivi / Alerte de prix |
 | `own_games.json` (1.7.2) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |

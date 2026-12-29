@@ -46,6 +46,7 @@ SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control
             "remote_relay_pair": True, "remote_patch_show": True}
 AWAY_MAX = 3650
 FRIENDS = ("all", "control", "admin", "off")       # which phones see the comparison with friends (v3.2.1)
+FRIEND_ACH = ("same", *FRIENDS)                    # … and that of the achievements (v3.2.6); same = as for the hours
 NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES),
            "remote_patch_days": (90, 0, AWAY_MAX)}
 _ID_LETTERS = "abcdefghijklmnopqrstuvwxyz0123456789"
@@ -103,6 +104,7 @@ def rights_from(source: Any) -> dict[str, Any]:
         value = get(key, default)
         out[key] = value if isinstance(value, bool) else default
     out["remote_friends"] = who if (who := get("remote_friends", FRIENDS[0])) in FRIENDS else FRIENDS[0]
+    out["remote_friend_achievements"] = who if (who := get("remote_friend_achievements", FRIEND_ACH[0])) in FRIEND_ACH else FRIEND_ACH[0]
     out["remote_new_role"] = READ if get("remote_new_role", CONTROL) == READ else CONTROL
     for key, (default, low, high) in NUMBERS.items():
         try:

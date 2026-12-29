@@ -194,6 +194,10 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton Enregistrer :** les réglages qui reconstruisent la liste en cours (minutes par jeu, objectif, ordre, exclusions et autres) attendent maintenant que vous appuyiez sur « Enregistrer ». L'enregistrement arrête tous les jeux en cours et recommence avec les nouveaux réglages. Le temps déjà passé compte.
 - **Android et iPhone :** les mêmes réglages y ont le même bouton. Plusieurs modifications partent ensemble vers le PC.
 
+## Comparer les succès (3.2.6)
+
+- **Aussi sur Android et iPhone :** « Comparer les succès » sur la page de statistiques de l'application et sur la page de chaque jeu : le classement, un ami et chaque succès d'un jeu avec sa date. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_friend_achievements`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Le trajet est chiffré et le téléphone n'en enregistre rien.
+
 ## Comparer aussi son temps de jeu avec ses amis sur le téléphone (3.2.1)
 
 - **Android et iPhone :** la comparaison avec vos amis Steam s'ouvre maintenant depuis la page des statistiques de l'app : votre place, qui est juste au-dessus et juste en dessous, tout le monde dans l'ordre, et chaque jeu à côté de l'ami qui y a le plus joué. Toutes les heures ou les deux dernières semaines, avec une recherche.

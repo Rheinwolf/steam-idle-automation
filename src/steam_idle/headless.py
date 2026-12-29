@@ -23,9 +23,9 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (__version__, account_switch, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
+from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_friend_ach, remote_friends, remote_relay, remote_server, remote_settings, remote_tls, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -171,6 +171,8 @@ class Engine(BoomMixin, RankMixin):
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.note_bundle = note_bundle.Bundle(lambda: self.settings, lambda: cfg.DATA_DIR)
         self.friends = friend_hours.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / friend_hours.DOC_FILE)
+        self.friend_ach = friend_achievements.Seat(lambda: self.settings, self.friends.get, lambda: cfg.CACHE_DIR / friend_achievements.DOC_FILE,
+                                                   lambda sid, appid: ach_extras.read_local_times(find_steam_folder(self.settings.steam_path), sid, appid))
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
         self.chat = ChatDesk(
@@ -1697,6 +1699,11 @@ class Engine(BoomMixin, RankMixin):
         """v3.2.1, any thread: the hours of the friends, see ``remote_friends``."""
         return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE))
 
+    def remote_friend_ach(self, ask: dict[str, str]) -> dict:
+        """v3.2.6, any thread: the achievements of the friends, see ``remote_friend_ach``."""
+        return remote_friend_ach.answer(self.friend_ach.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE),
+                                        self.t.language)
+
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         if list_name == "free" or self.games is None:
             return remote_server.page([], offset, limit)
@@ -1917,6 +1924,8 @@ class Engine(BoomMixin, RankMixin):
             return self.ladder_action()
         if action.startswith("friends_"):       # v3.2.1
             return remote_friends.action(self.friends.get(), action, body, bool(self.settings.api_key.strip()), t)
+        if action.startswith("friend_ach_"):    # v3.2.6
+            return remote_friends.action(self.friend_ach.get(), action, body, bool(self.settings.api_key.strip()), t, "friend_ach_")
         if action == "game_toggle":
             return self._toggle(body)
         if action in ("game_hide", "game_unhide"):

@@ -198,6 +198,11 @@ final class API: @unchecked Sendable {
     func friends(_ ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> FriendPage {
         FriendPage(try await call("GET", "friends?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+
+    /// The achievements of the friends beside the own ones (PC v3.2.6+).
+    func friendAch(_ ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false, again: Bool = false) async throws -> AchPage {
+        AchPage(try await call("GET", "friend_ach?" + ask.query(offset: offset, limit: limit, opened: opened, again: again)))
+    }
     func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
     func achievements(_ appid: Int) async throws -> AchievementList {
         let j = try await call("GET", "achievements?appid=\(appid)")

@@ -172,6 +172,15 @@ Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa ty
 - **Ta sama reguła dla wszystkich:** twoje godziny są pobierane tak samo jak godziny znajomych, więc nikt nie ma forów. Dopóki gry działają, twoje godziny na liście rosną.
 - **Gdzie to znaleźć:** przycisk „Porównaj ze znajomymi” na stronie *Statystyki*. Aplikacja pyta o znajomych po kolei, najwyżej raz dziennie, chyba że chcesz wcześniej. Pojedyncze osoby i gry można pominąć.
 
+## 🏅 Porównaj osiągnięcia (3.2.6)
+Twoje osiągnięcia obok osiągnięć znajomych ze Steam: wszystkie razem, znajomy po znajomym i gra po grze, aż do pojedynczego osiągnięcia. Aplikacja widzi tylko to, co Steam pokazuje wszystkim. To, co odczyta, zostaje na tym PC; poza nim mogą to pokazać tylko Twoje sparowane telefony.
+
+- **Trzy widoki:** „Znajomi” porządkuje wszystkich według odblokowanych osiągnięć, gier na 100 % albo średniego postępu. „Jeden znajomy” stawia Cię obok jednej osoby, gra po grze, i może pokazać tylko gry, w których ktoś z Was ma więcej. „Gra po grze” pokazuje Twoje miejsce w każdej grze i kto ma najwięcej.
+- **Aż do pojedynczego osiągnięcia:** kliknij grę dwukrotnie, aby zobaczyć każde osiągnięcie, co trzeba zrobić, jak rzadkie jest na świecie i od kiedy je macie. Najpierw widać to, co ma tylko znajomy. Opisy ukrytych osiągnięć pozostają ukryte, dopóki nie zechcesz ich zobaczyć.
+- **Oszczędnie dla Steam:** jedno zapytanie obejmuje do 100 gier, a później pytania dotyczą tylko gier z nowym czasem gry, najwyżej co trzy dni, chyba że chcesz wcześniej. Przerwę, liczbę znajomych i wiek danych można ustawić.
+- **Gdzie to jest:** przycisk „Porównaj osiągnięcia” na stronie *Statystyki*. Znajomi i gry pominięte w porównaniu godzin są pominięci także tutaj.
+- **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
+
 ## 🔎 Wyszukiwarka sklepu (1.4.9)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

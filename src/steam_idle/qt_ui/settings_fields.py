@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, sale_pace, release_calendar, card_swap, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, sale_pace, release_calendar, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -376,6 +376,10 @@ def _friends(key: str, step: float = 1, **kw) -> Field:
 
 def _news(key: str, step: float = 1, label: str = "", needs: When = None) -> Field:
     return number(key, *game_news.LIMITS[key][1:], step, label, needs=needs)
+
+
+def _friend_ach(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *friend_achievements.LIMITS[key], step, **kw)
 
 
 def _country(text: str) -> bool:
@@ -1284,6 +1288,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_control_settings", "ph_control_settings", "ph_control_settings_hint"),
             switch("remote_read_log", "ph_read_log"),
             choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
+            choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
             switch("remote_phone_note", "ph_note"),
             number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             switch("remote_patch_show", "ph_patch_show"),
@@ -1553,6 +1558,22 @@ GROUPS: tuple[Group, ...] = (
             _friends("fc_most", 10),
             _friends("fc_pause", label="mkt_pause"),
         )),
+        Section("fa_title", (
+            Part("friend_achievements", ("fa_title",)),
+            choice("fa_by", _pairs("fa_by_", friend_achievements.MEASURES), "fc_by"),
+            choice("fa_view", _pairs("fc_view_", friend_achievements.VIEWS), "fc_view"),
+            choice("fa_show", _pairs("fa_show_", friend_achievements.SHOWS)),
+            switch("fa_open", "fc_open"),
+            switch("fa_secret"),
+        ), "fa_shared_hint"),
+        Section("fa_title", advanced=True, items=(
+            switch("fa_started"),
+            _friend_ach("fa_min_total", 5),
+            switch("fa_unplayed"),
+            _friend_ach("fa_most", 10, label="fc_most"),
+            _friend_ach("fa_pause", label="mkt_pause"),
+            _friend_ach("fa_single", 10),
+        )),
     ), hint="fc_hint"),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_index", (Part("cache_index"),)),
@@ -1613,6 +1634,7 @@ GROUPS: tuple[Group, ...] = (
               for key, _kind in market_desk.CACHE_OPTIONS),
             _swap("swap_hours"),
             _friends("fc_hours"),
+            _friend_ach("fa_hours", 12),
         ), "cache_inv_hint"),
         Section("inv_log", (
             Part("inventory_log", ("inv_view_log", "inv_log", "il_load_prices", "il_open", "il_read_now")),

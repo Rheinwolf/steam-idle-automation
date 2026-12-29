@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop",
                                      "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -80,6 +80,7 @@ final class Demo: @unchecked Sendable {
         case "news": return posts(J.i(q("appid")), q("view"), q("q"), q("unread") == "1", q("stars") == "1", J.i(q("offset")), J.i(q("limit"), 40))
         case "achievements": return try achievements(J.i(q("appid")))
         case "friends": return friends(q)
+        case "friend_ach": return friendAch(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
@@ -207,7 +208,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -407,6 +408,105 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // their achievements (v3.2.6), made up from the same hours: who played longer has more
+    private var friendAchAt: Date?
+    private static let own = Pal(id: "me", name: "", state: "ok")
+
+    private func has(_ p: Pal, _ i: Int, _ a: Int) -> Bool {
+        if p.id == "me" { return a < rows[i].ach }
+        guard p.minutes[i] > 0, rows[i].achTotal > 0 else { return false }
+        let luck = (a * 37 + i * 11 + p.id.count * 29) % 100
+        return luck < min(100, 8 + p.minutes[i] / 40)
+    }
+    private func count(_ p: Pal, _ i: Int) -> Int { (0..<max(0, rows[i].achTotal)).filter { has(p, i, $0) }.count }
+
+    private func feats(_ p: Pal, _ played: [Int]) -> JSON {
+        let begun = played.filter { count(p, $0) > 0 }
+        let shares: [Double] = begun.map { 100 * Double(count(p, $0)) / Double(rows[$0].achTotal) }
+        let average: Double = shares.isEmpty ? 0 : shares.reduce(0, +) / Double(shares.count)
+        let unlocked: Int = begun.reduce(0) { $0 + count(p, $1) }
+        return ["id": p.id, "name": p.name, "me": p.id == "me", "state": "ok", "unlocked": unlocked, "perfect": begun.filter { count(p, $0) == rows[$0].achTotal }.count,
+                "average": average, "started": begun.count, "shared": p.minutes.filter { $0 >= 0 }.count]
+    }
+
+    private func friendAch(_ q: (String) -> String) -> JSON {
+        let by = ["perfect", "average"].contains(q("by")) ? q("by") : "unlocked", both = q("played") == "1", at = Int(Date().timeIntervalSince1970) - 1500
+        let pals = Demo.pals, own = Demo.own, good = pals.filter { $0.state == "ok" }, played = rows.indices.filter { rows[$0].achTotal > 0 }
+        let view = [FriendAsk.games, FriendAsk.together, AchAsk.game].contains(q("view")) ? q("view") : FriendAsk.friends
+        var out: JSON = ["ok": true, "view": view, "by": by, "played": both, "now": at + 1500]
+        var items: [JSON] = []
+        switch view {
+        case FriendAsk.friends:
+            let me = feats(own, played), mine = J.d(me[by])
+            var all: [JSON] = good.map { feats($0, played) }
+            all.append(me)
+            all.sort { J.d($0[by]) > J.d($1[by]) }
+            for i in all.indices { all[i]["place"] = i + 1; all[i]["ahead"] = J.d(all[i][by]) - mine }
+            if let i = all.firstIndex(where: { J.b($0["me"]) }) {
+                out["me"] = all[i]
+                if i > 0 { out["above"] = all[i - 1] }
+                if i + 1 < all.count { out["below"] = all[i + 1] }
+            }
+            out["counted"] = all.count
+            items = all
+            for p in pals where p.state != "ok" { items.append(["id": p.id, "name": p.name, "me": false, "state": "private", "place": 0]) }
+        case FriendAsk.games:
+            for i in played {
+                let who = good.filter { $0.minutes[i] >= 0 }
+                guard let best = who.max(by: { count($0, i) < count($1, i) }) else { continue }
+                let mine = count(own, i), top = count(best, i)
+                if both, mine == 0 || top == 0 { continue }
+                let place = mine > 0 ? 1 + who.filter { count($0, i) > mine }.count : 0
+                items.append(["appid": rows[i].appid, "name": rows[i].name, "total_ach": rows[i].achTotal, "mine": mine, "place": place, "owners": who.count + 1,
+                              "best": top > 0 ? best.name : "", "best_count": top, "best_id": top > 0 ? best.id : ""])
+            }
+            items.sort { max(J.i($0["mine"]), J.i($0["best_count"])) > max(J.i($1["mine"]), J.i($1["best_count"])) }
+        case FriendAsk.together:
+            func more(_ j: JSON) -> Int { J.i(j["mine"]) - J.i(j["theirs"]) }
+            if let pal = pals.first(where: { $0.id == q("with") }) {
+                out["friend"] = ["id": pal.id, "name": pal.name, "state": pal.state == "ok" ? "ok" : "private", "at": at] as JSON
+                if pal.state == "ok" {
+                    for i in played where pal.minutes[i] >= 0 {
+                        let mine = count(own, i), theirs = count(pal, i)
+                        if both, mine == 0 || theirs == 0 { continue }
+                        items.append(["appid": rows[i].appid, "name": rows[i].name, "total_ach": rows[i].achTotal, "mine": mine, "theirs": theirs])
+                    }
+                }
+            }
+            items.sort { max(J.i($0["mine"]), J.i($0["theirs"])) > max(J.i($1["mine"]), J.i($1["theirs"])) }
+            out["common"] = items.count; out["more"] = items.filter { more($0) > 0 }.count; out["less"] = items.filter { more($0) < 0 }.count
+            if q("show") == "ahead" { items = items.filter { more($0) > 0 } } else if q("show") == "behind" { items = items.filter { more($0) < 0 } }
+        default:
+            items = oneGame(q, played, good, at, &out)
+        }
+        if !q("q").isEmpty { items = items.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let done = friendAchAt.map { Int(Date().timeIntervalSince($0) / 0.8) } ?? pals.count, from = min(max(0, Int(q("offset")) ?? 0), items.count)
+        out["reading"] = ["running": done < pals.count, "done": min(done, pals.count), "total": pals.count, "error": "", "at": at, "open": good.count, "closed": pals.count - good.count] as JSON
+        out["total"] = items.count; out["offset"] = from; out["items"] = Array(items[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
+    /// Every achievement of one game beside one friend.
+    private func oneGame(_ q: (String) -> String, _ played: [Int], _ good: [Pal], _ now: Int, _ out: inout JSON) -> [JSON] {
+        out["loading"] = false; out["error"] = ""; out["mine_closed"] = false; out["theirs_closed"] = false
+        guard let i = played.first(where: { "\(rows[$0].appid)" == q("appid") }) else { return [] }
+        let owners = good.filter { $0.minutes[i] >= 0 }.sorted { count($0, i) > count($1, i) }, own = Demo.own, total = rows[i].achTotal
+        out["appid"] = rows[i].appid; out["name"] = rows[i].name
+        out["friends"] = owners.map { ["id": $0.id, "name": $0.name, "unlocked": count($0, i)] as JSON }
+        guard let pal = owners.first(where: { $0.id == q("with") }) ?? owners.first else { return [] }
+        out["friend"] = ["id": pal.id, "name": pal.name, "state": "ok", "at": 0] as JSON
+        out["all"] = total; out["mine"] = count(own, i); out["theirs"] = count(pal, i); out["both"] = (0..<total).filter { has(own, i, $0) && has(pal, i, $0) }.count
+        var items: [JSON] = []
+        for a in 0..<total {
+            let mine = has(own, i, a), theirs = has(pal, i, a), group = mine ? (theirs ? "both" : "mine") : theirs ? "theirs" : "nobody"
+            if !["", "all", group].contains(q("has")) { continue }
+            let secret = a % 9 == 8 && !mine, percent = max(1.5, 90 - Double(a) * 88 / Double(total))
+            let since = theirs ? (a % 7 == 6 ? 0 : now - (a + 3) * 172_800) : -1
+            items.append(["name": "\(rows[i].name) #\(a + 1)", "text": secret ? "" : "Demo", "secret": secret, "percent": percent, "mine": mine ? now - (a + 1) * 86_400 : -1, "theirs": since])
+        }
+        return items
+    }
+
     /// 60 W for 14 hours a day since 40 days.
     private func cost() -> JSON {
         let perDay = 0.06 * 14, days: [(String, Double)] = [("today", 0.5), ("week", 6.5), ("month", 20), ("year", 40), ("all", 40)]
@@ -593,6 +693,8 @@ final class Demo: @unchecked Sendable {
             if J.b(body["value"]) { lostMuted.insert(J.i(body["appid"])) } else { lostMuted.remove(J.i(body["appid"])) }
         case "friends_load": friendsAt = Date()
         case "friends_stop": friendsAt = nil
+        case "friend_ach_load": friendAchAt = Date()
+        case "friend_ach_stop": friendAchAt = nil
         case "cards_start": if cardsAt == nil { cardsAt = Date() }
         case "cards_stop": cardsDone = cardsNow; cardsAt = nil
         case "boom_arm":

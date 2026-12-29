@@ -172,6 +172,15 @@ Tu tiempo de juego junto al de tus amigos de Steam: todas las horas, las dos úl
 - **La misma regla para todos:** tus propias horas se consultan igual que las de tus amigos, así nadie parte con ventaja. Mientras hay juegos en marcha, tus horas siguen creciendo en la lista.
 - **Dónde está:** el botón «Comparar con amigos» de la página *Estadísticas*. La aplicación consulta a un amigo tras otro, como mucho una vez al día salvo que lo quieras antes. Se pueden excluir personas y juegos concretos.
 
+## 🏅 Comparar logros (3.2.6)
+Tus logros junto a los de tus amigos de Steam: todos juntos, amigo por amigo y juego por juego, hasta cada logro. La aplicación solo ve lo que Steam muestra a todos. Lo que lee se queda en este PC; aparte de él, solo tus móviles vinculados pueden mostrarlo.
+
+- **Tres vistas:** «Amigos» ordena a todos por logros desbloqueados, por juegos al 100 % o por progreso medio. «Un amigo» te pone junto a una persona, juego por juego, y puede mostrar solo los juegos en los que uno tiene más. «Juego por juego» muestra tu puesto en cada juego y quién tiene más.
+- **Hasta cada logro:** haz doble clic en un juego para ver cada logro, qué hay que hacer, lo raro que es en el mundo y desde cuándo lo tiene cada uno. Lo que solo tiene tu amigo va primero. El texto de los logros ocultos sigue oculto hasta que quieras verlo.
+- **Suave con Steam:** una consulta cubre hasta 100 juegos, y después solo se vuelve a preguntar por juegos con nuevo tiempo de juego, como mucho cada tres días salvo que lo quieras antes. La pausa, el número de amigos y la antigüedad se pueden ajustar.
+- **Dónde está:** el botón «Comparar logros» en la página *Estadísticas*. Los amigos y juegos que dejaste fuera de la comparación de horas también faltan aquí.
+- **También en Android y iPhone:** «Comparar logros» en la página de estadísticas de la aplicación y en la página de cada juego: la clasificación, un amigo y cada logro de un juego con su fecha. En el PC decides qué móviles pueden verlo (`remote_friend_achievements`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Va cifrado por el camino y el móvil no guarda nada.
+
 ## 🔎 Búsqueda en la tienda (1.4.9)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).
 

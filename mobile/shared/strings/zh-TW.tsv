@@ -774,6 +774,32 @@ fc_search	依名稱搜尋
 fc_show_ahead	您的較多
 fc_show_behind	好友的較多
 fc_phone_note	電腦從 Steam 讀取這些內容，而 Steam 對所有人公開它們。這支手機只負責顯示，不會儲存任何內容。
+fa_title	比較成就
+fa_col_unlocked	已解鎖
+fa_col_perfect	100 %% 的遊戲
+fa_col_average	平均
+fa_col_started	已開始
+fa_col_best	最佳好友
+fa_col_rare	全球
+fa_by_unlocked	已解鎖的成就
+fa_by_perfect	達到 100 %% 的遊戲
+fa_by_average	平均完成度
+fa_started	只顯示雙方都已開始的遊戲
+fa_line_above	緊接在你前面：%1$s（+%2$s）。
+fa_line_below	緊接在你後面：%1$s（−%2$s）。
+fa_line_two	共同的遊戲：%1$s。你成就較多的有 %2$s 款，%3$s 較多的有 %4$s 款。
+fa_done	看得到成就的好友：%1$s。看不到：%2$s。
+fa_why_private	%1$s 沒有向所有人公開成就。只有 %1$s 本人能在 Steam 隱私設定中變更。
+fa_yes	是
+fa_loading	正在讀取成就 …
+fa_no_achievements	這款遊戲沒有成就。
+fa_line_game	共 %1$s 項成就，你有 %2$s 項，%3$s 有 %4$s 項，雙方都有 %5$s 項。
+fa_mine_closed	Steam 沒有顯示你自己的成就：你的個人檔案是否公開了遊戲資料？
+fa_has_all	所有成就
+fa_has_theirs	只有好友有
+fa_has_mine	只有你有
+fa_has_both	雙方都有
+fa_has_nobody	雙方都沒有
 fc_state_new	尚未讀取
 fc_state_error	無法讀取
 fc_err_limit	Steam 提示：請求過多。請稍後再試。
@@ -783,6 +809,7 @@ fc_loading	正在載入好友清單 …
 fc_checked	上次查看：%s
 fc_profile	開啟 Steam 個人檔案
 fc_again	重新讀取
+fa_secret	（隱藏成就）
 fleet_role_read	僅檢視
 fleet_role_control	控制
 fleet_role_admin	管理員

@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Nouveau – Comparer vos succès avec ceux de vos amis Steam
+- Vos succès à côté de ceux de vos amis Steam : tous ensemble, ami par ami et jeu par jeu, jusqu'à chaque succès. L'application ne voit que ce que Steam montre à tout le monde. Ce qu'elle lit reste sur ce PC ; en dehors de lui, seuls vos téléphones associés peuvent l'afficher.
+- **Trois vues :** « Amis » classe tout le monde par succès débloqués, par jeux à 100 % ou par progression moyenne. « Un ami » vous place à côté d'une personne, jeu par jeu, et peut ne montrer que les jeux où l'un de vous en a plus. « Jeu par jeu » montre votre place dans chaque jeu et qui en a le plus.
+- **Jusqu'à chaque succès :** un double-clic sur un jeu montre chaque succès, ce qu'il faut faire, sa rareté dans le monde et depuis quand chacun l'a. Ce que seul votre ami possède vient en premier. Le texte des succès cachés reste masqué tant que vous ne le demandez pas.
+- **Léger pour Steam :** une requête couvre jusqu'à 100 jeux, et ensuite seuls les jeux avec du nouveau temps de jeu sont redemandés, au plus tous les trois jours sauf si vous le voulez plus tôt. Pause, nombre d'amis et ancienneté sont réglables.
+- **Où le trouver :** le bouton « Comparer les succès » sur la page *Statistiques*. Les amis et les jeux écartés de la comparaison des heures le sont ici aussi.
+- **Aussi sur Android et iPhone :** « Comparer les succès » sur la page de statistiques de l'application et sur la page de chaque jeu : le classement, un ami et chaque succès d'un jeu avec sa date. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_friend_achievements`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Le trajet est chiffré et le téléphone n'en enregistre rien.
+
 ## [3.2.5] – 2026-12-29
 
 ### Nouveau – Vendre tout l'inventaire à votre rythme

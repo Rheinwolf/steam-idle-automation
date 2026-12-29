@@ -832,7 +832,15 @@ final class AppModel {
         return p
     }
 
-    /// `friends_load` (everybody, or only `with`) or `friends_stop`; the page itself shows what happens.
+    /// The same for the achievements, with a switch of its own on the PC (v3.2.6).
+    var friendAchOn: Bool { ping?.canFriendAch == true && status?.me?.friendAch == true }
+
+    func friendAch(_ ask: AchAsk, offset: Int, limit: Int, opened: Bool, again: Bool) async -> AchPage? {
+        guard let pc = current, friendAchOn, let p = try? await api(pc).friendAch(ask, offset: offset, limit: limit, opened: opened, again: again), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
     func tellFriends(_ name: String, with: String) async -> Bool {
         guard let pc = current else { return false }
         do { _ = try await api(pc).action(name, with.isEmpty ? [:] : ["with": with]) } catch let e as ApiError { sorry(e); return false } catch { return false }

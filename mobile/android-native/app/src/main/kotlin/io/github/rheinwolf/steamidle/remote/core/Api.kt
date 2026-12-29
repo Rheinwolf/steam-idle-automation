@@ -164,6 +164,8 @@ class Api(
     suspend fun review(year: Int) = YearReview(call("GET", "review", if (year > 0) mapOf("year" to "$year") else emptyMap()))
     /** The hours of the friends beside the own ones (PC v3.2.1+). */
     suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = FriendPage(call("GET", "friends", ask.query(offset, limit, opened)))
+    /** The achievements of the friends beside the own ones (PC v3.2.6+). */
+    suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = AchPage(call("GET", "friend_ach", ask.query(offset, limit, opened, again)))
     /** News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark. */
     suspend fun news(ask: NewsAsk, offset: Int, limit: Int) = NewsPage(call("GET", "news", buildMap {
         put("view", ask.view); put("offset", "$offset"); put("limit", "$limit")

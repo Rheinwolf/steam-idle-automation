@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Novità – Confronta i tuoi obiettivi con quelli dei tuoi amici di Steam
+- I tuoi obiettivi accanto a quelli dei tuoi amici di Steam: tutti insieme, amico per amico e gioco per gioco, fino al singolo obiettivo. L'app vede solo ciò che Steam mostra a tutti. Ciò che legge resta su questo PC; oltre al PC, solo i tuoi telefoni associati possono mostrarlo.
+- **Tre viste:** «Amici» ordina tutti per obiettivi sbloccati, per giochi al 100 % o per completamento medio. «Un amico» ti mette accanto a una persona, gioco per gioco, e può mostrare solo i giochi in cui uno di voi ne ha di più. «Gioco per gioco» mostra il tuo posto in ogni gioco e chi ne ha di più.
+- **Fino al singolo obiettivo:** un doppio clic su un gioco mostra ogni obiettivo, cosa bisogna fare, quanto è raro nel mondo e da quando ciascuno ce l'ha. Quelli che ha solo il tuo amico vengono per primi. Il testo degli obiettivi nascosti resta nascosto finché non vuoi vederlo.
+- **Leggero per Steam:** una richiesta copre fino a 100 giochi, e in seguito si chiede solo dei giochi con nuovo tempo di gioco, al massimo ogni tre giorni a meno che tu non lo voglia prima. Pausa, numero di amici ed età dei dati sono regolabili.
+- **Dove si trova:** il pulsante «Confronta gli obiettivi» nella pagina *Statistiche*. Gli amici e i giochi esclusi dal confronto delle ore mancano anche qui.
+- **Anche su Android e iPhone:** «Confronta gli obiettivi» nella pagina delle statistiche dell'app e nella pagina di ogni gioco: la classifica, un amico e ogni achievement di un gioco con la data. Sul PC decidi quali telefoni possono vederlo (`remote_friend_achievements`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. In viaggio è cifrato e il telefono non salva nulla.
+
 ## [3.2.5] – 2026-12-29
 
 ### Novità – Vendere tutto l'inventario al proprio ritmo

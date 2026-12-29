@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.Cards
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Demo
+import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
@@ -550,6 +551,9 @@ class AppModel(
     /** The PC hands the comparison with friends to this phone (v3.2.1). */
     val friendsOn get() = has("friends") && status?.me?.friends == true
     suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.friends(ask, offset, limit, opened) }
+    /** The same for the achievements, with a switch of its own on the PC (v3.2.6). */
+    val friendAchOn get() = has("friend_ach") && status?.me?.friendAch == true
+    suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = ask { it.friendAch(ask, offset, limit, opened, again) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
 
     // ---- news of the own games (v3.2.4) ----

@@ -652,6 +652,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `fc_pause` | 1 | Comparar con amigos – Pausa entre dos preguntas (segundos) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Comparar con amigos – Las horas de los amigos valen como actuales durante estas horas [1–720] (3.1.2) |
 | `fc_hidden` | [] | Comparar con amigos – No preguntar nunca a esta persona (3.1.2) |
+| `fa_by` | `unlocked` | Comparar logros – Los puestos cuentan: `unlocked` = logros desbloqueados / `perfect` = juegos al 100 % / `average` = progreso medio (3.2.6) |
+| `fa_view` | `friends` | Comparar logros – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (3.2.6) |
+| `fa_show` | `all` | Comparar logros – De un amigo, mostrar: `all` = todos los juegos / `theirs` = tu amigo tiene más / `mine` = tú tienes más (3.2.6) |
+| `fa_open` | sí | Comparar logros – Leer lo que esté anticuado al abrir la página (3.2.6) |
+| `fa_secret` | no | Comparar logros – Mostrar el texto de los logros ocultos (3.2.6) |
+| `fa_started` | no | Comparar logros – Solo juegos que ambos han empezado (3.2.6) |
+| `fa_min_total` | 0 | Comparar logros – Juegos: solo a partir de estos logros (0 = todos) [0–5000] (3.2.6) |
+| `fa_unplayed` | no | Comparar logros – Preguntar también por juegos sin tiempo de juego (más consultas a Steam) (3.2.6) |
+| `fa_most` | 0 | Comparar logros – Como máximo estos amigos de una vez (0 = todos) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Comparar logros – Pausa entre dos preguntas (segundos) [0–60] (3.2.6) |
+| `fa_single` | 50 | Comparar logros – Si Steam solo responde juego por juego: como máximo estos juegos por amigo (0 = ninguno) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Comparar logros – Los logros de amigos se consideran actuales durante estas horas [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (2.6.6) |
 | `boom_what` | `idle` | Modo autodestrucción – Tipo de autodestrucción. «De verdad» significa: Steam inicia el juego como si hubieras pulsado Jugar. Quedan fuera los programas, las herramientas, los juegos pendientes de actualizar y todo lo que excluyen las protecciones. Los juegos con otro lanzador quizá tengas que cerrarlos tú. `idle` = Toda la biblioteca en idle / `real` = Todos los juegos instalados, de verdad / `both` = Ambos: los instalados de verdad, el resto en idle (3.0.2) |
 | `boom_phone` | off | Modo autodestrucción – Los móviles pueden iniciar este modo. Desactivado (recomendado): ningún móvil puede iniciarlo, ni siquiera uno de administrador. Parar siempre funciona. Solo se cambia aquí, en el PC. (3.0.2) |
@@ -714,6 +726,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_control_settings` (2.9.8) | sí | Los móviles con «Controlar» pueden cambiar los ajustes del programa. Las páginas sobre acceso, inicios de sesión y otros servicios siempre necesitan un móvil administrador. |
 | `remote_sync_phones` (3.1.5) | sí | Los móviles vinculados que pueden cambiar ajustes comparten los de este PC |
 | `remote_friends` (3.2.1) | `all` | Los móviles pueden ver la comparación con amigos: `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Los nombres y las horas de tus amigos van entonces de este PC al móvil, siempre por la línea cifrada. El móvil no guarda nada. |
+| `remote_friend_achievements` (3.2.6) | `same` | Los móviles pueden ver la comparación de logros: `same` = Igual que con las horas / `all` = Todos los móviles vinculados / `control` = Solo móviles con «Controlar» o «Admin» / `admin` = Solo móviles admin / `off` = Ningún móvil, solo este PC. Los nombres de tus amigos y sus logros van entonces de este PC al móvil, siempre por la línea cifrada. Steam muestra ambas cosas a todo el mundo de todos modos, y el móvil no guarda nada. |
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |

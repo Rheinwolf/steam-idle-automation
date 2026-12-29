@@ -3564,6 +3564,12 @@ from .i18n_friend_hours import TEXTS as _FRIEND_HOURS_TEXTS  # noqa: E402
 for _lang, _texts in _FRIEND_HOURS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.2.6: achievements compared with friends, also in its own file (all 17 languages)
+from .i18n_friend_achievements import TEXTS as _FRIEND_ACH_TEXTS  # noqa: E402
+
+for _lang, _texts in _FRIEND_ACH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v2.8.1: the release calendar of the wishlist, also in its own file (all 17 languages)
 from .i18n_release_calendar import TEXTS as _RELEASE_TEXTS  # noqa: E402
 

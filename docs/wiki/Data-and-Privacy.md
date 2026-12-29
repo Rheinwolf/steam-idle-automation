@@ -28,6 +28,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `market_history.db` (2.4.4) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Your friend list and the trading cards of the people you compared with. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Your friend list and the hours of your friends in their games, as Steam shows them to everybody. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. (3.2.1) |
+| `friend_achievements` / `steam_cache.db` (3.2.6) | How many achievements your friends have in their games, as Steam shows them to everybody. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
 | `game_news` / `steam_cache.db` (3.2.4) | titles and first words of the latest posts about your games. Emptied, it fills itself again; read marks and stars stay. |
 | `market_watch.json` (2.6.1) | Watch list / Price alarm |
 | `own_games.json` (1.7.2) | your own games of the last minutes, so that the next program does not take them for another device |

@@ -62,76 +62,39 @@ def status_text(t, desk: fh.Desk) -> str:
     return "\n".join(lines) or t("fc_never")
 
 
-class FriendsDialog(ToolDialog):
+class FriendsPage(ToolDialog):
+    """What the comparison of hours and that of achievements (v3.2.6) share: three views, the friend chosen, the reading."""
     news = Signal()             # from the reading thread
+    BY, VIEW, OPEN = "fc_by", "fc_view", "fc_open"          # options
+    MEASURES: tuple[str, ...] = fh.MEASURES
 
-    def __init__(self, win, desk: fh.Desk) -> None:
-        super().__init__(win, "fc_title", "fc_hint", 1060, 780)
+    def __init__(self, win, desk: Any, title: str, hint: str) -> None:
+        super().__init__(win, title, hint, 1060, 780)
         t, self.desk = self.t, desk
-        self.words = w = Words(t)
+        self.words = Words(t)
         self.friend = ""
         self.view = fh.FRIENDS
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, [(v, t("fc_view_" + v)) for v in fh.VIEWS], self.set_view)
-        self.by = ComboBox(self)
-        self.by.addItems([t("fc_by_" + m) for m in fh.MEASURES])
-        self.by.setCurrentIndex(fh.MEASURES.index(self.opts["fc_by"]))
-        self.by.setAccessibleName(t("fc_by"))
-        self.by.currentIndexChanged.connect(lambda i: self.set_option("fc_by", fh.MEASURES[max(0, i)]))
+        self.by = self.choice(self.BY, self.MEASURES, "fc_by")
         self.who = ComboBox(self)
         self.who.setAccessibleName(t("fc_view_together"))
         self.who.setMinimumWidth(200)
         self.who.currentIndexChanged.connect(self._chosen)
-        for box in (self.by, self.who):
-            guard_wheel(box)
-        self.played = CheckLine(t("fc_played"), self)
-        self.played.show_value(self.opts["fc_played"])
-        self.played.changed.connect(lambda on: self.set_option("fc_played", on))
-        self.row(self.tabs, self.who, self.by, self.played)
+        guard_wheel(self.who)
+        self.row(self.tabs, self.who, self.by, *self.filters())
         self.line = BodyLabel("", self)
         self.line.setWordWrap(True)
         self.viewLayout.addWidget(self.line)
-
-        def tint(minutes: int) -> str:              # minutes the friend has more
-            return AMBER if minutes > 0 else GREEN if minutes < 0 else ""
-
-        def ahead(r: fh.Row) -> str:
-            return "" if r.me or not r.counted else w.difference(r.ahead)
-        self.people = self._table((
-            Column(t("fc_col_place"), lambda r: str(r.place) if r.place else "", 70, key=lambda r: r.place or 10 ** 9, right=True, search=False),
-            Column(t("sw_col_person"), lambda r: f"{r.name} ({t('fc_me')})" if r.me and r.name != t("fc_me") else r.name,
-                   color=lambda r: GREEN if r.me else "" if r.counted else GREY),
-            Column(t("fc_col_total"), lambda r: w.hours(r.minutes) if r.counted else t(STATES[r.state]), 180,
-                   key=lambda r: r.minutes if r.counted else -1, right=True, color=lambda r: "" if r.counted else GREY, search=False),
-            Column(t("fc_col_recent"), lambda r: w.played(r.recent) if r.counted else "", 130,
-                   key=lambda r: r.recent, right=True, search=False),
-            Column(t("fc_col_ahead"), ahead, 150, key=lambda r: r.ahead if r.counted else -10 ** 12, right=True, search=False),
-            Column(t("fc_col_games"), lambda r: str(r.games) if r.games else "", 90, key=lambda r: r.games, right=True, search=False),
-            Column(t("fc_col_shared"), lambda r: str(r.shared) if r.shared else "", 100, key=lambda r: r.shared, right=True, search=False),
-        ), lambda r: r.id)
+        self.people, self.shared, self.games = self.tables()
         self.people.activated.connect(lambda r: None if r.me else self.compare(r.id))
         self.people.menu.connect(self._person_menu)
-        self.shared = self._table((
-            Column(t("dlcs_col_game"), lambda g: g.name),
-            Column(t("fc_me"), lambda g: w.played(g.mine), 130, key=lambda g: g.mine, right=True, search=False),
-            Column(t("sw_col_person"), lambda g: w.played(g.theirs), 160, key=lambda g: g.theirs, right=True, search=False),
-            Column(t("fc_col_ahead"), lambda g: w.difference(-g.ahead), 150, key=lambda g: -g.ahead, right=True,
-                   color=lambda g: tint(-g.ahead), search=False)), lambda g: g.appid)
-        self.games = self._table((
-            Column(t("dlcs_col_game"), lambda g: g.name),
-            Column(t("fc_me"), lambda g: w.played(g.mine), 120, key=lambda g: g.mine, right=True, search=False),
-            Column(t("fc_col_place"), lambda g: f"{g.place} / {g.owners}" if g.mine else f"– / {g.owners}", 100,
-                   key=lambda g: (not g.mine, g.place, -g.owners), right=True, color=lambda g: GREEN if g.mine and g.place == 1 else "",
-                   search=False),
-            Column(t("fc_col_best"), lambda g: g.best, 200),
-            Column(t("fc_col_total"), lambda g: w.played(g.best_minutes), 130, key=lambda g: g.best_minutes, right=True,
-                   search=False)), lambda g: g.appid)
         self.stack = QStackedWidget(self)
         for table in (self.people, self.shared, self.games):
             self.stack.addWidget(table)
         for table in (self.shared, self.games):
             table.show_pictures(win.pictures, 0, lambda g: g.appid)
-            table.activated.connect(lambda g: webbrowser.open(STORE.format(g.appid)))
+            table.activated.connect(self.open_game)
         self.viewLayout.addWidget(self.stack, 1)
         self.viewLayout.addWidget(self.status)
         self.load_btn = self.button("fc_load", lambda: self.read(True), primary=True)
@@ -145,9 +108,46 @@ class FriendsDialog(ToolDialog):
         self.clock.start()
         self.news.connect(lambda: self.soon.isActive() or self.soon.start())
         desk.changed = self._told
-        self.set_view(self.opts["fc_view"])
-        if self.opts["fc_open"] and self.s.api_key.strip() and not desk.fresh:
+        self.set_view(self.opts[self.VIEW])
+        if self.opts[self.OPEN] and self.s.api_key.strip() and not desk.fresh:
             self.read()
+
+    # -- what each page has of its own -----------------------------------------------------------------
+    def filters(self) -> tuple:
+        """Controls beside the measure."""
+        return ()
+
+    def show_filters(self, view: str) -> None:
+        pass
+
+    def tables(self) -> tuple[ListTable, ListTable, ListTable]:
+        """Friends, one friend, game by game."""
+        raise NotImplementedError
+
+    def fill(self) -> None:
+        raise NotImplementedError
+
+    def state_of(self, steam_id: str) -> str:
+        return self.desk.book.shelf(steam_id).state
+
+    def open_game(self, g: Any) -> None:
+        webbrowser.open(STORE.format(g.appid))
+
+    # -- shared ----------------------------------------------------------------------------------------
+    def choice(self, key: str, values: tuple[str, ...], label: str) -> ComboBox:
+        box = ComboBox(self)
+        box.addItems([self.t(f"{key}_{v}") for v in values])
+        box.setCurrentIndex(values.index(self.opts[key]))
+        box.setAccessibleName(self.t(label))
+        box.currentIndexChanged.connect(lambda i: self.set_option(key, values[max(0, i)]))
+        guard_wheel(box)
+        return box
+
+    def tick(self, key: str) -> CheckLine:
+        line = CheckLine(self.t(key), self)
+        line.show_value(self.opts[key])
+        line.changed.connect(lambda on: self.set_option(key, on))
+        return line
 
     @property
     def opts(self) -> dict[str, Any]:
@@ -181,13 +181,12 @@ class FriendsDialog(ToolDialog):
         self.desk.start(everything, only)
         self.fill()
 
-    # -- what is shown -------------------------------------------------------------------------------
     def set_view(self, view: str) -> None:
         self.view = view
         self.tabs.setCurrentItem(view)
         self.stack.setCurrentIndex(fh.VIEWS.index(view))
         self.who.setVisible(view == fh.TOGETHER)
-        self.played.setVisible(view != fh.FRIENDS)
+        self.show_filters(view)
         self.fill()
 
     def compare(self, steam_id: str) -> None:
@@ -202,7 +201,7 @@ class FriendsDialog(ToolDialog):
 
     def _names(self, friends: list[fh.Friend]) -> None:
         """The box with the friends; those with hours first."""
-        order = sorted(friends, key=lambda f: self.desk.book.shelf(f.id).state != fh.OK)
+        order = sorted(friends, key=lambda f: self.state_of(f.id) != fh.OK)
         ids = [f.id for f in order]
         if self.friend not in ids:
             self.friend = ids[0] if ids else ""
@@ -215,6 +214,78 @@ class FriendsDialog(ToolDialog):
         self.who.blockSignals(False)
         self.who.setEnabled(bool(ids))
 
+    # -- one person ------------------------------------------------------------------------------------
+    def person_menu(self, r: fh.Row) -> RoundMenu:
+        menu = RoundMenu(parent=self)
+
+        def add(icon, key: str, fn: Callable[[], Any]) -> None:
+            action = Action(icon, mnemonic_safe(plain(self.t(key))), menu)
+            action.triggered.connect(lambda *_a: fn())
+            menu.addAction(action)
+        if not r.me:
+            add(FIF.GAME, "fc_compare", lambda: self.compare(r.id))
+        add(FIF.GLOBE, "sw_profile", lambda: webbrowser.open(PROFILE.format(r.id)))
+        add(FIF.SYNC, "sw_again", lambda: self.read(only=(r.id,)))
+        if not r.me:
+            add(FIF.HIDE, "sw_hide", lambda: self.hide_person(r.id))
+        return menu
+
+    def _person_menu(self, r: fh.Row, pos: QPoint) -> None:
+        self.person_menu(r).exec(pos)
+
+    def hide_person(self, steam_id: str) -> None:
+        self.set_option("fc_hidden", sorted({*self.s.fc_hidden, steam_id}))
+
+
+class FriendsDialog(FriendsPage):
+    def __init__(self, win, desk: fh.Desk) -> None:
+        super().__init__(win, desk, "fc_title", "fc_hint")
+
+    def filters(self) -> tuple:
+        self.played = self.tick("fc_played")
+        return (self.played,)
+
+    def show_filters(self, view: str) -> None:
+        self.played.setVisible(view != fh.FRIENDS)
+
+    def tables(self) -> tuple[ListTable, ListTable, ListTable]:
+        t, w = self.t, self.words
+
+        def tint(minutes: int) -> str:              # minutes the friend has more
+            return AMBER if minutes > 0 else GREEN if minutes < 0 else ""
+
+        def ahead(r: fh.Row) -> str:
+            return "" if r.me or not r.counted else w.difference(r.ahead)
+        people = self._table((
+            Column(t("fc_col_place"), lambda r: str(r.place) if r.place else "", 70, key=lambda r: r.place or 10 ** 9, right=True, search=False),
+            Column(t("sw_col_person"), lambda r: f"{r.name} ({t('fc_me')})" if r.me and r.name != t("fc_me") else r.name,
+                   color=lambda r: GREEN if r.me else "" if r.counted else GREY),
+            Column(t("fc_col_total"), lambda r: w.hours(r.minutes) if r.counted else t(STATES[r.state]), 180,
+                   key=lambda r: r.minutes if r.counted else -1, right=True, color=lambda r: "" if r.counted else GREY, search=False),
+            Column(t("fc_col_recent"), lambda r: w.played(r.recent) if r.counted else "", 130,
+                   key=lambda r: r.recent, right=True, search=False),
+            Column(t("fc_col_ahead"), ahead, 150, key=lambda r: r.ahead if r.counted else -10 ** 12, right=True, search=False),
+            Column(t("fc_col_games"), lambda r: str(r.games) if r.games else "", 90, key=lambda r: r.games, right=True, search=False),
+            Column(t("fc_col_shared"), lambda r: str(r.shared) if r.shared else "", 100, key=lambda r: r.shared, right=True, search=False),
+        ), lambda r: r.id)
+        shared = self._table((
+            Column(t("dlcs_col_game"), lambda g: g.name),
+            Column(t("fc_me"), lambda g: w.played(g.mine), 130, key=lambda g: g.mine, right=True, search=False),
+            Column(t("sw_col_person"), lambda g: w.played(g.theirs), 160, key=lambda g: g.theirs, right=True, search=False),
+            Column(t("fc_col_ahead"), lambda g: w.difference(-g.ahead), 150, key=lambda g: -g.ahead, right=True,
+                   color=lambda g: tint(-g.ahead), search=False)), lambda g: g.appid)
+        games = self._table((
+            Column(t("dlcs_col_game"), lambda g: g.name),
+            Column(t("fc_me"), lambda g: w.played(g.mine), 120, key=lambda g: g.mine, right=True, search=False),
+            Column(t("fc_col_place"), lambda g: f"{g.place} / {g.owners}" if g.mine else f"– / {g.owners}", 100,
+                   key=lambda g: (not g.mine, g.place, -g.owners), right=True, color=lambda g: GREEN if g.mine and g.place == 1 else "",
+                   search=False),
+            Column(t("fc_col_best"), lambda g: g.best, 200),
+            Column(t("fc_col_total"), lambda g: w.played(g.best_minutes), 130, key=lambda g: g.best_minutes, right=True,
+                   search=False)), lambda g: g.appid)
+        return people, shared, games
+
+    # -- what is shown -------------------------------------------------------------------------------
     def fill(self) -> None:
         if self.closed:
             return
@@ -266,28 +337,6 @@ class FriendsDialog(ToolDialog):
         if below is not None and below.ahead < 0:
             parts.append(t("fc_line_below", name=below.name, hours=hours(-below.ahead)))
         return " ".join(parts)
-
-    # -- one person ------------------------------------------------------------------------------------
-    def person_menu(self, r: fh.Row) -> RoundMenu:
-        menu = RoundMenu(parent=self)
-
-        def add(icon, key: str, fn: Callable[[], Any]) -> None:
-            action = Action(icon, mnemonic_safe(plain(self.t(key))), menu)
-            action.triggered.connect(lambda *_a: fn())
-            menu.addAction(action)
-        if not r.me:
-            add(FIF.GAME, "fc_compare", lambda: self.compare(r.id))
-        add(FIF.GLOBE, "sw_profile", lambda: webbrowser.open(PROFILE.format(r.id)))
-        add(FIF.SYNC, "sw_again", lambda: self.read(only=(r.id,)))
-        if not r.me:
-            add(FIF.HIDE, "sw_hide", lambda: self.hide_person(r.id))
-        return menu
-
-    def _person_menu(self, r: fh.Row, pos: QPoint) -> None:
-        self.person_menu(r).exec(pos)
-
-    def hide_person(self, steam_id: str) -> None:
-        self.set_option("fc_hidden", sorted({*self.s.fc_hidden, steam_id}))
 
 
 def desk_of(win) -> Optional[fh.Desk]:

@@ -29,6 +29,9 @@ struct RoutePage: View {
         case .review(let sheet): ReviewView(sheet: sheet)
         case .friends: FriendsView()
         case .friend(let who): OneFriendView(who: who)
+        case .feats: FriendAchView()
+        case .friendFeats(let who): OneFriendAchView(who: who)
+        case .gameFeats(let appid, let name, let with): GameAchView(appid: appid, name: name, with: with)
         case .chats: ChatsView()
         case .widget: DetailScroll(title: t("wg_title"), small: true) { WidgetPage() }
         case .talk(let id): TalkView(id: id)
@@ -319,6 +322,7 @@ private struct LibraryPage: View {
         if model.ping?.canNews == true { PageLink(route: .news(appid: 0, name: ""), title: t("nw_title"), icon: "newspaper.fill") }
         if model.ping?.canReview == true { PageLink(route: .review(.cover), title: t("rv_button"), icon: "folder.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
+        if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))

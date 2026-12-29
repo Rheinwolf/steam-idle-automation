@@ -194,6 +194,10 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk Zapisz:** ustawienia, które budują działającą listę od nowa (minuty na grę, cel, kolejność, wykluczenia i inne), czekają teraz, aż naciśniesz „Zapisz”. Zapisanie zatrzymuje wszystkie działające gry i zaczyna od nowa z nowymi ustawieniami. Czas, który już minął, się liczy.
 - **Android i iPhone:** te same ustawienia mają tam ten sam przycisk. Kilka zmian trafia na komputer razem.
 
+## Porównaj osiągnięcia (3.2.6)
+
+- **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
+
 ## Porównanie czasu gry ze znajomymi także na telefonie (3.2.1)
 
 - **Android i iPhone:** porównanie ze znajomymi ze Steam otwierasz teraz na stronie statystyk w aplikacji: Twoje miejsce, kto jest tuż nad Tobą i tuż pod Tobą, wszyscy po kolei i każda gra obok znajomego, który grał w nią najdłużej. Wszystkie godziny albo ostatnie dwa tygodnie, z wyszukiwaniem.

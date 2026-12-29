@@ -194,6 +194,10 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Knop Opslaan:** instellingen die de lopende lijst opnieuw opbouwen (minuten per game, doel, volgorde, uitsluitingen en meer) wachten nu tot je op ‘Opslaan’ drukt. Opslaan stopt alle draaiende games en begint opnieuw met de nieuwe instellingen. De gedraaide tijd telt mee.
 - **Android en iPhone:** dezelfde instellingen hebben daar dezelfde knop. Meerdere wijzigingen gaan samen naar de pc.
 
+## Achievements vergelijken (3.2.6)
+
+- **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
+
 ## Speeltijd ook op de telefoon met vrienden vergelijken (3.2.1)
 
 - **Android en iPhone:** de vergelijking met je Steam-vrienden open je nu vanaf de statistiekenpagina van de app: jouw plaats, wie er net boven en onder je staat, iedereen op volgorde en elk spel naast de vriend die het het meest speelde. Alle uren of de laatste twee weken, met een zoekveld.

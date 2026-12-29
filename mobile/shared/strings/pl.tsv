@@ -774,6 +774,32 @@ fc_search	Szukaj po nazwie
 fc_show_ahead	Masz więcej
 fc_show_behind	Znajomy ma więcej
 fc_phone_note	PC odczytuje to ze Steam, a Steam pokazuje to wszystkim. Ten telefon tylko to wyświetla i niczego nie zapisuje.
+fa_title	Porównaj osiągnięcia
+fa_col_unlocked	Odblokowane
+fa_col_perfect	Gry na 100 %%
+fa_col_average	Średnio
+fa_col_started	Rozpoczęte
+fa_col_best	Najlepszy znajomy
+fa_col_rare	Na świecie
+fa_by_unlocked	odblokowane osiągnięcia
+fa_by_perfect	gry na 100 %%
+fa_by_average	średni postęp
+fa_started	Tylko gry rozpoczęte przez oboje
+fa_line_above	Tuż nad Tobą: %1$s (+%2$s).
+fa_line_below	Tuż pod Tobą: %1$s (−%2$s).
+fa_line_two	Wspólne gry: %1$s. Ty masz więcej osiągnięć w %2$s, %3$s w %4$s.
+fa_done	Znajomi z osiągnięciami: %1$s. Bez: %2$s.
+fa_why_private	%1$s nie pokazuje osiągnięć wszystkim. Może to zmienić tylko %1$s, w ustawieniach prywatności Steam.
+fa_yes	tak
+fa_loading	Wczytywanie osiągnięć …
+fa_no_achievements	Ta gra nie ma osiągnięć.
+fa_line_game	Osiągnięcia: %1$s. Ty masz %2$s, %3$s ma %4$s, wspólnych: %5$s.
+fa_mine_closed	Steam nie pokazuje Twoich: czy Twój profil jest otwarty dla gier?
+fa_has_all	wszystkie osiągnięcia
+fa_has_theirs	ma tylko znajomy
+fa_has_mine	masz tylko Ty
+fa_has_both	mają oboje
+fa_has_nobody	nie ma nikt z Was
 fc_state_new	jeszcze nie odczytano
 fc_state_error	nie udało się odczytać
 fc_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
@@ -783,6 +809,7 @@ fc_loading	Wczytywanie listy znajomych …
 fc_checked	Ostatnio sprawdzono: %s
 fc_profile	Otwórz profil Steam
 fc_again	Odczytaj ponownie
+fa_secret	(ukryte osiągnięcie)
 fleet_role_read	Tylko podgląd
 fleet_role_control	Sterowanie
 fleet_role_admin	Admin

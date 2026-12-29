@@ -344,11 +344,12 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
             item { OldPc(m) }
         }
-        if (m.has("review") || m.friendsOn || m.has("news")) item {
+        if (m.has("review") || m.friendsOn || m.friendAchOn || m.has("news")) item {
             Rows {
                 if (m.has("news")) row(t("nw_title"), icon = R.drawable.ic_library_books) { open(Page.News()) }
                 if (m.has("review")) row(t("rv_button"), icon = R.drawable.ic_history) { open(Page.Review()) }
                 if (m.friendsOn) row(t("fc_title"), icon = R.drawable.ic_group) { open(Page.Friends) }
+                if (m.friendAchOn) row(t("fa_title"), icon = R.drawable.ic_trophy) { open(Page.FriendAch) }
             }
         }
         if (s == null) return@LazyColumn source()

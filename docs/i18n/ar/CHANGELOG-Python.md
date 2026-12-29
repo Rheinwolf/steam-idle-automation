@@ -4,6 +4,12 @@
 
 الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 
+## [3.2.6] – 2026-12-29
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +54 (`tests/test_friend_achievements.py`, `tests/test_qt_friend_achievements.py`, `tests/test_remote_friend_ach.py`)
+
 ## [3.2.4] – 2026-12-29
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

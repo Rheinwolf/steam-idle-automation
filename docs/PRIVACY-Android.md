@@ -12,6 +12,7 @@
 - Notifications are optional. The app keeps its own line to your PC for them, without Google's push service. The separate app ntfy is another way, with its own rules.
 - The widget on the home screen asks your own PC for new numbers by itself and keeps the last ones encrypted on this phone. Whoever sees your home screen sees them too; the name of the PC can be hidden.
 - The comparison with Steam friends shows names and hours that your own PC read from Steam, where everybody can see them. They reach this phone only over the encrypted line and are not stored here. You can switch this off on the PC.
+- The comparison of achievements shows names of Steam friends and which achievements they unlocked and when, again only as your own PC read it from Steam. It reaches this phone only over the encrypted line and is not stored here. It has a switch of its own on the PC.
 - Your own PC receives the name, model, Android version and date of the security update of this phone and the version of the app, so that you can tell your phones apart.
 - Messages between your devices are end-to-end encrypted. If you set up your own Cloudflare mailbox, only sealed data passes through it; Cloudflare sees internet addresses, time and size, not the content.
 - The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. The version from GitHub also asks there for the newest version, which can be switched off; the version from Google Play does not.
@@ -31,6 +32,7 @@ Questions: <support@rheinwolf.net>
 - Benachrichtigungen sind freiwillig. Die App hält dafür eine eigene Leitung zu deinem PC, ohne Googles Push-Dienst. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 - Das Widget auf dem Startbildschirm fragt von selbst deinen eigenen PC nach neuen Zahlen und bewahrt die letzten verschlüsselt auf diesem Handy auf. Wer deinen Startbildschirm sieht, sieht auch sie; der Name des PCs lässt sich ausblenden.
 - Der Vergleich mit Steam-Freunden zeigt Namen und Stunden, die dein eigener PC bei Steam gelesen hat, wo sie jeder sehen kann. Sie kommen nur über die verschlüsselte Leitung auf dieses Handy und werden hier nicht gespeichert. Am PC lässt sich das abschalten.
+- Der Achievement-Vergleich zeigt Namen von Steam-Freunden und welche Achievements sie wann freigeschaltet haben, wieder nur so, wie dein eigener PC es bei Steam gelesen hat. Das kommt nur über die verschlüsselte Leitung auf dieses Handy und wird hier nicht gespeichert. Am PC gibt es dafür einen eigenen Schalter.
 - Dein eigener PC bekommt Name, Modell und Android-Version dieses Handys und die Version der App, damit du deine Handys unterscheiden kannst.
 - Nachrichten zwischen deinen Geräten sind Ende-zu-Ende-verschlüsselt. Richtest du dein eigenes Cloudflare-Postfach ein, laufen nur versiegelte Daten hindurch; Cloudflare sieht Internet-Adressen, Zeit und Größe, nicht den Inhalt.
 - Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt. Die Fassung von GitHub fragt dort auch nach der neuesten Version, das lässt sich abschalten; die Fassung aus Google Play tut das nicht.
@@ -50,6 +52,7 @@ Fragen: <support@rheinwolf.net>
 - Les notifications sont facultatives. L'app garde pour cela sa propre liaison avec votre PC, sans le service push de Google. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - Le widget de l'écran d'accueil demande lui-même de nouveaux chiffres à votre propre PC et garde les derniers chiffrés sur ce téléphone. Qui voit votre écran d'accueil les voit aussi ; le nom du PC peut être masqué.
 - La comparaison avec les amis Steam montre des noms et des heures que votre propre PC a lus chez Steam, où tout le monde peut les voir. Ils n'arrivent sur ce téléphone que par la ligne chiffrée et n'y sont pas enregistrés. Vous pouvez désactiver cela sur le PC.
+- La comparaison des succès montre des noms d'amis Steam, leurs succès et la date de chacun, là encore seulement tels que votre propre PC les a lus chez Steam. Ils n'arrivent sur ce téléphone que par la ligne chiffrée et n'y sont pas enregistrés. Le PC a un réglage à part pour cela.
 - Votre propre PC reçoit le nom, le modèle et la version d'Android de ce téléphone ainsi que la version de l'app, pour que vous puissiez distinguer vos téléphones.
 - Les messages entre vos appareils sont chiffrés de bout en bout. Si vous installez votre propre boîte aux lettres Cloudflare, seules des données scellées y passent ; Cloudflare voit les adresses internet, l'heure et la taille, pas le contenu.
 - La liste des nouveautés est chargée depuis GitHub quand vous l'ouvrez. GitHub voit alors votre adresse IP ; rien sur vous ou votre PC n'est envoyé. La version de GitHub y demande aussi la dernière version, ce qui peut être désactivé ; la version de Google Play ne le fait pas.
@@ -69,6 +72,7 @@ Questions: <support@rheinwolf.net>
 - Los avisos son opcionales. La app mantiene para ello su propia conexión con tu PC, sin el servicio push de Google. La app aparte ntfy es otra vía, con sus propias normas.
 - El widget de la pantalla de inicio pide por sí solo números nuevos a tu propio PC y guarda los últimos cifrados en este teléfono. Quien vea tu pantalla de inicio también los verá; el nombre del PC se puede ocultar.
 - La comparación con amigos de Steam muestra nombres y horas que tu propio PC leyó en Steam, donde cualquiera puede verlos. Solo llegan a este teléfono por la línea cifrada y no se guardan aquí. Puedes desactivarlo en el PC.
+- La comparación de logros muestra nombres de amigos de Steam, qué logros han desbloqueado y cuándo, también solo tal como tu propio PC lo leyó en Steam. Solo llega a este teléfono por la línea cifrada y no se guarda aquí. En el PC tiene su propio ajuste.
 - Tu propio PC recibe el nombre, el modelo y la versión de Android de este teléfono y la versión de la app, para que puedas distinguir tus teléfonos.
 - Los mensajes entre tus dispositivos están cifrados de extremo a extremo. Si montas tu propio buzón de Cloudflare, por él solo pasan datos sellados; Cloudflare ve direcciones de internet, hora y tamaño, no el contenido.
 - La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace.
@@ -88,6 +92,7 @@ Preguntas: <support@rheinwolf.net>
 - Le notifiche sono facoltative. L'app mantiene per questo un proprio collegamento con il tuo PC, senza il servizio push di Google. L'app separata ntfy è un'altra via, con le sue regole.
 - Il widget sulla schermata iniziale chiede da solo nuovi numeri al tuo PC e conserva gli ultimi cifrati su questo telefono. Chi vede la tua schermata iniziale vede anche quelli; il nome del PC si può nascondere.
 - Il confronto con gli amici di Steam mostra nomi e ore che il tuo PC ha letto da Steam, dove tutti possono vederli. Arrivano su questo telefono solo sulla linea cifrata e non vengono salvati qui. Puoi disattivarlo sul PC.
+- Il confronto degli achievement mostra nomi di amici di Steam, quali achievement hanno sbloccato e quando, anche qui solo come il tuo PC li ha letti da Steam. Arrivano su questo telefono solo sulla linea cifrata e non vengono salvati qui. Sul PC c'è un'impostazione apposita.
 - Il tuo PC riceve nome, modello e versione di Android di questo telefono e la versione dell'app, così puoi distinguere i tuoi telefoni.
 - I messaggi tra i tuoi dispositivi sono cifrati end-to-end. Se configuri la tua casella Cloudflare, vi passano solo dati sigillati; Cloudflare vede indirizzi internet, ora e dimensione, non il contenuto.
 - L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC. La versione da GitHub chiede lì anche la versione più recente, e si può disattivare; la versione da Google Play non lo fa.
@@ -107,6 +112,7 @@ Domande: <support@rheinwolf.net>
 - As notificações são opcionais. O app mantém para isso a sua própria conexão com o seu PC, sem o serviço push do Google. O app separado ntfy é outro caminho, com regras próprias.
 - O widget na tela inicial pede sozinho novos números ao seu próprio PC e guarda os últimos criptografados neste celular. Quem vê a sua tela inicial também os vê; o nome do PC pode ser ocultado.
 - A comparação com amigos do Steam mostra nomes e horas que o seu próprio PC leu no Steam, onde todos podem vê-los. Eles só chegam a este celular pela linha criptografada e não ficam guardados aqui. Você pode desativar isso no PC.
+- A comparação de conquistas mostra nomes de amigos do Steam, quais conquistas eles desbloquearam e quando, também só como o seu próprio PC leu no Steam. Isso só chega a este celular pela linha criptografada e não fica guardado aqui. No PC há uma opção própria para isso.
 - O seu próprio PC recebe o nome, o modelo e a versão do Android deste celular e a versão do app, para você distinguir os seus celulares.
 - As mensagens entre os seus dispositivos são criptografadas de ponta a ponta. Se você configurar a sua própria caixa postal do Cloudflare, só dados lacrados passam por ela; o Cloudflare vê endereços de internet, hora e tamanho, não o conteúdo.
 - A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso.
@@ -126,6 +132,7 @@ Perguntas: <support@rheinwolf.net>
 - Meldingen zijn optioneel. De app houdt daarvoor een eigen verbinding met je pc open, zonder de pushdienst van Google. De aparte app ntfy is een andere weg, met eigen regels.
 - De widget op het startscherm vraagt je eigen pc vanzelf om nieuwe getallen en bewaart de laatste versleuteld op deze telefoon. Wie je startscherm ziet, ziet ze ook; de naam van de pc kan worden verborgen.
 - De vergelijking met Steam-vrienden toont namen en uren die je eigen pc bij Steam heeft gelezen, waar iedereen ze kan zien. Ze komen alleen over de versleutelde lijn op deze telefoon en worden hier niet bewaard. Op de pc kun je dit uitschakelen.
+- De vergelijking van prestaties toont namen van Steam-vrienden en welke prestaties ze wanneer hebben ontgrendeld, ook hier alleen zoals je eigen pc het bij Steam heeft gelezen. Het komt alleen over de versleutelde lijn op deze telefoon en wordt hier niet bewaard. Op de pc is er een eigen instelling voor.
 - Je eigen pc krijgt de naam, het model en de Android-versie van deze telefoon en de versie van de app, zodat je je telefoons uit elkaar kunt houden.
 - Berichten tussen je apparaten zijn end-to-end versleuteld. Stel je je eigen Cloudflare-postbus in, dan gaan daar alleen verzegelde gegevens doorheen; Cloudflare ziet internetadressen, tijd en grootte, niet de inhoud.
 - De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd. De versie van GitHub vraagt daar ook naar de nieuwste versie, dat kan uit; de versie uit Google Play doet dat niet.
@@ -145,6 +152,7 @@ Vragen: <support@rheinwolf.net>
 - Powiadomienia są dobrowolne. Aplikacja utrzymuje w tym celu własne połączenie z twoim komputerem, bez usługi push Google. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Widżet na ekranie głównym sam pyta twój własny komputer o nowe liczby i przechowuje ostatnie zaszyfrowane na tym telefonie. Kto widzi twój ekran główny, widzi je także; nazwę komputera można ukryć.
 - Porównanie ze znajomymi ze Steam pokazuje nazwy i godziny, które Twój własny PC odczytał ze Steam, gdzie widzi je każdy. Trafiają na ten telefon tylko szyfrowanym łączem i nie są tu zapisywane. Możesz to wyłączyć na PC.
+- Porównanie osiągnięć pokazuje nazwy znajomych ze Steam oraz to, które osiągnięcia odblokowali i kiedy, również tylko tak, jak odczytał to ze Steam Twój własny PC. Trafia to na ten telefon tylko szyfrowanym łączem i nie jest tu zapisywane. Na PC jest do tego osobne ustawienie.
 - Twój własny komputer dostaje nazwę, model i wersję Androida tego telefonu oraz wersję aplikacji, aby dało się rozróżnić twoje telefony.
 - Wiadomości między twoimi urządzeniami są szyfrowane od końca do końca. Jeśli skonfigurujesz własną skrzynkę Cloudflare, przechodzą przez nią tylko zapieczętowane dane; Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
 - Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane. Wersja z GitHuba pyta tam także o najnowszą wersję, co można wyłączyć; wersja z Google Play tego nie robi.
@@ -164,6 +172,7 @@ Pytania: <support@rheinwolf.net>
 - Уведомления необязательны. Для них приложение держит собственную связь с вашим ПК, без push-службы Google. Отдельное приложение ntfy: другой способ, по его правилам.
 - Виджет на главном экране сам запрашивает новые числа у вашего собственного ПК и хранит последние в зашифрованном виде на этом телефоне. Кто видит ваш главный экран, видит и их; имя ПК можно скрыть.
 - Сравнение с друзьями из Steam показывает имена и часы, которые ваш собственный ПК прочитал в Steam, где их видит каждый. Они попадают на этот телефон только по зашифрованной линии и здесь не сохраняются. На ПК это можно отключить.
+- Сравнение достижений показывает имена друзей из Steam, какие достижения они получили и когда, тоже только в том виде, как ваш собственный ПК прочитал это в Steam. Данные попадают на этот телефон только по зашифрованной линии и здесь не сохраняются. На ПК для этого есть отдельная настройка.
 - Ваш собственный ПК получает имя, модель и версию Android этого телефона и версию приложения, чтобы вы могли различать свои телефоны.
 - Сообщения между вашими устройствами защищены сквозным шифрованием. Если вы настроите собственный ящик Cloudflare, через него проходят только запечатанные данные; Cloudflare видит интернет-адреса, время и размер, но не содержимое.
 - Список изменений загружается с GitHub, когда вы его открываете. GitHub при этом видит ваш IP-адрес; о вас или вашем ПК ничего не передаётся. Версия с GitHub также спрашивает там новейшую версию, это можно отключить; версия из Google Play этого не делает.
@@ -183,6 +192,7 @@ Pytania: <support@rheinwolf.net>
 - Сповіщення необов'язкові. Для них застосунок тримає власний зв'язок із вашим ПК, без push-служби Google. Окремий застосунок ntfy: інший спосіб, за його правилами.
 - Віджет на головному екрані сам запитує нові числа у вашого власного ПК і зберігає останні зашифрованими на цьому телефоні. Хто бачить ваш головний екран, бачить і їх; назву ПК можна приховати.
 - Порівняння з друзями зі Steam показує імена та години, які ваш власний ПК прочитав у Steam, де їх бачить кожен. Вони потрапляють на цей телефон лише зашифрованою лінією і тут не зберігаються. На ПК це можна вимкнути.
+- Порівняння досягнень показує імена друзів зі Steam, які досягнення вони отримали й коли, також лише так, як ваш власний ПК прочитав це у Steam. Дані потрапляють на цей телефон лише зашифрованою лінією і тут не зберігаються. На ПК для цього є окреме налаштування.
 - Ваш власний ПК отримує назву, модель і версію Android цього телефона та версію застосунку, щоб ви могли розрізняти свої телефони.
 - Повідомлення між вашими пристроями захищені наскрізним шифруванням. Якщо ви налаштуєте власну скриньку Cloudflare, через неї проходять лише запечатані дані; Cloudflare бачить інтернет-адреси, час і розмір, але не вміст.
 - Список змін завантажується з GitHub, коли ви його відкриваєте. GitHub при цьому бачить вашу IP-адресу; про вас чи ваш ПК нічого не надсилається. Версія з GitHub також питає там найновішу версію, це можна вимкнути; версія з Google Play цього не робить.
@@ -202,6 +212,7 @@ Pytania: <support@rheinwolf.net>
 - Bildirimler isteğe bağlıdır. Uygulama bunun için bilgisayarınızla kendi bağlantısını açık tutar, Google'ın push hizmetini kullanmaz. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Ana ekrandaki widget yeni sayıları kendiliğinden kendi bilgisayarınızdan ister ve sonuncuları bu telefonda şifreli olarak saklar. Ana ekranınızı gören onları da görür; bilgisayarın adı gizlenebilir.
 - Steam arkadaşlarıyla karşılaştırma, kendi PC'nin Steam'den okuduğu ve orada herkesin görebildiği adları ve saatleri gösterir. Bu telefona yalnızca şifreli hat üzerinden gelirler ve burada kaydedilmezler. Bunu PC'de kapatabilirsin.
+- Başarım karşılaştırması, Steam arkadaşlarının adlarını, hangi başarımları ne zaman açtıklarını gösterir; bu da yalnızca kendi PC'nin Steam'den okuduğu hâliyle. Bu telefona yalnızca şifreli hat üzerinden gelir ve burada kaydedilmez. PC'de bunun için ayrı bir ayar vardır.
 - Telefonlarınızı ayırt edebilmeniz için kendi bilgisayarınız bu telefonun adını, modelini, Android sürümünü ve uygulamanın sürümünü alır.
 - Cihazlarınız arasındaki mesajlar uçtan uca şifrelidir. Kendi Cloudflare posta kutunuzu kurarsanız içinden yalnızca mühürlü veriler geçer; Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 - Değişiklik listesi açtığınızda GitHub'dan yüklenir. GitHub bu sırada IP adresinizi görür; siz ya da bilgisayarınız hakkında hiçbir şey gönderilmez. GitHub'daki sürüm orada en yeni sürümü de sorar, bu kapatılabilir; Google Play'deki sürüm bunu yapmaz.
@@ -221,6 +232,7 @@ Sorular: <support@rheinwolf.net>
 - 通知は任意です。そのためにアプリはPCとの独自の接続を保ち、Googleのプッシュサービスは使いません。別アプリntfyは別の方法で、その規約に従います。
 - ホーム画面のウィジェットは、ご自身のPCに自動で新しい数値を問い合わせ、最後の数値をこのスマートフォンに暗号化して保存します。ホーム画面を見た人にはその数値も見えます。PCの名前は非表示にできます。
 - Steam フレンドとの比較には、あなたの PC が Steam から読み取った、誰でも見られる名前と時間が表示されます。暗号化された回線だけでこのスマホに届き、ここには保存されません。PC でオフにできます。
+- 実績の比較には、Steam フレンドの名前と、どの実績をいつ解除したかが表示されます。これもあなたの PC が Steam から読み取ったものだけです。暗号化された回線だけでこのスマホに届き、ここには保存されません。PC に専用の設定があります。
 - スマートフォンを見分けられるように、このスマートフォンの名前、機種、Androidのバージョンと、アプリのバージョンがご自分のPCに送られます。
 - 端末間のメッセージはエンドツーエンドで暗号化されます。ご自分のCloudflare郵便受けを設定した場合も、そこを通るのは封をしたデータだけです。Cloudflareに見えるのはインターネットアドレス、時刻、サイズで、内容は見えません。
 - 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。GitHub版は最新バージョンもGitHubに問い合わせます（オフにできます）。Google Play版は問い合わせません。
@@ -240,6 +252,7 @@ Sorular: <support@rheinwolf.net>
 - 通知为可选项。应用为此与您的电脑保持自己的连接，不使用 Google 的推送服务。独立应用 ntfy 是另一种方式，适用其规则。
 - 主屏幕上的小组件会自行向您自己的电脑查询新数字，并将最后的数字加密保存在此手机上。看到您主屏幕的人也能看到这些数字；电脑名称可以隐藏。
 - 与 Steam 好友的比较会显示你自己的电脑从 Steam 读取的名字和时长，这些在 Steam 上人人可见。它们只经加密线路到达这部手机，不会保存在这里。你可以在电脑上关闭此功能。
+- 成就比较会显示 Steam 好友的名字，以及他们何时解锁了哪些成就，同样只是你自己的电脑从 Steam 读取的内容。它们只经加密线路到达这部手机，不会保存在这里。电脑上有单独的设置。
 - 您自己的电脑会收到这部手机的名称、型号、Android 版本以及应用版本，以便您区分自己的手机。
 - 您的设备之间的消息采用端到端加密。如果您设置自己的 Cloudflare 信箱，经过它的只有密封的数据；Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
 - 打开更新内容时会从 GitHub 加载。GitHub 此时会看到您的 IP 地址；不会发送任何关于您或您电脑的信息。GitHub 版本还会在那里查询最新版本，可以关闭；Google Play 版本不会。
@@ -259,6 +272,7 @@ Sorular: <support@rheinwolf.net>
 - 通知為選用功能。App 為此與您的電腦保持自己的連線，不使用 Google 的推播服務。獨立的 ntfy App 是另一種方式，適用其規則。
 - 主畫面上的小工具會自行向您自己的電腦查詢新數字，並將最後的數字加密儲存在此手機上。看到您主畫面的人也能看到這些數字；電腦名稱可以隱藏。
 - 與 Steam 好友的比較會顯示你自己的電腦從 Steam 讀取的名字和時數，這些在 Steam 上人人可見。它們只經加密線路到達這支手機，不會儲存在這裡。你可以在電腦上關閉此功能。
+- 成就比較會顯示 Steam 好友的名字，以及他們何時解鎖了哪些成就，同樣只是你自己的電腦從 Steam 讀取的內容。它們只經加密線路到達這支手機，不會儲存在這裡。電腦上有單獨的設定。
 - 您自己的電腦會收到這支手機的名稱、型號、Android 版本以及 App 版本，以便您分辨自己的手機。
 - 您的裝置之間的訊息採用端對端加密。如果您設定自己的 Cloudflare 信箱，經過它的只有密封的資料；Cloudflare 能看到網際網路位址、時間和大小，但看不到內容。
 - 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到您的 IP 位址；不會傳送任何關於您或您電腦的資訊。GitHub 版本還會在那裡查詢最新版本，可以關閉；Google Play 版本不會。
@@ -278,6 +292,7 @@ Sorular: <support@rheinwolf.net>
 - 알림은 선택 사항입니다. 앱은 이를 위해 PC와 자체 연결을 유지하며 Google 푸시 서비스를 사용하지 않습니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
 - 홈 화면의 위젯은 사용자의 PC에 스스로 새 숫자를 요청하고 마지막 숫자를 이 휴대폰에 암호화하여 보관합니다. 홈 화면을 보는 사람은 그 숫자도 볼 수 있으며, PC 이름은 숨길 수 있습니다.
 - Steam 친구들과의 비교에는 내 PC가 Steam에서 읽은, 누구나 볼 수 있는 이름과 시간이 표시됩니다. 암호화된 회선으로만 이 휴대폰에 도착하며 여기에 저장되지 않습니다. PC에서 끌 수 있습니다.
+- 도전 과제 비교에는 Steam 친구의 이름과 어떤 도전 과제를 언제 달성했는지가 표시되며, 이 역시 내 PC가 Steam에서 읽은 그대로입니다. 암호화된 회선으로만 이 휴대폰에 도착하며 여기에 저장되지 않습니다. PC에 별도의 설정이 있습니다.
 - 휴대전화를 구분할 수 있도록 본인의 PC가 이 휴대전화의 이름, 모델, Android 버전과 앱 버전을 받습니다.
 - 기기 간 메시지는 종단 간 암호화됩니다. 본인의 Cloudflare 우편함을 설정하면 봉인된 데이터만 그곳을 지나갑니다. Cloudflare는 인터넷 주소, 시간, 크기를 볼 수 있지만 내용은 볼 수 없습니다.
 - 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다. GitHub 버전은 그곳에 최신 버전도 묻으며 끌 수 있습니다. Google Play 버전은 묻지 않습니다.
@@ -297,6 +312,7 @@ Sorular: <support@rheinwolf.net>
 - الإشعارات اختيارية. يُبقي التطبيق من أجلها اتصالًا خاصًا به مع حاسوبك، دون خدمة الإشعارات من Google. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
 - تطلب الأداة على الشاشة الرئيسية أرقامًا جديدة من حاسوبك الخاص من تلقاء نفسها وتحفظ آخرها مشفّرة على هذا الهاتف. من يرى شاشتك الرئيسية يراها أيضًا؛ ويمكن إخفاء اسم الحاسوب.
 - تعرض المقارنة مع أصدقاء Steam أسماء وساعات قرأها كمبيوترك من Steam، حيث يمكن للجميع رؤيتها. لا تصل إلى هذا الهاتف إلا عبر الخط المشفّر ولا تُحفظ هنا. يمكنك إيقاف ذلك على الكمبيوتر.
+- تعرض مقارنة الإنجازات أسماء أصدقاء Steam والإنجازات التي فتحوها ومتى، وهنا أيضًا فقط كما قرأها كمبيوترك من Steam. لا تصل إلى هذا الهاتف إلا عبر الخط المشفّر ولا تُحفظ هنا. ولها إعداد خاص على الكمبيوتر.
 - يتلقى حاسوبك اسم هذا الهاتف وطرازه وإصدار Android وإصدار التطبيق، لتتمكن من التمييز بين هواتفك.
 - الرسائل بين أجهزتك مشفّرة من طرف إلى طرف. إذا أعددت صندوق بريد Cloudflare الخاص بك فلا تمر عبره إلا بيانات مختومة؛ ترى Cloudflare عناوين الإنترنت والوقت والحجم، لا المحتوى.
 - تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن حاسوبك. النسخة المأخوذة من GitHub تسأل هناك أيضًا عن أحدث إصدار، ويمكن إيقاف ذلك؛ أما نسخة Google Play فلا تفعل.
@@ -316,6 +332,7 @@ Sorular: <support@rheinwolf.net>
 - सूचनाएँ वैकल्पिक हैं। ऐप इनके लिए आपके PC से अपना कनेक्शन बनाए रखता है, Google की पुश सेवा के बिना। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।
 - होम स्क्रीन का विजेट आपके अपने PC से खुद नई संख्याएँ पूछता है और आखिरी संख्याएँ इस फ़ोन पर एन्क्रिप्ट करके रखता है। जो आपकी होम स्क्रीन देखता है, वह उन्हें भी देखता है; PC का नाम छिपाया जा सकता है।
 - Steam दोस्तों से तुलना में वे नाम और घंटे दिखते हैं जो आपके अपने PC ने Steam से पढ़े, जहाँ उन्हें हर कोई देख सकता है। वे इस फ़ोन पर केवल एन्क्रिप्टेड लाइन से आते हैं और यहाँ सहेजे नहीं जाते। इसे PC पर बंद किया जा सकता है।
+- उपलब्धियों की तुलना में Steam दोस्तों के नाम और यह दिखता है कि उन्होंने कौन सी उपलब्धि कब अनलॉक की, यहाँ भी केवल वैसा ही जैसा आपके अपने PC ने Steam से पढ़ा। यह इस फ़ोन पर केवल एन्क्रिप्टेड लाइन से आता है और यहाँ सहेजा नहीं जाता। PC पर इसके लिए अलग सेटिंग है।
 - आपका अपना PC इस फ़ोन का नाम, मॉडल, Android संस्करण और ऐप का संस्करण पाता है, ताकि आप अपने फ़ोन पहचान सकें।
 - आपके डिवाइसों के बीच के संदेश एंड-टू-एंड एन्क्रिप्टेड हैं। यदि आप अपना Cloudflare मेलबॉक्स लगाते हैं, तो उससे केवल सीलबंद डेटा गुज़रता है; Cloudflare इंटरनेट पते, समय और आकार देखता है, सामग्री नहीं।
 - बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता। GitHub वाला संस्करण वहाँ सबसे नया संस्करण भी पूछता है, जिसे बंद किया जा सकता है; Google Play वाला संस्करण ऐसा नहीं करता।

@@ -521,6 +521,7 @@ steam-idle serve playtime
 | 3.2.3 | Tarayıcı uzantısı: mağaza sayfalarında fiyat ve en düşük fiyat | ✅ |
 | 3.2.4 | Kendi oyunlarının haberleri ve yama notları | ✅ |
 | 3.2.5 | Tüm envanteri kendi hızında sat | ✅ |
+| 3.2.6 | Başarımlarını Steam arkadaşlarınınkilerle karşılaştır | ✅ |
 
 ## Topluluk
 

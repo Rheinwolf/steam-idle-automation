@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.6] – 2026-12-29
+
+### Yeni – Başarımlarını Steam arkadaşlarınınkilerle karşılaştır
+- Başarımların, Steam arkadaşlarınınkinin yanında: hepsi birlikte, arkadaş arkadaş ve oyun oyun, tek tek başarımlara kadar. Uygulama yalnızca Steam'in herkese gösterdiğini görür. Okuduğu her şey bu PC'de kalır; onun dışında yalnızca eşleştirilmiş telefonların gösterebilir.
+- **Üç görünüm:** “Arkadaşlar” herkesi açılan başarımlara, %100 olan oyunlara ya da ortalama ilerlemeye göre sıralar. “Bir arkadaş” seni oyun oyun tek bir kişinin yanına koyar ve istersen yalnızca birinizde daha fazla olan oyunları gösterir. “Oyun oyun” her oyundaki sıranı ve en çok kimde olduğunu gösterir.
+- **Tek tek başarımlara kadar:** Bir oyuna çift tıkla; her başarımı, ne yapmak gerektiğini, dünyada ne kadar nadir olduğunu ve ne zamandan beri sizde olduğunu gör. Yalnızca arkadaşında olanlar en üstte durur. Gizli başarımların metni, sen görmek isteyene kadar gizli kalır.
+- **Steam'i yormaz:** Tek istek 100 oyuna kadar kapsar; sonra yalnızca yeni oynama süresi olan oyunlar yeniden sorulur, daha erken istemezsen en çok üç günde bir. Ara, arkadaş sayısı ve verilerin yaşı ayarlanabilir.
+- **Nerede:** *İstatistikler* sayfasındaki “Başarımları karşılaştır” düğmesi. Saat karşılaştırmasında dışarıda bıraktığın arkadaşlar ve oyunlar burada da yer almaz.
+- **Android ve iPhone'da da:** uygulamanın istatistik sayfasında ve her oyunun sayfasında “Başarımları karşılaştır”: sıralama, tek bir arkadaş ve bir oyunun her başarımı tarihiyle birlikte. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_friend_achievements`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Yolda şifrelidir ve telefon hiçbirini kaydetmez.
+
 ## [3.2.5] – 2026-12-29
 
 ### Yeni – Tüm envanteri kendi hızında sat

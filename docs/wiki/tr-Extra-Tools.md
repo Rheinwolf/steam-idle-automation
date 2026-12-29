@@ -172,6 +172,15 @@ Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta 
 - **Herkes için aynı kural:** kendi saatlerin de arkadaşlarınınkiyle aynı şekilde sorulur, kimse önde başlamaz. Oyunlar çalıştıkça listedeki saatlerin artmaya devam eder.
 - **Nerede:** *İstatistikler* sayfasındaki “Arkadaşlarla karşılaştır” düğmesi. Uygulama arkadaşları tek tek sorar; sen daha erken istemedikçe günde en fazla bir kez. Tek tek kişiler ve oyunlar dışarıda bırakılabilir.
 
+## 🏅 Başarımları karşılaştır (3.2.6)
+Başarımların, Steam arkadaşlarınınkinin yanında: hepsi birlikte, arkadaş arkadaş ve oyun oyun, tek tek başarımlara kadar. Uygulama yalnızca Steam'in herkese gösterdiğini görür. Okuduğu her şey bu PC'de kalır; onun dışında yalnızca eşleştirilmiş telefonların gösterebilir.
+
+- **Üç görünüm:** “Arkadaşlar” herkesi açılan başarımlara, %100 olan oyunlara ya da ortalama ilerlemeye göre sıralar. “Bir arkadaş” seni oyun oyun tek bir kişinin yanına koyar ve istersen yalnızca birinizde daha fazla olan oyunları gösterir. “Oyun oyun” her oyundaki sıranı ve en çok kimde olduğunu gösterir.
+- **Tek tek başarımlara kadar:** Bir oyuna çift tıkla; her başarımı, ne yapmak gerektiğini, dünyada ne kadar nadir olduğunu ve ne zamandan beri sizde olduğunu gör. Yalnızca arkadaşında olanlar en üstte durur. Gizli başarımların metni, sen görmek isteyene kadar gizli kalır.
+- **Steam'i yormaz:** Tek istek 100 oyuna kadar kapsar; sonra yalnızca yeni oynama süresi olan oyunlar yeniden sorulur, daha erken istemezsen en çok üç günde bir. Ara, arkadaş sayısı ve verilerin yaşı ayarlanabilir.
+- **Nerede:** *İstatistikler* sayfasındaki “Başarımları karşılaştır” düğmesi. Saat karşılaştırmasında dışarıda bıraktığın arkadaşlar ve oyunlar burada da yer almaz.
+- **Android ve iPhone'da da:** uygulamanın istatistik sayfasında ve her oyunun sayfasında “Başarımları karşılaştır”: sıralama, tek bir arkadaş ve bir oyunun her başarımı tarihiyle birlikte. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_friend_achievements`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Yolda şifrelidir ve telefon hiçbirini kaydetmez.
+
 ## 🔎 Mağaza araması (1.4.9)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

@@ -652,6 +652,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `fc_pause` | 1 | Comparar com amigos – Pausa entre duas perguntas (segundos) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Comparar com amigos – As horas dos amigos valem como atuais por estas horas [1–720] (3.1.2) |
 | `fc_hidden` | [] | Comparar com amigos – Nunca perguntar a esta pessoa (3.1.2) |
+| `fa_by` | `unlocked` | Comparar conquistas – As posições contam: `unlocked` = conquistas desbloqueadas / `perfect` = jogos com 100 % / `average` = progresso médio (3.2.6) |
+| `fa_view` | `friends` | Comparar conquistas – Mostrar primeiro: `friends` = Amigos / `together` = Um amigo / `games` = Jogo a jogo (3.2.6) |
+| `fa_show` | `all` | Comparar conquistas – De um amigo, mostrar: `all` = todos os jogos / `theirs` = seu amigo tem mais / `mine` = você tem mais (3.2.6) |
+| `fa_open` | sim | Comparar conquistas – Ao abrir a página, ler o que estiver antigo demais (3.2.6) |
+| `fa_secret` | não | Comparar conquistas – Mostrar o texto das conquistas ocultas (3.2.6) |
+| `fa_started` | não | Comparar conquistas – Só jogos que os dois começaram (3.2.6) |
+| `fa_min_total` | 0 | Comparar conquistas – Jogos: só a partir de tantas conquistas (0 = todos) [0–5000] (3.2.6) |
+| `fa_unplayed` | não | Comparar conquistas – Perguntar também por jogos sem tempo de jogo (mais consultas ao Steam) (3.2.6) |
+| `fa_most` | 0 | Comparar conquistas – No máximo estes amigos por vez (0 = todos) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Comparar conquistas – Pausa entre duas perguntas (segundos) [0–60] (3.2.6) |
+| `fa_single` | 50 | Comparar conquistas – Se o Steam só responder jogo por jogo: no máximo tantos jogos por amigo (0 = nenhum) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Comparar conquistas – As conquistas de amigos valem como atuais por tantas horas [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Modo autodestruição – Timer de segurança (segundos, no mínimo 120) (2.6.6) |
 | `boom_what` | `idle` | Modo autodestruição – Tipo de autodestruição. "De verdade" significa: a Steam inicia o jogo como se você tivesse clicado em Jogar. Ficam de fora programas, ferramentas, jogos que precisam de atualização e tudo o que as proteções excluem. Jogos que usam outro launcher talvez você precise fechar. `idle` = Toda a biblioteca em idle / `real` = Todos os jogos instalados, de verdade / `both` = Ambos: instalados de verdade, o resto em idle (3.0.2) |
 | `boom_phone` | off | Modo autodestruição – Celulares podem iniciar este modo. Desligado (recomendado): nenhum celular pode iniciar, nem um celular admin. Parar sempre funciona. Só pode ser alterado aqui no PC. (3.0.2) |
@@ -714,6 +726,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_control_settings` (2.9.8) | sim | Celulares com “Controlar” podem mudar as configurações do programa. As páginas de acesso, logins e outros serviços sempre precisam de um celular admin. |
 | `remote_sync_phones` (3.1.5) | sim | Celulares pareados que podem mudar configurações compartilham as deste PC |
 | `remote_friends` (3.2.1) | `all` | Celulares podem ver a comparação com amigos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes e as horas dos seus amigos vão então deste PC para o celular, sempre pela linha criptografada. O celular não guarda nada. |
+| `remote_friend_achievements` (3.2.6) | `same` | Celulares podem ver a comparação de conquistas: `same` = Igual às horas / `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes dos seus amigos e as conquistas deles vão então deste PC para o celular, sempre pela linha criptografada. O Steam já mostra os dois a todo mundo, e o celular não guarda nada. |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
 | `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |

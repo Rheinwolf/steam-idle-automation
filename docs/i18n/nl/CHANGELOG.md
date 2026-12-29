@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.6] – 2026-12-29
+
+### Nieuw – Vergelijk je achievements met die van je Steam-vrienden
+- Jouw achievements naast die van je Steam-vrienden: alles samen, vriend voor vriend en spel voor spel, tot op de losse achievement. De app ziet alleen wat Steam aan iedereen toont. Wat ze leest, blijft op deze pc; daarnaast kunnen alleen je gekoppelde telefoons het tonen.
+- **Drie weergaven:** ‘Vrienden’ zet iedereen op volgorde van ontgrendelde achievements, spellen op 100 % of gemiddelde voortgang. ‘Eén vriend’ zet je naast één persoon, spel voor spel, en kan alleen de spellen tonen waarin een van jullie er meer heeft. ‘Spel voor spel’ toont je plaats per spel en wie de meeste heeft.
+- **Tot op de losse achievement:** dubbelklik op een spel om elke achievement te zien, wat je ervoor moet doen, hoe zeldzaam hij wereldwijd is en sinds wanneer jullie hem hebben. Wat alleen je vriend heeft, staat bovenaan. Tekst van verborgen achievements blijft verborgen tot jij hem wilt zien.
+- **Zuinig met Steam:** één vraag dekt tot 100 spellen, en later wordt alleen nog gevraagd naar spellen met nieuwe speeltijd, hoogstens om de drie dagen, tenzij je het eerder wilt. Pauze, aantal vrienden en ouderdom zijn in te stellen.
+- **Waar je het vindt:** de knop ‘Achievements vergelijken’ op de pagina *Statistieken*. Vrienden en spellen die je bij de urenvergelijking hebt overgeslagen, ontbreken hier ook.
+- **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
+
 ## [3.2.5] – 2026-12-29
 
 ### Nieuw – De hele inventaris verkopen in je eigen tempo

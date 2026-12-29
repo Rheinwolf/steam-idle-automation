@@ -774,6 +774,32 @@ fc_search	Search by name
 fc_show_ahead	You have more
 fc_show_behind	The friend has more
 fc_phone_note	The PC reads this from Steam, and Steam shows it to everybody. This phone only displays it and stores none of it.
+fa_title	Compare achievements
+fa_col_unlocked	Unlocked
+fa_col_perfect	100 %% games
+fa_col_average	Average
+fa_col_started	Started
+fa_col_best	Best friend here
+fa_col_rare	Worldwide
+fa_by_unlocked	unlocked achievements
+fa_by_perfect	games at 100 %%
+fa_by_average	average completion
+fa_started	Only games both have started
+fa_line_above	Next above you: %1$s (+%2$s).
+fa_line_below	Next below you: %1$s (−%2$s).
+fa_line_two	Games in common: %1$s. You have more achievements in %2$s, %3$s in %4$s.
+fa_done	Friends with achievements: %1$s. Without: %2$s.
+fa_why_private	%1$s does not show achievements to everybody. Only %1$s can change that, in the Steam privacy settings.
+fa_yes	yes
+fa_loading	Reading the achievements …
+fa_no_achievements	This game has no achievements.
+fa_line_game	Of %1$s achievements you have %2$s and %3$s has %4$s. Both have %5$s.
+fa_mine_closed	Steam does not show your own ones: is your profile open for games?
+fa_has_all	all achievements
+fa_has_theirs	only your friend has it
+fa_has_mine	only you have it
+fa_has_both	both have it
+fa_has_nobody	neither has it
 fc_state_new	not read yet
 fc_state_error	could not be read
 fc_err_limit	Steam says: too many requests. Please try again later.
@@ -783,6 +809,7 @@ fc_loading	Loading friend list …
 fc_checked	Last looked: %s
 fc_profile	Open Steam profile
 fc_again	Read again
+fa_secret	(hidden achievement)
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin

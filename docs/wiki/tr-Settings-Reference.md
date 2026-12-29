@@ -652,6 +652,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `fc_pause` | 1 | Arkadaşlarla karşılaştır – İki soru arasındaki ara (saniye) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Arkadaşlarla karşılaştır – Arkadaşların saatleri şu kadar saat güncel sayılır [1–720] (3.1.2) |
 | `fc_hidden` | [] | Arkadaşlarla karşılaştır – Bu kişiye hiç sorma (3.1.2) |
+| `fa_by` | `unlocked` | Başarımları karşılaştır – Sıralama ölçüsü: `unlocked` = açılan başarımlar / `perfect` = %100 olan oyunlar / `average` = ortalama ilerleme (3.2.6) |
+| `fa_view` | `friends` | Başarımları karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (3.2.6) |
+| `fa_show` | `all` | Başarımları karşılaştır – Tek arkadaşta göster: `all` = tüm oyunlar / `theirs` = arkadaşında daha fazla / `mine` = sende daha fazla (3.2.6) |
+| `fa_open` | açık | Başarımları karşılaştır – Sayfa açılınca eskimiş olanları oku (3.2.6) |
+| `fa_secret` | kapalı | Başarımları karşılaştır – Gizli başarımların metnini göster (3.2.6) |
+| `fa_started` | kapalı | Başarımları karşılaştır – Yalnızca ikinizin de başladığı oyunlar (3.2.6) |
+| `fa_min_total` | 0 | Başarımları karşılaştır – Oyunlar: yalnızca bu kadar başarımdan itibaren (0 = hepsi) [0–5000] (3.2.6) |
+| `fa_unplayed` | kapalı | Başarımları karşılaştır – Oynanmamış oyunları da sor (Steam'e daha çok istek) (3.2.6) |
+| `fa_most` | 0 | Başarımları karşılaştır – Bir seferde en fazla bu kadar arkadaş (0 = hepsi) [0–2000] (3.2.6) |
+| `fa_pause` | 1 | Başarımları karşılaştır – İki soru arasındaki ara (saniye) [0–60] (3.2.6) |
+| `fa_single` | 50 | Başarımları karşılaştır – Steam yalnızca oyun oyun yanıt verirse: arkadaş başına en fazla bu kadar oyun (0 = hiç) [0–500] (3.2.6) |
+| `fa_hours` | 72 | Başarımları karşılaştır – Arkadaşların başarımları bu kadar saat güncel sayılır [1–720] (3.2.6) |
 | `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (2.6.6) |
 | `boom_what` | `idle` | Kendini imha modu – İmha türü. "Gerçekten" şu demek: Steam oyunu, Oyna'ya tıklamışsınız gibi başlatır. Programlar, araçlar, güncelleme bekleyen oyunlar ve korumaların dışladığı her şey dışarıda kalır. Başka bir başlatıcıyla çalışan oyunları kendiniz kapatmanız gerekebilir. `idle` = Tüm kütüphane boşta çalışır / `real` = Yüklü tüm oyunlar, gerçekten / `both` = İkisi de: yüklüler gerçekten, kalanı boşta (3.0.2) |
 | `boom_phone` | off | Kendini imha modu – Telefonlar bu modu başlatabilir. Kapalı (önerilir): hiçbir telefon başlatamaz, yönetici telefonu bile. Durdurmak her zaman çalışır. Yalnızca burada, bilgisayarda değiştirilebilir. (3.0.2) |
@@ -714,6 +726,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_control_settings` (2.9.8) | açık | “Kumanda” hakkı olan telefonlar programın ayarlarını değiştirebilir. Erişim, oturum açma ve diğer hizmetlerle ilgili sayfalar her zaman yönetici telefonu ister. |
 | `remote_sync_phones` (3.1.5) | açık | Ayarları değiştirebilen eşleştirilmiş telefonlar bu bilgisayarın ayarlarını paylaşır |
 | `remote_friends` (3.2.1) | `all` | Telefonlar arkadaş karşılaştırmasını görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve saatleri bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Telefon hiçbirini kaydetmez. |
+| `remote_friend_achievements` (3.2.6) | `same` | Telefonlar başarım karşılaştırmasını görebilir: `same` = Saatlerdeki gibi / `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |

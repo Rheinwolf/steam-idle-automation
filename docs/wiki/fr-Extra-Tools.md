@@ -172,6 +172,15 @@ Votre temps de jeu à côté de celui de vos amis Steam : toutes les heures, les
 - **La même règle pour tous :** vos propres heures sont demandées de la même façon que celles de vos amis, personne n'a d'avance. Pendant que des jeux tournent, vos heures continuent d'augmenter dans la liste.
 - **Où le trouver :** le bouton « Comparer avec les amis » de la page *Statistiques*. L'application interroge un ami après l'autre, au plus une fois par jour sauf si vous le voulez plus tôt. Des personnes et des jeux peuvent être exclus.
 
+## 🏅 Comparer les succès (3.2.6)
+Vos succès à côté de ceux de vos amis Steam : tous ensemble, ami par ami et jeu par jeu, jusqu'à chaque succès. L'application ne voit que ce que Steam montre à tout le monde. Ce qu'elle lit reste sur ce PC ; en dehors de lui, seuls vos téléphones associés peuvent l'afficher.
+
+- **Trois vues :** « Amis » classe tout le monde par succès débloqués, par jeux à 100 % ou par progression moyenne. « Un ami » vous place à côté d'une personne, jeu par jeu, et peut ne montrer que les jeux où l'un de vous en a plus. « Jeu par jeu » montre votre place dans chaque jeu et qui en a le plus.
+- **Jusqu'à chaque succès :** un double-clic sur un jeu montre chaque succès, ce qu'il faut faire, sa rareté dans le monde et depuis quand chacun l'a. Ce que seul votre ami possède vient en premier. Le texte des succès cachés reste masqué tant que vous ne le demandez pas.
+- **Léger pour Steam :** une requête couvre jusqu'à 100 jeux, et ensuite seuls les jeux avec du nouveau temps de jeu sont redemandés, au plus tous les trois jours sauf si vous le voulez plus tôt. Pause, nombre d'amis et ancienneté sont réglables.
+- **Où le trouver :** le bouton « Comparer les succès » sur la page *Statistiques*. Les amis et les jeux écartés de la comparaison des heures le sont ici aussi.
+- **Aussi sur Android et iPhone :** « Comparer les succès » sur la page de statistiques de l'application et sur la page de chaque jeu : le classement, un ami et chaque succès d'un jeu avec sa date. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_friend_achievements`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Le trajet est chiffré et le téléphone n'en enregistre rien.
+
 ## 🔎 Recherche dans le Store (1.4.9)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

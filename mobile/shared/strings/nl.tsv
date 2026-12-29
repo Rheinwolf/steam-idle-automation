@@ -774,6 +774,32 @@ fc_search	Zoeken op naam
 fc_show_ahead	Jij hebt meer
 fc_show_behind	De vriend heeft meer
 fc_phone_note	De pc leest dit bij Steam, en Steam toont het aan iedereen. Deze telefoon laat het alleen zien en bewaart er niets van.
+fa_title	Achievements vergelijken
+fa_col_unlocked	Ontgrendeld
+fa_col_perfect	100 %%-spellen
+fa_col_average	Gemiddeld
+fa_col_started	Begonnen
+fa_col_best	Beste vriend hier
+fa_col_rare	Wereldwijd
+fa_by_unlocked	ontgrendelde achievements
+fa_by_perfect	spellen op 100 %%
+fa_by_average	gemiddelde voortgang
+fa_started	Alleen spellen die jullie allebei zijn begonnen
+fa_line_above	Vlak boven je: %1$s (+%2$s).
+fa_line_below	Vlak onder je: %1$s (−%2$s).
+fa_line_two	Gezamenlijke spellen: %1$s. Jij hebt meer achievements in %2$s, %3$s in %4$s.
+fa_done	Vrienden met achievements: %1$s. Zonder: %2$s.
+fa_why_private	%1$s toont achievements niet aan iedereen. Alleen %1$s kan dat wijzigen, in de privacy-instellingen van Steam.
+fa_yes	ja
+fa_loading	Achievements worden gelezen …
+fa_no_achievements	Dit spel heeft geen achievements.
+fa_line_game	Van %1$s achievements heb jij er %2$s en %3$s %4$s. Allebei: %5$s.
+fa_mine_closed	Steam toont die van jou niet: staat je profiel open voor spellen?
+fa_has_all	alle achievements
+fa_has_theirs	alleen je vriend heeft hem
+fa_has_mine	alleen jij hebt hem
+fa_has_both	allebei
+fa_has_nobody	geen van beiden
 fc_state_new	nog niet gelezen
 fc_state_error	niet leesbaar
 fc_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
@@ -783,6 +809,7 @@ fc_loading	Vriendenlijst laden …
 fc_checked	Laatst gekeken: %s
 fc_profile	Steam-profiel openen
 fc_again	Opnieuw lezen
+fa_secret	(verborgen achievement)
 fleet_role_read	Alleen kijken
 fleet_role_control	Bedienen
 fleet_role_admin	Beheerder

@@ -774,6 +774,32 @@ fc_search	Buscar por nombre
 fc_show_ahead	Tú tienes más
 fc_show_behind	El amigo tiene más
 fc_phone_note	El PC lee esto de Steam, y Steam lo muestra a todos. Este móvil solo lo muestra y no guarda nada.
+fa_title	Comparar logros
+fa_col_unlocked	Desbloqueados
+fa_col_perfect	Juegos al 100 %%
+fa_col_average	Media
+fa_col_started	Empezados
+fa_col_best	Mejor amigo aquí
+fa_col_rare	En el mundo
+fa_by_unlocked	logros desbloqueados
+fa_by_perfect	juegos al 100 %%
+fa_by_average	progreso medio
+fa_started	Solo juegos que ambos han empezado
+fa_line_above	Justo por encima de ti: %1$s (+%2$s).
+fa_line_below	Justo por debajo de ti: %1$s (−%2$s).
+fa_line_two	Juegos en común: %1$s. Tú tienes más logros en %2$s, %3$s en %4$s.
+fa_done	Amigos con logros: %1$s. Sin logros: %2$s.
+fa_why_private	%1$s no muestra sus logros a todos. Solo %1$s puede cambiarlo, en los ajustes de privacidad de Steam.
+fa_yes	sí
+fa_loading	Leyendo los logros …
+fa_no_achievements	Este juego no tiene logros.
+fa_line_game	De %1$s logros, tú tienes %2$s y %3$s tiene %4$s. En común: %5$s.
+fa_mine_closed	Steam no muestra los tuyos: ¿está abierto tu perfil para los juegos?
+fa_has_all	todos los logros
+fa_has_theirs	solo tu amigo
+fa_has_mine	solo tú
+fa_has_both	ambos
+fa_has_nobody	ninguno de los dos
 fc_state_new	aún sin leer
 fc_state_error	no se pudo leer
 fc_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
@@ -783,6 +809,7 @@ fc_loading	Cargando lista de amigos …
 fc_checked	Última consulta: %s
 fc_profile	Abrir perfil de Steam
 fc_again	Leer de nuevo
+fa_secret	(logro oculto)
 fleet_role_read	Solo ver
 fleet_role_control	Controlar
 fleet_role_admin	Admin

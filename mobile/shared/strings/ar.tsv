@@ -774,6 +774,32 @@ fc_search	البحث بالاسم
 fc_show_ahead	لديك أكثر
 fc_show_behind	لدى الصديق أكثر
 fc_phone_note	يقرأ الحاسوب هذا من Steam، وSteam يعرضه للجميع. هذا الهاتف يعرضه فقط ولا يحفظ منه شيئًا.
+fa_title	مقارنة الإنجازات
+fa_col_unlocked	المفتوحة
+fa_col_perfect	ألعاب 100 %%
+fa_col_average	المتوسط
+fa_col_started	المبدوءة
+fa_col_best	أفضل صديق هنا
+fa_col_rare	عالميًا
+fa_by_unlocked	الإنجازات المفتوحة
+fa_by_perfect	الألعاب المكتملة 100 %%
+fa_by_average	متوسط الإكمال
+fa_started	فقط الألعاب التي بدأها كلاكما
+fa_line_above	فوقك مباشرة: %1$s (+%2$s).
+fa_line_below	تحتك مباشرة: %1$s (−%2$s).
+fa_line_two	الألعاب المشتركة: %1$s. إنجازاتك أكثر في %2$s، وإنجازات %3$s أكثر في %4$s.
+fa_done	أصدقاء بإنجازات ظاهرة: %1$s. من دونها: %2$s.
+fa_why_private	لا يعرض %1$s الإنجازات للجميع. ولا يستطيع تغيير ذلك إلا %1$s من إعدادات الخصوصية في Steam.
+fa_yes	نعم
+fa_loading	جارٍ قراءة الإنجازات …
+fa_no_achievements	لا توجد إنجازات في هذه اللعبة.
+fa_line_game	من أصل %1$s إنجازًا لديك %2$s ولدى %3$s %4$s. المشترك: %5$s.
+fa_mine_closed	لا يعرض Steam إنجازاتك أنت: هل ملفك مفتوح لتفاصيل الألعاب؟
+fa_has_all	كل الإنجازات
+fa_has_theirs	لدى صديقك فقط
+fa_has_mine	لديك فقط
+fa_has_both	لدى كليكما
+fa_has_nobody	ليس لدى أي منكما
 fc_state_new	لم يُقرأ بعد
 fc_state_error	تعذرت القراءة
 fc_err_limit	يقول Steam: طلبات كثيرة جدًا. حاول لاحقًا.
@@ -783,6 +809,7 @@ fc_loading	جارٍ تحميل قائمة الأصدقاء …
 fc_checked	آخر بحث: %s
 fc_profile	فتح ملف Steam الشخصي
 fc_again	القراءة مجددًا
+fa_secret	(إنجاز مخفي)
 fleet_role_read	عرض فقط
 fleet_role_control	تحكم
 fleet_role_admin	مشرف

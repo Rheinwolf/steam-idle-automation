@@ -774,6 +774,32 @@ fc_search	Nach Namen suchen
 fc_show_ahead	Du hast mehr
 fc_show_behind	Der andere hat mehr
 fc_phone_note	Der PC liest das bei Steam, und Steam zeigt es allen. Dieses Handy zeigt es nur an und speichert nichts davon.
+fa_title	Achievements vergleichen
+fa_col_unlocked	Freigeschaltet
+fa_col_perfect	100-%%-Spiele
+fa_col_average	Schnitt
+fa_col_started	Begonnen
+fa_col_best	Bester Freund hier
+fa_col_rare	Weltweit
+fa_by_unlocked	freigeschaltete Achievements
+fa_by_perfect	Spiele mit 100 %%
+fa_by_average	durchschnittlicher Fortschritt
+fa_started	Nur Spiele, die beide begonnen haben
+fa_line_above	Direkt über dir: %1$s (+%2$s).
+fa_line_below	Direkt unter dir: %1$s (−%2$s).
+fa_line_two	Gemeinsame Spiele: %1$s. Mehr Achievements hast du in %2$s, %3$s in %4$s.
+fa_done	Freunde mit Achievements: %1$s. Ohne: %2$s.
+fa_why_private	%1$s zeigt Achievements nicht allen. Ändern kann das nur %1$s selbst, in den Privatsphäre-Einstellungen von Steam.
+fa_yes	ja
+fa_loading	Lese die Achievements …
+fa_no_achievements	Dieses Spiel hat keine Achievements.
+fa_line_game	Von %1$s Achievements hast du %2$s und %3$s hat %4$s. Beide haben %5$s.
+fa_mine_closed	Deine eigenen zeigt Steam nicht: Ist dein Profil für Spiele offen?
+fa_has_all	alle Achievements
+fa_has_theirs	hat nur dein Freund
+fa_has_mine	hast nur du
+fa_has_both	haben beide
+fa_has_nobody	hat keiner
 fc_state_new	noch nicht gelesen
 fc_state_error	nicht lesbar
 fc_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
@@ -783,6 +809,7 @@ fc_loading	Lade die Freundesliste …
 fc_checked	Zuletzt nachgeschaut: %s
 fc_profile	Steam-Profil öffnen
 fc_again	Neu lesen
+fa_secret	(verstecktes Achievement)
 fleet_role_read	Nur lesen
 fleet_role_control	Steuern
 fleet_role_admin	Admin

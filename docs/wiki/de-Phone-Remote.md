@@ -194,6 +194,10 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Speichern-Knopf:** Einstellungen, die die laufende Liste neu aufbauen (Minuten je Spiel, Ziel, Reihenfolge, Ausschlüsse und mehr), warten jetzt, bis du „Speichern“ drückst. Speichern stoppt alle laufenden Spiele und fängt mit den neuen Einstellungen neu an. Die gelaufene Zeit zählt.
 - **Android und iPhone:** Dieselben Einstellungen haben dort denselben Knopf. Mehrere Änderungen gehen zusammen an den PC.
 
+## Achievements vergleichen (3.2.6)
+
+- **Auch auf Android und iPhone:** „Achievements vergleichen“ auf der Statistik-Seite der App und auf der Seite jedes Spiels: die Rangliste, ein Freund und jedes Achievement eines Spiels mit Datum. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_friend_achievements`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Unterwegs ist es verschlüsselt, und das Handy speichert nichts davon.
+
 ## Spielzeit auch am Handy mit Freunden vergleichen (3.2.1)
 
 - **Android und iPhone:** Der Vergleich mit deinen Steam-Freunden öffnet sich jetzt auf der Statistik-Seite der App: dein Platz, wer knapp über und unter dir liegt, alle der Reihe nach und jedes Spiel neben dem Freund, der es am meisten gespielt hat. Alle Stunden oder die letzten zwei Wochen, mit Suche.
