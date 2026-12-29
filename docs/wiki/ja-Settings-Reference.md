@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
-| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。再起動後に反映 (1.4.0) |
+| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` のいずれか。再起動後に反映 (1.4.0) |
 | `language_autofetch` | オン | 足りない言語を自動で取得する. 選んだ言語、更新後に古くなった言語、スマホが求めた言語が対象です。オフのときは指示した場合だけ取得します。 (3.6.0) |
 | `setup_show` | `first` | セットアップアシスタントを表示: `first` (初回のみ), `always` (起動のたびに), `never` (表示しない). いちばん大事な設定を順番に確認します。自動起動時と更新後に勝手に開くことはありません。 (2.9.1) |
 | `steam_path` | 自動 | Steam フォルダー |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Steam のダウンロード – 一覧を … 日間残す（0 = ずっと） [0–3650] (3.4.6) |
 | `dl_desktop` | オン | Steam のダウンロード – この PC に通知 (3.4.6) |
 | `dl_phone` | オン | Steam のダウンロード – スマホに通知 (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | セーブデータ (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Steam で非表示のものも含む (2.5.5) |

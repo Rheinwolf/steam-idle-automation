@@ -29,12 +29,6 @@ WizardImageBackColor=#0b111b
 ; The Welcome page shows the tall picture; the classic build skips it.
 DisableWelcomePage=no
 
-[CustomMessages]
-english.DesignCopied=%1 files copied
-german.DesignCopied=%1 Dateien kopiert
-english.DesignCopiedOne=1 file copied
-german.DesignCopiedOne=1 Datei kopiert
-
 [Code]
 const
   DesignGwlExStyle = -20;

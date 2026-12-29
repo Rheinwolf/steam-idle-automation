@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.3] – 2026-12-30
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### Corretto – Le lingue restano, le mod scollegate non sono perse, i programmi partono sempre

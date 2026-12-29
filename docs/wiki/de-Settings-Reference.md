@@ -9,7 +9,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 |---|---|---|
 | `api_key` | leer | Steam-Web-API-Key (optional, 32 Zeichen) |
 | `steam_id` | auto | deine 17-stellige SteamID64 |
-| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; gilt nach einem Neustart (1.4.0) |
+| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; gilt nach einem Neustart (1.4.0) |
 | `language_autofetch` | an | Fehlende Sprachen automatisch holen. Die gewählte Sprache, eine nach einem Update veraltete und die Sprache eines Handys, das danach fragt. Ausgeschaltet nur, wenn du es sagst. (3.6.0) |
 | `setup_show` | `first` | Einrichtungsassistenten zeigen: `first` (Nur beim ersten Mal), `always` (Bei jedem Start), `never` (Nie). Er geht die wichtigsten Einstellungen Schritt für Schritt durch. Beim Autostart und nach einem Update öffnet er sich nie von selbst. (2.9.1) |
 | `steam_path` | auto | Steam-Ordner |
@@ -874,7 +874,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `dl_keep` | 365 | Steam-Downloads – Liste … Tage behalten (0 = für immer) [0–3650] (3.4.6) |
 | `dl_desktop` | an | Steam-Downloads – Meldung auf diesem PC (3.4.6) |
 | `dl_phone` | an | Steam-Downloads – Meldung auf dem Handy (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | Spielstände (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Auch deren Spielstände suchen (empfohlen) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Spiele, die du selbst in Steam eingetragen hast (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Auch die in Steam ausgeblendeten (2.5.5) |

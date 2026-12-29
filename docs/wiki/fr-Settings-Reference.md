@@ -9,7 +9,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 |---|---|---|
 | `api_key` | vide | clé Steam Web API (facultative, 32 caractères) |
 | `steam_id` | auto | votre SteamID64 à 17 chiffres |
-| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; s'applique après un redémarrage (1.4.0) |
+| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; s'applique après un redémarrage (1.4.0) |
 | `language_autofetch` | activé | Récupérer automatiquement les langues manquantes. La langue choisie, une langue périmée après une mise à jour et celle d’un téléphone qui la demande. Désactivé : seulement si vous le dites. (3.6.0) |
 | `setup_show` | `first` | Afficher l'assistant de configuration: `first` (Seulement la première fois), `always` (À chaque démarrage), `never` (Jamais). Il parcourt les réglages les plus importants étape par étape. Il ne s'ouvre jamais de lui-même au démarrage de l'ordinateur ni après une mise à jour. (2.9.1) |
 | `steam_path` | auto | dossier Steam |
@@ -874,7 +874,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `dl_keep` | 365 | Téléchargements Steam – Garder la liste … jours (0 = pour toujours) [0–3650] (3.4.6) |
 | `dl_desktop` | activé | Téléchargements Steam – Message sur ce PC (3.4.6) |
 | `dl_phone` | activé | Téléchargements Steam – Message sur le téléphone (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | sauvegardes (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Chercher aussi leurs sauvegardes (recommandé) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Jeux que vous avez ajoutés vous-même à Steam (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Aussi ceux masqués dans Steam (2.5.5) |

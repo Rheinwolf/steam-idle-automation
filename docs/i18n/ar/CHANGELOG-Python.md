@@ -4,6 +4,12 @@
 
 الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 
+## [3.6.3] – 2026-12-30
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### أُصلح – اللغات تبقى، والتعديلات على قرص مفصول لا تضيع، والبرامج تعمل بثبات

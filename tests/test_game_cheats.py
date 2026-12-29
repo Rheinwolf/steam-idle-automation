@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import game_cheats as gc  # noqa: E402
-from steam_idle import game_mods, save_editor  # noqa: E402
+from steam_idle import game_mods, i18n, save_editor  # noqa: E402
 
-LANGS = {"en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi"}
+LANGS = set(i18n.LANGUAGE_NAMES)
 DEFS = gc.Definitions.load()
 
 
@@ -141,7 +141,7 @@ class Files(unittest.TestCase):
 # ---------------------------------------------------------------- descriptions
 
 class DefinitionTests(unittest.TestCase):
-    def test_every_game_is_usable_and_every_text_exists_in_17_languages(self) -> None:
+    def test_every_game_is_usable_and_every_text_exists_in_all_languages(self) -> None:
         seen = set()
         for g in DEFS.games:
             self.assertEqual(gc.check_game(g), "", g["name"])

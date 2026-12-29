@@ -17,28 +17,6 @@
 ;        (comma-separated exe names to close, e.g. "app.exe,worker.exe"),
 ;        #define LanguageKey (= UninstallKey) and LanguageFiles for languages.isi and language_page.isi.
 
-[CustomMessages]
-english.UpdateCaption=Update
-german.UpdateCaption=Update
-english.UpdateReady=The installed program will be updated in its current folder. Your settings and progress stay as they are.
-german.UpdateReady=Das installierte Programm wird in seinem bisherigen Ordner aktualisiert. Einstellungen und Fortschritt bleiben erhalten.
-english.UpdateLine=Update %1 → %2
-german.UpdateLine=Update %1 → %2
-english.UpdateSame=Reinstall %1
-german.UpdateSame=%1 neu installieren
-english.UpdateFolder=Folder:
-german.UpdateFolder=Ordner:
-english.KeepDesktopIcon=Keep the desktop shortcut
-german.KeepDesktopIcon=Desktop-Symbol behalten
-english.UpdateTasksLabel=Ticked: the desktop shortcut stays (or is created). Unticked: it is removed.
-german.UpdateTasksLabel=Haken gesetzt: Das Desktop-Symbol bleibt (oder wird angelegt). Haken weg: Es wird gelöscht.
-english.MemoIconKeep=Desktop shortcut: stays
-german.MemoIconKeep=Desktop-Symbol: bleibt
-english.MemoIconAdd=Desktop shortcut: will be created
-german.MemoIconAdd=Desktop-Symbol: wird angelegt
-english.MemoIconRemove=Desktop shortcut: will be removed
-german.MemoIconRemove=Desktop-Symbol: wird gelöscht
-
 [InstallDelete]
 ; Unticked "Keep the desktop shortcut" during an update: remove it.
 Type: files; Name: "{autodesktop}\{#ShortName}.lnk"; Tasks: not desktopicon

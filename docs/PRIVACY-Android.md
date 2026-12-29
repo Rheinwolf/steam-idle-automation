@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -341,3 +341,103 @@ Sorular: <support@rheinwolf.net>
 - हटाना: ऐप में PC हटाएँ, तो उसका डेटा इस फ़ोन से मिट जाता है। ऐप अनइंस्टॉल करने पर यहाँ सहेजा गया सब कुछ मिट जाता है।
 
 प्रश्न: <support@rheinwolf.net>
+
+## Kebijakan privasi aplikasi Android “SIA: Remote Control”
+
+- Kami tidak mengumpulkan apa pun. Tidak ada server milik kami, tidak ada akun, iklan, atau pelacakan.
+- Aplikasi berbicara langsung dengan PC-mu sendiri, terenkripsi selama kamu tidak mematikannya di PC. Data penyandingan, pengaturan, dan pesan tetap di HP ini, dienkripsi dengan kunci dari Android Keystore, dan tidak ikut dalam cadangan.
+- Kamera: hanya untuk memindai kode QR PC-mu. Gambar tidak disimpan. Jaringan lokal: hanya untuk menjangkau PC-mu.
+- Perintah suara: yang mendengarkan adalah pengenalan suara HP-mu. Aplikasi ini tidak punya akses ke mikrofon: ia hanya menerima teksnya dan mengirimkannya ke PC-mu. Tergantung HP-nya, pengenalan suara itu bisa mengirim suaramu ke pembuatnya, misalnya Google. Sebuah sakelar di aplikasi memintanya untuk tetap di HP.
+- Gambar game berasal dari server gambar Steam, yang melihat alamat IP-mu dan gambar mana yang diminta. Gambar bisa dimatikan di pengaturan desain.
+- Notifikasi bersifat opsional. Untuk itu aplikasi menjaga sambungannya sendiri ke PC-mu, tanpa layanan push Google. Aplikasi terpisah ntfy adalah cara lain, dengan aturannya sendiri.
+- Widget di layar utama meminta angka baru dari PC-mu sendiri secara otomatis dan menyimpan yang terakhir secara terenkripsi di HP ini. Siapa pun yang melihat layar utamamu juga melihatnya; nama PC bisa disembunyikan.
+- Perbandingan dengan teman Steam menampilkan nama dan jam yang dibaca PC-mu sendiri dari Steam, tempat semua orang bisa melihatnya. Data itu sampai ke HP ini hanya lewat sambungan terenkripsi dan tidak disimpan di sini. Ini bisa dimatikan di PC.
+- Perbandingan pencapaian menampilkan nama teman Steam serta pencapaian mana yang mereka buka dan kapan, juga hanya seperti yang dibaca PC-mu sendiri dari Steam. Data itu sampai ke HP ini hanya lewat sambungan terenkripsi dan tidak disimpan di sini. Untuk ini ada sakelar sendiri di PC.
+- PC-mu sendiri menerima nama, model, versi Android, dan tanggal pembaruan keamanan HP ini serta versi aplikasinya, supaya kamu bisa membedakan HP-HP-mu.
+- Pesan antarperangkatmu terenkripsi ujung ke ujung. Kalau kamu menyiapkan kotak surat Cloudflare sendiri, hanya data tersegel yang melewatinya; Cloudflare melihat alamat internet, waktu, dan ukuran, bukan isinya.
+- Catatan perubahan dimuat dari GitHub saat kamu membukanya. GitHub lalu melihat alamat IP-mu; tidak ada apa pun tentang kamu atau PC-mu yang ikut dikirim. Versi dari GitHub juga menanyakan versi terbaru di sana, dan ini bisa dimatikan; versi dari Google Play tidak melakukannya.
+- Ikhtisar alamat IP menanyakan ke Cloudflare dengan alamat mana internet melihat HP ini; tidak ada hal lain yang ikut dikirim. PC-mu sendiri menerima alamat HP ini supaya bisa menampilkannya. Keduanya bisa dimatikan di sana.
+- Demo memakai data rekaan dan tidak mengirim apa pun.
+- Menghapus: hapus PC di aplikasi, dan datanya di HP ini hilang. Mencopot aplikasi menghapus semua yang disimpannya di sini.
+
+Pertanyaan: <support@rheinwolf.net>
+
+## Chính sách quyền riêng tư của ứng dụng Android “SIA: Remote Control”
+
+- Chúng tôi không thu thập gì cả. Không có máy chủ nào của chúng tôi, không tài khoản, không quảng cáo, không theo dõi.
+- Ứng dụng nói chuyện trực tiếp với PC của chính bạn, có mã hóa trừ khi bạn tắt điều đó trên PC. Dữ liệu ghép nối, cài đặt và tin nhắn ở lại trên điện thoại này, được mã hóa bằng khóa trong Android Keystore và không nằm trong bản sao lưu nào.
+- Máy ảnh: chỉ để quét mã QR của PC. Ảnh không được lưu. Mạng nội bộ: chỉ để kết nối tới PC của bạn.
+- Lệnh thoại: việc nghe do tính năng nhận dạng giọng nói của điện thoại đảm nhiệm. Ứng dụng này không có quyền dùng micrô: nó chỉ nhận văn bản và gửi tới PC của bạn. Tùy điện thoại, tính năng đó có thể gửi giọng nói của bạn tới nhà sản xuất, ví dụ Google. Một công tắc trong ứng dụng yêu cầu nó xử lý ngay trên điện thoại.
+- Ảnh game đến từ máy chủ ảnh của Steam, máy chủ này thấy địa chỉ IP của bạn và ảnh nào được yêu cầu. Bạn có thể tắt ảnh trong cài đặt giao diện.
+- Thông báo là tùy chọn. Ứng dụng tự giữ kết nối riêng tới PC của bạn cho việc này, không dùng dịch vụ đẩy của Google. Ứng dụng riêng ntfy là một cách khác, với quy định riêng của nó.
+- Tiện ích trên màn hình chính tự hỏi PC của bạn số liệu mới và giữ số liệu gần nhất ở dạng mã hóa trên điện thoại này. Ai nhìn thấy màn hình chính của bạn cũng thấy chúng; tên PC có thể ẩn đi.
+- Phần so sánh với bạn bè Steam hiện tên và số giờ mà PC của bạn đọc từ Steam, nơi ai cũng xem được. Chúng chỉ đến điện thoại này qua kết nối mã hóa và không được lưu ở đây. Bạn có thể tắt trên PC.
+- Phần so sánh thành tựu hiện tên bạn bè Steam cùng việc họ đã mở khóa thành tựu nào và khi nào, cũng chỉ đúng như PC của bạn đọc từ Steam. Dữ liệu chỉ đến điện thoại này qua kết nối mã hóa và không được lưu ở đây. Trên PC có công tắc riêng cho phần này.
+- PC của bạn nhận tên, kiểu máy, phiên bản Android, ngày cập nhật bảo mật của điện thoại này và phiên bản ứng dụng, để bạn phân biệt được các điện thoại của mình.
+- Tin nhắn giữa các thiết bị của bạn được mã hóa đầu cuối. Nếu bạn lập hộp thư Cloudflare của riêng mình thì chỉ dữ liệu niêm phong đi qua đó; Cloudflare thấy địa chỉ internet, thời gian và kích thước, không thấy nội dung.
+- Nhật ký thay đổi được tải từ GitHub khi bạn mở. Khi đó GitHub thấy địa chỉ IP của bạn; không có gì về bạn hay PC của bạn được gửi kèm. Bản từ GitHub cũng hỏi ở đó phiên bản mới nhất, việc này có thể tắt; bản từ Google Play thì không.
+- Phần tổng quan địa chỉ IP hỏi Cloudflare xem internet thấy điện thoại này ở địa chỉ nào; không gửi kèm gì khác. PC của bạn nhận các địa chỉ của điện thoại này để có thể hiển thị. Cả hai đều có thể tắt ở đó.
+- Bản dùng thử dùng dữ liệu bịa ra và không gửi gì.
+- Xóa: gỡ PC khỏi ứng dụng là dữ liệu của nó trên điện thoại này biến mất. Gỡ cài đặt ứng dụng sẽ xóa mọi thứ nó đã lưu ở đây.
+
+Câu hỏi: <support@rheinwolf.net>
+
+## นโยบายความเป็นส่วนตัวของแอป Android “SIA: Remote Control”
+
+- เราไม่เก็บข้อมูลใด ๆ ไม่มีเซิร์ฟเวอร์ของเรา ไม่มีบัญชี ไม่มีโฆษณา และไม่มีการติดตาม
+- แอปคุยกับพีซีของคุณโดยตรง โดยเข้ารหัสตราบใดที่คุณไม่ได้ปิดไว้บนพีซี ข้อมูลการจับคู่ การตั้งค่า และข้อความอยู่บนมือถือเครื่องนี้ เข้ารหัสด้วยกุญแจจาก Android Keystore และไม่ถูกรวมในการสำรองข้อมูล
+- กล้อง: ใช้สแกน QR โค้ดของพีซีเท่านั้น ไม่มีการเก็บภาพ เครือข่ายภายใน: ใช้เพื่อเชื่อมต่อกับพีซีของคุณเท่านั้น
+- คำสั่งเสียง: ผู้ฟังคือระบบรู้จำเสียงพูดของมือถือคุณ แอปนี้เข้าถึงไมโครโฟนไม่ได้ ได้รับเพียงข้อความแล้วส่งต่อไปยังพีซีของคุณ ระบบรู้จำเสียงของมือถือบางรุ่นอาจส่งเสียงของคุณไปยังผู้ผลิต เช่น Google มีสวิตช์ในแอปที่ขอให้ประมวลผลบนมือถือเท่านั้น
+- รูปเกมมาจากเซิร์ฟเวอร์รูปภาพของ Steam ซึ่งเห็นที่อยู่ IP ของคุณและรูปที่ขอ คุณปิดรูปได้ในการตั้งค่าดีไซน์
+- การแจ้งเตือนเป็นทางเลือก แอปรักษาการเชื่อมต่อของตัวเองกับพีซีของคุณเพื่อการนี้ โดยไม่ใช้บริการพุชของ Google แอป ntfy ที่แยกต่างหากเป็นอีกทางหนึ่ง ซึ่งมีกฎของตัวเอง
+- วิดเจ็ตบนหน้าจอหลักขอตัวเลขใหม่จากพีซีของคุณเอง และเก็บตัวเลขล่าสุดแบบเข้ารหัสไว้บนมือถือเครื่องนี้ ใครเห็นหน้าจอหลักของคุณก็เห็นตัวเลขเหล่านั้นด้วย ชื่อพีซีซ่อนได้
+- การเปรียบเทียบกับเพื่อนใน Steam แสดงชื่อและชั่วโมงที่พีซีของคุณอ่านจาก Steam ซึ่งทุกคนดูได้อยู่แล้ว ข้อมูลมาถึงมือถือเครื่องนี้ผ่านการเชื่อมต่อที่เข้ารหัสเท่านั้นและไม่ถูกเก็บไว้ที่นี่ คุณปิดได้บนพีซี
+- การเปรียบเทียบความสำเร็จแสดงชื่อเพื่อนใน Steam และความสำเร็จที่พวกเขาปลดล็อกพร้อมเวลา เท่าที่พีซีของคุณอ่านจาก Steam เช่นกัน ข้อมูลมาถึงมือถือเครื่องนี้ผ่านการเชื่อมต่อที่เข้ารหัสเท่านั้นและไม่ถูกเก็บไว้ที่นี่ มีสวิตช์แยกต่างหากบนพีซี
+- พีซีของคุณได้รับชื่อ รุ่น เวอร์ชัน Android วันที่อัปเดตความปลอดภัยของมือถือเครื่องนี้ และเวอร์ชันของแอป เพื่อให้คุณแยกมือถือแต่ละเครื่องได้
+- ข้อความระหว่างอุปกรณ์ของคุณเข้ารหัสจากต้นทางถึงปลายทาง ถ้าคุณตั้งกล่องจดหมาย Cloudflare ของตัวเอง จะมีเพียงข้อมูลที่ปิดผนึกแล้วผ่านไป Cloudflare เห็นที่อยู่อินเทอร์เน็ต เวลา และขนาด แต่ไม่เห็นเนื้อหา
+- บันทึกการเปลี่ยนแปลงโหลดจาก GitHub เมื่อคุณเปิดดู ตอนนั้น GitHub เห็นที่อยู่ IP ของคุณ แต่ไม่มีการส่งข้อมูลเกี่ยวกับคุณหรือพีซีของคุณไปด้วย เวอร์ชันจาก GitHub จะถามหาเวอร์ชันล่าสุดที่นั่นด้วย ซึ่งปิดได้ ส่วนเวอร์ชันจาก Google Play ไม่ทำเช่นนั้น
+- ภาพรวมที่อยู่ IP ถาม Cloudflare ว่าอินเทอร์เน็ตเห็นมือถือเครื่องนี้จากที่อยู่ใด ไม่มีการส่งอย่างอื่นไปด้วย พีซีของคุณได้รับที่อยู่ของมือถือเครื่องนี้เพื่อนำไปแสดง ปิดได้ทั้งสองอย่างที่นั่น
+- เดโมใช้ข้อมูลสมมติและไม่ส่งอะไรเลย
+- การลบ: ลบพีซีออกจากแอป แล้วข้อมูลของพีซีนั้นบนมือถือเครื่องนี้จะหายไป การถอนการติดตั้งแอปจะลบทุกอย่างที่แอปเก็บไว้ที่นี่
+
+คำถาม: <support@rheinwolf.net>
+
+## Android অ্যাপ “SIA: Remote Control”-এর গোপনীয়তা নীতি
+
+- আমরা কিছুই সংগ্রহ করি না। আমাদের কোনো সার্ভার, অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই।
+- অ্যাপটি সরাসরি আপনার নিজের পিসির সঙ্গে কথা বলে, এনক্রিপ্ট করে, যতক্ষণ না আপনি পিসিতে তা বন্ধ করেন। পেয়ারিংয়ের তথ্য, সেটিংস ও বার্তা এই ফোনেই থাকে, Android Keystore-এর কী দিয়ে এনক্রিপ্ট করা, এবং কোনো ব্যাকআপে যায় না।
+- ক্যামেরা: শুধু আপনার পিসির QR কোড স্ক্যান করতে। ছবি সংরক্ষণ করা হয় না। লোকাল নেটওয়ার্ক: শুধু আপনার পিসিতে পৌঁছাতে।
+- ভয়েস কমান্ড: শোনার কাজটা করে আপনার ফোনের স্পিচ রিকগনিশন। এই অ্যাপের মাইক্রোফোনে কোনো অ্যাক্সেস নেই: এটি শুধু লেখাটা পায় এবং আপনার পিসিতে পাঠায়। ফোনভেদে তার স্পিচ রিকগনিশন আপনার কণ্ঠ নির্মাতার কাছে পাঠাতে পারে, যেমন Google। অ্যাপের একটি সুইচ তাকে ফোনেই থাকতে বলে।
+- গেমের ছবি আসে Steam-এর ছবির সার্ভার থেকে, যা আপনার IP ঠিকানা ও কোন ছবি চাওয়া হয়েছে তা দেখে। ডিজাইন সেটিংসে ছবি বন্ধ করা যায়।
+- নোটিফিকেশন ঐচ্ছিক। এর জন্য অ্যাপটি Google-এর পুশ সেবা ছাড়াই আপনার পিসির সঙ্গে নিজের সংযোগ রাখে। আলাদা অ্যাপ ntfy আরেকটি উপায়, তার নিজস্ব নিয়মসহ।
+- হোম স্ক্রিনের উইজেট নিজে থেকেই আপনার নিজের পিসির কাছে নতুন সংখ্যা চায় এবং শেষ সংখ্যাগুলো এই ফোনে এনক্রিপ্ট করে রাখে। যে আপনার হোম স্ক্রিন দেখে, সে ওগুলোও দেখে; পিসির নাম লুকানো যায়।
+- Steam বন্ধুদের সঙ্গে তুলনায় সেই নাম ও ঘণ্টা দেখা যায় যা আপনার নিজের পিসি Steam থেকে পড়েছে, যেখানে সবাই তা দেখতে পারে। এগুলো শুধু এনক্রিপ্ট করা সংযোগ দিয়ে এই ফোনে আসে এবং এখানে সংরক্ষণ করা হয় না। পিসিতে এটি বন্ধ করা যায়।
+- অর্জনের তুলনায় Steam বন্ধুদের নাম এবং তারা কোন অর্জন কখন আনলক করেছে তা দেখা যায়, এখানেও শুধু আপনার নিজের পিসি Steam থেকে যা পড়েছে তা-ই। এটি শুধু এনক্রিপ্ট করা সংযোগ দিয়ে এই ফোনে আসে এবং এখানে সংরক্ষণ করা হয় না। পিসিতে এর জন্য আলাদা সুইচ আছে।
+- আপনার নিজের পিসি এই ফোনের নাম, মডেল, Android সংস্করণ, নিরাপত্তা আপডেটের তারিখ এবং অ্যাপের সংস্করণ পায়, যাতে আপনি আপনার ফোনগুলো আলাদা করতে পারেন।
+- আপনার ডিভাইসগুলোর মধ্যকার বার্তা এন্ড-টু-এন্ড এনক্রিপ্ট করা। আপনি নিজের Cloudflare মেইলবক্স বসালে তার ভেতর দিয়ে শুধু সিল করা তথ্য যায়; Cloudflare ইন্টারনেট ঠিকানা, সময় ও আকার দেখে, বিষয়বস্তু নয়।
+- পরিবর্তন তালিকা খুললে তা GitHub থেকে লোড হয়। তখন GitHub আপনার IP ঠিকানা দেখে; আপনার বা আপনার পিসির বিষয়ে কিছু পাঠানো হয় না। GitHub-এর সংস্করণটি সেখানে সবচেয়ে নতুন সংস্করণও জানতে চায়, যা বন্ধ করা যায়; Google Play-এর সংস্করণ তা করে না।
+- IP ঠিকানার সারসংক্ষেপ Cloudflare-কে জিজ্ঞেস করে ইন্টারনেট এই ফোনকে কোন ঠিকানায় দেখে; আর কিছু পাঠানো হয় না। আপনার নিজের পিসি এই ফোনের ঠিকানাগুলো পায়, যাতে সেগুলো দেখাতে পারে। দুটোই সেখানে বন্ধ করা যায়।
+- ডেমো বানানো তথ্য ব্যবহার করে এবং কিছুই পাঠায় না।
+- মোছা: অ্যাপে পিসিটি সরান, তাহলে এই ফোনে তার তথ্য মুছে যায়। অ্যাপ আনইনস্টল করলে এখানে সংরক্ষিত সবকিছু মুছে যায়।
+
+প্রশ্ন: <support@rheinwolf.net>
+
+## Android ایپ ‏“SIA: Remote Control” کی رازداری کی پالیسی
+
+- ہم کچھ بھی جمع نہیں کرتے۔ ہمارا کوئی سرور نہیں، نہ اکاؤنٹ، نہ اشتہار، نہ ٹریکنگ۔
+- ایپ براہِ راست آپ کے اپنے پی سی سے بات کرتی ہے، انکرپٹڈ، جب تک آپ پی سی پر اسے بند نہ کریں۔ پیئرنگ کا ڈیٹا، سیٹنگز اور پیغامات اسی فون پر رہتے ہیں، Android Keystore کی کلید سے انکرپٹ شدہ، اور کسی بیک اپ میں شامل نہیں ہوتے۔
+- کیمرہ: صرف آپ کے پی سی کا QR کوڈ اسکین کرنے کے لیے۔ تصویریں محفوظ نہیں کی جاتیں۔ مقامی نیٹ ورک: صرف آپ کے پی سی تک پہنچنے کے لیے۔
+- صوتی احکامات: سننے کا کام آپ کے فون کی آواز کی پہچان کرتی ہے۔ اس ایپ کو مائیکروفون تک رسائی نہیں: اسے صرف متن ملتا ہے جو یہ آپ کے پی سی کو بھیجتی ہے۔ فون کے لحاظ سے اس کی آواز کی پہچان آپ کی آواز اپنے بنانے والے کو بھیج سکتی ہے، مثلاً Google کو۔ ایپ کا ایک سوئچ اسے فون ہی پر رہنے کو کہتا ہے۔
+- گیمز کی تصویریں Steam کے تصویری سرور سے آتی ہیں، جو آپ کا IP پتا اور مانگی گئی تصویر دیکھتا ہے۔ ڈیزائن کی سیٹنگز میں تصویریں بند کی جا سکتی ہیں۔
+- اطلاعات اختیاری ہیں۔ ان کے لیے ایپ Google کی پش سروس کے بغیر آپ کے پی سی سے اپنا رابطہ قائم رکھتی ہے۔ الگ ایپ ntfy دوسرا طریقہ ہے، اپنے قواعد کے ساتھ۔
+- ہوم اسکرین کا ویجیٹ خود آپ کے اپنے پی سی سے نئے اعداد مانگتا ہے اور آخری اعداد اس فون پر انکرپٹ کر کے رکھتا ہے۔ جو آپ کی ہوم اسکرین دیکھتا ہے وہ انہیں بھی دیکھتا ہے؛ پی سی کا نام چھپایا جا سکتا ہے۔
+- Steam دوستوں سے موازنہ وہ نام اور گھنٹے دکھاتا ہے جو آپ کے اپنے پی سی نے Steam سے پڑھے، جہاں انہیں ہر کوئی دیکھ سکتا ہے۔ یہ اس فون تک صرف انکرپٹڈ رابطے سے پہنچتے ہیں اور یہاں محفوظ نہیں ہوتے۔ اسے پی سی پر بند کیا جا سکتا ہے۔
+- اچیومنٹس کا موازنہ Steam دوستوں کے نام اور یہ دکھاتا ہے کہ انہوں نے کون سی اچیومنٹ کب کھولی، یہاں بھی صرف وہی جو آپ کے اپنے پی سی نے Steam سے پڑھا۔ یہ اس فون تک صرف انکرپٹڈ رابطے سے پہنچتا ہے اور یہاں محفوظ نہیں ہوتا۔ پی سی پر اس کا الگ سوئچ ہے۔
+- آپ کے اپنے پی سی کو اس فون کا نام، ماڈل، Android ورژن، سیکیورٹی اپ ڈیٹ کی تاریخ اور ایپ کا ورژن ملتا ہے، تاکہ آپ اپنے فونز میں فرق کر سکیں۔
+- آپ کے آلات کے درمیان پیغامات اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ اگر آپ اپنا Cloudflare میل باکس لگائیں تو اس سے صرف مہر بند ڈیٹا گزرتا ہے؛ Cloudflare انٹرنیٹ پتے، وقت اور حجم دیکھتا ہے، مواد نہیں۔
+- تبدیلیوں کی فہرست کھولنے پر GitHub سے لوڈ ہوتی ہے۔ تب GitHub آپ کا IP پتا دیکھتا ہے؛ آپ یا آپ کے پی سی کے بارے میں کچھ نہیں بھیجا جاتا۔ GitHub والا ورژن وہاں تازہ ترین ورژن بھی پوچھتا ہے، جسے بند کیا جا سکتا ہے؛ Google Play والا ورژن ایسا نہیں کرتا۔
+- IP پتوں کا جائزہ Cloudflare سے پوچھتا ہے کہ انٹرنیٹ اس فون کو کس پتے سے دیکھتا ہے؛ اور کچھ نہیں بھیجا جاتا۔ آپ کے اپنے پی سی کو اس فون کے پتے ملتے ہیں تاکہ وہ انہیں دکھا سکے۔ دونوں وہیں بند کیے جا سکتے ہیں۔
+- ڈیمو فرضی ڈیٹا استعمال کرتا ہے اور کچھ نہیں بھیجتا۔
+- حذف کرنا: ایپ میں پی سی ہٹائیں تو اس فون سے اس کا ڈیٹا ختم ہو جاتا ہے۔ ایپ اَن انسٹال کرنے سے وہ سب مٹ جاتا ہے جو اس نے یہاں محفوظ کیا۔
+
+سوالات: <support@rheinwolf.net>

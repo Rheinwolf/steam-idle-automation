@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.6.3] – 2026-12-30
+
+### Yeni – Beş yeni dil: Endonezce, Vietnamca, Tayca, Bengalce ve Urduca
+- **17 yerine 22 dil:** Program artık şu dilleri de konuşuyor: Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Android ve iPhone uygulamaları ile tarayıcı eklentisi de öyle, ayrıca her dilin kendi README dosyası var.
+- **Tek tıkla:** Onları “Ayarlar → Genel → Dilleri yönet …” altında bulursun. Yeni bir kurulumda sisteminin dili kendiliğinden işaretlidir.
+- **Urduca sağdan sola:** Pencereler, listeler ve düğmeler Arapçada olduğu gibi aynalanır. Tayca, Bengalce ve Urduca için yazı tipleri programla birlikte gelir, böylece hiçbir harf boş bir kutuya dönüşmez. Arapça da bundan yararlanır: Düğme sıraları artık sağdan başlar, oklar ve büyüteçler metnin üstünü örtmez.
+- **Kurulum senin dilini konuşuyor:** Windows ve Linux kurulumu artık 22 dilin tamamında var, şimdiye kadar yalnızca Almanca veya İngilizceydi. Mac indirmesindeki not da her dilde mevcut.
+- **Hiçbir şey eksik değil:** Beş yeni dilde wiki, değişiklik günlükleri ve GitHub'daki tüm sayfalar da var. Kulağa tuhaf gelen bir şey olursa haber ver; düzeltmeler memnuniyetle karşılanır.
+
 ## [3.6.0] – 2026-12-30
 
 ### Yeni – Her dil ayrı bir dosya

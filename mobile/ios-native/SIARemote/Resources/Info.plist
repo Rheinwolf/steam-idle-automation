@@ -35,6 +35,11 @@
 		<string>ko</string>
 		<string>ar</string>
 		<string>hi</string>
+		<string>id</string>
+		<string>vi</string>
+		<string>th</string>
+		<string>bn</string>
+		<string>ur</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.3] – 2026-12-30
+
+### Novità – Altre cinque lingue da leggere e da parlare
+- **Anche i comandi vocali:** le app ora capiscono anche indonesiano, vietnamita, thailandese, bengalese e urdu, se il riconoscimento vocale del tuo telefono conosce la lingua (Android e iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Corretto – Gli elenchi del PC sono giusti

@@ -25,9 +25,38 @@ class SetupApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Steam Idle Automation Setup',
       theme: Sia.theme(),
+      // v3.6.3: every language of the program, Arabic and Urdu from right to left. Around the
+      // Navigator, so that menus and questions follow too.
+      builder: (context, child) => ValueListenableBuilder(
+        valueListenable: backend.windowLanguage,
+        builder: (context, code, _) => Localizations.override(
+          context: context,
+          locale: S(code).locale, // Chinese and Japanese draw the same character differently
+          delegates: const [_EnglishMaterial()],
+          child: Directionality(
+            textDirection: S(code).rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+            child: child!,
+          ),
+        ),
+      ),
       home: SetupHome(backend: backend, startPage: startPage),
     );
   }
+}
+
+/// Flutter's own words (only read out by screen readers) exist without another package in English only;
+/// without this delegate, menus would refuse to open in another language.
+class _EnglishMaterial extends LocalizationsDelegate<MaterialLocalizations> {
+  const _EnglishMaterial();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) => DefaultMaterialLocalizations.load(locale);
+
+  @override
+  bool shouldReload(_EnglishMaterial old) => false;
 }
 
 /// Progress of one program on the Installing page.
@@ -63,10 +92,8 @@ class SetupHome extends StatefulWidget {
 }
 
 class SetupHomeState extends State<SetupHome> {
-  /// Language of the window: the one Windows uses (German or English),
-  /// switchable on the welcome page (v1.2.6).
-  late bool german = widget.backend.info.german;
-  S get s => S(german);
+  /// Language of the window: the one of the system, switchable on the welcome page (v1.2.6).
+  S get s => S(widget.backend.windowLanguage.value);
   late int page = math.min(widget.startPage, 1);
   List<AppState>? apps;
   /// Desktop shortcut. Starts as it is now: kept when there is one, created for a
@@ -74,6 +101,9 @@ class SetupHomeState extends State<SetupHome> {
   final Map<AppKind, bool> desktopIcons = {};
   final Map<AppKind, AppRun> runs = {};
   final Set<AppKind> launched = {};
+
+  /// Ticked before anybody chose: they lead the list, so that nobody has to scroll for the own language (v3.6.3).
+  Set<String> firstLanguages = const {};
   bool installing = false;
 
   SetupInfo get info => widget.backend.info;
@@ -106,6 +136,7 @@ class SetupHomeState extends State<SetupHome> {
     setState(() {
       apps = found.where((a) => a.available).toList();
       widget.backend.languages = apps!.map((a) => a.languages).nonNulls.firstOrNull ?? widget.backend.languages;
+      firstLanguages = widget.backend.languages;
       desktopIcons
         ..clear()
         ..addEntries(apps!.map((a) => MapEntry(a.kind, a.installed ? a.desktopShortcut : true)));
@@ -278,7 +309,7 @@ class _TitleBar extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               '${state.s.title} ${state.info.version} · ${state.s.setupWord}',
-              style: const TextStyle(color: Sia.muted, fontSize: 12.5, letterSpacing: 0.4),
+              style: TextStyle(color: Sia.muted, fontSize: 12.5, letterSpacing: letterRoom(state.s.setupWord, 0.4)),
             ),
             const Spacer(),
             _WinButton(icon: Icons.remove_rounded, onTap: state.widget.backend.minimize),
@@ -456,7 +487,18 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
-const _headline = TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: -0.5, height: 1.15);
+class _Headline extends StatelessWidget {
+  const _Headline(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: letterRoom(text, -0.5), height: 1.15),
+  );
+}
+
 const _body = TextStyle(fontSize: 15, color: Sia.muted, height: 1.5);
 
 class WelcomePage extends StatelessWidget {
@@ -497,17 +539,17 @@ class WelcomePage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      Entrance(delay: 120, child: Text(s.welcomeHeadline, style: _headline)),
+                      Entrance(delay: 120, child: _Headline(s.welcomeHeadline)),
                       const SizedBox(height: 14),
                       Entrance(delay: 240, child: Text(s.welcomeText, style: _body)),
                       const SizedBox(height: 26),
                       Entrance(
                         delay: 380,
                         child: Text(
-                          s.detected.toUpperCase(),
-                          style: const TextStyle(
+                          s.upper(s.detected),
+                          style: TextStyle(
                             fontSize: 11,
-                            letterSpacing: 2,
+                            letterSpacing: letterRoom(s.detected, 2),
                             color: Sia.muted,
                             fontWeight: FontWeight.w700,
                           ),
@@ -542,15 +584,10 @@ class WelcomePage extends StatelessWidget {
                             const SizedBox(width: 10),
                             Text(s.language, style: const TextStyle(fontSize: 13, color: Sia.muted)),
                             const SizedBox(width: 12),
-                            for (final (de, label) in const [(true, 'Deutsch'), (false, 'English')]) ...[
-                              _LangChip(
-                                key: ValueKey('lang-${de ? 'de' : 'en'}'),
-                                label: label,
-                                selected: state.german == de,
-                                onTap: () => state.update(() => state.german = de),
-                              ),
-                              const SizedBox(width: 8),
-                            ],
+                            _LanguageMenu(
+                              code: s.code,
+                              onChosen: (code) => state.update(() => state.widget.backend.windowLanguage.value = code),
+                            ),
                           ],
                         ),
                       ),
@@ -565,6 +602,50 @@ class WelcomePage extends StatelessWidget {
           children: [GlowButton(label: s.letsGo, icon: Icons.arrow_forward_rounded, onPressed: () => state.go(1))],
         ),
       ],
+    );
+  }
+}
+
+/// v3.6.3: the languages of the window, each in its own name.
+class _LanguageMenu extends StatelessWidget {
+  const _LanguageMenu({required this.code, required this.onChosen});
+
+  final String code;
+  final ValueChanged<String> onChosen;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      key: const ValueKey('lang-button'),
+      tooltip: '',
+      initialValue: code,
+      onSelected: onChosen,
+      color: const Color(0xFF16233C),
+      constraints: const BoxConstraints(minWidth: 220, maxHeight: 420),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      itemBuilder: (_) => [
+        for (final (code, name, _) in setupLanguages)
+          PopupMenuItem(key: ValueKey('lang-$code'), value: code, height: 38, child: Text(name)),
+      ],
+      child: Container(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 7, 8, 7),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: Sia.accent,
+          boxShadow: [BoxShadow(color: Sia.cyan.withValues(alpha: 0.35), blurRadius: 12)],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              setupLanguages.firstWhere((l) => l.$1 == code).$2,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(width: 4),
+            const Icon(Icons.arrow_drop_down_rounded, size: 20),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -656,7 +737,7 @@ class ChoosePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Entrance(child: Text(s.chooseHeadline, style: _headline)),
+                Entrance(child: _Headline(s.chooseHeadline)),
                 const SizedBox(height: 8),
                 Entrance(delay: 100, child: Text(s.chooseText, style: _body)),
                 const SizedBox(height: 22),
@@ -826,6 +907,8 @@ class LanguagePanel extends StatelessWidget {
     final backend = state.widget.backend;
     final chosen = backend.languages;
     void set(Iterable<String> codes) => state.update(() => backend.languages = parseLanguages(codes.join(',')));
+    final first = state.firstLanguages;
+    final order = [...setupLanguages.where((l) => first.contains(l.$1)), ...setupLanguages.where((l) => !first.contains(l.$1))];
     return Glass(
       padding: const EdgeInsets.fromLTRB(22, 20, 22, 14),
       child: Column(
@@ -852,7 +935,7 @@ class LanguagePanel extends StatelessWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final (code, name, english) in setupLanguages)
+                  for (final (code, name, english) in order)
                     Tooltip(
                       message: english,
                       child: Opacity(
@@ -937,7 +1020,7 @@ class _Toggle extends StatelessWidget {
               child: AnimatedAlign(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeOutBack,
-                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+                alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
                 child: Container(
                   width: 20,
                   height: 20,
@@ -961,7 +1044,8 @@ class _Toggle extends StatelessWidget {
   }
 }
 
-String _mb(int bytes) => '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+/// Between marks that keep "23.0 MB" together in a text from right to left.
+String _mb(int bytes) => '\u2066${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB\u2069';
 
 class SummaryPage extends StatelessWidget {
   const SummaryPage({super.key, required this.state});
@@ -981,7 +1065,7 @@ class SummaryPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Entrance(child: Text(s.summaryHeadline, style: _headline)),
+                Entrance(child: _Headline(s.summaryHeadline)),
                 const SizedBox(height: 8),
                 Entrance(delay: 100, child: Text(s.summaryText, style: _body)),
                 const SizedBox(height: 20),
@@ -1222,6 +1306,7 @@ class InstallingPage extends StatelessWidget {
                             opacity: 1 - i * 0.15,
                             child: Text(
                               '${i == 0 ? '›' : ' '} ${recent[i]}',
+                              textDirection: TextDirection.ltr, // a path
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -1341,7 +1426,7 @@ class DonePage extends StatelessWidget {
                   children: [
                     ok ? const DrawnCheck(size: 120) : const DrawnCheck(size: 120, color: Sia.red, cross: true),
                     const SizedBox(height: 18),
-                    Entrance(delay: 300, child: Text(ok ? s.doneHeadline : s.failedHeadline, style: _headline)),
+                    Entrance(delay: 300, child: _Headline(ok ? s.doneHeadline : s.failedHeadline)),
                     const SizedBox(height: 10),
                     Entrance(
                       delay: 450,

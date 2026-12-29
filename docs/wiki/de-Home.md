@@ -1,6 +1,6 @@
 # Steam Idle Automation – Wiki
 
-> 🌍 **Sprachen:** [English](Home) · **Deutsch** · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home)
+> 🌍 **Sprachen:** [English](Home) · **Deutsch** · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home)
 
 Steam Idle Automation arbeitet sich durch **deine eigene** Steam-Bibliothek: Es sammelt Spielzeit, schaltet auf Wunsch Achievements frei, holt kostenlose Steam-Pakete und farmt Sammelkarten – ohne die echten Spiele zu starten. Steam sieht nur einen kleinen unsichtbaren Helfer-Prozess, der das Spiel „ist“.
 

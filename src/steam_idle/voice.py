@@ -110,6 +110,7 @@ def _number(text: str, table: _Table) -> tuple[Optional[int], str]:
     found = [int(x) for x in re.findall(r"\d+", text)]
     rest = " ".join(re.sub(r"\d+", " ", text).split())
     if not found:
+        rest = re.sub(r"(?<=\S)(টি|টা)(?!\S)", r" \1", rest)             # Bengali writes the counting word on to the number
         for word, n in sorted(table.numbers.items(), key=lambda x: -len(x[0])):
             left, hit = _without(rest, (word,))
             if hit:
@@ -214,7 +215,7 @@ def understand(heard: str, lang: str, snap: Any) -> dict:
     words = table.words
     whole = plain(heard)
     text = _trim(whole, words["fill"])
-    doubt = _without(whole, words["not"])[1]
+    doubt = _without(_without(whole, words["all"])[0], words["not"])[1]     # in Thai "everything" holds the letters of "do not"
 
     def answer(kind: str, sure: bool = True, games: Iterable[tuple[float, Any]] = (), **more: Any) -> dict:
         return {"ok": True, "heard": heard, "kind": kind, "sure": sure and not doubt, **more,
@@ -228,6 +229,10 @@ def understand(heard: str, lang: str, snap: Any) -> dict:
                 return answer(kind)
 
     number, left = _number(text, table)
+    if number is not None and not re.search(r"\d", text):          # "ایک ساتھ دس": the "one" in "at once" is no number
+        bare_text, found = _without(text, words["slots"])
+        number, left = _number(bare_text, table) if found else (number, left)
+        left = f"{left} {words['slots'][0]}" if found else left
     if number is not None:
         left, found = _without(left, words["slots"])
         if found and not _without(_without(left, words["around"])[0], words["fill"])[0]:

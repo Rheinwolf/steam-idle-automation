@@ -20,7 +20,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -33,7 +33,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · **Українська** · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · **Українська** · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ Це переклад. Визначальною є англійська версія.
 
@@ -172,7 +172,7 @@ Steam Idle Automation – це **одна програма** для Windows, mac
 2. Натисніть **Під'єднати Claude** → **Відкрити розширення в Claude** і підтвердьте *Встановити* в Claude. Інший ШІ-застосунок: **Інші ШІ-застосунки…**, виберіть його і скопіюйте показаний текст.
 3. Вікно показує три лампочки; третя стає зеленою, щойно Claude звернувся до програми. Запитайте Claude: *«Як справи з моєю бібліотекою Steam?»*
 
-- **Завжди (лише читання):** стан усіх трьох режимів із залишком часу · пошук у великих списках (тисячі ігор) за назвою, станом, прогресом, годинами чи відкритими досягненнями · статистика списку · пошук гри всюди · журнал (секрети відфільтровано) · події (прохід завершено, ціль досягнуто, пакети додано) · цей посібник 17 мовами.
+- **Завжди (лише читання):** стан усіх трьох режимів із залишком часу · пошук у великих списках (тисячі ігор) за назвою, станом, прогресом, годинами чи відкритими досягненнями · статистика списку · пошук гри всюди · журнал (секрети відфільтровано) · події (прохід завершено, ціль досягнуто, пакети додано) · цей посібник 22 мовами.
 - **Лише з *Дозволити керування*:** запуск/зупинка Часу гри, Досягнень і Free Packages · перезавантаження бібліотеки · ігор одночасно · запуск/зупинка однієї гри. Для досягнень потрібне ще ваше *так* у чаті: ШІ має спершу запитати.
 - **Типово вимкнено.** Керування – другий, окремий перемикач (питає один раз).
 - Слухає **лише 127.0.0.1** – ніщо у вашій мережі чи в інтернеті до нього не дістанеться.
@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.6.0 | Кожна мова тепер окремий файл | ✅ |
 | 3.6.1 | Шрифт на вибір: 60 у комплекті, ще понад 1800 одним клацанням | ✅ |
 | 3.6.2 | Мови залишаються, моди з від'єднаного диска не губляться, програми запускаються надійно | ✅ |
+| 3.6.3 | П'ять нових мов: індонезійська, в'єтнамська, тайська, бенгальська та урду | ✅ |
 
 ## Спільнота
 

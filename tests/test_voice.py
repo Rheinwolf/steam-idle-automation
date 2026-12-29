@@ -116,6 +116,11 @@ class EveryLanguage(unittest.TestCase):
         "ko": ("Buckshot Roulette 시작해 줘", "Portal 2 꺼 줘", "모두 중지해 줘", "업적 시작해 줘", "게임 8개 동시에 실행", "얼마나 남았어?"),
         "ar": ("شغّل لعبة Buckshot Roulette", "أوقف Portal 2 من فضلك", "أوقف كل شيء", "ابدأ الإنجازات", "8 ألعاب في وقت واحد", "كم بقي؟"),
         "hi": ("Buckshot Roulette शुरू करो", "Portal 2 बंद करो", "सब कुछ बंद करो", "उपलब्धियाँ शुरू करो", "एक साथ 8 गेम", "कितना समय बाकी है?"),
+        "id": ("Mulai Buckshot Roulette", "Matikan Portal 2", "Hentikan semuanya", "Mulai pencapaian", "8 game sekaligus", "Apa yang sedang berjalan?"),
+        "vi": ("Chạy Buckshot Roulette", "Tắt Portal 2 đi", "Dừng tất cả", "Bắt đầu thành tựu", "8 game cùng lúc", "Đang chạy gì?"),
+        "th": ("เริ่ม Buckshot Roulette", "ปิด Portal 2 หน่อย", "หยุดทุกอย่าง", "เริ่มรางวัลความสำเร็จ", "8 เกมพร้อมกัน", "อีกนานไหม?"),
+        "bn": ("Buckshot Roulette চালু করো", "Portal 2 বন্ধ করো", "সব বন্ধ করো", "অ্যাচিভমেন্ট চালু করো", "একসঙ্গে 8টি গেম", "আর কতক্ষণ লাগবে?"),
+        "ur": ("Buckshot Roulette شروع کرو", "Portal 2 بند کرو", "سب کچھ بند کرو", "اچیومنٹس شروع کرو", "ایک ساتھ 8 گیمز", "کتنا وقت باقی ہے؟"),
     }
     WANT = (("game_start", "Buckshot Roulette"), ("game_stop", "Portal 2"), ("stop_all", ""), ("start", "achievements"), ("slots", 8), ("status", ""))
 

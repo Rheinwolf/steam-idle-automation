@@ -1,8 +1,13 @@
 # Changelog – SIA: Remote Control (phone app, Android + iPhone)
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Mobile.md) · [Français](docs/i18n/fr/CHANGELOG-Mobile.md) · [Español](docs/i18n/es/CHANGELOG-Mobile.md) · [Italiano](docs/i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Mobile.md) · [Polski](docs/i18n/pl/CHANGELOG-Mobile.md) · [Русский](docs/i18n/ru/CHANGELOG-Mobile.md) · [Українська](docs/i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Mobile.md) · [日本語](docs/i18n/ja/CHANGELOG-Mobile.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](docs/i18n/ko/CHANGELOG-Mobile.md) · [العربية](docs/i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Mobile.md)
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Mobile.md) · [Français](docs/i18n/fr/CHANGELOG-Mobile.md) · [Español](docs/i18n/es/CHANGELOG-Mobile.md) · [Italiano](docs/i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Mobile.md) · [Polski](docs/i18n/pl/CHANGELOG-Mobile.md) · [Русский](docs/i18n/ru/CHANGELOG-Mobile.md) · [Українська](docs/i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Mobile.md) · [日本語](docs/i18n/ja/CHANGELOG-Mobile.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](docs/i18n/ko/CHANGELOG-Mobile.md) · [العربية](docs/i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Mobile.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG-Mobile.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG-Mobile.md) · [ไทย](docs/i18n/th/CHANGELOG-Mobile.md) · [বাংলা](docs/i18n/bn/CHANGELOG-Mobile.md) · [اردو](docs/i18n/ur/CHANGELOG-Mobile.md)
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
+
+## [3.6.3] – 2026-12-30
+
+### Added – Five more languages to read and to speak
+- **Voice commands too:** the apps also understand Indonesian, Vietnamese, Thai, Bengali and Urdu, as long as the speech recognition of your phone knows the language (Android and iPhone).
 
 ## [3.6.2] – 2026-12-30
 

@@ -36,6 +36,8 @@ PHONE = {
 }
 
 for path in sorted((Path(__file__).resolve().parent.parent / "mobile/shared/strings").glob("*.tsv")):
+    if path.stem not in LANGS:        # languages after v3.6.2 have their texts in the .tsv file only
+        continue
     lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.partition("\t")[0] not in (*KEYS, *PHONE)]
     for key, source in KEYS.items():
         text = TEXTS[path.stem][source].replace("%", "%%")

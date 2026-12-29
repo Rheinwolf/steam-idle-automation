@@ -9,6 +9,7 @@ import 'package:window_manager/window_manager.dart';
 import 'backend.dart';
 import 'backend_io.dart';
 import 'backend_linux.dart';
+import 'strings.dart';
 
 /// `--name value` or `--name=value` from the command line.
 String? argValue(List<String> args, String name) {
@@ -64,12 +65,11 @@ Future<void> reportReady(List<String> args) async {
 }
 
 Future<SetupBackend> createBackend(List<String> args) async {
-  final lang = argValue(args, 'lang') ?? (Platform.localeName.toLowerCase().startsWith('de') ? 'de' : 'en');
   final info = SetupInfo(
     version: argValue(args, 'version') ?? '0.0.0',
     arch: argValue(args, 'arch') == 'arm64' ? 'arm64' : 'x64',
     osName: Platform.isWindows ? windowsName() : (Platform.isLinux ? linuxName() : Platform.operatingSystem),
-    german: lang == 'de',
+    language: knownLanguage(argValue(args, 'lang') ?? Platform.localeName),
     payload: argValue(args, 'payload') ?? '',
     selfTest: args.contains('--selftest'),
     autopilot: args.contains('--autopilot'),

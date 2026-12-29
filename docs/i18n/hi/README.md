@@ -20,7 +20,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -33,7 +33,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · **हिन्दी**
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · **हिन्दी** · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ यह एक अनुवाद है। अंग्रेज़ी संस्करण ही मान्य है।
 
@@ -172,7 +172,7 @@ Steam Idle Automation Windows, macOS और Linux के लिए **एक ह�
 2. **Claude जोड़ें** → **एक्सटेंशन को Claude में खोलें** पर क्लिक करें और Claude में *Install* की पुष्टि करें। दूसरा AI ऐप: **अन्य AI ऐप…**, उसे चुनें और दिखाया गया टेक्स्ट कॉपी करें।
 3. विंडो में तीन लैंप हैं; Claude के जुड़ते ही तीसरा हरा हो जाता है। Claude से पूछें: *"मेरी Steam लाइब्रेरी कहाँ तक पहुँची?"*
 
-- **हमेशा (केवल पढ़ना):** तीनों मोड की स्थिति और बचा समय · बड़ी सूचियों (हज़ारों गेम) में नाम, स्थिति, प्रगति, घंटे या बचे अचीवमेंट से खोज · किसी सूची के आँकड़े · किसी गेम को हर जगह ढूँढना · लॉग (गुप्त जानकारी हटाई गई) · घटनाएँ (रन पूरा, लक्ष्य पूरा, पैकेज जुड़े) · 17 भाषाओं में यह मैनुअल।
+- **हमेशा (केवल पढ़ना):** तीनों मोड की स्थिति और बचा समय · बड़ी सूचियों (हज़ारों गेम) में नाम, स्थिति, प्रगति, घंटे या बचे अचीवमेंट से खोज · किसी सूची के आँकड़े · किसी गेम को हर जगह ढूँढना · लॉग (गुप्त जानकारी हटाई गई) · घटनाएँ (रन पूरा, लक्ष्य पूरा, पैकेज जुड़े) · 22 भाषाओं में यह मैनुअल।
 - **केवल *नियंत्रण की अनुमति* के साथ:** प्लेटाइम, अचीवमेंट और Free Packages शुरू/बंद · लाइब्रेरी फिर से लोड · एक साथ गेम · एक गेम शुरू/बंद। अचीवमेंट के लिए चैट में आपकी *हाँ* भी ज़रूरी है: AI को पहले पूछना होगा।
 - **डिफ़ॉल्ट रूप से बंद।** नियंत्रण एक दूसरा, अलग स्विच है (एक बार पूछता है)।
 - **सिर्फ़ 127.0.0.1** पर सुनता है – आपके नेटवर्क या इंटरनेट से कोई नहीं पहुँच सकता।
@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.6.0 | हर भाषा अपनी अलग फ़ाइल में | ✅ |
 | 3.6.1 | मनचाहा फ़ॉन्ट: 60 साथ में, 1,800 से ज़्यादा एक क्लिक पर | ✅ |
 | 3.6.2 | भाषाएँ बनी रहती हैं, निकाली गई ड्राइव के मॉड नहीं खोते, प्रोग्राम भरोसे से शुरू होते हैं | ✅ |
+| 3.6.3 | पाँच नई भाषाएँ: इंडोनेशियाई, वियतनामी, थाई, बांग्ला और उर्दू | ✅ |
 
 ## समुदाय
 

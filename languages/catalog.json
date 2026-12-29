@@ -17,6 +17,11 @@
     {"code": "zh-TW", "name": "繁體中文", "english": "Chinese (Traditional)", "locales": ["zh_tw", "zh-tw", "zh_hk", "zh-hk", "zh_mo", "zh-hant", "chinese (traditional)", "chinese_taiwan", "chinese_hong kong", "chinese (simplified)_hong kong"], "steam": "tchinese"},
     {"code": "ko", "name": "한국어", "english": "Korean", "locales": ["ko", "korean"], "steam": "koreana"},
     {"code": "ar", "name": "العربية", "english": "Arabic", "locales": ["ar", "arabic"], "steam": "arabic", "right_to_left": true},
-    {"code": "hi", "name": "हिन्दी", "english": "Hindi", "locales": ["hi", "hindi"], "steam": "english"}
+    {"code": "hi", "name": "हिन्दी", "english": "Hindi", "locales": ["hi", "hindi"], "steam": "english"},
+    {"code": "id", "name": "Bahasa Indonesia", "english": "Indonesian", "locales": ["id", "indonesian"], "steam": "indonesian", "decimal_comma": true},
+    {"code": "vi", "name": "Tiếng Việt", "english": "Vietnamese", "locales": ["vi", "vietnamese"], "steam": "vietnamese", "decimal_comma": true},
+    {"code": "th", "name": "ไทย", "english": "Thai", "locales": ["th", "thai"], "steam": "thai"},
+    {"code": "bn", "name": "বাংলা", "english": "Bengali", "locales": ["bn", "bengali", "bangla"], "steam": "english"},
+    {"code": "ur", "name": "اردو", "english": "Urdu", "locales": ["ur", "urdu"], "steam": "english", "right_to_left": true}
   ]
 }

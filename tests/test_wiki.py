@@ -1,4 +1,4 @@
-"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 17 languages, no broken wiki links."""
+"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 22 languages, no broken wiki links."""
 
 import re
 import unittest
@@ -6,7 +6,7 @@ from pathlib import Path
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 LANGS = ["de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr",
-         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi"]
+         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur"]
 # Markdown links without a scheme, anchor or file extension are wiki page links.
 LINK = re.compile(r"\]\(([^)\s#:]+)(?:#[^)]*)?\)")
 

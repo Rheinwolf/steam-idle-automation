@@ -624,7 +624,7 @@ person allows it. An app must not store the pictures and should check their size
 
 Announced as `steamcheck` in `capabilities`. Only over an encrypted line and only while `me.steam_check` in the status is `true` (`remote_steam_check` = `all`, `control`, `admin` or `off`;
 `all` unless the person chose otherwise), else `403`. The phone learns whether an answer of Steam is as expected, never what stands in it: no key, no sign-in, no SteamID. The check only reads.
-All texts come from the PC in the language `lang` (one of the 17 codes; without it the PC's own), so a question added later needs no new app.
+All texts come from the PC in the language `lang` (one of the codes in `languages/catalog.json`; without it the PC's own), so a question added later needs no new app.
 
 ```jsonc
 {"at": 1798700000,           // the last look, 0 = never
@@ -1092,7 +1092,7 @@ What a spoken or typed sentence means. It never runs anything: the phone shows t
 - `part` belongs to `start` and `stop`: `playtime`, `achievements` or `free`. `value` belongs to `slots`: 1 to 32.
 - `games`: the best match first, then others that sound alike. `state` is `running`, `excluded` or empty.
 - `note`: `already` if there is nothing to do, `excluded` if the game may not start.
-- `lang` is one of the 17 languages of the program, else the language of the PC. English always works too.
+- `lang` is one of the languages of the program, else the language of the PC. English always works too.
 - Without `q`: `{"ok": true, "hints": ["Portal 2", …]}`, up to 100 names of games that the speech recognition should expect.
 
 The sentence is neither stored nor written to the log.

@@ -1,4 +1,6 @@
-"""The roadmap in the README (English + 16 translations) must stay complete.
+"""The roadmap in the README (English + 21 translations) must stay complete.
+
+The READMEs of languages that are not in LANGS may begin with the version that brought them and link to the English roadmap for the rest.
 
 Tobias asked on 2026-12-20 that the roadmap is always up to date: every
 released version is listed, in every language, and the newest row is the
@@ -10,7 +12,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi".split()
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur".split()
+LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/README.md") if p.parent.name not in LANGS)
 ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
 
 
@@ -33,6 +36,17 @@ def changelog_versions():
 class RoadmapTest(unittest.TestCase):
     def files(self):
         return [ROOT / "README.md"] + [ROOT / "docs" / "i18n" / l / "README.md" for l in LANGS]
+
+    def test_later_languages_list_everything_since_their_first_version(self):
+        english = roadmap(ROOT / "README.md")
+        self.assertIn("\n## Roadmap\n", (ROOT / "README.md").read_text(encoding="utf-8"))
+        for lang in LATER:
+            with self.subTest(lang=lang):
+                path = ROOT / "docs" / "i18n" / lang / "README.md"
+                rows = roadmap(path)
+                self.assertTrue(rows)
+                self.assertEqual(rows, english[english.index(rows[0]):])
+                self.assertIn("](../../../README.md#roadmap)", path.read_text(encoding="utf-8"))
 
     def test_newest_row_is_the_current_version(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()

@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## Правила проєкту
 
-- Усе **англійською**, плюс 16 перекладів: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
+- Усе **англійською**, плюс 21 перекладів: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur`.
 - Один спільний номер версії в `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Ніколи двозначних частин (жодної 2.10.0); дрібниці = крок патча.
-- Кожна версія: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (і `CHANGELOG-Mobile.md`, якщо змінювався застосунок для телефона) плюс їхні 16 перекладів.
+- Кожна версія: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (і `CHANGELOG-Mobile.md`, якщо змінювався застосунок для телефона) плюс їхні 21 перекладів.
 - Репозиторій використовує **ідентифікатори об'єктів SHA-256**: `actions/checkout` не працює, workflows використовують `git init --object-format=sha256`.
 - Зберігайте файли даних лише через **safe_store** (`src/steam_idle/safe_store.py`): унікальний тимчасовий файл, перевірка, `.bak`, блокування та злиття, коли зберігають кілька програм (вікно, режим сервера). Спільні тестові дані: `tests/fixtures/shared/`.
 
@@ -65,5 +65,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - Англійські сторінки: `docs/wiki/<Page>.md`
 - Переклади: `docs/wiki/<lang>-<Page>.md` (назви сторінок вікі мають бути унікальними)
-- Кожна зміна функції чи налаштування → оновити англійську сторінку **й** 16 перекладів у тому самому pull request.
-- `tests/test_wiki.py` перевіряє, що кожна сторінка є всіма 17 мовами і що посилання вікі ведуть на наявні сторінки.
+- Кожна зміна функції чи налаштування → оновити англійську сторінку **й** 21 перекладів у тому самому pull request.
+- `tests/test_wiki.py` перевіряє, що кожна сторінка є всіма 22 мовами і що посилання вікі ведуть на наявні сторінки.

@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | порожньо | ключ Steam Web API (необов'язково, 32 символи) |
 | `steam_id` | авто | ваш 17-значний SteamID64 |
-| `language` | авто | мова програми: порожньо = мова системи (інакше англійська) або одна з `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; діє після перезапуску (1.4.0) |
+| `language` | авто | мова програми: порожньо = мова системи (інакше англійська) або одна з `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; діє після перезапуску (1.4.0) |
 | `language_autofetch` | увімк. | Завантажувати відсутні мови автоматично. Вибрану мову, застарілу після оновлення та мову телефона, який її просить. Якщо вимкнено, лише за вашою командою. (3.6.0) |
 | `setup_show` | `first` | Показувати помічник налаштування: `first` (Лише першого разу), `always` (Під час кожного запуску), `never` (Ніколи). Він крок за кроком проходить найважливіші налаштування. Під час автозапуску й після оновлення сам ніколи не відкривається. (2.9.1) |
 | `steam_path` | авто | папка Steam |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Завантаження Steam – Зберігати список … днів (0 = завжди) [0–3650] (3.4.6) |
 | `dl_desktop` | увімк. | Завантаження Steam – Повідомлення на цьому ПК (3.4.6) |
 | `dl_phone` | увімк. | Завантаження Steam – Повідомлення на телефоні (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | збереження (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Шукати і їхні збереження (рекомендовано) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Ігри, які ви самі додали до Steam (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Також приховані в Steam (2.5.5) |

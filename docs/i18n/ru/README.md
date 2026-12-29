@@ -20,7 +20,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -33,7 +33,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · **Русский** · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · **Русский** · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ Это перевод. Определяющей является английская версия.
 
@@ -172,7 +172,7 @@ Steam Idle Automation – это **одна программа** для Windows,
 2. Нажмите **Подключить Claude** → **Открыть расширение в Claude** и подтвердите *Установить* в Claude. Другое ИИ-приложение: **Другие ИИ-приложения…**, выберите его и скопируйте показанный текст.
 3. Окно показывает три лампочки; третья становится зелёной, как только Claude обратился к программе. Спросите Claude: *«Как дела с моей библиотекой Steam?»*
 
-- **Всегда (только чтение):** состояние всех трёх режимов с оставшимся временем · поиск по большим спискам (тысячи игр) по названию, статусу, прогрессу, часам или открытым достижениям · статистика списка · поиск игры везде · журнал (секреты отфильтрованы) · события (проход завершён, цель достигнута, пакеты добавлены) · это руководство на 17 языках.
+- **Всегда (только чтение):** состояние всех трёх режимов с оставшимся временем · поиск по большим спискам (тысячи игр) по названию, статусу, прогрессу, часам или открытым достижениям · статистика списка · поиск игры везде · журнал (секреты отфильтрованы) · события (проход завершён, цель достигнута, пакеты добавлены) · это руководство на 22 языках.
 - **Только с *Разрешить управление*:** запуск/остановка Времени игры, Достижений и Free Packages · перезагрузка библиотеки · игр одновременно · запуск/остановка одной игры. Для достижений нужно ещё ваше *да* в чате: ИИ обязан сначала спросить.
 - **По умолчанию выключено.** Управление – второй, отдельный переключатель (спрашивает один раз).
 - Слушает **только 127.0.0.1** – ничто в вашей сети или в интернете до него не дотянется.
@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.6.0 | Каждый язык теперь отдельный файл | ✅ |
 | 3.6.1 | Шрифт на выбор: 60 в комплекте, ещё более 1800 по щелчку | ✅ |
 | 3.6.2 | Языки остаются, моды с отключённого диска не теряются, программы запускаются надёжно | ✅ |
+| 3.6.3 | Пять новых языков: индонезийский, вьетнамский, тайский, бенгальский и урду | ✅ |
 
 ## Сообщество
 

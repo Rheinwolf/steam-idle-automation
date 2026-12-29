@@ -4,6 +4,12 @@
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [3.6.3] – 2026-12-30
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### 修正 – 言語は消えず、外したドライブの MOD も失われず、プログラムは確実に起動

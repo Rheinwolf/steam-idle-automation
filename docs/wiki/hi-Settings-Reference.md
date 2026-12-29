@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | ख़ाली | Steam Web API कुंजी (वैकल्पिक, 32 अक्षर) |
 | `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
-| `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` में से एक; पुनः आरंभ के बाद लागू (1.4.0) |
+| `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` में से एक; पुनः आरंभ के बाद लागू (1.4.0) |
 | `language_autofetch` | चालू | गायब भाषाएँ अपने आप लाएँ. चुनी हुई भाषा, अपडेट के बाद पुरानी हुई भाषा और वह भाषा जो फ़ोन माँगे। बंद होने पर केवल आपके कहने पर। (3.6.0) |
 | `setup_show` | `first` | सेटअप सहायक दिखाएँ: `first` (केवल पहली बार), `always` (हर बार शुरू होने पर), `never` (कभी नहीं). यह सबसे ज़रूरी सेटिंग्स को एक-एक कदम करके दिखाता है। कंप्यूटर के साथ शुरू होने या अपडेट के बाद यह कभी अपने आप नहीं खुलता। (2.9.1) |
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Steam डाउनलोड – सूची … दिन रखें (0 = हमेशा) [0–3650] (3.4.6) |
 | `dl_desktop` | चालू | Steam डाउनलोड – इस PC पर संदेश (3.4.6) |
 | `dl_phone` | चालू | Steam डाउनलोड – फ़ोन पर संदेश (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | सेव फ़ाइलें (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | वे गेम जिन्हें आपने खुद Steam में जोड़ा (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Steam में छिपाए गए भी (2.5.5) |

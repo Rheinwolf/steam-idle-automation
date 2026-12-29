@@ -1,4 +1,4 @@
-// 17 languages, like the PC programs. The language follows Steam unless the user picks one.
+// 22 languages, like the PC programs. The language follows Steam unless the user picks one.
 import texts from "./texts.json";
 
 type Table = Record<string, string>;
@@ -9,14 +9,16 @@ const STEAM_NAMES: Record<string, string> = {
   english: "en", german: "de", french: "fr", spanish: "es", latam: "es", italian: "it", brazilian: "pt-BR",
   portuguese: "pt-BR", dutch: "nl", polish: "pl", russian: "ru", ukrainian: "uk", turkish: "tr", japanese: "ja",
   schinese: "zh-CN", tchinese: "zh-TW", koreana: "ko", korean: "ko", arabic: "ar",
+  indonesian: "id", vietnamese: "vi", thai: "th",
 };
 export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", "pt-BR": "Português (Brasil)",
   nl: "Nederlands", pl: "Polski", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", "zh-CN": "简体中文",
   "zh-TW": "繁體中文", ko: "한국어", ar: "العربية", hi: "हिन्दी",
+  id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو",
 };
 
-/** "german", "de-DE", "pt_BR" … -> one of the 17 codes, "" when unknown. */
+/** "german", "de-DE", "pt_BR" … -> one of the 22 codes, "" when unknown. */
 export function languageCode(raw: unknown): string {
   const name = String(raw ?? "").trim().toLowerCase().replace("_", "-");
   if (STEAM_NAMES[name]) return STEAM_NAMES[name];

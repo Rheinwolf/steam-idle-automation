@@ -1175,6 +1175,346 @@ $1 से यहाँ देखी गई सबसे कम कीमत
 स्टोर में कीमत और सबसे कम कीमत
 आपके पास मौजूद गेम की भी कीमतें
 सबसे कम कीमत से … % ऊपर तक हाइलाइट करें""",
+    "id": """Menampilkan di Steam apa yang diketahui Steam Idle Automation di PC-mu tentang sebuah game, dan memulai atau menghentikannya.
+Berjalan
+Menunggu
+Target tercapai
+Dikecualikan
+Jam
+Pencapaian
+Mulai
+Hentikan
+Ada di daftar gratismu, belum ditambahkan
+Ditambahkan lewat daftar gratismu
+Belum terhubung. Klik ikon ekstensi di bagian atas browser.
+Program tidak menjawab. Apakah terbuka, dan apakah ekstensi browser aktif di pengaturannya?
+Kuncinya salah. Salin lagi kode koneksi dari program.
+Terlalu banyak kunci salah. Tunggu satu menit.
+Program hanya mengizinkan ekstensi melihat. Kamu bisa mengubahnya di pengaturannya.
+Kamu mengecualikan game ini di program.
+Program tidak punya game ini di pustakanya.
+Itu tidak berhasil. Log program menjelaskan lebih banyak.
+Itu bukan kode koneksi. Bentuknya seperti 8767:siab_…
+Browser belum mengizinkan koneksinya. Tekan “Hubungkan” lagi dan setujui.
+Kode koneksi
+Di program: Pengaturan, “Ekstensi browser”, “Salin”.
+Hubungkan
+Putuskan
+Terhubung dengan versi $1
+Waktu bermain
+Mulai semua
+Hentikan semua
+Sedang berjalan
+Tidak ada yang berjalan.
+Selesai dalam
+Muat ulang pustaka
+Pengaturan
+Di mana
+Di halaman game di toko
+Di halaman komunitas dan kartu trading
+Tanda kecil pada gambar di daftar dan di pencarian
+Yang ditampilkan
+Batang kemajuan
+Tombol untuk mulai dan berhenti
+Apakah game ada di daftar gratis
+Lanjutan
+Tempat kotaknya
+Di dalam halaman
+Sudut kanan bawah
+Sudut kiri bawah
+Sembunyikan kotak saat target tercapai
+Tanya sebelum menghentikan
+Tanya program setiap … detik
+Angka di ikon
+Game yang berjalan
+Game yang belum selesai
+Tidak ada
+Tanda di daftar untuk
+Semua game
+Game yang belum selesai
+Yakin hentikan?
+Dijeda
+Tersimpan
+Harga
+Harga terendah
+Terendah yang terlihat di sini sejak $1
+Sekarang di harga terendahnya
+$1 di atas harga terendah
+Harga dan harga terendah di toko
+Harga juga untuk game yang kamu miliki
+Sorot sampai … % di atas harga terendah""",
+    "vi": """Cho thấy trên trang Steam những gì Steam Idle Automation trên PC của bạn biết về một game, và chạy hoặc dừng nó.
+Đang chạy
+Đang chờ
+Đã đạt mục tiêu
+Bị loại trừ
+Giờ
+Thành tựu
+Chạy
+Dừng
+Nằm trong danh sách miễn phí của bạn, chưa được thêm
+Đã thêm qua danh sách miễn phí của bạn
+Chưa kết nối. Hãy bấm vào biểu tượng của tiện ích ở phía trên trình duyệt.
+Chương trình không trả lời. Nó có đang mở không, và tiện ích trình duyệt có được bật trong cài đặt của nó không?
+Khóa sai. Hãy chép lại mã kết nối từ chương trình.
+Quá nhiều khóa sai. Hãy chờ một phút.
+Chương trình chỉ cho tiện ích xem. Bạn có thể đổi điều đó trong cài đặt của nó.
+Bạn đã loại trừ game này trong chương trình.
+Chương trình không có game này trong thư viện.
+Không thành công. Nhật ký của chương trình nói rõ hơn.
+Đó không phải mã kết nối. Nó trông giống 8767:siab_…
+Trình duyệt không cho phép kết nối. Hãy bấm “Kết nối” lần nữa và đồng ý.
+Mã kết nối
+Trong chương trình: Cài đặt, “Tiện ích trình duyệt”, “Chép”.
+Kết nối
+Ngắt kết nối
+Đã kết nối với phiên bản $1
+Thời gian chơi
+Chạy tất cả
+Dừng tất cả
+Đang chạy
+Không có gì đang chạy.
+Xong sau
+Tải lại thư viện
+Cài đặt
+Ở đâu
+Trên trang game trong cửa hàng
+Trên trang cộng đồng và trang thẻ bài
+Dấu nhỏ trên ảnh trong danh sách và khi tìm kiếm
+Hiện những gì
+Thanh tiến độ
+Nút chạy và dừng
+Game có nằm trong danh sách miễn phí không
+Nâng cao
+Vị trí của khung
+Trong trang
+Góc dưới bên phải
+Góc dưới bên trái
+Ẩn khung khi đã đạt mục tiêu
+Hỏi trước khi dừng
+Hỏi chương trình mỗi … giây
+Con số trên biểu tượng
+Game đang chạy
+Game còn lại
+Không có
+Dấu trong danh sách cho
+Mọi game
+Game chưa xong
+Thật sự dừng?
+Tạm dừng
+Đã lưu
+Giá
+Giá thấp nhất
+Giá thấp nhất thấy ở đây từ $1
+Hiện đang ở giá thấp nhất
+cao hơn giá thấp nhất $1
+Giá và giá thấp nhất trong cửa hàng
+Cả giá của game bạn đã có
+Tô nổi đến … % trên giá thấp nhất""",
+    "th": """แสดงบนหน้าของ Steam ว่า Steam Idle Automation บนพีซีของคุณรู้อะไรเกี่ยวกับเกม และสั่งเริ่มหรือหยุดมัน
+กำลังรัน
+รออยู่
+ถึงเป้าหมาย
+เว้นไว้
+ชั่วโมง
+รางวัลความสำเร็จ
+เริ่ม
+หยุด
+อยู่ในรายการฟรีของคุณ ยังไม่ได้เพิ่ม
+เพิ่มผ่านรายการฟรีของคุณแล้ว
+ยังไม่ได้เชื่อมต่อ คลิกไอคอนของส่วนขยายด้านบนของเบราว์เซอร์
+โปรแกรมไม่ตอบ มันเปิดอยู่ไหม และเปิดส่วนขยายเบราว์เซอร์ไว้ในการตั้งค่าของมันหรือยัง?
+คีย์ผิด คัดลอกรหัสเชื่อมต่อจากโปรแกรมอีกครั้ง
+คีย์ผิดหลายครั้งเกินไป รอหนึ่งนาที
+โปรแกรมให้ส่วนขยายดูได้อย่างเดียว เปลี่ยนได้ในการตั้งค่าของมัน
+คุณเว้นเกมนี้ไว้ในโปรแกรม
+โปรแกรมไม่มีเกมนี้ในคลังของมัน
+ไม่สำเร็จ บันทึกของโปรแกรมบอกได้มากกว่านี้
+นี่ไม่ใช่รหัสเชื่อมต่อ มันหน้าตาแบบ 8767:siab_…
+เบราว์เซอร์ไม่อนุญาตการเชื่อมต่อ กด "เชื่อมต่อ" อีกครั้งแล้วตกลง
+รหัสเชื่อมต่อ
+ในโปรแกรม: การตั้งค่า, "ส่วนขยายเบราว์เซอร์", "คัดลอก"
+เชื่อมต่อ
+ตัดการเชื่อมต่อ
+เชื่อมต่อกับเวอร์ชัน $1 แล้ว
+เวลาเล่น
+เริ่มทั้งหมด
+หยุดทั้งหมด
+กำลังรันอยู่ตอนนี้
+ไม่มีอะไรรันอยู่
+เสร็จในอีก
+โหลดคลังใหม่
+การตั้งค่า
+ที่ไหน
+บนหน้าเกมในร้านค้า
+บนหน้าชุมชนและหน้าการ์ดสะสม
+ป้ายเล็ก ๆ บนรูปในรายการและในการค้นหา
+แสดงอะไรบ้าง
+แถบความคืบหน้า
+ปุ่มเริ่มและหยุด
+เกมอยู่ในรายการฟรีหรือไม่
+ขั้นสูง
+ตำแหน่งของกล่อง
+ในหน้า
+มุมล่างขวา
+มุมล่างซ้าย
+ซ่อนกล่องเมื่อถึงเป้าหมาย
+ถามก่อนหยุด
+ถามโปรแกรมทุก … วินาที
+ตัวเลขบนไอคอน
+เกมที่รันอยู่
+เกมที่ยังค้างอยู่
+ไม่มี
+ป้ายในรายการสำหรับ
+ทุกเกม
+เกมที่ยังไม่เสร็จ
+หยุดจริง ๆ ไหม?
+หยุดพักอยู่
+บันทึกแล้ว
+ราคา
+ราคาต่ำสุด
+ต่ำสุดที่เห็นที่นี่ตั้งแต่ $1
+ตอนนี้อยู่ที่ราคาต่ำสุด
+แพงกว่าราคาต่ำสุด $1
+ราคาและราคาต่ำสุดในร้านค้า
+ราคาสำหรับเกมที่คุณมีแล้วด้วย
+เน้นเมื่อแพงกว่าราคาต่ำสุดไม่เกิน … %""",
+    "bn": """আপনার পিসির Steam Idle Automation কোনো গেম সম্পর্কে যা জানে তা Steam-এর পাতায় দেখায়, আর গেমটি শুরু করে বা থামায়।
+চলছে
+অপেক্ষায়
+লক্ষ্য পূরণ
+বাদ দেওয়া
+ঘণ্টা
+অ্যাচিভমেন্ট
+শুরু
+থামান
+আপনার ফ্রি তালিকায় আছে, এখনও যোগ হয়নি
+আপনার ফ্রি তালিকা দিয়ে যোগ হয়েছে
+এখনও যুক্ত নয়। ব্রাউজারের ওপরে এক্সটেনশনের আইকনে ক্লিক করুন।
+প্রোগ্রাম উত্তর দিচ্ছে না। সেটি কি খোলা, আর তার সেটিংসে ব্রাউজার এক্সটেনশন কি চালু?
+কী-টি ভুল। প্রোগ্রাম থেকে সংযোগের কোড আবার কপি করুন।
+ভুল কী খুব বেশি হয়েছে। এক মিনিট অপেক্ষা করুন।
+প্রোগ্রাম এক্সটেনশনকে শুধু দেখতে দেয়। তার সেটিংসে তা বদলাতে পারেন।
+প্রোগ্রামে আপনি এই গেমটি বাদ দিয়েছেন।
+প্রোগ্রামের লাইব্রেরিতে এই গেম নেই।
+কাজ হয়নি। প্রোগ্রামের লগে আরও আছে।
+এটি সংযোগের কোড নয়। দেখতে এমন হয়: 8767:siab_…
+ব্রাউজার সংযোগের অনুমতি দেয়নি। আবার "যুক্ত করুন" চেপে সম্মতি দিন।
+সংযোগ কোড
+প্রোগ্রামে: সেটিংস, "ব্রাউজার এক্সটেনশন", "কপি করুন"।
+যুক্ত করুন
+সংযোগ কাটুন
+সংস্করণ $1-এর সঙ্গে যুক্ত
+খেলার সময়
+সব শুরু করুন
+সব থামান
+এখন চলছে
+কিছুই চলছে না।
+শেষ হবে
+লাইব্রেরি আবার লোড করুন
+সেটিংস
+কোথায়
+স্টোরে গেমের পাতায়
+কমিউনিটি ও ট্রেডিং কার্ডের পাতায়
+তালিকা ও খোঁজের ছবিতে ছোট চিহ্ন
+কী দেখানো হবে
+অগ্রগতির বার
+শুরু ও থামানোর বোতাম
+গেমটি ফ্রি তালিকায় আছে কি না
+উন্নত
+বাক্সের জায়গা
+পাতার ভেতরে
+নিচে ডান কোণে
+নিচে বাঁ কোণে
+লক্ষ্য পূরণ হলে বাক্সটি লুকান
+থামানোর আগে জিজ্ঞেস করুন
+প্রতি … সেকেন্ডে প্রোগ্রামকে জিজ্ঞেস করুন
+আইকনের সংখ্যা
+চলমান গেম
+এখনও বাকি গেম
+কোনোটিই না
+তালিকায় যাদের চিহ্ন থাকবে
+সব গেম
+শেষ হয়নি এমন গেম
+সত্যিই থামাবেন?
+বিরতিতে
+সংরক্ষিত
+দাম
+সর্বনিম্ন দাম
+$1 থেকে এখানে দেখা সর্বনিম্ন
+এখন সর্বনিম্ন দামে আছে
+সর্বনিম্ন দামের চেয়ে $1 বেশি
+স্টোরে দাম ও সর্বনিম্ন দাম
+আপনার আছে এমন গেমের দামও
+সর্বনিম্ন দামের … % ওপর পর্যন্ত রঙিন করুন""",
+    "ur": """Steam کے صفحوں پر دکھاتا ہے کہ آپ کے PC کا Steam Idle Automation کسی گیم کے بارے میں کیا جانتا ہے، اور اسے شروع کرتا یا روکتا ہے۔
+چل رہی ہے
+انتظار میں
+ہدف پورا
+خارج
+گھنٹے
+اچیومنٹس
+شروع
+روکیں
+آپ کی مفت فہرست پر، ابھی شامل نہیں
+آپ کی مفت فہرست سے شامل ہوئی
+ابھی جڑا نہیں۔ براؤزر میں اوپر ایکسٹینشن کے آئیکن پر کلک کریں۔
+پروگرام جواب نہیں دیتا۔ کیا وہ کھلا ہے، اور کیا اس کی سیٹنگز میں براؤزر ایکسٹینشن آن ہے؟
+کلید غلط ہے۔ پروگرام سے رابطے کا کوڈ پھر کاپی کریں۔
+بہت زیادہ غلط کلیدیں۔ ایک منٹ انتظار کریں۔
+پروگرام ایکسٹینشن کو صرف دیکھنے دیتا ہے۔ آپ یہ اس کی سیٹنگز میں بدل سکتے ہیں۔
+آپ نے پروگرام میں اس گیم کو خارج کر رکھا ہے۔
+یہ گیم پروگرام کی لائبریری میں نہیں۔
+یہ نہیں ہو سکا۔ پروگرام کے لاگ میں تفصیل ہے۔
+یہ رابطے کا کوڈ نہیں۔ وہ ایسا دکھتا ہے: 8767:siab_…
+براؤزر نے رابطے کی اجازت نہیں دی۔ ”جوڑیں“ پھر دبائیں اور ہاں کہیں۔
+کنکشن کوڈ
+پروگرام میں: سیٹنگز، ”براؤزر ایکسٹینشن“، ”کاپی“۔
+جوڑیں
+الگ کریں
+ورژن $1 سے جڑا ہوا
+کھیل کا وقت
+سب شروع کریں
+سب روکیں
+ابھی چل رہی
+کچھ نہیں چل رہا۔
+مکمل ہو گا
+لائبریری دوبارہ لوڈ کریں
+سیٹنگز
+کہاں
+اسٹور میں گیمز کے صفحوں پر
+کمیونٹی اور ٹریڈنگ کارڈز کے صفحوں پر
+فہرستوں اور تلاش میں تصویروں پر چھوٹے نشان
+کیا دکھایا جائے
+پیش رفت کی پٹی
+شروع اور روکنے کا بٹن
+گیم مفت فہرست پر ہے یا نہیں
+ایڈوانسڈ
+خانے کی جگہ
+صفحے کے اندر
+نیچے دائیں کونا
+نیچے بائیں کونا
+ہدف پورا ہونے پر خانہ چھپائے
+روکنے سے پہلے پوچھے
+پروگرام سے ہر … سیکنڈ بعد پوچھے
+آئیکن پر نمبر
+چلتی گیمز
+باقی گیمز
+کوئی نہیں
+فہرستوں میں نشان کن کے لیے
+تمام گیمز
+جو گیمز مکمل نہیں
+واقعی روکیں؟
+وقفے پر
+محفوظ ہو گیا
+قیمت
+سب سے کم قیمت
+$1 سے یہاں دیکھی گئی سب سے کم
+ابھی اپنی سب سے کم قیمت پر
+سب سے کم قیمت سے $1 اوپر
+اسٹور میں قیمت اور سب سے کم قیمت
+اپنی گیمز کی قیمتیں بھی
+سب سے کم قیمت سے … % اوپر تک نمایاں کرے""",
 }
 
 
@@ -1182,7 +1522,7 @@ def messages(lang: str) -> bytes:
     lines = TEXTS[lang].split("\n")
     if len(lines) != len(KEYS):
         raise ValueError(f"{lang}: {len(lines)} texts, {len(KEYS)} keys")
-    words = {"dir": "rtl" if lang == "ar" else "ltr", **dict(zip(KEYS, lines))}
+    words = {"dir": "rtl" if lang in ("ar", "ur") else "ltr", **dict(zip(KEYS, lines))}
     return (json.dumps({k: {"message": v} for k, v in words.items()}, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
 
 

@@ -19,4 +19,9 @@ const setupLanguages = <(String, String, String)>[
   ('ko', '한국어', 'Korean'),
   ('ar', 'العربية', 'Arabic'),
   ('hi', 'हिन्दी', 'Hindi'),
+  ('id', 'Bahasa Indonesia', 'Indonesian'),
+  ('vi', 'Tiếng Việt', 'Vietnamese'),
+  ('th', 'ไทย', 'Thai'),
+  ('bn', 'বাংলা', 'Bengali'),
+  ('ur', 'اردو', 'Urdu'),
 ];

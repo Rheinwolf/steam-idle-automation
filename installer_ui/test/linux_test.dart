@@ -45,7 +45,7 @@ echo "'b' -> '/x/data/two'"
 echo "@phase register"
 exit \${SIA_RC:-0}
 ''');
-    final backend = LinuxBackend(SetupInfo(version: '0.3.8', arch: 'x64', osName: 'L', german: false, payload: dir.path, languages: 'de'));
+    final backend = LinuxBackend(SetupInfo(version: '0.3.8', arch: 'x64', osName: 'L', payload: dir.path, languages: 'de'));
     final app = AppState(kind: AppKind.python, expectedFiles: 2);
     final events = await backend.install(app, desktopIcon: true).toList();
     final phases = <Phase>[];

@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.3] – 2026-12-30
+
+### Yeni – Okumak ve konuşmak için beş dil daha
+- **Sesli komutlar da:** Telefonunun ses tanıması dili biliyorsa uygulamalar artık Endonezce, Vietnamca, Tayca, Bengalce ve Urduca da anlıyor (Android ve iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Düzeltildi – Bilgisayardan gelen listeler doğru

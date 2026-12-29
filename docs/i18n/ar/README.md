@@ -22,7 +22,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -35,7 +35,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · **العربية** · [हिन्दी](../hi/README.md)
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · **العربية** · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ هذه ترجمة. النسخة الإنجليزية هي المعتمدة.
 
@@ -174,7 +174,7 @@ Steam Idle Automation **برنامج واحد** لأنظمة Windows وmacOS وL
 2. انقر **ربط Claude** ← **فتح الإضافة في Claude** وأكّد *تثبيت* في Claude. تطبيق ذكاء اصطناعي آخر: **تطبيقات ذكاء اصطناعي أخرى…**، اختره وانسخ النص المعروض.
 3. تعرض النافذة ثلاثة مصابيح؛ يصبح الثالث أخضر حالما يتصل Claude. اسأل Claude: *«إلى أين وصلت مكتبة Steam الخاصة بي؟»*
 
-- **دائمًا (قراءة فقط):** حالة الأوضاع الثلاثة مع الوقت المتبقي · البحث في القوائم الكبيرة (آلاف الألعاب) بالاسم أو الحالة أو التقدم أو الساعات أو الإنجازات المتبقية · إحصاءات قائمة · العثور على لعبة في كل القوائم · السجل (مع حجب الأسرار) · الأحداث (انتهاء جولة، بلوغ الهدف، إضافة حزم) · هذا الدليل بـ 17 لغة.
+- **دائمًا (قراءة فقط):** حالة الأوضاع الثلاثة مع الوقت المتبقي · البحث في القوائم الكبيرة (آلاف الألعاب) بالاسم أو الحالة أو التقدم أو الساعات أو الإنجازات المتبقية · إحصاءات قائمة · العثور على لعبة في كل القوائم · السجل (مع حجب الأسرار) · الأحداث (انتهاء جولة، بلوغ الهدف، إضافة حزم) · هذا الدليل بـ 22 لغة.
 - **فقط مع *السماح بالتحكم*:** بدء/إيقاف وقت اللعب والإنجازات وFree Packages · إعادة تحميل المكتبة · عدد الألعاب معًا · بدء/إيقاف لعبة واحدة. تحتاج الإنجازات أيضًا إلى *موافقتك* في المحادثة: يجب أن يسأل الذكاء الاصطناعي أولًا.
 - **مُطفأ افتراضيًا.** التحكم مفتاح ثانٍ منفصل (يطلب التأكيد مرة).
 - يستمع على **127.0.0.1 فقط** – لا شيء في شبكتك أو على الإنترنت يصل إليه.
@@ -560,6 +560,7 @@ steam-idle serve playtime
 | 3.6.0 | كل لغة ملف مستقل | ✅ |
 | 3.6.1 | الخط الذي تريده: 60 مرفقة وأكثر من 1800 أخرى بنقرة | ✅ |
 | 3.6.2 | اللغات تبقى، والتعديلات على قرص مفصول لا تضيع، والبرامج تعمل بثبات | ✅ |
+| 3.6.3 | خمس لغات جديدة: الإندونيسية والفيتنامية والتايلاندية والبنغالية والأردية | ✅ |
 
 ## المجتمع
 

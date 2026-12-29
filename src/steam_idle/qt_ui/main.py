@@ -69,7 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
     app.setApplicationName("Steam Idle Automation")
     if right_to_left(tr.language):
-        app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)   # Qt can do RTL, Tk could not
+        from . import rtl
+        rtl.mirror(app)
     icon = _find_icon()
     if icon:
         app.setWindowIcon(QIcon(icon))
@@ -134,7 +135,8 @@ def _card_of_the_old_program(moving: bool):
         QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
         app = QApplication.instance() or QApplication(sys.argv)
         if right_to_left(t.language):
-            app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+            from . import rtl
+            rtl.mirror(app)
         icon = _find_icon()
         if icon:
             app.setWindowIcon(QIcon(icon))

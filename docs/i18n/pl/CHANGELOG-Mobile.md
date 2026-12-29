@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.3] – 2026-12-30
+
+### Nowość – Pięć kolejnych języków do czytania i mówienia
+- **Polecenia głosowe też:** aplikacje rozumieją teraz także indonezyjski, wietnamski, tajski, bengalski i urdu, o ile rozpoznawanie mowy w twoim telefonie zna dany język (Android i iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Naprawiono – Listy z komputera się zgadzają

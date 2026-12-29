@@ -12,17 +12,17 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+import languages
+
 PYTHON_APP = "SteamIdleAutomation.app"
 
-README = """Steam Idle Automation {version} for macOS (Apple Silicon)
 
-Drag {python_app} into "Applications". Dragging it onto an older copy
-updates it; your settings stay in ~/Documents/Steam Idle Automation.
-
-First start: right-click the app → Open (the app is not signed by Apple),
-or in Terminal:  xattr -cr /Applications/{python_app}
-"""
+def readme(version: str) -> str:
+    """The README of the image: every language of the program below each other, English first (v3.6.3)."""
+    names = {row["code"]: row["name"] for row in languages.catalog()}
+    parts = [f"--- {names[code]} ---\n\n" + languages.load(code)[languages.SETUP_AREA]["setup_mac_readme"].format(app=PYTHON_APP)
+             for code in languages.setup_codes()]
+    return "\n\n\n".join([f"Steam Idle Automation {version} · macOS (Apple Silicon)", *parts]) + "\n"
 
 
 def run(*cmd: str) -> None:
@@ -55,7 +55,7 @@ def setup_dmg(version: str, python_app: Path, out_dir: Path) -> Path:
         run("ditto", str(python_app), str(stage / PYTHON_APP))
         os.symlink("/Applications", stage / "Applications")
         (stage / "README.txt").write_text(
-            README.format(version=version, python_app=PYTHON_APP), encoding="utf-8")
+            readme(version), encoding="utf-8-sig")  # with a mark, TextEdit would guess wrong
         if out.exists():
             out.unlink()
         hdiutil_create("-volname", f"Steam Idle Automation {version}", "-srcfolder", str(stage),
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--version", required=True)
     p.add_argument("--python-app", required=True, type=Path)
-    p.add_argument("--out", default=ROOT / "dist", type=Path)
+    p.add_argument("--out", default=languages.ROOT / "dist", type=Path)
     a = p.parse_args(argv)
     print(setup_dmg(a.version, a.python_app, a.out))
 

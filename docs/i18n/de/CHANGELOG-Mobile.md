@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.3] – 2026-12-30
+
+### Neu – Fünf weitere Sprachen zum Lesen und Sprechen
+- **Auch die Sprachbefehle:** Die Apps verstehen jetzt auch Indonesisch, Vietnamesisch, Thai, Bengalisch und Urdu, sofern die Spracherkennung deines Handys die Sprache kennt (Android und iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Behoben – Die Listen vom PC stimmen
