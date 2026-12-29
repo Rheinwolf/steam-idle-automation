@@ -1140,6 +1140,32 @@ hide_back_all	Hepsini yeniden göster
 hide_none	Gizli oyun yok.
 hide_count	Gizli: %1$d
 hide_hint	Bu oyunlar listelerde görünmez. PC ayarlarında aksi belirtilmedikçe saat kazanmaya ve sayılmaya devam ederler.
+nw_title	Oyunlarının haberleri
+nw_game	Bu oyunun haberleri
+nw_look	Şimdi bak
+nw_read_all	Tümünü okundu say
+nw_unread	Yalnızca okunmamışlar
+nw_stars	Yalnızca yıldızlı oyunlar
+nw_all	Tümü
+nw_patch	Yama notları
+nw_news	Haberler
+nw_press	Basın
+nw_web	Steam'de aç
+nw_star	Bu oyuna yıldız ver
+nw_unstar	Yıldızı kaldır
+nw_mark_read	Okundu say
+nw_mark_unread	Okunmadı say
+nw_sum	Yazılar: %1$s, okunmamış: %2$s
+nw_progress	Şimdiye kadar sorulan oyunlar: %1$s / %2$s
+nw_reading	Steam'e soruluyor: %1$s / %2$s …
+nw_empty	Burada henüz bir şey yok. Büyük bir kütüphanede her oyunun bir kez sorulması bir iki gün sürer. "Şimdi bak" oynadığın oyunlarla başlar.
+nw_none	Steam'de bu oyunla ilgili haber yok.
+nw_loading	Metin yükleniyor …
+nw_no_text	Bu yazının metni burada yok. Steam'deki sayfa gösterir.
+nw_cut	Yazı daha uzun. Geri kalanı Steam'de.
+nw_err_net	Steam'e ulaşılamıyor, daha sonra yeniden denenecek
+nw_err_busy	Steam şu anda yanıt vermiyor, program bir süre bekliyor
+nw_err_changed	Steam beklenenden farklı yanıt veriyor
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

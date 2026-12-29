@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.2.4] – 2026-12-29
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.2.3] – 2026-12-29
 
 ### 新增 – 浏览器扩展：商店页面显示价格和历史最低价

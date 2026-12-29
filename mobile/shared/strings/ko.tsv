@@ -1140,6 +1140,32 @@ hide_back_all	모두 다시 표시
 hide_none	숨긴 게임이 없습니다.
 hide_count	숨김: %1$d
 hide_hint	이 게임들은 목록에 나타나지 않습니다. PC 설정에서 달리 정하지 않는 한 시간은 계속 쌓이고 합계에도 포함됩니다.
+nw_title	내 게임 소식
+nw_game	이 게임의 소식
+nw_look	지금 확인
+nw_read_all	모두 읽음으로 표시
+nw_unread	읽지 않은 것만
+nw_stars	별표한 게임만
+nw_all	전체
+nw_patch	패치 노트
+nw_news	소식
+nw_press	언론
+nw_web	Steam에서 열기
+nw_star	이 게임에 별표하기
+nw_unstar	별표 빼기
+nw_mark_read	읽음으로 표시
+nw_mark_unread	읽지 않음으로 표시
+nw_sum	글: %1$s, 읽지 않음: %2$s
+nw_progress	지금까지 확인한 게임: %1$s / %2$s
+nw_reading	Steam에 묻는 중: %1$s / %2$s …
+nw_empty	아직 아무것도 없습니다. 라이브러리가 크면 모든 게임을 한 번씩 확인하는 데 하루 이틀 걸립니다. "지금 확인"은 플레이하는 게임부터 시작합니다.
+nw_none	Steam에 이 게임의 소식이 없습니다.
+nw_loading	본문을 불러오는 중 …
+nw_no_text	이 글의 본문은 여기에 없습니다. Steam 페이지에서 볼 수 있습니다.
+nw_cut	글이 더 깁니다. 나머지는 Steam에 있습니다.
+nw_err_net	Steam에 연결할 수 없습니다. 나중에 다시 시도합니다
+nw_err_busy	Steam이 지금 답하지 않습니다. 프로그램이 잠시 기다립니다
+nw_err_changed	Steam의 답이 예상과 다릅니다
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -71,6 +71,14 @@ Steam istek listenizdeki oyunların ne zaman çıkacağını gösterir ve önced
 - **Asla gün uydurmaz:** Steam yalnızca ay, çeyrek ya da yıl söylüyorsa oyun uydurma bir günde değil, ayın altında durur.
 - **Yanında götür:** bütün kesin günler Google Takvim, Outlook ya da telefon için takvim dosyası olarak kaydedilebilir. Giriş gerekmez, ama liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
 
+## 📰 Oyunlarının haberleri (3.2.4)
+Oyunlarının yapımcılarından yama notları ve haberler, Steam'in yayımladığı gibi. Oturum açmak ve anahtar gerekmez. Steam'e oyun oyun sorulur: oynadıkların için sık, geri kalanı için seyrek.
+
+- **Tüm oyunların için tek liste:** *İstatistikler* sayfasındaki “Oyunlarının haberleri” düğmesi, sahip olduğun oyunların yama notlarını ve duyurularını en yenisi başta olacak şekilde gösterir. Yalnızca yama notları, yalnızca okunmamışlar, yalnızca yıldızlı oyunlar ya da arama. Metni doğrudan uygulamada okursun, yapımcılar çevirdiyse kendi dilinde. Çalışan bir oyuna sağ tıklamak onun kendi haberlerini açar.
+- **İstersen haber verir:** Sevdiğin oyunlara yıldız ver, yeni bir şey çıkınca mesaj al: PC'de, telefonda ve istersen Discord gibi yerlerde. Birden çok yazı tek mesajda toplanır.
+- **Steam'i yormaz:** Oturum açmadan ve anahtarsız. Uygulama oyunları tek tek sorar, saatte en çok 240 kez: oynadıkların için sık, geri kalanı için seyrek. Büyük bir kütüphanede her oyunun bir kez sorulması bir iki gün sürer. Ne sıklıkta ve hangi oyunlar için sorulacağı ayarlanabilir.
+- **Android ve iPhone:** Aynı liste uygulamanın *Kütüphane* sayfasından açılır, her oyun sayfası da kendi haberlerine götürür. Bir cihazda okuduğun, hepsinde okunmuş sayılır.
+
 ## 🔑 Anahtar etkinleştirme (0.7.4)
 Birçok Steam anahtarını aynı anda yapıştırın; program Steam'in sınırına uyarak sırayla etkinleştirir. Sonuç listesi (`keys_redeemed.json`) anahtarları yalnızca **maskelenmiş** saklar.
 

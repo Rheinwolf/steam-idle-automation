@@ -342,7 +342,7 @@ class ServerModeTest(unittest.TestCase):
         e = self.engine
         self.addCleanup(plans.forget)
         plans.forget()
-        for part in ("tripwire", "net", "giveaways", "releases", "milestones", "power", "perfect", "phone_push", "outlets", "chat"):
+        for part in ("tripwire", "net", "giveaways", "releases", "news", "milestones", "power", "perfect", "phone_push", "outlets", "chat"):
             setattr(e, part, mock.Mock())
         for goal, asked in (("price", True), ("hours", False)):
             plan = plans.clean_plan({"name": "p", "blocks": [{"goal": goal}]}, "p1")

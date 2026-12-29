@@ -1140,6 +1140,32 @@ hide_back_all	すべて再び表示
 hide_none	非表示のゲームはありません。
 hide_count	非表示: %1$d
 hide_hint	これらのゲームは一覧に表示されません。PC の設定で変更しない限り、プレイ時間の加算も集計も続きます。
+nw_title	あなたのゲームのニュース
+nw_game	このゲームのニュース
+nw_look	今すぐ確認
+nw_read_all	すべて既読にする
+nw_unread	未読のみ
+nw_stars	スター付きのゲームのみ
+nw_all	すべて
+nw_patch	パッチノート
+nw_news	ニュース
+nw_press	プレス
+nw_web	Steam で開く
+nw_star	このゲームにスターを付ける
+nw_unstar	スターを外す
+nw_mark_read	既読にする
+nw_mark_unread	未読にする
+nw_sum	記事: %1$s、未読: %2$s
+nw_progress	これまでに確認したゲーム: %1$s / %2$s
+nw_reading	Steam に問い合わせ中: %1$s / %2$s …
+nw_empty	まだ何もありません。大きなライブラリでは、すべてのゲームを一度確認するまでに 1～2 日かかります。「今すぐ確認」は遊んでいるゲームから始めます。
+nw_none	Steam にこのゲームのニュースはありません。
+nw_loading	本文を読み込み中 …
+nw_no_text	この記事の本文はここにはありません。Steam のページで表示できます。
+nw_cut	記事には続きがあります。残りは Steam にあります。
+nw_err_net	Steam に接続できません。後でもう一度試します
+nw_err_busy	Steam は現在応答していません。しばらく待ちます
+nw_err_changed	Steam の応答が想定と異なります
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

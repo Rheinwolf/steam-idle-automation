@@ -10,18 +10,22 @@ Then pair the app with http://<this computer's IP>:8765/?t=TESTTEST
 from __future__ import annotations
 
 import argparse
+import json
 import socket
 import sys
 import threading
 import tempfile
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import friend_hours, idle_review, note_bundle, plans, play_history, remote_details, remote_friends, remote_review, steam_replay, voice  # noqa: E402
-from steam_idle.config import Settings  # noqa: E402
+from steam_idle import friend_hours, game_news, idle_review, note_bundle, plans, play_history, remote_details, remote_friends, remote_review, steam_replay, voice  # noqa: E402
+from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
+from steam_idle.game_news_desk import NewsDesk  # noqa: E402
+from steam_idle.i18n import Translator  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.net_history import NetHistory  # noqa: E402
 from steam_idle.own_addresses import Address  # noqa: E402
@@ -87,12 +91,39 @@ class FakeBridge:
         account = Settings(steam_id=ME, api_key="made-up", fc_pause=0)
         self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
+        self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
             stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
             name = GAMES[i % len(GAMES)][1]
             self.feed.append(f"{stamp}  " + ("WARN Steam answered slowly, retrying" if i % 53 == 40 else
                              "ERROR The store did not answer (HTTP 503)" if i % 97 == 80 else
                              f"{name}: Running for {i // 60}:{i % 60:02d}:04, {12 - i // 60}:{59 - i % 60:02d}:56 left"))
+
+    def _news_desk(self) -> NewsDesk:
+        """The real desk (v3.2.4) with an invented Steam: two posts for each game but the last one."""
+        now = int(time.time())
+
+        def steam(url: str) -> bytes:
+            if "GetNewsForApp" not in url:
+                return b""
+            appid = int(url.partition("appid=")[2].partition("&")[0])
+            n = next((i for i, (a, _name) in enumerate(GAMES) if a == appid), len(GAMES) - 1)
+            text = "[h2]Changes[/h2][p]The team has been busy.[/p][list][*]Doors open now[*]Doors close now[/list]"
+            posts = [] if n == len(GAMES) - 1 else [
+                {"gid": f"{appid}{i}", "title": title, "date": now - (n * 7 + i * 30 + 2) * 3600, "contents": text, "url": f"https://store.steampowered.com/news/app/{appid}",
+                 "feedname": "steam_community_announcements", "feedlabel": "Community Announcements", "feed_type": 1, "tags": ["patchnotes"] if i else []}
+                for i, title in enumerate(("Community weekend", f"Update 1.{n}"))]
+            return json.dumps({"appnews": {"appid": appid, "newsitems": posts}}).encode()
+
+        games = [SimpleNamespace(appid=a, name=n, playtime_minutes=600, recent_minutes=30) for a, n in GAMES]
+        desk = NewsDesk(lambda: self.settings, lambda: Translator("en"), games=lambda: games, log=lambda *_: None, post=lambda work: work(), changed=lambda: None,
+                        desktop=lambda *_: None, phone=lambda *_: None, out=lambda *_: None, get=steam)
+        desk._rules = lambda s: {**game_news.options_from(s), "gn_pause": 0}
+        desk.start()
+        return desk
+
+    def remote_news(self) -> NewsDesk:
+        return self.news
 
     def _row(self, i: int, appid: int, name: str) -> dict:
         target = 26.0
@@ -543,7 +574,8 @@ def main() -> None:
     bridge.signed_in, bridge.outage, bridge.boom_phone = a.signed_in, a.outage, a.boom
     if a.tripwire == "bad":
         bridge.silent, bridge.repairs = {1492610, 1455840}, False
-    from types import SimpleNamespace
+    set_data_dir(Path(bridge.folder.name))                         # the news are kept there, never in a real folder
+    bridge.news = bridge._news_desk()
     from steam_idle import chat_options
     from steam_idle import phones as phones_module
     from steam_idle.phones import Phones

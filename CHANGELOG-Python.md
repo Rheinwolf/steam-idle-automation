@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.2.4] – 2026-12-29
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.2.3] – 2026-12-29
 
 ### Added – Browser extension: price and lowest price on store pages

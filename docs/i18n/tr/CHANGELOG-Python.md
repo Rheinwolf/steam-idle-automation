@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.4] – 2026-12-29
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
+
 ## [3.2.3] – 2026-12-29
 
 ### Eklendi – Tarayıcı uzantısı: mağaza sayfalarında fiyat ve en düşük fiyat

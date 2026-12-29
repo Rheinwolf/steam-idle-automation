@@ -174,6 +174,24 @@ final class API: @unchecked Sendable {
 
     /// Statistics, rank and schedules (PC v2.0.5+).
     func details() async throws -> Details { Details(try await call("GET", "details")) }
+    /// News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark.
+    func news(_ ask: NewsAsk, offset: Int, limit: Int) async throws -> NewsPage {
+        var c = URLComponents()
+        c.queryItems = [.init(name: "view", value: ask.view), .init(name: "offset", value: "\(offset)"), .init(name: "limit", value: "\(limit)")]
+        let words = ask.words.trimmingCharacters(in: .whitespaces)
+        if !words.isEmpty { c.queryItems?.append(.init(name: "q", value: words)) }
+        if ask.appid > 0 { c.queryItems?.append(.init(name: "appid", value: "\(ask.appid)")) }
+        if ask.unread { c.queryItems?.append(.init(name: "unread", value: "1")) }
+        if ask.stars { c.queryItems?.append(.init(name: "stars", value: "1")) }
+        return NewsPage(try await call("GET", "news?" + (c.percentEncodedQuery ?? "")))
+    }
+    func newsPost(_ appid: Int, _ id: String) async throws -> NewsText {
+        var c = URLComponents()
+        c.queryItems = [.init(name: "appid", value: "\(appid)"), .init(name: "id", value: id)]
+        return NewsText(try await call("GET", "news?" + (c.percentEncodedQuery ?? "")))
+    }
+    func markNews(_ what: String, _ more: JSON = [:]) async throws { _ = try await call("POST", "news", body: more.merging(["do": what]) { $1 }) }
+
     /// The year in review; `year` 0 = the one the PC looks back on.
     func review(_ year: Int) async throws -> YearReview { YearReview(try await call("GET", year > 0 ? "review?year=\(year)" : "review")) }
     /// The hours of the friends beside the own ones (PC v3.2.1+).

@@ -515,6 +515,7 @@ steam-idle serve playtime
 | 3.2.1 | Oyun süreni telefonda da arkadaşlarınla karşılaştır | ✅ |
 | 3.2.2 | Tek tek oyunları tüm listelerde gizleme | ✅ |
 | 3.2.3 | Tarayıcı uzantısı: mağaza sayfalarında fiyat ve en düşük fiyat | ✅ |
+| 3.2.4 | Kendi oyunlarının haberleri ve yama notları | ✅ |
 
 ## Topluluk
 

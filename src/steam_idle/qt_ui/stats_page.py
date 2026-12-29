@@ -24,6 +24,7 @@ from .common import apply_scrolling, flow_row, in_background, list_text_percent,
 from .cost_view import CostCard
 from .extras_view import UnlockHistory, open_quickest
 from .friends_dialog import open_friends
+from .news_dialog import open_news
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
 from .perfect_dialog import open_perfect
@@ -161,6 +162,9 @@ class StatsPage(ScrollArea):
         self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
         self.friends_btn.clicked.connect(lambda: open_friends(self.win))
         top.addWidget(self.friends_btn)
+        self.news_btn = PushButton(FIF.DOCUMENT, mnemonic_safe(plain(t("gn_title"))), body)
+        self.news_btn.clicked.connect(lambda: open_news(self.win))
+        top.addWidget(self.news_btn)
         top.addWidget(refresh)
         top.addWidget(self.price_btn)
         root.addLayout(top)

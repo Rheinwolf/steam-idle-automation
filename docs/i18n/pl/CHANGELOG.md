@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.2.4] – 2026-12-29
+
+### Nowość – Nowości i opisy łatek Twoich własnych gier
+- **Jedna lista dla wszystkich gier:** przycisk „Nowości o twoich grach” na stronie *Statystyki* pokazuje opisy łatek i ogłoszenia gier, które masz, od najnowszych. Tylko opisy łatek, tylko nieprzeczytane, tylko gry z gwiazdką albo z wyszukiwaniem. Tekst czytasz od razu w aplikacji, w swoim języku, jeśli twórcy go przetłumaczyli. Kliknięcie prawym przyciskiem na działającą grę otwiera jej własne nowości.
+- **Daje znać, jeśli chcesz:** daj ulubionym grom gwiazdkę, a dostaniesz wiadomość, gdy pojawi się coś nowego: na PC, na telefonie i, jeśli chcesz, na Discordzie i podobnych. Kilka wpisów trafia do jednej wiadomości.
+- **Oszczędnie dla Steam:** bez logowania i bez klucza. Aplikacja pyta o grę po grze, najwyżej 240 razy na godzinę: często o to, w co grasz, rzadko o resztę. Przy dużej bibliotece mija dzień lub dwa, zanim każda gra będzie sprawdzona raz. Można ustawić, jak często i o które gry.
+- **Android i iPhone:** ta sama lista otwiera się na stronie *Biblioteka* w aplikacji, a każda strona gry prowadzi do jej własnych nowości. Co przeczytasz na jednym urządzeniu, jest przeczytane na wszystkich.
+
 ## [3.2.2] – 2026-12-29
 
 ### Nowość – Ukrywanie pojedynczych gier na wszystkich listach

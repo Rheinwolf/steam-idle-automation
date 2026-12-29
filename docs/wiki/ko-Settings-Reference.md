@@ -122,6 +122,26 @@
 | `cal_hours` / `cal_past_days` | 12 / 30 | 출시 달력 – 확인 간격(시간) [1–168] / 출시된 게임을 계속 표시할 기간 (일) [0–365] |
 | `cal_view` | `month` | 출시 달력 – 달력을 열 때 보기: `month` = 월, `list` = 목록 |
 | `cal_week` | `auto` | 출시 달력 – 한 주의 시작: `auto` = 시스템과 같게, `monday` = 월요일, `sunday` = 일요일 |
+| `gn_on` | 켜짐 | 내 게임 소식 – 내 게임의 소식 모으기 (3.2.4) |
+| `gn_games` | `all` | 내 게임 소식 – 확인할 게임: `all` = 라이브러리의 모든 게임 / `played` = 플레이한 게임 / `recent` = 최근 2주간의 게임 (3.2.4) |
+| `gn_notify` | `star` | 내 게임 소식 – 소식을 알릴 게임: `off` = 없음 / `star` = 별표한 게임 / `recent` = 최근 2주간의 게임과 별표한 게임 / `played` = 플레이한 모든 게임 / `all` = 모든 게임 (3.2.4) |
+| `gn_tell` | `patch, news` | 내 게임 소식 – 알릴 내용: `patch` = 패치 노트 / `news` = 소식 / `press` = 언론 (3.2.4) |
+| `gn_hours_recent` | 6 | 내 게임 소식 – 별표한 게임과 최근 2주간의 게임: 확인 간격(시간) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | 내 게임 소식 – 그 밖에 플레이한 게임: 확인 간격(시간) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | 내 게임 소식 – 나머지 전부: 확인 간격(시간) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | 내 게임 소식 – 시간당 Steam에 묻는 최대 횟수 [10–1200] (3.2.4) |
+| `gn_pause` | 2 | 내 게임 소식 – 질문 사이 간격(초) [1–60] (3.2.4) |
+| `gn_each` | 5 | 내 게임 소식 – 게임당 최신 글 수 [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | 내 게임 소식 – 글을 목록에 두는 기간(일) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | 내 게임 소식 – 소식을 알림 하나로 모으기(분, 0 = 바로) [0–1440] (3.2.4) |
+| `gn_press` | 꺼짐 | 내 게임 소식 – 언론 기사도 포함 (3.2.4) |
+| `gn_guess` | 켜짐 | 내 게임 소식 – "Update 1.2" 같은 제목은 Steam 표시가 없어도 패치 노트로 보기 (3.2.4) |
+| `gn_translate` | 켜짐 | 내 게임 소식 – 번역된 본문이 있으면 보여 주기 (3.2.4) |
+| `gn_open_reads` | 켜짐 | 내 게임 소식 – 글을 열면 읽음으로 표시 (3.2.4) |
+| `gn_unread` | 꺼짐 | 내 게임 소식 – 읽지 않은 글만으로 시작 (3.2.4) |
+| `gn_view` | `all` | 내 게임 소식 – 먼저 보여 줄 보기: `all` = 전체 / `patch` = 패치 노트 / `news` = 소식 / `press` = 언론 (3.2.4) |
+| `gn_desktop` | 켜짐 | 내 게임 소식 – 이 PC에 메시지 표시 (3.2.4) |
+| `gn_phone` | 켜짐 | 내 게임 소식 – 휴대폰에 메시지 표시 (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | 켜짐 / 켜짐 / 켜짐 | 감시선 – 플레이 시간 감시 (권장) / Steam이 플레이 시간을 더하지 않으면 알림 / 앱과 Steam의 시간이 다르면 알림 |
 | `tripwire_minutes` | 120 | 감시선 – 알리기 전까지 시간이 늘지 않은 분 (30–1440, 권장 120) |
 | `tripwire_diff_hours` | 3 | 감시선 – 허용되는 시간 차이 (0.5–100, 권장 3) |
@@ -733,7 +753,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `power` = PC 절전, `started` = 무언가 시작됨 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

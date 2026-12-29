@@ -1140,6 +1140,32 @@ hide_back_all	Alles weer tonen
 hide_none	Er is geen game verborgen.
 hide_count	Verborgen: %1$d
 hide_hint	Deze games ontbreken in de lijsten. Ze blijven draaien en meetellen, tenzij de pc-instellingen iets anders zeggen.
+nw_title	Nieuws over je games
+nw_game	Nieuws over deze game
+nw_look	Nu kijken
+nw_read_all	Alles als gelezen markeren
+nw_unread	Alleen ongelezen
+nw_stars	Alleen games met een ster
+nw_all	Alles
+nw_patch	Patchnotes
+nw_news	Nieuws
+nw_press	Pers
+nw_web	Openen op Steam
+nw_star	Deze game een ster geven
+nw_unstar	Ster weghalen
+nw_mark_read	Als gelezen markeren
+nw_mark_unread	Als ongelezen markeren
+nw_sum	Berichten: %1$s, ongelezen: %2$s
+nw_progress	Tot nu toe gevraagde games: %1$s van %2$s
+nw_reading	Steam wordt gevraagd: %1$s van %2$s …
+nw_empty	Hier is nog niets. Bij een grote bibliotheek duurt het een of twee dagen tot elke game een keer aan de beurt was. "Nu kijken" begint met de games die je speelt.
+nw_none	Steam heeft geen nieuws over deze game.
+nw_loading	Tekst wordt geladen …
+nw_no_text	Van dit bericht is hier geen tekst. De pagina op Steam toont die.
+nw_cut	Het bericht is langer. De rest staat op Steam.
+nw_err_net	Steam is niet bereikbaar, later wordt het opnieuw geprobeerd
+nw_err_busy	Steam geeft nu geen antwoord, het programma wacht een tijdje
+nw_err_changed	Steam antwoordt anders dan verwacht
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -3798,6 +3798,12 @@ from .i18n_chase import TEXTS as _CHASE_TEXTS  # noqa: E402
 for _lang, _texts in _CHASE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.2.4: news and patch notes of the own games, also in its own file (all 17 languages)
+from .i18n_game_news import TEXTS as _GAME_NEWS_TEXTS  # noqa: E402
+
+for _lang, _texts in _GAME_NEWS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.0.9: what idling costs in electricity, also in its own file (all 17 languages)
 from .i18n_power_cost import TEXTS as _POWER_COST_TEXTS  # noqa: E402
 

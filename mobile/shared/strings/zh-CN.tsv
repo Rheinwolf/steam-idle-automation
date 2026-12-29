@@ -1140,6 +1140,32 @@ hide_back_all	全部重新显示
 hide_none	没有隐藏的游戏。
 hide_count	已隐藏：%1$d
 hide_hint	这些游戏不会出现在列表中。除非电脑设置另有规定，否则它们会继续挂时长并计入统计。
+nw_title	你的游戏的新闻
+nw_game	此游戏的新闻
+nw_look	立即检查
+nw_read_all	全部标为已读
+nw_unread	仅未读
+nw_stars	仅带星标的游戏
+nw_all	全部
+nw_patch	补丁说明
+nw_news	新闻
+nw_press	媒体
+nw_web	在 Steam 上打开
+nw_star	给此游戏加星标
+nw_unstar	取消星标
+nw_mark_read	标为已读
+nw_mark_unread	标为未读
+nw_sum	文章：%1$s，未读：%2$s
+nw_progress	目前已询问的游戏：%1$s / %2$s
+nw_reading	正在询问 Steam：%1$s / %2$s …
+nw_empty	这里还没有内容。库很大时，要一两天才能把每个游戏都询问一遍。“立即检查”会从你在玩的游戏开始。
+nw_none	Steam 上没有此游戏的新闻。
+nw_loading	正在加载正文 …
+nw_no_text	这里没有此文章的正文。Steam 上的页面会显示。
+nw_cut	文章更长。其余部分在 Steam 上。
+nw_err_net	无法连接 Steam，稍后重试
+nw_err_busy	Steam 目前没有答复，程序会等待一段时间
+nw_err_changed	Steam 的答复与预期不同
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

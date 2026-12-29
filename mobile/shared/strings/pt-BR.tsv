@@ -1140,6 +1140,32 @@ hide_back_all	Mostrar todos de novo
 hide_none	Nenhum jogo está oculto.
 hide_count	Ocultos: %1$d
 hide_hint	Estes jogos não aparecem nas listas. Eles continuam acumulando horas e contando, a menos que as configurações do PC digam o contrário.
+nw_title	Novidades dos seus jogos
+nw_game	Novidades deste jogo
+nw_look	Verificar agora
+nw_read_all	Marcar tudo como lido
+nw_unread	Só não lidos
+nw_stars	Só jogos com estrela
+nw_all	Tudo
+nw_patch	Notas de atualização
+nw_news	Novidades
+nw_press	Imprensa
+nw_web	Abrir no Steam
+nw_star	Dar uma estrela a este jogo
+nw_unstar	Tirar a estrela
+nw_mark_read	Marcar como lido
+nw_mark_unread	Marcar como não lido
+nw_sum	Artigos: %1$s, não lidos: %2$s
+nw_progress	Jogos consultados até agora: %1$s de %2$s
+nw_reading	Consultando o Steam: %1$s de %2$s …
+nw_empty	Ainda não há nada aqui. Uma biblioteca grande leva um ou dois dias até cada jogo ser consultado uma vez. "Verificar agora" começa pelos jogos que você joga.
+nw_none	O Steam não tem novidades deste jogo.
+nw_loading	Carregando o texto …
+nw_no_text	Não há texto deste artigo aqui. A página no Steam o mostra.
+nw_cut	O artigo é mais longo. O resto está no Steam.
+nw_err_net	O Steam não está acessível, nova tentativa mais tarde
+nw_err_busy	O Steam não responde no momento, o programa espera um pouco
+nw_err_changed	O Steam responde de forma diferente do esperado
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

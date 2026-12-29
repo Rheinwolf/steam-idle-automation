@@ -28,6 +28,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `market_history.db` (2.4.4) | Historiques des prix du marché: Ce que chaque objet du marché Steam coûtait auparavant, dans un fichier à part (market_history.db). Actualiser continue de charger ce qui manque. |
 | `card_swaps` / `steam_cache.db` (2.6.5) | Votre liste d'amis et les cartes des personnes avec qui vous avez comparé. |
 | `friend_hours` / `steam_cache.db` (3.1.2) | Votre liste d'amis et les heures de vos amis dans leurs jeux, telles que Steam les montre à tout le monde. Les noms et les heures de vos amis vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Le téléphone n'en enregistre rien. (3.2.1) |
+| `game_news` / `steam_cache.db` (3.2.4) | titres et premiers mots des derniers articles sur vos jeux. Une fois vidé, il se remplit tout seul ; les marques de lecture et les étoiles restent. |
 | `market_watch.json` (2.6.1) | Liste de suivi / Alerte de prix |
 | `own_games.json` (1.7.2) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
@@ -38,6 +39,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `rank_hunter.json` (1.9.5) | temps de jeu total mesuré et dernière réponse de Steam Ladder; votre place à chaque consultation (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | mémoire du veilleur et de l'alerte promo |
 | `release_calendar.json` (2.8.1) | dates du calendrier des sorties, annonces déjà faites, jeux en sourdine |
+| `news_marks.json` (3.2.4) | Actualités de vos jeux: les articles que vous avez lus, les jeux avec une étoile et les jeux masqués |
 | `perfect_games.json` (3.2.0) | jeux à 100 % avec leur nombre de succès, et ceux qui les ont perdus |
 | `free_live.json` (1.8.4) | trouvailles en direct et paquets gratuits pas encore sortis (liste des changements de Steam) |
 | `phone_push.json` (1.8.8) | messages push en attente, compteur du jour et heure de l'alarme hors ligne |

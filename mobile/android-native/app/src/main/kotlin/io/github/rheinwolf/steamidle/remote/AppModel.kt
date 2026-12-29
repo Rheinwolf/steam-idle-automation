@@ -61,7 +61,12 @@ import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.NEWS_PAGE
 import io.github.rheinwolf.steamidle.remote.core.NetBook
+import io.github.rheinwolf.steamidle.remote.core.NewsAsk
+import io.github.rheinwolf.steamidle.remote.core.NewsPage
+import io.github.rheinwolf.steamidle.remote.core.NewsPost
+import io.github.rheinwolf.steamidle.remote.core.NewsText
 import io.github.rheinwolf.steamidle.remote.core.PublicAddress
 import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.hex
@@ -211,6 +216,7 @@ class AppModel(
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
+        newsJob?.cancel(); news = null; newsAsk = NewsAsk()
         viewModelScope.launch { refresh(); loadDetails() }
     }
 
@@ -545,6 +551,57 @@ class AppModel(
     val friendsOn get() = has("friends") && status?.me?.friends == true
     suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.friends(ask, offset, limit, opened) }
     suspend fun game(appid: Int) = ask { it.game(appid) }
+
+    // ---- news of the own games (v3.2.4) ----
+    var newsAsk by mutableStateOf(NewsAsk()); private set
+    /** null = nothing came yet. */
+    var news by mutableStateOf<NewsPage?>(null); private set
+    var newsBusy by mutableStateOf(false); private set
+    private var newsJob: Job? = null
+
+    /** The page comes up: another game or another filter starts anew, otherwise what is there stays until the answer comes. */
+    fun showNews(ask: NewsAsk = newsAsk) {
+        if (ask != newsAsk || news == null) {
+            val typed = ask.copy(words = newsAsk.words) == newsAsk && ask.words != newsAsk.words
+            if (ask.appid != newsAsk.appid) news = null
+            newsAsk = ask
+            loadNews(0, NEWS_PAGE, if (typed) 350 else 0)
+        } else loadNews(0, (news?.items?.size ?: 0).coerceIn(NEWS_PAGE, 100))
+    }
+
+    fun moreNews() { news?.let { if (it.items.size < it.total && newsJob?.isActive != true) loadNews(it.items.size) } }
+
+    private fun loadNews(offset: Int, limit: Int = NEWS_PAGE, wait: Long = 0) {
+        val wanted = newsAsk
+        newsJob?.cancel()
+        newsJob = viewModelScope.launch {
+            delay(wait)
+            newsBusy = true
+            try {
+                val got = ask { it.news(wanted, offset, limit) } ?: return@launch
+                if (wanted == newsAsk) news = if (offset == 0) got else got.after(news)
+            } finally { newsBusy = false }
+        }
+    }
+
+    suspend fun newsPost(appid: Int, id: String): NewsText? {
+        val pc = current ?: return null
+        return try { api(pc).newsPost(appid, id).takeIf { openId == pc.id } } catch (e: ApiError) { sorry(e); null }
+    }
+
+    /** The mark shows at once; the PC keeps it, so the window and the other phones see it too. */
+    fun readNews(p: NewsPost, on: Boolean = true) {
+        news = news?.marked(p.id, on)
+        markNews(if (on) "read" else "unread", "appid" to p.appid, "id" to p.id)
+    }
+    fun readAllNews() { markNews("read", "all" to true) { showNews() } }
+    fun starNews(appid: Int, on: Boolean) { news = news?.starred(appid, on); markNews("star", "appid" to appid, "on" to on) }
+    fun lookForNews() { markNews("look") { delay(800); showNews() } }
+
+    private fun markNews(what: String, vararg more: Pair<String, Any>, then: suspend () -> Unit = {}) {
+        val pc = current ?: return
+        viewModelScope.launch { try { api(pc).markNews(what, *more); then() } catch (e: ApiError) { sorry(e) } }
+    }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 
     // ---- voice commands (v3.1.1) ----

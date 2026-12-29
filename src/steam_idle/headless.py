@@ -35,6 +35,7 @@ from .i18n import Translator, steam_language
 from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
+from .game_news_desk import NewsDesk
 from .release_desk import ReleaseDesk
 from .milestone_desk import MilestoneDesk
 from .perfect_desk import PerfectDesk
@@ -220,6 +221,11 @@ class Engine(BoomMixin, RankMixin):
             changed=lambda: self._emit("releases", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._release_phone, out=lambda *note: self.outlets.send("release", *note),
             blocked=lambda: getattr(self, "account_busy", False))
+        self.news = NewsDesk(
+            lambda: self.settings, lambda: self.t, games=lambda: self.games or (), log=self.log, post=self.post,
+            changed=lambda: self._emit("news", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._release_phone, out=lambda *note: self.outlets.send("news", *note),
+            blocked=lambda: getattr(self, "account_busy", False))
         self.milestones = MilestoneDesk(
             lambda: self.settings, lambda: self.t, keeper=self.rank, games=self.rank_games, running=self.rank_playing,
             ready=lambda: bool(self.games) and not self.loading and not getattr(self, "account_busy", False),
@@ -268,6 +274,7 @@ class Engine(BoomMixin, RankMixin):
         self.net.options_changed()
         self.giveaways.options_changed()
         self.releases.options_changed()
+        self.news.options_changed()
         self.milestones.options_changed()
         self.perfect.options_changed()
         self.power.options_changed()
@@ -539,6 +546,7 @@ class Engine(BoomMixin, RankMixin):
         self.chat.close()
         self.giveaways.stop()
         self.releases.stop()
+        self.news.stop()
         self.milestones.close()
         self.perfect.stop()
         for th in threads:
@@ -591,6 +599,7 @@ class Engine(BoomMixin, RankMixin):
             self.giveaways.tick(now)
             self.releases.tick(now)
             self.perfect.tick(now)
+            self.news.tick(now)
         self.power.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:
@@ -1776,6 +1785,9 @@ class Engine(BoomMixin, RankMixin):
     def remote_net(self) -> net_history.NetHistory:
         return self.net_history
 
+    def remote_news(self) -> NewsDesk:
+        return self.news
+
     def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
         return self.phone_relay.answer(encrypted, phone)
 
@@ -1808,7 +1820,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}

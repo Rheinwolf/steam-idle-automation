@@ -122,6 +122,26 @@
 | `cal_hours` / `cal_past_days` | 12 / 30 | 発売カレンダー – 確認の間隔（時間） [1–168] / 発売済みのゲームを表示し続ける日数 [0–365] |
 | `cal_view` | `month` | 発売カレンダー – カレンダーの最初の表示: `month` = 月, `list` = リスト |
 | `cal_week` | `auto` | 発売カレンダー – 週の始まり: `auto` = システムと同じ, `monday` = 月曜日, `sunday` = 日曜日 |
+| `gn_on` | オン | あなたのゲームのニュース – 自分のゲームのニュースを集める (3.2.4) |
+| `gn_games` | `all` | あなたのゲームのニュース – 確認するゲーム: `all` = ライブラリのすべてのゲーム / `played` = 遊んだことのあるゲーム / `recent` = 最近 2 週間のゲーム (3.2.4) |
+| `gn_notify` | `star` | あなたのゲームのニュース – ニュースを知らせるゲーム: `off` = なし / `star` = スター付きのゲーム / `recent` = 最近 2 週間のゲームとスター付きのゲーム / `played` = 遊んだことのあるすべてのゲーム / `all` = すべてのゲーム (3.2.4) |
+| `gn_tell` | `patch, news` | あなたのゲームのニュース – 通知する内容: `patch` = パッチノート / `news` = ニュース / `press` = プレス (3.2.4) |
+| `gn_hours_recent` | 6 | あなたのゲームのニュース – スター付きと最近 2 週間のゲーム: 確認の間隔（時間） [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | あなたのゲームのニュース – そのほかの遊んだゲーム: 確認の間隔（時間） [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | あなたのゲームのニュース – 残りすべて: 確認の間隔（時間） [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | あなたのゲームのニュース – Steam への問い合わせの上限（1 時間あたり） [10–1200] (3.2.4) |
+| `gn_pause` | 2 | あなたのゲームのニュース – 質問と質問の間隔（秒） [1–60] (3.2.4) |
+| `gn_each` | 5 | あなたのゲームのニュース – ゲームごとの最新記事の数 [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | あなたのゲームのニュース – 記事を一覧に残す日数 [7–730] (3.2.4) |
+| `gn_bundle` | 60 | あなたのゲームのニュース – ニュースを 1 つの通知にまとめる（分、0 = すぐ） [0–1440] (3.2.4) |
+| `gn_press` | オフ | あなたのゲームのニュース – プレスの記事も含める (3.2.4) |
+| `gn_guess` | オン | あなたのゲームのニュース – 「Update 1.2」のようなタイトルは Steam の印がなくてもパッチノートとみなす (3.2.4) |
+| `gn_translate` | オン | あなたのゲームのニュース – 翻訳された本文があれば表示する (3.2.4) |
+| `gn_open_reads` | オン | あなたのゲームのニュース – 開いた記事を既読にする (3.2.4) |
+| `gn_unread` | オフ | あなたのゲームのニュース – 未読の記事だけで始める (3.2.4) |
+| `gn_view` | `all` | あなたのゲームのニュース – 最初に表示: `all` = すべて / `patch` = パッチノート / `news` = ニュース / `press` = プレス (3.2.4) |
+| `gn_desktop` | オン | あなたのゲームのニュース – この PC に通知 (3.2.4) |
+| `gn_phone` | オン | あなたのゲームのニュース – スマホに通知 (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
 | `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
 | `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
@@ -733,7 +753,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `power` = PCのスリープ, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

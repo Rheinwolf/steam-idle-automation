@@ -172,6 +172,7 @@ final class AppModel {
         chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
+        newsTask?.cancel(); news = nil; newsAsk = NewsAsk()
         await refresh()
         await loadPing()
     }
@@ -741,6 +742,80 @@ final class AppModel {
         while !Task.isCancelled {
             await loadDetails()
             try? await Task.sleep(for: .seconds(60))
+        }
+    }
+
+    // MARK: - news of the own games (v3.2.4)
+
+    private(set) var newsAsk = NewsAsk()
+    /// nil = nothing came yet.
+    private(set) var news: NewsPage?
+    private(set) var newsBusy = false
+    private(set) var newsFailed = false
+    @ObservationIgnored private var newsTask: Task<Void, Never>?
+
+    /// The page comes up: another game or another filter starts anew, otherwise what is there stays until the answer comes.
+    func showNews(_ ask: NewsAsk) {
+        var same = ask
+        same.words = newsAsk.words
+        let typed = same == newsAsk && ask != newsAsk && news != nil, fresh = ask != newsAsk || news == nil
+        if ask.appid != newsAsk.appid { news = nil }
+        newsAsk = ask
+        newsTask?.cancel()
+        newsTask = Task {
+            if typed { try? await Task.sleep(for: .milliseconds(350)) }
+            if !Task.isCancelled { await fetchNews(0, fresh ? NewsAsk.page : shownNews) }
+        }
+    }
+
+    private var shownNews: Int { min(100, max(NewsAsk.page, news?.items.count ?? 0)) }
+
+    /// The same list again, as far as it was open.
+    func loadNews() async { await fetchNews(0, shownNews) }
+
+    func moreNews() {
+        guard let n = news, n.items.count < n.total, !newsBusy else { return }
+        newsTask = Task { await fetchNews(n.items.count, NewsAsk.page) }
+    }
+
+    private func fetchNews(_ offset: Int, _ limit: Int) async {
+        guard let pc = current else { return }
+        let ask = newsAsk
+        newsBusy = true; newsFailed = false
+        defer { newsBusy = false }
+        do {
+            let page = try await api(pc).news(ask, offset: offset, limit: limit)
+            guard ask == newsAsk, openId == pc.id, !Task.isCancelled else { return }
+            news = offset == 0 ? page : page.after(news)
+            newsFailed = offset > 0 && page.items.isEmpty
+        } catch {
+            guard ask == newsAsk, !Task.isCancelled else { return }
+            newsFailed = true
+            if let e = error as? ApiError { sorry(e) }
+        }
+    }
+
+    func newsPost(_ appid: Int, _ id: String) async -> NewsText? {
+        guard let pc = current else { return nil }
+        do {
+            let post = try await api(pc).newsPost(appid, id)
+            return openId == pc.id ? post : nil
+        } catch {
+            if let e = error as? ApiError { sorry(e) }
+            return nil
+        }
+    }
+
+    /// The mark shows at once; the PC keeps it, so the window and the other phones see it too.
+    func readNews(_ p: NewsPost, _ on: Bool = true) { news?.mark(p.id, on); markNews(on ? "read" : "unread", ["appid": p.appid, "id": p.id]) }
+    func starNews(_ appid: Int, _ on: Bool) { news?.star(appid, on); markNews("star", ["appid": appid, "on": on]) }
+    func readAllNews() { markNews("read", ["all": true]) { await self.loadNews() } }
+    func lookForNews() { markNews("look") { try? await Task.sleep(for: .milliseconds(800)); await self.loadNews() } }
+
+    private func markNews(_ what: String, _ more: JSON = [:], then: @escaping () async -> Void = {}) {
+        guard let pc = current else { return }
+        Task {
+            do { try await api(pc).markNews(what, more); await then() } catch { if let e = error as? ApiError { sorry(e) } }
         }
     }
 

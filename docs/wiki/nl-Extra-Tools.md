@@ -71,6 +71,14 @@ Toont wanneer de games op je Steam-verlanglijst uitkomen en waarschuwt je vooraf
 - **Verzint nooit een dag:** noemt Steam alleen een maand, kwartaal of jaar, dan staat de game onder de maand en niet op een verzonnen datum.
 - **Om mee te nemen:** alle exacte dagen zijn op te slaan als kalenderbestand voor Google Agenda, Outlook of de telefoon. Inloggen hoeft niet, maar de verlanglijst moet openbaar zijn of er moet een Web API-sleutel zijn ingevuld.
 
+## 📰 Nieuws over je games (3.2.4)
+Patchnotes en nieuws van de makers van je games, zoals Steam ze publiceert. Aanmelden en een sleutel zijn niet nodig. Steam wordt game voor game gevraagd: vaak over wat je speelt, zelden over de rest.
+
+- **Eén lijst voor al je games:** de knop ‘Nieuws over je games’ op de pagina *Statistieken* toont patchnotes en aankondigingen van de games die je hebt, het nieuwste eerst. Alleen patchnotes, alleen ongelezen, alleen games met een ster, of met een zoekveld. Je leest de tekst direct in de app, in jouw taal als de makers hem vertaald hebben. Rechtsklikken op een lopende game opent het eigen nieuws daarvan.
+- **Geeft een seintje als je wilt:** geef je favoriete games een ster en je krijgt een melding zodra er iets nieuws is, op de pc, op de telefoon en, als je wilt, op Discord en dergelijke. Meerdere berichten worden in één melding verzameld.
+- **Zuinig met Steam:** zonder aanmelding en zonder sleutel. De app vraagt game voor game, hooguit 240 keer per uur: vaak voor wat je speelt, zelden voor de rest. Bij een grote bibliotheek duurt het een tot twee dagen tot elke game één keer aan de beurt was. Hoe vaak en voor welke games is in te stellen.
+- **Android en iPhone:** dezelfde lijst open je vanaf de pagina *Bibliotheek* van de app, en elke gamepagina leidt naar het eigen nieuws. Wat je op het ene apparaat leest, is overal gelezen.
+
 ## 🔑 Keys activeren (0.7.4)
 Plak veel Steam-keys tegelijk; het programma activeert ze één voor één en houdt rekening met Steams limiet. De resultatenlijst (`keys_redeemed.json`) bewaart keys alleen **gemaskeerd**.
 

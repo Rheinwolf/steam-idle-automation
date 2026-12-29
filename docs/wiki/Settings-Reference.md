@@ -122,6 +122,26 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cal_hours` / `cal_past_days` | 12 / 30 | Release calendar – Look every (hours) [1–168] / Keep released games listed for (days) [0–365] |
 | `cal_view` | `month` | Release calendar – The calendar opens as: `month` = Month, `list` = List |
 | `cal_week` | `auto` | Release calendar – The week begins on: `auto` = As in your system, `monday` = Monday, `sunday` = Sunday |
+| `gn_on` | on | News of your games – Collect the news of my games (3.2.4) |
+| `gn_games` | `all` | News of your games – Look at: `all` = all games of the library / `played` = games I have played / `recent` = games of the last two weeks (3.2.4) |
+| `gn_notify` | `star` | News of your games – Tell me about news of: `off` = no game / `star` = games with a star / `recent` = games of the last two weeks and with a star / `played` = all games I have played / `all` = all games (3.2.4) |
+| `gn_tell` | `patch, news` | News of your games – Tell me about: `patch` = Patch notes / `news` = News / `press` = Press (3.2.4) |
+| `gn_hours_recent` | 6 | News of your games – Games with a star and of the last two weeks: every (hours) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | News of your games – Other games I have played: every (hours) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | News of your games – All the rest: every (hours) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | News of your games – Questions to Steam per hour at most [10–1200] (3.2.4) |
+| `gn_pause` | 2 | News of your games – Pause between two questions (seconds) [1–60] (3.2.4) |
+| `gn_each` | 5 | News of your games – Newest posts per game [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | News of your games – Posts leave the list after (days) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | News of your games – Collect news for one message (minutes, 0 = at once) [0–1440] (3.2.4) |
+| `gn_press` | off | News of your games – Also articles of the press (3.2.4) |
+| `gn_guess` | on | News of your games – Titles like "Update 1.2" count as patch notes, also without Steam's mark (3.2.4) |
+| `gn_translate` | on | News of your games – Show the translated text where there is one (3.2.4) |
+| `gn_open_reads` | on | News of your games – Opening a post marks it as read (3.2.4) |
+| `gn_unread` | off | News of your games – Start with unread posts only (3.2.4) |
+| `gn_view` | `all` | News of your games – Show first: `all` = Everything / `patch` = Patch notes / `news` = News / `press` = Press (3.2.4) |
+| `gn_desktop` | on | News of your games – Message on this PC (3.2.4) |
+| `gn_phone` | on | News of your games – Message on the phone (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | on / on / on | Tripwire – Watch the playtime (recommended) / Tell me when Steam adds no playtime / Tell me when the app and Steam show different hours |
 | `tripwire_minutes` | 120 | Tripwire – Minutes without new playtime before an alarm (30–1440, recommended 120) |
 | `tripwire_diff_hours` | 3 | Tripwire – Allowed difference in hours (0.5–100, recommended 3) |
@@ -733,7 +753,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `power` = PC sleep, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

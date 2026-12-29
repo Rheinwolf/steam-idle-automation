@@ -122,6 +122,26 @@
 | `cal_hours` / `cal_past_days` | 12 / 30 | 发售日历 – 查看间隔（小时） [1–168] / 已发售游戏继续显示（天） [0–365] |
 | `cal_view` | `month` | 发售日历 – 日历打开时显示为: `month` = 月, `list` = 列表 |
 | `cal_week` | `auto` | 发售日历 – 每周开始于: `auto` = 与系统相同, `monday` = 星期一, `sunday` = 星期日 |
+| `gn_on` | 开 | 你的游戏的新闻 – 收集我的游戏的新闻 (3.2.4) |
+| `gn_games` | `all` | 你的游戏的新闻 – 查看: `all` = 库中的所有游戏 / `played` = 我玩过的游戏 / `recent` = 最近两周的游戏 (3.2.4) |
+| `gn_notify` | `star` | 你的游戏的新闻 – 有新闻时通知我: `off` = 不通知 / `star` = 带星标的游戏 / `recent` = 最近两周的游戏和带星标的游戏 / `played` = 我玩过的所有游戏 / `all` = 所有游戏 (3.2.4) |
+| `gn_tell` | `patch, news` | 你的游戏的新闻 – 通知内容: `patch` = 补丁说明 / `news` = 新闻 / `press` = 媒体 (3.2.4) |
+| `gn_hours_recent` | 6 | 你的游戏的新闻 – 带星标和最近两周的游戏：每隔（小时） [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | 你的游戏的新闻 – 其他玩过的游戏：每隔（小时） [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | 你的游戏的新闻 – 其余所有游戏：每隔（小时） [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | 你的游戏的新闻 – 每小时最多询问 Steam 的次数 [10–1200] (3.2.4) |
+| `gn_pause` | 2 | 你的游戏的新闻 – 两次询问之间的间隔（秒） [1–60] (3.2.4) |
+| `gn_each` | 5 | 你的游戏的新闻 – 每个游戏的最新文章数 [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | 你的游戏的新闻 – 文章在列表中保留（天） [7–730] (3.2.4) |
+| `gn_bundle` | 60 | 你的游戏的新闻 – 把新闻合并为一条消息（分钟，0 = 立即） [0–1440] (3.2.4) |
+| `gn_press` | 关 | 你的游戏的新闻 – 也包括媒体文章 (3.2.4) |
+| `gn_guess` | 开 | 你的游戏的新闻 – “Update 1.2”之类的标题即使没有 Steam 标记也算补丁说明 (3.2.4) |
+| `gn_translate` | 开 | 你的游戏的新闻 – 有译文时显示译文 (3.2.4) |
+| `gn_open_reads` | 开 | 你的游戏的新闻 – 打开文章即标为已读 (3.2.4) |
+| `gn_unread` | 关 | 你的游戏的新闻 – 开始时只显示未读 (3.2.4) |
+| `gn_view` | `all` | 你的游戏的新闻 – 首先显示: `all` = 全部 / `patch` = 补丁说明 / `news` = 新闻 / `press` = 媒体 (3.2.4) |
+| `gn_desktop` | 开 | 你的游戏的新闻 – 在这台电脑上显示消息 (3.2.4) |
+| `gn_phone` | 开 | 你的游戏的新闻 – 在手机上显示消息 (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | 开 / 开 / 开 | 绊线 – 监视游戏时间（推荐） / 当 Steam 没有增加游戏时间时提醒 / 当应用与 Steam 显示的时长不同时提醒 |
 | `tripwire_minutes` | 120 | 绊线 – 提醒前没有新增时间的分钟数（30–1440，推荐 120） |
 | `tripwire_diff_hours` | 3 | 绊线 – 允许的小时差（0.5–100，推荐 3） |
@@ -733,7 +753,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `power` = 电脑睡眠, `started` = 有任务启动 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

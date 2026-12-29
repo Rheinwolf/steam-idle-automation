@@ -122,6 +122,26 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cal_hours` / `cal_past_days` | 12 / 30 | Calendario de lanzamientos – Mirar cada (horas) [1–168] / Seguir mostrando los juegos ya publicados (días) [0–365] |
 | `cal_view` | `month` | Calendario de lanzamientos – El calendario se abre como: `month` = Mes, `list` = Lista |
 | `cal_week` | `auto` | Calendario de lanzamientos – La semana empieza el: `auto` = Como en el sistema, `monday` = Lunes, `sunday` = Domingo |
+| `gn_on` | sí | Novedades de tus juegos – Reunir las novedades de mis juegos (3.2.4) |
+| `gn_games` | `all` | Novedades de tus juegos – Mirar en: `all` = todos los juegos de la biblioteca / `played` = juegos a los que he jugado / `recent` = juegos de las últimas dos semanas (3.2.4) |
+| `gn_notify` | `star` | Novedades de tus juegos – Avisarme de novedades de: `off` = ningún juego / `star` = juegos con estrella / `recent` = juegos de las últimas dos semanas y con estrella / `played` = todos los juegos a los que he jugado / `all` = todos los juegos (3.2.4) |
+| `gn_tell` | `patch, news` | Novedades de tus juegos – Avisarme de: `patch` = Notas del parche / `news` = Novedades / `press` = Prensa (3.2.4) |
+| `gn_hours_recent` | 6 | Novedades de tus juegos – Juegos con estrella y de las últimas dos semanas: cada (horas) [1–168] (3.2.4) |
+| `gn_hours_played` | 24 | Novedades de tus juegos – Otros juegos a los que he jugado: cada (horas) [1–720] (3.2.4) |
+| `gn_hours_rest` | 168 | Novedades de tus juegos – Todo lo demás: cada (horas) [6–2160] (3.2.4) |
+| `gn_most_hour` | 240 | Novedades de tus juegos – Preguntas a Steam por hora como máximo [10–1200] (3.2.4) |
+| `gn_pause` | 2 | Novedades de tus juegos – Pausa entre dos preguntas (segundos) [1–60] (3.2.4) |
+| `gn_each` | 5 | Novedades de tus juegos – Artículos más recientes por juego [1–20] (3.2.4) |
+| `gn_keep_days` | 90 | Novedades de tus juegos – Los artículos salen de la lista tras (días) [7–730] (3.2.4) |
+| `gn_bundle` | 60 | Novedades de tus juegos – Reunir novedades en un mensaje (minutos, 0 = al momento) [0–1440] (3.2.4) |
+| `gn_press` | no | Novedades de tus juegos – También artículos de prensa (3.2.4) |
+| `gn_guess` | sí | Novedades de tus juegos – Títulos como «Update 1.2» cuentan como notas del parche, también sin la marca de Steam (3.2.4) |
+| `gn_translate` | sí | Novedades de tus juegos – Mostrar el texto traducido cuando lo hay (3.2.4) |
+| `gn_open_reads` | sí | Novedades de tus juegos – Abrir un artículo lo marca como leído (3.2.4) |
+| `gn_unread` | no | Novedades de tus juegos – Empezar solo con los no leídos (3.2.4) |
+| `gn_view` | `all` | Novedades de tus juegos – Mostrar primero: `all` = Todo / `patch` = Notas del parche / `news` = Novedades / `press` = Prensa (3.2.4) |
+| `gn_desktop` | sí | Novedades de tus juegos – Mensaje en este PC (3.2.4) |
+| `gn_phone` | sí | Novedades de tus juegos – Mensaje en el teléfono (3.2.4) |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | sí / sí / sí | Alarma – Vigilar el tiempo de juego (recomendado) / Avisar cuando Steam no sume tiempo de juego / Avisar cuando la aplicación y Steam muestren horas distintas |
 | `tripwire_minutes` | 120 | Alarma – Minutos sin tiempo nuevo antes de avisar (30–1440, recomendado 120) |
 | `tripwire_diff_hours` | 3 | Alarma – Diferencia permitida en horas (0,5–100, recomendado 3) |
@@ -733,7 +753,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Avisos a Discord, Telegram y más – Enviar avisos aquí (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `power` = Reposo del PC, `started` = Algo se ha iniciado |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `giveaway` = Juegos gratis de otras tiendas, `release` = Calendario de lanzamientos, `news` = Novedades de tus juegos, `power` = Reposo del PC, `started` = Algo se ha iniciado |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sí | Mencionar los nombres de los juegos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Llegar siempre sin sonido |
 | `out_discord_url` / `out_discord_card` | – / sí | Discord: URL del webhook (mantenla en secreto) / Como tarjeta de color en vez de texto simple |

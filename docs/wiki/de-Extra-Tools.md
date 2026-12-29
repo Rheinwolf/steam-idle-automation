@@ -71,6 +71,14 @@ Zeigt, wann die Spiele deiner Steam-Wunschliste erscheinen, und sagt dir vorher 
 - **Erfindet keinen Tag:** Nennt Steam nur Monat, Quartal oder Jahr, steht das Spiel unter dem Monat und nicht an einem ausgedachten Datum.
 - **Zum Mitnehmen:** Alle genauen Termine lassen sich als Kalenderdatei für Google Kalender, Outlook oder das Handy speichern. Eine Anmeldung ist nicht nötig, aber die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
 
+## 📰 Neuigkeiten deiner Spiele (3.2.4)
+Patchnotes und Neuigkeiten der Hersteller deiner Spiele, so wie Steam sie veröffentlicht. Anmeldung und Schlüssel sind nicht nötig. Steam wird Spiel für Spiel gefragt: oft zu dem, was du spielst, selten zum Rest.
+
+- **Eine Liste für alle deine Spiele:** Der Knopf „Neuigkeiten deiner Spiele“ auf der Seite *Statistik* zeigt Patchnotes und Ankündigungen der Spiele, die du besitzt, das Neueste zuerst. Nur Patchnotes, nur Ungelesenes, nur Spiele mit Stern oder mit Suche. Den Text liest du direkt in der App, auf Deutsch, wo die Entwickler ihn übersetzt haben. Ein Rechtsklick auf ein laufendes Spiel öffnet dessen eigene Neuigkeiten.
+- **Sagt Bescheid, wenn du willst:** Gib deinen Lieblingsspielen einen Stern, dann bekommst du eine Meldung, sobald es etwas Neues gibt, am PC, am Handy und auf Wunsch bei Discord und Co. Mehrere Beiträge kommen gesammelt in einer Meldung.
+- **Schonend für Steam:** ohne Anmeldung und ohne Schlüssel. Die App fragt Spiel für Spiel, höchstens 240-mal pro Stunde: oft für das, was du spielst, selten für den Rest. Bei einer großen Bibliothek dauert es ein bis zwei Tage, bis jedes Spiel einmal dran war. Wie oft und für welche Spiele, lässt sich einstellen.
+- **Android und iPhone:** Dieselbe Liste öffnet sich in der App auf der Seite *Bibliothek*, und jede Spielseite führt zu ihren eigenen Neuigkeiten. Was du auf einem Gerät gelesen hast, gilt auf allen als gelesen.
+
 ## 🔑 Keys einlösen (0.7.4)
 Viele Steam-Keys auf einmal einfügen; das Programm löst sie nacheinander ein und beachtet Steams Grenze. Die Ergebnisliste (`keys_redeemed.json`) speichert Keys nur **maskiert**.
 

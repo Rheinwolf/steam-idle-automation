@@ -28,6 +28,7 @@
 | `market_history.db` (2.4.4) | 市場的價格歷史: Steam 市場上每件物品過去的價格，儲存在單獨的檔案中（market_history.db）。重新整理會繼續載入缺少的部分。 |
 | `card_swaps` / `steam_cache.db` (2.6.5) | 你的好友清單，以及你比較過的使用者的交換卡片。 |
 | `friend_hours` / `steam_cache.db` (3.1.2) | 你的好友名單以及好友在各自遊戲中的時數，僅限 Steam 對所有人公開的內容。 這樣，好友的名字和時數會從這台電腦傳到手機，一律透過加密線路。手機不會儲存任何內容。 (3.2.1) |
+| `game_news` / `steam_cache.db` (3.2.4) | 你的遊戲最新文章的標題和開頭。清空後會自動重新填入；已讀標記和星號會保留。 |
 | `market_watch.json` (2.6.1) | 關注清單 / 價格提醒 |
 | `own_games.json` (1.7.2) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |
@@ -38,6 +39,7 @@
 | `rank_hunter.json` (1.9.5) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆; 每次查看時的名次 (2.9.2) |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `release_calendar.json` (2.8.1) | 發售日曆的日期、已通知的內容、已靜音的遊戲 |
+| `news_marks.json` (3.2.4) | 你的遊戲的新聞: 你讀過哪些文章、有星號的遊戲和隱藏的遊戲 |
 | `perfect_games.json` (3.2.0) | 達到 100 % 的遊戲及其成就數量，以及哪些遊戲失去了 100 % |
 | `free_live.json` (1.8.4) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `phone_push.json` (1.8.8) | 待傳送的推播訊息、今日計數和離線警報的時間 |

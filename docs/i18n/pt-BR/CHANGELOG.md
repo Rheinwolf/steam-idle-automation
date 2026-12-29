@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.4] – 2026-12-29
+
+### Novo – Novidades e notas de atualização dos seus próprios jogos
+- **Uma lista para todos os seus jogos:** o botão “Novidades dos seus jogos” na página *Estatísticas* mostra as notas de atualização e os anúncios dos jogos que você tem, os mais novos primeiro. Só notas de atualização, só não lidos, só jogos com estrela ou com busca. O texto é lido direto no app, no seu idioma quando os criadores o traduziram. Um clique direito em um jogo em andamento abre as novidades dele.
+- **Avisa se você quiser:** dê uma estrela aos seus jogos favoritos e receba uma mensagem quando surgir algo novo, no PC, no celular e, se quiser, no Discord e similares. Várias publicações são reunidas em uma só mensagem.
+- **Leve para o Steam:** sem login e sem chave. O app pergunta jogo por jogo, no máximo 240 vezes por hora: com frequência para o que você joga, raramente para o resto. Com uma biblioteca grande, leva um ou dois dias até cada jogo ser consultado uma vez. Dá para ajustar a frequência e os jogos.
+- **Android e iPhone:** a mesma lista abre na página *Biblioteca* do app, e cada página de jogo leva às novidades dele. O que você lê em um aparelho fica lido em todos.
+
 ## [3.2.2] – 2026-12-29
 
 ### Novo – Ocultar jogos avulsos em todas as listas

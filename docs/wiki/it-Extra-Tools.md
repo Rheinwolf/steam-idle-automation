@@ -71,6 +71,14 @@ Mostra quando escono i giochi della tua lista dei desideri di Steam e ti avvisa 
 - **Non inventa mai un giorno:** se Steam indica solo un mese, un trimestre o un anno, il gioco sta sotto il mese e non in una data immaginaria.
 - **Da portare via:** tutti i giorni esatti si possono salvare come file di calendario per Google Calendar, Outlook o il telefono. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
 
+## 📰 Novità dei tuoi giochi (3.2.4)
+Note sulle patch e novità dei produttori dei tuoi giochi, così come le pubblica Steam. Non servono né accesso né chiave. A Steam si chiede gioco per gioco: spesso per quelli a cui giochi, di rado per gli altri.
+
+- **Un solo elenco per tutti i tuoi giochi:** il pulsante «Novità dei tuoi giochi» nella pagina *Statistiche* mostra le note sulle patch e gli annunci dei giochi che possiedi, prima i più recenti. Solo note sulle patch, solo non letti, solo giochi con la stella, oppure con la ricerca. Il testo si legge direttamente nell'app, nella tua lingua dove gli sviluppatori l'hanno tradotto. Un clic destro su un gioco in corso apre le sue novità.
+- **Ti avvisa se vuoi:** dai una stella ai tuoi giochi preferiti e ricevi un messaggio quando c'è qualcosa di nuovo, sul PC, sul telefono e, se vuoi, su Discord e simili. Più articoli vengono raccolti in un solo messaggio.
+- **Con riguardo per Steam:** senza accesso e senza chiave. L'app chiede gioco per gioco, al massimo 240 volte l'ora: spesso per ciò che giochi, di rado per il resto. Con una libreria grande servono uno o due giorni perché ogni gioco sia stato chiesto una volta. Quanto spesso e per quali giochi si può impostare.
+- **Android e iPhone:** lo stesso elenco si apre dalla pagina *Libreria* dell'app, e ogni pagina di gioco porta alle sue novità. Ciò che leggi su un dispositivo risulta letto su tutti.
+
 ## 🔑 Riscattare chiavi (0.7.4)
 Incolla molte chiavi Steam in una volta; il programma le riscatta una alla volta rispettando il limite di Steam. L'elenco dei risultati (`keys_redeemed.json`) salva le chiavi solo **mascherate**.
 

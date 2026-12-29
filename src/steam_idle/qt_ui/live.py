@@ -248,6 +248,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.giveaways.stop()
             self.releases.stop()
             self.perfect.stop()
+            self.news.stop()
             self.phone_login.stop()
             self.power.rest()
             self._reap()
@@ -493,6 +494,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.releases.options_changed()
         if "steam_id" in keys or any(k.startswith("perfect_") for k in keys):
             self.perfect.options_changed()
+        if any(k.startswith("gn_") for k in keys):
+            self.news.options_changed()
         if "steam_id" in keys or any(k.startswith(("party_", "rank_count_")) or k in ("rank_goals", "rank_far_goal", "rank_goal_mode") for k in keys):
             self.milestones.options_changed()
         if any(k.startswith("push_") for k in keys):
@@ -868,6 +871,7 @@ class Live(QObject):
     events = Signal(object)           # the Steam event helper has news
     giveaways = Signal(object)        # free games at Epic, GOG and Prime: the list changed
     releases = Signal(object)         # release calendar of the wishlist: something has changed
+    news = Signal(object)             # news of the own games: something has changed
     party = Signal(object)            # a goal is reached and may be celebrated now: milestones.Reached
     milestones = Signal(object)       # the list of reached goals changed
     perfect = Signal(object)          # lost 100 %: the list changed
@@ -902,7 +906,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "party": self.party, "milestones": self.milestones, "perfect": self.perfect,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "power": self.power, "answer": self.answer, "setting": self.setting,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
