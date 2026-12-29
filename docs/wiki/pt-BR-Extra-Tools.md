@@ -60,6 +60,13 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **Você escolhe por quanto tempo:** 3, 7, 14 ou 30 dias, 3 ou 6 meses, 1 ano, tudo ou um número próprio de dias; para todos os itens ou para um só. Um tempo menor pergunta antes de apagar entradas antigas. O inventário pode ser lido sozinho a cada 24 horas, para não faltar nenhum dia.
 - **Os gráficos** de preços e valor agora também oferecem 3, 7 e 14 dias e 6 meses.
 
+### Vender o inventário inteiro no seu ritmo (3.2.5)
+
+- **Você define o ritmo:** antes de uma venda, a prévia pergunta de quanto em quanto tempo um item é anunciado: a cada 5, 10, 15, 30 ou 60 segundos, ou qualquer número de 2 segundos a 1 hora (padrão 10). Você vê na hora quanto tudo demora e quando termina.
+- **Para o Steam Guard acompanhar:** se quiser, uma pausa maior após certo número de itens, uma espera enquanto houver ofertas demais sem confirmação e a ordem à sua escolha (como na lista, mais caros ou mais baratos primeiro, jogo por jogo). Quem confirma continua sendo você, no aplicativo Steam.
+- **Pausar a qualquer momento:** uma barra mostra o que foi anunciado, quando vem o próximo item e quanto falta. Você pode pausar, continuar, parar ou mudar o ritmo no meio. O que já foi anunciado continua anunciado.
+- **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.
+
 ## 💖 Lista de desejos e alarme de ofertas (0.7.5)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 

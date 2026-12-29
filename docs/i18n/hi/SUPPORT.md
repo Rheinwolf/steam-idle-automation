@@ -6,6 +6,7 @@
 
 ## मदद कहाँ मिलेगी
 - **निर्देश:** [README](README.md) से शुरू करें – इसमें इंस्टॉलेशन, पहली शुरुआत और सभी फ़ीचर समझाए गए हैं।
+- **सीधे GitHub पर:** 🐞 [गड़बड़ी बताएँ](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [सुझाव दें](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [अनुवाद सुधारें](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [चर्चा शुरू करें](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)। इसके लिए मुफ़्त GitHub खाता चाहिए।
 - **सवाल, समस्याएँ और विचार:** [support@rheinwolf.net](mailto:support@rheinwolf.net) पर लिखें।
 - **चैट:** [Discord सर्वर](https://discord.gg/tMVYPW7TgJ) पर सवालों, गड़बड़ियों और इच्छाओं के लिए फ़ोरम हैं।
 - **सुरक्षा समस्याएँ:** कृपया निजी रूप से रिपोर्ट करें, देखें [SECURITY.md](SECURITY.md)।

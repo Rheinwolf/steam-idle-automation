@@ -142,18 +142,34 @@ data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
-    val net: Net?, val me: Me?, val boom: Boom?, val lists: JSONObject?, val hidden: Int = 0, // v3.2.2: games the PC leaves out of its lists
+    val net: Net?, val me: Me?, val boom: Boom?, val lists: JSONObject?, val hidden: Int = 0, val sale: Sale? = null,   // hidden: games the PC leaves out of its lists (v3.2.2)
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
         j.optJSONObject("net")?.let(::Net), j.optJSONObject("me")?.let(::Me),
-        j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"), j.optInt("hidden"),
+        j.optJSONObject("boom")?.let(::Boom), j.optJSONObject("lists"), j.optInt("hidden"), j.optJSONObject("sale")?.let(::Sale),
     )
 
     /** v3.0.3: the filter this list begins with, as set on the PC. A PC before that does not say. */
     fun startFilter(l: GameList) = lists?.text(l.api)?.takeIf { it in l.filters } ?: "all"
+}
+
+/** v3.2.5: the PC is listing the inventory on the market, piece by piece. [why]: pause, rest, full, held or "" while one goes out. [open]: listings
+ *  that still wait for the owner's confirmation in the Steam app, null = not counted; from [limit] on the PC waits. Seconds: [next], [left], [pause]. */
+data class Sale(val done: Int, val total: Int, val held: Boolean, val why: String, val next: Long, val left: Long, val open: Int?, val limit: Int, val pause: Double) {
+    constructor(j: JSONObject) : this(
+        j.optInt("done"), j.optInt("total"), j.optBoolean("held"), j.text("why"), j.optLong("next"), j.optLong("left"),
+        if (j.isNull("open")) null else j.optInt("open"), j.optInt("limit"), j.optDouble("pause", 10.0),
+    )
+    val slower get() = STEPS.firstOrNull { it > pause }
+    val faster get() = STEPS.lastOrNull { it < pause }
+
+    companion object {
+        /** What minus and plus go through; every other number is set on the settings page. */
+        val STEPS = listOf(2, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600)
+    }
 }
 
 /** v2.6.6: the self-destruct mode of the PC. [phase] is "", clearing, running or stopping. [phone]: may a phone start it? (PC v3.0.2; before that it always could) */

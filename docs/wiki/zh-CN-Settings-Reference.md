@@ -495,7 +495,11 @@
 | `market_daily_items` | 50 | 每天最多件数（0 = 不限） (1.6.1) |
 | `market_daily_value` | 0 | 每天最多金额（0 = 不限） (1.6.1) |
 | `market_price_pause` | 4 | 价格查询间隔（秒） (1.6.1) |
-| `market_sell_pause` | 5 | 出售间隔（秒） (1.6.1) |
+| `market_sell_pause` | 10 | 出售间隔（秒） (1.6.1) |
+| `market_sell_block` | 0 | 每出售多少件后休息较长时间（0 = 从不） (3.2.5) |
+| `market_sell_rest` | 5 | 该休息的时长（分钟） (3.2.5) |
+| `market_sell_waiting` | 0 | 未确认的上架达到此数量时等待（0 = 不检查） (3.2.5) |
+| `market_sell_order` | `list` | 出售顺序： `list` = 按列表顺序, `dear` = 最贵的优先, `cheap` = 最便宜的优先, `game` = 按游戏 (3.2.5) |
 | `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (1.6.1) |
 | `market_price_hours` | 12 | 价格有效时间（小时） (1.6.1) |
 | `market_currency` | 3 | 钱包未知时使用的货币 (1.6.1) |

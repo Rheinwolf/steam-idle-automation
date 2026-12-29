@@ -6,6 +6,7 @@
 
 ## Nereden yardım alınır
 - **Talimatlar:** [README](README.md) ile başla – kurulumu, ilk başlatmayı ve tüm özellikleri anlatır.
+- **Doğrudan GitHub'da:** 🐞 [Hata bildir](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Fikir öner](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Çeviriyi düzelt](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Tartışma başlat](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general). Ücretsiz bir GitHub hesabı gerekir.
 - **Sorular, sorunlar ve fikirler:** [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine yaz.
 - **Sohbet:** [Discord sunucusunda](https://discord.gg/tMVYPW7TgJ) sorular, hatalar ve istekler için birer forum var.
 - **Güvenlik sorunları:** gizli olarak bildir, bkz. [SECURITY.md](SECURITY.md).

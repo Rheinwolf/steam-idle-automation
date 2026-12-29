@@ -1166,6 +1166,17 @@ nw_cut	L'article est plus long. La suite est sur Steam.
 nw_err_net	Steam est injoignable, nouvel essai plus tard
 nw_err_busy	Steam ne répond pas pour le moment, le programme attend un peu
 nw_err_changed	Steam répond autrement que prévu
+sp_sale	Vente de l'inventaire
+sp_state	%1$s sur %2$s mis en vente
+sp_next	prochain dans %1$s
+sp_rest	fait une pause, reprise dans %1$s
+sp_full	vous attend : %1$s offres à confirmer dans l'application Steam, reprise en dessous de %2$s
+sp_held	suspendu
+sp_left	encore environ %1$s
+sp_hold	Suspendre
+sp_go_on	Continuer
+sp_every	un toutes les %1$s s
+sp_title	Vitesse
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

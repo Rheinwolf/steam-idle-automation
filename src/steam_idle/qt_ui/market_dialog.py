@@ -15,6 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import inventory, market as mk, market_desk as md, trade_stock as ts
 from .common import DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, mnemonic_safe, plain, tell
+from .sale_bar import SaleBar
 from .side_panel import CheckLine, Fold
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, cookies, show
@@ -69,6 +70,8 @@ class MarketDialog(ToolDialog):
         self.viewLayout.addWidget(self.tabs)
         self.viewLayout.addWidget(self.stack, 1)
         self.viewLayout.addWidget(self.status)
+        self.sale = SaleBar(self, win, lambda: self.desk, self._pace)
+        self.viewLayout.addWidget(self.sale)
         self.stop_btn = self.button("mk_stop", self.desk.stop)
         self.stoppable("market", self.desk.stop, lambda: bool(found.busy))
         self.set_tab("items")
@@ -312,6 +315,10 @@ class MarketDialog(ToolDialog):
             row.addStretch(1)
         lay.addLayout(row)
 
+    def _pace(self, key: str, value: Any) -> None:
+        """From the bar of a running sale; the options page has the same number."""
+        self.controls[key].setValue(value)
+
     # -- showing -----------------------------------------------------------------------------------
     def refresh(self) -> None:
         if self.closed:
@@ -327,6 +334,7 @@ class MarketDialog(ToolDialog):
             self.cards.set_rows(sorted(cards, key=lambda c: c.owned > 0))
             self.cards.setVisible(bool(cards))
         self.status.setText(desk.status)
+        self.sale.refresh()
         self.status.setTextColor(*((RED, RED) if desk.problem else ("#606060", "#a5a5a5")))
         for btn in self.work_buttons:
             btn.setEnabled(not desk.busy)

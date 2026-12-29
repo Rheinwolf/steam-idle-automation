@@ -8,6 +8,10 @@
 > 저는 프로그래밍을 할 줄 모르지만, 이 앱을 개발하고 테스트하는 일이 정말 즐겁습니다.
 >
 > 왜 만들었을까요? 비슷한 도구는 대부분 텍스트, 터미널, 설정 파일 위주입니다. 저는 누구나 이해할 수 있는 제대로 된 화면과 휴대폰 원격 제어까지 모두 갖춘 앱을 원했습니다.
+>
+> **여러분의 도움을 진심으로 환영합니다!** 오류를 찾았거나 아이디어가 있거나 더 나은 표현을 알고 계신가요? 번역도 AI가 작성하므로 여러분의 언어로 된 수정 제안이 큰 도움이 됩니다. [Discord 서버](https://discord.gg/tMVYPW7TgJ)나 [도움말 및 문의](SUPPORT.md)에 있는 방법으로 알려 주세요. 어떤 도움이든 기쁘게 받겠습니다.
+>
+> **🐞 [오류 신고](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [아이디어 제안](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [번역 고치기](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [토론 시작](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +520,7 @@ steam-idle serve playtime
 | 3.2.2 | 모든 목록에서 게임을 하나씩 숨기기 | ✅ |
 | 3.2.3 | 브라우저 확장 프로그램: 상점 페이지에 가격과 역대 최저가 | ✅ |
 | 3.2.4 | 내 게임의 소식과 패치 노트 | ✅ |
+| 3.2.5 | 인벤토리 전체를 원하는 속도로 판매 | ✅ |
 
 ## 커뮤니티
 

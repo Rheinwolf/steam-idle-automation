@@ -8,6 +8,10 @@
 > I can't program, but I have a huge amount of fun developing and testing this app.
 >
 > Why does it exist? Many similar tools are mostly text, terminal and config files. I wanted a real interface that anyone can understand, with remote control from your phone and all the extras.
+>
+> **Your help is very welcome!** Found a bug, have an idea or know a better wording? The AI writes the translations too, so corrections in your language help a lot. Tell me on the [Discord server](https://discord.gg/tMVYPW7TgJ) or by one of the ways under [Help and contact](SUPPORT.md). I'm happy about every bit of support.
+>
+> **🐞 [Report a bug](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Suggest an idea](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Fix a translation](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Start a discussion](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -526,6 +530,7 @@ steam-idle serve playtime
 | 3.2.2 | Hide single games in every list | ✅ |
 | 3.2.3 | Browser extension: price and lowest price on store pages | ✅ |
 | 3.2.4 | News and patch notes of your own games | ✅ |
+| 3.2.5 | Sell the whole inventory at your own speed | ✅ |
 
 ## For developers
 

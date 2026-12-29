@@ -53,6 +53,7 @@ CAPABILITIES = (
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
     "news",
+    "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v2.3.7)

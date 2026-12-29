@@ -8,6 +8,10 @@
 > Nie umiem programować, ale tworzenie i testowanie tej aplikacji sprawia mi ogromną frajdę.
 >
 > Dlaczego istnieje? Wiele podobnych narzędzi to głównie tekst, terminal i pliki konfiguracyjne. Chciałem prawdziwego interfejsu zrozumiałego dla każdego, ze zdalnym sterowaniem z telefonu i wszystkimi dodatkami.
+>
+> **Każda pomoc jest mile widziana!** Widzisz błąd, masz pomysł albo lepsze sformułowanie? Tłumaczenia też pisze AI, więc poprawki w twoim języku bardzo pomagają. Napisz do mnie na [serwerze Discord](https://discord.gg/tMVYPW7TgJ) albo w inny sposób podany w sekcji [Pomoc i kontakt](SUPPORT.md). Cieszę się z każdego wsparcia.
+>
+> **🐞 [Zgłoś błąd](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Zaproponuj pomysł](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Popraw tłumaczenie](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Rozpocznij dyskusję](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +520,7 @@ steam-idle serve playtime
 | 3.2.2 | Ukrywanie pojedynczych gier na wszystkich listach | ✅ |
 | 3.2.3 | Rozszerzenie przeglądarki: cena i najniższa cena w sklepie | ✅ |
 | 3.2.4 | Nowości i opisy łatek Twoich własnych gier | ✅ |
+| 3.2.5 | Sprzedaż całego ekwipunku we własnym tempie | ✅ |
 
 ## Społeczność
 

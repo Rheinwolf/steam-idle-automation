@@ -8,6 +8,10 @@
 > 私はプログラミングができませんが、このアプリを開発してテストするのが楽しくて仕方ありません。
 >
 > なぜ作ったのか？似たツールの多くは、テキストとターミナルと設定ファイルが中心です。私は、誰にでもわかる本物の画面と、スマホからのリモート操作など、あれこれ全部そろったものが欲しかったのです。
+>
+> **ご協力を心から歓迎します！** 不具合を見つけた、アイデアがある、もっとよい言い回しを知っている、という方はぜひ教えてください。翻訳も AI が書いているので、あなたの言語での修正はとても助かります。[Discord サーバー](https://discord.gg/tMVYPW7TgJ)か、[ヘルプとお問い合わせ](SUPPORT.md)にある方法でご連絡ください。どんな応援もうれしいです。
+>
+> **🐞 [不具合を報告](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [アイデアを提案](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [翻訳を直す](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [ディスカッションを始める](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +520,7 @@ steam-idle serve playtime
 | 3.2.2 | ゲームを1本ずつ、すべての一覧で非表示に | ✅ |
 | 3.2.3 | ブラウザー拡張機能: ストアページに価格と過去最安値 | ✅ |
 | 3.2.4 | 自分のゲームのニュースとパッチノート | ✅ |
+| 3.2.5 | インベントリ全体を好きなペースで販売 | ✅ |
 
 ## コミュニティ
 

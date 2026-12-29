@@ -3,13 +3,14 @@ import importlib.util
 import os
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import cache_store, inventory as inv, market as mk
+from steam_idle import cache_store, inventory as inv, market as mk, sale_pace as sp
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 
@@ -351,6 +352,55 @@ class InventoryPageTest(unittest.TestCase):
         self.page.set_view("sold")
         self.assertEqual(len(self.page.sold.model.rows()), 3)
         self.assertIn("3 pieces", self.page.status.text())
+
+    def test_the_speed_is_chosen_before_the_sale(self):
+        """v3.2.5: speed and order stand above the list, and the list is what is sent."""
+        self.price()
+        seen = {}
+
+        def yes(dialog):
+            self.assertIsInstance(dialog, self.ip.SaleDialog)
+            seen["list"], seen["ten"] = dialog.box.toPlainText(), dialog.takes.text()
+            dialog.pace.quick[60].click()
+            self.assertEqual(dialog.pace.box.value(), 60)
+            seen["minute"] = dialog.takes.text()
+            dialog.order.setCurrentIndex(sp.ORDERS.index("cheap"))
+            seen["cheap"], seen["first"] = dialog.box.toPlainText(), [x.price for x in dialog.plan.lines]
+            return False
+        with mock.patch.object(self.ip.PlanDialog, "exec", yes):
+            self.page.sell_all()
+            self.wait()
+        self.assertEqual((self.s.market_sell_pause, self.s.market_sell_order), (60.0, "cheap"))
+        self.assertNotEqual(seen["ten"], seen["minute"])
+        self.assertEqual(sorted(seen["list"].splitlines()), sorted(seen["cheap"].splitlines()))
+        self.assertEqual(seen["first"], sorted(seen["first"]))
+        self.assertFalse([x for x in self.client.sent if x[0] == "sell"])
+
+    def test_a_running_sale_is_paused_slowed_down_and_seen_by_the_phones(self):
+        self.price()
+        gate, engine, bar = threading.Event(), self.win.live.engine, self.page.sale
+        self.addCleanup(gate.set)
+        self.page.desk._sleep = lambda _s: gate.wait(20)
+        self.assertTrue(bar.isHidden())
+        self.assertIsNone(engine.remote_status()["sale"])
+        with mock.patch.object(self.ip.PlanDialog, "exec", lambda _d: True):
+            self.page.sell_all()
+            self.until(lambda: bar.isVisible() and self.page.desk.sale_state()["done"] == 1)
+        self.assertIn("1 of", bar.line.text())
+        bar.hold_btn.click()
+        self.assertTrue(engine.remote_status()["sale"]["held"])
+        self.assertIn("paused", bar.line.text())
+        self.assertTrue(engine._sale_action("sale_go_on", {})["ok"])
+        self.assertFalse(self.page.desk.sale_state()["held"])
+        bar.pace.quick[30].click()
+        self.assertEqual((self.s.market_sell_pause, engine.remote_status()["sale"]["pause"]), (30.0, 30.0))
+        self.assertTrue(engine._sale_action("sale_stop", {})["ok"])
+        gate.set()
+        self.wait()
+        self.assertEqual(len([x for x in self.client.sent if x[0] == "sell"]), 1)
+        self.until(bar.isHidden)
+        self.assertTrue(bar.isHidden())
+        self.assertIsNone(engine.remote_status()["sale"])
 
     def test_protect_and_never_sell(self):
         self.page.items.select(lambda i: i.name == "Glove Case")

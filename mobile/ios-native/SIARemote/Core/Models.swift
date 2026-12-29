@@ -339,6 +339,7 @@ struct Status {
     var net: Net?                // PC v2.5.1+
     var me: Me?                  // PC v2.5.7+
     var boom: Boom?              // PC v2.6.6+
+    var sale: Sale?              // PC v3.2.5+, only while one runs
     var lists: JSON = [:]        // PC v3.0.3+: the filter each list begins with
     var hidden = 0               // PC v3.2.2+: games the PC leaves out of its lists
 
@@ -370,6 +371,23 @@ struct Status {
         net = (j["net"] as? JSON).map(Net.init)
         me = (j["me"] as? JSON).map(Me.init)
         boom = (j["boom"] as? JSON).map(Boom.init)
+        sale = (j["sale"] as? JSON).map(Sale.init)
+    }
+}
+
+/// v3.2.5: the PC is listing the inventory on the market, piece by piece. `why`: pause, rest, full, held or "" while one goes out.
+/// `open`: listings that still wait for the owner's confirmation in the Steam app, nil = not counted; from `limit` on the PC waits. Seconds: `next`, `left`, `pause`.
+struct Sale: Equatable {
+    var done = 0, total = 0, held = false, why = "", next = 0, left = 0, open: Int?, limit = 0, pause = 10.0
+
+    /// What minus and plus go through; every other number is set on the settings page.
+    static let steps = [2, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600]
+    var slower: Int? { Sale.steps.first { Double($0) > pause } }
+    var faster: Int? { Sale.steps.last { Double($0) < pause } }
+
+    init(_ j: JSON) {
+        done = J.i(j["done"]); total = J.i(j["total"]); held = J.b(j["held"]); why = J.s(j["why"]); next = J.i(j["next"]); left = J.i(j["left"])
+        open = (j["open"] as? NSNumber)?.intValue; limit = J.i(j["limit"]); pause = (j["pause"] as? NSNumber)?.doubleValue ?? 10
     }
 }
 

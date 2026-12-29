@@ -16,6 +16,7 @@ struct HomeView: View {
                     if model.syncNews { SyncNews().padding(16).siaCard(d, tint: d.accent, radius: max(12, d.radius - 4)) }
                     if let net = st.net, let text = net.card(read: net.report.map { model.isRead($0) } ?? false) { NetCard(net: net, text: text) }
                     if let b = st.boom { BoomNews(boom: b) }
+                    if let s = st.sale { SaleCard(sale: s) }
                     Hero(status: st)
                     // v2.0.3: only while the PC is signed out; else it waits on the page of Free Packages
                     if st.free.login == "needed" || st.free.login == "running" { DetailCard(title: "") { SteamLoginView().id(model.openId) } }

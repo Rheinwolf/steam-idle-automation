@@ -10,6 +10,10 @@
 > لا أجيد البرمجة، لكنني أستمتع كثيرًا بتطوير هذا التطبيق وتجربته.
 >
 > لماذا وُجد؟ كثير من الأدوات المشابهة يعتمد أساسًا على النصوص والطرفية وملفات الإعداد. أردت واجهة حقيقية يفهمها الجميع، مع التحكم عن بُعد من الهاتف وكل ما يلزم.
+>
+> **مساعدتك موضع ترحيب كبير!** هل وجدت خطأ، أو لديك فكرة أو صياغة أفضل؟ الذكاء الاصطناعي يكتب الترجمات أيضًا، لذلك تفيد التصحيحات بلغتك كثيرًا. أخبرني على [خادم Discord](https://discord.gg/tMVYPW7TgJ) أو بإحدى الطرق المذكورة في [المساعدة والتواصل](SUPPORT.md). يسعدني كل دعم.
+>
+> **🐞 [الإبلاغ عن خطأ](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [اقتراح فكرة](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [تصحيح ترجمة](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [بدء نقاش](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -518,6 +522,7 @@ steam-idle serve playtime
 | 3.2.2 | إخفاء ألعاب بعينها في كل القوائم | ✅ |
 | 3.2.3 | إضافة المتصفح: السعر وأدنى سعر في صفحات المتجر | ✅ |
 | 3.2.4 | أخبار ألعابك وملاحظات تحديثاتها | ✅ |
+| 3.2.5 | بيع المخزون بأكمله بالسرعة التي تريدها | ✅ |
 
 ## المجتمع
 

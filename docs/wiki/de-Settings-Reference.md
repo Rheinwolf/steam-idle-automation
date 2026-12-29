@@ -495,7 +495,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `market_daily_items` | 50 | Höchstens Stück pro Tag (0 = ohne Grenze) (1.6.1) |
 | `market_daily_value` | 0 | Höchstens Betrag pro Tag (0 = ohne Grenze) (1.6.1) |
 | `market_price_pause` | 4 | Pause zwischen Preisen (Sekunden) (1.6.1) |
-| `market_sell_pause` | 5 | Pause zwischen Verkäufen (Sekunden) (1.6.1) |
+| `market_sell_pause` | 10 | Pause zwischen Verkäufen (Sekunden) (1.6.1) |
+| `market_sell_block` | 0 | Längere Pause nach so vielen Teilen (0 = nie) (3.2.5) |
+| `market_sell_rest` | 5 | Dauer dieser Pause (Minuten) (3.2.5) |
+| `market_sell_waiting` | 0 | Warten, solange so viele Angebote unbestätigt sind (0 = nicht prüfen) (3.2.5) |
+| `market_sell_order` | `list` | Reihenfolge beim Verkaufen: `list` = wie in der Liste, `dear` = Teuerstes zuerst, `cheap` = Billigstes zuerst, `game` = Spiel für Spiel (3.2.5) |
 | `market_backoff_minutes` | 5 | Wartezeit nach „zu viele Anfragen“ (Minuten) (1.6.1) |
 | `market_price_hours` | 12 | Einen Preis verwenden für (Stunden) (1.6.1) |
 | `market_currency` | 3 | Währung, solange das Guthabenkonto unbekannt ist (1.6.1) |

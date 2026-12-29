@@ -1166,6 +1166,17 @@ nw_cut	글이 더 깁니다. 나머지는 Steam에 있습니다.
 nw_err_net	Steam에 연결할 수 없습니다. 나중에 다시 시도합니다
 nw_err_busy	Steam이 지금 답하지 않습니다. 프로그램이 잠시 기다립니다
 nw_err_changed	Steam의 답이 예상과 다릅니다
+sp_sale	인벤토리 판매
+sp_state	%2$s개 중 %1$s개 등록됨
+sp_next	다음까지 %1$s
+sp_rest	휴식 중, %1$s 후 계속
+sp_full	확인 대기 중: Steam 앱에서 %1$s개를 확인하세요. %2$s개 미만이면 계속됩니다
+sp_held	일시 중지됨
+sp_left	약 %1$s 남음
+sp_hold	일시 중지
+sp_go_on	계속
+sp_every	%1$s초마다 하나
+sp_title	속도
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

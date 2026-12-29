@@ -6,6 +6,7 @@
 
 ## 在哪裡取得協助
 - **說明：** 先看 [README](README.md) – 裡面介紹安裝、首次啟動和所有功能。
+- **直接在 GitHub 上：** 🐞 [回報錯誤](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [提出想法](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [改進翻譯](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [發起討論](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)。需要一個免費的 GitHub 帳號。
 - **問題、故障和想法：** 請寫信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)。
 - **聊天：** [Discord 伺服器](https://discord.gg/tMVYPW7TgJ) 設有提問、錯誤和建議論壇。
 - **安全問題：** 請私下回報，見 [SECURITY.md](SECURITY.md)。

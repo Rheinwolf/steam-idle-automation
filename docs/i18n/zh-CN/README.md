@@ -8,6 +8,10 @@
 > 我不会编程，但开发和测试这个应用让我乐在其中。
 >
 > 为什么会有它？许多类似的工具主要是文字、终端和配置文件。我想要一个人人都能看懂的真正界面，还能用手机远程控制，各种功能一应俱全。
+>
+> **非常欢迎你的帮助！** 发现了错误、有好点子，或者知道更好的说法？翻译也是 AI 写的，所以用你的语言提出的更正特别有帮助。请在 [Discord 服务器](https://discord.gg/tMVYPW7TgJ)上告诉我，或使用[帮助与联系](SUPPORT.md)中的方式。任何支持我都很高兴。
+>
+> **🐞 [报告错误](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [提出想法](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [改进翻译](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [发起讨论](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -516,6 +520,7 @@ steam-idle serve playtime
 | 3.2.2 | 在所有列表中隐藏单个游戏 | ✅ |
 | 3.2.3 | 浏览器扩展：商店页面显示价格和历史最低价 | ✅ |
 | 3.2.4 | 你自己游戏的新闻和补丁说明 | ✅ |
+| 3.2.5 | 按自己的速度出售整个库存 | ✅ |
 
 ## 社区
 

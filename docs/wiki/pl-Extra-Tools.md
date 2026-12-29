@@ -60,6 +60,13 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Sam wybierasz, jak długo:** 3, 7, 14 lub 30 dni, 3 lub 6 miesięcy, 1 rok, wszystko albo własna liczba dni; dla wszystkich przedmiotów albo dla jednego. Przy krótszym czasie program pyta, zanim usunie starsze wpisy. Ekwipunek może być czytany samoczynnie co 24 godziny, żeby nie brakowało żadnego dnia.
 - **Wykresy** cen i wartości mają teraz także 3, 7 i 14 dni oraz 6 miesięcy.
 
+### Sprzedaż całego ekwipunku we własnym tempie (3.2.5)
+
+- **Ty ustalasz tempo:** przed sprzedażą podgląd pyta, jak często wystawiać przedmiot: co 5, 10, 15, 30 lub 60 sekund albo dowolną liczbę od 2 sekund do 1 godziny (domyślnie 10). Od razu widać, ile to potrwa i kiedy się skończy.
+- **Żeby Steam Guard nadążał:** w razie potrzeby dłuższa przerwa po określonej liczbie przedmiotów, czekanie, gdy zbyt wiele ofert jest niepotwierdzonych, i wybór kolejności (jak na liście, najdroższe lub najtańsze najpierw, gra po grze). Potwierdzasz nadal ty, w aplikacji Steam.
+- **Pauza w każdej chwili:** pasek pokazuje, co już wystawiono, kiedy pójdzie następny przedmiot i ile to jeszcze potrwa. W trakcie możesz wstrzymać, wznowić, zatrzymać lub zmienić tempo. To, co już wystawiono, pozostaje wystawione.
+- **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.
+
 ## 💖 Lista życzeń i alarm promocji (0.7.5)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

@@ -41,6 +41,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         val public = PublicAddress("203.0.113.20", "DE")
 
         private const val BLOCK = 45 // MB for each started game
+        private const val SALE = 340 // pieces of the invented sale
         private const val GOAL = 26.0
     }
 
@@ -61,6 +62,10 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private val began = clock() / 1000
     private var boomKey: Pair<String, Long>? = null
     private var boomSince = 0L
+    private var saleDone = 41
+    private var saleHeld = false
+    private var salePause = 10.0
+    private var saleAt = clock()
     private val now get() = clock() / 1000
 
     /** Answers like the PC, which may take up to [wait] seconds until there is something new. An unknown address gets the same "not found" an older PC would send. */
@@ -106,9 +111,10 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
         "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop",
+        "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
     // ---- the games ----
@@ -140,7 +146,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true), "boom" to boom(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -368,6 +374,14 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 boomKey = null; boomSince = clock()
             }
             "boom_cancel" -> boomKey = null
+            "sale_hold", "sale_go_on", "sale_stop", "sale_pace" -> {
+                if (sale() == null) throw Refused(400, t("sp_sale") + ": –")
+                when (name) {
+                    "sale_pace" -> salePause = body.optDouble("seconds").takeIf { it in 2.0..3600.0 } ?: throw Refused(400, "seconds: 2 to 3600")
+                    "sale_stop" -> saleDone = SALE
+                    else -> saleHeld = name == "sale_hold"
+                }
+            }
             "boom_stop" -> boomSince = 0
             else -> throw Refused(400, "unknown action")
         }
@@ -381,6 +395,19 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return j(
             "phase" to if (boomSince == 0L) "" else "running", "ready" to true, "count" to rows.size, "need_mb" to rows.size * BLOCK,
             "ram_free_mb" to 9_200 - on * BLOCK, "ram_total_mb" to 16_384, "running" to on, "failed" to 0,
+        )
+    }
+
+    /** Nothing is sold here either: an invented sale that counts its pieces, and is over at some point. */
+    private fun sale(): JSONObject? {
+        val t = clock(); val each = (salePause * 1000).toLong()
+        if (saleHeld) saleAt = t
+        while (t - saleAt >= each && saleDone < SALE) { saleAt += each; saleDone++ }
+        if (saleDone >= SALE) return null
+        val next = if (saleHeld) 0 else (each - (t - saleAt) + 999) / 1000
+        return j(
+            "kind" to "sell", "done" to saleDone, "total" to SALE, "held" to saleHeld, "why" to if (saleHeld) "held" else "pause", "next" to next,
+            "left" to ((SALE - saleDone - 1) * salePause).toLong() + next, "sent" to saleDone, "open" to null, "limit" to 0, "pause" to salePause,
         )
     }
 

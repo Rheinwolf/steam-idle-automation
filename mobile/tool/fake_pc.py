@@ -78,6 +78,7 @@ class FakeBridge:
         self.login = "idle"
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v2.6.6: the real timer in front of a pretend bang
+        self.sale = {"held": False, "pause": 10.0}                 # v3.2.5: a pretend sale that never gets further
         self.boom_phone = "yes"                                   # v3.0.2: yes, no, or once = no more after it was cancelled
         self.outage, self.asked = "none", 0.0
         self.freed, self.hushed = set(), set()          # v3.2.0
@@ -178,7 +179,14 @@ class FakeBridge:
                      "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
                      "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
             "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(), "boom": self._boom(),
+            "sale": self._sale(),
         }
+
+    def _sale(self) -> dict:
+        held, pause = self.sale["held"], self.sale["pause"]
+        next_in = 0 if held else int(pause)
+        return {"kind": "sell", "done": 41, "total": 340, "held": held, "why": "held" if held else "pause", "next": next_in,
+                "left": int(298 * pause) + next_in, "sent": 41, "open": None, "limit": 0, "pause": pause}
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         rows = self.rows()
@@ -436,6 +444,14 @@ class FakeBridge:
             self.boom_phone = "no" if self.boom_phone == "once" else self.boom_phone
         elif action == "boom_stop":
             self.boom = 0.0
+        elif action in ("sale_hold", "sale_go_on"):
+            self.sale["held"] = action == "sale_hold"
+        elif action == "sale_pace":
+            if not 2 <= float(body.get("seconds") or 0) <= 3600:
+                return {"ok": False, "error": "seconds: 2 to 3600"}
+            self.sale["pause"] = float(body["seconds"])
+        elif action == "sale_stop":
+            pass                                                  # the tests beside this one still need it
         elif action == "ladder_ask":
             self.asked = time.time()
         elif action == "perfect_look":

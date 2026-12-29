@@ -495,7 +495,11 @@
 | `market_daily_items` | 50 | 하루 최대 개수 (0 = 제한 없음) (1.6.1) |
 | `market_daily_value` | 0 | 하루 최대 금액 (0 = 제한 없음) (1.6.1) |
 | `market_price_pause` | 4 | 가격 조회 간격 (초) (1.6.1) |
-| `market_sell_pause` | 5 | 판매 간격 (초) (1.6.1) |
+| `market_sell_pause` | 10 | 판매 간격 (초) (1.6.1) |
+| `market_sell_block` | 0 | 이 개수마다 긴 휴식 (0 = 안 함) (3.2.5) |
+| `market_sell_rest` | 5 | 그 휴식의 길이 (분) (3.2.5) |
+| `market_sell_waiting` | 0 | 미확인 판매 등록이 이만큼이면 대기 (0 = 확인 안 함) (3.2.5) |
+| `market_sell_order` | `list` | 판매 순서: `list` = 목록 순서대로, `dear` = 비싼 것부터, `cheap` = 싼 것부터, `game` = 게임별로 (3.2.5) |
 | `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (1.6.1) |
 | `market_price_hours` | 12 | 가격 사용 시간 (시간) (1.6.1) |
 | `market_currency` | 3 | 지갑을 모를 때의 통화 (1.6.1) |

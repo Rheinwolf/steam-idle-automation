@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.2.5] – 2026-12-29
+
+### Yeni – Tüm envanteri kendi hızında sat
+- **Hızı sen belirlersin:** satış başlamadan önce önizleme, bir eşyanın ne sıklıkla satışa konacağını sorar: her 5, 10, 15, 30 veya 60 saniyede bir ya da 2 saniye ile 1 saat arasında herhangi bir sayı (varsayılan 10). Hepsinin ne kadar süreceğini ve ne zaman biteceğini hemen görürsün.
+- **Steam Guard yetişebilsin diye:** istersen belirli sayıda eşyadan sonra daha uzun bir mola, çok fazla ilan onaysızken bekleme ve sıra seçimi (listedeki gibi, önce en pahalı veya en ucuz, oyun oyun). Onaylamak yine sana kalır, Steam uygulamasında.
+- **İstediğin an duraklat:** bir çubuk neyin satışa konduğunu, sıradaki eşyanın ne zaman geleceğini ve ne kadar süre kaldığını gösterir. Ortasında duraklatabilir, sürdürebilir, durdurabilir veya hızı değiştirebilirsin. Satışa konmuş olan satışta kalır.
+- **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.
+
 ## [3.2.4] – 2026-12-29
 
 ### Yeni – Kendi oyunlarının haberleri ve yama notları

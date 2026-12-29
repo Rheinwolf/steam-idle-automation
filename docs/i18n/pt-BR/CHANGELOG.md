@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.2.5] – 2026-12-29
+
+### Novo – Vender o inventário inteiro no seu ritmo
+- **Você define o ritmo:** antes de uma venda, a prévia pergunta de quanto em quanto tempo um item é anunciado: a cada 5, 10, 15, 30 ou 60 segundos, ou qualquer número de 2 segundos a 1 hora (padrão 10). Você vê na hora quanto tudo demora e quando termina.
+- **Para o Steam Guard acompanhar:** se quiser, uma pausa maior após certo número de itens, uma espera enquanto houver ofertas demais sem confirmação e a ordem à sua escolha (como na lista, mais caros ou mais baratos primeiro, jogo por jogo). Quem confirma continua sendo você, no aplicativo Steam.
+- **Pausar a qualquer momento:** uma barra mostra o que foi anunciado, quando vem o próximo item e quanto falta. Você pode pausar, continuar, parar ou mudar o ritmo no meio. O que já foi anunciado continua anunciado.
+- **Android e iPhone:** enquanto o PC vende, a página inicial mostra o mesmo com pausa, parar e ritmo. O celular nunca inicia uma venda nem confirma nenhuma.
+
 ## [3.2.4] – 2026-12-29
 
 ### Novo – Novidades e notas de atualização dos seus próprios jogos

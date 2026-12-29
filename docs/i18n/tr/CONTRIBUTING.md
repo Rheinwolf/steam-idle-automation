@@ -4,26 +4,26 @@
 
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
-Yardım etmek istediğin için teşekkürler! Her hata bildirimi, fikir, çeviri ve pull request memnuniyetle karşılanır.
+Yardım etmek istediğin için teşekkürler! Her hata bildirimi, fikir ve çeviri memnuniyetle karşılanır.
 
 ## Hata bildir veya özellik iste
-1. [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine ne olduğunu veya ne istediğini yaz.
+1. Formu doldur: [Hata bildir](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) veya [Fikir öner](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml). GitHub hesabın yok mu? [support@rheinwolf.net](mailto:support@rheinwolf.net) adresine yaz.
 2. Programı (Python veya telefon uygulaması), sürümü ve sistemini belirt.
 3. Mümkünse `Belgeler/Steam Idle Automation` içindeki `steam_idle.log` dosyasını ekle – **önce API anahtarlarını, çerezleri ve şifreleri sil.**
 
-Güvenlik sorunları asla normal bir mesaja veya herkese açık bir pull request'e yazılmaz: bkz. [SECURITY.md](SECURITY.md).
+Güvenlik sorunları asla normal bir mesaja veya herkese açık bir gönderiye yazılmaz: bkz. [SECURITY.md](SECURITY.md).
 
 ## Değişiklik yap
+Bu depoda pull request'leri yalnızca projenin sahibi açabilir, çünkü her pull request numarası bir sürüm numarasıdır. Yine de kodu kendi kopyanda değiştirip gösterebilirsin:
 1. Depoyu fork'la ve `main`'den bir dal oluştur.
 2. Testleri çalıştır:
    - Python: `python -m unittest discover -s tests` (yeni testleri `unittest.TestCase` olarak yaz).
    - Telefon uygulaması: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
-3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` dosyasına bir kayıt ekle.
-4. Bir pull request aç ve şablonu doldur.
+3. Dalının bağlantısını paylaş: [Tartışma başlat](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Proje kuralları
-- **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 16 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya pull request'te eksik olduklarını yaz.
-- **Sürüm numaraları:** `main` üzerindeki her değişiklik bir sürümdür ve numarası sırasıdır: 306. sürüm 3.0.6, 1648. sürüm 16.4.8. Pull request aynı numarayı taşır, bu yüzden onu yalnızca sırası gelince aç.
+- **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 16 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya gönderinde eksik olduklarını yaz.
+- **Sürüm numaraları:** `main` üzerindeki her değişiklik bir sürümdür ve numarası sırasıdır: 306. sürüm 3.0.6, 1648. sürüm 16.4.8. Pull request aynı numarayı taşır, bu yüzden projenin sahibi onu yalnızca sırası gelince açar.
 - **Yalnızca kendi hesabın:** başkalarının hesapları, çok oyunculu hile veya anti-cheat atlatma için özellik yok.
 - **Başarımlar varsayılan olarak kapalı kalır.**
 - **Depoda sır yok:** anahtarları, çerezleri, şifreleri veya imza dosyalarını asla commit'leme.

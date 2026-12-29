@@ -60,6 +60,13 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **You choose how long:** 3, 7, 14 or 30 days, 3 or 6 months, 1 year, everything, or your own number of days; for all items or for a single one. A shorter time asks before older entries are deleted. The inventory can be read by itself every 24 hours, so no day is missed.
 - **Charts** of prices and worth now also offer 3, 7 and 14 days and 6 months.
 
+### Sell the whole inventory at your own speed (3.2.5)
+
+- **You set the speed:** before a sale starts, the preview asks how often an item is listed: every 5, 10, 15, 30 or 60 seconds, or any number from 2 seconds to 1 hour (10 by default). It shows right away how long everything takes and when it is done.
+- **So that Steam Guard keeps up:** if you like, take a longer break after a number of items, wait while too many listings are still unconfirmed, and choose the order (as in the list, dearest or cheapest first, game by game). Confirming stays with you, in the Steam app.
+- **Pause at any time:** a bar shows what is listed, when the next item follows and how long it still takes. You can pause, continue, stop or change the speed in the middle. What is already listed stays listed.
+- **Android and iPhone:** while the PC is selling, the home page shows the same with pause, stop and speed. The phone never starts a sale and never confirms one.
+
 ## 💖 Wishlist and deal alarm (0.7.5)
 *Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
 

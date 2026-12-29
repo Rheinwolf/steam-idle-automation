@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.2.5] – 2026-12-29
+
+### Added – Sell the whole inventory at your own speed
+- **You set the speed:** before a sale starts, the preview asks how often an item is listed: every 5, 10, 15, 30 or 60 seconds, or any number from 2 seconds to 1 hour (10 by default). It shows right away how long everything takes and when it is done.
+- **So that Steam Guard keeps up:** if you like, take a longer break after a number of items, wait while too many listings are still unconfirmed, and choose the order (as in the list, dearest or cheapest first, game by game). Confirming stays with you, in the Steam app.
+- **Pause at any time:** a bar shows what is listed, when the next item follows and how long it still takes. You can pause, continue, stop or change the speed in the middle. What is already listed stays listed.
+- **Android and iPhone:** while the PC is selling, the home page shows the same with pause, stop and speed. The phone never starts a sale and never confirms one.
+
 ## [3.2.4] – 2026-12-29
 
 ### Added – News and patch notes of your own games

@@ -205,6 +205,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
 - **Android ve iPhone:** aynı bloklar uygulamanın Oynama süresi sayfasından açılır.
 
+## Tüm envanteri kendi hızında sat (3.2.5)
+
+- **Android ve iPhone:** bilgisayar satış yaparken ana sayfa aynısını duraklatma, durdurma ve hız ile gösterir. Telefon asla satış başlatmaz ve onaylamaz.
+- **Steam Guard yetişebilsin diye:** istersen belirli sayıda eşyadan sonra daha uzun bir mola, çok fazla ilan onaysızken bekleme ve sıra seçimi (listedeki gibi, önce en pahalı veya en ucuz, oyun oyun). Onaylamak yine sana kalır, Steam uygulamasında.
+
 ## Tek tek oyunları tüm listelerde gizleme (3.2.2)
 
 - **Android ve iPhone:** bir oyuna, sonra “Oyunu gizle”ye dokunun. *Listeler* sayfası kaçının gizli olduğunu gösterir ve birini ya da hepsini geri getirir.

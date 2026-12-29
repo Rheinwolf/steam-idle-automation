@@ -151,6 +151,17 @@ sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/
 "me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true}
 ```
 
+**`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
+
+```jsonc
+{"kind": "sell", "done": 41, "total": 340,             // kind: sell, or reprice = own listings get a new price
+ "held": false, "why": "pause", "next": 7,             // why: pause, rest (longer break), full (too many unconfirmed), held, "" = one goes out right now; next: seconds
+ "left": 2990, "pause": 10.0, "sent": 41,              // seconds until everything is listed; seconds between two items
+ "open": null, "limit": 0}                            // listings waiting for the owner's confirmation, null = not counted; from limit on the PC waits (0 = off)
+```
+
+A phone can slow a sale down, pause or stop it. There is no action that starts one, and none that confirms anything: that happens only in the Steam app.
+
 ### `GET /api/v1/games`
 
 Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app ID), `offset` (default 0), `limit` (default 50, max 200).
@@ -533,6 +544,9 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
 | `game_unhide` (3.2.2) | `"appid": 440`, or `"all": true` | shows one game again, or all of them |
+| `sale_hold`, `sale_go_on` (3.2.5) | – | pauses the running sale of the inventory, or lets it go on |
+| `sale_stop` (3.2.5) | – | ends the running sale; what is listed stays listed |
+| `sale_pace` (3.2.5) | `"seconds": 15` | one item every so many seconds, 2 to 3600; counts at once and stays the setting of the PC |
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `perfect_look`, `perfect_again`, `perfect_mute` (3.2.0) | see `perfect` in the details | games that lost their 100 % |

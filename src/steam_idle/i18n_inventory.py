@@ -59,7 +59,7 @@ sells the item …
 Loading {name} ({n} of {total}) …
 Steam did not hand out: {names}.
 about {minutes} min left
-Listing them takes about {minutes} min. Depending on your account, Steam then wants every listing confirmed in the Steam app on your phone (menu → Confirmations). Only then is it on the market, and the money comes when somebody buys it.
+Depending on your account, Steam then wants every listing confirmed in the Steam app on your phone (menu → Confirmations). Only then is it on the market, and the money comes when somebody buys it.
 protected by you
 {n} pieces listed so far, together {value} for you once they are sold.
 Time
@@ -108,7 +108,7 @@ verkauft den Gegenstand …
 Lade {name} ({n} von {total}) …
 Steam hat nicht herausgegeben: {names}.
 noch etwa {minutes} Min.
-Das Einstellen dauert etwa {minutes} Min. Je nach Konto will Steam danach jedes Angebot in der Steam-App auf deinem Handy bestätigt haben (Menü → Bestätigungen). Erst dann steht es auf dem Markt, und das Geld kommt, wenn es jemand kauft.
+Je nach Konto will Steam danach jedes Angebot in der Steam-App auf deinem Handy bestätigt haben (Menü → Bestätigungen). Erst dann steht es auf dem Markt, und das Geld kommt, wenn es jemand kauft.
 von dir geschützt
 Bisher {n} Stück angeboten, zusammen {value} für dich, sobald sie verkauft sind.
 Zeit
@@ -157,7 +157,7 @@ vend l'objet …
 Chargement de {name} ({n} sur {total}) …
 Steam n'a pas communiqué : {names}.
 encore environ {minutes} min
-La mise en vente prend environ {minutes} min. Selon votre compte, Steam demande ensuite de confirmer chaque offre dans l'application Steam de votre téléphone (menu → Confirmations). Ce n'est qu'alors qu'elle est sur le marché, et l'argent arrive quand quelqu'un achète.
+Selon votre compte, Steam demande ensuite de confirmer chaque offre dans l'application Steam de votre téléphone (menu → Confirmations). Ce n'est qu'alors qu'elle est sur le marché, et l'argent arrive quand quelqu'un achète.
 protégé par vous
 {n} pièces mises en vente jusqu'ici, soit {value} pour vous une fois vendues.
 Heure
@@ -206,7 +206,7 @@ vende el objeto …
 Cargando {name} ({n} de {total}) …
 Steam no entregó: {names}.
 quedan unos {minutes} min
-Ponerlos a la venta tarda unos {minutes} min. Según tu cuenta, Steam pide después confirmar cada oferta en la aplicación de Steam del móvil (menú → Confirmaciones). Solo entonces está en el mercado, y el dinero llega cuando alguien lo compra.
+Según tu cuenta, Steam pide después confirmar cada oferta en la aplicación de Steam del móvil (menú → Confirmaciones). Solo entonces está en el mercado, y el dinero llega cuando alguien lo compra.
 protegido por ti
 {n} piezas puestas a la venta hasta ahora, en total {value} para ti cuando se vendan.
 Hora
@@ -255,7 +255,7 @@ vende l'oggetto …
 Carico {name} ({n} di {total}) …
 Steam non ha fornito: {names}.
 ancora circa {minutes} min
-La messa in vendita richiede circa {minutes} min. A seconda dell'account, Steam chiede poi di confermare ogni offerta nell'app Steam del telefono (menu → Conferme). Solo allora è sul mercato, e il denaro arriva quando qualcuno compra.
+A seconda dell'account, Steam chiede poi di confermare ogni offerta nell'app Steam del telefono (menu → Conferme). Solo allora è sul mercato, e il denaro arriva quando qualcuno compra.
 protetto da te
 {n} pezzi messi in vendita finora, in totale {value} per te quando saranno venduti.
 Ora
@@ -304,7 +304,7 @@ vende o item …
 Carregando {name} ({n} de {total}) …
 A Steam não entregou: {names}.
 faltam cerca de {minutes} min
-Anunciar leva cerca de {minutes} min. Dependendo da sua conta, a Steam pede depois a confirmação de cada anúncio no aplicativo Steam do celular (menu → Confirmações). Só então ele está no mercado, e o dinheiro chega quando alguém compra.
+Dependendo da sua conta, a Steam pede depois a confirmação de cada anúncio no aplicativo Steam do celular (menu → Confirmações). Só então ele está no mercado, e o dinheiro chega quando alguém compra.
 protegido por você
 {n} peças anunciadas até agora, ao todo {value} para você quando forem vendidas.
 Hora
@@ -353,7 +353,7 @@ verkoopt het item …
 {name} laden ({n} van {total}) …
 Steam gaf niet vrij: {names}.
 nog ongeveer {minutes} min
-Het aanbieden duurt ongeveer {minutes} min. Afhankelijk van je account wil Steam daarna elk aanbod bevestigd hebben in de Steam-app op je telefoon (menu → Bevestigingen). Pas dan staat het op de markt, en het geld komt wanneer iemand het koopt.
+Afhankelijk van je account wil Steam daarna elk aanbod bevestigd hebben in de Steam-app op je telefoon (menu → Bevestigingen). Pas dan staat het op de markt, en het geld komt wanneer iemand het koopt.
 door jou beschermd
 Tot nu toe {n} stuks aangeboden, samen {value} voor jou zodra ze verkocht zijn.
 Tijd
@@ -402,7 +402,7 @@ sprzedaje przedmiot …
 Wczytuję {name} ({n} z {total}) …
 Steam nie udostępnił: {names}.
 jeszcze około {minutes} min
-Wystawianie potrwa około {minutes} min. Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji Steam na telefonie (menu → Potwierdzenia). Dopiero wtedy jest na rynku, a pieniądze przychodzą, gdy ktoś kupi.
+Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji Steam na telefonie (menu → Potwierdzenia). Dopiero wtedy jest na rynku, a pieniądze przychodzą, gdy ktoś kupi.
 chronione przez ciebie
 Dotąd wystawiono {n} szt., razem {value} dla ciebie po sprzedaży.
 Czas
@@ -451,7 +451,7 @@ Razem
 Загружаю {name} ({n} из {total}) …
 Steam не выдал: {names}.
 осталось около {minutes} мин
-Выставление займёт около {minutes} мин. В зависимости от аккаунта Steam затем просит подтвердить каждый лот в приложении Steam на телефоне (меню → Подтверждения). Только после этого он на рынке, а деньги приходят, когда его купят.
+В зависимости от аккаунта Steam затем просит подтвердить каждый лот в приложении Steam на телефоне (меню → Подтверждения). Только после этого он на рынке, а деньги приходят, когда его купят.
 защищено вами
 Выставлено {n} шт., всего {value} для вас после продажи.
 Время
@@ -500,7 +500,7 @@ Steam не выдал: {names}.
 Завантажую {name} ({n} з {total}) …
 Steam не видав: {names}.
 лишилося близько {minutes} хв
-Виставлення триватиме близько {minutes} хв. Залежно від акаунта Steam потім просить підтвердити кожен лот у застосунку Steam на телефоні (меню → Підтвердження). Лише тоді він на ринку, а гроші надходять, коли його куплять.
+Залежно від акаунта Steam потім просить підтвердити кожен лот у застосунку Steam на телефоні (меню → Підтвердження). Лише тоді він на ринку, а гроші надходять, коли його куплять.
 захищено вами
 Виставлено {n} шт., разом {value} для вас після продажу.
 Час
@@ -549,7 +549,7 @@ eşyayı satar …
 {name} yükleniyor ({n}/{total}) …
 Steam şunları vermedi: {names}.
 yaklaşık {minutes} dk kaldı
-Satışa koymak yaklaşık {minutes} dk sürer. Hesabına göre Steam ardından her ilanın telefonundaki Steam uygulamasında onaylanmasını ister (menü → Onaylar). Ancak o zaman pazara çıkar ve para, biri satın alınca gelir.
+Hesabına göre Steam ardından her ilanın telefonundaki Steam uygulamasında onaylanmasını ister (menü → Onaylar). Ancak o zaman pazara çıkar ve para, biri satın alınca gelir.
 senin koruman altında
 Şimdiye kadar {n} parça satışa kondu, satılınca sana toplam {value}.
 Zaman
@@ -598,7 +598,7 @@ Toplam
 {name} を読み込み中（{n}/{total}）…
 Steam から取得できませんでした：{names}
 残り約 {minutes} 分
-出品には約 {minutes} 分かかります。アカウントによっては、その後 Steam がスマホの Steam アプリ（メニュー → 確認）で出品ごとの確認を求めます。確認後に初めてマーケットに並び、誰かが買うとお金が入ります。
+アカウントによっては、その後 Steam がスマホの Steam アプリ（メニュー → 確認）で出品ごとの確認を求めます。確認後に初めてマーケットに並び、誰かが買うとお金が入ります。
 あなたが保護中
 これまでに {n} 個を出品、売れれば合計 {value} を受け取れます。
 時刻
@@ -647,7 +647,7 @@ Steam から取得できませんでした：{names}
 正在加载 {name}（{n}/{total}）…
 Steam 未提供：{names}。
 还需约 {minutes} 分钟
-上架大约需要 {minutes} 分钟。视你的账户而定，Steam 随后会要求在手机的 Steam 应用中逐个确认（菜单 → 确认）。确认后才会出现在市场上，有人购买后钱才会到账。
+视你的账户而定，Steam 随后会要求在手机的 Steam 应用中逐个确认（菜单 → 确认）。确认后才会出现在市场上，有人购买后钱才会到账。
 由你保护
 迄今已上架 {n} 件，售出后你共得 {value}。
 时间
@@ -696,7 +696,7 @@ Steam 未提供：{names}。
 正在載入 {name}（{n}/{total}）…
 Steam 未提供：{names}。
 還需約 {minutes} 分鐘
-上架大約需要 {minutes} 分鐘。視你的帳戶而定，Steam 隨後會要求在手機的 Steam 應用程式中逐一確認（選單 → 確認）。確認後才會出現在市集上，有人購買後錢才會入帳。
+視你的帳戶而定，Steam 隨後會要求在手機的 Steam 應用程式中逐一確認（選單 → 確認）。確認後才會出現在市集上，有人購買後錢才會入帳。
 由你保護
 至今已上架 {n} 件，售出後你共得 {value}。
 時間
@@ -745,7 +745,7 @@ Steam 未提供：{names}。
 {name} 불러오는 중 ({n}/{total}) …
 Steam이 제공하지 않음: {names}.
 약 {minutes}분 남음
-등록하는 데 약 {minutes}분 걸립니다. 계정에 따라 Steam이 이후 휴대폰의 Steam 앱(메뉴 → 확인)에서 등록마다 확인을 요구합니다. 그 후에야 장터에 올라가며, 누군가 구매하면 돈이 들어옵니다.
+계정에 따라 Steam이 이후 휴대폰의 Steam 앱(메뉴 → 확인)에서 등록마다 확인을 요구합니다. 그 후에야 장터에 올라가며, 누군가 구매하면 돈이 들어옵니다.
 직접 보호함
 지금까지 {n}개 등록, 판매되면 총 {value}을(를) 받습니다.
 시간
@@ -794,7 +794,7 @@ Steam이 제공하지 않음: {names}.
 جارٍ تحميل {name} ({n} من {total}) …
 لم يقدّم Steam: {names}.
 يتبقى نحو {minutes} دقيقة
-يستغرق العرض نحو {minutes} دقيقة. حسب حسابك، يطلب Steam بعدها تأكيد كل عرض في تطبيق Steam على هاتفك (القائمة ← التأكيدات). عندها فقط يظهر في السوق، ويصل المال عندما يشتريه أحد.
+حسب حسابك، يطلب Steam بعدها تأكيد كل عرض في تطبيق Steam على هاتفك (القائمة ← التأكيدات). عندها فقط يظهر في السوق، ويصل المال عندما يشتريه أحد.
 محمي من قبلك
 عُرضت {n} قطعة حتى الآن، بمجموع {value} لك عند بيعها.
 الوقت
@@ -843,7 +843,7 @@ Steam이 제공하지 않음: {names}.
 {name} लोड हो रहा है ({n}/{total}) …
 Steam ने नहीं दिया: {names}।
 लगभग {minutes} मिनट शेष
-सूचीबद्ध करने में लगभग {minutes} मिनट लगते हैं। आपके खाते के अनुसार Steam इसके बाद फ़ोन के Steam ऐप में हर लिस्टिंग की पुष्टि माँगता है (मेनू → पुष्टियाँ)। तभी वह मार्केट पर आती है, और पैसा तब मिलता है जब कोई उसे खरीदता है।
+आपके खाते के अनुसार Steam इसके बाद फ़ोन के Steam ऐप में हर लिस्टिंग की पुष्टि माँगता है (मेनू → पुष्टियाँ)। तभी वह मार्केट पर आती है, और पैसा तब मिलता है जब कोई उसे खरीदता है।
 आपके द्वारा सुरक्षित
 अब तक {n} नग सूचीबद्ध, बिकने पर आपको कुल {value}।
 समय

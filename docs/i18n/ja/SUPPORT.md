@@ -6,6 +6,7 @@
 
 ## 助けを得る方法
 - **説明書:** まず [README](README.md) を読んでください – インストール、初回起動、すべての機能を説明しています。
+- **GitHub で直接：** 🐞 [不具合を報告](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [アイデアを提案](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [翻訳を直す](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [ディスカッションを始める](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)。無料の GitHub アカウントが必要です。
 - **質問、問題、アイデア：** [support@rheinwolf.net](mailto:support@rheinwolf.net) までご連絡ください。
 - **チャット：** [Discord サーバー](https://discord.gg/tMVYPW7TgJ) に、質問用、不具合用、要望用のフォーラムがあります。
 - **セキュリティ問題:** 非公開で報告してください。[SECURITY.md](SECURITY.md) を参照。

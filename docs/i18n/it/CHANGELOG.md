@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.2.5] – 2026-12-29
+
+### Novità – Vendere tutto l'inventario al proprio ritmo
+- **Il ritmo lo decidi tu:** prima di una vendita, l'anteprima chiede ogni quanto mettere in vendita un oggetto: ogni 5, 10, 15, 30 o 60 secondi, oppure qualsiasi numero da 2 secondi a 1 ora (10 di base). Vedi subito quanto dura tutto e quando finisce.
+- **Perché Steam Guard tenga il passo:** se vuoi, una pausa più lunga dopo un certo numero di oggetti, un'attesa finché troppe offerte non sono confermate e l'ordine a scelta (come nell'elenco, prima i più cari o i più economici, gioco per gioco). A confermare resti tu, nell'app di Steam.
+- **In pausa quando vuoi:** una barra mostra cosa è in vendita, quando arriva il prossimo oggetto e quanto manca. Puoi mettere in pausa, riprendere, fermare o cambiare ritmo a metà. Ciò che è già in vendita resta in vendita.
+- **Android e iPhone:** mentre il PC vende, la pagina iniziale mostra lo stesso con pausa, stop e ritmo. Il telefono non avvia mai una vendita e non ne conferma nessuna.
+
 ## [3.2.4] – 2026-12-29
 
 ### Novità – Novità e note sulle patch dei tuoi giochi

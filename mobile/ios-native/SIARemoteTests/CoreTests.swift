@@ -201,6 +201,31 @@ final class CoreTests: XCTestCase {
         do { try await api.manage("remove", "me"); XCTFail("the demo keeps this phone") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
     }
 
+    func testSaleOfTheInventory() async throws {
+        XCTAssertNil(Status([:]).sale) // an older PC, or no sale
+        XCTAssertNil(Status(["sale": NSNull()]).sale)
+        var s = Sale(["done": 3, "total": 340, "why": "pause", "next": 7, "left": 3367, "open": NSNull(), "pause": 10.0] as JSON)
+        XCTAssertEqual(s.line, [t("sp_state", "3", "340"), t("sp_next", "0:07"), t("sp_left", fmtSpan(3367))].joined(separator: " · "))
+        XCTAssertNil(s.open)
+        XCTAssertEqual([s.faster, s.slower], [5, 15])
+        s.pause = 2; XCTAssertEqual([s.faster, s.slower], [nil, 5])
+        s.pause = 3600; XCTAssertEqual([s.faster, s.slower], [600, nil])
+        s.why = "full"; s.open = 20; s.limit = 15; XCTAssertTrue(s.line.contains(t("sp_full", "20", "15")))
+        s.held = true; XCTAssertTrue(s.line.contains(t("sp_held")))
+
+        let api = API(pc: Demo.pc())
+        func sale() async throws -> Sale? { try await api.status().sale }
+        _ = try await api.action("sale_hold")
+        var now = try await sale(); XCTAssertEqual(now?.held, true)
+        _ = try await api.action("sale_go_on"); _ = try await api.action("sale_pace", ["seconds": 30])
+        now = try await sale(); XCTAssertEqual(now?.held, false); XCTAssertEqual(now?.pause, 30)
+        for (name, body) in [("sale_pace", ["seconds": 1]), ("sale_start", [:])] as [(String, JSON)] {
+            do { _ = try await api.action(name, body); XCTFail(name) } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
+        }
+        _ = try await api.action("sale_stop")
+        now = try await sale(); XCTAssertNil(now)
+    }
+
     func testSelfDestruct() async throws {
         XCTAssertNil(Status([:]).boom) // an older PC
         XCTAssertEqual(Status([:]).startFilter(.playtime), "all")

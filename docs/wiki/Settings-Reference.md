@@ -495,7 +495,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_daily_items` | 50 | Pieces per day at most (0 = no limit) (1.6.1) |
 | `market_daily_value` | 0 | Amount per day at most (0 = no limit) (1.6.1) |
 | `market_price_pause` | 4 | Pause between prices (seconds) (1.6.1) |
-| `market_sell_pause` | 5 | Pause between sales (seconds) (1.6.1) |
+| `market_sell_pause` | 10 | Pause between sales (seconds) (1.6.1) |
+| `market_sell_block` | 0 | Longer break after this many items (0 = never) (3.2.5) |
+| `market_sell_rest` | 5 | Length of that break (minutes) (3.2.5) |
+| `market_sell_waiting` | 0 | Wait while this many listings are unconfirmed (0 = do not check) (3.2.5) |
+| `market_sell_order` | `list` | Order of the sale: `list` = as in the list, `dear` = most expensive first, `cheap` = cheapest first, `game` = game by game (3.2.5) |
 | `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (1.6.1) |
 | `market_price_hours` | 12 | Use a price for (hours) (1.6.1) |
 | `market_currency` | 3 | Currency while the wallet is unknown (1.6.1) |

@@ -205,6 +205,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
 - **Android en iPhone:** dezelfde blokken open je daar op de speeltijdpagina van de app.
 
+## De hele inventaris verkopen in je eigen tempo (3.2.5)
+
+- **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
+- **Zodat Steam Guard het bijhoudt:** als je wilt een langere pauze na een aantal items, wachten zolang te veel aanbiedingen onbevestigd zijn, en zelf de volgorde kiezen (zoals in de lijst, duurste of goedkoopste eerst, spel voor spel). Bevestigen doe je nog steeds zelf, in de Steam-app.
+
 ## Losse games in alle lijsten verbergen (3.2.2)
 
 - **Android en iPhone:** tik op een game en dan op ‘Game verbergen’. De pagina *Lijsten* toont hoeveel er verborgen zijn en haalt er één of alle terug.

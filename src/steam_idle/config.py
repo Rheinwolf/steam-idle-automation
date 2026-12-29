@@ -1107,7 +1107,11 @@ class Settings:
     market_daily_items: int = 50
     market_daily_value: float = 0.0
     market_price_pause: float = 4.0
-    market_sell_pause: float = 5.0
+    market_sell_pause: float = 10.0
+    market_sell_block: int = 0             # v3.2.5: the pace of a sale (sale_pace.py)
+    market_sell_rest: int = 5
+    market_sell_waiting: int = 0
+    market_sell_order: str = "list"
     market_backoff_minutes: int = 5
     market_price_hours: int = 12
     market_currency: int = 3

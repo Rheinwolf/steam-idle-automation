@@ -205,6 +205,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
 - **Android i iPhone:** te same bloki otwierasz na stronie Czas gry w aplikacji.
 
+## Sprzedaż całego ekwipunku we własnym tempie (3.2.5)
+
+- **Android i iPhone:** gdy komputer sprzedaje, strona główna pokazuje to samo z pauzą, zatrzymaniem i tempem. Telefon nigdy nie zaczyna sprzedaży ani jej nie potwierdza.
+- **Żeby Steam Guard nadążał:** w razie potrzeby dłuższa przerwa po określonej liczbie przedmiotów, czekanie, gdy zbyt wiele ofert jest niepotwierdzonych, i wybór kolejności (jak na liście, najdroższe lub najtańsze najpierw, gra po grze). Potwierdzasz nadal ty, w aplikacji Steam.
+
 ## Ukrywanie pojedynczych gier na wszystkich listach (3.2.2)
 
 - **Android i iPhone:** dotknij gry, a potem „Ukryj grę”. Strona *Listy* pokazuje, ile jest ukrytych, i przywraca jedną lub wszystkie.

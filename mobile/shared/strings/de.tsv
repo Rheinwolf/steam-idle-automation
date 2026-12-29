@@ -1166,6 +1166,17 @@ nw_cut	Der Beitrag ist länger. Der Rest steht auf Steam.
 nw_err_net	Steam ist nicht erreichbar, neuer Versuch folgt
 nw_err_busy	Steam gibt gerade keine Auskunft, das Programm wartet eine Weile
 nw_err_changed	Steam antwortet anders als erwartet
+sp_sale	Inventar verkaufen
+sp_state	%1$s von %2$s eingestellt
+sp_next	nächstes in %1$s
+sp_rest	macht Pause, weiter in %1$s
+sp_full	wartet auf dich: %1$s Angebote in der Steam-App bestätigen, weiter geht es unter %2$s
+sp_held	pausiert
+sp_left	noch etwa %1$s
+sp_hold	Pausieren
+sp_go_on	Weiter
+sp_every	eins alle %1$s s
+sp_title	Tempo
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

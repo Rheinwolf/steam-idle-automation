@@ -495,7 +495,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_daily_items` | 50 | Hoogstens stuks per dag (0 = geen limiet) (1.6.1) |
 | `market_daily_value` | 0 | Hoogstens bedrag per dag (0 = geen limiet) (1.6.1) |
 | `market_price_pause` | 4 | Pauze tussen prijzen (seconden) (1.6.1) |
-| `market_sell_pause` | 5 | Pauze tussen verkopen (seconden) (1.6.1) |
+| `market_sell_pause` | 10 | Pauze tussen verkopen (seconden) (1.6.1) |
+| `market_sell_block` | 0 | Langere pauze na zoveel items (0 = nooit) (3.2.5) |
+| `market_sell_rest` | 5 | Duur van die pauze (minuten) (3.2.5) |
+| `market_sell_waiting` | 0 | Wachten zolang er zoveel aanbiedingen onbevestigd zijn (0 = niet controleren) (3.2.5) |
+| `market_sell_order` | `list` | Volgorde van verkopen: `list` = zoals in de lijst, `dear` = duurste eerst, `cheap` = goedkoopste eerst, `game` = game voor game (3.2.5) |
 | `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (1.6.1) |
 | `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (1.6.1) |
 | `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (1.6.1) |

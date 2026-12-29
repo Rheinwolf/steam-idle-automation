@@ -1166,6 +1166,17 @@ nw_cut	文章更長。其餘部分在 Steam 上。
 nw_err_net	無法連線到 Steam，稍後重試
 nw_err_busy	Steam 目前沒有答覆，程式會等待一段時間
 nw_err_changed	Steam 的答覆與預期不同
+sp_sale	出售物品庫
+sp_state	已上架 %1$s/%2$s
+sp_next	下一件還有 %1$s
+sp_rest	休息中，%1$s 後繼續
+sp_full	等你確認：Steam 應用程式中有 %1$s 個上架待確認，少於 %2$s 個時繼續
+sp_held	已暫停
+sp_left	還需約 %1$s
+sp_hold	暫停
+sp_go_on	繼續
+sp_every	每 %1$s 秒一件
+sp_title	速度
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

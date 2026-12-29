@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.2.5] – 2026-12-29
+
+### Nieuw – De hele inventaris verkopen in je eigen tempo
+- **Jij bepaalt het tempo:** vóór een verkoop vraagt het voorbeeld hoe vaak een item wordt aangeboden: elke 5, 10, 15, 30 of 60 seconden, of elk getal van 2 seconden tot 1 uur (standaard 10). Je ziet meteen hoelang alles duurt en wanneer het klaar is.
+- **Zodat Steam Guard het bijhoudt:** als je wilt een langere pauze na een aantal items, wachten zolang te veel aanbiedingen onbevestigd zijn, en zelf de volgorde kiezen (zoals in de lijst, duurste of goedkoopste eerst, spel voor spel). Bevestigen doe je nog steeds zelf, in de Steam-app.
+- **Altijd pauzeren:** een balk toont wat is aangeboden, wanneer het volgende item komt en hoelang het nog duurt. Je kunt halverwege pauzeren, doorgaan, stoppen of het tempo wijzigen. Wat al is aangeboden, blijft aangeboden.
+- **Android en iPhone:** terwijl de pc verkoopt, toont de startpagina hetzelfde met pauze, stop en tempo. De telefoon start nooit een verkoop en bevestigt er ook geen.
+
 ## [3.2.4] – 2026-12-29
 
 ### Nieuw – Nieuws en patchnotes van je eigen games

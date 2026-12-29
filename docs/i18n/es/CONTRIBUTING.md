@@ -4,26 +4,26 @@
 
 > ℹ️ Esta es una traducción. La versión en inglés es la que prevalece.
 
-¡Gracias por querer ayudar! Cada informe de error, idea, traducción y pull request es bienvenido.
+¡Gracias por querer ayudar! Cada informe de error, idea y traducción es bienvenido.
 
 ## Informar de un error o pedir una función
-1. Escribe a [support@rheinwolf.net](mailto:support@rheinwolf.net) qué ha pasado o qué te gustaría.
+1. Rellena el formulario: [Informar de un error](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) o [Proponer una idea](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml). ¿No tienes cuenta de GitHub? Escribe a [support@rheinwolf.net](mailto:support@rheinwolf.net).
 2. Indica el programa (Python o app móvil), la versión y tu sistema.
 3. Adjunta si puedes `steam_idle.log` de `Documentos/Steam Idle Automation` – **quita antes claves API, cookies y contraseñas.**
 
-Los problemas de seguridad nunca van en un mensaje normal ni en una pull request pública: ver [SECURITY.md](SECURITY.md).
+Los problemas de seguridad nunca van en un mensaje normal ni en una publicación pública: ver [SECURITY.md](SECURITY.md).
 
 ## Hacer un cambio
+En este repositorio solo el responsable puede abrir pull requests, porque cada número de pull request es un número de versión. Aun así, puedes cambiar el código en tu propia copia y enseñarlo:
 1. Haz un fork del repositorio y crea una rama desde `main`.
 2. Ejecuta las pruebas:
    - Python: `python -m unittest discover -s tests` (pruebas nuevas como `unittest.TestCase`).
    - App móvil: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
-3. Añade una entrada en `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
-4. Abre un pull request y rellena la plantilla.
+3. Publica el enlace a tu rama: [Iniciar un debate](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Reglas del proyecto
-- **Idioma:** código, comentarios y documentación en inglés. Los textos y la documentación existen también en 16 traducciones (`docs/i18n/<idioma>/`); actualízalas o indica en el pull request que faltan.
-- **Números de versión:** cada cambio en `main` es una versión y su número es la cuenta: la 306 es 3.0.6, la 1648 es 16.4.8. La pull request lleva el mismo número, así que ábrela solo cuando sea la siguiente.
+- **Idioma:** código, comentarios y documentación en inglés. Los textos y la documentación existen también en 16 traducciones (`docs/i18n/<idioma>/`); actualízalas o indica en tu publicación que faltan.
+- **Números de versión:** cada cambio en `main` es una versión y su número es la cuenta: la 306 es 3.0.6, la 1648 es 16.4.8. La pull request lleva el mismo número, así que el responsable la abre solo cuando es la siguiente.
 - **Solo tu propia cuenta:** nada de funciones para cuentas ajenas, trampas en multijugador ni para saltarse antitrampas.
 - **Los logros siguen desactivados por defecto.**
 - **Ningún secreto en el repositorio:** nunca subas claves, cookies, contraseñas ni archivos de firma.

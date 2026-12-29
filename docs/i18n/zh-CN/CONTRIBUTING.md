@@ -4,26 +4,26 @@
 
 > ℹ️ 这是翻译版本，以英文版本为准。
 
-感谢你愿意帮忙！欢迎每一份错误报告、想法、翻译和拉取请求。
+感谢你愿意帮忙！欢迎每一份错误报告、想法和翻译。
 
 ## 报告错误或请求功能
-1. 请写信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)，说明发生了什么或你想要什么。
+1. 请填写表单：[报告错误](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml)或[提出想法](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml)。没有 GitHub 账号？请写信至 [support@rheinwolf.net](mailto:support@rheinwolf.net)。
 2. 说明程序（Python 或手机应用）、版本和你的系统。
 3. 如果可以，请附上 `文档/Steam Idle Automation` 中的 `steam_idle.log` – **先删除 API 密钥、Cookie 和密码。**
 
-安全问题绝不要写在普通消息或公开的 pull request 中：见 [SECURITY.md](SECURITY.md)。
+安全问题绝不要写在普通消息或公开的帖子 中：见 [SECURITY.md](SECURITY.md)。
 
 ## 提交修改
+在这个仓库中，只有维护者可以打开拉取请求，因为每个拉取请求的编号就是一个版本号。你仍然可以在自己的副本中修改代码并展示出来：
 1. Fork 仓库并从 `main` 创建分支。
 2. 运行测试：
    - Python：`python -m unittest discover -s tests`（新测试写成 `unittest.TestCase`）。
    - 手机应用：`cd mobile/android-native && ./gradlew :app:testDebugUnitTest`。
-3. 在 `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` 中添加条目。
-4. 打开拉取请求并填写模板。
+3. 发布你的分支链接：[发起讨论](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)。
 
 ## 项目规则
-- **语言：** 代码、注释和文档使用英语。文本和文档另有 16 种翻译（`docs/i18n/<语言>/`）；请更新它们，或在拉取请求中注明仍需翻译。
-- **版本号：** `main` 上的每次更改就是一个版本，编号就是它的序号：第 306 个是 3.0.6，第 1648 个是 16.4.8。Pull request 使用相同的编号，所以请在轮到它时再打开。
+- **语言：** 代码、注释和文档使用英语。文本和文档另有 16 种翻译（`docs/i18n/<语言>/`）；请更新它们，或在帖子中注明仍需翻译。
+- **版本号：** `main` 上的每次更改就是一个版本，编号就是它的序号：第 306 个是 3.0.6，第 1648 个是 16.4.8。Pull request 使用相同的编号，所以维护者会在轮到它时才打开。
 - **只限自己的账号：** 不做用于他人账号、多人游戏作弊或绕过反作弊的功能。
 - **成就默认保持关闭。**
 - **仓库中不放任何机密：** 绝不提交密钥、Cookie、密码或签名文件。

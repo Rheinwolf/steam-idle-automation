@@ -60,6 +60,13 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 - **Du bestimmst, wie lange:** 3, 7, 14 oder 30 Tage, 3 oder 6 Monate, 1 Jahr, alles oder eine eigene Anzahl Tage; für alle Gegenstände oder für einen einzelnen. Bei einer kürzeren Zeit wird gefragt, bevor ältere Einträge gelöscht werden. Das Inventar kann alle 24 Stunden von selbst gelesen werden, damit kein Tag fehlt.
 - **Diagramme** für Preise und Wert bieten jetzt auch 3, 7 und 14 Tage und 6 Monate.
 
+### Das ganze Inventar im eigenen Tempo verkaufen (3.2.5)
+
+- **Du bestimmst das Tempo:** Vor dem Verkauf fragt die Vorschau, wie oft ein Teil eingestellt wird: alle 5, 10, 15, 30 oder 60 Sekunden oder jede Zahl von 2 Sekunden bis 1 Stunde (Standard 10). Du siehst sofort, wie lange alles dauert und wann es fertig ist.
+- **Damit Steam Guard hinterherkommt:** Auf Wunsch gibt es nach einer Anzahl Teile eine längere Pause, das Programm wartet, solange zu viele Angebote unbestätigt sind, und du wählst die Reihenfolge (wie in der Liste, Teuerstes oder Billigstes zuerst, Spiel für Spiel). Bestätigen tust weiter du, in der Steam-App.
+- **Jederzeit pausieren:** Eine Leiste zeigt, was eingestellt ist, wann das nächste Teil folgt und wie lange es noch dauert. Du kannst mittendrin pausieren, weitermachen, anhalten oder das Tempo ändern. Was schon eingestellt ist, bleibt eingestellt.
+- **Android und iPhone:** Während der PC verkauft, zeigt die Startseite dasselbe mit Pause, Stopp und Tempo. Das Handy startet nie einen Verkauf und bestätigt auch keinen.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (0.7.5)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 

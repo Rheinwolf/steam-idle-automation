@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional, Union
 
-from . import cache_store, config as cfg, inventory_log as il, market as mk, market_desk as md, price_history as ph
+from . import cache_store, config as cfg, inventory_log as il, market as mk, market_desk as md, price_history as ph, sale_pace as sp
 from .debug_log import dlog_warn
 
 STATES = ("all", "sellable", "locked", "protected")
@@ -79,10 +79,10 @@ RANGES = {**{own: mk._RANGES[rule] for rule, own in RULES.items() if rule in mk.
 # options of the panel: key and kind of control. market_… are shared with the market window.
 SELL_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("inventory_min_price", "money"),
                 ("inventory_review_above", "money"), ("inventory_keep_copies", "int"), ("inventory_keep_foil", "check"),
-                ("inventory_kinds", "kinds"))
+                ("inventory_kinds", "kinds"), *sp.OPTIONS[:1])
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("inventory_daily_items", "int"),
                 ("inventory_daily_value", "money"), ("market_exclude", "text"),
-                ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"),
+                *sp.OPTIONS[1:], ("market_price_pause", "seconds"),
                 ("market_backoff_minutes", "int"), ("market_destroy_enabled", "check"))
 VIEW_OPTIONS = (("inventory_double", "choice"),
                 ("inventory_skip_games", "text"), ("inventory_load_pause", "seconds"))
@@ -156,6 +156,8 @@ def option_label(t: Callable[..., str], key: str) -> str:
     label, value = t(option_key(key)), option_default(key)
     if key == "market_strategy":
         return t("pace_rec", label=label, value=t("mk_strategy_" + value))
+    if key == "market_sell_order":
+        return t("pace_rec", label=label, value=t("sp_order_" + value))
     if isinstance(value, (bool, str)):
         return label
     text = f"{value:g}"
@@ -509,16 +511,14 @@ class InventoryDesk(md.MarketDesk):
 
     def progress(self) -> str:
         """How long the running work still takes, "" when nobody knows."""
-        pause = {"prices": "market_price_pause", "orders": "market_price_pause", "prepare": "market_price_pause", "history": "market_price_pause",
-                 "sell": "market_sell_pause", "reprice": "market_sell_pause"}.get(self.busy)
+        pause = {"prices": "market_price_pause", "orders": "market_price_pause", "prepare": "market_price_pause", "history": "market_price_pause"}.get(self.busy)
         left = minutes(self.total - self.done + 1, self.options[pause]) if pause and self.total > self.done else 0
         return self.t("inv_left", minutes=left) if left else ""
 
     def preview(self, plan: Union[mk.Plan, mk.PricePlan]) -> tuple[str, str]:
         head, rows = super().preview(plan)
         if isinstance(plan, mk.Plan) and plan.lines and not self.careful:
-            time_needed = max(1, minutes(plan.pieces, self.options["market_sell_pause"]))
-            head += "\n\n" + self.t("inv_plan_phone", minutes=time_needed)
+            head += "\n\n" + self.t("inv_plan_phone")
         return head, rows
 
     def history(self) -> list[dict]:

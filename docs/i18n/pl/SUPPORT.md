@@ -6,6 +6,7 @@
 
 ## Gdzie szukać pomocy
 - **Instrukcja:** zacznij od [README](README.md) – opisuje instalację, pierwsze uruchomienie i wszystkie funkcje.
+- **Bezpośrednio na GitHubie:** 🐞 [Zgłoś błąd](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Zaproponuj pomysł](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Popraw tłumaczenie](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Rozpocznij dyskusję](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general). Potrzebujesz darmowego konta GitHub.
 - **Pytania, problemy i pomysły:** napisz na [support@rheinwolf.net](mailto:support@rheinwolf.net).
 - **Czat:** na [serwerze Discord](https://discord.gg/tMVYPW7TgJ) jest forum na pytania, na błędy i na życzenia.
 - **Problemy z bezpieczeństwem:** zgłaszaj je prywatnie, zobacz [SECURITY.md](SECURITY.md).

@@ -73,6 +73,7 @@ import io.github.rheinwolf.steamidle.remote.ui.lostWhat
 import io.github.rheinwolf.steamidle.remote.ui.netCard
 import io.github.rheinwolf.steamidle.remote.ui.perfectLine
 import io.github.rheinwolf.steamidle.remote.ui.readQr
+import io.github.rheinwolf.steamidle.remote.ui.saleLine
 import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
@@ -506,6 +507,21 @@ class CoreTest {
         """{"net": {"state": "online", "board": $board, "report": {"id": $id, "start": 1000, "end": 1821, "seconds": 821, "state": "$state",
             "verdict": "good", "title": "net_good", "sub": "net_good_sub", "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0]]}}}""",
     )
+
+    @Test fun saleOfTheInventory() {
+        assertNull(Status(JSONObject()).sale) // an older PC, or no sale
+        assertNull(Status(JSONObject("""{"sale": null}""")).sale)
+        val s = Status(JSONObject("""{"sale": {"kind": "sell", "done": 3, "total": 340, "held": false, "why": "pause", "next": 7, "left": 3367, "sent": 3, "open": null, "limit": 0, "pause": 10.0}}""")).sale!!
+        assertEquals("3 von 340 eingestellt · nächstes in 0:07 · noch etwa 56 min", saleLine(s))
+        assertEquals("3 von 340 eingestellt · pausiert · noch etwa 56 min", saleLine(s.copy(held = true, why = "held")))
+        assertTrue("20" in saleLine(s.copy(why = "full", open = 20, limit = 15)))
+        assertEquals("340 von 340 eingestellt", saleLine(s.copy(done = 340, why = "", left = 0)))
+        assertNull(s.open)
+        assertEquals(listOf(5, 15), listOf(s.faster, s.slower))
+        assertEquals(listOf(null, 5), s.copy(pause = 2.0).let { listOf(it.faster, it.slower) })
+        assertEquals(listOf(600, null), s.copy(pause = 3600.0).let { listOf(it.faster, it.slower) })
+        assertEquals(listOf(10, 15), s.copy(pause = 12.5).let { listOf(it.faster, it.slower) })
+    }
 
     @Test fun selfDestruct() {
         assertNull(Status(JSONObject()).boom) // an older PC

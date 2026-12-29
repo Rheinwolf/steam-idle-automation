@@ -91,6 +91,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         if (told) item { SyncNews(m) }
         st.net?.let { net -> netCard(net, read = net.report?.let(m::isRead) == true)?.let { shown -> item { NetCard(net, shown, m::showBoard, m::markRead) { open(Page.Internet) } } } }
         st.boom?.takeIf { it.on || it.before?.crashed == true }?.let { boom -> item { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { BoomNews(m, boom) } } }
+        st.sale?.let { sale -> item { SaleCard(m, sale) } }
         item { Running(st.active) { open(Page.GameInfo(it.appid, it.name)) } }
         item {
             Surface({ open(Page.Playtime) }, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLargeIncreased, color = c.primaryContainer) {
