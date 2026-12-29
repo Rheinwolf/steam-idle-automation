@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.2] – 2026-12-29
+
+### Corrigé – Ce qui est arrêté reste arrêté
+- **Veille des cartes :** les jeux arrêtés à la main ou avec « Tout arrêter » restent vraiment au repos jusqu'à l'arrivée de nouvelles cartes. Avant, elle pouvait les relancer aussitôt.
+- **« Tout arrêter » et la fermeture** arrêtent maintenant aussi la vérification des 100 % perdus et la lecture des prix payés. Un passage interrompu est rattrapé plus tard au lieu de compter comme fait, et le message sur un délai de remboursement ne se perd plus.
+- **Changement de compte Steam :** les prix payés et les cartes d'un compte n'apparaissent plus dans l'autre, et votre statut auprès des amis est rétabli avant la fermeture de Steam.
+- **Protection du remboursement :** si la veille continue après un changement de compte, elle laisse toujours de côté les jeux encore remboursables.
+- **Un message honnête :** si la veille a laissé des jeux de côté, elle ne dit plus que toutes les cartes sont récoltées.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

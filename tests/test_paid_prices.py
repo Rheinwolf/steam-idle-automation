@@ -12,7 +12,7 @@ from unittest import mock
 from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_paid as texts, outlets, paid_prices as pp, price_target as pt, remote_paid, remote_server
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
-from steam_idle.paid_desk import FIRST_SECONDS, NEWS_SECONDS, OTHER, PaidDesk, cash, facts, per_hour_of_all
+from steam_idle.paid_desk import FIRST_SECONDS, NEWS_SECONDS, OTHER, RETRY, PaidDesk, cash, facts, per_hour_of_all
 
 ME, YOU = "76561197960287930", "76561197960287931"
 OPTS = pp.options_from({})
@@ -292,6 +292,34 @@ class DeskTest(unittest.TestCase):
         self.s.paid_on, self.now = False, self.now + 9 * pp.DAY
         self.desk.tick(9200)
         self.assertEqual(len(self.asked), 2)
+
+    def cut(self, start) -> None:
+        """v3.3.2: "Stop everything" in the middle of a look."""
+        def stopped(*_a):
+            self.desk.stop()
+            return self.store
+        with mock.patch.object(self.desk, "_prices", stopped):
+            start()
+            self.wait()
+
+    def test_a_look_that_was_stopped_comes_again_soon(self) -> None:
+        self.desk.tick(0)
+        self.desk.tick(300)                 # counts what is known
+        self.wait()
+        self.cut(lambda: self.desk.tick(400))
+        self.assertEqual((len(self.asked), self.notes), (1, []))
+        self.desk.tick(500)
+        self.assertFalse(self.desk.running, "not at once")
+        self.now += RETRY + 1
+        self.desk.tick(600)
+        self.wait()
+        self.assertEqual((len(self.asked), [n[0] for n in self.notes]), (2, ["pc", "phone", "out"]), "the news of the first look are not lost")
+
+    def test_news_of_a_stopped_look_are_told_later(self) -> None:
+        self.cut(self.desk.start)
+        self.assertEqual(self.notes, [])
+        self.look()
+        self.assertEqual([n[0] for n in self.notes], ["pc", "phone", "out"])
 
     def test_errors_keep_the_list(self) -> None:
         self.look()

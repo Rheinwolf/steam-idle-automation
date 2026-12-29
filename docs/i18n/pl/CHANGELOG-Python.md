@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.2] – 2026-12-29
+
+### Naprawiono – Zatrzymane zostaje zatrzymane
+- **Strażnik kart:** gry zatrzymane ręcznie lub przez „Zatrzymaj wszystko” naprawdę odpoczywają, aż przybędzie kart. Wcześniej strażnik mógł od razu uruchomić je ponownie.
+- **„Zatrzymaj wszystko” i zamykanie** kończą teraz także sprawdzanie utraconych 100 % i odczyt zapłaconych cen. Przerwany przebieg jest nadrabiany później, zamiast uchodzić za wykonany, a powiadomienie o terminie zwrotu już nie ginie.
+- **Zmiana konta Steam:** zapłacone ceny i karty jednego konta nie pojawiają się już na drugim, a twój status u znajomych wraca, zanim Steam się zamknie.
+- **Ochrona zwrotu:** jeśli strażnik działa dalej po zmianie konta, nadal zostawia w spokoju gry, które możesz jeszcze zwrócić.
+- **Uczciwy komunikat:** jeśli strażnik pominął gry, nie twierdzi już, że zebrano wszystkie karty.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

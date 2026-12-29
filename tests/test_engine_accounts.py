@@ -1,4 +1,5 @@
 """Changing the Steam account behind the Qt window: order, locks, following another app."""
+import dataclasses
 import json
 import sys
 import threading
@@ -150,6 +151,34 @@ class SwitchTest(Base):
         e.until_free()
         e.loads[-1]([])
         self.assertEqual(e._want, ["playtime"], "a two-minute test is not carried on")
+
+    def test_a_run_of_the_card_watch_is_not_carried_on(self):
+        """v3.3.2: it would come back as one the person has started, and play games that can still be refunded."""
+        self.settings.account_after = "same"
+        e = self.make()
+        for watch, wanted in ((True, []), (False, [CARDS])):
+            e.runners[CARDS] = Run()
+            e.runners[CARDS].watch = watch
+            self.assertEqual(e._account_running(), wanted)
+
+    def test_the_lists_of_the_other_account_are_gone(self):
+        """v3.3.2: the purchases and the measured line of the account before."""
+        e = self.make()
+        e.paid.view = dataclasses.replace(e.paid.view, good=5.0, lines=("a purchase",))
+        e.paid._last_try, e.net.report = time.time(), mock.Mock()
+        e.switch_account(B, lists_only=True)
+        e.until_free()
+        self.assertEqual((e.paid.view.lines, e.paid._last_try, e.net.report), ((), 0.0, None))
+
+    def test_steam_stays_open_until_the_friends_status_is_back(self):
+        e, waits = self.make(), [True]
+        with mock.patch.object(e.invisible, "returning", lambda: waits[0]), mock.patch.object(ea, "STOP_SECONDS", 0.0):
+            e.switch_account(B)
+            e.step()
+            self.assertEqual((e.account_busy, self.client.calls), (True, []), "and it is no reason to call the switch off")
+            waits[0] = False
+            e.until_free()
+        self.assertEqual(e.settings.steam_id, B)
 
     def test_nothing_changes_when_something_hangs(self):
         e = self.make()

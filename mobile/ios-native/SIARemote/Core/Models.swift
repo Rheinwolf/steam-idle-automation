@@ -141,9 +141,9 @@ struct Ping {
     var canReview: Bool { capabilities.contains("review") }
     /// The PC compares the hours with those of the friends (v3.2.1+).
     var canFriends: Bool { capabilities.contains("friends") }
-    /// The same for the achievements (v3.2.6+).
     /// What was paid for the games (PC v3.3.0+).
     var canPaid: Bool { capabilities.contains("paid") }
+    /// The same as `canFriends` for the achievements (v3.2.6+).
     var canFriendAch: Bool { capabilities.contains("friend_ach") }
     /// The PC puts missing trading cards together (v3.2.7+).
     var canBuy: Bool { capabilities.contains("buy") }

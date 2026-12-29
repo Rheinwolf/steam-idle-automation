@@ -115,7 +115,7 @@ jobs:
     needs: check
     if: ${{ inputs.part == 'iphone pictures' }}
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -128,6 +128,7 @@ jobs:
           git checkout -q FETCH_HEAD
 
       - name: Take the pictures
+        timeout-minutes: 75 # of this step only: what is there by then is still uploaded (v3.3.2)
         run: |
           python3 -m venv .venv && .venv/bin/pip install -q "cryptography>=47" qrcodegen==1.8.0
           PATH="$PWD/.venv/bin:$PATH" bash packaging/ios_screenshots.sh dist/pictures

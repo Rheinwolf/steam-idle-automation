@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -129,8 +130,7 @@ class QtStopTests(unittest.TestCase):
         self.assertEqual(self.on_engine(lambda: (engine.stop_counts()["playtime"], engine._stop_left())), (1, 0))
         self.assertIsNone(games[0].poll())
         self.s.stop_all_parts = ["playtime"]
-        self.on_engine(engine.stop_all)
-        self.assertEqual(self.on_engine(engine._stop_left), 1)
+        self.assertEqual(self.on_engine(lambda: (engine.stop_all(), engine._stop_left())[1]), 1)       # at once, before the game has ended
         self.on_engine(lambda: engine.by_hand("playtime"))
         self.assertEqual(self.on_engine(engine._stop_left), 0)
         self.assertTrue(self.pump(25, lambda: "playtime" not in engine.runners))
@@ -195,6 +195,25 @@ class QtStopTests(unittest.TestCase):
         with mock.patch.object(free, "_breathe"):
             free._add_finds([item])
         free._watch_one.assert_called_once()
+
+    def test_the_lists_that_came_later_listen_too(self) -> None:
+        """v3.3.2: the 100 % list and the paid prices; and the card watch when nothing rests afterwards."""
+        engine = self.engine
+        for desk in (engine.perfect, engine.paid):
+            desk.stop = mock.Mock()
+            self.addCleanup(delattr, desk, "stop")
+        before = engine.stop_counts()["events"]
+        engine.paid._thread = threading.current_thread()
+        self.assertEqual(engine.stop_counts()["events"], before + 1)
+        engine.paid._thread = None
+        with mock.patch.object(engine, "stop_cards_by_hand") as by_hand:
+            self.on_engine(engine.stop_all)
+            by_hand.assert_not_called()                 # the automatic starts rest anyway
+            self.s.stop_all_hold = "none"
+            self.on_engine(engine.stop_all)
+            by_hand.assert_called_once()
+        for desk in (engine.perfect, engine.paid):
+            self.assertEqual(desk.stop.call_count, 2)
 
     def test_remote_action_and_rest_in_the_next_version(self) -> None:
         engine = self.engine

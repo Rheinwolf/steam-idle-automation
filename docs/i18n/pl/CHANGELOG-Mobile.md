@@ -4,6 +4,15 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.3.2] – 2026-12-29
+
+### Naprawiono – Koszyk brakujących kart zachowuje się jak trzeba
+- **Zaznaczenia:** gdy strona Steam się otworzy, jej zestawy tracą zaznaczenie, tak samo jak zestawy już kompletne. Wcześniej drugie dotknięcie mogło włożyć te same karty do koszyka jeszcze raz.
+- **Bez czekania w nieskończoność:** jeśli komputer jest nieosiągalny podczas pytania o ceny, aplikacja mówi o tym po kilku próbach.
+- **iPhone:** strona, która się nie otworzyła, nie liczy się już jako otwarta.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -60,7 +60,8 @@ class StopMixin:
             "free": int(bool(self.free.claiming)) + int(bool(self.free.status.watching)),
             "cards": max(1, len(cards.farmer.running_appids())) if cards is not None and cards.is_alive() else 0,
             "tools": sum(1 for _stop, busy in list(self.stop_tools.values()) if busy()),
-            "events": int(self.steam_events.running) + int(self.giveaways.running) + int(self.releases.running) + int(self.news.running),
+            "events": int(self.steam_events.running) + int(self.giveaways.running) + int(self.releases.running) + int(self.news.running)
+                      + int(self.perfect.running) + int(self.paid.running),
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self.free.scanning, self._cat_running, self._prof_running, self._prices_running,
                                     self._wish_busy, self.packages.running, self.market.running,
@@ -133,8 +134,8 @@ class StopMixin:
         if "free" in parts:
             self.free.stop_claiming()
             self.free.stop_watching()
-        if "cards" in parts:
-            self.stop_cards()
+        if "cards" in parts:            # with a rest for automatic starts the watch waits anyway; without one it would begin again at once
+            self.stop_cards() if self.hold.blocks("cards") else self.stop_cards_by_hand()
         if "tools" in parts:
             for stop, _busy in list(self.stop_tools.values()):
                 stop()
@@ -143,6 +144,8 @@ class StopMixin:
             self.giveaways.stop()
             self.releases.stop()
             self.news.stop()
+            self.perfect.stop()
+            self.paid.stop()
         if "pictures" in parts:
             self.store_pictures.held = True
             self.store_pictures.tick()
@@ -191,6 +194,8 @@ class StopMixin:
         self.giveaways.stop()
         self.releases.stop()
         self.news.stop()
+        self.perfect.stop()
+        self.paid.stop()
         self._stop_scans()
 
     def kill_left(self) -> int:

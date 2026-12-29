@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -297,6 +298,66 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(self.asked, 0)
         self.e._extras_tick(1000.0 + cw.FIRST_SECONDS)
         self.assertTrue(self.e.until(lambda: self.asked == 1))
+
+    # -- v3.3.2 --------------------------------------------------------------------------------------
+    def started(self) -> ee.CardRun:
+        self.tick()
+        self.tick()
+        self.assertTrue(self.e.until(lambda: self.e.card_status().running))
+        return self.e.runners[ee.CARDS]
+
+    def test_a_page_on_its_way_does_not_undo_the_stop(self) -> None:
+        run = self.started()
+        self.cards, hold = [*self.cards, game(30, 2)], threading.Event()
+        page = self.page
+
+        def slow(*a) -> list | None:
+            hold.wait(5)
+            return page(*a)
+
+        with mock.patch.object(cf, "fetch_card_games", slow):
+            run.farmer.new_round()
+            time.sleep(1.2)                                # the look has begun
+            self.e.stop_cards_by_hand()
+            hold.set()
+            self.end()
+        self.tick()
+        self.assertFalse(self.e.runners, "Game 30 came with a page asked for before the stop")
+
+    def test_switched_on_while_a_run_by_hand_is_going(self) -> None:
+        self.s.cw_on = False
+        self.e.start_cards()
+        self.runs({10, 20})
+        self.s.cw_on = True
+        self.e.stop_cards_by_hand()
+        self.end()
+        self.tick()
+        self.tick()
+        self.assertFalse(self.e.runners)
+
+    def test_all_done_is_only_said_when_it_is_true(self) -> None:
+        refund_guard.set_held({10: time.time() + 9999})
+        run = self.started()
+        self.cards = [game(10, 3), game(20, 0)]
+        run.farmer.new_round()
+        self.end()
+        said = "\n".join(self.e.lines)
+        self.assertNotIn(TEXTS["en"]["cards_all_done"], said)
+        self.assertIn("Card watch: Games: 1 · cards still to come: 3 · " + TEXTS["en"]["cw_why_refund"], said)
+        self.s.cw_refund = False
+        run = self.started()
+        self.cards = [game(10, 0)]
+        run.farmer.new_round()
+        self.end()
+        self.assertIn(TEXTS["en"]["cards_all_done"], "\n".join(self.e.lines))
+
+    def test_a_page_of_the_account_before_is_thrown_away(self) -> None:
+        self.e._watch_cards()                              # asks for the page of A
+        self.s.free_steam_login_secure = "76561198000000002%7C%7Ctoken"
+        self.assertTrue(self.e.until(lambda: not self.e._card_loading and not self.e.jobs))
+        self.assertEqual((self.e.card_watch.due(), self.e.card_status().games), ({}, ()))
+        self.e.card_watch.take(self.cards or [], A)
+        self.assertEqual(self.e.card_watch.due(), {})
 
     def test_everywhere(self) -> None:
         self.assertEqual(remote_settings.BUTTONS["card_watch"], ("gw_look",))

@@ -34,6 +34,10 @@ class BuyList(j: JSONObject) {
     val rows = j.optInt("rows"); val items = j.list("items").map(::BuySet)
     val set = j.optJSONObject("set")?.let(::BuySet); val cards = j.list("cards").map(::BuyCard)
     val busy get() = job.isNotEmpty()
+
+    /** The keys of every set there is, null while [seen] is only a part of them. A set that is complete leaves the list, and nobody could take its tick away any more. */
+    fun whole(words: String, seen: List<BuySet>): List<String>? = if (busy || error.isNotEmpty() || at == 0L || words.isNotBlank() || seen.size < rows) null else seen.map { it.key }
+
     private companion object { val errors = setOf("login", "limit", "offline", "refused", "unknown") }
 }
 
@@ -50,6 +54,9 @@ class BuyBasket(j: JSONObject) {
     val pieces get() = pages.sumOf { it.pieces }
     val cents get() = pages.sumOf { it.cents }
     val sets get() = pages.flatMap { it.keys }.distinct().size
+
+    /** The sets that are through once page [at] is open. One that goes on over the next page is not. */
+    fun through(at: Int): List<String> { val later = pages.drop(at + 1).flatMap { it.keys }; return pages.getOrNull(at)?.keys.orEmpty().filter { it !in later } }
 
     companion object { const val STEAM = "https://steamcommunity.com/market/multibuy?" }
 }

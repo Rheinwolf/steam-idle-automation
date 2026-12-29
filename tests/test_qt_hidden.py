@@ -75,8 +75,9 @@ class QtHiddenTest(unittest.TestCase):
     def test_hide_and_undo(self):
         self.spin(0.3)                                       # a small screen (Windows runner: 1024 px) shrinks the window first
         view = self.win.live.engine.snapshot("playtime").view
+        self.spin(0.5)                                       # Windows makes the window as narrow as a small screen only now
         bar = self.hd.hide_game(self.win, 10, "Alpha")
-        end = time.monotonic() + 10                          # it slides in, on a busy computer later
+        end = time.monotonic() + 5                           # it slides in, on a busy computer later; it goes by itself after 8 s
         while bar.x() + bar.width() > self.win.width() and time.monotonic() < end:
             self.spin()
         self.assertLessEqual(bar.x() + bar.width(), self.win.width())       # "Undo" is not cut off

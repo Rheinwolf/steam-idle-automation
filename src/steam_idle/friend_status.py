@@ -64,6 +64,7 @@ RETRY_SECONDS = 60.0
 LOOK_SECONDS = 5.0
 CHECKS = 3                          # how often Steam is asked whether it took the status
 TRIES = 3                           # how often it is asked to put the old one back
+LEAVE_SECONDS = 15.0                # so long another account waits for the old status to come back
 
 IDLE, HIDING, HIDDEN, BACK, SHOWING, FAILED = "", "hiding", "hidden", "back", "showing", "failed"
 WHY_UNKNOWN, WHY_REFUSED, WHY_OPEN, WHY_STUCK = "unknown", "refused", "open", "stuck"
@@ -172,6 +173,7 @@ class InvisibleDesk:
         self._nobody = False                # no connection to Steam, so nobody sees anything
         self._own = False                   # the person plays something of their own
         self._tries = 0
+        self._leaves_at = 0.0               # another account waits since then
         self._told: set[str] = set()        # one message per reason and stretch of work
         # Something is written down: the program ended without putting it back, or an update carries on right now.
         self.view = View(phase=HIDDEN) if book.any() else View()
@@ -213,6 +215,8 @@ class InvisibleDesk:
     # -- once a second -------------------------------------------------------------------------------------------
     def tick(self, now: float, leaving: bool = False) -> None:
         """``leaving``: another account is about to sign in; no waiting, the old status comes back while Steam still runs."""
+        if not leaving:
+            self._leaves_at = 0.0
         ready = self._ready()
         if not ready:
             self._seen_ready = False
@@ -243,6 +247,14 @@ class InvisibleDesk:
             self._hide(now, o)
         else:
             self._come_back(now, o, at_once=works or leaving or not o["inv_on"])
+
+    def returning(self) -> bool:
+        """Nothing runs any more and another account wants to sign in: is the old status still on its way back?"""
+        if self._closed or self.view.phase in (IDLE, FAILED) or not self._ready():
+            return False
+        now = self._clock()
+        self._leaves_at = self._leaves_at or now
+        return now - self._leaves_at < LEAVE_SECONDS
 
     def _hide(self, now: float, o: dict[str, Any]) -> None:
         self._tries = 0

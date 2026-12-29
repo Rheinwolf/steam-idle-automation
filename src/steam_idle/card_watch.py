@@ -170,9 +170,10 @@ class CardWatch:
             dlog_warn("cards", f"{FILE}: {exc.__class__.__name__}")
 
     # -- what Steam says -----------------------------------------------------------------------------
-    def take(self, games: Iterable[CardGame]) -> None:
-        """The whole badges page, from whoever has read it. Without the switch nothing is written down."""
-        if not self.options["cw_on"]:
+    def take(self, games: Iterable[CardGame], account: str = "") -> None:
+        """The whole badges page, from whoever has read it. Without the switch nothing is written down.
+        ``account``: whose page it is; somebody else may have signed in while it was read."""
+        if not self.options["cw_on"] or account and account != self._account():
             return
         games = list(games)
         with self._lock:
@@ -248,11 +249,14 @@ class CardWatch:
                 self._save()
         self._pause_until = 0.0
 
-    def rest(self) -> None:
-        """Somebody stopped the cards."""
+    def rest(self, page: Iterable[CardGame] = (), account: str = "") -> None:
+        """Somebody stopped the cards. ``page``: what the run has read, for a watch that was switched on after that."""
         if not self.options["cw_on"]:
             return
+        page = list(page)
         with self._lock:
+            if page and not self._book().good:
+                self.take(page, account)
             self._book().rest()
             self._save()
 

@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.2.9 | Invisible to friends | ✅ |
 | 3.3.0 | Paid prices | ✅ |
 | 3.3.1 | Card watch | ✅ |
+| 3.3.2 | Fixes for the card watch, stopping and changing accounts | ✅ |
 
 ## For developers
 

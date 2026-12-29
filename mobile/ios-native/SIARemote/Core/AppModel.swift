@@ -924,8 +924,13 @@ final class AppModel {
     /// How many of them are open already.
     private(set) var basketAt = 0
     private(set) var basketBusy = false
+    /// iOS is asked to open a page and has not answered yet.
+    private(set) var basketOpening = false
+    /// Sets whose page was opened: the list takes their ticks away, or a second tap would buy them twice.
+    var basketThrough: [String] = []
     @ObservationIgnored private var basketTask: Task<Void, Never>?
     @ObservationIgnored private var basketRound = 0
+    @ObservationIgnored private let patience = 10 // so many answers in a row may be missing
     var buyOn: Bool { ping?.canBuy == true }
     /// Everything but looking.
     var mayBuy: Bool { status?.me?.role != "read" }
@@ -970,23 +975,44 @@ final class AppModel {
                 return
             }
             guard round == 1, await buyDo("prices", got.missing) != nil else { return }
+            var missed = 0
             while true {
                 try? await Task.sleep(for: .milliseconds(reach == .cloudflare ? 6000 : 1500))
                 if Task.isCancelled { return }
-                guard let p = await buy(limit: 1), !p.busy else { continue }
+                guard let p = await buy(limit: 1) else {
+                    missed += 1
+                    if missed == patience { show(t("err_offline")); return } // the PC is gone: no waiting without an end
+                    continue
+                }
+                missed = 0
+                if p.busy { continue }
                 if !p.error.isEmpty { show(t("buy_err_\(p.error)")); return }
                 break
             }
         }
     }
 
-    func dropBasket() { basketTask?.cancel(); basketTask = nil; basketRound += 1; basket = nil; basketAt = 0; basketBusy = false }
+    func dropBasket() { basketTask?.cancel(); basketTask = nil; basketRound += 1; basket = nil; basketAt = 0; basketBusy = false; basketOpening = false }
 
     /// The next of Steam's pages, for `go` to open; the PC notes that it was opened, so its sets are not suggested again at once.
-    func openBasket(_ go: (URL) -> Void) {
-        guard let b = basket, b.pages.indices.contains(basketAt) else { return }
+    /// A page that did not open does not count.
+    func openBasket(_ go: (URL, @escaping (Bool) -> Void) -> Void) {
+        guard !basketOpening, let b = basket, b.pages.indices.contains(basketAt) else { return }
+        if current?.id == Demo.id { return basketOpened(b) } // the demo's sets do not exist at Steam
+        let mine = basketRound
+        basketOpening = true
+        go(b.pages[basketAt].url) { ok in
+            Task { @MainActor in
+                guard self.basketRound == mine else { return } // dropped meanwhile
+                self.basketOpening = false
+                if ok { self.show(t("buy_opened")); self.basketOpened(b) }
+            }
+        }
+    }
+
+    private func basketOpened(_ b: BuyBasket) {
         let page = b.pages[basketAt]
-        if current?.id != Demo.id { go(page.url); show(t("buy_opened")) } // the demo's sets do not exist at Steam
+        basketThrough += b.through(basketAt)
         basketAt += 1
         if basketAt == b.pages.count { basket = nil; basketAt = 0 }
         Task { _ = await buyDo("opened", page.keys) }

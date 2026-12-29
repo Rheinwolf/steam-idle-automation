@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.2] – 2026-12-29
+
+### Düzeltildi – Durdurulan durmuş kalır
+- **Kart nöbetçisi:** elle veya “Her şeyi durdur” ile durdurduğun oyunlar, yeni kart gelene kadar artık gerçekten dinlenir. Önceden nöbetçi onları hemen yeniden başlatabiliyordu.
+- **“Her şeyi durdur” ve çıkış** artık kaybedilen %100 denetimini ve ödenen fiyatların okunmasını da bitirir. Yarıda kalan tur, yapılmış sayılmak yerine sonra tamamlanır ve iade süresi bildirimi artık kaybolmaz.
+- **Steam hesabını değiştirme:** bir hesabın ödenen fiyatları ve kartları artık diğerinde görünmez, arkadaşlardaki durumun da Steam kapanmadan önce geri alınır.
+- **İade koruması:** nöbetçi hesap değişiminden sonra devam ederse, hâlâ iade edebileceğin oyunlara yine dokunmaz.
+- **Dürüst bir bildirim:** nöbetçi bazı oyunları atladıysa artık tüm kartların toplandığını söylemez.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

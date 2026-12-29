@@ -82,6 +82,7 @@ class PerfectDesk:
         self._next: Optional[float] = None
         self._last_try = 0.0
         self._error = ""
+        self._cut = False           # the last look by itself was stopped before its end
         self._known = False         # whose library it is was found out
         self.view = View()
 
@@ -119,7 +120,7 @@ class PerfectDesk:
         if not o["perfect_on"] or not self._games():
             self._show()
             return
-        rest = RETRY if self._error or book is not None and book.doubt else o["perfect_hours"] * 3600.0
+        rest = RETRY if self._error or self._cut or book is not None and book.doubt else o["perfect_hours"] * 3600.0
         last = max(self._last_try, book.good if book is not None else 0.0)
         if not 0 <= at - last < rest:       # also when the clock was set back
             self._begin(False)
@@ -150,7 +151,7 @@ class PerfectDesk:
     def stop(self) -> None:
         self._stop.set()
 
-    def _run(self, work: Callable[[], Callable[[], None]]) -> None:
+    def _run(self, work: Callable[[], Callable[[], None]], stopped: Callable[[], None] = lambda: None) -> None:
         stop = self._stop = threading.Event()
 
         def body() -> None:
@@ -158,8 +159,7 @@ class PerfectDesk:
 
             def finish() -> None:
                 self._thread = None
-                if not stop.is_set():
-                    done()
+                stopped() if stop.is_set() else done()
                 self._show()
 
             self.post(finish)
@@ -186,7 +186,8 @@ class PerfectDesk:
         s, o = dataclasses.replace(self._settings()), pg.options_from(self._settings())
         games = {g.appid: g for g in self._games() or [] if g.has_stats and (o["perfect_family"] or g.kind != "family")}
         path = cfg.DATA_DIR
-        self._last_try = self._clock()
+        at, before = self._clock(), (self._last_try, self._cut)
+        self._last_try, self._cut = at, False
 
         def work() -> Callable[[], None]:
             found: Found = {}
@@ -198,7 +199,11 @@ class PerfectDesk:
                 dlog_warn("perfect", f"{exc.__class__.__name__}: {exc}")
             return lambda: self._done(account, found, games, manual, path)
 
-        self._run(work)
+        def stopped() -> None:
+            if self._last_try == at:        # nothing was read, so it does not count as a look
+                self._last_try, self._cut = before if manual else (at, True)
+
+        self._run(work, stopped)
         self._show()
 
     def _done(self, account: str, found: Found, games: dict[int, Any], manual: bool, path: Any) -> None:

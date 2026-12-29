@@ -4,6 +4,15 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.3.2] – 2026-12-29
+
+### Fixed – The basket for missing cards behaves
+- **Ticks:** once Steam's page is open, its sets lose their tick, and so do sets that are complete by now. Before, a second tap could put the same cards into the basket again.
+- **No endless waiting:** if the PC cannot be reached while it asks for prices, the app says so after a few tries.
+- **iPhone:** a page that did not open no longer counts as opened.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -4,6 +4,17 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.2] – 2026-12-29
+
+### Corrigido – O que parou continua parado
+- **Vigia de cartas:** jogos que você parou à mão ou com “Parar tudo” agora descansam de verdade até chegarem mais cartas. Antes, ele podia iniciá-los de novo na hora.
+- **“Parar tudo” e sair** agora também encerram a verificação de 100 % perdidos e a leitura dos preços pagos. Uma passada interrompida é refeita mais tarde em vez de contar como concluída, e o aviso sobre um prazo de reembolso não se perde mais.
+- **Troca de conta Steam:** preços pagos e cartas de uma conta não aparecem mais na outra, e seu status para os amigos é restaurado antes de o Steam fechar.
+- **Proteção do reembolso:** se o vigia continuar depois de uma troca de conta, ele ainda deixa em paz os jogos que você pode devolver.
+- **Uma mensagem honesta:** se o vigia deixou jogos de fora, ele não diz mais que todas as cartas foram coletadas.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

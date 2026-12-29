@@ -4,6 +4,15 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.3.2] – 2026-12-29
+
+### Düzeltildi – Eksik kart sepeti uslu duruyor
+- **İşaretler:** Steam sayfası açılınca oradaki setlerin işareti kalkar, artık tamamlanmış setlerinki de. Önceden ikinci bir dokunuş aynı kartları sepete yeniden koyabiliyordu.
+- **Sonsuz bekleme yok:** bilgisayar fiyatları sorarken ona ulaşılamazsa uygulama bunu birkaç denemeden sonra söyler.
+- **iPhone:** açılmayan bir sayfa artık açılmış sayılmaz.
+
+- **Tests:** `mobile/android-native/…/BuyTest.kt`, `mobile/android-native/…/CoreTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.3.1] – 2026-12-29
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.2] – 2026-12-29
+
+### Fixed – Stopped stays stopped
+- **Card watch:** games you stopped by hand or with “Stop everything” now really rest until more cards come. Before, the watch could start them again right away.
+- **“Stop everything” and quitting** now also end the check for lost 100 % and the reading of paid prices. A look that was cut off is made up for later instead of counting as done, and the message about a refund deadline is no longer lost.
+- **Changing the Steam account:** paid prices and open cards of one account no longer show up in the other, and your status with friends is put back before Steam closes.
+- **Refund protection:** if the card watch goes on after an account change, it still leaves games alone that you can give back.
+- **An honest message:** if the card watch left games out, it no longer says that all cards are collected.
+
+- **Tests:** +12 (`tests/test_card_watch.py`, `tests/test_engine_accounts.py`, `tests/test_paid_prices.py`, `tests/test_perfect_games.py`, `tests/test_friend_status.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.3.1] – 2026-12-29
 
 No individual changes – see the [shared change log](CHANGELOG.md).
