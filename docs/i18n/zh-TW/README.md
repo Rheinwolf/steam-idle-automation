@@ -10,6 +10,8 @@
 > 為什麼會有它？許多類似的工具主要是文字、終端機和設定檔。我想要一個人人都能看懂的真正介面，還能用手機遠端控制，各種功能一應俱全。
 >
 > **非常歡迎你的協助！** 發現了錯誤、有好點子，或者知道更好的說法？翻譯也是 AI 寫的，所以用你的語言提出的更正特別有幫助。請在 [Discord 伺服器](https://discord.gg/tMVYPW7TgJ)上告訴我，或使用[協助與聯絡](SUPPORT.md)中的方式。任何支持我都很高興。
+>
+> **🐞 [回報錯誤](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [提出想法](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [改進翻譯](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [發起討論](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)

@@ -10,6 +10,8 @@
 > Waarom bestaat hij? Veel vergelijkbare tools bestaan vooral uit tekst, terminal en configuratiebestanden. Ik wilde een echte interface die iedereen begrijpt, met bediening op afstand via de telefoon en alles erop en eraan.
 >
 > **Hulp is van harte welkom!** Heb je een fout gevonden, een idee of een betere formulering? De AI schrijft ook de vertalingen, dus verbeteringen in jouw taal helpen enorm. Laat het me weten op de [Discord-server](https://discord.gg/tMVYPW7TgJ) of via een van de manieren onder [Hulp en contact](SUPPORT.md). Ik ben blij met alle steun.
+>
+> **🐞 [Fout melden](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Idee voorstellen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Vertaling verbeteren](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Discussie starten](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)

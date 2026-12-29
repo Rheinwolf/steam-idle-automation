@@ -4,26 +4,26 @@
 
 > ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
 
-Danke, dass du helfen willst! Jede Fehlermeldung, Idee, Übersetzung und jeder Pull Request ist willkommen.
+Danke, dass du helfen willst! Jede Fehlermeldung, Idee und Übersetzung ist willkommen.
 
 ## Fehler melden oder Funktion wünschen
-1. Schreib an [support@rheinwolf.net](mailto:support@rheinwolf.net), was passiert ist oder was du dir wünschst.
+1. Füll das Formular aus: [Fehler melden](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) oder [Idee vorschlagen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml). Kein GitHub-Konto? Schreib an [support@rheinwolf.net](mailto:support@rheinwolf.net).
 2. Nenne das Programm (Python oder Handy-App), die Version und dein System.
 3. Häng wenn möglich `steam_idle.log` aus `Dokumente/Steam Idle Automation` an – **entferne vorher API-Schlüssel, Cookies und Passwörter.**
 
-Sicherheitsprobleme gehören nie in eine normale Nachricht oder einen öffentlichen Pull Request: siehe [SECURITY.md](SECURITY.md).
+Sicherheitsprobleme gehören nie in eine normale Nachricht oder einen öffentlichen Beitrag: siehe [SECURITY.md](SECURITY.md).
 
 ## Eine Änderung beitragen
+Pull Requests kann in diesem Repository nur der Maintainer öffnen, weil jede Pull-Request-Nummer eine Versionsnummer ist. Du kannst den Code trotzdem in deiner eigenen Kopie ändern und ihn zeigen:
 1. Forke das Repository und erstelle einen Branch von `main`.
 2. Lass die Tests laufen:
    - Python: `python -m unittest discover -s tests` (neue Tests als `unittest.TestCase`).
    - Handy-App: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
-3. Trag die Änderung in `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` ein.
-4. Öffne einen Pull Request und füll die Vorlage aus.
+3. Poste den Link zu deinem Branch: [Diskussion starten](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Regeln des Projekts
-- **Sprache:** Code, Kommentare und Doku auf Englisch. Texte und Doku gibt es zusätzlich in 16 Übersetzungen (`docs/i18n/<sprache>/`); bitte aktualisiere sie oder schreib im Pull Request, dass sie noch fehlen.
-- **Versionsnummern:** Jede Änderung auf `main` ist eine Version, und ihre Nummer ist die Anzahl: Die 306. ist 3.0.6, die 1648. ist 16.4.8. Der Pull Request hat dieselbe Nummer, also öffne ihn erst, wenn er als Nächster dran ist.
+- **Sprache:** Code, Kommentare und Doku auf Englisch. Texte und Doku gibt es zusätzlich in 16 Übersetzungen (`docs/i18n/<sprache>/`); bitte aktualisiere sie oder schreib in deinem Beitrag, dass sie noch fehlen.
+- **Versionsnummern:** Jede Änderung auf `main` ist eine Version, und ihre Nummer ist die Anzahl: Die 306. ist 3.0.6, die 1648. ist 16.4.8. Der Pull Request hat dieselbe Nummer, also öffnet ihn der Maintainer erst, wenn er als Nächster dran ist.
 - **Nur das eigene Konto:** keine Funktionen für fremde Konten, Mehrspieler-Betrug oder Anti-Cheat-Umgehung.
 - **Achievements bleiben standardmäßig aus.**
 - **Keine Geheimnisse im Repository:** nie Schlüssel, Cookies, Passwörter oder Signierdateien committen.

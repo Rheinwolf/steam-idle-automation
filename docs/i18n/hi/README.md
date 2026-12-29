@@ -10,6 +10,8 @@
 > यह क्यों है? ऐसे कई टूल ज़्यादातर टेक्स्ट, टर्मिनल और कॉन्फ़िग फ़ाइलों से बने होते हैं। मुझे एक असली इंटरफ़ेस चाहिए था जिसे हर कोई समझ सके, फ़ोन से रिमोट कंट्रोल और बाक़ी सब कुछ के साथ।
 >
 > **आपकी मदद का दिल से स्वागत है!** कोई गड़बड़ी मिली, कोई सुझाव है या बेहतर शब्द पता हैं? अनुवाद भी AI लिखता है, इसलिए आपकी भाषा में सुधार बहुत काम आते हैं। मुझे [Discord सर्वर](https://discord.gg/tMVYPW7TgJ) पर या [सहायता और संपर्क](SUPPORT.md) में दिए किसी तरीक़े से बताएँ। हर तरह के सहयोग से मुझे ख़ुशी होती है।
+>
+> **🐞 [गड़बड़ी बताएँ](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [सुझाव दें](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [अनुवाद सुधारें](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [चर्चा शुरू करें](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)

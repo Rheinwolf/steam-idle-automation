@@ -4,26 +4,26 @@
 
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
-Merci de vouloir aider ! Chaque rapport de bug, idée, traduction et pull request est bienvenu.
+Merci de vouloir aider ! Chaque rapport de bug, idée et traduction est bienvenu.
 
 ## Signaler un bug ou demander une fonction
-1. Écris à [support@rheinwolf.net](mailto:support@rheinwolf.net) ce qui s'est passé ou ce que tu souhaites.
+1. Remplis le formulaire : [Signaler un bug](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) ou [Proposer une idée](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml). Pas de compte GitHub ? Écris à [support@rheinwolf.net](mailto:support@rheinwolf.net).
 2. Indique le programme (Python ou application mobile), la version et ton système.
 3. Joins si possible `steam_idle.log` depuis `Documents/Steam Idle Automation` – **retire d'abord les clés API, cookies et mots de passe.**
 
-Les problèmes de sécurité ne vont jamais dans un message ordinaire ni dans une pull request publique : voir [SECURITY.md](SECURITY.md).
+Les problèmes de sécurité ne vont jamais dans un message ordinaire ni dans un message public : voir [SECURITY.md](SECURITY.md).
 
 ## Proposer une modification
+Dans ce dépôt, seul le mainteneur peut ouvrir des pull requests, car chaque numéro de pull request est un numéro de version. Tu peux quand même modifier le code dans ta propre copie et le montrer :
 1. Fais un fork du dépôt et crée une branche depuis `main`.
 2. Lance les tests :
    - Python : `python -m unittest discover -s tests` (nouveaux tests en `unittest.TestCase`).
    - Application mobile : `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
-3. Ajoute une entrée dans `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
-4. Ouvre une pull request et remplis le modèle.
+3. Publie le lien vers ta branche : [Lancer une discussion](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Règles du projet
-- **Langue :** code, commentaires et docs en anglais. Les textes et docs existent aussi en 16 traductions (`docs/i18n/<langue>/`) ; mets-les à jour ou indique dans la pull request qu'elles restent à faire.
-- **Numéros de version :** chaque changement sur `main` est une version et son numéro est son rang : la 306e est 3.0.6, la 1648e est 16.4.8. La pull request porte le même numéro, ouvre-la donc seulement quand c'est son tour.
+- **Langue :** code, commentaires et docs en anglais. Les textes et docs existent aussi en 16 traductions (`docs/i18n/<langue>/`) ; mets-les à jour ou indique dans ton message qu'elles restent à faire.
+- **Numéros de version :** chaque changement sur `main` est une version et son numéro est son rang : la 306e est 3.0.6, la 1648e est 16.4.8. La pull request porte le même numéro, le mainteneur ne l'ouvre donc que quand c'est son tour.
 - **Ton propre compte uniquement :** pas de fonctions pour les comptes d'autrui, la triche en multijoueur ou le contournement d'anti-triche.
 - **Les succès restent désactivés par défaut.**
 - **Aucun secret dans le dépôt :** ne commite jamais de clés, cookies, mots de passe ou fichiers de signature.

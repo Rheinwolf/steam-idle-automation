@@ -6,6 +6,7 @@
 
 ## 도움 받는 곳
 - **안내서:** [README](README.md)부터 보세요 – 설치, 첫 실행, 모든 기능을 설명합니다.
+- **GitHub에서 바로:** 🐞 [오류 신고](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [아이디어 제안](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [번역 고치기](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [토론 시작](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general). 무료 GitHub 계정이 필요합니다.
 - **질문, 문제, 아이디어:** [support@rheinwolf.net](mailto:support@rheinwolf.net) 로 보내 주세요.
 - **채팅:** [Discord 서버](https://discord.gg/tMVYPW7TgJ)에 질문, 오류, 요청 포럼이 있습니다.
 - **보안 문제:** 비공개로 신고하세요. [SECURITY.md](SECURITY.md) 참고.

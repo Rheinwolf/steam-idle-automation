@@ -10,6 +10,8 @@
 > ¿Por qué existe? Muchas herramientas parecidas son sobre todo texto, terminal y archivos de configuración. Yo quería una interfaz de verdad que cualquiera entienda, con control remoto desde el móvil y todos los extras.
 >
 > **¡Tu ayuda es muy bienvenida!** ¿Has encontrado un error, tienes una idea o conoces una expresión mejor? La IA también escribe las traducciones, así que las correcciones en tu idioma ayudan mucho. Cuéntamelo en el [servidor de Discord](https://discord.gg/tMVYPW7TgJ) o por una de las vías de [Ayuda y contacto](SUPPORT.md). Me alegra cualquier apoyo.
+>
+> **🐞 [Informar de un error](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Proponer una idea](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Corregir una traducción](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Iniciar un debate](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)

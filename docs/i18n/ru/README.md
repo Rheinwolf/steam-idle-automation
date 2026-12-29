@@ -10,6 +10,8 @@
 > Зачем оно нужно? Многие похожие инструменты состоят в основном из текста, терминала и файлов настроек. Я хотел настоящий интерфейс, понятный каждому, с управлением с телефона и всем, что к этому прилагается.
 >
 > **Помощь очень приветствуется!** Нашли ошибку, есть идея или более удачная формулировка? Переводы тоже пишет ИИ, поэтому исправления на вашем языке очень помогают. Напишите мне на [сервере Discord](https://discord.gg/tMVYPW7TgJ) или одним из способов со страницы [Помощь и контакты](SUPPORT.md). Я рад любой поддержке.
+>
+> **🐞 [Сообщить об ошибке](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Предложить идею](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Исправить перевод](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Начать обсуждение](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
