@@ -4,6 +4,15 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.2.8] – 2026-12-29
+
+### Naprawiono – Długie listy już nie przeskakują
+- **Wiadomości na Androidzie i iPhonie:** po przewinięciu daleko w dół, gdy komputer pytał Steam, lista wracała albo przestawała się wczytywać. Teraz zostaje tam, gdzie jesteś.
+- **Ukrywanie gry z telefonu:** jeśli ukryte gry mają być zostawione w spokoju, od razu zatrzymują się też ich karty.
+- **Przerwy dłuższe niż godzina** podczas sprzedaży są pokazywane jako 2:00:00 zamiast 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

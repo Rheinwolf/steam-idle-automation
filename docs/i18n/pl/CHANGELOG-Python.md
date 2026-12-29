@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.8] – 2026-12-29
+
+### Naprawiono – Sprzedaż nie jest już przerywana
+- **Sprzedaż ekwipunku:** dopóki przedmioty są wystawiane, komputer pozostaje włączony, aktualizacje czekają, a przed zamknięciem pojawia się pytanie. Przed zmianą konta Steam sprzedaż jest poprawnie kończona.
+- **Pozostały czas sprzedaży:** stoi w miejscu, gdy wstrzymasz sprzedaż lub musisz najpierw potwierdzić oferty. Wcześniej dalej malał.
+- **Ukryte gry nie trafiają do powiadomień:** wiadomości i utracone 100 % już ich nie wymieniają, a liczby na przyciskach zgadzają się z listami.
+- **Osiągnięcia znajomych:** znajomi, którzy ukrywają godziny, są znów odczytywani w całości, więc nowe osiągnięcia się pojawiają. Pusta odpowiedź Steam nie oznacza już „brak osiągnięć”.
+- **Wiadomości:** stary wpis można znów oznaczyć jako nieprzeczytany, także przy tysiącach wpisów.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Naprawiono – Lista zmian znów pokazuje właściwe teksty

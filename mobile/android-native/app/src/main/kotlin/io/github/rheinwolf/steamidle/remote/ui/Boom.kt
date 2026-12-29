@@ -53,7 +53,8 @@ private val Meadow = Color(0xFF1B7A35) // v3.0.2: nothing can happen
 private val Forest = Color(0xFF0B4A1D)
 
 fun gb(mb: Long): String = if (mb < 0) "–" else String.format(Texts.locale, "%.1f", mb / 1024.0)
-fun timer(seconds: Long): String = "%d:%02d".format(seconds / 60, seconds % 60)
+fun timer(seconds: Long): String =
+    if (seconds >= 3600) "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60) else "%d:%02d".format(seconds / 60, seconds % 60)
 
 fun boomLine(b: Boom): String = when (b.phase) {
     "clearing" -> t("boom_clearing")

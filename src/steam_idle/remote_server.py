@@ -1032,7 +1032,11 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
                 if action.startswith("boom_"):
                     body = {**body, "phone": who.name}                  # the window says who wants to press the button
-                res = bridge.remote_action(action, body)
+                try:
+                    res = bridge.remote_action(action, body)
+                except remote_settings.Refused as exc:      # an action that changes a setting, while the account changes
+                    self._json(exc.status, {"ok": False, "error": str(exc), "code": exc.code})
+                    return
                 self._json(400 if res.get("ok") is False else 200, res)
             else:
                 self._json(404, {"error": "not found"})

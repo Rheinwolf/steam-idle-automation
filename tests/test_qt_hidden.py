@@ -76,8 +76,10 @@ class QtHiddenTest(unittest.TestCase):
         self.spin(0.3)                                       # a small screen (Windows runner: 1024 px) shrinks the window first
         view = self.win.live.engine.snapshot("playtime").view
         bar = self.hd.hide_game(self.win, 10, "Alpha")
-        self.spin(0.6)                                       # it slides in, and "Undo" is not cut off
-        self.assertLessEqual(bar.x() + bar.width(), self.win.width())
+        end = time.monotonic() + 10                          # it slides in, on a busy computer later
+        while bar.x() + bar.width() > self.win.width() and time.monotonic() < end:
+            self.spin()
+        self.assertLessEqual(bar.x() + bar.width(), self.win.width())       # "Undo" is not cut off
         snap = self.win.live.engine.snapshot("playtime")
         self.assertEqual((self.listed(), self.s.hidden_games, snap.hidden, snap.hidden_open), ([20, 30], [10], 1, 1))
         self.assertEqual((snap.view.counted, snap.view.fraction), (view.counted, view.fraction))      # it still counts

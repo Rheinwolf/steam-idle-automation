@@ -31,6 +31,12 @@ data class NewsPage(
     /** This is the next piece of [first]. A new post on the PC moves the pieces, so nothing may come twice. */
     fun after(first: NewsPage?) = copy(items = (first?.items.orEmpty() + items).distinctBy { it.id })
 
+    /** The same list once more, [first] is what the phone had: what was loaded behind this piece stays, else reading further down would jump back. */
+    fun again(first: NewsPage?, ask: NewsAsk): NewsPage {
+        val old = first?.items.orEmpty(); val end = old.indexOfLast { it.id == items.lastOrNull()?.id }
+        return copy(items = (items + old.drop(if (end < 0) items.size else end + 1).filter { !ask.unread || !it.read }).distinctBy { it.id }.take(total))
+    }
+
     fun marked(id: String, on: Boolean): NewsPage {
         val p = items.firstOrNull { it.id == id } ?: return this
         if (p.read == on) return this

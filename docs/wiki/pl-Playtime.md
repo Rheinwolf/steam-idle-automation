@@ -183,6 +183,7 @@ Kostka wybiera coś z twojej biblioteki, żebyś dla odmiany zagrał, zamiast ty
 Komputer nie zaśnie sam, dopóki coś działa. Gdy wszystko się skończy, może na życzenie pójść spać.
 
 - **Koniec z przysypianiem:** dopóki działają czas gry, osiągnięcia, darmowe pakiety lub karty, komputer nie zaśnie sam. Ekran może zgasnąć, a gdy praca się skończy, komputer może spać jak zwykle. Na baterii to jest wyłączone.
+- **Sprzedaż też się liczy (3.2.8):** dopóki twój ekwipunek jest wystawiany na rynku, komputer również nie zasypia ani się nie wyłącza.
 - **A potem na życzenie gasimy światło:** gdy wszystko się skończy, komputer może się uśpić, zahibernować lub wyłączyć. Domyślnie wyłączone (*Ustawienia → Uśpienie komputera*); po jednym razie opcja sama się wyłącza, chyba że chcesz tego za każdym razem.
 - **Nic nie przepada:** najpierw przez 10 minut nikt nie może dotykać myszy i klawiatury, potem okno przed wszystkim odlicza 2 minuty: anuluj, później lub teraz. Żaden program nie jest zamykany na siłę; przy niezapisanej pracy Windows pyta, a komputer zostaje włączony.
 - **Z wyczuciem:** czeka, gdy grasz, gdy inny program nie pozwala zasnąć (film, pobieranie) i, jeśli chcesz, na określone godziny. To, co zatrzymasz samodzielnie, nie liczy się jako skończone. „Zatrzymaj wszystko” w telefonie też to anuluje.

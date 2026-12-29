@@ -527,6 +527,7 @@ steam-idle serve playtime
 | 3.2.5 | Das ganze Inventar im eigenen Tempo verkaufen | ✅ |
 | 3.2.6 | Deine Achievements mit denen deiner Steam-Freunde vergleichen | ✅ |
 | 3.2.7 | Fehlende Sammelkarten als Paket kaufen | ✅ |
+| 3.2.8 | Korrekturen für Verkaufen, Freunde, Neuigkeiten und ausgeblendete Spiele | ✅ |
 
 ## Community
 

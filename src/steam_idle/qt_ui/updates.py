@@ -372,7 +372,7 @@ class Updates(VersionBack, QObject):
             self._run_setup(self.ready)
 
     def _run_setup(self, path: Path) -> None:
-        if self.win.live.busy() and not ask(self.win, self.t("confirm_quit")):
+        if self.win.live.busy() and not ask(self.win, self.win.live.quit_question()):
             return
         self.after_exit = lambda: tools.start_setup(path)
         self.win.leave(ask_first=False)

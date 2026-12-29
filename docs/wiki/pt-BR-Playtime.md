@@ -183,6 +183,7 @@ O dado escolhe algo da sua própria biblioteca, para você jogar de vez em quand
 O PC não dorme sozinho enquanto algo estiver rodando. Quando tudo terminar, ele pode ir dormir, se você quiser.
 
 - **Chega de cochilos:** enquanto tempo de jogo, conquistas, pacotes gratuitos ou cartas estiverem rodando, o PC não dorme sozinho. A tela ainda pode apagar e, assim que o trabalho acaba, o PC pode dormir como sempre. Na bateria isso fica desligado.
+- **Uma venda também conta (3.2.8):** enquanto seu inventário é colocado à venda no mercado, o PC também não dorme nem desliga.
 - **E depois, se quiser, luzes apagadas:** quando tudo terminar, o PC pode suspender, hibernar ou desligar. Desligado por padrão (*Configurações → Suspensão do PC*); depois de uma vez a opção se desliga sozinha, a menos que você queira sempre.
 - **Nada se perde:** primeiro ninguém pode tocar no mouse e no teclado por 10 minutos, depois uma janela na frente de tudo conta 2 minutos: cancelar, mais tarde ou agora. Nenhum programa é fechado à força; se algo não foi salvo, o Windows pergunta e o PC continua ligado.
 - **Atencioso:** ele espera enquanto você joga, enquanto outro programa mantém o PC acordado (filme, download) e, se quiser, por certos horários. O que você mesmo parou não conta como terminado. “Parar tudo” no celular também cancela.

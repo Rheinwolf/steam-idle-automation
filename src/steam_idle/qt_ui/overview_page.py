@@ -436,7 +436,7 @@ class OverviewPage(QWidget):
 
     def _show_perfect(self) -> None:
         """The button is only there when a game has lost its 100 %."""
-        lost = self.win.live.engine.perfect.view.open if self.mode == ACHIEVEMENTS else 0
+        lost = self.win.live.engine.perfect.open_for(hidden_games.TOOLS) if self.mode == ACHIEVEMENTS else 0
         self.perfect_btn.setText(self.win.t("perfect_btn", n=f"{lost:,}"))
         self.perfect_btn.setVisible(lost > 0)
 

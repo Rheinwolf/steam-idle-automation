@@ -4,6 +4,15 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.2.8] – 2026-12-29
+
+### Behoben – Lange Listen springen nicht mehr zurück
+- **Neuigkeiten auf Android und iPhone:** Wer weit nach unten gescrollt hatte, während der PC bei Steam nachfragte, dem sprang die Liste zurück oder sie lud nicht weiter. Jetzt bleibt sie, wo du bist.
+- **Spiel am Handy ausblenden:** Sollen ausgeblendete Spiele in Ruhe gelassen werden, hören jetzt auch ihre Sammelkarten sofort auf.
+- **Pausen von mehr als einer Stunde** beim Verkaufen stehen als 2:00:00 da statt als 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

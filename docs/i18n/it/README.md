@@ -523,6 +523,7 @@ steam-idle serve playtime
 | 3.2.5 | Vendere tutto l'inventario al proprio ritmo | ✅ |
 | 3.2.6 | Confronta i tuoi obiettivi con quelli dei tuoi amici di Steam | ✅ |
 | 3.2.7 | Comprare le carte mancanti in un unico pacchetto | ✅ |
+| 3.2.8 | Correzioni per vendite, amici, notizie e giochi nascosti | ✅ |
 
 ## Comunità
 

@@ -4,6 +4,15 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.2.8] – 2026-12-29
+
+### Düzeltildi – Uzun listeler artık geri sıçramıyor
+- **Android ve iPhone'da haberler:** bilgisayar Steam'e sorarken çok aşağı indiysen liste geri sıçrıyor veya yüklemeyi bırakıyordu. Artık olduğun yerde kalıyor.
+- **Telefondan oyun gizleme:** gizli oyunlara dokunulmayacaksa artık kartları da hemen durur.
+- **Bir saatten uzun molalar** satışta 120:00 yerine 2:00:00 olarak gösterilir.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

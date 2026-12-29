@@ -37,6 +37,15 @@ struct NewsPage: Equatable {
         return out
     }
 
+    /// The same list once more, `first` is what the phone had: what was loaded behind this piece stays, else reading further down would jump back.
+    func again(_ first: NewsPage?, _ ask: NewsAsk) -> NewsPage {
+        var out = self, seen = Set<String>()
+        let old = first?.items ?? [], end = old.lastIndex { $0.id == items.last?.id }
+        let behind = old.dropFirst(end.map { $0 + 1 } ?? items.count).filter { !ask.unread || !$0.read }
+        out.items = Array((items + behind).filter { seen.insert($0.id).inserted }.prefix(max(0, total)))
+        return out
+    }
+
     mutating func mark(_ id: String, _ on: Bool) {
         guard let i = items.firstIndex(where: { $0.id == id }), items[i].read != on else { return }
         items[i].read = on

@@ -183,6 +183,7 @@ Zar kendi kütüphanenizden bir oyun seçer; böylece yalnızca saat biriktirmek
 Bir şey çalıştığı sürece bilgisayar kendiliğinden uyumaz. Her şey bitince isterseniz uykuya geçer.
 
 - **Artık uyuklamak yok:** oyun süresi, başarımlar, ücretsiz paketler veya kartlar çalıştığı sürece bilgisayar kendiliğinden uyumaz. Ekran yine kapanabilir; iş biter bitmez bilgisayar her zamanki gibi uyuyabilir. Pilde bu kapalıdır.
+- **Satış da sayılır (3.2.8):** envanterin pazarda satışa çıkarılırken bilgisayar yine uyumaz ve kapanmaz.
 - **Sonra isterseniz ışıklar sönsün:** her şey bitince bilgisayar uyuyabilir, hazırda bekleyebilir veya kapanabilir. Varsayılan olarak kapalı (*Ayarlar → Bilgisayar uykusu*); her seferinde istemediğiniz sürece bir kez çalıştıktan sonra kendini kapatır.
 - **Hiçbir şey kaybolmaz:** önce 10 dakika kimse fareye ve klavyeye dokunmamalı, sonra her şeyin önündeki bir pencere 2 dakika geri sayar: iptal, sonra veya şimdi. Hiçbir program zorla kapatılmaz; kaydedilmemiş iş varsa Windows sorar ve bilgisayar açık kalır.
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.

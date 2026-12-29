@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.8] – 2026-12-29
+
+### Behoben – Ein Verkauf wird nicht mehr abgewürgt
+- **Inventar verkaufen:** Solange deine Sachen eingestellt werden, bleibt der PC an, Updates warten, und beim Beenden kommt eine Rückfrage. Vor einem Wechsel des Steam-Kontos wird der Verkauf sauber beendet.
+- **Restzeit beim Verkaufen:** Sie bleibt stehen, solange du den Verkauf anhältst oder erst Angebote bestätigen musst. Vorher lief sie einfach weiter ab.
+- **Ausgeblendete Spiele bleiben aus den Meldungen heraus:** Neuigkeiten und verlorene 100 % nennen sie nicht mehr, und die Zahlen auf den Knöpfen passen zu den Listen.
+- **Achievements von Freunden:** Freunde, die ihre Stunden verbergen, werden wieder vollständig gelesen, so tauchen neue Achievements auf. Eine leere Antwort von Steam zählt nicht mehr als „keine Achievements“.
+- **Neuigkeiten:** Ein alter Beitrag lässt sich wieder auf ungelesen setzen, auch bei Tausenden von Beiträgen.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Behoben – Das Änderungsprotokoll zeigt wieder die richtigen Texte

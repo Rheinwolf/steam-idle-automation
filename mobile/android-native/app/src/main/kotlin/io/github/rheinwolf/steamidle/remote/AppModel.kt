@@ -89,6 +89,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -221,7 +222,7 @@ class AppModel(
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
-        newsJob?.cancel(); news = null; newsAsk = NewsAsk()
+        newsJob?.cancel(); news = null; newsAsk = NewsAsk(); newsShown = null; newsBusy = false
         viewModelScope.launch { refresh(); loadDetails() }
     }
 
@@ -566,18 +567,24 @@ class AppModel(
     var news by mutableStateOf<NewsPage?>(null); private set
     var newsBusy by mutableStateOf(false); private set
     private var newsJob: Job? = null
+    /** What [news] answers; null = another filter, its answer is on the way. */
+    private var newsShown: NewsAsk? = null
+
+    /** While the PC asks Steam: the numbers again, but never in the way of the next piece. */
+    fun followNews() { if (newsJob?.isActive != true) showNews() }
 
     /** The page comes up: another game or another filter starts anew, otherwise what is there stays until the answer comes. */
     fun showNews(ask: NewsAsk = newsAsk) {
         if (ask != newsAsk || news == null) {
             val typed = ask.copy(words = newsAsk.words) == newsAsk && ask.words != newsAsk.words
             if (ask.appid != newsAsk.appid) news = null
+            newsShown = null
             newsAsk = ask
             loadNews(0, NEWS_PAGE, if (typed) 350 else 0)
         } else loadNews(0, (news?.items?.size ?: 0).coerceIn(NEWS_PAGE, 100))
     }
 
-    fun moreNews() { news?.let { if (it.items.size < it.total && newsJob?.isActive != true) loadNews(it.items.size) } }
+    fun moreNews() { news?.let { if (newsShown == newsAsk && it.items.size < it.total && newsJob?.isActive != true) loadNews(it.items.size) } }
 
     private fun loadNews(offset: Int, limit: Int = NEWS_PAGE, wait: Long = 0) {
         val wanted = newsAsk
@@ -587,8 +594,10 @@ class AppModel(
             newsBusy = true
             try {
                 val got = ask { it.news(wanted, offset, limit) } ?: return@launch
-                if (wanted == newsAsk) news = if (offset == 0) got else got.after(news)
-            } finally { newsBusy = false }
+                if (wanted != newsAsk) return@launch
+                news = if (offset > 0) got.after(news) else if (newsShown == wanted) got.again(news, wanted) else got
+                newsShown = wanted
+            } finally { if (isActive) newsBusy = false } // else the next one is at work already
         }
     }
 

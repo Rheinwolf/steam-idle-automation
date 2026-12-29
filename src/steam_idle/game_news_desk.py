@@ -100,12 +100,10 @@ class NewsDesk:
 
     def rows(self, place: str = "", **what: Any) -> list[gn.Row]:
         """``place``: leaves out what is hidden there (hidden_games), unless one game is asked for by its number."""
-        games = self.games()
-        if place and not what.get("appid"):
-            games = hidden_games.shown(games, self._settings(), place)
+        games, skip = self.games(), hidden_games.gone(self._settings(), place) if place else hidden_games.NONE
         with self._lock:
             book, marks = self._here()
-            return gn.rows(games, book.shelves, marks, self.options, self._clock(), **what)
+            return gn.rows(games, book.shelves, marks, self.options, self._clock(), skip=skip, **what)
 
     def unread(self, place: str = "") -> int:
         return len(self.rows(place, unread=True))
@@ -153,21 +151,18 @@ class NewsDesk:
             for p in posts:
                 if on:
                     m.read[p.gid] = p.date
+                    m.unread.pop(p.gid, None)
                 else:
                     m.read.pop(p.gid, None)
-            if not on and posts and min(p.date for p in posts) <= m.all_until:
-                # everything up to a day counts as read: the others of that time are named one by one from now on
-                back = {p.gid for p in posts}
-                old = m.all_until
-                m.all_until = 0
-                m.read.update({p.gid: p.date for s in self._here()[0].shelves.values() for p in s.posts
-                               if p.date <= old and p.gid not in back})
+                    if p.date <= m.all_until:       # everything up to that day counts as read, but not this one
+                        m.unread[p.gid] = p.date
         self._mark(change)
 
     def read_all(self) -> None:
         """Everything that is in the list now. A fresh post of a game that is asked only later still counts as new."""
         def change(m: gn.Marks) -> None:
             m.all_until = max(m.all_until, int(self._clock() - SETTLED))
+            m.unread.clear()
             m.read.update({p.gid: p.date for s in self._here()[0].shelves.values() for p in s.posts if p.date > m.all_until})
         self._mark(change)
 
@@ -305,16 +300,18 @@ class NewsDesk:
         if not posts:
             return
         self._told_at = self._clock()
-        names = {g.appid: g.name for g in games}
+        names, s = {g.appid: g.name for g in games}, self._settings()
         t = self._tr()
-        title, text = t("gn_title"), message(t, posts, names, LINES_PC, False)
-        full, plain = message(t, posts, names, LINES, True), t("gn_plain", n=len(posts))     # plain: no names may travel
-        self.log(f"📰 {title}: " + " ".join(text.splitlines()))
-        if opts["gn_desktop"]:
-            self.desktop(title, text)
-        if opts["gn_phone"]:
-            self.phone(title, full, plain)
-        self.out(title, full, plain)
+        title = t("gn_title")
+        self.log(f"📰 {title}: " + " ".join(message(t, posts, names, LINES_PC, False).splitlines()))
+        here, away = (hidden_games.shown(posts, s, place) for place in (hidden_games.TOOLS, hidden_games.PHONE))   # no message names a hidden game
+        if here and opts["gn_desktop"]:
+            self.desktop(title, message(t, here, names, LINES_PC, False))
+        if away:
+            full, plain = message(t, away, names, LINES, True), t("gn_plain", n=len(away))     # plain: no names may travel
+            if opts["gn_phone"]:
+                self.phone(title, full, plain)
+            self.out(title, full, plain)
 
     # -- one game, one article (a thread that may wait) --------------------------------------------------
     def read_one(self, appid: int, name: str = "") -> str:

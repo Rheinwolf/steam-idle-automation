@@ -42,7 +42,7 @@ struct NewsView: View {
         .task(id: news?.running == true) {
             while !Task.isCancelled, model.news?.running == true {
                 try? await Task.sleep(for: .seconds(3))
-                if !Task.isCancelled { await model.loadNews() }
+                if !Task.isCancelled, !model.newsBusy { await model.loadNews() } // never in the way of the next piece
             }
         }
     }

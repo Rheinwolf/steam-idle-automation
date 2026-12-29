@@ -280,7 +280,7 @@ class StatsPage(ScrollArea):
         self.render_soon()
 
     def _show_perfect(self) -> None:
-        lost = self.win.live.engine.perfect.view.open
+        lost = self.win.live.engine.perfect.open_for(hidden_games.TOOLS)
         self.perfect_line.setText(self.win.t("perfect_btn", n=f"{lost:,}"))
         self.perfect_line.setVisible(lost > 0)
 

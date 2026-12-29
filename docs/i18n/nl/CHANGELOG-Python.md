@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.8] – 2026-12-29
+
+### Opgelost – Een verkoop wordt niet meer afgebroken
+- **Inventaris verkopen:** zolang je spullen te koop worden gezet, blijft de pc aan, wachten updates en komt er bij het afsluiten een vraag. Voor een wissel van Steam-account wordt de verkoop netjes beëindigd.
+- **Resterende tijd van een verkoop:** die staat stil zolang je de verkoop pauzeert of eerst aanbiedingen moet bevestigen. Eerder liep hij gewoon door.
+- **Verborgen games blijven uit de meldingen:** nieuws en verloren 100 % noemen ze niet meer, en de getallen op de knoppen kloppen met de lijsten.
+- **Prestaties van vrienden:** vrienden die hun uren verbergen, worden weer volledig gelezen, zodat nieuwe prestaties verschijnen. Een leeg antwoord van Steam telt niet meer als ‘geen prestaties’.
+- **Nieuws:** een oud bericht kan weer op ongelezen, ook bij duizenden berichten.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Opgelost – De wijzigingen tonen weer de juiste teksten

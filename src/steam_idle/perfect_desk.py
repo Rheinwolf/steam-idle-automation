@@ -136,6 +136,7 @@ class PerfectDesk:
 
     def other_account(self) -> None:
         """Another person is signed in to Steam now."""
+        self._stop.set()                    # an answer on its way belongs to the other one
         self._account, self._last_try, self._error = "", 0.0, ""
         self.options_changed()
 
@@ -293,6 +294,10 @@ class PerfectDesk:
             self.view = view
             self.changed()
 
+    def open_for(self, place: str) -> int:
+        """Games that lost their 100 %, as many as the list of this place shows."""
+        return sum(not r.back for r in hidden_games.shown(self.view.rows, self._settings(), place))
+
     def summary(self) -> str:
         t = self._tr()
         return f"{t('perfect_title')}: {t('perfect_sum', n=self.view.perfect, lost=self.view.open)}"
@@ -300,14 +305,17 @@ class PerfectDesk:
     def _tell(self, o: dict[str, Any], news: list[pg.Lost]) -> None:
         if not news:
             return
-        t = self._tr()
-        title, text, plain = t("perfect_title"), message(t, news), t("perfect_plain", n=len(news))
-        self.log(f"💯 {title}: " + " ".join(text.splitlines()))
-        if o["perfect_desktop"]:
-            self.desktop(title, message(t, news, LINES_PC))
-        if o["perfect_phone"]:
-            self.phone(title, text, plain)
-        self.out(title, text, plain)
+        t, s = self._tr(), self._settings()
+        title = t("perfect_title")
+        self.log(f"💯 {title}: " + " ".join(message(t, news).splitlines()))
+        here, away = (hidden_games.shown(news, s, place) for place in (hidden_games.TOOLS, hidden_games.PHONE))   # no message names a hidden game
+        if here and o["perfect_desktop"]:
+            self.desktop(title, message(t, here, LINES_PC))
+        if away:
+            text, plain = message(t, away), t("perfect_plain", n=len(away))
+            if o["perfect_phone"]:
+                self.phone(title, text, plain)
+            self.out(title, text, plain)
 
     # -- the phone -----------------------------------------------------------------------------------
     def for_phone(self) -> Optional[dict]:
@@ -316,7 +324,7 @@ class PerfectDesk:
         if not o["perfect_on"] and not v.good:
             return None
         rows = self._for_phone()
-        return {"on": o["perfect_on"], "perfect": v.perfect, "open": sum(not r.back for r in rows), "good": int(v.good), "busy": v.running, "error": v.error,
+        return {"on": o["perfect_on"], "perfect": v.perfect, "open": self.open_for(hidden_games.PHONE), "good": int(v.good), "busy": v.running, "error": v.error,
                 "again": o["perfect_again"], "wait_days": o["perfect_wait_days"],
                 "games": [{**dataclasses.asdict(r), "at": int(r.at), "back": int(r.back), "free": int(r.free)} for r in rows[:PHONE_ROWS]]}
 

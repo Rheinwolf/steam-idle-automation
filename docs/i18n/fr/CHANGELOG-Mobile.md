@@ -4,6 +4,15 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.2.8] – 2026-12-29
+
+### Corrigé – Les longues listes ne reviennent plus en arrière
+- **Actualités sur Android et iPhone :** si vous étiez descendu loin pendant que le PC interrogeait Steam, la liste revenait en arrière ou ne chargeait plus la suite. Elle reste maintenant où vous êtes.
+- **Masquer un jeu depuis le téléphone :** si les jeux masqués doivent être laissés tranquilles, ses cartes à échanger s'arrêtent aussi tout de suite.
+- **Les pauses de plus d'une heure** pendant une vente s'affichent 2:00:00 au lieu de 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

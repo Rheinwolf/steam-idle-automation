@@ -4,6 +4,15 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.2.8] – 2026-12-29
+
+### Fixed – Long lists no longer jump back
+- **News on Android and iPhone:** if you scrolled far down while the PC was asking Steam, the list jumped back or stopped loading. Now it stays where you are.
+- **Hiding a game from the phone:** if hidden games are to be left alone, its trading cards now stop at once, too.
+- **Breaks of more than an hour** in a sale are shown as 2:00:00 instead of 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 No individual changes – see the [shared change log](CHANGELOG.md).

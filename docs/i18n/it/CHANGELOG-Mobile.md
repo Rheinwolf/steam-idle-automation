@@ -4,6 +4,15 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.2.8] – 2026-12-29
+
+### Corretto – Gli elenchi lunghi non tornano più indietro
+- **Notizie su Android e iPhone:** se eri sceso molto mentre il PC interrogava Steam, l'elenco tornava indietro o smetteva di caricare. Ora resta dove sei.
+- **Nascondere un gioco dal telefono:** se i giochi nascosti vanno lasciati in pace, ora anche le sue carte si fermano subito.
+- **Le pause di oltre un'ora** in una vendita appaiono come 2:00:00 invece di 120:00.
+
+- **Tests:** `mobile/android-native/…/DemoTest.kt`, `mobile/ios-native/…/CoreTests.swift`
+
 ## [3.2.7] – 2026-12-29
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

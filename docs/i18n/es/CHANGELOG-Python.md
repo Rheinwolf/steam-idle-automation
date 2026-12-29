@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.8] – 2026-12-29
+
+### Corregido – Una venta ya no se corta
+- **Vender el inventario:** mientras tus objetos se ponen a la venta, el PC sigue encendido, las actualizaciones esperan y al salir se pregunta antes. Antes de cambiar de cuenta de Steam, la venta se termina correctamente.
+- **Tiempo restante de una venta:** se detiene mientras pausas la venta o tienes que confirmar anuncios. Antes seguía bajando.
+- **Los juegos ocultos no salen en los avisos:** las noticias y los 100 % perdidos ya no los nombran, y los números de los botones coinciden con las listas.
+- **Logros de amigos:** los amigos que ocultan sus horas se vuelven a leer por completo, así aparecen los logros nuevos. Una respuesta vacía de Steam ya no cuenta como «sin logros».
+- **Noticias:** una publicación antigua se puede volver a marcar como no leída, también con miles de publicaciones.
+
+- **Tests:** +17 (`tests/test_between_versions.py`)
+
 ## [3.2.7] – 2026-12-29
 
 ### Corregido – El registro de cambios vuelve a mostrar los textos correctos
