@@ -562,6 +562,7 @@ steam-idle serve playtime
 | 3.6.4 | Estensione del browser: valori di mercato sulle pagine di Steam | ✅ |
 | 3.6.5 | Lingue e caratteri dipendono solo dalle loro cartelle | ✅ |
 | 3.6.6 | Il dado dei caratteri: un altro carattere ogni pochi minuti, ore, giorni, settimane o mesi | ✅ |
+| 3.6.7 | Una serata giochi con i tuoi amici di Steam | ✅ |
 
 ## Comunità
 

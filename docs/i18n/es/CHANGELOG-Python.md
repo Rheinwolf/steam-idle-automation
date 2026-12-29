@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.7] – 2026-12-31
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Nuevo – El dado de fuentes: otra letra cada pocos minutos, horas, días, semanas o meses

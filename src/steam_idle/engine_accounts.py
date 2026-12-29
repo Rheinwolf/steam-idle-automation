@@ -22,7 +22,7 @@ from .library import find_steam_folder
 
 STOP_SECONDS = 90.0         # how long running functions may take to stop
 GAMES = ("playtime", "achievements")
-TOOLS = ("inventory", "packs", "cart", "card_buy", "friends", "friend_ach")      # these act or read in the name of the account
+TOOLS = ("inventory", "packs", "cart", "card_buy", "friends", "friend_ach", "night")      # these act or read in the name of the account
 
 
 @dataclass(frozen=True)

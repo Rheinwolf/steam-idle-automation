@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Nieuw – Een spelavond met je Steam-vrienden
+- **Wat kunnen we vanavond allemaal spelen?** Vink aan wie meedoet, en ‘Spelavond’ toont de multiplayerspellen van de hele groep: wie ze heeft, hoeveel uren jullie samen hebben, de recensies en de prijs. Sla de groep op, dan is één klik de volgende keer genoeg.
+- **Niet alleen wat iedereen heeft:** met Remote Play Together is één exemplaar genoeg voor allemaal. Gratis spellen en spellen die maar één van jullie mist staan ook in de lijst, met naam en prijs. Het programma koopt nooit iets.
+- **Op maat van jullie avond:** online, co-op, tegen elkaar, op één bank of in het lokale netwerk; nieuw voor iedereen of bekend bij allemaal; op uren, recensies, naam of prijs. Komen jullie er dan nog niet uit, dan beslist het lot, en de lijst gaat als tekst naar jullie chat.
+- **Er wordt niet gegokt:** wie zijn spellen op Steam verbergt, wordt genoemd maar niet meegeteld. De winkel wordt naar spellen gevraagd, nooit naar personen. Steam zegt niet hoeveel mensen in een spel passen, dus bekijk de winkelpagina voordat iedereen het installeert.
+- **Op Android en iPhone:** dezelfde groepen, filters en loting, ook in de demo. Op de pc bepaal je welke telefoons het mogen zien (`remote_night`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. De namen reizen versleuteld en de telefoon bewaart er niets van.
+- Je opent hem met de knop ‘Spelavond’ op de pagina ‘Statistieken’. Hij gebruikt je gratis Steam Web API-sleutel. Personen en spellen die je bij het vergelijken met vrienden weglaat, blijven ook hier weg.
+
 ## [3.6.3] – 2026-12-30
 
 ### Nieuw – Vijf nieuwe talen: Indonesisch, Vietnamees, Thai, Bengaals en Urdu

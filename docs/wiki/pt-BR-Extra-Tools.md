@@ -368,6 +368,15 @@ Suas conquistas ao lado das dos seus amigos do Steam: todas juntas, amigo por am
 - **Onde fica:** o botão “Comparar conquistas” na página *Estatísticas*. Amigos e jogos que você deixou de fora da comparação de horas também ficam de fora aqui.
 - **Também no Android e no iPhone:** “Comparar conquistas” na página de estatísticas do aplicativo e na página de cada jogo: o ranking, um amigo e cada conquista de um jogo com a data. No PC você decide quais celulares podem ver (`remote_friend_achievements`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. No caminho tudo é criptografado, e o celular não guarda nada.
 
+## 🎲 Uma noite de jogos com seus amigos da Steam (3.6.7)
+
+- **O que todos nós podemos jogar hoje à noite?** Marque quem participa, e “Noite de jogos” mostra os jogos multijogador do grupo inteiro: quem tem, quantas horas vocês somam, as análises e o preço. Salve o grupo, e da próxima vez basta um clique.
+- **Não só o que todos têm:** com o Remote Play Together, uma cópia basta para todos. Jogos gratuitos e os que faltam só para um de vocês também estão na lista, com o nome e o preço. O programa nunca compra nada.
+- **Do jeito da sua noite:** on-line, cooperativo, uns contra os outros, em um sofá ou na rede local; novo para todos ou conhecido por todos; por horas, análises, nome ou preço. Se ainda assim ninguém concordar, o sorteio decide, e a lista vai como texto para o chat de vocês.
+- **Nada de adivinhação:** quem esconde os jogos na Steam é citado, mas não contado. A loja é consultada sobre jogos, nunca sobre pessoas. A Steam não diz quantas pessoas cabem em um jogo, então veja a página da loja antes de todos instalarem.
+- **No Android e no iPhone:** os mesmos grupos, filtros e sorteio, também na demonstração. No PC você decide quais celulares podem ver (`remote_night`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. Os nomes viajam criptografados, e o celular não guarda nada disso.
+- Você abre com o botão “Noite de jogos” na página “Estatísticas”. Ele usa sua chave gratuita da Steam Web API. As pessoas e os jogos que você deixou fora da comparação com amigos também ficam fora aqui.
+
 ## 🔎 Busca na loja (1.4.9)
 Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
 

@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.7] – 2026-12-31
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Neu – Der Schriften-Würfel: alle paar Minuten, Stunden, Tage, Wochen oder Monate eine andere Schrift

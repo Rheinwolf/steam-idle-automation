@@ -368,6 +368,15 @@ Twoje osiągnięcia obok osiągnięć znajomych ze Steam: wszystkie razem, znajo
 - **Gdzie to jest:** przycisk „Porównaj osiągnięcia” na stronie *Statystyki*. Znajomi i gry pominięte w porównaniu godzin są pominięci także tutaj.
 - **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
 
+## 🎲 Wieczór gier ze znajomymi ze Steam (3.6.7)
+
+- **W co możemy dziś zagrać wszyscy?** Zaznacz, kto gra, a „Wieczór gier” pokaże gry wieloosobowe całej grupy: kto je ma, ile macie razem godzin, recenzje i cenę. Zapisz grupę, a następnym razem wystarczy jedno kliknięcie.
+- **Nie tylko to, co mają wszyscy:** przy Remote Play Together wystarczy jedna kopia dla wszystkich. Na liście są też gry darmowe i takie, których brakuje tylko jednej osobie, z imieniem i ceną. Program nigdy niczego nie kupuje.
+- **Na miarę waszego wieczoru:** online, w kooperacji, przeciwko sobie, na jednej kanapie lub w sieci lokalnej; nowe dla wszystkich lub znane wszystkim; według godzin, recenzji, nazwy lub ceny. Jeśli nadal nie ma zgody, decyduje losowanie, a lista trafia jako tekst na wasz czat.
+- **Bez zgadywania:** kto ukrywa swoje gry na Steam, jest wymieniony, ale nie liczony. Sklep jest pytany o gry, nigdy o osoby. Steam nie mówi, ile osób zmieści się w grze, więc zajrzyj na stronę sklepu, zanim wszyscy ją zainstalują.
+- **Na Androidzie i iPhonie:** te same grupy, filtry i losowanie, także w wersji demo. Na PC decydujesz, które telefony mogą to widzieć (`remote_night`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Imiona podróżują zaszyfrowane, a telefon nic z tego nie zapisuje.
+- Otwierasz go przyciskiem „Wieczór gier” na stronie „Statystyki”. Korzysta z twojego darmowego klucza Steam Web API. Osoby i gry pominięte w porównaniu ze znajomymi są pomijane także tutaj.
+
 ## 🔎 Wyszukiwarka sklepu (1.4.9)
 Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany w pamięci podręcznej katalog Steam (~200 000 aplikacji). Filtry: typ, cena, rabat, osiągnięcia, recenzje, data wydania, platformy, Steam Deck, tagi, kategorie, deweloper i wydawca – albo wiersz wyszukiwania, np. `trofea>=5000 cena<=2`. **Ukryj gry z biblioteki** jest domyślnie włączone. Szablony: *5000+ osiągnięć*, *najtańsze gry do licznika gier* (prawdziwe płatne gry, bez free-to-play, posortowane po cenie), *dobrze oceniane i tanie* i inne; można zapisać własne. Kolumny, sortowanie i limit w *Opcjach wyświetlania*; eksport do CSV. Za pierwszym razem katalog jednorazowo pobiera dodatkowe pola (około 25 minut w tle).
 

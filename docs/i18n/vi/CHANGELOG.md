@@ -8,6 +8,16 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Đã thêm – Tối chơi game cùng bạn bè trên Steam
+- **Tối nay tất cả chúng ta chơi được gì?** Đánh dấu những ai tham gia, và “Tối chơi game” hiện các game nhiều người chơi của cả nhóm: ai có, tổng cộng bao nhiêu giờ, đánh giá và giá. Lưu nhóm lại, lần sau chỉ cần một cú nhấp.
+- **Không chỉ những game ai cũng có:** game có Remote Play Together chỉ cần một bản cho tất cả. Game miễn phí và game chỉ một người chưa có cũng nằm trong danh sách, kèm tên và giá. Chương trình không bao giờ mua gì.
+- **Hợp với buổi tối của các bạn:** trực tuyến, co-op, đấu với nhau, chung một ghế sofa hoặc trong mạng nội bộ; mới với tất cả hoặc ai cũng biết; theo giờ, đánh giá, tên hoặc giá. Vẫn không thống nhất được thì bốc thăm quyết định, và danh sách vào nhóm chat dưới dạng văn bản.
+- **Không đoán mò:** ai ẩn game trên Steam thì được nêu tên nhưng không được tính. Chương trình chỉ hỏi cửa hàng về game, không bao giờ về người. Steam không cho biết một game chứa được bao nhiêu người, nên hãy xem trang cửa hàng trước khi tất cả cùng cài đặt.
+- **Trên Android và iPhone:** cùng những nhóm, bộ lọc và bốc thăm đó, có cả trong bản demo. Bạn quyết định trên PC điện thoại nào được xem (`remote_night`): như với số giờ, tất cả, máy có quyền “Điều khiển”, chỉ điện thoại quản trị hoặc không máy nào. Tên được truyền mã hóa, và điện thoại không lưu lại gì.
+- Mở bằng nút “Tối chơi game” trên trang “Thống kê”. Tính năng dùng khóa Steam Web API miễn phí của bạn. Những người và game bạn đã loại khỏi phần so sánh với bạn bè cũng không có ở đây.
+
 ## [3.6.3] – 2026-12-30
 
 ### Đã thêm – Năm ngôn ngữ mới: tiếng Indonesia, tiếng Việt, tiếng Thái, tiếng Bengal và tiếng Urdu

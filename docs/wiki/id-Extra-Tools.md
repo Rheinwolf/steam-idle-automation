@@ -368,6 +368,15 @@ Pencapaianmu di samping milik teman-teman Steam-mu: semuanya sekaligus, teman de
 - **Di mana menemukannya:** tombol “Bandingkan pencapaian” di halaman *Statistik*. Teman dan game yang kamu lewati di perbandingan jam juga dilewati di sini.
 - **Juga di Android dan iPhone:** “Bandingkan pencapaian” di halaman statistik aplikasi dan di halaman setiap game: peringkat, satu teman, dan setiap pencapaian sebuah game dengan tanggalnya. Kamu memutuskan di PC HP mana yang boleh melihatnya (`remote_friend_achievements`): seperti untuk jam, semua, yang punya “Kendali”, hanya HP admin, atau tidak ada. Selama perjalanan datanya terenkripsi, dan HP tidak menyimpan apa pun dari situ.
 
+## 🎲 Malam game bersama teman-teman Steam-mu (3.6.7)
+
+- **Apa yang bisa kita semua mainkan malam ini?** Centang siapa yang ikut, dan “Malam game” menampilkan game multipemain seluruh kelompok: siapa yang punya, berapa jam gabungan kalian, ulasan, dan harganya. Simpan grupnya, dan lain kali cukup satu klik.
+- **Bukan hanya yang dimiliki semua orang:** untuk game dengan Remote Play Together, satu salinan cukup untuk kalian semua. Game gratis dan game yang hanya belum dimiliki satu orang juga ada di daftar, lengkap dengan nama dan harga. Program ini tidak pernah membeli apa pun.
+- **Sesuai malam kalian:** online, co-op, saling melawan, di satu sofa, atau di jaringan lokal; baru untuk semua atau sudah dikenal semua; menurut jam, ulasan, nama, atau harga. Kalau tetap tidak sepakat, undian yang memutuskan, dan daftarnya masuk ke obrolan kalian sebagai teks.
+- **Tidak ada tebakan:** orang yang menyembunyikan gamenya di Steam disebutkan, tetapi tidak dihitung. Toko hanya ditanya soal game, tidak pernah soal orang. Steam tidak memberi tahu berapa orang yang muat dalam satu game, jadi lihat halaman tokonya sebelum kalian semua memasangnya.
+- **Di Android dan iPhone:** grup, filter, dan undian yang sama, juga di demo. Di PC kamu menentukan HP mana yang boleh melihatnya (`remote_night`): sama seperti untuk jam, semua, yang punya “Kontrol”, hanya HP admin, atau tidak ada. Nama dikirim terenkripsi, dan HP tidak menyimpan apa pun.
+- Buka dengan tombol “Malam game” di halaman “Statistik”. Fitur ini memakai kunci Steam Web API gratismu. Orang dan game yang kamu keluarkan dari perbandingan dengan teman juga tidak ikut di sini.
+
 ## 🔎 Pencarian toko (1.4.9)
 Tab utama tersendiri setelah **📊 Statistik**: mencari di seluruh katalog Steam di cache (~200.000 aplikasi) secara offline. Saring menurut jenis, harga, diskon, pencapaian, skor ulasan, tanggal rilis, platform, Steam Deck, tag, kategori, pengembang, dan penerbit – atau ketik baris pencarian seperti `trophies>=5000 price<=2`. **Sembunyikan game yang dimiliki** aktif secara bawaan. Preset: *5000+ pencapaian*, *game termurah untuk jumlah game* (game berbayar sungguhan, tanpa free-to-play, diurutkan menurut harga), *nilai bagus dan murah*, dan lainnya; simpan juga milikmu sendiri. Kolom, pengurutan, dan batas hasil ada di *Opsi tampilan*; ekspor sebagai CSV. Pertama kali, katalog mengambil kolom tambahannya sekali (sekitar 25 menit di latar belakang).
 

@@ -574,6 +574,7 @@ steam-idle serve playtime
 | 3.6.4 | Ekstensi browser: nilai pasar di halaman Steam | ✅ |
 | 3.6.5 | Bahasa dan font hanya bergantung pada foldernya | ✅ |
 | 3.6.6 | Dadu font: font lain setiap beberapa menit, jam, hari, minggu, atau bulan | ✅ |
+| 3.6.7 | Malam game bersama teman-teman Steam-mu | ✅ |
 
 ## Untuk pengembang
 

@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.6.7] – 2026-12-31
+
+### Yeni – Steam arkadaşlarınla oyun gecesi
+- **Bu gece hepimiz ne oynayabiliriz?** Kimlerin katıldığını işaretle; “Oyun gecesi” bütün grubun çok oyunculu oyunlarını gösterir: kimde var, birlikte kaç saatiniz var, incelemeler ve fiyat. Grubu kaydet, bir dahaki sefere tek tıklama yeter.
+- **Yalnızca herkeste olanlar değil:** Remote Play Together ile hepiniz için tek kopya yeter. Ücretsiz oyunlar ve yalnızca birinizde eksik olanlar da ad ve fiyatla listededir. Program asla bir şey satın almaz.
+- **Gecenize göre:** çevrimiçi, eşli, birbirinize karşı, aynı koltukta ya da yerel ağda; herkes için yeni ya da herkesin bildiği; saate, incelemelere, ada veya fiyata göre. Yine de anlaşamazsanız kura karar verir ve liste metin olarak sohbetinize gider.
+- **Tahmin yok:** Steam'de oyunlarını gizleyenlerin adı yazılır ama sayılmaz. Mağazaya oyunlar sorulur, asla kişiler sorulmaz. Steam bir oyuna kaç kişinin sığdığını söylemez; herkes yüklemeden önce mağaza sayfasına bak.
+- **Android ve iPhone'da:** aynı gruplar, filtreler ve kura, demoda da var. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_night`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Adlar şifreli gider ve telefon hiçbirini kaydetmez.
+- “İstatistikler” sayfasındaki “Oyun gecesi” düğmesiyle açarsın. Ücretsiz Steam Web API anahtarını kullanır. Arkadaşlarla karşılaştırmada dışarıda bıraktığın kişiler ve oyunlar burada da yer almaz.
+
 ## [3.6.3] – 2026-12-30
 
 ### Yeni – Beş yeni dil: Endonezce, Vietnamca, Tayca, Bengalce ve Urduca

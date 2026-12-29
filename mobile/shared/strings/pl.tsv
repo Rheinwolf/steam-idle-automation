@@ -1820,3 +1820,53 @@ road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma 
 road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
 road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
 road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową. Albo zeskanuj kod QR „W domu i poza domem” na komputerze.
+ng_title	Wieczór gier
+ng_hint	Zaznacz, kto dziś gra, a lista pokaże, co macie wszyscy. Aplikacja widzi tylko to, co Steam pokazuje każdemu, a sklep pyta o gry, nigdy o osoby.
+ng_who	Kto gra?
+ng_groups	Zapisane grupy
+ng_save	Zapisz grupę
+ng_save_name	Nazwa grupy
+ng_forget	Usuń grupę
+ng_find	Szukaj znajomego
+ng_pick_one	Zaznacz co najmniej jednego znajomego.
+ng_full	Nie można wybrać więcej znajomych naraz niż %s.
+ng_unknown	Steam nie pokazuje gier tych osób: %s. Nie są tu liczone, bo program musiałby zgadywać.
+ng_kind	Co umożliwia
+ng_show	Kto ją ma
+ng_played	Dotychczas grane
+ng_sort	Kolejność
+ng_no_max	Steam nie mówi, ile osób zmieści się w grze. Rzut oka na stronę sklepu wyjaśni to, zanim wszyscy ją zainstalują.
+ng_state_all	Mają wszyscy
+ng_state_share	Wystarczy jedna kopia
+ng_lacks	Brakuje: %s
+ng_free_game	za darmo
+ng_sum	Mają wszyscy: %1$s. Wystarczy jedna kopia: %2$s. Komuś brakuje: %3$s.
+ng_left	Gry pominięte przez limit w ustawieniach: %s.
+ng_reading_store	Pytanie sklepu o gry: %1$s z %2$s …
+ng_reading_prices	Pytanie sklepu o ceny: %1$s z %2$s …
+ng_draw	Wylosuj grę
+ng_drawn	Dziś wieczorem: %s.
+ng_copy	Kopiuj jako tekst
+ng_copied	Lista jest w schowku. Wklej ją do waszego czatu.
+ng_phone	Twój PC czyta to ze Steam, który pokazuje to każdemu. Ten telefon nic z tego nie zapisuje. Zostają tylko zapisane grupy, a te są na PC.
+ng_col_hours	Godziny razem
+ng_col_reviews	Recenzje
+ng_kind_any	Wszystkie gry wieloosobowe
+ng_kind_online	Online
+ng_kind_coop	Razem (kooperacja)
+ng_kind_versus	Przeciwko sobie
+ng_kind_couch	Na jednej kanapie
+ng_kind_lan	W sieci lokalnej
+ng_show_any	Wszystko, co się da
+ng_show_all	Mają wszyscy
+ng_show_share	Wystarczy jedna kopia
+ng_show_buy	Komuś brakuje
+ng_played_any	Nowe i znane
+ng_played_new	Nowa dla wszystkich
+ng_played_known	Znają ją wszyscy
+ng_sort_played	Najwięcej wspólnych godzin
+ng_sort_fresh	Najpierw prawie niegrane
+ng_sort_liked	Najpierw najlepiej oceniane
+ng_sort_name	Według nazwy
+ng_sort_price	Najpierw najtańsze
+ng_me	ja

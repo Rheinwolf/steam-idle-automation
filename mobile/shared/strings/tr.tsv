@@ -1820,3 +1820,53 @@ road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da 
 road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
 road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
 road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir. Ya da bilgisayardaki “Evde ve dışarıda” QR kodunu tarayın.
+ng_title	Oyun gecesi
+ng_hint	Bu akşam kimlerin oynadığını işaretle, liste hepinizde olan oyunları gösterir. Uygulama yalnızca Steam'in herkese gösterdiğini görür; mağazaya oyunları sorar, kişileri asla.
+ng_who	Kimler oynuyor?
+ng_groups	Kayıtlı gruplar
+ng_save	Grubu kaydet
+ng_save_name	Grubun adı
+ng_forget	Grubu sil
+ng_find	Arkadaş ara
+ng_pick_one	En az bir arkadaş işaretle.
+ng_full	Aynı anda en fazla %s arkadaş seçilebilir.
+ng_unknown	Steam şu kişilerin oyunlarını göstermiyor: %s. Burada sayılmazlar, yoksa uygulama tahmin etmek zorunda kalırdı.
+ng_kind	Neler yapılabilir
+ng_show	Kimde var
+ng_played	Şimdiye kadar oynanan
+ng_sort	Sıralama
+ng_no_max	Steam bir oyunun kaç kişilik olduğunu söylemez. Herkes yüklemeden önce mağaza sayfasına bir bakış bunu gösterir.
+ng_state_all	Herkeste var
+ng_state_share	Bir kopya yeter
+ng_lacks	Olmayanlar: %s
+ng_free_game	ücretsiz
+ng_sum	Herkeste var: %1$s. Bir kopya yeter: %2$s. Birinde yok: %3$s.
+ng_left	Ayarlardaki sınır yüzünden atlanan oyunlar: %s.
+ng_reading_store	Mağazaya oyunlar soruluyor: %1$s / %2$s …
+ng_reading_prices	Mağazaya fiyatlar soruluyor: %1$s / %2$s …
+ng_draw	Kurayla oyun seç
+ng_drawn	Bu akşam: %s.
+ng_copy	Metin olarak kopyala
+ng_copied	Liste panoda. Sohbetinize yapıştır.
+ng_phone	Bilgisayarın bunu, herkese gösteren Steam'den okur. Bu telefon hiçbirini saklamaz. Yalnızca kayıtlı gruplar kalır, onlar da bilgisayardadır.
+ng_col_hours	Toplam saat
+ng_col_reviews	İncelemeler
+ng_kind_any	Tüm çok oyunculu oyunlar
+ng_kind_online	Çevrimiçi
+ng_kind_coop	Birlikte (eşli)
+ng_kind_versus	Birbirine karşı
+ng_kind_couch	Aynı kanepede
+ng_kind_lan	Yerel ağda
+ng_show_any	Mümkün olan her şey
+ng_show_all	Herkeste var
+ng_show_share	Bir kopya yeter
+ng_show_buy	Birinde yok
+ng_played_any	Yeni ve bilinen
+ng_played_new	Herkes için yeni
+ng_played_known	Herkes biliyor
+ng_sort_played	Birlikte en çok saat
+ng_sort_fresh	Önce az oynananlar
+ng_sort_liked	Önce en iyi incelemeler
+ng_sort_name	Ada göre
+ng_sort_price	Önce en ucuz
+ng_me	ben

@@ -566,6 +566,7 @@ steam-idle serve playtime
 | 3.6.4 | Browser-Erweiterung: Marktwerte auf den Seiten von Steam | ✅ |
 | 3.6.5 | Sprachen und Schriften hängen nur noch an ihren Ordnern | ✅ |
 | 3.6.6 | Der Schriften-Würfel: alle paar Minuten, Stunden, Tage, Wochen oder Monate eine andere Schrift | ✅ |
+| 3.6.7 | Ein Spieleabend mit deinen Steam-Freunden | ✅ |
 
 ## Community
 

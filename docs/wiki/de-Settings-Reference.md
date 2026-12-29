@@ -1002,6 +1002,20 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `fc_pause` | 1 | Mit Freunden vergleichen – Pause zwischen zwei Fragen (Sekunden) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Mit Freunden vergleichen – Stunden von Freunden gelten so viele Stunden als aktuell [1–720] (3.1.2) |
 | `fc_hidden` | [] | Mit Freunden vergleichen – Diese Person nie fragen (3.1.2) |
+| `ng_kind` | `any` | Spieleabend – Was es kann: `any` = Alle Mehrspieler-Spiele / `online` = Online / `coop` = Zusammen (Koop) / `versus` = Gegeneinander / `couch` = Auf einem Sofa / `lan` = Im lokalen Netzwerk (3.6.7) |
+| `ng_show` | `any` | Spieleabend – Wer es hat: `any` = Alles, was geht / `all` = Alle haben es / `share` = Ein Exemplar reicht / `buy` = Jemandem fehlt es (3.6.7) |
+| `ng_sort` | `played` | Spieleabend – Reihenfolge: `played` = Meiste gemeinsame Stunden / `fresh` = Kaum Gespieltes zuerst / `liked` = Beste Bewertungen zuerst / `name` = Nach Name / `price` = Günstigstes zuerst (3.6.7) |
+| `ng_played` | `any` | Spieleabend – Bisher gespielt: `any` = Neu und bekannt / `new` = Neu für alle / `known` = Alle kennen es (3.6.7) |
+| `ng_missing` | 1 | Spieleabend – Kauf vorschlagen, wenn das Spiel höchstens so vielen fehlt (0 = nie) [0–10] (3.6.7) |
+| `ng_price` | 0 | Spieleabend – Kauf vorschlagen bis zu diesem Preis pro Person (0 = egal) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Spieleabend – Bewertungen: mindestens so viel Prozent positiv (0 = egal) [0–100] (3.6.7) |
+| `ng_share` | an | Spieleabend – Spiele mit Remote Play Together mitzählen, bei denen ein Exemplar reicht (3.6.7) |
+| `ng_free` | an | Spieleabend – Gratis-Spiele zeigen, die sich jemand noch holen muss (3.6.7) |
+| `ng_most` | 2000 | Spieleabend – Den Shop nach höchstens so vielen Spielen fragen [100–20000] (3.6.7) |
+| `ng_open` | an | Spieleabend – Fehlendes einlesen, sobald sich die Gruppe ändert (3.6.7) |
+| `ng_names` | an | Spieleabend – Im kopierten Text sagen, wem ein Spiel fehlt (3.6.7) |
+| `ng_skip` | – | Spieleabend – Diese Spiele auslassen (AppIDs) (3.6.7) |
+| `ng_hours` | 24 | Spieleabend – Angaben aus dem Shop gelten so viele Stunden [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Achievements vergleichen – Die Plätze zählen: `unlocked` = freigeschaltete Achievements / `perfect` = Spiele mit 100 % / `average` = durchschnittlicher Fortschritt (3.2.6) |
 | `fa_view` | `friends` | Achievements vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (3.2.6) |
 | `fa_show` | `all` | Achievements vergleichen – Bei einem Freund zeigen: `all` = alle Spiele / `theirs` = dein Freund hat mehr / `mine` = du hast mehr (3.2.6) |
@@ -1077,6 +1091,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_sync_phones` (3.1.5) | an | Gekoppelte Handys, die Einstellungen ändern dürfen, teilen die Einstellungen dieses PCs |
 | `remote_friends` (3.2.1) | `all` | Handys dürfen den Freunde-Vergleich sehen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen und Stunden deiner Freunde gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Das Handy speichert nichts davon. |
 | `remote_friend_achievements` (3.2.6) | `same` | Handys dürfen den Achievement-Vergleich sehen: `same` = Wie beim Stundenvergleich / `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen deiner Freunde und ihre Achievements gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Steam zeigt beides ohnehin allen, und das Handy speichert nichts davon. |
+| `remote_night` (3.6.7) | `same` | Handys dürfen den Spieleabend sehen: `same` = Wie beim Stundenvergleich / `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Namen deiner Freunde und welche Spiele sie haben gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Steam zeigt beides ohnehin allen, und das Handy speichert nichts davon. |
 | `remote_paid` (3.3.0) | `admin` | Welche Handys die bezahlten Preise sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Was du gekauft hast und was es gekostet hat, geht dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Zahlungsdaten werden weder gelesen noch gesendet. |
 | `remote_wishes` (3.3.3) | `all` | Welche Handys die Wunschliste sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Die Liste, ihre Preise und deine Wünsche gehen dann von diesem PC an diese Handys, nur über die verschlüsselte Leitung. Einen Wunsch ändern darf nur ein Handy, das steuern darf. |
 | `remote_saves` (3.3.4) | `all` | Welche Handys die Spielstand-Sicherungen sehen dürfen: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. An diese Handys gehen nur die Namen der Spiele sowie Datum und Größe der Sicherungen, nie eine Datei. Ein Handy, das steuern darf, kann auch eine Sicherung starten. |

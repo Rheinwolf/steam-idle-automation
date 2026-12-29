@@ -574,6 +574,7 @@ steam-idle serve playtime
 | 3.6.4 | Tiện ích trình duyệt: giá thị trường trên các trang Steam | ✅ |
 | 3.6.5 | Ngôn ngữ và phông chữ chỉ còn phụ thuộc vào thư mục của chúng | ✅ |
 | 3.6.6 | Xúc xắc phông chữ: cứ vài phút, giờ, ngày, tuần hoặc tháng lại một phông khác | ✅ |
+| 3.6.7 | Tối chơi game cùng bạn bè trên Steam | ✅ |
 
 ## Dành cho nhà phát triển
 

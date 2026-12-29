@@ -1820,3 +1820,53 @@ road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen 
 road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
 road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
 road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe. Of scan de QR-code “Thuis en onderweg” op de pc.
+ng_title	Spelavond
+ng_hint	Vink aan wie er vanavond meespeelt en de lijst toont wat jullie allemaal hebben. De app ziet alleen wat Steam aan iedereen toont, en vraagt de winkel naar spellen, nooit naar personen.
+ng_who	Wie speelt mee?
+ng_groups	Opgeslagen groepen
+ng_save	Groep opslaan
+ng_save_name	Naam van de groep
+ng_forget	Groep verwijderen
+ng_find	Vriend zoeken
+ng_pick_one	Vink minstens één vriend aan.
+ng_full	Meer dan %s vrienden tegelijk gaat niet.
+ng_unknown	Steam toont de spellen van %s niet. Zij tellen hier niet mee, anders zou de app moeten gokken.
+ng_kind	Wat het kan
+ng_show	Wie het heeft
+ng_played	Tot nu toe gespeeld
+ng_sort	Volgorde
+ng_no_max	Steam zegt niet hoeveel mensen in een spel passen. Een blik op de winkelpagina maakt dat duidelijk voordat iedereen het heeft geïnstalleerd.
+ng_state_all	Iedereen heeft het
+ng_state_share	Eén exemplaar is genoeg
+ng_lacks	Ontbreekt bij: %s
+ng_free_game	gratis
+ng_sum	Iedereen heeft het: %1$s. Eén exemplaar is genoeg: %2$s. Iemand mist het: %3$s.
+ng_left	Weggelaten spellen door de grens in de instellingen: %s.
+ng_reading_store	Winkel vragen naar spellen: %1$s van %2$s …
+ng_reading_prices	Winkel vragen naar prijzen: %1$s van %2$s …
+ng_draw	Spel loten
+ng_drawn	Vanavond: %s.
+ng_copy	Als tekst kopiëren
+ng_copied	De lijst staat op het klembord. Plak hem in jullie chat.
+ng_phone	Je pc leest dit bij Steam, dat het aan iedereen toont. Deze telefoon slaat er niets van op. Alleen opgeslagen groepen blijven, en die staan op de pc.
+ng_col_hours	Uren samen
+ng_col_reviews	Recensies
+ng_kind_any	Alle multiplayerspellen
+ng_kind_online	Online
+ng_kind_coop	Samen (co-op)
+ng_kind_versus	Tegen elkaar
+ng_kind_couch	Op één bank
+ng_kind_lan	In een lokaal netwerk
+ng_show_any	Alles wat kan
+ng_show_all	Iedereen heeft het
+ng_show_share	Eén exemplaar is genoeg
+ng_show_buy	Iemand mist het
+ng_played_any	Nieuw en bekend
+ng_played_new	Nieuw voor iedereen
+ng_played_known	Iedereen kent het
+ng_sort_played	Meeste uren samen
+ng_sort_fresh	Nauwelijks gespeeld eerst
+ng_sort_liked	Beste recensies eerst
+ng_sort_name	Op naam
+ng_sort_price	Goedkoopste eerst
+ng_me	mij

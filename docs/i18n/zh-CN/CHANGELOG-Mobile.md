@@ -4,6 +4,12 @@
 
 手机应用与电脑程序使用相同的版本号，并在每个版本中重新构建。此处缺少的版本表示应用没有变化。
 
+## [3.6.7] – 2026-12-31
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.6.6] – 2026-12-30
 
 ### 新增 – 用手机为电脑抽取字体

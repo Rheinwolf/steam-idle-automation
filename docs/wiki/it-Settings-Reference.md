@@ -1002,6 +1002,20 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `fc_pause` | 1 | Confronta con gli amici – Pausa tra due domande (secondi) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Confronta con gli amici – Le ore degli amici valgono come attuali per queste ore [1–720] (3.1.2) |
 | `fc_hidden` | [] | Confronta con gli amici – Non chiedere mai a questa persona (3.1.2) |
+| `ng_kind` | `any` | Serata giochi – Che cosa permette: `any` = Tutti i giochi multigiocatore / `online` = Online / `coop` = Insieme (co-op) / `versus` = Uno contro l'altro / `couch` = Su un divano solo / `lan` = In rete locale (3.6.7) |
+| `ng_show` | `any` | Serata giochi – Chi ce l'ha: `any` = Tutto ciò che si può / `all` = Ce l'hanno tutti / `share` = Basta una copia / `buy` = Manca a qualcuno (3.6.7) |
+| `ng_sort` | `played` | Serata giochi – Ordine: `played` = Più ore insieme / `fresh` = Prima i meno giocati / `liked` = Prima le recensioni migliori / `name` = Per nome / `price` = Prima i più economici (3.6.7) |
+| `ng_played` | `any` | Serata giochi – Giocato finora: `any` = Nuovi e conosciuti / `new` = Nuovo per tutti / `known` = Lo conoscono tutti (3.6.7) |
+| `ng_missing` | 1 | Serata giochi – Proponi l'acquisto se il gioco manca al massimo a tante persone (0 = mai) [0–10] (3.6.7) |
+| `ng_price` | 0 | Serata giochi – Proponi l'acquisto fino a questo prezzo a persona (0 = non importa) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Serata giochi – Recensioni: almeno questa percentuale di positive (0 = non importa) [0–100] (3.6.7) |
+| `ng_share` | sì | Serata giochi – Conta i giochi con Remote Play Together, dove basta una copia (3.6.7) |
+| `ng_free` | sì | Serata giochi – Mostra i giochi gratuiti che qualcuno deve ancora aggiungere (3.6.7) |
+| `ng_most` | 2000 | Serata giochi – Chiedi al negozio al massimo di tanti giochi [100–20000] (3.6.7) |
+| `ng_open` | sì | Serata giochi – Leggi ciò che manca appena il gruppo cambia (3.6.7) |
+| `ng_names` | sì | Serata giochi – Scrivi nel testo copiato a chi manca un gioco (3.6.7) |
+| `ng_skip` | – | Serata giochi – Salta questi giochi (AppID) (3.6.7) |
+| `ng_hours` | 24 | Serata giochi – I dati del negozio valgono per tante ore [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Confronta gli obiettivi – I posti contano: `unlocked` = obiettivi sbloccati / `perfect` = giochi al 100 % / `average` = completamento medio (3.2.6) |
 | `fa_view` | `friends` | Confronta gli obiettivi – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (3.2.6) |
 | `fa_show` | `all` | Confronta gli obiettivi – Di un amico, mostra: `all` = tutti i giochi / `theirs` = il tuo amico ne ha di più / `mine` = tu ne hai di più (3.2.6) |
@@ -1077,6 +1091,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_sync_phones` (3.1.5) | sì | I telefoni associati che possono cambiare le impostazioni condividono quelle di questo PC |
 | `remote_friends` (3.2.1) | `all` | I telefoni possono vedere il confronto con gli amici: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi e le ore dei tuoi amici vanno allora da questo PC al telefono, sempre sulla linea cifrata. Il telefono non ne salva nulla. |
 | `remote_friend_achievements` (3.2.6) | `same` | I telefoni possono vedere il confronto degli obiettivi: `same` = Come per le ore / `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi dei tuoi amici e i loro obiettivi vanno allora da questo PC al telefono, sempre sulla linea cifrata. Steam mostra comunque entrambi a tutti, e il telefono non ne salva nulla. |
+| `remote_night` (3.6.7) | `same` | I telefoni possono vedere la serata giochi: `same` = Come per le ore / `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. I nomi dei tuoi amici e i giochi che hanno passano allora da questo PC al telefono, sempre sulla linea cifrata. Steam mostra comunque entrambi a tutti, e il telefono non ne salva nulla. |
 | `remote_paid` (3.3.0) | `admin` | Quali telefoni possono vedere i prezzi pagati: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. Ciò che hai comprato e quanto è costato va allora da questo PC a quei telefoni, solo sulla linea cifrata. Nessun dato di pagamento viene letto o inviato. |
 | `remote_wishes` (3.3.3) | `all` | Quali telefoni possono vedere la lista dei desideri: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. La lista, i prezzi e i tuoi desideri vanno allora da questo PC a quei telefoni, solo sulla linea cifrata. Per cambiare un desiderio serve un telefono che può comandare. |
 | `remote_saves` (3.3.4) | `all` | Quali telefoni possono vedere i backup dei salvataggi: `all` = Tutti i telefoni associati / `control` = Solo telefoni con «Controllo» o «Admin» / `admin` = Solo telefoni admin / `off` = Nessun telefono, solo questo PC. A quei telefoni vanno solo i nomi dei giochi e la data e la dimensione dei backup, mai un file. Un telefono che può comandare può anche avviare un backup. |

@@ -198,6 +198,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** « Comparer les succès » sur la page de statistiques de l'application et sur la page de chaque jeu : le classement, un ami et chaque succès d'un jeu avec sa date. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_friend_achievements`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Le trajet est chiffré et le téléphone n'en enregistre rien.
 
+## Une soirée jeux avec vos amis Steam (3.6.7)
+
+- **Sur Android et iPhone :** les mêmes groupes, filtres et tirage au sort, aussi dans la démo. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_night`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Les noms voyagent chiffrés et le téléphone n'en enregistre rien.
+- Les noms de tes amis et leurs jeux vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien.
+
 ## Comparer aussi son temps de jeu avec ses amis sur le téléphone (3.2.1)
 
 - **Android et iPhone :** la comparaison avec vos amis Steam s'ouvre maintenant depuis la page des statistiques de l'app : votre place, qui est juste au-dessus et juste en dessous, tout le monde dans l'ordre, et chaque jeu à côté de l'ami qui y a le plus joué. Toutes les heures ou les deux dernières semaines, avec une recherche.

@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Added – A game night with your Steam friends
+- **What can all of us play tonight?** Tick who is in, and “Game night” shows the multiplayer games of the whole group: who has them, how many hours you have together, the reviews and the price. Save the group, and next time one click is enough.
+- **Not only what everybody has:** games with Remote Play Together need a single copy for all of you. Free games and games that only one of you lacks are listed too, with who lacks them and what they cost. The program never buys anything.
+- **Cut to your evening:** online, co-op, against each other, on one sofa or in the local network; new for everyone or known to all; by hours, reviews, name or price. If you still cannot agree, the draw decides, and the list goes into your chat as text.
+- **Nobody is guessed:** whoever hides their games on Steam is named but not counted. The store is asked about games, never about people. Steam does not say how many people fit into a game, so look at the store page before all of you install it.
+- **On Android and iPhone:** the same groups, filters and draw, also in the demo. You decide on the PC which phones may see it (`remote_night`): as for the hours, all, those with “Control”, only admin phones or none. The names travel encrypted, and the phone stores none of it.
+- You open it with the button “Game night” on the page “Statistics”. It uses your free Steam Web API key. People and games you left out of the comparison with friends stay out here as well.
+
 ## [3.6.3] – 2026-12-30
 
 ### Added – Five new languages: Indonesian, Vietnamese, Thai, Bengali and Urdu

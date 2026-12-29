@@ -23,7 +23,8 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, mod_desk, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, game_night, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, mod_desk, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle.catalog import CatalogApp  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -130,6 +131,7 @@ class FakeBridge:
         account = Settings(steam_id=ME, api_key="made-up", fc_pause=0, fa_pause=0)
         self.friends = friend_hours.Desk(Path(self.folder.name) / friend_hours.DOC_FILE, ME, lambda: account, client=lambda key: FakeSteam())
         self.friend_ach = friend_achievements.Desk(Path(self.folder.name) / friend_achievements.DOC_FILE, self.friends, lambda: account, client=lambda key: FakeSteam())
+        self.night = self._night()
         self.buy = card_buy.Desk(Path(self.folder.name) / card_buy.DOC_FILE, FakeMarket(), lambda: account,
                                  lambda: [SimpleNamespace(appid=a, playtime_minutes=90 * i) for i, (a, _) in enumerate(GAMES)])
         self.buy._pause = lambda seconds: None
@@ -500,6 +502,29 @@ class FakeBridge:
     def remote_friend_ach(self, ask: dict) -> dict:
         return remote_friend_ach.answer(self.friend_ach, ask)
 
+    def _night(self) -> game_night.Desk:
+        """v3.6.7: the same friends, and a made-up shop that knows how the games are played together and what they cost."""
+        game_night.valid_id = FakeSteam.IDS.__contains__       # no real account has these numbers, and the real check knows it
+        self.night_opts = Settings(language="en", steam_id=ME, api_key="made-up", ng_people=list(FakeSteam.IDS)[1:3],
+                                   ng_groups=[{"name": "Sofa", "ids": list(FakeSteam.IDS)[1:4]}])
+        kinds = ((1, 38), (1, 36), (1, 38, 44), (1, 24, 39), (2,))
+        shop = {a: CatalogApp(name=n, kind=0, cats=kinds[i % 5], free=i % 5 == 1, rv_pct=60 + i * 2, rv_count=900) for i, (a, n) in enumerate(GAMES)}
+
+        def load(ids, *_a, **_k):
+            time.sleep(0.4)
+            return {i: shop[i] for i in ids if i in shop}
+
+        def ask(ids, *_a, **_k):
+            time.sleep(0.4)
+            return {i: addons.Offer(addons.PAID, 0, "", 999 + i % 7 * 500, 1999 + i % 7 * 500, 25, currency="EUR") for i in ids}
+        return game_night.Desk(self.friends, lambda: self.night_opts, load=load, ask=ask)
+
+    def remote_night(self, ask: dict) -> dict:
+        return remote_night.answer(self.night, ask, Translator("en"))
+
+    def _night_action(self, action: str, body: dict) -> dict:
+        return remote_night.action(self.night, action, body, True, Translator("en"), lambda groups: setattr(self.night_opts, "ng_groups", groups))
+
     def _owned(self) -> list:
         return [SimpleNamespace(appid=a, name=name, playtime_minutes=90 * i) for i, (a, name) in enumerate(GAMES)]
 
@@ -855,6 +880,8 @@ class FakeBridge:
             return self.shots.action(action)
         if action.startswith("saves_"):
             return self.save_guard.action(action, body)
+        if action.startswith("night_"):
+            return self._night_action(action, body)
         if action.startswith("friend_ach_"):
             return remote_friends.action(self.friend_ach, action, body, True, lambda key, /, **_: key, "friend_ach_")
         if action == "achievements_start" and body.get("confirm") is not True:

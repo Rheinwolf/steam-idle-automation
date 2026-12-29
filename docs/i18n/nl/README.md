@@ -562,6 +562,7 @@ steam-idle serve playtime
 | 3.6.4 | Browserextensie: marktwaarden op de pagina's van Steam | ✅ |
 | 3.6.5 | Talen en lettertypen hangen alleen nog aan hun mappen | ✅ |
 | 3.6.6 | De lettertypedobbelsteen: elke paar minuten, uren, dagen, weken of maanden een ander lettertype | ✅ |
+| 3.6.7 | Een spelavond met je Steam-vrienden | ✅ |
 
 ## Community
 

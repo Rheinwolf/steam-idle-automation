@@ -44,6 +44,7 @@ struct RoutePage: View {
         case .addons: AddonsView()
         case .launch: LaunchView()
         case .players: PlayersView()
+        case .night: NightView()
         case .cloud: CloudView()
         case .jotter: JotterView()
         case .shops: OtherShopsView()
@@ -380,6 +381,7 @@ private struct LibraryPage: View {
         if model.modsOn { PageLink(route: .mods, title: t("mo_title"), icon: "shippingbox.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
+        if model.nightOn { PageLink(route: .night, title: t("ng_title"), icon: "calendar") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }
         if model.wishesOn { PageLink(route: .wishes, title: t("wp_title"), icon: "tag.fill") }
         if model.savesOn { PageLink(route: .saves, title: t("sv_title"), icon: "externaldrive.fill") }

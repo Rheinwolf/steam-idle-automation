@@ -198,6 +198,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** «Confronta gli obiettivi» nella pagina delle statistiche dell'app e nella pagina di ogni gioco: la classifica, un amico e ogni achievement di un gioco con la data. Sul PC decidi quali telefoni possono vederlo (`remote_friend_achievements`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. In viaggio è cifrato e il telefono non salva nulla.
 
+## Una serata giochi con i tuoi amici di Steam (3.6.7)
+
+- **Su Android e iPhone:** gli stessi gruppi, filtri ed estrazione, anche nella demo. Sul PC decidi quali telefoni possono vederla (`remote_night`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. I nomi viaggiano cifrati e il telefono non ne salva nulla.
+- I nomi dei tuoi amici e i giochi che hanno passano allora da questo PC al telefono, sempre sulla linea cifrata. Steam mostra comunque entrambi a tutti, e il telefono non ne salva nulla.
+
 ## Confronta il tempo di gioco con gli amici anche sul telefono (3.2.1)
 
 - **Android e iPhone:** il confronto con i tuoi amici di Steam si apre ora dalla pagina delle statistiche dell'app: il tuo posto, chi è appena sopra e appena sotto, tutti in ordine e ogni gioco accanto all'amico che ci ha giocato di più. Tutte le ore o le ultime due settimane, con la ricerca.

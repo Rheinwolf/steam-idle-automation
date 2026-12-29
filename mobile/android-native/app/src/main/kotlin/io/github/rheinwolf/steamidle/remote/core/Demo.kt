@@ -103,6 +103,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "achievements" -> achievements(n("appid"))
             "friends" -> friends(query)
             "friend_ach" -> friendAch(query)
+            "night" -> night(query)
             "paid" -> paid(query)
             "wishes" -> wishes(query)
             "saves" -> saves(query)
@@ -136,9 +137,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "shops", "companions", "mods", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "night", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "shops", "companions", "mods", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "cloud_look", "cloud_save", "cloud_stop", "jot_set", "shops_look", "shops_stop", "comp_set", "mods_look", "mods_save", "mods_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "night_load", "night_stop", "night_save", "night_forget", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "cloud_look", "cloud_save", "cloud_stop", "jot_set", "shops_look", "shops_stop", "comp_set", "mods_look", "mods_save", "mods_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -172,7 +173,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "jotter" to true, "shops" to true, "companions" to true, "mods" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "night" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "jotter" to true, "shops" to true, "companions" to true, "mods" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -869,6 +870,47 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         return out.put("total", items.size).put("offset", offset).put("items", JSONArray(items.drop(offset).take(q("limit").toIntOrNull() ?: 50)))
     }
 
+    // the game night (v3.6.7): the same invented friends, and what the shop would say about the games
+    /** [i]: its place in [rows], -1 = only the friends in [owners] have it. [kinds] as on the PC, "share" = one copy is enough. */
+    private class NightDemo(val i: Int, val kinds: String, val reviews: Int, val price: Int, val cut: Int = 0, val appid: Int = 0, val name: String = "", val owners: String = "")
+    private val nightGames = listOf(
+        NightDemo(0, "online coop", 94, 1499, 25), NightDemo(1, "online coop share", 88, 1999), NightDemo(3, "online coop couch share", 91, 1299), NightDemo(5, "online versus", 79, 0),
+        NightDemo(7, "online versus lan", 72, 999, 50), NightDemo(9, "online coop", 85, 2499), NightDemo(11, "couch versus share", 97, 499), NightDemo(-1, "online coop versus", 93, 1950, 40, 900000301, "Moose on a Bus", "toast gertrude owl"),
+        NightDemo(-1, "online versus", 81, 0, 0, 900000302, "Duck Diplomacy", "toast owl"),
+    )
+    private var nightWith = listOf("toast", "gertrude")
+    private var nightAt = 0L // "Read again" was tapped; the invented reading takes four seconds
+    private val nights = mutableListOf("Sofa" to listOf("toast", "gertrude", "owl"), "Lunch break" to listOf("gertrude", "bob"))
+
+    private fun night(ask: Map<String, String>): JSONObject {
+        fun q(name: String, all: List<String>) = ask[name]?.takeIf { it in all } ?: all[0]
+        val kind = q("kind", NightAsk.KINDS); val show = q("show", NightAsk.SHOWS); val played = q("played", NightAsk.PLAYED); val sort = q("sort", NightAsk.SORTS)
+        val with = ask["with"]?.split(",")?.filter { id -> pals.any { it.id == id } } ?: nightWith
+        val group = pals.filter { it.id in with && it.state != "private" }
+        class One(val g: NightDemo) {
+            val appid = if (g.i < 0) g.appid else rows[g.i].appid; val name = if (g.i < 0) g.name else rows[g.i].name; val free = g.price == 0
+            private fun time(p: Pal) = if (g.i < 0) (if (p.id in g.owners) 240 else -1) else p.minutes.getOrElse(g.i) { 0 }
+            val missing = (if (g.i < 0) listOf("") else emptyList()) + group.filter { time(it) < 0 }.map { it.name }
+            val state = when { missing.isEmpty() || free -> "all"; "share" in g.kinds -> "share"; missing.size == 1 -> "buy"; else -> "" }
+            val times = group.map { maxOf(0, time(it)) } + if (g.i < 0) 0 else (rows[g.i].hours * 60).toInt()
+            fun json() = j("appid" to appid, "name" to name, "state" to state, "missing" to JSONArray(missing), "free" to free, "minutes" to times.sum(), "reviews" to g.reviews, "price" to if (missing.isEmpty() || free) "" else euro(g.price), "cut" to if (missing.isEmpty()) 0 else g.cut)
+        }
+        val fit = if (group.isEmpty()) emptyList() else nightGames.map(::One).filter { it.state.isNotEmpty() && (kind == NightAsk.ANY || kind in it.g.kinds.split(" ")) && (played == NightAsk.ANY || it.times.all { m -> if (played == "new") m == 0 else m > 0 }) }
+        val games = fit.filter { show == NightAsk.ANY || it.state == show }.filter { it.name.contains(ask["q"].orEmpty(), true) }.sortedWith(when (sort) {
+            "fresh" -> compareBy { it.times.sum() }; "liked" -> compareByDescending { it.g.reviews }; "name" -> compareBy { it.name }; "price" -> compareBy { if (it.state == "buy") it.g.price else 0 }; else -> compareByDescending { it.times.sum() }
+        })
+        val all = pals.size + 1; val done = if (nightAt == 0L) all else ((clock() - nightAt) / 800).toInt(); val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        val out = j(
+            "ok" to true, "kind" to kind, "show" to show, "played" to played, "sort" to sort, "most" to 20, "left" to 0, "now" to now, "me" to "ok",
+            "people" to pals.map { j("id" to it.id, "name" to it.name, "state" to it.state, "chosen" to (it.id in with)) }, "groups" to nights.map { (name, ids) -> j("name" to name, "ids" to JSONArray(ids)) },
+            "counts" to JSONObject().apply { for (s in NightAsk.STATES) put(s, fit.count { it.state == s }) }, "reading" to j("running" to (done < all), "step" to if (done < pals.size) "people" else "store", "done" to minOf(done, all), "total" to all, "error" to ""),
+            "total" to games.size, "offset" to offset, "items" to games.drop(offset).take(ask["limit"]?.toIntOrNull() ?: 50).map { it.json() },
+        )
+        if (ask["roll"] == "1" && games.isNotEmpty()) out.put("drawn", games.random().json())
+        if (ask["text"] == "1") out.put("text", (listOf(t("ng_title") + ": " + group.joinToString { it.name }) + games.map { "• " + it.name }).joinToString("\n"))
+        return out
+    }
+
     private fun friends(ask: Map<String, String>): JSONObject {
         fun q(name: String) = ask[name].orEmpty()
         val recent = q("by") == "recent"; val both = q("played") == "1"; val at = now - 1800
@@ -1017,6 +1059,10 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friends_stop" -> friendsAt = 0
             "friend_ach_load" -> friendAchAt = clock()
             "friend_ach_stop" -> friendAchAt = 0
+            "night_load" -> nightAt = clock()
+            "night_stop" -> nightAt = 0
+            "night_save" -> { val name = body.text("name").trim(); if (name.isEmpty() || body.text("with").isEmpty()) throw Refused(400, t("ng_pick_one")); nights.removeAll { it.first.equals(name, true) }; nights.add(0, name to body.text("with").split(",")) }
+            "night_forget" -> nights.removeAll { it.first.equals(body.text("name"), true) }
             "paid_look" -> paidAt = clock()
             "wish_look" -> wishAt = clock()
             "saves_look", "shots_look" -> {}

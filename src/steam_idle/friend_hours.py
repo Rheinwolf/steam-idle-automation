@@ -425,7 +425,7 @@ class Desk(Reader):
         client = self._client(key)
         if book.free != opts["fc_free"]:        # two ways of counting must not stand side by side
             book.free, book.shelves = opts["fc_free"], {}
-        if not only and (everything or not self.young(book.friends_time)):
+        if not book.friends_time or not only and (everything or not self.young(book.friends_time)):
             book.friends = {f.id: f for f in client.everyone(self.me)}
             book.shelves = {i: s for i, s in book.shelves.items() if i in book.friends or i == self.me}
             book.friends_time = self._clock()

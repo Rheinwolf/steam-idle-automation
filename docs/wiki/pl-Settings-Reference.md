@@ -1002,6 +1002,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `fc_pause` | 1 | Porównaj ze znajomymi – Przerwa między pytaniami (sekundy) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Porównaj ze znajomymi – Godziny znajomych są aktualne przez tyle godzin [1–720] (3.1.2) |
 | `fc_hidden` | [] | Porównaj ze znajomymi – Nigdy nie pytaj tej osoby (3.1.2) |
+| `ng_kind` | `any` | Wieczór gier – Co umożliwia: `any` = Wszystkie gry wieloosobowe / `online` = Online / `coop` = Razem (kooperacja) / `versus` = Przeciwko sobie / `couch` = Na jednej kanapie / `lan` = W sieci lokalnej (3.6.7) |
+| `ng_show` | `any` | Wieczór gier – Kto ją ma: `any` = Wszystko, co się da / `all` = Mają wszyscy / `share` = Wystarczy jedna kopia / `buy` = Komuś brakuje (3.6.7) |
+| `ng_sort` | `played` | Wieczór gier – Kolejność: `played` = Najwięcej wspólnych godzin / `fresh` = Najpierw prawie niegrane / `liked` = Najpierw najlepiej oceniane / `name` = Według nazwy / `price` = Najpierw najtańsze (3.6.7) |
+| `ng_played` | `any` | Wieczór gier – Dotychczas grane: `any` = Nowe i znane / `new` = Nowa dla wszystkich / `known` = Znają ją wszyscy (3.6.7) |
+| `ng_missing` | 1 | Wieczór gier – Proponuj zakup, gdy gry brakuje najwyżej tylu osobom (0 = nigdy) [0–10] (3.6.7) |
+| `ng_price` | 0 | Wieczór gier – Proponuj zakup do tej ceny na osobę (0 = obojętnie) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Wieczór gier – Recenzje: co najmniej tyle procent pozytywnych (0 = obojętnie) [0–100] (3.6.7) |
+| `ng_share` | wł. | Wieczór gier – Licz gry z Remote Play Together, gdzie wystarczy jedna kopia (3.6.7) |
+| `ng_free` | wł. | Wieczór gier – Pokazuj darmowe gry, które ktoś musi jeszcze dodać (3.6.7) |
+| `ng_most` | 2000 | Wieczór gier – Pytaj sklep najwyżej o tyle gier [100–20000] (3.6.7) |
+| `ng_open` | wł. | Wieczór gier – Czytaj brakujące dane, gdy tylko grupa się zmieni (3.6.7) |
+| `ng_names` | wł. | Wieczór gier – Napisz w skopiowanym tekście, komu brakuje gry (3.6.7) |
+| `ng_skip` | – | Wieczór gier – Pomijaj te gry (AppID) (3.6.7) |
+| `ng_hours` | 24 | Wieczór gier – Dane ze sklepu są ważne przez tyle godzin [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Porównaj osiągnięcia – Miejsca liczą: `unlocked` = odblokowane osiągnięcia / `perfect` = gry na 100 % / `average` = średni postęp (3.2.6) |
 | `fa_view` | `friends` | Porównaj osiągnięcia – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (3.2.6) |
 | `fa_show` | `all` | Porównaj osiągnięcia – U jednego znajomego pokaż: `all` = wszystkie gry / `theirs` = znajomy ma więcej / `mine` = Ty masz więcej (3.2.6) |
@@ -1077,6 +1091,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_sync_phones` (3.1.5) | wł. | Sparowane telefony, które mogą zmieniać ustawienia, dzielą ustawienia tego komputera |
 | `remote_friends` (3.2.1) | `all` | Telefony mogą widzieć porównanie ze znajomymi: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy i godziny znajomych trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Telefon niczego z tego nie zapisuje. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefony mogą widzieć porównanie osiągnięć: `same` = Tak jak przy godzinach / `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Nazwy znajomych i ich osiągnięcia trafiają wtedy z tego PC na telefon, zawsze szyfrowanym łączem. Steam i tak pokazuje jedno i drugie wszystkim, a telefon niczego z tego nie zapisuje. |
+| `remote_night` (3.6.7) | `same` | Telefony mogą widzieć wieczór gier: `same` = Tak jak przy godzinach / `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Imiona znajomych i ich gry trafiają wtedy z tego PC na telefon, zawsze szyfrowaną linią. Steam i tak pokazuje to każdemu, a telefon nic z tego nie zapisuje. |
 | `remote_paid` (3.3.0) | `admin` | Które telefony mogą widzieć zapłacone ceny: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. To, co kupiono i ile kosztowało, trafia wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Dane płatnicze nie są czytane ani wysyłane. |
 | `remote_wishes` (3.3.3) | `all` | Które telefony mogą widzieć listę życzeń: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Lista, ceny i twoje życzenia trafiają wtedy z tego PC na te telefony, tylko szyfrowanym łączem. Życzenie może zmienić tylko telefon, który może sterować. |
 | `remote_saves` (3.3.4) | `all` | Które telefony mogą widzieć kopie zapisów gier: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Na te telefony trafiają tylko nazwy gier oraz data i rozmiar kopii, nigdy plik. Telefon, który może sterować, może też uruchomić kopię. |

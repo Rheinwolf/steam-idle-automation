@@ -1002,6 +1002,20 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `fc_pause` | 1 | Comparer avec les amis – Pause entre deux questions (secondes) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Comparer avec les amis – Les heures des amis restent valables ce nombre d'heures [1–720] (3.1.2) |
 | `fc_hidden` | [] | Comparer avec les amis – Ne jamais demander à cette personne (3.1.2) |
+| `ng_kind` | `any` | Soirée jeux – Ce que le jeu permet: `any` = Tous les jeux multijoueurs / `online` = En ligne / `coop` = Ensemble (coop) / `versus` = Les uns contre les autres / `couch` = Sur un même canapé / `lan` = En réseau local (3.6.7) |
+| `ng_show` | `any` | Soirée jeux – Qui l'a: `any` = Tout ce qui est possible / `all` = Tout le monde l'a / `share` = Un exemplaire suffit / `buy` = Il manque à quelqu'un (3.6.7) |
+| `ng_sort` | `played` | Soirée jeux – Ordre: `played` = Le plus d'heures ensemble / `fresh` = Les moins joués d'abord / `liked` = Les mieux évalués d'abord / `name` = Par nom / `price` = Les moins chers d'abord (3.6.7) |
+| `ng_played` | `any` | Soirée jeux – Joué jusqu'ici: `any` = Nouveaux et connus / `new` = Nouveau pour tous / `known` = Tout le monde le connaît (3.6.7) |
+| `ng_missing` | 1 | Soirée jeux – Proposer l'achat si le jeu manque au plus à ce nombre de personnes (0 = jamais) [0–10] (3.6.7) |
+| `ng_price` | 0 | Soirée jeux – Proposer l'achat jusqu'à ce prix par personne (0 = peu importe) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Soirée jeux – Évaluations : au moins ce pourcentage de positives (0 = peu importe) [0–100] (3.6.7) |
+| `ng_share` | activé | Soirée jeux – Compter les jeux avec Remote Play Together, où un exemplaire suffit (3.6.7) |
+| `ng_free` | activé | Soirée jeux – Montrer les jeux gratuits que quelqu'un doit encore ajouter (3.6.7) |
+| `ng_most` | 2000 | Soirée jeux – Interroger le magasin sur ce nombre de jeux au plus [100–20000] (3.6.7) |
+| `ng_open` | activé | Soirée jeux – Lire ce qui manque dès que le groupe change (3.6.7) |
+| `ng_names` | activé | Soirée jeux – Dire dans le texte copié à qui il manque un jeu (3.6.7) |
+| `ng_skip` | – | Soirée jeux – Ignorer ces jeux (AppID) (3.6.7) |
+| `ng_hours` | 24 | Soirée jeux – Les informations du magasin restent valables ce nombre d'heures [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Comparer les succès – Les places comptent: `unlocked` = succès débloqués / `perfect` = jeux à 100 % / `average` = progression moyenne (3.2.6) |
 | `fa_view` | `friends` | Comparer les succès – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (3.2.6) |
 | `fa_show` | `all` | Comparer les succès – Pour un ami, montrer: `all` = tous les jeux / `theirs` = votre ami en a plus / `mine` = vous en avez plus (3.2.6) |
@@ -1077,6 +1091,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_sync_phones` (3.1.5) | activé | Les téléphones associés autorisés à modifier les réglages partagent ceux de ce PC |
 | `remote_friends` (3.2.1) | `all` | Les téléphones peuvent voir la comparaison avec les amis: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms et les heures de vos amis vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Le téléphone n'en enregistre rien. |
 | `remote_friend_achievements` (3.2.6) | `same` | Les téléphones peuvent voir la comparaison des succès: `same` = Comme pour les heures / `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms de vos amis et leurs succès vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien. |
+| `remote_night` (3.6.7) | `same` | Les téléphones peuvent voir la soirée jeux: `same` = Comme pour les heures / `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Les noms de tes amis et leurs jeux vont alors de ce PC au téléphone, toujours par la ligne chiffrée. Steam montre de toute façon les deux à tout le monde, et le téléphone n'en enregistre rien. |
 | `remote_paid` (3.3.0) | `admin` | Téléphones autorisés à voir les prix payés: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Vos achats et leurs prix vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Aucune donnée de paiement n'est lue ni envoyée. |
 | `remote_wishes` (3.3.3) | `all` | Téléphones autorisés à voir la liste de souhaits: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. La liste, ses prix et vos souhaits vont alors de ce PC à ces téléphones, uniquement par la liaison chiffrée. Pour changer un souhait, le téléphone doit pouvoir commander. |
 | `remote_saves` (3.3.4) | `all` | Téléphones autorisés à voir les copies de sauvegardes: `all` = Tous les téléphones associés / `control` = Seulement les téléphones avec « Commande » ou « Admin » / `admin` = Seulement les téléphones admin / `off` = Aucun téléphone, seulement ce PC. Seuls les noms des jeux, la date et la taille des copies vont à ces téléphones, jamais un fichier. Un téléphone qui peut commander peut aussi lancer une copie. |

@@ -198,6 +198,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** «Comparar logros» en la página de estadísticas de la aplicación y en la página de cada juego: la clasificación, un amigo y cada logro de un juego con su fecha. En el PC decides qué móviles pueden verlo (`remote_friend_achievements`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Va cifrado por el camino y el móvil no guarda nada.
 
+## Una noche de juegos con tus amigos de Steam (3.6.7)
+
+- **En Android y iPhone:** los mismos grupos, filtros y sorteo, también en la demo. En el PC decides qué móviles pueden verlo (`remote_night`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Los nombres viajan cifrados y el móvil no guarda nada.
+- Los nombres de tus amigos y qué juegos tienen van entonces de este PC al móvil, siempre por la línea cifrada. Steam muestra ambas cosas a todos de todos modos, y el móvil no guarda nada.
+
 ## Compara tu tiempo de juego con amigos también en el móvil (3.2.1)
 
 - **Android y iPhone:** la comparación con tus amigos de Steam se abre ahora desde la página de estadísticas de la aplicación: tu puesto, quién está justo por encima y por debajo, todos en orden y cada juego junto al amigo que más lo ha jugado. Todas las horas o las dos últimas semanas, con búsqueda.

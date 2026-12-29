@@ -127,6 +127,7 @@ def rights_from(source: Any) -> dict[str, Any]:
     out["remote_shot_pics"] = who if (who := get("remote_shot_pics", FRIENDS[-1])) in FRIENDS else FRIENDS[-1]
     out["remote_paid"] = who if (who := get("remote_paid", PAID)) in FRIENDS else PAID
     out["remote_friend_achievements"] = who if (who := get("remote_friend_achievements", FRIEND_ACH[0])) in FRIEND_ACH else FRIEND_ACH[0]
+    out["remote_night"] = who if (who := get("remote_night", FRIEND_ACH[0])) in FRIEND_ACH else FRIEND_ACH[0]
     out["remote_new_role"] = READ if get("remote_new_role", CONTROL) == READ else CONTROL
     for key, (default, low, high) in NUMBERS.items():
         try:

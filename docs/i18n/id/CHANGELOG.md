@@ -8,6 +8,16 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Ditambahkan – Malam game bersama teman-teman Steam-mu
+- **Apa yang bisa kita semua mainkan malam ini?** Centang siapa yang ikut, dan “Malam game” menampilkan game multipemain seluruh kelompok: siapa yang punya, berapa jam gabungan kalian, ulasan, dan harganya. Simpan grupnya, dan lain kali cukup satu klik.
+- **Bukan hanya yang dimiliki semua orang:** untuk game dengan Remote Play Together, satu salinan cukup untuk kalian semua. Game gratis dan game yang hanya belum dimiliki satu orang juga ada di daftar, lengkap dengan nama dan harga. Program ini tidak pernah membeli apa pun.
+- **Sesuai malam kalian:** online, co-op, saling melawan, di satu sofa, atau di jaringan lokal; baru untuk semua atau sudah dikenal semua; menurut jam, ulasan, nama, atau harga. Kalau tetap tidak sepakat, undian yang memutuskan, dan daftarnya masuk ke obrolan kalian sebagai teks.
+- **Tidak ada tebakan:** orang yang menyembunyikan gamenya di Steam disebutkan, tetapi tidak dihitung. Toko hanya ditanya soal game, tidak pernah soal orang. Steam tidak memberi tahu berapa orang yang muat dalam satu game, jadi lihat halaman tokonya sebelum kalian semua memasangnya.
+- **Di Android dan iPhone:** grup, filter, dan undian yang sama, juga di demo. Di PC kamu menentukan HP mana yang boleh melihatnya (`remote_night`): sama seperti untuk jam, semua, yang punya “Kontrol”, hanya HP admin, atau tidak ada. Nama dikirim terenkripsi, dan HP tidak menyimpan apa pun.
+- Buka dengan tombol “Malam game” di halaman “Statistik”. Fitur ini memakai kunci Steam Web API gratismu. Orang dan game yang kamu keluarkan dari perbandingan dengan teman juga tidak ikut di sini.
+
 ## [3.6.3] – 2026-12-30
 
 ### Ditambahkan – Lima bahasa baru: Indonesia, Vietnam, Thai, Bengali, dan Urdu

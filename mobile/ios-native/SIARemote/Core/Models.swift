@@ -183,6 +183,8 @@ struct Ping {
     var canCheck: Bool { capabilities.contains("steamcheck") }
     /// The same as `canFriends` for the achievements (v3.2.6+).
     var canFriendAch: Bool { capabilities.contains("friend_ach") }
+    /// What several friends can play together (v3.6.7+).
+    var canNight: Bool { capabilities.contains("night") }
     /// The PC puts missing trading cards together (v3.2.7+).
     var canBuy: Bool { capabilities.contains("buy") }
     /// The PC collects the news of the own games (v3.2.4+).
@@ -246,10 +248,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false, downloads = false, gone = false, addons = false, launch = false, players = false, cloud = false, jotter = false, shops = false, companions = false, mods = false
+    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false, downloads = false, gone = false, addons = false, launch = false, players = false, cloud = false, jotter = false, shops = false, companions = false, mods = false, night = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"]); downloads = J.b(j["downloads"]); gone = J.b(j["gone"]); addons = J.b(j["addons"]); launch = J.b(j["launch"]); players = J.b(j["players"]); cloud = J.b(j["cloud"]); jotter = J.b(j["jotter"]); shops = J.b(j["shops"]); companions = J.b(j["companions"]); mods = J.b(j["mods"])
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"]); downloads = J.b(j["downloads"]); gone = J.b(j["gone"]); addons = J.b(j["addons"]); launch = J.b(j["launch"]); players = J.b(j["players"]); cloud = J.b(j["cloud"]); jotter = J.b(j["jotter"]); shops = J.b(j["shops"]); companions = J.b(j["companions"]); mods = J.b(j["mods"]); night = J.b(j["night"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }

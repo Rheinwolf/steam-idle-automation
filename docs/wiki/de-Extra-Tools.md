@@ -368,6 +368,15 @@ Deine Achievements neben denen deiner Steam-Freunde: alle zusammen, Freund für 
 - **Wo du es findest:** Knopf „Achievements vergleichen“ auf der Seite *Statistik*. Freunde und Spiele, die du beim Stundenvergleich ausgelassen hast, fehlen auch hier.
 - **Auch auf Android und iPhone:** „Achievements vergleichen“ auf der Statistik-Seite der App und auf der Seite jedes Spiels: die Rangliste, ein Freund und jedes Achievement eines Spiels mit Datum. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_friend_achievements`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Unterwegs ist es verschlüsselt, und das Handy speichert nichts davon.
 
+## 🎲 Ein Spieleabend mit deinen Steam-Freunden (3.6.7)
+
+- **Was können wir heute alle spielen?** Hake an, wer mitmacht, und „Spieleabend“ zeigt die Mehrspieler-Spiele der ganzen Runde: wer sie hat, wie viele Stunden ihr zusammen habt, die Bewertungen und den Preis. Speichere die Gruppe, dann reicht beim nächsten Mal ein Klick.
+- **Nicht nur, was alle haben:** Bei Spielen mit Remote Play Together reicht ein Exemplar für alle. Gratis-Spiele und solche, die nur einem von euch fehlen, stehen auch in der Liste, mit Namen und Preis. Das Programm kauft nie etwas.
+- **Passend zu eurem Abend:** online, Koop, gegeneinander, auf einem Sofa oder im lokalen Netzwerk; neu für alle oder allen bekannt; nach Stunden, Bewertungen, Name oder Preis. Könnt ihr euch trotzdem nicht einigen, entscheidet das Los, und die Liste wandert als Text in euren Chat.
+- **Geraten wird nicht:** Wer seine Spiele bei Steam verbirgt, wird genannt, aber nicht mitgezählt. Der Shop wird nach Spielen gefragt, nie nach Personen. Steam verrät nicht, wie viele Leute in ein Spiel passen, also schau auf die Shopseite, bevor es alle installieren.
+- **Auf Android und iPhone:** dieselben Gruppen, Filter und dasselbe Los, auch in der Demo. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_night`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Die Namen reisen verschlüsselt, und das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Spieleabend“ auf der Seite „Statistik“. Er nutzt deinen kostenlosen Steam-Web-API-Schlüssel. Personen und Spiele, die du beim Vergleich mit Freunden auslässt, bleiben auch hier draußen.
+
 ## 🔎 Store-Suche (1.4.9)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

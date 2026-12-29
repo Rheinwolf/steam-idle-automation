@@ -198,6 +198,11 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 
 - **Cả trên Android và iPhone:** “So sánh thành tựu” trên trang thống kê của ứng dụng và trên trang của mỗi game: bảng xếp hạng, một người bạn và mọi thành tựu của một game kèm ngày. Trên PC, bạn quyết định điện thoại nào được xem (`remote_friend_achievements`): như với số giờ, tất cả, những cái có “Điều khiển”, chỉ điện thoại quản trị hoặc không cái nào. Trên đường đi nó được mã hóa, và điện thoại không lưu gì trong số đó.
 
+## Tối chơi game cùng bạn bè trên Steam (3.6.7)
+
+- **Trên Android và iPhone:** cùng những nhóm, bộ lọc và bốc thăm đó, có cả trong bản demo. Bạn quyết định trên PC điện thoại nào được xem (`remote_night`): như với số giờ, tất cả, máy có quyền “Điều khiển”, chỉ điện thoại quản trị hoặc không máy nào. Tên được truyền mã hóa, và điện thoại không lưu lại gì.
+- Khi đó tên bạn bè và những game họ có đi từ PC này tới điện thoại, luôn qua đường truyền mã hóa. Steam vốn đã hiện cả hai cho mọi người, và điện thoại không lưu lại gì.
+
 ## So sánh thời gian chơi với bạn bè, cả trên điện thoại (3.2.1)
 
 - **Android và iPhone:** phần so sánh với bạn bè Steam giờ mở được từ trang thống kê của ứng dụng: hạng của bạn, ai ở ngay trên và dưới bạn, tất cả mọi người theo thứ tự, và mỗi game bên cạnh người bạn chơi nó nhiều nhất. Mọi giờ hoặc hai tuần gần nhất, có tìm kiếm.

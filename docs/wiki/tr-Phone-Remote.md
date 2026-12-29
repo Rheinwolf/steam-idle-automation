@@ -198,6 +198,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** uygulamanın istatistik sayfasında ve her oyunun sayfasında “Başarımları karşılaştır”: sıralama, tek bir arkadaş ve bir oyunun her başarımı tarihiyle birlikte. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_friend_achievements`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Yolda şifrelidir ve telefon hiçbirini kaydetmez.
 
+## Steam arkadaşlarınla oyun gecesi (3.6.7)
+
+- **Android ve iPhone'da:** aynı gruplar, filtreler ve kura, demoda da var. Hangi telefonların görebileceğine PC'de sen karar verirsin (`remote_night`): saatlerdeki gibi, hepsi, “Kontrol” yetkisi olanlar, yalnızca yönetici telefonları veya hiçbiri. Adlar şifreli gider ve telefon hiçbirini kaydetmez.
+- O zaman arkadaşlarının adları ve sahip oldukları oyunlar bu bilgisayardan telefona, her zaman şifreli hattan gider. Steam ikisini de zaten herkese gösterir ve telefon hiçbirini saklamaz.
+
 ## Oyun süreni telefonda da arkadaşlarınla karşılaştır (3.2.1)
 
 - **Android ve iPhone:** Steam arkadaşlarınla karşılaştırma artık uygulamanın istatistik sayfasından açılıyor: sıran, hemen üstünde ve altında kim olduğu, sırayla herkes ve her oyunun yanında onu en çok oynayan arkadaşın. Tüm saatler ya da son iki hafta, arama ile.

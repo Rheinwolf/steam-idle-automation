@@ -9,6 +9,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .friend_ach_dialog import open_friend_achievements
 from .friends_dialog import open_friends
+from .night_dialog import open_night
 from .part_base import Part
 
 
@@ -33,3 +34,9 @@ class FriendAchievements(Part):
     """v3.2.6"""
     def build(self) -> None:
         self.row(self.button("fa_title", lambda: open_friend_achievements(self.win), FIF.CERTIFICATE, primary=True))
+
+
+class GameNight(Part):
+    """v3.6.7"""
+    def build(self) -> None:
+        self.row(self.button("ng_title", lambda: open_night(self.win), FIF.GAME, primary=True))
