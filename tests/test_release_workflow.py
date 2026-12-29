@@ -39,53 +39,68 @@ class ReleaseNotesTest(unittest.TestCase):
     def write(self, name, text):
         (self.root / name).write_text(f"# C\n\n## [1.2.3] – x\n\n{text}\n\n## [1.2.2] – x\n\nolder\n", encoding="utf-8")
 
-    def test_news_first_then_downloads_then_tests(self):
+    def test_news_first_then_downloads_then_details(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
-        self.assertTrue(text.startswith("## ✨ What's new <!-- in both programs -->\n\n### Added – X\n**For:** "))
-        self.assertLess(text.index("**New:** thing"), text.index("## ⬇️ Downloads"))
+        self.assertTrue(text.startswith(f"{release_notes.DESKTOP}\n\n### Added – X\n- **New:** thing"))
+        self.assertLess(text.index("\n\n🧪 **Tests:** +3\n\n"), text.index("## ⬇️ Downloads"))
         self.assertLess(text.index("</table>"), text.index("<details>"))
-        self.assertIn("\n\n- +3\n\n</details>", text)
+        self.assertNotIn("Tests", text[text.index("## ⬇️"):])  # they stand in the block of their program
         self.assertNotIn("Two parts", text)
         self.assertNotIn("older", text)
         self.assertNotIn("shared change log", text)
         self.assertNotIn("**Own:**", text)  # the log of the Flutter program (until v2.2.8) is not read any more
         self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
 
-    def test_a_program_without_changes_of_its_own_has_no_section(self):
+    def test_a_change_for_both_stands_in_both_blocks(self):
+        self.write("CHANGELOG.md", "### Added – X\n- **Here:** a list in the window of the program is new. More about it.\n"
+                   "- **Android and iPhone:** the same list opens from the page of the library. Even more.")
         text = release_notes.build("1.2.3", "o/r", self.root)
-        self.assertNotIn("## 🖥️", text)
-        self.assertNotIn("## 📱", text)
-        self.assertNotIn(release_notes.NOTHING_NEW, text)
+        desktop, phone = text[:text.index("## ⬇️")].split("## 📱")
+        self.assertIn("### Added – X\n- **Here:** a list in the window of the program is new.\n", desktop)
+        self.assertNotIn("Android and iPhone:", desktop)
+        self.assertIn("### Added – X\n- **Android and iPhone:** the same list opens from the page of the library.\n", phone)
+        self.assertNotIn("Here", phone)
+        self.assertIn("More about it.", text[text.index("<details>"):])  # nothing gets lost
+        self.assertEqual(updater.release_notes(text).count("### "), 1)
 
     def test_only_the_desktop_app_changed(self):
         self.write("CHANGELOG.md", "")
         self.write("CHANGELOG-Python.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +2")
         text = release_notes.build("1.2.3", "o/r", self.root)
-        self.assertTrue(text.startswith("## 🖥️ Only in the desktop app <!-- python -->\n\n### Fixed – Z\n"
-                                        f"**For:** {release_notes.COMPUTER}\n\n- **Mine:** a\n\n## ⬇️"))
-        self.assertNotIn("✨", text)
-        self.assertEqual(updater.release_notes(text).splitlines()[-1], "- **Mine:** a")
+        self.assertTrue(text.startswith(f"{release_notes.DESKTOP}\n\n### Fixed – Z\n- **Mine:** a\n\n🧪 **Tests:** +2\n\n"
+                                        f"{release_notes.PHONE}\n\n{release_notes.NOTHING_NEW}\n\n## ⬇️"))
 
     def test_only_the_phone_app_changed(self):
         self.write("CHANGELOG.md", "")
-        self.write("CHANGELOG-Mobile.md", "### Fixed – Z\n- **Mine:** a")
+        self.write("CHANGELOG-Mobile.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +5")
         text = release_notes.build("1.2.3", "o/r", self.root)
-        self.assertIn(f"**For:** {release_notes.PHONES}\n\n- **Mine:** a", text)
-        self.assertEqual(updater.release_notes(text), release_notes.NOTHING_NEW)  # not the whole page
+        self.assertTrue(text.startswith(f"{release_notes.DESKTOP}\n\n{release_notes.NOTHING_NEW}\n\n🧪 **Tests:** +3\n\n"
+                                        f"{release_notes.PHONE_ONLY}\n\n### Fixed – Z\n- **Mine:** a\n\n🧪 **Tests:** +5\n"))
+        self.assertTrue(updater.release_notes(text).startswith(f"{release_notes.PHONE}\n\n### Fixed – Z\n"))  # the news first
 
-    def test_every_change_names_its_devices(self):
-        both = f"{release_notes.COMPUTER} · {release_notes.PHONES}"
-        for title, text, wanted in (
-                ("News of your games", "- **Android and iPhone:** the same list", both),
-                ("A die picks a game", "- **Roll:** in the window", release_notes.COMPUTER),
-                ("Compare your playtime with friends on the phone too", "- on the PC", release_notes.PHONES),
-                ("Phone app: the demo no longer mixes with your real PC", "- a", release_notes.PHONES),
-                ("Tell your PC what to do: voice commands in the phone app", "- PC", release_notes.PHONES),
-                ("Android and iPhone apps on the same footing", "- a", release_notes.PHONES),
-                ("A party, on the PC and on the phone", "- phone", both),
-                ("Android: a widget", "- iPhone later", "📱 Android"),
-                ("iPhone: the widget catches up with Android", "- a", "📱 iPhone")):
-            self.assertEqual(release_notes.devices(title, text), wanted, title)
+    def test_nothing_changed(self):
+        self.write("CHANGELOG.md", "")
+        text = release_notes.build("1.2.3", "o/r", self.root)
+        self.assertEqual(text[:text.index("## ⬇️")].count(release_notes.NOTHING_NEW), 2)
+
+    def test_changes_of_the_phone_app_alone(self):
+        for title, wanted in (("News of your games", False), ("A party, on the PC and on the phone", False),
+                              ("Compare your playtime with friends on the phone too", True),
+                              ("Phone app: the demo no longer mixes with your real PC", True),
+                              ("Tell your PC what to do: voice commands in the phone app", True),
+                              ("iPhone: the widget catches up with Android", True)):
+            self.assertEqual(release_notes.only_phone(title), wanted, title)
+
+    def test_points_are_cut_between_sentences(self):
+        short = release_notes.short
+        self.assertEqual(short("- **A:** the first sentence is long enough to stand alone. Second."),
+                         "- **A:** the first sentence is long enough to stand alone.")
+        self.assertEqual(short("- **A:** the game waited forever and nothing at all started. Now it runs. Third."),
+                         "- **A:** the game waited forever and nothing at all started. Now it runs.")
+        self.assertEqual(short("- **A:** choose “Stop. Then start again” (or not. Really) whenever you like it. More."),
+                         "- **A:** choose “Stop. Then start again” (or not. Really) whenever you like it.")
+        self.assertEqual(release_notes.about_phone("- **Where:** right-click a game. On the phone it is below the list."),
+                         "- **Where:** On the phone it is below the list.")
 
     def test_download_table(self):
         table = release_notes.downloads("1.2.3", "o/r")
@@ -100,7 +115,7 @@ class ReleaseNotesTest(unittest.TestCase):
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertIn("**New:** thing", updater.release_notes(text))
         self.assertNotIn("Downloads", updater.release_notes(text))
-        self.assertNotIn("+3", updater.release_notes(text))
+        self.assertIn("**Tests:** +3", updater.release_notes(text))
 
     def test_every_link_is_a_file_that_stays_on_the_page(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
