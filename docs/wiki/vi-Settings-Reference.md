@@ -1002,6 +1002,20 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `fc_pause` | 1 | So sánh với bạn bè – Nghỉ giữa hai câu hỏi (giây) [0–60] (3.1.2) |
 | `fc_hours` | 24 | So sánh với bạn bè – Số giờ của bạn bè được coi là còn mới trong chừng này giờ [1–720] (3.1.2) |
 | `fc_hidden` | [] | So sánh với bạn bè – Không bao giờ hỏi người này (3.1.2) |
+| `ng_kind` | `any` | Tối chơi game – Chơi được kiểu gì: `any` = Mọi game nhiều người chơi / `online` = Trực tuyến / `coop` = Cùng nhau (co-op) / `versus` = Đấu với nhau / `couch` = Chung một ghế sofa / `lan` = Trong mạng nội bộ (3.6.7) |
+| `ng_show` | `any` | Tối chơi game – Ai có game: `any` = Mọi game chơi được / `all` = Ai cũng có / `share` = Một bản là đủ / `buy` = Có người chưa có (3.6.7) |
+| `ng_sort` | `played` | Tối chơi game – Thứ tự: `played` = Nhiều giờ chơi cộng lại nhất / `fresh` = Ít chơi nhất trước / `liked` = Đánh giá tốt nhất trước / `name` = Theo tên / `price` = Rẻ nhất trước (3.6.7) |
+| `ng_played` | `any` | Tối chơi game – Đã chơi đến đâu: `any` = Mới và quen / `new` = Mới với tất cả / `known` = Ai cũng biết (3.6.7) |
+| `ng_missing` | 1 | Tối chơi game – Gợi ý mua khi số người chưa có game nhiều nhất là (0 = không bao giờ) [0–10] (3.6.7) |
+| `ng_price` | 0 | Tối chơi game – Gợi ý mua tới mức giá này mỗi người (0 = giá nào cũng được) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Tối chơi game – Đánh giá: ít nhất chừng này phần trăm tích cực (0 = bao nhiêu cũng được) [0–100] (3.6.7) |
+| `ng_share` | bật | Tối chơi game – Tính cả game có Remote Play Together, chỉ cần một bản là đủ (3.6.7) |
+| `ng_free` | bật | Tối chơi game – Hiện game miễn phí mà ai đó còn phải thêm vào thư viện (3.6.7) |
+| `ng_most` | 2000 | Tối chơi game – Hỏi cửa hàng về nhiều nhất chừng này game [100–20000] (3.6.7) |
+| `ng_open` | bật | Tối chơi game – Đọc phần còn thiếu ngay khi nhóm thay đổi (3.6.7) |
+| `ng_names` | bật | Tối chơi game – Ghi trong văn bản đã chép ai chưa có game (3.6.7) |
+| `ng_skip` | – | Tối chơi game – Bỏ qua các game này (AppID) (3.6.7) |
+| `ng_hours` | 24 | Tối chơi game – Thông tin từ cửa hàng có giá trị trong chừng này giờ [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | So sánh thành tựu – Thứ hạng tính theo: `unlocked` = thành tựu đã mở khóa / `perfect` = game đạt 100% / `average` = mức hoàn thành trung bình (3.2.6) |
 | `fa_view` | `friends` | So sánh thành tựu – Hiện trước: `friends` = Bạn bè / `together` = Một người bạn / `games` = Từng game (3.2.6) |
 | `fa_show` | `all` | So sánh thành tựu – Với một người bạn, hiện: `all` = mọi game / `theirs` = bạn bè của bạn có nhiều hơn / `mine` = bạn có nhiều hơn (3.2.6) |
@@ -1077,6 +1091,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `remote_sync_phones` (3.1.5) | bật | Điện thoại đã ghép đôi được phép đổi cài đặt sẽ dùng chung cài đặt của PC này |
 | `remote_friends` (3.2.1) | `all` | Điện thoại được xem so sánh với bạn bè: `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Khi đó tên và số giờ của bạn bè đi từ PC này sang điện thoại, luôn qua đường truyền mã hóa. Điện thoại không lưu gì trong số đó. |
 | `remote_friend_achievements` (3.2.6) | `same` | Điện thoại được xem so sánh thành tựu: `same` = Như với số giờ / `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Khi đó tên của bạn bè và thành tựu của họ đi từ PC này sang điện thoại, luôn qua đường truyền mã hóa. Dù sao Steam cũng cho mọi người thấy cả hai, và điện thoại không lưu gì trong số đó. |
+| `remote_night` (3.6.7) | `same` | Điện thoại được xem tối chơi game: `same` = Như với số giờ / `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Khi đó tên bạn bè và những game họ có đi từ PC này tới điện thoại, luôn qua đường truyền mã hóa. Steam vốn đã hiện cả hai cho mọi người, và điện thoại không lưu lại gì. |
 | `remote_paid` (3.3.0) | `admin` | Điện thoại nào được xem giá đã trả: `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Khi đó những gì bạn đã mua và giá của chúng đi từ PC này sang các điện thoại ấy, chỉ qua đường truyền mã hóa. Không đọc và không gửi dữ liệu thanh toán nào. |
 | `remote_wishes` (3.3.3) | `all` | Những điện thoại nào được xem danh sách ước: `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Khi đó danh sách, giá và mong muốn của bạn đi từ PC này sang các điện thoại ấy, chỉ qua đường truyền mã hóa. Muốn sửa một mong muốn thì cần điện thoại được điều khiển. |
 | `remote_saves` (3.3.4) | `all` | Những điện thoại nào được xem các bản sao lưu bản lưu: `all` = Mọi điện thoại đã ghép đôi / `control` = Chỉ điện thoại có quyền “Điều khiển” hoặc “Quản trị” / `admin` = Chỉ điện thoại quản trị / `off` = Không điện thoại nào, chỉ PC này. Chỉ tên game cùng ngày và dung lượng của các bản sao lưu đi sang các điện thoại ấy, không bao giờ là một tệp. Điện thoại được điều khiển cũng có thể bắt đầu một lần sao lưu. |

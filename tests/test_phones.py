@@ -252,7 +252,7 @@ class HomeTest(unittest.TestCase):
         self.assertEqual(self.p.bridge.actions, ["idle_start"])
         self.assertEqual(look.ask("GET", "status")[1]["me"] | {"id": ""},
                          {"id": "", "name": "Look", "role": "read", "login": False, "log": False, "settings": False, "friends": False,
-                          "friend_ach": False, "paid": False, "wishes": False, "saves": False, "level": False, "steam_check": False, "shots": False, "shot_pics": False, "room": False, "diary": False, "trophies": False, "pile": False, "downloads": False, "gone": False, "addons": False, "launch": False, "players": False, "cloud": False, "mods": False, "jotter": False, "shops": False, "companions": False, "road": ""})
+                          "friend_ach": False, "night": False, "paid": False, "wishes": False, "saves": False, "level": False, "steam_check": False, "shots": False, "shot_pics": False, "room": False, "diary": False, "trophies": False, "pile": False, "downloads": False, "gone": False, "addons": False, "launch": False, "players": False, "cloud": False, "mods": False, "jotter": False, "shops": False, "companions": False, "road": ""})
 
     def test_an_admin_phone_manages_the_others(self):
         boss, other = Phone(self.p, "Boss", "admin"), Phone(self.p, "Other")

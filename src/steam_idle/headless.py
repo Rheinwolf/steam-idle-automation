@@ -25,8 +25,8 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
-               safe_store, schedule, secret_box, slot_share, steam_state)
+               control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, game_night, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               safe_store, schedule, secret_box, slot_share, steam_state, wishlist)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
@@ -195,6 +195,9 @@ class Engine(BoomMixin, RankMixin):
         self.friends = friend_hours.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / friend_hours.DOC_FILE)
         self.friend_ach = friend_achievements.Seat(lambda: self.settings, self.friends.get, lambda: cfg.CACHE_DIR / friend_achievements.DOC_FILE,
                                                    lambda sid, appid: ach_extras.read_local_times(find_steam_folder(self.settings.steam_path), sid, appid))
+        self.night = game_night.Seat(lambda: self.settings, self.friends.get,
+                                     lambda ids: catalog_part.pick(self.catalog.apps, ids) if self.catalog is not None else {},
+                                     lambda: self.settings.wishlist_country or wishlist.default_country())
         self.card_buy = card_buy.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / card_buy.DOC_FILE)
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
@@ -1948,6 +1951,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.2.1, any thread: the hours of the friends, see ``remote_friends``."""
         return remote_friends.answer(self.friends.get(), ask, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE))
 
+    def remote_night(self, ask: dict[str, str]) -> dict:
+        """v3.6.7, any thread: the game night with friends, see ``remote_night``."""
+        return remote_night.answer(self.night.get(), ask, self.t, bool(self.settings.api_key.strip()), hidden_games.gone(self.settings, hidden_games.PHONE))
+
     def remote_paid(self, ask: dict[str, str]) -> dict:
         """v3.3.0, any thread: what the games have cost, see ``remote_paid``."""
         return remote_paid.answer(self.paid, ask)
@@ -2316,6 +2323,8 @@ class Engine(BoomMixin, RankMixin):
             return remote_friends.action(self.friends.get(), action, body, bool(self.settings.api_key.strip()), t)
         if action.startswith("friend_ach_"):    # v3.2.6
             return remote_friends.action(self.friend_ach.get(), action, body, bool(self.settings.api_key.strip()), t, "friend_ach_")
+        if action.startswith("night_"):         # v3.6.7
+            return remote_night.action(self.night.get(), action, body, bool(self.settings.api_key.strip()), t, lambda groups: self._push_save(ng_groups=groups))
         if action == "game_toggle":
             return self._toggle(body)
         if action in ("game_hide", "game_unhide"):

@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.7] – 2026-12-31
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Novo – O dado de fontes: outra fonte a cada poucos minutos, horas, dias, semanas ou meses

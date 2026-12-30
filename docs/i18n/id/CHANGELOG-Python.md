@@ -4,6 +4,12 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.6.7] – 2026-12-31
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tes:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Ditambahkan – Dadu font: font lain setiap beberapa menit, jam, hari, minggu, atau bulan

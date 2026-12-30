@@ -1768,6 +1768,45 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "players_stop"]); XCTAssertFalse(try page().running)
     }
 
+    // v3.6.7: what several friends can play together; an empty group is not the same as the group of the PC
+    func testTheGameNight() {
+        XCTAssertEqual(NightAsk().query(offset: 0, limit: 50), "offset=0&limit=50"); XCTAssertEqual(NightAsk(with: []).query(offset: 0, limit: 5), "with=none&offset=0&limit=5")
+        XCTAssertEqual(NightAsk(with: ["1", "2"], kind: "coop", show: "buy", played: "new", sort: "price", words: " a b ").query(offset: 50, limit: 9, opened: true, roll: true, text: true),
+                       "with=1%2C2&kind=coop&show=buy&played=new&sort=price&q=a%20b&offset=50&limit=9&open=1&roll=1&text=1")
+        let people: [JSON] = [["id": "1", "name": "A", "state": "ok", "chosen": true], ["id": "2", "name": "B", "state": "private", "chosen": true], ["id": "3", "name": "C", "state": "ok"]]
+        let items: [JSON] = [["appid": 7, "name": "X", "state": "buy", "missing": ["", "A"], "minutes": 90, "reviews": 88, "price": "9,99€", "cut": 20], ["appid": 8, "state": "dancing"]]
+        let p = NightPage(["kind": "coop", "show": "odd", "people": people, "groups": [["name": "Sofa", "ids": ["2", "1"]] as JSON], "most": 5, "left": 3, "counts": ["all": 1, "buy": 2] as JSON,
+                           "reading": ["running": true, "step": "store", "done": 2, "total": 9, "error": "new one"] as JSON, "drawn": items[0], "text": "T", "total": 2, "items": items])
+        XCTAssertEqual([p.kind, p.show, p.played, p.sort], ["coop", "any", "any", "played"]); XCTAssertEqual(p.chosen.map(\.unknown), [false, true]); XCTAssertEqual(p.group, "Sofa"); XCTAssertEqual([p.most, p.left, p.done, p.todo], [5, 3, 2, 9])
+        XCTAssertTrue(p.running); XCTAssertEqual(p.error, "unknown"); XCTAssertEqual(NightAsk.states.map { p.counts[$0] }, [1, 0, 2]); XCTAssertEqual(p.items.map(\.state), ["buy", "all"]); XCTAssertEqual(p.items[0].missing, ["", "A"]); XCTAssertEqual(p.items[1].reviews, -1)
+        XCTAssertEqual(p.drawn, p.items[0]); XCTAssertEqual(NightPage([:]).group, ""); XCTAssertNil(NightPage(["drawn": NSNull()]).drawn); XCTAssertEqual(NightPage([:]).error, ""); XCTAssertFalse(Me(["id": "a", "role": "admin"]).night)
+        XCTAssertEqual(Route(url: Route.night.url), .night)
+    }
+
+    func testTheGameNightInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: NightAsk = NightAsk(), roll: Bool = false, text: Bool = false) throws -> NightPage { NightPage(try own.answer("GET", "night?" + ask.query(offset: 0, limit: 200, roll: roll, text: text), nil)) }
+        func tell(_ action: String, _ more: JSON = [:]) throws { _ = try own.answer("POST", "action", more.merging(["action": action]) { $1 }) }
+        for show in NightAsk.states {
+            let p = try page(NightAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertGreaterThan(p.total, 0); XCTAssertTrue(p.items.allSatisfy { $0.state == show })
+        }
+        let all = try page()
+        XCTAssertEqual(all.chosen.map(\.id), ["toast", "gertrude"]); XCTAssertEqual(all.total, all.items.count); XCTAssertEqual(all.items.map(\.minutes), all.items.map(\.minutes).sorted(by: >))
+        for g in all.items where g.state == "buy" { XCTAssertEqual(g.missing.count, 1); XCTAssertFalse(g.price.isEmpty) }
+        XCTAssertTrue(all.items.contains { $0.missing.contains("") })
+        XCTAssertEqual(try page(NightAsk(with: [])).total, 0); XCTAssertTrue(try page(NightAsk(with: ["ghost"])).items.isEmpty); XCTAssertEqual(try page(NightAsk(with: ["toast", "ghost"])).chosen.filter(\.unknown).count, 1)
+        let drawn = try page(roll: true).drawn
+        XCTAssertTrue(all.items.contains { $0.appid == drawn?.appid }); XCTAssertTrue(try page(text: true).text.contains("Captain Toast"))
+        XCTAssertThrowsError(try tell("night_save", ["name": "", "with": "toast"]))
+        try tell("night_save", ["name": "Friday", "with": "toast,owl"])
+        XCTAssertEqual(try page(NightAsk(with: ["owl", "toast"])).group, "Friday")
+        try tell("night_forget", ["name": "Friday"])
+        XCTAssertEqual(try page(NightAsk(with: ["owl", "toast"])).group, "")
+        try tell("night_load"); XCTAssertTrue(try page().running)
+        try tell("night_stop"); XCTAssertFalse(try page().running)
+    }
+
     // v3.4.7: games that can no longer be bought; a day nobody knows stays unknown
     func testWhatIsNoLongerForSale() {
         XCTAssertEqual(GoneAsk(show: GoneAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")

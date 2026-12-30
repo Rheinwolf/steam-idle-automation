@@ -368,6 +368,15 @@ I tuoi obiettivi accanto a quelli dei tuoi amici di Steam: tutti insieme, amico 
 - **Dove si trova:** il pulsante «Confronta gli obiettivi» nella pagina *Statistiche*. Gli amici e i giochi esclusi dal confronto delle ore mancano anche qui.
 - **Anche su Android e iPhone:** «Confronta gli obiettivi» nella pagina delle statistiche dell'app e nella pagina di ogni gioco: la classifica, un amico e ogni achievement di un gioco con la data. Sul PC decidi quali telefoni possono vederlo (`remote_friend_achievements`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. In viaggio è cifrato e il telefono non salva nulla.
 
+## 🎲 Una serata giochi con i tuoi amici di Steam (3.6.7)
+
+- **A cosa possiamo giocare tutti stasera?** Spunta chi partecipa e «Serata giochi» mostra i giochi multigiocatore di tutto il gruppo: chi li ha, quante ore avete insieme, le recensioni e il prezzo. Salva il gruppo e la prossima volta basterà un clic.
+- **Non solo quello che hanno tutti:** con Remote Play Together basta una copia per tutti. Nell'elenco ci sono anche i giochi gratuiti e quelli che mancano a uno solo di voi, con nome e prezzo. Il programma non compra mai nulla.
+- **Su misura per la serata:** online, in co-op, uno contro l'altro, su un divano o in rete locale; nuovo per tutti o noto a tutti; per ore, recensioni, nome o prezzo. Se ancora non siete d'accordo, decide l'estrazione, e l'elenco va come testo nella vostra chat.
+- **Niente supposizioni:** chi nasconde i propri giochi su Steam viene nominato, ma non contato. Al negozio si chiede dei giochi, mai delle persone. Steam non dice quante persone può ospitare un gioco: guarda la pagina del negozio prima che lo installino tutti.
+- **Su Android e iPhone:** gli stessi gruppi, filtri ed estrazione, anche nella demo. Sul PC decidi quali telefoni possono vederla (`remote_night`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. I nomi viaggiano cifrati e il telefono non ne salva nulla.
+- Si apre con il pulsante «Serata giochi» nella pagina «Statistiche». Usa la tua chiave gratuita della Steam Web API. Le persone e i giochi esclusi dal confronto con gli amici restano fuori anche qui.
+
 ## 🔎 Ricerca nello Store (1.4.9)
 Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo Steam in cache (~200.000 app). Filtri per tipo, prezzo, sconto, obiettivi, recensioni, data di uscita, piattaforme, Steam Deck, tag, categorie, sviluppatore ed editore, oppure una riga di ricerca come `trofei>=5000 prezzo<=2`. **Nascondi i giochi in libreria** è attivo per impostazione predefinita. Preset: *5000+ obiettivi*, *giochi più economici per il conteggio giochi* (veri giochi a pagamento, niente free-to-play, ordinati per prezzo), *ben recensiti ed economici* e altri; puoi salvarne di tuoi. Colonne, ordinamento e limite in *Opzioni di visualizzazione*; esportazione CSV. La prima volta il catalogo scarica una sola volta i campi aggiuntivi (circa 25 minuti in background).
 

@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.7] – 2026-12-31
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Nouveau – Le dé à polices : une autre police toutes les quelques minutes, heures, jours, semaines ou mois

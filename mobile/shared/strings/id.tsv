@@ -1820,3 +1820,53 @@ road_offline	Kotak suratnya menjawab, tapi PC-nya tidak. PC-nya mati atau tidak 
 road_key	PC punya kode penyandingan baru. Buka aplikasi sekali di rumah atau sandingkan PC lagi.
 road_limit	Batas harian gratis kotak suratmu sudah habis. Dimulai lagi tengah malam UTC.
 road_gone	Kotak suratnya hilang atau disiapkan ulang. Buka aplikasi sekali di rumah, lalu ia mengenal yang baru. Atau pindai kode QR “Di rumah dan di luar” di PC.
+ng_title	Malam game
+ng_hint	Centang siapa yang ikut malam ini, dan daftarnya menunjukkan apa yang kalian semua punya. Aplikasi hanya melihat apa yang ditampilkan Steam kepada semua orang, dan ke toko ia hanya bertanya soal game, tidak pernah soal orang.
+ng_who	Siapa yang ikut main?
+ng_groups	Grup tersimpan
+ng_save	Simpan grup
+ng_save_name	Nama grup
+ng_forget	Hapus grup
+ng_find	Cari teman
+ng_pick_one	Centang setidaknya satu teman.
+ng_full	Lebih dari %s teman sekaligus tidak bisa.
+ng_unknown	Steam tidak menampilkan game milik %s. Mereka tidak dihitung di sini, karena aplikasi hanya akan menebak.
+ng_kind	Bisa dimainkan bagaimana
+ng_show	Siapa yang punya
+ng_played	Sudah dimainkan
+ng_sort	Urutan
+ng_no_max	Steam tidak memberi tahu berapa orang yang muat dalam satu game. Lihat dulu halaman tokonya sebelum kalian semua memasangnya.
+ng_state_all	Semua punya
+ng_state_share	Satu salinan cukup
+ng_lacks	Belum punya: %s
+ng_free_game	gratis
+ng_sum	Semua punya: %1$s. Satu salinan cukup: %2$s. Ada yang belum punya: %3$s.
+ng_left	Dilewati karena batas di pengaturan: %s game.
+ng_reading_store	Menanyakan game ke toko: %1$s dari %2$s …
+ng_reading_prices	Menanyakan harga ke toko: %1$s dari %2$s …
+ng_draw	Undi satu game
+ng_drawn	Malam ini: %s.
+ng_copy	Salin sebagai teks
+ng_copied	Daftarnya ada di papan klip. Tempelkan ke obrolan kalian.
+ng_phone	PC-mu membaca ini dari Steam, yang menampilkannya kepada semua orang. HP ini tidak menyimpan apa pun; hanya grup tersimpan yang tetap ada, dan itu pun di PC.
+ng_col_hours	Jam gabungan
+ng_col_reviews	Ulasan
+ng_kind_any	Semua game multipemain
+ng_kind_online	Online
+ng_kind_coop	Bersama (co-op)
+ng_kind_versus	Saling melawan
+ng_kind_couch	Di satu sofa
+ng_kind_lan	Di jaringan lokal
+ng_show_any	Semua yang bisa
+ng_show_all	Semua punya
+ng_show_share	Satu salinan cukup
+ng_show_buy	Ada yang belum punya
+ng_played_any	Baru dan sudah dikenal
+ng_played_new	Baru untuk semua
+ng_played_known	Semua sudah kenal
+ng_sort_played	Jam gabungan terbanyak
+ng_sort_fresh	Yang jarang dimainkan dulu
+ng_sort_liked	Ulasan terbaik dulu
+ng_sort_name	Menurut nama
+ng_sort_price	Termurah dulu
+ng_me	aku

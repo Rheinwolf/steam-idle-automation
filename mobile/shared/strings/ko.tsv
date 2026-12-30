@@ -1820,3 +1820,53 @@ road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼�
 road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
 road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
 road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다. 또는 PC에서 “집과 밖에서” QR 코드를 스캔하세요.
+ng_title	게임의 밤
+ng_hint	오늘 함께할 사람을 선택하면 모두가 가진 게임이 목록에 나옵니다. 앱은 Steam이 누구에게나 공개하는 것만 봅니다. 상점에는 게임만 묻고 사람에 대해서는 묻지 않습니다.
+ng_who	누가 하나요?
+ng_groups	저장된 그룹
+ng_save	그룹 저장
+ng_save_name	그룹 이름
+ng_forget	그룹 삭제
+ng_find	친구 찾기
+ng_pick_one	친구를 한 명 이상 선택하세요.
+ng_full	한 번에 친구 %s명까지만 선택할 수 있습니다.
+ng_unknown	Steam이 다음 사람의 게임을 보여 주지 않습니다: %s. 추측이 되므로 여기서는 세지 않습니다.
+ng_kind	가능한 방식
+ng_show	가진 사람
+ng_played	지금까지 플레이
+ng_sort	순서
+ng_no_max	Steam은 게임에 몇 명까지 들어갈 수 있는지 알려 주지 않습니다. 모두가 설치하기 전에 상점 페이지를 확인하세요.
+ng_state_all	모두 가지고 있음
+ng_state_share	한 개면 충분
+ng_lacks	없는 사람: %s
+ng_free_game	무료
+ng_sum	모두 가지고 있음: %1$s. 한 개면 충분: %2$s. 누군가 없음: %3$s.
+ng_left	설정의 한도 때문에 빠진 게임: %s.
+ng_reading_store	상점에 게임을 묻는 중: %1$s / %2$s …
+ng_reading_prices	상점에 가격을 묻는 중: %1$s / %2$s …
+ng_draw	게임 추첨
+ng_drawn	오늘 밤: %s.
+ng_copy	텍스트로 복사
+ng_copied	목록이 클립보드에 있습니다. 채팅에 붙여 넣으세요.
+ng_phone	PC가 누구에게나 공개된 정보를 Steam에서 읽습니다. 이 휴대폰은 아무것도 저장하지 않습니다. 저장된 그룹만 남으며 그것은 PC에 있습니다.
+ng_col_hours	합계 시간
+ng_col_reviews	평가
+ng_kind_any	모든 멀티플레이어 게임
+ng_kind_online	온라인
+ng_kind_coop	함께 (협동)
+ng_kind_versus	서로 대결
+ng_kind_couch	한 소파에서
+ng_kind_lan	로컬 네트워크
+ng_show_any	가능한 모든 게임
+ng_show_all	모두 가지고 있음
+ng_show_share	한 개면 충분
+ng_show_buy	누군가 없음
+ng_played_any	새 게임과 해 본 게임
+ng_played_new	모두에게 새 게임
+ng_played_known	모두가 해 봄
+ng_sort_played	함께한 시간이 많은 순
+ng_sort_fresh	거의 안 한 게임부터
+ng_sort_liked	평가가 좋은 순
+ng_sort_name	이름순
+ng_sort_price	싼 순
+ng_me	나

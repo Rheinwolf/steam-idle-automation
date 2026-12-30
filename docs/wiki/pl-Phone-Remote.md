@@ -198,6 +198,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
 
+## Wieczór gier ze znajomymi ze Steam (3.6.7)
+
+- **Na Androidzie i iPhonie:** te same grupy, filtry i losowanie, także w wersji demo. Na PC decydujesz, które telefony mogą to widzieć (`remote_night`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Imiona podróżują zaszyfrowane, a telefon nic z tego nie zapisuje.
+- Imiona znajomych i ich gry trafiają wtedy z tego PC na telefon, zawsze szyfrowaną linią. Steam i tak pokazuje to każdemu, a telefon nic z tego nie zapisuje.
+
 ## Porównanie czasu gry ze znajomymi także na telefonie (3.2.1)
 
 - **Android i iPhone:** porównanie ze znajomymi ze Steam otwierasz teraz na stronie statystyk w aplikacji: Twoje miejsce, kto jest tuż nad Tobą i tuż pod Tobą, wszyscy po kolei i każda gra obok znajomego, który grał w nią najdłużej. Wszystkie godziny albo ostatnie dwa tygodnie, z wyszukiwaniem.

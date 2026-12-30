@@ -1002,6 +1002,20 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `fc_pause` | 1 | Bandingkan dengan teman – Jeda di antara dua pertanyaan (detik) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Bandingkan dengan teman – Jam teman dianggap terbaru selama sekian jam [1–720] (3.1.2) |
 | `fc_hidden` | [] | Bandingkan dengan teman – Jangan pernah tanya orang ini (3.1.2) |
+| `ng_kind` | `any` | Malam game – Bisa dimainkan bagaimana: `any` = Semua game multipemain / `online` = Online / `coop` = Bersama (co-op) / `versus` = Saling melawan / `couch` = Di satu sofa / `lan` = Di jaringan lokal (3.6.7) |
+| `ng_show` | `any` | Malam game – Siapa yang punya: `any` = Semua yang bisa / `all` = Semua punya / `share` = Satu salinan cukup / `buy` = Ada yang belum punya (3.6.7) |
+| `ng_sort` | `played` | Malam game – Urutan: `played` = Jam gabungan terbanyak / `fresh` = Yang jarang dimainkan dulu / `liked` = Ulasan terbaik dulu / `name` = Menurut nama / `price` = Termurah dulu (3.6.7) |
+| `ng_played` | `any` | Malam game – Sudah dimainkan: `any` = Baru dan sudah dikenal / `new` = Baru untuk semua / `known` = Semua sudah kenal (3.6.7) |
+| `ng_missing` | 1 | Malam game – Sarankan membeli jika yang belum punya paling banyak sekian orang (0 = tidak pernah) [0–10] (3.6.7) |
+| `ng_price` | 0 | Malam game – Sarankan membeli sampai harga ini per orang (0 = berapa pun) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Malam game – Ulasan: minimal sekian persen positif (0 = berapa pun) [0–100] (3.6.7) |
+| `ng_share` | aktif | Malam game – Hitung juga game dengan Remote Play Together, yang cukup dengan satu salinan (3.6.7) |
+| `ng_free` | aktif | Malam game – Tampilkan game gratis yang masih harus ditambahkan seseorang (3.6.7) |
+| `ng_most` | 2000 | Malam game – Tanyakan ke toko paling banyak sekian game [100–20000] (3.6.7) |
+| `ng_open` | aktif | Malam game – Baca yang kurang begitu grupnya berubah (3.6.7) |
+| `ng_names` | aktif | Malam game – Sebutkan di teks salinan siapa yang belum punya gamenya (3.6.7) |
+| `ng_skip` | – | Malam game – Lewati game-game ini (AppID) (3.6.7) |
+| `ng_hours` | 24 | Malam game – Jawaban dari toko berlaku sekian jam [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Bandingkan pencapaian – Peringkat dihitung dari: `unlocked` = pencapaian terbuka / `perfect` = game dengan 100 % / `average` = rata-rata kemajuan (3.2.6) |
 | `fa_view` | `friends` | Bandingkan pencapaian – Tampilkan dulu: `friends` = Teman / `together` = Satu teman / `games` = Game demi game (3.2.6) |
 | `fa_show` | `all` | Bandingkan pencapaian – Tampilkan dari satu teman: `all` = semua game / `theirs` = temanmu punya lebih banyak / `mine` = kamu punya lebih banyak (3.2.6) |
@@ -1077,6 +1091,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `remote_sync_phones` (3.1.5) | aktif | HP yang disandingkan dan boleh mengubah pengaturan ikut memakai pengaturan PC ini |
 | `remote_friends` (3.2.1) | `all` | HP boleh melihat perbandingan dengan teman: `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Nama dan jam bermain teman-temanmu lalu dikirim dari PC ini ke HP, selalu lewat jalur terenkripsi. HP tidak menyimpan apa pun. |
 | `remote_friend_achievements` (3.2.6) | `same` | HP boleh melihat perbandingan pencapaian: `same` = Sama seperti untuk jam / `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Nama teman-temanmu dan pencapaian mereka lalu dikirim dari PC ini ke HP, selalu lewat jalur terenkripsi. Steam toh menampilkan keduanya kepada semua orang, dan HP tidak menyimpan apa pun. |
+| `remote_night` (3.6.7) | `same` | HP boleh melihat malam game: `same` = Sama seperti untuk jam / `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Nama teman-temanmu dan game yang mereka punya lalu dikirim dari PC ini ke HP, selalu lewat jalur terenkripsi. Steam memang menampilkan keduanya kepada semua orang, dan HP tidak menyimpan apa pun. |
 | `remote_paid` (3.3.0) | `admin` | HP mana yang boleh melihat harga yang dibayar: `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Apa yang kamu beli dan berapa harganya lalu dikirim dari PC ini ke HP-HP itu, hanya lewat jalur terenkripsi. Tidak ada data pembayaran yang dibaca atau dikirim. |
 | `remote_wishes` (3.3.3) | `all` | HP mana yang boleh melihat wishlist: `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Daftarnya, harganya, dan keinginanmu lalu dikirim dari PC ini ke HP-HP itu, hanya lewat jalur terenkripsi. Mengubah keinginan butuh HP yang boleh mengendalikan. |
 | `remote_saves` (3.3.4) | `all` | HP mana yang boleh melihat cadangan save game: `all` = Semua HP yang disandingkan / `control` = Hanya HP dengan “Kendali” atau “Admin” / `admin` = Hanya HP admin / `off` = Tidak ada HP, hanya PC ini. Yang dikirim ke HP-HP itu hanya nama game serta tanggal dan ukuran cadangannya, tidak pernah file. HP yang boleh mengendalikan juga bisa memulai pencadangan. |

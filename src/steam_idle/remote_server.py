@@ -74,6 +74,7 @@ CAPABILITIES = (
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
     "friends", "action:friends_load", "action:friends_stop",
     "friend_ach", "action:friend_ach_load", "action:friend_ach_stop",
+    "night", "action:night_load", "action:night_stop", "action:night_save", "action:night_forget",
     "news", "buy",
     "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace",
 )
@@ -603,6 +604,12 @@ class RemoteServer:
         allowed = opts.get("remote_friend_achievements", "same")
         return _may_compare(self, who, "remote_friend_ach", opts.get("remote_friends", "all") if allowed == "same" else allowed)
 
+    def may_night(self, who: ph.Who) -> bool:
+        """v3.6.7: which games the friends have, for a game night."""
+        opts = self.phones.options() if self.phones is not None else {}
+        allowed = opts.get("remote_night", "same")
+        return _may_compare(self, who, "remote_night", opts.get("remote_friends", "all") if allowed == "same" else allowed)
+
     def may_paid(self, who: ph.Who) -> bool:
         """v3.3.0: what the games have cost."""
         return _may_compare(self, who, "remote_paid", self.phones.options().get("remote_paid", ph.PAID) if self.phones is not None else ph.PAID)
@@ -692,7 +699,7 @@ class RemoteServer:
         road = getattr(self.bridge, "remote_road", None)
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
-                "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
+                "friend_ach": self.may_friend_ach(who), "night": self.may_night(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
                 "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "gone": self.may_gone(who), "addons": self.may_addons(who), "launch": self.may_launch(who), "players": self.may_players(who), "cloud": self.may_cloud(who), "mods": self.may_mods(who), "jotter": self.may_jotter(who), "companions": self.may_companions(who), "shops": self.may_shops(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
@@ -1021,6 +1028,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
             elif method == "GET" and endpoint == "friend_ach":
                 self._json(200, bridge.remote_friend_ach({k: v[0][:200] for k, v in query.items() if v}))      # v3.2.6
+            elif endpoint == "night" and not server.may_night(who):
+                self._denied(who, "ph_no_night", "this phone may not see the game night")
+            elif method == "GET" and endpoint == "night":
+                self._json(200, bridge.remote_night({k: v[0][:400 if k == "with" else 200] for k, v in query.items() if v}))      # v3.6.7
             elif endpoint == "paid" and not server.may_paid(who):
                 self._denied(who, "ph_no_paid", "this phone may not see what the games have cost")
             elif method == "GET" and endpoint == "paid":
@@ -1218,6 +1229,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
                     return
                 for start, may, key, plain in (         # v3.4.2: who may not see a page may not press its buttons either
+                        ("night_", server.may_night, "ph_no_night", "this phone may not see the game night"),
                         ("paid_", server.may_paid, "ph_no_paid", "this phone may not see what the games have cost"),
                         ("wish_", server.may_wishes, "ph_no_wishes", "this phone may not see the wishlist"),
                         ("saves_", server.may_saves, "ph_no_saves", "this phone may not see the savegame backups"),
@@ -1364,6 +1376,9 @@ class UiThreadBridge:
 
     def remote_friends(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_friends(ask)  # type: ignore[attr-defined]    # its desk may be used from any thread
+
+    def remote_night(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_night(ask)  # type: ignore[attr-defined]    # its desk may be used from any thread
 
     def remote_paid(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_paid(ask)  # type: ignore[attr-defined]    # its view never changes, so any thread may read it

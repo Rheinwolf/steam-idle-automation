@@ -872,6 +872,17 @@ final class AppModel {
         return p
     }
 
+    /// What several friends can play together, with a switch of its own on the PC (v3.6.7).
+    var nightOn: Bool { ping?.canNight == true && status?.me?.night == true }
+
+    func night(_ ask: NightAsk, offset: Int, limit: Int, opened: Bool = false, roll: Bool = false, text: Bool = false) async -> NightPage? {
+        guard let pc = current, nightOn, let p = try? await api(pc).night(ask, offset: offset, limit: limit, opened: opened, roll: roll, text: text), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `night_load`, `night_stop`, `night_save` or `night_forget`; the page itself shows what happens.
+    func nightDo(_ action: String, _ body: JSON) async -> Bool { await roomAction(action, body) }
+
     /// What the games have cost, for the phones the PC allows it (v3.3.0).
     var paidOn: Bool { ping?.canPaid == true && status?.me?.paid == true }
 

@@ -198,6 +198,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** „Achievements vergleichen“ auf der Statistik-Seite der App und auf der Seite jedes Spiels: die Rangliste, ein Freund und jedes Achievement eines Spiels mit Datum. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_friend_achievements`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Unterwegs ist es verschlüsselt, und das Handy speichert nichts davon.
 
+## Ein Spieleabend mit deinen Steam-Freunden (3.6.7)
+
+- **Auf Android und iPhone:** dieselben Gruppen, Filter und dasselbe Los, auch in der Demo. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_night`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Die Namen reisen verschlüsselt, und das Handy speichert nichts davon.
+- Namen deiner Freunde und welche Spiele sie haben gehen dann von diesem PC ans Handy, immer über die verschlüsselte Leitung. Steam zeigt beides ohnehin allen, und das Handy speichert nichts davon.
+
 ## Spielzeit auch am Handy mit Freunden vergleichen (3.2.1)
 
 - **Android und iPhone:** Der Vergleich mit deinen Steam-Freunden öffnet sich jetzt auf der Statistik-Seite der App: dein Platz, wer knapp über und unter dir liegt, alle der Reihe nach und jedes Spiel neben dem Freund, der es am meisten gespielt hat. Alle Stunden oder die letzten zwei Wochen, mit Suche.

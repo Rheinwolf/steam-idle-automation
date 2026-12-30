@@ -198,6 +198,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone too:** “Compare achievements” on the statistics page of the app and on the page of each game: the ranking, one friend and every achievement of a game with the date. You decide on the PC which phones may see it (`remote_friend_achievements`): as for the hours, all, those with “Control”, only admin phones or none. It is encrypted on the way, and the phone stores none of it.
 
+## A game night with your Steam friends (3.6.7)
+
+- **On Android and iPhone:** the same groups, filters and draw, also in the demo. You decide on the PC which phones may see it (`remote_night`): as for the hours, all, those with “Control”, only admin phones or none. The names travel encrypted, and the phone stores none of it.
+- The names of your friends and which games they have then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it.
+
 ## Compare your playtime with friends on the phone too (3.2.1)
 
 - **Android and iPhone:** the comparison with your Steam friends now opens from the statistics page of the app: your place, who is just above and below you, everybody in order, and every game beside the friend who played it most. All hours or the last two weeks, with a search.

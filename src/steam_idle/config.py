@@ -902,6 +902,7 @@ class Settings:
     remote_shops: str = "all"             # … and the games from other shops (v3.5.6): all | control | admin | off
     remote_companions: str = "control"    # … and the programs that start with the games (v3.5.8): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
+    remote_night: str = "same"            # … and the game night with friends (v3.6.7): same (as the hours of the friends) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
     remote_relay_pair: bool = True        # a new phone may be paired through the mailbox (v2.7.2)
@@ -1576,6 +1577,23 @@ class Settings:
     fa_most: int = 0                       # friends read in one go, 0-2000, 0 = all
     fa_pause: int = 1                      # seconds between two questions, 0-60
     fa_hours: int = 72                     # what was read counts this long, 1-720
+    # v3.6.7 a game night with friends (see game_night.py); fc_hidden and fc_free count there, too
+    ng_people: list[str] = field(default_factory=list)     # SteamIDs that were ticked last, 20 at most
+    ng_groups: list[dict] = field(default_factory=list)    # saved groups: {"name": …, "ids": […]}, 30 at most
+    ng_kind: str = "any"                   # the game can: any (multiplayer) | online | coop | versus | couch | lan
+    ng_show: str = "any"                   # any | all (have it) | share (one copy is enough) | buy (somebody lacks it)
+    ng_sort: str = "played"                # played | fresh (hardly played) | liked | name | price
+    ng_played: str = "any"                 # any | new (nobody has played it) | known (everybody has)
+    ng_missing: int = 1                    # suggest buying while at most so many lack it, 0-10, 0 = never
+    ng_price: int = 0                      # … and it costs each of them no more, 0-500, 0 = never mind
+    ng_reviews: int = 0                    # percent of positive reviews, 0-100
+    ng_share: bool = True                  # Remote Play Together: one copy is enough
+    ng_free: bool = True                   # free games that somebody does not have yet
+    ng_most: int = 2000                    # games the shop is asked about, 100-20000
+    ng_open: bool = True                   # another group reads what is missing by itself
+    ng_names: bool = True                  # the copied text says who lacks a game
+    ng_skip: str = ""                      # AppIDs that never come
+    ng_hours: int = 24                     # what the shop said counts this long, 1-168
     # v3.2.7 missing trading cards as one parcel (card_buy.DEFAULTS explains every key); the app only opens Steam's page
     buy_level: int = 5                     # cards up to this badge level, 1-5
     buy_foil: bool = False                 # foil badges, too
@@ -2468,9 +2486,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.cards_tell = card_farming.TELL[0]
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import card_buy, card_swap, friend_achievements, friend_hours, hidden_games, inventory
+    from . import card_buy, card_swap, friend_achievements, friend_hours, game_night, hidden_games, inventory
     for key, value in (inventory.options_from(settings) | card_swap.options_from(settings) | friend_hours.options_from(settings)
-                       | hidden_games.options_from(settings)
+                       | hidden_games.options_from(settings) | game_night.options_from(settings)
                        | friend_achievements.options_from(settings) | card_buy.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)

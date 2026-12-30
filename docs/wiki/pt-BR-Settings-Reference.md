@@ -1002,6 +1002,20 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `fc_pause` | 1 | Comparar com amigos – Pausa entre duas perguntas (segundos) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Comparar com amigos – As horas dos amigos valem como atuais por estas horas [1–720] (3.1.2) |
 | `fc_hidden` | [] | Comparar com amigos – Nunca perguntar a esta pessoa (3.1.2) |
+| `ng_kind` | `any` | Noite de jogos – O que ele permite: `any` = Todos os jogos multijogador / `online` = Online / `coop` = Juntos (cooperativo) / `versus` = Uns contra os outros / `couch` = No mesmo sofá / `lan` = Em rede local (3.6.7) |
+| `ng_show` | `any` | Noite de jogos – Quem tem: `any` = Tudo o que dá / `all` = Todos têm / `share` = Uma cópia basta / `buy` = Falta para alguém (3.6.7) |
+| `ng_sort` | `played` | Noite de jogos – Ordem: `played` = Mais horas juntos / `fresh` = Os menos jogados primeiro / `liked` = Melhores análises primeiro / `name` = Por nome / `price` = Os mais baratos primeiro (3.6.7) |
+| `ng_played` | `any` | Noite de jogos – Jogado até agora: `any` = Novos e conhecidos / `new` = Novo para todos / `known` = Todos conhecem (3.6.7) |
+| `ng_missing` | 1 | Noite de jogos – Sugerir a compra se o jogo faltar para no máximo tantas pessoas (0 = nunca) [0–10] (3.6.7) |
+| `ng_price` | 0 | Noite de jogos – Sugerir a compra até este preço por pessoa (0 = tanto faz) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Noite de jogos – Análises: pelo menos esta porcentagem positiva (0 = tanto faz) [0–100] (3.6.7) |
+| `ng_share` | sim | Noite de jogos – Contar jogos com Remote Play Together, em que uma cópia basta (3.6.7) |
+| `ng_free` | sim | Noite de jogos – Mostrar jogos grátis que alguém ainda precisa adicionar (3.6.7) |
+| `ng_most` | 2000 | Noite de jogos – Perguntar à loja sobre no máximo tantos jogos [100–20000] (3.6.7) |
+| `ng_open` | sim | Noite de jogos – Ler o que falta assim que o grupo muda (3.6.7) |
+| `ng_names` | sim | Noite de jogos – Dizer no texto copiado para quem falta um jogo (3.6.7) |
+| `ng_skip` | – | Noite de jogos – Pular estes jogos (AppIDs) (3.6.7) |
+| `ng_hours` | 24 | Noite de jogos – Os dados da loja valem por tantas horas [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Comparar conquistas – As posições contam: `unlocked` = conquistas desbloqueadas / `perfect` = jogos com 100 % / `average` = progresso médio (3.2.6) |
 | `fa_view` | `friends` | Comparar conquistas – Mostrar primeiro: `friends` = Amigos / `together` = Um amigo / `games` = Jogo a jogo (3.2.6) |
 | `fa_show` | `all` | Comparar conquistas – De um amigo, mostrar: `all` = todos os jogos / `theirs` = seu amigo tem mais / `mine` = você tem mais (3.2.6) |
@@ -1077,6 +1091,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_sync_phones` (3.1.5) | sim | Celulares pareados que podem mudar configurações compartilham as deste PC |
 | `remote_friends` (3.2.1) | `all` | Celulares podem ver a comparação com amigos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes e as horas dos seus amigos vão então deste PC para o celular, sempre pela linha criptografada. O celular não guarda nada. |
 | `remote_friend_achievements` (3.2.6) | `same` | Celulares podem ver a comparação de conquistas: `same` = Igual às horas / `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes dos seus amigos e as conquistas deles vão então deste PC para o celular, sempre pela linha criptografada. O Steam já mostra os dois a todo mundo, e o celular não guarda nada. |
+| `remote_night` (3.6.7) | `same` | Celulares podem ver a noite de jogos: `same` = Igual às horas / `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os nomes dos seus amigos e os jogos que eles têm vão então deste PC para o celular, sempre pela linha criptografada. A Steam já mostra os dois a todo mundo, e o celular não guarda nada disso. |
 | `remote_paid` (3.3.0) | `admin` | Quais celulares podem ver os preços pagos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O que você comprou e quanto custou vai então deste PC para esses celulares, só pela linha criptografada. Nenhum dado de pagamento é lido ou enviado. |
 | `remote_wishes` (3.3.3) | `all` | Quais celulares podem ver a lista de desejos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. A lista, os preços e os seus desejos vão então deste PC para esses celulares, só pela linha criptografada. Para mudar um desejo, o celular precisa poder controlar. |
 | `remote_saves` (3.3.4) | `all` | Quais celulares podem ver os backups dos jogos salvos: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Para esses celulares vão só os nomes dos jogos e a data e o tamanho dos backups, nunca um arquivo. Um celular que pode controlar também pode iniciar um backup. |

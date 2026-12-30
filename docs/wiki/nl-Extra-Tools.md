@@ -368,6 +368,15 @@ Jouw achievements naast die van je Steam-vrienden: alles samen, vriend voor vrie
 - **Waar je het vindt:** de knop ‘Achievements vergelijken’ op de pagina *Statistieken*. Vrienden en spellen die je bij de urenvergelijking hebt overgeslagen, ontbreken hier ook.
 - **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
 
+## 🎲 Een spelavond met je Steam-vrienden (3.6.7)
+
+- **Wat kunnen we vanavond allemaal spelen?** Vink aan wie meedoet, en ‘Spelavond’ toont de multiplayerspellen van de hele groep: wie ze heeft, hoeveel uren jullie samen hebben, de recensies en de prijs. Sla de groep op, dan is één klik de volgende keer genoeg.
+- **Niet alleen wat iedereen heeft:** met Remote Play Together is één exemplaar genoeg voor allemaal. Gratis spellen en spellen die maar één van jullie mist staan ook in de lijst, met naam en prijs. Het programma koopt nooit iets.
+- **Op maat van jullie avond:** online, co-op, tegen elkaar, op één bank of in het lokale netwerk; nieuw voor iedereen of bekend bij allemaal; op uren, recensies, naam of prijs. Komen jullie er dan nog niet uit, dan beslist het lot, en de lijst gaat als tekst naar jullie chat.
+- **Er wordt niet gegokt:** wie zijn spellen op Steam verbergt, wordt genoemd maar niet meegeteld. De winkel wordt naar spellen gevraagd, nooit naar personen. Steam zegt niet hoeveel mensen in een spel passen, dus bekijk de winkelpagina voordat iedereen het installeert.
+- **Op Android en iPhone:** dezelfde groepen, filters en loting, ook in de demo. Op de pc bepaal je welke telefoons het mogen zien (`remote_night`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. De namen reizen versleuteld en de telefoon bewaart er niets van.
+- Je opent hem met de knop ‘Spelavond’ op de pagina ‘Statistieken’. Hij gebruikt je gratis Steam Web API-sleutel. Personen en spellen die je bij het vergelijken met vrienden weglaat, blijven ook hier weg.
+
 ## 🔎 Store zoeken (1.4.9)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

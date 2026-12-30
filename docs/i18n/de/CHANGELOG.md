@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Neu – Ein Spieleabend mit deinen Steam-Freunden
+- **Was können wir heute alle spielen?** Hake an, wer mitmacht, und „Spieleabend“ zeigt die Mehrspieler-Spiele der ganzen Runde: wer sie hat, wie viele Stunden ihr zusammen habt, die Bewertungen und den Preis. Speichere die Gruppe, dann reicht beim nächsten Mal ein Klick.
+- **Nicht nur, was alle haben:** Bei Spielen mit Remote Play Together reicht ein Exemplar für alle. Gratis-Spiele und solche, die nur einem von euch fehlen, stehen auch in der Liste, mit Namen und Preis. Das Programm kauft nie etwas.
+- **Passend zu eurem Abend:** online, Koop, gegeneinander, auf einem Sofa oder im lokalen Netzwerk; neu für alle oder allen bekannt; nach Stunden, Bewertungen, Name oder Preis. Könnt ihr euch trotzdem nicht einigen, entscheidet das Los, und die Liste wandert als Text in euren Chat.
+- **Geraten wird nicht:** Wer seine Spiele bei Steam verbirgt, wird genannt, aber nicht mitgezählt. Der Shop wird nach Spielen gefragt, nie nach Personen. Steam verrät nicht, wie viele Leute in ein Spiel passen, also schau auf die Shopseite, bevor es alle installieren.
+- **Auf Android und iPhone:** dieselben Gruppen, Filter und dasselbe Los, auch in der Demo. Welche Handys es sehen dürfen, bestimmst du am PC (`remote_night`): wie bei den Stunden, alle, die mit „Steuern“, nur Admin-Handys oder keines. Die Namen reisen verschlüsselt, und das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Spieleabend“ auf der Seite „Statistik“. Er nutzt deinen kostenlosen Steam-Web-API-Schlüssel. Personen und Spiele, die du beim Vergleich mit Freunden auslässt, bleiben auch hier draußen.
+
 ## [3.6.3] – 2026-12-30
 
 ### Neu – Fünf neue Sprachen: Indonesisch, Vietnamesisch, Thai, Bengalisch und Urdu

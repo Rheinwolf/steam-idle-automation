@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Novo – Uma noite de jogos com seus amigos da Steam
+- **O que todos nós podemos jogar hoje à noite?** Marque quem participa, e “Noite de jogos” mostra os jogos multijogador do grupo inteiro: quem tem, quantas horas vocês somam, as análises e o preço. Salve o grupo, e da próxima vez basta um clique.
+- **Não só o que todos têm:** com o Remote Play Together, uma cópia basta para todos. Jogos gratuitos e os que faltam só para um de vocês também estão na lista, com o nome e o preço. O programa nunca compra nada.
+- **Do jeito da sua noite:** on-line, cooperativo, uns contra os outros, em um sofá ou na rede local; novo para todos ou conhecido por todos; por horas, análises, nome ou preço. Se ainda assim ninguém concordar, o sorteio decide, e a lista vai como texto para o chat de vocês.
+- **Nada de adivinhação:** quem esconde os jogos na Steam é citado, mas não contado. A loja é consultada sobre jogos, nunca sobre pessoas. A Steam não diz quantas pessoas cabem em um jogo, então veja a página da loja antes de todos instalarem.
+- **No Android e no iPhone:** os mesmos grupos, filtros e sorteio, também na demonstração. No PC você decide quais celulares podem ver (`remote_night`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. Os nomes viajam criptografados, e o celular não guarda nada disso.
+- Você abre com o botão “Noite de jogos” na página “Estatísticas”. Ele usa sua chave gratuita da Steam Web API. As pessoas e os jogos que você deixou fora da comparação com amigos também ficam fora aqui.
+
 ## [3.6.3] – 2026-12-30
 
 ### Novo – Cinco idiomas novos: indonésio, vietnamita, tailandês, bengali e urdu

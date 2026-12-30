@@ -1820,3 +1820,53 @@ road_offline	Hộp thư trả lời, nhưng PC thì không. Nó đang tắt ho�
 road_key	PC có mã ghép đôi mới. Hãy mở ứng dụng một lần ở nhà hoặc ghép đôi lại PC.
 road_limit	Hạn mức miễn phí hằng ngày của hộp thư đã dùng hết. Nó bắt đầu lại lúc nửa đêm UTC.
 road_gone	Hộp thư đã mất hoặc đã được thiết lập lại. Hãy mở ứng dụng một lần ở nhà, khi đó nó biết hộp thư mới. Hoặc quét mã QR “Ở nhà và khi ra ngoài” trên PC.
+ng_title	Tối chơi game
+ng_hint	Đánh dấu những ai chơi tối nay, danh sách sẽ cho thấy game mà tất cả cùng có. Ứng dụng chỉ thấy những gì Steam hiện cho mọi người, và nó chỉ hỏi cửa hàng về game, không bao giờ về người.
+ng_who	Ai chơi cùng?
+ng_groups	Nhóm đã lưu
+ng_save	Lưu nhóm
+ng_save_name	Tên nhóm
+ng_forget	Xóa nhóm
+ng_find	Tìm bạn
+ng_pick_one	Hãy đánh dấu ít nhất một người bạn.
+ng_full	Không thể chọn quá %s người bạn cùng lúc.
+ng_unknown	Steam không hiện game của %s. Những người này không được tính ở đây, vì nếu tính thì ứng dụng chỉ đoán mò.
+ng_kind	Chơi được kiểu gì
+ng_show	Ai có game
+ng_played	Đã chơi đến đâu
+ng_sort	Thứ tự
+ng_no_max	Steam không cho biết một game chứa được bao nhiêu người. Xem qua trang cửa hàng trước khi tất cả cùng cài đặt.
+ng_state_all	Ai cũng có
+ng_state_share	Một bản là đủ
+ng_lacks	Chưa có: %s
+ng_free_game	miễn phí
+ng_sum	Ai cũng có: %1$s. Một bản là đủ: %2$s. Có người chưa có: %3$s.
+ng_left	Bỏ qua vì giới hạn trong cài đặt: %s game.
+ng_reading_store	Đang hỏi cửa hàng về game: %1$s/%2$s …
+ng_reading_prices	Đang hỏi cửa hàng về giá: %1$s/%2$s …
+ng_draw	Bốc thăm một game
+ng_drawn	Tối nay: %s.
+ng_copy	Chép dưới dạng văn bản
+ng_copied	Danh sách đã nằm trong bộ nhớ tạm. Dán vào nhóm chat của các bạn.
+ng_phone	PC của bạn đọc thông tin này từ Steam, nơi hiện nó cho mọi người. Điện thoại này không lưu lại gì; chỉ các nhóm đã lưu là còn, và chúng nằm trên PC.
+ng_col_hours	Tổng giờ của nhóm
+ng_col_reviews	Đánh giá
+ng_kind_any	Mọi game nhiều người chơi
+ng_kind_online	Trực tuyến
+ng_kind_coop	Cùng nhau (co-op)
+ng_kind_versus	Đấu với nhau
+ng_kind_couch	Chung một ghế sofa
+ng_kind_lan	Trong mạng nội bộ
+ng_show_any	Mọi game chơi được
+ng_show_all	Ai cũng có
+ng_show_share	Một bản là đủ
+ng_show_buy	Có người chưa có
+ng_played_any	Mới và quen
+ng_played_new	Mới với tất cả
+ng_played_known	Ai cũng biết
+ng_sort_played	Nhiều giờ chơi cộng lại nhất
+ng_sort_fresh	Ít chơi nhất trước
+ng_sort_liked	Đánh giá tốt nhất trước
+ng_sort_name	Theo tên
+ng_sort_price	Rẻ nhất trước
+ng_me	tôi

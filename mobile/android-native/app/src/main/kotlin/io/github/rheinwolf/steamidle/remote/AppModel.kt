@@ -91,6 +91,7 @@ import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
+import io.github.rheinwolf.steamidle.remote.core.NightAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.CloudAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
@@ -593,6 +594,9 @@ class AppModel(
     /** The same for the achievements, with a switch of its own on the PC (v3.2.6). */
     val friendAchOn get() = has("friend_ach") && status?.me?.friendAch == true
     suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = ask { it.friendAch(ask, offset, limit, opened, again) }
+    /** What several friends can play together, with a switch of its own on the PC (v3.6.7). */
+    val nightOn get() = has("night") && status?.me?.night == true
+    suspend fun night(ask: NightAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, roll: Boolean = false, text: Boolean = false) = ask { it.night(ask, offset, limit, opened, roll, text) }
     /** What the games have cost, for the phones the PC allows it (v3.3.0). */
     val paidOn get() = has("paid") && status?.me?.paid == true
     suspend fun paid(ask: PaidAsk, offset: Int = 0, limit: Int = 50) = ask { it.paid(ask, offset, limit) }

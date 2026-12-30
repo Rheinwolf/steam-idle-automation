@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, game_night, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -500,6 +500,10 @@ def _news(key: str, step: float = 1, label: str = "", needs: When = None) -> Fie
 
 def _friend_ach(key: str, step: float = 1, **kw) -> Field:
     return number(key, *friend_achievements.LIMITS[key], step, **kw)
+
+
+def _game_night(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *game_night.LIMITS[key], step, **kw)
 
 
 def _country(text: str) -> bool:
@@ -1908,6 +1912,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_read_log", "ph_read_log"),
             choice("remote_friends", _pairs("ph_friends_", phones.FRIENDS), "ph_friends", "ph_friends_hint"),
             choice("remote_friend_achievements", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_fa", "ph_fa_hint"),
+            choice("remote_night", (("same", "ph_fa_same"), *_pairs("ph_friends_", phones.FRIENDS)), "ph_night", "ph_night_hint"),
             choice("remote_wishes", _pairs("ph_friends_", phones.FRIENDS), "ph_wishes", "ph_wishes_hint"),
             choice("remote_saves", _pairs("ph_friends_", phones.FRIENDS), "ph_saves", "ph_saves_hint"),
             choice("remote_level", _pairs("ph_friends_", phones.FRIENDS), "ph_level", "ph_level_hint"),
@@ -2239,6 +2244,24 @@ GROUPS: tuple[Group, ...] = (
             _friend_ach("fa_pause", label="mkt_pause"),
             _friend_ach("fa_single", 10),
         )),
+        Section("ng_title", (
+            Part("game_night", ("ng_title",)),
+            choice("ng_kind", _pairs("ng_kind_", game_night.KINDS)),
+            choice("ng_show", _pairs("ng_show_", game_night.SHOWS)),
+            choice("ng_sort", _pairs("ng_sort_", game_night.SORTS)),
+            _game_night("ng_missing"),
+            switch("ng_share"),
+            switch("ng_free"),
+        ), "ng_shared_hint"),
+        Section("ng_title", advanced=True, items=(
+            choice("ng_played", _pairs("ng_played_", game_night.PLAYED)),
+            _game_night("ng_price", 5),
+            _game_night("ng_reviews", 5),
+            switch("ng_open"),
+            switch("ng_names"),
+            _game_night("ng_most", 100),
+            Field("ng_skip", TEXT, "swap_skip_games", clean=str.strip),
+        )),
     ), hint="fc_hint"),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_index", (Part("cache_index"),)),
@@ -2301,6 +2324,7 @@ GROUPS: tuple[Group, ...] = (
             _buy("buy_hours"),
             _friends("fc_hours"),
             _friend_ach("fa_hours", 12),
+            _game_night("ng_hours"),
         ), "cache_inv_hint"),
         Section("inv_log", (
             Part("inventory_log", ("inv_view_log", "inv_log", "il_load_prices", "il_open", "il_read_now")),

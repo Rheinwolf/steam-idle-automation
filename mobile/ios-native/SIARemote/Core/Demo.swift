@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "shops", "action:shops_look", "action:shops_stop", "companions", "action:comp_set", "mods", "action:mods_look", "action:mods_save", "action:mods_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "night", "action:night_load", "action:night_stop", "action:night_save", "action:night_forget", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "shops", "action:shops_look", "action:shops_stop", "companions", "action:comp_set", "mods", "action:mods_look", "action:mods_save", "action:mods_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -81,6 +81,7 @@ final class Demo: @unchecked Sendable {
         case "achievements": return try achievements(J.i(q("appid")))
         case "friends": return friends(q)
         case "friend_ach": return friendAch(q)
+        case "night": return night(q, with: url?.queryItems?.first { $0.name == "with" }?.value)
         case "paid": return paid(q)
         case "wishes": return wishes(q)
         case "saves": return saves(q)
@@ -230,7 +231,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "night": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -442,6 +443,61 @@ final class Demo: @unchecked Sendable {
         Pal(id: "owl", name: "Night Owl", state: "ok", minutes: [-1, 120, 75, 900, 40, 15, -1, 310, 0, 55, -1, 5]),
         Pal(id: "bob", name: "Bob from Accounting", state: "no_hours"), Pal(id: "ghost", name: "Sir Hides-a-Lot", state: "private"),
     ]
+    // MARK: the game night (v3.6.7): the same invented friends, and what the shop would say about the games
+
+    /// `i`: its place among the games of the demo, -1 = only the friends in `owners` have it. `kinds` as on the PC, "share" = one copy is enough.
+    private struct NightDemo { let i: Int, kinds: Set<String>, reviews: Int, price: Int; var cut = 0, appid = 0, name = "", owners: Set<String> = [] }
+    private static let nightGames = [
+        NightDemo(i: 0, kinds: ["online", "coop"], reviews: 94, price: 1499, cut: 25), NightDemo(i: 1, kinds: ["online", "coop", "share"], reviews: 88, price: 1999),
+        NightDemo(i: 3, kinds: ["online", "coop", "couch", "share"], reviews: 91, price: 1299), NightDemo(i: 5, kinds: ["online", "versus"], reviews: 79, price: 0),
+        NightDemo(i: 7, kinds: ["online", "versus", "lan"], reviews: 72, price: 999, cut: 50), NightDemo(i: 9, kinds: ["online", "coop"], reviews: 85, price: 2499),
+        NightDemo(i: 11, kinds: ["couch", "versus", "share"], reviews: 97, price: 499),
+        NightDemo(i: -1, kinds: ["online", "coop", "versus"], reviews: 93, price: 1950, cut: 40, appid: 900000301, name: "Moose on a Bus", owners: ["toast", "gertrude", "owl"]),
+        NightDemo(i: -1, kinds: ["online", "versus"], reviews: 81, price: 0, appid: 900000302, name: "Duck Diplomacy", owners: ["toast", "owl"]),
+    ]
+    private var nightAt: Date? // "Read again" was tapped; the invented reading takes four seconds
+    private var nights: [(name: String, ids: [String])] = [("Sofa", ["toast", "gertrude", "owl"]), ("Lunch break", ["gertrude", "bob"])]
+
+    private func night(_ q: (String) -> String, with asked: String?) -> JSON {
+        func one(_ name: String, _ all: [String]) -> String { all.contains(q(name)) ? q(name) : all[0] }
+        let kind = one("kind", NightAsk.kinds), show = one("show", NightAsk.shows), played = one("played", NightAsk.plays), sort = one("sort", NightAsk.sorts)
+        let pals = Demo.pals, with = asked.map { $0.components(separatedBy: ",") } ?? ["toast", "gertrude"]
+        let group = pals.filter { with.contains($0.id) && $0.state != "private" }
+        struct Pick { let game: NightDemo, state: String, minutes: Int, name: String, json: JSON }
+        var fit: [Pick] = []
+        for g in Demo.nightGames where !group.isEmpty && (kind == NightAsk.any || g.kinds.contains(kind)) {
+            let own = g.i >= 0, free = g.price == 0, name = own ? rows[g.i].name : g.name
+            func time(_ p: Pal) -> Int { own ? (g.i < p.minutes.count ? p.minutes[g.i] : 0) : (g.owners.contains(p.id) ? 240 : -1) }
+            let missing: [String] = (own ? [] : [""]) + group.filter { time($0) < 0 }.map(\.name)
+            let state = missing.isEmpty || free ? "all" : g.kinds.contains("share") ? "share" : missing.count == 1 ? "buy" : ""
+            let times: [Int] = group.map { max(0, time($0)) } + [own ? Int(rows[g.i].hours * 60) : 0]
+            guard !state.isEmpty, played == NightAsk.any || times.allSatisfy({ played == "new" ? $0 == 0 : $0 > 0 }) else { continue }
+            let sum = times.reduce(0, +)
+            var j: JSON = ["appid": own ? rows[g.i].appid : g.appid, "name": name, "state": state, "missing": missing, "free": free, "minutes": sum, "reviews": g.reviews]
+            j["price"] = missing.isEmpty || free ? "" : String(format: "%d,%02d€", g.price / 100, g.price % 100); j["cut"] = missing.isEmpty ? 0 : g.cut
+            fit.append(Pick(game: g, state: state, minutes: sum, name: name, json: j))
+        }
+        var games = fit.filter { show == NightAsk.any || $0.state == show }.filter { q("q").isEmpty || $0.name.localizedCaseInsensitiveContains(q("q")) }
+        func cost(_ p: Pick) -> Int { p.state == "buy" ? p.game.price : 0 }
+        switch sort {
+        case "fresh": games.sort { $0.minutes < $1.minutes }
+        case "liked": games.sort { $0.game.reviews > $1.game.reviews }
+        case "name": games.sort { $0.name < $1.name }
+        case "price": games.sort { cost($0) < cost($1) }
+        default: games.sort { $0.minutes > $1.minutes }
+        }
+        let all = pals.count + 1, done = nightAt.map { Int(Date().timeIntervalSince($0) / 0.8) } ?? all, from = min(max(0, Int(q("offset")) ?? 0), games.count)
+        var out: JSON = ["ok": true, "kind": kind, "show": show, "played": played, "sort": sort, "most": 20, "left": 0, "now": Int(Date().timeIntervalSince1970), "me": "ok", "total": games.count, "offset": from]
+        out["people"] = pals.map { p -> JSON in ["id": p.id, "name": p.name, "state": p.state, "chosen": with.contains(p.id)] }
+        out["groups"] = nights.map { g -> JSON in ["name": g.name, "ids": g.ids] }
+        out["counts"] = Dictionary(uniqueKeysWithValues: NightAsk.states.map { s in (s, fit.filter { $0.state == s }.count) }) as JSON
+        out["reading"] = ["running": done < all, "step": done < pals.count ? "people" : "store", "done": min(done, all), "total": all, "error": ""] as JSON
+        out["items"] = games[from...].prefix(max(0, Int(q("limit")) ?? 50)).map(\.json)
+        if q("roll") == "1", let g = games.randomElement() { out["drawn"] = g.json }
+        if q("text") == "1" { out["text"] = ([t("ng_title") + ": " + group.map(\.name).joined(separator: ", ")] + games.map { "• " + $0.name }).joined(separator: "\n") }
+        return out
+    }
+
     private var friendsAt: Date? // "Read again" was tapped; the invented reading takes four seconds
 
     private func friends(_ q: (String) -> String) -> JSON {
@@ -1622,6 +1678,14 @@ final class Demo: @unchecked Sendable {
         case "friends_stop": friendsAt = nil
         case "friend_ach_load": friendAchAt = Date()
         case "friend_ach_stop": friendAchAt = nil
+        case "night_load": nightAt = Date()
+        case "night_stop": nightAt = nil
+        case "night_save":
+            let title = J.s(body["name"]).trimmingCharacters(in: .whitespaces), with = J.s(body["with"])
+            guard !title.isEmpty, !with.isEmpty else { throw ApiError.server(code: 400, text: t("ng_pick_one")) }
+            nights.removeAll { $0.name.lowercased() == title.lowercased() }
+            nights.insert((title, with.components(separatedBy: ",")), at: 0)
+        case "night_forget": nights.removeAll { $0.name.lowercased() == J.s(body["name"]).lowercased() }
         case "paid_look": paidAt = Date()
         case "wish_look": wishAt = Date()
         case "saves_look", "shots_look": break

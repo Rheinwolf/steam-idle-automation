@@ -198,6 +198,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
 
+## Een spelavond met je Steam-vrienden (3.6.7)
+
+- **Op Android en iPhone:** dezelfde groepen, filters en loting, ook in de demo. Op de pc bepaal je welke telefoons het mogen zien (`remote_night`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. De namen reizen versleuteld en de telefoon bewaart er niets van.
+- Namen van je vrienden en welke spellen ze hebben gaan dan van deze pc naar de telefoon, altijd over de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon slaat er niets van op.
+
 ## Speeltijd ook op de telefoon met vrienden vergelijken (3.2.1)
 
 - **Android en iPhone:** de vergelijking met je Steam-vrienden open je nu vanaf de statistiekenpagina van de app: jouw plaats, wie er net boven en onder je staat, iedereen op volgorde en elk spel naast de vriend die het het meest speelde. Alle uren of de laatste twee weken, met een zoekveld.

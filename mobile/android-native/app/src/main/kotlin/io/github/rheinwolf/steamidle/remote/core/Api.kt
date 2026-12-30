@@ -166,6 +166,8 @@ class Api(
     suspend fun friends(ask: FriendAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = FriendPage(call("GET", "friends", ask.query(offset, limit, opened)))
     /** The achievements of the friends beside the own ones (PC v3.2.6+). */
     suspend fun friendAch(ask: AchAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, again: Boolean = false) = AchPage(call("GET", "friend_ach", ask.query(offset, limit, opened, again)))
+    /** What several friends can play together (PC v3.6.7+). */
+    suspend fun night(ask: NightAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false, roll: Boolean = false, text: Boolean = false) = NightPage(call("GET", "night", ask.query(offset, limit, opened, roll, text)))
     /** What was paid for the games (PC v3.3.0+). */
     suspend fun paid(ask: PaidAsk, offset: Int = 0, limit: Int = 50) = PaidPage(call("GET", "paid", ask.query(offset, limit)))
     /** The wishlist with today's prices (PC v3.3.3+). */

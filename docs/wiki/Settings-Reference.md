@@ -1002,6 +1002,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `fc_pause` | 1 | Compare with friends – Pause between two questions (seconds) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Compare with friends – Hours of friends count as current for so many hours [1–720] (3.1.2) |
 | `fc_hidden` | [] | Compare with friends – Never ask this person (3.1.2) |
+| `ng_kind` | `any` | Game night – What it can do: `any` = All multiplayer games / `online` = Online / `coop` = Together (co-op) / `versus` = Against each other / `couch` = On one sofa / `lan` = In a local network (3.6.7) |
+| `ng_show` | `any` | Game night – Who has it: `any` = Everything that works / `all` = Everyone has it / `share` = One copy is enough / `buy` = Someone lacks it (3.6.7) |
+| `ng_sort` | `played` | Game night – Order: `played` = Most hours together / `fresh` = Hardly played first / `liked` = Best reviews first / `name` = By name / `price` = Cheapest first (3.6.7) |
+| `ng_played` | `any` | Game night – Played so far: `any` = New and known / `new` = New for everyone / `known` = Everyone knows it (3.6.7) |
+| `ng_missing` | 1 | Game night – Suggest buying when at most so many people lack the game (0 = never) [0–10] (3.6.7) |
+| `ng_price` | 0 | Game night – Suggest buying up to this price per person (0 = any price) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Game night – Reviews: at least so many percent positive (0 = any) [0–100] (3.6.7) |
+| `ng_share` | on | Game night – Count games with Remote Play Together, where one copy is enough (3.6.7) |
+| `ng_free` | on | Game night – Show free games that somebody still has to add (3.6.7) |
+| `ng_most` | 2000 | Game night – Ask the store about at most so many games [100–20000] (3.6.7) |
+| `ng_open` | on | Game night – Read what is missing as soon as the group changes (3.6.7) |
+| `ng_names` | on | Game night – Say in the copied text who lacks a game (3.6.7) |
+| `ng_skip` | – | Game night – Skip these games (AppIDs) (3.6.7) |
+| `ng_hours` | 24 | Game night – What the store said counts for so many hours [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Compare achievements – The places count: `unlocked` = unlocked achievements / `perfect` = games at 100 % / `average` = average completion (3.2.6) |
 | `fa_view` | `friends` | Compare achievements – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.2.6) |
 | `fa_show` | `all` | Compare achievements – Show from one friend: `all` = all games / `theirs` = your friend has more / `mine` = you have more (3.2.6) |
@@ -1077,6 +1091,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_sync_phones` (3.1.5) | on | Paired phones that may change settings share the settings of this PC |
 | `remote_friends` (3.2.1) | `all` | Phones may see the comparison with friends: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names and hours of your friends then go from this PC to the phone, always over the encrypted line. The phone stores none of it. |
 | `remote_friend_achievements` (3.2.6) | `same` | Phones may see the comparison of achievements: `same` = Same as for the hours / `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Names of your friends and their achievements then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
+| `remote_night` (3.6.7) | `same` | Phones may see the game night: `same` = Same as for the hours / `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The names of your friends and which games they have then go from this PC to the phone, always over the encrypted line. Steam shows both to everybody anyway, and the phone stores none of it. |
 | `remote_paid` (3.3.0) | `admin` | Which phones may see the paid prices: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent. |
 | `remote_wishes` (3.3.3) | `all` | Which phones may see the wishlist: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The list, its prices and your wishes then go from this PC to those phones, only over the encrypted line. Changing a wish needs a phone that may control. |
 | `remote_saves` (3.3.4) | `all` | Which phones may see the savegame backups: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only the names of the games and the date and size of the backups go to those phones, never a file. A phone that may control can also start a backup. |

@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.NightAsk
+import io.github.rheinwolf.steamidle.remote.core.NightPage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
@@ -810,6 +812,22 @@ class CoreTest {
         assertEquals(emptyMap<String, Any>(), r.copy(text = "a").changes("a\n", 83, true, "done")); assertEquals(mapOf("pin" to false, "appid" to 7, "seen" to 5L), r.copy(text = "a").changes("a", 83, false, null)); assertEquals("", r.copy(text = "a").changes("a", 83, true, "")["state"])
         assertEquals("done", r.copy(text = "a", hand = false).changes("a", 83, true, "done")["state"]); assertTrue(r.copy(text = "a", hand = false).changes("a", 83, true, "").isEmpty())
         val none = JotterPage(JSONObject("{}")); assertTrue(!none.loaded && none.items.isEmpty() && none.scale == "stars" && none.max == 2000); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).jotter)
+    }
+
+    /** v3.6.7: what several friends can play together; an empty group is not the same as the group of the PC. */
+    @Test fun theGameNight() {
+        assertEquals(setOf("offset", "limit"), NightAsk().query(0, 50).keys); assertEquals("none", NightAsk(emptyList()).query(0, 5)["with"])
+        assertEquals(
+            mapOf("with" to "1,2", "kind" to "coop", "show" to "buy", "played" to "new", "sort" to "price", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1", "roll" to "1", "text" to "1"),
+            NightAsk(listOf("1", "2"), "coop", "buy", "new", "price", " a b ").query(50, 9, opened = true, roll = true, text = true),
+        )
+        val p = NightPage(JSONObject("""{"kind":"coop","show":"odd","people":[{"id":"1","name":"A","state":"ok","chosen":true},{"id":"2","name":"B","state":"private","chosen":true},{"id":"3","name":"C","state":"ok"}],
+            "groups":[{"name":"Sofa","ids":["2","1"]}],"most":5,"left":3,"counts":{"all":1,"buy":2},"reading":{"running":true,"step":"store","done":2,"total":9,"error":"new one"},"drawn":{"appid":7,"state":"buy"},"text":"T","total":2,
+            "items":[{"appid":7,"name":"X","state":"buy","missing":["","A"],"minutes":90,"reviews":88,"price":"9,99€","cut":20},{"appid":8,"state":"dancing"}]}"""))
+        assertEquals(listOf("coop", "any", "any", "played"), listOf(p.kind, p.show, p.played, p.sort)); assertEquals(listOf(false, true), p.chosen.map { it.unknown }); assertEquals("Sofa", p.group); assertEquals(listOf(5, 3, 2, 9), listOf(p.most, p.left, p.done, p.todo))
+        assertTrue(p.running); assertEquals("unknown", p.error); assertEquals(listOf(1, 0, 2), NightAsk.STATES.map(p::count)); assertEquals(listOf("buy", "all"), p.items.map { it.state }); assertEquals(listOf("", "A"), p.items[0].missing); assertEquals(-1, p.items[1].reviews)
+        assertEquals(7, p.drawn?.appid); val none = NightPage(JSONObject("""{"drawn":null}""")); assertTrue(none.group.isEmpty() && none.drawn == null && none.error.isEmpty() && none.items.isEmpty() && none.most == 20)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).night)
     }
 
     /** v3.5.2: how many people are playing. Nobody, not counted and not known yet are three different things. */

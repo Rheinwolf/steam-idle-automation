@@ -56,6 +56,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/review?year=N` (2.7.7) | ✔ | the year in review, with Steam Replay (see below) |
 | GET | `/api/v1/friends?view=…` (3.2.1) | ✔ | the playtime beside that of the Steam friends (see below) |
 | GET | `/api/v1/friend_ach?view=…` (3.2.6) | ✔ | the achievements beside those of the Steam friends (see below) |
+| GET | `/api/v1/night?with=…&kind=…&show=…&sort=…&played=…&open=1&roll=1&text=1&offset=…&limit=…` (3.6.7) | ✔ | what a group of Steam friends can play together (see below) |
 | GET | `/api/v1/paid?show=…` (3.3.0) | ✔ | what was paid for the games, from the Steam purchase history (see below) |
 | GET | `/api/v1/wishes?show=…` (3.3.3) | ✔ | the Steam wishlist with today's prices, lowest prices and wish prices (see below) |
 | GET | `/api/v1/saves?show=…` (3.3.4) | ✔ | which games have savegame backups, from when and how large (see below) |
@@ -169,7 +170,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "night": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -260,6 +261,30 @@ Announced as `friend_ach` in `capabilities`. The same rules as for `/api/v1/frie
   game, `{"id", "name", "unlocked"}`, `friend` the chosen one or `null`. `all`, `mine`, `theirs` and `both` are counts; `mine_closed` and `theirs_closed` mean that Steam does not
   show them. Items: `{"name", "text", "secret", "percent", "mine", "theirs"}`; the last two are the time of unlocking, 0 = unlocked without a date, -1 = not unlocked. With
   `secret` the text of a hidden achievement stayed on the PC.
+
+### `GET /api/v1/night` (3.6.7)
+
+Announced as `night` in `capabilities`. The same rules as for `/api/v1/friends`: only over an encrypted line, only while `me.night` in the status is `true` (`remote_night` = `same` as `remote_friends`, `all`,
+`control`, `admin` or `off`), otherwise `403`; the actions follow the same rule, and nothing of it stays on the phone. Hidden games are not in it.
+
+`with`: SteamIDs with commas in between, `none` = nobody; without it the group that was ticked last on the PC. `kind` = `any`, `online`, `coop`, `versus`, `couch`, `lan`. `show` = `any`, `all`, `share`, `buy`.
+`sort` = `played`, `fresh`, `liked`, `name`, `price`. `played` = `any`, `new`, `known`. What is missing comes from the options of the PC, which the phone does not change. `open=1`: the group has just changed, the PC
+may read what it lacks. `roll=1`: draw one game. `text=1`: the list as text for a chat, in the language of the PC.
+
+```jsonc
+{"kind": "any", "show": "any", "sort": "played", "played": "any", "now": 1798700160, "most": 20,   // most: friends at once
+ "groups": [{"name": "Friday", "ids": ["7656119…", "7656119…"]}],
+ "people": [{"id": "7656119…", "name": "Mia", "state": "ok", "chosen": true}],   // all friends; state: ok, no_hours (games, but no hours), private, error or new (never read)
+ "me": "ok", "left": 0,                                // left: games beyond the limit, about which the store is not asked
+ "counts": {"all": 14, "share": 9, "buy": 3},          // before `show`
+ "reading": {"running": false, "step": "people", "done": 0, "total": 0, "error": ""},   // step: people, store or prices; error "key" = no Steam key on the PC
+ "drawn": null, "total": 26, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "state": "buy", "owners": 2, "missing": ["Mia"], "free": false, "minutes": 4210, "mine": 1200, "best": "Jo", "best_minutes": 2600, "never": 1,
+            "reviews": 98, "price": "9,75€", "cut": 0, "kinds": ["online", "coop"]}]}
+```
+
+`state`: `all` = everybody has it, `share` = one copy is enough (Remote Play Together), `buy` = somebody lacks it. An empty name in `missing` is the owner of the PC. `minutes`: of the whole group together. `never`: how
+many of them never played it. Whoever hides their games on Steam is `private` and counts nowhere.
 
 ### `GET /api/v1/paid` (3.3.0)
 
@@ -1111,6 +1136,9 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `friends_load` (3.2.1) | `with`: a friend's ID (left out: everybody) | the PC reads the hours from Steam on a thread of its own; watch `reading` |
 | `friends_stop` (3.2.1) | – | stops the reading |
 | `friend_ach_load`, `friend_ach_stop` (3.2.6) | as `friends_load` and `friends_stop` | the same for the achievements |
+| `night_load`, `night_stop` (3.6.7) | `with` (list of SteamIDs) | read the games of these friends, the store and the prices; watch `reading` |
+| `night_save` (3.6.7) | `name`, `with` | saves this group on the PC, for everybody who may see the game night; the same name replaces the old group |
+| `night_forget` (3.6.7) | `name` | deletes a saved group |
 | `paid_look` (3.3.0) | – | the PC reads the purchase history from Steam; watch `running` of `/api/v1/paid` |
 | `wish_look` (3.3.3) | – | the PC asks Steam for the wishlist and its prices; watch `running` of `/api/v1/wishes` |
 | `wish_set` (3.3.3) | `appid`, `most` (cents), `cut` (%), `low`, `mute` | what a game of the wishlist may cost; what is left out is 0 or `false`, and all of them empty removes the wish |
@@ -1502,7 +1530,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "night": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

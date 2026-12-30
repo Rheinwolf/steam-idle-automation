@@ -562,6 +562,7 @@ steam-idle serve playtime
 | 3.6.4 | Extensão do navegador: valores do mercado nas páginas da Steam | ✅ |
 | 3.6.5 | Idiomas e fontes dependem só das suas pastas | ✅ |
 | 3.6.6 | O dado de fontes: outra fonte a cada poucos minutos, horas, dias, semanas ou meses | ✅ |
+| 3.6.7 | Uma noite de jogos com seus amigos da Steam | ✅ |
 
 ## Comunidade
 

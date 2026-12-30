@@ -41,6 +41,7 @@ from .cloud_dialog import open_cloud
 from .mods_dialog import open_mods
 from .friends_dialog import open_friends
 from .news_dialog import open_news
+from .night_dialog import open_night
 from .rank_view import RankCard
 from .milestone_dialog import link_text, open_milestones
 from .paid_dialog import open_paid
@@ -224,6 +225,9 @@ class StatsPage(ScrollArea):
         self.friend_ach_btn = PushButton(FIF.CERTIFICATE, mnemonic_safe(plain(t("fa_title"))), body)
         self.friend_ach_btn.clicked.connect(lambda: open_friend_achievements(self.win))
         top.addWidget(self.friend_ach_btn)
+        self.night_btn = PushButton(FIF.GAME, mnemonic_safe(plain(t("ng_title"))), body)
+        self.night_btn.clicked.connect(lambda: open_night(self.win))
+        top.addWidget(self.night_btn)
         top.addWidget(refresh)
         top.addWidget(self.price_btn)
         root.addLayout(top)

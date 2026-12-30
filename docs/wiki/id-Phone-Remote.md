@@ -198,6 +198,11 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 
 - **Juga di Android dan iPhone:** “Bandingkan pencapaian” di halaman statistik aplikasi dan di halaman setiap game: peringkat, satu teman, dan setiap pencapaian sebuah game dengan tanggalnya. Kamu memutuskan di PC HP mana yang boleh melihatnya (`remote_friend_achievements`): seperti untuk jam, semua, yang punya “Kendali”, hanya HP admin, atau tidak ada. Selama perjalanan datanya terenkripsi, dan HP tidak menyimpan apa pun dari situ.
 
+## Malam game bersama teman-teman Steam-mu (3.6.7)
+
+- **Di Android dan iPhone:** grup, filter, dan undian yang sama, juga di demo. Di PC kamu menentukan HP mana yang boleh melihatnya (`remote_night`): sama seperti untuk jam, semua, yang punya “Kontrol”, hanya HP admin, atau tidak ada. Nama dikirim terenkripsi, dan HP tidak menyimpan apa pun.
+- Nama teman-temanmu dan game yang mereka punya lalu dikirim dari PC ini ke HP, selalu lewat jalur terenkripsi. Steam memang menampilkan keduanya kepada semua orang, dan HP tidak menyimpan apa pun.
+
 ## Bandingkan waktu bermainmu dengan teman juga di HP (3.2.1)
 
 - **Android dan iPhone:** perbandingan dengan teman Steam-mu sekarang terbuka dari halaman statistik aplikasi: tempatmu, siapa yang tepat di atas dan di bawahmu, semua orang secara berurutan, dan setiap game di sebelah teman yang paling banyak memainkannya. Semua jam atau dua minggu terakhir, dengan pencarian.

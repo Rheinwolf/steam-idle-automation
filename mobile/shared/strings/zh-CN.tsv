@@ -1820,3 +1820,53 @@ road_offline	信箱有回应，但电脑没有。它已关机或没有网络。
 road_key	电脑有了新的配对码。请在家中打开一次应用，或重新配对电脑。
 road_limit	您信箱的每日免费额度已用完，UTC 午夜重新开始。
 road_gone	信箱已不存在或已重新设置。在家中打开一次应用，它就会认识新的信箱。或扫描电脑上“在家和外出”的二维码。
+ng_title	游戏之夜
+ng_hint	勾选今晚一起玩的人，列表就会显示你们都有的游戏。本程序只能看到 Steam 向所有人公开的内容；向商店询问的只有游戏，从不涉及人。
+ng_who	谁来玩？
+ng_groups	已保存的小组
+ng_save	保存小组
+ng_save_name	小组名称
+ng_forget	删除小组
+ng_find	查找好友
+ng_pick_one	请至少勾选一位好友。
+ng_full	一次最多只能选 %s 位好友。
+ng_unknown	Steam 不显示 %s 的游戏。这里不把他们计算在内，否则程序只能靠猜。
+ng_kind	玩法
+ng_show	谁有
+ng_played	玩过没有
+ng_sort	排序
+ng_no_max	Steam 不会说明一款游戏能容纳多少人。在大家都装好之前，先看一眼商店页面。
+ng_state_all	所有人都有
+ng_state_share	一份就够
+ng_lacks	缺少：%s
+ng_free_game	免费
+ng_sum	所有人都有：%1$s。一份就够：%2$s。有人没有：%3$s。
+ng_left	因设置中的上限而略过的游戏：%s。
+ng_reading_store	正在向商店询问游戏：%1$s / %2$s …
+ng_reading_prices	正在向商店询问价格：%1$s / %2$s …
+ng_draw	抽一款游戏
+ng_drawn	今晚玩：%s。
+ng_copy	复制为文本
+ng_copied	列表已在剪贴板中，粘贴到你们的聊天里吧。
+ng_phone	你的电脑从 Steam 读取这些向所有人公开的内容。这部手机不会保存。只有已保存的小组会留下，它们在电脑上。
+ng_col_hours	总时长
+ng_col_reviews	评价
+ng_kind_any	所有多人游戏
+ng_kind_online	在线
+ng_kind_coop	合作
+ng_kind_versus	对战
+ng_kind_couch	同一张沙发
+ng_kind_lan	局域网
+ng_show_any	所有可行的
+ng_show_all	所有人都有
+ng_show_share	一份就够
+ng_show_buy	有人没有
+ng_played_any	新的和玩过的
+ng_played_new	对所有人都是新的
+ng_played_known	所有人都玩过
+ng_sort_played	共同时长最多
+ng_sort_fresh	玩得最少的在前
+ng_sort_liked	评价最好的在前
+ng_sort_name	按名称
+ng_sort_price	最便宜的在前
+ng_me	我

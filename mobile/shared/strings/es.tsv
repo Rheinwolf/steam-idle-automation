@@ -1820,3 +1820,53 @@ road_offline	El buzón responde, pero el PC no. Está apagado o no tiene interne
 road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
 road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
 road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo. O escanea el código QR «En casa y fuera» en el PC.
+ng_title	Noche de juegos
+ng_hint	Marca quién juega hoy y la lista muestra lo que tenéis todos. La app solo ve lo que Steam muestra a todo el mundo, y a la tienda le pregunta por juegos, nunca por personas.
+ng_who	¿Quién juega?
+ng_groups	Grupos guardados
+ng_save	Guardar grupo
+ng_save_name	Nombre del grupo
+ng_forget	Borrar grupo
+ng_find	Buscar un amigo
+ng_pick_one	Marca al menos a un amigo.
+ng_full	No se puede con más de %s amigos a la vez.
+ng_unknown	Steam no muestra los juegos de %s. Aquí no cuentan, porque la app tendría que adivinar.
+ng_kind	Qué permite
+ng_show	Quién lo tiene
+ng_played	Jugado hasta ahora
+ng_sort	Orden
+ng_no_max	Steam no dice cuántas personas caben en un juego. Un vistazo a la página de la tienda lo aclara antes de que todos lo hayan instalado.
+ng_state_all	Todos lo tienen
+ng_state_share	Basta una copia
+ng_lacks	Falta a: %s
+ng_free_game	gratis
+ng_sum	Todos lo tienen: %1$s. Basta una copia: %2$s. A alguien le falta: %3$s.
+ng_left	Juegos omitidos por el límite de los ajustes: %s.
+ng_reading_store	Preguntando a la tienda por juegos: %1$s de %2$s …
+ng_reading_prices	Preguntando a la tienda por precios: %1$s de %2$s …
+ng_draw	Sortear un juego
+ng_drawn	Esta noche: %s.
+ng_copy	Copiar como texto
+ng_copied	La lista está en el portapapeles. Pégala en vuestro chat.
+ng_phone	Tu PC lo lee en Steam, que lo muestra a todos. Este móvil no guarda nada. Solo quedan los grupos guardados, y están en el PC.
+ng_col_hours	Horas juntos
+ng_col_reviews	Reseñas
+ng_kind_any	Todos los juegos multijugador
+ng_kind_online	En línea
+ng_kind_coop	Juntos (cooperativo)
+ng_kind_versus	Unos contra otros
+ng_kind_couch	En un mismo sofá
+ng_kind_lan	En red local
+ng_show_any	Todo lo que se puede
+ng_show_all	Todos lo tienen
+ng_show_share	Basta una copia
+ng_show_buy	A alguien le falta
+ng_played_any	Nuevos y conocidos
+ng_played_new	Nuevo para todos
+ng_played_known	Todos lo conocen
+ng_sort_played	Más horas juntos
+ng_sort_fresh	Lo menos jugado primero
+ng_sort_liked	Mejores reseñas primero
+ng_sort_name	Por nombre
+ng_sort_price	Lo más barato primero
+ng_me	mí

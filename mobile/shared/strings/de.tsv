@@ -1820,3 +1820,53 @@ road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein
 road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
 road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
 road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue. Oder scanne am PC den QR-Code „Zu Hause und unterwegs“.
+ng_title	Spieleabend
+ng_hint	Hake an, wer heute mitspielt, und die Liste zeigt, was ihr alle habt. Die App sieht nur, was Steam allen zeigt, und den Shop fragt sie nach Spielen, nie nach Personen.
+ng_who	Wer spielt mit?
+ng_groups	Gespeicherte Gruppen
+ng_save	Gruppe speichern
+ng_save_name	Name der Gruppe
+ng_forget	Gruppe löschen
+ng_find	Freund suchen
+ng_pick_one	Hake mindestens einen Freund an.
+ng_full	Mehr als %s Freunde auf einmal gehen nicht.
+ng_unknown	Steam zeigt die Spiele von %s nicht. Diese Leute zählen hier nicht mit, sonst müsste die App raten.
+ng_kind	Was es kann
+ng_show	Wer es hat
+ng_played	Bisher gespielt
+ng_sort	Reihenfolge
+ng_no_max	Steam verrät nicht, wie viele Leute in ein Spiel passen. Ein Blick auf die Shopseite klärt das, bevor es alle installiert haben.
+ng_state_all	Alle haben es
+ng_state_share	Ein Exemplar reicht
+ng_lacks	Fehlt: %s
+ng_free_game	gratis
+ng_sum	Alle haben es: %1$s. Ein Exemplar reicht: %2$s. Jemandem fehlt es: %3$s.
+ng_left	Durch die Grenze in den Einstellungen weggelassene Spiele: %s.
+ng_reading_store	Frage den Shop nach Spielen: %1$s von %2$s …
+ng_reading_prices	Frage den Shop nach Preisen: %1$s von %2$s …
+ng_draw	Spiel auslosen
+ng_drawn	Heute Abend: %s.
+ng_copy	Als Text kopieren
+ng_copied	Die Liste liegt in der Zwischenablage. Füge sie in euren Chat ein.
+ng_phone	Dein PC liest das bei Steam, und Steam zeigt es allen. Dieses Handy speichert nichts davon. Nur gespeicherte Gruppen bleiben, und die liegen auf dem PC.
+ng_col_hours	Stunden zusammen
+ng_col_reviews	Bewertungen
+ng_kind_any	Alle Mehrspieler-Spiele
+ng_kind_online	Online
+ng_kind_coop	Zusammen (Koop)
+ng_kind_versus	Gegeneinander
+ng_kind_couch	Auf einem Sofa
+ng_kind_lan	Im lokalen Netzwerk
+ng_show_any	Alles, was geht
+ng_show_all	Alle haben es
+ng_show_share	Ein Exemplar reicht
+ng_show_buy	Jemandem fehlt es
+ng_played_any	Neu und bekannt
+ng_played_new	Neu für alle
+ng_played_known	Alle kennen es
+ng_sort_played	Meiste gemeinsame Stunden
+ng_sort_fresh	Kaum Gespieltes zuerst
+ng_sort_liked	Beste Bewertungen zuerst
+ng_sort_name	Nach Name
+ng_sort_price	Günstigstes zuerst
+ng_me	mir

@@ -1002,6 +1002,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `fc_pause` | 1 | Arkadaşlarla karşılaştır – İki soru arasındaki ara (saniye) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Arkadaşlarla karşılaştır – Arkadaşların saatleri şu kadar saat güncel sayılır [1–720] (3.1.2) |
 | `fc_hidden` | [] | Arkadaşlarla karşılaştır – Bu kişiye hiç sorma (3.1.2) |
+| `ng_kind` | `any` | Oyun gecesi – Neler yapılabilir: `any` = Tüm çok oyunculu oyunlar / `online` = Çevrimiçi / `coop` = Birlikte (eşli) / `versus` = Birbirine karşı / `couch` = Aynı kanepede / `lan` = Yerel ağda (3.6.7) |
+| `ng_show` | `any` | Oyun gecesi – Kimde var: `any` = Mümkün olan her şey / `all` = Herkeste var / `share` = Bir kopya yeter / `buy` = Birinde yok (3.6.7) |
+| `ng_sort` | `played` | Oyun gecesi – Sıralama: `played` = Birlikte en çok saat / `fresh` = Önce az oynananlar / `liked` = Önce en iyi incelemeler / `name` = Ada göre / `price` = Önce en ucuz (3.6.7) |
+| `ng_played` | `any` | Oyun gecesi – Şimdiye kadar oynanan: `any` = Yeni ve bilinen / `new` = Herkes için yeni / `known` = Herkes biliyor (3.6.7) |
+| `ng_missing` | 1 | Oyun gecesi – Oyun en fazla bu kadar kişide yoksa satın almayı öner (0 = asla) [0–10] (3.6.7) |
+| `ng_price` | 0 | Oyun gecesi – Kişi başı bu fiyata kadar satın almayı öner (0 = fark etmez) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Oyun gecesi – İncelemeler: en az yüzde bu kadarı olumlu (0 = fark etmez) [0–100] (3.6.7) |
+| `ng_share` | açık | Oyun gecesi – Bir kopyanın yettiği Remote Play Together oyunlarını say (3.6.7) |
+| `ng_free` | açık | Oyun gecesi – Birinin henüz eklemesi gereken ücretsiz oyunları göster (3.6.7) |
+| `ng_most` | 2000 | Oyun gecesi – Mağazaya en fazla bu kadar oyun sor [100–20000] (3.6.7) |
+| `ng_open` | açık | Oyun gecesi – Grup değişir değişmez eksikleri oku (3.6.7) |
+| `ng_names` | açık | Oyun gecesi – Kopyalanan metinde oyunun kimde olmadığını söyle (3.6.7) |
+| `ng_skip` | – | Oyun gecesi – Bu oyunları atla (AppID) (3.6.7) |
+| `ng_hours` | 24 | Oyun gecesi – Mağaza bilgileri bu kadar saat geçerlidir [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Başarımları karşılaştır – Sıralama ölçüsü: `unlocked` = açılan başarımlar / `perfect` = %100 olan oyunlar / `average` = ortalama ilerleme (3.2.6) |
 | `fa_view` | `friends` | Başarımları karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (3.2.6) |
 | `fa_show` | `all` | Başarımları karşılaştır – Tek arkadaşta göster: `all` = tüm oyunlar / `theirs` = arkadaşında daha fazla / `mine` = sende daha fazla (3.2.6) |
@@ -1077,6 +1091,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_sync_phones` (3.1.5) | açık | Ayarları değiştirebilen eşleştirilmiş telefonlar bu bilgisayarın ayarlarını paylaşır |
 | `remote_friends` (3.2.1) | `all` | Telefonlar arkadaş karşılaştırmasını görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve saatleri bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Telefon hiçbirini kaydetmez. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefonlar başarım karşılaştırmasını görebilir: `same` = Saatlerdeki gibi / `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Arkadaşlarının adları ve başarımları bu durumda bu PC'den telefona gider, her zaman şifreli hat üzerinden. Steam ikisini de zaten herkese gösterir, telefon da hiçbirini kaydetmez. |
+| `remote_night` (3.6.7) | `same` | Telefonlar oyun gecesini görebilir: `same` = Saatlerdeki gibi / `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. O zaman arkadaşlarının adları ve sahip oldukları oyunlar bu bilgisayardan telefona, her zaman şifreli hattan gider. Steam ikisini de zaten herkese gösterir ve telefon hiçbirini saklamaz. |
 | `remote_paid` (3.3.0) | `admin` | Ödenen fiyatları hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Ne aldığınız ve ne ödediğiniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Ödeme bilgileri okunmaz ve gönderilmez. |
 | `remote_wishes` (3.3.3) | `all` | İstek listesini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Liste, fiyatlar ve istekleriniz bu PC'den o telefonlara yalnızca şifreli hat üzerinden gider. Bir isteği yalnızca kontrol edebilen telefon değiştirebilir. |
 | `remote_saves` (3.3.4) | `all` | Oyun kaydı yedeklerini hangi telefonlar görebilir: `all` = Tüm eşleştirilmiş telefonlar / `control` = Yalnızca “Kumanda” veya “Yönetici” hakkı olan telefonlar / `admin` = Yalnızca yönetici telefonlar / `off` = Hiçbir telefon, yalnızca bu PC. Bu telefonlara yalnızca oyunların adları ile yedeklerin tarihi ve boyutu gider, asla bir dosya gitmez. Kontrol edebilen bir telefon yedekleme de başlatabilir. |

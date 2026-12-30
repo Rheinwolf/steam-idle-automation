@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.NightAsk
+import io.github.rheinwolf.steamidle.remote.core.NightPage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
@@ -320,6 +322,22 @@ class DemoTest {
         val now = page(JotterAsk(JotterAsk.ALL, "hello")).items.single(); assertEquals(listOf(r.appid, "Hello", 70, "dropped", true), listOf(now.appid, now.text, now.rating, now.state, now.hand)); assertTrue(now.at > 0)
         set(now.changes("", 0, false, "")); val back = page(JotterAsk(JotterAsk.ALL)).items.first { it.appid == r.appid }; assertTrue(back.empty && !back.hand); assertEquals(r.state, back.state)
         assertTrue(runCatching { set(mapOf("appid" to 1, "text" to "x")) }.isFailure)
+    }
+
+    /** v3.6.7: the invented friends and what they can play together; every list says the same. */
+    @Test fun theGameNightInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.night); assertTrue(api.ping().has("night") && listOf("load", "stop", "save", "forget").all { api.ping().can("night_$it") }); assertTrue(api.night(NightAsk()).items.isNotEmpty())
+        suspend fun page(ask: NightAsk = NightAsk(), roll: Boolean = false, text: Boolean = false) = NightPage(own.answer("GET", "night", ask.query(0, 200, roll = roll, text = text)))
+        suspend fun tell(action: String, vararg more: Pair<String, String>) = own.answer("POST", "action", body = JSONObject(mapOf("action" to action) + more))
+        for (show in NightAsk.STATES) { val p = page(NightAsk(show = show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0 && p.items.all { it.state == show }) }
+        val all = page(); assertEquals(listOf("toast", "gertrude"), all.chosen.map { it.id }); assertEquals(all.total, all.items.size); assertEquals(all.items.map { it.minutes }.sortedDescending(), all.items.map { it.minutes })
+        assertTrue(all.items.filter { it.state == "buy" }.all { it.missing.size == 1 && it.price.isNotEmpty() } && all.items.any { "" in it.missing })
+        assertEquals(0, page(NightAsk(emptyList())).total); assertTrue(page(NightAsk(listOf("ghost"))).items.isEmpty()); assertEquals(1, page(NightAsk(listOf("toast", "ghost"))).chosen.count { it.unknown })
+        val drawn = page(roll = true).drawn; assertTrue(all.items.any { it.appid == drawn?.appid }); assertTrue("Captain Toast" in page(text = true).text)
+        assertTrue(runCatching { tell("night_save", "name" to "", "with" to "toast") }.isFailure)
+        val both = NightAsk(listOf("owl", "toast")); tell("night_save", "name" to "Friday", "with" to "toast,owl"); assertEquals("Friday", page(both).group); tell("night_forget", "name" to "Friday"); assertEquals("", page(both).group)
+        assertFalse(page().running); tell("night_load"); assertTrue(page().running); tell("night_stop"); assertFalse(page().running)
     }
 
     /** v3.5.2: invented player numbers; every list says the same. */

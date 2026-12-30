@@ -1002,6 +1002,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `fc_pause` | 1 | Vergelijken met vrienden – Pauze tussen twee vragen (seconden) [0–60] (3.1.2) |
 | `fc_hours` | 24 | Vergelijken met vrienden – Uren van vrienden gelden zoveel uur als actueel [1–720] (3.1.2) |
 | `fc_hidden` | [] | Vergelijken met vrienden – Deze persoon nooit vragen (3.1.2) |
+| `ng_kind` | `any` | Spelavond – Wat het kan: `any` = Alle multiplayerspellen / `online` = Online / `coop` = Samen (co-op) / `versus` = Tegen elkaar / `couch` = Op één bank / `lan` = In een lokaal netwerk (3.6.7) |
+| `ng_show` | `any` | Spelavond – Wie het heeft: `any` = Alles wat kan / `all` = Iedereen heeft het / `share` = Eén exemplaar is genoeg / `buy` = Iemand mist het (3.6.7) |
+| `ng_sort` | `played` | Spelavond – Volgorde: `played` = Meeste uren samen / `fresh` = Nauwelijks gespeeld eerst / `liked` = Beste recensies eerst / `name` = Op naam / `price` = Goedkoopste eerst (3.6.7) |
+| `ng_played` | `any` | Spelavond – Tot nu toe gespeeld: `any` = Nieuw en bekend / `new` = Nieuw voor iedereen / `known` = Iedereen kent het (3.6.7) |
+| `ng_missing` | 1 | Spelavond – Kopen voorstellen als hooguit zoveel mensen het spel missen (0 = nooit) [0–10] (3.6.7) |
+| `ng_price` | 0 | Spelavond – Kopen voorstellen tot deze prijs per persoon (0 = maakt niet uit) [0–500] (3.6.7) |
+| `ng_reviews` | 0 | Spelavond – Recensies: minstens zoveel procent positief (0 = maakt niet uit) [0–100] (3.6.7) |
+| `ng_share` | aan | Spelavond – Spellen met Remote Play Together meetellen, waarbij één exemplaar genoeg is (3.6.7) |
+| `ng_free` | aan | Spelavond – Gratis spellen tonen die iemand nog moet toevoegen (3.6.7) |
+| `ng_most` | 2000 | Spelavond – De winkel naar hooguit zoveel spellen vragen [100–20000] (3.6.7) |
+| `ng_open` | aan | Spelavond – Lezen wat ontbreekt zodra de groep verandert (3.6.7) |
+| `ng_names` | aan | Spelavond – In de gekopieerde tekst zeggen wie een spel mist (3.6.7) |
+| `ng_skip` | – | Spelavond – Deze spellen overslaan (AppID's) (3.6.7) |
+| `ng_hours` | 24 | Spelavond – Gegevens uit de winkel gelden zoveel uur [1–168] (3.6.7) |
 | `fa_by` | `unlocked` | Achievements vergelijken – De plaatsen tellen: `unlocked` = ontgrendelde achievements / `perfect` = spellen op 100 % / `average` = gemiddelde voortgang (3.2.6) |
 | `fa_view` | `friends` | Achievements vergelijken – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (3.2.6) |
 | `fa_show` | `all` | Achievements vergelijken – Van één vriend tonen: `all` = alle spellen / `theirs` = je vriend heeft er meer / `mine` = jij hebt er meer (3.2.6) |
@@ -1077,6 +1091,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_sync_phones` (3.1.5) | aan | Gekoppelde telefoons die instellingen mogen wijzigen, delen de instellingen van deze pc |
 | `remote_friends` (3.2.1) | `all` | Telefoons mogen de vergelijking met vrienden zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen en uren van je vrienden gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. De telefoon bewaart er niets van. |
 | `remote_friend_achievements` (3.2.6) | `same` | Telefoons mogen de vergelijking van achievements zien: `same` = Zelfde als bij de uren / `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen van je vrienden en hun achievements gaan dan van deze pc naar de telefoon, altijd via de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon bewaart er niets van. |
+| `remote_night` (3.6.7) | `same` | Telefoons mogen de spelavond zien: `same` = Zelfde als bij de uren / `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Namen van je vrienden en welke spellen ze hebben gaan dan van deze pc naar de telefoon, altijd over de versleutelde lijn. Steam toont beide toch al aan iedereen, en de telefoon slaat er niets van op. |
 | `remote_paid` (3.3.0) | `admin` | Welke telefoons de betaalde prijzen mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Wat je kocht en wat het kostte gaat dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Betaalgegevens worden niet gelezen of verstuurd. |
 | `remote_wishes` (3.3.3) | `all` | Welke telefoons de verlanglijst mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. De lijst, de prijzen en je wensen gaan dan van deze pc naar die telefoons, alleen via de versleutelde lijn. Een wens wijzigen kan alleen een telefoon die mag bedienen. |
 | `remote_saves` (3.3.4) | `all` | Welke telefoons de back-ups van savegames mogen zien: `all` = Alle gekoppelde telefoons / `control` = Alleen telefoons met "Bedienen" of "Beheerder" / `admin` = Alleen beheerderstelefoons / `off` = Geen telefoon, alleen deze pc. Alleen de namen van de games en de datum en grootte van de back-ups gaan naar die telefoons, nooit een bestand. Een telefoon die mag bedienen kan ook een back-up starten. |

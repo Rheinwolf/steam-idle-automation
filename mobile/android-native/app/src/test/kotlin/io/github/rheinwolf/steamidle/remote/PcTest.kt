@@ -11,6 +11,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.NightAsk
+import io.github.rheinwolf.steamidle.remote.core.NightPage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
@@ -146,6 +148,7 @@ class PcTest {
         assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
         assertEquals(r.year - 1, a.review(r.year - 1).year)
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
+        refuses<Refused> { a.night(NightAsk()) }; assertFalse(a.status().me?.night == true)
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.shots(ShotAsk()) }; assertFalse(a.status().me?.shots == true)
@@ -353,6 +356,23 @@ class PcTest {
         val now = all().items.first { it.appid == r.appid }; assertEquals(listOf(long, 60, true, "endless", true), listOf(now.text, now.rating, now.pin, now.state, now.hand))
         refuses<Refused> { a.action("jot_set", r.changes("older", 0, false, null)) }; refuses<Refused> { a.action("jot_burn") }
         a.action("jot_set", now.changes("", 0, false, "")); assertTrue(all().items.first { it.appid == r.appid }.empty)
+        a.manage("leave")
+    }
+
+    /** v3.6.7: the game night with made-up friends: another group, a draw, the text and a saved group. */
+    @Test fun theGameNight() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("night") && a.status().me?.night == true)
+        suspend fun rest(ask: NightAsk = NightAsk()): NightPage { var p = a.night(ask, opened = true); repeat(100) { if (p.running) { delay(200); p = a.night(ask) } }; return p }
+        val all = rest(); assertEquals(2, all.chosen.size); assertTrue(all.error, all.error.isEmpty() && all.total > 0); assertEquals(all.total, NightAsk.STATES.sumOf(all::count))
+        for (show in NightAsk.STATES) assertEquals(all.count(show), rest(NightAsk(show = show)).total)
+        assertTrue(all.items.filter { it.state == "buy" }.all { it.missing.isNotEmpty() && it.price.isNotEmpty() })
+        val drawn = a.night(NightAsk(), roll = true, text = true); assertTrue(all.items.any { it.appid == drawn.drawn?.appid } && all.items[0].name in drawn.text)
+        val more = NightAsk(all.chosen.map { it.id } + all.people.first { it.name == "Sir Hides-a-Lot" }.id); rest(more)
+        val hidden = rest(more); assertEquals(1, hidden.chosen.count { it.unknown }); assertEquals(all.total, hidden.total); assertEquals(0, rest(NightAsk(emptyList())).total)
+        a.action("night_save", mapOf("name" to "Friday", "with" to more.with!!.joinToString(","))); assertEquals("Friday", rest(more).group)
+        a.action("night_forget", mapOf("name" to "friday")); assertEquals("", rest(more).group)
+        a.action("night_load"); a.action("night_stop"); refuses<Refused> { a.action("night_out") }
         a.manage("leave")
     }
 

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.7] – 2026-12-31
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
+
 ## [3.6.6] – 2026-12-30
 
 ### Added – The font dice: another font every few minutes, hours, days, weeks or months

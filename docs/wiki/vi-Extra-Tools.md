@@ -368,6 +368,15 @@ Thành tựu của bạn đặt cạnh thành tựu của bạn bè trên Steam:
 - **Tìm nó ở đâu:** nút “So sánh thành tựu” trên trang *Thống kê*. Bạn bè và game bạn đã bỏ khỏi phần so sánh số giờ cũng được bỏ ở đây.
 - **Cả trên Android và iPhone:** “So sánh thành tựu” trên trang thống kê của ứng dụng và trên trang của mỗi game: bảng xếp hạng, một người bạn và mọi thành tựu của một game kèm ngày. Trên PC, bạn quyết định điện thoại nào được xem (`remote_friend_achievements`): như với số giờ, tất cả, những cái có “Điều khiển”, chỉ điện thoại quản trị hoặc không cái nào. Trên đường đi nó được mã hóa, và điện thoại không lưu gì trong số đó.
 
+## 🎲 Tối chơi game cùng bạn bè trên Steam (3.6.7)
+
+- **Tối nay tất cả chúng ta chơi được gì?** Đánh dấu những ai tham gia, và “Tối chơi game” hiện các game nhiều người chơi của cả nhóm: ai có, tổng cộng bao nhiêu giờ, đánh giá và giá. Lưu nhóm lại, lần sau chỉ cần một cú nhấp.
+- **Không chỉ những game ai cũng có:** game có Remote Play Together chỉ cần một bản cho tất cả. Game miễn phí và game chỉ một người chưa có cũng nằm trong danh sách, kèm tên và giá. Chương trình không bao giờ mua gì.
+- **Hợp với buổi tối của các bạn:** trực tuyến, co-op, đấu với nhau, chung một ghế sofa hoặc trong mạng nội bộ; mới với tất cả hoặc ai cũng biết; theo giờ, đánh giá, tên hoặc giá. Vẫn không thống nhất được thì bốc thăm quyết định, và danh sách vào nhóm chat dưới dạng văn bản.
+- **Không đoán mò:** ai ẩn game trên Steam thì được nêu tên nhưng không được tính. Chương trình chỉ hỏi cửa hàng về game, không bao giờ về người. Steam không cho biết một game chứa được bao nhiêu người, nên hãy xem trang cửa hàng trước khi tất cả cùng cài đặt.
+- **Trên Android và iPhone:** cùng những nhóm, bộ lọc và bốc thăm đó, có cả trong bản demo. Bạn quyết định trên PC điện thoại nào được xem (`remote_night`): như với số giờ, tất cả, máy có quyền “Điều khiển”, chỉ điện thoại quản trị hoặc không máy nào. Tên được truyền mã hóa, và điện thoại không lưu lại gì.
+- Mở bằng nút “Tối chơi game” trên trang “Thống kê”. Tính năng dùng khóa Steam Web API miễn phí của bạn. Những người và game bạn đã loại khỏi phần so sánh với bạn bè cũng không có ở đây.
+
 ## 🔎 Tìm kiếm cửa hàng (1.4.9)
 Tab chính riêng sau **📊 Thống kê**: tìm trong toàn bộ danh mục Steam đã lưu đệm (~200.000 ứng dụng) khi ngoại tuyến. Lọc theo loại, giá, mức giảm, thành tựu, điểm đánh giá, ngày phát hành, nền tảng, Steam Deck, thẻ nhãn, danh mục, nhà phát triển và nhà phát hành – hoặc gõ một dòng tìm kiếm như `trophies>=5000 price<=2`. **Ẩn game đã sở hữu** mặc định bật. Mẫu có sẵn: *Từ 5.000 thành tựu*, *game rẻ nhất để tăng số game* (game trả phí thật, không có free-to-play, sắp xếp theo giá), *đánh giá tốt và rẻ* và nhiều nữa; lưu được mẫu của riêng bạn. Cột, sắp xếp và giới hạn kết quả nằm trong *Tùy chọn hiển thị*; xuất ra CSV. Lần đầu, danh mục lấy thêm các trường bổ sung một lần (khoảng 25 phút ở chế độ nền).
 

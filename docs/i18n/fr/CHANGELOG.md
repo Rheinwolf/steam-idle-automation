@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.6.7] – 2026-12-31
+
+### Nouveau – Une soirée jeux avec vos amis Steam
+- **À quoi pouvons-nous tous jouer ce soir ?** Cochez qui participe, et « Soirée jeux » montre les jeux multijoueurs de tout le groupe : qui les a, vos heures cumulées, les évaluations et le prix. Enregistrez le groupe, et la prochaine fois un clic suffit.
+- **Pas seulement ce que tout le monde a :** avec Remote Play Together, un seul exemplaire suffit pour tous. Les jeux gratuits et ceux qui ne manquent qu'à l'un de vous sont aussi dans la liste, avec le nom et le prix. Le programme n'achète jamais rien.
+- **À la mesure de votre soirée :** en ligne, en coopération, les uns contre les autres, sur un canapé ou en réseau local ; nouveau pour tous ou connu de tous ; par heures, évaluations, nom ou prix. Et si vous n'êtes toujours pas d'accord, le tirage au sort décide, et la liste part en texte dans votre discussion.
+- **Rien n'est deviné :** celui qui cache ses jeux sur Steam est nommé, mais pas compté. La boutique est interrogée sur des jeux, jamais sur des personnes. Steam ne dit pas combien de personnes un jeu accepte ; regardez donc la page de la boutique avant que tout le monde l'installe.
+- **Sur Android et iPhone :** les mêmes groupes, filtres et tirage au sort, aussi dans la démo. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_night`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Les noms voyagent chiffrés et le téléphone n'en enregistre rien.
+- Vous l'ouvrez avec le bouton « Soirée jeux » sur la page « Statistiques ». Il utilise votre clé Steam Web API gratuite. Les personnes et les jeux écartés de la comparaison avec les amis le sont ici aussi.
+
 ## [3.6.3] – 2026-12-30
 
 ### Nouveau – Cinq nouvelles langues : indonésien, vietnamien, thaï, bengali et ourdou

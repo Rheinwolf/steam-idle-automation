@@ -198,6 +198,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** “Comparar conquistas” na página de estatísticas do aplicativo e na página de cada jogo: o ranking, um amigo e cada conquista de um jogo com a data. No PC você decide quais celulares podem ver (`remote_friend_achievements`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. No caminho tudo é criptografado, e o celular não guarda nada.
 
+## Uma noite de jogos com seus amigos da Steam (3.6.7)
+
+- **No Android e no iPhone:** os mesmos grupos, filtros e sorteio, também na demonstração. No PC você decide quais celulares podem ver (`remote_night`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. Os nomes viajam criptografados, e o celular não guarda nada disso.
+- Os nomes dos seus amigos e os jogos que eles têm vão então deste PC para o celular, sempre pela linha criptografada. A Steam já mostra os dois a todo mundo, e o celular não guarda nada disso.
+
 ## Compare o tempo de jogo com amigos também no celular (3.2.1)
 
 - **Android e iPhone:** a comparação com seus amigos do Steam agora abre na página de estatísticas do app: sua posição, quem está logo acima e logo abaixo, todos em ordem e cada jogo ao lado do amigo que mais jogou. Todas as horas ou as últimas duas semanas, com busca.

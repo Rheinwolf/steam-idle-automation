@@ -368,6 +368,15 @@ Your achievements next to those of your Steam friends: all together, friend by f
 - **Where to find it:** the button “Compare achievements” on the page *Statistics*. Friends and games you left out of the hours comparison are left out here as well.
 - **On Android and iPhone too:** “Compare achievements” on the statistics page of the app and on the page of each game: the ranking, one friend and every achievement of a game with the date. You decide on the PC which phones may see it (`remote_friend_achievements`): as for the hours, all, those with “Control”, only admin phones or none. It is encrypted on the way, and the phone stores none of it.
 
+## 🎲 A game night with your Steam friends (3.6.7)
+
+- **What can all of us play tonight?** Tick who is in, and “Game night” shows the multiplayer games of the whole group: who has them, how many hours you have together, the reviews and the price. Save the group, and next time one click is enough.
+- **Not only what everybody has:** games with Remote Play Together need a single copy for all of you. Free games and games that only one of you lacks are listed too, with who lacks them and what they cost. The program never buys anything.
+- **Cut to your evening:** online, co-op, against each other, on one sofa or in the local network; new for everyone or known to all; by hours, reviews, name or price. If you still cannot agree, the draw decides, and the list goes into your chat as text.
+- **Nobody is guessed:** whoever hides their games on Steam is named but not counted. The store is asked about games, never about people. Steam does not say how many people fit into a game, so look at the store page before all of you install it.
+- **On Android and iPhone:** the same groups, filters and draw, also in the demo. You decide on the PC which phones may see it (`remote_night`): as for the hours, all, those with “Control”, only admin phones or none. The names travel encrypted, and the phone stores none of it.
+- You open it with the button “Game night” on the page “Statistics”. It uses your free Steam Web API key. People and games you left out of the comparison with friends stay out here as well.
+
 ## 🔎 Store search (1.4.9)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

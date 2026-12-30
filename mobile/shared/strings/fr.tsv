@@ -1820,3 +1820,53 @@ road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'
 road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
 road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
 road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle. Ou scannez le QR code « À la maison et en déplacement » sur le PC.
+ng_title	Soirée jeux
+ng_hint	Coche qui joue ce soir, et la liste montre ce que vous avez tous. L'application ne voit que ce que Steam montre à tout le monde, et elle interroge le magasin sur des jeux, jamais sur des personnes.
+ng_who	Qui joue ?
+ng_groups	Groupes enregistrés
+ng_save	Enregistrer le groupe
+ng_save_name	Nom du groupe
+ng_forget	Supprimer le groupe
+ng_find	Chercher un ami
+ng_pick_one	Coche au moins un ami.
+ng_full	Pas plus de %s amis à la fois.
+ng_unknown	Steam ne montre pas les jeux de %s. Ces personnes ne comptent pas ici, sinon l'application devrait deviner.
+ng_kind	Ce que le jeu permet
+ng_show	Qui l'a
+ng_played	Joué jusqu'ici
+ng_sort	Ordre
+ng_no_max	Steam ne dit pas combien de personnes peuvent jouer ensemble. Un coup d'œil à la page du magasin le révèle avant que tout le monde l'ait installé.
+ng_state_all	Tout le monde l'a
+ng_state_share	Un exemplaire suffit
+ng_lacks	Manque à : %s
+ng_free_game	gratuit
+ng_sum	Tout le monde l'a : %1$s. Un exemplaire suffit : %2$s. Il manque à quelqu'un : %3$s.
+ng_left	Jeux laissés de côté à cause de la limite dans les paramètres : %s.
+ng_reading_store	Questions au magasin sur les jeux : %1$s sur %2$s …
+ng_reading_prices	Questions au magasin sur les prix : %1$s sur %2$s …
+ng_draw	Tirer un jeu au sort
+ng_drawn	Ce soir : %s.
+ng_copy	Copier comme texte
+ng_copied	La liste est dans le presse-papiers. Colle-la dans votre discussion.
+ng_phone	Ton PC lit cela chez Steam, qui le montre à tout le monde. Ce téléphone n'en enregistre rien. Seuls les groupes enregistrés restent, et ils sont sur le PC.
+ng_col_hours	Heures ensemble
+ng_col_reviews	Évaluations
+ng_kind_any	Tous les jeux multijoueurs
+ng_kind_online	En ligne
+ng_kind_coop	Ensemble (coop)
+ng_kind_versus	Les uns contre les autres
+ng_kind_couch	Sur un même canapé
+ng_kind_lan	En réseau local
+ng_show_any	Tout ce qui est possible
+ng_show_all	Tout le monde l'a
+ng_show_share	Un exemplaire suffit
+ng_show_buy	Il manque à quelqu'un
+ng_played_any	Nouveaux et connus
+ng_played_new	Nouveau pour tous
+ng_played_known	Tout le monde le connaît
+ng_sort_played	Le plus d'heures ensemble
+ng_sort_fresh	Les moins joués d'abord
+ng_sort_liked	Les mieux évalués d'abord
+ng_sort_name	Par nom
+ng_sort_price	Les moins chers d'abord
+ng_me	moi
