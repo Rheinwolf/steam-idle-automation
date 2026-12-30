@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.8] – 2026-12-31
+
+### Fixed – Only the desktop app's Setup
+- **The app is unchanged:** this version corrects the Setup for Windows and Linux, there is nothing to do on the phone (Android and iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.6.8] – 2026-12-31
+
+### Đã sửa – Cập nhật im lặng giữ lại lối tắt trên màn hình nền, bộ cài đặt thất bại sẽ báo rõ
+- **Màn hình nền vẫn giữ nguyên:** khi bộ cài đặt Windows chạy không có cửa sổ, ví dụ từ tập lệnh hoặc trình quản lý gói, bản cập nhật không còn xóa lối tắt trên màn hình nền. Lối tắt bạn đã tự xóa cũng không quay lại. Cập nhật từ bên trong chương trình chưa bao giờ gặp vấn đề này.
+- **Thất bại thì báo thất bại:** nếu cài đặt không thành công, bộ cài đặt Windows không có cửa sổ giờ kết thúc bằng mã lỗi thay vì báo thành công. Cửa sổ cài đặt trên Linux cũng vậy.
+
+- **Kiểm thử:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

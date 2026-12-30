@@ -403,6 +403,10 @@ jobs:
           if ((Languages).Split(",").Count -ne $all) { throw "the first update took a language away: $(Languages)" }
           Write-Host "OK: the Setup installs the chosen languages, an update keeps them, nobody loses one."
 
+      - name: A silent update keeps the desktop shortcut, a failed one says so
+        shell: pwsh
+        run: ./packaging/ci_silent_setup.ps1 -Setup dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe
+
       - name: Set up Flutter (stable) for the animated Setup window
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:

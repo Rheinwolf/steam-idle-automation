@@ -10,6 +10,14 @@ import 'package:sia_setup/strings.dart';
 import 'package:sia_setup/texts.dart';
 import 'package:sia_setup/ui/widgets.dart';
 
+/// Remembers the code the window ends with.
+class _QuitBackend extends DemoBackend {
+  _QuitBackend({super.fails}) : super(speed: 50);
+  final codes = <int>[];
+  @override
+  Future<void> quit(int code) async => codes.add(code);
+}
+
 void main() {
   group('reading the PC', () {
     test('registry value from reg query output', () {
@@ -276,6 +284,23 @@ void main() {
       expect(tester.widget<DrawnCheck>(find.byType(DrawnCheck)).cross, isTrue);
       expect(find.textContaining('Es wurde nichts verändert.'), reason.isEmpty ? findsNothing : findsOneWidget);
       expect(find.textContaining('einfach noch einmal starten'), reason.isEmpty ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  for (final (fails, button, code) in [(null, 'Fertig', 0), ('', 'Schließen', 3)]) {
+    testWidgets('v3.6.8: "$button" on the last page ends with $code', (tester) async {
+      tester.view.physicalSize = const Size(1400, 680);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final backend = _QuitBackend(fails: fails);
+      await tester.pumpWidget(SetupApp(backend: backend, startPage: 4));
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await tester.tap(find.widgetWithText(GlowButton, button));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(backend.codes, [code]);
       await tester.pumpWidget(const SizedBox());
     });
   }

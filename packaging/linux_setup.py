@@ -324,7 +324,7 @@ ui_problems() {  # a missing library (GTK 3) or a too old system shows up as "no
   LD_LIBRARY_PATH="$HERE/ui/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd "$UI" "$HERE"/ui/lib/*.so 2>&1 | grep "not found"
 }
 
-run_ui() {  # 0 = finished, 10 = cancelled, anything else: the window did not work
+run_ui() {  # 0 = finished, 3 = the installation failed, 10 = cancelled, anything else: the window did not work
   local pid ready="$HERE/ui.ready" a=x64
   [ "$ARCH" = arm64 ] && a=arm64
   set -- --payload "$HERE" --version "$VERSION" --arch "$a" --ready "$ready" --lang "$UI_LANG"
@@ -357,6 +357,7 @@ if [ "$YES$CLASSIC$ASKED" = 000 ] && [ "$SCREEN" = 1 ] && [ -x "$UI" ] && [ -z "
   run_ui; rc=$?
   case "$rc" in
     0) exit 0 ;;
+    3) t failed; echo; exit 1 ;;  # the window has said why
     10) t cancelled; echo; exit 1 ;;
   esac
   t goes_on; echo

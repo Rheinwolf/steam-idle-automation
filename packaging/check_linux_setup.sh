@@ -45,4 +45,25 @@ test -f "$data/applications/steam-idle-automation.desktop"
 [ "$(languages)" = "de.json en.json" ] || fail "an update changed the languages: $(languages)"
 sh "$run" --yes --languages fr,zh-TW > /dev/null
 [ "$(languages)" = "en.json fr.json zh-TW.json" ] || fail "chosen fr and zh-TW, there: $(languages)"
+
+echo "== without questions the desktop stays as it is"
+icon="$H/Desktop/steam-idle-automation.desktop"
+sh "$run" --yes --no-desktop > /dev/null
+sh "$run" --yes > /dev/null
+[ ! -e "$icon" ] || fail "an update brought back a shortcut that was not wanted"
+sh "$run" --yes --desktop > /dev/null
+sh "$run" --yes > /dev/null
+[ -e "$icon" ] || fail "an update removed the desktop shortcut"
+
+echo "== a failure is not a success"
+mv "$data/applications" "$work/applications"
+echo "in the way" > "$data/applications"
+rc=0; sh "$run" --yes > "$work/failed.txt" 2>&1 || rc=$?
+[ "$rc" != 0 ] || fail "the installation failed, but the Setup ended with 0"
+grep -q "The installation failed." "$work/failed.txt"
+rc=0; timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" sh "$run" --autopilot > "$work/failed.txt" 2>&1 || rc=$?
+[ "$rc" = 3 ] || fail "the installation failed, but the Setup window ended with $rc"
+rm "$data/applications"
+mv "$work/applications" "$data/applications"
+sh "$run" --yes > /dev/null
 echo "OK: $(basename "$run") installs and updates the program, in the terminal and in its window."

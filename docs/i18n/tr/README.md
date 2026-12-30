@@ -563,6 +563,7 @@ steam-idle serve playtime
 | 3.6.5 | Diller ve yazı tipleri artık yalnızca klasörlerine bağlı | ✅ |
 | 3.6.6 | Yazı tipi zarı: birkaç dakikada, saatte, günde, haftada ya da ayda bir başka yazı tipi | ✅ |
 | 3.6.7 | Steam arkadaşlarınla oyun gecesi | ✅ |
+| 3.6.8 | Sessiz güncellemeler masaüstü kısayolunu korur, başarısız Setup bunu söyler | ✅ |
 
 ## Topluluk
 

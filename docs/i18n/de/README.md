@@ -567,6 +567,7 @@ steam-idle serve playtime
 | 3.6.5 | Sprachen und Schriften hängen nur noch an ihren Ordnern | ✅ |
 | 3.6.6 | Der Schriften-Würfel: alle paar Minuten, Stunden, Tage, Wochen oder Monate eine andere Schrift | ✅ |
 | 3.6.7 | Ein Spieleabend mit deinen Steam-Freunden | ✅ |
+| 3.6.8 | Stille Updates behalten das Desktop-Symbol, ein gescheitertes Setup sagt es auch | ✅ |
 
 ## Community
 

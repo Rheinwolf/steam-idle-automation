@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.8] – 2026-12-31
+
+### Behoben – Stille Updates behalten das Desktop-Symbol, ein gescheitertes Setup sagt es auch
+- **Dein Desktop bleibt, wie er ist:** Läuft das Windows-Setup ohne Fenster, zum Beispiel aus einem Skript oder einem Paketmanager, löscht ein Update das Desktop-Symbol nicht mehr. Eines, das du selbst gelöscht hast, kommt auch nicht zurück. Updates aus dem Programm heraus hatten diesen Fehler nie.
+- **Gescheitert heißt gescheitert:** Klappt die Installation nicht, endet das Windows-Setup ohne Fenster jetzt mit einem Fehlercode, statt Erfolg zu melden. Das Setup-Fenster unter Linux macht es genauso.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

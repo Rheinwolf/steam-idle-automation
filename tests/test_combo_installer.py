@@ -260,9 +260,25 @@ class WindowsSetupTest(unittest.TestCase):
     def test_classic_wizard_stays_as_fallback(self):
         # silent runs never start the window; a window that fails falls back
         self.assertIn("if not WizardSilent then", self.combo)
-        self.assertIn("Result := (Code = UiDone) or (Code = UiCancelled);", self.combo)
+        self.assertIn("Result := (Code = UiDone) or (Code = UiCancelled) or (Code = UiFailed);", self.combo)
         self.assertIn("UiCancelled = 10;", self.combo)
         self.assertIn("quit(10)", (ROOT / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8"))
+
+    def test_a_silent_update_looks_at_the_desktop(self):
+        """v3.6.8: nobody can tick the box in a silent run; tests.yml tries it on a real Windows."""
+        wanted = re.search(r"function WantsDesktopIcon.*?\nend;", self.combo, re.S).group()
+        self.assertIn("if (not WizardSilent) or TasksGiven() then", wanted)
+        update = (PACK / "installer.iss").read_text(encoding="utf-8")
+        for name in (define(self.combo, "AppName"), define(update, "OldName")):
+            self.assertIn(f"Desktop + '{name}.lnk'", wanted)
+        self.assertIn("if WantsDesktopIcon(Mode) then", self.combo)
+        self.assertIn("ci_silent_setup.ps1", (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8"))
+
+    def test_a_failure_reaches_the_exit_code(self):
+        self.assertRegex(self.combo, r"function GetCustomSetupExitCode: Integer;\nbegin\n  Result := InstallCode;")
+        app = (ROOT / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8")
+        self.assertIn("UiFailed = 3;", self.combo)
+        self.assertIn("(r) => r.phase != Phase.done) ? 3 : 0", app)
 
     def test_window_files_are_not_installed(self):
         for line in self.combo.splitlines():

@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.8] – 2026-12-31
+
+### Opgelost – Stille updates behouden de snelkoppeling op het bureaublad, een mislukte Setup zegt het
+- **Je bureaublad blijft zoals het is:** draait de Windows-Setup zonder venster, bijvoorbeeld vanuit een script of pakketbeheerder, dan verwijdert een update de snelkoppeling op het bureaublad niet meer. Eentje die je zelf hebt verwijderd, komt ook niet terug. Updates vanuit het programma hebben deze fout nooit gehad.
+- **Mislukt heet mislukt:** lukt de installatie niet, dan eindigt de Windows-Setup zonder venster nu met een foutcode in plaats van succes te melden. Het Setup-venster onder Linux doet hetzelfde.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

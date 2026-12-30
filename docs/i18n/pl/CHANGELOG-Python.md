@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.8] – 2026-12-31
+
+### Naprawiono – Ciche aktualizacje zachowują skrót na pulpicie, a nieudany Setup o tym mówi
+- **Pulpit zostaje taki, jaki jest:** gdy Setup dla Windows działa bez okna, na przykład ze skryptu lub menedżera pakietów, aktualizacja nie usuwa już skrótu z pulpitu. Skrót usunięty przez ciebie też nie wraca. Aktualizacje z poziomu programu nigdy nie miały tego błędu.
+- **Porażka nazywa się porażką:** jeśli instalacja się nie uda, Setup dla Windows bez okna kończy się teraz kodem błędu, zamiast zgłaszać sukces. Okno Setupu w Linuksie robi to samo.
+
+- **Tests:** +4 (`tests/test_combo_installer.py`, `tests/test_desktop_setups.py`)
+
 ## [3.6.7] – 2026-12-31
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

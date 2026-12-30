@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.8] – 2026-12-31
+
+### Corrigido – Apenas o Setup do aplicativo de desktop
+- **O app não mudou:** esta versão corrige o Setup para Windows e Linux, não há nada a fazer no celular (Android e iPhone).
+
 ## [3.6.7] – 2026-12-31
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

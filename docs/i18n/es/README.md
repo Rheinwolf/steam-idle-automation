@@ -563,6 +563,7 @@ steam-idle serve playtime
 | 3.6.5 | Los idiomas y las fuentes dependen solo de sus carpetas | ✅ |
 | 3.6.6 | El dado de fuentes: otra letra cada pocos minutos, horas, días, semanas o meses | ✅ |
 | 3.6.7 | Una noche de juegos con tus amigos de Steam | ✅ |
+| 3.6.8 | Las actualizaciones silenciosas conservan el acceso directo y un Setup fallido lo dice | ✅ |
 
 ## Comunidad
 
