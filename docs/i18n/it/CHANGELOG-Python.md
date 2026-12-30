@@ -4,6 +4,18 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.9] – 2026-12-30
+
+### Corretto – Copie degli screenshot più sicure e un controllo di Steam più discreto
+- **Niente viene mai sostituito:** una copia viene scritta accanto al suo posto, confrontata con l'originale e solo allora riceve il suo nome. Se nello stesso momento un altro programma mette lì un file con quel nome, restano entrambi.
+- **Un'immagine rovinata non ferma nulla:** uno screenshot illeggibile, o un gioco la cui cartella rifiuta i file, non blocca più le immagini degli altri giochi. Un disco pieno viene ora indicato come motivo.
+- **La cartella:** «Copia di nuovo ciò che manca» si assicura prima che la cartella sia raggiungibile, e solo dopo dimentica qualcosa. Una cartella dentro quella di Steam viene riconosciuta anche con un altro nome, per esempio tramite un collegamento.
+- **Il controllo di Steam chiede con garbo:** tra due richieste c'è sempre una pausa. Se Steam dice che è troppo, quell'indirizzo viene lasciato in pace per 15 minuti, anche se avvii il controllo a mano.
+- **Il secondo sguardo** chiede solo ciò che era in dubbio, non tutto da capo. Una domanda interrotta a metà non conta più come «Steam ha cambiato qualcosa».
+- **«Ferma tutto»** tiene fermo il controllo di Steam anche se subito dopo cambi una delle sue opzioni.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

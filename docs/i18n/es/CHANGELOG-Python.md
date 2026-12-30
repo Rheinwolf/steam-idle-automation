@@ -4,6 +4,18 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.9] – 2026-12-30
+
+### Corregido – Copias de capturas más seguras y una revisión de Steam más discreta
+- **Nunca se sustituye nada:** la copia se escribe junto a su sitio, se compara con el original y solo entonces recibe su nombre. Si otro programa pone allí en ese momento un archivo con ese nombre, se quedan los dos.
+- **Una imagen dañada no detiene nada:** una captura que no se puede leer, o un juego cuya carpeta rechaza archivos, ya no retiene las imágenes de los demás juegos. Un disco lleno se indica ahora como motivo.
+- **La carpeta:** «Volver a copiar lo que falta» primero comprueba que se puede llegar a la carpeta antes de olvidar nada. Una carpeta dentro de la de Steam se reconoce también con otro nombre, por ejemplo a través de un enlace.
+- **La revisión de Steam pregunta con cuidado:** entre dos peticiones hay siempre una pausa. Si Steam dice que es demasiado, esa dirección se deja en paz durante 15 minutos, aunque inicies la revisión a mano.
+- **La segunda mirada** solo pregunta lo dudoso, no todo otra vez. Una pregunta interrumpida a medias ya no cuenta como «Steam ha cambiado algo».
+- **«Detener todo»** mantiene parada la revisión de Steam aunque cambies una de sus opciones justo después.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

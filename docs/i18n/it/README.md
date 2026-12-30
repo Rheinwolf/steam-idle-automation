@@ -534,6 +534,7 @@ steam-idle serve playtime
 | 3.3.6 | Salvataggi più sicuri, correzioni per i prezzi desiderati e il livello Steam | ✅ |
 | 3.3.7 | Il controllo di Steam nota quando Steam cambia qualcosa | ✅ |
 | 3.3.8 | Gli screenshot si copiano da soli nella tua cartella | ✅ |
+| 3.3.9 | Copie degli screenshot più sicure e un controllo di Steam più discreto | ✅ |
 
 ## Comunità
 

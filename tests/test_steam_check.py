@@ -6,6 +6,7 @@ import json
 import re
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.parse
@@ -189,6 +190,54 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual(got, {"price": sc.OK, "details": sc.BUSY, "page": sc.BUSY, "search": sc.BUSY, "tags": sc.OK})
         self.assertEqual(sum(urllib.parse.urlsplit(u).hostname == "store.steampowered.com" for u, _d in steam.asked), 1)
 
+    def test_an_empty_answer_of_the_shop_is_enough_as_well(self):
+        """v3.3.9: with "too many questions" the shop often says nothing at all instead of 429."""
+        for nothing in ("null", "", 403):
+            steam = Steam({**GOOD, "api/appdetails": nothing})
+            got = states(steam, ["details", "page", "search", "tags", "owned"])
+            self.assertEqual((got["details"], got["page"], got["search"], got["tags"]), (sc.BUSY, sc.BUSY, sc.BUSY, sc.OK), nothing)
+            # a plain "no" to strangers says nothing about a request with a login
+            self.assertEqual(got["owned"], sc.OK if nothing == 403 else sc.BUSY)
+            self.assertEqual(sum(urllib.parse.urlsplit(u).hostname == "store.steampowered.com" for u, _d in steam.asked), 2 if nothing == 403 else 1)
+
+    def test_a_house_that_had_enough_a_moment_ago_is_not_asked(self):
+        steam = Steam()
+        access = steam.access(full={sc.SHOP})
+        found = sc.look(access, ["price", "details", "search"], pause=lambda _s: None)
+        self.assertEqual({i: (f.state, f.code) for i, f in found.items()}, {"price": (sc.OK, 200), "details": (sc.BUSY, 0), "search": (sc.BUSY, 0)})
+        self.assertEqual(len(steam.asked), 1)
+
+    def test_a_pause_lies_between_any_two_requests(self):
+        """v3.3.9: also where one question takes several of them."""
+        gone = {"620": {"success": False}, "400": {"success": True, "data": {"type": "game", "name": "Portal", "steam_appid": 400, "is_free": False}}}
+        steam, events = Steam({**GOOD, "api/appdetails": gone}), []
+        inner = steam.open
+
+        def ask(*a, **kw):
+            events.append("ask")
+            return inner(*a, **kw)
+        steam.open = ask
+        got = sc.look(steam.access(), sc.IDS, pause=lambda _s: events.append("rest"))
+        self.assertEqual({f.state for f in got.values()}, {sc.OK})
+        self.assertGreater(events.count("ask"), len(sc.IDS))
+        self.assertNotIn(("ask", "ask"), set(zip(events, events[1:])))
+
+    def test_too_many_questions_end_a_question_of_several_requests(self):
+        steam = Steam({**GOOD, "GetFamilyGroupForUser": 429, "GetSharedLibraryApps": 429, "GetAllClientLogonInfo": 429})
+        self.assertEqual(states(steam, ["family", "devices"]), {"family": sc.BUSY, "devices": sc.BUSY})
+        self.assertEqual(len(steam.asked), 1)
+
+    def test_a_question_stopped_halfway_says_nothing(self):
+        gone = {"620": {"success": False}}
+        steam, rests = Steam({**GOOD, "api/appdetails": gone}), []
+        self.assertEqual(sc.look(steam.access(), ["details", "page"], pause=rests.append, stopped=lambda: bool(rests)), {})
+        self.assertEqual(len(steam.asked), 1)
+
+    def test_a_pause_does_not_make_an_answer_slow(self):
+        gone = {"620": {"success": False}, "400": {"success": True, "data": {"type": "game", "name": "Portal", "steam_appid": 400, "is_free": False}}}
+        found = sc.look(Steam({**GOOD, "api/appdetails": gone}).access(), ["details"], pause=lambda _s: time.sleep(0.3))
+        self.assertLess(found["details"].ms, 250)
+
     def test_without_a_connection_it_gives_up(self):
         steam = Steam(every=urllib.error.URLError("x"))
         self.assertEqual(set(states(steam).values()), {sc.NET})
@@ -228,7 +277,7 @@ class BookTest(unittest.TestCase):
         book, bad = sc.Book(), {"price": sc.Found(sc.CHANGED, code=200)}
         for second in (0, 5, 10):
             book.learn(bad, NOW + second)
-        self.assertEqual((book.row("price").streak, book.unsure(2)), (1, True))
+        self.assertEqual((book.row("price").streak, book.unsure(2)), (1, ["price"]))
 
     def test_what_is_worth_a_message(self):
         for tell, want in ((sc.T_CHANGED, []), (sc.T_ALL, ["library"]), (sc.T_NONE, [])):
@@ -276,11 +325,14 @@ class DeskTest(unittest.TestCase):
         self.s = cfg.Settings(language="en", steam_id=ME, api_key=KEY, sc_probes=["price", "market", "library"])
         self.now, self.jobs, self.said, self.logged, self.shown, self.asked, self.busy = NOW, [], [], [], 0, [], False
         self.found = {"price": sc.Found(sc.OK, 2, 200), "market": sc.Found(sc.OK, 1, 200), "library": sc.Found(sc.OK, 5, 200)}
+        self.full, self.left_alone = set(), set()
         self.gate = threading.Event()
         self.gate.set()
 
-        def look(_access, wanted, *, pause, seconds, stopped, step):
+        def look(access, wanted, *, pause, seconds, stopped, step):
             self.asked.append(list(wanted))
+            self.left_alone = set(access.full)
+            access.full |= self.full
             step(wanted[0], 1, len(wanted))
             self.gate.wait(5)
             if isinstance(self.found, Exception):
@@ -329,6 +381,63 @@ class DeskTest(unittest.TestCase):
         self.found["market"] = sc.Found(sc.OK, 1, 200)
         self.by_itself(24)
         self.assertEqual(self.said[-1][1], "Works again: Prices on the market.")
+
+    def test_only_what_is_in_doubt_is_asked_again(self):
+        """v3.3.9: all questions were asked every hour instead of every day, as long as one was in doubt."""
+        self.s = dataclasses.replace(self.s, sc_on=True, sc_sure=3)
+        self.found["market"] = sc.Found(sc.CHANGED, code=200)
+        self.by_itself(0)
+        self.assertEqual([self.by_itself(h) for h in (0.5, 0.6, 0.5, 0.6, 1.1, 5)], [0, 1, 0, 1, 0, 0])
+        self.assertEqual(self.asked, [["price", "market", "library"], ["market"], ["market"]])
+        self.assertEqual(len(self.said), 3)
+        self.assertEqual((self.by_itself(16), len(self.asked[-1])), (1, 3))      # and the regular look comes when it always came
+
+    def test_a_question_nobody_asks_any_more_is_not_in_doubt(self):
+        self.s = dataclasses.replace(self.s, sc_on=True, sc_sure=3)
+        self.found["market"] = sc.Found(sc.CHANGED, code=200)
+        self.by_itself(0)
+        self.s = dataclasses.replace(self.s, sc_probes=["price"])
+        self.assertEqual([self.by_itself(2) for _ in range(5)], [0] * 5)
+        self.found["price"] = sc.Found(sc.DOWN, code=503)
+        self.by_itself(20)
+        self.assertEqual([self.by_itself(2) for _ in range(5)], [0] * 5)          # a fault is not worth a message with these settings
+
+    def test_too_many_questions_count_for_a_look_by_hand_too(self):
+        self.full = {sc.SHOP}
+        self.assertTrue(self.desk.start())
+        self.work()
+        for minutes, want in ((1, {sc.SHOP}), (10, {sc.SHOP}), (5, set())):
+            self.full = set()
+            self.now += minutes * 60
+            self.desk.start()
+            self.work()
+            self.assertEqual(self.left_alone, want, minutes)
+        self.full = {sc.API}
+        self.desk.start()
+        self.work()
+        self.desk.other_account()           # it is about the connection, not about the account
+        self.desk.start()
+        self.work()
+        self.assertEqual(self.left_alone, {sc.API})
+
+    def test_a_changed_setting_does_not_undo_a_stop_or_the_wait_after_the_start(self):
+        self.s = dataclasses.replace(self.s, sc_on=True)
+        self.desk.options_changed()
+        self.desk.tick(1000.0)
+        self.assertEqual(self.asked, [])
+        self.gate.clear()
+        self.desk._next = 0.0
+        self.desk.tick(1.0)
+        self.desk.stop()
+        self.gate.set()
+        self.work()
+        self.s = dataclasses.replace(self.s, sc_slow=20)
+        self.desk.options_changed()
+        self.assertEqual(self.by_itself(0.1), 0)
+        for on in (False, True):            # switched off and on: that is a wish
+            self.s = dataclasses.replace(self.s, sc_on=on)
+            self.desk.options_changed()
+        self.assertEqual(self.by_itself(0.1), 1)
 
     def test_a_look_by_hand_says_nothing_on_the_phone(self):
         self.s = dataclasses.replace(self.s, sc_sure=1)

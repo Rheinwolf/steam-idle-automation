@@ -82,6 +82,7 @@ class ShotDesk:
         self._stop = threading.Event()
         self._manual = self._copying = False
         self._reload = False
+        self._fresh = False             # a picture was still being written, the look for it comes in a moment
         self._next = self._due = 0.0
         self._first = True
         self._writing = threading.Lock()        # one thread at a time copies and keeps the book
@@ -105,7 +106,7 @@ class ShotDesk:
     @property
     def pending(self) -> bool:
         """Pictures are being copied or will be in a moment: the PC should not be switched off now."""
-        return self.running or self.watch.leaves
+        return self.running or self.watch.leaves or self._fresh
 
     @property
     def _waits(self) -> bool:
@@ -123,6 +124,7 @@ class ShotDesk:
         o = self.options
         if not o["ssg_on"]:
             self.watch.forget()
+            self._fresh = False
             self._due, self._first = 0.0, False         # switched on later: it looks at once
             self._next = now + play_detect.CHECK_SECONDS
             return
@@ -151,7 +153,7 @@ class ShotDesk:
         """Another person is signed in to Steam now: these are not their pictures."""
         self.watch.forget()
         self._stop.set()
-        self._thread = None
+        self._thread, self._fresh = None, False
         self.shots, self.saved, self._due, self._told = (), frozenset(), 0.0, ""
         self._show(View())
 
@@ -203,7 +205,10 @@ class ShotDesk:
             if sg.within(root, steam / "userdata"):
                 answer.error = INSIDE
             else:
-                back = book.forget_missing() if again else 0
+                back = 0
+                if again:               # first the folder: with its drive pulled out every copy would look as if it were gone
+                    root.mkdir(parents=True, exist_ok=True)
+                    back = book.forget_missing(map(sg.key_of, report.shots))
                 if not book.since:
                     book.since = now
                 shots, answer.fresh = sg.todo(report.shots, book, o, hidden, now)
@@ -252,19 +257,20 @@ class ShotDesk:
         if a.last is not None and (manual or a.last.done or a.last.problems):
             view = dataclasses.replace(view, last=a.last)
         if copy:
+            self._fresh = False
             if a.error or a.last is not None and a.last.problems:
                 self._due = min(self._due, self._next + RETRY)
             elif a.fresh:
-                self._due = self._next + AGAIN_SECONDS
+                self._due, self._fresh = self._next + AGAIN_SECONDS, self.options["ssg_on"]
         self._show(view)
         if copy or a.error:
-            self._tell(a, manual)
+            self._tell(a, manual, copy)
         if self._reload:
             self._reload = False
             self.wake()
 
     # -- what is said --------------------------------------------------------------------------------
-    def _tell(self, a: _Answer, manual: bool) -> None:
+    def _tell(self, a: _Answer, manual: bool, copy: bool) -> None:
         t, o, last = self.engine.t, self.options, a.last or Last()
         title, trouble = t("ssg_title"), error_text(t, a.error, a.detail, o) if a.error else "\n".join(last.problems[:3])
         if last.done or manual and a.last is not None:
@@ -272,7 +278,8 @@ class ShotDesk:
         news = bool(trouble) and trouble != self._told
         if news or trouble and manual:
             self.log(trouble)
-        self._told = trouble
+        if copy:
+            self._told = trouble        # a list that could not be read is not the report of a copy that was not made
         if manual or o["ssg_tell"] == sg.NONE or not (news or last.done and o["ssg_tell"] == sg.EVERY):
             return
         name = self.tools.namer()
@@ -332,7 +339,8 @@ def small_picture(shot: ml.Shot) -> str:
 
 
 def error_text(t: Any, error: str, detail: str, o: Mapping[str, Any]) -> str:
-    return t(ERRORS[error], detail=detail, folder=str(sg.target(dict(o))), mb=o["ssg_free_mb"])
+    key = "ssg_no_room" if error == FULL and not o["ssg_free_mb"] else ERRORS[error]
+    return t(key, detail=detail, folder=str(sg.target(dict(o))), mb=o["ssg_free_mb"])
 
 
 def result_text(t: Any, last: Last) -> str:

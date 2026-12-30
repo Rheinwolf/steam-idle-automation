@@ -534,6 +534,7 @@ steam-idle serve playtime
 | 3.3.6 | Bezpieczniejsze zapisy gier, poprawki wymarzonych cen i poziomu Steam | ✅ |
 | 3.3.7 | Kontrola Steam zauważa, gdy Steam coś zmieni | ✅ |
 | 3.3.8 | Zrzuty ekranu same trafiają do twojego folderu | ✅ |
+| 3.3.9 | Bezpieczniejsze kopie zrzutów ekranu i delikatniejsza kontrola Steam | ✅ |
 
 ## Społeczność
 

@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.3.9] – 2026-12-30
+
+### Naprawiono – Ustawienia komputera pojawiają się same
+- **Wszystkie ustawienia komputera:** jeśli przy otwarciu strony nie było połączenia, aplikacja pisała, że próbuje dalej, ale tego nie robiła. Teraz naprawdę próbuje, aż ustawienia się pojawią (Android i iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

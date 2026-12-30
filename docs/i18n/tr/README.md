@@ -534,6 +534,7 @@ steam-idle serve playtime
 | 3.3.6 | Daha güvenli oyun kayıtları, istek fiyatları ve Steam seviyesi için düzeltmeler | ✅ |
 | 3.3.7 | Steam denetimi, Steam bir şeyi değiştirince fark eder | ✅ |
 | 3.3.8 | Ekran görüntüleri kendiliğinden kendi klasörünüze gelir | ✅ |
+| 3.3.9 | Daha güvenli ekran görüntüsü kopyaları ve daha nazik Steam kontrolü | ✅ |
 
 ## Topluluk
 

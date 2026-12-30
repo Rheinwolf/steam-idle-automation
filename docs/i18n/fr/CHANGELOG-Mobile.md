@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.3.9] – 2026-12-30
+
+### Corrigé – Les réglages du PC arrivent d'eux-mêmes
+- **Tous les réglages du PC :** si la connexion était coupée à l'ouverture de la page, l'app annonçait de nouveaux essais sans en faire. Elle réessaie maintenant vraiment, jusqu'à ce que les réglages soient là (Android et iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

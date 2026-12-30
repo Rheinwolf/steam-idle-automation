@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.3.9] – 2026-12-30
+
+### Opgelost – De instellingen van de pc komen vanzelf
+- **Alle pc-instellingen:** was de verbinding weg bij het openen van de pagina, dan stond er dat de app het bleef proberen, maar dat gebeurde niet. Nu probeert de app het echt, tot de instellingen er zijn (Android en iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

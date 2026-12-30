@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.9] – 2026-12-30
+
+### Corrigé – Copies de captures plus sûres et un contrôle de Steam plus discret
+- **Rien n'est jamais remplacé :** une copie est écrite à côté de sa place, comparée à l'original et ne reçoit son nom qu'ensuite. Si un autre programme y dépose au même moment un fichier du même nom, les deux restent.
+- **Une image abîmée n'arrête rien :** une capture illisible, ou un jeu dont le dossier refuse les fichiers, ne bloque plus les images des autres jeux. Un disque plein est maintenant indiqué comme cause.
+- **Le dossier :** « Recopier ce qui manque » s'assure d'abord que le dossier est accessible avant d'oublier quoi que ce soit. Un dossier situé dans celui de Steam est reconnu même sous un autre nom, par exemple par un lien.
+- **Le contrôle de Steam interroge avec retenue :** il y a une pause entre deux requêtes. Si Steam dit que c'est trop, cette adresse est laissée tranquille pendant 15 minutes, même si vous lancez le contrôle à la main.
+- **Le second regard** ne redemande que ce qui était douteux, pas tout. Une question interrompue en route ne compte plus comme « Steam a changé quelque chose ».
+- **« Tout arrêter »** laisse le contrôle de Steam arrêté même si vous modifiez une de ses options juste après.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

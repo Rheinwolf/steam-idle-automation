@@ -42,7 +42,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
+import java.net.ServerSocket
+import java.net.Socket
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 
 /** The settings of the program (v2.9.8) as the real server describes them, on a narrow phone. Needs SIA_FAKE_PC_ADMIN, see [PcTest]. */
 @RunWith(RobolectricTestRunner::class)
@@ -179,5 +183,34 @@ class OptionsTest {
         rule.onNodeWithText(t("pcset_save")).performClick()
         wait { Option.same(now("max_parallel"), 5) }
         assertEquals(5.0, (m.optionHits!!.pages.flatMap { it.third }.single { it.key == "max_parallel" }.value as Number).toDouble(), 0.0)
+    }
+
+    /** v3.3.9: "Trying again" must be true. The way to the PC breaks off at first; nobody touches the phone, and yet the page comes. */
+    @Test fun thePageComesByItself() {
+        val at = System.getenv("SIA_FAKE_PC_ADMIN")
+        val m = model()
+        val (host, port) = at.split(':')
+        val open = AtomicBoolean(false)
+        ServerSocket(0).use { door ->
+            thread(isDaemon = true) {
+                runCatching {
+                    while (true) {
+                        val phone = door.accept()
+                        if (!open.get()) { phone.close(); continue }
+                        val there = Socket(host, port.toInt())
+                        thread(isDaemon = true) { runCatching { phone.getInputStream().copyTo(there.getOutputStream()) }; runCatching { there.close() } }
+                        thread(isDaemon = true) { runCatching { there.getInputStream().copyTo(phone.getOutputStream()) }; runCatching { phone.close() } }
+                    }
+                }
+            }
+            m.edit { it.copy(host = "127.0.0.1", port = door.localPort) }
+            wait { m.current?.port == door.localPort }
+            rule.setContent { AppTheme(false) { OptionMenuPage(m, PaddingValues()) { } } }
+            wait { m.optionError.isNotEmpty() }
+            assertEquals(null, m.optionMenu)
+            open.set(true)
+            wait { m.optionMenu != null }
+            assertEquals("", m.optionError)
+        }
     }
 }

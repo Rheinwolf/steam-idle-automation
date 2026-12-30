@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.3.9] – 2026-12-30
+
+### Fixed – Safer screenshot copies and a gentler Steam check
+- **Nothing is ever replaced:** a copy is written next to its place, compared with the original and only then gets its name. If another program puts a file with that name there at the same moment, both stay.
+- **One bad picture stops nothing:** a screenshot that cannot be read, or a game whose folder refuses files, no longer holds up the pictures of the other games. A full drive is now named as the reason.
+- **The folder:** “Copy missing ones again” first makes sure that the folder can be reached before it forgets anything. A folder inside Steam's own is also recognized when it goes by another name, for example through a link.
+- **The Steam check asks gently:** there is a pause between any two requests. If Steam says that it is too much, that address is left alone for 15 minutes, even if you start a check by hand.
+- **The second look** only asks what was in doubt, not everything again. A question that was stopped halfway no longer counts as “Steam has changed something”.
+- **“Stop everything”** keeps the Steam check stopped even if you change one of its options right afterwards.
+
+- **Tests:** +20 (`tests/test_shot_guard.py`, `tests/test_steam_check.py`)
+
 ## [3.3.8] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

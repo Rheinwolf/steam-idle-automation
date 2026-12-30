@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.3.6 | Safer savegame backups, fixes for wish prices and the Steam level | ✅ |
 | 3.3.7 | The Steam check notices when Steam changes something | ✅ |
 | 3.3.8 | Screenshots copied into your own folder by themselves | ✅ |
+| 3.3.9 | Safer screenshot copies and a gentler Steam check | ✅ |
 
 ## For developers
 

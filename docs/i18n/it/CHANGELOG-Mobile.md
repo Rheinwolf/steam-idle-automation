@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.3.9] – 2026-12-30
+
+### Corretto – Le impostazioni del PC arrivano da sole
+- **Tutte le impostazioni del PC:** se la connessione mancava all'apertura della pagina, l'app diceva di riprovare ma non lo faceva. Ora riprova davvero, finché le impostazioni non arrivano (Android e iPhone).
+
 ## [3.3.8] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
