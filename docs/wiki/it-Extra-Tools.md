@@ -427,3 +427,11 @@ Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost
 - **L’icona nel browser:** mostra quanti giochi sono in corso. Con un clic li vedi, ne fermi uno solo e avvii o fermi il tempo di gioco.
 - **Come averla:** Impostazioni → Estensione del browser → «Configura l'estensione» mostra i tre passaggi. Funziona in Chrome, Edge, Brave, Opera, Vivaldi e Firefox. Non è ancora negli store dei browser, quindi la carichi da una cartella; dopo un aggiornamento del programma si rinnova da sola. Firefox la dimentica alla chiusura.
 - **Privata:** parla solo con il programma sullo stesso PC, con una chiave propria. Non vede né password né il tuo accesso a Steam e non può sbloccare achievement. Se vuoi, può solo guardare.
+
+## 🔤 Il carattere che vuoi: 60 inclusi, oltre 1.800 altri con un clic (3.6.1)
+
+- **A ogni parte il suo carattere:** in “Aspetto” → “Caratteri” scegli con che cosa si scrivono testo, titoli, elenchi e codice. La finestra cambia subito, e un clic riporta il carattere abituale.
+- **Un elenco che ne regge migliaia:** ogni nome è scritto nel proprio carattere, anche prima di caricarlo. Cerca, filtra per tipo, provenienza e scrittura, e prova una tua frase in qualsiasi dimensione.
+- **Carica solo quello che ti piace:** 60 famiglie sono incluse. Oltre 1.800 libere di Google Fonts si caricano una alla volta con “Carica”, sempre controllate e con la loro licenza.
+- **La tua collezione:** con “Cartelle proprie” mostri al programma le tue cartelle di caratteri. Vengono solo lette, dentro non viene cambiato né copiato nulla.
+- **Niente caselle vuote:** quello che un carattere non sa scrivere, come arabo, hindi o giapponese, lo scrive un altro adatto. Per 19 scritture ci sono piccoli caratteri Noto, se il tuo sistema non ne ha.

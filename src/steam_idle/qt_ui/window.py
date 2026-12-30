@@ -14,20 +14,20 @@ from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QVBoxLayout, QW
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
-                                MessageBox, NavigationDisplayMode, NavigationItemPosition, ScrollArea, SettingCard,
+                                MessageBox, NavigationDisplayMode, NavigationItemPosition, PushButton, ScrollArea, SettingCard,
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
                                 qrouter, setTheme, themeColor)
     from qfluentwidgets.common.style_sheet import styleSheetManager
 
-from .. import __version__, autostart, control, folder_desk, handoff, plans, playlists, start_order, update_tools, updater, window_choice
+from .. import __version__, autostart, control, folder_desk, font_store, handoff, plans, playlists, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
 from ..debug_log import dlog_debug
 from ..library import Game
-from . import achievements_dialog, designs, part_languages, quick_styles, scrolling
+from . import achievements_dialog, designs, font_use, part_languages, quick_styles, scrolling
 from .background import Background
 from .boom import BoomBar
 from .power_dialog import PowerWatch
-from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom,
+from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom, mnemonic_safe,
                      plain, tell)
 from .glow import GlowOverlay
 from .late_pages import LatePages, Slot
@@ -197,6 +197,13 @@ class LookSettingsPage(ScrollArea):
         card.hBoxLayout.addWidget(self.accent, 0, Qt.AlignmentFlag.AlignRight)
         card.hBoxLayout.addSpacing(16)
         basic.addSettingCard(card)
+        # fonts
+        card = SettingCard(FIF.FONT, t("fonts_title"), t("fonts_short"), basic)
+        fonts = PushButton(mnemonic_safe(plain(t("fonts_open"))), card)
+        fonts.clicked.connect(lambda _c=False: self._open_fonts())
+        card.hBoxLayout.addWidget(fonts, 0, Qt.AlignmentFlag.AlignRight)
+        card.hBoxLayout.addSpacing(16)
+        basic.addSettingCard(card)
         # mica
         basic.addSettingCard(self._switch(basic, FIF.TRANSPARENT, "qt_mica", "qt_mica_hint", "qt_mica"))
         lay.addWidget(basic)
@@ -236,9 +243,14 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._switch_row(adv, "row_numbers", "row_numbers"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
         adv.addGroupWidget(self._spin_row(adv, "qt_font_scale", "qt_font_scale", 80, 150, 100))
+        adv.addGroupWidget(self._switch_row(adv, "font_web", "font_web"))
         adv.addGroupWidget(self._spin_row(adv, "qt_demo_rows", "qt_demo_rows", 0, 200_000, 0, step=10_000))
         lay.addWidget(adv)
         lay.addStretch(1)
+
+    def _open_fonts(self) -> None:
+        from .fonts_dialog import open_fonts
+        open_fonts(self.win)
 
     def _list_zoomed(self, percent: int) -> None:
         if self.list_zoom.value() != percent:
@@ -834,6 +846,9 @@ class MainWindow(FluentWindow):
             self.apply_mica()
         elif attr == "qt_font_scale":
             apply_font_scale(QApplication.instance(), value)
+        elif attr in font_store.ROLES:
+            font_use.apply(self.settings, self.t.language, self.live.engine.log)
+            self.restyler.set()
         if attr.startswith("qt_glow") or attr in ("qt_design", "qt_accent"):
             self.glow.configure(self.settings)
         if self.pages.made("settings") is not None:
@@ -841,7 +856,7 @@ class MainWindow(FluentWindow):
                 tile.update()
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache",
-                    "row_numbers"):
+                    "row_numbers", *font_store.ROLES):
             self.overview.apply_look()
             for page in self.pages.all_made():
                 page.apply_look()

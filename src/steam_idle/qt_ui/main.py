@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     from ..config import load_settings
     from ..debug_log import dlog_warn
     from ..i18n import Translator, right_to_left
-    from . import designs, update_card
+    from . import designs, font_use, update_card
     from .window import THEMES, MainWindow, apply_font_scale
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
 
@@ -76,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     setTheme(THEMES.get(designs.mode(settings), THEMES["auto"]))
     setThemeColor(QColor(settings.qt_accent or "#66c0f4"))
     apply_font_scale(app, settings.qt_font_scale)
+    font_use.apply(settings, tr.language, dlog_warn)
     if card is not None:
         card.go_on(update_card.STEPS)
     win = MainWindow(settings, tr)

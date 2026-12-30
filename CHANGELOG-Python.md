@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.1] – 2026-12-30
+
+### Added – Choose your font: 60 included, over 1,800 more on demand
+- **Every part its own font:** under “Look” → “Fonts” you choose what text, headings, lists and code are written in. The window changes at once, and one click brings back the usual font.
+- **A list that copes with thousands:** each name is written in its own font, even before you load it. Search and filter by type, origin and script, and try your own sentence in any size.
+- **Load only what you like:** 60 families come with the program. Over 1,800 free ones from Google Fonts can be loaded one at a time with “Load”, always checked and with their licence.
+- **Your own collection:** with “Own folders” you show the program your font folders. They are only read, nothing in them is changed or copied.
+- **No empty boxes:** what a font cannot write, such as Arabic, Hindi or Japanese, is written by a suitable other one. For 19 scripts, small Noto fonts come along in case your system has none.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

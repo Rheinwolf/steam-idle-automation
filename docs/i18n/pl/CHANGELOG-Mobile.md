@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.1] – 2026-12-30
+
+### Nowość – Wybór czcionki okna na PC z telefonu
+- **Prosto z kanapy:** w ustawieniach PC, w „Wygląd”, wybierasz jedną z 60 dołączonych czcionek dla tekstu, nagłówków, list i kodu. Okno na PC zmienia się od razu. Same aplikacje zachowują czcionkę telefonu.
+
 ## [3.5.9] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

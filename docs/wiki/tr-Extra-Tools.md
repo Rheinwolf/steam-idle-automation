@@ -427,3 +427,11 @@ Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya 
 - **Tarayıcıdaki simge:** kaç oyunun çalıştığını gösterir. Tıklayınca onları görür, tek birini durdurur, oynama süresini başlatır veya durdurursunuz.
 - **Nasıl alınır:** Ayarlar → Tarayıcı uzantısı → “Uzantıyı kur” üç adımı gösterir. Chrome, Edge, Brave, Opera, Vivaldi ve Firefox’ta çalışır. Henüz tarayıcı mağazalarında olmadığı için onu bir klasörden yüklersiniz; program güncellenince kendini yeniler. Firefox kapanınca onu unutur.
 - **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.
+
+## 🔤 Dilediğin yazı tipi: 60'ı hazır, 1.800'den fazlası tek tıkla (3.6.1)
+
+- **Her bölüme kendi yazı tipi:** “Görünüm” → “Yazı tipleri” altında metnin, başlıkların, listelerin ve kodun neyle yazılacağını seçersin. Pencere hemen değişir, tek tıkla alışılmış yazı tipi geri gelir.
+- **Binlercesini kaldıran bir liste:** her ad kendi yazı tipiyle yazılıdır, yüklemeden önce bile. Ara, türe, kaynağa ve yazı sistemine göre süz, kendi cümleni istediğin boyutta dene.
+- **Yalnızca beğendiğini yükle:** 60 aile programla gelir. Google Fonts'taki 1.800'den fazla özgür yazı tipi “Yükle” ile tek tek yüklenir, hep denetlenmiş ve lisansıyla birlikte.
+- **Kendi koleksiyonun:** “Kendi klasörlerim” ile programa yazı tipi klasörlerini gösterirsin. Yalnızca okunurlar, içlerinde hiçbir şey değiştirilmez ya da kopyalanmaz.
+- **Boş kutucuk yok:** bir yazı tipinin yazamadığını, örneğin Arapça, Hintçe ya da Japoncayı, uygun bir başkası yazar. Sisteminde yoksa diye 19 yazı sistemi için küçük Noto yazı tipleri programla gelir.

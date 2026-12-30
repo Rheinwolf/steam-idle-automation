@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.1] – 2026-12-30
+
+### Nuevo – Elegir en el móvil la letra de la ventana del PC
+- **Desde el sofá:** en los ajustes del PC, en «Aspecto», eliges una de las 60 fuentes incluidas para texto, títulos, listas y código. La ventana del PC cambia al momento. Las aplicaciones conservan la letra del móvil.
+
 ## [3.5.9] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -556,6 +556,7 @@ steam-idle serve playtime
 | 3.5.8 | Programmi che iniziano e finiscono con i tuoi giochi | ✅ |
 | 3.5.9 | Tenere d'occhio e salvare le mod del Workshop | ✅ |
 | 3.6.0 | Ogni lingua è un file a sé | ✅ |
+| 3.6.1 | Il carattere che vuoi: 60 inclusi, oltre 1.800 altri con un clic | ✅ |
 
 ## Comunità
 

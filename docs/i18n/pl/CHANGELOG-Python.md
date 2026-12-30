@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.1] – 2026-12-30
+
+### Nowość – Czcionka do wyboru: 60 w zestawie, ponad 1800 kolejnych na kliknięcie
+- **Każda część ma swoją czcionkę:** w „Wygląd” → „Czcionki” wybierasz, czym pisany jest tekst, nagłówki, listy i kod. Okno zmienia się od razu, a jedno kliknięcie przywraca zwykłą czcionkę.
+- **Lista, która udźwignie tysiące:** każda nazwa jest napisana własną czcionką, nawet przed wczytaniem. Szukaj, filtruj według rodzaju, pochodzenia i pisma i wypróbuj własne zdanie w dowolnym rozmiarze.
+- **Wczytuj tylko to, co ci się podoba:** 60 rodzin jest w zestawie. Ponad 1800 wolnych z Google Fonts wczytasz pojedynczo przyciskiem „Wczytaj”, zawsze sprawdzone i z licencją.
+- **Własna kolekcja:** przez „Własne foldery” wskazujesz programowi swoje foldery z czcionkami. Są tylko odczytywane, nic się w nich nie zmienia ani nie kopiuje.
+- **Żadnych pustych kwadracików:** czego czcionka nie umie napisać, na przykład po arabsku, w hindi czy po japońsku, pisze inna, odpowiednia. Dla 19 pism dołączone są małe czcionki Noto, gdyby twój system ich nie miał.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -108,6 +108,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (2.6.0, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.
 - Epic, GOG ve Prime Gaming'deki ücretsiz oyunlar (2.6.4, kapatılabilir): uygulama Epic, GOG ve Amazon'un herkese açık sayfalarını oturum açmadan ve çerez kullanmadan okur. Mağazalar IP adresinizi görür; Epic ve GOG ayrıca ülkenizin iki harfini alır.
 - Steam Replay (2.6.8, kapatılabilir): yılın özetini açtığında uygulama, Steam oturumun veya Web API anahtarınla Replay’ini Steam’den ister. İstek yalnızca Steam’e gider ve yanıttan hiçbir şey kaydedilmez.
+- Yazı tipi yükleme (3.6.1): program dosyayı ancak “Yükle” düğmesine bastığında Google'dan alır (fonts.gstatic.com, dosya taşındıysa fonts.google.com). Google o zaman IP adresini ve hangi yazı tipi olduğunu görür. Bu tıklama olmadan kimseye sorulmaz.
 
 ## Gizli bilgiler
 

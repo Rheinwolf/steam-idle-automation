@@ -71,6 +71,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_reverse` / `rgb_restore` | kapalı / açık | Ters yönde dönsün / Sonra eski aydınlatmayı geri getir |
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
+| `qt_font` | `""` | Yazı tipleri – Metnin yazı tipi (3.6.1) |
+| `qt_font_title` | `""` | Yazı tipleri – Başlıkların yazı tipi (3.6.1) |
+| `qt_font_list` | `""` | Yazı tipleri – Listelerin yazı tipi (3.6.1) |
+| `qt_font_mono` | `""` | Yazı tipleri – Kod ve rakamların yazı tipi (3.6.1) |
+| `font_folders` | `[]` | Yazı tipleri – Kendi klasörlerim (3.6.1) |
+| `font_web` | açık | Yazı tipleri – Yüklenebilen özgür yazı tiplerini göster (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
 | `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (3.0.5) |
 | `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (3.0.5) |

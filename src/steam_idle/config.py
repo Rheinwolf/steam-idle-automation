@@ -2138,6 +2138,13 @@ class Settings:
     qt_alt_rows: bool = True                # alternate row colours in tables
     row_numbers: bool = True                # v1.7.6: place in the list left of the game (both Python windows)
     qt_font_scale: int = 100                # text size in percent (80–150)
+    qt_font: str = ""                       # v3.6.1: font of the window ("" = the one of the system, recommended)
+    qt_font_title: str = ""                 # … of headings ("" = like the text)
+    qt_font_list: str = ""                  # … of the lists ("" = like the text)
+    qt_font_mono: str = ""                  # … of log, code and tables of figures ("" = Consolas)
+    qt_font_files: list[str] = field(default_factory=list)     # files of chosen fonts from one's own folders
+    font_folders: list[str] = field(default_factory=list)      # folders with one's own fonts, only read
+    font_web: bool = True                   # list the free fonts that can be loaded; nothing is asked before "Load"
     qt_list_zoom: int = 115                 # v1.7.9: size of the lists in percent, rows, text and pictures (70–250)
     qt_list_same: bool = True               # v3.0.5: the lists have one height in every mode
     qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
@@ -2474,6 +2481,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     from . import morning_report
     for key, value in morning_report.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import font_store
+    for key, value in font_store.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"

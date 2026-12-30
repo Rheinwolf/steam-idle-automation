@@ -71,6 +71,12 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `rgb_reverse` / `rgb_restore` | désactivé / activé | Tourner dans l'autre sens / Rétablir ensuite l'ancien éclairage |
 | `rgb_skip` | [] | Appareils qui participent: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8) : défilement fluide, arrêt sur des lignes entières, lignes par cran de molette, hauteur des lignes, taille du texte |
+| `qt_font` | `""` | Polices – Police du texte (3.6.1) |
+| `qt_font_title` | `""` | Polices – Police des titres (3.6.1) |
+| `qt_font_list` | `""` | Polices – Police des listes (3.6.1) |
+| `qt_font_mono` | `""` | Polices – Police du code et des chiffres (3.6.1) |
+| `font_folders` | `[]` | Polices – Mes dossiers (3.6.1) |
+| `font_web` | activé | Polices – Montrer les polices libres à charger (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
 | `qt_list_same` | `true` | Listes de même hauteur dans chaque mode (recommandé) (3.0.5) |
 | `qt_list_where` | `modes` | Listes qui partagent la hauteur: `modes` = Temps de jeu, succès, packs gratuits / `all` = Toutes les pages avec une grande liste (3.0.5) |

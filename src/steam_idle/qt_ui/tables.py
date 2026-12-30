@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import column_filter
 from ..config import Settings
-from . import list_size, scrolling
+from . import font_use, list_size, scrolling
 from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
@@ -45,12 +45,13 @@ class ListDelegate(TableItemDelegate):
         self.picture_of: Callable[[Any], int] = lambda row: row.appid
         self.picture_switch = "on"              # which setting of ``pictures`` counts here
         self.no_picture: Callable[[], None] = lambda: None
+        self.own_cells: dict[int, Callable[[QPainter, QRect, Any, QColor], None]] = {}      # columns that are painted by their page
         self._texts: dict[tuple[str, int], QStaticText] = {}
         self.style_number = 0                   # rises when finished rows would look different
         self.set_font_scale(100)
 
     def set_font_scale(self, percent: int) -> None:
-        self.font = getFont(round(13 * percent / 100))
+        self.font = font_use.list_font(round(13 * percent / 100))
         self._metrics = QFontMetrics(self.font)
         self.style_number += 1
         self._texts.clear()
@@ -134,7 +135,9 @@ class ListDelegate(TableItemDelegate):
                 painter.setBrush(QColor(color) if live else QColor("#5fb85f") if progress >= 1.0 else themeColor())
                 painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
             left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
-        if text and width > 0:
+        if column in self.own_cells:
+            self.own_cells[column](painter, rect.adjusted(11, 2, -9, -2), index.data(ROW_ROLE), QColor(255, 255, 255) if dark else QColor(0, 0, 0))
+        elif text and width > 0:
             layout = self._layout(text, width)
             size = layout.size()
             rtl = option.direction == Qt.LayoutDirection.RightToLeft and column != self.bar_column

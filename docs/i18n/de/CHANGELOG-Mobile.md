@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.1] – 2026-12-30
+
+### Neu – Die Schrift des PC-Fensters am Handy aussuchen
+- **Vom Sofa aus:** In den Einstellungen des PCs wählst du unter „Aussehen“ eine der 60 mitgelieferten Schriften für Text, Überschriften, Listen und Code. Das Fenster am PC wechselt sofort. Die Apps selbst behalten die Schrift des Handys.
+
 ## [3.5.9] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -150,6 +150,8 @@ class Desk:
             out.update(low=f.low, high=f.high, step=f.step, digits=f.digits)
         elif f.kind in (sf.CHOICE, sf.MULTI):
             out["choices"] = [{"v": v, "text": plain(sf.choice_text(t, key))} for v, key in f.choices]
+            if f.kind == sf.CHOICE and all(v != value for v, _key in f.choices):       # v3.6.1: a font from an own folder, chosen on the PC
+                out["choices"].append({"v": value, "text": plain(str(value))})
         return out
 
     def _words(self, f: Any, value: Any) -> str:

@@ -108,6 +108,7 @@
 - 发送到 Discord、Telegram、Home Assistant 或自己地址的消息（2.6.0，仅在你设置后）：消息直接从你的电脑发出。Discord 和 Telegram 可以读取内容并看到你的 IP 地址。可以不包含游戏名称。
 - Epic、GOG 和 Prime Gaming 的免费游戏（2.6.4，可关闭）：应用读取 Epic、GOG 和 Amazon 的公开页面，不登录，也不使用 Cookie。商店能看到你的 IP 地址；Epic 和 GOG 还会收到你所在国家的两位字母代码。
 - Steam Replay（2.6.8，可关闭）：打开年度回顾时，本应用使用您的 Steam 登录或 Web API 密钥向 Steam 请求您的 Replay。请求只发送给 Steam，回应内容不会保存。
+- 加载字体 (3.6.1)：只有按下“下载”时，程序才会从 Google（fonts.gstatic.com，文件搬家时还有 fonts.google.com）获取文件。这时 Google 会看到你的 IP 地址以及是哪款字体。不点就不会询问任何人。
 
 ## 机密信息
 

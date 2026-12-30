@@ -71,6 +71,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rgb_reverse` / `rgb_restore` | no / sì | Gira al contrario / Ripristina poi l'illuminazione precedente |
 | `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
+| `qt_font` | `""` | Caratteri – Carattere del testo (3.6.1) |
+| `qt_font_title` | `""` | Caratteri – Carattere dei titoli (3.6.1) |
+| `qt_font_list` | `""` | Caratteri – Carattere degli elenchi (3.6.1) |
+| `qt_font_mono` | `""` | Caratteri – Carattere di codice e cifre (3.6.1) |
+| `font_folders` | `[]` | Caratteri – Cartelle proprie (3.6.1) |
+| `font_web` | sì | Caratteri – Mostra i caratteri liberi da caricare (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
 | `qt_list_same` | `true` | Elenchi della stessa altezza in ogni modalità (consigliato) (3.0.5) |
 | `qt_list_where` | `modes` | Quali elenchi condividono l'altezza: `modes` = Tempo di gioco, achievement, pacchetti gratuiti / `all` = Tutte le pagine con un elenco grande (3.0.5) |

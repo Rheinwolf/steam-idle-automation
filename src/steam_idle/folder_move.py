@@ -79,8 +79,8 @@ _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch
 _SIDE = r"(?:\.(?:bak|corrupt)[\w.-]*)?"
 _DATA_FILE = re.compile(r"(?:" + "|".join(_DATA_JSON) + r")\.json" + _SIDE + r"|remote_tls_(?:cert|key)\.pem"
                         r"|(?:lib)?steam_api(?:64)?\.(?:dll|so|dylib)", re.IGNORECASE)
-_DATA_DIRS = ("accounts", "collections_backup", "launch_backups", "stats_backups", "steam_login_profile", "version_backups")
-_CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices.json",
+_DATA_DIRS = ("accounts", "collections_backup", "launch_backups", "own_fonts", "stats_backups", "steam_login_profile", "version_backups")
+_CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices.json", "font_index.json",
                                          "trade_stock.json", "ludusavi_manifest.json")
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)

@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.1] – 2026-12-30
+
+### Nuevo – La letra que quieras: 60 incluidas y más de 1800 a un clic
+- **Cada parte con su letra:** en «Aspecto» → «Fuentes» eliges con qué se escriben el texto, los títulos, las listas y el código. La ventana cambia al momento, y un clic devuelve la letra habitual.
+- **Una lista que aguanta miles:** cada nombre está escrito con su propia letra, incluso antes de cargarla. Busca, filtra por tipo, origen y escritura, y prueba tu propia frase en cualquier tamaño.
+- **Carga solo lo que te guste:** vienen 60 familias incluidas. Más de 1800 libres de Google Fonts se cargan una a una con «Cargar», siempre comprobadas y con su licencia.
+- **Tu propia colección:** con «Carpetas propias» le enseñas al programa tus carpetas de fuentes. Solo se leen, no se cambia ni se copia nada en ellas.
+- **Sin cuadros vacíos:** lo que una fuente no sabe escribir, como árabe, hindi o japonés, lo escribe otra adecuada. Para 19 escrituras vienen pequeñas fuentes Noto por si tu sistema no tiene ninguna.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

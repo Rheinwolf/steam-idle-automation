@@ -20,6 +20,7 @@ from .. import hidden_games, plans, price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from ..paid_desk import cash
+from . import font_use
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
 from .cost_view import CostCard
@@ -315,7 +316,7 @@ class StatsPage(ScrollArea):
         apply_scrolling(s, self.scrollDelagate, self)
         for table in (self.top_table, self.value_table):
             row = size_rows(s, table)
-            table.setFont(getFont(round(13 * list_text_percent(s) / 100)))
+            table.setFont(font_use.list_font(round(13 * list_text_percent(s) / 100)))
             for c in range(1, table.model().columnCount()):
                 table.setColumnWidth(c, round(95 * list_text_percent(s) / 100))
             table.setAlternatingRowColors(bool(s.qt_alt_rows))

@@ -14,15 +14,14 @@ from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit,
-                                RadioButton, SpinBox, SubtitleLabel, setCustomStyleSheet)
+                                RadioButton, SpinBox, SubtitleLabel)
 
 from .. import qr
 from ..config import Settings
 from ..plain_text import plain
-from . import scrolling
+from . import font_use, scrolling
 from .designs import LIST_ZOOM, UI_ZOOM  # noqa: F401 - the pages take them from here
 
-MONO_QSS = "PlainTextEdit{font-family:Consolas,monospace}"     # for setCustomStyleSheet, survives a new theme
 
 
 def mnemonic_safe(text: str) -> str:
@@ -218,7 +217,7 @@ class TextDialog(MessageBoxBase):
         self.box.setPlainText(text)
         self.box.setMinimumSize(620, 340)
         if mono:
-            setCustomStyleSheet(self.box, MONO_QSS, MONO_QSS)
+            font_use.mono(self.box)
             self.box.setLineWrapMode(PlainTextEdit.LineWrapMode.NoWrap)
         self.viewLayout.addWidget(SubtitleLabel(title, self))
         self.viewLayout.addWidget(self.box)

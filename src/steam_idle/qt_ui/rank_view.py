@@ -8,7 +8,7 @@ import time
 from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QDate, QEvent, QLocale, QRectF, Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QFont, QFontDatabase, QLinearGradient, QPainter, QPainterPath
+from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QBoxLayout, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import rank_hunter as rh
 from ..rank_engine import Views, asking as rank_asking
 from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from . import font_use
 from .ach_table import AchTable
 from .chase_dialog import open_chase
 from .common import add_tabs, in_background, mnemonic_safe, plain
@@ -266,7 +267,7 @@ class RankCard(SimpleCardWidget):
         self.total = TitleLabel("–", self)
         numbers.addWidget(self.head)
         self.fine = StrongBodyLabel("", self)       # everything below a second, from the fourth decimal on
-        self.fine.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
+        font_use.digits(self.fine)
         self.fine.setTextColor("#0b7a3b", "#3ddc84")
         self.fine.hide()
         numbers.addWidget(self.total)

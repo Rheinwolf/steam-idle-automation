@@ -21,6 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import bundles_view as view, cart
 from ..i18n import steam_language
 from ..library import own_appids
+from . import font_use
 from .common import ask, in_background, mnemonic_safe, plain, tell
 from .tables import Column
 from .tool_dialogs import GREEN, cookies
@@ -43,7 +44,7 @@ class CartDialog(MessageBoxBase):
         self.box.setReadOnly(True)
         self.box.setPlainText(rows)
         self.box.setMinimumSize(620, 320)
-        self.box.setStyleSheet(self.box.styleSheet() + "\nPlainTextEdit{font-family:Consolas,monospace}")
+        font_use.mono(self.box)
         for w in (SubtitleLabel(plain(win.t("cart_title")), self), label, self.box):
             self.viewLayout.addWidget(w)
         self.yesButton.setText(plain(yes))

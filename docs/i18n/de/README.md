@@ -560,6 +560,7 @@ steam-idle serve playtime
 | 3.5.8 | Programme, die mit deinen Spielen starten und enden | ✅ |
 | 3.5.9 | Workshop-Mods beobachten und sichern | ✅ |
 | 3.6.0 | Jede Sprache ist eine eigene Datei | ✅ |
+| 3.6.1 | Schrift nach Wahl: 60 dabei, über 1.800 weitere auf Klick | ✅ |
 
 ## Community
 

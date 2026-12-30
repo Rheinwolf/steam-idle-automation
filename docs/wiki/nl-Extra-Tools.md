@@ -427,3 +427,11 @@ Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Matterm
 - **Het pictogram in de browser:** het toont hoeveel games actief zijn. Met een klik zie je ze, stop je er één en start of stop je de speeltijd.
 - **Zo krijg je hem:** Instellingen → Browserextensie → “Extensie instellen” toont de drie stappen. Hij werkt in Chrome, Edge, Brave, Opera, Vivaldi en Firefox. Hij staat nog niet in de winkels van de browsers, dus je laadt hem uit een map; na een update van het programma vernieuwt hij zichzelf. Firefox vergeet hem bij het sluiten.
 - **Privé:** hij praat alleen met het programma op dezelfde pc, met een eigen sleutel. Hij ziet geen wachtwoorden en niet je Steam-aanmelding, en kan geen prestaties ontgrendelen. Als je wilt, mag hij alleen kijken.
+
+## 🔤 Kies je lettertype: 60 inbegrepen, ruim 1.800 andere met één klik (3.6.1)
+
+- **Elk deel zijn eigen lettertype:** onder “Uiterlijk” → “Lettertypen” kies je waarmee tekst, koppen, lijsten en code geschreven worden. Het venster verandert meteen, en één klik haalt het gewone lettertype terug.
+- **Een lijst die duizenden aankan:** elke naam staat in zijn eigen lettertype, ook al vóór het laden. Zoek, filter op soort, herkomst en schrift, en probeer je eigen zin in elke grootte.
+- **Laad alleen wat je mooi vindt:** 60 families zitten erbij. Ruim 1.800 vrije van Google Fonts haal je één voor één op met “Laden”, altijd gecontroleerd en met hun licentie.
+- **Je eigen verzameling:** met “Eigen mappen” wijs je het programma je lettertypemappen. Ze worden alleen gelezen, er wordt niets in gewijzigd of gekopieerd.
+- **Geen lege vakjes:** wat een lettertype niet kan schrijven, zoals Arabisch, Hindi of Japans, schrijft een ander dat het wel kan. Voor 19 schriften zitten er kleine Noto-lettertypen bij, voor als je systeem er geen heeft.

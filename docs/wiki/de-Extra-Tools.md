@@ -427,3 +427,11 @@ Für alles andere, was einen Webhook annimmt, zum Beispiel n8n, Node-RED, Slack,
 - **Das Symbol im Browser:** Es zeigt, wie viele Spiele laufen. Ein Klick darauf zeigt sie dir, stoppt einzelne und startet oder stoppt die Spielzeit.
 - **So bekommst du sie:** Einstellungen → Browser-Erweiterung → „Erweiterung einrichten“ zeigt die drei Schritte. Sie läuft in Chrome, Edge, Brave, Opera, Vivaldi und Firefox. In den Browser-Stores steht sie noch nicht, darum lädst du sie aus einem Ordner; nach einem Update des Programms erneuert sie sich selbst. Firefox vergisst sie beim Schließen.
 - **Privat:** Sie spricht nur mit dem Programm auf demselben PC, mit eigenem Schlüssel. Sie sieht weder Passwörter noch deine Steam-Anmeldung und kann keine Achievements freischalten. Auf Wunsch darf sie nur zuschauen.
+
+## 🔤 Schrift nach Wahl: 60 dabei, über 1.800 weitere auf Klick (3.6.1)
+
+- **Jedem Teil seine Schrift:** Unter „Aussehen“ → „Schriften“ suchst du aus, womit Text, Überschriften, Listen und Code geschrieben werden. Das Fenster wechselt sofort, und ein Klick holt die übliche Schrift zurück.
+- **Eine Liste, die Tausende verträgt:** Jeder Name steht in seiner eigenen Schrift da, schon vor dem Laden. Du kannst suchen, nach Art, Herkunft und Schreibweise filtern und einen eigenen Satz in jeder Größe ausprobieren.
+- **Nur laden, was gefällt:** 60 Familien sind dabei. Über 1.800 freie von Google Fonts lassen sich mit „Laden“ einzeln holen, immer geprüft und mit ihrer Lizenz.
+- **Deine eigene Sammlung:** Mit „Eigene Ordner“ zeigst du dem Programm deine Schriftordner. Sie werden nur gelesen, darin wird nichts geändert oder kopiert.
+- **Keine leeren Kästchen:** Was eine Schrift nicht schreiben kann, etwa Arabisch, Hindi oder Japanisch, übernimmt eine passende andere. Für 19 Schreibweisen sind kleine Noto-Schriften dabei, falls dein System keine hat.

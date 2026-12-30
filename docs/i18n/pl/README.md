@@ -556,6 +556,7 @@ steam-idle serve playtime
 | 3.5.8 | Programy, które startują i kończą się z grami | ✅ |
 | 3.5.9 | Obserwuj i zabezpieczaj mody z Warsztatu | ✅ |
 | 3.6.0 | Każdy język to osobny plik | ✅ |
+| 3.6.1 | Czcionka do wyboru: 60 w zestawie, ponad 1800 kolejnych na kliknięcie | ✅ |
 
 ## Społeczność
 

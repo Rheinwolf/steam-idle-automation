@@ -107,13 +107,13 @@ class ToolTest(unittest.TestCase):
         self.assertIn("languages\\id.json", languages.setup_text())
 
     def test_a_module_is_taken_in(self):
-        module = Path(self.tmp.name) / "i18n_fonts.py"
+        module = Path(self.tmp.name) / "i18n_sample.py"
         module.write_text("TEXTS = {}", "utf-8")
-        texts = {"en": {"fnt_title": "Font", "acc_after": "After:"}, "de": {"fnt_title": "Schrift", "acc_after": "Danach:"}}
+        texts = {"en": {"smp_title": "Font", "acc_after": "After:"}, "de": {"smp_title": "Schrift", "acc_after": "Danach:"}}
         with mock.patch.object(languages.importlib, "import_module", return_value=mock.Mock(TEXTS=texts)):
-            self.assertEqual(languages.fold([module]), ["fonts"])
+            self.assertEqual(languages.fold([module]), ["sample"])
         self.assertFalse(module.exists())
-        self.assertEqual(languages.load("de")["fonts"], {"acc_after": "Danach:", "fnt_title": "Schrift"})
+        self.assertEqual(languages.load("de")["sample"], {"acc_after": "Danach:", "smp_title": "Schrift"})
         self.assertNotIn("acc_after", languages.load("de")["accounts"])      # the newer one wins, as before
         self.assertEqual(languages.problems(), [])
 

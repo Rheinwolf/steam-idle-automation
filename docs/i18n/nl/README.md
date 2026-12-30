@@ -556,6 +556,7 @@ steam-idle serve playtime
 | 3.5.8 | Programma's die met je games starten en stoppen | ✅ |
 | 3.5.9 | Je Workshop-mods in de gaten houden en bewaren | ✅ |
 | 3.6.0 | Elke taal is een eigen bestand | ✅ |
+| 3.6.1 | Kies je lettertype: 60 inbegrepen, ruim 1.800 andere met één klik | ✅ |
 
 ## Community
 

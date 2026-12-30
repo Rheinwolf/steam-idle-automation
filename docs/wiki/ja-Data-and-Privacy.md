@@ -108,6 +108,7 @@
 - Discord、Telegram、Home Assistant、自分のアドレスへの通知（2.6.0、設定した場合のみ）：メッセージは PC から直接送られます。Discord と Telegram は内容を読むことができ、IP アドレスも見えます。ゲーム名は省けます。
 - Epic、GOG、Prime Gaming の無料ゲーム（2.6.4、オフにできます）：アプリは Epic、GOG、Amazon の公開ページを、サインインも Cookie もなしで読みます。ストアには IP アドレスが見え、Epic と GOG には国を表す 2 文字も送られます。
 - Steam Replay（2.6.8、オフにできます）：年間まとめを開くと、アプリは Steam へのログインまたは Web API キーを使って Replay を Steam に問い合わせます。送信先は Steam だけで、応答の内容は保存しません。
+- フォントの読み込み (3.6.1)：「読み込む」を押したときだけ、プログラムは Google（fonts.gstatic.com、移動していた場合は fonts.google.com）からファイルを取得します。このとき Google にはあなたの IP アドレスとどのフォントかが見えます。押さない限り、どこにも問い合わせません。
 
 ## 秘密情報
 

@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.1] – 2026-12-30
+
+### Nouveau – Choisir la police de la fenêtre du PC sur le téléphone
+- **Depuis le canapé :** dans les réglages du PC, sous « Apparence », tu choisis une des 60 polices incluses pour le texte, les titres, les listes et le code. La fenêtre du PC change aussitôt. Les applications gardent la police du téléphone.
+
 ## [3.5.9] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

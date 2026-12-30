@@ -71,6 +71,12 @@
 | `rgb_reverse` / `rgb_restore` | 꺼짐 / 켜짐 | 반대 방향으로 돌기 / 끝나면 이전 조명으로 되돌리기 |
 | `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
+| `qt_font` | `""` | 글꼴 – 본문 글꼴 (3.6.1) |
+| `qt_font_title` | `""` | 글꼴 – 제목 글꼴 (3.6.1) |
+| `qt_font_list` | `""` | 글꼴 – 목록 글꼴 (3.6.1) |
+| `qt_font_mono` | `""` | 글꼴 – 코드와 숫자 글꼴 (3.6.1) |
+| `font_folders` | `[]` | 글꼴 – 내 폴더 (3.6.1) |
+| `font_web` | 켜짐 | 글꼴 – 받을 수 있는 자유 글꼴 표시 (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `qt_list_same` | `true` | 모든 모드에서 목록 높이 동일(권장) (3.0.5) |
 | `qt_list_where` | `modes` | 높이를 맞출 목록: `modes` = 플레이 시간, 도전 과제, 무료 패키지 / `all` = 큰 목록이 있는 모든 페이지 (3.0.5) |

@@ -427,3 +427,11 @@ Para todo lo demás que acepte un webhook, como n8n, Node-RED, Slack, Mattermost
 - **El icono del navegador:** muestra cuántos juegos están en marcha. Al hacer clic los ves, detienes uno suelto e inicias o detienes el tiempo de juego.
 - **Cómo conseguirla:** Ajustes → Extensión del navegador → «Configurar la extensión» muestra los tres pasos. Funciona en Chrome, Edge, Brave, Opera, Vivaldi y Firefox. Aún no está en las tiendas de los navegadores, así que la cargas desde una carpeta; tras una actualización del programa se renueva sola. Firefox la olvida al cerrarse.
 - **Privada:** solo habla con el programa del mismo PC, con su propia clave. No ve contraseñas ni tu sesión de Steam y no puede desbloquear logros. Si quieres, solo mira.
+
+## 🔤 La letra que quieras: 60 incluidas y más de 1800 a un clic (3.6.1)
+
+- **Cada parte con su letra:** en «Aspecto» → «Fuentes» eliges con qué se escriben el texto, los títulos, las listas y el código. La ventana cambia al momento, y un clic devuelve la letra habitual.
+- **Una lista que aguanta miles:** cada nombre está escrito con su propia letra, incluso antes de cargarla. Busca, filtra por tipo, origen y escritura, y prueba tu propia frase en cualquier tamaño.
+- **Carga solo lo que te guste:** vienen 60 familias incluidas. Más de 1800 libres de Google Fonts se cargan una a una con «Cargar», siempre comprobadas y con su licencia.
+- **Tu propia colección:** con «Carpetas propias» le enseñas al programa tus carpetas de fuentes. Solo se leen, no se cambia ni se copia nada en ellas.
+- **Sin cuadros vacíos:** lo que una fuente no sabe escribir, como árabe, hindi o japonés, lo escribe otra adecuada. Para 19 escrituras vienen pequeñas fuentes Noto por si tu sistema no tiene ninguna.

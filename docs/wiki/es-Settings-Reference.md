@@ -71,6 +71,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rgb_reverse` / `rgb_restore` | no / sí | Girar al revés / Restaurar después la iluminación anterior |
 | `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (1.5.8): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
+| `qt_font` | `""` | Fuentes – Fuente del texto (3.6.1) |
+| `qt_font_title` | `""` | Fuentes – Fuente de los títulos (3.6.1) |
+| `qt_font_list` | `""` | Fuentes – Fuente de las listas (3.6.1) |
+| `qt_font_mono` | `""` | Fuentes – Fuente del código y las cifras (3.6.1) |
+| `font_folders` | `[]` | Fuentes – Carpetas propias (3.6.1) |
+| `font_web` | sí | Fuentes – Mostrar fuentes libres para cargar (3.6.1) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
 | `qt_list_same` | `true` | Listas de la misma altura en todos los modos (recomendado) (3.0.5) |
 | `qt_list_where` | `modes` | Qué listas comparten la altura: `modes` = Tiempo de juego, logros, paquetes gratis / `all` = Todas las páginas con una lista grande (3.0.5) |

@@ -20,6 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from ..chat_client import BURN, GROUP, MAX_NAME, MAX_TEXT
 from ..chat_sync import YES
+from . import font_use
 from .chat_bubbles import Bubble, View
 from .common import ask, guard_wheel, list_text_percent, mnemonic_safe, plain, tell
 
@@ -61,10 +62,7 @@ class NumberDialog(MessageBoxBase):
         groups = digits.split()
         lines = "\n".join("  ".join(groups[i:i + 4]) for i in range(0, len(groups), 4))
         self.digits = pure(StrongBodyLabel(lines, self))
-        font = QFont("Consolas")
-        font.setStyleHint(QFont.StyleHint.Monospace)
-        font.setPixelSize(22)
-        self.digits.setFont(font)
+        self.digits.setFont(font_use.mono_font(22))
         self.digits.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.digits.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         for text in ([t("ch_key_new", name=name)] if new else []) + [t("ch_number_hint")]:

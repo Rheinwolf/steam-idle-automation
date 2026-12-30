@@ -556,6 +556,7 @@ steam-idle serve playtime
 | 3.5.8 | Oyunlarınla başlayan ve biten programlar | ✅ |
 | 3.5.9 | Atölye modlarını izle ve sakla | ✅ |
 | 3.6.0 | Her dil ayrı bir dosya | ✅ |
+| 3.6.1 | Dilediğin yazı tipi: 60'ı hazır, 1.800'den fazlası tek tıkla | ✅ |
 
 ## Topluluk
 

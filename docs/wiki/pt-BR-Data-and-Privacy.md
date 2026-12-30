@@ -108,6 +108,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Avisos no Discord, Telegram, Home Assistant ou em um endereço seu (2.6.0, só se você configurar): a mensagem sai direto do seu PC. O Discord e o Telegram podem lê-la e veem seu endereço IP. Os nomes dos jogos podem ser omitidos.
 - Jogos grátis na Epic, GOG e Prime Gaming (2.6.4, pode ser desligado): o app lê páginas públicas da Epic, da GOG e da Amazon, sem login e sem cookies. As lojas veem seu endereço IP; a Epic e a GOG também recebem as duas letras do seu país.
 - Steam Replay (2.6.8, pode ser desligado): ao abrir a retrospectiva do ano, o app pede o seu Replay à Steam, com o seu login na Steam ou a sua chave Web API. O pedido vai só para a Steam, e nada da resposta é salvo.
+- Carregar uma fonte (3.6.1): só quando você clica em “Carregar” o programa busca o arquivo no Google (fonts.gstatic.com, e fonts.google.com se ele mudou de lugar). O Google vê então o seu endereço IP e qual é a fonte. Sem esse clique ninguém é consultado.
 
 ## Segredos
 

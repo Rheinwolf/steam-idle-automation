@@ -4,6 +4,17 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.1] – 2026-12-30
+
+### Nouveau – La police de ton choix : 60 incluses, plus de 1 800 autres à la demande
+- **À chaque partie sa police :** sous « Apparence » → « Polices », tu choisis avec quoi s'écrivent le texte, les titres, les listes et le code. La fenêtre change aussitôt, et un clic ramène la police habituelle.
+- **Une liste qui supporte des milliers de polices :** chaque nom est écrit dans sa propre police, même avant de la charger. Cherche, filtre par type, origine et écriture, et essaie ta propre phrase dans la taille de ton choix.
+- **Ne charge que ce qui te plaît :** 60 familles sont incluses. Plus de 1 800 polices libres de Google Fonts se chargent une par une avec « Charger », toujours vérifiées et avec leur licence.
+- **Ta propre collection :** avec « Mes dossiers », tu montres tes dossiers de polices au programme. Ils sont seulement lus, rien n'y est modifié ni copié.
+- **Pas de cases vides :** ce qu'une police ne sait pas écrire, comme l'arabe, le hindi ou le japonais, est écrit par une autre qui convient. Pour 19 écritures, de petites polices Noto sont incluses au cas où ton système n'en aurait pas.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

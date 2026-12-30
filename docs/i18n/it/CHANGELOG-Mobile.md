@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.1] – 2026-12-30
+
+### Novità – Scegliere dal telefono il carattere della finestra del PC
+- **Dal divano:** nelle impostazioni del PC, in “Aspetto”, scegli uno dei 60 caratteri inclusi per testo, titoli, elenchi e codice. La finestra sul PC cambia subito. Le app mantengono il carattere del telefono.
+
 ## [3.5.9] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -52,6 +52,7 @@ ICON_ICNS = ROOT / "assets" / "icon.icns"
 WIKI = ROOT / "docs" / "wiki"
 GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
 PLAYTIME_NET = ROOT / "src" / "steam_idle" / "playtime_net.json"
+FONTS = ROOT / "fonts"
 RELAY_WORKER = ROOT / "src" / "steam_idle" / "relay_worker.js"
 QR_LICENSE = ROOT / "third_party" / "qrcodegen" / "LICENSE.md"
 ISS = ROOT / "packaging" / "installer.iss"
@@ -165,6 +166,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True, all_languages: b
     cmd += ["--add-data", f"{PLAYTIME_NET}{os.pathsep}steam_idle"]
     # The mailbox of the phone remote for the user's Cloudflare account (read by steam_idle.relay_setup)
     cmd += ["--add-data", f"{RELAY_WORKER}{os.pathsep}steam_idle"]
+    # The fonts to choose from, with their licences (read by steam_idle.font_store, made by packaging/gen_fonts.py)
+    cmd += ["--add-data", f"{FONTS}{os.pathsep}fonts"]
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
@@ -347,7 +350,16 @@ def build_onedir(version: str, *, windowed: bool = True) -> Path:
         languages.put_into(DIST / "SteamIdleAutomation" / "languages", set(languages.codes()))
     if sys.platform == "win32":
         (DIST / "SteamIdleAutomation" / "steam-idle.cmd").write_bytes(STEAM_IDLE_CMD.encode("ascii"))
+    fonts_beside(DIST / "SteamIdleAutomation")
     return DIST / "SteamIdleAutomation"
+
+
+def fonts_beside(program: Path) -> None:
+    """v3.6.1: the folder "fonts" lies in plain sight next to the program, not in ``_internal``."""
+    inside, beside = program / "_internal" / "fonts", program / "fonts"
+    if inside.is_dir():
+        shutil.rmtree(beside, ignore_errors=True)
+        inside.replace(beside)
 
 
 def build_installer(version: str, require_iscc: bool = True) -> Path | None:

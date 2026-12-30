@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.1] – 2026-12-30
+
+### Nieuw – Kies je lettertype: 60 inbegrepen, ruim 1.800 andere met één klik
+- **Elk deel zijn eigen lettertype:** onder “Uiterlijk” → “Lettertypen” kies je waarmee tekst, koppen, lijsten en code geschreven worden. Het venster verandert meteen, en één klik haalt het gewone lettertype terug.
+- **Een lijst die duizenden aankan:** elke naam staat in zijn eigen lettertype, ook al vóór het laden. Zoek, filter op soort, herkomst en schrift, en probeer je eigen zin in elke grootte.
+- **Laad alleen wat je mooi vindt:** 60 families zitten erbij. Ruim 1.800 vrije van Google Fonts haal je één voor één op met “Laden”, altijd gecontroleerd en met hun licentie.
+- **Je eigen verzameling:** met “Eigen mappen” wijs je het programma je lettertypemappen. Ze worden alleen gelezen, er wordt niets in gewijzigd of gekopieerd.
+- **Geen lege vakjes:** wat een lettertype niet kan schrijven, zoals Arabisch, Hindi of Japans, schrijft een ander dat het wel kan. Voor 19 schriften zitten er kleine Noto-lettertypen bij, voor als je systeem er geen heeft.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

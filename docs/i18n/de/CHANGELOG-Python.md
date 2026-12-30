@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.1] – 2026-12-30
+
+### Neu – Schrift nach Wahl: 60 dabei, über 1.800 weitere auf Klick
+- **Jedem Teil seine Schrift:** Unter „Aussehen“ → „Schriften“ suchst du aus, womit Text, Überschriften, Listen und Code geschrieben werden. Das Fenster wechselt sofort, und ein Klick holt die übliche Schrift zurück.
+- **Eine Liste, die Tausende verträgt:** Jeder Name steht in seiner eigenen Schrift da, schon vor dem Laden. Du kannst suchen, nach Art, Herkunft und Schreibweise filtern und einen eigenen Satz in jeder Größe ausprobieren.
+- **Nur laden, was gefällt:** 60 Familien sind dabei. Über 1.800 freie von Google Fonts lassen sich mit „Laden“ einzeln holen, immer geprüft und mit ihrer Lizenz.
+- **Deine eigene Sammlung:** Mit „Eigene Ordner“ zeigst du dem Programm deine Schriftordner. Sie werden nur gelesen, darin wird nichts geändert oder kopiert.
+- **Keine leeren Kästchen:** Was eine Schrift nicht schreiben kann, etwa Arabisch, Hindi oder Japanisch, übernimmt eine passende andere. Für 19 Schreibweisen sind kleine Noto-Schriften dabei, falls dein System keine hat.
+
+- **Tests:** +27 (`tests/test_fonts.py`, `tests/test_qt_fonts.py`)
+
 ## [3.6.0] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
