@@ -208,7 +208,8 @@ def ask_home(home: Home, method: str, path: str, body: Any = None, timeout: floa
     context.load_verify_locations(cafile=str(home.cert_file))    # … but it must be exactly this certificate
     line = http.client.HTTPSConnection("127.0.0.1", home.port, timeout=timeout, context=context)
     try:
-        data = json.dumps(body).encode("utf-8") if method == "POST" else None
+        # letters as they are: with escapes, six bytes for a Cyrillic letter and twelve for an emoji, a long note is too long for the server
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8", "replace") if method == "POST" else None
         who = home.who              # the server looks at the rights of that phone, the same as at home
         headers = {"Authorization": f"SIA-PHONE {who.id} {remote_tls.otp_code(who.secret)}" if who is not None
                    else "SIA-OTP " + remote_tls.otp_code(home.pair_secret), "X-SIA-Way": "cloudflare"}

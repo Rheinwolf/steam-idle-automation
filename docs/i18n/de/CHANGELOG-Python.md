@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.7] – 2026-12-30
+
+### Behoben – Notizen werden nie überschrieben, und kein Launcher verliert seine Spiele
+- **Niemand überschreibt deine Notiz:** Bevor „Merkzettel“ speichert, schaut er nach, was inzwischen in der Datei steht. Hat ein anderer PC oder dein Handy die Notiz geändert, sagt das Programm Bescheid und dein Text bleibt im Fenster stehen.
+- **Zu heißt gespeichert:** Das Fenster einer Notiz schließt sich erst, wenn sie wirklich gesichert ist. Eine kurz belegte Datei oder ein anderes Steam-Konto kostet dich den Text nicht mehr, und er landet nie beim falschen Konto.
+- **Erinnerungen zählen richtig:** Ruhezustand und verstellte Uhr verfälschen die Spielzeit nicht mehr, und eine umgeschriebene Notiz wird wieder gezeigt.
+- **Eine kaputte Datei hält niemanden auf:** Ist bei einem Launcher eine Datei nicht lesbar, zeigt „Spiele aus anderen Läden“ trotzdem alles aus den anderen und behält den Rest vom letzten Mal. Bisher konnten alle Spiele dieses Launchers fehlen.
+- **Nur Neues ist neu:** Ein zum ersten Mal gelesener Launcher, eine andere Art zu vergleichen oder ein zweiter PC mit demselben Ordner bringt keine Meldungen mehr über Spiele, die du seit Jahren hast.
+- **Ausgeblendet bleibt ausgeblendet:** Ein ausgeblendetes Spiel taucht in „Spiele aus anderen Läden“ nicht mehr auf, wenn es nur aus der Familienbibliothek kommt oder deine Bibliothek noch lädt. Stunden haben jetzt eine Nachkommastelle, eine halbe Stunde ist also nicht mehr „0 h“.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

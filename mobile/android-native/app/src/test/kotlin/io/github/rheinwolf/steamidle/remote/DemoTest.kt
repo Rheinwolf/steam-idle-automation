@@ -328,7 +328,7 @@ class DemoTest {
         assertEquals("dropped" to true, page(PileAsk("dropped")).items.single().let { it.state to it.hand }); assertEquals(p.games - 1, page().games)
         own.answer("POST", "action", body = mark(first.appid, "")); assertEquals(p.items, page().items)
         for (bad in listOf(mark(5, "done"), mark(first.appid, "going"), mark(first.appid, 3))) assertTrue(runCatching { own.answer("POST", "action", body = bad) }.isFailure)
-        assertEquals(listOf("Goat Accountant"), page(PileAsk(PileAsk.ALL, "GOAT")).items.map { it.name })
+        assertEquals(listOf("Goat Accountant" to PileAsk.DONE), page(PileAsk(PileAsk.ALL, "GOAT")).items.map { it.name to it.state }) // its note says that it is finished
         assertFalse(page().busy); own.answer("POST", "action", body = JSONObject("""{"action":"pile_look"}""")); assertTrue(page().busy)
     }
 

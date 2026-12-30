@@ -429,7 +429,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     private val pileOwn = rows.mapIndexed { i, r -> (r.hours * 60).toInt().let { if (i % 3 == 0) it else it * (45 - i % 10 * 3) / 100 } }
     private fun pile(ask: Map<String, String>): JSONObject {
         class Waits(val row: Row, val i: Int) {
-            val own = pileOwn[i]; val need = listOf(14, 22, 6, 30, 12, 0, 25, 9, 8, 5, 40, 18)[i % 12] * 60; val hand = pileMarks[row.appid]
+            val own = pileOwn[i]; val need = listOf(14, 22, 1, 30, 12, 0, 25, 9, 8, 5, 40, 18)[i % 12] * 60; val hand = pileMarks[row.appid]
             val last = if (own < 15) 0L else if (i % 2 == 0) began - 86_400L * (1 + i) else began - 86_400L * (90 + 31 * i)
             val state = hand ?: if (own < 15) "new" else if (need in 1..own) PileAsk.DONE else if (i % 2 == 0) "going" else PileAsk.STALLED
             val left = if (state !in PileAsk.OPEN) 0 else if (need == 0) -1 else maxOf(0, need - own)

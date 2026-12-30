@@ -36,8 +36,8 @@ class JotterDesk:
         self._read = -READ_SECONDS
         self._next = self._last = 0.0
         self._open: Optional[dict[int, float]] = None       # what runs now -> since when; None = nobody has looked yet
-        self._told: dict[int, float] = {}           # game -> when its note was shown last
-        self._seen: dict[str, Any] = {}
+        self._told: dict[int, tuple[float, int]] = {}       # game -> when its note was shown last, and of when that note was
+        self._seen = self.options
         self.view: Mapping[int, jt.Note] = {}
 
     @property
@@ -48,6 +48,15 @@ class JotterDesk:
     def loaded(self) -> bool:
         """The file has been read."""
         return self._doc is not None
+
+    @property
+    def account(self) -> str:
+        """Whose notes these are. Any thread."""
+        return play_history.account_of(self.engine.settings) or self._account
+
+    def _whose(self, account: Optional[str]) -> bool:
+        """A page that was opened for ``account`` may still be saved. The SteamID may have become known since."""
+        return account in (None, play_history.UNKNOWN, self.account)
 
     @property
     def _waits(self) -> bool:
@@ -65,23 +74,26 @@ class JotterDesk:
         self._next = now + play_detect.CHECK_SECONDS
         if self._dirty:
             self._save()                            # the disk was full or locked the last time
+        if self._doc is None:
+            self._mine()                            # the settings say how many notes there are
         o, wall = self.options, self._clock()
         if o["jot_tell"] == jt.NONE or not can_watch():
             self._open = None
             return
-        before, slept = self._open, not 0 <= wall - self._last <= ASLEEP_SECONDS
+        before, gap = self._open, wall - self._last
         self._last = wall
-        playing = set(self._playing()) - set(o["jot_never"])
-        if before is None or slept:
-            self._open = dict.fromkeys(playing, wall)       # it ran before anybody looked: no news
+        playing, never = set(self._playing()), set(o["jot_never"])
+        if before is None or not 0 <= gap <= ASLEEP_SECONDS:
+            # what began or ended meanwhile is no news, and the time asleep was not played
+            self._open = {a: before[a] + gap if before and a in before else wall for a in playing}
             return
         self._open = {a: before.get(a, wall) for a in playing}
         self._mine()
         if o["jot_tell"] in (jt.START, jt.BOTH):
-            for appid in sorted(playing - set(before)):
+            for appid in sorted(playing - set(before) - never):
                 self._remind(appid, o, wall)
         if o["jot_tell"] in (jt.STOP, jt.BOTH):
-            for appid in sorted(set(before) - playing):
+            for appid in sorted(set(before) - playing - never):
                 self._ask(appid, wall - before[appid], o)
 
     def options_changed(self) -> None:
@@ -89,15 +101,15 @@ class JotterDesk:
         if self._account != play_history.UNKNOWN and (play_history.account_of(self.engine.settings) or self._account) != self._account:
             self.other_account()
         if o != self._seen:
-            if self._seen:
-                self._next = 0.0
-                self.changed()                      # another order or another scale
-            self._seen = o
+            self._seen, self._next = o, 0.0
+            self.changed()                          # another order or another scale
 
     def other_account(self) -> None:
         """Another person is signed in to Steam now, with notes of their own."""
         self.close()
-        self._doc, self._account, self._dirty, self._open, self._told, self._read, self._next = None, play_history.UNKNOWN, False, None, {}, -READ_SECONDS, 0.0
+        if not self._dirty:                         # what could not be written yet is kept: the notes of all accounts are in there
+            self._doc = None
+        self._account, self._open, self._told, self._read, self._next = play_history.UNKNOWN, None, {}, -READ_SECONDS, 0.0
         self._show({})
 
     def close(self) -> None:
@@ -147,19 +159,51 @@ class JotterDesk:
             return
         self._mine()
         if not 0 <= now - self._read < READ_SECONDS:
-            self._read = now
-            self._doc = jt.adopt(jt.combine(jt.load(self._path()), self._doc), self._account)
-            self._publish()
+            self._look()
             self.engine.pile.wake()                 # it says which games are finished
 
-    def write(self, appid: int, fields: Mapping[str, Any]) -> None:
-        """What the person says about a game; fields that are missing stay as they are."""
+    def _look(self) -> None:
+        """Reads the file again, whatever is newer counts."""
+        self._mine()
+        if self._waits:
+            return
+        self._read = self._clock()
+        self._doc = jt.adopt(jt.combine(jt.load(self._path()), self._doc), self._account)
+        self._publish()
+
+    def write(self, appid: int, fields: Mapping[str, Any], *, seen: Optional[int] = None, account: Optional[str] = None, name: str = "") -> bool:
+        """What the person says about a game; fields that are missing stay as they are. ``seen``: the time of the note that was changed.
+
+        False = nothing was written: somebody else has changed the note since, or another person is signed in now."""
+        if not self._whose(account):
+            return False
+        self._look()                                # another PC may have written into the same folder since
+        if seen is not None and self.view.get(appid, jt.Note()).at != seen:
+            return False
+        if self._put(appid, fields, name):
+            self._keep()
+        return True
+
+    def clear(self, notes: Mapping[int, int], *, account: Optional[str] = None) -> bool:
+        """Takes notes away, ``notes``: game -> the time of the note that was seen. False = not all of them, see :meth:`write`."""
+        if not self._whose(account):
+            return False
+        self._look()
+        same = [a for a, at in notes.items() if self.view.get(a, jt.Note()).at == at]
+        if any([self._put(a, {"text": "", "rating": 0, "pin": False}) for a in same]):
+            self._keep()
+        return len(same) == len(notes)
+
+    def _put(self, appid: int, fields: Mapping[str, Any], name: str = "") -> bool:
         mine, old = self._mine(), self.view.get(appid, jt.Note())
-        name = self._names().get(appid) or old.name
+        name = self._names().get(appid) or old.name or name[:jt.NAME_MAX]
         new = dataclasses.replace(old, name=name, **{k: jt.tidy(v) if k == "text" else v for k, v in fields.items() if k in FIELDS})
         if new == dataclasses.replace(old, name=name) or new.empty and old.empty:
-            return
+            return False
         mine[str(appid)] = jt._raw(dataclasses.replace(new, at=max(int(self._clock()), old.at + 1)))      # also when the clock was put back
+        return True
+
+    def _keep(self) -> None:
         self._dirty = True
         if not self._waits:
             self._save()
@@ -181,9 +225,10 @@ class JotterDesk:
         note = self.view.get(appid)
         if note is None or not note.text or o["jot_pinned"] and not note.pin:
             return
-        if appid in self._told and 0 <= wall - self._told[appid] < o["jot_again"] * 60:
-            return
-        self._told[appid] = wall
+        told, of = self._told.get(appid, (0.0, 0))
+        if of == note.at and 0 <= wall - told < o["jot_again"] * 60:
+            return                                  # the same words, not long ago
+        self._told[appid] = wall, note.at
         t, name = self.engine.t, self._names().get(appid) or note.name or f"App {appid}"
         self._tell(appid, o, f"{name}: {jt.shorten(note.text, o['jot_show'])}", t("jot_say_start", name=name))
 
@@ -218,6 +263,13 @@ class JotterDesk:
     def row(self, appid: int, place: str) -> Optional[jt.Row]:
         return next((r for r in self.rows(place) if r.appid == appid), None)
 
+    def page(self, appid: int, name: str = "") -> jt.Row:
+        """One game for its own page, also a hidden one and one that is not in the library (yet). Any thread."""
+        note, pile = self.view.get(appid, jt.Note()), self.engine.pile
+        game = next((g for g in self.engine.games or () if g.appid == appid), None)
+        state = next(((r.state, r.by_hand) for r in pile.rows(hidden_games.TOOLS) if r.appid == appid), ("", False)) if pile.view.loaded else ("", False)
+        return jt.Row(appid, game.name if game else note.name or name or f"App {appid}", note, game.playtime_minutes if game else 0, game is not None, *state)
+
     def action(self, action: str, body: Mapping[str, Any]) -> dict[str, Any]:
         """What a phone may ask for: ``jot_set`` for one game that it can see. ``seen``: the time of the note it has changed."""
         if action != "jot_set":
@@ -225,7 +277,7 @@ class JotterDesk:
         appid, state, fields = body.get("appid"), body.get("state"), {k: body[k] for k in FIELDS if k in body}
         if not isinstance(appid, int) or isinstance(appid, bool):
             return {"ok": False, "error": "unknown game"}
-        self._mine()
+        self._look()
         row = self.row(appid, hidden_games.PHONE)
         if row is None:
             return {"ok": False, "error": "unknown game"}

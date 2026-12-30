@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.5.7] – 2026-12-30
+
+### Behoben – Lange Notizen kommen am Handy an
+- **Notizen in jeder Schrift:** Viele lange Notizen auf Kyrillisch, Japanisch oder mit vielen Emojis waren für den Weg über Cloudflare zu groß, und die Seite blieb leer. Die Desktop-App schickt sie jetzt in kleineren Stücken. In der Demo passt der Stand eines durchgespielten Spiels jetzt zu seiner Notiz (Android und iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -145,6 +145,39 @@ class QtJotterTest(unittest.TestCase):
         d.save()
         self.assertEqual((self.said, self.desk.view[20].text, d.closed), ([self.win.t("jot_changed")], "from the phone", False))
 
+    def test_the_other_pc_was_faster(self):
+        """v3.5.7: nobody has read the file since; the words stay on the page."""
+        d = self.page(20)
+        d.text.setPlainText("mine")
+        notes = jt.load(cfg.DATA_DIR / jt.FILE_NAME)
+        notes["accounts"][SID]["20"] |= {"text": "other pc", "at": NOW + 9}
+        jt.save(cfg.DATA_DIR / jt.FILE_NAME, notes, SID)
+        d.save()
+        self.assertEqual((self.said, d.closed, d.text.toPlainText(), d.save_btn.isEnabled()), ([self.win.t("jot_changed")], False, "mine", True))
+        self.assertEqual(self.desk.view[20].text, "other pc")
+
+    def test_another_account_in_between(self):
+        d, new, li = self.page(20), self.page(30), self.dialog()        # game 30 has no note yet: nothing tells the two people apart
+        d.text.setPlainText("mine"), new.text.setPlainText("mine")
+        menu = li.menu(li.table.model.rows())
+        self.win.settings.steam_id = str(STEAMID64_BASE + 8)
+        self.desk.other_account()
+        d.save(), new.save()
+        d.clear()
+        menu.actions()[-1].trigger()
+        self.assertEqual((d.closed, new.closed, self.desk.view, self.marks), (False, False, {}, []))
+        self.assertEqual(len(jt.load(cfg.DATA_DIR / jt.FILE_NAME)["accounts"][SID]), 2)
+
+    def test_a_note_for_any_game(self):
+        self.win.settings.hidden_games = [30]
+        self.assertEqual(self.page(30).game.name, "Gamma & Co")
+        self.dialogs.clear()
+        self.jd.open_note(self.win, 77, "Not in the list")
+        d = self.keep(self.dialogs[0])
+        d.text.setPlainText("x")
+        d.save()
+        self.assertEqual(self.desk.view[77].name, "Not in the list")
+
     def test_closing_asks_first(self):
         d = self.page(20)
         d.text.setPlainText("mine")

@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.5.7] – 2026-12-30
+
+### Naprawiono – Długie notatki docierają na telefon
+- **Notatki w każdym piśmie:** wiele długich notatek cyrylicą, po japońsku albo z mnóstwem emoji było za dużych na drogę przez Cloudflare i strona zostawała pusta. Aplikacja na komputer wysyła je teraz w mniejszych kawałkach. W wersji demo stan ukończonej gry zgadza się teraz z jej notatką (Android i iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

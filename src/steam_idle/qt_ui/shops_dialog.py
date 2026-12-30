@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import hidden_games, inventory as inv, other_shops as osh
 from ..shops_desk import match_text, shop_text, status_text, sum_text
-from ..trophies_desk import count
+from ..diary_desk import hours
 from .common import in_background, mnemonic_safe, plain, show_path, tell
 from .part_base import Part
 from .tables import Column, ListTable
@@ -49,7 +49,7 @@ class ShopsDialog(ToolDialog):
             Column(t("shops_col_shops"), lambda r: shop_text(r.shops), 200),
             Column("Steam", lambda r: match_text(t, r), 230),
             Column(t("shops_col_here"), lambda r: "✓" if r.here else "", 110),
-            Column(t("room_col_hours"), lambda r: count(t, r.minutes // 60) + " h" if r.minutes else "", 145, key=lambda r: r.minutes, right=True)),
+            Column(t("room_col_hours"), lambda r: hours(t, r.minutes) + " h" if r.minutes else "", 145, key=lambda r: r.minutes, right=True)),
             lambda r: r.key, t, self, search=False, multi=True)
         self.table.apply_look(self.s)
         self.table.show_pictures(win.pictures, 0, lambda r: r.appid or r.wish)

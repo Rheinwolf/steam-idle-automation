@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.5.4 | De Steam Cloud wordt echt gekopieerd, en spelersaantallen weten wat normaal is | ✅ |
 | 3.5.5 | Je eigen notities, cijfers en status voor elke game | ✅ |
 | 3.5.6 | Je games uit andere winkels, vergeleken met Steam | ✅ |
+| 3.5.7 | Notities worden nooit overschreven, en geen launcher raakt zijn games kwijt | ✅ |
 
 ## Community
 

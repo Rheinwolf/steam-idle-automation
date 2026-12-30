@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.5.7] – 2026-12-30
+
+### Corretto – Le note lunghe arrivano sul telefono
+- **Note in ogni scrittura:** molte note lunghe in cirillico, in giapponese o piene di emoji erano troppo grandi per il percorso via Cloudflare, e la pagina restava vuota. L'app desktop ora le manda in pezzi più piccoli. Nella demo lo stato di un gioco finito corrisponde ora alla sua nota (Android e iPhone).
+
 ## [3.5.6] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

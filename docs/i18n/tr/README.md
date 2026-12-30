@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.5.4 | Steam Cloud gerçekten kopyalanıyor, oyuncu sayıları da neyin olağan olduğunu biliyor | ✅ |
 | 3.5.5 | Her oyun için kendi notların, puanların ve durumun | ✅ |
 | 3.5.6 | Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış | ✅ |
+| 3.5.7 | Notların üzerine asla yazılmaz ve hiçbir başlatıcı oyunlarını kaybetmez | ✅ |
 
 ## Topluluk
 

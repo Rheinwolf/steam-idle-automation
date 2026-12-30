@@ -604,7 +604,7 @@ class FakeBridge:
         games = [Game(a, n, playtime_minutes=0 if i % 4 == 0 else 200 * i, recent_minutes=300 if i in (1, 2) else 0) for i, (a, n) in enumerate(GAMES)]
         engine = SimpleNamespace(settings=Settings(language="en", steam_id=sid), t=Translator("en"), log=self.feed.append, catalog=None, games=games, diary=self.diary)
         desk = pile_desk.PileDesk(engine, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
-        times = {a: beat_times.BeatTime(main=8.0 + 7 * i, reports=9) for i, (a, _n) in enumerate(GAMES) if i % 5 != 4}
+        times = {a: beat_times.BeatTime(main=12.0 if i == 5 else 8.0 + 7 * i, reports=9) for i, (a, _n) in enumerate(GAMES) if i % 5 != 4}
         desk._path = lambda: there / shame_pile.FILE_NAME       # type: ignore[method-assign]
         desk._work = lambda _o, _s, _a, games, seen: {"facts": shame_pile.facts(games, {}, seen, play_history.History({"idle": {}, "ach": {}}), now),   # type: ignore[method-assign]
                                                       "times": times, "own": {}, "beat_error": "", "loaded": True, "failed": False}

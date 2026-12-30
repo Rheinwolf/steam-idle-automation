@@ -97,7 +97,11 @@ class Found:
 
 
 class Unreadable(Exception):
-    """The launcher is there, but its file cannot be read just now. The text never holds a path."""
+    """The launcher is there, but its file cannot be read just now. The text never holds a path. ``found``: what could be read all the same."""
+
+    def __init__(self, text: str, found: Iterable[Found] = ()) -> None:
+        super().__init__(text)
+        self.found = list(found)
 
 
 @dataclass(frozen=True)
@@ -145,8 +149,8 @@ def _json(raw: bytes) -> Any:
 def _there(path: Path) -> bool:
     try:
         return path.exists()
-    except OSError:                 # a folder that nobody may look into
-        return False
+    except OSError as exc:          # a folder that nobody may look into: not gone, so what is known of it stays
+        raise Unreadable(exc.__class__.__name__) from None
 
 
 def _name(value: Any) -> str:
@@ -188,16 +192,13 @@ def read_epic(folder: Path) -> Optional[list[Found]]:
                 or isinstance(kinds, list) and kinds and "games" not in kinds:
             continue                    # an add-on, or a tool such as the Unreal Engine
         out[app] = Found(EPIC, name, item.get("bIsIncompleteInstall") is not True, via="epic")
-    if broken and not out:
-        raise Unreadable("manifests")
     try:
         raw = _bytes(folder / "Catalog/catcache.bin")
-    except FileNotFoundError:
-        return list(out.values())       # never signed in, or an old launcher
-    try:
         rows = _json(base64.b64decode(raw, validate=False))
-    except (binascii.Error, ValueError):
-        raise Unreadable("catalogue") from None
+    except FileNotFoundError:
+        rows = None                     # never signed in, or an old launcher
+    except (binascii.Error, ValueError, Unreadable):
+        raise Unreadable("catalogue", out.values()) from None       # the installed games are known all the same
     for row in _maps(rows):
         paths = {p for c in _maps(row.get("categories")) if isinstance(p := c.get("path"), str)}
         name, apps = _name(row.get("title")), [a for r in _maps(row.get("releaseInfo")) if isinstance(a := r.get("appId"), str)]
@@ -205,6 +206,8 @@ def read_epic(folder: Path) -> Optional[list[Found]]:
             continue
         if not any(a in out for a in apps):
             out[apps[0] if apps else "=" + name] = Found(EPIC, name, via="epic")
+    if broken and rows is None:         # the catalogue would have named that game as well
+        raise Unreadable("manifests", out.values())
     return list(out.values())
 
 
@@ -289,7 +292,7 @@ def read_heroic(folder: Path) -> Optional[list[Found]]:
     if not _there(folder):
         return None
     out: list[Found] = []
-    broken = False
+    broken = lost = False
 
     def load(name: str) -> Any:
         nonlocal broken
@@ -305,7 +308,9 @@ def read_heroic(folder: Path) -> Optional[list[Found]]:
     marks = load("gog_store/installed.json")
     here = {str(x.get("appName")) for x in _maps(marks.get("installed"))} if isinstance(marks, Mapping) else set()
     for shop, files in HEROIC:
-        doc = next((d for d in map(load, files) if isinstance(d, Mapping)), {})
+        broken = False              # without the two files above only the hours are missing, or what is installed
+        doc = next((d for d in map(load, files) if isinstance(d, Mapping)), None)
+        lost, doc = lost or broken and doc is None, doc or {}
         rows = _maps(doc.get("library")) or _maps(doc.get("games"))
         for row in rows:
             app, name, install = str(row.get("app_name") or ""), _name(row.get("title")), row.get("install")
@@ -314,8 +319,8 @@ def read_heroic(folder: Path) -> Optional[list[Found]]:
             time = times.get(app) if isinstance(times, Mapping) else None
             out.append(Found(shop, name, row.get("is_installed") is True or shop == GOG and app in here,
                              _whole(time.get("totalPlayed")) if isinstance(time, Mapping) else 0, "heroic"))
-    if broken and not out:
-        raise Unreadable("library")
+    if lost:
+        raise Unreadable("library", out)
     return out
 
 
@@ -342,8 +347,8 @@ def read_amazon(folder: Path) -> Optional[list[Found]]:
                 out[norm_title(g.name)] = replace(g, here=g.here or old is not None and old.here)
         except Unreadable:
             broken = True
-    if broken and not out:
-        raise Unreadable("database")
+    if broken:
+        raise Unreadable("database", out.values())
     return list(out.values()) if seen else None
 
 
@@ -362,8 +367,9 @@ def look(o: Mapping[str, Any], where: Places, stopped: Callable[[], bool] = lamb
                 return None
             try:
                 found = read(path)
-            except Unreadable:
+            except Unreadable as exc:
                 state = BROKEN
+                games += exc.found
                 continue
             if found is not None:
                 state = OK if state == MISSING else state
@@ -373,6 +379,14 @@ def look(o: Mapping[str, Any], where: Places, stopped: Callable[[], bool] = lamb
 
 
 # -- what is remembered --------------------------------------------------------------------------------
+def _joined(new: Iterable[Found], old: Iterable[Found]) -> list[Found]:
+    """What could be read now, and behind it what was known and could not be read again."""
+    out = {(g.shop, norm_title(g.name)): g for g in new}
+    for g in old:
+        out.setdefault((g.shop, norm_title(g.name)), g)
+    return list(out.values())
+
+
 @dataclass
 class Book:
     """What the launchers of this computer said last, whoever is signed in to Steam, and what each Steam account was told."""
@@ -381,15 +395,20 @@ class Book:
     games: dict[str, list[Found]] = field(default_factory=dict)     # launcher -> its games
     told: dict[str, set[str]] = field(default_factory=dict)         # account -> what is no news any more
 
-    def learn(self, found: Mapping[str, tuple[str, list[Found]]], now: float) -> None:
-        """A launcher that cannot be read just now keeps its games, one that is gone does not."""
-        self.games = {k: self.games.get(k, []) if state == BROKEN else games for k, (state, games) in found.items()}
+    def learn(self, found: Mapping[str, tuple[str, list[Found]]], now: float) -> set[str]:
+        """A launcher that cannot be read just now keeps its games, one that is gone does not. Returns the names (``Row.key``) that only
+        came with a launcher that was not read before: its whole library is no news."""
+        before, old = self.games, self.states
+        self.games = {k: _joined(games, before.get(k, ())) if state == BROKEN else games for k, (state, games) in found.items()}
         self.states = {k: state for k, (state, _games) in found.items()}
         self.at = now
+        fresh = {k for k in self.games if old.get(k) != OK and not before.get(k)}
+        known = {norm_title(g.name) for k, games in self.games.items() if k not in fresh for g in games}
+        return {norm_title(g.name) for k in fresh for g in self.games[k]} - known
 
-    def news(self, account: str, rows: Iterable[Row], tell: str, known: Collection[str] = (DOUBLE, WISH)) -> list[Row]:
+    def news(self, account: str, rows: Iterable[Row], tell: str, known: Collection[str] = (DOUBLE, WISH), quiet: Collection[str] = ()) -> list[Row]:
         """Rows with a match nobody has been told about. ``known``: what could be compared at all; the first time only takes notes.
-        A row counts as told whatever ``tell`` is, so switching the messages on does not bring up everything that is old."""
+        A row counts as told whatever ``tell`` is, so switching the messages on does not bring up everything that is old. ``quiet``: keys only to be noted."""
         told = self.told.setdefault(account, set())
         first = {kind for kind in known if kind not in told}
         told.update(known)
@@ -401,7 +420,7 @@ class Book:
                     if len(told) >= TOLD_MAX:
                         return out              # better silent than the same message for ever
                     told.add(key)
-                    if kind not in first and tell in (kind, BOTH):
+                    if kind not in first and tell in (kind, BOTH) and r.key not in quiet:
                         out.append(r)
         return out
 

@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.7] – 2026-12-30
+
+### Opgelost – Notities worden nooit overschreven, en geen launcher raakt zijn games kwijt
+- **Niemand overschrijft je notitie:** voordat “Gamenotities” opslaat, kijkt het wat er inmiddels in het bestand staat. Heeft een andere pc of je telefoon de notitie intussen gewijzigd, dan zegt het programma dat en blijft je tekst in het venster staan.
+- **Dicht is opgeslagen:** het venster van een notitie sluit pas als die echt bewaard is. Een bestand dat even bezet is of een ander Steam-account kost je de tekst niet meer, en die komt nooit bij het verkeerde account terecht.
+- **Herinneringen tellen goed:** slaapstand en een verzette klok vervalsen de speeltijd niet meer, en een herschreven notitie wordt opnieuw getoond.
+- **Eén kapot bestand houdt niemand tegen:** is een bestand van een launcher onleesbaar, dan toont “Games uit andere winkels” toch alles uit de andere en houdt de rest van de vorige keer. Tot nu toe konden alle games van die launcher ontbreken.
+- **Alleen nieuws is nieuws:** een launcher die voor het eerst gelezen wordt, een andere manier van vergelijken of een tweede pc met dezelfde map geeft geen meldingen meer over games die je al jaren hebt.
+- **Verborgen blijft verborgen:** een verborgen game duikt niet meer op in “Games uit andere winkels” als hij alleen uit de gezinsbibliotheek komt of je bibliotheek nog laadt. Uren hebben nu een decimaal, dus een halfuur is niet langer “0 h”.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

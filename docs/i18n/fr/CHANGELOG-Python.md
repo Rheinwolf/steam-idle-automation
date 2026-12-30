@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.5.7] – 2026-12-30
+
+### Corrigé – Les notes ne sont jamais écrasées, et aucun lanceur ne perd ses jeux
+- **Personne n'écrase ta note :** avant d'enregistrer, « Notes de jeu » regarde ce que contient le fichier entre-temps. Si un autre PC ou ton téléphone a modifié la note, le programme te le dit et ton texte reste dans la fenêtre.
+- **Fermé veut dire enregistré :** la fenêtre d'une note ne se ferme que lorsque la note est vraiment enregistrée. Un fichier occupé un instant ou un autre compte Steam ne te coûte plus le texte, et il n'arrive jamais sur le mauvais compte.
+- **Les rappels comptent juste :** la mise en veille et une horloge modifiée ne faussent plus le temps de jeu, et une note réécrite est de nouveau affichée.
+- **Un fichier abîmé n'arrête personne :** si un fichier d'un lanceur est illisible, « Jeux d'autres boutiques » montre quand même tout ce qu'il y a dans les autres et garde le reste de la dernière fois. Jusqu'ici, tous les jeux de ce lanceur pouvaient manquer.
+- **Seul le nouveau est nouveau :** un lanceur lu pour la première fois, une autre façon de comparer ou un deuxième PC avec le même dossier n'envoient plus de messages sur des jeux que tu as depuis des années.
+- **Masqué reste masqué :** un jeu masqué n'apparaît plus dans « Jeux d'autres boutiques » quand il vient seulement de la bibliothèque familiale ou que ta bibliothèque se charge encore. Les heures ont une décimale : une demi-heure n'est plus « 0 h ».
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -809,7 +809,7 @@ final class Demo: @unchecked Sendable {
     }
 
     private func pile(_ q: (String) -> String) -> JSON {
-        let needs = [14, 22, 6, 30, 12, 0, 25, 9, 8, 5, 40, 18]
+        let needs = [14, 22, 1, 30, 12, 0, 25, 9, 8, 5, 40, 18]
         var all: [Waits] = []
         for (i, r) in rows.enumerated() where !r.hidden {
             let own: Int = pileOwn[i], need: Int = needs[i % 12] * 60, hand = pileMarks[r.appid]

@@ -10,7 +10,7 @@ import io
 import time
 import webbrowser
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 from PySide6.QtWidgets import QFileDialog
 
@@ -38,7 +38,7 @@ class NoteDialog(ToolDialog):
     def __init__(self, win, row: jt.Row) -> None:
         super().__init__(win, "jot_title", "", 680, 560)
         t, self.desk, self.game = self.t, win.live.engine.jotter, row
-        self.scale, self.saved = self.desk.options["jot_scale"], False
+        self.scale, self.saved, self.account = self.desk.options["jot_scale"], False, self.desk.account
         name = StrongBodyLabel(plain(row.name), self)
         name.setWordWrap(True)
         self.viewLayout.addWidget(name)
@@ -114,24 +114,30 @@ class NoteDialog(ToolDialog):
         return state if self.state.isEnabled() and state != (self.game.state if self.game.by_hand else sp.AUTO) else None
 
     def save(self) -> None:
-        fields, state, appid = self.fields(), self.new_state(), self.game.appid
-        if fields and self.desk.view.get(appid, jt.Note()).at != self.game.note.at:
-            tell(self.win, self.t("jot_changed"), error=True)
-            return
+        fields, state, game, account = self.fields(), self.new_state(), self.game, self.account
 
-        def work() -> None:
-            if fields:
-                self.desk.write(appid, fields)
+        def work() -> bool:
+            if not self.desk.write(game.appid, fields, seen=game.note.at if fields else None, account=account, name=game.name):
+                return False
             if state is not None:
-                self.desk.mark(appid, state)
-        self.win.live.post(work)
-        self.saved = True
-        self.done(1)
+                self.desk.mark(game.appid, state)
+            return True
+        self.save_btn.setEnabled(False)
+        self.win.live.call(work, self.win, self.answered)
 
-    def clear(self) -> None:
-        if clear(self.win, [self.game]):
+    def answered(self, got: Any) -> None:
+        """The page only closes once its words are really taken."""
+        if self.closed:
+            return
+        self.counted()
+        if got is True:
             self.saved = True
             self.done(1)
+        else:
+            refused(self.win, got)
+
+    def clear(self) -> None:
+        clear(self.win, [self.game], self.account, self.answered)
 
     def reject(self) -> None:
         if not self.saved and (self.fields() or self.new_state() is not None) and not ask(self.win, self.t("jot_lose"), self.t("jot_title")):
@@ -139,13 +145,15 @@ class NoteDialog(ToolDialog):
         super().reject()
 
 
-def clear(win, rows: list[jt.Row]) -> bool:
-    rows = [r for r in rows if not r.note.empty]
-    if not rows or not ask(win, win.t("jot_clear_ask", n=len(rows)), win.t("jot_title")):
-        return False
-    desk, ids = win.live.engine.jotter, [r.appid for r in rows]
-    win.live.post(lambda: [desk.write(a, {"text": "", "rating": 0, "pin": False}) for a in ids])
-    return True
+def refused(win, got: Any) -> None:
+    tell(win, f"{got.__class__.__name__}: {got}" if isinstance(got, Exception) else win.t("jot_changed"), error=True)
+
+
+def clear(win, rows: list[jt.Row], account: str, done: Optional[Callable[[Any], None]] = None) -> None:
+    """``account``: whose notes the person was looking at. ``done`` gets True once they are gone."""
+    desk, notes = win.live.engine.jotter, {r.appid: r.note.at for r in rows if not r.note.empty}
+    if notes and ask(win, win.t("jot_clear_ask", n=len(notes)), win.t("jot_title")):
+        win.live.call(lambda: desk.clear(notes, account=account), win, done or (lambda got: None if got is True else refused(win, got)))
 
 
 class JotterDialog(ToolDialog):
@@ -174,7 +182,7 @@ class JotterDialog(ToolDialog):
         self.table.apply_look(self.s)
         self.table.show_pictures(win.pictures, 0, lambda r: r.appid)
         self.table.menu.connect(lambda row, at: self.menu(self.marked(row)).exec(at))
-        self.table.activated.connect(lambda row: open_note(self.win, row.appid))
+        self.table.activated.connect(lambda row: open_note(self.win, row.appid, row.name))
         self.viewLayout.addWidget(self.table, 1)
         self.viewLayout.addWidget(self.status)
         self.button("jot_open", self.open_one, primary=True)
@@ -216,23 +224,23 @@ class JotterDialog(ToolDialog):
         return chosen if any(r.appid == row.appid for r in chosen) else [row]
 
     def menu(self, rows: list[jt.Row]) -> RoundMenu:
-        t, menu = self.t, RoundMenu(parent=self)
+        t, menu, account = self.t, RoundMenu(parent=self), self.desk.account
 
         def item(icon: Any, key: str, fn: Any) -> None:
             action = Action(icon, mnemonic_safe(plain(t(key))), menu)
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
         if len(rows) == 1:
-            item(FIF.EDIT, "jot_open", lambda: open_note(self.win, rows[0].appid))
+            item(FIF.EDIT, "jot_open", lambda: open_note(self.win, rows[0].appid, rows[0].name))
             item(FIF.GLOBE, "free_ctx_open_steam", lambda: webbrowser.open(f"https://store.steampowered.com/app/{rows[0].appid}/"))
         if any(not r.note.empty for r in rows):
-            item(FIF.DELETE, "jot_clear", lambda: clear(self.win, rows))
+            item(FIF.DELETE, "jot_clear", lambda: clear(self.win, rows, account))
         return menu
 
     def open_one(self) -> None:
         rows = self.table.selected()
         if rows:
-            open_note(self.win, rows[0].appid)
+            open_note(self.win, rows[0].appid, rows[0].name)
         else:
             tell(self.win, self.t("pile_first"), error=True)
 
@@ -257,14 +265,12 @@ def open_jotter(win) -> JotterDialog:
     return dialog
 
 
-def open_note(win, appid: int) -> None:
+def open_note(win, appid: int, name: str = "") -> None:
     """The page of one game, from any list of the program."""
     desk = win.live.engine.jotter
 
     def there(_got: Any) -> None:
-        row = next((r for r in desk.rows(hidden_games.TOOLS) if r.appid == appid), None)
-        if row is not None:
-            show(NoteDialog(win, row))
+        show(NoteDialog(win, desk.page(appid, name)))
     win.live.call(desk.wake, win, there)            # the notes may not have been read yet
 
 

@@ -247,6 +247,134 @@ class Desk(unittest.TestCase):
         self.assertFalse(do(appid=10, text="c", seen=NOW + 1)["ok"])
         self.assertEqual(self.desk.view[10].text, "a")
 
+    # -- v3.5.7 ----------------------------------------------------------------------------------
+    def test_the_other_pc_is_not_overwritten_unseen(self):
+        """Only the rating is changed here, but the text is newer on the disk."""
+        two = self.make()
+        self.desk.write(10, {"text": "old"})
+        two.wake()
+        self.now += 1
+        self.desk.write(10, {"text": "new"})
+        self.now += 1
+        self.assertFalse(two.write(10, {"text": "mine"}, seen=NOW))
+        self.assertTrue(two.write(10, {"rating": 80}))
+        self.assertEqual((two.view[10].text, two.view[10].rating), ("new", 80))
+        self.now += 1
+        self.assertFalse(self.desk.action("jot_set", {"appid": 10, "text": "phone", "seen": NOW + 1})["ok"])
+        self.assertEqual(jt.load(self.path)["accounts"][SID]["10"]["text"], "new")
+
+    def test_clearing_spares_what_is_new(self):
+        self.desk.write(10, {"text": "a"})
+        self.desk.write(20, {"text": "b"})
+        seen = {a: n.at for a, n in self.desk.view.items()}
+        self.make().write(20, {"text": "b2"})
+        with mock.patch.object(jt, "save", side_effect=jt.save) as save:
+            self.assertFalse(self.desk.clear(seen))
+        self.assertEqual(({a: n.text for a, n in self.desk.view.items()}, save.call_count), ({10: "", 20: "b2"}, 1))
+        self.assertFalse(self.desk.clear({20: self.desk.view[20].at}, account=OTHER))
+        self.assertTrue(self.desk.clear({20: self.desk.view[20].at}, account=SID))
+
+    def test_a_page_of_another_account(self):
+        self.s.steam_id = OTHER
+        self.assertFalse(self.desk.write(10, {"text": "a"}, account=SID))
+        self.assertEqual(self.desk.view, {})
+        self.assertTrue(self.desk.write(10, {"text": "a"}, account=jd.play_history.UNKNOWN))
+
+    def test_a_switch_loses_nothing_unsaved(self):
+        self.desk.wake()
+        with mock.patch.object(jt.safe_store, "atomic_write_json", side_effect=OSError):
+            self.desk.write(10, {"text": "a"})
+            self.s.steam_id = OTHER
+            self.desk.other_account()
+        self.assertEqual(self.desk.view, {})
+        self.desk.wake()
+        self.assertEqual(self.desk.view, {})                    # not shown to the other person
+        self.play()
+        self.assertEqual({k: v for k, v in jt.load(self.path)["accounts"].items() if v}, {SID: {"10": mock.ANY}})
+
+    def test_a_locked_file_is_left_alone(self):
+        """Another program holds the file: what can be read is the old backup, and that must not replace it."""
+        self.desk.write(10, {"text": "a"})
+        def locked(path, **_k):
+            jt.safe_store._last_status[jt.safe_store._key(path)] = jt.safe_store.STATUS_LOCKED
+            return {}
+        before = self.path.read_text()
+        with mock.patch.object(jt.safe_store, "read_json", locked):
+            self.desk.write(20, {"text": "b"})
+        self.assertEqual((self.path.read_text(), self.desk.view[20].text), (before, "b"))
+        self.play()
+        self.assertEqual(set(jt.load(self.path)["accounts"][SID]), {"10", "20"})
+
+    def test_the_file_is_read_without_a_window(self):
+        self.desk.write(10, {"text": "a"})
+        again = self.make()
+        again.tick(1.0)
+        self.assertEqual((again.loaded, len(again.view)), (True, 1))
+        self.changed.assert_called_once()
+
+    def test_a_sleep_is_not_played(self):
+        self.s.jot_tell = "stop"
+        self.play()
+        self.play(10, seconds=3600)
+        self.now += 9 * 3600
+        self.play(10, seconds=300)
+        self.play()
+        self.assertEqual(len(self.seen), 1)
+        self.assertIn(jd.format_eta_duration(self.engine.t, 3600 + 270), self.seen[0][1])
+        self.play(10, seconds=1200)
+        self.now -= 7200                                        # the clock is put back
+        self.play(10, seconds=300)
+        self.play()
+        self.assertIn(jd.format_eta_duration(self.engine.t, 1470), self.seen[1][1])
+
+    def test_a_game_is_left_out_while_it_runs(self):
+        self.s.jot_tell = "both"
+        self.desk.write(10, {"text": "a"})
+        self.play()
+        self.play(10, seconds=1200)
+        self.seen.clear()
+        self.s.jot_never = [10]
+        self.play(10)
+        self.assertEqual(self.seen, [])                         # it did not end
+        self.s.jot_never = []
+        self.play(10)
+        self.assertEqual(self.seen, [])                         # and does not start
+
+    def test_new_words_are_shown_at_once(self):
+        self.s.jot_tell = "start"
+        self.desk.write(10, {"text": "a"})
+        self.play()
+        self.play(10)
+        self.play()
+        self.desk.write(10, {"text": "b"})
+        self.play(10)
+        self.assertEqual([x[1] for x in self.seen], ["Alpha: a", "Alpha: b"])
+
+    def test_the_first_change_of_the_scale_is_told(self):
+        self.s.jot_scale = "ten"
+        self.desk.options_changed()
+        self.changed.assert_called_once()
+        self.desk.options_changed()
+        self.changed.assert_called_once()
+
+    def test_the_page_of_any_game(self):
+        self.s.hidden_games = [10]
+        self.assertEqual((self.desk.page(10).name, self.desk.page(10).here), ("Alpha", True))
+        self.engine.games = None
+        self.assertEqual((self.desk.page(77, "Other").name, self.desk.page(78).name), ("Other", "App 78"))
+        self.desk.write(77, {"text": "x"}, name="Other")
+        self.assertEqual(self.desk.view[77].name, "Other")
+
+    def test_long_notes_fit_through_the_relay(self):
+        from steam_idle.remote_relay import MAX_ANSWER
+        for letter in ("Ж", "🎮"):
+            for i in range(200):
+                self.desk._mine()[str(1000 + i)] = jt._raw(jt.Note(NOW, "Ж" * 200, letter * 2000, 50))
+            self.desk._publish()
+            page = remote_jotter.answer(self.desk, {"show": "noted", "limit": "500"})
+            self.assertLess(len(json.dumps(page)), MAX_ANSWER // 2)
+            self.assertTrue(page["items"])
+
     def test_the_page_of_the_phone(self):
         self.engine.games = [Game(i, f"G{i}") for i in range(1000, 1200)]
         for i in range(1000, 1200):

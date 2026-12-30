@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.7] – 2026-12-30
+
+### Düzeltildi – Notların üzerine asla yazılmaz ve hiçbir başlatıcı oyunlarını kaybetmez
+- **Notunun üzerine kimse yazmaz:** “Oyun notları” kaydetmeden önce dosyada şu an ne olduğuna bakar. Bu arada başka bir bilgisayar ya da telefonun notu değiştirdiyse program bunu söyler ve metnin pencerede kalır.
+- **Kapandıysa kaydedilmiştir:** bir notun penceresi ancak not gerçekten kaydedilince kapanır. Kısa süre meşgul olan bir dosya ya da başka bir Steam hesabı artık metnine mal olmaz ve metin asla yanlış hesaba gitmez.
+- **Hatırlatmalar doğru sayar:** uyku modu ve değiştirilen saat artık oyun süresini bozmaz, yeniden yazılan bir not da tekrar gösterilir.
+- **Tek bir bozuk dosya kimseyi durdurmaz:** bir başlatıcının bir dosyası okunamıyorsa “Diğer mağazalardaki oyunlar” yine de diğerlerindeki her şeyi gösterir ve geri kalanını geçen seferden korur. Şimdiye kadar o başlatıcının tüm oyunları eksik kalabiliyordu.
+- **Yalnızca yeni olan yenidir:** ilk kez okunan bir başlatıcı, başka bir karşılaştırma şekli ya da aynı klasörü kullanan ikinci bir bilgisayar artık yıllardır sahip olduğun oyunlar için mesaj getirmez.
+- **Gizli olan gizli kalır:** gizli bir oyun yalnızca aile kütüphanesinden geliyorsa ya da kütüphanen hâlâ yükleniyorsa artık “Diğer mağazalardaki oyunlar” içinde görünmez. Saatlerin artık bir ondalık basamağı var; yarım saat artık “0 sa” değil.
+
+- **Tests:** +24 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`, `tests/test_remote_relay.py`, `tests/test_other_shops.py`)
+
 ## [3.5.6] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

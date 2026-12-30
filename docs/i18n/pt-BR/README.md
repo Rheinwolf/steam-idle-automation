@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.5.4 | A Nuvem Steam é copiada de verdade, e o número de jogadores sabe o que é comum | ✅ |
 | 3.5.5 | Suas próprias notas, avaliações e estados para cada jogo | ✅ |
 | 3.5.6 | Seus jogos de outras lojas, comparados com a Steam | ✅ |
+| 3.5.7 | As notas nunca são sobrescritas, e nenhum launcher perde seus jogos | ✅ |
 
 ## Comunidade
 

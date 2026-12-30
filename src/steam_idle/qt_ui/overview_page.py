@@ -927,7 +927,7 @@ class OverviewPage(QWidget):
             if row.appid < FIRST_DEMO_APPID:
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
-                add(FIF.EDIT, "jot_open", lambda: jotter_dialog.open_note(self.win, row.appid))
+                add(FIF.EDIT, "jot_open", lambda: jotter_dialog.open_note(self.win, row.appid, row.name))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
                 add(FIF.SPEED_HIGH, "chase_open", lambda: chase_dialog.open_chase(self.win, row.appid))
                 menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
