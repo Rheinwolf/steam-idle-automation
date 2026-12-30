@@ -38,6 +38,7 @@ class Engine(headless.Engine):
         self.launch = mock.Mock()
         self.players = mock.Mock()
         self.cloud = mock.Mock()
+        self.mods = mock.Mock()
         self.jotter = mock.Mock()
         self.shops = mock.Mock()
         self.companions = mock.Mock()

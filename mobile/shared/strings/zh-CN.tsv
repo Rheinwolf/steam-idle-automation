@@ -1780,6 +1780,33 @@ cp_state_waiting	等待中
 cp_state_failed	未能启动
 cp_empty	还没有程序。请在电脑的“随游戏启动的程序”中添加。
 cp_phone	文件和文件夹都留在电脑上。这部手机可以开启或关闭某个程序的自动启动，但不能启动它。
+mo_title	创意工坊模组
+mo_hint	哪些模组有更新，哪些已从创意工坊消失。模组在那里消失后，Steam 迟早也会把它从这台电脑上删除。程序可以事先把副本放进一个文件夹。它只复制 Steam 已经下载的内容，不会更改 Steam 文件夹中的任何东西。
+mo_sum	这台电脑上：%2$s 个游戏的 %1$s 个模组，%3$s。已从创意工坊消失：%4$s。有最新副本：%5$s。
+mo_progress	正在复制：%1$s / %2$s 个模组。%3$s
+mo_now	立即复制新模组
+mo_this	复制此模组
+mo_web	创意工坊页面
+mo_none	这台电脑上没有创意工坊模组。一些较老的游戏把模组放在自己的文件夹里，程序看不到。
+mo_show_all	所有模组
+mo_show_gone	已消失
+mo_show_waits	更新尚未下载
+mo_show_fresh	最近更新
+mo_show_since	上次游玩后有变化
+mo_show_left	仅在我的副本中
+mo_state_gone	已消失
+mo_state_unsure	暂时找不到
+mo_state_lost	已消失，这台电脑上也没有了
+mo_state_waits	有更新，尚未下载
+mo_state_fresh	最近更新
+mo_state_unknown	尚未查询
+mo_state_ok	最新
+mo_state_left	已取消订阅
+mo_err_page	Steam 的回答与预期不同。未作任何更改。
+mo_err_doubt	Steam 声称你的所有模组一下子都消失了。这很可能只是暂时故障，所以列表保持不变。
+mo_err_nosteam	找不到 Steam 文件夹。
+mo_err_failed	复制模组时出了问题。详情见电脑上的日志。
+mo_phone	手机能看到模组的状态和大小，绝不会看到这台电脑的文件夹。副本始终保存在电脑上。已隐藏的游戏保持隐藏。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

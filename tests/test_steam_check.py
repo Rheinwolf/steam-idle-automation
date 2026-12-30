@@ -46,6 +46,7 @@ GOOD = {
     "GetGlobalAchievementPercentagesForApp": {"achievementpercentages": {"achievements": [{"name": "A", "percent": "73.9"}]}},
     "GetGameAchievements": {"response": {"achievements": [{"internal_name": "A", "groupid": 1}, {"internal_name": "B"}]}},
     "GetNumberOfCurrentPlayers": {"response": {"player_count": 2199, "result": 1}},
+    "GetPublishedFileDetails": {"response": {"result": 1, "publishedfiledetails": [{"publishedfileid": "160250458", "result": 1, "title": "Wire", "time_updated": 1_799_000_000, "subscriptions": 9}, {"publishedfileid": "104691717", "result": 9}]}},
     "GetNewsForApp": {"appnews": {"appid": 440, "newsitems": [{"gid": "1", "title": "Update", "url": "https://x", "contents": "text", "date": 1_799_000_000, "feedname": "steam_community_announcements", "feed_type": 1}]}},
     "GetDLCForAppsSolr": {"response": {"dlc_lists": [{"parent_appid": 8930, "dlc_appids": [99610, 99611]}]}},
     "GetCMListForConnect": {"response": {"serverlist": [{"endpoint": "cmp1-fra1.steamserver.net:443", "type": "websockets", "wtd_load": 1}]}},
@@ -136,8 +137,8 @@ class ProbeTest(unittest.TestCase):
     def test_a_healthy_steam(self):
         steam = Steam()
         self.assertEqual(states(steam), dict.fromkeys(sc.IDS, sc.OK))
-        # Only reading: nothing is posted, and nothing that could change something is asked for
-        self.assertEqual([u for u, data in steam.asked if data], [])
+        # Only reading: nothing is posted but the numbers of the mods, whose question Steam takes in no other way, and nothing that could change something is asked for
+        self.assertEqual([u.split("/")[-3] for u, data in steam.asked if data], ["GetPublishedFileDetails"])
         self.assertFalse([u for u, _d in steam.asked if re.search(r"sell|buy|create|cancel|remove|add|vote|redeem|claim", u.split("?")[0].replace("boostercreator", ""), re.I)])
 
     def test_an_account_with_nothing_in_it(self):
@@ -182,7 +183,7 @@ class ProbeTest(unittest.TestCase):
         steam = Steam()
         got = states(steam, key="", login="")
         self.assertEqual({p.group: {got[q.id] for q in sc.PROBES if q.group == p.group} for p in sc.PROBES}, {"public": {sc.OK}, "key": {sc.NO_KEY}, "login": {sc.NO_LOGIN}})
-        self.assertEqual(len(steam.asked), 12)
+        self.assertEqual(len(steam.asked), 13)
 
     def test_one_game_taken_off_sale_is_no_alarm(self):
         gone = {"620": {"success": False}, "400": {"success": True, "data": {"type": "game", "name": "Portal", "steam_appid": 400, "is_free": False}}}
@@ -257,7 +258,7 @@ class ProbeTest(unittest.TestCase):
         text = sc.report(Translator("en"), rows, "3.3.7", NOW)
         for secret in (KEY, ME, "sid", token(), "a.", "Portal", "http"):
             self.assertNotIn(secret, text.replace("HTTP", ""))
-        self.assertEqual(text.count("✓"), 30)
+        self.assertEqual(text.count("✓"), 31)
 
 
 class BookTest(unittest.TestCase):
@@ -528,7 +529,7 @@ class DeskTest(unittest.TestCase):
         self.gate.set()
         self.work()
         got = ask()
-        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 27, False, ""))
+        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 28, False, ""))
         self.assertEqual({i["id"] for i in got["items"]}, set(sc.IDS))
         self.assertEqual([i["id"] for i in got["items"] if i["group"] == "public"], [p.id for p in sc.PROBES if p.group == "public"])
         self.assertEqual(next(i["id"] for i in got["items"] if i["group"] == "key"), "library", "what needs a look comes first")

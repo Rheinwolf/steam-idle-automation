@@ -629,7 +629,7 @@
 | `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `players` = 有多少人在玩某款遊戲 (3.5.2) / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `cloud` = Steam 雲端中的檔案 (3.5.3) / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `players` = 有多少人在玩某款遊戲 (3.5.2) / `mods` = 工作坊模組的版本 (3.5.9) / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `cloud` = Steam 雲端中的檔案 (3.5.3) / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |
@@ -831,6 +831,24 @@
 | `comp_never` | `[]` | 隨遊戲啟動的程式 – 從不啟動程式的遊戲（AppID，以逗號分隔） (3.5.8) |
 | `comp_desktop` | 開 | 隨遊戲啟動的程式 – 在這台電腦上顯示訊息 (3.5.8) |
 | `comp_phone` | 關 | 隨遊戲啟動的程式 – 在手機上顯示訊息 (3.5.8) |
+| `mods_on` | 開 | 工作坊模組 – 關注我的模組. 每 100 個模組向 Steam 查詢一次，不需要金鑰也不需要登入。 (3.5.9) |
+| `mods_hours` | 12 | 工作坊模組 – 每 … 小時查看一次 [1–336] (3.5.9) |
+| `mods_fresh` | 14 | 工作坊模組 – 更新後 … 天內算作最近更新 [1–365] (3.5.9) |
+| `mods_sure` | 6 | 工作坊模組 – 模組消失 … 小時後才通知 [0–72]. 屆時第二次查看必須得出同樣的結果。有些作者只是在修改時暫時隱藏模組。 (3.5.9) |
+| `mods_skip` | `[]` | 工作坊模組 – 忽略這些遊戲的模組. 以逗號分隔的數字，例如 620, 440。AppID 在商店頁面的網址中。 (3.5.9) |
+| `mods_copy` | 關 | 工作坊模組 – 自動複製新的和有變化的模組. 需要再占用與模組本身一樣多的空間。具體多少見清單。 (3.5.9) |
+| `mods_dir` | `` | 工作坊模組 – 副本資料夾. 留空 = 文件中的「Steam-Workshop」。其中每個遊戲一個資料夾，裡面每個模組一個資料夾。 (3.5.9) |
+| `mods_scope` | `all` | 工作坊模組 – 複製哪些遊戲的模組: `all` = 所有有模組的遊戲 / `only` = 僅清單中的遊戲 / `except` = 除清單外的所有遊戲 (3.5.9) |
+| `mods_games` | `[]` | 工作坊模組 – 遊戲清單（AppID）. 以逗號分隔的數字，例如 620, 440。AppID 在商店頁面的網址中。 (3.5.9) |
+| `mods_gone_only` | 關 | 工作坊模組 – 只複製已消失的模組. 能省下很多空間，但 Steam 可能更快，在程式發現之前就把檔案刪掉。 (3.5.9) |
+| `mods_hidden` | 關 | 工作坊模組 – 也複製已隱藏遊戲的模組. 這樣它們的名稱會顯示在資料夾上，任何人都看得到。 (3.5.9) |
+| `mods_keep` | 1 | 工作坊模組 – 每個模組保留的舊版本數 [0–20]. 它們在該遊戲的「_old」資料夾裡：更新弄壞存檔時的退路。0 = 新版本取代舊版本。 (3.5.9) |
+| `mods_item_mb` | 5000 | 工作坊模組 – 忽略超過 … MB 的模組 [1–200000] (3.5.9) |
+| `mods_free_mb` | 5000 | 工作坊模組 – 磁碟機至少保留 … MB 可用空間（0 = 不檢查） [0–1000000] (3.5.9) |
+| `mods_order` | `state` | 工作坊模組 – 清單順序: `state` = 需要留意的在前 / `changed` = 最近變更的在前 / `name` = 依名稱 / `game` = 依遊戲 / `size` = 最大的在前 (3.5.9) |
+| `mods_tell` | `none` | 工作坊模組 – 關於模組的通知: `none` = 從不 / `gone` = 僅在有模組消失時 / `update` = 僅在有更新時 / `both` = 兩者都通知 (3.5.9) |
+| `mods_desktop` | 開 | 工作坊模組 – 在這台電腦上顯示訊息 (3.5.9) |
+| `mods_phone` | 開 | 工作坊模組 – 在手機上顯示訊息 (3.5.9) |
 | `dl_on` | 開 | Steam 下載 – 關注 Steam 的下載. 讀取 Steam 本來就寫在這台電腦上的內容，並保存一份已完成的清單。不會為此連線詢問 Steam。 (3.4.6) |
 | `dl_yield` | 關 | Steam 下載 – 掛機為下載讓路. 僅當 Steam 因掛機而擱置下載時。遊戲時數、成就和交換卡片會暫停，直到全部下載完，然後自動繼續。如果你在 Steam 中允許遊戲時下載，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下載 – 下載與電腦睡眠: `off` = 互不相關 / `wait` = 電腦保持喚醒，直到全部下載完（建議） / `alone` = ……僅有下載時，之後也可以關機. 結束後怎麼做由你在「電腦睡眠」中決定；那裡沒有選擇時，電腦只是保持喚醒。你暫停的或 Steam 計劃稍後進行的下載不算在內。 (3.4.6) |
@@ -1058,6 +1076,7 @@
 | `remote_jotter` (3.5.5) | `control` | 手機上的遊戲筆記: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你寫的全部內容、評分、狀態和時數，始終加密傳輸，且不會儲存。允許控制的手機也可以寫筆記。隱藏的遊戲不會傳送。 |
 | `remote_shops` (3.5.6) | `all` | 手機上的其他商店遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到名稱、商店、是否已安裝、你的時數以及與 Steam 的相符結果，絕不會收到資料夾。隱藏的遊戲不會傳送。 |
 | `remote_companions` (3.5.8) | `control` | 手機上的遊戲程式: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機能看到程式名稱、是否開啟以及最近發生的事，絕不會看到檔案或資料夾。可控制的手機能開啟或關閉某個程式的自動啟動，但不能加入或啟動程式。 |
+| `remote_mods` (3.5.9) | `all` | 手機上的工作坊模組: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機能看到模組的狀態和大小，絕不會看到這台電腦的資料夾。副本始終保存在電腦上。已隱藏的遊戲保持隱藏。 |
 | `remote_downloads` (3.4.6) | `all` | 誰可以查看 Steam 的下載: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到 Steam 正在下載和已下載內容的名稱與大小、速度，以及掛機是否在讓路。不含資料夾。有控制權限的手機可以讓掛機讓路或繼續。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
@@ -1102,7 +1121,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9), `players` = 玩家人數 (3.5.2), `cloud` = Steam 雲端中的存檔 (3.5.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud, mods, shops` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9), `players` = 玩家人數 (3.5.2), `cloud` = Steam 雲端中的存檔 (3.5.3), `mods` = 工作坊模組 (3.5.9), `shops` = 其他商店的遊戲 (3.5.6) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

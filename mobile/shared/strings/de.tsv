@@ -1780,6 +1780,33 @@ cp_state_waiting	wartet
 cp_state_failed	ging nicht auf
 cp_empty	Noch keine Programme. Hinzugefügt werden sie am PC unter „Programme zu deinen Spielen“.
 cp_phone	Dateien und Ordner bleiben auf deinem PC. Dieses Handy kann ein Programm an- und ausschalten, aber keins starten.
+mo_title	Workshop-Mods
+mo_hint	Welche deiner Mods ein Update haben und welche aus dem Workshop verschwunden sind. Verschwindet dort eine Mod, löscht Steam sie früher oder später auch von diesem PC. Das Programm kann vorher Kopien deiner Mods in einen Ordner legen. Es kopiert nur, was Steam schon heruntergeladen hat, und ändert nichts in Steams Ordnern.
+mo_sum	Auf diesem PC: %1$s Mods für %2$s Spiele, %3$s. Aus dem Workshop verschwunden: %4$s. Mit aktueller Kopie: %5$s.
+mo_progress	Wird kopiert: %1$s von %2$s Mods. %3$s
+mo_now	Neue Mods jetzt kopieren
+mo_this	Diese Mod kopieren
+mo_web	Workshop-Seite
+mo_none	Auf diesem PC liegen keine Mods aus dem Workshop. Manche älteren Spiele legen ihre in einen eigenen Ordner, die sieht das Programm nicht.
+mo_show_all	Alle Mods
+mo_show_gone	Verschwunden
+mo_show_waits	Update noch nicht hier
+mo_show_fresh	Frisch aktualisiert
+mo_show_since	Seit dem letzten Spielen geändert
+mo_show_left	Nur noch in meinen Kopien
+mo_state_gone	verschwunden
+mo_state_unsure	gerade nicht zu finden
+mo_state_lost	verschwunden, auch von diesem PC
+mo_state_waits	Update da, hier noch nicht
+mo_state_fresh	frisch aktualisiert
+mo_state_unknown	noch nicht gefragt
+mo_state_ok	aktuell
+mo_state_left	nicht mehr abonniert
+mo_err_page	Steams Antwort sieht anders aus als erwartet. Es wurde nichts verändert.
+mo_err_doubt	Steam behauptet, alle deine Mods seien auf einen Schlag verschwunden. Das ist sehr wahrscheinlich ein Aussetzer, deshalb bleibt die Liste, wie sie war.
+mo_err_nosteam	Steam-Ordner nicht gefunden.
+mo_err_failed	Beim Kopieren der Mods ging etwas schief. Einzelheiten stehen im Protokoll am PC.
+mo_phone	Handys sehen die Mods mit Stand und Größe, nie einen Ordner dieses PCs. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben ausgeblendet.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

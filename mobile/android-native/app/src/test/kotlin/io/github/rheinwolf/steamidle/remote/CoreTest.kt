@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.ModAsk
+import io.github.rheinwolf.steamidle.remote.core.ModPage
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.Companion
@@ -772,6 +774,19 @@ class CoreTest {
         assertEquals(Companion("b", "Y", true, "ready", "", "all", emptyList(), 0, false, 0, "close"), p.items[1]); assertEquals(2, p.items.size); assertEquals(listOf("started"), p.past.map { it.what })
         assertEquals(setOf("stays", "missing", "denied", "admin", "args", "broken"), Companion.BAD)
         val none = CompanionPage(JSONObject("{}")); assertTrue(!none.loaded && none.auto && none.watch && none.items.isEmpty() && none.past.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).companions)
+    }
+
+    /** v3.5.9: the mods from the Workshop. "Not to be found right now" is not "vanished", and what a newer PC adds does no harm. */
+    @Test fun theWorkshopMods() {
+        assertEquals(mapOf("show" to "waits", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), ModAsk(ModAsk.WAITS, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), ModAsk().query(0, 50).keys)
+        val p = ModPage(JSONObject("""{"at":5,"running":true,"copying":true,"done":3,"todo":9,"mod":"X","error":"doubt","mods":80,"games":4,"size":"1 GB","gone":2,"copied":70,"counts":{"all":82,"gone":2,"waits":3,"fresh":4,"since":5,"open":10,"left":1},"total":4,
+            "items":[{"item":"7","name":"X","game":"G","state":"gone","sure":true,"gone_at":90,"changed":10,"size":"5 MB","here":true,"copy":"good","copied":90},{"item":"8","state":"gone","copy":"odd"},{"item":"9","state":"gone","sure":true},{"item":"1x","state":"new one","since":true,"changed":11}]}"""))
+        assertTrue(p.running && p.copying); assertEquals(listOf(3, 9, 80, 4, 2, 70, 4), listOf(p.done, p.todo, p.mods, p.games, p.gone, p.copied, p.total)); assertEquals(listOf(82, 2, 3, 4, 5, 10, 1), ModAsk.SHOWS.map(p::count)); assertEquals("X" to "1 GB", p.mod to p.size)
+        assertEquals(listOf("mo_state_gone", "mo_state_unsure", "mo_state_lost", "mo_state_unknown"), p.items.map { it.stateKey }); assertEquals(listOf(90L, 0L, 0L, 11L), p.items.map { it.moved }); assertEquals(listOf("good", "none", "none", "none"), p.items.map { it.copy })
+        assertEquals(listOf("https://steamcommunity.com/sharedfiles/filedetails/?id=7", ""), listOf(p.items[0].url, p.items[3].url))
+        assertEquals(listOf("go_err_net", "go_err_limit", "mo_err_page", "mo_err_doubt", "mo_err_nosteam", "mo_err_failed", "mo_err_failed"), listOf("net", "limit", "page", "doubt", "nosteam", "inside", "full").map(ModPage::errorKey))
+        val none = ModPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("failed", ModPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).mods)
     }
 
     /** v3.5.6: games from other shops. A match without the edition stays a guess, and what a newer PC says does no harm. */

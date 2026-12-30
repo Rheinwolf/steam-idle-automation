@@ -15,6 +15,8 @@ import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
+import io.github.rheinwolf.steamidle.remote.core.ModAsk
+import io.github.rheinwolf.steamidle.remote.core.ModPage
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
@@ -156,6 +158,7 @@ class PcTest {
         refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
         refuses<Refused> { a.shops(OtherAsk()) }; refuses<Refused> { a.action("shops_look") }; assertFalse(a.status().me?.shops == true)
         refuses<Refused> { a.companions() }; refuses<Refused> { a.action("comp_set", mapOf("id" to "x", "on" to true)) }; assertFalse(a.status().me?.companions == true)
+        refuses<Refused> { a.mods(ModAsk()) }; refuses<Refused> { a.action("mods_save") }; assertFalse(a.status().me?.mods == true)
         refuses<Refused> { a.jotter(JotterAsk()) }; refuses<Refused> { a.action("jot_set", mapOf("appid" to 730, "text" to "x")) }; assertFalse(a.status().me?.jotter == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
@@ -214,7 +217,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_ADMIN").api
         assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
         a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
-        assertEquals(30, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertEquals(31, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
         assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
@@ -311,6 +314,19 @@ class PcTest {
         val obs = p.items[1]; assertEquals("running", obs.state); assertEquals("missing", p.items[0].trouble); assertTrue(p.items[2].after); assertEquals(listOf("started"), p.past.filter { it.name == "OBS" }.map { it.what })
         a.action("comp_set", mapOf("id" to obs.id, "on" to false)); assertFalse(a.companions().items[1].on); a.action("comp_set", mapOf("id" to obs.id, "on" to true)); assertTrue(a.companions().items[1].on)
         refuses<Refused> { a.action("comp_set", mapOf("id" to "nobody", "on" to true)) }; refuses<Refused> { a.action("comp_start", mapOf("id" to obs.id)) }
+        a.manage("leave")
+    }
+
+    /** v3.5.9: mods in a made-up Steam folder; the copies land on the PC, and no folder is named here. */
+    @Test fun theWorkshopMods() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("mods") && a.ping().can("mods_save") && a.status().me?.mods == true)
+        suspend fun rest(ask: ModAsk = ModAsk(), opened: Boolean = false): ModPage { var p = a.mods(ask, opened = opened); repeat(100) { if (p.running) { delay(100); p = a.mods(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.error.isEmpty() && all.mods > 3 && all.size.isNotEmpty()); assertEquals(1, all.gone); assertEquals(1, all.count(ModAsk.WAITS))
+        for (show in ModAsk.SHOWS) assertEquals(all.count(show), rest(ModAsk(show)).total)
+        val first = all.items.first(); assertEquals("gone", first.state); a.action("mods_save", mapOf("item" to first.item)); assertTrue(rest().items.first().copy == "good")
+        refuses<Refused> { a.action("mods_save", mapOf("item" to "../..")) }; refuses<Refused> { a.action("mods_delete") }
+        a.action("mods_save"); val done = rest(); assertEquals(done.mods, done.copied); assertEquals(0, done.count(ModAsk.OPEN)); assertTrue(done.items.all { it.copied > 0 })
         a.manage("leave")
     }
 

@@ -169,7 +169,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "downloads": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -313,6 +313,26 @@ While `on` is `true` and `loaded` is `false` without an `error`, ask again soon.
 `state` = `running`, `unpacking` (being installed), `held` (Steam waits because something is running), `waiting` or `paused` (by the person, in Steam); read an unknown one as `waiting`. `share` and
 `seconds` -1 = nobody knows yet. `planned`: Steam wants to load it then. `secs` and `speed` 0 = nobody watched it. While idling makes way, `playtime.paused` and `achievements.paused` in the status say
 `downloads`.
+
+### `GET /api/v1/mods` (3.5.9)
+
+Announced as `mods` in `capabilities`. Only over an encrypted line and only while `me.mods` in the status is `true` (`remote_mods` = `all`, `control`, `admin` or `off`), else `403`; the actions follow the same rule and
+need the role `control`. `show` = `all`, `gone` (vanished from the Workshop), `waits` (update not on the PC yet), `fresh` (recently updated), `since` (changed since the game was played last), `open` (without an up-to-date copy)
+or `left` (only in the copies). `q` searches the names of mods and games. `open=1`: the page has just been opened, the PC asks Steam if its list is old. Mods of hidden games are not in it, and folders are never named.
+
+```jsonc
+{"at": 1798700100, "now": 1798700160,                // when Steam was asked, 0 = never; the clock of the PC
+ "running": true, "copying": true, "done": 3, "todo": 9, "mod": "HD Loading Bar",      // copying = false: Steam is being asked
+ "error": "", "show": "all", "auto": false,          // error: net, limit, page, doubt (all mods gone at once, not believed), nosteam, inside, full or failed; auto: new ones are copied by themselves
+ "mods": 80, "games": 4, "size": "12.4 GB", "gone": 2, "copied": 70,                   // on this PC; vanished; with an up-to-date copy
+ "last": {"at": 1798690000, "mods": 5, "size": "300 MB", "problems": 0},               // the last copying
+ "counts": {"all": 82, "gone": 2, "waits": 3, "fresh": 4, "since": 5, "open": 10, "left": 1},
+ "total": 82, "offset": 0,
+ "items": [{"item": "123456789", "appid": 620, "name": "HD Loading Bar", "game": "Portal 2",
+            "state": "waits", "sure": true,          // gone, waits, fresh, ok, left or unknown; sure = false: only one look says so
+            "changed": 1798600000, "gone_at": 0, "size": "5 MB", "here": true,         // here = the files are on the PC
+            "copy": "old", "copied": 1798500000, "since": true}]}                      // copy: none, old or good
+```
 
 ### `GET /api/v1/companions` (3.5.8)
 
@@ -1482,7 +1502,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "downloads": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

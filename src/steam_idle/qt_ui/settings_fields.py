@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import addons, bundles, cloud_saves, companions, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -326,6 +326,14 @@ def _cloud_some(s: Settings) -> bool:
 
 def _cloud_tells(s: Settings) -> bool:
     return s.cl_on and s.cl_copy and s.cl_tell != cloud_saves.NONE
+
+
+def _mods_some(s: Settings) -> bool:
+    return s.mods_copy and s.mods_scope in (mod_watch.ONLY, mod_watch.EXCEPT)
+
+
+def _mods_tells(s: Settings) -> bool:
+    return s.mods_on and s.mods_tell != mod_watch.NONE
 
 
 def _addon_sales(s: Settings) -> bool:
@@ -1260,6 +1268,33 @@ GROUPS: tuple[Group, ...] = (
             switch("shops_phone", "ev_phone", needs=_shops_tells),
         ), advanced=True),
     )),
+    # v3.5.9
+    Group("mods", "mods_title", "LIBRARY", (
+        Section(items=(
+            Part("mods", ("gone_show", "trophy_look", "mods_now", "ssg_open", "ssg_pick")),
+            switch("mods_on", hint="mods_on_hint"),
+            choice("mods_tell", ((mod_watch.NONE, "trophy_tell_none"), *_pairs("mods_tell_", mod_watch.TELL[1:])), needs=on("mods_on")),
+            switch("mods_copy", hint="mods_copy_hint", needs=on("mods_on")),
+            Field("mods_dir", TEXT, "ssg_dir", "mods_dir_hint", clean=str.strip),
+            number("mods_keep", *mod_watch.LIMITS["mods_keep"][1:], hint="mods_keep_hint"),
+        ), hint="mods_hint"),
+        Section(items=(
+            choice("mods_order", ((mod_watch.BY_STATE, "mods_order_state"), (mod_watch.CHANGED, "mods_order_changed"), (mod_watch.NAME, "gone_order_name"), (mod_watch.GAME, "mods_order_game"),
+                                  (mod_watch.SIZE, "cl_order_size")), "gone_order"),
+            choice("mods_scope", ((mod_watch.ALL, "mods_scope_all"), *_pairs("asv_scope_", (mod_watch.ONLY, mod_watch.EXCEPT))), needs=on("mods_copy")),
+            Field("mods_games", IDS, "asv_games", "asv_games_hint", clean=play_detect.parse_ignore_list, needs=_mods_some),
+            switch("mods_gone_only", hint="mods_gone_only_hint", needs=on("mods_copy")),
+            switch("mods_hidden", hint="ssg_hidden_hint"),
+            number("mods_item_mb", *mod_watch.LIMITS["mods_item_mb"][1:], 500),
+            number("mods_free_mb", *mod_watch.LIMITS["mods_free_mb"][1:], 500, "ssg_free_mb"),
+            Field("mods_skip", IDS, "mods_skip", "asv_games_hint", clean=play_detect.parse_ignore_list),
+            number("mods_hours", *mod_watch.LIMITS["mods_hours"][1:], needs=on("mods_on")),
+            number("mods_fresh", *mod_watch.LIMITS["mods_fresh"][1:]),
+            number("mods_sure", *mod_watch.LIMITS["mods_sure"][1:], hint="mods_sure_hint"),
+            switch("mods_desktop", "ev_desktop", needs=_mods_tells),
+            switch("mods_phone", "ev_phone", needs=_mods_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1878,6 +1913,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_launch", _pairs("ph_friends_", phones.FRIENDS), "ph_launch", "ph_launch_hint"),
             choice("remote_players", _pairs("ph_friends_", phones.FRIENDS), "ph_players", "ph_players_hint"),
             choice("remote_cloud", _pairs("ph_friends_", phones.FRIENDS), "ph_cloud", "ph_cloud_hint"),
+            choice("remote_mods", _pairs("ph_friends_", phones.FRIENDS), "ph_mods", "ph_mods_hint"),
             choice("remote_jotter", _pairs("ph_friends_", phones.FRIENDS), "ph_jotter", "ph_jotter_hint"),
             choice("remote_shops", _pairs("ph_friends_", phones.FRIENDS), "ph_shops", "ph_shops_hint"),
             choice("remote_companions", _pairs("ph_friends_", phones.FRIENDS), "ph_companions", "ph_companions_hint"),
@@ -2369,7 +2405,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "jotter", "companions", "shops", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

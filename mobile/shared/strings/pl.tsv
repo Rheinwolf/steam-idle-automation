@@ -1780,6 +1780,33 @@ cp_state_waiting	czeka
 cp_state_failed	nie uruchomił się
 cp_empty	Brak programów. Dodaje się je na komputerze, w „Programy do twoich gier”.
 cp_phone	Pliki i foldery zostają na komputerze. Ten telefon może włączyć lub wyłączyć program, ale nie może go uruchomić.
+mo_title	Mody z Warsztatu
+mo_hint	Które z twoich modów mają aktualizację, a które zniknęły z Warsztatu. Gdy mod stamtąd znika, Steam prędzej czy później usuwa go też z tego komputera. Program może wcześniej umieścić kopie w folderze. Kopiuje tylko to, co Steam już pobrał, i niczego nie zmienia w folderach Steam.
+mo_sum	Na tym komputerze: mody: %1$s, gry: %2$s, %3$s. Zniknęły z Warsztatu: %4$s. Z aktualną kopią: %5$s.
+mo_progress	Kopiowanie: %1$s z %2$s modów. %3$s
+mo_now	Skopiuj nowe mody teraz
+mo_this	Skopiuj ten mod
+mo_web	Strona Warsztatu
+mo_none	Na tym komputerze nie ma modów z Warsztatu. Niektóre starsze gry trzymają je we własnym folderze, którego program nie widzi.
+mo_show_all	Wszystkie mody
+mo_show_gone	Zniknęły
+mo_show_waits	Aktualizacji jeszcze tu nie ma
+mo_show_fresh	Niedawno zaktualizowane
+mo_show_since	Zmienione od ostatniej gry
+mo_show_left	Tylko w moich kopiach
+mo_state_gone	zniknął
+mo_state_unsure	chwilowo nie do znalezienia
+mo_state_lost	zniknął, także z tego komputera
+mo_state_waits	aktualizacja jest, tu jeszcze nie
+mo_state_fresh	niedawno zaktualizowany
+mo_state_unknown	jeszcze nie sprawdzono
+mo_state_ok	aktualny
+mo_state_left	już nie subskrybowany
+mo_err_page	Odpowiedź Steam wygląda inaczej niż zwykle. Niczego nie zmieniono.
+mo_err_doubt	Steam twierdzi, że wszystkie twoje mody zniknęły naraz. To najpewniej czkawka, więc lista zostaje, jaka była.
+mo_err_nosteam	Nie znaleziono folderu Steam.
+mo_err_failed	Coś poszło nie tak przy kopiowaniu modów. Szczegóły są w dzienniku na komputerze.
+mo_phone	Telefony widzą mody ze stanem i rozmiarem, nigdy folderu tego komputera. Kopie zawsze trafiają na komputer. Ukryte gry pozostają ukryte.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

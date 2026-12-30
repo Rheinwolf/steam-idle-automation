@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | Seus jogos de outras lojas, comparados com a Steam | ✅ |
 | 3.5.7 | As notas nunca são sobrescritas, e nenhum launcher perde seus jogos | ✅ |
 | 3.5.8 | Programas que começam e terminam com seus jogos | ✅ |
+| 3.5.9 | Acompanhar e guardar seus mods da Oficina | ✅ |
 
 ## Comunidade
 

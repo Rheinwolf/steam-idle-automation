@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.9] – 2026-12-30
+
+### Added – Watch and save your Workshop mods
+- **See what your mods are up to:** “Workshop mods” lists every mod from the Steam Workshop on this PC: which one has an update, which one was changed since you last played, and which one has vanished from the Workshop. With search, filters, size and as a CSV table.
+- **Keep what would be lost:** when an author deletes a mod, Steam sooner or later removes it from your PC as well. On wish the program copies your mods into a folder of your choice first: all of them, only those of certain games, or only those that have just vanished.
+- **The way back after a bad update:** keep up to 20 older versions of every mod, for the day an update breaks your savegame.
+- **No false alarm:** a vanished mod is only reported after a second look, and if Steam claims that several mods, and with them all you have, vanished at once, the program does not believe it. Messages about vanished mods or updates are off unless you switch them on.
+- **On Android and iPhone:** the same list with search and filters, also in the demo. You can start a new look or a copy from there; the files always stay on the PC, and folders are never sent.
+- You open it with the button “Workshop mods” on the page “Statistics”. No key and no login are needed. The program only copies what Steam has already downloaded, and changes nothing in Steam's folders.
+
 ## [3.5.8] – 2026-12-30
 
 ### Added – Programs that start and end with your games

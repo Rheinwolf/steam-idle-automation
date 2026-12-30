@@ -496,6 +496,8 @@ enum Route: Hashable {
     case cloud
     /// The own notes about the games (v3.5.5).
     case jotter
+    /// The mods from the Steam Workshop (v3.5.9).
+    case mods
     /// The games from other shops (v3.5.6).
     case shops
     /// The programs that start with the games (v3.5.8).
@@ -550,6 +552,7 @@ enum Route: Hashable {
         case "jotter": self = .jotter
         case "shops": self = .shops
         case "companions": self = .companions
+        case "mods": self = .mods
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

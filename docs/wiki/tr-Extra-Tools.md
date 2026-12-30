@@ -333,6 +333,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da:** hangi programların açık olduğunu ve en son ne olduğunu görürsün, demoda da; her birini etkinleştirip devre dışı bırakabilirsin. Telefon program ekleyemez ya da başlatamaz, dosya ve klasörleri asla görmez.
 - "İstatistikler" sayfasındaki "Oyunların için programlar" düğmesiyle açılır; bir oyunun menüsündeki "Bu oyunla başlat" hızlıca program atar. Yönetici hakkı isteyen bir program başlatılmaz; geçmişte yazar.
 
+## 🧩 Atölye modlarını izle ve sakla (3.5.9)
+
+- **Modlarının ne yaptığını gör:** "Atölye modları" bu bilgisayardaki her Steam Atölyesi modunu listeler: hangisinin güncellemesi var, hangisi son oynadığından beri değişti ve hangisi Atölye'den kayboldu. Arama, filtreler, boyut ve CSV tablosu ile.
+- **Kaybolacak olanı sakla:** bir yapımcı modunu silerse Steam er ya da geç onu bilgisayarından da kaldırır. İstersen program modlarını önceden seçtiğin bir klasöre kopyalar: hepsini, yalnızca belirli oyunlarınkini ya da yalnızca yeni kaybolanları.
+- **Kötü bir güncellemeden geri dönüş:** bir güncellemenin kayıtlı oyununu bozduğu gün için her modun 20'ye kadar eski sürümünü sakla.
+- **Yanlış alarm yok:** kaybolan bir mod ancak ikinci bir kontrolden sonra bildirilir; Steam birkaç modun, yani sahip olduklarının tümünün bir anda kaybolduğunu söylerse program buna inanmaz. Kaybolan modlar ve güncellemeler hakkındaki bildirimler sen açana kadar kapalıdır.
+- **Android ve iPhone'da:** arama ve filtrelerle aynı liste, demoda da. Oradan yeni bir kontrol ya da kopyalama başlatabilirsin; dosyalar her zaman bilgisayarda kalır, klasörler asla gönderilmez.
+- "İstatistikler" sayfasındaki "Atölye modları" düğmesiyle açılır. Anahtar ya da oturum açma gerekmez. Program yalnızca Steam'in zaten indirdiğini kopyalar ve Steam klasörlerinde hiçbir şeyi değiştirmez.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

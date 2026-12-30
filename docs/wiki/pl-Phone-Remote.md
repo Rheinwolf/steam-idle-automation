@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Obserwuj i zabezpieczaj mody z Warsztatu (3.5.9)
+
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w wersji demo. Możesz stamtąd uruchomić nowe sprawdzenie albo kopiowanie; pliki zawsze zostają na komputerze, a foldery nigdy nie są wysyłane.
+- Telefony widzą mody ze stanem i rozmiarem, nigdy folderu tego komputera. Kopie zawsze trafiają na komputer. Ukryte gry pozostają ukryte.
+
 ## Programy, które startują i kończą się z grami (3.5.8)
 
 - **Na Androidzie i iPhonie:** widzisz, które programy są otwarte i co ostatnio się stało, także w wersji demo, i możesz każdy włączyć lub wyłączyć. Telefon nie może dodać ani uruchomić programu i nigdy nie widzi pliku ani folderu.

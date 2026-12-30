@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | Je games uit andere winkels, vergeleken met Steam | ✅ |
 | 3.5.7 | Notities worden nooit overschreven, en geen launcher raakt zijn games kwijt | ✅ |
 | 3.5.8 | Programma's die met je games starten en stoppen | ✅ |
+| 3.5.9 | Je Workshop-mods in de gaten houden en bewaren | ✅ |
 
 ## Community
 

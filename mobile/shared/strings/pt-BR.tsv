@@ -1780,6 +1780,33 @@ cp_state_waiting	aguardando
 cp_state_failed	não iniciou
 cp_empty	Ainda não há programas. Eles são adicionados no PC, em "Programas para seus jogos".
 cp_phone	Arquivos e pastas ficam no seu PC. Este celular pode ligar ou desligar um programa, mas não iniciar.
+mo_title	Mods da Oficina
+mo_hint	Quais dos seus mods têm atualização e quais sumiram da Oficina. Quando um mod some de lá, a Steam mais cedo ou mais tarde o apaga deste PC também. O programa pode antes pôr cópias em uma pasta. Ele só copia o que a Steam já baixou e não muda nada nas pastas da Steam.
+mo_sum	Neste PC: %1$s mods para %2$s jogos, %3$s. Sumidos da Oficina: %4$s. Com cópia em dia: %5$s.
+mo_progress	Copiando: %1$s de %2$s mods. %3$s
+mo_now	Copiar os mods novos agora
+mo_this	Copiar este mod
+mo_web	Página da Oficina
+mo_none	Nenhum mod da Oficina neste PC. Alguns jogos mais antigos guardam os seus em uma pasta própria, que o programa não vê.
+mo_show_all	Todos os mods
+mo_show_gone	Sumidos
+mo_show_waits	Atualização ainda não chegou
+mo_show_fresh	Atualizados há pouco
+mo_show_since	Alterados desde a última vez que você jogou
+mo_show_left	Só nas minhas cópias
+mo_state_gone	sumiu
+mo_state_unsure	não encontrado agora
+mo_state_lost	sumiu, deste PC também
+mo_state_waits	há atualização, aqui ainda não
+mo_state_fresh	atualizado há pouco
+mo_state_unknown	ainda não consultado
+mo_state_ok	em dia
+mo_state_left	não assinado mais
+mo_err_page	A resposta da Steam é diferente do esperado. Nada foi alterado.
+mo_err_doubt	A Steam diz que todos os seus mods sumiram de uma vez. É bem provável que seja um soluço, então a lista fica como estava.
+mo_err_nosteam	Pasta da Steam não encontrada.
+mo_err_failed	Algo deu errado ao copiar os mods. Os detalhes estão no registro do PC.
+mo_phone	Os celulares veem os mods com estado e tamanho, nunca uma pasta deste PC. As cópias ficam sempre no PC. Jogos ocultos continuam ocultos.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

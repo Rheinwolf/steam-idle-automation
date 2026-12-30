@@ -1780,6 +1780,33 @@ cp_state_waiting	待機中
 cp_state_failed	起動できませんでした
 cp_empty	まだプログラムがありません。PC の「ゲームと一緒に使うプログラム」で追加します。
 cp_phone	ファイルやフォルダーは PC に残ります。このスマホはオン・オフを切り替えられますが、起動はできません。
+mo_title	ワークショップの MOD
+mo_hint	どの MOD に更新があり、どれがワークショップから消えたかを表示します。MOD が消えると、Steam はいずれこの PC からも削除します。その前にコピーをフォルダーに保存できます。Steam がダウンロード済みのものだけをコピーし、Steam のフォルダーは何も変更しません。
+mo_sum	この PC: %2$s 本のゲームに MOD %1$s 個、%3$s。ワークショップから消えたもの: %4$s。最新のコピーあり: %5$s。
+mo_progress	コピー中: %2$s 個中 %1$s 個。%3$s
+mo_now	新しい MOD を今すぐコピー
+mo_this	この MOD をコピー
+mo_web	ワークショップのページ
+mo_none	この PC にワークショップの MOD はありません。古いゲームには専用フォルダーに置くものがあり、それらは表示されません。
+mo_show_all	すべての MOD
+mo_show_gone	消えた
+mo_show_waits	更新が未取得
+mo_show_fresh	最近更新
+mo_show_since	前回のプレイ以降に変更
+mo_show_left	自分のコピーだけにある
+mo_state_gone	消えました
+mo_state_unsure	現在見つかりません
+mo_state_lost	この PC からも消えました
+mo_state_waits	更新あり、未取得
+mo_state_fresh	最近更新
+mo_state_unknown	未確認
+mo_state_ok	最新
+mo_state_left	サブスクライブ解除済み
+mo_err_page	Steam の応答が想定と異なります。何も変更していません。
+mo_err_doubt	Steam によると、すべての MOD が一度に消えたそうです。おそらく一時的な不調なので、一覧はそのままにします。
+mo_err_nosteam	Steam フォルダーが見つかりません。
+mo_err_failed	MOD のコピー中に問題が発生しました。詳しくは PC のログをご覧ください。
+mo_phone	スマホには MOD の状態と大きさだけが表示され、この PC のフォルダーは表示されません。コピーは常に PC に保存されます。非表示のゲームは表示されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -23,7 +23,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, mod_desk, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -154,6 +154,7 @@ class FakeBridge:
         self.jotter = self._jotter()
         self.shops = self._shops()
         self.companions = self._companions()
+        self.mods = self._mods()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -696,6 +697,33 @@ class FakeBridge:
     def remote_companions(self) -> dict:
         return remote_companions.answer(self.companions)
 
+    def _mods(self) -> mod_desk.ModDesk:
+        """v3.5.9: a made-up Steam folder with a few mods, and what Steam's server says about them; rules and copies are those of the program."""
+        steam, day = Path(self.folder.name) / "steam-mods", int(time.time()) - 86_400
+        apps = steam / "steamapps"
+        rows = ((0, "9100001", "Realistic Paperwork", 200, True), (0, "9100002", "Even Slower Horses", 3, False), (1, "9100003", "HD Loading Bar", 90, False), (1, "9100004", "Goats, but Louder", 400, False), (2, "9100005", "Undo Button (Cursed)", 30, False))
+        for game in {r[0] for r in rows}:
+            appid, listed = GAMES[game][0], ""
+            for _g, item, _title, days, _gone in (r for r in rows if r[0] == game):
+                place = apps / "workshop/content" / str(appid) / item
+                place.mkdir(parents=True, exist_ok=True)
+                (place / "mod.pak").write_bytes(b"m" * (40_000 + 9000 * days))
+                listed += f'"{item}" {{ "size" "{40_000 + 9000 * days}" "timeupdated" "{day - days * 86_400}" }}\n'
+            (apps / "workshop" / f"appworkshop_{appid}.acf").write_text(f'"AppWorkshop" {{ "appid" "{appid}" "WorkshopItemsInstalled" {{ {listed} }} }}', encoding="utf-8")
+            (apps / f"appmanifest_{appid}.acf").write_text(f'"AppState" {{ "appid" "{appid}" "name" "{GAMES[game][1]}" "installdir" "g{appid}" "StateFlags" "4" "LastPlayed" "{day - 50 * 86_400}" }}', encoding="utf-8")
+        (steam / "config").mkdir(exist_ok=True)
+
+        def web(_url: str, form: dict) -> dict:
+            asked = {v for k, v in form.items() if k.startswith("publishedfileids")}
+            return {"response": {"publishedfiledetails": [{"publishedfileid": i, "result": 9} if gone else {"publishedfileid": i, "result": 1, "title": title, "time_updated": day - days * 86_400 + (40 * 86_400 if i == "9100003" else 0), "subscriptions": 100 * days}
+                                                          for _g, i, title, days, gone in rows if i in asked]}}
+
+        s = Settings(language="en", steam_id=ME, steam_path=str(steam), mods_dir=str(Path(self.folder.name) / "mod-copies"), mods_free_mb=0)
+        return mod_desk.ModDesk(lambda: s, lambda: Translator("en"), lambda: [Game(a, n) for a, n in GAMES], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, web=web, host="practice")
+
+    def remote_mods(self, ask: dict) -> dict:
+        return remote_mods.answer(self.mods, ask)
+
     def remote_shops(self, ask: dict) -> dict:
         return remote_shops.answer(self.shops, ask)
 
@@ -807,6 +835,8 @@ class FakeBridge:
             return self.addons.action(action)
         if action.startswith("comp_"):
             return self.companions.action(action, body)
+        if action.startswith("mods_"):
+            return self.mods.action(action, body)
         if action.startswith("shops_"):
             return self.shops.action(action)
         if action.startswith("jot_"):

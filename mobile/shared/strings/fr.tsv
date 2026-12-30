@@ -1780,6 +1780,33 @@ cp_state_waiting	en attente
 cp_state_failed	n'a pas démarré
 cp_empty	Pas encore de programme. On les ajoute sur le PC, dans « Programmes pour tes jeux ».
 cp_phone	Fichiers et dossiers restent sur ton PC. Ce téléphone peut activer ou désactiver un programme, mais pas en lancer.
+mo_title	Mods du Workshop
+mo_hint	Lesquels de tes mods ont une mise à jour, et lesquels ont disparu du Workshop. Quand un mod y disparaît, Steam finit par le supprimer aussi de ce PC. Le programme peut auparavant en mettre des copies dans un dossier. Il ne copie que ce que Steam a déjà téléchargé et ne change rien dans les dossiers de Steam.
+mo_sum	Sur ce PC : %1$s mods pour %2$s jeux, %3$s. Disparus du Workshop : %4$s. Avec une copie à jour : %5$s.
+mo_progress	Copie : %1$s mods sur %2$s. %3$s
+mo_now	Copier les nouveaux mods maintenant
+mo_this	Copier ce mod
+mo_web	Page du Workshop
+mo_none	Aucun mod du Workshop sur ce PC. Certains jeux plus anciens gardent les leurs dans un dossier à eux, que le programme ne voit pas.
+mo_show_all	Tous les mods
+mo_show_gone	Disparus
+mo_show_waits	Mise à jour pas encore là
+mo_show_fresh	Mis à jour récemment
+mo_show_since	Modifiés depuis ta dernière partie
+mo_show_left	Seulement dans mes copies
+mo_state_gone	disparu
+mo_state_unsure	introuvable pour l'instant
+mo_state_lost	disparu, de ce PC aussi
+mo_state_waits	mise à jour là-bas, pas encore ici
+mo_state_fresh	mis à jour récemment
+mo_state_unknown	pas encore demandé
+mo_state_ok	à jour
+mo_state_left	plus abonné
+mo_err_page	La réponse de Steam est différente de ce qui était attendu. Rien n'a été modifié.
+mo_err_doubt	Steam prétend que tous tes mods ont disparu d'un coup. C'est très probablement un raté, la liste reste donc comme elle était.
+mo_err_nosteam	Dossier Steam introuvable.
+mo_err_failed	La copie des mods a échoué en partie. Les détails sont dans le journal du PC.
+mo_phone	Les téléphones voient les mods avec leur état et leur taille, jamais un dossier de ce PC. Les copies restent toujours sur le PC. Les jeux masqués restent masqués.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

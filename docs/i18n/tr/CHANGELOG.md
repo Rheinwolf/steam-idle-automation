@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.9] – 2026-12-30
+
+### Yeni – Atölye modlarını izle ve sakla
+- **Modlarının ne yaptığını gör:** "Atölye modları" bu bilgisayardaki her Steam Atölyesi modunu listeler: hangisinin güncellemesi var, hangisi son oynadığından beri değişti ve hangisi Atölye'den kayboldu. Arama, filtreler, boyut ve CSV tablosu ile.
+- **Kaybolacak olanı sakla:** bir yapımcı modunu silerse Steam er ya da geç onu bilgisayarından da kaldırır. İstersen program modlarını önceden seçtiğin bir klasöre kopyalar: hepsini, yalnızca belirli oyunlarınkini ya da yalnızca yeni kaybolanları.
+- **Kötü bir güncellemeden geri dönüş:** bir güncellemenin kayıtlı oyununu bozduğu gün için her modun 20'ye kadar eski sürümünü sakla.
+- **Yanlış alarm yok:** kaybolan bir mod ancak ikinci bir kontrolden sonra bildirilir; Steam birkaç modun, yani sahip olduklarının tümünün bir anda kaybolduğunu söylerse program buna inanmaz. Kaybolan modlar ve güncellemeler hakkındaki bildirimler sen açana kadar kapalıdır.
+- **Android ve iPhone'da:** arama ve filtrelerle aynı liste, demoda da. Oradan yeni bir kontrol ya da kopyalama başlatabilirsin; dosyalar her zaman bilgisayarda kalır, klasörler asla gönderilmez.
+- "İstatistikler" sayfasındaki "Atölye modları" düğmesiyle açılır. Anahtar ya da oturum açma gerekmez. Program yalnızca Steam'in zaten indirdiğini kopyalar ve Steam klasörlerinde hiçbir şeyi değiştirmez.
+
 ## [3.5.8] – 2026-12-30
 
 ### Yeni – Oyunlarınla başlayan ve biten programlar

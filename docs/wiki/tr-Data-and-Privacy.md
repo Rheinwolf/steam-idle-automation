@@ -47,6 +47,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `jotter.json` (3.5.5) | Her oyun hakkında yazdıkların, puanın, sabitlenip sabitlenmediği ve en son ne zaman değiştirdiğin. Silinen notlardan yalnızca saat kalır, böylece eski bir kopya onları geri getirmez. Bunların hiçbiri Steam'e ya da başka bir yere gitmez. |
 | `other_shops.json` (3.5.6) | Diğer mağazaların oyunları, son okunduğu hâliyle: ad, mağaza, yüklü olup olmadığı, oradaki saatlerin ve daha önce bildirilen eşleşmeler. Klasör veya giriş bilgisi yok. Hiçbiri Steam'e, mağazalara veya başka bir yere gitmez. |
 | `companions.json` (3.5.8) | Eklediğin programlar: ad, dosya, başlatma seçenekleri, klasör, oyunlar ve sonunda ne olacağı, ayrıca açılış ve kapanış geçmişi. Bu bilgisayarda kalır; telefonlar yalnızca adları ve durumları alır. |
+| `mod_watch.json` (3.5.9) | Atölye modların: numara, ad, oyun, boyut, son değişiklik, birinin ne zamandan beri kayıp olduğu ve hangilerinin kopyası olduğu. Bu bilgisayarda kalır; Steam'e yalnızca mod numaraları gönderilir. Kopyalar seçtiğin klasördedir. |
 | `downloads.json` (3.4.6) | Steam'in hangi oyunları indirdiği, boyutu, süresi ve hızıyla; başka bir şey seçmezsen bir yıl boyunca. Bu PC'de kalır; kapatmadığın sürece eşleşmiş telefonlar bakabilir. |
 | `friend_status.json` (3.2.9) | Her Steam hesabı için oturumdan önceki Steam durumun; çökme sonrasında bile geri gelebilsin diye. Bu PC'de kalır. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Rozetleriniz, içindeki kartlar ve eksiklerin pazardaki fiyatı. |

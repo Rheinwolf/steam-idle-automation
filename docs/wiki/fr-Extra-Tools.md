@@ -333,6 +333,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Sur Android et iPhone :** tu vois quels programmes sont ouverts et ce qui s'est passé en dernier, aussi dans la démo, et tu peux activer ou désactiver chacun. Un téléphone ne peut ni ajouter ni lancer un programme et ne voit jamais de fichier ni de dossier.
 - Tu l'ouvres avec le bouton « Programmes pour tes jeux » sur la page « Statistiques » ; « Lancer avec ce jeu » dans le menu d'un jeu en attribue un rapidement. Un programme qui demande les droits d'administrateur n'est pas lancé ; l'historique l'indique.
 
+## 🧩 Surveiller et sauvegarder tes mods du Workshop (3.5.9)
+
+- **Vois ce que deviennent tes mods :** « Mods du Workshop » liste chaque mod du Workshop Steam présent sur ce PC : lequel a une mise à jour, lequel a changé depuis ta dernière partie et lequel a disparu du Workshop. Avec recherche, filtres, taille et en tableau CSV.
+- **Garde ce qui serait perdu :** quand un auteur supprime un mod, Steam finit par le retirer aussi de ton PC. Si tu veux, le programme copie d'abord tes mods dans un dossier de ton choix : tous, seulement ceux de certains jeux ou seulement ceux qui viennent de disparaître.
+- **Le retour après une mauvaise mise à jour :** garde jusqu'à 20 anciennes versions de chaque mod, pour le jour où une mise à jour casse ta sauvegarde.
+- **Pas de fausse alerte :** un mod disparu n'est signalé qu'après un second contrôle, et si Steam prétend que plusieurs mods, donc tous ceux que tu as, ont disparu d'un coup, le programme n'y croit pas. Les messages sur les mods disparus ou les mises à jour sont désactivés tant que tu ne les actives pas.
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Tu peux y lancer un nouveau contrôle ou une copie ; les fichiers restent toujours sur le PC et aucun dossier n'est envoyé.
+- Tu l'ouvres avec le bouton « Mods du Workshop » sur la page « Statistiques ». Aucune clé ni connexion n'est nécessaire. Le programme ne copie que ce que Steam a déjà téléchargé et ne change rien dans les dossiers de Steam.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.5.9] – 2026-12-30
+
+### Novo – Acompanhar e guardar seus mods da Oficina
+- **Veja o que acontece com seus mods:** “Mods da Oficina” lista cada mod da Oficina Steam neste PC: qual tem atualização, qual mudou desde a última vez que você jogou e qual sumiu da Oficina. Com busca, filtros, tamanho e como tabela CSV.
+- **Guarde o que se perderia:** quando um autor apaga um mod, mais cedo ou mais tarde a Steam também o remove do seu PC. Se quiser, o programa copia antes seus mods para uma pasta à sua escolha: todos, só os de certos jogos ou só os que acabaram de sumir.
+- **O caminho de volta após uma atualização ruim:** guarde até 20 versões antigas de cada mod, para o dia em que uma atualização estragar seu jogo salvo.
+- **Sem alarme falso:** um mod que sumiu só é avisado depois de uma segunda verificação, e se a Steam disser que vários mods, ou seja, todos os que você tem, sumiram de uma vez, o programa não acredita. As mensagens sobre mods que sumiram ou atualizações ficam desligadas até você ligá-las.
+- **No Android e no iPhone:** a mesma lista com busca e filtros, também na demo. Dali você pode iniciar uma nova verificação ou uma cópia; os arquivos ficam sempre no PC e pastas nunca são enviadas.
+- Abre com o botão “Mods da Oficina” na página “Estatísticas”. Não precisa de chave nem de login. O programa só copia o que a Steam já baixou e não muda nada nas pastas da Steam.
+
 ## [3.5.8] – 2026-12-30
 
 ### Novo – Programas que começam e terminam com seus jogos

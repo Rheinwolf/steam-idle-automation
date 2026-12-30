@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | Tus juegos de otras tiendas, comparados con Steam | ✅ |
 | 3.5.7 | Las notas nunca se sobrescriben y ningún lanzador pierde sus juegos | ✅ |
 | 3.5.8 | Programas que empiezan y terminan con tus juegos | ✅ |
+| 3.5.9 | Vigilar y guardar tus mods del Workshop | ✅ |
 
 ## Comunidad
 

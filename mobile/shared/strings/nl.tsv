@@ -1780,6 +1780,33 @@ cp_state_waiting	wacht
 cp_state_failed	startte niet
 cp_empty	Nog geen programma's. Je voegt ze op de pc toe, bij "Programma's bij je games".
 cp_phone	Bestanden en mappen blijven op je pc. Deze telefoon kan een programma aan- of uitzetten, maar niet starten.
+mo_title	Workshop-mods
+mo_hint	Welke van je mods een update hebben en welke uit de Workshop verdwenen zijn. Verdwijnt een mod daar, dan verwijdert Steam hem vroeg of laat ook van deze pc. Het programma kan er vooraf kopieën van in een map zetten. Het kopieert alleen wat Steam al heeft gedownload en wijzigt niets in de mappen van Steam.
+mo_sum	Op deze pc: %1$s mods voor %2$s games, %3$s. Uit de Workshop verdwenen: %4$s. Met een actuele kopie: %5$s.
+mo_progress	Bezig met kopiëren: %1$s van %2$s mods. %3$s
+mo_now	Nieuwe mods nu kopiëren
+mo_this	Deze mod kopiëren
+mo_web	Workshop-pagina
+mo_none	Geen mods uit de Workshop op deze pc. Sommige oudere games bewaren ze in een eigen map, en die ziet het programma niet.
+mo_show_all	Alle mods
+mo_show_gone	Verdwenen
+mo_show_waits	Update nog niet hier
+mo_show_fresh	Pas bijgewerkt
+mo_show_since	Gewijzigd sinds je laatst speelde
+mo_show_left	Alleen in mijn kopieën
+mo_state_gone	verdwenen
+mo_state_unsure	nu even niet te vinden
+mo_state_lost	verdwenen, ook van deze pc
+mo_state_waits	update daar, hier nog niet
+mo_state_fresh	pas bijgewerkt
+mo_state_unknown	nog niet gevraagd
+mo_state_ok	actueel
+mo_state_left	niet meer geabonneerd
+mo_err_page	Het antwoord van Steam ziet er anders uit dan verwacht. Er is niets gewijzigd.
+mo_err_doubt	Steam beweert dat al je mods in één klap verdwenen zijn. Dat is hoogstwaarschijnlijk een hapering, dus de lijst blijft zoals hij was.
+mo_err_nosteam	Steam-map niet gevonden.
+mo_err_failed	Er ging iets mis bij het kopiëren van de mods. Details staan in het logboek op de pc.
+mo_phone	Telefoons zien de mods met hun stand en grootte, nooit een map van deze pc. Kopieën komen altijd op de pc terecht. Verborgen games blijven verborgen.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

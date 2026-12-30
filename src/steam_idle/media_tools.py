@@ -20,10 +20,10 @@ CACHE = "workshop_details"
 DEFAULT_AGE_DAYS = 7
 
 
-def post_form(url: str, form: dict) -> Any:
+def post_form(url: str, form: dict, opener: Optional[Callable[..., Any]] = None) -> Any:
     request = urllib.request.Request(url, urllib.parse.urlencode(form).encode("ascii"),
                                      {"User-Agent": "SteamIdleAutomation"})
-    with urllib.request.urlopen(request, timeout=20) as answer:  # noqa: S310 - fixed https address
+    with (opener or urllib.request.urlopen)(request, timeout=20) as answer:  # noqa: S310 - fixed https address
         return json.loads(answer.read(32 * 1024 * 1024).decode("utf-8"))
 
 

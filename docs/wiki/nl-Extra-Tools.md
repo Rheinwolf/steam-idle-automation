@@ -333,6 +333,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone:** je ziet welke programma's open zijn en wat er het laatst gebeurde, ook in de demo, en je kunt elk programma aan- of uitzetten. Een telefoon kan geen programma toevoegen of starten en ziet nooit een bestand of map.
 - Je opent het met de knop "Programma's bij je games" op de pagina "Statistieken"; "Starten met deze game" in het menu van een game koppelt er snel een. Een programma dat beheerdersrechten vraagt, wordt niet gestart; dat staat dan in de geschiedenis.
 
+## 🧩 Je Workshop-mods in de gaten houden en bewaren (3.5.9)
+
+- **Zie wat je mods uitspoken:** "Workshop-mods" toont elke mod uit de Steam Workshop op deze pc: welke een update heeft, welke is veranderd sinds je voor het laatst speelde en welke uit de Workshop is verdwenen. Met zoeken, filters, grootte en als CSV-tabel.
+- **Bewaar wat anders weg is:** als een maker een mod verwijdert, haalt Steam die vroeg of laat ook van je pc. Als je wilt, kopieert het programma je mods eerst naar een map naar keuze: allemaal, alleen die van bepaalde games of alleen die net zijn verdwenen.
+- **De weg terug na een slechte update:** bewaar tot 20 oudere versies van elke mod, voor de dag dat een update je savegame sloopt.
+- **Geen vals alarm:** een verdwenen mod wordt pas na een tweede controle gemeld, en als Steam beweert dat meerdere mods, en daarmee alles wat je hebt, in één klap weg zijn, gelooft het programma dat niet. Berichten over verdwenen mods of updates staan uit tot je ze aanzet.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Je kunt daar opnieuw laten kijken of kopiëren; de bestanden blijven altijd op de pc en mappen worden nooit verstuurd.
+- Je opent het met de knop "Workshop-mods" op de pagina "Statistieken". Een sleutel of aanmelding is niet nodig. Het programma kopieert alleen wat Steam al heeft gedownload en verandert niets in de mappen van Steam.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

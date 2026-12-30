@@ -1780,6 +1780,33 @@ cp_state_waiting	in attesa
 cp_state_failed	non è partito
 cp_empty	Ancora nessun programma. Si aggiungono sul PC, in "Programmi per i tuoi giochi".
 cp_phone	File e cartelle restano sul tuo PC. Questo telefono può attivare o disattivare un programma, ma non avviarlo.
+mo_title	Mod del Workshop
+mo_hint	Quali delle tue mod hanno un aggiornamento e quali sono sparite dal Workshop. Quando una mod sparisce, prima o poi Steam la elimina anche da questo PC. Il programma può prima metterne delle copie in una cartella. Copia solo ciò che Steam ha già scaricato e non cambia nulla nelle cartelle di Steam.
+mo_sum	Su questo PC: %1$s mod per %2$s giochi, %3$s. Sparite dal Workshop: %4$s. Con una copia aggiornata: %5$s.
+mo_progress	Copia: %1$s mod su %2$s. %3$s
+mo_now	Copia ora le mod nuove
+mo_this	Copia questa mod
+mo_web	Pagina del Workshop
+mo_none	Nessuna mod del Workshop su questo PC. Alcuni giochi più vecchi le tengono in una cartella propria, che il programma non vede.
+mo_show_all	Tutte le mod
+mo_show_gone	Sparite
+mo_show_waits	Aggiornamento non ancora qui
+mo_show_fresh	Aggiornate di recente
+mo_show_since	Cambiate dall'ultima partita
+mo_show_left	Solo nelle mie copie
+mo_state_gone	sparita
+mo_state_unsure	al momento non si trova
+mo_state_lost	sparita, anche da questo PC
+mo_state_waits	aggiornamento c'è, qui non ancora
+mo_state_fresh	aggiornata di recente
+mo_state_unknown	non ancora chiesto
+mo_state_ok	aggiornata
+mo_state_left	non più sottoscritta
+mo_err_page	La risposta di Steam è diversa dal previsto. Non è stato cambiato nulla.
+mo_err_doubt	Steam sostiene che tutte le tue mod siano sparite di colpo. Molto probabilmente è un singhiozzo, quindi l'elenco resta com'era.
+mo_err_nosteam	Cartella di Steam non trovata.
+mo_err_failed	Qualcosa è andato storto copiando le mod. I dettagli sono nel registro del PC.
+mo_phone	I telefoni vedono le mod con stato e dimensione, mai una cartella di questo PC. Le copie restano sempre sul PC. I giochi nascosti restano nascosti.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.5.9] – 2026-12-30
+
+### Nieuw – Je Workshop-mods in de gaten houden en bewaren
+- **Zie wat je mods uitspoken:** "Workshop-mods" toont elke mod uit de Steam Workshop op deze pc: welke een update heeft, welke is veranderd sinds je voor het laatst speelde en welke uit de Workshop is verdwenen. Met zoeken, filters, grootte en als CSV-tabel.
+- **Bewaar wat anders weg is:** als een maker een mod verwijdert, haalt Steam die vroeg of laat ook van je pc. Als je wilt, kopieert het programma je mods eerst naar een map naar keuze: allemaal, alleen die van bepaalde games of alleen die net zijn verdwenen.
+- **De weg terug na een slechte update:** bewaar tot 20 oudere versies van elke mod, voor de dag dat een update je savegame sloopt.
+- **Geen vals alarm:** een verdwenen mod wordt pas na een tweede controle gemeld, en als Steam beweert dat meerdere mods, en daarmee alles wat je hebt, in één klap weg zijn, gelooft het programma dat niet. Berichten over verdwenen mods of updates staan uit tot je ze aanzet.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Je kunt daar opnieuw laten kijken of kopiëren; de bestanden blijven altijd op de pc en mappen worden nooit verstuurd.
+- Je opent het met de knop "Workshop-mods" op de pagina "Statistieken". Een sleutel of aanmelding is niet nodig. Het programma kopieert alleen wat Steam al heeft gedownload en verandert niets in de mappen van Steam.
+
 ## [3.5.8] – 2026-12-30
 
 ### Nieuw – Programma's die met je games starten en stoppen

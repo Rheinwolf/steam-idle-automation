@@ -3694,6 +3694,12 @@ from .i18n_cloud import TEXTS as _CLOUD_TEXTS  # noqa: E402
 for _lang, _texts in _CLOUD_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.5.9: mods from the Steam Workshop, also in its own file (all 17 languages)
+from .i18n_mods import TEXTS as _MODS_TEXTS  # noqa: E402
+
+for _lang, _texts in _MODS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.5.5: the own notes about the games, also in its own file (all 17 languages)
 from .i18n_jotter import TEXTS as _JOTTER_TEXTS  # noqa: E402
 

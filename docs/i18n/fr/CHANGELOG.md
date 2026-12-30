@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.5.9] – 2026-12-30
+
+### Nouveau – Surveiller et sauvegarder tes mods du Workshop
+- **Vois ce que deviennent tes mods :** « Mods du Workshop » liste chaque mod du Workshop Steam présent sur ce PC : lequel a une mise à jour, lequel a changé depuis ta dernière partie et lequel a disparu du Workshop. Avec recherche, filtres, taille et en tableau CSV.
+- **Garde ce qui serait perdu :** quand un auteur supprime un mod, Steam finit par le retirer aussi de ton PC. Si tu veux, le programme copie d'abord tes mods dans un dossier de ton choix : tous, seulement ceux de certains jeux ou seulement ceux qui viennent de disparaître.
+- **Le retour après une mauvaise mise à jour :** garde jusqu'à 20 anciennes versions de chaque mod, pour le jour où une mise à jour casse ta sauvegarde.
+- **Pas de fausse alerte :** un mod disparu n'est signalé qu'après un second contrôle, et si Steam prétend que plusieurs mods, donc tous ceux que tu as, ont disparu d'un coup, le programme n'y croit pas. Les messages sur les mods disparus ou les mises à jour sont désactivés tant que tu ne les actives pas.
+- **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Tu peux y lancer un nouveau contrôle ou une copie ; les fichiers restent toujours sur le PC et aucun dossier n'est envoyé.
+- Tu l'ouvres avec le bouton « Mods du Workshop » sur la page « Statistiques ». Aucune clé ni connexion n'est nécessaire. Le programme ne copie que ce que Steam a déjà téléchargé et ne change rien dans les dossiers de Steam.
+
 ## [3.5.8] – 2026-12-30
 
 ### Nouveau – Des programmes qui démarrent et se ferment avec tes jeux

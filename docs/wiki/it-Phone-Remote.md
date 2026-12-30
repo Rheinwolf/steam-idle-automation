@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Tenere d'occhio e salvare le mod del Workshop (3.5.9)
+
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtri, anche nella demo. Da lì puoi avviare un nuovo controllo o una copia; i file restano sempre sul PC e le cartelle non vengono mai inviate.
+- I telefoni vedono le mod con stato e dimensione, mai una cartella di questo PC. Le copie restano sempre sul PC. I giochi nascosti restano nascosti.
+
 ## Programmi che iniziano e finiscono con i tuoi giochi (3.5.8)
 
 - **Su Android e iPhone:** vedi quali programmi sono aperti e che cosa è successo per ultimo, anche nella demo, e puoi attivare o disattivare ciascuno. Un telefono non può aggiungere né avviare programmi e non vede mai file o cartelle.

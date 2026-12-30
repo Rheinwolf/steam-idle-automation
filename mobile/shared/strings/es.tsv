@@ -1780,6 +1780,33 @@ cp_state_waiting	en espera
 cp_state_failed	no se inició
 cp_empty	Aún no hay programas. Se añaden en el PC, en «Programas para tus juegos».
 cp_phone	Archivos y carpetas se quedan en tu PC. Este móvil puede activar o desactivar un programa, pero no iniciarlo.
+mo_title	Mods de Workshop
+mo_hint	Cuáles de tus mods tienen una actualización y cuáles han desaparecido del Workshop. Cuando un mod desaparece de allí, Steam acaba borrándolo también de este PC. El programa puede guardar antes copias en una carpeta. Solo copia lo que Steam ya ha descargado y no cambia nada en las carpetas de Steam.
+mo_sum	En este PC: %1$s mods para %2$s juegos, %3$s. Desaparecidos del Workshop: %4$s. Con copia al día: %5$s.
+mo_progress	Copiando: %1$s de %2$s mods. %3$s
+mo_now	Copiar ahora los mods nuevos
+mo_this	Copiar este mod
+mo_web	Página de Workshop
+mo_none	No hay mods del Workshop en este PC. Algunos juegos antiguos guardan los suyos en una carpeta propia que el programa no ve.
+mo_show_all	Todos los mods
+mo_show_gone	Desaparecidos
+mo_show_waits	Actualización aún no aquí
+mo_show_fresh	Actualizados hace poco
+mo_show_since	Cambiados desde que jugaste por última vez
+mo_show_left	Solo en mis copias
+mo_state_gone	desaparecido
+mo_state_unsure	ahora mismo no aparece
+mo_state_lost	desaparecido, también de este PC
+mo_state_waits	hay actualización, aquí aún no
+mo_state_fresh	actualizado hace poco
+mo_state_unknown	aún sin preguntar
+mo_state_ok	al día
+mo_state_left	ya sin suscripción
+mo_err_page	La respuesta de Steam no es la esperada. No se ha cambiado nada.
+mo_err_doubt	Steam dice que todos tus mods han desaparecido de golpe. Lo más probable es que sea un fallo pasajero, así que la lista se queda como estaba.
+mo_err_nosteam	No se encontró la carpeta de Steam.
+mo_err_failed	Algo falló al copiar los mods. Los detalles están en el registro del PC.
+mo_phone	Los móviles ven los mods con su estado y tamaño, nunca una carpeta de este PC. Las copias quedan siempre en el PC. Los juegos ocultos siguen ocultos.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

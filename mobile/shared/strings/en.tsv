@@ -1780,6 +1780,33 @@ cp_state_waiting	waiting
 cp_state_failed	did not start
 cp_empty	No programs yet. They are added on the PC, in "Programs for your games".
 cp_phone	Files and folders stay on your PC. This phone can switch a program on or off, but it cannot start one.
+mo_title	Workshop mods
+mo_hint	Which of your mods have an update, and which have vanished from the Workshop. When a mod disappears there, Steam sooner or later deletes it from this PC as well. The program can put copies of your mods into a folder first. It only copies what Steam has already downloaded and changes nothing in Steam's folders.
+mo_sum	On this PC: %1$s mods for %2$s games, %3$s. Vanished from the Workshop: %4$s. With an up-to-date copy: %5$s.
+mo_progress	Copying: %1$s of %2$s mods. %3$s
+mo_now	Copy new mods now
+mo_this	Copy this mod
+mo_web	Workshop page
+mo_none	No mods from the Workshop on this PC. Some older games keep theirs in a folder of their own, and the program does not see those.
+mo_show_all	All mods
+mo_show_gone	Vanished
+mo_show_waits	Update not here yet
+mo_show_fresh	Recently updated
+mo_show_since	Changed since you last played
+mo_show_left	Only in my copies
+mo_state_gone	vanished
+mo_state_unsure	not to be found right now
+mo_state_lost	vanished, also from this PC
+mo_state_waits	update there, not here yet
+mo_state_fresh	recently updated
+mo_state_unknown	not asked yet
+mo_state_ok	up to date
+mo_state_left	no longer subscribed
+mo_err_page	Steam's answer looks different than expected. Nothing was changed.
+mo_err_doubt	Steam says that all your mods have vanished at once. That is most likely a hiccup, so the list stays as it was.
+mo_err_nosteam	Steam folder not found.
+mo_err_failed	Something went wrong when copying the mods. Details are in the log on the PC.
+mo_phone	Phones see the mods with their state and size, never a folder of this PC. Copies always end up on the PC. Hidden games stay hidden.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

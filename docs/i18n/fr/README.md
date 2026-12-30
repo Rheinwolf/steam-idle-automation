@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | Tes jeux d'autres boutiques, comparés à Steam | ✅ |
 | 3.5.7 | Les notes ne sont jamais écrasées, et aucun lanceur ne perd ses jeux | ✅ |
 | 3.5.8 | Des programmes qui démarrent et se ferment avec tes jeux | ✅ |
+| 3.5.9 | Surveiller et sauvegarder tes mods du Workshop | ✅ |
 
 ## Communauté
 

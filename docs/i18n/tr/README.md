@@ -554,6 +554,7 @@ steam-idle serve playtime
 | 3.5.6 | Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış | ✅ |
 | 3.5.7 | Notların üzerine asla yazılmaz ve hiçbir başlatıcı oyunlarını kaybetmez | ✅ |
 | 3.5.8 | Oyunlarınla başlayan ve biten programlar | ✅ |
+| 3.5.9 | Atölye modlarını izle ve sakla | ✅ |
 
 ## Topluluk
 
